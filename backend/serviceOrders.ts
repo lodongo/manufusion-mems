@@ -217,6 +217,8 @@ export const serviceOrderRoutes = {
                 if (str(d.amendOf) && planOf(d) && (clear || (terms && terms.id !== planOf(d)!.termsId && (await workOf(ctx.orgId, baseOf(doc.id))).sheets.some((t) => COUNTS.includes(str(t.data.status)) && !receiptSheets(d).has(t.id))))) throw new HttpError(409, 'Hours of this order are not paid yet. Pay them before the rates change.');
                 if (clear) return { patch: { status: 'draft', validation: null, rev: (Number(d.rev) || 0) + 1, servicePlan: null }, event: 'rate card removed', label: 'Rate card removed' };
                 if (str(terms!.data.vendorId) !== str(d.vendorId)) throw new HttpError(400, 'These terms belong to another supplier.');
+                const { lineRules } = await import('./unitRules'), ruleOf = await lineRules(ctx.orgId, objs(d.lines)), whole = objs(d.lines).find((l) => ruleOf(l).partial === 'none');
+                if (whole) throw new HttpError(409, `Line ${Number(whole.no)} is ordered in ${str(whole.unit)}, which is received in full only. Hours are received in parts.`);
                 if (objs(d.lines).some((l) => objs(l.milestones).length)) throw new HttpError(409, 'This order is paid by milestone. Remove the milestones first.');
                 const plan: Plan = { kind, termsId: terms!.id, termsTitle: str(terms!.data.title), start, end, entry: entry as Plan['entry'], terms: terms!.data.terms as unknown as Terms }, bad = planProblems(plan, d, terms);
                 if (bad.length) throw new HttpError(409, bad.join(' '));

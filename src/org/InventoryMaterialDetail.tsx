@@ -198,7 +198,7 @@ function replenishmentFieldsOf(inventory: Record<string, unknown> | undefined): 
     return m?.automated ? [...m.required, ...m.optional].filter((k) => REPLENISHMENT_FIELDS.includes(k)) : [];
 }
 const AUTOMATED_TEXT = AUTOMATED_METHODS.map((c) => `${c} ${METHODS[c].name}`).join(', ');
-const PROCUREMENT_FIELDS = ['incoterms', 'preferredVendor', 'vendorPartNumber', 'purchaseUom', 'minimumOrderQuantity', 'orderMultiple', 'unitPrice', 'priceCurrency', 'paymentTerms'];
+const PROCUREMENT_FIELDS = ['incoterms', 'preferredVendor', 'vendorPartNumber', 'purchaseUom', 'partialDelivery', 'minimumOrderQuantity', 'orderMultiple', 'unitPrice', 'priceCurrency', 'paymentTerms'];
 const NUMBER_FIELDS = new Set(['minimumLevel', 'maximumLevel', 'safetyStock', 'reorderPoint', 'reorderQuantity', 'leadTimeDays', 'internalLeadTimeDays', 'minimumOrderQuantity', 'orderMultiple', 'unitPrice', ...REPLENISHMENT_FIELDS.filter((k) => k !== 'seasonalFactors')]);
 const OPENING_KEYS = ['physicalStock', 'reservedStock', 'quarantinedStock', 'damagedStock', 'expiredStock', 'onOrder', 'onRequisition', 'inTransit', 'allocatedStock'];
 const DELTA_KEYS = ['physicalStock', 'reservedStock', 'quarantinedStock', 'damagedStock', 'expiredStock', 'other', 'onOrder', 'onRequisition', 'inTransit', 'allocatedStock'];
@@ -244,6 +244,7 @@ const EXPLANATIONS: Record<string, string> = {
     preferredVendor: 'Chosen from approved suppliers whose scope covers this material’s category and subcategory (Procurement → Vendors).',
     vendorPartNumber: "Supplier's own part reference, which may differ from the internal material number.",
     purchaseUom: 'Unit used when ordering from suppliers. Select its category, then the unit; no subcategory is required.',
+    partialDelivery: 'Whether the supplier may deliver an order in parts. The unit decides, and a material can only be stricter.',
     minimumOrderQuantity: 'Smallest quantity the supplier accepts per purchase order.',
     orderMultiple: 'Quantity increment in which orders must be placed, such as multiples of 10.',
     unitPrice: 'Agreed price per purchase unit, in the recorded price currency.',
@@ -854,7 +855,7 @@ function SettingValue({
             </>
         );
     }
-    if (blank(raw)) return <>{STOCK_FIELD_LOOKUP.has(field) ? 'Not specified' : '—'}</>;
+    if (blank(raw)) return <>{field === 'partialDelivery' ? 'As the unit allows' : STOCK_FIELD_LOOKUP.has(field) ? 'Not specified' : '—'}</>;
     if (field === 'preferredVendor') {
         const chosen = data.supplierOptions?.find((v) => v.id === String(raw));
         if (chosen) return <>{chosen.number} · {chosen.name}</>;
@@ -871,6 +872,7 @@ function SettingValue({
     if (field === 'stockingPolicy') return <>{metadata?.stockingPolicies.find((x) => x.code === value)?.description || value}</>;
     if (field === 'paymentTerms') return <>{metadata?.paymentTerms.find((x) => x.code === value)?.description || value}</>;
     if (field === 'incoterms') return <>{metadata?.incoterms.find((x) => x.code === value)?.description || value}</>;
+    if (field === 'partialDelivery') return <>{value === 'FULL' ? 'Full deliveries only' : 'As the unit allows'}</>;
     if (field === 'purchaseUom') return <>{metadata?.uoms.find((x) => x.code === value)?.name || value}</>;
     return <>{value}</>;
 }
@@ -964,6 +966,7 @@ function SettingInput({
             {active.map(item=><option key={item.code} value={item.code}>{item.code} — {item.label}</option>)}
         </SelectField>;
     }
+    if (field === 'partialDelivery') return <SelectField id={id} label='Partial delivery' value={value} hint={hint} error={error} onChange={(e) => onChange(field, e.target.value)}><option value=''>As the unit allows</option><option value='FULL'>Full deliveries only</option></SelectField>;
     if (field === 'preferredVendor') {
         const listed = suppliers.some((v) => v.id === value);
         return (

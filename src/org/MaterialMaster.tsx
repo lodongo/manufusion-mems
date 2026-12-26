@@ -15,12 +15,12 @@ export interface MasterWait { kind: 'creation' | 'extension'; id: string; number
 const API = '/api/org/procurement/req';
 
 /** Finds a registered material by number or name. */
-export function MaterialFind({ label = 'Find the material by number or name', categoryCode, subcategoryCode = '', onPick }: { label?: string; categoryCode: string; subcategoryCode?: string; onPick: (m: { code: string; name: string; subcategoryCode: string }) => void }) {
+export function MaterialFind({ label = 'Find the material by number or name', categoryCode, subcategoryCode = '', onPick }: { label?: string; categoryCode: string; subcategoryCode?: string; onPick: (m: { code: string; name: string; subcategoryCode: string; uomCode?: string }) => void }) {
     const [q, setQ] = useState(''), [items, setItems] = useState<Array<{ code: string; name: string; subcategoryCode: string }> | null>(null), [error, setError] = useState(''), seq = useRef(0);
     useEffect(() => {
         const text = q.trim(), mine = ++seq.current;
         if (text.length < 2) { setItems(null); setError(''); return; }
-        const timer = setTimeout(() => void callBackend<{ items: Array<{ code: string; name: string; subcategoryCode: string }> }>(`${API}/materials/find`, { q: text, categoryCode, subcategoryCode })
+        const timer = setTimeout(() => void callBackend<{ items: Array<{ code: string; name: string; subcategoryCode: string; uomCode?: string }> }>(`${API}/materials/find`, { q: text, categoryCode, subcategoryCode })
             .then((r) => { if (mine === seq.current) { setItems(r.items); setError(''); } }).catch((e) => { if (mine === seq.current) setError(messageOf(e)); }), 300);
         return () => clearTimeout(timer);
     }, [q, categoryCode, subcategoryCode]);

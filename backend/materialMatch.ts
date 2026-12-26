@@ -4,6 +4,8 @@ import { record } from './org';
 import { withLock } from './finCore';
 import { restrictionCodesOf } from './restrictionRules';
 import { warehouseRestrictionMaster } from './stockMasters';
+import { PROCUREMENT_UNITS } from './procurementUnits';
+import { unitOf } from '../src/shared/unitRules';
 
 // ---------------------------------------------------------------------------
 // Every material that is bought is in the master data, and is received as that same material.
@@ -70,7 +72,7 @@ const openExtension = (master: Master, materialId: string, warehouseId: string) 
 /** Ties one item to its material: by its number when it was picked, by its specification when it came from the catalogue. */
 export function settleLine(master: Master, l: Obj): Obj {
     if (str(l.type) !== 'material' || isObj(l.maintenanceSource)) return l;
-    const next: Obj = { ...l, masterWait: null }, wh = master.warehouses.has(str(l.costCenterId)) ? str(l.costCenterId) : '';
+    const next: Obj = { ...l, masterWait: null, unitGap: '' }, wh = master.warehouses.has(str(l.costCenterId)) ? str(l.costCenterId) : '';
     let m: Doc | null = null;
     if (str(l.source) === 'catalogue') {
         const hit = str(l.itemCode) && attributesReady(l) ? hitsFor(master, str(l.itemCode), o(l.attributes), wh)[0] : undefined;
@@ -83,6 +85,9 @@ export function settleLine(master: Master, l: Obj): Obj {
     if (!m) return next;
     const number = str(m.data.materialNumber), name = (str(m.data.name) || str(m.data.shortText)).slice(0, 160);
     Object.assign(next, { materialId: m.id, materialNumber: number, itemName: name, master: { code: number, name } });
+    // Stock is counted in the unit of the material, so it is bought in that unit too.
+    const kept = unitOf(PROCUREMENT_UNITS, '', str(m.data.uom));
+    next.unitGap = kept && str(l.uomCode) && kept.code !== str(l.uomCode) ? `Quantity in ${kept.symbol}, the unit of ${number}` : '';
     if (str(l.source) !== 'warehouse') Object.assign(next, wh ? { warehouseId: wh, warehouseCode: str(l.costCenterCode), warehouseName: str(l.costCenterName) } : { warehouseId: '', warehouseCode: '', warehouseName: '' });
     if (wh && !linkedTo(m, wh, master.exts)) next.masterWait = { kind: 'extension', id: openExtension(master, m.id, wh)?.id ?? '', number };
     return next;
@@ -98,7 +103,7 @@ export function masterGap(l: Obj): string {
     const w = o(l.masterWait);
     if (str(w.kind) === 'creation') return `Approval of the new material ${str(w.id)}`;
     if (str(w.kind) === 'extension') return str(w.id) ? `Approval of ${str(w.number)} for this warehouse (${str(w.id)})` : `Material ${str(w.number)} in the delivery warehouse`;
-    return str(l.materialId) ? '' : 'Material from the master data';
+    return str(l.materialId) ? str(l.unitGap) : 'Material from the master data';
 }
 
 // ----- Requests -----

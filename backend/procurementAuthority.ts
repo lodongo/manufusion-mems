@@ -91,6 +91,16 @@ export const PROCUREMENT_AUTHORITY: AuthorityRule[] = [
         limit: 'None',
     },
     {
+        key: 'setup.units',
+        submodule: 'Setup',
+        action: 'Set the units materials and services are ordered in, how each is received, whether it may arrive in parts, and its priority',
+        permission: 'PRC.setup.manage',
+        who: 'Procurement setup administrator',
+        approval: 'Reason required, versioned and audited',
+        separation: 'Applies to items saved and receipts recorded from then on',
+        limit: 'At least one unit for materials and one for services',
+    },
+    {
         key: 'setup.policy',
         submodule: 'Setup',
         action: 'Decide whether materials can be bought for any cost center or only for warehouses that hold the material type',

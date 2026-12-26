@@ -291,7 +291,7 @@ export const supplierDeskRoutes = {
                 order: v.current ? {
                     id: v.current.id, ver: verOf(v.current.id), sentAt: str(cur!.sentAt), currency: str(cur!.currency), total: Number(cur!.total) || 0, charges: objs(cur!.charges).map((c) => ({ label: str(c.label) || str(c.code), amount: Number(c.amount) || 0 })), grandTotal: Number(cur!.grandTotal) || Number(cur!.total) || 0,
                     paymentTerms: str(cur!.paymentTermsLabel), notes: str(cur!.notes), delivered: str(cur!.status) === 'full',
-                    lines: objs(cur!.lines).map((l) => ({ no: Number(l.no), item: str(l.itemName) || str(l.requirement), quantity: Number(l.quantity) || 0, unit: str(l.unit), price: Number(l.netUnitPrice) || 0, total: Number(l.total) || 0, dateRequired: str(l.dateRequired), received: Number(l.receivedQty) || 0 })),
+                    lines: objs(cur!.lines).map((l) => ({ no: Number(l.no), item: str(l.itemName) || str(l.requirement), quantity: Number(l.quantity) || 0, unit: str(l.unit), price: Number(l.netUnitPrice) || 0, total: Number(l.total) || 0, dateRequired: str(l.dateRequired), received: Number(l.receivedQty) || 0, full: str(l.partRule) === 'none' })),
                     ack: str(o(cur!.ack).at) ? { at: str(o(cur!.ack).at), byName: str(o(cur!.ack).byName) } : null, query: str(o(cur!.supplierQuery).at) ? { at: str(o(cur!.supplierQuery).at), note: str(o(cur!.supplierQuery).note) } : null,
                     replaces: before ? verOf(before.id) : 0, reason: before ? str(cur!.amendReason) : '', changes: before ? versionDiff(before.data, cur!, str(cur!.currency)) : [],
                 } : null,

@@ -35,6 +35,7 @@ import { PostingCheck, ReceiptPostingCheck, VERIFY_ACK, poKey, postingOf, receip
 //   confirmed, approved level by level as the chart of authority asks, then sent to the supplier and delivered against.
 // The server decides who may do what and checks everything again; this screen shows what it is told is allowed.
 
+import { PartField, partProblem, type LineRule } from './ProcurementUnits';
 import { UnitAtReceipt, AdvanceForm, ReturnForm, type OtherUnit } from './PurchaseControls';
 const RQ_ID = /^PRQ\d{9}$/;
 const PO_ID = /^PO(\d{8}|\d{9})(-V\d{1,3})?$/;
@@ -970,7 +971,7 @@ const chargeRows = (charges: Charge[] | undefined, currency: string): Array<[str
 
 // ----- Deliveries -----
 
-type PlanLine = { no: number; type: string; warehouse: boolean; materialId: string; materialNumber: string; materialName: string; materialWhy: string; materialFix: string; materialWaiting: string; finance: string; costCenterId: string; costCenterCode: string; costCenterName: string; glCode: string; glName: string; legalEntityId: string; debitGlCode?: string; debitGlName?: string; creditGlCode?: string; creditGlName?: string; split?: Array<{ code: string; name: string; pct: number }> | null };
+type PlanLine = { no: number; type: string; warehouse: boolean; materialId: string; materialNumber: string; materialName: string; materialWhy: string; materialFix: string; materialWaiting: string; finance: string; rule?: LineRule; costCenterId: string; costCenterCode: string; costCenterName: string; glCode: string; glName: string; legalEntityId: string; debitGlCode?: string; debitGlName?: string; creditGlCode?: string; creditGlName?: string; split?: Array<{ code: string; name: string; pct: number }> | null };
 type ReceivePlan = { lines: PlanLine[]; costCenters: Record<string, Array<{ id: string; code: string; name: string }>>; canAlign: boolean; invoiceTolerancePct: number; charges: Charge[]; goodsTotal: number };
 function GlPick({ id, costCenterId, value, onChange }: { id: string; costCenterId: string; value: string; onChange: (v: string) => void }) {
     const [q, setQ] = useState('');
@@ -999,6 +1000,7 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
     const [date, setDate] = useState(todayIso());
     const [note, setNote] = useState('');
     const [qty, setQty] = useState<Record<number, string>>({});
+    const [pct, setPct] = useState<Record<number, string>>({});
     const [dn, setDn] = useState<Upload | null>(null);
     const [post, setPost] = useState<Record<number, { cc: string; gl: string }>>({});
     const [postReason, setPostReason] = useState('');
@@ -1012,17 +1014,17 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
             const p = pl(l.no);
             const a = post[l.no];
             const changed = !!p && !!a && (a.cc !== p.costCenterId || a.gl !== p.glCode);
-            return { no: l.no, qty: other[l.no] ? 0 : Number(qty[l.no]) || 0, ...(moved(l.no) ?? {}), ...(changed ? { costCenterId: a.cc, glCode: a.gl } : {}) };
+            return { no: l.no, qty: other[l.no] ? 0 : Number(qty[l.no]) || 0, ...(!other[l.no] && Number(pct[l.no]) > 0 ? { pct: Number(pct[l.no]) } : {}), ...(moved(l.no) ?? {}), ...(changed ? { costCenterId: a.cc, glCode: a.gl } : {}) };
         })
         .filter((x) => x.qty > 0 || 'deliveredUnit' in x);
     const realigned = given.filter((g) => 'costCenterId' in g);
-    const over = open.filter((l) => (Number(qty[l.no]) || 0) > (l.outstanding ?? 0));
+    const over = open.filter((l) => !other[l.no] && partProblem(pl(l.no)?.rule, l.unit, l.quantity, l.outstanding ?? 0, { qty: qty[l.no] ?? '', pct: pct[l.no] ?? '' }));
     const problems: string[] = [];
     if (ref.trim().length < 2) problems.push('The delivery note number');
     if (!date || date > todayIso()) problems.push('A delivery date that is not in the future');
     if (!dn) problems.push("The supplier's delivery note document");
     if (!given.length) problems.push('A quantity received for at least one line');
-    if (over.length) problems.push(`Quantities within what is outstanding (line ${over.map((l) => l.no).join(', ')})`);
+    if (over.length) problems.push(`A quantity the unit allows (line ${over.map((l) => l.no).join(', ')})`);
     const needMat = given.filter((g) => { const p = pl(g.no); return !!p && p.warehouse && !p.materialId; });
     if (po.versionUnconfirmed && !compared) problems.push(`That you compared the goods with V${po.ver}`);
     if (needMat.length) problems.push(`The material number of line ${needMat.map((g) => g.no).join(', ')}`);
@@ -1063,6 +1065,7 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
                 setRef('');
                 setNote('');
                 setQty({});
+                setPct({});
                 setDn(null);
                 setPost({});
                 setPostReason('');
@@ -1084,14 +1087,7 @@ function ReceiveForm({ po, onDone }: { po: PoFull; onDone: (m: string) => void }
                 const alignable = !!p && !p.warehouse && !!plan.data?.canAlign && (Number(qty[l.no]) || 0) > 0;
                 return (
                 <div key={l.no} className='space-y-1'>
-                {!other[l.no] && <Field
-                    id={`rc-q-${l.no}`}
-                    label={`Line ${l.no} · ${l.itemName || l.requirement} (outstanding ${l.outstanding} ${l.unit})`}
-                    inputMode='decimal'
-                    value={qty[l.no] ?? ''}
-                    error={(Number(qty[l.no]) || 0) > (l.outstanding ?? 0) ? `Only ${l.outstanding} ${l.unit} is outstanding.` : ''}
-                    onChange={(e) => setQty({ ...qty, [l.no]: e.target.value.replace(/[^\d.]/g, '') })}
-                />}
+                {!other[l.no] && p && <PartField id={`rc-q-${l.no}`} label={`Line ${l.no} · ${l.itemName || l.requirement} (outstanding ${l.outstanding} ${l.unit})`} unit={l.unit} ordered={l.quantity} outstanding={l.outstanding ?? 0} rule={p.rule} value={{ qty: qty[l.no] ?? '', pct: pct[l.no] ?? '' }} onChange={(v) => { setQty({ ...qty, [l.no]: v.qty }); setPct({ ...pct, [l.no]: v.pct }); }} />}
                 <UnitAtReceipt poId={po.id} no={l.no} item={`${l.itemName || l.requirement} (outstanding ${l.outstanding} ${l.unit})`} orderedUnit={l.unit} value={other[l.no]} onChange={(u) => setOther({ ...other, [l.no]: u })} />
                 {p?.warehouse && (p.materialId ? (
                     <p className='text-xs text-muted'>Received into stock as {p.materialNumber} {p.materialName}</p>

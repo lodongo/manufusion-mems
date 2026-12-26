@@ -1,5 +1,6 @@
 import { HttpError, isObj, fieldEq, getDoc, listDocs, nowIso, runQuery, str, writeDoc, updateFields, type Doc, type Fields } from './core';
 import { loadMaster, materialOfLine, type LineMaterial } from './materialMatch';
+import { lineRules } from './unitRules';
 import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
 import { record, orgUsers } from './org';
@@ -155,9 +156,11 @@ export async function receiptPlan(orgId: string, po: Obj): Promise<Obj[]> {
         }
         const chart = le ? charts.get(le.id) : null;
         const glName = (code: string) => (code && chart ? str((chart.get(code) as unknown as Obj | undefined)?.name) : '');
-        out.push({ postingEvent: event, debitGlCode, debitGlName: glName(debitGlCode) || (debitGlCode === str(l.glCode) ? str(l.glName) : ''), creditGlCode, creditGlName: glName(creditGlCode), split, no: Number(l.no), type: str(l.type), costCenterId: cc, costCenterCode: units.get(cc)?.code ?? cc, costCenterName: units.get(cc)?.name ?? '', glCode: str(l.glCode), glName: str(l.glName), legalEntityId: le?.id ?? '', warehouse: wh, materialId: linked?.id ?? '', materialNumber: str(linked?.data.materialNumber), materialName: str(linked?.data.name) || str(linked?.data.shortText), materialWhy: found?.why ?? '', materialFix: found?.fix ?? '', materialWaiting: found?.waiting ?? '', candidate: found?.candidate ? { id: found.candidate.id, number: str(found.candidate.data.materialNumber), name: str(found.candidate.data.name) } : null, finance: state });
+        out.push({ postingEvent: event, debitGlCode, debitGlName: glName(debitGlCode) || (debitGlCode === str(l.glCode) ? str(l.glName) : ''), creditGlCode, creditGlName: glName(creditGlCode), split, no: Number(l.no), type: str(l.type), costCenterId: cc, costCenterCode: units.get(cc)?.code ?? cc, costCenterName: units.get(cc)?.name ?? '', glCode: str(l.glCode), glName: str(l.glName), legalEntityId: le?.id ?? '', unit: str(l.unit), uomCode: str(l.uomCode), warehouse: wh, materialId: linked?.id ?? '', materialNumber: str(linked?.data.materialNumber), materialName: str(linked?.data.name) || str(linked?.data.shortText), materialWhy: found?.why ?? '', materialFix: found?.fix ?? '', materialWaiting: found?.waiting ?? '', candidate: found?.candidate ? { id: found.candidate.id, number: str(found.candidate.data.materialNumber), name: str(found.candidate.data.name) } : null, finance: state });
     }
-    return out;
+    // How each line may arrive: its unit, or the material when that is delivered in full only.
+    const ruleOf = await lineRules(orgId, out, (l) => (str(l.materialId) ? { id: str(l.materialId), warehouseId: str(l.costCenterId) } : null));
+    return out.map((x) => { const r = ruleOf(x); return { ...x, rule: { partial: r.partial, whole: r.whole, receive: r.receive, why: r.why } }; });
 }
 
 /**

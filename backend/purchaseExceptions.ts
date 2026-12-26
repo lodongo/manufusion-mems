@@ -13,7 +13,7 @@ import { bankVerified, vendorsPath } from './vendors';
 import { checkChosenGl, choosableAccounts, entityOf, financeState, leOf, mappingOf, post, roleAccount, unitsOf, withLock, type PostLine } from './finCore';
 import { cleanText, loadPo, mutate, nameOfUser, needOwner, oneLine, ordersPath, userHolds } from './purchaseOrders';
 import { cleanFile, storeFiles } from './poFinance';
-import { PROCUREMENT_UNITS } from './procurementUnits';
+import { unitSetup } from './unitRules';
 import { rulesForLines } from './procurementRules';
 import { day, fmt, kindPath, loadKind, o, objs, r2, reasonText, saveNew, startApproval, step } from './purchaseDocs';
 
@@ -57,10 +57,11 @@ export const purchaseExceptionRoutes = {
         orgRoute('org.procurement.emergency.options', 'PRC.emergency.declare', async (ctx) => {
             requireProcurement(ctx);
             const [authority, vendors, ccs, kinds] = await Promise.all([getAuthority(ctx.orgId), listDocs(vendorsPath(ctx.orgId)), costCenters(ctx.orgId), Promise.all((['material', 'service'] as const).map(async (k) => ({ kind: k, label: KIND_LABEL[k], categories: (await adopted(ctx.orgId, k)).categories.map((c) => ({ value: c.code, label: c.name })) })))]);
+            const units = await unitSetup(ctx.orgId);
             return {
                 currency: str(ctx.org.data.currencyCode), ceiling: authority.controls.emergencyCeiling, ratifyDays: authority.controls.emergencyRatifyDays, costCenters: ccs, kinds,
                 vendors: vendors.filter((v) => str(v.data.status) === 'approved' && bankVerified(v.data)).map((v) => ({ value: v.id, label: str(v.data.legalName) || v.id, currency: str(v.data.currencyCode) })).sort((a, b) => a.label.localeCompare(b.label)),
-                units: PROCUREMENT_UNITS.filter((u) => u.active && u.selectable).map((u) => ({ value: u.symbol, label: `${u.label} (${u.symbol})` })),
+                units: units.units.filter((u) => u.rule.materials || u.rule.services).map((u) => ({ value: u.symbol, label: `${u.label} (${u.symbol})`, materials: u.rule.materials, services: u.rule.services })),
             };
         }),
     ],

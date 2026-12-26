@@ -228,6 +228,7 @@ import { testPurchaseRoutes } from './testPurchase';
 import { supplierPortalRoutes } from './supplierPortal';
 import { rfpRoutes } from './rfp';
 import { investmentRoutes } from './investmentPurchases';
+import { unitRuleRoutes } from './unitRules';
 import { setupAssistantRoutes } from './setupAssistant';
 import { accountAdviceRoutes } from './accountAdvice';
 import { currencyViewRoutes } from './currencyView';
@@ -1852,6 +1853,7 @@ export const handler = router(recordWiredRoutes({
     ...supplierPortalRoutes,
     ...rfpRoutes,
     ...investmentRoutes,
+    ...unitRuleRoutes,
     ...setupAssistantRoutes,
     ...accountAdviceRoutes,
     ...currencyViewRoutes,

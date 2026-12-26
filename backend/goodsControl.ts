@@ -11,6 +11,7 @@ import { cleanText, mutate, nameOfUser, oneLine, outstanding, ownerOf, round } f
 import { cleanFile, storeFiles } from './poFinance';
 import { metaList } from './vendors';
 import { PROCUREMENT_UNITS } from './procurementUnits';
+import { unitSetup } from './unitRules';
 import { findUnit, registryFactor, type LandedBasis } from '../src/shared/procurementStandard';
 import { day, fmt, kindPath, loadKind, nextNo, o, objs, r2, reasonText, saveNew, startApproval, step } from './purchaseDocs';
 
@@ -199,7 +200,7 @@ export const goodsControlRoutes = {
     'POST /api/org/procurement/units/options': [
         orgRoute('org.procurement.units.options', 'PRC.case.view', async (ctx) => {
             requireProcurement(ctx);
-            return { units: PROCUREMENT_UNITS.filter((u) => u.active && u.selectable).map((u) => ({ value: u.symbol, label: `${u.label} (${u.symbol})`, group: u.category })) };
+            return { units: (await unitSetup(ctx.orgId)).units.filter((u) => u.rule.materials).map((u) => ({ value: u.symbol, label: `${u.label} (${u.symbol})`, group: u.category })) };
         }),
     ],
 

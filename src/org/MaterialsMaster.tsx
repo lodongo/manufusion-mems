@@ -444,7 +444,7 @@ export default function MaterialsMaster() {
             <StepSection title='Unit of measure' hint='The unit the material is stocked, issued and ordered in.'>
                 <div className='grid gap-4 sm:grid-cols-2'>
                     <SelectField id='mm-uom-cat' label='Unit category' required value={uomCategory} error={fieldError(2, !uomCategory, 'Choose a unit category.')} onChange={(e) => { setUomCategory(e.target.value); setRegistration((p) => ({ ...p, uom: '' })); }}>
-                        <option value=''>Select unit category</option>{[...new Set((options?.uoms ?? []).map((x) => x.category || 'Other'))].sort().map((c) => <option key={c} value={c}>{c}</option>)}
+                        <option value=''>Select unit category</option>{[...new Set((options?.uoms ?? []).map((x) => x.category || 'Other'))].map((c) => <option key={c} value={c}>{c}</option>)}
                     </SelectField>
                     <SelectField id='mm-uom' label='Unit of measure' required disabled={!uomCategory} value={registration.uom ?? ''} error={fieldError(2, !uomsInCategory.some((x) => x.code === registration.uom), 'Choose the unit.')} onChange={(e) => setRegistration((p) => ({ ...p, uom: e.target.value }))}>
                         <option value=''>Select unit</option>{uomsInCategory.map((x) => <option key={x.code} value={x.code}>{x.label} ({x.code})</option>)}

@@ -11,6 +11,7 @@ import { verificationProblems } from '../src/shared/postingVerification';
 import {periodAt,yearsOf} from './finCore';
 import {prepareServiceAcceptanceBudget} from './corporateServiceBudget';
 import { getAuthority } from './procurementPolicy';
+import { servicePartProblem } from '../src/shared/unitRules';
 import { readMilestones, servicePart, type Milestone, type ServiceBasis } from '../src/shared/procurementStandard';
 import {
     DELIVERING,
@@ -199,6 +200,7 @@ export const poFinanceRoutes = {
                 const l = objs(d.lines).find((x) => Number(x.no) === no);
                 if (!l || str(l.type) !== 'service') throw new HttpError(400, 'Choose a service line of this order.');
                 if (str(o(d.servicePlan).termsId) && milestones.length) throw new HttpError(409, 'This order is paid by rate card. Remove the rate card first.');
+                if (milestones.length && !['percent', 'either'].includes((await (await import('./unitRules')).lineRules(ctx.orgId, [l]))(l).partial)) throw new HttpError(409, `Line ${no} is ordered in ${str(l.unit)}, which is not received by percentage, so it has no milestones.`);
                 return { patch: { status: 'draft', validation: null, lines: objs(d.lines).map((x) => (x === l ? { ...x, milestones } : x)) }, event: milestones.length ? 'milestones set' : 'milestones removed', note: `Line ${no}: ${milestones.map((m) => `${m.name} ${m.pct}%`).join(', ')}`.slice(0, 380), label: `Line ${no}: ${milestones.length} milestone(s)` };
             });
         }),
@@ -231,6 +233,7 @@ export const poFinanceRoutes = {
             for (const k of sheets ? ['invoice'] : ['timesheet', 'report', 'invoice']) if (!filesIn.some((f) => f.kind === k)) throw new HttpError(400, `Attach the ${KIND_LABEL[k].toLowerCase()}.`);
             const rqIds = Array.from(new Set(objs(doc.data.lines).map((l) => str(l.requisitionId)))).filter(Boolean);
             const rqs = new Map((await Promise.all(rqIds.map((i) => getDoc(`${reqsPath(ctx.orgId)}/${i}`)))).filter((x): x is Doc => !!x).map((x) => [x.id, x]));
+            const { lineRules } = await import('./unitRules'), ruleOf = await lineRules(ctx.orgId, objs(doc.data.lines));
             return mutate(ctx, 'po', doc.id, 'service.render', async (d) => {
                 if ((str(d.poType) || poTypeOf(objs(d.lines))) !== 'service') throw new HttpError(409, 'This is not an order for services.');
                 if (!DELIVERING.includes(str(d.status))) throw new HttpError(409, 'Services can only be recorded on an approved order.');
@@ -259,6 +262,8 @@ export const poFinanceRoutes = {
                             const part = servicePart({ basis: g.basis, total: lineTotal, quantity: Number(l.quantity) || 0, price, left: leftAmount, amount: g.amount, pct: g.pct, milestones, done: mine.flatMap((x) => (Array.isArray(x.milestoneIds) ? x.milestoneIds.map(str) : [])), milestoneIds: g.milestoneIds });
                             const openQty = round((Number(l.quantity) || 0) - (Number(l.receivedQty) || 0) - pending, 6);
                             const qty = part.amount >= leftAmount - 0.005 ? openQty : Math.min(part.qty, openQty);
+                            const odd = sheets ? '' : servicePartProblem(ruleOf(l), str(l.unit), g.basis, qty, part.amount >= leftAmount - 0.005);
+                            if (odd) throw new Error(odd);
                             amount += part.amount;
                             return { no: g.no, itemName: str(l.itemName), unit: str(l.unit), qty, unitPrice: price, amount: part.amount, what: g.what, costCenterId: ccOf(l), basis: g.basis, ...(g.basis === 'percent' ? { pct: g.pct } : {}), ...(g.basis === 'milestone' ? { milestoneIds: g.milestoneIds, milestoneNames: milestones.filter((m) => g.milestoneIds.includes(m.id)).map((m) => m.name) } : {}) };
                         } catch (e) {
@@ -267,6 +272,8 @@ export const poFinanceRoutes = {
                         }
                     }
                     if (g.qty > left + 1e-9) throw new HttpError(400, `Line ${g.no}: only ${left} ${str(l.unit)} is still to be rendered (some may be waiting for acceptance).`);
+                    const odd = servicePartProblem(ruleOf(l), str(l.unit), 'quantity', g.qty, g.qty >= left - 1e-9);
+                    if (odd) throw new HttpError(400, `Line ${g.no}: ${odd}`);
                     const value = round(g.qty * (Number(l.netUnitPrice) || 0));
                     amount += value;
                     return { no: g.no, itemName: str(l.itemName), unit: str(l.unit), qty: g.qty, unitPrice: Number(l.netUnitPrice) || 0, amount: value, what: g.what, costCenterId: ccOf(l) };
