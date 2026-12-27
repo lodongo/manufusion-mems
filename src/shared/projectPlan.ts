@@ -195,6 +195,57 @@ export function mapTo(p: Plan, a: Activity, mark: string): Activity {
 }
 /** Takes a milestone out of its phase; its activities go back to the list. */
 export const unmap = (p: Plan, mark: string): Plan => ({ ...p, controls: p.controls.filter((k) => k.id !== mark), activities: p.activities.map((a) => (a.milestone === mark ? mapTo(p, a, '') : a)) });
+/** An own milestone, not taken from the list: a name and a duration. */
+export const ownMark = (name: string, phase: string, id: string): Control => ({ id, phase, category: '', code: '', name, step: '', check: '', date: '', must: false, done: null, days: 0 });
+
+// ----- First to last: the lists over the whole project, and moving one entry in them -----
+
+export const marksInOrder = (p: Plan): Control[] => p.phases.flatMap((f) => p.controls.filter((k) => k.phase === f.id));
+export const workInOrder = (p: Plan): Activity[] => { const l = marksInOrder(p).flatMap((k) => p.activities.filter((a) => a.milestone === k.id)); return [...l, ...p.activities.filter((a) => !l.includes(a))]; };
+const placeAt = <T>(l: T[], from: number, to: number, x: T): T[] => { const out = l.filter((_, i) => i !== from); out.splice(to, 0, x); return out; };
+/** `fixed` says why a phase or an entry cannot change; empty when it can. */
+type Fixed = (kind: 'phase' | 'mark' | 'work', id: string) => string;
+/** Moves a milestone to another place. Placed among those of another phase, it goes to that phase with its activities. */
+export function moveMark(p: Plan, from: number, to: number, fixed: Fixed): Plan | string {
+    const l = marksInOrder(p), a = l[from], b = l[to]; if (!a || !b || from === to) return p;
+    const no = fixed('phase', a.phase) || fixed('phase', b.phase); if (no) return no;
+    if (a.phase === b.phase) return { ...p, controls: placeAt(l, from, to, a) };
+    if (fixed('mark', a.id)) return fixed('mark', a.id);
+    if (a.code && l.some((k) => k !== a && k.phase === b.phase && k.code === a.code)) return `${p.phases.find((f) => f.id === b.phase)?.name} has ${a.name} already.`;
+    const next = { ...p, controls: placeAt(l, from, to, { ...a, phase: b.phase, date: '' }) };
+    return { ...next, activities: p.activities.map((x) => (x.milestone === a.id ? mapTo(next, x, a.id) : x)) };
+}
+/** Moves an activity to another place. Placed among those of another milestone, it goes to that milestone. */
+export function moveWork(p: Plan, from: number, to: number, fixed: Fixed): Plan | string {
+    const l = workInOrder(p), a = l[from], b = l[to]; if (!a || !b || from === to) return p;
+    const at = (x: Activity) => p.controls.find((k) => k.id === x.milestone)?.phase ?? x.parts[0]?.phase ?? '', no = fixed('phase', at(a)) || fixed('phase', at(b)) || (at(a) !== at(b) ? fixed('work', a.id) : ''); if (no) return no;
+    return { ...p, activities: placeAt(l, from, to, a.milestone === b.milestone ? a : mapTo(p, a, b.milestone)) };
+}
+
+// ----- Removing -----
+
+export const removeWork = (p: Plan, id: string): Plan => { const gone = p.costs.find((c) => c.activity === id)?.id; return { ...p, costs: p.costs.filter((c) => c.activity !== id), activities: p.activities.filter((a) => a.id !== id).map((a) => ({ ...a, after: a.after.filter((x) => x !== id) })), items: p.items.map((i) => { if (!gone || !splitOf(i).some((x) => x.on === gone)) return i; const split = splitOf(i).filter((x) => x.on !== gone); return { ...i, split, milestone: split[0]?.on ?? '' }; }) }; };
+/** Takes a phase out. Its milestones go; its activities, with their cost, go back to the list. One phase always stays. */
+export function removePhase(p: Plan, id: string): Plan {
+    const home = p.phases.find((f) => f.id !== id); if (!home) return p;
+    return { ...p, phases: p.phases.filter((f) => f.id !== id), controls: p.controls.filter((k) => k.phase !== id), activities: p.activities.map((a) => (a.parts.some((q) => q.phase === id) ? mapTo(p, a, '') : a)), items: p.items.map((i) => (i.parts.some((q) => q.phase === id) ? { ...i, parts: [{ phase: home.id, qty: itemQty(i) }] } : i)) };
+}
+
+// ----- What was done, in words, for the history -----
+
+export function planDiff(a: Plan, b: Plan): string[] {
+    const out: string[] = [], phase = (p: Plan, id?: string) => p.phases.find((f) => f.id === id)?.name || 'no phase', mark = (p: Plan, id: string) => p.controls.find((k) => k.id === id)?.name || 'no milestone', work = (p: Plan, on: string) => p.costs.find((c) => c.id === on)?.name ?? '';
+    const each = <T extends { id: string; name: string }>(what: string, x: T[], y: T[], facts: (e: T, p: Plan) => Array<[string, string]>) => {
+        for (const e of y) if (!x.some((z) => z.id === e.id)) out.push(`Added ${what} ${e.name}`);
+        for (const e of x) { const n = y.find((z) => z.id === e.id); if (!n) { out.push(`Removed ${what} ${e.name}`); continue; } const was = facts(e, a), now = facts(n, b), l = now.flatMap(([k, v], i) => (v !== was[i][1] ? [`${k} from ${was[i][1] || 'none'} to ${v || 'none'}`] : [])); if (l.length) out.push(`Changed ${what} ${n.name}: ${l.join(', ')}`); }
+        const both = (l: T[], m: T[]) => l.filter((e) => m.some((z) => z.id === e.id)).map((e) => e.id).join(); if (both(x, y) !== both(y, x)) out.push(`New order of ${what === 'activity' ? 'activities' : `${what}s`}`);
+    };
+    each('phase', a.phases, b.phases, (f) => [['name', f.name], ['start', f.start], ['responsible', f.owner?.name ?? ''], ['notes', f.note], ['money by year', f.yearsTyped ? JSON.stringify(f.years) : '']]);
+    each('milestone', marksInOrder(a), marksInOrder(b), (k, p) => [['name', k.name], ['phase', phase(p, k.phase)], ['days', String(k.days ?? 0)]]);
+    each('activity', workInOrder(a), workInOrder(b), (x, p) => [['name', x.name], ['milestone', mark(p, x.milestone)], ['days', String(x.days ?? 0)], ['person', x.owner?.name ?? ''], ['overlap', x.overlap ? 'yes' : 'no'], ['comes after', x.after.map((y) => p.activities.find((z) => z.id === y)?.name ?? '').join(' and ')], ['notes', x.note]]);
+    each('purchase line', a.items, b.items, (i, p) => [['name', i.name], ['kind', i.kind], ['category', [i.categoryName || i.category, i.subcategoryName || i.subcategory].filter(Boolean).join(' / ')], ['price', fmt(i.price)], ['quantity', `${itemQty(i)} ${i.unit}`.trim()], ['links', splitOf(i).map((x) => `${work(p, x.on)} ${x.amount === undefined ? `${fmt(x.pct)}%` : fmt(x.amount)}`).join(' and ')], ['what exactly', i.note]]);
+    return out;
+}
 export const nextId = (l: Array<{ id: string }>, p: string, pad = 1) => { const n = Math.max(0, ...l.map((x) => Number(x.id.replace(/\D/g, '')) || 0)) + 1; return `${p}${String(n).padStart(pad, '0')}`; };
 export const newPhase = (p: Plan, x: Partial<Phase>): Phase => ({ id: nextId(p.phases, 'F'), name: '', note: '', start: '', end: '', owner: null, years: {}, yearsTyped: false, status: 'open', closing: null, closedAt: '', closedByName: '', ...x });
 /** Names and settings always come from the lists, whatever the browser sent. An entry in use before may stay. */
@@ -202,7 +253,7 @@ export function settlePlan(lists: Lists, p: Plan, had: Plan): void {
     const fail = (m: string): never => { throw new Error(m); }, ok = (l: Lists['costs'], code: string, was: boolean, what: string) => { const e = entryOf(l, code); if (!e || (!was && (!e.active || (e.category && !entryOf(l, e.category)?.active)))) fail(`${what}: choose it from the list.`); return e!; };
     for (const c of p.costs) if (c.parts.length > 1) fail(`${c.name || 'A milestone'}: it belongs to one phase.`);
     for (const c of p.costs) { if (!c.code) continue; const e = ok(lists.costs, c.code, had.costs.some((x) => x.code === c.code), c.name || 'Cost milestone'); c.category = e.category || e.code; c.name ||= e.name; }
-    for (const k of p.controls) { const was = had.controls.find((x) => x.id === k.id), e = ok(lists.controls, k.code, had.controls.some((x) => x.code === k.code), k.name || 'Control milestone'), a = attrsOf(lists.controls, k.code); if (!e.category) fail(`${e.name}: choose the milestone, not only its group.`); k.category = e.category; k.name = e.name; k.step = was?.code === k.code ? was.step : ((a.step ?? '') as Control['step']); k.check = was?.code === k.code ? was.check : ((a.check ?? '') as Control['check']); }
+    for (const k of p.controls) { const was = had.controls.find((x) => x.id === k.id); if (!k.code) { if (k.name.length < 3) fail('A name for every milestone.'); if (was?.code) fail(`${was.name}: a milestone from the list stays one.`); k.category = ''; k.step = ''; k.check = ''; k.must = false; continue; } const e = ok(lists.controls, k.code, had.controls.some((x) => x.code === k.code), k.name || 'Control milestone'), a = attrsOf(lists.controls, k.code); if (!e.category) fail(`${e.name}: choose the milestone, not only its group.`); k.category = e.category; k.step = was?.code === k.code ? was.step : ((a.step ?? '') as Control['step']); k.check = was?.code === k.code ? was.check : ((a.check ?? '') as Control['check']); if (k.step || k.check || k.must || k.name.length < 3) k.name = e.name; }
     for (const a of p.activities) { if (!a.code) continue; const e = ok(lists.activities, a.code, had.activities.some((x) => x.code === a.code), a.name || 'Activity'); a.name ||= e.name; }
 }
 
@@ -426,8 +477,8 @@ export function moveOpen(p: Plan, from: string, to: string, used: (milestone: st
     const t = p.phases.find((x) => x.id === to), a = p.phases.find((x) => x.id === from); if (!t || !a || from === to) return p; const inTo = (d: string, end: boolean) => (d >= t.start && d <= t.end ? d : end ? t.end : t.start);
     const moving = new Set(p.costs.filter((c) => partOf(c, from) && milestoneProgress(p, c, from) < 100 && !(used(c.id) > 0)).map((c) => c.activity));
     const stays = new Set(p.activities.filter((x) => !moving.has(x.id) && x.parts.some((q) => q.phase === from)).map((x) => x.milestone));
-    const open = (k: Control) => k.phase === from && !k.done && !k.step && !stays.has(k.id), twin = (k: Control) => p.controls.find((y) => y !== k && y.phase === to && y.code === k.code);
+    const open = (k: Control) => k.phase === from && !k.done && !k.step && !stays.has(k.id), twin = (k: Control) => p.controls.find((y) => y !== k && y.phase === to && !!k.code && y.code === k.code);
     const controls = p.controls.filter((k) => !(open(k) && twin(k))).map((k) => (open(k) ? { ...k, phase: to, date: k.date ? inTo(k.date, true) : '' } : k));
-    const mark = (id: string) => { const k = p.controls.find((y) => y.id === id); if (!k) return homeMark(controls, to); const now = controls.find((y) => y.id === id); return now?.phase === to ? id : controls.find((y) => y.phase === to && y.code === k.code)?.id ?? homeMark(controls, to); };
+    const mark = (id: string) => { const k = p.controls.find((y) => y.id === id); if (!k) return homeMark(controls, to); const now = controls.find((y) => y.id === id); return now?.phase === to ? id : controls.find((y) => y.phase === to && !!k.code && y.code === k.code)?.id ?? homeMark(controls, to); };
     return rollUp({ ...p, controls, activities: p.activities.map((x) => (moving.has(x.id) ? { ...x, milestone: mark(x.milestone), parts: x.parts.map((q) => ({ ...q, phase: to, start: inTo(q.start, false), end: inTo(q.end, true) })) } : x)) });
 }

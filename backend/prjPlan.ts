@@ -18,7 +18,7 @@ import { STEP_KEYS, purchases, usedMoney, withTurns, type Purchase } from './prj
 import { asMethod, phasesFor } from '../src/shared/projectMethod';
 import { ITEM_KIND } from '../src/shared/projectItems';
 import { yearLabel, yearOf } from '../src/shared/projectBudget';
-import { carry, changeOf, closedTouched, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, rollUp, scheduled, splitOf, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan } from '../src/shared/projectPlan';
+import { carry, changeOf, closedTouched, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planDiff, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, rollUp, scheduled, splitOf, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan } from '../src/shared/projectPlan';
 
 // ---------------------------------------------------------------------------
 // The plan of a project: phases, milestones, activities, purchase lines and their money.
@@ -180,9 +180,9 @@ export type PlanDraft = NonNullable<ReturnType<typeof draftOut>>;
 const LIST = ['costs', 'controls', 'activities'] as const;
 
 async function save(ctx: OrgContext, key: string, prior: Doc | null, patch: Obj, action: string, note: string, p: Obj, override = false): Promise<void> {
-    const now = nowIso(), data = { ...(prior?.data ?? { projectId: key.split('__')[0], createdAt: now }), projectName: str(p.name), nodeId: str(p.nodeId), currency: str(p.currency), ...testMark(ctx, false, p), ...patch, updatedAt: now, history: [...objs(prior?.data.history), { at: now, by: ctx.uid, byName: nameOfUser(ctx.me), action, note: note.slice(0, 600), override }].slice(-150) } as Fields;
+    const now = nowIso(), data = { ...(prior?.data ?? { projectId: key.split('__')[0], createdAt: now }), projectName: str(p.name), nodeId: str(p.nodeId), currency: str(p.currency), ...testMark(ctx, false, p), ...patch, updatedAt: now, history: [...objs(prior?.data.history), { at: now, by: ctx.uid, byName: nameOfUser(ctx.me), action, note: note.slice(0, 1000), override }].slice(-300) } as Fields;
     if (!(await writeDoc(planPath(ctx.orgId, key), data, prior ? { updateTime: prior.updateTime } : { exists: false }))) throw new HttpError(409, 'Someone else changed this plan. Open it again.');
-    await record(ctx, `org.prj.plan.${action.replace(/[^a-z]+/gi, '_').toLowerCase()}`, key, note.slice(0, 400));
+    await record(ctx, `org.prj.plan.${action.replace(/[^a-z]+/gi, '_').toLowerCase()}`, key, note.slice(0, 1000));
 }
 /** Lines of a draft that asked for a missing group and now have one are answered. */
 async function settleAsks(ctx: OrgContext, x: Loaded, plan: Plan): Promise<void> {
@@ -215,7 +215,7 @@ export const prjPlanRoutes = {
             const said = readPlan(ctx.body.plan), next = rollUp(scheduled(said, phase)); try { settlePlan(x.lists.lists, next, x.plan); } catch (e) { return bad(e); }
             const touched = x.written ? closedTouched(x.plan, next) || (phase ? outsidePhase(x.plan, next, phase) : '') : ''; if (touched) throw new HttpError(409, touched);
             const keep = s === 'returned';
-            await save(ctx, key, prior, { status: keep ? 'returned' : 'draft', phase, plan: { ...next, rev: x.plan.rev } as unknown as Fields, baseRev: x.plan.rev, by: ctx.uid, byName: nameOfUser(ctx.me), ...(keep ? {} : { steps: [], returned: null, returnReason: '' }) }, 'plan saved', `${next.phases.length} phases, ${next.costs.length + next.controls.length} milestones, ${next.activities.length} activities, ${next.items.length} purchase lines`, x.p);
+            await save(ctx, key, prior, { status: keep ? 'returned' : 'draft', phase, plan: { ...next, rev: x.plan.rev } as unknown as Fields, baseRev: x.plan.rev, by: ctx.uid, byName: nameOfUser(ctx.me), ...(keep ? {} : { steps: [], returned: null, returnReason: '' }) }, prior || x.written ? 'plan edited' : 'plan started', planDiff(prior ? readPlan(prior.data.plan) : x.plan, next).join('. ') || 'Dates worked out again', x.p);
             await settleAsks(ctx, x, next);
             const m = await moneyOf(ctx, x), { rules } = await budgetRules(ctx.orgId);
             return { ok: true, id: key, gaps: planGaps(next, rules), notes: planNotes(next), needs: needsOf(x, next, m) };
@@ -339,7 +339,7 @@ async function steps(ctx: OrgContext, x: Loaded, over: number): Promise<Step[]> 
 async function apply(ctx: OrgContext, x: Loaded, draft: Doc, next: Plan, patch: Obj, override: boolean, note = ''): Promise<void> {
     // The project may have moved on when money was added just now.
     const doc = (await getDoc(x.path))!, now = nowIso(), before = x.written ? readPlan(doc.data.plan) : null, plan = await asked(ctx, doc.data, { ...carry(next, before), rev: (before?.rev ?? 0) + 1 }), big = !before || ['sponsor', 'authority'].includes(String(patch.level ?? draft.data.level));
-    const first = !before && !isObj(doc.data.plan), old = first ? x.plan : null; if (old && doc.data.planNeeded !== true) plan.controls = plan.controls.map((k) => ({ ...k, done: old.controls.find((y) => y.code === k.code)?.done ?? null }));
+    const first = !before && !isObj(doc.data.plan), old = first ? x.plan : null; if (old && doc.data.planNeeded !== true) plan.controls = plan.controls.map((k) => ({ ...k, done: (k.code && old.controls.find((y) => y.code === k.code)?.done) || null }));
     if (old && doc.data.planNeeded !== true) { plan.activities = plan.activities.map((a) => ({ ...a, parts: a.parts.map((q) => ({ ...q, progress: old.activities.find((y) => y.id === a.id)?.parts[0]?.progress ?? 0 })) })); }
     await putPlan(ctx, x.path, doc, plan, first ? 'phase plan approved' : 'phase plan changed', [str(patch.note ?? draft.data.note), note].filter(Boolean).join('. '), { override, baseline: big ? (first ? 'Approved phase plan' : `Changed phase plan ${plan.rev}`) : '', also: [{ path: planPath(ctx.orgId, draft.id), data: { ...draft.data, ...patch, status: 'applied', appliedAt: now, updatedAt: now, history: [...objs(draft.data.history), { at: now, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'plan in force', note: note.slice(0, 600), override }].slice(-150) }, precondition: { updateTime: draft.updateTime } }] });
 }
