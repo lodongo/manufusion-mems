@@ -1,0 +1,41 @@
+name: Job role mobile regression
+on:
+  pull_request:
+    paths:
+      - 'src/org/PositionsPage.tsx'
+      - 'src/org/RolePicker.tsx'
+      - 'tests/browser/job-role-*'
+      - '.github/workflows/job-role-scroll.yml'
+permissions:
+  contents: read
+jobs:
+  mobile-role-edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      VITE_FIREBASE_API_KEY: fixture-api-key-not-a-secret
+      VITE_FIREBASE_PROJECT_ID: mems-interface-fixture
+      VITE_FIREBASE_APP_ID: fixture-app-id
+      VITE_FIREBASE_AUTH_DOMAIN: mems-interface-fixture.invalid
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Test editing and scrolling with fictional data
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run dev -- --host 127.0.0.1 --port 4173 --strictPort >"$RUNNER_TEMP/mems-role-vite.log" 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true; cat "$RUNNER_TEMP/mems-role-vite.log"' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/tests/browser/job-role-fixture.html >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/tests/browser/job-role-fixture.html >/dev/null
+          node tests/browser/job-role-scroll-acceptance.mjs
