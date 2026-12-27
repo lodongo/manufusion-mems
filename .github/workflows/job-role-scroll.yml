@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   mobile-role-edit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
       VITE_FIREBASE_API_KEY: fixture-api-key-not-a-secret
