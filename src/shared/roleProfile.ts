@@ -31,6 +31,8 @@ export const LEVELS: Record<string, { name: string; rank: number; about: string 
     PRO: { name: 'Professional and specialist', rank: 3, about: 'Gives expert judgement and answers for sound advice' },
     SUV: { name: 'Supervisory', rank: 4, about: 'Leads a team and its daily results' },
     MGT: { name: 'Managerial', rank: 5, about: 'Answers for people, budget and results of an area' },
+    SEC: { name: 'Section management', rank: 4.5, about: 'Answers for one section and its daily results' },
+    REG: { name: 'Regional management', rank: 5.5, about: 'Leads several sites and compares their results' },
     SNR: { name: 'Senior management', rank: 6, about: 'Directs several areas or a whole site' },
     EXC: { name: 'Executive', rank: 7, about: 'Sets strategy and answers for the whole organization' },
     GOV: { name: 'Governance', rank: 8, about: 'Oversees on behalf of owners, members or citizens' },
@@ -42,10 +44,10 @@ export const CLASSES: Record<string, string> = {
 };
 /** The sections of the responsibilities, in the order in which they are read. */
 export const SECTIONS: Record<string, string> = {
-    D: 'Key duties', X: 'Technical expertise', S: 'Safety and health', Q: 'Quality', V: 'Delivery and quantity', C: 'Cost control', E: 'Efficiency and improvement', T: 'Tools, technology and information', R: 'Problem solving, risk and decisions', B: 'Customers, partners and communication', P: 'People and morale', N: 'Environment and sustainability', G: 'Compliance, records and ethics', L: 'Leadership and strategy', W: 'Learning and growth', K: 'Measures of success',
+    D: 'Key duties', X: 'Technical expertise', S: 'Safety and health', Q: 'Quality', V: 'Delivery and quantity', C: 'Cost control', E: 'Efficiency and improvement', T: 'Tools, technology and information', R: 'Problem solving, risk and decisions', B: 'Customers, partners and communication', P: 'People and morale', N: 'Environment and sustainability', G: 'Compliance, records and ethics', L: 'Direction and leadership', W: 'Learning and growth', M: 'Self-management', K: 'Measures of success',
 };
 /** The number of a section inside a code. Fixed for good: a new section takes the next number. */
-export const SECTION_NO: Record<string, string> = { D: '01', X: '02', S: '03', Q: '04', V: '05', C: '06', E: '07', T: '08', R: '09', B: '10', P: '11', N: '12', G: '13', L: '14', W: '15', K: '16' };
+export const SECTION_NO: Record<string, string> = { D: '01', X: '02', S: '03', Q: '04', V: '05', C: '06', E: '07', T: '08', R: '09', B: '10', P: '11', N: '12', G: '13', L: '14', W: '15', K: '16', M: '17' };
 export const MAX_DUTIES = 45;
 export const two = (n: number) => String(n).padStart(2, '0');
 export const dutyCode = (role: string, k: string, n: number) => `${role}.${SECTION_NO[k]}.${two(n)}`;
@@ -57,7 +59,7 @@ export interface Guide { a: string[]; l: string[]; q: string[]; e: string[] }
 export const GUIDE: Record<keyof Guide, { name: string; letter: string; least: number }> = { a: { name: 'Assessment criteria', letter: 'A', least: 5 }, l: { name: 'Learning', letter: 'L', least: 2 }, q: { name: 'Guided questions', letter: 'Q', least: 2 }, e: { name: 'Evidence', letter: 'E', least: 2 } };
 export const GUIDE_KEYS = Object.keys(GUIDE) as Array<keyof Guide>;
 /** How well a person meets one criterion. */
-export const SCALE = ['Not yet', 'With guidance', 'Alone', 'Can teach others'];
+export const SCALE = ['Not okay', 'Okay'];
 export interface RoleProfile {
     level: string; cls: string; objective: string; parts: Record<string, string[]>; up: string[]; peer: string[]; down: string[];
     /** Core skills in their short form. */ skills?: string;

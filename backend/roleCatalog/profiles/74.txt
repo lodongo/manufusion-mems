@@ -77,9 +77,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Installations passing the test first time
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -165,9 +177,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Installations passing the test first time
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to inspecting electrical supplies
@@ -253,9 +277,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Installations passing the test first time
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -341,9 +377,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Installations passing the test first time
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -423,9 +471,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Installations passing the test first time
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -503,9 +563,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Installations passing the test first time
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to assembling performance equipment
@@ -592,9 +664,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Installations passing the test first time
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to mounting photovoltaic panels
@@ -682,9 +766,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Installations passing the test first time
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -695,6 +791,9 @@ K07|Own assessment and learning plan kept current
 =7412-001|EXE|MAIN|3122-031;3115-007|7412-002;7412-003;7412-004;4321-007|7412-016;9329-005
 O|To assemble, install, inspect, maintain and repair batteries in motor vehicles, meeting the needs of customers and colleagues on time.
 *|M002:2;M005:2;M103:4,6,22;M104:6,8,16,22;M110:16,20;M115:2;M127:2;M129:10,20,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,6,16;N079:2,14
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Repair vehicle's electrical equipment|Repair and replace electrical equipment inside vehicles, such as lighting and air conditioning systems.
 D02|Install automotive electrical equipment|Place electrical circuits and wiring in vehicles such as lighting and voltage gauges. These distribute and regulate electrical power and supply it to meters and other devices in the car.
 D03|Install transport equipment batteries|Install batteries in transport equipmentby using hand and power tools. Make sure the battery fits the model of the transport equipment.
@@ -768,9 +867,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -781,6 +892,9 @@ K07|Own assessment and learning plan kept current
 =7412-002|EXE|MAIN|3122-031;3115-007|7412-008;7412-001;7412-011;3122-012|7412-016;9329-005
 O|To install, maintain and repair electrical and electronic systems in motor vehicles such as air conditioning systems, lamps, radios, heating systems, batteries, electrical wiring and alternators, to the agreed standard, quantity and time.
 *|M002:2;M005:2;M103:4,6,22;M104:8,16;M110:12,16,20;M115:2;M127:2;M129:10,12,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,6,16;N071:8;N079:2,14
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Repair vehicle's electrical equipment|Repair and replace electrical equipment inside vehicles, such as lighting and air conditioning systems.
 D02|Install automotive electrical equipment|Place electrical circuits and wiring in vehicles such as lighting and voltage gauges. These distribute and regulate electrical power and supply it to meters and other devices in the car.
 D03|Inspect for faults in the vehicle's electric system|Search for flaws in a vehicle's electric system; understand manufacturer's circuit diagrams and specification manuals.
@@ -857,9 +971,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -870,6 +996,9 @@ K07|Own assessment and learning plan kept current
 =7412-003|EXE|MAIN|3122-031;3115-007|7411-004;7412-002;7412-009;3257-011|7412-016;9329-005
 O|To install, repair and maintain mechanical and electrical components of machinery, tools and equipment, right the first time, with little waste and no harm to people.
 *|M002:6;M005:2;M103:12,18,22;M104:6,8,14,16;M110:16,18,20;M115:2;M127:2;M129:10,14,22;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,4,16;N071:8,10,12,20;N079:2,14
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Maintain electrical equipment|Test electrical equipment for malfunctions. Take safety measures, company guidelines, and legislation concerning electrical equipment into account. Clean, repair and replace parts and connections as required.
 D02|Fit mechanized equipment|Fit mechanical equipment such as hoists and winches to various types of car chassis.
 D03|Use precision tools|Use electronic, mechanical, electric, or optical precision tools, such as drilling machines, grinders, gear cutters and milling machines to boost accuracy while machining products.
@@ -945,9 +1074,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -958,6 +1099,9 @@ K07|Own assessment and learning plan kept current
 =7412-004|EXE|MAIN|3122-031;3115-007|7412-007;7412-008;7412-015;3122-012|7412-016;9329-005
 O|To install and maintain geothermal power plants and commercial and residential geothermal heating installations, to the agreed standard, quantity and time.
 *|M002:2,4,6;M005:2;M104:24;M110:6,16,18;M115:2;M116:4;M126:4;M127:10;M129:10,16,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,10,16;N071:8,10,12,20;N079:2,14,20
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Maintain electrical equipment|Test electrical equipment for malfunctions. Take safety measures, company guidelines, and legislation concerning electrical equipment into account. Clean, repair and replace parts and connections as required.
 D02|Test procedures in electricity transmission|Perform tests on powerlines and cables, as well as other equipment used for the transmission of electrical power, in order to ensure the cables are well insulated, the voltage can be controlled well, and the equipment is compliant with regulations.
 D03|Test pipeline infrastructure operations|Perform tests on pipelines, such checking whether there is continuous flow of materials through them, examining for leakages, and assessing the suitability of the location of the pipeline is.
@@ -1032,9 +1176,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1045,6 +1201,9 @@ K07|Own assessment and learning plan kept current
 =7412-005|EXE|MAIN|3122-031;3115-007|7412-008;7412-007;7412-002;4321-007|7412-016;9329-005
 O|To carry out the inspection and maintenance of airports' lighting systems, right the first time, with little waste and no harm to people.
 *|M002:2,6;M005:2;M103:2,28,30;M104:14;M110:14,16,18;M127:2,10;M129:14,22,24;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:4;N071:8,10,12,20;N079:2,16
+D09|@MNT1
+D10|@MNT2
+D11|@MNT3
 D01|Supervise routine maintenance of airport lighting systems|Supervise routine maintenance tasks for airport lighting systems. Replace components such as lamps and lenses, clean filters, cut the grass, remove snow, etc.
 D02|Differentiate between airfield lighting|Identify the differences between various types of airfield lighting e.g. Incandescent lighting and LED.
 D03|Lead inspections|Lead inspections and the protocol involved, such as introducing the inspection team, explaining the purpose of the inspection, performing the inspection, requesting documents and asking appropriate questions.
@@ -1117,9 +1276,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1130,6 +1301,9 @@ K07|Own assessment and learning plan kept current
 =7412-006|EXE|MAIN|3122-031;3115-007|7412-010;7421-005;7421-001;4321-007|7412-016;9329-005
 O|To use electrical equipment to test resistance or voltage and to identify appliances' malfunctions, to the agreed standard, quantity and time.
 *|M002:2,4;M005:2;M103:6;M104:2,8,16;M110:14,16,20;M115:2;M126:4;M127:2;M129:10,14,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,6,16;N071:8,10,12,20;N079:2,14
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Repair household appliances|Following the manufacturer's blueprints, perform parts replacement or repair of household devices such as stoves, boilers, washing machines, refrigerators and dish washers.
 D02|Use diagnostic tools for electronic repairs|Use diagnostic equipment to measure current, resistance and voltage. Handle sophisticated multimeters to measure inductance, capacitance and current transistor gain.
 D03|Use repair manuals|Apply the information, such as periodic maintenance charts, step by step repair instructions, troubleshooting information and overhaul procedures to perform routine maintenance and repairs.
@@ -1208,9 +1382,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1221,6 +1407,9 @@ K07|Own assessment and learning plan kept current
 =7412-007|EXE|MAIN|3122-031;3115-007|7412-013;7412-003;7412-004;3122-012|7412-016;9329-005
 O|To set lifts into a prepared framed hoist-way, serving operators, mechanics and planners reliably and with respect.
 *|M002:2;M005:2;M103:4,6,26;M110:14,18,20;M115:2;M126:4;M127:2,6,8;M129:6,10,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:6,16;N071:8,10,12,20;N079:2,14,20
+D13|@MNT1
+D14|@MNT2
+D15|@MNT3
 D01|Install lift shaft support equipment|Securely install the necessary equipment to guide the movement of a lift in the shaft, and to facilitate maintenance. Attach rails to the sides of the shaft to guide the movement of the car. Install service ladders for maintenance and emergency purposes.
 D02|Guide lift car installation|Guide the process where a crane hoists the lift car to the top of the finished shaft and lowers it along the support rails. Communicate with the crane operator during the car installation to ensure correct and safe installation.
 D03|Install hydraulic systems|Install systems and components that use liquid fluid power to create mechanical movements such as hydraulic pumps, valves, hydraulic motors, hydraulic cylinders and other elements that power hydraulic machinery.
@@ -1302,9 +1491,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1315,6 +1516,9 @@ K07|Own assessment and learning plan kept current
 =7412-008|EXE|MAIN|3122-031;3115-007|7412-002;7412-011;7421-004;3257-011|7412-016;9329-005
 O|To install, maintain and repair electrical and electronic systems in vessels such as air conditioning systems, lamps, radios, heating systems, batteries, electrical wiring and alternators, serving operators, mechanics and planners reliably and with respect.
 *|M002:2;M005:2;M103:6,22;M104:6,8;M110:2,12,16;M115:2;M116:4;M126:4;M127:2;M129:10,12,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,6,16;N065:16;N071:8;N079:2,14
+D10|@MNT1
+D11|@MNT2
+D12|@MNT3
 D01|Install electrical equipment in vessels|Install electrical equipment and accessories such as lighting, gauges and radios in vessels. Make sure installation is according to requirements and regulations.
 D02|Fasten components|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products.
 D03|Repair vessel electrical systems|Execute on board repairs of vessel electrical systems. Resolve malfunctions without affecting the course of the journey.
@@ -1388,9 +1592,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Rework, damage or complaints linked to testing electrical equipment
 K03|Attendance and support to the team
@@ -1401,6 +1617,9 @@ K07|Own assessment and learning plan kept current
 =7412-009|EXE|MAIN|3122-031;3115-007|7233-013;7412-003;7412-002;3122-012|7412-016;9329-005
 O|To install, maintain and repair specialized electrical mining equipment using their knowledge of electrical principles, to the agreed standard, quantity and time.
 *|M002:2,4,6;M005:2,4;M110:14,16,18;M115:2,8;M126:2;M127:2,8,10;M129:2,4,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,16;N071:10,12,20;N079:2,14
+D09|@MNT1
+D10|@MNT2
+D11|@MNT3
 D01|Install electrical mining machinery|Assemble and disassemble electrical mining machinery. Requires hand and eye coordination and spatial awareness.
 D02|Maintain electrical mine machinery|Inspect and conduct planned maintenance of electrical mining equipment. Conduct routine repairs and replace damaged components. Analyse test results and machine error messages.
 D03|Test mine equipment|Test repaired machinery or mining equipment to ensure correct operation.
@@ -1466,9 +1685,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1479,6 +1710,9 @@ K07|Own assessment and learning plan kept current
 =7412-010|EXE|MAIN|3122-031;3115-007|7412-006;7421-001;7421-005;3122-012|7412-016;9329-005
 O|To identify defects and repair electrically powered tools such as drills, chainsaws, lawn mowers and grinding machines, with care for safety, quality and cost.
 *|M002:6;M005:2;M103:22,24,26,28;M110:8,14,20;M115:2;M126:4;M127:2,10;M129:10,14,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:10;N065:18;N071:8,10,12,20;N079:2,14
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Repair power tools|Provide repair and routine level checks for power tools, such as engine tune-ups, oil changes, repair engine failures, repair mechanical and electrical systems malfunctions or body damage and replace parts and components.
 D02|Disassemble machines|Disassemble machines following defined procedures and inventory for the suitable handling of parts. Ensure that machines can be reassembled following disassembly.
 D03|Use wire hand tools|Be able to use wire hand tools, such as crimp tools, cable strippers, and cable cutters.
@@ -1554,9 +1788,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1567,6 +1813,9 @@ K07|Own assessment and learning plan kept current
 =7412-011|EXE|MAIN|3122-031;3115-007|7412-008;7412-002;7412-003;4321-007|7412-016;9329-005
 O|To install, maintain and repair electrical and electronic systems in rail vehicles such as air conditioning systems, lamps, heating systems, electrical wiring etc, right the first time, with little waste and no harm to people.
 *|M002:2;M005:2;M103:6,26;M104:8,16;M110:2,16,20;M115:2;M116:4;M126:4;M127:2;M129:10,12,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,6,16;N065:18;N071:8,12,20;N079:2,14
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Install electrical and electronic equipment|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields. This equipment includes switchboards, electric motors, generators or direct current systems.
 D02|Use testing equipment|Use equipment to test performance and operation of machinery.
 D03|Fasten components|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products.
@@ -1641,9 +1890,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1654,6 +1915,9 @@ K07|Own assessment and learning plan kept current
 =7412-012|EXE|MAIN|3122-031;3115-007|7412-007;7412-015;7412-004;3122-012|7412-016;9329-005
 O|To work to maintain and repair amusement park attractions, meeting the needs of customers and colleagues on time.
 *|M002:2;M103:4;M104:28;M110:18,20;M115:4;M116:4;M126:4;M127:2,6,8;M129:10,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:6;N071:2,10,12,20;N079:2,18
+D09|@MNT1
+D10|@MNT2
+D11|@MNT3
 D01|Maintain amusement park attractions|Maintain, control and repair rides and attractions, both mechanically and electronically. Keep an exhaustive inventory of equipment in amusement parks and venues.
 D02|Maintain electronic systems|Calibrate and maintain electronic systems. Execute preventive equipment maintenance tasks.
 D03|Assemble electronic units|Connect various electronic and computer parts to form an electronic product or device.
@@ -1720,9 +1984,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1733,6 +2009,9 @@ K07|Own assessment and learning plan kept current
 =7412-013|EXE|MAIN|3122-031;3115-007|7412-007;7412-003;7412-015;4321-007|7412-016;9329-005
 O|To implement actions for preventions of disruptions and repair of ski lifts, keeping people safe and the next step of the work supplied.
 *|M002:2;M005:2;M103:2,4;M104:18;M110:14,18,20;M115:2;M116:4;M129:14,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:6;N065:18;N071:8;N079:2,18
+D09|@MNT1
+D10|@MNT2
+D11|@MNT3
 D01|Perform minor repairs to equipment|Conduct routine maintenance on equipment. Recognize and identify minor defects in equipment and make repairs if appropriate.
 D02|Install lift governor|Install the lift governor, which controls the movement speed and braking mechanisms of the lift, in the machine room at the top of the shaft. Calibrate the governor and link it up with the motor, control mechanism, and a source of electricity.
 D03|Test lift operation|Test all features of a lift to ensure proper and efficient functioning.
@@ -1798,9 +2077,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Rework, damage or complaints linked to installing lift governor
 K03|Attendance and support to the team
@@ -1811,6 +2102,9 @@ K07|Own assessment and learning plan kept current
 =7412-014|EXE|MAIN|3122-031;3115-007|7412-002;7412-007;7412-015;4321-007|7412-016;9329-005
 O|To rewind electric motors, right the first time, with little waste and no harm to people.
 *|M002:2,6;M103:4;M104:12;M110:16,20;M115:6,8;M129:4,10,16;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:6,8,16;N065:2,6;N071:8;N079:2,14
+D17|@MNT1
+D18|@MNT2
+D19|@MNT3
 D01|Strip, rewind and insulate motors
 D02|Test windings and balance
 D03|Varnish, bake and reassemble
@@ -1887,9 +2181,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1900,6 +2206,9 @@ K07|Own assessment and learning plan kept current
 =7412-015|EXE|MAIN|3122-031;3115-007|7412-003;7412-007;7412-004;3257-011|7412-016;9329-005
 O|To service standby generators, meeting the needs of customers and colleagues on time.
 *|M002:2,6;M103:22,26;M104:12;M110:16,20;M115:8;M127:10;M129:4,10,28;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:6,8,16;N065:6;N071:8;N079:2,14
+D17|@MNT1
+D18|@MNT2
+D19|@MNT3
 D01|Service generators and changeover panels
 D02|Test load, batteries and protection
 D03|Diagnose starting and voltage faults
@@ -1974,9 +2283,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Rework, damage or complaints linked to servicing generators and changeover panels
 K03|Attendance and support to the team
@@ -1987,6 +2308,9 @@ K07|Own assessment and learning plan kept current
 =7412-016|TRN|MAIN|3122-031;3115-007|7233-023;7212-010;7231-015|~No direct reports
 O|To learn electrical installation and repair, and prepare for a permanent role in the field.
 *|M002:2,4,6;M005:2;M103:12;M110:12,16,20;M115:2;M126:2;M127:2,10;M129:10;N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N064:2,16;N065:18;N071:8,10,12,20;N079:2,14
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Pull cables and fit devices under guidance
 D02|Learn testing and circuit drawings
 D03|Practise lock-out and proving dead
@@ -2051,9 +2375,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Electrical breakdowns cleared and test passed
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
@@ -2131,9 +2467,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@UTIL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Faults restored and lines commissioned
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -2210,9 +2558,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@UTIL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Faults restored and lines commissioned
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -2290,9 +2650,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@UTIL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Faults restored and lines commissioned
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2374,9 +2746,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@UTIL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Faults restored and lines commissioned
 K02|Rework, damage or complaints linked to repairing underground power cables
 K03|Attendance and support to the team
@@ -2466,9 +2850,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@UTIL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Faults restored and lines commissioned
 K02|Rework, damage or complaints linked to restoring supply after faults
 K03|Attendance and support to the team
@@ -2479,6 +2875,9 @@ K07|Own assessment and learning plan kept current
 =7421-001|EXE|MAIN|3122-031;3115-007|7421-003;7421-005;7422-002;3122-012|9329-005
 O|To install, diagnose, maintain and repair automatic teller machines, right the first time, with little waste and no harm to people.
 *|M002:2;M104:14;M115:2;M116:6;M132:6,12,14,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N066:18;N079:2,12
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Repair equipment on site|Identify malfunctions and repair or replace multi-media, audio-visual and computer systems, hardware and equipment on site.
 D02|Use repair manuals|Apply the information, such as periodic maintenance charts, step by step repair instructions, troubleshooting information and overhaul procedures to perform routine maintenance and repairs.
 D03|Perform maintenance on installed equipment|Perform the maintenance on installed equipment on-site. Follow procedures to avoid uninstalling equipment from machinery or vehicles.
@@ -2555,9 +2954,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices returned to service
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -2568,6 +2979,9 @@ K07|Own assessment and learning plan kept current
 =7421-002|EXE|MAIN|3122-031;3115-007|7232-005;7421-004;7421-010;3122-012|9329-005
 O|To install, test, inspect and adjust electrical and electronic equipment, such as navigation, communication and flight control systems in aircrafts and spacecrafts, with care for safety, quality and cost.
 *|M002:2;M103:26;M104:8,16;M105:16,18,20;M115:2;M116:4;M127:2;M132:6,10,12,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:6,16;N065:18;N079:2,14
+D11|@MNT1
+D12|@MNT2
+D13|@MNT3
 D01|Install electrical and electronic equipment|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields. This equipment includes switchboards, electric motors, generators or direct current systems.
 D02|Test electronic units|Test electronic units using appropriate equipment.
 D03|Assemble electrical components|Assemble switches, electrical controls, circuit boards and other electrical components by using hand and soldering equipment.
@@ -2643,9 +3057,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices returned to service
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2656,6 +3082,9 @@ K07|Own assessment and learning plan kept current
 =7421-003|EXE|MAIN|3122-031;3115-007|7421-001;7421-005;7421-010;3257-011|9329-005
 O|To use electrical equipment to diagnose malfunctions and test functionality of consumer electronics such as TVs, video and audio systems and digital cameras, to the agreed standard, quantity and time.
 *|M002:2,4;M104:2,28;M115:2;M127:2;M132:6,12,14,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,16;N066:18;N079:2,14
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Set up consumer electronics|Connect electronic devices, such as TVs, audio and video equipment and cameras, to the electricity network and perform electrical bonding to avoid dangerous potential differences. Test the installation for proper functioning.
 D02|Repair equipment on site|Identify malfunctions and repair or replace multi-media, audio-visual and computer systems, hardware and equipment on site.
 D03|Use repair manuals|Apply the information, such as periodic maintenance charts, step by step repair instructions, troubleshooting information and overhaul procedures to perform routine maintenance and repairs.
@@ -2734,9 +3163,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices returned to service
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2747,6 +3188,9 @@ K07|Own assessment and learning plan kept current
 =7421-004|EXE|MAIN|3122-031;3115-007|7421-010;7421-002;7412-008;3257-011|9329-005
 O|To lay out, install and repair electronic systems and equipment in vessels, keeping people safe and the next step of the work supplied.
 *|M002:6;M103:12;M104:8;M105:20;M115:2;M116:4;M127:2;M132:6,12,14,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,16;N065:16,20;N066:10,18;N079:2,14
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Clean components during assembly|Clean components before fixing them to other compounds or units of components during the assembly process.
 D02|Assemble electronic units|Connect various electronic and computer parts to form an electronic product or device.
 D03|Read assembly drawings|Read and interpret drawings listing all the parts and subassemblies of a certain product. The drawing identifies the different components and materials and provides instructions on how to assemble a product.
@@ -2822,9 +3266,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices returned to service
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -2835,6 +3291,9 @@ K07|Own assessment and learning plan kept current
 =7421-005|EXE|MAIN|3122-031;3115-007|7421-003;7421-001;7421-010;3257-011|9329-005
 O|To provide services to businesses related to installing, maintaining and repairing new or existing equipment such as printers, scanners and modems, on the clients' premises, serving owners, operators and suppliers reliably and with respect.
 *|M115:2;M126:4;M127:2,6,8;M132:6,12,14,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:18;N079:2,12
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Repair equipment on site|Identify malfunctions and repair or replace multi-media, audio-visual and computer systems, hardware and equipment on site.
 D02|Repair electronic components|Repair, replace or adjust damaged electronics components or circuitry. Use hand tools and soldering and welding equipment.
 D03|Use repair manuals|Apply the information, such as periodic maintenance charts, step by step repair instructions, troubleshooting information and overhaul procedures to perform routine maintenance and repairs.
@@ -2913,9 +3372,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices returned to service
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -2926,6 +3397,9 @@ K07|Own assessment and learning plan kept current
 =7421-006|EXE|MAIN|3122-031;3115-007|7421-002;7421-010;7421-004;3257-011|9329-005
 O|To be responsible for installing, inspecting, testing, and maintaining train control systems, radio, radar, electronic and electromagnetic components, with care for safety, quality and cost.
 *|M104:8,16,20;M115:2;M116:4;M126:4;M127:2;M132:6,12,14,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,10,16;N066:18;N079:2,14,18
+D11|@MNT1
+D12|@MNT2
+D13|@MNT3
 D01|Detect malfunctions in train control systems|Detect malfunctions in train control systems such as radios, radar systems, and electronic and electromagnetic components.
 D02|Operate railway warning systems|Operate and maintain grade crossing warning systems, signals and railroad signal equipment such as hot box detectors and interlocks.
 D03|Operate railway control panels|Operate various types of railway control panels such as Individual Function Switch (IFS), One Control Switch (OCS) or Entrance Exit (NX).
@@ -2997,9 +3471,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices returned to service
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to installing electronic communication devices on trains
@@ -3010,6 +3496,9 @@ K07|Own assessment and learning plan kept current
 =7421-007|EXE|MAIN|3122-031;3115-007|7421-011;7422-006;7421-002;3257-011|9329-005
 O|To install and maintain home automation systems (heating, ventilation and air conditioning (HVAC), lighting, solar shading, irrigation, security, safety, etc.), connected devices, and smart appliances at customersites, meeting the needs of customers and colleagues on time.
 *|M002:2;M103:18;M104:26;M105:20;M115:2;M116:4;M127:2;M132:6,10,12,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,16;N065:18,20;N079:2,14
+D10|@MNT1
+D11|@MNT2
+D12|@MNT3
 D01|Install smart devices
 D02|Install lighting|Set up, connect and test lighting equipment in a live performance environment.
 D03|Install electrical household appliances|Connect electrical equipment, such as dishwashers, ovens and refrigerators, to the electricity network and perform electrical bonding to avoid dangerous potential differences. Test the installation for proper functioning.
@@ -3082,9 +3571,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices returned to service
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -3095,6 +3596,9 @@ K07|Own assessment and learning plan kept current
 =7421-008|EXE|MAIN|3122-031;3115-007|7421-010;7421-004;7421-011;4321-007|9329-005
 O|To set up equipment and accessories in motor vehicles such as CD players and GPS. They use electric drills and routers to install and examine malfunctioning electronic systems, right the first time, with little waste and no harm to people.
 *|M002:2;M103:4,6;M104:2,28;M105:16,20;M115:2;M127:2;M132:6,12,14,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:6;N079:2,14
+D09|@MNT1
+D10|@MNT2
+D11|@MNT3
 D01|Install automotive electrical equipment|Place electrical circuits and wiring in vehicles such as lighting and voltage gauges. These distribute and regulate electrical power and supply it to meters and other devices in the car.
 D02|Install car electronics|Place electrically operated accessories in vehicles such as batteries which power heating systems, radios and anti-theft systems.
 D03|Use specialized tools in electric repairs|Use of a variety of specialized tools, instruments and machines, such as presses, drills and grinders. Employ them to carry out repairs in a safety manner.
@@ -3162,9 +3666,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices returned to service
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3175,6 +3691,9 @@ K07|Own assessment and learning plan kept current
 =7421-009|EXE|MAIN|3122-031;3115-007|7421-010;7421-002;7421-001;4321-007|9329-005
 O|To conduct maintenance tasks to prevent and repair damages to lifts or aerial tramways, with care for safety, quality and cost.
 *|M103:26;M104:18,26;M105:16;M115:2;M116:4;M126:2,4;M127:10;M132:6,12,14,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:4;N065:14;N079:2,14,20
+D09|@MNT1
+D10|@MNT2
+D11|@MNT3
 D01|Coordinate with tram maintenance department|Cooperate with tram maintenance department to ensure that tram operations and inspections take place as scheduled.
 D02|Plan maintenance activities|Plan and organize the process aimed at preserving equipment or systems in good working condition by inspecting the installation, resolving malfunctions, replacing worn parts and performing other maintenance tasks.
 D03|Perform minor repairs to equipment|Conduct routine maintenance on equipment. Recognize and identify minor defects in equipment and make repairs if appropriate.
@@ -3240,9 +3759,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices returned to service
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3253,6 +3784,9 @@ K07|Own assessment and learning plan kept current
 =7421-010|EXE|MAIN|3122-031;3115-007|7421-003;7421-005;7421-004;3257-011|9329-005
 O|To repair electronic equipment, to the agreed standard, quantity and time.
 *|M003:2;M103:12;M105:16;M115:2,8;M116:4;M126:4;M127:2,6,8;M132:6,10,12,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:16;N065:16;N066:14;N079:2
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Test boards and replace components
 D02|Repair controls and appliances
 D03|Calibrate and test after repair
@@ -3331,9 +3865,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices returned to service
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -3344,6 +3890,9 @@ K07|Own assessment and learning plan kept current
 =7421-011|EXE|MAIN|3122-031;3115-007|7422-006;7421-007;7421-008;4321-007|9329-005
 O|To fit cameras, alarms and access control, meeting the needs of customers and colleagues on time.
 *|M002:4;M003:4;M103:18,22;M104:26,30;M105:8;M115:2;M116:4,8;M132:2,10,12,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:16;N065:12;N079:2,14
+D16|@MNT1
+D17|@MNT2
+D18|@MNT3
 D01|Fit cameras, alarms and access control
 D02|Set up recording and zones
 D03|Teach users and service systems
@@ -3419,9 +3968,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices returned to service
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3432,6 +3993,9 @@ K07|Own assessment and learning plan kept current
 =7422-001|EXE|MAIN|3122-031;1330-012|7422-007;7422-008;7422-005;3257-011|9329-005
 O|To install, repair, run and maintain infrastructure for communication systems, serving customers, network staff and suppliers reliably and with respect.
 *|M132:2,4,6,12,14,16;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N058:2,4,6,12,18;N079:2,20
+D11|@MNT1
+D12|@MNT2
+D13|@MNT3
 D01|Assess telecommunication infrastructure issues|Evaluate problems in telecommunication infrastructure by using specialized methods, applications and tools to find weaknesses and stress points in a network and elements of the infrastructure regarding aspects such as electronics, power supply and temperature.
 D02|Install low voltage wiring|Plan, deploy, troubleshoot and test low voltage wiring.
 D03|Operate digging construction equipment|Operate and use construction equipment, such as digger derricks, backhoes, track hoes, front-end loaders, trenchers, or cable ploughs.
@@ -3505,9 +4069,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Repairs or installations closed first visit
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -3518,6 +4094,9 @@ K07|Own assessment and learning plan kept current
 =7422-002|EXE|MAIN|3122-031;1330-012|7421-001;7421-003;7422-004;3257-011|9329-005
 O|To install, examine, test and repair computer hardware and peripheral components, with care for safety, quality and cost.
 *|M132:6,12,14,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N058:12,16,18;N079:2,4
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Assemble hardware components|Assemble the necessary hardware components, such as the motherboard, Central Processing Unit (CPU), hard drive, disk drive, power supply unit, RAM, PCI card, mouse, keyboard, cameras and other necessary components to build the computer device.
 D02|Demonstrate use of hardware|Provide customers with information about the quality of hardware, equipment and tools; demonstrate correct and safe product use.
 D03|Repair equipment on site|Identify malfunctions and repair or replace multi-media, audio-visual and computer systems, hardware and equipment on site.
@@ -3597,9 +4176,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Repairs or installations closed first visit
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3610,6 +4201,9 @@ K07|Own assessment and learning plan kept current
 =7422-003|EXE|MAIN|3122-031;1330-012|7422-004;7422-010;7422-005;4321-007|9329-005
 O|To carry out proper fault diagnosis to improve the quality of mobile devices and repair them, serving customers, network staff and suppliers reliably and with respect.
 *|M132:2,4,6,8,12,14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N058:2,4,12,18;N079:2,16
+D10|@MNT1
+D11|@MNT2
+D12|@MNT3
 D01|Repair mobile devices|Replace parts and repair faults of mobile phones, tablets and other small mobile devices.
 D02|Use diagnostic tools for electronic repairs|Use diagnostic equipment to measure current, resistance and voltage. Handle sophisticated multimeters to measure inductance, capacitance and current transistor gain.
 D03|Use repair manuals|Apply the information, such as periodic maintenance charts, step by step repair instructions, troubleshooting information and overhaul procedures to perform routine maintenance and repairs.
@@ -3684,9 +4278,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Repairs or installations closed first visit
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3697,6 +4303,9 @@ K07|Own assessment and learning plan kept current
 =7422-004|EXE|MAIN|3122-031;1330-012|7422-010;7422-003;7422-002;4321-007|9329-005
 O|To run tests to assess the mobile phones' functionality, install and update phone software, troubleshoot wiring problems, and replace damaged parts and components such as batteries, LCD screens, keypads, buttons, serving customers, network staff and suppliers reliably and with respect.
 *|M132:6,8,10,12,14,16;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N058:4,12,16,18;N079:2,12
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Repair mobile devices|Replace parts and repair faults of mobile phones, tablets and other small mobile devices.
 D02|Use repair manuals|Apply the information, such as periodic maintenance charts, step by step repair instructions, troubleshooting information and overhaul procedures to perform routine maintenance and repairs.
 D03|Operate two-way radio systems|Use radios that can receive and transmit sound signals in order to communicate with similar radios on the same frequency such as mobile phones and walkie talkies.
@@ -3775,9 +4384,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Repairs or installations closed first visit
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3788,6 +4409,9 @@ K07|Own assessment and learning plan kept current
 =7422-005|EXE|MAIN|3122-031;1330-012|7422-007;7422-008;7422-003;3122-012|9329-005
 O|To install, adjust, test, maintain, and repair mobile or stationary radio transmitting and receiving equipment and two-way radio communications systems, serving customers, network staff and suppliers reliably and with respect.
 *|M132:6,8,10,12,14,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N058:4,10,18;N079:2,18
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Interpret technical information for electronic repair work|Analyse and understand given technical information for electronic repair work.
 D02|Install monitors for process control|Plan and deploy a system of monitors for controlling specific processes in an organization or a system.
 D03|Use repair manuals|Apply the information, such as periodic maintenance charts, step by step repair instructions, troubleshooting information and overhaul procedures to perform routine maintenance and repairs.
@@ -3860,9 +4484,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Repairs or installations closed first visit
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3873,6 +4509,9 @@ K07|Own assessment and learning plan kept current
 =7422-006|EXE|MAIN|3122-031;1330-012|7421-011;7422-008;7421-002;3122-012|9329-005
 O|To install and maintain security alarm systems to protect against hazards such as fire and burglary, keeping people safe and the next step of the work supplied.
 *|M132:6,10,12,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N058:4,8,10;N079:2,14
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Program home alarm systems|Select the right settings for the specific situation where the alarm system will operate. Set up zones with different policies if called for. Define how the system will be armed and disarmed.
 D02|Wire security sensors|Draw wires from the correct contact points in a variety of security sensors to the control panel. Make sure the wiring plan of the control panel is clear and effective.
 D03|Install electrical and electronic equipment|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields. This equipment includes switchboards, electric motors, generators or direct current systems.
@@ -3948,9 +4587,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Repairs or installations closed first visit
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -3961,6 +4612,9 @@ K07|Own assessment and learning plan kept current
 =7422-007|EXE|MAIN|3122-031;1330-012|7422-005;7422-008;7422-001;4321-007|9329-005
 O|To repair, install or maintain mobile or stationary radio transmitting, broadcasting, and receiving equipment, and two-way radio communications systems (cellular telecommunications, mobile, right the first time, with little waste and no harm to people.
 *|M132:2,6,8,10,12,14,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N058:2,12,18;N079:2,20
+D11|@MNT1
+D12|@MNT2
+D13|@MNT3
 D01|Operate two-way radio systems|Use radios that can receive and transmit sound signals in order to communicate with similar radios on the same frequency such as mobile phones and walkie talkies.
 D02|Operate remote broadcast equipment|Handle equipment that is used for broadcasting from locations which are far from central station. The pickup unit (RPU) is the most common tool for this communication.
 D03|Assess telecommunication infrastructure issues|Evaluate problems in telecommunication infrastructure by using specialized methods, applications and tools to find weaknesses and stress points in a network and elements of the infrastructure regarding aspects such as electronics, power supply and temperature.
@@ -4032,9 +4686,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Repairs or installations closed first visit
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -4045,6 +4711,9 @@ K07|Own assessment and learning plan kept current
 =7422-008|EXE|MAIN|3122-031;1330-012|7422-007;7422-001;7422-005;3257-011|9329-005
 O|To install, test, maintain and troubleshoot telecommunications systems, keeping people safe and the next step of the work supplied.
 *|M132:4,6,8,10,12,16;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N058:4,8,18;N079:2,18
+D17|@MNT1
+D18|@MNT2
+D19|@MNT3
 D01|Install cable TV services|Ensure that home or offices are properly wired to receive cable TV.
 D02|Operate call distribution system|Apply assigning methods (mostly used in call centres) to provide clients with the best possible service by connecting them with the most suitable agent.
 D03|Install signal repeaters|Set up and configure devices which enhance strength of signal of a communication channel to enable proper reception and reproduction in further places.
@@ -4123,9 +4792,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Repairs or installations closed first visit
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -4136,6 +4817,9 @@ K07|Own assessment and learning plan kept current
 =7422-009|EXE|MAIN|3122-031;1330-012|7422-008;7422-005;7421-011;4321-007|9329-005
 O|To carry out the installation of optical fibre and are responsible for all the tasks required to assemble the cabling system: soldering, splicing, connecting and troubleshooting, with care for safety, quality and cost.
 *|M132:6,8,10,12,14,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N058:2,4,18;N079:2,14
+D11|@MNT1
+D12|@MNT2
+D13|@MNT3
 D01|Apply soldering techniques|Apply and work with a variety of techniques in the process of soldering, such as soft soldering, silver soldering, induction soldering, resistance soldering, pipe soldering, mechanical and aluminium soldering.
 D02|Operate soldering equipment|Use soldering equipment to melt and join together pieces of metal or steel, such as a soldering gun, soldering torch, gas-powered iron, and others.
 D03|Use wire hand tools|Be able to use wire hand tools, such as crimp tools, cable strippers, and cable cutters.
@@ -4207,9 +4891,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Repairs or installations closed first visit
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -4220,6 +4916,9 @@ K07|Own assessment and learning plan kept current
 =7422-010|EXE|MAIN|3122-031;1330-012|7422-004;7422-003;7422-008;3122-012|9329-005
 O|To repair phones and tablets, keeping people safe and the next step of the work supplied.
 *|M132:2,4,12,16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N058:2,12,14;N079:2,14
+D16|@MNT1
+D17|@MNT2
+D18|@MNT3
 D01|Replace screens, batteries and ports
 D02|Recover data with consent
 D03|Repair boards and update software
@@ -4304,9 +5003,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Repairs or installations closed first visit
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice

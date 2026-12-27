@@ -15,13 +15,15 @@ import HrRoleSkillFit, {type SkillFit} from './HrRoleSkillFit';
 import HrRoleSkillRequirements from './HrRoleSkillRequirements';
 import HrProfileOverview from './HrProfileOverview';
 import HrEvidenceRecords from './HrEvidenceRecords';
+import HrAlignedRoles,{SkillsOf} from './HrAlignedRoles';
+import HrCapability from './HrCapability';
 import {rankEducation} from './hrEducationSort';
 import type {EducationHeadline,OperatingUnit} from './hrProfileSummary';
 
 type Deployment = {nodeId:string;location:string;level:string;positionCode:string;positionTitle:string;startDate:string;endDate:string;siteId:string};
 type EmployeeRole = {code:string;title:string;description:string;reportsToCode:string;operatingLevel:string;requiredSkillCodes:string[]};
 type Profile = {uid:string;name:string;employeeNumber:string;status:string;primaryRole:string;primaryLocation:string;department:string;site:string;operatingScope?:OperatingUnit;photoUrl?:string;directManager?:{name:string;role:string;status:"resolved"|"unassigned"|"ambiguous"};};
-type PortalData = {profile:Profile;deployments:Deployment[];roles:EmployeeRole[];requiredSkills:string[];skillFit:SkillFit;access:{scope:string;readOnlyTabs:string[];allowedTabs:string[];selfServiceTabs:string[];isOwnRecord:boolean;canVerifyEvidence?:boolean}};
+type PortalData = {profile:Profile;deployments:Deployment[];roles:EmployeeRole[];requiredSkills:string[];skillFit:SkillFit;capability?:{percent:number;confirmed:boolean;target:number;month:number;kpiPercent:number|null}|null;access:{scope:string;readOnlyTabs:string[];allowedTabs:string[];selfServiceTabs:string[];isOwnRecord:boolean;canVerifyEvidence?:boolean}};
 type TabKey = 'basic'|'education'|'family'|'skills'|'roleSkills'|'records'|'roles'|'payslips'|'talent'|'leave'|'capability'|'performance'|'learning'|'history';
 const TABS:{key:TabKey;label:string;Icon:LucideIcon}[]=[
   {key:'basic',label:'Profile',Icon:IdCard},
@@ -39,10 +41,7 @@ const TABS:{key:TabKey;label:string;Icon:LucideIcon}[]=[
   {key:'learning',label:'Learning & Development',Icon:BookOpen},
   {key:'history',label:'Employment History',Icon:Layers},
 ];
-const RESTRICTED=new Set<TabKey>(['payslips','talent','leave','capability','performance','learning','history']);
-function Panel({title,children}:{title:string;children:ReactNode}) {
- return <section className="min-w-0 rounded-2xl border border-line bg-panel p-3 sm:p-5"><h2 className="mb-3 text-base font-bold text-ink">{title}</h2>{children}</section>;
-}
+const RESTRICTED=new Set<TabKey>(['payslips','talent','leave','learning','history']);
 function EmptyRecords({label}:{label:string}) {
  return <section className="flex min-h-44 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-line bg-panel p-5 text-center">
   <LockKeyhole className="h-7 w-7 text-muted"/>
@@ -125,14 +124,15 @@ export default function HrEmployeePortal({uid,origin='HR02',selfView=false,repor
      <div id="employee-hr-tab-content" role="tabpanel" aria-labelledby={'employee-hr-tab-'+tab} className="min-w-0 space-y-3">
       {tab==='basic'&&<HrProfileOverview
        profile={data.profile} selfView={selfView} qualification={qualification} reportees={reportees} deployments={data.deployments}
+       capability={data.access.allowedTabs?.includes('capability')?data.capability??null:undefined} onCapability={()=>openDetails('capability')}
        fit={data.skillFit} canSeeSkills={canSeeSkills} canOpenRequiredSkills={canOpenRequiredSkills}
        onRequiredSkills={()=>openDetails('roleSkills')}
        onReportees={()=>navigate('organization_home/hr/HR01/reportees')}/>}
       {tab!=='basic'&&<div className="flex items-center gap-2"><ActiveIcon className="h-5 w-5 text-brand"/><h2 className="min-w-0 flex-1 text-lg font-bold">{active.label}</h2>{tab==='roles'&&<span className="rounded-full border border-line px-2 py-1 text-xs text-muted">Read only</span>}</div>}
-      {tab==='roles'&&<Panel title="Job roles and responsibilities">
-       {data.roles.length?<div className="space-y-3">{data.roles.map(role=><article key={role.code} className="rounded-xl border border-line bg-page p-4"><h3 className="font-semibold">{role.title}</h3><p className="mt-1 text-xs text-muted">{role.code} · {role.operatingLevel||'Level not recorded'} · Reports to: {role.reportsToCode||'Not recorded'}</p><p className="mt-3 whitespace-pre-wrap text-sm">{role.description||'No responsibilities description is recorded for this role.'}</p></article>)}</div>:<p className="text-sm text-muted">No assigned job role is recorded.</p>}
-      </Panel>}
-      {tab==='roleSkills'&&<HrRoleSkillRequirements
+      {tab==='roles'&&<HrAlignedRoles uid={data.profile.uid}/>}
+      {(tab==='capability'||tab==='performance')&&<HrCapability key={tab} uid={data.profile.uid} inside start={tab==='performance'?'kpis':'units'}/>}
+      {tab==='roleSkills'&&!data.requiredSkills.length&&<SkillsOf uid={data.profile.uid}/>}
+      {tab==='roleSkills'&&data.requiredSkills.length>0&&<HrRoleSkillRequirements
         employeeUid={data.profile.uid} roles={data.roles} fit={data.skillFit}
         canSubmit={data.access.isOwnRecord&&data.access.selfServiceTabs.includes('roleSkills')&&firebaseAuth.currentUser?.uid===data.profile.uid}
         onRefresh={refreshFit}/>}

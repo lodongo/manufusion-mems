@@ -1,6 +1,9 @@
 =2611-001|PRO|LEGA|1349-022;1213-015|2611-002;2611-003;2611-004;2619-013|2611-006
 O|To provide legal advice to clients and act on their behalf in legal proceedings and in compliance with the law, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,15,16;N016:15,16;N018:7,8;N021:9,10;N082:5,6,9,10,15,16;N107:1,2,3,4,5,6,9,10,11,12,15,16,17,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Negotiate lawyer's fee|Negotiate compensation for legal services in or out of court, such as hourly or flat-rate fees, with clients.
 D02|Interpret law|Interpret the law during the investigation of a case in order to know the correct procedures in handling the case, the specific status of the case and the parties involved, the possible outcomes, and how to present the best arguments for the most favourable outcome.
 D03|Respond to enquiries|Respond to enquiries and requests for information from other organizations and members of the public.
@@ -76,9 +79,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases and contracts completed in time
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -89,6 +104,9 @@ K07|Own assessment and learning plan kept current
 =2611-002|PRO|LEGA|1349-022;1349-030|2611-001;2611-003;2611-004;2619-013|2611-006
 O|To provide legal consulting services and representation to corporations and organizations, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,15,16;N016:15,16;N018:7,8;N021:9,10;N082:5,6,9,10,11,12;N107:1,2,3,4,5,6,9,10,11,12,15,16,17,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Negotiate lawyer's fee|Negotiate compensation for legal services in or out of court, such as hourly or flat-rate fees, with clients.
 D02|Use consulting techniques|Advise clients in different personal or professional matters.
 D03|Interpret law|Interpret the law during the investigation of a case in order to know the correct procedures in handling the case, the specific status of the case and the parties involved, the possible outcomes, and how to present the best arguments for the most favourable outcome.
@@ -165,9 +183,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases and contracts completed in time
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -178,6 +208,9 @@ K07|Own assessment and learning plan kept current
 =2611-003|PRO|LEGA|1349-022;1349-030|2611-005;2611-001;2611-002;3323-010|2611-006
 O|To represent governmental bodies and the general public in court cases against parties accused of illegal activity, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N082:1,2,3,4,5,6;N107:3,4,5,6,9,10,11,12,15,16,17,18
+D10|@LEG1
+D11|@LEG2
+D12|@LEG3
 D01|Negotiate lawyer's fee|Negotiate compensation for legal services in or out of court, such as hourly or flat-rate fees, with clients.
 D02|Present evidence|Present evidence in a criminal or civil case to others, in a convincing and appropriate manner, in order to reach the right or most beneficial solution.
 D03|Interpret law|Interpret the law during the investigation of a case in order to know the correct procedures in handling the case, the specific status of the case and the parties involved, the possible outcomes, and how to present the best arguments for the most favourable outcome.
@@ -250,9 +283,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases and contracts completed in time
 K02|Advice or solutions put into use
 K03|Satisfaction of clients, courts and opposing counsel
@@ -263,6 +308,9 @@ K07|Own assessment and learning plan kept current
 =2611-004|PRO|LEGA|1349-022;1349-030|2611-001;2611-002;2611-003;2422-033|2611-006
 O|To advise and represent clients in law, giving sound advice and results that can be used by clients, courts and opposing counsel.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,15,16;N016:15,16;N018:7,8;N021:9,10;N082:5,6,9,10,17,18;N107:1,2,3,4,5,6,7,8,9,10,11,12,17,18
+D16|@LEG1
+D17|@LEG2
+D18|@LEG3
 D01|Advise clients on rights and options
 D02|Draft pleadings and contracts
 D03|Argue cases before courts
@@ -341,9 +389,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases and contracts completed in time
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -354,6 +414,9 @@ K07|Own assessment and learning plan kept current
 =2611-005|PRO|LEGA|1349-022;1349-030|2611-003;2611-004;2611-001;2422-033|2611-006
 O|To bring criminal cases for the state, so that legal opinions, pleadings and contracts meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,15,16;N016:15,16;N018:7,8;N021:9,10;N082:5,6,9,10,17,18;N107:1,2,3,4,5,6,7,8,9,10,11,12,17,18
+D16|@LEG1
+D17|@LEG2
+D18|@LEG3
 D01|Review police files and decide on charges
 D02|Present evidence in criminal trials
 D03|Protect victims and witnesses during the case
@@ -432,9 +495,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases and contracts completed in time
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -445,6 +520,9 @@ K07|Own assessment and learning plan kept current
 =2611-006|TRN|LEGA|1349-022|3411-014|~No direct reports
 O|To learn legal practice under a qualified lawyer, and prepare for a permanent role in the field.
 *|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N013:4;N018:12;N019:4;N079:2;N082:2,4,6;N107:2,4,6,12,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Research law and draft papers for review
 D02|Attend court and client meetings
 D03|Learn professional conduct and case management
@@ -512,9 +590,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases and contracts completed in time
 K02|Mentor rating of skill, safety and conduct
 K03|Training stages passed on schedule
@@ -524,6 +614,9 @@ K06|Questions, mistakes and lessons written in the training log
 =2612-001|PRO|LEGA|~Presiding judge of the court;1349-022|2612-002;2612-003;2612-004;2422-033|~No direct reports, guides assistants, juniors and project members
 O|To preside over, review and handle court cases, hearings, appeals and trials, giving sound advice and results that can be used by parties, advocates and court staff.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,17,18;N016:15,16;N018:7,8;N021:9,10;N082:1,2,3,4,5,6;N107:3,4,5,6,9,10,11,12,17,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Supervise court hearings|Supervise the procedures during a court hearing to ensure they are compliant with regulations, occur in an orderly and honest manner, and to ensure that no moral or ethical boundaries are crossed during questioning or the presentation of legal arguments.
 D02|Maintain court order|Ensure that order is kept between the parties during a hearing in court.
 D03|Show impartiality|Perform duties for disputing parties or clients based on objective criteria and methods, disregarding prejudice or bias, to make or facilitate objective decisions and outcomes.
@@ -596,9 +689,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases decided within the time standard
 K02|Advice or solutions put into use
 K03|Satisfaction of parties, advocates and court staff
@@ -609,6 +714,9 @@ K07|Own assessment and learning plan kept current
 =2612-002|PRO|LEGA|~Presiding judge of the court;~Head of the judiciary|2612-001;3411-010;2612-004;2619-013|~No direct reports, guides assistants, juniors and project members
 O|To preside in high courts, dealing with complex criminal and civil cases, so that hearings, rulings and reasoned judgments meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,17,18;N016:15,16;N018:7,8;N021:9,10;N082:1,2,3,4,5,6;N107:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+D10|@LEG1
+D11|@LEG2
+D12|@LEG3
 D01|Supervise court hearings|Supervise the procedures during a court hearing to ensure they are compliant with regulations, occur in an orderly and honest manner, and to ensure that no moral or ethical boundaries are crossed during questioning or the presentation of legal arguments.
 D02|Maintain court order|Ensure that order is kept between the parties during a hearing in court.
 D03|Guide jury activities|Guide the activities of a jury during a court hearing and in the decision-making process to ensure they act in an impartial manner and that they heard all the evidence, arguments and witness accounts relevalt to the trial so that they can make the best decision, on which the judge may base a sentence.
@@ -679,9 +787,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases decided within the time standard
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -692,6 +812,9 @@ K07|Own assessment and learning plan kept current
 =2612-003|PRO|LEGA|~Presiding judge of the court;~Head of the judiciary|2612-001;2612-002;2612-004;2422-033|~No direct reports, guides assistants, juniors and project members
 O|To hear and decide cases in a lower court, giving sound advice and results that can be used by parties, advocates and court staff.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,15,16;N016:15,16;N018:7,8;N021:9,10;N082:5,6,9,10,17,18;N107:3,4,5,6,9,10,11,12,17,18
+D17|@LEG1
+D18|@LEG2
+D19|@LEG3
 D01|Hear minor criminal and civil cases
 D02|Issue warrants and bail decisions
 D03|Record rulings with reasons
@@ -768,9 +891,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases decided within the time standard
 K02|Satisfaction of parties, advocates and court staff
 K03|Benefits confirmed against cost
@@ -781,6 +916,9 @@ K07|Own assessment and learning plan kept current
 =2612-004|PRO|LEGA|~Presiding judge of the court;~Head of the judiciary|2612-001;2612-002;2612-003;3323-010|~No direct reports, guides assistants, juniors and project members
 O|To decide personal matters under religious law, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,15,16;N016:15,16;N018:7,8;N021:9,10;N082:5,6,9,10,17,18;N107:3,4,5,6,9,10,11,12,17,18
+D17|@LEG1
+D18|@LEG2
+D19|@LEG3
 D01|Hear marriage, divorce and inheritance matters
 D02|Apply religious law and state procedure
 D03|Encourage settlement between families
@@ -857,9 +995,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases decided within the time standard
 K02|Advice or solutions put into use
 K03|Satisfaction of parties, advocates and court staff
@@ -870,6 +1020,9 @@ K07|Own assessment and learning plan kept current
 =2619-001|MGT|LEGA|1349-030;1120-002|1219-016;2619-012;1213-015;1321-026|2619-010;2619-011;2619-002;2619-009
 O|To oversee the respect of awarded contracts to ensure that services are delivered as foreseen and that each step of the delivery is properly documented, building a capable team and steady improvement.
 *|N008:9,10;N013:5,6,7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N082:5,6,11,12,17,18;N107:1,2,3,4,5,6,7,8,11,12
+D09|@LEG1
+D10|@LEG2
+D11|@LEG3
 D01|Manage contract disputes|Monitor issues that arise between the parties involved in a contract and provide solutions in order to avoid lawsuits.
 D02|Manage procurement planning|Develop and implement procurement planning that translate the policy choices of the organization into where and how public procurement should be used to cost-effectively purchase the required supplies, services or works in line with the desired policy impact.
 D03|Apply certification and payment procedures|Apply the verification principles and the financial control framework which ensure that the relevant supplies, services or works are delivered in compliance with the terms and conditions of the contract and all applicable financial and accounting rules in order to proceed to the payment.
@@ -946,9 +1099,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -959,6 +1124,9 @@ K07|Team members with a current assessment and learning plan
 =2619-002|PRO|LEGA|1349-022;1213-015|2619-011;2619-009;2619-010;2619-013|~No direct reports, guides assistants, juniors and project members
 O|To oversee the examination of deceased individuals in order to determine the cause of death in uncommon circumstances, so that contracts, mediations, filings and legal records meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,15,16;N016:15,16;N018:7,8;N021:9,10;N082:5,6,9,10,17,18;N107:3,4,5,6,9,10,11,12,13,14,17,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Determine cause of death|Determine the cause of death of a recently deceased individual in order to assess whether the death was from natural or abnormal causes, and to aid government officials in investigations related to the individual or circumstances of their death.
 D02|Perform forensic examinations|Perform forensic examinations on a scene or in a laboratory of gathered data, in a manner compliant with forensic procedures, and to analyse the data using forensic methods.
 D03|Carry out an autopsy|Open the deceased person's body and remove the organs for examination, interpreting the findings in the context of the clinical history.
@@ -1031,9 +1199,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -1044,6 +1224,9 @@ K07|Own assessment and learning plan kept current
 =2619-003|PRO|LEGA|1349-022;1213-015|2619-007;2611-001;2611-002;2422-033|~No direct reports, guides assistants, juniors and project members
 O|To aid lawyers in the preparation of the trial by researching jury members, giving sound advice and results that can be used by parties, boards, lawyers and authorities.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,17,18;N016:15,16;N018:7,8;N021:9,10;N082:1,2,3,4,5,6;N107:3,4,5,6,11,12,15,16,17,18
+D09|@LEG1
+D10|@LEG2
+D11|@LEG3
 D01|Advise on trial strategies|Advise lawyers or other court officials in their preparation for a court trial by helping them prepare legal arguments, researching the jury and judge, and advising on strategic decisions which may help to influence the case to the client's favoured outcome.
 D02|Apply knowledge of human behaviour|Practice principles related to group behaviour, trends in society, and influence of societal dynamics.
 D03|Brief court officials|Brief court officials such as judges, barristers, and other representatives on the day's events, the details of the cases scheduled for that day, attendance, and other matters pertaining court proceedings which are significant.
@@ -1114,9 +1297,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -1127,6 +1322,9 @@ K07|Own assessment and learning plan kept current
 =2619-004|PRO|LEGA|1349-022;1213-015|2619-007;2619-011;2619-009;2422-033|~No direct reports, guides assistants, juniors and project members
 O|To ensure that the processing of personal data in an organization is compliant with data protection standards and with the obligations set out in the applicable legislation such as GDPR, giving sound advice and results that can be used by parties, boards, lawyers and authorities.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,15,16;N016:15,16;N018:7,8;N021:9,10;N082:1,2,5,6,9,10,11,12,15,16,17,18;N107:3,4,5,6,7,8,11,12,15,16,17,18,19,20
+D11|@LEG1
+D12|@LEG2
+D13|@LEG3
 D01|Respect data protection principles|Ensure that access to personal or institutional data conforms to the legal and ethical framework governing such access.
 D02|Develop information security strategy|Create company strategy related to the safety and security of information in order to maximize information integrity, availability and data privacy.
 D03|Develop training programmes|Design programmes where employees or future employees are taught the necessary skills for the job or to improve and expand skills for new activities or tasks. Select or design activities aimed at introducing the work and systems or improving the performance of individuals and groups in organizational settings.
@@ -1208,9 +1406,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -1221,6 +1431,9 @@ K07|Own assessment and learning plan kept current
 =2619-005|PRO|LEGA|1349-022;1213-015|2619-011;2619-009;2619-002;2619-013|~No direct reports, guides assistants, juniors and project members
 O|To observe elections and report on their fairness and transparency, giving sound advice and results that can be used by parties, boards, lawyers and authorities.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N082:5,6,7,8,9,10;N107:1,2,3,4,5,6,7,8,9,10
+D10|@LEG1
+D11|@LEG2
+D12|@LEG3
 D01|Demonstrate commitment to democracy|Show dedication to a system of government in which the people have the power directly or indirectly through elected representatives.
 D02|Identify electoral violations|Determine electoral violations such as fraud, manipulation of voting results and the use of violence.
 D03|Keep updated on the political landscape|Read, search, and analyse the political situation of a region as a source of information applicable for different purposes such as information, decision-making, and management, and investments.
@@ -1288,9 +1501,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Satisfaction of parties, boards, lawyers and authorities
 K03|Benefits confirmed against cost
@@ -1301,6 +1526,9 @@ K07|Own assessment and learning plan kept current
 =2619-006|PRO|LEGA|1349-022;1213-015|2619-011;2619-009;2619-010;3323-010|~No direct reports, guides assistants, juniors and project members
 O|To investigate and handle human rights violations, as well as develop plans to reduce violations and to ensure compliance to human rights legislation, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,15,16;N016:15,16;N018:7,8;N021:9,10;N082:5,6,9,10,11,12,15,16,17,18;N107:3,4,5,6,9,10,11,12,17,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Investigate human rights violations|Investigate cases in which a breach of human rights legislation may have occurred in order to identify the problems and determine an appropriate course of action.
 D02|Promote human rights implementation|Promote the implementation of programs which stipulate agreements, binding or non-binding, concerning human rights in order to further improve efforts to decrease discrimination, violence, unjust imprisonment or other human rights violations.
 D03|Facilitate official agreement|Facilitate an official agreement between two disputing parties, ensuring that both parties agree on the resolution which has been decided on, as well as writing the necessary documents and ensuring both parties sign it.
@@ -1373,9 +1601,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Advice or solutions put into use
 K03|Satisfaction of parties, boards, lawyers and authorities
@@ -1386,6 +1626,9 @@ K07|Own assessment and learning plan kept current
 =2619-007|PRO|LEGA|1349-022;1213-015|2611-002;2619-010;2619-003;2422-033|~No direct reports, guides assistants, juniors and project members
 O|To advise a varied array of clients ranging from business, individuals, up to legal firms, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:3,4,5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N082:3,4,5,6,11,12;N107:1,2,3,4,5,6,9,10,11,12,15,16,17,18
+D09|@LEG1
+D10|@LEG2
+D11|@LEG3
 D01|Interpret law|Interpret the law during the investigation of a case in order to know the correct procedures in handling the case, the specific status of the case and the parties involved, the possible outcomes, and how to present the best arguments for the most favourable outcome.
 D02|Ensure law application|Ensure the laws are followed, and where they are broken, that the correct measures are taken to ensure compliance to the law and law enforcement.
 D03|Use consulting techniques|Advise clients in different personal or professional matters.
@@ -1457,9 +1700,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Advice or solutions put into use
 K03|Satisfaction of parties, boards, lawyers and authorities
@@ -1470,6 +1725,9 @@ K07|Own assessment and learning plan kept current
 =2619-008|PRO|LEGA|1349-022;1213-015|2619-010;2619-009;2619-011;2619-013|~No direct reports, guides assistants, juniors and project members
 O|To research pieces of legislations and edit them in order to make them stronger and more clear, so that contracts, mediations, filings and legal records meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,9,10;N016:15,16;N018:7,8;N021:9,10;N082:5,6,9,10,17,18;N107:1,2,3,4,5,6,11,12,13,14,17,18
+D08|@LEG1
+D09|@LEG2
+D10|@LEG3
 D01|Structure information|Organize information using systematic methods such as mental models and according to given standards in order to facilitate user information processing and understanding with respect to the specific requirements and characteristics of the output media.
 D02|Provide written content|Communicate information in written form via digital or print media according to the needs of the target group. Structure the content according to specifications and standards. Apply grammar and spelling rules.
 D03|Manage project information|Provide accurate and relevant information to all the parties involved in a project on time.
@@ -1535,9 +1793,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -1548,6 +1818,9 @@ K07|Own assessment and learning plan kept current
 =2619-009|PRO|LEGA|1349-022;1213-015|2619-011;2619-010;2619-007;2422-033|~No direct reports, guides assistants, juniors and project members
 O|To resolve disputes between two parties by examining the case, interviewing both parties, and advising on a solution which would be the most beneficial for them, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,15,16;N016:15,16;N018:7,8;N021:9,10;N082:1,2,5,6,15,16;N107:1,2,3,4,5,6,9,10,11,12,13,14,15,16,17,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Exercise neutrality in mediation cases|Conserve neutrality and strive to keep a bias-free position in the solution of disputes between parties in mediation cases.
 D02|Listen to the stories of the disputants|Listen to the arguments of the parties involved in disputes in order to clarify misunderstandings and miscommunications among them.
 D03|Draft the rules of the mediation service|Communicate and enforce the rules of mediation for an adequate provision of the service such as taking turns to speak, avoiding interruptions, and having a cooperative attitude.
@@ -1621,9 +1894,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Satisfaction of parties, boards, lawyers and authorities
 K03|Benefits confirmed against cost
@@ -1634,6 +1919,9 @@ K07|Own assessment and learning plan kept current
 =2619-010|PRO|LEGA|1349-022;2619-001|2619-014;2619-009;2619-011;2422-033|~No direct reports, guides assistants, juniors and project members
 O|To ensure the authenticity and legitimacy of official documents such as declarations, certificates, contracts, deeds and purchases, giving sound advice and results that can be used by parties, boards, lawyers and authorities.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,9,10,13,14,15,16;N016:15,16;N018:7,8;N021:9,10;N082:9,10,15,16,17,18;N107:1,2,3,4,5,6,11,12,15,16,17,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Administer oaths|Administer oaths as promises of the veracity of acts in order to be taken as legit facts.
 D02|Take affidavits|Take affidavits and confirm the veracity of the written sworn statements presented by natural persons on a voluntary basis.
 D03|Interpret law|Interpret the law during the investigation of a case in order to know the correct procedures in handling the case, the specific status of the case and the parties involved, the possible outcomes, and how to present the best arguments for the most favourable outcome.
@@ -1711,9 +1999,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -1724,6 +2024,9 @@ K07|Own assessment and learning plan kept current
 =2619-011|PRO|LEGA|1349-022;1213-015|2619-009;2619-010;2619-005;2422-033|~No direct reports, guides assistants, juniors and project members
 O|To resolve disputes between two parties where there is a power imbalance, as an impartial mediator, giving sound advice and results that can be used by parties, boards, lawyers and authorities.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,15,16;N016:15,16;N018:7,8;N021:9,10;N082:5,6,7,8,9,10;N107:1,2,3,4,5,6,11,12,17,18
+D11|@LEG1
+D12|@LEG2
+D13|@LEG3
 D01|Manage contract disputes|Monitor issues that arise between the parties involved in a contract and provide solutions in order to avoid lawsuits.
 D02|Facilitate official agreement|Facilitate an official agreement between two disputing parties, ensuring that both parties agree on the resolution which has been decided on, as well as writing the necessary documents and ensuring both parties sign it.
 D03|Show impartiality|Perform duties for disputing parties or clients based on objective criteria and methods, disregarding prejudice or bias, to make or facilitate objective decisions and outcomes.
@@ -1796,9 +2099,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -1809,6 +2124,9 @@ K07|Own assessment and learning plan kept current
 =2619-012|MGT|LEGA|1349-030;1120-002|2619-001;1213-015;1349-022;1321-026|2619-007;2422-033;2619-002;2619-004
 O|To take responsibility for regulatory and legal affairs in several sectors such as the healthcare, energy and banking industries, so that contracts, mediations, filings and legal records meet targets for service, cost and safety.
 *|N008:9,10;N013:3,4,7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N082:5,6,9,10,11,12;N107:1,2,3,4,5,6,9,10,11,12,13,14,15,16,17,18
+D09|@LEG1
+D10|@LEG2
+D11|@LEG3
 D01|Develop licensing agreements|Compose the conditions and terms related to assigning limited use rights for properties or services.
 D02|Interpret technical requirements|Analyse, understand and apply the information provided regarding technical conditions.
 D03|Support managers|Provide support and solutions to managers and directors in regards with their business needs and requests for the running of a business or the daily operations of a business unit.
@@ -1889,9 +2207,21 @@ L04|@L1
 L05|@L2
 L06|@L3
 L07|@L4
+L08|@L5
+L09|@L6
+L10|@L7
+L11|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -1902,6 +2232,9 @@ K07|Team members with a current assessment and learning plan
 =2619-013|PRO|LEGA|1349-022;1213-015|2619-009;2619-011;2619-010;3323-010|~No direct reports, guides assistants, juniors and project members
 O|To keep a company compliant and support its board, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:3,4,5,6,7,8,15,16;N016:15,16;N018:7,8;N021:9,10;N082:5,6,9,10,11,12,15,16,17,18;N107:7,8,9,10,11,12,15,16,19,20
+D17|@LEG1
+D18|@LEG2
+D19|@LEG3
 D01|Prepare board meetings, minutes and resolutions
 D02|File company returns and registers
 D03|Advise directors on governance duties
@@ -1986,9 +2319,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -1999,6 +2344,9 @@ K07|Own assessment and learning plan kept current
 =2619-014|PRO|LEGA|1349-022;1213-015|2619-010;2619-011;2619-009;2619-013|~No direct reports, guides assistants, juniors and project members
 O|To certify documents and signatures, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8,9,10,11,12;N016:15,16;N018:7,8;N021:9,10;N082:1,2,5,6,15,16;N107:3,4,5,6,9,10,11,12,17,18
+D17|@LEG1
+D18|@LEG2
+D19|@LEG3
 D01|Verify identity and willingness of signers
 D02|Certify documents, copies and oaths
 D03|Keep the notarial register
@@ -2079,9 +2427,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Filings and agreements completed on date
 K02|Advice or solutions put into use
 K03|Satisfaction of parties, boards, lawyers and authorities
@@ -2092,6 +2452,9 @@ K07|Own assessment and learning plan kept current
 =2621-001|PRO|ADMI|1431-001;1349-018|2622-002;2621-003;2621-008;4311-003|~No direct reports, guides assistants, juniors and project members
 O|To assess, collect, organize, preserve and provide access to records and archives, giving sound advice and results that can be used by visitors, researchers and lenders.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N104:5,6,9,10;N117:1,2,3,4,5,6,7,8,9,10;N118:11,12,13,14,17,18
+D09|@ADM1
+D10|@ADM2
+D11|@ADM3
 D01|Facilitate access to information|Prepare documents for archiving; ensure that the information can easily be accessed at all times.
 D02|Create semantic trees|Create coherent lists and hierarchies of concepts and terms to ensure consistent indexing in knowledge organization systems.
 D03|Study a collection|Research and trace the origins and the historical significance of collections and archive content.
@@ -2165,9 +2528,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items catalogued and preserved
 K02|Satisfaction of visitors, researchers and lenders
 K03|Benefits confirmed against cost
@@ -2178,6 +2553,9 @@ K07|Own assessment and learning plan kept current
 =2621-002|MGT|ADMI|1349-018;1120-007|2621-004;2621-005;2622-001;1321-026|2621-008;2621-009
 O|To ensure the care and preservation of objects within cultural institutions, like museums, libraries, and archives, and be accountable for people, cost, quality and results of the area.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N104:5,6,9,10;N117:3,4,7,8,9,10,11,12,20;N118:1,2,17,18,19,20
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Assess museum object condition|Work together with the collection manager or restorer, to evaluate and document the condition of a museum object for a loan or an exhibition.
 D02|Create collection conservation plan|Create a comprehensive, high-level overview conservation plan for the collection.
 D03|Monitor museum environment|Monitor and document environmental conditions in a museum, in storage as well as exhibition facilities. Make sure an adapted and stable climate is guaranteed.
@@ -2259,9 +2637,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items catalogued and preserved
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -2272,6 +2662,9 @@ K07|Team members with a current assessment and learning plan
 =2621-003|PRO|ADMI|1431-001;1349-018|2621-006;2621-007;2621-001;4416-002|~No direct reports, guides assistants, juniors and project members
 O|To organize and valorise works of art, buildings, books and furniture, so that catalogued collections, exhibitions and archives meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N104:1,2;N117:1,2,3,4,5,6,9,10,17,18;N118:5,6,13,14,17,18
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Examine conservation issues|Assess the nature of the object to be conserved or restored, and examine the causes of any deterioration.
 D02|Create collection conservation plan|Create a comprehensive, high-level overview conservation plan for the collection.
 D03|Provide conservation advice|Formulating guidelines for object care, preservation and maintenance, and providing professional advice on possible restoration work to be done.
@@ -2346,9 +2739,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items catalogued and preserved
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -2359,6 +2764,9 @@ K07|Own assessment and learning plan kept current
 =2621-004|MGT|ADMI|1349-018;1120-007|2621-002;2621-005;2622-001;1321-026|2621-006;2621-001;2621-007;2621-003
 O|To ensure the care and preservation of a cultural institution and the archives within, and be accountable for people, cost, quality and results of the area.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N104:5,6,9,10;N117:1,2,3,4,7,8,9,10,11,12;N118:1,2,17,18,19,20
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Respect cultural differences in the field of exhibition|Respect cultural differences when creating artistic concepts and exhibitions. Collaborate with international artists, curators, museums and sponsors.
 D02|Monitor artistic activities|Monitor all the activities of an artistic organization.
 D03|Create collection conservation plan|Create a comprehensive, high-level overview conservation plan for the collection.
@@ -2441,9 +2849,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items catalogued and preserved
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -2454,6 +2874,9 @@ K07|Team members with a current assessment and learning plan
 =2621-005|MGT|ADMI|1349-018;1120-007|2621-002;2621-004;2622-001;1211-006|2621-006;2621-008;2621-007;2621-003
 O|To take responsibility for all programmes, activities, studies and research concerning the presentation of the cultural venue's artefacts or programme to current and prospective visitors, so that catalogued collections, exhibitions and archives meet targets for service, cost and safety.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N104:5,6,15,16;N117:1,2,3,4,5,6,9,10,13,14,17,18;N118:1,2,7,8,17,18
+D09|@ADM1
+D10|@ADM2
+D11|@ADM3
 D01|Promote cultural venue events|Work together with museum or any art facility staff to develop and promote its events and programme.
 D02|Plan art educational activities|Plan and implement artistic facilities, performance, venues and museum-related educational activities and events.
 D03|Develop outreach training plans|Develop training plans for outreach and visitor service assistants, guides and volunteers.
@@ -2529,9 +2952,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items catalogued and preserved
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -2542,6 +2977,9 @@ K07|Team members with a current assessment and learning plan
 =2621-006|PRO|ADMI|2621-004;1431-001|2621-007;2621-003;2621-008;4416-002|~No direct reports, guides assistants, juniors and project members
 O|To organize and display artworks and artefacts, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N104:5,6,15,16;N117:3,4,5,6,9,10,17,18,20;N118:1,2,17,18,19,20
+D14|@ADM1
+D15|@ADM2
+D16|@ADM3
 D01|Organize an exhibition|Organize and structure an exhibition in a strategic way, making the artworks more accessible to public.
 D02|Advertise an art collection|Write catalogues, research documents, articles, reports, policies, standards and project grant proposals.
 D03|Present exhibition|Present an exhibition and give educational lectures in a comprehensible way that is attractive to the public.
@@ -2621,9 +3059,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items catalogued and preserved
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -2634,6 +3084,9 @@ K07|Own assessment and learning plan kept current
 =2621-007|PRO|ADMI|1431-001;1349-018|2621-006;2621-008;2621-003;4416-002|~No direct reports, guides assistants, juniors and project members
 O|To organize, manage and document movement of museum artefacts to and from storage, display and exhibitions, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N104:15,16;N117:1,2,3,4,5,6,9,10,17,18;N118:1,2,3,4,5,6
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Supervise artefact movement|Oversee the transport and relocation of museum artefacts and ensure their security.
 D02|Manage loans|Evaluate and approve or reject commercial, real state or credit loans. Follow up their status and advice borrowers on financial status and payment methods.
 D03|Work independently on exhibitions|Work autonomously on the development of a framework for artistic projects such as locations and workflows.
@@ -2710,9 +3163,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items catalogued and preserved
 K02|Advice or solutions put into use
 K03|Satisfaction of visitors, researchers and lenders
@@ -2723,6 +3188,9 @@ K07|Own assessment and learning plan kept current
 =2621-008|PRO|ADMI|2621-002;1349-018|2621-007;2621-006;2621-003;4311-003|~No direct reports, guides assistants, juniors and project members
 O|To perform and/or manage the curatorial, preparatory and clerical work in general museums, botanical gardens, art galleries, fine arts related collections, aquariums or similar areas, giving sound advice and results that can be used by visitors, researchers and lenders.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N104:9,10,15,16;N117:1,2,3,4,5,6,7,8,9,10;N118:7,8,17,18,19,20
+D17|@ADM1
+D18|@ADM2
+D19|@ADM3
 D01|Study a collection|Research and trace the origins and the historical significance of collections and archive content.
 D02|Maintain catalogue collection|Describe, inventorise and catalogue items in a collection.
 D03|Monitor museum environment|Monitor and document environmental conditions in a museum, in storage as well as exhibition facilities. Make sure an adapted and stable climate is guaranteed.
@@ -2805,9 +3273,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items catalogued and preserved
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -2818,6 +3298,9 @@ K07|Own assessment and learning plan kept current
 =2621-009|PRO|ADMI|2621-002;1431-001|2621-007;2621-003;2621-001;3512-005|~No direct reports, guides assistants, juniors and project members
 O|To take responsibility for the maintenance of a wide variety of records relating to animals and their care in zoological collections, giving sound advice and results that can be used by visitors, researchers and lenders.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N104:9,10;N117:1,2,3,4,9,10,13,14,17,18;N118:1,2,3,4,5,6
+D09|@ADM1
+D10|@ADM2
+D11|@ADM3
 D01|Manage data collection systems|Develop and manage methods and strategies used to maximize data quality and statistical efficiency in the collection of data, in order to ensure the gathered data are optimized for further processing.
 D02|Maintain data entry requirements|Uphold conditions for data entry. Follow procedures and apply data program techniques.
 D03|Ensure cross-department cooperation|Guarantee communication and cooperation with all the entities and teams in a given organization, according to the company strategy.
@@ -2888,9 +3371,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items catalogued and preserved
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -2901,6 +3396,9 @@ K07|Own assessment and learning plan kept current
 =2622-001|MGT|ADMI|1120-012;1120-007|2621-002;1211-006;1212-002|2622-002
 O|To take responsibility for systems that provide information to people, in line with strategy, budget and the law.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N059:3,4,7,8,19,20;N062:11,12;N104:1,2,3,4,5,6,7,8,15,16
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Cooperate to resolve information issues|Meet up and communicate with managers, salesmen, and others to facilitate cooperation and resolve problems.
 D02|Manage information access aids|Develop and maintain information access aids such as databases, digital bibliographies, web pages, software programs and online tutorials.
 D03|Develop solutions to information issues|Analyse information needs and challenges to develop effective technological solutions.
@@ -2980,9 +3478,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Requests answered and loans returned
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -2993,6 +3503,9 @@ K07|Team members with a current assessment and learning plan
 =2622-002|PRO|ADMI|1349-016;2622-001|2621-001;2621-003;3512-005;4311-003|~No direct reports, guides assistants, juniors and project members
 O|To manage libraries and perform related library services, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N059:3,4,7,8,17,18;N062:11,12;N104:1,2,5,6,9,10,11,12,15,16
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Evaluate information services using metrics|Use bibliometrics, webometrics and web metrics to evaluate information services.
 D02|Provide library information|Explain the use of library services, resources and equipment; provide information about library customs.
 D03|Develop solutions to information issues|Analyse information needs and challenges to develop effective technological solutions.
@@ -3068,9 +3581,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Requests answered and loans returned
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -3081,6 +3606,9 @@ K07|Own assessment and learning plan kept current
 =2631-001|PRO|SCIE|1223-009;1223-014|2631-005;2631-004;2631-003;2120-008|~No direct reports, guides assistants, juniors and project members
 O|To develop economic strategies, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N043:13,14;N060:1,2,7,8,11,12,13,14,15,16;N104:1,2,3,4,5,6
+D09|@RND1
+D10|@RND2
+D11|@RND3
 D01|Monitor national economy|Supervise the economy of a country and their financial institutions such as banks and other credit institutions.
 D02|Advise on economic development|Advise organizations and institutions on the factors and steps they could take which would promote and ensure economic stability and growth.
 D03|Maintain relations with local representatives|Maintain good relations with representatives of the local scientific, economic and civil society.
@@ -3150,9 +3678,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies delivered and used in decisions
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -3163,6 +3703,9 @@ K07|Own assessment and learning plan kept current
 =2631-002|PRO|SCIE|1223-009;1349-028|2631-003;2632-008;2633-004;2422-035|~No direct reports, guides assistants, juniors and project members
 O|To perform research and develop theories in the field of economics, whether for microeconomic or macroeconomic analysis, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N043:7,8,11,12,17,18;N060:1,2,7,8,11,12,13,14,15,16;N104:5,6,9,10,15,16
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Conduct qualitative research|Gather relevant information by applying systematic methods, such as interviews, focus groups, text analysis, observations and case studies.
 D02|Apply statistical analysis techniques|Use models (descriptive or inferential statistics) and techniques (data mining or machine learning) for statistical analysis and ICT tools to analyse data, uncover correlations and forecast trends.
 D03|Apply for research funding|Identify key relevant funding sources and prepare research grant application in order to obtain funds and grants.
@@ -3245,9 +3788,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies delivered and used in decisions
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -3258,6 +3813,9 @@ K07|Own assessment and learning plan kept current
 =2631-003|PRO|SCIE|1223-009;1349-028|2631-002;2631-004;2631-001;2120-008|~No direct reports, guides assistants, juniors and project members
 O|To conduct research on topics regarding economy, organizations, and strategy, so that economic studies, forecasts and advice meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N043:11,12,13,14,17,18;N060:1,2,7,8,11,12,13,14,15,16;N104:5,6,9,10,11,12
+D10|@RND1
+D11|@RND2
+D12|@RND3
 D01|Advise on economic development|Advise organizations and institutions on the factors and steps they could take which would promote and ensure economic stability and growth.
 D02|Apply statistical analysis techniques|Use models (descriptive or inferential statistics) and techniques (data mining or machine learning) for statistical analysis and ICT tools to analyse data, uncover correlations and forecast trends.
 D03|Apply scientific methods|Apply scientific methods and techniques to investigate phenomena, by acquiring new knowledge or correcting and integrating previous knowledge.
@@ -3330,9 +3888,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies delivered and used in decisions
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -3343,6 +3913,9 @@ K07|Own assessment and learning plan kept current
 =2631-004|PRO|SCIE|1223-009;1223-003|2631-001;2631-006;2631-003;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To research economic developments and advise on economic problems, so that economic studies, forecasts and advice meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N043:13,14;N060:1,2,7,8,11,12,13,14,15,16;N104:1,2,5,6,9,10
+D10|@RND1
+D11|@RND2
+D12|@RND3
 D01|Advise on economic development|Advise organizations and institutions on the factors and steps they could take which would promote and ensure economic stability and growth.
 D02|Carry out statistical forecasts|Undertake a systematic statistical examination of data representing past observed behaviour of the system to be forecast, including observations of useful predictors outside the system.
 D03|Supervise advocacy work|Manage the aim to influence political, economic and social decisions. Make sure ethics and policies are followed.
@@ -3419,9 +3992,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies delivered and used in decisions
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -3432,6 +4017,9 @@ K07|Own assessment and learning plan kept current
 =2631-005|PRO|SCIE|1223-009;1349-028|2631-001;2631-004;2631-002;2422-035|~No direct reports, guides assistants, juniors and project members
 O|To outline and implement policies for the improvement of a community's, government's or institution's economic growth and stability, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N043:13,14;N060:1,2,9,10,13,14,15,16,17,18;N104:1,2,5,6,9,10
+D12|@RND1
+D13|@RND2
+D14|@RND3
 D01|Advise on economic development|Advise organizations and institutions on the factors and steps they could take which would promote and ensure economic stability and growth.
 D02|Maintain relations with local representatives|Maintain good relations with representatives of the local scientific, economic and civil society.
 D03|Manage government-funded programmes
@@ -3505,9 +4093,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies delivered and used in decisions
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -3518,6 +4118,9 @@ K07|Own assessment and learning plan kept current
 =2631-006|PRO|SCIE|1223-009;1349-028|2631-004;2631-001;2631-002;2422-035|~No direct reports, guides assistants, juniors and project members
 O|To research and develop taxation policies and legislation in order to improve and develop tax policies, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N043:13,14;N060:1,2,7,8,11,12,13,14,15,16;N104:1,2,5,6,9,10,13,14
+D09|@RND1
+D10|@RND2
+D11|@RND3
 D01|Research taxation procedures|Research the procedures which regulate taxation activities such as the procedures involved in the calculation of tax for organizations or individuals, the taxation handling and inspection process, and tax returns processes.
 D02|Supervise advocacy work|Manage the aim to influence political, economic and social decisions. Make sure ethics and policies are followed.
 D03|Forecast account metrics|Make predictions on the movement of account measurements and data which give insight into an organization's financial state in order to aid analyses and evaluate potential risks.
@@ -3586,9 +4189,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies delivered and used in decisions
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -3599,6 +4214,9 @@ K07|Own assessment and learning plan kept current
 =2632-001|PRO|SCIE|1223-009;1349-028|2632-007;2632-006;2632-003;2120-008|~No direct reports, guides assistants, juniors and project members
 O|To research all aspects of life pertaining to humans, giving sound advice and results that can be used by communities, heritage bodies and researchers.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,11,12,15,16;N099:5,6,13,14,15,16,19,20;N105:1,2,7,8,9,10,13,14,17,18
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Research human behaviour|Analyse, study, and explain human behaviour, uncover the reasons why individuals and groups behave as they do, and look for patterns in order to predict future behaviour.
 D02|Study cultures
 D03|Apply for research funding|Identify key relevant funding sources and prepare research grant application in order to obtain funds and grants.
@@ -3677,9 +4295,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies completed and findings shared
 K02|Advice or solutions put into use
 K03|Satisfaction of communities, heritage bodies and researchers
@@ -3690,6 +4320,9 @@ K07|Own assessment and learning plan kept current
 =2632-002|PRO|SCIE|1223-009;1349-028|2632-003;2632-006;2632-008;2120-008|~No direct reports, guides assistants, juniors and project members
 O|To research the different aspects of the planning, collecting, creating, organizing, preserving, using, evaluating and exchanging information through verbal or non-verbal communication, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,11,12,15,16;N099:3,4,5,6,13,14,15,16,19,20;N105:1,2,5,6,9,10,13,14,15,16
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Conduct qualitative research|Gather relevant information by applying systematic methods, such as interviews, focus groups, text analysis, observations and case studies.
 D02|Analyse the comments of selected audiences|Identify and summarize recurring and distinctive elements in comments from selected, trusted audiences.
 D03|Apply for research funding|Identify key relevant funding sources and prepare research grant application in order to obtain funds and grants.
@@ -3770,9 +4403,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies completed and findings shared
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -3783,6 +4428,9 @@ K07|Own assessment and learning plan kept current
 =2632-003|PRO|SCIE|1223-009;1349-028|2632-002;2632-006;2632-001;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To research the role and impact that media has on the society, giving sound advice and results that can be used by communities, heritage bodies and researchers.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,11,12,15,16;N099:3,4,5,6,13,14,15,16,19,20;N105:1,2,9,10,13,14,15,16,19,20
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Perform background research on writing subject|Run thorough background research on writing subject; desk-based research as well as site visits and interviews.
 D02|Read books
 D03|Apply for research funding|Identify key relevant funding sources and prepare research grant application in order to obtain funds and grants.
@@ -3864,9 +4512,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies completed and findings shared
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -3877,6 +4537,9 @@ K07|Own assessment and learning plan kept current
 =2632-004|PRO|SCIE|1223-009;1349-028|2632-007;2632-002;2632-006;2422-035|~No direct reports, guides assistants, juniors and project members
 O|To research and study past civilisations and settlements through collecting and inspecting material remains, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,11,12,15,16;N099:3,4,5,6,13,14,15,16,19,20;N105:1,2,5,6,9,10,13,14,15,16
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Do historical research|Use scientific methods to research history and culture.
 D02|Apply for research funding|Identify key relevant funding sources and prepare research grant application in order to obtain funds and grants.
 D03|Evaluate research activities|Review proposals, progress, impact and outcomes of peer researchers, including through open peer review.
@@ -3956,9 +4619,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies completed and findings shared
 K02|Satisfaction of communities, heritage bodies and researchers
 K03|Benefits confirmed against cost
@@ -3969,6 +4644,9 @@ K07|Own assessment and learning plan kept current
 =2632-005|PRO|SCIE|1223-009;1349-028|2632-006;2632-008;2632-003;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To research, observe and describe human behaviour in society, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,13,14,15,16;N099:1,2,5,6,13,14,15,16,19,20;N105:1,2,9,10,13,14,17,18,19,20
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Research human behaviour|Analyse, study, and explain human behaviour, uncover the reasons why individuals and groups behave as they do, and look for patterns in order to predict future behaviour.
 D02|Provide clinical psychological counselling|Provide clinical psychological counselling in relation to health impairments, their conditions and the possibilities for change.
 D03|Apply for research funding|Identify key relevant funding sources and prepare research grant application in order to obtain funds and grants.
@@ -4049,9 +4727,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies completed and findings shared
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -4062,6 +4752,9 @@ K07|Own assessment and learning plan kept current
 =2632-006|PRO|SCIE|1223-009;1349-028|2632-002;2632-005;2632-003;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To study conditions pertaining to humans such as the social and psychological aspects that could lead them to commit criminal acts, giving sound advice and results that can be used by communities, heritage bodies and researchers.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,13,14,15,16;N099:13,14,15,16,19,20;N105:7,8,9,10,13,14,17,18,19,20
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Review criminal acts|Analyse illegal acts committed by individuals in order to uncover a pattern of action, motive, and demographics.
 D02|Apply knowledge of human behaviour|Practice principles related to group behaviour, trends in society, and influence of societal dynamics.
 D03|Conduct forensic evaluations|Participate in evaluations required to attest the presence and severity of a mental illness, according to the requirements of a criminal or civil court.
@@ -4142,9 +4835,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies completed and findings shared
 K02|Satisfaction of communities, heritage bodies and researchers
 K03|Benefits confirmed against cost
@@ -4155,6 +4860,9 @@ K07|Own assessment and learning plan kept current
 =2632-007|PRO|SCIE|1223-009;1349-028|2632-001;2632-006;2632-008;2422-035|~No direct reports, guides assistants, juniors and project members
 O|To study human and physical geography and explain how people and places affect each other, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,13,14,15,16;N099:13,14,15,16,19,20;N105:1,2,5,6,9,10,13,14,17,18
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Conduct public surveys|Conduct the procedures of a public survey from the initial formulation and compilation of the questions, identifying the target audience, managing the survey method and operations, managing the processing of acquired data, and analysing the results.
 D02|Collect data using GPS|Gather data in the field using Global Positioning System (GPS) devices.
 D03|Apply statistical analysis techniques|Use models (descriptive or inferential statistics) and techniques (data mining or machine learning) for statistical analysis and ICT tools to analyse data, uncover correlations and forecast trends.
@@ -4235,9 +4943,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies completed and findings shared
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -4248,6 +4968,9 @@ K07|Own assessment and learning plan kept current
 =2632-008|PRO|SCIE|1223-009;1349-028|2632-010;2632-005;2632-006;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To focus their research on explaining social behaviour and the way people have organized themselves as a society, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,3,4,13,14;N099:3,4,5,6,13,14,15,16,19,20;N105:7,8,11,12,13,14,15,16,17,18
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Observe human behaviour|Make detailed notes while observing how humans interact with and react to each other, objects, concepts, ideas, beliefs, and systems in order to uncover patterns and trends.
 D02|Conduct qualitative research|Gather relevant information by applying systematic methods, such as interviews, focus groups, text analysis, observations and case studies.
 D03|Study human societies|Gather and analyse data in order to examine how humans respond to change, how power systems come into place, how cultural movements arise, etc.
@@ -4328,9 +5051,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies completed and findings shared
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -4341,6 +5076,9 @@ K07|Own assessment and learning plan kept current
 =2632-009|PRO|SCIE|1223-009;1349-028|2632-006;2632-008;2632-002;2120-008|~No direct reports, guides assistants, juniors and project members
 O|To manage research projects aiming to investigate and provide reports on social issues, giving sound advice and results that can be used by communities, heritage bodies and researchers.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:11,12,15,16,17,18;N099:3,4,5,6,13,14,15,16,19,20;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Carry out social work research|Initiate and design research to assess social problems and evaluate social work interventions. Use statistical sources to connect the individual data with more aggregated categories and interpret data relating to the social context.
 D02|Manage research data|Produce and analyse scientific data originating from qualitative and quantitative research methods. Store and maintain the data in research databases. Support the re-use of scientific data and be familiar with open data management principles.
 D03|Plan research process|Outline the research methodologies and schedule in order to ensure that the research can be thoroughly and efficiently executed and that the objectives can be met in a timely manner.
@@ -4425,9 +5163,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies completed and findings shared
 K02|Satisfaction of communities, heritage bodies and researchers
 K03|Benefits confirmed against cost
@@ -4438,6 +5188,9 @@ K07|Own assessment and learning plan kept current
 =2632-010|PRO|SCIE|1223-009;1349-028|2632-008;2632-006;2632-007;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To study death and the dying in a variety of scientific fields such as psychology, sociology, physiology and anthropology, giving sound advice and results that can be used by communities, heritage bodies and researchers.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,11,12,15,16;N099:3,4,13,14,15,16,19,20;N105:1,2,5,6,9,10,13,14,15,16
+D16|@RND1
+D17|@RND2
+D18|@RND3
 D01|Develop scientific theories|Formulate scientific theories based on empirical observations, gathered data and theories of other scientists.
 D02|Identify research topics|Determine issues on social, economic or political level in order to explore them and to do research on them.
 D03|Develop professional network with researchers and scientists|Develop alliances, contacts or partnerships, and exchange information with others. Foster integrated and open collaborations where different stakeholders co-create shared value research and innovations.
@@ -4517,9 +5270,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies completed and findings shared
 K02|Advice or solutions put into use
 K03|Satisfaction of communities, heritage bodies and researchers
@@ -4530,6 +5295,9 @@ K07|Own assessment and learning plan kept current
 =2632-011|PRO|SCIE|1223-009;1349-028|2632-001;2632-009;2632-006;2120-008|~No direct reports, guides assistants, juniors and project members
 O|To promote equal access and protection, so that field studies, reports and social insight meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,3,4,5,6;N099:15,16;N105:1,2,5,6,7,8,9,10,13,14,15,16
+D14|@RND1
+D15|@RND2
+D16|@RND3
 D01|Study barriers faced by women and other groups
 D02|Review programmes for equal access
 D03|Train teams on inclusion and protection
@@ -4606,9 +5374,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Studies completed and findings shared
 K02|Advice or solutions put into use
 K03|Satisfaction of communities, heritage bodies and researchers
@@ -4619,6 +5399,9 @@ K07|Own assessment and learning plan kept current
 =2633-001|PRO|SCIE|1223-009;1349-028|2633-004;2633-003;2632-004;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To research, analyze, interpret, and present the past of human societies, so that histories, analyses and published work meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,11,12,15,16;N104:5,6,9,10,11,12,15,16,17,18;N120:7,8,15,16
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Do historical research|Use scientific methods to research history and culture.
 D02|Consult information sources
 D03|Apply for research funding|Identify key relevant funding sources and prepare research grant application in order to obtain funds and grants.
@@ -4699,9 +5482,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works published and advice delivered
 K02|Advice or solutions put into use
 K03|Satisfaction of publishers, students and public institutions
@@ -4712,6 +5507,9 @@ K07|Own assessment and learning plan kept current
 =2633-002|PRO|SCIE|1223-009;1349-028|2633-001;2633-003;2633-004;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To trace history and lineages of families, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,11,12,15,16;N104:1,2,3,4,7,8,9,10,15,16;N120:7,8,13,14,15,16
+D09|@RND1
+D10|@RND2
+D11|@RND3
 D01|Research family histories|Determine history of a family and its family tree by researching into existing genealogical databases, conducting interviews and performing qualitative research into reliable sources.
 D02|Interpret pedigree charts|Construct and interpret diagrams that show the occurrence and appearance of a particular gene and its ancestors from one generation to the next.
 D03|Inspect data|Analyse, transform and model data in order to discover useful information and to support decision-making.
@@ -4781,9 +5579,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works published and advice delivered
 K02|Satisfaction of publishers, students and public institutions
 K03|Benefits confirmed against cost
@@ -4794,6 +5604,9 @@ K07|Own assessment and learning plan kept current
 =2633-003|PRO|SCIE|1223-009;1349-028|2633-001;2633-004;2632-007;2120-008|~No direct reports, guides assistants, juniors and project members
 O|To study and argument over general and structural problems pertaining to society, humans and individuals, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,11,12,15,16;N104:5,6,9,10,11,12,15,16,17,18;N120:7,8,15,16
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Present arguments persuasively|Present arguments during a negotiation or debate, or in written form, in a persuasive manner in order to obtain the most support for the case the speaker or writer represents.
 D02|Mentor individuals|Mentor individuals by providing emotional support, sharing experiences and giving advice to the individual to help them in their personal development, as well as adapting the support to the specific needs of the individual and heeding their requests and expectations.
 D03|Manage findable accessible interoperable and reusable data|Produce, describe, store, preserve and (re) use scientific data based on FAIR (Findable, Accessible, Interoperable, and Reusable) principles, making data as open as possible, and as closed as necessary.
@@ -4872,9 +5685,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works published and advice delivered
 K02|Satisfaction of publishers, students and public institutions
 K03|Benefits confirmed against cost
@@ -4885,6 +5710,9 @@ K07|Own assessment and learning plan kept current
 =2633-004|PRO|SCIE|1223-009;1349-028|2632-006;2633-001;2120-002;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To study political behaviour, activity and systems, including the elements that fall therein, so that histories, analyses and published work meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N060:1,2,13,14,15,16;N104:1,2,5,6,9,10,11,12,15,16,17,18;N120:7,8,15,16
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Develop professional network with researchers and scientists|Develop alliances, contacts or partnerships, and exchange information with others. Foster integrated and open collaborations where different stakeholders co-create shared value research and innovations.
 D02|Apply statistical analysis techniques|Use models (descriptive or inferential statistics) and techniques (data mining or machine learning) for statistical analysis and ICT tools to analyse data, uncover correlations and forecast trends.
 D03|Manage findable accessible interoperable and reusable data|Produce, describe, store, preserve and (re) use scientific data based on FAIR (Findable, Accessible, Interoperable, and Reusable) principles, making data as open as possible, and as closed as necessary.
@@ -4966,9 +5794,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works published and advice delivered
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -4979,6 +5819,9 @@ K07|Own assessment and learning plan kept current
 =2634-001|PRO|SCIE|~Head of psychology services;1342-005|2634-006;2634-002;2634-005;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To prepare individuals for polygraph testing, conduct the polygraph exam and interpret the results, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:5,6,9,10,13,14;N129:11,12;N130:5,6,11,12,13,14,15,16,19,20
+D12|@RND1
+D13|@RND2
+D14|@RND3
 D01|Conduct research interview|Use professional researching and interviewing methods and techniques to gather relevant data, facts or information, to gain new insights and to fully comprehend the message of the interviewee.
 D02|Manage tests|Develop, administer and evaluate a specific set of tests relevant to the organization's activities and customers.
 D03|Observe human behaviour|Make detailed notes while observing how humans interact with and react to each other, objects, concepts, ideas, beliefs, and systems in order to uncover patterns and trends.
@@ -5053,9 +5896,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients or cases with goals met
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -5066,6 +5921,9 @@ K07|Own assessment and learning plan kept current
 =2634-002|PRO|SCIE|~Head of psychology services;1342-005|2634-003;2634-005;2634-004;2422-035|~No direct reports, guides assistants, juniors and project members
 O|To study the behaviour and mental processes in humans, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,13,14,15,16,17,18;N129:5,6,15,16,17,18;N130:5,6,7,8,11,12,15,16,19,20
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Work with patterns of psychological behaviour|Work with the patterns of a patient or client's psychological behaviour, which may be outside of their conscious awareness, such as non-verbal and pre-verbal patterns, clinical processes of defence mechanisms, resistances, transference and counter-transference.
 D02|Identify mental health issues|Recognize and critically evaluate any possible mental health/illness issues.
 D03|Conduct forensic evaluations|Participate in evaluations required to attest the presence and severity of a mental illness, according to the requirements of a criminal or civil court.
@@ -5148,9 +6006,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients or cases with goals met
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -5161,6 +6031,9 @@ K07|Own assessment and learning plan kept current
 =2634-003|PRO|SCIE|~Head of psychology services;1342-005|2634-005;2634-006;2634-002;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To diagnose, rehabilitate, and support individuals affected by mental, emotional, and behavioural disorders and problems as well as mental changes and pathogenic conditions through use of cognitive tools and appropriate intervention, so that assessments, therapy and behaviour studies meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,13,14,15,16,17,18;N129:11,12,15,16;N130:1,2,5,6,7,8,11,12,17,18,19,20
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Diagnose mental disorders|Formulate a diagnosis for people with a variety of issues and mental disorders, ranging from short-term personal and emotional problems to severe, chronic mental conditions, recognizing and critically evaluating any possible mental health issues.
 D02|Support patients to understand their conditions|Facilitate the process of self-discovery for the healthcare user, helping them to learn about their condition and become more aware of and in control of moods, feelings, thoughts, behaviour, and their origins. Help the healthcare user learn to manage problems and difficulties with greater resilience.
 D03|Apply clinical psychological treatment|Apply clinical psychological treatment for people of all ages and groups based on clinical psychological assessment.
@@ -5249,9 +6122,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients or cases with goals met
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -5262,6 +6147,9 @@ K07|Own assessment and learning plan kept current
 =2634-004|PRO|SCIE|~Head of psychology services;1342-005|2634-002;2634-003;2634-005;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To support learners with psychological and emotional needs in schools, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,15,16,19,20;N129:11,12,15,16;N130:5,6,11,12,15,16,17,18,19,20
+D12|@RND1
+D13|@RND2
+D14|@RND3
 D01|Consult student's support system|Communicate with multiple parties, including teachers and the family of the student, to discuss the student's behaviour or academic performance.
 D02|Perform educational testing|Carry out psychological and educational tests on the personal interests, personality, cognitive capabilities, or language or mathematic skills of a student.
 D03|Interpret psychological tests|Interpret psychological tests in order to obtain information on patients' intelligence, achievements, interests, and personality.
@@ -5337,9 +6225,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients or cases with goals met
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -5350,6 +6250,9 @@ K07|Own assessment and learning plan kept current
 =2634-005|PRO|SCIE|~Head of psychology services;1342-005|2634-003;2634-002;2634-004;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To deal with the various aspects of health related behaviour of individuals and groups, by helping individuals or groups prevent illness and promote healthy behaviours by also providing counseling services, so that assessments, therapy and behaviour studies meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,15,16;N129:1,2,11,12,15,16;N130:3,4,5,6,7,8,9,10,11,12,15,16,17,18,19,20
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Analyse health damaging behaviours|Examine behaviours that may be damaging to an individual's health, such as smoking, drug abuse, or poor diet. Use psychological theories and interventions for primary prevention and health related behavioural change.
 D02|Analyse psychological aspects of illness|Analyse the psychological impact of illness on individuals, close ones, and caregivers and use psychological interventions to promote self-management, helping patients cope with pain or illness, improve their quality of life and mitigate the effects of disability and handicap.
 D03|Encourage healthy behaviours|Encourage the adoption of healthy behaviours such as exercise, a healthy diet, oral hygiene, health checks and preventative medical screenings.
@@ -5436,9 +6339,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients or cases with goals met
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -5449,6 +6364,9 @@ K07|Own assessment and learning plan kept current
 =2634-006|PRO|SCIE|~Head of psychology services;1342-005|2634-003;2634-005;2634-002;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To assist and treat healthcare users with varying degrees of psychological, psychosocial, or psychosomatic behavioural disorders and pathogenic conditions by means of psychotherapeutic methods, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,11,12,15,16;N129:15,16;N130:5,6,7,8,11,12,17,18,19,20
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Work with healthcare users under medication|Work with healthcare users who are using prescribed medications and other drugs.
 D02|Conceptualize healthcare user's needs|Get an idea of what the healthcare use needs are and visualize the case, the possible solutions, and treatments to be applied.
 D03|Encourage healthcare user's self-monitoring
@@ -5536,9 +6454,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients or cases with goals met
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -5549,6 +6479,9 @@ K07|Own assessment and learning plan kept current
 =2634-007|PRO|SCIE|~Head of psychology services;1342-005|2634-002;2634-005;2634-004;2422-035|~No direct reports, guides assistants, juniors and project members
 O|To apply psychology to selection, work and wellbeing, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:5,6,13,14,15,16;N129:11,12;N130:1,2,5,6,7,8,11,12,15,16
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Design selection tests and job profiles
 D02|Measure engagement and workload
 D03|Coach leaders and teams on work behaviour
@@ -5631,9 +6564,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients or cases with goals met
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -5728,9 +6673,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -5824,9 +6781,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -5922,9 +6891,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -6016,9 +6997,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -6111,9 +7104,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -6208,9 +7213,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -6303,9 +7320,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Advice or solutions put into use
 K03|Satisfaction of clients, families, courts and support agencies
@@ -6404,9 +7433,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -6502,9 +7543,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -6602,9 +7655,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -6704,9 +7769,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Satisfaction of clients, families, courts and support agencies
 K03|Benefits confirmed against cost
@@ -6800,9 +7877,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -6901,9 +7990,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Advice or solutions put into use
 K03|Satisfaction of clients, families, courts and support agencies
@@ -7001,9 +8102,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -7101,9 +8214,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -7199,9 +8324,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -7299,9 +8436,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -7402,9 +8551,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -7502,9 +8663,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Advice or solutions put into use
 K03|Satisfaction of clients, families, courts and support agencies
@@ -7600,9 +8773,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -7701,9 +8886,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Advice or solutions put into use
 K03|Satisfaction of clients, families, courts and support agencies
@@ -7800,9 +8997,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -7898,9 +9107,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -8001,9 +9222,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -8101,9 +9334,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -8201,9 +9446,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -8299,9 +9556,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -8401,9 +9670,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -8487,9 +9768,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -8589,9 +9882,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -8692,9 +9997,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Injuries and overdue safety actions in the team
 K03|Reject, rework or complaint rate of the team
@@ -8793,9 +10110,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Advice or solutions put into use
 K03|Satisfaction of clients, families, courts and support agencies
@@ -8893,9 +10222,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Satisfaction of clients, families, courts and support agencies
 K03|Benefits confirmed against cost
@@ -8996,9 +10337,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Satisfaction of clients, families, courts and support agencies
 K03|Benefits confirmed against cost
@@ -9097,9 +10450,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -9189,9 +10554,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Advice or solutions put into use
 K03|Satisfaction of clients, families, courts and support agencies
@@ -9266,9 +10643,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -9359,9 +10748,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -9439,9 +10840,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases reviewed and closed safely
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
@@ -9521,9 +10934,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held and people cared for
 K02|Satisfaction of worshippers, families and community leaders
 K03|Benefits confirmed against cost
@@ -9611,9 +11036,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held and people cared for
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -9694,9 +11131,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held and people cared for
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -9783,9 +11232,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held and people cared for
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -9868,9 +11329,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held and people cared for
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -9953,9 +11426,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held and people cared for
 K02|Satisfaction of worshippers, families and community leaders
 K03|Benefits confirmed against cost
@@ -10038,9 +11523,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held and people cared for
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -10115,9 +11612,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held and people cared for
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -10192,9 +11701,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held and people cared for
 K02|Advice or solutions put into use
 K03|Satisfaction of worshippers, families and community leaders
@@ -10272,9 +11793,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held and people cared for
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -10355,9 +11888,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Manuscripts accepted by the deadline
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -10441,9 +11986,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Manuscripts accepted by the deadline
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -10534,9 +12091,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Manuscripts accepted by the deadline
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -10619,9 +12188,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Manuscripts accepted by the deadline
 K02|Advice or solutions put into use
 K03|Satisfaction of editors, publishers and readers
@@ -10703,9 +12284,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Manuscripts accepted by the deadline
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -10788,9 +12381,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Manuscripts accepted by the deadline
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -10873,9 +12478,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Manuscripts accepted by the deadline
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -10962,9 +12579,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Manuscripts accepted by the deadline
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -11043,9 +12672,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Manuscripts accepted by the deadline
 K02|Advice or solutions put into use
 K03|Satisfaction of editors, publishers and readers
@@ -11130,9 +12771,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Manuscripts accepted by the deadline
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -11217,9 +12870,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Manuscripts accepted by the deadline
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -11310,9 +12975,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -11397,9 +13074,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Satisfaction of sources, editors and audiences
 K03|Benefits confirmed against cost
@@ -11487,9 +13176,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Advice or solutions put into use
 K03|Satisfaction of sources, editors and audiences
@@ -11577,9 +13278,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Satisfaction of sources, editors and audiences
 K03|Benefits confirmed against cost
@@ -11663,9 +13376,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -11746,9 +13471,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -11834,9 +13571,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -11921,9 +13670,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -12014,9 +13775,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Serious incidents and breaches: none
 K03|Leadership succession and staff engagement
@@ -12103,9 +13876,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Satisfaction of sources, editors and audiences
 K03|Benefits confirmed against cost
@@ -12185,9 +13970,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -12276,9 +14073,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Satisfaction of sources, editors and audiences
 K03|Benefits confirmed against cost
@@ -12367,9 +14176,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -12458,9 +14279,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -12545,9 +14378,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -12634,9 +14479,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -12723,9 +14580,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -12809,9 +14678,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -12897,9 +14778,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -12977,9 +14870,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stories published by the deadline
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
@@ -13056,9 +14961,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Words or sessions delivered without error
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -13143,9 +15060,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Words or sessions delivered without error
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -13229,9 +15158,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Words or sessions delivered without error
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -13322,9 +15263,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Words or sessions delivered without error
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -13409,9 +15362,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Words or sessions delivered without error
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -13493,9 +15458,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Words or sessions delivered without error
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -13584,9 +15561,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Words or sessions delivered without error
 K02|Advice or solutions put into use
 K03|Satisfaction of clients, speakers and publishers
@@ -13677,9 +15666,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Words or sessions delivered without error
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -13759,9 +15760,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Words or sessions delivered without error
 K02|Satisfaction of clients, speakers and publishers
 K03|Benefits confirmed against cost
@@ -13844,9 +15857,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works completed and sold or shown
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -13928,9 +15953,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works completed and sold or shown
 K02|Advice or solutions put into use
 K03|Satisfaction of collectors, galleries and communities
@@ -14014,9 +16051,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works completed and sold or shown
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -14101,9 +16150,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works completed and sold or shown
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -14184,9 +16245,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works completed and sold or shown
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -14269,9 +16342,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works completed and sold or shown
 K02|Satisfaction of collectors, galleries and communities
 K03|Benefits confirmed against cost
@@ -14351,9 +16436,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works completed and sold or shown
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -14437,9 +16534,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works completed and sold or shown
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -14519,9 +16628,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works completed and sold or shown
 K02|Satisfaction of collectors, galleries and communities
 K03|Benefits confirmed against cost
@@ -14603,9 +16724,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works completed and sold or shown
 K02|Satisfaction of collectors, galleries and communities
 K03|Benefits confirmed against cost
@@ -14697,9 +16830,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works completed and sold or shown
 K02|Advice or solutions put into use
 K03|Satisfaction of collectors, galleries and communities
@@ -14780,9 +16925,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances and recordings completed
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -14860,9 +17017,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances and recordings completed
 K02|Advice or solutions put into use
 K03|Satisfaction of fellow musicians, producers and audiences
@@ -14945,9 +17114,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances and recordings completed
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -15034,9 +17215,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances and recordings completed
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -15124,9 +17317,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances and recordings completed
 K02|Advice or solutions put into use
 K03|Satisfaction of fellow musicians, producers and audiences
@@ -15208,9 +17413,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances and recordings completed
 K02|Advice or solutions put into use
 K03|Satisfaction of fellow musicians, producers and audiences
@@ -15295,9 +17512,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances and recordings completed
 K02|Advice or solutions put into use
 K03|Satisfaction of fellow musicians, producers and audiences
@@ -15384,9 +17613,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances and recordings completed
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -15472,9 +17713,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances and recordings completed
 K02|Satisfaction of fellow musicians, producers and audiences
 K03|Benefits confirmed against cost
@@ -15559,9 +17812,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances and recordings completed
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -15649,9 +17914,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances and recordings completed
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -15737,9 +18014,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances delivered as rehearsed
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -15825,9 +18114,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances delivered as rehearsed
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -15913,9 +18214,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances delivered as rehearsed
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -16001,9 +18314,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances delivered as rehearsed
 K02|Satisfaction of dancers, musicians and stage crew
 K03|Benefits confirmed against cost
@@ -16098,9 +18423,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Advice or solutions put into use
 K03|Satisfaction of cast, crew, producers and audiences
@@ -16187,9 +18524,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -16271,9 +18620,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -16360,9 +18721,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -16447,9 +18820,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -16537,9 +18922,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Advice or solutions put into use
 K03|Satisfaction of cast, crew, producers and audiences
@@ -16621,9 +19018,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -16704,9 +19113,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -16795,9 +19216,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -16878,9 +19311,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Reject, rework or complaint rate of the team
 K03|Attendance, turnover and skills cover
@@ -16970,9 +19415,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Satisfaction of cast, crew, producers and audiences
 K03|Benefits confirmed against cost
@@ -17060,9 +19517,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Satisfaction of cast, crew, producers and audiences
 K03|Benefits confirmed against cost
@@ -17150,9 +19619,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -17238,9 +19719,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Satisfaction of cast, crew, producers and audiences
 K03|Benefits confirmed against cost
@@ -17328,9 +19821,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -17412,9 +19917,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -17501,9 +20018,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Satisfaction of cast, crew, producers and audiences
 K03|Benefits confirmed against cost
@@ -17591,9 +20120,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Productions finished on schedule and budget
 K02|Advice or solutions put into use
 K03|Satisfaction of cast, crew, producers and audiences
@@ -17679,9 +20220,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances delivered and lines ready
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -17764,9 +20317,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances delivered and lines ready
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -17851,9 +20416,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Performances delivered and lines ready
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -17938,9 +20515,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes delivered to time
 K02|Satisfaction of listeners, guests and producers
 K03|Benefits confirmed against cost
@@ -18024,9 +20613,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes delivered to time
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -18109,9 +20710,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes delivered to time
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -18198,9 +20811,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Shows performed or content published
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -18290,9 +20915,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Shows performed or content published
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -18378,9 +21015,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Shows performed or content published
 K02|Satisfaction of audiences, venues and fellow performers
 K03|Benefits confirmed against cost
@@ -18464,9 +21113,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Shows performed or content published
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -18550,9 +21211,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Shows performed or content published
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -18638,9 +21311,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Shows performed or content published
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -18721,9 +21406,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Shows performed or content published
 K02|Satisfaction of audiences, venues and fellow performers
 K03|Benefits confirmed against cost
@@ -18806,9 +21503,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Shows performed or content published
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -18894,9 +21603,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Shows performed or content published
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -18981,9 +21702,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Shows performed or content published
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -19071,9 +21804,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Shows performed or content published
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -19157,9 +21902,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Shows performed or content published
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers

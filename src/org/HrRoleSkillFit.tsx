@@ -34,8 +34,8 @@ export default function HrRoleSkillFit({fit,detailed=false}:{fit?:SkillFit|null;
    </div>
    <div className="mt-3 flex flex-wrap gap-3 text-xs text-muted">
     <span><CheckCircle2 className="mr-1 inline h-4 w-4 text-emerald-600"/>{fit.confirmed} of {fit.required} confirmed</span>
-    <span><Clock3 className="mr-1 inline h-4 w-4 text-amber-600"/>{fit.pending} missing skills pending review</span>
-    <span><XCircle className="mr-1 inline h-4 w-4"/>{fit.missingCodes.length} gaps</span>
+    <span><Clock3 className="mr-1 inline h-4 w-4 text-amber-600"/>{fit.pending} waiting for the manager</span>
+    <span><XCircle className="mr-1 inline h-4 w-4"/>{fit.missingCodes.length} unverified</span>
    </div>
    {detailed&&<div className="mt-4 grid gap-2 sm:grid-cols-2">
     {fit.requiredCodes.map(code=>{
@@ -46,7 +46,7 @@ export default function HrRoleSkillFit({fit,detailed=false}:{fit?:SkillFit|null;
        <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-muted"/>}
       <div className="min-w-0"><p className="break-words text-sm font-semibold">{labels[code]||code}</p>
        <p className="mt-1 break-all font-mono text-xs text-muted">{code}</p>
-       <p className="mt-1 text-xs text-muted">{approved?'Confirmed':pending?'Awaiting manager confirmation':'Skill gap'}</p>
+       <p className="mt-1 text-xs text-muted">{approved?'Confirmed':pending?'Awaiting manager confirmation':'Unverified'}</p>
       </div>
      </div>;
     })}

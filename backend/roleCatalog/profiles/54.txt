@@ -1,6 +1,9 @@
 =5411-001|EXE|SAFE|~Station officer;1349-007|5411-002;5411-003;5411-005;3115-029|5411-006
 O|To take responsibility for emergency response in case of a fire outbreak or other hazardous situations, right the first time, with little waste and no harm to people.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,16,20;N128:2,4,6,8,10,16,18,20
+D12|@HSE1
+D13|@HSE2
+D14|@HSE3
 D01|Apply first response|Respond to medical or trauma emergencies and care for the patient in a manner compliant with health and safety regulations, assessing the legal and ethical issues of the situation, and provide proper pre-hospital care.
 D02|Use different types of fire extinguishers|Understand and apply various methods of firefighting and various types and classes of fire extinguishing equipment.
 D03|Extinguish fires|Choose the adequate substances and methods to extinguish fires depending on their size, such as water and various chemical agents. Use a breathing apparatus.
@@ -79,9 +82,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Response time and fires contained
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -92,6 +107,9 @@ K07|Own assessment and learning plan kept current
 =5411-002|EXE|SAFE|~Station officer;1349-007|5411-001;5411-003;5411-005;2423-003|5411-006
 O|To take responsibility for emergency response in case of a fire outbreak or other hazardous situations in industrial areas or facilities, keeping people safe and the next step of the work supplied.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,16,20;N128:2,4,6,10,14,16,18,20
+D12|@HSE1
+D13|@HSE2
+D14|@HSE3
 D01|Assist people in contaminated areas|Assist workers in remediation activities as well as people at risk of exposure in safety operations, such as instructing on wearing protective gear, entering and leaving restricted areas, and usage of remediation equipment.
 D02|Contain fires|Take the appropriate measures to prevent fires from spreading.
 D03|Organize fire drills|Organize emergency procedures, practices and actions that should be performed to safely leave a building in case of fire.
@@ -168,9 +186,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Response time and fires contained
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -181,6 +211,9 @@ K07|Own assessment and learning plan kept current
 =5411-003|EXE|SAFE|~Station officer;1349-007|5411-001;5411-002;5411-005;2423-003|5411-006
 O|To take responsibility for emergency response in case of a fire outbreak or other hazardous situations in marine environments, to the agreed standard, quantity and time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,16,20;N128:2,4,6,10,12,16,18,20
+D10|@HSE1
+D11|@HSE2
+D12|@HSE3
 D01|Operate marine machinery systems|Operate principles of marine machinery, including marine diesel engine, steam turbine, boiler, shafting installations, propeller, various auxiliaries, steering gear, automatic control systems, and deck machinery. Follow safety and emergency procedures for operation of propulsion plant machinery, including control systems.
 D02|Use different types of fire extinguishers|Understand and apply various methods of firefighting and various types and classes of fire extinguishing equipment.
 D03|Extinguish fires|Choose the adequate substances and methods to extinguish fires depending on their size, such as water and various chemical agents. Use a breathing apparatus.
@@ -255,9 +288,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Response time and fires contained
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -268,6 +313,9 @@ K07|Own assessment and learning plan kept current
 =5411-004|EXE|SAFE|~Station officer;1349-027|5411-002;5411-001;5411-003;3115-029|5411-006
 O|To coordinate mine rescue operations and need to be trained to work underground, to the agreed standard, quantity and time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,16,18,20;N128:2,4,6,8,14,16,18,20
+D09|@HSE1
+D10|@HSE2
+D11|@HSE3
 D01|Maintain ambulance room stock|Check and maintain stocks of ambulance room supplies to ensure the effective provision of emergency services.
 D02|React to mining emergencies|Quickly respond to emergency calls. Provide appropriate assistance and direct first response team to incident scene.
 D03|Deal with pressure from unexpected circumstances
@@ -337,9 +385,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Response time and fires contained
 K02|Rework, damage or complaints linked to providing emergency advice
 K03|Attendance and support to the team
@@ -350,6 +410,9 @@ K07|Own assessment and learning plan kept current
 =5411-005|EXE|SAFE|~Station officer;1349-007|5411-001;5411-002;5411-003;3122-012|5411-006
 O|To assist firefighting operations by controlling the pumps which supply water and other substances for extinguishing fires, to the agreed standard, quantity and time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,16,20;N128:2,6,12,16,18
+D10|@HSE1
+D11|@HSE2
+D12|@HSE3
 D01|Operate pumps for fire extinguishing|Control and operate the pumps of a firetruck or water supply to ensure the firehose is supplied with the right substances under the appropriate hydraulic pressure.
 D02|Perform preventive maintenance on fire fighting vehicles|Keep firefighting vehicles ready for use at any time. Maintain all aspects of firefighting vehicles and ensure that vehicles function correctly.
 D03|Use different types of fire extinguishers|Understand and apply various methods of firefighting and various types and classes of fire extinguishing equipment.
@@ -420,9 +483,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Response time and fires contained
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to operating fire extinguishers
@@ -500,9 +575,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Response time and fires contained
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
@@ -585,9 +672,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Response time and offences dealt with
 K02|Rework, damage or complaints linked to instructing public
 K03|Attendance and support to the team
@@ -677,9 +776,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Response time and offences dealt with
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -769,9 +880,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Response time and offences dealt with
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -849,9 +972,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Response time and offences dealt with
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
@@ -932,9 +1067,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Counts correct and incidents prevented
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1016,9 +1163,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Counts correct and incidents prevented
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to escorting defendants
@@ -1104,9 +1263,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patrols completed and incidents prevented
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1195,9 +1366,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patrols completed and incidents prevented
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1282,9 +1465,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patrols completed and incidents prevented
 K02|Rework, damage or complaints linked to loading cargo
 K03|Attendance and support to the team
@@ -1372,9 +1567,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patrols completed and incidents prevented
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1460,9 +1667,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patrols completed and incidents prevented
 K02|Overtime and material use against the standard
 K03|Injuries and overdue safety actions in the team
@@ -1546,9 +1765,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patrols completed and incidents prevented
 K02|Rework, damage or complaints linked to monitoring guest access
 K03|Attendance and support to the team
@@ -1637,9 +1868,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patrols completed and incidents prevented
 K02|Rework, damage or complaints linked to managing outsourced security
 K03|Attendance and support to the team
@@ -1722,9 +1965,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patrols completed and incidents prevented
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1811,9 +2066,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patrols completed and incidents prevented
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to identifying security threats
@@ -1904,9 +2171,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patrols completed and incidents prevented
 K02|Injuries and overdue safety actions in the team
 K03|Reject, rework or complaint rate of the team
@@ -1990,9 +2269,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patrols completed and incidents prevented
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2076,9 +2367,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patrols completed and incidents prevented
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2155,9 +2458,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -2242,9 +2557,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Rework, damage or complaints linked to applying knowledge of human behaviour
 K03|Attendance and support to the team
@@ -2331,9 +2658,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2415,9 +2754,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Rework, damage or complaints linked to regulating traffic
 K03|Attendance and support to the team
@@ -2501,9 +2852,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2588,9 +2951,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2673,9 +3048,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Rework, damage or complaints linked to controlling crowd
 K03|Attendance and support to the team
@@ -2757,9 +3144,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -2845,9 +3244,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2926,9 +3337,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Rework, damage or complaints linked to rearing game
 K03|Attendance and support to the team
@@ -3020,9 +3443,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3105,9 +3540,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3188,9 +3635,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -3274,9 +3733,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SECU
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Incidents prevented and response time
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to training and exercising dogs daily

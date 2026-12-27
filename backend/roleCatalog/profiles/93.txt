@@ -72,9 +72,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EXTR
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Areas cleared and materials delivered
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -158,9 +170,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EXTR
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Areas cleared and materials delivered
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -247,9 +271,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Metres completed per day
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to laying base courses
@@ -331,9 +367,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Metres completed per day
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -417,9 +465,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Metres completed per day
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -430,6 +490,9 @@ K07|Own assessment and learning plan kept current
 =9312-004|SUP|MAIN|3123-029;1323-004|9312-001;9312-005;9312-008;3122-012|~No direct reports
 O|To perform routine inspections of roads, and are sent out to perform repairs when called for, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8,14,18;N109:2,4,6,10,12,14,18
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Remove road surface|Remove an existing road surface. Use the appropriate machinery or coordinate with machine operators to assist in the excavation of asphalt or concrete road coverings.
 D02|Perform traffic sign maintenance|Install and secure road signs, and replace them if needed. Maintain traffic lights by resolving issues, replacing light bulbs and cleaning the glass covering. Control telematic systems for proper functioning.
 D03|Inspect road signs|Inspect road signs for signs of corrosion, outdated information, nicks and dents, legilibility and reflectance. Decide on the course of action when problems are found.
@@ -501,9 +564,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Metres completed per day
 K02|Rework, damage or complaints linked to paving asphalt layers
 K03|Attendance and support to the team
@@ -586,9 +661,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Metres completed per day
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -669,9 +756,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Metres completed per day
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -757,9 +856,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Metres completed per day
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -843,9 +954,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Metres completed per day
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -931,9 +1054,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Materials ready for each trade
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -1018,9 +1153,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Materials ready for each trade
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1031,6 +1178,9 @@ K07|Own assessment and learning plan kept current
 =9321-001|SUP|OPER|3122-032;1321-028|9321-002;9329-003;4322-002;3115-029|~No direct reports
 O|To set haberdasheries, e.g, keeping people safe and the next step of the work supplied.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,12,14;N074:2,4,8,12,18;N079:2,12
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Pack goods|Pack different kinds of goods such as finished manufactured products or goods in use. Pack goods by hand in boxes, bags and other types of containers.
 D02|Manufacture wearing apparel products|Manufacture either mass-product or bespoke wearing apparels of various types, assembling and joining together wearing apparel components using processes such as sewing, gluing, bonding. Assemble wearing apparel components using stitches, seams such as collars, sleeves, top fronts, top backs, pockets.
 D03|Perform warehousing operations|Receive, label, store, pick and prepare goods so that they stay in good condition and are found at once.
@@ -1099,9 +1249,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Packs per hour
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1111,8 +1273,10 @@ K06|Feedback from line operators, storekeepers and drivers
 K07|Own assessment and learning plan kept current
 =9321-002|SUP|OPER|3122-032;1321-028|9321-001;9329-001;9329-003;7543-029|~No direct reports
 O|To collect, pack and label goods and materials by hand, right the first time, with little waste and no harm to people.
-^D11
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,6,14;N074:2,4,12,16,18,20;N079:2
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Pack goods|Pack different kinds of goods such as finished manufactured products or goods in use. Pack goods by hand in boxes, bags and other types of containers.
 D02|Secure goods|Fasten bands around stacks or articles prior to shipment or storage.
 D03|Stack goods|Stack goods and manufactured products into containers. This may include anticipating the need for and utilizing additional protective materials in stacking the products.
@@ -1179,9 +1343,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Packs per hour
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to packing vegetables or fruits
@@ -1192,6 +1368,9 @@ K07|Own assessment and learning plan kept current
 =9329-001|SUP|OPER|3122-012;3122-020|9329-003;9329-004;9329-002;4322-002|~No direct reports
 O|To assist machine operators and product assemblers, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12,18;N074:18;N079:2,6,12
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Clean building floors|Clean the floors and stairways of buildings by sweeping, vacuuming, and mopping them, according to hygienic and organizational standards.
 D02|Clean equipment|Perform cleaning routines after equipment use.
 D03|Clean surfaces|Disinfect surfaces in accordance with sanitary standards.
@@ -1260,9 +1439,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to line speed
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to storing goods
@@ -1273,6 +1464,9 @@ K07|Own assessment and learning plan kept current
 =9329-002|SUP|OPER|3122-012;3122-028|9329-001;9329-003;9329-005;4322-002|~No direct reports
 O|To drive oakum into the seams between planking in deck or hull of wooden ships to make them watertight, right the first time, with little waste and no harm to people.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,8,12,14;N074:18;N079:2,12,14,18
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Ensure integrity of hull|Ensure sure that water does not break through the hull; prevent progressive flooding.
 D02|Calculate materials to build equipment|Determine the amount and the kind of materals necessary to build certain machines or equipment.
 D03|Clean equipment|Perform cleaning routines after equipment use.
@@ -1342,9 +1536,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to line speed
 K02|Rework, damage or complaints linked to cleaning equipment
 K03|Attendance and support to the team
@@ -1355,6 +1561,9 @@ K07|Own assessment and learning plan kept current
 =9329-003|SUP|OPER|3122-012;1321-022|9329-001;9329-005;9329-004;7543-029|~No direct reports
 O|To do simple work in a factory, with care for safety, quality and cost.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:4,6,12,14,18;N074:12,18;N079:2,12,18
+D17|@OPS1
+D18|@OPS2
+D19|@OPS3
 D01|Move materials and clean the area
 D02|Sort, count and stack products
 D03|Help operators at changeover
@@ -1434,9 +1643,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to line speed
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1447,6 +1668,9 @@ K07|Own assessment and learning plan kept current
 =9329-004|SUP|OPER|3122-012;1321-022|9329-003;9329-005;9329-001;4322-002|~No direct reports
 O|To feed machines and take away product, to the agreed standard, quantity and time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12,14;N074:2;N079:2,6,12
+D09|@OPS1
+D10|@OPS2
+D11|@OPS3
 D01|Load material into machines
 D02|Take away and stack output
 D03|Stop feeding on jam or fault
@@ -1511,9 +1735,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to line speed
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1524,6 +1760,9 @@ K07|Own assessment and learning plan kept current
 =9329-005|SUP|OPER|3122-012;1321-022|9329-003;9329-004;9329-001;3115-029|~No direct reports
 O|To help skilled tradespeople, right the first time, with little waste and no harm to people.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14;N074:2;N079:2,12,14,18
+D13|@OPS1
+D14|@OPS2
+D15|@OPS3
 D01|Carry tools and hold parts for tradespeople
 D02|Prepare and clean the work area
 D03|Learn simple trade tasks
@@ -1597,9 +1836,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to line speed
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1681,9 +1932,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips per day
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -1758,9 +2021,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips per day
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -1840,9 +2115,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips per day
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -1917,9 +2204,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips per day
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1930,6 +2229,9 @@ K07|Own assessment and learning plan kept current
 =9333-001|SUP|SUPP|9333-007;~Warehouse supervisor|9333-006;9333-003;9333-008;4322-002|~No direct reports
 O|To receive and return the luggage of passengers at airport terminals, keeping people safe and the next step of the work supplied.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N085:2,10,12,14,20;N086:4,6,8,12,14
+D09|@SCM1
+D10|@SCM2
+D11|@SCM3
 D01|Set up ramps in airports|Set up ramps in airports and assist in operations related to the storage of baggage and equipment on aircrafts.
 D02|Transfer luggage|Transfer cargo and luggage to gates, airlines and to passengers in a timely and safe manner.
 D03|Assist passengers|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings. Keep safety measures and procedures in mind.
@@ -2002,9 +2304,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes or order lines per shift
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to transferring luggage
@@ -2015,6 +2329,9 @@ K07|Own assessment and learning plan kept current
 =9333-002|SUP|SUPP|9333-007;~Warehouse supervisor|9333-008;9333-004;9333-006;4311-003|~No direct reports
 O|To ensure efficient shipping of manufactured goods, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N085:2,10,12,14,20;N086:2,8,10,12,14
+D12|@SCM1
+D13|@SCM2
+D14|@SCM3
 D01|Stack goods|Stack goods and manufactured products into containers. This may include anticipating the need for and utilizing additional protective materials in stacking the products.
 D02|Plan the dispatching of products|Arrange and plan for sending the goods according to the schedule.
 D03|Determine itineraries of bulk trucks|Provide loading and transportation itineraries for bulk trucks along given orders.
@@ -2090,9 +2407,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes or order lines per shift
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2103,6 +2432,9 @@ K07|Own assessment and learning plan kept current
 =9333-003|SUP|SUPP|9333-007;~Warehouse supervisor|9333-008;9333-009;9333-006;3323-010|~No direct reports
 O|To execute the handling and storage of materials through activities such as loading, unloading and moving articles in a warehouse or storage room, serving drivers, storekeepers and tally clerks reliably and with respect.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N085:2,4,8,10,12,14,18,20;N086:8,10,12
+D12|@SCM1
+D13|@SCM2
+D14|@SCM3
 D01|Operate warehouse materials|Be able to operate pallet jack and similar motorized warehouse equipment, for loading and storage purposes.
 D02|Use warehouse marking tools|Label containers and container tags or products; use warehouse marking and labelling tools.
 D03|Maintain physical condition of warehouse|Develop and Implement new warehouse layouts in order to maintain facilities in good working order; issue work orders for repair and replacement operations.
@@ -2175,9 +2507,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes or order lines per shift
 K02|Rework, damage or complaints linked to following stock control instructions
 K03|Attendance and support to the team
@@ -2188,6 +2532,9 @@ K07|Own assessment and learning plan kept current
 =9333-004|SUP|SUPP|9333-007;~Warehouse supervisor|9333-008;9333-006;9333-010;4311-003|~No direct reports
 O|To take responsibility for the physical handling of goods and belongings to be relocated or transported from one place to the other, right the first time, with little waste and no harm to people.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N085:2,10,14,18,20;N086:6,8,12,14,20
+D12|@SCM1
+D13|@SCM2
+D14|@SCM3
 D01|Follow detailed procedures for relocating specific goods|Adhere to detailed procedures required for the relocation of special items such as pianos, artifacts, antique furniture, and others.
 D02|Stack goods|Stack goods and manufactured products into containers. This may include anticipating the need for and utilizing additional protective materials in stacking the products.
 D03|Pack goods|Pack different kinds of goods such as finished manufactured products or goods in use. Pack goods by hand in boxes, bags and other types of containers.
@@ -2262,9 +2609,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes or order lines per shift
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2275,6 +2634,9 @@ K07|Own assessment and learning plan kept current
 =9333-005|SUP|SUPP|9333-007;~Warehouse supervisor|9333-006;9333-003;9333-008;4322-002|~No direct reports
 O|To assist in the loading of trailers and containers on and off railcars and chassis, to the agreed standard, quantity and time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8;N085:2,4,10,18,20;N086:6,14,18
+D12|@SCM1
+D13|@SCM2
+D14|@SCM3
 D01|Handle intermodal equipment|Handle intermodal equipment e.g. Cranes, sideloaders, forklifts and hostler trucks.
 D02|Climb on railcars|Have the physical abilities to climb on and into railcars following adequate security procedures.
 D03|Apply techniques for stacking goods into containers|Apply techniques required to stack materials into containers. Use techniques to maximize the space in containers.
@@ -2344,9 +2706,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes or order lines per shift
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to handling intermodal equipment
@@ -2357,6 +2731,9 @@ K07|Own assessment and learning plan kept current
 =9333-006|SUP|SUPP|9333-007;~Warehouse supervisor|9333-005;9333-010;9333-003;4322-002|~No direct reports
 O|To sort, handle, load and unload freight into over-the-road equipment in accordance with oral and written instructions, as well as state regulations, serving drivers, storekeepers and tally clerks reliably and with respect.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8;N085:2,8,10,12,14,18,20;N086:6,10,18,20
+D17|@SCM1
+D18|@SCM2
+D19|@SCM3
 D01|Handle intermodal equipment|Handle intermodal equipment e.g. Cranes, sideloaders, forklifts and hostler trucks.
 D02|Operate material handling equipment|Perform general physical activities in warehouse such as loading, unloading and sorting goods; operate handling equipment.
 D03|Accommodate cargo in freight transport vehicle|Properly position, cushion, restrain and balance cargo.
@@ -2437,9 +2814,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes or order lines per shift
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2450,6 +2839,9 @@ K07|Own assessment and learning plan kept current
 =9333-007|SUV|SUPP|1324-080;1324-092|3122-012;3122-033|9333-006;9333-004;4321-007;4321-009
 O|To supervise and monitor the freight handling and longshore labor in a dockyard to maximize productivity, so that each shift or job ends on plan, on cost and without harm.
 *|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N085:1,2,9,10,13,14,17,18,19,20;N086:5,6,7,8,9,10,11,12,19,20
+D12|@SCM1
+D13|@SCM2
+D14|@SCM3
 D01|Observe freight shipment loaders|Observe process of freight loading; ensure that crew complies with all applicable regulations and procedures; stow heavy and potentially dangerous cargo.
 D02|Supervise movement of crew|Oversee embarkation and disembarkation of crew members. Ensure that safety regulations are followed according to specifications.
 D03|Manage cargo handling|Manage safely the mechanical elements in the loading and unloading of cargo and stores. Organize stowing and unstowing of products to guarantee the stability of the vessel.
@@ -2534,9 +2926,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes or order lines per shift
 K02|Attendance, turnover and skills cover
 K03|Overtime and material use against the standard
@@ -2547,6 +2951,9 @@ K07|Team members with a current assessment and learning plan
 =9333-008|SUP|SUPP|9333-007;~Warehouse supervisor|9333-009;9333-003;9333-011;4322-002|~No direct reports
 O|To execute the accurate handling, packing and storage of materials in a warehouse, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N085:2,6,8,10,12,14,18,20;N086:2,8,10,12,14
+D17|@SCM1
+D18|@SCM2
+D19|@SCM3
 D01|Receive goods|Control documentation, unloading and booking of goods with which the receipt from a vendor or from production is posted.
 D02|Manage transport of goods from warehouse facilities|Know the goods transported from warehouse facilities. Understand the legal and safety requirements of goods, the hazards that materials may represent. Provide solutions and appropriate direction for the handling of goods.
 D03|Operate warehouse materials|Be able to operate pallet jack and similar motorized warehouse equipment, for loading and storage purposes.
@@ -2627,9 +3034,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes or order lines per shift
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2640,6 +3059,9 @@ K07|Own assessment and learning plan kept current
 =9333-009|SUP|SUPP|9333-007;~Warehouse supervisor|9333-008;9333-011;9333-003;3323-010|~No direct reports
 O|To prepare orders manually, serving drivers, storekeepers and tally clerks reliably and with respect.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8;N085:2,4,8,10,12,14,18,20;N086:8,10,14
+D14|@SCM1
+D15|@SCM2
+D16|@SCM3
 D01|Pick orders for dispatching|Pick orders in warehouses destined for dispatching, ensuring that correct numbers and types of goods are loaded and dispatched. Tag and mark product items as requested.
 D02|Use warehouse marking tools|Label containers and container tags or products; use warehouse marking and labelling tools.
 D03|Store warehouse goods|Transport goods in the warehouse and place them in the designated locations with precision in order maximize use of space. Operate forklifts or other instruments to facilitate this activity.
@@ -2716,9 +3138,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes or order lines per shift
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2729,6 +3163,9 @@ K07|Own assessment and learning plan kept current
 =9333-010|SUP|SUPP|9333-007;~Warehouse supervisor|9333-008;9333-006;9333-009;4322-002|~No direct reports
 O|To load, unload and move goods, with care for safety, quality and cost.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N085:2,8,10,12,14,18,20;N086:10,14,20
+D17|@SCM1
+D18|@SCM2
+D19|@SCM3
 D01|Load and unload trucks by hand or trolley
 D02|Stack safely and count
 D03|Report damaged goods
@@ -2805,9 +3242,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes or order lines per shift
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2819,6 +3268,9 @@ K07|Own assessment and learning plan kept current
 O|To collect ordered goods in a warehouse, right the first time, with little waste and no harm to people.
 ^X05
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N085:2,6,8,10,12,14,18,20;N086:8,12,14
+D17|@SCM1
+D18|@SCM2
+D19|@SCM3
 D01|Pick orders by list or scanner
 D02|Check code, quantity and expiry
 D03|Pack and place at dispatch
@@ -2904,9 +3356,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes or order lines per shift
 K02|Rework, damage or complaints linked to checking code, quantity and expiry
 K03|Attendance and support to the team
@@ -2917,6 +3381,9 @@ K07|Own assessment and learning plan kept current
 =9334-001|SUP|COMM|5222-001;1420-048|4323-022;4311-003|~No direct reports
 O|To stock and rotate merchandise on shelves, identifying and removing expired products, with care for safety, quality and cost.
 *|M113:10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N084:10,16;N125:2,4,8,18
+D10|@COM1
+D11|@COM2
+D12|@COM3
 D01|Assess shelf life of food products|Determine shelf life of products taking into account aspects such as type of ingredients, date of production, production process or packaging.
 D02|Stock shelves|Refill shelves with merchandise to be sold.
 D03|Change shelf labels|Change labels on shelves, according to the location of products displayed on vending machines.
@@ -2985,9 +3452,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@COMM
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cases filled per hour
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice

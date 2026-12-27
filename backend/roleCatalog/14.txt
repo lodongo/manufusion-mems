@@ -77,3 +77,6 @@
 1439-008|Travel agency manager|FACIL|3||9358775a-3769-4327-bf25-6c0d9d69d192|Tourism sales manager;Travel sales manager;Travel call centre manager;Tourism agency manager|Travel agency managers are in charge of managing employees and activities of a travel agency. They organise, advertise and sell tourist offers and travel deals for specific regions.
 1439-009|Property manager, commercial|FACIL|3||mems|Facilities manager;Building manager;Mall manager|Manages buildings, services and contractors.
 1439-010|Call centre operations manager|FACIL|3||mems|Customer service manager;Customer experience manager|Manages customer service staff and results.
+1439-011|Customer service director|FACIL|4||mems||Directs customer service for the organization or a large division.
+1439-012|Regional customer service manager|FACIL|4||mems||Leads customer service across the sites or companies of a region.
+1439-013|Customer service section manager|FACIL|4||mems||Leads one section of customer service within a department or site.

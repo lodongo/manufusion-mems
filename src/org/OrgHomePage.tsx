@@ -68,6 +68,7 @@ const MyAccess = lazy(() => import('./MyAccess'));
 const HrShell = lazy(() => import('./HrShell'));
 const HrAddEmployee = lazy(() => import('./HrEmployeeAdmin'));
 const HrEmployeePortal = lazy(() => import('./HrEmployeePortal'));
+const HrPerformance = lazy(() => import('./HrPerformance'));
 const HrReportees = lazy(() => import('./HrReportees'));
 const HrAccessRules = lazy(() => import('./HrAccessRules'));
 const OrgMail = lazy(() => import('./OrgMail'));
@@ -136,7 +137,7 @@ const MODULE_LINKS: Record<string, LinkItem[]> = {
         { label: 'Recruitment, Onboarding & Confirmation', path: 'hr/HR09', permission: 'HRM.shell.view' },
         { label: 'Leave & Absence Management', path: 'hr/HR10', permission: 'HRM.shell.view' },
         { label: 'Compensation, Benefits & Payroll Interface', path: 'hr/HR11', permission: 'HRM.shell.view' },
-        { label: 'Performance Management', path: 'hr/HR12', permission: 'HRM.shell.view' },
+        { label: 'Performance Management', path: 'hr/HR12', permission: 'HRM.shell.view', hint: 'Capability scores, KPIs and reviews' },
         { label: 'Learning, Skills & Career Development', path: 'hr/HR13', permission: 'HRM.shell.view' },
         { label: 'Privacy & Access Rules', path: 'hr/HR17', prefix: 'HRM.rules.' },
         { label: 'Universal roles', path: 'hr/HR21', permission: 'HRM.shell.view' },
@@ -456,6 +457,7 @@ export default function OrgHomePage({
     else if (activeMenu?.module.code === 'HRM' && section === 'hr' && id === 'HR01' && sub === 'reportees' && hasPerm(data.permissions,'HRM.shell.view')) content = <HrReportees />;
     else if (activeMenu?.module.code === 'HRM' && section === 'hr' && id === 'HR01' && sub === 'reportee' && /^[A-Za-z0-9_-]{1,128}$/.test(route.split('/')[4]||'') && hasPerm(data.permissions,'HRM.shell.view')) content = <HrEmployeePortal uid={route.split('/')[4]} origin='HR01' reporteeView />;
     else if (activeMenu?.module.code === 'HRM' && section === 'hr' && id === 'HR17' && (hasPerm(data.permissions,'HRM.rules.manage')||hasPerm(data.permissions,'HRM.rules.approve'))) content = <HrAccessRules />;
+    else if (activeMenu?.module.code === 'HRM' && section === 'hr' && id === 'HR12' && hasPerm(data.permissions,'HRM.shell.view')) content = <HrPerformance key={route} at={sub} id={/^[\w-]{1,128}$/.test(route.split('/')[4]||'') ? route.split('/')[4] : undefined} />;
     else if (activeMenu?.module.code === 'HRM' && section === 'hr' && id === 'HR21' && hasPerm(data.permissions,'HRM.shell.view')) content = <RoleCatalog hr onBack={() => navigate('organization_home/module/HRM')} />;
     else if (activeMenu?.module.code === 'HRM' && section === 'hr' && id === 'HR18' && hasPerm(data.permissions,'HRM.education.manage')) content = <HrShell sectionCode='HR18' />;
     else if (activeMenu?.module.code === 'HRM' && section === 'hr' && id === 'HR19' && (hasPerm(data.permissions,'HRM.benefits.manage')||hasPerm(data.permissions,'HRM.compensation.approve'))) content = <HrShell sectionCode='HR19' />;

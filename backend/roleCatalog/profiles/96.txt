@@ -1,6 +1,9 @@
 =9611-001|SUP|FACI|3122-029;1321-020|9612-001;9612-002;9612-003;4321-007|~No direct reports
 O|To remove waste from homes and other facilities and put it in the bin lorry so it can be transported to a treatment and disposal facility, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8;N080:4,6,8,14,18;N086:2,8,14
+D09|@FAC1
+D10|@FAC2
+D11|@FAC3
 D01|Collect industrial waste|Collect non-hazardous or hazardous waste which is produced by industrial activities, such as paints, chemicals, industrial byproducts, and radioactive waste.
 D02|Maintain refuse collection equipment|Identify and repair minor damage to refuse collection equipment as well as perform routine maintenance tasks.
 D03|Assess waste type|Identify waste materials during collection and sorting operations in order to assess whether they need to be recycled, disposed of, or otherwise be treated.
@@ -70,9 +73,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Rounds completed per day
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -83,6 +98,9 @@ K07|Own assessment and learning plan kept current
 =9612-001|SUP|FACI|3122-029;1321-020|9612-002;9611-001;9612-003;3257-011|~No direct reports
 O|To clean materials and remove waste, and ensure the waste and collected materials are sorted in the appropriate recycling containers, right the first time, with little waste and no harm to people.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N080:4,6,8,14,20
+D12|@FAC1
+D13|@FAC2
+D14|@FAC3
 D01|Assess waste type|Identify waste materials during collection and sorting operations in order to assess whether they need to be recycled, disposed of, or otherwise be treated.
 D02|Manage waste|Manage or dispose of significant amounts of waste materials and/or hazardous materials, in accordance with legislation, thereby respecting environmental and company responsibilities.
 D03|Collect broken appliances|Collect or receive products which are no longer functional and cannot be repaired from households, organizations or collection facilities so that they can be sorted for disposal or recycling.
@@ -157,9 +175,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos sorted per shift and purity
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -170,6 +200,9 @@ K07|Own assessment and learning plan kept current
 =9612-002|SUP|FACI|3122-029;1321-020|9612-001;9612-003;9611-001;5414-001|~No direct reports
 O|To sort recyclable materials and waste from a recycling stream, and ensure no unsuitable materials wind up among the recyclable materials, right the first time, with little waste and no harm to people.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N080:4,6,8,14,20
+D12|@FAC1
+D13|@FAC2
+D14|@FAC3
 D01|Sort waste|Manually or automatically sort waste by separating it into its different elements.
 D02|Store sorted waste|Store waste materials, products, and appliances which have been sorted into separate categories for recycling or disposal into the appropriate containers and storage equipment or facilities.
 D03|Assess waste type|Identify waste materials during collection and sorting operations in order to assess whether they need to be recycled, disposed of, or otherwise be treated.
@@ -244,9 +277,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos sorted per shift and purity
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -257,6 +302,9 @@ K07|Own assessment and learning plan kept current
 =9612-003|SUP|FACI|3122-029;1321-020|9612-002;9612-001;9611-001;5414-001|~No direct reports
 O|To sort material for reuse, right the first time, with little waste and no harm to people.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N080:2,4,6,8,10
+D09|@FAC1
+D10|@FAC2
+D11|@FAC3
 D01|Collect and sort reusable material
 D02|Clean, bale and weigh
 D03|Sell to recyclers
@@ -326,9 +374,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos sorted per shift and purity
 K02|Rework, damage or complaints linked to collecting and sorting reusable material
 K03|Attendance and support to the team
@@ -339,6 +399,9 @@ K07|Own assessment and learning plan kept current
 =9613-001|SUP|FACI|3122-029;1321-020|9612-001;9611-001;9112-006;5414-001|~No direct reports
 O|To operate sweeping equipment and machinery to remove waste, leaves or debris from streets, keeping people safe and the next step of the work supplied.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N080:6,8,18;N110:2,4,18
+D17|@FAC1
+D18|@FAC2
+D19|@FAC3
 D01|Operate mechanical street sweeping equipment|Use and adjust accordingly mechanical equipment such as vacuums, guards, sprayer or water hoses used to eliminate street debris.
 D02|Maintain street sweeping machine|Monitor sweeper to ensure a good operating condition by checking fuel levels, air pressure, and hydraulic systems.
 D03|Vacuum street debris|Use vacuum machinery to collect and remove waste or leaves in urban areas.
@@ -419,9 +482,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Metres swept per shift
 K02|Rework, damage or complaints linked to cleaning equipment
 K03|Attendance and support to the team
@@ -432,6 +507,9 @@ K07|Own assessment and learning plan kept current
 =9621-001|SUP|ADMI|~Building or office supervisor;3341-007|9621-002;9621-004;9621-003;4311-003|~No direct reports
 O|To welcome guests to a hospitality establishment and provide additional services related to assistance with luggage, guests' safety whilst ensuring security, right the first time, with little waste and no harm to people.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2,18;N086:2,4,6,8,16
+D09|@ADM1
+D10|@ADM2
+D11|@ADM3
 D01|Park guest's vehicle|Line up guests' vehicles safely and efficiently and retrieve the vehicle at the end of their stay.
 D02|Greet guests|Welcome guests in a friendly manner in a certain place.
 D03|Detect drug abuse|Identify people under excessive use of alcohol and drugs inside a facility, effectively deal with these people and supervise customers own safety while applying relevant regulations.
@@ -501,9 +579,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Deliveries completed the same day
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -514,6 +604,9 @@ K07|Own assessment and learning plan kept current
 =9621-002|SUP|ADMI|~Building or office supervisor;1219-002|9621-004;9621-001;9621-003;3512-005|~No direct reports
 O|To welcome guests to accommodation facilities, help them carry their luggage and provide services such as occasional cleaning, keeping people safe and the next step of the work supplied.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2,18;N086:2,6,8,12,16
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Handle guest luggage|Manage, pack, unpack and store guest luggage on request.
 D02|Greet guests|Welcome guests in a friendly manner in a certain place.
 D03|Take room service orders|Accept room service orders and redirect them to the responsible employees.
@@ -585,9 +678,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Deliveries completed the same day
 K02|Rework, damage or complaints linked to providing tourism related information
 K03|Attendance and support to the team
@@ -598,6 +703,9 @@ K07|Own assessment and learning plan kept current
 =9621-003|SUP|ADMI|~Building or office supervisor;3341-007|9621-004;9629-009;9621-002;4311-003|~No direct reports
 O|To carry documents and small goods, right the first time, with little waste and no harm to people.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:2,6,10;N079:2,12;N086:2,4,6,8,16
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Carry documents and small goods
 D02|Get signatures and receipts
 D03|Do bank and post errands
@@ -669,9 +777,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Deliveries completed the same day
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -682,6 +802,9 @@ K07|Own assessment and learning plan kept current
 =9621-004|SUP|ADMI|~Building or office supervisor;3341-007|9621-002;9621-003;9621-001;4311-003|~No direct reports
 O|To carry luggage and loads, to the agreed standard, quantity and time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:2,4,6;N079:2;N086:2,8,10,12,14
+D16|@ADM1
+D17|@ADM2
+D18|@ADM3
 D01|Carry luggage and loads
 D02|Guide guests to rooms or vehicles
 D04|Receive and mark baggage by completing and attaching claim checks
@@ -754,9 +877,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Deliveries completed the same day
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to taking care of trolleys
@@ -767,6 +902,9 @@ K07|Own assessment and learning plan kept current
 =9622-001|SUP|FACI|~Building or office supervisor;1219-002|9622-002;9112-002;3257-011;4321-007|~No direct reports
 O|To perform various maintenance and repair activities for buildings, grounds and other facilities, to the agreed standard, quantity and time.
 *|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,18;N110:2,4,18
+D12|@FAC1
+D13|@FAC2
+D14|@FAC3
 D01|Read technical datasheet|Read and understand the technical specifications describing the characteristics and functionality mode of a product, component or machine, usually provided by the manufacturer.
 D02|Use traditional toolbox tools|Use tools found in a traditional toolbox, such as hammer, plier, screwdriver, and wrench. Observe safety precautions while operating these instruments.
 D03|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
@@ -843,9 +981,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Jobs finished the same day
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -856,6 +1006,9 @@ K07|Own assessment and learning plan kept current
 =9622-002|SUP|FACI|~Building or office supervisor;1219-002|9622-001;4321-007;5414-001|~No direct reports
 O|To do small repairs and simple jobs, to the agreed standard, quantity and time.
 *|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14;N110:4,18
+D17|@FAC1
+D18|@FAC2
+D19|@FAC3
 D01|Repair doors, taps and furniture
 D02|Paint and clean small areas
 D03|Fetch materials and tidy up
@@ -932,9 +1085,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Jobs finished the same day
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1017,9 +1182,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@UTIL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Readings or machines attended per day
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1095,9 +1272,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@UTIL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Readings or machines attended per day
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1173,9 +1362,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@UTIL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads carried per day
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to keeping the water point clean
@@ -1250,9 +1451,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@UTIL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads carried per day
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1333,9 +1546,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily tasks completed
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -1416,9 +1641,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily tasks completed
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1495,9 +1732,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily tasks completed
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1580,9 +1829,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily tasks completed
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1667,9 +1928,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily tasks completed
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1750,9 +2023,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily tasks completed
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1834,9 +2119,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily tasks completed
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1921,9 +2218,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily tasks completed
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2013,9 +2322,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily tasks completed
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -2090,9 +2411,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily tasks completed
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
@@ -2166,9 +2499,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily tasks completed
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice

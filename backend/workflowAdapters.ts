@@ -1158,6 +1158,35 @@ const hrRules: Adapter = {
     },
 };
 
+const hrSetups: Adapter = {
+    key: 'hr.performance_setup', module: 'Human Resources', label: 'Assessment set-up of a job role',
+    collection: (org) => `${root(org)}/hr_performance`, statuses: ['submitted'],
+    routes: /^org\.hr\.performance/,
+    link: 'hr/HR12', linkLabel: 'Human Resources › Performance',
+    ref: (id) => id, title: (id, d) => `Assessment set-up, ${str(d.title) || id}`,
+    stage: async (env, id, d) => stage(`approve|${str(d.submittedAt)}`, 'Approve or return the assessment set-up', rule(env, (p) => p.uid !== str(d.submittedBy) && env.holds(p, 'HRM.performance.approve')), { link: `hr/HR12/setup/${id}`, details: [{ label: 'Prepared by', value: str(d.submittedByName) }] }),
+};
+/** A review: the employee answers when it is due, the assessor confirms, the employee signs. */
+const hrReviews: Adapter = {
+    key: 'hr.capability', module: 'Human Resources', label: 'Capability review',
+    collection: (org) => `${root(org)}/hr_capability`, live: (d) => str(d.status) === 'running' && (str(d.state) !== 'open' || str(d.due) <= new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10)),
+    routes: /^org\.hr\.capability/, statusField: 'state',
+    link: 'hr/HR12', linkLabel: 'Human Resources › Performance',
+    ref: (id, d) => `${str(d.name)}, month ${Number(d.month) || 0}`, title: (id, d) => `Capability review of ${str(d.name)}`,
+    async stage(env, id, d) {
+        const s = str(d.state), step: Record<string, [string, string]> = { open: ['Answer your self-assessment', id], submitted: ['Confirm the self-assessment and close the review', str(d.assessorUid)], reviewed: ['Read and sign your review', id] }, x = step[s]; if (!x || !x[1]) return null;
+        return stage(`${s}|${Number(d.cycle)}|${Number(d.month)}|${s === 'open' ? str(d.due) : str(d.stamp)}`, x[0], only(env, x[1]), { link: `hr/HR12/person/${id}`, details: [{ label: 'Due', value: str(d.due) }] });
+    },
+};
+const hrActions: Adapter = {
+    key: 'hr.development_action', module: 'Human Resources', label: 'Development action',
+    collection: (org) => `${root(org)}/hr_development_actions`, statuses: ['open', 'done'],
+    routes: /^org\.hr\.capability/,
+    link: 'hr/HR12', linkLabel: 'Human Resources › Performance',
+    ref: (id, d) => str(d.name), title: (id, d) => str(d.action).slice(0, 120),
+    stage: async (env, id, d) => stage(`${str(d.status)}|${str(d.status) === 'done' ? str(d.doneAt) : str(d.returned) ? str(d.stamp) : str(d.due)}`, str(d.status) === 'done' ? 'Check the result and close the action' : 'Do the action and report the result', only(env, str(d.status) === 'done' ? str(d.assessorUid) : str(d.uid)), { link: `hr/HR12/person/${str(d.uid)}`, details: [{ label: 'Due', value: str(d.due) }] }),
+};
+
 export const ADAPTERS: Adapter[] = [
     requirements, requirementAccounts, requirementMaterials, orders, requisitions, vendors, screenings, supplierAccess, conduct, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, serviceTerms, serviceJobs, serviceHours, renewals, invited, supplierEvaluations,
     apDoc('fin.ap_invoice', 'ap_invoices', 'Supplier invoice', 'FIN.ap.approve'),
@@ -1179,7 +1208,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, stockTransfers, productionOrders, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjPhases, prjGroups, prjPackages, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjPhases, prjGroups, prjPackages, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

@@ -75,9 +75,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments passing calibration
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -167,9 +179,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments passing calibration
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -256,9 +280,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments passing calibration
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -344,9 +380,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments passing calibration
 K02|Rework, damage or complaints linked to reading assembly drawings
 K03|Attendance and support to the team
@@ -428,9 +476,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments passing calibration
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to testing accuracy of surgical instruments
@@ -516,9 +576,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments passing calibration
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -593,9 +665,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments passing calibration
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -678,9 +762,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments delivered in tune
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -691,6 +787,9 @@ K07|Own assessment and learning plan kept current
 =7312-002|EXE|MAIN|3122-031;1321-024|7312-008;7312-010;7312-006;3257-011|9329-005
 O|To assist and support musicians before, during and after the performance to ensure the instruments and the connected equipment, the backline, are setup properly, to the agreed standard, quantity and time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12,14,18;N121:2,4,12,14,18,20
+D12|@MNT1
+D13|@MNT2
+D14|@MNT3
 D01|Draw up instrument setup|Document musical instrument setup.
 D02|Prepare instruments for performance|Set up, connect, tune and play musical instruments for sound check before rehearsal or live performance.
 D03|Assemble performance equipment|Set up sound, light and video equipment on stage before performance event according to specifications.
@@ -769,9 +868,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments delivered in tune
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -854,9 +965,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments delivered in tune
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -939,9 +1062,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments delivered in tune
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to creating musical instrument parts
@@ -1024,9 +1159,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments delivered in tune
 K02|Rework, damage or complaints linked to tuning keyboard music instruments
 K03|Attendance and support to the team
@@ -1109,9 +1256,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments delivered in tune
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1194,9 +1353,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments delivered in tune
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -1207,6 +1378,9 @@ K07|Own assessment and learning plan kept current
 =7312-008|EXE|MAIN|3122-031;1321-024|7312-006;7312-005;7312-002;3122-012|9329-005
 O|To maintain, tune and repair musical instruments such as pianos, pipe organs, band instruments, violins and other instruments, to the agreed standard, quantity and time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,6,10;N121:2,10,12,14,18
+D09|@MNT1
+D10|@MNT2
+D11|@MNT3
 D01|Tune stringed musical instruments|Tune any parts of stringed musical instruments that are off-key, by using various tuning techniques.
 D02|Rewire electronic musical instruments|Rewire any lose wiring or solder any loose ends of electronic musical instruments.
 D03|Tune keyboard music instruments|Tune any parts of keyboard musical instruments that are off-key, by using various tuning techniques.
@@ -1276,9 +1450,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments delivered in tune
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1361,9 +1547,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments delivered in tune
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1447,9 +1645,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments delivered in tune
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1532,9 +1742,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments delivered in tune
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1618,9 +1840,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments delivered in tune
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1704,9 +1938,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Instruments delivered in tune
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -1789,9 +2035,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed with metal balance correct
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1877,9 +2135,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed with metal balance correct
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1963,9 +2233,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed with metal balance correct
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to selecting metals for jewellery
@@ -2050,9 +2332,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed with metal balance correct
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to transposing designs to engravings
@@ -2134,9 +2428,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed with metal balance correct
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -2216,9 +2522,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed with metal balance correct
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2302,9 +2620,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed with metal balance correct
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -2386,9 +2716,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed with metal balance correct
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2472,9 +2814,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed with metal balance correct
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2558,9 +2912,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed with metal balance correct
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to calculating value of gems
@@ -2640,9 +3006,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good pieces per firing
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2726,9 +3104,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good pieces per firing
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2811,9 +3201,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good pieces per firing
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -2900,9 +3302,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good pieces per firing
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2983,9 +3397,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished without break
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3069,9 +3495,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished without break
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -3155,9 +3593,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to artwork
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3242,9 +3692,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to artwork
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3327,9 +3789,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to artwork
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3411,9 +3885,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to artwork
 K02|Rework, damage or complaints linked to painting surfaces
 K03|Attendance and support to the team
@@ -3495,9 +3981,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to artwork
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3579,9 +4077,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to artwork
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to cleaning engraved areas
@@ -3662,9 +4172,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to artwork
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3747,9 +4269,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to artwork
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -3828,9 +4362,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to artwork
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -3913,9 +4459,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished and sold
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to pressing paper manually
@@ -3998,9 +4556,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished and sold
 K02|Rework, damage or complaints linked to performing basket weaving
 K03|Attendance and support to the team
@@ -4080,9 +4650,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished and sold
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to creating smooth wood surface
@@ -4171,9 +4753,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished and sold
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -4256,9 +4850,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished and sold
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -4342,9 +4948,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished and sold
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to carving materials
@@ -4419,9 +5037,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished and sold
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -4502,9 +5132,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished to pattern
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to producing textile designs
@@ -4585,9 +5227,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished to pattern
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -4663,9 +5317,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished to pattern
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -4745,9 +5411,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished to pattern
 K02|Rework, damage or complaints linked to cutting textiles
 K03|Attendance and support to the team
@@ -4827,9 +5505,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished to pattern
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to applying colouring recipes
@@ -4911,9 +5601,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished to pattern
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to using weaving machine technologies
@@ -4994,9 +5696,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces finished to pattern
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to dyeing yarn
@@ -5080,9 +5794,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to order
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -5167,9 +5893,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to order
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to using repair manuals
@@ -5180,6 +5918,9 @@ K07|Own assessment and learning plan kept current
 =7321-001|EXE|OPER|3122-027;1321-022|7321-004;7321-002;7321-007;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To prepare printing processes by formatting, setting and composing text and graphics into a suitable form, serving designers, printers and clients reliably and with respect.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,6,12;N079:2,12;N118:2,8,12,18,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Prepare printing form|Prepare and inspect plates that are used in printing process to transfer ink on the desired surface and place them in the machines, for example fixing them around printing rollers.
 D02|Align content with form|Align form and content to make sure they fit together.
 D03|Operate printing machinery|Operate machinery for various types of printed documents, adjusting the font, paper size, and weight. This allows ascenders and descenders to be correctly placed.
@@ -5256,9 +5997,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Jobs released without plate remake
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -5269,6 +6022,9 @@ K07|Own assessment and learning plan kept current
 =7321-002|EXE|OPER|3122-027;3122-020|7321-007;7321-001;7321-004;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To process images and graphic templates by using phototypesetting machines, serving designers, printers and clients reliably and with respect.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,12;N118:2,8,12,18,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Operate imagesetter|Use a typesetting device that transfers electronic text and graphics directly to film, printing plates or photo-sensitive paper. The image is generated by a laser and raster image processor. Their use is to proof documents before the making of printing plates.
 D02|Arrange printer sheets|Fully arrange or separate a printed product's pages on a printer sheet in order to reduce paper waste and printing time by using an imposition proof.
 D03|Prepare imposition|Use manual or digital techniques to prepare the arrangement of the pages on the printer's sheet to reduce the cost and time of the printing process. Take various factors into account such as the format, the number of pages, the binding technique, and the fibre direction of the printing material.
@@ -5347,9 +6103,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Jobs released without plate remake
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -5360,6 +6128,9 @@ K07|Own assessment and learning plan kept current
 =7321-003|EXE|OPER|3122-027;3122-022|7322-005;7321-001;7321-005;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To make and prepare metal plates to be used as the original in various printing processes and media, with care for safety, quality and cost.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,4;N118:2,6,8,12,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Prepare films for printing plates|Place the photographic materials coated with a light-sensitive substance on the printing plate in such a way that will limit waste and facilitate printing processes. Place the plates in the machine for the different exposure and curing processes.
 D02|Maintain lithographic printing plates|Produce and store plates used in lithographic offset printing by running a previously imposed and ripped file to plate or exposing and developing the plate using hand tools or machines.
 D03|Operate laser plate maker machine|Maintain and handle laser plate making equipment, which converts electronic data to plates without the use of photographic film. Use erasers and needles to perform minor deletions, additions or corrections to complete these materials.
@@ -5436,9 +6207,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Jobs released without plate remake
 K02|Rework, damage or complaints linked to preparing printing form
 K03|Attendance and support to the team
@@ -5449,6 +6232,9 @@ K07|Own assessment and learning plan kept current
 =7321-004|EXE|OPER|3122-027;3122-017|7321-001;7321-007;7321-002;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To create a prepress proof or sample of what the finished product is expected to look like, with care for safety, quality and cost.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:12,14,16;N079:2;N118:2,8,12,18,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Produce prepress proof|Make single or multi-coloured test prints to ensure that the product meets the arranged standards. Compare the sample with the template or discuss the result with the customer in order to make the last adjustments before mass production.
 D02|Provide customized products|Make and develop custom-made products and solutions for customer's specific needs.
 D03|Arrange printer sheets|Fully arrange or separate a printed product's pages on a printer sheet in order to reduce paper waste and printing time by using an imposition proof.
@@ -5524,9 +6310,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Jobs released without plate remake
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -5537,6 +6335,9 @@ K07|Own assessment and learning plan kept current
 =7321-005|EXE|OPER|3122-027;3122-020|7322-008;7321-003;7321-002;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To tend scanners, keeping people safe and the next step of the work supplied.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,12;N118:2,8,12,18,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Set scanner controls|Use a mouse, keyboard or other controls to set up the scanner precisely.
 D02|Check for flaws in scanned material|Check for colour consistency and possible flaws in the scanned material.
 D03|Operate scanner|Set up and operate scanner equipment and its hard- and software.
@@ -5613,9 +6414,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Jobs released without plate remake
 K02|Rework, damage or complaints linked to checking for flaws in scanned material
 K03|Attendance and support to the team
@@ -5626,6 +6439,9 @@ K07|Own assessment and learning plan kept current
 =7321-006|EXE|OPER|3122-027;1321-022|7322-010;7322-007;7322-009;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To engrave or etch screens for textile printing, with care for safety, quality and cost.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,20;N079:2,14;N118:2,4,10,18,20
+D10|@OPS1
+D11|@OPS2
+D12|@OPS3
 D01|Operate screen printing equipment for textiles|Operate equipment for textile screen printing considering specifications, the type of textile material, and the quantity for production. Foresee the necessary actions for screen and printing in textile.
 D02|Tend textile printing machines|Operate textile printing machines keeping efficiency and productivity at high levels.
 D03|Cut textiles|Cut textiles fitting to customers' desires and needs.
@@ -5692,9 +6508,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Jobs released without plate remake
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -5705,6 +6533,9 @@ K07|Own assessment and learning plan kept current
 =7321-007|EXE|OPER|3122-027;3122-020|7321-002;7321-001;7321-004;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To ensure that printed text is correctly set and visually pleasing, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,12;N118:2,8,12,18,20
+D13|@OPS1
+D14|@OPS2
+D15|@OPS3
 D01|Transcribe texts|Use input devices such as mouse, keyboard and scanner, to transcribe texts into a computer.
 D02|Track changes in text editing|Track changes such as grammar and spelling corrections, element additions, and other modifications when editing (digital) texts.
 D03|Prepare imposition|Use manual or digital techniques to prepare the arrangement of the pages on the printer's sheet to reduce the cost and time of the printing process. Take various factors into account such as the format, the number of pages, the binding technique, and the fibre direction of the printing material.
@@ -5781,9 +6612,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Jobs released without plate remake
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -5794,6 +6637,9 @@ K07|Own assessment and learning plan kept current
 =7322-001|EXE|OPER|3122-027;3122-020|7322-005;7322-002;7322-011;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To work with machines that print directly to the medium, without an intervening plate, serving pre-press, finishing and customers reliably and with respect.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,12;N118:2,8,12,18,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Feed press cylinders|Power press cylinders with paper and adjust its feed and tension controls according to the required paper size.
 D02|Use colour printing programs|Use colour printing programs, such as the CMYK colour (ink) model for various pressing machines.
 D03|Set colour profiles|Maintain consistent colour output in digital colour and inkjet printers by running calibration routines and making sure that the colour profiles for the printers are still accurate.
@@ -5872,9 +6718,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good impressions per hour
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -5885,6 +6743,9 @@ K07|Own assessment and learning plan kept current
 =7322-002|EXE|OPER|3122-027;1321-022|7322-005;7322-003;7322-009;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To use flexographic relief plate to print on almost any material, serving pre-press, finishing and customers reliably and with respect.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,4,12;N079:2,12;N118:2,8,14,18,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Operate flexographic printing machine|Prepare and adjust all units of flexographic web presses and tend the development line.
 D02|Determine colour shades|Determine and use the correct colour to be applied to a surface, according to requirements, by using instruments and software.
 D03|Clean ink rollers|Clean ink roller and type using ink solvent and rags.
@@ -5958,9 +6819,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good impressions per hour
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -5971,6 +6844,9 @@ K07|Own assessment and learning plan kept current
 =7322-003|EXE|OPER|3122-027;3122-020|7322-002;7322-009;7322-005;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To work with gravure presses, where the image is engraved directly on a roll, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,12;N118:2,8,14,18,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Adjust rotogravure press|Thread webs of paper or other printing stock through the press and further adjust temperature, guides, and tension bars.
 D02|Operate rotary press|Operate rotary-type presses, which print illustrative and other subject matter during a rotogravure process.
 D03|Use colour printing programs|Use colour printing programs, such as the CMYK colour (ink) model for various pressing machines.
@@ -6044,9 +6920,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good impressions per hour
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -6057,6 +6945,9 @@ K07|Own assessment and learning plan kept current
 =7322-004|EXE|OPER|3122-027;3122-020|7322-003;7322-006;7322-002;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To tend machines which apply a metallic foil on other materials using pressure cylinders and heating, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,18;N079:2,10,12;N118:2,8,14,18,20
+D09|@OPS1
+D10|@OPS2
+D11|@OPS3
 D01|Adjust foil printing machine|Correctly measure the printing material and adjust the machine in terms of length, width, and height.
 D02|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
 D03|Monitor automated machines|Continuously check up on the automated machine's set-up and execution or make regular control rounds. If necessary, record and interpret data on the operating conditions of installations and equipment in order to identify abnormalities.
@@ -6128,9 +7019,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good impressions per hour
 K02|Rework, damage or complaints linked to replacing die
 K03|Attendance and support to the team
@@ -6141,6 +7044,9 @@ K07|Own assessment and learning plan kept current
 =7322-005|EXE|OPER|3122-027;3122-020|7322-002;7322-003;7322-011;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To handle an offset press in order to print an image, serving pre-press, finishing and customers reliably and with respect.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,12;N118:2,8,14,18,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Operate offset printing machine|Operate controlling and exposure units of the offset printing machine, set the laser exposure unit; and tend the development line.
 D02|Prepare printing form|Prepare and inspect plates that are used in printing process to transfer ink on the desired surface and place them in the machines, for example fixing them around printing rollers.
 D03|Clean ink rollers|Clean ink roller and type using ink solvent and rags.
@@ -6214,9 +7120,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good impressions per hour
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -6227,6 +7145,9 @@ K07|Own assessment and learning plan kept current
 =7322-006|EXE|OPER|3122-027;3122-020|7322-004;7322-003;7322-002;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To use a press to raise or recess certain areas of the medium, so as to create relief on the print, right the first time, with little waste and no harm to people.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,12;N118:2,8,14,18,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Operate electric embossing press|Use an electric embossing press, which can emboss thousands of documents one after another. They can also be adjusted to emboss from the top, side or bottom if needed.
 D02|Install embossing plates|Glue an embossing plate to a copper backing plate and install this plate into the hot plate of the machine. Cut a piece of cardboard as big as the size of the plate and place it in the bed under the plate. Impress, glue, and align the cardboard, which then leaves a design or letters by pressurizing different contact points.
 D03|Replace die|Evaluate if a replacement of the die of a machine is deemed beneficial and take the necessary actions for replacing it either manually (depending on its size, by the use of a manual lifting tackle) or mechanically.
@@ -6299,9 +7220,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good impressions per hour
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -6312,6 +7245,9 @@ K07|Own assessment and learning plan kept current
 =7322-007|EXE|OPER|3122-027;3122-020|7322-010;7322-011;7322-009;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To perform operations related to setting up the printing processes, right the first time, with little waste and no harm to people.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,12;N118:2,8,14,18,20
+D10|@OPS1
+D11|@OPS2
+D12|@OPS3
 D01|Conduct textile testing operations|Prepare for textile testing and evaluation, gathering the test samples, conducting and recording tests, validating data and presenting results.
 D02|Decorate textile articles|Decorate wearing apparels and made up textile articles by hand or using machines. Decorate textile articles with ornaments, braided cords, golden yarns, soutaches, jewellery, and cristals.
 D03|Evaluate textile characteristics|Evaluate textiles and their properties in order to manufacture products in conformity with specifications.
@@ -6378,9 +7314,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good impressions per hour
 K02|Rework, damage or complaints linked to decorating textile articles
 K03|Attendance and support to the team
@@ -6391,6 +7339,9 @@ K07|Own assessment and learning plan kept current
 =7322-008|EXE|OPER|3122-027;3122-020|7322-001;7321-005;7322-011;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To take responsibility for the full or partial process of reproduction of graphical documents through mechanical-driven or digital means, such as photography, scanning or digital printing, keeping people safe and the next step of the work supplied.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,6,12;N079:2,12;N118:2,8,12,18,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Operate printing machinery|Operate machinery for various types of printed documents, adjusting the font, paper size, and weight. This allows ascenders and descenders to be correctly placed.
 D02|Scan photos|Scan images into computers for editing, storage, and electronic transmission.
 D03|Produce scanned images|Produce scanned images that satisfy different categories and are free of potential defects.
@@ -6469,9 +7420,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good impressions per hour
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -6482,6 +7445,9 @@ K07|Own assessment and learning plan kept current
 =7322-009|EXE|OPER|3122-027;3122-020|7322-003;7322-002;7322-011;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To tend a press that presses ink through a screen, keeping people safe and the next step of the work supplied.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,12;N118:2,8,14,18,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Operate screen printing press|Operate a screen printing press to fabricate multiple copies of the designed screen, increasing production significantly.
 D02|Prepare printing form|Prepare and inspect plates that are used in printing process to transfer ink on the desired surface and place them in the machines, for example fixing them around printing rollers.
 D03|Use doctor blade|Use a doctor blade to remove excess ink during printing and coating processes.
@@ -6557,9 +7523,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good impressions per hour
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to preparing screen printing
@@ -6570,6 +7548,9 @@ K07|Own assessment and learning plan kept current
 =7322-010|EXE|OPER|3122-027;3122-020|7322-007;7322-011;7322-009;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To perform textile printing operations, keeping people safe and the next step of the work supplied.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2;N118:2,4,10,18,20
+D09|@OPS1
+D10|@OPS2
+D11|@OPS3
 D01|Tend textile printing machines|Operate textile printing machines keeping efficiency and productivity at high levels.
 D02|Prepare equipment for textile printing|Manufacture screens and prepare printing paste. Use tools and equipment associated with screen printing. Select screen types and mesh for appropriate substrates.
 D03|Decorate textile articles|Decorate wearing apparels and made up textile articles by hand or using machines. Decorate textile articles with ornaments, braided cords, golden yarns, soutaches, jewellery, and cristals.
@@ -6635,9 +7616,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good impressions per hour
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -6648,6 +7641,9 @@ K07|Own assessment and learning plan kept current
 =7322-011|EXE|OPER|3122-027;3122-020|7322-005;7322-001;7322-010;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To run printing machines, to the agreed standard, quantity and time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,4;N118:2,6,8,12,20
+D17|@OPS1
+D18|@OPS2
+D19|@OPS3
 D01|Set ink, register and speed
 D02|Watch print quality during the run
 D03|Change plates and clean rollers
@@ -6726,9 +7722,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Good impressions per hour
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -6739,6 +7747,9 @@ K07|Own assessment and learning plan kept current
 =7323-001|EXE|OPER|3122-027;3122-020|7323-002;7323-004;7322-006;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To tend machines that bind printed or unprinted paper into volumes using staples, twine, glue or other binding technologies, keeping people safe and the next step of the work supplied.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,10,18;N118:2,4,6,10,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Inspect binding work|Check stitched, collated, bound, and unbound paper to ascertain that pages are bound in numerical or folio order according to the sample copy. Follow up consequences of possible defects such as imperfect bindings, ink spots, torn, loose or uneven pages, and loose or uncut threads.
 D02|Operate binder machine|Set up the binder machine, which forms, inserts, trims, and fastens binding in covers of paper goods like booklets, pamphlets, and notebooks.
 D03|Observe machine feed|Monitor pick up and feeding mechanisms to detect and remove defective pages from the binding machine.
@@ -6816,9 +7827,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Finished copies per shift
 K02|Rework, damage or complaints linked to setting up machine controls
 K03|Attendance and support to the team
@@ -6829,6 +7852,9 @@ K07|Own assessment and learning plan kept current
 =7323-002|EXE|OPER|3122-027;3122-020|7323-001;7323-004;7322-006;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To tend a machine that stitches paper together to form a volume, to the agreed standard, quantity and time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,10,12;N118:2,4,6,10,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Operate paper stitching machine|Handle stitcher operator to automatically gather, stitch and trim folded signatures or flat sheets of paper. These are subsequently formed into paperbound books, magazines, pamphlets, catalogues and booklets.
 D02|Sew signatures|Open signature and place it over the machine feed arm, releasing the signature. Stitch or fasten endpapers and linings to first and last signatures of books. This skill also includes applying glue to the binding edge of the book and the binding of books.
 D03|Stitch paper materials|Place the book or the material to be stitched under the needle, set the presser foot to the thickness of the book, and turn setscrews to adjust the length of the stitch. Push the material under the presser foot, activating the needle to sew through the length of the paper.
@@ -6900,9 +7926,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Finished copies per shift
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -6913,6 +7951,9 @@ K07|Own assessment and learning plan kept current
 =7323-003|EXE|OPER|3122-027;1321-022|7323-002;7323-001;7321-003;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To work to correct and treat books based on an evaluation of their aesthetic, historic and scientific characteristics, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,18;N118:2,8,14,18,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Restore art using scientific methods|Follow closely works of art and artifacts by using scientific tools such as x-rays and visual tools, to define the causes of deterioration. Analyse the possibility to restore these objects in a way that can take their original form or condition.
 D02|Evaluate restoration procedures|Evaluate the outcome of conservation and restoration procedures. Evaluate the degree of risk, success of treatment or activity and communicate the results.
 D03|Apply restoration techniques|Select and apply appropriate restoration techniques in order to achieve the required restoration goals. This encompasses preventive measures, remedial measures, restoration processes and management processes.
@@ -6985,9 +8026,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Finished copies per shift
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -6998,6 +8051,9 @@ K07|Own assessment and learning plan kept current
 =7323-004|EXE|OPER|3122-027;3122-020|7323-001;7323-002;8171-004;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To tend a machine that folds paper and bundles of paper, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N074:2,12,14;N079:2,12;N118:2,4,6,10,20
+D12|@OPS1
+D13|@OPS2
+D14|@OPS3
 D01|Operate paper folding machine|Perform folder operations, such as setting up and adjusting the feeder for delivery. Prepare the folder machine for special processes like perforating, scoring, trimming, softening, and binding of paper products.
 D02|Make folding styles|Read the folding package or ticket information and decide on a folding style, adjusting the page to the width of the folding depth.
 D03|Adjust fold plates|Slide the guides and arrows points of the top and bottom fold plates up or down to find a specific fold setting. A fold plate consists of an image of a fold and the paper size.
@@ -7071,9 +8127,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@OPER
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Finished copies per shift
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection

@@ -10,6 +10,7 @@ import { AREAS, EDU, catOf, subOf, type StdRole } from '../shared/roleCatalog';
 import { CLASSES, LEVELS, SECTIONS, className, levelName } from '../shared/roleProfile';
 import { ProfileFields, ProfileWalk, StartFrom, EMPTY_DRAFT, draftBody, draftMissing, draftOf, type AssessmentRow, type GuideReader, type ProfileDraft, type ProfileReader, type RoleFinder } from './RoleProfile';
 import type { VersionReader } from './RoleIndustry';
+import { HierarchyView, type CascadeReader, type Hierarchy } from './RoleCascade';
 import { orgSkills } from './RoleSkills';
 import RolePicker, { type Chosen, marks, roleCall, sayRole, type Best, type GroupRow, type Place, type RoleRow } from './RolePicker';
 import { flush, track } from '../lib/audit';
@@ -20,7 +21,7 @@ import type { DirectoryPage, DirectoryRow } from './RoleDirectoryTypes';
 interface JobRole { code: string; title: string; places: Place[] }
 interface Company { id: string; name: string; off: string[]; version: number; proposal: { off: string[]; byName: string; at: string; note: string; mine: boolean } | null; returned: string }
 interface Home { groups: GroupRow[]; version: number; count: number; adopted: number; own: number; jobRoles: JobRole[]; waiting: number; companies: Company[]; can: { adopt: boolean; narrow: boolean; decide: boolean } }
-type Tab = 'roles' | 'jobs' | 'companies' | 'table' | 'directory';
+type Tab = 'hierarchy' | 'roles' | 'jobs' | 'companies' | 'table' | 'directory';
 const box = 'rounded-2xl border border-line bg-panel p-3', flip = (l: string[], x: string) => (l.includes(x) ? l.filter((y) => y !== x) : [...l, x]);
 const Row = ({ title, sub, onOpen, right, off }: { title: string; sub?: string; onOpen?: () => void; right?: ReactNode; off?: boolean }) => <li className='flex items-center gap-2'><button type='button' disabled={!onOpen} onClick={onOpen} className='flex min-h-14 min-w-0 flex-1 items-center justify-between gap-3 py-2 text-left'><span className='min-w-0'><span className={`block break-words text-sm font-semibold ${off ? 'text-muted' : 'text-ink'}`}>{title}</span>{sub && <span className='block break-words text-xs text-soft'>{sub}</span>}</span>{!right && onOpen && <ChevronRight className='h-4 w-4 shrink-0 text-muted' />}</button>{right}</li>;
 
@@ -28,6 +29,7 @@ const Row = ({ title, sub, onOpen, right, off }: { title: string; sub?: string; 
 let door = '';
 const read = <T,>(path: string, body: Record<string, unknown> = {}) => callBackend<T>(`/api/org/${door}standard-roles/${path}`, body);
 
+const readChain: CascadeReader = (code, item) => read('cascade', { code, item, localOnly: true }), readTree = () => read<Hierarchy>('hierarchy', { localOnly: true });
 const readGuide: GuideReader = (code, item) => read('guide', { code, item, localOnly: true }), readTable = (code: string) => read<{ rows: AssessmentRow[] }>('assessment', { code, localOnly: true }), readVersions: VersionReader = (code) => read('versions', { code, localOnly: true }), readProfile: ProfileReader = (code) => read('profile', { code, localOnly: true }), findRole: RoleFinder = async (q) => (await read<{ rows: RoleRow[] }>('list', { q, localOnly: true })).rows;
 
 export default function RoleCatalog({ hr, onBack }: { hr?: boolean; onBack?: () => void }) {
@@ -36,8 +38,8 @@ export default function RoleCatalog({ hr, onBack }: { hr?: boolean; onBack?: () 
     if (error) return <Screen title='Universal roles' onBack={onBack}><Alert tone='error'>{error}</Alert></Screen>;
     if (!h) return <Spinner />;
     const at = tab || (h.adopted && h.waiting && h.can.adopt ? 'jobs' : 'roles'), done = (m: string) => { setNotice(m); reload(); }, asks = h.companies.filter((c) => c.proposal).length;
-    const views = <Segmented label='Universal roles' value={at} onChange={(v) => { setNotice(''); setTab(v as Tab); }} options={[{ value: 'roles', label: 'Roles' }, { value: 'jobs', label: 'Our job roles', count: h.waiting || undefined }, { value: 'directory', label: 'Responsibilities' }, ...(h.companies.length ? [{ value: 'companies', label: 'Companies', count: asks || undefined }] : []), { value: 'table', label: 'Table' }]} />, head = { title: 'Universal roles', subtitle: `${h.adopted.toLocaleString()} of ${h.count.toLocaleString()} in use`, onBack, notice, views, onLog: h.can.adopt || h.can.narrow ? () => setLog(true) : undefined };
-    return <>{at === 'roles' && <Roles key={h.version} h={h} head={head} done={done} />}{at === 'jobs' && <Jobs key={`${h.version}.${h.waiting}`} h={h} head={head} done={done} />}{at === 'directory' && <Directory key={h.version} h={h} head={head} done={done} />}{at === 'companies' && <Companies h={h} head={head} done={done} />}{at === 'table' && <Table h={h} head={head} />}{log && <Log onClose={() => setLog(false)} />}</>;
+    const views = <Segmented label='Universal roles' value={at} onChange={(v) => { setNotice(''); setTab(v as Tab); }} options={[{ value: 'roles', label: 'Roles' }, { value: 'jobs', label: 'Our job roles', count: h.waiting || undefined }, { value: 'hierarchy', label: 'Hierarchy and KPIs' }, { value: 'directory', label: 'Responsibilities' }, ...(h.companies.length ? [{ value: 'companies', label: 'Companies', count: asks || undefined }] : []), { value: 'table', label: 'Table' }]} />, head = { title: 'Universal roles', subtitle: `${h.adopted.toLocaleString()} of ${h.count.toLocaleString()} in use`, onBack, notice, views, onLog: h.can.adopt || h.can.narrow ? () => setLog(true) : undefined };
+    return <>{at === 'roles' && <Roles key={h.version} h={h} head={head} done={done} />}{at === 'jobs' && <Jobs key={`${h.version}.${h.waiting}`} h={h} head={head} done={done} />}{at === 'hierarchy' && <Tree head={head} />}{at === 'directory' && <Directory key={h.version} h={h} head={head} done={done} />}{at === 'companies' && <Companies h={h} head={head} done={done} />}{at === 'table' && <Table h={h} head={head} />}{log && <Log onClose={() => setLog(false)} />}</>;
 }
 interface Head { title: string; subtitle: string; onBack?: () => void; notice: string; views: ReactNode; onLog?: () => void }
 type Part = { h: Home; head: Head; done: (m: string) => void };
@@ -65,7 +67,7 @@ function Roles({ h, head, done }: Part) {
             : cat ? <section className={box}><div className='flex items-start justify-between gap-2'><h2 className='min-w-0 break-words text-sm font-semibold text-ink'>{cat} {names.get(cat)}</h2>{back}</div>{edit && <div className='flex min-h-12 items-center justify-between gap-3 text-sm text-ink'><span>Adopt the whole category</span><Toggle label='Adopt the whole category' checked={inCat.every((s) => on.includes(s.code))} onChange={() => whole(cat)} /></div>}{minor.map((m) => <div key={m} className='pt-2'><p className='text-xs font-semibold text-muted'>{names.get(m)}</p><ul className='divide-y divide-line'>{inCat.filter((s) => s.code.startsWith(m)).map((s) => <Row key={s.code} title={s.name} sub={`${s.code}. ${s.total} roles${s.placed ? `, ${s.placed} of our job roles` : ''}`} onOpen={() => setSub(s.code)} right={edit ? <Toggle label={`Adopt ${s.name}`} checked={on.includes(s.code)} onChange={() => setOn(flip(on, s.code))} /> : undefined} />)}</ul></div>)}</section>
             : major.map((m) => <section key={m} className={box}><h2 className='text-xs font-semibold text-muted'>{names.get(m)}</h2><ul className='divide-y divide-line'>{cats.filter((c) => c.code[0] === m).map((c) => { const l = subs.filter((s) => catOf(s.code) === c.code), n = l.filter((s) => on.includes(s.code)).length; return <Row key={c.code} title={c.name} sub={`${c.code}. ${l.reduce((a, s) => a + (s.total ?? 0), 0)} roles in ${l.length} ${l.length === 1 ? 'subcategory' : 'subcategories'}`} onOpen={() => setCat(c.code)} right={<button type='button' tabIndex={-1} aria-hidden onClick={() => setCat(c.code)} className='flex min-h-11 items-center gap-2'>{n > 0 && <Badge tone='brand'>{n === l.length ? 'All' : `${n} of ${l.length}`}</Badge>}<ChevronRight className='h-4 w-4 text-muted' /></button>} />; })}</ul></section>)}
         {!find && !cat && <div className='flex flex-wrap items-center justify-between gap-2'>{edit && <Changes head={head} />}<p className='text-xs text-muted'>Groups: ISCO-08, International Labour Organization. This service uses the ESCO classification of the European Commission.</p></div>}
-        {open && <Sheet title={open.name} onClose={() => setOpen(null)} footer={open.own && edit ? <Button className='flex-1' onClick={() => { setOwn(open); setOpen(null); }}>Change</Button> : undefined}><ProfileWalk code={open.code} read={readProfile} guide={readGuide} table={readTable} versions={readVersions} top={<p className='text-ink'>{open.description}</p>} foot={<RoleFacts r={open} names={names} />} /></Sheet>}
+        {open && <Sheet title={open.name} onClose={() => setOpen(null)} footer={open.own && edit ? <Button className='flex-1' onClick={() => { setOwn(open); setOpen(null); }}>Change</Button> : undefined}><ProfileWalk code={open.code} read={readProfile} guide={readGuide} chain={readChain} table={readTable} versions={readVersions} top={<p className='text-ink'>{open.description}</p>} foot={<RoleFacts r={open} names={names} />} /></Sheet>}
         {own && <OwnRole role={own} sub={own.code ? subOf(own.code) : sub} name={names.get(own.code ? subOf(own.code) : sub) ?? ''} version={h.version} onClose={() => setOwn(null)} done={(m) => { setOwn(null); done(m); }} />}
         {confirm.sheet}
     </Frame>;
@@ -85,6 +87,12 @@ function OwnRole({ role, sub, name, version, onClose, done }: { role: Partial<St
     useEffect(() => { if (role.code) readProfile(role.code).then((x) => setD(draftOf(x.profile))).catch((e) => setProblem(messageOf(e))); }, [role.code]);
     const save = async () => { setBusy(true); setProblem(''); try { const x = await roleCall<{ code: string }>('own', { version, sub, role: roleBody(f), profile: draftBody(d) }); done(`Saved as ${x.code}.`); } catch (e) { setProblem(messageOf(e)); setBusy(false); } };
     return <Sheet title={role.code ? role.code : 'Our own role'} onClose={onClose} footer={<Button className='flex-1' busy={busy} disabled={!roleReady(f) || !!missing} onClick={() => void save()}>Save</Button>}>{problem && <Alert tone='error'>{problem}</Alert>}<p className='text-sm text-soft'>Under {sub} {name}</p><RoleFields f={f} put={put} />{!role.code && <StartFrom find={findRole} read={async (c) => (await readProfile(c)).profile} onDone={(x, n) => { setD(x); setFrom(n); }} />}{from && <p className='text-sm text-soft'>Filled from {from}. Change what differs.</p>}<ProfileFields code={role.code} skills={orgSkills} guide={readGuide} d={d} put={(p) => setD({ ...d, ...p })} find={findRole} />{missing && <p className='text-sm text-warn'>{missing}.</p>}{role.code && <div className='flex min-h-11 items-center justify-between gap-3 text-sm text-ink'><span>In use</span><Toggle label='In use' checked={f.active !== false} onChange={(active) => put({ active })} /></div>}</Sheet>;
+}
+
+/** Every function from chief to execution, with the profile of each role one tap away. */
+function Tree({ head }: { head: Head }) {
+    const [open, setOpen] = useState<{ code: string; name: string } | null>(null);
+    return <Frame head={head}><HierarchyView read={readTree} onRole={(code, name) => setOpen({ code, name })} />{open && <Sheet title={open.name} onClose={() => setOpen(null)}><ProfileWalk code={open.code} read={readProfile} guide={readGuide} chain={readChain} table={readTable} versions={readVersions} /></Sheet>}</Frame>;
 }
 
 // ----- Where our job roles stand -----
@@ -213,7 +221,7 @@ function Directory({ h, head, done }: Part) {
             <div className='flex flex-wrap gap-1'><Badge>{opened.code}</Badge><Badge>{opened.own ? 'Our role' : opened.local ? 'Our version' : 'Universal version'}</Badge></div>
             <p className='text-sm text-soft'>{opened.catName} · {opened.subName}</p><p className='text-sm text-ink'>{opened.description}</p>
             <div className={box}><p className='text-xs font-semibold text-soft'>Our linked job roles</p><p className='mt-1 text-sm text-ink'>{opened.jobRoles.join(', ') || 'Not linked yet'}</p></div>
-            {opened.profile ? <ProfileWalk code={opened.code} read={readProfile} guide={readGuide} table={readTable} versions={readVersions} /> : <Alert tone='warn'>A responsibility profile has not been provided for this role yet.</Alert>}
+            {opened.profile ? <ProfileWalk code={opened.code} read={readProfile} guide={readGuide} chain={readChain} table={readTable} versions={readVersions} /> : <Alert tone='warn'>A responsibility profile has not been provided for this role yet.</Alert>}
         </Sheet>}
         {editing && <LocalRoleForm role={editing} version={h.version} onClose={() => setEditing(null)} done={(m) => { setEditing(null); done(m); }} />}
         {add && <Sheet title='Add our role' onClose={() => { setAdd(false); setNewSub(''); }}><p className='text-sm text-soft'>Create a role in this organization under an adopted subcategory.</p><SelectField label='Adopted subcategory' value={newSub} onChange={(e) => setNewSub(e.target.value)}><option value=''>Choose a subcategory</option>{subcategories.map((g) => <option key={g.code} value={g.code}>{g.code} {g.name}</option>)}</SelectField>{newSub && <Button onClick={() => setAdd(false)}>Continue</Button>}</Sheet>}

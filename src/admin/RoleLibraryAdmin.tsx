@@ -8,6 +8,7 @@ import Sheet from '../components/Sheet';
 import { SkillField, SkillGroups, type SkillReader } from '../org/RoleSkills';
 import { packSkills, unpackSkills } from '../shared/roleSkills';
 import { GUIDE, SECTIONS, type Guide } from '../shared/roleProfile';
+import { TIERS } from '../shared/roleCascade';
 import { FUNCTION_SLOTS, SHAPE, SLOTS, TEXTS, type Entry } from '../shared/roleGuide';
 
 // MEMS Admin: the library that the guides of all roles are put together from. A change here shows in every role at once.
@@ -43,7 +44,7 @@ function EntrySheet({ skills, kind, e, version, canWrite, onClose, onDone }: { s
         {kind === 'fields' && <p className='text-xs text-soft'>Title, the sign |, then the explanation.</p>}
         <Field label='Title *' disabled={!canWrite} maxLength={120} value={title} onChange={(x) => setTitle(x.target.value)} />
         {kind === 'industries' && <SkillEntry read={skills} canWrite={canWrite} value={f.sk ?? ''} onChange={(sk) => setF({ ...f, sk })} />}
-        {keys.filter((k) => k !== 'sk').map((k) => <TextArea key={k} disabled={!canWrite} label={`${nameOf(kind, k)}${SHAPE[kind][k] ? ' *' : ''}`} hint={(SHAPE[kind][k] ?? 0) > 1 ? `One on each line, at least ${SHAPE[kind][k]}.` : undefined} rows={Math.min(9, Math.max(2, lines(k).length + 1))} maxLength={6000} value={f[k] ?? ''} onChange={(x) => setF({ ...f, [k]: x.target.value })} />)}
+        {keys.filter((k) => k !== 'sk').map((k) => <TextArea key={k} disabled={!canWrite} label={`${nameOf(kind, k)}${SHAPE[kind][k] ? ' *' : ''}`} hint={TIERS[k] && kind !== 'ladders' ? 'Title | explanation' : (SHAPE[kind][k] ?? 0) > 1 ? `One on each line, at least ${SHAPE[kind][k]}.` : undefined} rows={Math.min(9, Math.max(2, lines(k).length + 1))} maxLength={6000} value={f[k] ?? ''} onChange={(x) => setF({ ...f, [k]: x.target.value })} />)}
         {canWrite && <TextArea label='Note about the change' rows={2} maxLength={300} value={note} onChange={(x) => setNote(x.target.value)} />}{canWrite && missing && <p className='text-sm text-warn'>{missing}.</p>}
     </Sheet>;
 }

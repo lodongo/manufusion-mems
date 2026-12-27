@@ -1,6 +1,9 @@
 =4211-001|CLR|FINA|1346-007;1346-001|4211-002;4312-004;4312-005;4313-001|~No direct reports, guides new clerks and temporary staff
 O|To deal most frequently with customers of the bank, so that customers, branch supervisors and cash officers get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:8;N040:2,6,8,12,16;N045:2,4,6,10,12,14,20
+D12|@FIN1
+D13|@FIN2
+D14|@FIN3
 D01|Provide financial product information|Give the customer or client information about financial products, the financial market, insurances, loans or other types of financial data.
 D02|Offer financial services|Provide a broad range of financial services to clients such as assistance with financial products, financial planning, insurances, money and investment management.
 D03|Convert currency|Convert valuta from one currency to another at a financial institution such as a bank at the right exchange rate.
@@ -76,9 +79,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Customers served and till balanced
 K02|Records found complete at audit
 K03|Errors found after release
@@ -89,6 +104,9 @@ K07|Own assessment and learning plan kept current
 =4211-002|CLR|FINA|1346-007;1346-001|4211-001;4311-003;4213-001;3323-010|~No direct reports, guides new clerks and temporary staff
 O|To sell products and services at a post office, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:8;N040:2,6,8,12,16;N045:2,4,6,10,12,14,20
+D12|@FIN1
+D13|@FIN2
+D14|@FIN3
 D01|Sell post office products|Sell envelopes, parcelsand stamps. Collect cash for these products or electronic transfers.
 D02|Issue sales invoices|Prepare the invoice of goods sold or services provided, containing individual prices, the total charge, and the terms. Complete order processing for orders received via telephone, fax and internet and calculate the customer's final bill.
 D03|Process payments|Accept payments such as cash, credit cards and debit cards. Handle reimbursement in case of returns or administer vouchers and marketing instruments such as bonus cards or membership cards. Pay attention to safety and the protection of personal data.
@@ -161,9 +179,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Customers served and till balanced
 K02|Response time to customers, branch supervisors and cash officers
 K03|Records found complete at audit
@@ -243,9 +273,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Games run and payouts without error
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -328,9 +370,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Games run and payouts without error
 K02|Backlog at the end of the day
 K03|Response time to players, supervisors and inspectors
@@ -413,9 +467,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Games run and payouts without error
 K02|Backlog at the end of the day
 K03|Response time to players, supervisors and inspectors
@@ -499,9 +565,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Games run and payouts without error
 K02|Injuries and overdue safety actions in the team
 K03|Reject, rework or complaint rate of the team
@@ -585,9 +663,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Games run and payouts without error
 K02|Records found complete at audit
 K03|Errors found after release
@@ -670,9 +760,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Games run and payouts without error
 K02|Backlog at the end of the day
 K03|Response time to players, supervisors and inspectors
@@ -752,9 +854,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Games run and payouts without error
 K02|Response time to players, supervisors and inspectors
 K03|Records found complete at audit
@@ -830,9 +944,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Games run and payouts without error
 K02|Response time to players, supervisors and inspectors
 K03|Records found complete at audit
@@ -914,9 +1040,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Games run and payouts without error
 K02|Records found complete at audit
 K03|Errors found after release
@@ -1003,9 +1141,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Games run and payouts without error
 K02|Response time to players, supervisors and inspectors
 K03|Records found complete at audit
@@ -1016,6 +1166,9 @@ K07|Own assessment and learning plan kept current
 =4213-001|CLR|FINA|3312-004;1346-008|4214-002;4214-001;4211-001;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To offer loans to clients by securing them with personal objects or items, so that borrowers, members and authorities get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:2,4,10,14,16;N082:2,6,16
+D10|@FIN1
+D11|@FIN2
+D12|@FIN3
 D01|Determine resale value of items|Examine items to search for any damages or signs of deterioration and take into account the current demand for used goods of the item's nature in order to set a likely price at which the item can be resold, and to determine the manner in which the item can be sold.
 D02|Decide on loan applications|Take into account the risk assessment and analysis and perform the final reviewing of the loan application in order to approve or deny the loan, and set in motion the necessary procedures following the decision.
 D03|Estimate value of used goods|Examine items owned by an individual in order to determine its current price by assessing damage and taking into account the original retail price and the current demand for such items.
@@ -1089,9 +1242,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loans recorded and items redeemed
 K02|Response time to borrowers, members and authorities
 K03|Records found complete at audit
@@ -1102,6 +1267,9 @@ K07|Own assessment and learning plan kept current
 =4213-002|CLR|FINA|1346-008;3312-004|4213-001;4211-001;4311-003;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To keep records of a savings group, so that borrowers, members and authorities get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:2,4,6,10,18;N082:2,4,6
+D17|@FIN1
+D18|@FIN2
+D19|@FIN3
 D01|Record savings, shares and loans
 D02|Count cash before the group
 D03|Prepare the share-out at period end
@@ -1182,9 +1350,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loans recorded and items redeemed
 K02|Backlog at the end of the day
 K03|Response time to borrowers, members and authorities
@@ -1195,6 +1375,9 @@ K07|Own assessment and learning plan kept current
 =4214-001|CLR|FINA|3312-004;1346-008|4214-002;4213-001;4312-008;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To compile debt owned to the organization or third parties, mostly in cases when the debt is past its due date, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N021:2,14,16;N022:10,12;N044:2,4,6,16,18
+D09|@FIN1
+D10|@FIN2
+D11|@FIN3
 D01|Perform debt investigation|Use research techniques and tracing strategies to identify overdue payment arrangements and address them.
 D02|Facilitate official agreement|Facilitate an official agreement between two disputing parties, ensuring that both parties agree on the resolution which has been decided on, as well as writing the necessary documents and ensuring both parties sign it.
 D03|Show diplomacy|Deal with people in a sensitive and tactful way.
@@ -1265,9 +1448,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Amounts collected against target
 K02|Backlog at the end of the day
 K03|Response time to debtors, credit teams and courts
@@ -1278,6 +1473,9 @@ K07|Own assessment and learning plan kept current
 =4214-002|CLR|FINA|3312-004;1346-005|4214-001;4213-001;4312-005;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To collect payment for an overdue insurance bill, so that debtors, credit teams and courts get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N021:2,6,16;N022:10,12;N044:2,4,6,12,14,16,18,20
+D10|@FIN1
+D11|@FIN2
+D12|@FIN3
 D01|Create cooperation modalities|Prepare, determine and agree on the conditions for cooperation contracts with a company, by comparing products, following evolutions or shifts in the market and negotiating terms and prices.
 D02|Perform debt investigation|Use research techniques and tracing strategies to identify overdue payment arrangements and address them.
 D03|Provide support in financial calculation|Provide colleagues, clients or other parties with financial support for complex files or calculations.
@@ -1349,9 +1547,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Amounts collected against target
 K02|Response time to debtors, credit teams and courts
 K03|Records found complete at audit
@@ -1431,9 +1641,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings issued correctly
 K02|Backlog at the end of the day
 K03|Response time to travellers, airlines and hotels
@@ -1517,9 +1739,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings issued correctly
 K02|Records found complete at audit
 K03|Errors found after release
@@ -1603,9 +1837,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings issued correctly
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -1685,9 +1931,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings issued correctly
 K02|Response time to travellers, airlines and hotels
 K03|Records found complete at audit
@@ -1776,9 +2034,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings issued correctly
 K02|Records found complete at audit
 K03|Errors found after release
@@ -1867,9 +2137,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings issued correctly
 K02|Response time to travellers, airlines and hotels
 K03|Records found complete at audit
@@ -1957,9 +2239,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings issued correctly
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -2056,9 +2350,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings issued correctly
 K02|Response time to travellers, airlines and hotels
 K03|Records found complete at audit
@@ -2149,9 +2455,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings issued correctly
 K02|Backlog at the end of the day
 K03|Response time to travellers, airlines and hotels
@@ -2162,6 +2480,9 @@ K07|Own assessment and learning plan kept current
 =4222-001|CLR|CUST|3341-004;1439-003|4225-001;4223-001;4226-001;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To provide information to customers via the telephone and other media such as email, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:2,8,10,12,18;N035:4,8,12,16,20
+D09|@CUS1
+D10|@CUS2
+D11|@CUS3
 D01|Answer incoming calls|Respond to customers' inquiries and provide customers with appropriate information.
 D02|Draft corporate emails|Prepare, compile, and write mails with the adequate information and an appropriate language to make internal or external communications.
 D03|Carry out active selling|Deliver thoughts and ideas in impactful and influencing manner to persuade customers to become interested in new products and promotions. Persuade clients that a product or service will satisfy their needs.
@@ -2232,9 +2553,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Contacts answered in time and solved first time
 K02|Records found complete at audit
 K03|Errors found after release
@@ -2245,6 +2578,9 @@ K07|Own assessment and learning plan kept current
 =4222-002|CLR|CUST|3341-004;1439-003|4225-001;4226-001;4227-003;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To respond to answers and requests posed by customers of all nature through online platforms in websites and online assistance services in real time, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:4,8,10,12,18;N035:4,8,10,14,20
+D12|@CUS1
+D13|@CUS2
+D14|@CUS3
 D01|Respond to inquiries in written form|Draft concise and to-the-point answers in order to reply, in a written form, to entering inquiries formulated in written formats as well.
 D02|Use internet chat|Chat online using dedicated chat websites, messenger applications or social media websites.
 D03|Work with e-services available to citizens|Use, manage and work with public and private online services, such as e-commerce, e-governance, e-banking, e-health services.
@@ -2320,9 +2656,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Contacts answered in time and solved first time
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -2333,6 +2681,9 @@ K07|Own assessment and learning plan kept current
 =4223-001|CLR|CUST|3341-004;1439-003|4226-001;4222-001;4226-003;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To establish telephone connections by using switchboards and consoles, so that decisions rest on correct information.
 *|M132:10;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:4,8,12,16,20
+D10|@CUS1
+D11|@CUS2
+D12|@CUS3
 D01|Answer incoming calls|Respond to customers' inquiries and provide customers with appropriate information.
 D02|Maintain telephony system
 D03|Redirect callers|Answer the phone as first contact person. Connect callers to the correct department or person.
@@ -2399,9 +2750,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Calls answered within the set seconds
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -2412,6 +2775,9 @@ K07|Own assessment and learning plan kept current
 =4223-002|CLR|CUST|3341-004;1439-003|4223-001;4226-001;4227-003;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To respond to urgent calls made to the control center, take information about the emergency situation, the address and other details and dispatch the nearest ambulance or paramedic helicopter, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:2,8,10,16,18
+D09|@CUS1
+D10|@CUS2
+D11|@CUS3
 D01|Dispatch ambulance|Send the appropriate emergency response vehicle to the indicated location in order to offer support to individuals who find themselves in life-threatening situations.
 D02|Manage multiple patients simultaneously|Coordinate and supervise the management of several patients simultaneously and manage mass-casualty incidents.
 D03|Show intercultural awareness|Show sensibility towards cultural differences by taking actions which facilitate positive interaction between international organizations, between groups or individuals of different cultures, and to promote integration in a community.
@@ -2484,9 +2850,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Calls answered within the set seconds
 K02|Backlog at the end of the day
 K03|Response time to callers, staff and emergency crews
@@ -2571,9 +2949,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Guests checked in without delay
 K02|Response time to guests, housekeeping and porters
 K03|Records found complete at audit
@@ -2657,9 +3047,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Guests checked in without delay
 K02|Response time to guests, housekeeping and porters
 K03|Records found complete at audit
@@ -2740,9 +3142,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Guests checked in without delay
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -2753,6 +3167,9 @@ K07|Own assessment and learning plan kept current
 =4225-001|CLR|CUST|3341-004;1439-003|4225-002;4222-001;4222-002;3322-004|~No direct reports, guides new clerks and temporary staff
 O|To handle complaints and keep goodwill between an organization and its customers, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:4,8,10,12,18;N035:2,4,6,8,10,12,14,20
+D12|@CUS1
+D13|@CUS2
+D14|@CUS3
 D01|Perform escalation procedure|Assess situations in which a solution cannot be provided right away, and ensure that it is brought to the next levels of support.
 D02|Provide information|Ensure quality and correctness of provided information, depending on the type of audience and context.
 D03|Apply knowledge of human behaviour|Practice principles related to group behaviour, trends in society, and influence of societal dynamics.
@@ -2829,9 +3246,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Requests answered at first contact
 K02|Records found complete at audit
 K03|Errors found after release
@@ -2842,6 +3271,9 @@ K07|Own assessment and learning plan kept current
 =4225-002|CLR|CUST|3341-004;1439-003|4225-001;4226-001;4227-003;3322-004|~No direct reports, guides new clerks and temporary staff
 O|To give information to visitors, so that visitors, customers and back office get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:2,8,10,12,18;N035:4,8,12,14,20
+D16|@CUS1
+D17|@CUS2
+D18|@CUS3
 D01|Greet visitors and find what they need
 D02|Give correct forms and directions
 D03|Record questions and complaints
@@ -2919,9 +3351,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Requests answered at first contact
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -2932,6 +3376,9 @@ K07|Own assessment and learning plan kept current
 =4226-001|CLR|CUST|~Front office supervisor;3341-007|4226-002;4226-003;4225-002;3322-004|~No direct reports, guides new clerks and temporary staff
 O|To take responsibility for the reception area of a business, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:2,8,10,12,18;N035:4,8,12,14,20
+D12|@CUS1
+D13|@CUS2
+D14|@CUS3
 D01|Maintain reception area|Organize and maintain the reception area, including hygiene, to keep up appearances for incoming guests and visitors.
 D02|Greet guests|Welcome guests in a friendly manner in a certain place.
 D03|Maintain logbooks|Maintain the required logbooks according to practice and in established formats.
@@ -3006,9 +3453,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visitors attended within minutes
 K02|Backlog at the end of the day
 K03|Response time to visitors, staff and security
@@ -3019,6 +3478,9 @@ K07|Own assessment and learning plan kept current
 =4226-002|CLR|CUST|~Front office supervisor;3341-007|4226-001;4226-003;4227-003;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To greet clients and patients as they arrive at the medical facility and check them in, collect patient notes and make appointments work under the supervision and direction of healthcare institution manager, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12,16,18,20;N035:2,6,8,16,18
+D11|@CUS1
+D12|@CUS2
+D13|@CUS3
 D01|Collect healthcare user's general data|Collect qualitative and quantitative data related to the healthcare user's anagraphic data and provide support on filling out the present and past history questionnaire and record the measures/tests performed by the practitioner.
 D02|Answer patients' questions|Respond in a friendly and professional manner to all inquiries from current or potential patients, and their families, of a healthcare establishment.
 D03|Administer appointments|Accept, schedule and cancel appointments.
@@ -3093,9 +3555,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visitors attended within minutes
 K02|Response time to visitors, staff and security
 K03|Records found complete at audit
@@ -3106,6 +3580,9 @@ K07|Own assessment and learning plan kept current
 =4226-003|CLR|CUST|~Front office supervisor;3341-007|4226-001;4226-002;4224-001;4323-022|~No direct reports, guides new clerks and temporary staff
 O|To provide reception and office/administrative support in a veterinary practice, scheduling appointments and receiving clients, sale and advice on animal related products, in accordance with national legislation, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:6,8,10,12,18;N035:4,8,12,18,20
+D12|@CUS1
+D13|@CUS2
+D14|@CUS3
 D01|Manage veterinary practice waiting area|Manage the waiting area in a veterinary practice and ensure that both the clients' and the animals' needs are monitored and prioritised.
 D02|Apply animal hygiene practices|Plan and use appropriate hygiene measures to prevent transmission of diseases and ensure an effective overall hygiene. Maintain and follow hygiene procedures and regulations when working with animals, communicate site hygiene controls and protocols to others.
 D03|Maintain reception area|Organize and maintain the reception area, including hygiene, to keep up appearances for incoming guests and visitors.
@@ -3182,9 +3659,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visitors attended within minutes
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -3195,6 +3684,9 @@ K07|Own assessment and learning plan kept current
 =4227-001|CLR|CUST|~Field survey supervisor;3341-006|4227-002;4227-003;4225-001;3322-004|~No direct reports, guides new clerks and temporary staff
 O|To strive to collect information on the perceptions, opinions, and preferences of customers in relation to commercial products or services, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:6,8,16;N060:8,10,12,16,18
+D12|@CUS1
+D13|@CUS2
+D14|@CUS3
 D01|Conduct research interview|Use professional researching and interviewing methods and techniques to gather relevant data, facts or information, to gain new insights and to fully comprehend the message of the interviewee.
 D02|Tabulate survey results|Collate and organize the answers gathered in interviews or polls in order to be analysed and draw conclusions from them.
 D03|Explain interview purposes|Explain the main purpose and objective of the interview in a manner that the recipient understands and responds to the questions accordingly.
@@ -3270,9 +3762,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Valid interviews against quota
 K02|Response time to respondents, supervisors and analysts
 K03|Records found complete at audit
@@ -3283,6 +3787,9 @@ K07|Own assessment and learning plan kept current
 =4227-002|CLR|CUST|~Field survey supervisor;3341-006|4227-003;4227-001;4226-001;4323-022|~No direct reports, guides new clerks and temporary staff
 O|To perform interviews and fill in forms in order to collect the data provided by interviewees, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:4,6,18;N060:8,10,12,16,18
+D12|@CUS1
+D13|@CUS2
+D14|@CUS3
 D01|Fill out forms|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner.
 D02|Tabulate survey results|Collate and organize the answers gathered in interviews or polls in order to be analysed and draw conclusions from them.
 D03|Interview people|Interview people in a range of different circumstances.
@@ -3355,9 +3862,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Valid interviews against quota
 K02|Response time to respondents, supervisors and analysts
 K03|Records found complete at audit
@@ -3368,6 +3887,9 @@ K07|Own assessment and learning plan kept current
 =4227-003|CLR|CUST|~Field survey supervisor;3341-006|4227-002;4226-001;4227-001;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To collect survey answers in the field, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:8,16,20;N060:2,4,8,12,16
+D16|@CUS1
+D17|@CUS2
+D18|@CUS3
 D01|Find sampled households
 D02|Ask questions exactly as written
 D03|Upload clean answers each day
@@ -3442,9 +3964,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Valid interviews against quota
 K02|Backlog at the end of the day
 K03|Response time to respondents, supervisors and analysts
@@ -3455,6 +3989,9 @@ K07|Own assessment and learning plan kept current
 =4229-001|CLR|CUST|3341-004;1411-003|4224-001;4224-002;4226-001;3322-004|~No direct reports, guides new clerks and temporary staff
 O|To provide information to customers, assist guests with various tasks such as making restaurant reservations, recommending entertainment highlights, booking transportation (limousines, airplanes, boats, etc.) and, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,12;N022:10,12;N035:4,8,10,12,20
+D12|@CUS1
+D13|@CUS2
+D14|@CUS3
 D01|Provide tourism related information|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner.
 D02|Assist at check-in|Help guests and visitors with their check-in and show them their accommodation.
 D03|Greet guests|Welcome guests in a friendly manner in a certain place.
@@ -3530,9 +4067,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients registered without error
 K02|Backlog at the end of the day
 K03|Response time to guests or patients, billing and service staff
@@ -3543,6 +4092,9 @@ K07|Own assessment and learning plan kept current
 =4229-002|CLR|CUST|3341-004;1411-003|4229-001;4226-001;4227-003;4323-022|~No direct reports, guides new clerks and temporary staff
 O|To register patients, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,12;N022:10,12;N035:2,4,6,8,10
+D13|@CUS1
+D14|@CUS2
+D15|@CUS3
 D01|Register patients and check cover
 D02|Assign beds or clinics
 D03|Collect deposits and consent forms
@@ -3617,9 +4169,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@CUST
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients registered without error
 K02|Errors found after release
 K03|Backlog at the end of the day

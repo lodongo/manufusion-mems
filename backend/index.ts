@@ -202,6 +202,8 @@ import { prjQuoteRoutes } from './prjQuotes';
 import { prjFileRoutes } from './prjFiles';
 import { projectListRoutes } from './projectLists';
 import { roleCatalogRoutes } from './hrRoleCatalog';
+import { hrPerformanceRoutes } from './hrPerformance';
+import { hrCapabilityRoutes } from './hrCapability';
 import { prjRequestRoutes } from './prjRequests';
 import { prjPlanRoutes, prjStepRoutes } from './prjPlan';
 import { finFundingRoutes } from './finFunding';
@@ -1840,6 +1842,8 @@ export const handler = router(recordWiredRoutes({
     ...prjFileRoutes,
     ...projectListRoutes,
     ...roleCatalogRoutes,
+    ...hrPerformanceRoutes,
+    ...hrCapabilityRoutes,
     ...prjRequestRoutes,
     ...prjPlanRoutes,
     ...prjStepRoutes,

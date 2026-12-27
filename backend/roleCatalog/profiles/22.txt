@@ -77,9 +77,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients seen and followed up
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -161,9 +173,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients seen and followed up
 K02|Advice or solutions put into use
 K03|Satisfaction of patients, nurses, specialists and families
@@ -241,9 +265,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients seen and followed up
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
@@ -339,9 +375,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients seen and followed up
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -419,9 +467,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients seen and followed up
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
@@ -518,9 +578,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -608,9 +680,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -697,9 +781,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -784,9 +880,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -872,9 +980,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -963,9 +1083,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -1062,9 +1194,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Satisfaction of patients, referring doctors, nurses and families
 K03|Benefits confirmed against cost
@@ -1153,9 +1297,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -1240,9 +1396,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -1324,9 +1492,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -1415,9 +1595,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -1501,9 +1693,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Advice or solutions put into use
 K03|Satisfaction of patients, referring doctors, nurses and families
@@ -1592,9 +1796,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -1683,9 +1899,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Satisfaction of patients, referring doctors, nurses and families
 K03|Benefits confirmed against cost
@@ -1774,9 +2002,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -1861,9 +2101,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -1947,9 +2199,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -2038,9 +2302,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Satisfaction of patients, referring doctors, nurses and families
 K03|Benefits confirmed against cost
@@ -2126,9 +2402,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Advice or solutions put into use
 K03|Satisfaction of patients, referring doctors, nurses and families
@@ -2212,9 +2500,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -2299,9 +2599,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -2387,9 +2699,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Satisfaction of patients, referring doctors, nurses and families
 K03|Benefits confirmed against cost
@@ -2474,9 +2798,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -2565,9 +2901,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -2652,9 +3000,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Satisfaction of patients, referring doctors, nurses and families
 K03|Benefits confirmed against cost
@@ -2736,9 +3096,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -2822,9 +3194,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -2913,9 +3297,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -3004,9 +3400,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -3100,9 +3508,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -3191,9 +3611,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -3281,9 +3713,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -3368,9 +3812,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -3453,9 +3909,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -3539,9 +4007,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated within the clinical target time
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -3643,9 +4123,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -3745,9 +4237,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -3846,9 +4350,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -3937,9 +4453,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Satisfaction of patients, doctors, families and care assistants
 K03|Benefits confirmed against cost
@@ -4026,9 +4554,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Advice or solutions put into use
 K03|Satisfaction of patients, doctors, families and care assistants
@@ -4117,9 +4657,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Satisfaction of patients, doctors, families and care assistants
 K03|Benefits confirmed against cost
@@ -4208,9 +4760,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Advice or solutions put into use
 K03|Satisfaction of patients, doctors, families and care assistants
@@ -4298,9 +4862,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -4389,9 +4965,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -4480,9 +5068,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -4570,9 +5170,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Advice or solutions put into use
 K03|Satisfaction of patients, doctors, families and care assistants
@@ -4663,9 +5275,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -4758,9 +5382,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Injuries and overdue safety actions in the team
 K03|Reject, rework or complaint rate of the team
@@ -4838,9 +5474,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients cared for with no missed care
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
@@ -4935,9 +5583,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Mothers and babies seen on schedule
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -5025,9 +5685,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Mothers and babies seen on schedule
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -5115,9 +5787,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients showing the agreed improvement
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -5201,9 +5885,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients showing the agreed improvement
 K02|Advice or solutions put into use
 K03|Satisfaction of clients, doctors and herb suppliers
@@ -5291,9 +5987,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients showing the agreed improvement
 K02|Satisfaction of clients, doctors and herb suppliers
 K03|Benefits confirmed against cost
@@ -5378,9 +6086,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients showing the agreed improvement
 K02|Advice or solutions put into use
 K03|Satisfaction of clients, doctors and herb suppliers
@@ -5462,9 +6182,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients showing the agreed improvement
 K02|Satisfaction of clients, doctors and herb suppliers
 K03|Benefits confirmed against cost
@@ -5539,9 +6271,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients showing the agreed improvement
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -5626,9 +6370,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients showing the agreed improvement
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -5710,9 +6466,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated or referred in time
 K02|Satisfaction of patients, doctors, nurses and referral hospitals
 K03|Benefits confirmed against cost
@@ -5793,9 +6561,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated or referred in time
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -5884,9 +6664,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated or referred in time
 K02|Satisfaction of patients, doctors, nurses and referral hospitals
 K03|Benefits confirmed against cost
@@ -5967,9 +6759,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients treated or referred in time
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -6050,9 +6854,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals treated and herds vaccinated
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -6135,9 +6951,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals treated and herds vaccinated
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -6218,9 +7046,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals treated and herds vaccinated
 K02|Advice or solutions put into use
 K03|Satisfaction of animal owners, farmers and public health officers
@@ -6306,9 +7146,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals treated and herds vaccinated
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -6388,9 +7240,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals treated and herds vaccinated
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -6469,9 +7333,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals treated and herds vaccinated
 K02|Advice or solutions put into use
 K03|Satisfaction of animal owners, farmers and public health officers
@@ -6568,9 +7444,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals treated and herds vaccinated
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -6662,9 +7550,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals treated and herds vaccinated
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -6757,9 +7657,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals treated and herds vaccinated
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -6852,9 +7764,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals treated and herds vaccinated
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -6945,9 +7869,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals treated and herds vaccinated
 K02|Advice or solutions put into use
 K03|Satisfaction of animal owners, farmers and public health officers
@@ -7033,9 +7969,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals treated and herds vaccinated
 K02|Advice or solutions put into use
 K03|Satisfaction of animal owners, farmers and public health officers
@@ -7135,9 +8083,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Treatments completed and recalls kept
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -7221,9 +8181,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Treatments completed and recalls kept
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -7234,6 +8206,9 @@ K07|Own assessment and learning plan kept current
 =2261-003|PRO|SAFE|~Dental practice owner;1342-005|2261-001;2261-004;2263-006;3122-012|~No direct reports, guides assistants, juniors and project members
 O|To work in cleaning and polishing teeth, supra- and sub-gingival scaling of the teeth, application of prophylactic materials to the teeth, collecting data, administering comprehensive advice on oral hygiene and the, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16,17,18;N095:1,2,7,8,9,10,13,14,15,16
+D17|@HSE1
+D18|@HSE2
+D19|@HSE3
 D01|Perform dental hygiene interventions|Intervene in dental hygiene to eliminate and control local etiologic factors, in order to prevent caries, periodontal diseases and other oral conditions, or control them when they occur according to the dentist's directions and under the dentist's supervision.
 D02|Apply antibacterial substance to teeth|Apply preventive and prophylactic substances, such as sealants and fluoride, to the teeth according to the dentist's directions and under the dentist' supervision.
 D03|Polish dental restorations|Maintain metal, gold and amalgam dental restorations by polishing in order to mitigate the effects of surface corrosion and maintain the esthetic appearance of the restoration according to the dentist's directions and under the dentist's supervision.
@@ -7315,9 +8290,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Treatments completed and recalls kept
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -7405,9 +8392,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Treatments completed and recalls kept
 K02|Advice or solutions put into use
 K03|Satisfaction of patients, dental assistants and technologists
@@ -7485,9 +8484,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Treatments completed and recalls kept
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -7569,9 +8580,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Treatments completed and recalls kept
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -7668,9 +8691,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Prescriptions dispensed without error
 K02|Satisfaction of patients, prescribers and suppliers
 K03|Benefits confirmed against cost
@@ -7681,6 +8716,9 @@ K07|Own assessment and learning plan kept current
 =2262-002|PRO|QUAL|~Chief pharmacist;1342-005|2262-006;2262-005;2262-001;3257-011|2262-008
 O|To perform inspections and precision measurements in order to test and ensure the quality of pharmaceutical products, so that checked prescriptions, medicines and advice meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N084:1,2,9,10,15,16,17,18;N094:1,2,11,12,15,16;N097:1,2,5,6,7,8,9,10,15,16
+D11|@QLT1
+D12|@QLT2
+D13|@QLT3
 D01|Test pharmaceutical process|Test the systems used to manufacture pharmaceuticals measuring and analysing the processes to ensure that the products are produced according to specifications.
 D02|Test medicinal products|Test medicinal products and their effects and interactions in a laboratory.
 D03|Perform product testing|Test processed workpieces or products for basic faults.
@@ -7757,9 +8795,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Prescriptions dispensed without error
 K02|Satisfaction of patients, prescribers and suppliers
 K03|Benefits confirmed against cost
@@ -7853,9 +8903,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Prescriptions dispensed without error
 K02|Satisfaction of patients, prescribers and suppliers
 K03|Benefits confirmed against cost
@@ -7947,9 +9009,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Prescriptions dispensed without error
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -8034,9 +9108,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Prescriptions dispensed without error
 K02|Satisfaction of patients, prescribers and suppliers
 K03|Benefits confirmed against cost
@@ -8133,9 +9219,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Prescriptions dispensed without error
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -8224,9 +9322,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Prescriptions dispensed without error
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -8304,9 +9414,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Prescriptions dispensed without error
 K02|Mentor rating of skill, safety and conduct
 K03|Training stages passed on schedule
@@ -8316,6 +9438,9 @@ K06|Questions, mistakes and lessons written in the training log
 =2263-001|PRO|SAFE|1213-010;1219-017|2263-004;2263-006;2263-003;3115-029|2263-009
 O|To analyse potential risks such as disasters and emergencies for a community or institution and develop a strategy for reacting to these risks, with integrity, evidence and good use of resources.
 *|M110:11,12,15,16,17,18;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:5,6,13,14,17,18;N079:1,2,3,4,15,16,17,18,19,20;N080:3,4,13,14,17,18;N098:11,12,13,14,15,16
+D09|@HSE1
+D10|@HSE2
+D11|@HSE3
 D01|Estimate damage|Estimate damage in case of accidents or natural disasters.
 D02|Handle veterinary emergencies|Handle unforeseen incidents concerning animals and circumstances which call for urgent action in an appropriate professional manner.
 D03|Undertake inspections|Undertake safety inspections in areas of concern to identify and report potential hazards or security breaches; take measures to maximize safety standards.
@@ -8385,9 +9510,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Recordable incident rate and actions closed
 K02|Advice or solutions put into use
 K03|Satisfaction of workers, supervisors, contractors and inspectors
@@ -8398,6 +9535,9 @@ K07|Own assessment and learning plan kept current
 =2263-002|PRO|SAFE|1213-010;1219-017|3257-002;2263-003;2263-004;2423-003|2263-009
 O|To organize processes and implement procedures to avoid problems with food safety, giving sound advice and results that can be used by workers, supervisors, contractors and inspectors.
 *|M110:11,12,15,16,17,18;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:17,18;N079:1,2,3,4,13,14,15,16,17,18;N080:1,2;N098:11,12,13,14,15,16
+D09|@HSE1
+D10|@HSE2
+D11|@HSE3
 D01|Evaluate retail food inspection findings|List, process and evaluate data gathered during retail food inspections undertaken in supermarkets or shops.
 D02|Plan inspections for prevention of sanitation violations|Health inspection of retail shops and supermarkets; identification and prevention of sanitation violations and health risks.
 D03|Monitor packaging operations|Observe and supervise the packaging operations undertaken by the workers for compliance to production requirements. Check products for proper packaging such as labelling and date coding in order to ensure appropriate and safe transportation.
@@ -8471,9 +9611,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Recordable incident rate and actions closed
 K02|Satisfaction of workers, supervisors, contractors and inspectors
 K03|Benefits confirmed against cost
@@ -8484,6 +9636,9 @@ K07|Own assessment and learning plan kept current
 =2263-003|PRO|SAFE|1213-010;2263-007|2263-006;2149-029;2263-008;2423-003|2263-009
 O|To execute plans for the improvement of work environments and cultures, with integrity, evidence and good use of resources.
 *|M110:5,6,7,8,17,18;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:5,6,13,14,15,16;N079:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N080:3,4,13,14;N098:3,4,9,10,11,12,13,14,15,16,18
+D09|@HSE1
+D10|@HSE2
+D11|@HSE3
 D01|Advise on conflict management|Advise private or public organizations on monitoring possible conflict risk and development, and on conflict resolution methods specific to the identified conflicts.
 D02|Perform health assessment autonomously|Autonomously perform comprehensive health assessment, using professional judgement to refer patients requiring specialist attention to other health professionals and agencies as appropriate.
 D03|Conduct workplace audits|Conduct work site audits and inspections in order to ensure compliance with rules and regulations.
@@ -8559,9 +9714,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Recordable incident rate and actions closed
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -8572,6 +9739,9 @@ K07|Own assessment and learning plan kept current
 =2263-004|PRO|SAFE|1213-010;1219-017|2263-006;2263-003;2263-005;3122-012|2263-009
 O|To analyse the design of equipment, furniture, and systems in order to improve it toward safer, healthier, and more efficient ones, turning knowledge into decisions that hold.
 *|M110:15,16;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:19,20;N079:1,2,3,4,5,6,7,8,13,14;N080:1,2;N098:1,2,3,4,5,6
+D12|@HSE1
+D13|@HSE2
+D14|@HSE3
 D01|Draw design sketches|Create rough pictures to assist in creating and communicating design concepts.
 D02|Determine suitability of materials|While designing products, determine if materials are suitable and available for production.
 D03|Follow a brief|Interpret and meet requirements and expectations, as discussed and agreed upon with the customers.
@@ -8649,9 +9819,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Recordable incident rate and actions closed
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -8662,6 +9844,9 @@ K07|Own assessment and learning plan kept current
 =2263-005|PRO|SAFE|1213-010;1219-017|2263-006;2263-003;2263-004;3122-012|2263-009
 O|To take responsibility for the protection from harmful effects caused by exposure to ionizing radiation, with integrity, evidence and good use of resources.
 *|M110:1,2,11,12,17,18;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:5,6,13,14,17,18;N079:3,4,7,8,13,14,17,18,19,20;N080:7,8,15,16,19,20;N098:11,12,13,14,15,16
+D11|@HSE1
+D12|@HSE2
+D13|@HSE3
 D01|Develop radiation protection strategies|Develop strategies for facilities and organizations which are at risk for exposure to radiation or radioactive substances, such as hospitals and nuclear facilities, for the protection of people within the premises in case of risk, as well as the minimization of radiation exposure during working operations.
 D02|Apply radiation protection procedures|Inspect rules related to ionizing radiation and ensure these abide by the Medical Exposure Directive (MED).
 D03|Calculate exposure to radiation|Calculate radiation data about procedures, such as length and intensity of exposure.
@@ -8738,9 +9923,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Recordable incident rate and actions closed
 K02|Advice or solutions put into use
 K03|Satisfaction of workers, supervisors, contractors and inspectors
@@ -8751,6 +9948,9 @@ K07|Own assessment and learning plan kept current
 =2263-006|PRO|SAFE|1213-010;1219-017|2263-003;2263-005;2261-003;2423-003|2263-009
 O|To measure and control harmful exposure at work, so that risk assessments, inspections and prevention programmes meet professional standards and real needs.
 *|M110:1,2,13,14,17,18;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:17,18;N079:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N080:7,8;N098:3,4,9,10,11,12,13,14,15,16,18
+D10|@HSE1
+D11|@HSE2
+D12|@HSE3
 D01|Measure dust, noise, vapour and heat
 D02|Compare exposure with legal limits
 D03|Design ventilation and protection measures
@@ -8826,9 +10026,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Recordable incident rate and actions closed
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -8839,6 +10051,9 @@ K07|Own assessment and learning plan kept current
 =2263-007|MGT|SAFE|1219-017;1120-004|1213-010;1349-013;3112-017;1211-006|2263-003;3257-011;2263-005;2263-002
 O|To manage safety, health and environmental protection at work, so that risk assessments, inspections and prevention programmes meet targets for service, cost and safety.
 *|M110:1,2,13,14,17,18;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N069:5,6,13,14,15,16,17,18;N079:3,4,13,14,15,16,17,18,19,20;N080:7,8,15,16;N098:3,4,9,10,11,12,13,14,15,16,18
+D17|@HSE1
+D18|@HSE2
+D19|@HSE3
 D01|Lead the safety, health and environment management system
 D02|Approve risk assessments and emergency plans
 D03|Investigate serious incidents and report to management
@@ -8930,9 +10145,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Recordable incident rate and actions closed
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -8943,6 +10170,9 @@ K07|Team members with a current assessment and learning plan
 =2263-008|PRO|SAFE|1213-010;1219-017|2263-003;2263-006;2263-004;2423-003|2263-009
 O|To track and control spread of disease, turning knowledge into decisions that hold.
 *|M110:3,4;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:5,6;N079:1,2,3,4,5,6,7,8,15,16;N080:19,20;N098:3,4,5,6,7,8,11,12,13,14,15,16,18
+D14|@HSE1
+D15|@HSE2
+D16|@HSE3
 D01|Track cases and map disease spread
 D02|Investigate outbreaks and their source
 D03|Advise on control and vaccination
@@ -9016,9 +10246,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Recordable incident rate and actions closed
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -9028,8 +10270,10 @@ K06|Feedback from workers, supervisors, contractors and inspectors
 K07|Own assessment and learning plan kept current
 =2263-009|TRN|SAFE|2263-007;1213-010|2262-008|~No direct reports
 O|To learn inspection, risk assessment and incident reporting, building safe habits, sound skills and good judgement.
-^D11
 *|M110:8,16,18;N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N069:6,16,18;N079:2,4,10,12,14,16,18,20;N080:2;N098:4,10,12,14,16
+D12|@HSE1
+D13|@HSE2
+D14|@HSE3
 D01|Join inspections and toolbox talks
 D02|Draft risk assessments for review
 D03|Update incident and action registers
@@ -9096,9 +10340,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Recordable incident rate and actions closed
 K02|Mentor rating of skill, safety and conduct
 K03|Training stages passed on schedule
@@ -9197,9 +10453,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients reaching recovery goals
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -9302,9 +10570,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients reaching recovery goals
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -9403,9 +10683,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients meeting nutrition goals
 K02|Advice or solutions put into use
 K03|Satisfaction of patients, chefs and doctors
@@ -9491,9 +10783,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients meeting nutrition goals
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -9589,9 +10893,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients reaching therapy goals
 K02|Satisfaction of clients, teachers, doctors and families
 K03|Benefits confirmed against cost
@@ -9690,9 +11006,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients reaching therapy goals
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -9790,9 +11118,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tests completed and remakes avoided
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -9889,9 +11229,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tests completed and remakes avoided
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -9988,9 +11340,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -10083,9 +11447,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -10174,9 +11550,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Satisfaction of patients, families and other health workers
 K03|Benefits confirmed against cost
@@ -10275,9 +11663,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -10362,9 +11762,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Work accepted the first time
 K03|Repeat work needed after instructing on the use of special equipment for daily activities
@@ -10447,9 +11859,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -10535,9 +11959,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -10632,9 +12068,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -10730,9 +12178,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -10827,9 +12287,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -10916,9 +12388,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -11000,9 +12484,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -11098,9 +12594,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -11185,9 +12693,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -11286,9 +12806,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -11389,9 +12921,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -11475,9 +13019,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -11567,9 +13123,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -11669,9 +13237,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -11763,9 +13343,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -11849,9 +13441,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Advice or solutions put into use
 K03|Satisfaction of patients, families and other health workers
@@ -11932,9 +13536,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Satisfaction of patients, families and other health workers
 K03|Benefits confirmed against cost
@@ -12032,9 +13648,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Satisfaction of patients, families and other health workers
 K03|Benefits confirmed against cost
@@ -12122,9 +13750,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Advice or solutions put into use
 K03|Satisfaction of patients, families and other health workers
@@ -12210,9 +13850,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients completing the planned treatment
 K02|Work accepted at first review
 K03|Advice or solutions put into use

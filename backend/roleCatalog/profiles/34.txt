@@ -1,6 +1,9 @@
 =3411-001|TEC|LEGA|1349-022|3411-007;3411-005;3411-010;3323-010|3411-014
 O|To supervise the progress of criminal and civil cases from the point of opening to closing, with proven methods and clear records.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:5,6,7,8,13,14,15,16,17,18;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,15,16,17,18
+D09|@LEG1
+D10|@LEG2
+D11|@LEG3
 D01|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
 D02|Brief court officials|Brief court officials such as judges, barristers, and other representatives on the day's events, the details of the cases scheduled for that day, attendance, and other matters pertaining court proceedings which are significant.
 D03|Facilitate official agreement|Facilitate an official agreement between two disputing parties, ensuring that both parties agree on the resolution which has been decided on, as well as writing the necessary documents and ensuring both parties sign it.
@@ -72,9 +75,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -85,6 +100,9 @@ K07|Own assessment and learning plan kept current
 =3411-002|TEC|LEGA|1349-022|3411-007;3411-011;3411-005;3323-010|3411-014
 O|To provide services for the legal transference of legal titles and properties from one party to another, keeping performance, safety and cost under control.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:5,6,9,10,11,12,13,14,17,18;N018:5,6,19,20;N079:1,2;N107:1,2,3,4,5,6,9,10,11,12,17,18
+D11|@LEG1
+D12|@LEG2
+D13|@LEG3
 D01|Monitor title procedures
 D02|Maintain contractual information|Update contractual records and documentation by periodically reviewing them.
 D03|Register deeds|Register authenticated legal documents concerning the passing, affirmation, or confirmation of interests, rights, or properties with the appropriate authority or government in order to officiate the procedure and for taxation and declaration purposes.
@@ -158,9 +176,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -171,6 +201,9 @@ K07|Own assessment and learning plan kept current
 =3411-003|TEC|LEGA|1349-010;1349-022|3411-005;3411-004;3411-006;3323-010|3411-014
 O|To perform administrative and assisting duties for the court and judges, with proven methods and clear records.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:3,4,5,6,13,14,17,18;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,17,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Assist judge|Assist the judge during court hearings to ensure the judge has access to all necessary case files, to help maintain order, see the judge is comfortable, and to ensure the hearing occurs without complications.
 D02|Maintain logbooks|Maintain the required logbooks according to practice and in established formats.
 D03|Handle case evidence|Handle evidence important for a case in a manner compliant with regulations, in order to not affect the state of the evidence in question and to ensure its pristine condition and usability in the case.
@@ -243,9 +276,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Work accepted the first time
 K03|Repeat work needed after responding to enquiries
@@ -256,6 +301,9 @@ K07|Own assessment and learning plan kept current
 =3411-004|TEC|LEGA|1349-022;1349-010|3411-003;3411-006;3411-005;3323-010|3411-014
 O|To maintain order and security in courtrooms, so that problems are found early and solved for good.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:5,6,13,14,15,16;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,11,12,17,18,19,20
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Maintain court order|Ensure that order is kept between the parties during a hearing in court.
 D02|Maintain logbooks|Maintain the required logbooks according to practice and in established formats.
 D03|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
@@ -328,9 +376,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -341,6 +401,9 @@ K07|Own assessment and learning plan kept current
 =3411-005|TEC|LEGA|1349-022|3411-003;3411-007;3411-004;2619-013|3411-014
 O|To provide assistance to judges in a court institution, so that case files, notices and legal support can be relied on.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14,15,16,17,18;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,17,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Assist judge|Assist the judge during court hearings to ensure the judge has access to all necessary case files, to help maintain order, see the judge is comfortable, and to ensure the hearing occurs without complications.
 D02|Brief court officials|Brief court officials such as judges, barristers, and other representatives on the day's events, the details of the cases scheduled for that day, attendance, and other matters pertaining court proceedings which are significant.
 D03|Respond to enquiries|Respond to enquiries and requests for information from other organizations and members of the public.
@@ -414,9 +477,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -427,6 +502,9 @@ K07|Own assessment and learning plan kept current
 =3411-006|TEC|LEGA|1349-022;1349-010|3411-004;3411-005;3411-013;2422-033|3411-014
 O|To enforce orders of court judgements such as managing the recovery of money owed, seizing of goods, and selling goods in public auctions to obtain the money owed, with proven methods and clear records.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:1,2,3,4,5,6,13,14;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,17,18
+D11|@LEG1
+D12|@LEG2
+D13|@LEG3
 D01|Repossess goods|Reclaim or claim possession of goods in order to compensate for a debt which a debtor is unable to repay, such as a financial debt or money owed as ruled by a court of law.
 D02|Select items for auction|Research and select products to be auctioned.
 D03|Collect damages|Collect money which is owed by one party to another or to the government as compensation, as ruled by a court of law.
@@ -497,9 +575,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Repeat work needed after selecting items for auction
 K03|Cost and time against the job plan
@@ -510,6 +600,9 @@ K07|Own assessment and learning plan kept current
 =3411-007|TEC|LEGA|1349-022|3411-011;3411-005;3411-002;2619-013|3411-014
 O|To work closely together with lawyers and legal representatives in the research and preparation of cases brought to courts, so that problems are found early and solved for good.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:5,6,9,10,11,12,13,14,17,18;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,15,16,17,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Study court hearings|Read and interpret court hearings in order to format and process the outcome information of these events.
 D02|Handle case evidence|Handle evidence important for a case in a manner compliant with regulations, in order to not affect the state of the evidence in question and to ensure its pristine condition and usability in the case.
 D03|Manage accounts|Manage the accounts and financial activities of an organization, supervising that all the documents are correctly maintained, that all the information and calculations are correct, and that proper decisions are being made.
@@ -584,9 +677,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Work accepted the first time
 K03|Repeat work needed after meeting deadlines for preparing legal cases
@@ -597,6 +702,9 @@ K07|Own assessment and learning plan kept current
 =3411-008|TEC|LEGA|1349-022|3411-012;3411-009;3411-007;2619-013|3411-014
 O|To research and analyse information to uncover facts for personal, corporate or legal reasons, depending on their clients, keeping performance, safety and cost under control.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:3,4,5,6,13,14,15,16;N018:5,6,19,20;N079:1,2;N107:1,2,3,4,5,6,9,10,11,12,17,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Provide information|Ensure quality and correctness of provided information, depending on the type of audience and context.
 D02|Conduct research interview|Use professional researching and interviewing methods and techniques to gather relevant data, facts or information, to gain new insights and to fully comprehend the message of the interviewee.
 D03|Check request legitimacy|Examine the customer's interest in a private investigation before accepting the agreement in order to make sure the interest does not go against the law or public morals.
@@ -669,9 +777,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Repeat work needed after checking request legitimacy
 K03|Cost and time against the job plan
@@ -682,6 +802,9 @@ K07|Own assessment and learning plan kept current
 =3411-009|TEC|LEGA|1349-022|3411-008;3411-012;3411-011;3323-010|3411-014
 O|To monitor the activities in the store in order to prevent and detect shoplifting, with proven methods and clear records.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:3,4,5,6,13,14,15,16;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,17,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Monitor sales area for security reasons|Observe the behaviour of customers in sales areas, in order to maintain order and security and spot potential risks.
 D02|Interrogate individuals|Interview individuals in such a manner that they give information that could be of use in an investigation and that they possibly tried to conceal.
 D03|Prevent shoplifting|Identify shoplifters and methods by which shoplifters try to steal. Implement anti-shoplifting policies and procedures to protect against theft.
@@ -755,9 +878,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -768,6 +903,9 @@ K07|Own assessment and learning plan kept current
 =3411-010|TEC|LEGA|1349-022|2612-001;2612-002;3411-003;3323-010|3411-014
 O|To deal with small claims and disputes, and minor offences, so that problems are found early and solved for good.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14,15,16,19,20;N018:5,6,19,20;N079:1,2;N107:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Supervise court hearings|Supervise the procedures during a court hearing to ensure they are compliant with regulations, occur in an orderly and honest manner, and to ensure that no moral or ethical boundaries are crossed during questioning or the presentation of legal arguments.
 D02|Maintain court order|Ensure that order is kept between the parties during a hearing in court.
 D03|Interpret law|Interpret the law during the investigation of a case in order to know the correct procedures in handling the case, the specific status of the case and the parties involved, the possible outcomes, and how to present the best arguments for the most favourable outcome.
@@ -841,9 +979,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -854,6 +1004,9 @@ K07|Own assessment and learning plan kept current
 =3411-011|TEC|LEGA|1349-022|3411-007;3411-002;3411-005;3323-010|3411-014
 O|To support lawyers with research and document, with proven methods and clear records.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:1,2,3,4,5,6,13,14;N018:5,6,19,20;N079:1,2;N107:1,2,3,4,5,6,11,12,17,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|Research law and draft documents
 D02|Interview clients and prepare files
 D03|Help people use courts and tribunals
@@ -924,9 +1077,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -937,6 +1102,9 @@ K07|Own assessment and learning plan kept current
 =3411-012|TEC|LEGA|1349-022|3411-008;3411-009;3411-011;2422-033|3411-014
 O|To find facts for private clients, keeping performance, safety and cost under control.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:5,6,13,14,15,16;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,17,18
+D13|@LEG1
+D14|@LEG2
+D15|@LEG3
 D01|Trace people, assets and facts within the law
 D02|Observe and record events
 D03|Write reports with evidence
@@ -1009,9 +1177,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Repeat work needed after writing reports with evidence
 K03|Cost and time against the job plan
@@ -1022,6 +1202,9 @@ K07|Own assessment and learning plan kept current
 =3411-013|TEC|LEGA|1349-022|3411-006;3411-004;3411-003;3323-010|3411-014
 O|To deliver court documents, keeping performance, safety and cost under control.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:1,2,3,4,5,6,13,14;N018:5,6,19,20;N079:1,2;N107:1,2,3,4,5,6,7,8,9,10
+D09|@LEG1
+D10|@LEG2
+D11|@LEG3
 D01|Deliver summons and court orders
 D02|Record date, place and person served
 D03|Swear statements of service
@@ -1086,9 +1269,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Work accepted the first time
 K03|Repeat work needed after swearing statements of service
@@ -1099,6 +1294,9 @@ K07|Own assessment and learning plan kept current
 =3411-014|TRN|LEGA|1349-022|2611-006|~No direct reports
 O|To learn court filing and legal research, building safe habits, sound skills and good judgement.
 *|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N013:2,6,14;N018:12;N019:4;N079:2;N107:2,4,6,10,12,18
+D12|@LEG1
+D13|@LEG2
+D14|@LEG3
 D01|File papers and track court dates
 D02|Prepare bundles and copies
 D03|Learn confidentiality and client handling
@@ -1166,15 +1364,123 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@LEGA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files complete and served on time
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
 K04|Learning plan completed and signed off by the mentor
 K05|Own work accepted after a check of court procedure, evidence and accurate records
 K06|Questions, mistakes and lessons written in the training log
+=3411-015|SUV|LEGA|1349-033|3341-008;5151-003;3111-017|2611-001;3411-007
+O|To lead a legal and compliance team at work, share and check its tasks, and reach the target of each day safely and correctly.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:3,4,5,6,7,8,9,10,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12,19,20;N028:11,12;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N042:1,2,9,10,11,12,15,16,17,18;N082:5,6,9,10,11,12,15,16,17,18;N107:5,6,11,12,15,16
+~out=legal opinions, pleadings and contracts|meas=cases and contracts completed in time|haz=threats, confidentiality breaches and missed limitation dates|qual=law, precedent and professional conduct rules|cost=legal fees, court cost and exposure|loss=adjournments and unclear instructions|env=electronic filing and environmental law advice|ppl=clients, courts and opposing counsel
+D07|@LEG1
+D08|@LEG2
+D09|@LEG3
+D01|Share the tasks of the day in the team|Match them with skill and load, and explain what matters today.
+D02|Check the work of the team while it is done|Correct early and confirm the result.
+D03|Help with difficult tasks in legal and compliance|Show the way and stay until it works.
+D04|Train new members of the team|Explain the steps and check until they work alone.
+D05|Keep attendance, hours and records of the team|Check them before the end of the day.
+D06|Pass on problems and ideas of the team|Give facts and bring back the answer.
+X01|Leading a team at work|Sharing tasks, feedback, fairness and simple conflict solving.
+X02|Coaching on the job|Explain, show, let do and check.
+X03|Quality standards|The national and international requirements, specifications and guidelines to ensure that products, services and processes are of good quality and fit for purpose.
+X04|Information security strategy|The plan defined by a company which sets the information security objectives and measures to mitigate risks, define control objectives, establish metrics and benchmarks while complying with legal, internal and contractual requirements.
+X05|Corporate law|The legal rules that govern how corporate stakeholders (such as shareholders, employees, directors, consumers, etc) interact with one another, and the responsibilities corporations have to their stakeholders.
+X06|Intellectual property law|The regulations that govern the set of rights protecting products of the intellect from unlawful infringement.
+X07|Governance, risk and control|Three lines of responsibility, control types, risk rating and reporting.
+X08|Business law and contracts|Forming, meaning, breach and end of contracts, liability and proof.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@LEGA
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@LEGA
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@LEGA
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@LEGA
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@LEGA
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@LEGA
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@LEGA
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
+W01|@W1
+W02|@W2
+W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
+K01|Target of the team reached each day
+K02|Correct work at the first check
+K03|Tasks finished in the agreed time
+K04|Attendance and punctuality of the team
+K05|New members who work alone on time
 =3412-001|TEC|SOCI|2635-031;1344-001|3412-011;3412-009;3412-008;3253-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide advice and support to distraught callers via the telephone, so that problems are found early and solved for good.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:7,8,9,10,13,14;N129:11,12,15,16;N130:5,6,7,8,11,12,17,18,19,20
@@ -1255,9 +1561,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Work accepted the first time
 K03|Repeat work needed after communicating by telephone
@@ -1339,9 +1657,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Work accepted the first time
 K03|Repeat work needed after giving advice on personal matters
@@ -1424,9 +1754,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -1525,9 +1867,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Repeat work needed after supporting harmed social service users
 K03|Cost and time against the job plan
@@ -1625,9 +1979,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Repeat work needed after referring service users to community resources
 K03|Cost and time against the job plan
@@ -1724,9 +2090,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -1827,9 +2205,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Repeat work needed after supporting harmed social service users
 K03|Cost and time against the job plan
@@ -1926,9 +2316,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -2026,9 +2428,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Repeat work needed after assisting individuals with disabilities in community activities
 K03|Cost and time against the job plan
@@ -2128,9 +2542,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Repeat work needed after evaluating prospective foster parents
 K03|Cost and time against the job plan
@@ -2226,9 +2652,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Work accepted the first time
 K03|Repeat work needed after supporting social service users' positiveness
@@ -2326,9 +2764,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Work accepted the first time
 K03|Repeat work needed after supporting service users to use technological aids
@@ -2426,9 +2876,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -2524,9 +2986,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -2622,9 +3096,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Work accepted the first time
 K03|Repeat work needed after assisting individuals with disabilities in community activities
@@ -2722,9 +3208,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Repeat work needed after supporting harmed social service users
 K03|Cost and time against the job plan
@@ -2814,9 +3312,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Work accepted the first time
 K03|Repeat work needed after applying problem solving in social service
@@ -2899,9 +3409,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -2985,9 +3507,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|People visited and plans followed
 K02|Repeat work needed after coordinating aid partners and camp committees
 K03|Cost and time against the job plan
@@ -3069,9 +3603,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and gatherings held
 K02|Work accepted the first time
 K03|Repeat work needed after memorizing script
@@ -3153,9 +3699,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and gatherings held
 K02|Work accepted the first time
 K03|Repeat work needed after establishing collaborative relations
@@ -3238,9 +3796,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SOCI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and gatherings held
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -3319,9 +3889,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Competitions entered and performance reached
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -3400,9 +3982,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Competitions entered and performance reached
 K02|Work accepted the first time
 K03|Repeat work needed after keeping fitness and recovery plans
@@ -3477,9 +4071,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Competitions entered and performance reached
 K02|Repeat work needed after managing recovery and doping rules
 K03|Cost and time against the job plan
@@ -3558,9 +4164,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Competitions entered and performance reached
 K02|Repeat work needed after studying opponents and ring tactics
 K03|Cost and time against the job plan
@@ -3639,9 +4257,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Competitions entered and performance reached
 K02|Work accepted the first time
 K03|Repeat work needed after playing matches to the team plan
@@ -3720,9 +4350,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Competitions entered and performance reached
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -3801,9 +4443,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Competitions entered and performance reached
 K02|Repeat work needed after agreeing race tactics with trainers
 K03|Cost and time against the job plan
@@ -3882,9 +4536,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Competitions entered and performance reached
 K02|Work accepted the first time
 K03|Repeat work needed after giving engineers feedback on set-up
@@ -3967,9 +4633,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -4055,9 +4733,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -4149,9 +4839,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Work accepted the first time
 K03|Repeat work needed after promoting healthy fitness environment
@@ -4235,9 +4937,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Work accepted the first time
 K03|Repeat work needed after coaching during a sports competition
@@ -4322,9 +5036,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -4405,9 +5131,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Work accepted the first time
 K03|Repeat work needed after assessing performance in sport events
@@ -4486,9 +5224,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -4569,9 +5319,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -4652,9 +5414,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -4736,9 +5510,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Repeat work needed after executing sports training programme
 K03|Cost and time against the job plan
@@ -4817,9 +5603,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Repeat work needed after executing sports training programme
 K03|Cost and time against the job plan
@@ -4903,9 +5701,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Work accepted the first time
 K03|Repeat work needed after instructing in sport
@@ -4981,9 +5791,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Work accepted the first time
 K03|Repeat work needed after assessing the quality of sport competitions
@@ -5069,9 +5891,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Athletes improving and sessions held
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -5163,9 +5997,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Overtime and material use against the standard
 K03|Injuries and overdue safety actions in the team
@@ -5249,9 +6095,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Work accepted the first time
 K03|Repeat work needed after managing groups outdoors
@@ -5334,9 +6192,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -5417,9 +6287,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -5505,9 +6387,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -5596,9 +6490,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Work accepted the first time
 K03|Repeat work needed after using rope access techniques
@@ -5681,9 +6587,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Repeat work needed after evaluating outdoor activities
 K03|Cost and time against the job plan
@@ -5766,9 +6684,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -5844,9 +6774,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Repeat work needed after promoting fitness customer referral
 K03|Cost and time against the job plan
@@ -5930,9 +6872,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Work accepted the first time
 K03|Repeat work needed after informing clients of healthy lifestyle benefits
@@ -6014,9 +6968,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Repeat work needed after delivering Pilates exercises
 K03|Cost and time against the job plan
@@ -6100,9 +7066,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Repeat work needed after adapting fitness exercises
 K03|Cost and time against the job plan
@@ -6185,9 +7163,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Repeat work needed after instructing in sport
 K03|Cost and time against the job plan
@@ -6278,9 +7268,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Participants attending and returning
 K02|Repeat work needed after providing tourism related information
 K03|Cost and time against the job plan
@@ -6366,9 +7368,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Images delivered by the deadline
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -6456,9 +7470,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Images delivered by the deadline
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -6547,9 +7573,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Images delivered by the deadline
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -6636,9 +7674,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Images delivered by the deadline
 K02|Repeat work needed after editing and delivering finished video
 K03|Cost and time against the job plan
@@ -6722,9 +7772,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Spaces completed on date and budget
 K02|Repeat work needed after preparing detailed working drawings for interior design
 K03|Cost and time against the job plan
@@ -6809,9 +7871,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Spaces completed on date and budget
 K02|Repeat work needed after ensuring infrastructure accessibility
 K03|Cost and time against the job plan
@@ -6901,9 +7975,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Spaces completed on date and budget
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -6989,9 +8075,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Spaces completed on date and budget
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -7078,9 +8176,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Spaces completed on date and budget
 K02|Work accepted the first time
 K03|Repeat work needed after adapting sets
@@ -7164,9 +8274,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Spaces completed on date and budget
 K02|Work accepted the first time
 K03|Repeat work needed after painting sets
@@ -7271,9 +8393,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Spaces completed on date and budget
 K02|Work accepted the first time
 K03|Repeat work needed after creating set models
@@ -7355,9 +8489,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Spaces completed on date and budget
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -7435,9 +8581,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Objects handled without damage
 K02|Work accepted the first time
 K03|Repeat work needed after advising on art handling
@@ -7523,9 +8681,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Objects handled without damage
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -7607,9 +8777,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Objects handled without damage
 K02|Work accepted the first time
 K03|Repeat work needed after skinning animals
@@ -7698,9 +8880,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Dishes served on time and to recipe
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -7800,9 +8994,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Dishes served on time and to recipe
 K02|Attendance, turnover and skills cover
 K03|Overtime and material use against the standard
@@ -7888,9 +9094,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Dishes served on time and to recipe
 K02|Work accepted the first time
 K03|Repeat work needed after thinking creatively about food and beverages
@@ -7990,9 +9208,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Dishes served on time and to recipe
 K02|Reject, rework or complaint rate of the team
 K03|Attendance, turnover and skills cover
@@ -8080,9 +9310,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Dishes served on time and to recipe
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -8163,9 +9405,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -8252,9 +9506,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -8348,9 +9614,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -8448,9 +9726,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Repeat work needed after operating automated stage movement control system
 K03|Cost and time against the job plan
@@ -8534,9 +9824,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Work accepted the first time
 K03|Repeat work needed after using body adornment equipment
@@ -8627,9 +9929,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -8712,9 +10026,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -8799,9 +10125,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -8880,9 +10218,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -8963,9 +10313,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -9064,9 +10426,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Injuries and overdue safety actions in the team
 K03|Reject, rework or complaint rate of the team
@@ -9154,9 +10528,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -9238,9 +10624,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -9340,9 +10738,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -9446,9 +10856,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -9542,9 +10964,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Repeat work needed after providing power distribution
 K03|Cost and time against the job plan
@@ -9635,9 +11069,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -9720,9 +11166,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -9809,9 +11267,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -9902,9 +11372,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Repeat work needed after developing prop effects
 K03|Cost and time against the job plan
@@ -10008,9 +11490,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -10107,9 +11601,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -10195,9 +11701,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Work accepted the first time
 K03|Repeat work needed after checking continuity requirements
@@ -10292,9 +11810,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -10375,9 +11905,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -10465,9 +12007,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -10560,9 +12114,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -10646,9 +12212,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -10750,9 +12328,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Repeat work needed after operating a lighting console
 K03|Cost and time against the job plan
@@ -10843,9 +12433,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Work accepted the first time
 K03|Repeat work needed after dismantling the rehearsal set
@@ -10946,9 +12548,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -11045,9 +12659,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Work accepted the first time
 K03|Repeat work needed after preparing sound equipment on stage
@@ -11125,9 +12751,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cues and builds ready for the opening
 K02|Repeat work needed after applying tattoos with sterile needles
 K03|Cost and time against the job plan

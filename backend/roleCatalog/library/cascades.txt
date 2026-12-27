@@ -1,0 +1,660 @@
+=FIN1|Financial policy and capital
+cls|FINA
+k|SEE,PLN,MON,RUL,RUL,INS,ADV,FIN
+CHF|Decide capital structure, dividend and large investments|Agree with the board how the organization is funded, how much risk it carries and which investments go ahead.
+DIR|Set finance policy, funding and controls|Write the finance policies, secure funding and approve the control framework for all companies.
+REG|Apply finance policy across the companies of the region|Check funding, tax and controls of each company and correct differences.
+MGR|Run the finance of the company or site by the policy|Turn policy into procedures, manage cash and see that every control works.
+SEC|Keep one part of finance under control|Lead payables, receivables, ledger or cost accounting and keep its procedures and limits.
+SUP|Check daily postings and payments|Assign the work, review entries and release them to the next check.
+SPC|Advise on accounting treatment, tax and funding|Interpret standards and rules and prepare the case for a decision.
+EXE|Post, pay and file by the procedure|Check each document, enter it correctly and keep the proof.
+=FIN2|Budget, forecast and cost
+cls|FINA
+k|MON,MNG,LEA,PLN,PLN,FIN,ANL,REC
+CHF|Agree the budget with the board and hold leaders to it|Test assumptions, set the targets for profit and cash and review them every month.
+DIR|Lead the budget and forecast of the organization|Set the calendar and assumptions, challenge requests and give one picture of the year.
+REG|Combine and challenge budgets of the region|Compare companies, question weak assumptions and agree corrections.
+MGR|Prepare the budget with department heads and explain results|Build it from real drivers, report every month and agree actions on differences.
+SEC|Prepare budget figures and cost reports of the area|Check them with the users and explain each difference.
+SUP|See that cost data arrive complete and on time|Follow missing data and correct wrong coding with the team.
+SPC|Analyse cost, margin and scenarios|Show what drives the result and what each option would change.
+EXE|Enter cost and budget data correctly|Use the right code and ask when a document is unclear.
+=FIN3|Closing, reporting and cash
+cls|FINA
+k|RUL,RUL,ANL,FIN,MNG,FIN,FIN,FIN
+CHF|Sign and explain true financial statements|Know what lies behind the figures and answer to owners, banks and auditors.
+DIR|Deliver true statements and healthy cash|Lead closing, audit and tax for the group, and keep enough cash for the plan.
+REG|See that companies of the region close and collect on time|Review statements, tax and overdue accounts of each company.
+MGR|Close the books and protect cash|Meet the calendar, review balances and follow collections and payments.
+SEC|Close own ledgers without open items|Reconcile, explain differences and hand over complete schedules.
+SUP|Finish daily and monthly tasks of the team on time|Plan the closing days and check reconciliations.
+SPC|Prepare statements, tax and complex reconciliations|Work with evidence and explain each judgement.
+EXE|Reconcile, collect and file on time|Match records daily, chase what is missing and keep files in order.
+=HRM1|Workforce plan and organization
+cls|PEOP
+k|SEE,PLN,MON,PLN,LEA,PLN,ADV,REC
+CHF|Decide which people and structure the strategy needs|Agree the organization, key posts and the size of the workforce with the board.
+DIR|Lead people strategy and workforce plan|Plan numbers, skills and structure for three years and agree cost with finance.
+REG|Match people plans to the needs of each site|Balance staff between sites and agree hiring and transfers.
+MGR|Plan and fill posts of the site|Agree needs with managers, recruit fairly and keep the establishment correct.
+SEC|Lead one area of people work|Run recruitment, training, pay or relations with clear service times.
+SUP|Assign daily people work and check it|See that files, letters and requests are correct and on time.
+SPC|Advise managers on structure, posts and selection|Design posts, assess candidates and give options.
+EXE|Keep employee data and files correct|Enter changes on time, protect privacy and help employees with forms.
+=HRM2|Performance, skills and succession
+cls|PEOP
+k|MON,MNG,LEA,PLN,PLN,LEA,HIR,REC
+CHF|Expect every leader to grow people|Review key people and successors every year and act on gaps.
+DIR|Set the system for performance, learning and succession|Agree standards, tools and calendar and check that they are fair.
+REG|Check fairness and quality of reviews across sites|Compare scores, gaps and training results and coach site managers.
+MGR|See that every person has goals, a review and a plan|Follow completion, help managers with hard cases and plan training.
+SEC|Organize reviews, training and records of the area|Prepare the calendar, trainers and proof of learning.
+SUP|Remind, support and follow up|Help supervisors to finish reviews and book training.
+SPC|Design assessments and learning|Define criteria, coach assessors and measure what training changes.
+EXE|Book, record and file training and reviews|Keep lists, certificates and dates correct.
+=HRM3|Pay, relations and wellbeing
+cls|PEOP
+k|RUL,RUL,ANL,FIN,MNG,ADV,ADV,FIN
+CHF|Stand for fair pay and respectful relations|Agree pay policy and meet employee representatives in person.
+DIR|Set policy for pay, benefits and employee relations|Keep it lawful, fair and affordable, and lead large negotiations.
+REG|Apply people policy in the same way at each site|Settle difficult cases and compare pay, absence and disputes.
+MGR|Pay correctly and settle issues early|Check payroll input, hear concerns and act by the procedure.
+SEC|Handle payroll, benefits or cases of the area|Meet deadlines and keep each step documented.
+SUP|Answer daily questions of employees|Solve what is simple and pass on what is sensitive.
+SPC|Advise on labour law, pay and difficult cases|Give options, risks and a recommendation.
+EXE|Prepare pay, leave and benefit data|Check them twice, keep them private and deliver on time.
+=COM1|Market direction and growth
+cls|COMM
+k|SEE,PLN,MON,SEL,LEA,MNG,ANL,SRV
+CHF|Decide in which markets and with what offer to win|Agree where to grow, which customers to serve and what to stop.
+DIR|Lead sales strategy, prices and channels|Set growth targets, price policy and channel plan and agree supply with operations.
+REG|Grow the region and its key customers|Adapt the plan to the region, visit key customers and share stock and people.
+MGR|Reach the sales plan of the area|Set targets by customer and product, follow the pipeline and act on gaps weekly.
+SEC|Lead a team, channel or product group to its target|Plan visits, coach sellers and remove obstacles.
+SUP|Direct daily selling and service|Share customers and tasks, check stock and displays and help with difficult sales.
+SPC|Study customers, prices and competitors|Turn facts into offers and advise where to grow.
+EXE|Serve and sell to each customer|Find the need, offer what fits, agree clear terms and close the order.
+=COM2|Customers, contracts and collection
+cls|COMM
+k|MON,MNG,LEA,NEG,MNG,INS,NEG,SEL
+CHF|Win and keep the most important customers|Meet them, settle large agreements and protect their trust.
+DIR|Set terms, credit and service promises|Approve large contracts and balance growth, margin and risk.
+REG|Settle large deals and overdue accounts of the region|Support managers in negotiation and act on late payers.
+MGR|Agree contracts within limits and collect on time|Negotiate, keep promises and follow overdue accounts weekly.
+SEC|Manage customer accounts of the team|Keep plans, prices and agreements current.
+SUP|Check orders, prices and discounts|Correct mistakes before delivery and follow open orders.
+SPC|Prepare offers, tenders and contract terms|Calculate margin and risk and explain them.
+EXE|Take orders correctly and follow payment|Confirm price, quantity and date, and remind late payers politely.
+=COM3|Sales forecast and stock
+cls|COMM
+k|RUL,RUL,ANL,ANL,ANL,COM,ANL,REC
+CHF|Agree one demand plan for the organization|Settle differences between sales, supply and finance.
+DIR|Own the demand plan and its accuracy|Lead the monthly demand review and explain changes.
+REG|Combine forecasts of the region|Compare them with history and correct wishful figures.
+MGR|Forecast sales of the area each month|Use customer facts and share changes early.
+SEC|Forecast by customer or product|Update the figures weekly and explain large changes.
+SUP|Report sales, stock and lost sales daily|Tell what was missing and what sells faster than planned.
+SPC|Build forecast models and market data|Test accuracy and explain what drives demand.
+EXE|Record sales and customer requests truthfully|Report empty shelves, returns and wishes of customers.
+=MKT1|Brand and reputation
+cls|COMM
+k|SEE,PLN,MON,PLN,LEA,MNG,DSG,COM
+CHF|Decide what the brand stands for|Approve the promise to customers and protect it in every decision.
+DIR|Set brand, message and yearly marketing plan|Choose target groups, goals and budget and agree them with sales.
+REG|Fit campaigns to the region without changing the brand|Choose local activities and follow their result.
+MGR|Run campaigns that reach their goal|Plan, brief, launch and measure campaigns within budget.
+SEC|Lead one channel, product or event programme|Plan content and dates and coordinate partners.
+SUP|Direct daily content, promotion and field work|Check quality, rights and dates before release.
+SPC|Create, test and advise on messages and channels|Use customer facts and explain what works.
+EXE|Produce, publish and set up material correctly|Follow the brand guide, check facts and keep dates.
+=MKT2|Customer insight and results
+cls|COMM
+k|MON,MNG,LEA,INS,MON,MON,RES,REC
+CHF|Know how customers see the organization|Review brand strength, market share and trust each year.
+DIR|Decide with market facts|Order research, share insight with all functions and move money to what works.
+REG|Compare market results between areas|Find where the brand is weak and support it.
+MGR|Measure the return of marketing|Follow cost, reach, leads and sales of each activity and stop weak ones.
+SEC|Follow results of own channel weekly|Adjust content and spending within limits.
+SUP|Check that results and feedback are recorded|Report what customers say and how they react.
+SPC|Research customers, competitors and trends|Use sound methods and give a clear recommendation.
+EXE|Collect feedback and results truthfully|Record numbers, comments and photos on time.
+=MKT3|Partners, rights and consent
+cls|COMM
+k|RUL,RUL,ANL,SEE,NEG,INS,ADV,RUL
+CHF|Allow only honest communication|Refuse messages that mislead and answer for mistakes.
+DIR|Set rules for claims, rights and customer data|Approve large partners and check legal limits.
+REG|Check partners and materials of the region|See that local rules and brand rules are kept.
+MGR|Choose and manage agencies and suppliers|Agree goals, price and rights and review them.
+SEC|Keep contracts, rights and consent of the channel|Check that each image, text and address may be used.
+SUP|Check releases before publishing|Stop material without rights, consent or approval.
+SPC|Advise on claims, rights and data use|Find the risk and a lawful way to reach the goal.
+EXE|Use only approved material and data|Keep releases on file and protect customer data.
+=CUS1|Service promise
+cls|CUST
+k|SEE,PLN,MON,SRV,LEA,SRV,ANL,SRV
+CHF|Decide what service customers can count on|Approve the service promise and hear complaints in person.
+DIR|Set service standards and channels|Agree response times, channels and staff with the other functions.
+REG|Keep the same service at all sites|Compare results, visit teams and help weak ones.
+MGR|Reach service levels every day|Plan staff to demand, follow waiting time and correct causes of delay.
+SEC|Lead service of one channel or shift group|Follow the queue, coach agents and settle hard cases.
+SUP|Support agents during the shift|Listen in, help with difficult customers and balance the load.
+SPC|Analyse contacts and improve the service|Find why customers call and remove the reason.
+EXE|Answer each customer quickly and correctly|Listen, solve the request or pass it on, and confirm the next step.
+=CUS2|Complaints and recovery
+cls|CUST
+k|MON,MNG,LEA,MNG,MNG,SRV,ANL,SRV
+CHF|See complaints as facts for improvement|Read the main causes each month and remove barriers.
+DIR|Set rules for complaints and compensation|Decide limits, follow causes and agree changes with functions.
+REG|Settle serious complaints of the region|Bring people together and inform the customer.
+MGR|Close complaints on time and stop repeats|Follow open cases daily and report causes.
+SEC|Handle escalated cases|Decide within limits and explain the solution.
+SUP|Take over when a customer is upset|Calm, apologize where right and agree a solution.
+SPC|Study causes and propose lasting changes|Show the effect of each cause and test solutions.
+EXE|Record complaints fully and stay friendly|Write what happened, what was promised and by when.
+=CUS3|Knowledge and quality of answers
+cls|CUST
+k|RUL,RUL,ANL,RUL,LEA,IMP,REC,SRV
+CHF|Expect one true answer from every channel|Support open and simple information for customers.
+DIR|Set the knowledge base and quality checks|Name owners of answers and review them.
+REG|Share good answers between sites|Compare quality scores and train together.
+MGR|Keep answers correct and people trained|Check samples and update information the same day.
+SEC|Coach agents with real cases|Review contacts and agree one improvement each week.
+SUP|Correct wrong answers at once|Tell the team about changes at the start of the shift.
+SPC|Write clear answers and guides|Test them with users and keep them current.
+EXE|Use the approved answer and keep data private|Check identity, protect data and note the contact.
+=OPS1|Production plan and output
+cls|OPER
+k|SEE,PLN,MON,PLN,MNG,LEA,PLN,OPR
+CHF|Decide where and how much to produce|Agree capacity, sites and investments for future demand.
+DIR|Set production strategy, capacity and yearly volume|Balance volume, cost and service across plants.
+REG|Balance volume between plants of the region|Move products, people or stock and follow each plant daily.
+MGR|Run the plant to the plan|Agree the weekly plan, review output daily and settle conflicts with maintenance, quality and stores.
+SEC|Run the production section to its daily target|Plan lines, people and material and act on the largest loss.
+SUP|Lead the line or team to the shift target|Follow output each hour, move people and call help in time.
+SPC|Plan, balance and improve production|Calculate capacity, settings and sequence and explain the best option.
+EXE|Run the machine or task to the standard|Prepare, start, watch and stop correctly, and record output.
+=OPS2|Line efficiency and losses
+cls|OPER
+k|MON,MNG,LEA,MNG,MNG,IMP,ANL,OPR
+CHF|Set the goal for use of plants and machines|Follow the efficiency of the organization and fund the largest gains.
+DIR|Lead the efficiency programme of all plants|Compare plants, choose main losses and share good solutions.
+REG|Raise efficiency of the plants in the region|Follow each plant, visit weak lines and send help.
+MGR|Raise the line efficiency of the plant|Review losses weekly, choose the largest and lead the improvement.
+SEC|Raise the efficiency of own lines|Follow stops, speed and rejects by line and act every day.
+SUP|Reduce stops, slow running and rejects on the shift|Restart quickly, record causes and correct settings.
+SPC|Analyse losses and find causes|Use stop data and trials to prove what helps.
+EXE|Keep the machine running well|Clean, inspect and adjust as shown, clear short stops and report abnormal signs.
+=OPS3|Product quality and material use
+cls|OPER
+k|RUL,RUL,ANL,PLN,MON,INS,ANL,INS
+CHF|Promise only what plants can make well|Protect customers when volume and quality conflict.
+DIR|Set limits for quality, yield and waste|Agree them with quality and finance and follow them by plant.
+REG|Compare yield and rejects between plants|Copy the best settings and handling.
+MGR|Reach quality, yield and waste targets of the plant|Act on drift, control material and close the cause.
+SEC|Keep quality and yield of the section|Check settings, first pieces and material balance.
+SUP|Check quality and material at the line|Confirm the first good product, watch rejects and stop when out of limits.
+SPC|Set process limits and solve quality problems|Study data, test and update the standard.
+EXE|Make good product with little waste|Check own product, use the right material and set rejects aside.
+=MNT1|Asset care strategy
+cls|MAIN
+k|SEE,PLN,MON,MNG,PLN,LEA,SEE,REP
+CHF|Decide how assets are kept fit for the future|Approve replacement and care of the assets that the business depends on.
+DIR|Set maintenance and asset policy|Choose strategy by criticality and agree long-term cost.
+REG|Apply asset care policy at every site|Compare plans, critical spares and condition, and support weak sites.
+MGR|Run the maintenance plan of the site|Agree stops with production, plan people and spares and follow completion.
+SEC|Plan and complete work of one trade or area|Prepare jobs, share them and check the result.
+SUP|Lead the maintenance shift|Assign jobs by risk, check permits and confirm the hand back.
+SPC|Choose the right care for each asset|Study failures and condition and set tasks and intervals.
+EXE|Do planned and corrective work to the standard|Isolate, repair, test and record what was found.
+=MNT2|Availability and failures
+cls|MAIN
+k|MON,MNG,LEA,MNG,IMP,REP,ANL,REP
+CHF|Expect critical assets to be available|Ask for the risk of failure behind the plan of the year.
+DIR|Set reliability goals and remove common failures|Compare sites and fund the largest causes.
+REG|Help sites with repeated or long failures|Send experts and share spares and solutions.
+MGR|Raise availability and prevent repeats|Review failures weekly and follow causes until they are gone.
+SEC|Reduce failures of the area|Study repeat jobs and agree a better method.
+SUP|Get equipment back safely and quickly|Find the fault, choose the safe repair and keep production informed.
+SPC|Find root causes of failure|Use history, inspection and tests and propose a lasting change.
+EXE|Find the fault and repair it right the first time|Use drawings and measurements and check the function.
+=MNT3|Maintenance cost, spares and contractors
+cls|MAIN
+k|RUL,RUL,ANL,MNG,NEG,MON,ANL,REC
+CHF|Balance maintenance cost with risk|Refuse savings that shorten the life of vital assets.
+DIR|Set cost targets and contracts of the function|Compare cost with asset value and approve main partners.
+REG|Share spares and contracts in the region|Agree common stock, prices and suppliers, so that no site waits for a part another site has.
+MGR|Control maintenance budget, spares and contractors|Follow cost by asset, keep critical spares and review contractors.
+SEC|Request spares and services in time|Check stock, delivery and quality of work.
+SUP|Control use of parts and hours|Record them on the job and return what is unused.
+SPC|Calculate repair, overhaul or replacement|Show whole-life cost, downtime and risk of each option, and recommend one.
+EXE|Use the right part with care|Record it on the job, return unused parts and protect tools.
+=QLT1|Quality policy and system
+cls|QUAL
+k|SEE,PLN,MON,MON,LEA,MNG,ANL,INS
+CHF|Approve the quality policy and answer for it|Review the quality system yearly and remove obstacles.
+DIR|Set the quality system of the organization|Agree standards, authority to release and audit plan.
+REG|Keep one quality system at every site|Audit sites, settle differences and share findings.
+MGR|Run the quality system of the site|Keep certificates, documents and training valid and report openly.
+SEC|Lead the laboratory, inspection or system area|Plan tests and audits and keep methods valid.
+SUP|Direct inspections and tests of the shift|Share work, check results and decide on hold within limits.
+SPC|Interpret standards and audit|Plan audits, judge evidence and advise on corrections.
+EXE|Inspect and test by the method|Take the sample, measure and record the true result.
+=QLT2|Release, defects and recall
+cls|QUAL
+k|MON,MNG,LEA,MNG,SEE,INS,ANL,INS
+CHF|Decide on recall and protect customers first|Act at once when people could be harmed.
+DIR|Set rules for release, hold and recall|Protect the independence of quality decisions.
+REG|Support sites in serious quality cases|Bring experts, decide with facts and inform other sites.
+MGR|Release only what is proven|Decide on hold, repair or rejection and lead the recall test.
+SEC|Decide on doubtful results of the area|Repeat tests, separate goods and inform production.
+SUP|Stop and separate doubtful product|Mark it, inform the line and record the decision.
+SPC|Investigate defects and judge the risk|Prove the cause and check the correction.
+EXE|Mark and hold what is out of limits|Tell the supervisor at once and never release it alone.
+=QLT3|Prevention and supplier quality
+cls|QUAL
+k|RUL,RUL,ANL,MNG,MON,TCH,DSG,INS
+CHF|Invest in preventing defects|Follow the cost of poor quality and fund prevention.
+DIR|Lead prevention of repeated defects|Choose main causes and work with design, purchase and production.
+REG|Share prevention between sites|Turn one site's lesson into a rule for all.
+MGR|Lower defects and complaints of the site|Use data to choose actions and check suppliers.
+SEC|Follow trends and prevent drift|Act on early signs with the line.
+SUP|Teach operators to find defects early|Show limits, samples and correct handling.
+SPC|Design controls and approve suppliers|Study capability and set the right checks.
+EXE|Help operators to make it right|Show the defect and explain the limit.
+=HSE1|Safety policy and leadership
+cls|SAFE
+k|SEE,PLN,MON,MNG,LEA,TCH,ANL,INS
+CHF|Set the goal that everybody goes home safe|Approve policy, targets and money and visit workplaces.
+DIR|Lead the safety, health and environment programme|Set standards, plan audits and advise the executives.
+REG|Compare safety and environment between sites|Visit, coach and close serious gaps.
+MGR|Run the programme of the site|Plan training, inspections and drills and report openly.
+SEC|Lead one programme such as permits, hygiene or environment|Keep it active and check it in the field.
+SUP|Guide safe work during the shift|Check permits and high-risk work and stop what is unsafe.
+SPC|Assess risks and advise on controls|Measure, calculate and explain the best control.
+EXE|Inspect, guide and report|Check the area, help people and record findings truthfully.
+=HSE2|Incidents and emergency
+cls|SAFE
+k|MON,MNG,LEA,LEA,LEA,SAF,ANL,REC
+CHF|Answer for serious incidents|Care for people first and make the organization learn.
+DIR|Set investigation and crisis standards|Follow patterns and test readiness.
+REG|Support sites after serious incidents|Lead the investigation and share the lesson.
+MGR|Lead response, investigation and drills of the site|Keep teams ready and close actions.
+SEC|Keep equipment and teams of the programme ready|Test equipment by plan, train the teams and correct weak points before they are needed.
+SUP|Respond first and secure the scene|Give first help, call support and keep facts.
+SPC|Investigate and find root causes|Use facts and method and check that actions work.
+EXE|Give first help and keep records|Act by the plan, protect the scene and write what was seen.
+=HSE3|Legal duties, permits and environment
+cls|SAFE
+k|RUL,RUL,ANL,REC,REC,INS,ANL,INS
+CHF|Answer for legal duties in safety and environment|Ask for open breaches at every meeting, act on them and give money for the cure.
+DIR|Know the duties and set the system to meet them|Agree owners and report to authorities.
+REG|Follow permits and audits of sites|Close findings before they are due.
+MGR|Keep permits, monitoring and reports of the site valid|Measure on schedule and correct breaches.
+SEC|Collect data and proof of the programme|Check them against the plan and report every gap with a name and a date.
+SUP|Check controls and waste on the shift|Correct spills, sorting and storage.
+SPC|Interpret laws and design monitoring|Explain what each law asks for in plain words and choose what to measure, where and how often.
+EXE|Sample, measure and label correctly|Keep instruments and records in order.
+=SCM1|Supply plan and stock
+cls|SUPP
+k|SEE,PLN,MON,PLN,PLN,MNG,ANL,MOV
+CHF|Balance service, stock and cost for the organization|Settle conflicts between sales, production and finance.
+DIR|Set supply chain strategy and stock policy|Agree service levels, network and planning calendar.
+REG|Balance stock and supply of the region|Move goods before buying and solve shortages.
+MGR|Plan supply and stock of the site|Match demand, production and purchase and act on shortage and excess.
+SEC|Plan materials, stores or transport of the area|Follow orders, stock and late deliveries every day and warn users in time.
+SUP|Direct receiving, storage, picking or loading|Share tasks, check counts and keep the area safe.
+SPC|Calculate plans, stock levels and routes|Explain service and cost of each option.
+EXE|Receive, store, pick and move goods correctly|Count, label, protect and record every movement.
+=SCM2|Delivery and transport
+cls|SUPP
+k|MON,MNG,LEA,MNG,MNG,MOV,ANL,MOV
+CHF|Promise deliveries that can be kept|Meet main partners and remove barriers.
+DIR|Set transport strategy and choose main carriers|Balance speed, cost and safety.
+REG|Coordinate transport and border steps of the region|Combine loads and settle delays.
+MGR|Deliver complete and on time|Plan vehicles and dates and act on late orders.
+SEC|Run dispatch or fleet of the area|Plan loads, drivers and documents.
+SUP|Send each load safe, complete and on time|Check load, papers and vehicle.
+SPC|Study cost and time of transport|Propose better routes, modes and partners.
+EXE|Load, drive or dispatch safely|Check papers and goods, protect them and get proof of delivery.
+=SCM3|Stock accuracy and losses
+cls|SUPP
+k|RUL,RUL,ANL,RUL,INS,INS,ANL,REC
+CHF|Keep little money in stock without hurting service|Review stock value, service and risk every quarter and decide where to hold less or more.
+DIR|Set rules for stock control and write-off|Follow accuracy, ageing and loss by site.
+REG|Reduce old and wrong stock in the region|Move it to sites that can use it, check counts and stop what caused it.
+MGR|Keep stock right, safe and used in time|Plan counts, find causes of difference and act on old stock.
+SEC|Count and correct stock of the area|Count high-value items often, explain each difference and correct records the same day.
+SUP|Check movements and places on the shift|Compare movements with documents, correct errors the same day and find who needs help.
+SPC|Analyse stock and find the cause of differences|Trace differences to their cause and propose limits, places and controls that prevent them.
+EXE|Record every movement at once|Use the first-in goods first and report damage.
+=PRC1|Sourcing strategy
+cls|PROC
+k|SEE,PLN,MON,NEG,LEA,PLN,ANL,REC
+CHF|Decide which supplies are vital and how to secure them|Approve main partners and risk limits.
+DIR|Set sourcing strategy, rules and supplier panels|Agree categories, savings and risk with functions.
+REG|Buy together for the region|Combine needs and share contracts.
+MGR|Buy what the site needs at the right value|Plan tenders, negotiate and award within authority.
+SEC|Lead purchases of a category|Prepare requests, compare offers and follow orders.
+SUP|Assign and check orders of the team|Correct price, terms and approvals before release.
+SPC|Analyse markets, cost and offers|Prepare negotiation and explain the best choice.
+EXE|Prepare requests and orders correctly|Ask for complete offers and keep the file in order.
+=PRC2|Contracts and supplier performance
+cls|PROC
+k|MON,MNG,LEA,MNG,MON,MON,ANL,MON
+CHF|Expect partners to keep our standards|Meet vital suppliers once a year.
+DIR|Set contract rules and supplier reviews|Follow performance, risk and disputes.
+REG|Review shared suppliers of the region|Agree corrections for all sites.
+MGR|Manage contracts and supplier results|Follow dates, quality and cost and act on failure.
+SEC|Follow deliveries and claims of the category|Settle problems with users and suppliers.
+SUP|Follow late orders and wrong deliveries|Remind the supplier, record each answer and escalate before users run out.
+SPC|Draft terms and judge supplier risk|Show weak points of each supplier and contract, and options to protect the organization.
+EXE|Follow orders until receipt|Confirm dates, record changes and tell the user.
+=PRC3|Fair and open buying
+cls|PROC
+k|RUL,RUL,ANL,NEG,REC,INS,ADV,RUL
+CHF|Allow no favour in buying|Declare interests and support open checks.
+DIR|Design controls against fraud and conflict of interest|Separate duties and review exceptions.
+REG|Check purchases of sites|Sample files and correct weak points.
+MGR|Keep every purchase fair, approved and open to review|Check quotes, approvals and receipts.
+SEC|Keep complete files of the category|See that rules were followed before award.
+SUP|Check documents before orders leave|Return what lacks approval or quotes.
+SPC|Advise on procurement rules|Find a lawful way that serves the need.
+EXE|Treat suppliers equally and keep prices secret|Refuse gifts and record each contact.
+=ITC1|Technology direction
+cls|TECH
+k|SEE,PLN,MON,SRV,LEA,MNG,DSG,BLD
+CHF|Decide how technology changes the business|Approve the direction and the few large investments.
+DIR|Set technology strategy, architecture and budget|Agree priorities with functions and stop double systems.
+REG|Bring common systems to all sites|Plan roll-out, support and local needs.
+MGR|Deliver systems and services the site needs|Agree priorities, plan projects and explain results.
+SEC|Lead one service, product or team|Plan work, dates and quality with the team and keep users informed.
+SUP|Direct daily support or operations|Share tickets by urgency and help with hard cases.
+SPC|Design, build and advise on solutions|Understand the need, choose the design and test it.
+EXE|Install, run and support systems by the procedure|Solve requests, record them and ask before a change.
+=ITC2|Availability and support
+cls|TECH
+k|MON,MNG,LEA,SRV,SRV,SEE,ANL,REP
+CHF|Expect key systems to work every day|Know what stops when they fail.
+DIR|Set service levels and recovery goals|Follow large failures and fund weak points.
+REG|Follow service at all sites|Help where network, power or skills are weak.
+MGR|Keep services available and users helped|Follow incidents, find causes and test recovery.
+SEC|Keep the service running|Watch capacity, changes and backups.
+SUP|Solve incidents in time|Keep users informed and escalate early.
+SPC|Find causes of failure and improve design|Automate checks and document changes.
+EXE|Restore service and record what was done|Follow the steps, confirm with the user and keep notes.
+=ITC3|Security and data
+cls|TECH
+k|RUL,RUL,ANL,RUL,SAF,INS,ANL,SAF
+CHF|Answer for protection of information|Know the main threats and fund protection.
+DIR|Set security and data policy|Approve access rules and test the response.
+REG|Check protection at sites|Close weak points and train people.
+MGR|Keep systems and data protected|Review access, updates and alerts and report breaches.
+SEC|Apply security controls in the service|Follow updates, backups and rights.
+SUP|Check access requests and alerts on the shift|Block doubtful access and escalate.
+SPC|Assess threats and design protection|Test, explain the risk and correct it.
+EXE|Follow security steps without exception|Protect accounts, apply updates and report doubtful signs.
+=PRJ1|Choice and value of projects
+cls|PROJ
+k|SEE,PLN,MON,MNG,LEA,MNG,PLN,PRF
+CHF|Choose the projects that change the organization|Approve goals and money and stop what no longer pays.
+DIR|Lead the project portfolio|Rank by value and risk and balance people and money.
+REG|Coordinate projects of the region|Share teams and settle conflicts of dates.
+MGR|Deliver the project with its promised value|Agree scope, plan and team and review them weekly.
+SEC|Lead one work package|Plan tasks, people and checks and report truthfully.
+SUP|Direct the work on site|Give daily tasks and check safety and quality.
+SPC|Plan, estimate and control|Prepare schedule, cost and risk and explain changes.
+EXE|Complete assigned project tasks|Work to the plan and tell early when blocked.
+=PRJ2|Time, cost and scope
+cls|PROJ
+k|MON,MNG,LEA,FIN,FIN,MON,INS,COM
+CHF|Ask for honest status of large projects|Decide quickly when scope, time or cost must change.
+DIR|Set rules for stages, changes and reports|Review red projects and take action.
+REG|Follow projects of all sites|Find delays early and send support.
+MGR|Keep time, cost and scope under control|Approve changes only by the rule and update the forecast.
+SEC|Keep dates and cost of the package|Compare progress with the plan every week and report it with proof.
+SUP|Follow progress each day|Record hours, material and obstacles.
+SPC|Measure progress and forecast the end|Show the critical path and options.
+EXE|Report hours and progress truthfully|Record what is done, not what is planned.
+=PRJ3|Handover and lessons
+cls|PROJ
+k|RUL,RUL,ANL,SRV,MNG,INS,REC,PRF
+CHF|Check that projects gave what was promised|Review the largest after a year.
+DIR|Set handover and review standards|Collect lessons and change the method.
+REG|Share project lessons in the region|Bring teams together after each large project.
+MGR|Hand over a result that users accept|Test, train, close open points and record lessons.
+SEC|Finish the package completely|Give drawings, tests and open points.
+SUP|Leave the site clean and complete|Check open points with the user.
+SPC|Prepare tests, documents and reviews|Prove that requirements are met.
+EXE|Finish open points properly|Correct, clean and return tools and material.
+=RSK1|Risk and control framework
+cls|AUDI
+k|SEE,PLN,MON,PLN,LEA,INS,INS,REC
+CHF|Agree how much risk is acceptable|Review top risks with the board.
+DIR|Set risk, control and audit approach|Report independently and advise leaders.
+REG|Compare risks and controls of the region|Follow weak sites until they improve.
+MGR|Run risk reviews or audits by the plan|Agree scope, lead the team and report clearly.
+SEC|Lead one review from plan to report|Assign tests and check evidence.
+SUP|Check daily test work of the team|Review samples and notes and correct them.
+SPC|Test controls and judge risk|Work with evidence and explain cause and effect.
+EXE|Collect evidence and record tests|Take samples as told and keep papers in order.
+=RSK2|Findings and actions
+cls|AUDI
+k|MON,MNG,LEA,NEG,RUL,ADV,ADV,REC
+CHF|See that serious findings are closed|Remove obstacles and ask for dates.
+DIR|Report open findings to the board|Rate them and follow late ones.
+REG|Follow findings of sites in the region|Check proof of closed actions during visits and help sites that fall behind.
+MGR|Agree actions with owners and check them|Follow dates and test the effect.
+SEC|Keep the list of findings of the review|Ask for proof and close only what works.
+SUP|Remind owners and collect proof|Show owners what is due, keep the proof and report late actions the same week.
+SPC|Advise on practical corrections|Keep independence and explain options.
+EXE|Update lists and files|Record dates, proof and answers.
+=RSK3|Continuity and fraud prevention
+cls|AUDI
+k|RUL,RUL,ANL,PLN,PLN,REC,ANL,RUL
+CHF|Prepare the organization to survive a shock|Approve continuity plan and act on fraud.
+DIR|Lead continuity and fraud prevention|Test plans and protect people who report.
+REG|Test continuity at each site|Compare results and correct weak points.
+MGR|Keep plans tested and signs followed|Lead exercises and first checks.
+SEC|Prepare exercises and case files|Keep contacts, steps and proof current.
+SUP|Follow alerts and reports of the day|Check each alert, write down what was done and pass on serious signs at once.
+SPC|Analyse weak points and cases|Use data to find patterns and advise controls.
+EXE|Keep cases confidential and complete|Record facts, dates and documents.
+=LEG1|Legal position and contracts
+cls|LEGA
+k|SEE,PLN,MON,SAF,MNG,INS,DSG,REC
+CHF|Take legal risk only with open eyes|Hear legal advice before large commitments.
+DIR|Set legal policy and lead major matters|Advise executives and choose outside counsel.
+REG|Keep contracts and licences of the region in order|Compare local law and agree one approach.
+MGR|Protect the organization in contracts and disputes|Review, negotiate and follow key dates.
+SEC|Manage one group of contracts or cases|Keep terms, dates and proof current.
+SUP|Check documents and deadlines of the team|See that nothing expires unseen.
+SPC|Draft, interpret and advise|Explain law, risk and options in plain words.
+EXE|Prepare, copy and file legal documents|Check names, dates and signatures.
+=LEG2|Compliance with laws
+cls|LEGA
+k|MON,MNG,LEA,MNG,RUL,LEA,ANL,RUL
+CHF|Expect lawful conduct in every country and site|Ask for breaches openly, act on each one and protect people who report.
+DIR|Lead the compliance programme|Agree duties, training and checks.
+REG|Check compliance at sites|Visit, test and help to correct.
+MGR|Turn laws into rules people can follow|Train, check and report breaches.
+SEC|Follow one field of law|Watch changes and update rules.
+SUP|Help the team to answer questions correctly|Use the approved answers and pass on doubtful cases before anything is promised.
+SPC|Analyse new laws and their effect|Propose the simplest lawful way.
+EXE|Keep registers and proof current|Record training, licences and declarations.
+=LEG3|Disputes and claims
+cls|LEGA
+k|RUL,RUL,ANL,LEA,PLN,INS,ANL,REC
+CHF|Decide on large disputes and settlements|Weigh cost, principle and reputation.
+DIR|Set the approach to claims and settlement|Approve strategy and follow cost.
+REG|Settle disputes of the region early|Meet parties and share lessons.
+MGR|Lead claims to a fair and early end|Collect proof, negotiate and report the likely result.
+SEC|Prepare cases and follow steps|Keep dates, witnesses and proof ready.
+SUP|Check case files every week|Compare them with the checklist and add missing papers and dates.
+SPC|Assess the chance and value of a case|Show options and risks honestly.
+EXE|Collect and protect evidence|Keep originals safe and record who had them.
+=ADM1|Office services and support
+cls|ADMI
+k|SEE,PLN,MON,REC,LEA,COM,IMP,REC
+CHF|Keep administration small and helpful|Ask users whether support serves them.
+DIR|Set service levels of administration|Agree cost and services with functions.
+REG|Share services between sites|Use one method and one contract where possible.
+MGR|Run offices, records and supplies well|Plan staff, space and contracts and measure service.
+SEC|Lead one service such as reception, travel or records|Plan daily work and keep times.
+SUP|Share daily tasks of the team|Check urgent requests and quality.
+SPC|Improve administrative methods|Study work and propose a simpler way.
+EXE|Complete requests correctly and on time|Confirm, do and close each request.
+=ADM2|Records and information
+cls|ADMI
+k|MON,MNG,LEA,REC,REC,INS,DSG,REC
+CHF|Protect the memory of the organization|Support rules for records and access.
+DIR|Set rules for documents and archives|Agree what is kept, where and for how long.
+REG|Check records of sites|Correct weak storage and access.
+MGR|Keep documents easy to find and safe|Control versions, access and disposal.
+SEC|Keep files of the area complete|Check samples and correct errors.
+SUP|Check filing and data entry daily|Correct mistakes with the person.
+SPC|Design filing and digital records|Make search and protection simple.
+EXE|File, copy and enter data correctly|Check spelling, dates and names.
+=ADM3|Meetings, visits and communication
+cls|ADMI
+k|RUL,RUL,ANL,COM,PLN,INS,PLN,COM
+CHF|Use the time of leaders well|Agree what comes to the office and what does not.
+DIR|Set the calendar of key meetings|See that papers arrive in time and decisions are recorded.
+REG|Organize regional meetings and visits|Combine travel and prepare programmes.
+MGR|See that meetings, visits and mail run smoothly|Plan rooms, travel, papers and follow-up.
+SEC|Coordinate events and travel of the area|Compare cost and confirm details.
+SUP|Check bookings and messages of the day|Solve clashes at once and tell everybody who is affected.
+SPC|Prepare papers, minutes and reports|Write short, correct and on time.
+EXE|Welcome visitors and pass on messages|Be friendly, exact and discreet.
+=FAC1|Buildings and space
+cls|FACI
+k|SEE,PLN,MON,FIN,SRV,PLN,PLN,CLN
+CHF|Decide which buildings and space are needed|Approve large leases, sales and works.
+DIR|Set property and facility strategy|Plan space, cost and condition for years ahead.
+REG|Compare condition and cost of buildings in the region|Visit the buildings, use the same scale everywhere and agree priorities for works.
+MGR|Keep buildings safe, usable and within budget|Plan inspections, repairs and contracts.
+SEC|Run services of one building or area|Check cleaning, repair and safety.
+SUP|Assign and check cleaning and upkeep|Inspect areas and correct at once.
+SPC|Plan works, space and technical services|Study needs, compare options by cost, comfort and condition, and prepare the works.
+EXE|Clean, repair and look after the place|Use the right method and report damage.
+=FAC2|Service to users
+cls|FACI
+k|MON,MNG,LEA,COM,ADV,INS,INS,SRV
+CHF|Offer people a safe and decent workplace|Hear what staff say about it, visit work areas and decide what must improve first.
+DIR|Set service standards of facilities|Agree levels and prices with users.
+REG|Keep the same standard at all sites|Visit sites, compare them by the same checklist and share the best practice.
+MGR|Meet agreed service every day|Follow requests, time and satisfaction.
+SEC|Answer requests of the area quickly|Set priorities and inform users.
+SUP|Check open requests on each shift|Send the right person and confirm the end.
+SPC|Measure use and comfort|Propose improvements for users.
+EXE|Help users politely and finish the job|Leave the place clean and safe.
+=FAC3|Contracts, energy and safety of buildings
+cls|FACI
+k|RUL,RUL,ANL,INS,MON,INS,ANL,MON
+CHF|Support savings and safety of buildings|Approve investments that pay back.
+DIR|Set goals for energy, contracts and safety|Follow them by site every month and ask for a plan where a site falls behind.
+REG|Share contracts and energy savings|Compare use per area, share good contracts and bring savings to all sites.
+MGR|Control contractors, energy and legal inspections|Check work, use and valid certificates.
+SEC|Follow contractors and meters|Report differences and defects.
+SUP|Check exits, lights and equipment|Correct or report the same day.
+SPC|Study energy use and legal duties|Measure where energy goes, calculate gains and keep the dates of all legal inspections.
+EXE|Switch off, close and report defects|Check doors, water and lights on each round.
+=RND1|Innovation direction
+cls|SCIE
+k|SEE,PLN,MON,LEA,LEA,MNG,DSG,INS
+CHF|Decide in which future products and knowledge to invest|Keep money for the long term also in hard years.
+DIR|Set research and product direction|Choose fields, partners and stage reviews.
+REG|Join development work of the region|Share laboratories, trials and customers.
+MGR|Lead projects from idea to launch|Agree goals, tests and dates and stop weak ideas early.
+SEC|Lead one project or laboratory group|Plan tests, people and equipment.
+SUP|Direct daily tests and samples|Check method, safety and records.
+SPC|Design studies and new solutions|Form an idea, test it and explain the result.
+EXE|Prepare samples and run tests by the method|Prepare and label each sample, keep to the method and record exactly what was seen.
+=RND2|Launch and customer value
+cls|SCIE
+k|MON,MNG,LEA,PLN,MNG,SRV,DSG,MAK
+CHF|Bring new products to market in time|Remove barriers between functions.
+DIR|Agree launch plan with sales, production and quality|Review value, cost and risk at each stage and stop what no longer pays.
+REG|Test new products with customers of the region|Bring their answer back quickly.
+MGR|Prepare product, process and documents for launch|Prove safety, quality and cost.
+SEC|Finish trials and specifications|Correct weak points before release.
+SUP|Support trials in production|Prepare the line, note settings and results, and keep trial goods apart from others.
+SPC|Turn needs of users into specifications|Ask users, write needs as measurable values, test with them and improve.
+EXE|Make prototypes and trial batches carefully|Label, measure and keep samples.
+=RND3|Knowledge and rights
+cls|SCIE
+k|RUL,RUL,ANL,REC,RUL,INS,REC,REC
+CHF|Protect ideas that carry the future|Approve patents, licences and partners.
+DIR|Set rules for rights, data and research ethics|Share knowledge inside the organization.
+REG|Share results between sites|Hold regular technical meetings.
+MGR|Record and protect results|Check novelty, rights and approvals.
+SEC|Keep notes and data of the group complete|Review them every week, so that another person could repeat the work.
+SUP|Check notes and samples daily|Compare them with the plan of the day and add missing data while people still remember.
+SPC|Publish and protect with care|Give credit and respect secrets.
+EXE|Write clear laboratory notes|Date, sign and store them safely.
+=STR1|Strategy and policy
+cls|STRA
+k|SEE,PLN,MON,MNG,LEA,PLN,ANL,REC
+CHF|Choose the direction and what to stop|Decide with the board on facts and values.
+DIR|Lead the strategy process|Collect facts, prepare choices and agree goals with functions.
+REG|Fit the strategy to the region|Bring local facts and follow the plan.
+MGR|Turn strategy or policy into programmes|Agree owners, dates and measures.
+SEC|Lead one programme or study|Plan steps and involve those affected.
+SUP|Coordinate daily tasks of the programme|Follow dates and missing input.
+SPC|Analyse trends and options|Use reliable sources, explain effects of each option and recommend one.
+EXE|Collect data and prepare papers|Check sources and dates, mark what is uncertain and hand papers over in time.
+=STR2|Measures and review
+cls|STRA
+k|MON,MNG,LEA,REC,REC,REC,ANL,REC
+CHF|Review progress against the strategy|Change direction when facts change.
+DIR|Set the scorecard of the organization|Agree few measures and one source.
+REG|Compare progress between sites|Use the same measures everywhere, ask for reasons and support sites that need help.
+MGR|Follow programmes and report truthfully|Show delays and what they mean.
+SEC|Update measures of the programme|Check data with their owners, mark what is late and explain large changes.
+SUP|Collect results on time|Remind people who are late and check that figures use the agreed definition.
+SPC|Evaluate effect of policy and programmes|Use sound methods and say what is uncertain.
+EXE|Update tables and files|Check each figure against its source and keep earlier versions.
+=STR3|Partners and society
+cls|STRA
+k|RUL,RUL,ANL,COM,PLN,PLN,ANL,REC
+CHF|Listen to owners, society and partners|Meet them every year, explain choices openly and use what they say.
+DIR|Lead relations with authorities and partners|Agree one message and clear goals.
+REG|Keep relations with regional partners|Share concerns and chances early.
+MGR|Involve those affected by a plan|Hear them before the decision and answer.
+SEC|Organize talks and feedback|Invite all who are affected, record views fairly and tell people what followed.
+SUP|Prepare meetings and follow-up|Send papers and answers in time.
+SPC|Study expectations of society|Advise what to report and improve.
+EXE|Record contacts and answers|Keep lists current and private.
+=ENG1|Engineering standards and design
+cls|ENGI
+k|SEE,PLN,MON,LEA,LEA,MNG,ANL,REC
+CHF|Decide which technical ability the organization keeps|Approve main technology and technical risk.
+DIR|Set engineering standards and design authority|Agree who approves designs and changes.
+REG|Use one technical standard at all sites|Review designs and settle deviations.
+MGR|Lead design and technical support|Plan work, review designs and approve changes.
+SEC|Lead one discipline or project group|Assign designs and check calculations.
+SUP|Direct drawing, testing or site work|Check details against the standard.
+SPC|Calculate, design and prove solutions|Meet function, safety and cost and record assumptions.
+EXE|Prepare drawings, models and tests|Work exactly to the instruction and ask when unclear.
+=ENG2|Technical change and safety
+cls|ENGI
+k|MON,MNG,LEA,MNG,PLN,INS,ANL,RUL
+CHF|Allow no change that puts people at risk|Ask for proof before large technical changes.
+DIR|Set the process for technical changes|Check that risks are reviewed before work.
+REG|Review large changes of sites|Check effects on safety, cost and other sites, and share what was learned.
+MGR|Control every change to equipment and process|See that risk, drawings and training are complete.
+SEC|Prepare changes of the group|Collect reviews, tests and approvals.
+SUP|Check that work follows the approved drawing|Compare work with the latest version and stop work that differs until it is decided.
+SPC|Assess technical risk|Find failure modes and design protection.
+EXE|Work only from the current drawing|Return old copies and report differences.
+=ENG3|Projects, cost and life of equipment
+cls|ENGI
+k|RUL,RUL,ANL,FIN,PLN,MON,ANL,REC
+CHF|Invest by whole-life value|Compare options beyond the purchase price.
+DIR|Set rules for technical investments|Rank projects by value, risk and life.
+REG|Coordinate technical investments|Use common designs and suppliers.
+MGR|Deliver technical projects on time and cost|Follow budget, contractors and tests.
+SEC|Plan tasks and cost of the group|Agree tasks, hours and dates with each person and report changes early.
+SUP|Follow daily progress and material|Record hours, tests and defects.
+SPC|Estimate cost and choose equipment|Show energy, maintenance and life.
+EXE|Record measurements, material and hours|Write them down the same day, exact and complete, with the drawing number.

@@ -77,9 +77,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Arrivals on time
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -161,9 +173,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Movements completed without delay
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -245,9 +269,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Movements completed without delay
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -336,9 +372,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Movements completed without delay
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -418,9 +466,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Movements completed without delay
 K02|Rework, damage or complaints linked to monitoring train schedules
 K03|Attendance and support to the team
@@ -503,9 +563,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Movements completed without delay
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -591,9 +663,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Movements completed without delay
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -677,9 +761,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed per day
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -765,9 +861,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed per day
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -849,9 +957,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed per day
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -937,9 +1057,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed per day
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1024,9 +1156,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed on time
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1109,9 +1253,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed on time
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1190,9 +1346,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed on time
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -1273,9 +1441,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed on time
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1356,9 +1536,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed on time
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1446,9 +1638,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed on time
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -1532,9 +1736,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed on time
 K02|Rework, damage or complaints linked to organizing vehicle breakdown support
 K03|Attendance and support to the team
@@ -1616,9 +1832,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed on time
 K02|Rework, damage or complaints linked to recording trips and proof of delivery
 K03|Attendance and support to the team
@@ -1710,9 +1938,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed on time
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1793,9 +2033,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips completed on time
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1886,9 +2138,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips on time and passengers carried
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1976,9 +2240,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips on time and passengers carried
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to communicating clearly with passengers
@@ -2068,9 +2344,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Trips on time and passengers carried
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to performing tram equipment checks
@@ -2146,9 +2434,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads delivered on time per trip
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2226,9 +2526,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads delivered on time per trip
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2312,9 +2624,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads delivered on time per trip
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -2396,9 +2720,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads delivered on time per trip
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2484,9 +2820,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads delivered on time per trip
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2573,9 +2921,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads delivered on time per trip
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2662,9 +3022,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads delivered on time per trip
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2746,9 +3118,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads delivered on time per trip
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to parking vehicles in depot
@@ -2827,9 +3211,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads delivered on time per trip
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2919,9 +3315,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads delivered on time per trip
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to driving heavy goods vehicles over long routes
@@ -3011,9 +3419,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads delivered on time per trip
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3024,6 +3444,9 @@ K07|Own assessment and learning plan kept current
 =8332-012|EXE|SAFE|~Transport supervisor;1324-093|8332-002;8332-005;8332-008;2423-003|8332-013
 O|To watch and take over self-driving vehicles, to the agreed standard, quantity and time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:2,4,6;N113:6,10,14,18,20
+D09|@HSE1
+D10|@HSE2
+D11|@HSE3
 D01|Watch the self-driving system and take over
 D02|Record every intervention
 D03|Check sensors before trips
@@ -3088,9 +3511,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads delivered on time per trip
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to watching the self-driving system
@@ -3168,9 +3603,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Loads delivered on time per trip
 K02|Mentor rating of skill, safety and conduct
 K03|Training stages passed on schedule
@@ -3259,9 +3706,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Hectares or tonnes completed per day
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3343,9 +3802,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Hectares or tonnes completed per day
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3435,9 +3906,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Hectares or tonnes completed per day
 K02|Reject, rework or complaint rate of the team
 K03|Attendance, turnover and skills cover
@@ -3523,9 +4006,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Hectares or tonnes completed per day
 K02|Rework, damage or complaints linked to attaching and setting implements
 K03|Attendance and support to the team
@@ -3607,9 +4102,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cubic metres moved per hour
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -3689,9 +4196,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cubic metres moved per hour
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to collecting samples
@@ -3775,9 +4294,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cubic metres moved per hour
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -3861,9 +4392,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cubic metres moved per hour
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3947,9 +4490,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cubic metres moved per hour
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -4032,9 +4587,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cubic metres moved per hour
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -4117,9 +4684,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cubic metres moved per hour
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -4202,9 +4781,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cubic metres moved per hour
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -4283,9 +4874,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cubic metres moved per hour
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -4368,9 +4971,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cubic metres moved per hour
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to driving agricultural machines
@@ -4381,6 +4996,9 @@ K07|Own assessment and learning plan kept current
 =8343-001|EXE|SUPP|~Warehouse supervisor;3123-008|8343-002;8343-006;8343-004;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To operate systems and control boards keeping under control the operations of a varied array of modes of transport operated by cable, serving riggers, signallers and site supervisors reliably and with respect.
 *|M110:20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14;N085:14,16,18;N109:2,4,6,8,10
+D10|@SCM1
+D11|@SCM2
+D12|@SCM3
 D01|Operate bottom supported cable-propelled vehicles|Operate bottom supported cable propelled vehicles such as funiculars, cable liners and mini metros. Oversee the traffic in the system in order to ensure fluent movement of vehicles throughout the infrastructure.
 D02|Inspect cables|Examine cables and lines to detect possible breakage or damage.
 D03|Inspect crane equipment|Inspect the suitability of cables, pulleys, and grappling devices that form parts of cranes. Ensure the ongoing maintenance of this equipment.
@@ -4451,9 +5069,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Lifts per hour without damage
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -4464,6 +5094,9 @@ K07|Own assessment and learning plan kept current
 =8343-002|EXE|SUPP|3123-008;~Warehouse supervisor|8343-004;8343-006;8343-003;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To operate electrically powered cranes equipped with cantilevers on which hoisting gear is supported to load or unload container cargo, with care for safety, quality and cost.
 *|M110:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N085:2,14,16;N109:2,8,10,12,18
+D11|@SCM1
+D12|@SCM2
+D13|@SCM3
 D01|Operate cranes|Operate cranes to move, position, lift or place machinery, equipment or other large objects at various locations.
 D02|Load cargo onto ships|Load and unload cargo onto ships. Oversee cargo loading and discharging operations.
 D03|Assist in the movement of heavy loads|Provide assistance in the relocation of heavy loads; set up and operate a rigging system of ropes and cables in order to move heavy cargo.
@@ -4534,9 +5167,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Lifts per hour without damage
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -4547,6 +5192,9 @@ K07|Own assessment and learning plan kept current
 =8343-003|EXE|SUPP|3123-008;~Warehouse supervisor|8343-005;8343-006;8343-004;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To work with a variety of crane types that can be moved easily around the road, rail and water, to the agreed standard, quantity and time.
 *|M110:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N085:2,14,18;N109:2,4,6,10,12,14,16,18
+D12|@SCM1
+D13|@SCM2
+D14|@SCM3
 D01|Operate mobile crane|Operate a mobile crane safely. Take into account the condition of the terrain, weather conditions, load mass, and expected manoeuvres.
 D02|Set up crane|Set up cranes taking all safety measures into account.
 D03|Drive mobile heavy construction equipment|Drive movable heavy equipment used in construction. Load the equipment onto low loaders, or unload it. Judiciously drive equipment on public roads when required.
@@ -4621,9 +5269,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Lifts per hour without damage
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -4634,6 +5294,9 @@ K07|Own assessment and learning plan kept current
 =8343-004|EXE|SUPP|3123-008;~Warehouse supervisor|8343-002;8343-006;8343-005;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To operate the basic technologic cranes during the production process at the given unit by lifting and moving loads (bales, containers, buckets and other facilities) with raw and other materials, right the first time, with little waste and no harm to people.
 *|M110:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N085:2,14,20;N109:2,6,10,12,14
+D12|@SCM1
+D13|@SCM2
+D14|@SCM3
 D01|Determine crane load|Calculate weight of crane loads; compare weighing results to lifting capacities in order to prevent overload and ensure safety.
 D02|Operate lifting equipment|Transport heavy objects using lifting equipment such as cranes, forklifts etc.
 D03|Operate cranes|Operate cranes to move, position, lift or place machinery, equipment or other large objects at various locations.
@@ -4708,9 +5371,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Lifts per hour without damage
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -4721,6 +5396,9 @@ K07|Own assessment and learning plan kept current
 =8343-005|EXE|SUPP|3123-008;~Warehouse supervisor|8343-003;8343-006;8343-004;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To work with tower cranes, tall balance cranes consisting of a horizontal jib mounted on a vertical mast, along with the necessary motors and lifting hook attached to the jib, with care for safety, quality and cost.
 *|M110:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N085:2,6,14;N109:2,4,6,10,12,14,16,18
+D11|@SCM1
+D12|@SCM2
+D13|@SCM3
 D01|Operate tower crane|Operate a tower crane, a tall crane used to lift heavy weights. Communicate with the rigger over radio and using gestures to coordinate the movement. Make sure the crane is not overloaded, and take into account weather conditions.
 D02|Secure heavy construction equipment|Secure heavy equipment such as tower cranes or concrete pumps before, during, and after use to prevent damage to the machines, workforce or construction site. Take precautionary steps such as retracting the robotic arm of concrete pumps or bringing the hook block back to the jib.
 D03|Inspect construction sites|Ensure health and safety during the construction project by inspecting the construction site regularly. Identify risks of putting people in danger or of damaging construction equipment.
@@ -4792,9 +5470,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Lifts per hour without damage
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -4805,6 +5495,9 @@ K07|Own assessment and learning plan kept current
 =8343-006|EXE|SUPP|3123-008;~Warehouse supervisor|8343-005;8343-004;8343-003;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To lift loads by crane, to the agreed standard, quantity and time.
 *|M110:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N085:4,6,8;N109:2,6,8,10,12
+D12|@SCM1
+D13|@SCM2
+D14|@SCM3
 D01|Lift loads to signals and load chart
 D02|Inspect ropes, hooks and limits
 D04|Move levers, depress foot pedals, or turn dials|The aim is to operate cranes, cherry pickers, electromagnets, or other moving equipment for lifting, moving, or placing loads.
@@ -4874,9 +5567,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Lifts per hour without damage
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -4887,6 +5592,9 @@ K07|Own assessment and learning plan kept current
 =8344-001|EXE|SUPP|~Warehouse supervisor;1324-080|4321-008;4321-006;8343-006;3323-010|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for operating forklifts to move, locate, relocate, stack, and count merchandise, right the first time, with little waste and no harm to people.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,8,12;N085:2,6,8,10,12,14,18,20
+D17|@SCM1
+D18|@SCM2
+D19|@SCM3
 D01|Conduct forklift inspections|Conduct regular check-ups of the machine before using it to permit safe working conditions.
 D02|Stack empty pallets|Deposit empty pallets in the designed location.
 D03|Operate forklift|Operate a forklift, a vehicle with a pronged device in front for lifting and carrying heavy loads.
@@ -4965,9 +5673,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pallets moved per hour without damage
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -5055,9 +5775,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Watches kept and moorings without damage
 K02|Rework, damage or complaints linked to standing watch on vessel
 K03|Attendance and support to the team
@@ -5153,9 +5885,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Watches kept and moorings without damage
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -5239,9 +5983,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Watches kept and moorings without damage
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -5329,9 +6085,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Watches kept and moorings without damage
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -5431,9 +6199,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Watches kept and moorings without damage
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to securing cargo in stowage
@@ -5518,9 +6298,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Watches kept and moorings without damage
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -5606,9 +6398,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Watches kept and moorings without damage
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -5693,9 +6497,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Watches kept and moorings without damage
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to painting and maintaining the deck
@@ -5781,9 +6597,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Watches kept and moorings without damage
 K02|Rework, damage or complaints linked to running small boats or ferries
 K03|Attendance and support to the team

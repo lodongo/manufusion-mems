@@ -85,9 +85,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Occupancy and guest rating
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -181,9 +193,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Occupancy and guest rating
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -272,9 +296,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Occupancy and guest rating
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -371,9 +407,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Occupancy and guest rating
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -477,9 +525,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Covers served and average spend
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -580,9 +640,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Covers served and average spend
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -688,9 +760,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Covers served and average spend
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -701,6 +785,9 @@ K07|Team members with a current assessment and learning plan
 =1420-001|MGT|COMM|1221-013;~Business owner|1420-002;1420-004;1420-048;1211-006|5222-001;5223-006;5223-004;5221-001
 O|To organize and control the operations and staff of establishments which provide retail services, building a capable team and steady improvement.
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,15,16,19,20;N035:7,8;N036:5,6;N039:13,14,17,18,19,20;N084:1,2;N125:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:9,10,15,16
+D09|@COM1
+D10|@COM2
+D11|@COM3
 D01|Manage the store image|Ensure the store's concept is properly advertised through different channels, and that the image is consistent with the product display and staff behaviour.
 D02|Monitor shelves loading|Monitor the loading of products on shelves; ensure that items are placed correctly and in a timely fashion.
 D03|Set sales promotions|Reduce the selling price of products, in order to maximize revenue at various periods of the year.
@@ -777,9 +864,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -790,6 +889,9 @@ K07|Team members with a current assessment and learning plan
 =1420-002|MGT|COMM|1221-013;~Business owner|1420-001;1420-004;1420-048;1211-006|5222-001;5221-001
 O|To take responsibility for activities and staff in a section in a store, in line with strategy, budget and the law.
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,15,16,19,20;N035:7,8;N036:5,6;N039:3,4,13,14,15,16;N125:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:9,10
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Supervise sales activities|Monitor and oversee the activities related to the ongoing sales in the shop to ensure that sales goals are met, assess areas for improvement, and identify or solve problems that customers could encounter.
 D02|Manage revenue|Manage revenues, including deposit reconciliation, cash handling, and delivery of deposits to the bank.
 D03|Set sales promotions|Reduce the selling price of products, in order to maximize revenue at various periods of the year.
@@ -873,9 +975,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -886,6 +1000,9 @@ K07|Team members with a current assessment and learning plan
 =1420-003|MGT|COMM|1221-013;~Business owner|2434-001;2431-006;1420-001;1324-091|5223-004;3322-006;2433-006
 O|To serve as intermediators between clients and the organization, managing both sales and long term relations with the client, building a capable team and steady improvement.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:1,2,5,6,11,12,13,14,15,16,17,18,19,20;N035:7,8,9,10,19,20;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:17,18;N125:7,8,11,12,15,16,17,18,19,20;N126:15,16
+D09|@COM1
+D10|@COM2
+D11|@COM3
 D01|Forecast account metrics|Make predictions on the movement of account measurements and data which give insight into an organization's financial state in order to aid analyses and evaluate potential risks.
 D02|Study sales levels of products|Collect and analyse sales levels of products and services in order to use this information for determining the quantities to be produced in the following batches, customer feedback, price trends, and the efficiency of sales methods.
 D03|Maximize sales revenues|Increase possible sales volumes and avoid losses through cross-selling, upselling or promotion of additional services.
@@ -965,9 +1082,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -978,6 +1107,9 @@ K07|Team members with a current assessment and learning plan
 =1420-004|MGT|COMM|1221-013;~Business owner|1420-019;1420-039;1420-011;1211-006|5222-001;5222-002;5223-006;5223-007;5230-002
 O|To take responsibility for activities and staff in specialized shops, in line with strategy, budget and the law.
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:9,10,15,16
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Ensure infrastructure accessibility|Consult designers, builders, and people with disabilities to determine how best to provide accessible infrastructure.
 D02|Supervise merchandise displays|Work closely together with visual display staff to decide how items should be displayed, in order to maximize customer interest and product sales.
 D03|Perform procurement processes|Undertake ordering of services, equipment, goods or ingredients, compare costs and check the quality to ensure optimal payoff for the organization.
@@ -1063,9 +1195,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -1077,6 +1221,9 @@ K07|Team members with a current assessment and learning plan
 O|To take responsibility for activities and staff in specialized shops, dealing in ammunition and firearms, building a capable team and steady improvement.
 ~qual=licence checks, calibre and serial registers|haz=explosion, theft and unlawful use|loss=stock differences and expired powder|env=lead residue and safe destruction
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
+D13|@COM1
+D14|@COM2
+D15|@COM3
 D01|Verify the licence and record each round and firearm sold
 D02|Choose the range, prices and display of ammunition and firearms|Decide which ammunition and firearms the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on ammunition and firearms|Teach the features, use and care of ammunition and firearms, and listen to real sales talks to coach the team.
@@ -1167,9 +1314,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -1181,6 +1340,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in antiques, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=authenticity, condition and ownership history|haz=fragile pieces, dust and theft|loss=wrong valuation and restoration cost|env=reuse of old objects and protected materials
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:1,2,9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:9,10,17,18
+D15|@COM1
+D16|@COM2
+D17|@COM3
 D01|Research age, maker and ownership of each piece
 D02|Choose the range, prices and display of antiques|Decide which antiques the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on antiques|Teach the features, use and care of antiques, and listen to real sales talks to coach the team.
@@ -1274,9 +1436,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -1288,6 +1462,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in audio and video equipment, and be accountable for people, cost, quality and results of the area.
 ~qual=sound tests, connections and warranty terms|haz=electricity, lifting and theft|loss=outdated models and open boxes|env=power use and take-back of old devices
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:9,10,17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Demonstrate sound and picture and explain connections
 D02|Choose the range, prices and display of audio and video equipment|Decide which audio and video equipment the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on audio and video equipment|Teach the features, use and care of audio and video equipment, and listen to real sales talks to coach the team.
@@ -1376,9 +1553,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -1390,6 +1579,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in hearing equipment, and be accountable for people, cost, quality and results of the area.
 ~qual=device fit, battery life and hygiene|haz=infection and small battery hazards|loss=returns and expired batteries|env=battery recycling
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:1,2;N125:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:15,16,17,18
+D14|@COM1
+D15|@COM2
+D16|@COM3
 D01|Explain hearing aid use, cleaning and batteries with patience
 D02|Choose the range, prices and display of hearing equipment|Decide which hearing equipment the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on hearing equipment|Teach the features, use and care of hearing equipment, and listen to real sales talks to coach the team.
@@ -1480,9 +1672,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -1494,6 +1698,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for baking activities and staff in bakeries, dealing in bread and cakes, in line with strategy, budget and the law.
 ~qual=bake time, allergens and shelf life|haz=hot trays, knives and allergens|loss=unsold bread at closing|env=unsold bread and paper bags
 *|M113:9,10;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,15,16,17,18;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18;N084:3,4;N125:1,2,3,4,11,12,13,14,17,18,19,20;N126:17,18
+D13|@COM1
+D14|@COM2
+D15|@COM3
 D01|Plan baking and display|Plan baking and display so that bread stays fresh to closing time.
 D02|Choose the range, prices and display of bread and cakes|Decide which bread and cakes the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on bread and cakes|Teach the features, use and care of bread and cakes, and listen to real sales talks to coach the team.
@@ -1584,9 +1791,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -1598,6 +1817,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in drinks, in line with strategy, budget and the law.
 ~qual=excise stamps, expiry dates and storage temperature|haz=glass breakage and lifting of crates|loss=breakage, short dates and unpaid duty|env=returnable bottles and packaging recovery
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
+D14|@COM1
+D15|@COM2
+D16|@COM3
 D01|Manage excise papers, bottle deposits and rotation of drinks by date
 D02|Choose the range, prices and display of drinks|Decide which drinks the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on drinks|Teach the features, use and care of drinks, and listen to real sales talks to coach the team.
@@ -1692,9 +1914,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -1706,6 +1940,9 @@ K07|Team members with a current assessment and learning plan
 O|To take responsibility for activities and staff in specialized shops that sell and repair bicycles, and be accountable for people, cost, quality and results of the area.
 ~qual=frame size, brakes and torque checks|haz=lifting, tools and test rides|loss=season changes and missing parts|env=repair, reuse and low-emission travel
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:3,4;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
+D13|@COM1
+D14|@COM2
+D15|@COM3
 D01|Fit frame size and offer service after the first rides
 D02|Choose the range, prices and display of bicycles|Decide which bicycles the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on bicycles|Teach the features, use and care of bicycles, and listen to real sales talks to coach the team.
@@ -1796,9 +2033,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -1810,6 +2059,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in this specialized store, dealing in books, building a capable team and steady improvement.
 ~qual=edition, author range and customer advice|haz=lifting of boxes and ladders|loss=unsold titles and late returns|env=returns, reuse and recycled paper
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
+D14|@COM1
+D15|@COM2
+D16|@COM3
 D01|Recommend titles and organize readings and school orders
 D02|Choose the range, prices and display of books|Decide which books the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on books|Teach the features, use and care of books, and listen to real sales talks to coach the team.
@@ -1903,9 +2155,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -1917,6 +2181,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in building materials, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=strength marks, dates and quantities per square metre|haz=falling stacks, cement dust and forklifts|loss=damp cement and broken blocks|env=offcuts, dust and legal timber
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:3,4,9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:9,10,17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Calculate material needs from the customer's plan
 D02|Choose the range, prices and display of building materials|Decide which building materials the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on building materials|Teach the features, use and care of building materials, and listen to real sales talks to coach the team.
@@ -2005,9 +2272,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -2019,6 +2298,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in clothing, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=size ranges, fabric labels and seasonal samples|haz=lifting of cartons and storage fires|loss=out-of-season stock and missing sizes|env=unsold garments, fibre origin and fair labour
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:9,10,17,18
+D13|@COM1
+D14|@COM2
+D15|@COM3
 D01|Plan sizes, colours and seasons from real sales
 D02|Choose the range, prices and display of clothing|Decide which clothing the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on clothing|Teach the features, use and care of clothing, and listen to real sales talks to coach the team.
@@ -2109,9 +2391,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -2123,6 +2417,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in computers and accessories, in line with strategy, budget and the law.
 ~qual=serial numbers, configuration and warranty terms|haz=theft, battery fire and static discharge|loss=price drops and outdated models|env=take-back of electronic waste
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:9,10,17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Compare processors, memory and warranty in terms customers understand
 D02|Choose the range, prices and display of computers and accessories|Decide which computers and accessories the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on computers and accessories|Teach the features, use and care of computers and accessories, and listen to real sales talks to coach the team.
@@ -2214,9 +2511,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -2228,6 +2537,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in software and multimedia products, and be accountable for people, cost, quality and results of the area.
 ~qual=licences, versions and system needs|haz=online fraud and theft of small items|loss=old versions and unsold discs|env=digital delivery in place of discs
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:9,10,15,16,17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Match software versions and licences with the customer's system
 D02|Choose the range, prices and display of software and multimedia products|Decide which software and multimedia products the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on software and multimedia products|Teach the features, use and care of software and multimedia products, and listen to real sales talks to coach the team.
@@ -2318,9 +2630,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -2332,6 +2656,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops for confectionery e.g, dealing in sweets and chocolate, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=freshness, allergens and display temperature|haz=allergens, sugar burns and pests|loss=stale stock after holidays|env=wrappers and food waste
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
+D13|@COM1
+D14|@COM2
+D15|@COM3
 D01|Plan seasonal sweets and gift packs and rotate by date
 D02|Choose the range, prices and display of sweets and chocolate|Decide which sweets and chocolate the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on sweets and chocolate|Teach the features, use and care of sweets and chocolate, and listen to real sales talks to coach the team.
@@ -2422,9 +2749,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -2436,6 +2775,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for staff and activities in a drugstore, dealing in cosmetics and perfume, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=ingredient lists, batch codes and expiry|haz=allergy, flammable perfume and theft|loss=short dates and opened testers|env=refills, gentle ingredients and less plastic
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Advise on skin type, ingredients and patch testing
 D02|Choose the range, prices and display of cosmetics and perfume|Decide which cosmetics and perfume the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on cosmetics and perfume|Teach the features, use and care of cosmetics and perfume, and listen to real sales talks to coach the team.
@@ -2524,9 +2866,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -2538,6 +2892,9 @@ K07|Team members with a current assessment and learning plan
 O|To take responsibility for activities and staff in specialized shops that sell equipment and supplies for craft activities such as sewing, painting or pottery making, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=colour, fibre content and age suitability|haz=blades, glue and small parts|loss=odd lots and unsold season items|env=natural materials and offcut packs
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:3,4,9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Show techniques and calculate material for projects
 D02|Choose the range, prices and display of craft supplies|Decide which craft supplies the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on craft supplies|Teach the features, use and care of craft supplies, and listen to real sales talks to coach the team.
@@ -2628,9 +2985,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -2642,6 +3011,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in cheese, cold meat and fine foods, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=temperature, slicing date and allergens|haz=slicers, cold and allergens|loss=dried cuts and short dates|env=food waste and packaging
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
+D14|@COM1
+D15|@COM2
+D16|@COM3
 D01|Slice, taste and explain origin and storage of fine foods
 D02|Choose the range, prices and display of cheese, cold meat and fine foods|Decide which cheese, cold meat and fine foods the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on cheese, cold meat and fine foods|Teach the features, use and care of cheese, cold meat and fine foods, and listen to real sales talks to coach the team.
@@ -2733,9 +3105,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -2747,6 +3131,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in household appliances, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=energy labels, test marks and warranty terms|haz=heavy lifting and electrical testing|loss=transport damage and old models|env=energy use and take-back of old appliances
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:9,10,17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Explain energy labels, installation and warranty of appliances
 D02|Choose the range, prices and display of household appliances|Decide which household appliances the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on household appliances|Teach the features, use and care of household appliances, and listen to real sales talks to coach the team.
@@ -2836,9 +3223,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -2849,6 +3248,9 @@ K07|Team members with a current assessment and learning plan
 =1420-022|MGT|COMM|1221-013;~Business owner|1420-034;1420-004;1420-018;1212-002|5222-001
 O|To take responsibility for activities and staff in drugstores that sell items such as magazines, household products, medicines, cosmetics, candy or refreshments, in line with strategy, budget and the law.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,15,16,19,20;N035:9,10;N036:5,6;N039:3,4,13,14,17,18;N084:3,4,9,10;N125:1,2,7,8,11,12,13,14,19,20;N126:9,10
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Monitor proper product handling|Supervise the handling of products in the store and storage area and issue instructions.
 D02|Advise on medical products|Provide advice to customers on what medical products can be used for various medical conditions.
 D03|Manage theft prevention|Apply theft and robbery prevention; monitor security surveillance equipment; enforce security procedures if needed.
@@ -2930,9 +3332,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -2944,6 +3358,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in glasses and optical goods, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=prescription, frame fit and lens marks|haz=sharp lens edges and cleaning fluids|loss=remakes and slow frames|env=frame recycling and lens waste
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10,15,16;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:15,16,17,18
+D13|@COM1
+D14|@COM2
+D15|@COM3
 D01|Adjust frames and explain lenses and care
 D02|Choose the range, prices and display of glasses and optical goods|Decide which glasses and optical goods the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on glasses and optical goods|Teach the features, use and care of glasses and optical goods, and listen to real sales talks to coach the team.
@@ -3035,9 +3452,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -3049,6 +3478,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in fish and seafood, in line with strategy, budget and the law.
 ~qual=freshness, ice cover and catch certificates|haz=slippery floors, knives, cold and allergens|loss=spoilage and weight loss|env=legal catch, protected species and ice water
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:3,4;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
+D13|@COM1
+D14|@COM2
+D15|@COM3
 D01|Judge freshness by eye, gill and smell, and check catch papers
 D02|Choose the range, prices and display of fish and seafood|Decide which fish and seafood the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on fish and seafood|Teach the features, use and care of fish and seafood, and listen to real sales talks to coach the team.
@@ -3138,9 +3570,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -3152,6 +3596,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops for wall and floor coverings, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=batch colour, wear class and room measure|haz=heavy rolls, knives and ladders|loss=roll ends and wrong measure|env=low-emission glue and offcuts
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Measure rooms and calculate rolls, tiles and glue
 D02|Choose the range, prices and display of floor and wall coverings|Decide which floor and wall coverings the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on floor and wall coverings|Teach the features, use and care of floor and wall coverings, and listen to real sales talks to coach the team.
@@ -3242,9 +3689,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -3256,6 +3715,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in flowers and plants, building a capable team and steady improvement.
 ~qual=stem length, vase life and plant health papers|haz=sprays, wet floors and lifting|loss=wilting and missed peak days|env=water use, pesticide residue and air freight
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
+D15|@COM1
+D16|@COM2
+D17|@COM3
 D01|Plan flower and plant supply for peak days and keep the cold chain
 D02|Choose the range, prices and display of flowers and plants|Decide which flowers and plants the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on flowers and plants|Teach the features, use and care of flowers and plants, and listen to real sales talks to coach the team.
@@ -3347,9 +3809,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -3361,6 +3835,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops for fruit and vegetables, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=ripeness, size grade and residue limits|haz=lifting, wet floors and knives|loss=bruising, overripe stock and rejects|env=food waste, local supply and plastic packing
 *|M113:9,10;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,3,4,11,12,13,14,17,18,19,20;N126:17,18
+D14|@COM1
+D15|@COM2
+D16|@COM3
 D01|Buy and rotate produce by ripeness, season and shelf life
 D02|Choose the range, prices and display of fruit and vegetables|Decide which fruit and vegetables the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on fruit and vegetables|Teach the features, use and care of fruit and vegetables, and listen to real sales talks to coach the team.
@@ -3452,9 +3929,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -3466,6 +3955,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in a fuel station, and be accountable for people, cost, quality and results of the area.
 ~qual=pump accuracy, tank dips and fuel grade|haz=fire, vapour, traffic and robbery|loss=tank losses and queues|env=fuel spills and oily water
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:15,16;N125:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:17,18
+D16|@COM1
+D17|@COM2
+D18|@COM3
 D01|Guide drivers to the right fuel and keep the forecourt safe
 D02|Choose the range, prices and display of fuel and shop goods|Decide which fuel and shop goods the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on fuel and shop goods|Teach the features, use and care of fuel and shop goods, and listen to real sales talks to coach the team.
@@ -3562,9 +4054,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -3576,6 +4080,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in furniture, building a capable team and steady improvement.
 ~qual=finish, joints, fire rating and assembly|haz=heavy lifting and bulky loads|loss=delivery damage and slow lines|env=certified wood, repair and long life
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,15,16,17,18;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
+D17|@COM1
+D18|@COM2
+D19|@COM3
 D01|Help customers to measure rooms and choose durable pieces
 D02|Choose the range, prices and display of furniture|Decide which furniture the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on furniture|Teach the features, use and care of furniture, and listen to real sales talks to coach the team.
@@ -3670,9 +4177,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -3684,6 +4203,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in hardware and paint, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=colour match, load ratings and safety sheets|haz=flammable paint, ladders and sharp tools|loss=dried paint and slow small parts|env=low-solvent paint and safe disposal
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Mix paint to colour and advise on tools, fixings and surfaces
 D02|Choose the range, prices and display of hardware and paint|Decide which hardware and paint the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on hardware and paint|Teach the features, use and care of hardware and paint, and listen to real sales talks to coach the team.
@@ -3772,9 +4294,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -3786,6 +4320,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in watches and jewellery, building a capable team and steady improvement.
 ~qual=purity marks, stones certificates and movement tests|haz=armed robbery and counterfeit goods|loss=theft, slow designs and valuation error|env=conflict-free stones and recycled metal
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:1,2;N125:1,2,11,12,13,14,17,18,19,20;N126:15,16,17,18
+D16|@COM1
+D17|@COM2
+D18|@COM3
 D01|Verify purity, stone papers and serial numbers of each piece
 D02|Choose the range, prices and display of watches and jewellery|Decide which watches and jewellery the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on watches and jewellery|Teach the features, use and care of watches and jewellery, and listen to real sales talks to coach the team.
@@ -3880,9 +4417,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -3894,6 +4443,9 @@ K07|Team members with a current assessment and learning plan
 O|To take responsibility for activities and staff in specialized shops that sell kitchens and bathrooms, and be accountable for people, cost, quality and results of the area.
 ~qual=plans, water and power points and finish|haz=lifting and installation work|loss=wrong measurements and late parts|env=water-saving taps and efficient appliances
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Plan kitchens and bathrooms with exact measurements
 D02|Choose the range, prices and display of kitchens and bathrooms|Decide which kitchens and bathrooms the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on kitchens and bathrooms|Teach the features, use and care of kitchens and bathrooms, and listen to real sales talks to coach the team.
@@ -3984,9 +4536,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -3998,6 +4562,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in meat and meat products, and be accountable for people, cost, quality and results of the area.
 ~qual=inspection stamps, temperature and cut specification|haz=knives, saws, cold and infection|loss=trimming loss and broken cold chain|env=animal welfare, by-products and cooling energy
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:3,4;N125:1,2,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:17,18
+D13|@COM1
+D14|@COM2
+D15|@COM3
 D01|Check inspection stamps, temperature and yield of each delivery
 D02|Choose the range, prices and display of meat and meat products|Decide which meat and meat products the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on meat and meat products|Teach the features, use and care of meat and meat products, and listen to real sales talks to coach the team.
@@ -4087,9 +4654,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -4101,6 +4680,9 @@ K07|Team members with a current assessment and learning plan
 O|To take responsibility for activities and staff in specialized shops, dealing in medical goods, in line with strategy, budget and the law.
 ~qual=sterile seals, size and medical device marks|haz=infection, sharp items and lifting of aids|loss=expired sterile stock|env=safe disposal and reuse of aids
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:9,10,15,16,17,18
+D13|@COM1
+D14|@COM2
+D15|@COM3
 D01|Fit and explain braces, meters and home care products
 D02|Choose the range, prices and display of medical goods|Decide which medical goods the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on medical goods|Teach the features, use and care of medical goods, and listen to real sales talks to coach the team.
@@ -4190,9 +4772,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -4204,6 +4798,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in a vehicle showroom, dealing in vehicles, and be accountable for people, cost, quality and results of the area.
 ~qual=inspection report, mileage and ownership papers|haz=test drives, fuel and battery hazards|loss=slow stock and paint damage|env=fuel use, electric options and end-of-life vehicles
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18;N084:9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:15,16,17,18
+D17|@COM1
+D18|@COM2
+D19|@COM3
 D01|Explain vehicle options, finance and service history openly
 D02|Choose the range, prices and display of vehicles|Decide which vehicles the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on vehicles|Teach the features, use and care of vehicles, and listen to real sales talks to coach the team.
@@ -4299,9 +4896,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -4313,6 +4922,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for the activities and staff in specialized shops, dealing in music and films, and be accountable for people, cost, quality and results of the area.
 ~qual=format, condition and licence|haz=theft of small items and crowds|loss=old titles and unsold discs|env=second-hand discs and digital formats
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:9,10,17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Recommend artists and titles and arrange special orders
 D02|Choose the range, prices and display of music and films|Decide which music and films the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on music and films|Teach the features, use and care of music and films, and listen to real sales talks to coach the team.
@@ -4403,9 +5015,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -4417,6 +5041,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in orthopaedic supplies, building a capable team and steady improvement.
 ~qual=measurement, fit and prescription|haz=patient falls and lifting|loss=remakes and wrong sizes|env=repair and reuse of aids
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
+D13|@COM1
+D14|@COM2
+D15|@COM3
 D01|Measure and fit supports with respect for privacy
 D02|Choose the range, prices and display of orthopaedic supplies|Decide which orthopaedic supplies the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on orthopaedic supplies|Teach the features, use and care of orthopaedic supplies, and listen to real sales talks to coach the team.
@@ -4507,9 +5134,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -4521,6 +5160,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in pets, feed and accessories, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=animal health, feed dates and cage hygiene|haz=bites, allergy and animal disease|loss=expired feed and sick animals|env=animal welfare and legal species
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:15,16,17,18
+D14|@COM1
+D15|@COM2
+D16|@COM3
 D01|Advise owners on feeding, housing and care of each species
 D02|Choose the range, prices and display of pets, feed and accessories|Decide which pets, feed and accessories the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on pets, feed and accessories|Teach the features, use and care of pets, feed and accessories, and listen to real sales talks to coach the team.
@@ -4611,9 +5253,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -4625,6 +5279,9 @@ K07|Team members with a current assessment and learning plan
 O|To take responsibility for activities and staff in a photography store, dealing in cameras and photo supplies, building a capable team and steady improvement.
 ~qual=lens test, sensor and memory check|haz=theft and battery hazards|loss=outdated models and opened boxes|env=repair, trade-in and battery recycling
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Show how lenses, light and settings change a picture
 D02|Choose the range, prices and display of cameras and photo supplies|Decide which cameras and photo supplies the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on cameras and photo supplies|Teach the features, use and care of cameras and photo supplies, and listen to real sales talks to coach the team.
@@ -4714,9 +5371,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -4728,6 +5397,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for the activities and staff in specialized shops, dealing in newspapers and stationery, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=issue dates, counts and school lists|haz=lifting of bundles and paper dust|loss=unsold issues and slow stationery|env=returned papers and recycled stock
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:17,18
+D13|@COM1
+D14|@COM2
+D15|@COM3
 D01|Return unsold issues on time and plan for school season
 D02|Choose the range, prices and display of newspapers and stationery|Decide which newspapers and stationery the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on newspapers and stationery|Teach the features, use and care of newspapers and stationery, and listen to real sales talks to coach the team.
@@ -4816,9 +5488,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -4830,6 +5514,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in second-hand goods, building a capable team and steady improvement.
 ~qual=condition, ownership proof and safe function|haz=dust, sharp items and faulty electrics|loss=unsellable goods and wrong price|env=reuse in place of new purchases
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Check ownership, clean, test and price each item
 D02|Choose the range, prices and display of second-hand goods|Decide which second-hand goods the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on second-hand goods|Teach the features, use and care of second-hand goods, and listen to real sales talks to coach the team.
@@ -4919,9 +5606,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -4933,6 +5632,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in shoes and leather accessories, and be accountable for people, cost, quality and results of the area.
 ~qual=size pairs, stitching and leather labels|haz=ladders and crowded stockrooms|loss=single pairs and missing sizes|env=durable leather care and repair services
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:15,16,17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Measure feet and advise on fit, leather care and repair
 D02|Choose the range, prices and display of shoes and leather accessories|Decide which shoes and leather accessories the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on shoes and leather accessories|Teach the features, use and care of shoes and leather accessories, and listen to real sales talks to coach the team.
@@ -5022,9 +5724,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -5036,6 +5750,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for the activities and staff in specialized shops, dealing in sports and outdoor goods, building a capable team and steady improvement.
 ~qual=size, load rating and safety marks|haz=hunting knives, ladders and test equipment|loss=season changes and missing sizes|env=repair, rental and durable goods
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Fit shoes, rackets and protective gear to the sport
 D02|Choose the range, prices and display of sports and outdoor goods|Decide which sports and outdoor goods the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on sports and outdoor goods|Teach the features, use and care of sports and outdoor goods, and listen to real sales talks to coach the team.
@@ -5127,9 +5844,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -5141,6 +5870,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in telecom equipment, and be accountable for people, cost, quality and results of the area.
 ~qual=type approval, network settings and warranty terms|haz=battery fire, theft and customer data exposure|loss=outdated models and missing accessories|env=take-back of phones and batteries
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
+D12|@MKT1
+D13|@MKT2
+D14|@MKT3
 D01|Set up devices and explain plans, coverage and data safety
 D02|Choose the range, prices and display of telecom equipment|Decide which telecom equipment the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on telecom equipment|Teach the features, use and care of telecom equipment, and listen to real sales talks to coach the team.
@@ -5231,9 +5963,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -5245,6 +5989,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in textiles and raw fibre, and be accountable for people, cost, quality and results of the area.
 ~qual=count, width, shrinkage and colour fastness|haz=lifting of rolls, dust and storage fire|loss=colour differences and roll ends|env=fibre origin, dye chemicals and fabric waste
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
+D13|@COM1
+D14|@COM2
+D15|@COM3
 D01|Check width, weight, shade and shrinkage from roll samples
 D02|Choose the range, prices and display of textiles and raw fibre|Decide which textiles and raw fibre the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on textiles and raw fibre|Teach the features, use and care of textiles and raw fibre, and listen to real sales talks to coach the team.
@@ -5335,9 +6082,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -5349,6 +6108,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for activities and staff in specialized shops, dealing in tobacco products, building a capable team and steady improvement.
 ~qual=age checks, tax stamps and moisture|haz=fire, theft and health effects|loss=dried stock and smuggled goods|env=cigarette litter and health warnings
 *|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Apply age limits, tax stamps and health warning rules
 D02|Choose the range, prices and display of tobacco products|Decide which tobacco products the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on tobacco products|Teach the features, use and care of tobacco products, and listen to real sales talks to coach the team.
@@ -5438,9 +6200,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -5452,6 +6226,9 @@ K07|Team members with a current assessment and learning plan
 O|To assume responsibility for the activities and staff in specialized shops, dealing in toys and games, building a capable team and steady improvement.
 ~qual=age mark, small parts and safety labels|haz=choking hazards and falling boxes|loss=unsold season stock|env=less plastic and longer-lasting toys
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Advise parents on age, safety and learning value of toys
 D02|Choose the range, prices and display of toys and games|Decide which toys and games the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on toys and games|Teach the features, use and care of toys and games, and listen to real sales talks to coach the team.
@@ -5541,9 +6318,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -5554,6 +6343,9 @@ K07|Team members with a current assessment and learning plan
 =1420-048|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-010;1324-091|5222-001;5222-002;5223-004;9334-001
 O|To take responsibility for activities and staff in a supermarket, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:9,10;N036:5,6;N039:3,4,13,14,17,18;N084:9,10;N125:1,2,7,8,11,12,13,14,19,20;N126:9,10
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Manage the store image|Ensure the store's concept is properly advertised through different channels, and that the image is consistent with the product display and staff behaviour.
 D02|Monitor proper product handling|Supervise the handling of products in the store and storage area and issue instructions.
 D03|Supervise merchandise displays|Work closely together with visual display staff to decide how items should be displayed, in order to maximize customer interest and product sales.
@@ -5642,9 +6434,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -5655,6 +6459,9 @@ K07|Team members with a current assessment and learning plan
 =1420-049|MGT|COMM|1221-013;~Business owner|1420-001;1420-004;1420-002;1211-006|5221-001;5223-004
 O|To take responsibility for activities and staff in an assigned region for a specific chain of stores, in line with strategy, budget and the law.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:1,2,5,6,11,12,13,14,15,16,19,20;N035:9,10;N036:5,6;N039:13,14,15,16,17,18;N084:1,2,9,10;N125:7,8,9,10,11,12,15,16,17,18;N126:15,16
+D15|@COM1
+D16|@COM2
+D17|@COM3
 D01|Expand store regional presence|Identify and develop strategies to expand the company's regional coverage.
 D02|Handle financial overviews of the store|Monitor the financial situation, analyse the store's sales figures.
 D03|Enforce company values|Implement and monitor the values and ethical principles of the company, throughout the chain stores under its supervision.
@@ -5741,9 +6548,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -5754,6 +6573,9 @@ K07|Team members with a current assessment and learning plan
 =1420-050|MGT|COMM|1221-013;~Business owner|1420-028;1420-004;1420-051;1324-091|5245-002;5245-001
 O|To manage a fuel station and its shop, building a capable team and steady improvement.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,15,16,19,20;N035:9,10;N036:5,6;N039:9,10,13,14,17,18;N084:1,2,7,8,9,10,17,18,19,20;N125:1,2,9,10,11,12,17,18,19,20;N126:9,10,17,18
+D10|@COM1
+D11|@COM2
+D12|@COM3
 D01|Run fuel, shop and cash operations
 D02|Reconcile tanks, pumps and sales each day
 D03|Control fire safety and tanker deliveries
@@ -5838,9 +6660,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -5851,6 +6685,9 @@ K07|Team members with a current assessment and learning plan
 =1420-051|MGT|COMM|1221-013;~Business owner|1420-049;1420-050;1420-022;1321-026|3324-006;3324-032
 O|To manage wholesale trade and stock, building a capable team and steady improvement.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,11,12,15,16,19,20;N035:13,14;N036:5,6;N039:9,10,13,14,17,18;N084:1,2,9,10;N125:1,2,7,8,9,10,11,12,15,16,17,18,19,20;N126:9,10,17,18
+D17|@COM1
+D18|@COM2
+D19|@COM3
 D01|Buy in bulk and set trade prices
 D02|Manage credit customers and deliveries
 D03|Plan stock by season and turnover
@@ -5941,9 +6778,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sales per day and stock accuracy
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -6042,9 +6891,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and bookings against plan
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -6140,9 +7001,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and bookings against plan
 K02|Trust and satisfaction of visitors, performers, clubs and sponsors
 K03|Long-term financial strength and return on investment
@@ -6242,9 +7115,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and bookings against plan
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -6341,9 +7226,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and bookings against plan
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -6445,9 +7342,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and bookings against plan
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -6544,9 +7453,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and bookings against plan
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -6645,9 +7566,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and bookings against plan
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -6742,9 +7675,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and bookings against plan
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -6850,9 +7795,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and bookings against plan
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -6956,9 +7913,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and bookings against plan
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -7051,9 +8020,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits and bookings against plan
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -7064,6 +8045,9 @@ K07|Team members with a current assessment and learning plan
 =1439-001|MGT|CUST|1221-013;1120-004|1439-003;1439-010;1439-004;1321-026|5244-001;5244-002
 O|To set the objectives of the service per month, week, and day, and be accountable for people, cost, quality and results of the area.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:5,6,7,8,17,18,19,20;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,11,12,13,14,15,16,19,20;N035:3,4,7,8,9,10,15,16,19,20;N036:5,6;N039:11,12,13,14,15,16,17,18
+D12|@CUS1
+D13|@CUS2
+D14|@CUS3
 D01|Manage key performance indicators of call centres|Understand, follow up and manage the achievement of the most important key performance indicators (KPI) of call centres such as time average operation (TMO), service quality, questionnaires filled, and sales per hour if applicable.
 D02|Analyse call centre activities|Research data such as call time, waiting time for customers and review company targets to seek measures to improve service level and customer satisfaction.
 D03|Interpret automatic call distribution data|Interpret information of call distribution system, a device that transmits incoming calls to specific groups of terminals.
@@ -7150,9 +8134,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Service level and customer satisfaction
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -7245,9 +8241,21 @@ L04|@L1
 L05|@L2
 L06|@L3
 L07|@L4
+L08|@L5
+L09|@L6
+L10|@L7
+L11|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Service level and customer satisfaction
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -7255,9 +8263,12 @@ K04|Results of the team within limits for service scripts, contract terms and co
 K05|Lower loss from repeat contacts, idle agents and overbooking than in the period before
 K06|Feedback from customers, team leaders and service partners
 K07|Team members with a current assessment and learning plan
-=1439-003|MGT|CUST|1221-013;1120-004|1439-001;1439-010;1439-004;1324-091|4222-001;4225-001;4223-001;4222-002;4223-002
+=1439-003|MGT|CUST|1221-013;1120-004;1439-012|1439-001;1439-010;1439-004;1324-091|4222-001;4225-001;4223-001;4222-002;4223-002;1439-013
 O|To lead a contact centre, so that people get a quick, correct and friendly answer.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:1,2,5,6,7,8,11,12,15,16,17,18,19,20;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:13,14;N035:3,4,5,6,7,8,15,16,19,20;N036:5,6;N039:11,12,13,14,15,16,17,18
+D14|@CUS1
+D15|@CUS2
+D16|@CUS3
 D01|Coordinate operational activities|Synchronize activities and responsibilities of the operational staff to ensure that the resources of an organization are used most efficiently in pursuit of the specified objectives.
 D02|Analyse business plans|Test goals, figures and assumptions against facts, and say what has to change before money is committed.
 D03|Assess the feasibility of implementing developments|Study developments and innovation proposals in order to determine their applicability in the business and their feasibility of implementation from various fronts such as economic impact, business image, and consumer response.
@@ -7346,9 +8357,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Service level and customer satisfaction
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -7360,6 +8383,9 @@ K07|Team members with a current assessment and learning plan
 O|To oversee the work of road vehicle mechanics and administrative personnel, so that customer contacts, trips and services completed meet targets for service, cost and safety.
 ~out=repaired, aligned and reliable machines|meas=repairs completed without repeat failure|haz=stored energy, rotating parts, lifting and hydraulic pressure|qual=alignment, clearance, torque and test run|cost=spares, bearings, seals and downtime|loss=waiting for spares and repeat breakdowns|env=used oil, grease, seals and air leaks|ppl=operators, planners, stores and electricians
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:7,8,9,10,13,14;N036:5,6;N039:13,14;N113:5,6,9,10,13,14,15,16,17,18,19,20
+D09|@MNT1
+D10|@MNT2
+D11|@MNT3
 D01|Identify vehicles service requirements|Interpret customers' descriptions of vehicle problems; translate these issues into concrete instructions for mechanics and technicians.
 D02|Visit manufacturers|Visit manufacturers in order to learn about production process and to assess product quality.
 D03|Supervise the management of an establishment|Run the management of an establishment and ensure that every need for an smooth running of the operations is looked after.
@@ -7443,9 +8469,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Service level and customer satisfaction
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -7457,6 +8495,9 @@ K07|Team members with a current assessment and learning plan
 O|To oversee the laundry operations in an institutional laundry, and be accountable for people, cost, quality and results of the area.
 ~out=safe, clean and working buildings|meas=faults fixed and rounds completed|haz=ladders, electricity, fire and lone work|qual=round checklist, repair quality and access rules|cost=small repairs, bulbs and utilities|loss=repeat faults and late reporting|env=lighting, water leaks and waste sorting|ppl=tenants, visitors and contractors
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:1,2,3,4,5,6,7,8;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:19,20;N035:3,4,7,8,11,12,15,16,19,20;N036:5,6;N039:3,4,9,10,13,14,17,18
+D12|@FAC1
+D13|@FAC2
+D14|@FAC3
 D02|Collaborate in company's daily operations|Collaborate and perform hands-on work with other departments, managers, supervisors, and workers in different aspects of the business from preparing accounting reports, envisioning the marketing campaigns up to having contact with clients.
 D03|Supervise the management of an establishment|Run the management of an establishment and ensure that every need for an smooth running of the operations is looked after.
 D04|Ensure equipment maintenance|Ensure that the equipment required for operations is regularly checked for faults, that routine maintenance tasks are performed, and that repairs are scheduled and performed in the case of damage or flaws.
@@ -7544,9 +8585,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Service level and customer satisfaction
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -7644,9 +8697,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Service level and customer satisfaction
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -7745,9 +8810,21 @@ L06|@L1
 L07|@L2
 L08|@L3
 L09|@L4
+L10|@L5
+L11|@L6
+L12|@L7
+L13|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Service level and customer satisfaction
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -7853,9 +8930,21 @@ L05|@L1
 L06|@L2
 L07|@L3
 L08|@L4
+L09|@L5
+L10|@L6
+L11|@L7
+L12|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Service level and customer satisfaction
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -7867,6 +8956,9 @@ K07|Team members with a current assessment and learning plan
 O|To manage buildings, services and contractors, in line with strategy, budget and the law.
 ~out=safe, clean and working buildings|meas=faults fixed and rounds completed|haz=ladders, electricity, fire and lone work|qual=round checklist, repair quality and access rules|cost=small repairs, bulbs and utilities|loss=repeat faults and late reporting|env=lighting, water leaks and waste sorting|ppl=tenants, visitors and contractors
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:5,6,15,16,17,18;N036:5,6;N039:13,14;N110:1,2,5,6,7,8,11,12,13,14,17,18,19,20
+D17|@FAC1
+D18|@FAC2
+D19|@FAC3
 D01|Let, inspect and maintain commercial buildings
 D02|Agree service charges and contracts
 D03|Resolve tenant complaints and repairs
@@ -7952,9 +9044,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Service level and customer satisfaction
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -7965,6 +9069,9 @@ K07|Team members with a current assessment and learning plan
 =1439-010|MGT|CUST|1221-013;1120-004|1439-001;1439-003;1349-021;1321-026|4225-001
 O|To manage customer service staff and results, in line with strategy, budget and the law.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:3,4,5,6,15,16;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:11,12;N035:3,4,5,6,7,8,9,10,15,16,19,20;N036:5,6;N039:13,14,17,18
+D17|@CUS1
+D18|@CUS2
+D19|@CUS3
 D01|Plan agents, shifts and call volumes
 D02|Review quality, queue time and complaints
 D03|Coach team leaders and improve scripts
@@ -8058,9 +9165,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Service level and customer satisfaction
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -8068,3 +9187,288 @@ K04|Results of the team within limits for service scripts, contract terms and co
 K05|Lower loss from repeat contacts, idle agents and overbooking than in the period before
 K06|Feedback from customers, team leaders and service partners
 K07|Team members with a current assessment and learning plan
+=1439-011|SNR|CUST|1221-023|1219-017;1321-034;1321-037|1439-012
+O|To direct customer service across the organization, turn strategy into policy, plans and budgets, and answer for the results of every region and manager.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:7,8,9,10,15,16,19,20;N024:15,16,19,20;N026:1,2,5,6,9,10,13,14,19,20;N027:1,2,5,6,7,8,15,16,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N032:1,2,5,6,19,20;N033:13,14;N035:3,4,5,6,7,8,15,16,19,20;N036:5,6;N039:11,12,13,14,15,16,17,18
+D07|@CUS1
+D08|@CUS2
+D09|@CUS3
+D01|Write the yearly plan and budget of customer service|Agree goals, people and money with other directors and with the regions.
+D02|Lead the managers of customer service in regions and sites|Agree their targets, coach them and decide on weak results.
+D03|Set standards, methods and systems of customer service|Keep them simple and the same everywhere.
+D04|Review results of customer service every month|Compare regions, ask for causes and agree corrections.
+D05|Decide on staff, contracts and spending within own authority|Give reasons and keep the file complete.
+D06|Advise the executive team on customer service|Prepare facts, options and risks for decisions.
+X01|Budget and performance management|Building a budget and following results through managers.
+X02|Policy and standards|Writing, approving and checking rules that people can follow.
+X03|Executive leadership|How direction, money, people and example shape results.
+X04|Corporate governance|Duties of board and executives, authority and conflicts of interest.
+X05|Customer relationship management|The customer-oriented management approach and basic principles of successful customer relations that focus on interactions with customers such as technical support, customer services, after-sales support and direct communication with the customer.
+X06|Characteristics of services|The characteristics of a service that might include having acquired information about its application, function, features, use and support requirements.
+X07|Characteristics of products|The tangible characteristics of a product such as its materials, properties and functions, as well as its different applications, features, use and support requirements.
+X08|Corporate social responsibility|The handling or managing of business processes in a responsible and ethical manner considering the economic responsibility towards shareholders as equally important as the responsibility towards environmental and social stakeholders.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@CUST
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@CUST
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@CUST
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@CUST
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@CUST
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@CUST
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@CUST
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
+W01|@W1
+W02|@W2
+W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
+K01|Targets of customer service reached in all regions
+K02|Cost of customer service within budget
+K03|Plan milestones finished on time
+K04|Findings of audits closed on time
+K05|Managers with a current review and plan
+=1439-012|REG|CUST|1439-011|1321-032;1321-035;1321-038|1439-003
+O|To bring the policy and plan of customer service to every site of the region, compare and support the sites, and answer for their joint results.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N027:1,2,5,6,17,18;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N032:1,2,5,6,19,20;N033:13,14;N035:3,4,5,6,7,8,15,16,19,20;N036:5,6;N039:11,12,13,14,15,16,17,18
+D07|@CUS1
+D08|@CUS2
+D09|@CUS3
+D01|Agree targets of customer service with each site of the region|See that together they reach the goal of the region.
+D02|Visit every site on a fixed plan|Look at the work, speak with people and agree actions with a date.
+D03|Compare customer service between sites and spread the best way|Show the gap, name the cause and pair sites.
+D04|Support a site that falls behind|Send help, set a short plan and follow it weekly.
+D05|Coach site managers in customer service|Meet each of them monthly and help with hard decisions.
+D06|Report the results of the region|Give one clear picture with risks and needs.
+X01|Leading at a distance|Goals, visits, coaching and trust with sites that are not seen daily.
+X02|Comparison between sites|Fair measures, reasons for gaps and transfer of good practice.
+X03|Customer relationship management|The customer-oriented management approach and basic principles of successful customer relations that focus on interactions with customers such as technical support, customer services, after-sales support and direct communication with the customer.
+X04|Characteristics of services|The characteristics of a service that might include having acquired information about its application, function, features, use and support requirements.
+X05|Characteristics of products|The tangible characteristics of a product such as its materials, properties and functions, as well as its different applications, features, use and support requirements.
+X06|Corporate social responsibility|The handling or managing of business processes in a responsible and ethical manner considering the economic responsibility towards shareholders as equally important as the responsibility towards environmental and social stakeholders.
+X07|Customer insight|The marketing concept referring to the deep understanding of the customer's motivations, behaviours, beliefs, preferences, and values that help understand the reasons why the way they do. This information is then useful for commercial purposes.
+X08|Knowledge base|An online library that contains information about a product or service to help customers finding answers to their queries.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@CUST
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@CUST
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@CUST
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@CUST
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@CUST
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@CUST
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@CUST
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
+W01|@W1
+W02|@W2
+W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
+K01|Sites of the region that reach their target
+K02|Gap between best and weakest site
+K03|Agreed site visits done
+K04|Actions of site visits closed on time
+K05|Turnover of site managers
+=1439-013|SEC|CUST|1439-003|1321-033;1321-036;1321-039|3341-004
+O|To run one section of customer service day by day, with its people, targets and budget, so that the plan of the department is reached.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:1,2,5,6,7,8;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:13,14;N035:3,4,5,6,7,8,15,16,19,20;N036:5,6;N039:11,12,13,14,15,16,17,18
+D07|@CUS1
+D08|@CUS2
+D09|@CUS3
+D01|Plan the week of the section|Match tasks, people and equipment with the plan of the department.
+D02|Review results of the section every day|Act on the largest gap and tell the manager what is needed.
+D03|Lead the supervisors of the section|Agree targets, walk with them and give feedback.
+D04|Keep standards of customer service in the section|Check samples and correct what differs.
+D05|Manage hours, material and small spending of the section|Stay within the budget and explain differences.
+D06|Solve what supervisors cannot solve|Decide quickly or bring it to the manager with a proposal.
+X01|Short-term planning and follow-up|Daily and weekly planning, priorities and review.
+X02|Leading supervisors|Clear targets, feedback and support.
+X03|Customer relationship management|The customer-oriented management approach and basic principles of successful customer relations that focus on interactions with customers such as technical support, customer services, after-sales support and direct communication with the customer.
+X04|Characteristics of services|The characteristics of a service that might include having acquired information about its application, function, features, use and support requirements.
+X05|Characteristics of products|The tangible characteristics of a product such as its materials, properties and functions, as well as its different applications, features, use and support requirements.
+X06|Corporate social responsibility|The handling or managing of business processes in a responsible and ethical manner considering the economic responsibility towards shareholders as equally important as the responsibility towards environmental and social stakeholders.
+X07|Customer insight|The marketing concept referring to the deep understanding of the customer's motivations, behaviours, beliefs, preferences, and values that help understand the reasons why the way they do. This information is then useful for commercial purposes.
+X08|Knowledge base|An online library that contains information about a product or service to help customers finding answers to their queries.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@CUST
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@CUST
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@CUST
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@CUST
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@CUST
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@CUST
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@CUST
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
+W01|@W1
+W02|@W2
+W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
+K01|Target of the section reached each week
+K02|Hours and material within the plan
+K03|Tasks finished on the agreed date
+K04|Errors found after the work is done
+K05|Attendance of the section

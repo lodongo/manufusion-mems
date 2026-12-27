@@ -9,8 +9,9 @@ import { chainOf, unitsOf, type Unit } from './finCore';
 import { bypass } from './testModeCore';
 import { AREAS, MAX_PLACES, NO_LIST, ROLE_CODE, catOf, cleanRole, findRoles, fitsCompany, generalOf, isAdopted, loses, parseGroups, parseRoles, placesOf, plain, subOf, suggest, type Group, type OrgRoleList, type Placed, type StdRole } from '../src/shared/roleCatalog';
 import { LEVELS, CLASSES, GUIDE, SECTIONS, cleanProfile, dutiesOf, dutyCode, sectionsOf, two, viewProfile, type ProfileView, type RoleProfile } from '../src/shared/roleProfile';
-import { KINDS, SHAPE, cleanEntry, dutyText, guideLines, guideOf, type Library } from '../src/shared/roleGuide';
+import { KINDS, SHAPE, cleanEntry, dutyText, guideLines, guideOf, type Entry, type Library } from '../src/shared/roleGuide';
 import { entryStamp, libraryOf, libraryPath, libraryRelease, libraryText, packLibrary, plainEntry, storedLibrary } from './hrRoleLibrary';
+import { FUNCTIONS, TIERS, TIER_KEYS, allKpis, functionOf, kpisOf, laddersOf, threadOf, tierOf, tierText } from '../src/shared/roleCascade';
 import { VERSION, baseOf, fitsIndustry, industryOf, splitSearch, versionCode, versionOf } from '../src/shared/roleIndustry';
 import { MAX_SKILLS, packSkills, skillGroups, unpackSkills } from '../src/shared/roleSkills';
 import { RoleMap, markVersions, ownIndustry, skillBook, versionRole, type SkillBook } from './hrRoleVersions';
@@ -120,12 +121,12 @@ export async function orgRoles(orgId: string, sync = true): Promise<{ list: OrgR
 }
 const ownProfile = (d: Doc | null): RoleProfile | null => { const p = o(d?.data.profile); return d?.data.deleted !== true && str(p.objective) ? { level: str(p.level), cls: str(p.cls), objective: str(p.objective), parts: Object.fromEntries(Object.entries(o(p.parts)).map(([k, l]) => [k, strs(l)])), up: strs(p.up), peer: strs(p.peer), down: strs(p.down), ...(str(p.skills) ? { skills: str(p.skills) } : {}), ...(isObj(p.words) ? { words: p.words as Record<string, string> } : {}), ...(isObj(p.guides) ? { guides: p.guides as unknown as RoleProfile['guides'] } : {}), ...(isObj(p.last) ? { last: p.last as Record<string, number> } : {}) } : null; };
 /** Expand the shared library without changing it. */
-const shown = (lib: Library, code: string, p: RoleProfile, by: Map<string, StdRole>, book?: SkillBook): ProfileView => ({ ...viewProfile(code, p, (c) => by.get(c)?.name ?? c, (k, d) => dutyText({ lib, role: code, p }, k, d)), ...(book ? { skills: skillsIn(p, book) } : {}) });
-const skillsIn = (p: RoleProfile, book: SkillBook) => unpackSkills(p.skills).flatMap((c) => book.by.get(c) ?? []);
+export const shown = (lib: Library, code: string, p: RoleProfile, by: Map<string, StdRole>, book?: SkillBook): ProfileView => ({ ...viewProfile(code, p, (c) => by.get(c)?.name ?? c, (k, d) => dutyText({ lib, role: code, p }, k, d)), ...(book ? { skills: skillsIn(p, book) } : {}) });
+export const skillsIn = (p: RoleProfile, book: SkillBook) => unpackSkills(p.skills).flatMap((c) => book.by.get(c) ?? []);
 /** Core skills by category and subcategory, in words. */
 const saySkills = (p: RoleProfile, book: SkillBook) => skillGroups(skillsIn(p, book)).map((g) => `${g.category}, ${g.subcategory}: ${g.skills.map((x) => x.name).join(', ')}`).join('\n');
 /** Profiles of many roles at once: our own copy first, then the stored one, then the version of an industry. */
-async function profilesOf(orgId: string, codes: string[], by: Map<string, StdRole>, lib: Library): Promise<Record<string, RoleProfile>> {
+export async function profilesOf(orgId: string, codes: string[], by: Map<string, StdRole>, lib: Library): Promise<Record<string, RoleProfile>> {
     const mine = (c: string) => { const r = by.get(c); return r?.own || r?.local; }, need = Array.from(new Set(codes.flatMap((c) => (mine(c) ? [c] : [c, baseOf(c)])))), subs = Array.from(new Set(need.filter((c) => !by.get(c)?.own).map(subOf))), out: Record<string, RoleProfile> = {};
     const [docs, own] = await Promise.all([Promise.all(subs.map((s) => getDoc(profilePath(s)))), Promise.all(need.filter(mine).map(async (c) => [c, ownProfile(await getDoc(ownProfilePath(orgId, c)))] as const))]), stored: Record<string, RoleProfile> = Object.assign({}, ...docs.map(unpackProfiles)), ours = new Map(own);
     for (const c of codes) { const p = ours.get(c); if (p) { out[c] = p; continue; } const g = baseOf(c), x = ours.get(g) ?? (has(stored, g) ? stored[g] : undefined); if (x) out[c] = g === c ? x : versionOf(lib, g, x, industryOf(c)); }
@@ -140,7 +141,7 @@ const profileIn = (raw: unknown, code: string, by: Map<string, StdRole>, before:
     const { skills: _was, ...rest } = p; return all.length ? { ...rest, skills: packSkills(all) } : rest;
 };
 const profileFrom = (raw: unknown, code: string, by: Map<string, StdRole>, before: RoleProfile | null): RoleProfile => { try { return cleanProfile(raw, code, (c) => { const r = by.get(c); return r ? { name: r.name, level: r.level ?? '' } : null; }, before); } catch (e) { throw new HttpError(400, (e as Error).message); } };
-const positionsOf = async (orgId: string): Promise<Array<Placed & { doc: Doc }>> => (await listDocs(`organizations/${orgId}/positions`)).map((d) => ({ code: d.id, title: str(d.data.title), places: placesOf(d.data.standardRoles), doc: d })).sort((a, b) => a.title.localeCompare(b.title));
+export const positionsOf = async (orgId: string): Promise<Array<Placed & { doc: Doc }>> => (await listDocs(`organizations/${orgId}/positions`)).map((d) => ({ code: d.id, title: str(d.data.title), places: placesOf(d.data.standardRoles), doc: d })).sort((a, b) => a.title.localeCompare(b.title));
 /** What a standard role says about itself where a job role is shown. */
 export function facts(code: string, by: Map<string, StdRole>) {
     const r = by.get(code), g = fromGithub().by; return { code, name: r?.name ?? code, area: r?.area ?? '', level: r?.level ?? '', cls: r?.cls ?? '', edu: r?.edu ?? '', licence: r?.licence === true, hazard: r?.hazard === true, versions: r?.versions === true, sub: subOf(code), subName: g.get(subOf(code))?.name ?? '', cat: catOf(code), catName: g.get(catOf(code))?.name ?? '' };
@@ -206,9 +207,23 @@ async function one(ctx: OrgContext) {
     return { code, r, by, p: (await profilesOf(ctx.orgId, [code], by, lib))[code] ?? null, lib };
 }
 /** `item` is the section letter and the number, S02. */
-function guideFor(lib: Library, code: string, p: RoleProfile | null, item: string) {
+export function guideFor(lib: Library, code: string, p: RoleProfile | null, item: string) {
     const m = /^([A-Z])(\d{2,3})$/.exec(item), d = p && m ? dutiesOf(p, m[1]).find((x) => x.n === Number(m[2])) : undefined; if (!p || !m || !d || m[1] === 'K') throw new HttpError(404, 'This responsibility was not found.');
     const at = dutyCode(code, m[1], d.n), read = { lib, role: code, p }; return { code: at, ...dutyText(read, m[1], d), own: Boolean(p.guides?.[`${m[1]}${two(d.n)}`]), lines: guideLines(at, guideOf(read, m[1], d)) };
+}
+/** Where a role stands: its tier, its function and the KPIs that it carries. */
+export const standing = (lib: Library, p: RoleProfile, name: string) => { const tier = tierOf(p.level), fn = functionOf(p.cls, name); return { tier, fn, fnName: FUNCTIONS[fn], kpis: kpisOf(lib, p.level, p.cls, name) }; };
+/** The level that stands for a tier when the criteria of that tier are read. */
+const LEVEL_FOR: Record<string, string> = { CHF: 'EXC', DIR: 'SNR', REG: 'REG', MGR: 'MGT', SEC: 'SEC', SUP: 'SUV', SPC: 'PRO', EXE: 'EXE' };
+export function cascadeFor(lib: Library, code: string, name: string, p: RoleProfile | null, item: string, by: Map<string, StdRole>) {
+    const m = /^([A-Z])(\d{2,3})$/.exec(item), d = p && m ? dutiesOf(p, m[1]).find((x) => x.n === Number(m[2])) : undefined; if (!p || !m || !d) throw new HttpError(404, 'This responsibility was not found.');
+    const t = d.flag.startsWith('@') ? threadOf(lib, d.flag.slice(1)) : undefined; if (!t?.f.CHF) throw new HttpError(404, 'This responsibility belongs to this role alone.');
+    const fn = functionOf(p.cls, name), ladder = lib.ladders?.[fn] ?? lib.ladders?.GEN, mine = tierOf(p.level);
+    return { code: dutyCode(code, m[1], d.n), title: t.title, fn, fnName: FUNCTIONS[fn], tier: mine, steps: TIER_KEYS.map((k) => { const q = k === mine ? p : { ...p, level: LEVEL_FOR[k], guides: undefined }, read = { lib, role: code, p: q }, role = k === mine ? code : (lib.ladders?.[fn] || ['CHF', 'DIR', 'REG', 'MGR', 'SEC'].includes(k)) ? ladder?.f[k]?.[0] ?? '' : ''; return { tier: k, name: TIERS[k].name, scope: TIERS[k].scope, role, roleName: role ? by.get(role)?.name ?? '' : '', ...dutyText(read, m[1], d), a: guideOf(read, m[1], d).a.slice(0, 5) }; }) };
+}
+export function hierarchyOf(lib: Library, by: Map<string, StdRole>) {
+    const plainText = (s: string) => s.replace(/\{job\}/g, 'the main work').replace(/\{(\w+)\}/g, (_, k: string) => ({ haz: 'the main hazards', qual: 'the agreed standard', loss: 'losses', cost: 'the main costs', env: 'waste and energy', ppl: 'customers and users' } as Record<string, string>)[k] ?? 'the work'), rows = (l: Record<string, Entry> | undefined, kind: string) => Object.values(l ?? {}).filter((e) => e.f.CHF).map((e) => ({ key: e.key, kind, fn: kind === 'core' ? e.key.slice(0, 3) : '', title: e.title, steps: Object.fromEntries(TIER_KEYS.map((k) => { const x = tierText(e, k); return [k, x ? { title: plainText(x.title), detail: plainText(x.detail) } : { title: '', detail: '' }]; })) }));
+    return { tiers: TIER_KEYS.map((k) => ({ key: k, ...TIERS[k] })), functions: FUNCTIONS, ladders: laddersOf(lib, (c) => by.get(c)?.name ?? c), duties: [...rows(lib.cascades, 'core'), ...rows(lib.themes, 'shared')], kpis: allKpis(lib) };
 }
 function assessmentRows(lib: Library, code: string, p: RoleProfile, book: SkillBook) {
     const read = { lib, role: code, p }, skills = skillsIn(p, book).map((s) => ({ code: s.code, section: 'Core skills', duty: '', title: `${s.category}, ${s.subcategory}`, kind: 'Core skill', text: s.label }));
@@ -240,8 +255,12 @@ const reading = {
     /** One role with its whole profile. */
     async profile(ctx: OrgContext) {
         const [{ code, r, by, p, lib }, book] = await Promise.all([one(ctx), skillBook()]), base = by.get(baseOf(code)), ind = industryOf(code);
-        return { role: { ...r, ...facts(code, by), ...(ind ? { general: { code: baseOf(code), name: base?.name ?? '' }, industry: { key: ind, title: lib.industries?.[ind]?.title ?? '' } } : {}) }, profile: p ? shown(lib, code, p, by, book) : null };
+        return { role: { ...r, ...facts(code, by), ...(ind ? { general: { code: baseOf(code), name: base?.name ?? '' }, industry: { key: ind, title: lib.industries?.[ind]?.title ?? '' } } : {}) }, profile: p ? shown(lib, code, p, by, book) : null, ...(p ? { cascade: standing(lib, p, r.name) } : {}) };
     },
+    /** One responsibility on every level of its function, in brief and in detail, with the criteria of each level. */
+    async cascade(ctx: OrgContext) { const { code, r, by, p, lib } = await one(ctx); return cascadeFor(lib, code, r.name, p, str(ctx.body.item), by); },
+    /** The hierarchy of every function: its roles from chief to execution, the responsibilities and the KPIs on each level. */
+    async hierarchy(ctx: OrgContext) { const { by, lib } = await orgRoles(ctx.orgId, ctx.body.localOnly !== true); return hierarchyOf(lib, by); },
     /** The industries in which a senior role has a version, the ones of this organization first. */
     async versions(ctx: OrgContext) {
         const code = baseOf(str(ctx.body.code)), { by, lib } = await orgRoles(ctx.orgId, ctx.body.localOnly !== true), r = ROLE_CODE.test(code) ? by.get(code) : undefined; if (!r) throw new HttpError(404, 'This role was not found.');
@@ -298,6 +317,11 @@ export const roleCatalogRoutes = {
     // A senior role in each industry.
     'POST /api/org/standard-roles/versions': [orgRoute('org.standard_roles.versions', 'ADM.structure', (ctx) => reading.versions(ctx))],
     'POST /api/org/hr/standard-roles/versions': [orgRoute('org.hr.standard_roles.versions', 'HRM.shell.view', (ctx) => reading.versions(ctx))],
+    // The hierarchy of each function, and one responsibility on all its levels.
+    'POST /api/org/standard-roles/hierarchy': [orgRoute('org.standard_roles.hierarchy', 'ADM.structure', (ctx) => reading.hierarchy(ctx))],
+    'POST /api/org/hr/standard-roles/hierarchy': [orgRoute('org.hr.standard_roles.hierarchy', 'HRM.shell.view', (ctx) => reading.hierarchy(ctx))],
+    'POST /api/org/standard-roles/cascade': [orgRoute('org.standard_roles.cascade', 'ADM.structure', (ctx) => reading.cascade(ctx))],
+    'POST /api/org/hr/standard-roles/cascade': [orgRoute('org.hr.standard_roles.cascade', 'HRM.shell.view', (ctx) => reading.cascade(ctx))],
     // The guide of one responsibility, and the whole assessment of a role as a table.
     'POST /api/org/standard-roles/guide': [orgRoute('org.standard_roles.guide', 'ADM.structure', (ctx) => reading.guide(ctx))],
     'POST /api/org/hr/standard-roles/guide': [orgRoute('org.hr.standard_roles.guide', 'HRM.shell.view', (ctx) => reading.guide(ctx))],

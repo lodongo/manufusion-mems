@@ -5,7 +5,7 @@ S|Control the main dangers of {ind}|Know where {haz} can harm people in this ind
 N|Limit the environmental effects of {ind}|Set goals for {env}, follow them through the year and act where they are missed.|SAF
 T|Use the systems of the industry|Base decisions on {tech}, and make sure that the data in them is right, safe and used.|ANL
 =LEAD|General leadership
-roles|1120-002, 1120-007, 1120-008, 1120-011, 1213-007, 1213-008, 1120-012
+roles|1120-002, 1120-007, 1120-008, 1120-011, 1213-007, 1213-008, 1120-012, 1120-013
 D|Set the strategy for {ind}|Decide where to invest, grow, change or stop across {ops}, from demand, cost and risk, and explain the choice to owners and staff.|PLN
 D|Keep the right to operate|Make sure that the organization meets {rule} every day, and deal openly and early with the authorities.|RUL
 D|Build lasting relations with {cust}|Meet them in person, learn what they need next and settle large agreements and disputes.|COM
@@ -46,7 +46,7 @@ P|Staff and train crews for {ind}|Plan shifts by skill and load, close gaps by t
 K|Output and service of {ind}, against plan
 K|Losses from {loss}, each month
 =MANU|Production and plant
-roles|1219-007, 1321-002, 1321-003, 1321-022, 1321-023, 1321-031, 1321-027
+roles|1219-007, 1321-002, 1321-003, 1321-022, 1321-023, 1321-031, 1321-027, 1321-032
 in|A, B, C, D, E
 D|Plan production across {ops}|Balance orders, material, crews and machine time, and freeze a plan that the floor can keep.|PLN
 D|Start, change over and stop {ops} in a controlled way|Use checklists, first-piece approval and clear handover between shifts.|OPR
@@ -60,7 +60,7 @@ R|Prepare the plant for {risk}|Keep critical parts, stand-by supply and clear fi
 K|Good units per hour in {ind}, against plan
 K|Losses from {loss}, per shift
 =FIN|Finance
-roles|1211-001, 1211-002, 1211-004, 1211-005, 1211-006, 1211-007, 1211-008
+roles|1211-001, 1211-002, 1211-004, 1211-005, 1211-006, 1211-007, 1211-008, 1211-009, 1211-010
 D|Show where money is earned and lost in {ind}|Report margin by service, site and customer group, and explain what moves it in words that managers understand.|ANL
 D|Build budgets and forecasts for {ops}|Link the figures to real drivers such as volume, price, {cost}, and update them when these change.|FIN
 D|Fund investments in {ops}|Test each case for cash, return and risk, choose the right source of money and check the result afterwards.|FIN
@@ -74,7 +74,7 @@ B|Explain the finances of {ind} to lenders and owners|Give the same true picture
 K|Forecast accuracy for {ind}
 K|Days until {cust} pay
 =HR|People
-roles|1212-002, 1212-005, 1212-006, 1212-007, 1212-009, 1212-008
+roles|1212-002, 1212-005, 1212-006, 1212-007, 1212-009, 1212-008, 1212-010, 1212-011
 D|Plan the workforce for {ops}|Forecast how many people with which skills are needed by season and shift, and start hiring or training in time.|PLN
 D|Find and keep people with skills in {ind}|Know where they learn and work, offer fair terms and act on the reasons why they leave.|HIR
 D|Build training for the work in {ind}|Turn the tasks in {ops} into skills, teach them on the job and prove them by assessment.|TCH
@@ -87,7 +87,7 @@ P|Build a culture that fits {ind}|Agree how people treat each other and {cust}, 
 K|Critical posts in {ind} filled with qualified people
 K|Turnover and absence in {ops}
 =TECH|Technology and data
-roles|1330-001, 1330-003, 1330-004, 1330-005, 1330-007, 1330-014, 1330-015, 1330-016, 1330-017, 1330-018
+roles|1330-001, 1330-003, 1330-004, 1330-005, 1330-007, 1330-014, 1330-015, 1330-016, 1330-017, 1330-018, 1330-019, 1330-020
 D|Plan the systems for {ind}|Decide which {tech} the organization needs, in which order, and retire what no longer serves.|PLN
 D|Connect the data of {ops}|Agree one source for each fact, link the systems and remove double entry.|SFT
 D|Give {cust} safe digital services|Make them simple on a phone, available when needed and open to everybody.|SRV
@@ -101,7 +101,7 @@ E|Automate routine work in {ops}|Choose steps that are frequent and clear, test 
 K|Uptime of the systems that {ops} need
 K|Use of new systems by the staff
 =COM|Sales and marketing
-roles|1221-003, 1221-005, 1221-006, 1221-011, 1221-013, 1221-014, 1221-017, 1221-018, 1222-001, 1222-003, 1222-004, 1439-003
+roles|1221-003, 1221-005, 1221-006, 1221-011, 1221-013, 1221-014, 1221-017, 1221-018, 1222-001, 1222-003, 1222-004, 1439-003, 1221-020, 1221-021, 1221-023, 1439-011, 1439-012
 D|Know what {cust} need and pay for|Speak with them, study the figures and divide them into groups that are served in different ways.|ANL
 D|Set offers and prices for {ind}|Start from the value for the customer, the cost of {ops} and what rivals ask.|SEL
 D|Win and keep key accounts among {cust}|Know who decides, make clear offers, keep promises and review the relation each year.|NEG
@@ -115,7 +115,7 @@ C|Spend on marketing where it brings {cust}|Measure the cost of each new custome
 K|Income and margin from {ind}, against plan
 K|Satisfaction and return of {cust}
 =SCM|Procurement and supply
-roles|1213-005, 1324-003, 1324-086, 1324-088, 1324-091, 1324-092, 1324-093, 1324-087
+roles|1213-005, 1324-003, 1324-086, 1324-088, 1324-091, 1324-092, 1324-093, 1324-087, 1324-096, 1324-097, 1324-098, 1324-100, 1324-101, 1324-102
 D|Plan supplies for {ops}|Know what is critical, how long it takes to arrive and how much stock protects the work.|PLN
 D|Choose suppliers who know {ind}|Check capacity, safety, permits and past work, and keep a second source for what is critical.|SEE
 D|Agree contracts that fit {ops}|Set quality, delivery, price change, service in emergencies and what happens on failure.|NEG
@@ -129,7 +129,7 @@ E|Shorten the way from request to delivery in {ind}|Remove needless steps, order
 K|Critical supplies for {ops} available when needed
 K|Deliveries on time and right the first time
 =QUAL|Quality
-roles|1219-014, 1321-026, 1321-014
+roles|1219-014, 1321-026, 1321-014, 1213-023, 1321-037, 1321-038
 D|Define what good means in {ind}|Turn the wishes of {cust} and {rule} into limits, checks and records that staff can use.|RUL
 D|Check {ops} where faults arise|Place checks early, use the right method and equipment and act on the result at once.|INS
 D|Handle complaints and faults in {ind}|Contain, find the cause, correct it and check after some weeks that it has gone.|SRV
@@ -142,7 +142,7 @@ E|Prevent repeat faults in {ops}|Teach simple problem solving to teams and share
 K|Results for {qual} within limits
 K|Repeat complaints from {cust}
 =SAFE|Safety, health and environment
-roles|1213-010
+roles|1213-010, 1213-024, 1213-025, 1213-026
 D|Find the dangers in {ops}|Walk the sites, speak with staff and rate the risk of {haz} by how bad and how likely.|INS
 D|Set controls for {haz}|Remove the danger first, then use guards, rules and protection, and check that they work.|SAF
 D|Investigate accidents in {ind}|Protect the scene, look for causes behind the act and follow the actions to the end.|ANL
@@ -166,7 +166,7 @@ R|Judge climate and social risks of {ind}|Link them to {risk}, and bring them to
 B|Build trust with communities around {ops}|Meet them regularly, keep promises and answer complaints.|COM
 K|Progress on goals for {env}
 =MAIN|Maintenance, engineering and assets
-roles|1219-002, 1321-024, 1321-025, 1321-030, 1321-029
+roles|1219-002, 1321-024, 1321-025, 1321-030, 1321-029, 1321-034, 1321-035, 1219-026, 1219-027, 1223-018, 1223-019
 D|Plan the care of the assets behind {ops}|Rank them by what a failure does to people, service and cost, and choose the right care for each.|PLN
 D|Keep critical equipment for {ind} available|Follow failures, spare parts, skilled staff and contractors, and close gaps before the peak season.|MNG
 D|Plan stops together with {ops}|Agree windows early, prepare parts and permits and hand back on time.|PLN
@@ -180,7 +180,7 @@ E|Use data to find failure early in {ind}|Combine {tech} with inspection rounds,
 K|Availability of critical equipment for {ops}
 K|Planned against unplanned work
 =PROJ|Projects and programmes
-roles|1219-013, 1213-006, 1213-017, 1213-018
+roles|1219-013, 1213-006, 1213-017, 1213-018, 1219-019, 1219-020
 D|Define projects in {ind} with those who will use the result|Agree need, scope, limits and success with operations and {cust} before the design starts.|PLN
 D|Plan work around {ops}|Fit phases, stops and handover to the running business, and protect it from disturbance.|PLN
 D|Lead designers, suppliers and contractors who know {ind}|Agree roles, dates and acceptance, and solve conflicts between trades early.|LEA
@@ -192,7 +192,7 @@ R|Keep a live list of risks for projects in {ind}|Judge chance and effect with t
 B|Keep {cust} and neighbours informed|Tell them what changes, when and whom to call.|COM
 K|Projects in {ind} finished on time, in budget and in use
 =RISK|Risk, compliance, legal and audit
-roles|1213-012, 1213-014, 1213-015, 1213-016, 1213-020, 1349-030, 1219-016
+roles|1213-012, 1213-014, 1213-015, 1213-016, 1213-020, 1349-030, 1219-016, 1213-028, 1213-029, 1349-031, 1349-032
 D|Know the legal and licence duties of {ind}|Keep one list of what {rule} demand, who answers for each duty and how it is proved.|RUL
 D|Judge the main risks of {ops}|Work with those who do the work, rate each risk and test whether the controls are real.|ANL
 D|Check that promises and rules are kept in {ind}|Sample records, visit sites, speak with staff and report the facts without fear.|INS
@@ -205,7 +205,7 @@ B|Deal with authorities, courts and partners of {ind}|Give complete and correct 
 K|Duties under {rule}, met on time
 K|Findings in {ind} closed by the agreed date
 =STRA|Strategy and policy
-roles|1213-001, 1213-003, 1213-019
+roles|1213-001, 1213-003, 1213-019, 1213-031, 1213-032, 1213-033
 D|Study how {ind} is changing|Follow demand, rules, technology and rivals, and say what it means for {ops}.|RES
 D|Prepare choices for the future of {ind}|Describe two or three real options with cost, risk and effect on {cust}.|SEE
 D|Turn strategy into plans for {ops}|Break goals into projects, owners, money and dates, and follow them each quarter.|PLN
@@ -225,7 +225,7 @@ R|Prepare for {risk}|Practise alarm, evacuation and the handover to emergency se
 B|Work with {cust}, neighbours and police|Share warnings, agree contact persons and stay polite at the gate.|COM
 K|Security incidents in {ind}, and time to respond
 =INNO|Products, research and innovation
-roles|1223-001, 1223-003, 1223-004, 1223-009, 1223-011, 1223-012, 1223-013, 1223-014
+roles|1223-001, 1223-003, 1223-004, 1223-009, 1223-011, 1223-012, 1223-013, 1223-014, 1223-015, 1223-016
 D|Find what {cust} will need next|Watch them at work, study complaints and trends, and turn it into clear tasks.|RES
 D|Develop new products and services for {ind}|Move from idea to test in small steps, and stop early what does not work.|DSG
 D|Bring new solutions into {ops}|Test under real conditions, train the users and hand over with instructions.|MNG
@@ -237,7 +237,7 @@ R|Protect ideas and learn from failure|Check rights early, keep secrets and shar
 B|Work with universities, suppliers and start-ups for {ind}|Agree goals, rights and dates before work begins.|COM
 K|Income or savings from new solutions in {ind}
 =ADMI|Administration and shared services
-roles|1219-015, 1219-018, 1219-001
+roles|1219-015, 1219-018, 1219-001, 1219-022, 1219-023, 1219-024
 D|Organize the services that {ops} rely on|Agree what offices, records, travel, transport and support deliver, how fast and at what cost.|PLN
 D|Keep the records of {ind} complete and easy to find|Know which papers {rule} require, how long to keep them and who may see them.|REC
 D|Plan space, supplies and contracts for {ind}|Fit them to season and number of staff, and check the services received.|PLN

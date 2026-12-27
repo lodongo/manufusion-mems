@@ -1,6 +1,9 @@
 =4110-001|CLR|ADMI|3341-005;3341-007|3343-001;4120-001;4415-001;4416-002|4110-003
 O|To be responsible for performing clerical and administrative duties in an office setting and support of business operations within a department, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,10,12,14,18;N022:10,12;N062:6,12,16
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Route correspondence to business departments|Classify incoming correspondence, select priority mails and packages, and distribute them in the different departments of the company.
 D02|Perform office routine activities|Program, prepare, and perform activities required to be performed everyday in offices such as mailing, receiving supplies, updating managers and employees, and keeping operations running smoothly.
 D03|Use office systems|Make appropriate and timely use of office systems used in business facilities depending on the aim, whether for the collection of messages, client information storage, or agenda scheduling. It includes administration of systems such as customer relationship management, vendor management, storage, and voicemail systems.
@@ -82,9 +85,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items processed the same day
 K02|Backlog at the end of the day
 K03|Response time to staff, visitors and suppliers
@@ -95,6 +110,9 @@ K07|Own assessment and learning plan kept current
 =4110-002|CLR|ADMI|3341-005;3341-007|4110-001;3343-003;3343-001;4311-003|4110-003
 O|To ensure an effective membership administration, documentation and communication, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,12,14,16,20;N022:10,12;N062:6,12,20
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Complete membership administration|Oversee and carry out several tasks in the membership administration process such as reporting membership numbers, ensure that the website is reviewed and maintained and writing newsletters.
 D02|Provide membership service|Ensure good service for all members by monitoring the mail box on a regular basis, by resolving membership issues that arise and by advising members on benefits and renewals.
 D03|Manage members|Oversee that members pay their fees and that they get information about union or organization activities.
@@ -167,9 +185,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items processed the same day
 K02|Backlog at the end of the day
 K03|Response time to staff, visitors and suppliers
@@ -180,6 +210,9 @@ K07|Own assessment and learning plan kept current
 =4110-003|TRN|ADMI|3341-005;3341-007|~Fellow trainees and interns in the same field|~No direct reports
 O|To learn office routines and customer service, under guidance, until the work can be done without help.
 *|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N013:6,10,14,16,20;N018:12;N019:4;N062:6,12,16;N079:2
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Help at reception, filing and data entry
 D02|Learn office systems and confidentiality
 D03|Prepare simple letters and lists
@@ -247,9 +280,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items processed the same day
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
@@ -259,6 +304,9 @@ K06|Questions, mistakes and lessons written in the training log
 =4120-001|CLR|ADMI|3341-005;3341-007|3343-001;4110-001;3343-010;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To perform a variety of administrative tasks to help keep an organization run smoothly, so that managers, visitors and colleagues get accurate and timely service.
 *|N003:20;N004:4,6,8,10,20;N007:2,6;N011:2;N013:2,4,6,8,10,12,14;N022:10,12;N062:12,16,20
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Draft corporate emails|Prepare, compile, and write mails with the adequate information and an appropriate language to make internal or external communications.
 D02|Use microsoft office|Use the standard programs contained in Microsoft Office. Create a document and do basic formatting, insert page breaks, create headers or footers, and insert graphics, create automatically generated tables of contents and merge form letters from a database of addresses.
 D03|Fill out forms|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner.
@@ -340,9 +388,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Letters and minutes issued on time
 K02|Records found complete at audit
 K03|Errors found after release
@@ -353,6 +413,9 @@ K07|Own assessment and learning plan kept current
 =4131-001|CLR|ADMI|3341-005;3341-007|4131-002;3343-012;4132-001;4416-002|~No direct reports, guides new clerks and temporary staff
 O|To operate computers to type and revise documents and compile material to be typed, such as correspondence, reports, statistical tables, forms, and audios, so that authors, secretaries and managers get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,12,14,16,20;N022:10,12
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Align content with form|Align form and content to make sure they fit together.
 D02|Decode handwritten texts|Analyse, understand, and read handwritten texts with different writing styles. Analyse the overall message of texts to ensure coherence in the understanding.
 D03|Use free typing techniques|Know, use and write documents, texts and content in general without looking at the keyboard. Use techniques to write documents in such fashion.
@@ -427,9 +490,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pages typed without error
 K02|Records found complete at audit
 K03|Errors found after release
@@ -440,6 +515,9 @@ K07|Own assessment and learning plan kept current
 =4131-002|CLR|ADMI|3341-005;3341-007|4131-001;4120-001;4416-002;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To type documents from recordings or draft, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,8,10,12,14;N022:10,12
+D16|@ADM1
+D17|@ADM2
+D18|@ADM3
 D01|Type recordings and drafts
 D02|Check names, numbers and layout
 D03|Keep recordings confidential
@@ -517,9 +595,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pages typed without error
 K02|Backlog at the end of the day
 K03|Response time to authors, secretaries and managers
@@ -530,6 +620,9 @@ K07|Own assessment and learning plan kept current
 =4132-001|CLR|ADMI|3341-005;3341-007|4132-002;4131-001;4415-002;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To update, maintain and retrieve information held on computer systems, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,10,12,16;N022:10,12;N059:4,6,8,18,20
+D10|@ADM1
+D11|@ADM2
+D12|@ADM3
 D01|Maintain data entry requirements|Uphold conditions for data entry. Follow procedures and apply data program techniques.
 D02|Perform data cleansing|Detect and correct corrupt records from data sets, ensure that the data become and remain structured according to guidelines.
 D03|Process data|Enter information into a data storage and data retrieval system via processes such as scanning, manual keying or electronic data transfer in order to process large amounts of data.
@@ -599,9 +692,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records entered per hour with few errors
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -612,6 +717,9 @@ K07|Own assessment and learning plan kept current
 =4132-002|CLR|ADMI|3341-005;3341-007|4132-001;4131-001;4311-003;4416-002|~No direct reports, guides new clerks and temporary staff
 O|To label or check data and content by set rules, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,12;N022:10,12;N059:4,8,14,18,20
+D11|@ADM1
+D12|@ADM2
+D13|@ADM3
 D01|Label images, text or sound by set rules
 D02|Check samples of other annotators
 D03|Report unclear cases and rule gaps
@@ -679,9 +787,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records entered per hour with few errors
 K02|Records found complete at audit
 K03|Errors found after release

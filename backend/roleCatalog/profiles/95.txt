@@ -70,9 +70,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Customers served per day
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -147,9 +159,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Customers served per day
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to doing simple repairs and errands
@@ -160,6 +184,9 @@ K07|Own assessment and learning plan kept current
 =9520-001|SUP|COMM|~Own business, answers to customers and the local authority|~Others who hold the same office or do the same work nearby|~No direct reports
 O|To sell goods and services on established routes, street and market locations, keeping people safe and the next step of the work supplied.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N079:2,18;N125:2,6,16,18,20
+D12|@COM1
+D13|@COM2
+D14|@COM3
 D01|Ensure product preparation|Ensure that products such as food items are correctly prepared and made ready for consumption; combine different parts until they form one sellable unit.
 D02|Adapt to different weather conditions|Cope with regular exposure to extreme weather conditions and hazardous environments.
 D03|Perform manual work autonomously
@@ -232,9 +259,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@COMM
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items sold per day
 K02|Rework, damage or complaints linked to performing manual work autonomously
 K03|Attendance and support to the team

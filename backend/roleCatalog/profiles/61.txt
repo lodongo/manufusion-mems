@@ -84,9 +84,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes per hectare and saleable share
 K02|Overtime and material use against the standard
 K03|Injuries and overdue safety actions in the team
@@ -173,9 +185,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes per hectare and saleable share
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -262,9 +286,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes per hectare and saleable share
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -339,9 +375,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes per hectare and saleable share
 K02|Rework, damage or complaints linked to timing harvest with the mill
 K03|Attendance and support to the team
@@ -416,9 +464,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes per hectare and saleable share
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -507,9 +567,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Picked kilos per tree or bush and grade
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -606,9 +678,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Picked kilos per tree or bush and grade
 K02|Injuries and overdue safety actions in the team
 K03|Reject, rework or complaint rate of the team
@@ -703,9 +787,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Picked kilos per tree or bush and grade
 K02|Reject, rework or complaint rate of the team
 K03|Attendance, turnover and skills cover
@@ -791,9 +887,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Picked kilos per tree or bush and grade
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to creating crop protection plans
@@ -877,9 +985,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Picked kilos per tree or bush and grade
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -958,9 +1078,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Picked kilos per tree or bush and grade
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -1051,9 +1183,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Picked kilos per tree or bush and grade
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -1140,9 +1284,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Picked kilos per tree or bush and grade
 K02|Rework, damage or complaints linked to picking ripe cherries only
 K03|Attendance and support to the team
@@ -1219,9 +1375,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Picked kilos per tree or bush and grade
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1299,9 +1467,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Picked kilos per tree or bush and grade
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1388,9 +1568,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Picked kilos per tree or bush and grade
 K02|Rework, damage or complaints linked to trapping fruit fly
 K03|Attendance and support to the team
@@ -1468,9 +1660,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Picked kilos per tree or bush and grade
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1548,9 +1752,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Picked kilos per tree or bush and grade
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1639,9 +1855,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plants raised and areas kept to standard
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1740,9 +1968,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plants raised and areas kept to standard
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -1841,9 +2081,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plants raised and areas kept to standard
 K02|Reject, rework or complaint rate of the team
 K03|Attendance, turnover and skills cover
@@ -1925,9 +2177,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plants raised and areas kept to standard
 K02|Rework, damage or complaints linked to specifying landscape design components
 K03|Attendance and support to the team
@@ -2014,9 +2278,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plants raised and areas kept to standard
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2096,9 +2372,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plants raised and areas kept to standard
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2181,9 +2469,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plants raised and areas kept to standard
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2275,9 +2575,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plants raised and areas kept to standard
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2352,9 +2664,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plants raised and areas kept to standard
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2429,9 +2753,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plants raised and areas kept to standard
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2521,9 +2857,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Yield of each crop against plan
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -2615,9 +2963,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Yield of each crop against plan
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2705,9 +3065,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Milk yield, weight gain and births
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2795,9 +3167,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Milk yield, weight gain and births
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -2885,9 +3269,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Milk yield, weight gain and births
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2974,9 +3370,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Milk yield, weight gain and births
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -3063,9 +3471,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Milk yield, weight gain and births
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3144,9 +3564,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Milk yield, weight gain and births
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -3241,9 +3673,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Milk yield, weight gain and births
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3339,9 +3783,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Milk yield, weight gain and births
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to selling at the right weight
@@ -3416,9 +3872,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Milk yield, weight gain and births
 K02|Rework, damage or complaints linked to milking and treating camels
 K03|Attendance and support to the team
@@ -3504,9 +3972,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Laying rate, feed conversion and mortality
 K02|Rework, damage or complaints linked to monitoring the production of eggs
 K03|Attendance and support to the team
@@ -3586,9 +4066,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Laying rate, feed conversion and mortality
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3675,9 +4167,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Laying rate, feed conversion and mortality
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -3764,9 +4268,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos per hive or tray
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3841,9 +4357,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos per hive or tray
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -3918,9 +4446,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos per hive or tray
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -4007,9 +4547,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Survival rate and product weight
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -4084,9 +4636,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Survival rate and product weight
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -4161,9 +4725,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Survival rate and product weight
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -4254,9 +4830,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Crop yield and herd growth against plan
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -4343,9 +4931,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Crop yield and herd growth against plan
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -4423,9 +5023,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Crop yield and herd growth against plan
 K02|Mentor rating of skill, safety and conduct
 K03|Training stages passed on schedule
