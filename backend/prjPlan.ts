@@ -20,12 +20,12 @@ import { yearLabel, yearOf } from '../src/shared/projectBudget';
 import { carry, changeOf, closedTouched, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan } from '../src/shared/projectPlan';
 
 // ---------------------------------------------------------------------------
-// The plan of a project: phases, milestones, activities, items and their money.
+// The plan of a project: phases, milestones, activities, purchase lines and their money.
 //
 //   organizations/{org}/prj_projects/{PRJ}            `plan` is the plan in force; its budget lines and schedule follow it
 //   organizations/{org}/prj_plans/{PRJ}               what the project manager writes next, with its approval
 //   organizations/{org}/prj_plans/{PRJ}__{F1}         the same for the person responsible for one phase
-//   organizations/{org}/prj_list_requests/{id}        an item that fits no group: the people of Projects setup answer
+//   organizations/{org}/prj_list_requests/{id}        a purchase line that fits no category: the people of Projects setup answer
 //
 // Work inside the phases goes on at once. Money moved between milestones of a phase: the project manager. Dates or money
 // of a phase: the sponsor, who may use the reserve. Above the budget of the project: the chart of authority.
@@ -112,7 +112,7 @@ export async function putPlan(ctx: OrgContext, path: string, doc: Doc, plan: Pla
 export interface Room { milestone: string; phase: string; money: number; used: number; left: number }
 export const roomsOf = (plan: Plan, used: Record<string, number>): Room[] => plan.costs.flatMap((c) => c.parts.map((q) => { const u = used[`${c.id}|${q.phase}`] ?? 0; return { milestone: c.id, phase: q.phase, money: q.amount, used: u, left: r2(q.amount - u) }; }));
 export interface Ask { wbs: string; phase: string; amount: number; lines: Obj[]; name: string }
-/** Refuses a purchase that the plan does not carry: not approved, no person responsible, no item, no money in the milestone or the year. */
+/** Refuses a purchase that the plan does not carry: not approved, no person responsible, no purchase line, no money in the milestone or the year. */
 export async function needPlan(orgId: string, currency: string, proj: Doc, asks: Ask[], except: { requirement?: string; order?: string } = {}, priceOnly = false): Promise<void> {
     const p = proj.data; if (isTest(p)) return;
     if (!isObj(p.plan)) { if (p.planNeeded === true && !priceOnly) throw new HttpError(409, 'The phases, milestones and money of this project are not approved yet. Complete them in Phase plan first.'); return; }
@@ -126,7 +126,7 @@ export async function needPlan(orgId: string, currency: string, proj: Doc, asks:
         if (priceOnly) continue;
         if (f.status === 'closed') out.push(`${f.name} is closed`);
         if (!accepted(f)) out.push(`${f.owner?.name || 'The person responsible'} has not accepted ${f.name} yet`);
-        for (const l of a.lines) { const kind = str(l.type), hit = plan.items.some((i) => i.kind === kind && i.category === str(l.categoryCode) && (!str(l.subcategoryCode) || i.subcategory === str(l.subcategoryCode)) && i.milestone === c.id && i.parts.some((y) => y.phase === f.id && y.qty > 0)); if (!hit) out.push(`${str(l.requirement) || a.name}: no ${ITEM_KIND[kind as keyof typeof ITEM_KIND]?.toLowerCase() ?? 'item'} of this category is planned under ${c.name} in ${f.name}`); }
+        for (const l of a.lines) { const kind = str(l.type), hit = plan.items.some((i) => i.kind === kind && i.category === str(l.categoryCode) && (!str(l.subcategoryCode) || i.subcategory === str(l.subcategoryCode)) && i.milestone === c.id && i.parts.some((y) => y.phase === f.id && y.qty > 0)); if (!hit) out.push(`${str(l.requirement) || a.name}: no purchase line for this ${ITEM_KIND[kind as keyof typeof ITEM_KIND]?.toLowerCase() ?? 'kind'} category is planned under ${c.name} in ${f.name}`); }
     }
     // Money of a later year is spent now only when it is there and no other phase of this year needs it.
     if (!priceOnly) {
@@ -176,7 +176,7 @@ const needsOf = (x: Loaded, next: Plan, m: { working: number; reserve: number })
 const draftOut = (d: Doc | null, ctx: OrgContext, p: Obj, approveHere: boolean) => { if (!d) return null; const t = planTurn(ctx, d.data, p, approveHere); return { id: d.id, status: str(d.data.status), plan: readPlan(d.data.plan), byName: str(d.data.byName), mine: str(d.data.by) === ctx.uid, sentAt: str(d.data.sentAt), why: Array.isArray(d.data.why) ? d.data.why.map(str) : [], over: Number(d.data.over) || 0, reserve: Number(d.data.reserve) || 0, note: str(d.data.note), returnReason: str(d.data.returnReason), returnedByName: str(o(d.data.returned).byName), steps: objs(d.data.steps).map((s) => ({ level: str(s.level), positionTitle: str(s.positionTitle), status: str(s.status), byName: str(s.byName) })), history: objs(d.data.history).slice(-30).reverse(), turn: t.turn, waits: t.why, override: t.override, baseRev: Number(d.data.baseRev) || 0 }; };
 export type PlanDraft = NonNullable<ReturnType<typeof draftOut>>;
 
-const LIST = ['reasons', 'costs', 'controls', 'activities'] as const;
+const LIST = ['costs', 'controls', 'activities'] as const;
 
 async function save(ctx: OrgContext, key: string, prior: Doc | null, patch: Obj, action: string, note: string, p: Obj, override = false): Promise<void> {
     const now = nowIso(), data = { ...(prior?.data ?? { projectId: key.split('__')[0], createdAt: now }), projectName: str(p.name), nodeId: str(p.nodeId), currency: str(p.currency), ...testMark(ctx, false, p), ...patch, updatedAt: now, history: [...objs(prior?.data.history), { at: now, by: ctx.uid, byName: nameOfUser(ctx.me), action, note: note.slice(0, 600), override }].slice(-150) } as Fields;
@@ -214,7 +214,7 @@ export const prjPlanRoutes = {
             const next = readPlan(ctx.body.plan); try { settlePlan(x.lists.lists, next, x.plan); } catch (e) { return bad(e); }
             const touched = x.written ? closedTouched(x.plan, next) || (phase ? outsidePhase(x.plan, next, phase) : '') : ''; if (touched) throw new HttpError(409, touched);
             const keep = s === 'returned';
-            await save(ctx, key, prior, { status: keep ? 'returned' : 'draft', phase, plan: { ...next, rev: x.plan.rev } as unknown as Fields, baseRev: x.plan.rev, by: ctx.uid, byName: nameOfUser(ctx.me), ...(keep ? {} : { steps: [], returned: null, returnReason: '' }) }, 'plan saved', `${next.phases.length} phases, ${next.costs.length + next.controls.length} milestones, ${next.activities.length} activities, ${next.items.length} items`, x.p);
+            await save(ctx, key, prior, { status: keep ? 'returned' : 'draft', phase, plan: { ...next, rev: x.plan.rev } as unknown as Fields, baseRev: x.plan.rev, by: ctx.uid, byName: nameOfUser(ctx.me), ...(keep ? {} : { steps: [], returned: null, returnReason: '' }) }, 'plan saved', `${next.phases.length} phases, ${next.costs.length + next.controls.length} milestones, ${next.activities.length} activities, ${next.items.length} purchase lines`, x.p);
             await settleAsks(ctx, x, next);
             const m = await moneyOf(ctx, x), { rules } = await budgetRules(ctx.orgId);
             return { ok: true, id: key, gaps: planGaps(next, rules), notes: planNotes(next), needs: needsOf(x, next, m) };
@@ -308,17 +308,17 @@ export const prjPlanRoutes = {
             return { ok: true };
         }),
     ],
-    // An item that fits no group. The people of Projects setup add the group or say which one to use.
+    // A purchase line that fits no category. The people of Projects setup add the category or say which one to use.
     'POST /api/org/prj/plan/ask': [
         orgRoute('org.prj.plan.ask', 'PRJ.idea', async (ctx) => {
             requireProjects(ctx); const b = ctx.body, act = str(b.action), now = nowIso();
             if (act === 'answer') {
                 if (!can(ctx, 'PRJ.setup')) throw new HttpError(403, 'Projects setup answers this.'); const id = str(b.id), doc = ASK.test(id) ? await getDoc(`${root(ctx.orgId)}/prj_list_requests/${id}`) : null; if (!doc || str(doc.data.status) !== 'open') throw new HttpError(409, 'This was answered already.');
-                const note = reason(b, 'Say which group to use'); if (!(await writeDoc(`${root(ctx.orgId)}/prj_list_requests/${id}`, { ...doc.data, status: 'answered', answer: note, answeredBy: ctx.uid, answeredByName: nameOfUser(ctx.me), updatedAt: now }, { updateTime: doc.updateTime }))) throw new HttpError(409, 'Someone else answered meanwhile.'); await record(ctx, 'org.prj.plan.group_answered', id, note); return { ok: true };
+                const note = reason(b, 'Say which category to use'); if (!(await writeDoc(`${root(ctx.orgId)}/prj_list_requests/${id}`, { ...doc.data, status: 'answered', answer: note, answeredBy: ctx.uid, answeredByName: nameOfUser(ctx.me), updatedAt: now }, { updateTime: doc.updateTime }))) throw new HttpError(409, 'Someone else answered meanwhile.'); await record(ctx, 'org.prj.plan.group_answered', id, note); return { ok: true };
             }
             if (act === 'list') return { rows: (await listDocs(`${root(ctx.orgId)}/prj_list_requests`)).filter((d) => can(ctx, 'PRJ.setup') || str(d.data.by) === ctx.uid).map((d) => ({ id: d.id, project: str(d.data.projectId), projectName: str(d.data.projectName), name: str(d.data.name), what: str(d.data.what), status: str(d.data.status), byName: str(d.data.byName), answer: str(d.data.answer), at: str(d.data.createdAt) })).sort((a, c) => c.at.localeCompare(a.at)) };
-            const x = await open(ctx, b.project), item = str(b.item), what = reason({ note: b.what }, 'Say which group is missing'); if (!x.isLead && !x.mine.length && !x.alone) throw new HttpError(403, 'The project team asks for a group.');
-            const id = `${x.doc.id}__${item}`; if (!ASK.test(id)) throw new HttpError(400, 'Choose the item.'); const prior = await getDoc(`${root(ctx.orgId)}/prj_list_requests/${id}`);
+            const x = await open(ctx, b.project), item = str(b.item), what = reason({ note: b.what }, 'Say which category is missing'); if (!x.isLead && !x.mine.length && !x.alone) throw new HttpError(403, 'The project team asks for a category.');
+            const id = `${x.doc.id}__${item}`; if (!ASK.test(id)) throw new HttpError(400, 'Choose the purchase line.'); const prior = await getDoc(`${root(ctx.orgId)}/prj_list_requests/${id}`);
             await writeDoc(`${root(ctx.orgId)}/prj_list_requests/${id}`, { projectId: x.doc.id, projectName: str(x.p.name), item, name: str(b.name).slice(0, 160), what, status: 'open', answer: '', by: ctx.uid, byName: nameOfUser(ctx.me), createdAt: now, updatedAt: now, ...testMark(ctx, false, x.p) } as Fields, prior ? { updateTime: prior.updateTime } : { exists: false });
             await record(ctx, 'org.prj.plan.group_asked', id, what); return { ok: true };
         }),
@@ -357,7 +357,7 @@ export const prjStepRoutes = {
                 for (const f of x.plan.phases) {
                     const k = x.plan.controls.filter((c) => c.phase === f.id && c.check && !c.done).sort((a, b) => a.code.localeCompare(b.code))[0], money = phaseMoney(x.plan, f.id), here = mine.filter((b) => b.phase === f.id), ordered = r2(here.filter((b) => b.orderId).reduce((s, b) => s + b.amount, 0));
                     if (x.approved && k && f.status !== 'closed' && (x.written || f.id === 'F1')) { const asked = str(p.status) === 'gate_review' && str(gate.control) === k.id; steps.push({ ...base, kind: 'check', name: k.name, check: k.check, phase: f.name, who: asked ? sponsor || 'Sponsor' : f.owner?.name || manager, waiting: asked, since: asked ? str(gate.requestedAt) : '' }); }
-                    phases.push({ ...base, id: f.id, name: f.name, reason: lists.lists.reasons.find((e) => e.code === f.reason)?.name ?? '', start: f.start, end: f.end, status: f.status, owner: f.owner?.name ?? '', ownerState: accepted(f) ? 'accepted' : f.owner?.status === 'declined' || f.owner?.manager.status === 'declined' ? 'declined' : f.owner ? 'asked' : 'none', money, ordered, paid: r2(here.filter((b) => b.step === '').reduce((s, b) => s + b.amount, 0)), progress: phaseProgress(x.plan, f.id), planned: plannedProgress(x.plan, f.id, t), late: f.status !== 'closed' && f.end < t, years: Object.entries(yearsOf(x.plan, f, rules.startMonth)).map(([fy, v]) => ({ fy: yearLabel(Number(fy), rules.startMonth), amount: v })), controls: x.plan.controls.filter((c) => c.phase === f.id).map((c) => ({ id: c.id, name: c.name, step: c.step, date: c.date, done: c.step ? here.length > 0 && here.every((b) => b.reached > STEP_KEYS.indexOf(c.step as never)) : !!c.done, count: c.step ? here.length : 0, reached: c.step ? here.filter((b) => b.reached > STEP_KEYS.indexOf(c.step as never)).length : 0 })) });
+                    phases.push({ ...base, id: f.id, name: f.name, start: f.start, end: f.end, status: f.status, owner: f.owner?.name ?? '', ownerState: accepted(f) ? 'accepted' : f.owner?.status === 'declined' || f.owner?.manager.status === 'declined' ? 'declined' : f.owner ? 'asked' : 'none', money, ordered, paid: r2(here.filter((b) => b.step === '').reduce((s, b) => s + b.amount, 0)), progress: phaseProgress(x.plan, f.id), planned: plannedProgress(x.plan, f.id, t), late: f.status !== 'closed' && f.end < t, years: Object.entries(yearsOf(x.plan, f, rules.startMonth)).map(([fy, v]) => ({ fy: yearLabel(Number(fy), rules.startMonth), amount: v })), controls: x.plan.controls.filter((c) => c.phase === f.id).map((c) => ({ id: c.id, name: c.name, step: c.step, date: c.date, done: c.step ? here.length > 0 && here.every((b) => b.reached > STEP_KEYS.indexOf(c.step as never)) : !!c.done, count: c.step ? here.length : 0, reached: c.step ? here.filter((b) => b.reached > STEP_KEYS.indexOf(c.step as never)).length : 0 })) });
                     for (const c of x.plan.costs) { const q = partOf(c, f.id); if (q) cells.push({ ...base, phase: f.id, phaseName: f.name, milestone: c.id, name: c.name, group: lists.lists.costs.find((e) => e.code === c.category)?.name ?? c.name, money: q.amount, used: used[`${c.id}|${f.id}`] ?? 0, ordered: r2(here.filter((b) => b.milestone === c.id && b.orderId && !['po', 'po_ok'].includes(b.step)).reduce((s, b) => s + b.amount, 0)), paid: r2(here.filter((b) => b.milestone === c.id && b.step === '').reduce((s, b) => s + b.amount, 0)), progress: milestoneProgress(x.plan, c, f.id), start: q.start, end: q.end, late: f.status !== 'closed' && !!q.end && q.end < t && milestoneProgress(x.plan, c, f.id) < 100 }); }
                 }
             }
