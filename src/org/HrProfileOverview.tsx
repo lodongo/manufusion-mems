@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
-import {BriefcaseBusiness, Building2, ChevronRight, GraduationCap, IdCard, MapPin, Target, UserRound, UserRoundCheck, Users} from 'lucide-react';
+import {Bar} from './HrCapability';
+import {BriefcaseBusiness, Building2, ChevronRight, Gauge, GraduationCap, IdCard, MapPin, Target, UserRound, UserRoundCheck, Users} from 'lucide-react';
 import type {LucideIcon} from 'lucide-react';
 import type {SkillFit} from './HrRoleSkillFit';
 import {profileQualification,profileWorkplace,showReporteesCard,type EducationHeadline,type OperatingUnit} from './hrProfileSummary';
@@ -24,8 +25,9 @@ function Detail({label,value,subtitle,Icon,tone}:{label:string;value?:string;sub
 }
 
 export default function HrProfileOverview({
- profile,selfView,qualification,reportees,deployments,fit,canSeeSkills,canOpenRequiredSkills,onRequiredSkills,onReportees,
+ profile,selfView,qualification,reportees,deployments,fit,canSeeSkills,canOpenRequiredSkills,onRequiredSkills,onReportees,capability,onCapability,
 }:{
+ /** Undefined where the reader may not see it, null before the first assessment. */ capability?:{percent:number;confirmed:boolean;target:number;month:number;kpiPercent:number|null}|null;onCapability?:()=>void;
  profile:HrOverviewProfile;selfView:boolean;qualification:EducationHeadline;reportees:number;deployments:HrDeployment[];fit?:SkillFit|null;
  canSeeSkills:boolean;canOpenRequiredSkills:boolean;onRequiredSkills:()=>void;onReportees:()=>void;
 }){
@@ -93,13 +95,24 @@ export default function HrProfileOverview({
      {profile.directManager?.status==='unconfigured'&&<span className="hr-card__manager-role">Configure the reporting role in HR05</span>}
     </div>
    </div>
+   {capability!==undefined&&onCapability&&<button type="button" onClick={onCapability} className="hr-card__skills hr-card__skills--compact w-full text-left">
+    <span className="hr-card__skills-icon"><Gauge size={19} aria-hidden="true"/></span>
+    <span className="hr-card__skills-body">
+     <span className="hr-card__skills-title block">Capability score</span>
+     <span className="hr-card__skills-copy block"><strong className="hr-card__skills-result">{capability?capability.percent+'%':'Not assessed yet'}</strong>
+      {capability&&<span className="hr-card__skills-note">{' · '+(capability.confirmed?'confirmed':'not confirmed yet')+' · target '+capability.target+'%'+(capability.kpiPercent===null?'':' · KPIs '+capability.kpiPercent+'%')}</span>}
+     </span>
+     {capability&&<span className="mt-2 block"><Bar value={capability.percent} target={capability.target} soft={!capability.confirmed}/></span>}
+    </span>
+    <ChevronRight size={19} aria-hidden="true" className="shrink-0"/>
+   </button>}
    {canSeeSkills&&<div className="hr-card__skills hr-card__skills--compact">
     <span className="hr-card__skills-icon"><Target size={19} aria-hidden="true"/></span>
     <div className="hr-card__skills-body">
      <h3 className="hr-card__skills-title">Required skills</h3>
-     <p className="hr-card__skills-copy"><strong className="hr-card__skills-result">{percentage===null?'Not configured':percentage+'% fit'}</strong>
-      <span className="hr-card__skills-note">{percentage===null?' · Role skills not set':
-       ' · '+(fit?.confirmed||0)+'/'+(fit?.required||0)+' manager verified'}</span>
+     <p className="hr-card__skills-copy"><strong className="hr-card__skills-result">{percentage===null?'All unverified':percentage+'% verified'}</strong>
+      <span className="hr-card__skills-note">{percentage===null?' · see the skills of the role':
+       ' · '+(fit?.confirmed||0)+'/'+(fit?.required||0)+' by the manager'}</span>
      </p>
     </div>
     {canOpenRequiredSkills&&<button type="button" onClick={onRequiredSkills}

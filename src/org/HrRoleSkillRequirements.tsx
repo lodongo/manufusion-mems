@@ -77,7 +77,7 @@ export default function HrRoleSkillRequirements({
       <div className="min-w-0 flex-1 space-y-1">
        <div className="flex flex-wrap items-center gap-2"><strong className="break-words text-sm">{skill?.name||code}</strong>
         <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${approved?'bg-emerald-500/10 text-emerald-700':awaiting?'bg-amber-500/10 text-amber-700':'bg-brand/10 text-brand'}`}>
-         {approved?'Confirmed':awaiting?'Awaiting manager':enabled?'Not yet confirmed':'Catalogue unavailable'}
+         {approved?'Confirmed':awaiting?'Awaiting manager':enabled?'Unverified':'Catalogue unavailable'}
         </span>
        </div>
        <p className="break-all font-mono text-xs text-muted">{code}</p>

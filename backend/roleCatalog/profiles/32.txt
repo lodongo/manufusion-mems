@@ -77,9 +77,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients scanned or treated on schedule
 K02|Work accepted the first time
 K03|Repeat work needed after performing transcranial magnetic stimulation
@@ -172,9 +184,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients scanned or treated on schedule
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -269,9 +293,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients scanned or treated on schedule
 K02|Repeat work needed after choosing the lowest useful dose
 K03|Cost and time against the job plan
@@ -360,9 +396,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients scanned or treated on schedule
 K02|Repeat work needed after alerting the doctor to urgent findings
 K03|Cost and time against the job plan
@@ -448,9 +496,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients scanned or treated on schedule
 K02|Work accepted the first time
 K03|Repeat work needed after disinfecting machines and water system
@@ -539,9 +599,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Results reported within the target time
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -626,9 +698,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Results reported within the target time
 K02|Work accepted the first time
 K03|Repeat work needed after running control samples
@@ -725,9 +809,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Prescriptions prepared without error
 K02|Repeat work needed after ensuring the appropriate supply in pharmacy
 K03|Cost and time against the job plan
@@ -803,9 +899,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Prescriptions prepared without error
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -896,9 +1004,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Prescriptions prepared without error
 K02|Work accepted the first time
 K03|Repeat work needed after keeping controlled medicine registers
@@ -981,9 +1101,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices delivered and fitted first time
 K02|Work accepted the first time
 K03|Repeat work needed after producing impressions for ear moulds
@@ -1069,9 +1201,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices delivered and fitted first time
 K02|Work accepted the first time
 K03|Repeat work needed after instructing patients on supportive devices
@@ -1155,9 +1299,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Devices delivered and fitted first time
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -1247,9 +1403,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Care tasks completed in the shift
 K02|Repeat work needed after reporting changes to the registered nurse
 K03|Cost and time against the job plan
@@ -1338,9 +1506,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Care tasks completed in the shift
 K02|Repeat work needed after treating minor illness and wounds
 K03|Cost and time against the job plan
@@ -1430,9 +1610,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Mothers visited and referred in time
 K02|Repeat work needed after providing pre-natal care
 K03|Cost and time against the job plan
@@ -1510,9 +1702,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Mothers visited and referred in time
 K02|Work accepted the first time
 K03|Repeat work needed after cleaning instruments
@@ -1599,9 +1803,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Mothers visited and referred in time
 K02|Repeat work needed after supporting mothers before, during and after birth
 K03|Cost and time against the job plan
@@ -1683,9 +1899,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients improved or referred
 K02|Work accepted the first time
 K03|Repeat work needed after follow-uping on healthcare users' treatment
@@ -1760,9 +1988,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients improved or referred
 K02|Repeat work needed after referring serious illness to health workers
 K03|Cost and time against the job plan
@@ -1840,9 +2080,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients improved or referred
 K02|Repeat work needed after examining sprains and simple fractures
 K03|Cost and time against the job plan
@@ -1928,9 +2180,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals attended and conception or recovery rate
 K02|Repeat work needed after monitoring the welfare of animals
 K03|Cost and time against the job plan
@@ -2023,9 +2287,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals attended and conception or recovery rate
 K02|Repeat work needed after supporting veterinary diagnostic imaging procedures
 K03|Cost and time against the job plan
@@ -2112,9 +2388,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals attended and conception or recovery rate
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -2197,9 +2485,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals attended and conception or recovery rate
 K02|Work accepted the first time
 K03|Repeat work needed after applying animal hygiene practices
@@ -2283,9 +2583,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals attended and conception or recovery rate
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -2380,9 +2692,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals attended and conception or recovery rate
 K02|Repeat work needed after providing support to veterinary clients
 K03|Cost and time against the job plan
@@ -2471,9 +2795,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals attended and conception or recovery rate
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -2566,9 +2902,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients seated on time with instruments ready
 K02|Repeat work needed after preparing patients for dental treatment
 K03|Cost and time against the job plan
@@ -2651,9 +2999,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients seated on time with instruments ready
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -2745,9 +3105,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records coded and available on request
 K02|Response time to clinicians, insurers and patients
 K03|Records found complete at audit
@@ -2823,9 +3195,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records coded and available on request
 K02|Repeat work needed after following clinical guidelines
 K03|Cost and time against the job plan
@@ -2921,9 +3305,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records coded and available on request
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -3003,9 +3399,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records coded and available on request
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -3087,9 +3495,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records coded and available on request
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -3175,9 +3595,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Households visited and referrals completed
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -3261,9 +3693,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Households visited and referrals completed
 K02|Repeat work needed after adapting teaching to target group
 K03|Cost and time against the job plan
@@ -3353,9 +3797,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Households visited and referrals completed
 K02|Work accepted the first time
 K03|Repeat work needed after teaching hygiene, nutrition and vaccination
@@ -3450,9 +3906,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Glasses delivered and accepted first time
 K02|Work accepted the first time
 K03|Repeat work needed after dispensing corrective lenses
@@ -3539,9 +4007,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Glasses delivered and accepted first time
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -3627,9 +4107,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sessions completed as prescribed
 K02|Repeat work needed after discussing the medical history of the healthcare user
 K03|Cost and time against the job plan
@@ -3725,9 +4217,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sessions completed as prescribed
 K02|Work accepted the first time
 K03|Repeat work needed after providing information on the effects of physiotherapy
@@ -3810,9 +4314,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sessions completed as prescribed
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -3899,9 +4415,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sessions completed as prescribed
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -3997,9 +4525,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients prepared on time
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -4086,9 +4626,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Patients prepared on time
 K02|Work accepted the first time
 K03|Repeat work needed after assisting in minor procedures
@@ -4099,6 +4651,9 @@ K07|Own assessment and learning plan kept current
 =3257-001|TEC|QUAL|3122-033;1213-010|3257-012;3257-010;3257-007;3257-011|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To carry out investigations to ensure that areas, organizations and companies comply with environmental and public health legislation, so that inspections, reports and closed actions can be relied on.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,17,18;N079:1,2,3,4,13,14,15,16,17,18;N080:3,4,13,14,15,16,17,18;N098:5,6,7,8,9,10,11,12,13,14,15,16,18
+D10|@QLT1
+D11|@QLT2
+D12|@QLT3
 D01|Address public health issues|Promote healthy practices and behaviours to ensure that populations stay healthy.
 D02|Perform environmental investigations|Perform environmental investigations as required, checking regulatory proceedings, possible legal actions or other types of complaint.
 D03|Contribute to public health campaigns|Contribute to local or national public health campaigns by evaluating health priorities, the government changes in regulations and advertising the new trends in relation to health care and prevention.
@@ -4174,9 +4729,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -4187,6 +4754,9 @@ K07|Own assessment and learning plan kept current
 =3257-002|TEC|SAFE|1213-010|3257-003;2263-002;3257-011;2423-003|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To ensure food industry practices comply with the regulatory norms, keeping performance, safety and cost under control.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:3,4,7,8,17,18,19,20;N079:1,2,3,4,7,8,13,14,17,18;N080:13,14;N098:11,12,13,14,15,16
+D12|@HSE1
+D13|@HSE2
+D14|@HSE3
 D01|Perform strategic planning in the food industry|Develop and coordinate plans of action in the food industry to assure that quality and deadlines are met in time.
 D02|Participate as observer in different types of audits in the food sector|Participate as an observer in audits for efficiency, safety, environmental, quality, and food safety on a regular basis.
 D03|Work independently in service of a food production process|Work individually as an important element in service of a food production process. This function is executed individually with little or no supervision or collaboration with colleagues.
@@ -4269,9 +4839,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Work accepted the first time
 K03|Repeat work needed after applying food technology principles
@@ -4282,6 +4864,9 @@ K07|Own assessment and learning plan kept current
 =3257-003|TEC|QUAL|3122-033;1213-010|3257-012;3257-002;3257-010;3257-011|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To carry out inspections in food processing environments from a food safety standpoint, keeping performance, safety and cost under control.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:3,4,5,6,13,14,17,18;N079:1,2,3,4,7,8,13,14,17,18;N080:13,14;N098:11,12,13,14,15,16
+D14|@QLT1
+D15|@QLT2
+D16|@QLT3
 D01|Manage the use of additives in food manufacturing|Managing the use of additives or preservatives for food.
 D02|Work in cold environments|Work in cold storage and deep freeze facilities. Cooling rooms are around 0°C. Resist temperatures of-18°C in meat processing freezer facilities as required by law, except for the slaughterhouse, where room working temperatures are below 12°C by law.
 D03|Perform inspection analysis|Investigate and report on inspection procedures, techniques, equipment and materials.
@@ -4365,9 +4950,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -4378,6 +4975,9 @@ K07|Own assessment and learning plan kept current
 =3257-004|TEC|SAFE|3122-029;1321-020|3257-006;3257-005;3257-001;3122-012|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To conduct controls in companies to ensure they comply with waste and environmental regulations, keeping performance, safety and cost under control.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,7,8,17,18,19,20;N079:1,2,3,4,7,8,9,10,13,14,17,18;N080:3,4,5,6,7,8,11,12,13,14;N098:9,10,11,12,13,14,15,16
+D09|@HSE1
+D10|@HSE2
+D11|@HSE3
 D01|Issue penalties to violators of the sanitation code|Distribute penalties to facilities that violate the sanitation code or water quality regulations.
 D02|Label samples|Label raw material/product samples for laboratory checks, according to implemented quality system.
 D03|Collect samples for analysis|Collect samples of materials or products for laboratory analysis.
@@ -4451,9 +5051,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -4464,6 +5076,9 @@ K07|Own assessment and learning plan kept current
 =3257-005|TEC|QUAL|3122-033;1213-010|3257-006;3257-004;3257-001;2145-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To inspect facilities which handle hazardous materials to ensure compliance to health and safety regulations, and hazardous materials handling legislation, so that problems are found early and solved for good.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:17,18;N079:1,2,3,4,7,8,13,14,17,18,19,20;N080:3,4,5,6,7,8,9,10,13,14;N098:9,10,11,12,13,14,15,16
+D10|@QLT1
+D11|@QLT2
+D12|@QLT3
 D01|Advise on chemical use reduction|Provide advice to reduce the use of chemicals such as pesticides, the emissions of various chemical substances to limit their impact on the environment, as well as shorten their risk for people. Keep up to date with regulations and policies in the field.
 D02|Carry out environmental audits|Use equipment to measure various environmental parameters in order to identify environmental problems and investigate manners in which they can be resolved. Perform inspections in order to ensure compliance with environmental legislation.
 D03|Perform risk analysis|Identify and assess factors that may jeopardize the success of a project or threaten the organization's functioning. Implement procedures to avoid or minimize their impact.
@@ -4536,9 +5151,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -4549,6 +5176,9 @@ K07|Own assessment and learning plan kept current
 =3257-006|TEC|SAFE|3122-029;1321-020|3257-005;3257-004;3116-005;3122-012|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To inspect industrial sites to ensure they adhere to waste disposal legislation, and inspect their equipment to see if it is operational and functions according to regulations, with proven methods and clear records.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,17,18,19,20;N079:1,2,3,4,7,8,9,10,13,14,17,18;N080:3,4,5,6,7,8,11,12,13,14;N098:11,12,13,14,15,16
+D09|@HSE1
+D10|@HSE2
+D11|@HSE3
 D01|Inspect industrial equipment|Inspect equipment used during industrial activities such as manufacturing or construction equipment in order to ensure that the equipment complies with health, safety, and environmental legislation.
 D02|Carry out environmental audits|Use equipment to measure various environmental parameters in order to identify environmental problems and investigate manners in which they can be resolved. Perform inspections in order to ensure compliance with environmental legislation.
 D03|Inspect freight|Inspect, document, and manage freight shipments; verify that all content complies with national, international and local regulations.
@@ -4619,9 +5249,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Work accepted the first time
 K03|Repeat work needed after inspecting compliance with hazardous waste regulations
@@ -4632,6 +5274,9 @@ K07|Own assessment and learning plan kept current
 =3257-007|TEC|QUAL|3122-033;1213-010|3257-010;3257-001;3257-009;3257-011|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To perform workplace audits to ensure compliance with government and environment legislation, keeping performance, safety and cost under control.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,17,18;N079:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N080:3,4,13,14;N098:9,10,11,12,13,14,15,16,18
+D09|@QLT1
+D10|@QLT2
+D11|@QLT3
 D01|Conduct workplace audits|Conduct work site audits and inspections in order to ensure compliance with rules and regulations.
 D02|Prepare audit activities|Prepare an audit plan including both pre-audits and certification audits. Communicate with the different processes in order to implement the improvement actions that lead to certification.
 D03|Adhere to OHSAS 18001|Know and follow the standards of Occupational Health and Safety Management Systems. Strive to implement practices that reduce the risk of accidents in the workplace.
@@ -4707,9 +5352,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -4720,6 +5377,9 @@ K07|Own assessment and learning plan kept current
 =3257-008|TEC|QUAL|3122-033;1213-010|3257-007;3257-012;3257-010;3122-012|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To visit healthcare facilities to ensure proper care is given to all patients in accordance with legal requirements, keeping performance, safety and cost under control.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:17,18;N079:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N080:13,14;N098:3,4,9,10,11,12,13,14,15,16,18
+D09|@QLT1
+D10|@QLT2
+D11|@QLT3
 D01|Examine healthcare facility|Ensure compliance of healthcare institutions with related regulations. Inspect the physical site and the legal paperwork such as certificates, permits and licenses.
 D02|Conduct workplace audits|Conduct work site audits and inspections in order to ensure compliance with rules and regulations.
 D03|Provide guidance on infectious disease|Advise people who have come into contact with potentially infected persons on where to get tested and what are the recommended safety measures required to prevent the spread of diseases. It includes communication via phone or face-to-face.
@@ -4792,9 +5452,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -4805,6 +5477,9 @@ K07|Own assessment and learning plan kept current
 =3257-009|TEC|QUAL|3122-033;1213-010|3257-007;3257-010;3257-001;3122-012|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To be responsible for maintaining safety standards, reducing risk to company, staff and customers and achieving industry standards, with proven methods and clear records.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:13,14,17,18;N079:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N080:3,4,13,14,19,20;N098:3,4,9,10,11,12,13,14,15,16,18
+D09|@QLT1
+D10|@QLT2
+D11|@QLT3
 D01|Manage vehicle cleaning plan|Manage a vehicle cleaning plan; implement quality assurance and set cleaning standards; look after materials and equipment; comply with the fleet health and safety principles.
 D02|Adhere to OHSAS 18001|Know and follow the standards of Occupational Health and Safety Management Systems. Strive to implement practices that reduce the risk of accidents in the workplace.
 D03|Prepare audit activities|Prepare an audit plan including both pre-audits and certification audits. Communicate with the different processes in order to implement the improvement actions that lead to certification.
@@ -4880,9 +5555,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -4893,6 +5580,9 @@ K07|Own assessment and learning plan kept current
 =3257-010|TEC|QUAL|3122-033;1213-010|3257-007;3257-009;3257-001;3257-011|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To investigate the implementation and application of labour standards and policies in a workplace, so that problems are found early and solved for good.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6;N079:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N080:13,14;N098:3,4,9,10,11,12,13,14,15,16,18
+D09|@QLT1
+D10|@QLT2
+D11|@QLT3
 D01|Conduct workplace audits|Conduct work site audits and inspections in order to ensure compliance with rules and regulations.
 D02|Monitor organization climate|Monitor the work environment and the behaviour of employees in an organization to assess how the organization culture is perceived by the employees and identify the factors which influence behaviour and which may facilitate a positive work environment.
 D03|Advise on organizational culture|Advise organizations on their internal culture and work environment as experienced by employees, and the factors which may influence the behaviour of employees.
@@ -4964,9 +5654,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Work accepted the first time
 K03|Repeat work needed after monitoring employee's health
@@ -4977,6 +5679,9 @@ K07|Own assessment and learning plan kept current
 =3257-011|TEC|SAFE|1213-010|3257-014;3257-010;2263-003;2423-003|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To check safety, investigate incidents and train workers, so that problems are found early and solved for good.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,17,18;N079:1,2,3,4,13,14,15,16,17,18,19,20;N080:7,8;N098:3,4,9,10,11,12,13,14,15,16,18
+D10|@HSE1
+D11|@HSE2
+D12|@HSE3
 D01|Inspect work areas and equipment
 D02|Investigate incidents and near misses
 D03|Give safety training and toolbox talks
@@ -5051,9 +5756,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -5064,6 +5781,9 @@ K07|Own assessment and learning plan kept current
 =3257-012|TEC|QUAL|3122-033;1213-010|3257-001;3257-003;3257-010;3122-012|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To inspect hygiene of premises, food and water, keeping performance, safety and cost under control.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,15,16,19,20;N079:1,2,3,4,7,8,13,14,15,16,17,18;N080:3,4,7,8;N098:5,6,9,10,11,12,13,14,15,16,18
+D17|@QLT1
+D18|@QLT2
+D19|@QLT3
 D01|Inspect food premises, water and markets
 D02|Take samples and close unsafe premises
 D03|Investigate food poisoning
@@ -5150,9 +5870,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -5163,6 +5895,9 @@ K07|Own assessment and learning plan kept current
 =3257-013|TEC|SAFE|1213-010|3257-006;3257-011;3257-005;3115-029|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To control permits for hazardous work, with proven methods and clear records.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:15,16,17,18,19,20;N079:1,2,3,4,13,14,17,18,19,20;N080:3,4,7,8;N098:3,4,9,10,11,12,13,14,15,16,18
+D14|@HSE1
+D15|@HSE2
+D16|@HSE3
 D01|Issue and close permits for hazardous work
 D02|Check isolation and gas tests
 D03|Prevent conflicts between jobs
@@ -5245,9 +5980,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -5258,6 +6005,9 @@ K07|Own assessment and learning plan kept current
 =3257-014|TEC|SAFE|1213-010|3257-011;3112-010;3112-009;2423-003|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To check fire prevention and lead drills, keeping performance, safety and cost under control.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,15,16,17,18;N079:1,2,3,4,7,8,13,14,15,16,17,18;N080:3,4,7,8;N098:5,6,13,14,15,16
+D17|@HSE1
+D18|@HSE2
+D19|@HSE3
 D01|Inspect extinguishers, alarms and exits
 D02|Lead fire drills and wardens
 D03|Control hot work and fire load
@@ -5342,9 +6092,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Inspections completed and actions closed
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -5352,6 +6114,102 @@ K04|Own results within limits for safety law, checklists and evidence
 K05|Lower loss from repeat findings and overdue actions in own work
 K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
+=3257-015|SUV|SAFE|1213-027|4321-011;3323-013;3512-006|2263-003;3257-011
+O|To lead a safety, health and environment team at work, share and check its tasks, and reach the target of each day safely and correctly.
+*|M110:5,6,13,14,15,16,17,18;N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:3,4,5,6,7,8,9,10,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12,19,20;N028:11,12;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N069:5,6,11,12,13,14,15,16,17,18;N078:3,4,17,18;N079:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N080:3,4,13,14,15,16;N082:5,6,9,10,11,12;N128:9,10,15,16,17,18
+~out=risk assessments, inspections and prevention programmes|meas=recordable incident rate and actions closed|haz=chemicals, noise, machinery, fire and work at height|qual=safety law, exposure limits and audit findings|cost=protective equipment, monitoring and incident cost|loss=repeat incidents and overdue actions|env=emissions, spills and hazardous waste|ppl=workers, supervisors, contractors and inspectors
+D07|@HSE1
+D08|@HSE2
+D09|@HSE3
+D01|Share the tasks of the day in the team|Match them with skill and load, and explain what matters today.
+D02|Check the work of the team while it is done|Correct early and confirm the result.
+D03|Help with difficult tasks in safety, health and environment|Show the way and stay until it works.
+D04|Train new members of the team|Explain the steps and check until they work alone.
+D05|Keep attendance, hours and records of the team|Check them before the end of the day.
+D06|Pass on problems and ideas of the team|Give facts and bring back the answer.
+X01|Leading a team at work|Sharing tasks, feedback, fairness and simple conflict solving.
+X02|Coaching on the job|Explain, show, let do and check.
+X03|Health and safety in the workplace|The body of rules, procedures and regulations related to safety, health and welfare of people in their workplace.
+X04|Health and safety regulations|Necessary health, safety, hygiene and environmental standards and legislation rules in the sector of particular activity.
+X05|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+X06|Framework for a safety management system|The different types of content in a framework for a safety management system, which should include safety policy and objectives, safety risk management, safety assurance, and safety promotion.
+X07|Environmental legislation|The environmental policies and legislation applicable in a certain domain.
+X08|Organizational resilience|The strategies, methods and techniques that increase the organization's capacity to protect and sustain the services and operations that fulfil the organizational mission and create lasting values by effectively addressing the combined issues of security, preparedness, risk and disaster recovery.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@SAFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@SAFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@SAFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@SAFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@SAFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@SAFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@SAFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
+W01|@W1
+W02|@W2
+W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
+K01|Target of the team reached each day
+K02|Correct work at the first check
+K03|Tasks finished in the agreed time
+K04|Attendance and punctuality of the team
+K05|New members who work alone on time
 =3258-001|TEC|HEAL|~Ambulance station manager;1349-029|3258-003;3258-002;2240-002;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To use emergency vehicles to respond to medical emergencies and support the work of paramedics, move patients safely, take note of changes in the patient's vital signs and report to the paramedics in, so that emergency care and safe patient transport can be relied on.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,7,8,9,10,15,16;N095:1,2,5,6,9,10,13,14,15,16,17,18,19,20;N128:1,2,3,4,7,8,11,12,15,16
@@ -5431,9 +6289,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Response time and care given on the way
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -5533,9 +6403,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Response time and care given on the way
 K02|Repeat work needed after delegating emergency care
 K03|Cost and time against the job plan
@@ -5617,9 +6499,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Response time and care given on the way
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -5706,9 +6600,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients attended and results recorded
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -5794,9 +6700,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients attended and results recorded
 K02|Work accepted the first time
 K03|Repeat work needed after deciding upon a psychotherapeutic approach
@@ -5881,9 +6799,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients attended and results recorded
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -5967,9 +6897,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients attended and results recorded
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -6055,9 +6997,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients attended and results recorded
 K02|Work accepted the first time
 K03|Repeat work needed after preparing infant formulae
@@ -6141,9 +7095,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients attended and results recorded
 K02|Repeat work needed after carrying out invasive cardiovascular procedures
 K03|Cost and time against the job plan
@@ -6221,9 +7187,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients attended and results recorded
 K02|Repeat work needed after providing protective equipment against infectious diseases
 K03|Cost and time against the job plan
@@ -6319,9 +7297,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients attended and results recorded
 K02|Repeat work needed after counselling clients before and after testing
 K03|Cost and time against the job plan
@@ -6406,9 +7396,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients attended and results recorded
 K02|Repeat work needed after assisting the anaesthetist in theatre
 K03|Cost and time against the job plan

@@ -73,9 +73,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Orders ready within minutes
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -160,9 +172,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Orders ready within minutes
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -250,9 +274,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Orders ready within minutes
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -338,9 +374,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clean dishes and prepared items on time
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -420,9 +468,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clean dishes and prepared items on time
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported

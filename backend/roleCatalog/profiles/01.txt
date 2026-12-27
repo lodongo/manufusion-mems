@@ -79,9 +79,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Reject, rework or complaint rate of the team
 K03|Attendance, turnover and skills cover
@@ -170,9 +182,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Overtime and material use against the standard
 K03|Injuries and overdue safety actions in the team
@@ -261,9 +285,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -351,9 +387,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Leadership succession and staff engagement
 K03|Trust and satisfaction of unit members, allied forces and higher command
@@ -442,9 +490,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -530,9 +590,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Reject, rework or complaint rate of the team
 K03|Attendance, turnover and skills cover
@@ -620,9 +692,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Trust and satisfaction of unit members, allied forces and higher command
 K03|Long-term financial strength and return on investment
@@ -710,9 +794,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Leadership succession and staff engagement
 K03|Trust and satisfaction of unit members, allied forces and higher command
@@ -802,9 +898,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Leadership succession and staff engagement
 K03|Trust and satisfaction of unit members, allied forces and higher command
@@ -890,9 +998,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Attendance, turnover and skills cover
 K03|Overtime and material use against the standard
@@ -981,9 +1101,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Overtime and material use against the standard
 K03|Injuries and overdue safety actions in the team
@@ -1069,9 +1201,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -1150,9 +1294,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Serious incidents and breaches: none
 K03|Leadership succession and staff engagement
@@ -1234,9 +1390,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Leadership succession and staff engagement
 K03|Trust and satisfaction of unit members, allied forces and higher command
@@ -1331,9 +1499,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -1412,9 +1592,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -1493,9 +1685,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Overtime and material use against the standard
 K03|Injuries and overdue safety actions in the team
@@ -1590,9 +1794,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -1679,9 +1895,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -1764,9 +1992,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Missions completed as ordered
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review

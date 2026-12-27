@@ -87,9 +87,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos prepared and yield
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to tracing meat products
@@ -181,9 +193,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos prepared and yield
 K02|Rework, damage or complaints linked to preparing specialized meat products
 K03|Attendance and support to the team
@@ -274,9 +298,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos prepared and yield
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -366,9 +402,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos prepared and yield
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -454,9 +502,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos prepared and yield
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -545,9 +605,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos prepared and yield
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -637,9 +709,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos prepared and yield
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -730,9 +814,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos prepared and yield
 K02|Rework, damage or complaints linked to stunning animals
 K03|Attendance and support to the team
@@ -822,9 +918,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos prepared and yield
 K02|Rework, damage or complaints linked to weighing animals for food manufacturing
 K03|Attendance and support to the team
@@ -915,9 +1023,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos prepared and yield
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -999,9 +1119,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos prepared and yield
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1098,9 +1230,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Batches baked to schedule
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1192,9 +1336,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Batches baked to schedule
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1288,9 +1444,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Batches baked to schedule
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1378,9 +1546,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Batches baked to schedule
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1473,9 +1653,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Batches baked to schedule
 K02|Rework, damage or complaints linked to kneading food products
 K03|Attendance and support to the team
@@ -1555,9 +1747,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Litres received and product yield
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1643,9 +1847,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Litres received and product yield
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1730,9 +1946,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Litres received and product yield
 K02|Rework, damage or complaints linked to heating and setting milk with cultures
 K03|Attendance and support to the team
@@ -1813,9 +2041,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos processed and oil yield
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1901,9 +2141,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos processed and oil yield
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1988,9 +2240,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos processed and oil yield
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -2001,6 +2265,9 @@ K07|Own assessment and learning plan kept current
 =7515-001|EXE|QUAL|3122-033;1321-026|7515-006;7515-005;7515-004;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To taste coffee samples in order to evaluate the features of the product or to prepare blending formulas, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,6,8,12,14,18,20;N078:6,18,20;N079:2,4
+D13|@QLT1
+D14|@QLT2
+D15|@QLT3
 D01|Prepare specialized coffee|Prepare coffee using specialized methods and equipment. Ensure a high quality preparation process.
 D02|Evaluate coffee characteristics|Analyse and evaluate coffee taste sensations including the coffee's body, aroma, acidity, bitterness, sweetness, and finish.
 D03|Create coffee flavour profiles|Creates coffee flavour profiles based on the characteristics perceived from the coffee such as coffee's body, fragrance/aroma, acidity, bitterness, sweetness, and aftertaste/finish.
@@ -2074,9 +2341,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Samples graded in agreement with the panel
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -2158,9 +2437,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Samples graded in agreement with the panel
 K02|Rework, damage or complaints linked to selecting livestock
 K03|Attendance and support to the team
@@ -2171,6 +2462,9 @@ K07|Own assessment and learning plan kept current
 =7515-003|EXE|QUAL|3122-033;1321-026|7543-015;7515-004;7515-006;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To inspect, sort and grade food products, right the first time, with little waste and no harm to people.
 *|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,12,14,18,20;N078:4,14,20;N079:2,4
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Perform sensory evaluation of food products|Evaluate the quality of a given type of food or beverage based on its appearance, smell, taste, aroma, and others. Suggest possible improvements and comparisons with other products.
 D02|Grade foods|Sort and grade food products according to sensory criteria such as size, weight or appearance by hand or with the help of machines. Grade the foods into appropriate classes to be further processed.
 D03|Manage time in food processing operations|Assure a correct management of time and resources using appropriate planning methods.
@@ -2249,9 +2543,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Samples graded in agreement with the panel
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2262,6 +2568,9 @@ K07|Own assessment and learning plan kept current
 =7515-004|EXE|QUAL|3122-033;1321-026|7515-005;7515-006;7515-003;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To evaluate and grade different malts on a sensory basis for brewing purposes, right the first time, with little waste and no harm to people.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,6,8,12,14,18,20;N078:14,18,20;N079:2,4
+D14|@QLT1
+D15|@QLT2
+D16|@QLT3
 D01|Consult on malt beverages|Provide consultancy services to companies producing single malt beverages, supporting them in blending new creations.
 D02|Roast malt|Roast malt following the adequate procedures, paying attention to the time of roasting to obtain specified colour or hardness. Follow specifications of drying and roasting.
 D03|Maintain updated professional knowledge|Regularly attend educational workshops, read professional publications, actively participate in professional societies.
@@ -2345,9 +2654,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Samples graded in agreement with the panel
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2358,6 +2679,9 @@ K07|Own assessment and learning plan kept current
 =7515-005|EXE|QUAL|3122-033;1321-026|7515-001;7515-004;7515-006;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To design new coffee styles and ensure the quality of blends and recipes pragmatically, to the agreed standard, quantity and time.
 *|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,6,8,14,18,20;N078:14,18,20;N079:2,4
+D16|@QLT1
+D17|@QLT2
+D18|@QLT3
 D01|Create new recipes|Combine innovative and creative ideas to come up with new recipes and preparations to extend the product of range of a company. Make modifications to recipes in order to enhance taste, reach productivity goals, develop and improve products.
 D02|Match coffee grind to coffee type|Using different coffee grinding procedures and preparation methods.
 D03|Examine green coffee beans|Examine green coffee beans ensuring that they are all approximately the same colour, shape and size.
@@ -2435,9 +2759,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Samples graded in agreement with the panel
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2448,6 +2784,9 @@ K07|Own assessment and learning plan kept current
 =7515-006|EXE|QUAL|3122-033;1321-026|7515-001;7515-004;7515-005;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To grade drinks by taste and smell, serving buyers, blenders and farmers reliably and with respect.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,10,18,20;N078:4,6,14;N079:2
+D09|@QLT1
+D10|@QLT2
+D11|@QLT3
 D01|Taste and grade tea or other drinks
 D02|Compare samples with standards
 D03|Advise on blend and price
@@ -2512,9 +2851,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Samples graded in agreement with the panel
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -2598,9 +2949,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos cured to grade
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2682,9 +3045,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos cured to grade
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2767,9 +3142,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos cured to grade
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2856,9 +3243,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cubic metres dried to moisture target
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to applying wood kiln drying technologies
@@ -2942,9 +3341,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cubic metres dried to moisture target
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3029,9 +3440,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cubic metres dried to moisture target
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to stacking and drying timber
@@ -3113,9 +3536,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to drawing
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3198,9 +3633,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to drawing
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3282,9 +3729,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to drawing
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to assembling barrels
@@ -3368,9 +3827,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to drawing
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3455,9 +3926,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to drawing
 K02|Rework, damage or complaints linked to selecting restoration activities
 K03|Attendance and support to the team
@@ -3537,9 +4020,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed to drawing
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -3621,9 +4116,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Parts per hour within tolerance
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -3707,9 +4214,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Parts per hour within tolerance
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -3790,9 +4309,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Parts per hour within tolerance
 K02|Rework, damage or complaints linked to maintaining furniture machinery
 K03|Attendance and support to the team
@@ -3875,9 +4406,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Parts per hour within tolerance
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -3962,9 +4505,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Parts per hour within tolerance
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -4050,9 +4605,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Parts per hour within tolerance
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -4140,9 +4707,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Garments completed at first fitting
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -4223,9 +4802,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Garments completed at first fitting
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -4303,9 +4894,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Garments completed at first fitting
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -4380,9 +4983,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Garments completed at first fitting
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to creating mood boards
@@ -4467,9 +5082,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Garments completed at first fitting
 K02|Rework, damage or complaints linked to making made-to-measure garments
 K03|Attendance and support to the team
@@ -4550,9 +5177,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Garments completed at first fitting
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -4630,9 +5269,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Garments completed at first fitting
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
@@ -4719,9 +5370,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Layers cut with best fabric use
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -4798,9 +5461,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Layers cut with best fabric use
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to cutting fabrics
@@ -4882,9 +5557,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Layers cut with best fabric use
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to operating computerized control systems
@@ -4964,9 +5651,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Layers cut with best fabric use
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -5043,9 +5742,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Layers cut with best fabric use
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to making technical drawings of fashion pieces
@@ -5124,9 +5835,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Layers cut with best fabric use
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -5208,9 +5931,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Layers cut with best fabric use
 K02|Rework, damage or complaints linked to performing process control in the wearing apparel industry
 K03|Attendance and support to the team
@@ -5290,9 +6025,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces per day passing inspection
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to extracting products from moulds
@@ -5367,9 +6114,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces per day passing inspection
 K02|Rework, damage or complaints linked to operating garment manufacturing machines
 K03|Attendance and support to the team
@@ -5450,9 +6209,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces per day passing inspection
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -5530,9 +6301,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces per day passing inspection
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to bundling fabrics
@@ -5608,9 +6391,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces per day passing inspection
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -5693,9 +6488,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces covered without defect
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -5774,9 +6581,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces covered without defect
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to installing spring suspension
@@ -5859,9 +6678,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces covered without defect
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -5943,9 +6774,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces covered without defect
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -6028,9 +6871,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces covered without defect
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to using power tools
@@ -6113,9 +6968,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces covered without defect
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -6197,9 +7064,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces covered without defect
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -6278,9 +7157,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Hides processed to grade
 K02|Rework, damage or complaints linked to identifying defects on raw hides
 K03|Attendance and support to the team
@@ -6360,9 +7251,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Hides processed to grade
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -6438,9 +7341,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pairs or pieces completed to pattern
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -6517,9 +7432,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pairs or pieces completed to pattern
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -6596,9 +7523,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pairs or pieces completed to pattern
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to applying machine cutting techniques for footwear and leather goods
@@ -6674,9 +7613,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pairs or pieces completed to pattern
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -6754,9 +7705,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pairs or pieces completed to pattern
 K02|Rework, damage or complaints linked to applying footwear uppers pre-assembling techniques
 K03|Attendance and support to the team
@@ -6836,9 +7799,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pairs or pieces completed to pattern
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -6919,9 +7894,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pairs or pieces completed to pattern
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -7002,9 +7989,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pairs or pieces completed to pattern
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -7082,9 +8081,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pairs or pieces completed to pattern
 K02|Rework, damage or complaints linked to applying pre-stitching techniques
 K03|Attendance and support to the team
@@ -7163,9 +8174,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pairs or pieces completed to pattern
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -7243,9 +8266,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pairs or pieces completed to pattern
 K02|Rework, damage or complaints linked to applying footwear finishing techniques
 K03|Attendance and support to the team
@@ -7323,9 +8358,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pairs or pieces completed to pattern
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -7410,9 +8457,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pairs or pieces completed to pattern
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -7499,9 +8558,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Dive tasks completed within limits
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -7576,9 +8647,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Dive tasks completed within limits
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -7663,9 +8746,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Dive tasks completed within limits
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -7752,9 +8847,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CONS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Dive tasks completed within limits
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -7833,9 +8940,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EXTR
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes broken per blast to plan
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -7922,9 +9041,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EXTR
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tonnes broken per blast to plan
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -7935,6 +9066,9 @@ K07|Own assessment and learning plan kept current
 =7543-001|EXE|QUAL|3122-033;1321-026|7543-006;7543-011;7543-026;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To operate automated optical inspection machines to inspect assembled printed circuit boards, right the first time, with little waste and no harm to people.
 *|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,12;N078:4,6,14,18,20;N079:2,12
+D11|@QLT1
+D12|@QLT2
+D13|@QLT3
 D01|Operate automated optical inspection machine|Inspect the quality of assembled printed circuit boards (PCB) or surface-mount devices (SMD) through operating the automated optical inspection machine. During each test, dozens of images are captured with a special camera and compared to previous assembled boards.
 D02|Interpret circuit diagrams|Read and comprehend circuit diagrams showing the connections between the devices, such as power and signal connections.
 D03|Monitor machine operations|Observing machine operations and evaluating product quality thereby ensuring conformity to standards.
@@ -8009,9 +9143,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -8022,6 +9168,9 @@ K07|Own assessment and learning plan kept current
 =7543-002|EXE|QUAL|3122-033;1321-026|7543-012;7543-003;7543-029;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To drive prototype and pre-production vehicles and assess their performance, safety and comfort, with care for safety, quality and cost.
 *|M003:4;M105:16;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:12;N072:6,12;N078:4,8,14,18,20;N079:2,18
+D09|@QLT1
+D10|@QLT2
+D11|@QLT3
 D01|Control the performance of the vehicle|Understand and anticipate the performance and behaviour of a vehicle. Comprehend concepts such as lateral stability, acceleration, and braking distance.
 D02|Drive vehicles|Be able to drive vehicles; have the appropriate type of driving license according to the type of motor vehicle used.
 D03|Test motor vehicles under demanding conditions|Test the steering, braking and handling abilities of motor vehicles to see how they operate under demanding and extreme conditions such as on sloops, in winding bends and on ice.
@@ -8090,9 +9239,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Rework, damage or complaints linked to controlling the performance of the vehicle
 K03|Attendance and support to the team
@@ -8103,6 +9264,9 @@ K07|Own assessment and learning plan kept current
 =7543-003|EXE|QUAL|3122-033;1349-028|7543-010;7543-004;7543-011;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To use positive and negative wired plugs to test battery's resistance capacity, with care for safety, quality and cost.
 *|M003:4;M105:10,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12;N078:4,6,14,18,20;N079:2,14
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Operate battery test equipment|Operate equipment used for battery testing, such as a soldering iron, a battery tester, or a multimeter. Detect flaws affecting the battery's performance, test the battery's capacity for accumulating charge, or test its voltage output.
 D02|Analyse test data|Interpret and analyse data collected during testing in order to formulate conclusions, new insights or solutions.
 D03|Measure electrical characteristics|Measure voltage, current, resistance or other electrical characteristics by using electrical measuring equipment such as multimeters, voltmeters, and ammeters.
@@ -8179,9 +9343,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Rework, damage or complaints linked to resolving equipment malfunctions
 K03|Attendance and support to the team
@@ -8192,6 +9368,9 @@ K07|Own assessment and learning plan kept current
 =7543-004|EXE|QUAL|3122-033;1321-026|7543-010;7543-003;7543-011;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To test the electrical control panels, serving operators, supervisors and customers reliably and with respect.
 *|M003:4;M105:14,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:8;N072:6,12;N078:6,8,14,18,20;N079:2,14
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Test electrical equipment|Test electrical systems, machines, and components and check electrical properties, such as voltage, current, resistance, capacitance, and inductance, using electrical testing and measuring equipment, such as a multimeter.
 D02|Interpret electrical diagrams|Read and comprehend blueprints and electrical diagrams; understand technical instructions and engineering manuals for assembling electrical equipment; understand electricity theory and electronic components.
 D03|Measure electrical characteristics|Measure voltage, current, resistance or other electrical characteristics by using electrical measuring equipment such as multimeters, voltmeters, and ammeters.
@@ -8268,9 +9447,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Rework, damage or complaints linked to communicating test results to other departments
 K03|Attendance and support to the team
@@ -8281,6 +9472,9 @@ K07|Own assessment and learning plan kept current
 =7543-005|EXE|QUAL|3122-033;1349-028|7543-028;7543-017;7543-014;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To carry out testing of vehicles, vessels, other manufactured objects, and construction structures without having to damage them, with care for safety, quality and cost.
 *|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:14;N072:14;N078:6,10,14,18,20;N079:2,4
+D10|@QLT1
+D11|@QLT2
+D12|@QLT3
 D01|Use non-destructive testing equipment|Use specific non-destructive testing methods and equipment that do not cause any damage to the product, such as X-rays, ultrasonic testing, magnetic particle inspection, industrial CT scanning and others, in order to find defects in and assure quality of a manufactured and a repaired product.
 D02|Examine civil structures|Perform non-destructive testing on civil structures such as bridges and pipelines in order to find abnormalities or damage.
 D03|Develop material testing procedures|Develop testing protocols in collaboration with engineers and scientists to enable a variety of analyses such as environmental, chemical, physical, thermal, structural, resistance or surface analyses on a wide range of materials such as metals, ceramics or plastics.
@@ -8352,9 +9546,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -8365,6 +9571,9 @@ K07|Own assessment and learning plan kept current
 =7543-006|EXE|QUAL|3122-033;1321-026|7543-001;7543-003;7543-004;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To inspect and test printed circuit boards, keeping people safe and the next step of the work supplied.
 *|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,12;N078:4,6,14,16,20;N079:2,14
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Test printed circuit boards|Test the printed circuit board with special testing adapters to ensure optimal efficiency, functionality, and that everything works according to design. Adapt the testing devices to the type of circuit board.
 D02|Interpret circuit diagrams|Read and comprehend circuit diagrams showing the connections between the devices, such as power and signal connections.
 D03|Send faulty equipment back to assembly line|Send equipment that didn't pass inspection back to the assembly line for re-assembly.
@@ -8443,9 +9652,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -8457,6 +9678,9 @@ K07|Own assessment and learning plan kept current
 O|To evaluate products for compliance with specifications and defects in-line with clients' requirements and organizational policies, keeping people safe and the next step of the work supplied.
 ^X06
 *|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12;N078:4,6,8,14,18,20;N079:2,16,18
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Notify supervisor|Report problems or incidents to the supervisor in order to find solutions to problems.
 D02|Check for damaged items|Identify products that have been damaged and report the situation.
 D03|Undertake inspections|Undertake safety inspections in areas of concern to identify and report potential hazards or security breaches; take measures to maximize safety standards.
@@ -8531,9 +9755,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -8544,6 +9780,9 @@ K07|Own assessment and learning plan kept current
 =7543-008|EXE|QUAL|3122-033;1321-026|7543-014;7543-013;7543-007;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To use measuring and testing equipment to inspect and monitor aircraft assemblies to ensure conformity to engineering specifications and to safety standards and regulations, with care for safety, quality and cost.
 *|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12;N078:4,6,14,18,20;N079:2,16
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Inspect aircraft manufacturing|Conduct inspections in the aviation industry; inspect plants where aircraft parts are manufactured to ensure safety and quality control. Ensure that aircraft components are manufactured in compliance with safety and design specifications.
 D02|Use testing equipment|Use equipment to test performance and operation of machinery.
 D03|Operate precision measuring equipment|Measure the size of a processed part when checking and marking it to check if it is up to standard by use of two and three dimensional precision measuring equipment such as a caliper, a micrometer, and a measuring gauge.
@@ -8619,9 +9858,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -8632,6 +9883,9 @@ K07|Own assessment and learning plan kept current
 =7543-009|EXE|QUAL|3122-033;1321-026|7543-007;7543-013;7543-014;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To evaluate assembled parts of consumer goods and products for compliance with specifications and defects in-line with clients' requirements and organizational policies, with care for safety, quality and cost.
 *|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:4,6,12;N078:4,6,14,18,20;N079:2,16,18
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Check for damaged items|Identify products that have been damaged and report the situation.
 D02|Undertake inspections|Undertake safety inspections in areas of concern to identify and report potential hazards or security breaches; take measures to maximize safety standards.
 D03|Conduct performance tests|Conduct experimental, environmental and operational tests on models, prototypes or on the systems and equipment itself in order to test their strength and capabilities under normal and extreme conditions.
@@ -8709,9 +9963,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Rework, damage or complaints linked to using testing equipment
 K03|Attendance and support to the team
@@ -8722,6 +9988,9 @@ K07|Own assessment and learning plan kept current
 =7543-010|EXE|QUAL|3122-033;1349-028|7543-011;7543-004;7543-029;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To check finished electrical products for physical defects and faulty electrical connections, keeping people safe and the next step of the work supplied.
 *|M003:4;M105:14,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:18;N072:6,12;N078:4,6,14,18,20;N079:2,14
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Test electrical equipment|Test electrical systems, machines, and components and check electrical properties, such as voltage, current, resistance, capacitance, and inductance, using electrical testing and measuring equipment, such as a multimeter.
 D02|Interpret electrical diagrams|Read and comprehend blueprints and electrical diagrams; understand technical instructions and engineering manuals for assembling electrical equipment; understand electricity theory and electronic components.
 D03|Measure electrical characteristics|Measure voltage, current, resistance or other electrical characteristics by using electrical measuring equipment such as multimeters, voltmeters, and ammeters.
@@ -8797,9 +10066,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -8810,6 +10091,9 @@ K07|Own assessment and learning plan kept current
 =7543-011|EXE|QUAL|3122-033;1349-028|7543-010;7543-004;7543-029;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To check electronic equipment for any defects and malfunctions, keeping people safe and the next step of the work supplied.
 *|M003:4;M105:14,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:8;N072:6,12;N078:4,6,14,18,20;N079:2,14
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Test electronic units|Test electronic units using appropriate equipment.
 D02|Use testing equipment|Use equipment to test performance and operation of machinery.
 D03|Measure electrical characteristics|Measure voltage, current, resistance or other electrical characteristics by using electrical measuring equipment such as multimeters, voltmeters, and ammeters.
@@ -8886,9 +10170,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -8899,6 +10195,9 @@ K07|Own assessment and learning plan kept current
 =7543-012|EXE|QUAL|3122-033;1321-026|7543-014;7543-008;7543-007;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To use measuring and testing equipment to inspect and monitor motor vehicle assemblies to ensure conformity to engineering and manufacturing specifications, quality, and safety standards and regulations, with care for safety, quality and cost.
 *|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12;N078:4,6,14,18,20;N079:2,16
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Supervise motor vehicles manufacture|Inspect plants where motor vehicles are manufactured to ensure safety and quality control. Ensure that components are manufactured in compliance with safety and design specifications.
 D02|Notify supervisor|Report problems or incidents to the supervisor in order to find solutions to problems.
 D03|Read engineering drawings|Read the technical drawings of a product made by the engineer in order to suggest improvements, make models of the product or operate it.
@@ -8977,9 +10276,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -8990,6 +10301,9 @@ K07|Own assessment and learning plan kept current
 =7543-013|EXE|QUAL|3122-033;1321-026|7543-014;7543-008;7543-012;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To use measuring and testing equipment to inspect and monitor rolling stock assemblies to ensure conformity to engineering specifications and to safety standards and regulations, serving operators, supervisors and customers reliably and with respect.
 *|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12;N078:4,6,14,18,20;N079:2,16
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Inspect manufacture of rolling stock|Inspect manufacturing plants where rolling stock parts are produced to ensure safety and quality control. Ensure that components are manufactured in compliance with safety and design specifications.
 D02|Use testing equipment|Use equipment to test performance and operation of machinery.
 D03|Operate precision measuring equipment|Measure the size of a processed part when checking and marking it to check if it is up to standard by use of two and three dimensional precision measuring equipment such as a caliper, a micrometer, and a measuring gauge.
@@ -9065,9 +10379,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -9078,6 +10404,9 @@ K07|Own assessment and learning plan kept current
 =7543-014|EXE|QUAL|3122-033;1321-026|7543-008;7543-013;7543-007;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To use measuring and testing equipment to inspect and monitor boat and ship assemblies to ensure conformity to engineering specifications and to safety standards and regulations, serving operators, supervisors and customers reliably and with respect.
 *|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12;N078:4,6,8,14,18,20;N079:2,14,16
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Inspect vessel manufacturing|Inspect plants where ships and boats are manufactured to ensure safety and quality control. Ensure that components are manufactured in compliance with safety and design specifications.
 D02|Use testing equipment|Use equipment to test performance and operation of machinery.
 D03|Operate precision measuring equipment|Measure the size of a processed part when checking and marking it to check if it is up to standard by use of two and three dimensional precision measuring equipment such as a caliper, a micrometer, and a measuring gauge.
@@ -9154,9 +10483,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -9167,6 +10508,9 @@ K07|Own assessment and learning plan kept current
 =7543-015|EXE|QUAL|3122-033;1321-026|7543-018;7543-017;7543-022;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To perform preventive and operational quality control on products and rescources, to the agreed standard, quantity and time.
 *|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:8,12;N078:4,6,14,18,20;N079:2,18
+D11|@QLT1
+D12|@QLT2
+D13|@QLT3
 D01|Maintain test equipment|Maintain equipment used for testing the quality of systems and products.
 D02|Lead inspections|Lead inspections and the protocol involved, such as introducing the inspection team, explaining the purpose of the inspection, performing the inspection, requesting documents and asking appropriate questions.
 D03|Prepare samples for testing|Take and prepare samples for testing, verify their representability; avoid bias and any possibility of accidental or deliberate contamination. Provide clear numbering, labelling and recording of the sample details, in order to make sure that the results can be accurately matched to the original material.
@@ -9245,9 +10589,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -9258,6 +10614,9 @@ K07|Own assessment and learning plan kept current
 =7543-016|EXE|QUAL|3122-033;1321-026|7543-015;7543-017;7543-018;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To inspect finished engineered wood products for quality issues such as inclomplete gluing, warping or blemishing, right the first time, with little waste and no harm to people.
 *|M003:4;M105:14,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:6,8;N072:12;N078:4,6,14,18,20;N079:2,18
+D09|@QLT1
+D10|@QLT2
+D11|@QLT3
 D01|Grade engineered wood|Assess the quality of engineered wood looking for flaws, incomplete gluing, and irregularities.
 D02|Use non-destructive testing equipment|Use specific non-destructive testing methods and equipment that do not cause any damage to the product, such as X-rays, ultrasonic testing, magnetic particle inspection, industrial CT scanning and others, in order to find defects in and assure quality of a manufactured and a repaired product.
 D03|Maintain test equipment|Maintain equipment used for testing the quality of systems and products.
@@ -9335,9 +10694,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Rework, damage or complaints linked to overseeing quality control
 K03|Attendance and support to the team
@@ -9348,6 +10719,9 @@ K07|Own assessment and learning plan kept current
 =7543-017|EXE|QUAL|3122-033;1321-026|7543-015;7543-018;7543-016;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To inspect lumber, or wood cut into planks, right the first time, with little waste and no harm to people.
 *|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12;N078:4,6,14,18,20;N079:2,18
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Grade lumber|Grade the quality of milled or rough-sawed lumber for irregularities, to ensure specified dimensions.
 D02|Mark lumber|The process of marking lumber to indicate grade and processing instructions. For this purpose lumber graders use markers to indicate several grade marks, such as the moisture content, lumber species or grade, and the trademark or logo.
 D03|Examine lumber|The process of examining lumber on tables, moving belts, and chain conveyors to visually check for knots, holes, splits, and other possible defects.
@@ -9430,9 +10804,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -9443,6 +10829,9 @@ K07|Own assessment and learning plan kept current
 =7543-018|EXE|QUAL|3122-033;1321-026|7543-015;7543-017;7543-016;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To grade paper pulp based on a number of possible criteria, such as pulping process, raw materials, bleaching methods, yield, and fibre length, meeting the needs of customers and colleagues on time.
 *|M105:12,14,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:6,8;N072:8,12;N078:4,6,14,18,20;N079:2,4
+D11|@QLT1
+D12|@QLT2
+D13|@QLT3
 D01|Grade pulp|Oversee pulp quality based on their pulping process, raw materials, yield, fibre length and other categories such as dirt, moisture content, porosity, density, and brightness.
 D02|Test paper production samples|Acquire test samples at various stages of the paper deinking and paper recycling process.
 D03|Maintain test equipment|Maintain equipment used for testing the quality of systems and products.
@@ -9524,9 +10913,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -9538,6 +10939,9 @@ K07|Own assessment and learning plan kept current
 O|To check the quality of manufactured products, right the first time, with little waste and no harm to people.
 ^X05
 *|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,10,12;N078:4,6,8,14,18,20;N079:2,18
+D09|@QLT1
+D10|@QLT2
+D11|@QLT3
 D01|Monitor the production line|Monitor the production line for problems such as pile-ups and jams.
 D02|Track key performance indicators|Identify the quantifiable measures that a company or industry uses to gauge or compare performance in terms of meeting their operational and strategic goals, using preset performance indicators.
 D03|Maintain test equipment|Maintain equipment used for testing the quality of systems and products.
@@ -9610,9 +11014,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Rework, damage or complaints linked to checking quality of products on the production line
 K03|Attendance and support to the team
@@ -9623,6 +11039,9 @@ K07|Own assessment and learning plan kept current
 =7543-020|EXE|QUAL|3122-033;1321-015|7543-021;7543-029;7543-019;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To perform visual analysis of the aspects of footwear, raw material and components applying criteria previously defined and decide on rejections or acceptances, right the first time, with little waste and no harm to people.
 *|M003:4;M105:20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:14;N072:12,14;N078:4,6,8,14,18,20;N079:2,4
+D09|@QLT1
+D10|@QLT2
+D11|@QLT3
 D01|Determine footwear warehouse layout|Select the suitable warehouse layouts according to the specific conditions of the footwear company. Plan the warehouse layout. Implement the warehouse management system.
 D02|Perform laboratory tests on footwear or leather goods|Perform laboratory quality control tests on footwear, leather goods or its materials or components following national and international standards. Prepare samples and procedures. Analyse and interpret tests results and produced reports.
 D03|Make technical drawings of fashion pieces|Make technical drawings of wearing apparel, leather goods and footwear including both technical and engineering drawings. Use them to communicate or to convey design ideas and manufacturing details to pattern makers, technologists, toolmakers, and equipment producers or to other machine operators for sampling and production.
@@ -9690,9 +11109,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -9703,6 +11134,9 @@ K07|Own assessment and learning plan kept current
 =7543-021|EXE|QUAL|3122-033;1321-016|7543-020;7543-029;7543-019;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To analyse visual aspects of the leather goods related to appearance, robustness, absence of wrinkles, straightness of seams, cleanliness and colour uniformity, compared to the specifications, serving operators, supervisors and customers reliably and with respect.
 *|M003:4;M105:20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:12;N072:12;N078:4,6,8,14,18,20;N079:2
+D09|@QLT1
+D10|@QLT2
+D11|@QLT3
 D01|Determine leather goods warehouse layout|Select the suitable warehouse layouts according to the specific conditions of the leather goods company. Plan the warehouse layout. Implement the warehouse management system.
 D02|Perform laboratory tests on footwear or leather goods|Perform laboratory quality control tests on footwear, leather goods or its materials or components following national and international standards. Prepare samples and procedures. Analyse and interpret tests results and produced reports.
 D03|Conduct leather finishing operations|Conduct finishing operations to produce leather. These operations give the product necessary solidity or flexibility, lubricate the fibers by replacing the natural oils lost in tanning, dye or colour the stock and give the surface one of the various finishes associated with leather.
@@ -9768,9 +11202,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -9781,6 +11227,9 @@ K07|Own assessment and learning plan kept current
 =7543-022|EXE|QUAL|3122-033;1321-026|7543-015;7543-017;7543-023;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To perform preventive and operational quality control on the metal products, right the first time, with little waste and no harm to people.
 *|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12;N078:4,6,8,14,18,20;N079:2,18
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Spot metal imperfections|Observe and identify various kinds of imperfections in metal workpieces or finished products. Recognize the best fitted manner of fixing the problem, which could be caused by corrosion, rust, fractures, leaks, and other signs of wear.
 D02|Use non-destructive testing equipment|Use specific non-destructive testing methods and equipment that do not cause any damage to the product, such as X-rays, ultrasonic testing, magnetic particle inspection, industrial CT scanning and others, in order to find defects in and assure quality of a manufactured and a repaired product.
 D03|Maintain test equipment|Maintain equipment used for testing the quality of systems and products.
@@ -9864,9 +11313,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -9877,6 +11338,9 @@ K07|Own assessment and learning plan kept current
 =7543-023|EXE|QUAL|3122-033;1321-026|7543-019;7543-029;7543-007;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To check products in order to assess their compliance in reference to a standard or reference guideline, keeping people safe and the next step of the work supplied.
 *|M003:2,4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:14;N072:10,12;N078:4,6,8,10,14,16,18,20;N079:2,4
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Develop methodologies for supplier evaluation|Help define and update a methodology for assessing key suppliers according to potential incidents, delivery times, and reliability.
 D02|Identify preventive actions|Anticipate situations that could be damaging to the workplace and the processes undergone there by drawing attention to possible undesired outcomes and suggesting preventive actions.
 D03|Manage corrective actions|Implementing corrective action and continuous improvement plans from internal and third party audits to meet food safety and quality performance indicators with adherance to agreed timescales.
@@ -9957,9 +11421,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -9970,6 +11446,9 @@ K07|Own assessment and learning plan kept current
 =7543-024|EXE|QUAL|3122-033;1321-026|7543-029;7543-030;7543-023;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To test, sort, sample and weigh cigars in order to find defects and deviations from the product's specifications, serving operators, supervisors and customers reliably and with respect.
 *|M003:4;M105:8;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:8;N072:12;N078:4,6,14,18,20;N079:2,4
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Test cigars|Test the suitability of a cigar in all aspects. This consists of: grabbing the cigar, lightening it, moisturising its end before lighting it up and labelling it.
 D02|Control levels of nicotine per cigar|Control the levels of nicotine present in the leaves of tobacco to maintain required levels of nicotine in each cigar and comply with relevant regulations, if any.
 D03|Perform test in cigarette-making machine|Test a sample from cigarette-making machine for the weight of each cigarette.
@@ -10044,9 +11523,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -10057,6 +11548,9 @@ K07|Own assessment and learning plan kept current
 =7543-025|EXE|QUAL|3122-033;1321-026|7543-029;7543-027;7543-019;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To inspect manufactured components and ready-made garments in order to classify them according to their quality by ensuring compliance with quality standards and identifying defects or deviations from specifications, keeping people safe and the next step of the work supplied.
 *|M003:4;M105:18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:14;N072:6,12;N078:4,6,8,14,18,20;N079:2,12
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Inspect wearing apparel products|Inspect and test products, parts and materials for conformity with specifications and standards. Discard or reject the ones not meeting the specifications.
 D02|Create patterns for garments|Create patterns for garments using pattern making softwares or by hand from sketches provided by fashion designers or product requirements. Create patterns for different sizes, styles, and components of the garments.
 D03|Operate garment manufacturing machines|Operate and monitor machines which make miscellaneous wearing apparel articles. Operate and monitor machines that fold cloth into measured length, and measure size of pieces.
@@ -10127,9 +11621,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Rework, damage or complaints linked to inspecting wearing apparel products
 K03|Attendance and support to the team
@@ -10140,6 +11646,9 @@ K07|Own assessment and learning plan kept current
 =7543-026|EXE|QUAL|3122-033;1321-026|7543-029;7543-023;7543-011;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To make sure precision devices, such as micrometers and gauges, operate according to design specifications, with care for safety, quality and cost.
 *|M105:16,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:10,18;N072:12;N078:4,6,8,14,18,20;N079:2,14,18
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Monitor machine operations|Observing machine operations and evaluating product quality thereby ensuring conformity to standards.
 D02|Read assembly drawings|Read and interpret drawings listing all the parts and subassemblies of a certain product. The drawing identifies the different components and materials and provides instructions on how to assemble a product.
 D03|Operate precision machinery|Operate machinery used for the making of small systems or components with a high level of precision.
@@ -10214,9 +11723,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -10227,6 +11748,9 @@ K07|Own assessment and learning plan kept current
 =7543-027|EXE|QUAL|3122-033;1321-017|7543-029;7543-023;7543-025;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To ensure that the manufacture of textile products is compliant with predetermined specifications, serving operators, supervisors and customers reliably and with respect.
 *|M003:4;M105:16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:4,6,12;N078:4,6,14,18,20;N079:2
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Test physical properties of textiles|Evaluate the physical properties of textiles by using testing methods, normally in accordance with a standard. It includes fibre identification and trouble shooting.
 D02|Conduct textile testing operations|Prepare for textile testing and evaluation, gathering the test samples, conducting and recording tests, validating data and presenting results.
 D03|Evaluate textile characteristics|Evaluate textiles and their properties in order to manufacture products in conformity with specifications.
@@ -10302,9 +11826,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to defining data quality criteria
@@ -10315,6 +11851,9 @@ K07|Own assessment and learning plan kept current
 =7543-028|EXE|QUAL|3122-033;1321-026|7543-017;7543-018;7543-015;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To inspect slices of veneer for quality, serving operators, supervisors and customers reliably and with respect.
 *|M003:4;M105:20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:12;N072:12;N078:4,6,14,18,20;N079:2,12
+D09|@QLT1
+D10|@QLT2
+D11|@QLT3
 D01|Grade veneer|Assess the quality of veneer looking for flaws, tears, and irregularities and evaluating its aesthetic value based on criteria such as colours and patterns.
 D02|Use non-destructive testing equipment|Use specific non-destructive testing methods and equipment that do not cause any damage to the product, such as X-rays, ultrasonic testing, magnetic particle inspection, industrial CT scanning and others, in order to find defects in and assure quality of a manufactured and a repaired product.
 D03|Prepare samples for testing|Take and prepare samples for testing, verify their representability; avoid bias and any possibility of accidental or deliberate contamination. Provide clear numbering, labelling and recording of the sample details, in order to make sure that the results can be accurately matched to the original material.
@@ -10383,9 +11922,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -10396,6 +11947,9 @@ K07|Own assessment and learning plan kept current
 =7543-029|EXE|QUAL|3122-033;1321-026|7543-023;7543-019;7543-027;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To check products and records against standards, with care for safety, quality and cost.
 *|M003:4;M105:2,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:10;N072:6,12;N078:4,6,14,16,20;N079:2,10
+D17|@QLT1
+D18|@QLT2
+D19|@QLT3
 D01|Check products, materials and records against standards
 D02|Hold and label nonconforming goods
 D03|Report defects with evidence
@@ -10476,9 +12030,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -10489,6 +12055,9 @@ K07|Own assessment and learning plan kept current
 =7543-030|EXE|QUAL|3122-033;1321-026|7543-029;7543-019;7543-023;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To check product on the line, meeting the needs of customers and colleagues on time.
 *|M003:4;M105:2,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:10;N072:2,4,6;N078:4,6,14,16,20;N079:2,10
+D17|@QLT1
+D18|@QLT2
+D19|@QLT3
 D01|Check product on the line at set intervals
 D02|Record weight, seal and appearance
 D03|Stop the line on critical defects
@@ -10569,9 +12138,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed on time and defects caught
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -10582,6 +12163,9 @@ K07|Own assessment and learning plan kept current
 =7544-001|EXE|FACI|5151-002;1219-002|7544-003;7544-002;5414-001;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To identify, eliminate and repel pests by applying specific chemical solutions, setting traps and other equipment to control pests such as rats, mice and cockroaches, to the agreed standard, quantity and time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6,8,10;N080:8,10,20
+D11|@FAC1
+D12|@FAC2
+D13|@FAC3
 D01|Perform mathematical calculations in pest management|Make calculations to prepare the appropriate dose of pest control substance, in accordance to the surface affected and the type of rodent or insect in question.
 D02|Identify infestation source|Inspect buildings and surroundings to identify the source and extent of damage done to property by pests.
 D03|Decide on infestation treatment type|Based on the evaluation of the infestation type and source, plan the treatment type to be applied such as fumigation, poison paste or bait, traps, spraying insecticides.
@@ -10655,9 +12239,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Treatments completed and re-infestation avoided
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -10668,6 +12264,9 @@ K07|Own assessment and learning plan kept current
 =7544-002|EXE|FACI|5151-002;1219-002|7544-001;7544-003;3257-011;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To mix pesticides, insecticides, fungicides, and other chemical solutions, and apply them via technical equipment such as sprayers on trees, plants and lawns, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,8,12,14,18;N080:2,6,10
+D12|@FAC1
+D13|@FAC2
+D14|@FAC3
 D01|Handling chemical products for soil and plants|Handling chemical products for soil and plants includes cleaning the equipment used for spreading and spraying, mixing of chemicals, preparing pesticides and herbicides for spraying, preparing fertilizers for spreading.
 D02|Mix chemicals|Mix chemical substances safely according to recipe, using the proper dosages.
 D03|Spray pesticides|Spray pesticide solutions to keep insects, fungus, weed growth, and diseases under control.
@@ -10743,9 +12342,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Treatments completed and re-infestation avoided
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -10756,6 +12367,9 @@ K07|Own assessment and learning plan kept current
 =7544-003|EXE|FACI|5151-002;1219-002|7544-001;7544-002;3257-011;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To destroy insects, rodents and weeds, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6,8,10;N080:2,6,20
+D14|@FAC1
+D15|@FAC2
+D16|@FAC3
 D01|Seal and fumigate stores and buildings
 D02|Measure gas and air out safely
 D03|Bait and spray for pests and weeds
@@ -10829,9 +12443,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Treatments completed and re-infestation avoided
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -10907,9 +12533,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed and passed
 K02|Rework, damage or complaints linked to testing burn time or skin feel
 K03|Attendance and support to the team
@@ -10992,9 +12630,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed and passed
 K02|Rework, damage or complaints linked to grinding and polishing lenses to curve
 K03|Attendance and support to the team
@@ -11070,9 +12720,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed and passed
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -11154,9 +12816,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed and passed
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -11231,9 +12905,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CRAF
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pieces completed and passed
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported

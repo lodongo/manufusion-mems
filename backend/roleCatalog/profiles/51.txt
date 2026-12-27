@@ -82,9 +82,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed and services delivered on board
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -171,9 +183,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed and services delivered on board
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -266,9 +290,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed and services delivered on board
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -359,9 +395,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed and services delivered on board
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to delivering outstanding service
@@ -443,9 +491,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed and services delivered on board
 K02|Rework, damage or complaints linked to serving food in table service
 K03|Attendance and support to the team
@@ -537,9 +597,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Checks completed and services delivered on board
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -626,9 +698,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Passengers checked and departures on time
 K02|Attendance, turnover and skills cover
 K03|Overtime and material use against the standard
@@ -714,9 +798,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Passengers checked and departures on time
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -798,9 +894,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Passengers checked and departures on time
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to assisting passengers with timetable information
@@ -884,9 +992,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Passengers checked and departures on time
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -975,9 +1095,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Passengers checked and departures on time
 K02|Rework, damage or complaints linked to collecting fares
 K03|Attendance and support to the team
@@ -1066,9 +1198,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tours completed with good ratings
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1079,6 +1223,9 @@ K07|Own assessment and learning plan kept current
 =5113-002|EXE|SAFE|1439-007;1439-008|5113-004;5113-005;5113-001;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for promoting environmental conservation and development, with care for safety, quality and cost.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2,6,8,16;N018:4,12;N020:14;N027:4;N079:2;N116:2,4,6,8,10,12,14,18
+D09|@HSE1
+D10|@HSE2
+D11|@HSE3
 D01|Advise on nature conservation|Provide information and suggested actions relating to the conservation of nature.
 D02|Educate the public about wildlife|Speak with groups of adults and children to teach them how to enjoy the forest without harming it or themselves. Speak in schools or with specific youth groups if called upon. Develop and teach programs related to nature conservation.
 D03|Monitor interventions in the outdoors|Monitor, demonstrate and explain the use of equipment according to the operational guidelines issued by manufacturers.
@@ -1150,9 +1297,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tours completed with good ratings
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to monitoring interventions in the outdoors
@@ -1242,9 +1401,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tours completed with good ratings
 K02|Rework, damage or complaints linked to managing conservation of natural and cultural heritage
 K03|Attendance and support to the team
@@ -1327,9 +1498,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tours completed with good ratings
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to educating people about nature
@@ -1418,9 +1601,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tours completed with good ratings
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1508,9 +1703,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Meals ready at serving time
 K02|Rework, damage or complaints linked to using food cutting tools
 K03|Attendance and support to the team
@@ -1596,9 +1803,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Meals ready at serving time
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1685,9 +1904,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Meals ready at serving time
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1773,9 +2004,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Meals ready at serving time
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1866,9 +2109,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Meals ready at serving time
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1946,9 +2201,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Meals ready at serving time
 K02|Mentor rating of skill, safety and conduct
 K03|Training stages passed on schedule
@@ -2030,9 +2297,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tables served and guest rating
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2125,9 +2404,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tables served and guest rating
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -2229,9 +2520,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tables served and guest rating
 K02|Overtime and material use against the standard
 K03|Injuries and overdue safety actions in the team
@@ -2313,9 +2616,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tables served and guest rating
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -2401,9 +2716,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tables served and guest rating
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -2494,9 +2821,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tables served and guest rating
 K02|Injuries and overdue safety actions in the team
 K03|Reject, rework or complaint rate of the team
@@ -2582,9 +2921,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tables served and guest rating
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to describing flavour of different wines
@@ -2674,9 +3025,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tables served and guest rating
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2766,9 +3129,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tables served and guest rating
 K02|Rework, damage or complaints linked to keeping the cellar and wine list
 K03|Attendance and support to the team
@@ -2855,9 +3230,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Drinks served and stock variance
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -2942,9 +3329,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Drinks served and stock variance
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3031,9 +3430,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HOSP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Drinks served and stock variance
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -3119,9 +3530,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -3207,9 +3630,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -3292,9 +3727,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -3379,9 +3826,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Rework, damage or complaints linked to styling hair
 K03|Attendance and support to the team
@@ -3464,9 +3923,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -3552,9 +4023,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -3632,9 +4115,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Mentor rating of skill, safety and conduct
 K03|Training stages passed on schedule
@@ -3719,9 +4214,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -3806,9 +4313,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -3893,9 +4412,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -3997,9 +4528,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -4091,9 +4634,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to ensuring continuous styling of artists
@@ -4177,9 +4732,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Rework, damage or complaints linked to treating nails
 K03|Attendance and support to the team
@@ -4264,9 +4831,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Rework, damage or complaints linked to giving massages
 K03|Attendance and support to the team
@@ -4351,9 +4930,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -4440,9 +5031,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Rework, damage or complaints linked to advising customers on clothing accessories
 K03|Attendance and support to the team
@@ -4531,9 +5134,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -4616,9 +5231,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Rework, damage or complaints linked to managing indoor tanning sessions
 K03|Attendance and support to the team
@@ -4700,9 +5327,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to performing nutrition analysis
@@ -4789,9 +5428,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -4866,9 +5517,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Clients served and returning
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -4879,6 +5542,9 @@ K07|Own assessment and learning plan kept current
 =5151-001|EXE|FACI|5151-002;1219-002|5152-004;5152-003;5152-001;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To provide personalized services to guests in high level hospitality establishment, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N024:4,16;N027:4;N079:2;N110:2,18;N114:4,6,8,16,20
+D10|@FAC1
+D11|@FAC2
+D12|@FAC3
 D01|Handle guest luggage|Manage, pack, unpack and store guest luggage on request.
 D02|Greet guests|Welcome guests in a friendly manner in a certain place.
 D03|Explain features in accommodation venue|Clarify guests' accommodation facilities and demonstrate and show how to use them.
@@ -4951,9 +5617,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Rooms or areas passed on inspection
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -4964,6 +5642,9 @@ K07|Own assessment and learning plan kept current
 =5151-002|SUV|FACI|1219-002;1219-017|3122-033;3122-031|5152-002;5151-001;9112-004;7544-003;9112-007
 O|To be responsible for supervising and coordinating the daily running of cleaning and housekeeping activities hospitality establishments, leading a safe, skilled and motivated team.
 *|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:3,4,5,6,7,8,11,12,15,16,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N110:7,8,17,18,19,20;N114:3,4,5,6,9,10,17,18,19,20
+D12|@FAC1
+D13|@FAC2
+D14|@FAC3
 D01|Coordinate redecoration of hospitality establishment|Lead redecoration of hospitality establishment by staying up to date with trends in decoration, fabrics and textiles and implementing necessary changes in order to meet changing desires and expectations.
 D02|Manage cleaning activities|Oversee cleaning activities undertaken by employees.
 D03|Supervise housekeeping operations|Oversee the day-to-day service and cleaning of rooms and public areas to ensure continuous operations.
@@ -5046,9 +5727,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Rooms or areas passed on inspection
 K02|Overtime and material use against the standard
 K03|Injuries and overdue safety actions in the team
@@ -5056,9 +5749,108 @@ K04|Results of the team within limits for inspection checklist, linen standard a
 K05|Lower loss from repeat cleaning and missing supplies than in the period before
 K06|Feedback from cleaners, guests and reception
 K07|Team members with a current assessment and learning plan
+=5151-003|SUV|FACI|1219-028|3111-017;3343-017;3119-031|9112-007
+O|To lead a facilities team at work, share and check its tasks, and reach the target of each day safely and correctly.
+*|M005:1,2;M109:13,14,17,18,19,20;M128:1,2,13,14;N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:3,4,5,6,7,8,9,10,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12,19,20;N028:11,12;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N071:1,2,7,8,9,10,11,12,15,16,19,20;N079:3,4,7,8,13,14,19,20;N083:7,8,11,12,17,18;N110:1,2,3,4,5,6,7,8,11,12,13,14,15,16,17,18,19,20
+~out=safe, clean and working buildings|meas=faults fixed and rounds completed|haz=ladders, electricity, fire and lone work|qual=round checklist, repair quality and access rules|cost=small repairs, bulbs and utilities|loss=repeat faults and late reporting|env=lighting, water leaks and waste sorting|ppl=tenants, visitors and contractors
+D07|@FAC1
+D08|@FAC2
+D09|@FAC3
+D01|Share the tasks of the day in the team|Match them with skill and load, and explain what matters today.
+D02|Check the work of the team while it is done|Correct early and confirm the result.
+D03|Help with difficult tasks in facilities|Show the way and stay until it works.
+D04|Train new members of the team|Explain the steps and check until they work alone.
+D05|Keep attendance, hours and records of the team|Check them before the end of the day.
+D06|Pass on problems and ideas of the team|Give facts and bring back the answer.
+X01|Leading a team at work|Sharing tasks, feedback, fairness and simple conflict solving.
+X02|Coaching on the job|Explain, show, let do and check.
+X03|Facilities management in the organization|The principles and methods of facilities management as applied to individual organizations, best practice techniques, management implications of outsourced and in-house services, main types of contractual relationships in facility management and innovation procedures.
+X04|Green building practices|The practices involved in the design and creation of building structures in an environmentally responsible, cost effective and resource-effective way.
+X05|Fire safety regulations|The legal rules to be applied for fire safety and fire prevention in a facility.
+X06|Environmental management standards|The requirements for an organization to implement the environmental management system in order to enhance its environmental performance such as ISO 14001.
+X07|Electrical power safety regulations|The compliance with safety measures which need to be taken during the installation, operation, and maintenance of constructions and equipment which function in the generation, transmission, and distribution of electrical power, such as the appropriate safety gear, equipment handling procedures, and preventive actions.
+X08|Corporate social responsibility|The handling or managing of business processes in a responsible and ethical manner considering the economic responsibility towards shareholders as equally important as the responsibility towards environmental and social stakeholders.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
+W01|@W1
+W02|@W2
+W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
+K01|Target of the team reached each day
+K02|Correct work at the first check
+K03|Tasks finished in the agreed time
+K04|Attendance and punctuality of the team
+K05|New members who work alone on time
 =5152-001|EXE|FACI|~Head of the household|5151-001;5152-004;5152-002|~No direct reports, guides helpers and new staff on the job
 O|To manage the daily operations of a bed and breakfast establishment, serving family, guests and suppliers reliably and with respect.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N110:18;N114:2,6,8,16,20
+D12|@FAC1
+D13|@FAC2
+D14|@FAC3
 D01|Manage hospitality revenue|Oversee a hospitality revenue by understanding, monitoring, predicting and reacting to consumer behaviour, in order to maximize revenue or profits, maintain budgeted gross profit and minimize expenditures.
 D02|Greet guests|Welcome guests in a friendly manner in a certain place.
 D03|Forecast occupancy demand|Predict the number of hotel rooms that will be booked, schedule occupancies and estimate demand forecast.
@@ -5136,9 +5928,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Household tasks completed to routine
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -5149,6 +5953,9 @@ K07|Own assessment and learning plan kept current
 =5152-002|EXE|FACI|5151-002;~Head of the household|5152-004;5152-003;5153-004;5414-001|~No direct reports, guides helpers and new staff on the job
 O|To take responsibility for all the household activities in a private house, meeting the needs of customers and colleagues on time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N110:2,18;N114:4,8,20
+D12|@FAC1
+D13|@FAC2
+D14|@FAC3
 D01|Supervise housekeeping operations|Oversee the day-to-day service and cleaning of rooms and public areas to ensure continuous operations.
 D02|Buy groceries|Purchase ingredients, products and tools that are necessary for daily housekeeping activities.
 D03|Clean rooms|Clean rooms by cleaning glasswork and windows, polishing furniture, vacuuming carpets, scrubing hard floors, and removing garbage.
@@ -5226,9 +6033,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Household tasks completed to routine
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to removing dust
@@ -5239,6 +6058,9 @@ K07|Own assessment and learning plan kept current
 =5152-003|EXE|FACI|~Head of the household|5152-004;5152-002;5151-001|~No direct reports, guides helpers and new staff on the job
 O|To serve at official meals, monitor meal preparations and table setting and manage the household staff, serving family, guests and suppliers reliably and with respect.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N110:18;N114:2,6,16,20
+D12|@FAC1
+D13|@FAC2
+D14|@FAC3
 D01|Serve food in table service|Provide food at the table whilst maintaining high level of customer service and food safety standards.
 D02|Arrange tables|Organize and dress tables to accommodate special events.
 D03|Serve wines|Provide wine using proper techniques in front of the customers. Open the bottle correctly, decant the wine if needed, serve and keep the wine in the proper temperature and container.
@@ -5314,9 +6136,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Household tasks completed to routine
 K02|Rework, damage or complaints linked to managing maintenance operations
 K03|Attendance and support to the team
@@ -5327,6 +6161,9 @@ K07|Own assessment and learning plan kept current
 =5152-004|EXE|FACI|~Head of the household|5152-003;5151-001;5152-002|~No direct reports, guides helpers and new staff on the job
 O|To manage a private household, to the agreed standard, quantity and time.
 *|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N110:2;N114:2,4,6,8
+D11|@FAC1
+D12|@FAC2
+D13|@FAC3
 D01|Direct household staff and routines
 D02|Serve meals and receive guests
 D03|Care for wardrobe, silver and cellar
@@ -5394,9 +6231,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Household tasks completed to routine
 K02|Rework, damage or complaints linked to directing household staff and routines
 K03|Attendance and support to the team
@@ -5407,6 +6256,9 @@ K07|Own assessment and learning plan kept current
 =5153-001|EXE|FACI|~Building or office supervisor;1219-002|5153-004;5153-002;5153-003;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To maintain and monitor the condition and security of buildings, meeting the needs of customers and colleagues on time.
 *|M109:12,14,16,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14;N110:2,18
+D12|@FAC1
+D13|@FAC2
+D14|@FAC3
 D01|Examine the conditions of buildings|Monitor and assess the conditions of buildings in order to detect faults, structural problems, and damages. Assess general building cleanliness for grounds maintenance and real estate purposes.
 D02|Register information on arrivals and departures|Write down information about visitors, patrons or employees, such as identity, the company they represent and time of arrival or departure.
 D03|Manage cleaning activities|Oversee cleaning activities undertaken by employees.
@@ -5480,9 +6332,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Faults fixed and rounds completed
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -5493,6 +6357,9 @@ K07|Own assessment and learning plan kept current
 =5153-002|EXE|FACI|~Building or office supervisor;1219-002|5153-001;5153-004;5153-003;5414-001|~No direct reports, guides helpers and new staff on the job
 O|To move in the house of their employers in order to maintain security of the property during their absence, with care for safety, quality and cost.
 *|M109:16;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N110:18
+D12|@FAC1
+D13|@FAC2
+D14|@FAC3
 D01|Ensure private property security|Make sure that gates and doors are locked, windows are closed and alarm systems are active, in order to prevent burglaries or theft.
 D02|Monitor building security|Check on a regular basis that the building's doors, windows, and locks are properly and securely closed and that no hazards are likely to happen.
 D03|Collect mail|Empty the letter box on a regular basis, organizing it on importance and deal with urgent mail.
@@ -5561,9 +6428,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Faults fixed and rounds completed
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -5574,6 +6453,9 @@ K07|Own assessment and learning plan kept current
 =5153-003|EXE|FACI|~Building or office supervisor;1219-002|5153-004;5153-001;5153-002;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To perform administrative duties for churches and parishes, ensure equipment maintenance and support the parish priest or other superiors, meeting the needs of customers and colleagues on time.
 *|M128:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N110:2,18
+D12|@FAC1
+D13|@FAC2
+D14|@FAC3
 D01|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
 D02|Prepare religious services|Perform the necessary actions for the preparation of religious services and ceremonies, such as gathering the necessary props and materials, cleaning tools, writing and practicing sermons and other speeches, and other preparation activities.
 D03|Ensure equipment availability|Ensure that the necessary equipment is provided, ready and available for use before start of procedures.
@@ -5643,9 +6525,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Faults fixed and rounds completed
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to ensuring equipment availability
@@ -5656,6 +6550,9 @@ K07|Own assessment and learning plan kept current
 =5153-004|EXE|FACI|~Building or office supervisor;1219-002|5153-001;5153-002;5153-003;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To look after a building, with care for safety, quality and cost.
 *|M109:12,14,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14;N110:18
+D17|@FAC1
+D18|@FAC2
+D19|@FAC3
 D01|Open, close and patrol the building
 D02|Carry out small repairs
 D03|Take meter readings and call contractors
@@ -5737,9 +6634,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@FACI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Faults fixed and rounds completed
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to taking meter readings
@@ -5819,9 +6728,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sessions held as booked
 K02|Rework, damage or complaints linked to administering appointments
 K03|Attendance and support to the team
@@ -5904,9 +6825,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sessions held as booked
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -5989,9 +6922,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sessions held as booked
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to entertaining people
@@ -6072,9 +7017,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Sessions held as booked
 K02|Rework, damage or complaints linked to performing lectures
 K03|Attendance and support to the team
@@ -6157,9 +7114,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily routine kept
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to accompanying people
@@ -6242,9 +7211,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held on time and as agreed
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -6325,9 +7306,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held on time and as agreed
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -6407,9 +7400,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held on time and as agreed
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -6501,9 +7506,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Services held on time and as agreed
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -6585,9 +7602,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -6673,9 +7702,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -6758,9 +7799,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Rework, damage or complaints linked to assessing animal's condition
 K03|Attendance and support to the team
@@ -6844,9 +7897,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -6928,9 +7993,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -7016,9 +8093,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -7102,9 +8191,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -7187,9 +8288,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Rework, damage or complaints linked to evaluating dogs
 K03|Attendance and support to the team
@@ -7274,9 +8387,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Rework, damage or complaints linked to providing an enriching environment for animals
 K03|Attendance and support to the team
@@ -7359,9 +8484,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to managing animal adoption
@@ -7435,9 +8572,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Rework, damage or complaints linked to carrying out post hoof-trimming activities
 K03|Attendance and support to the team
@@ -7521,9 +8670,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -7615,9 +8776,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Attendance, turnover and skills cover
 K03|Overtime and material use against the standard
@@ -7701,9 +8874,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -7797,9 +8982,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals fed, cleaned and checked
 K02|Attendance, turnover and skills cover
 K03|Overtime and material use against the standard
@@ -7888,9 +9085,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the driving test
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -7978,9 +9187,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the driving test
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -8068,9 +9289,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the driving test
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to controlling the performance of the vehicle
@@ -8158,9 +9391,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the driving test
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -8248,9 +9493,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the driving test
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -8332,9 +9589,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the driving test
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -8411,9 +9680,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the driving test
 K02|Rework, damage or complaints linked to preparing learners for the test
 K03|Attendance and support to the team
@@ -8495,9 +9776,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings completed and client rating
 K02|Rework, damage or complaints linked to assisting guest departure
 K03|Attendance and support to the team
@@ -8579,9 +9872,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings completed and client rating
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -8657,9 +9962,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings completed and client rating
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to providing physical intimacy
@@ -8734,9 +10051,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings completed and client rating
 K02|Rework, damage or complaints linked to interviewing clients and families
 K03|Attendance and support to the team
@@ -8825,9 +10154,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@PERS
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bookings completed and client rating
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection

@@ -34,14 +34,14 @@ l|Coaching practice: observe, ask, agree, follow up
 q|Who in your team cannot do this yet, and what is your plan?
 e|Skill matrix and observation notes for the team
 =M|Managerial
-v|MGT
+v|MGT, SEC
 a|Sets the standard for the area, provides the means and follows results
 a|Removes obstacles between departments and confirms lasting improvement
 l|Benchmark visit or exchange with another manager
 q|How do you know that this works when you are not there?
 e|Area results and management review with actions
 =X|Senior management, executive and governance
-v|SNR, EXC, GOV
+v|SNR, EXC, GOV, REG
 a|Gives direction and resources that make this possible across the organization
 a|Asks for independent proof and holds leaders to account
 l|Exchange with leaders of other organizations and outside advisers

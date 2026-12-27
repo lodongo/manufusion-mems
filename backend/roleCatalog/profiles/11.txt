@@ -78,9 +78,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bills, motions and budgets decided on time
 K02|Serious incidents and breaches: none
 K03|Leadership succession and staff engagement
@@ -169,9 +181,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bills, motions and budgets decided on time
 K02|Trust and satisfaction of citizens, colleagues in office and interest groups
 K03|Long-term financial strength and return on investment
@@ -259,9 +283,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bills, motions and budgets decided on time
 K02|Leadership succession and staff engagement
 K03|Trust and satisfaction of citizens, colleagues in office and interest groups
@@ -350,9 +386,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bills, motions and budgets decided on time
 K02|Trust and satisfaction of citizens, colleagues in office and interest groups
 K03|Long-term financial strength and return on investment
@@ -441,9 +489,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bills, motions and budgets decided on time
 K02|Serious incidents and breaches: none
 K03|Leadership succession and staff engagement
@@ -530,9 +590,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bills, motions and budgets decided on time
 K02|Serious incidents and breaches: none
 K03|Leadership succession and staff engagement
@@ -618,9 +690,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bills, motions and budgets decided on time
 K02|Trust and satisfaction of citizens, colleagues in office and interest groups
 K03|Long-term financial strength and return on investment
@@ -720,9 +804,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bills, motions and budgets decided on time
 K02|Trust and satisfaction of citizens, colleagues in office and interest groups
 K03|Long-term financial strength and return on investment
@@ -822,9 +918,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bills, motions and budgets decided on time
 K02|Leadership succession and staff engagement
 K03|Trust and satisfaction of citizens, colleagues in office and interest groups
@@ -906,9 +1014,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bills, motions and budgets decided on time
 K02|Leadership succession and staff engagement
 K03|Trust and satisfaction of citizens, colleagues in office and interest groups
@@ -987,9 +1107,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Bills, motions and budgets decided on time
 K02|Leadership succession and staff engagement
 K03|Trust and satisfaction of citizens, colleagues in office and interest groups
@@ -1080,9 +1212,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Leadership succession and staff engagement
 K03|Trust and satisfaction of ministers, public servants and citizens
@@ -1171,9 +1315,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Trust and satisfaction of ministers, public servants and citizens
 K03|Long-term financial strength and return on investment
@@ -1259,9 +1415,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@PUBL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Advice or solutions put into use
 K03|Satisfaction of ministers, public servants and citizens
@@ -1352,9 +1520,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Leadership succession and staff engagement
 K03|Trust and satisfaction of ministers, public servants and citizens
@@ -1444,9 +1624,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -1534,9 +1726,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Serious incidents and breaches: none
 K03|Leadership succession and staff engagement
@@ -1628,9 +1832,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Serious incidents and breaches: none
 K03|Leadership succession and staff engagement
@@ -1725,9 +1941,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -1818,9 +2046,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Serious incidents and breaches: none
 K03|Leadership succession and staff engagement
@@ -1910,9 +2150,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Serious incidents and breaches: none
 K03|Leadership succession and staff engagement
@@ -2012,9 +2264,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Serious incidents and breaches: none
 K03|Leadership succession and staff engagement
@@ -2106,9 +2370,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Serious incidents and breaches: none
 K03|Leadership succession and staff engagement
@@ -2199,9 +2475,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Serious incidents and breaches: none
 K03|Leadership succession and staff engagement
@@ -2280,9 +2568,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programme targets met in the year
 K02|Trust and satisfaction of ministers, public servants and citizens
 K03|Long-term financial strength and return on investment
@@ -2361,9 +2661,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Disputes settled without further conflict
 K02|Long-term financial strength and return on investment
 K03|Serious incidents and breaches: none
@@ -2442,9 +2754,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Disputes settled without further conflict
 K02|Trust and satisfaction of elders, families and local authorities
 K03|Long-term financial strength and return on investment
@@ -2523,9 +2847,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Disputes settled without further conflict
 K02|Long-term financial strength and return on investment
 K03|Serious incidents and breaches: none
@@ -2604,9 +2940,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Disputes settled without further conflict
 K02|Long-term financial strength and return on investment
 K03|Serious incidents and breaches: none
@@ -2704,9 +3052,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Members served and agreements reached
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -2785,9 +3145,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Members served and agreements reached
 K02|Long-term financial strength and return on investment
 K03|Serious incidents and breaches: none
@@ -2893,9 +3265,21 @@ L04|@L1
 L05|@L2
 L06|@L3
 L07|@L4
+L08|@L5
+L09|@L6
+L10|@L7
+L11|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Members served and agreements reached
 K02|Long-term financial strength and return on investment
 K03|Serious incidents and breaches: none
@@ -2974,9 +3358,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Members served and agreements reached
 K02|Trust and satisfaction of members, partner bodies and authorities
 K03|Long-term financial strength and return on investment
@@ -3055,9 +3451,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Members served and agreements reached
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -3136,9 +3544,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Members served and agreements reached
 K02|Long-term financial strength and return on investment
 K03|Serious incidents and breaches: none
@@ -3222,9 +3642,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Growth, profit and service targets met
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -3232,7 +3664,7 @@ K04|Results of the team within limits for governance codes, board policy and aud
 K05|Lower loss from slow decisions, overlapping units and idle capital than in the period before
 K06|Feedback from the board, investors, staff and regulators
 K07|Team members with a current assessment and learning plan
-=1120-002|EXC|GOVN|1120-009;~Board of directors|1120-004;1120-007;1120-008|1120-004;1211-007;1212-007;1330-004;1349-030
+=1120-002|EXC|GOVN|1120-009;~Board of directors|1120-004;1120-007;1120-008|1120-004;1211-007;1212-007;1330-004;1349-030;1120-007
 O|To lead the whole organization, set its direction with the board, and answer for its results, people, reputation and lawful conduct.
 *|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:3,4,13,14,19,20;N026:1,2,3,4,5,6,9,10,13,14,17,18,19,20;N028:5,6,9,10;N029:3,4,15,16;N030:1,2,3,4,11,12,15,16,17,18,19,20;N032:3,4,5,6,19,20;N036:5,6,19,20;N038:5,6,11,12,13,14;N039:3,4,7,8,9,10;N043:7,8,17,18,19,20;N082:1,3,11,13,19
 D01|Integrate shareholders' interests in business plans|Listen to the perspectives, interests, and vision of the owners of the company in order to translate those guidelines into pragmatic business actions and plans.
@@ -3328,9 +3760,21 @@ L05|@L1
 L06|@L2
 L07|@L3
 L08|@L4
+L09|@L5
+L10|@L6
+L11|@L7
+L12|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Growth, profit and service targets met
 K02|Serious incidents and breaches: none
 K03|Leadership succession and staff engagement
@@ -3425,9 +3869,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Growth, profit and service targets met
 K02|Long-term financial strength and return on investment
 K03|Serious incidents and breaches: none
@@ -3435,7 +3891,7 @@ K04|Yearly goals reached and reported truthfully
 K05|Lower loss from slow decisions, overlapping units and idle capital across the organization
 K06|Trust of the board, investors, staff and regulators, measured by survey or review
 K07|Successors ready for key roles
-=1120-004|EXC|GOVN|1120-002;1120-007|1120-008;1120-003;1330-004;1211-007|1219-017;1324-086;1324-094;1322-001
+=1120-004|EXC|GOVN|1120-002;1120-007|1120-008;1120-003;1330-004;1211-007|1219-017;1324-086;1324-094;1322-001;1321-034;1219-019;1219-026
 O|To turn the strategy into daily work across all operating units, so that output, service, cost, quality and safety meet what was agreed.
 *|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:3,4,19,20;N026:1,2,3,4,5,6,7,8,9,10,13,14,17,18,19,20;N028:5,6,9,10;N029:7,8,15,16;N030:1,2,3,4,9,10,11,12,15,16,17,18,19,20;N032:3,4,5,6;N036:5,6,19,20;N038:5,6,11,12,13,14;N039:3,4,7,8,9,10;N043:5,6,7,8,19,20;N082:1,3,11,13,19
 D01|Collaborate in company's daily operations|Collaborate and perform hands-on work with other departments, managers, supervisors, and workers in different aspects of the business from preparing accounting reports, envisioning the marketing campaigns up to having contact with clients.
@@ -3525,9 +3981,21 @@ L03|@L1
 L04|@L2
 L05|@L3
 L06|@L4
+L07|@L5
+L08|@L6
+L09|@L7
+L10|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Growth, profit and service targets met
 K02|Long-term financial strength and return on investment
 K03|Serious incidents and breaches: none
@@ -3617,9 +4085,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Growth, profit and service targets met
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -3714,9 +4194,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Growth, profit and service targets met
 K02|Trust and satisfaction of the board, investors, staff and regulators
 K03|Long-term financial strength and return on investment
@@ -3724,7 +4216,7 @@ K04|Yearly goals reached and reported truthfully
 K05|Lower loss from slow decisions, overlapping units and idle capital across the organization
 K06|Trust of the board, investors, staff and regulators, measured by survey or review
 K07|Successors ready for key roles
-=1120-007|EXC|GOVN|1120-009;~Board of directors|1120-008;1120-002;1120-004|1219-017;1211-006;1212-002;1221-013;1349-030
+=1120-007|EXC|GOVN|1120-009;~Board of directors;1120-002|1120-008;1120-002;1120-004|1219-017;1211-006;1212-002;1221-013;1349-030;1120-013
 O|To direct the whole company on behalf of its board, and answer for growth, profit, people and lawful conduct.
 *|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:3,4,19,20;N026:1,2,3,4,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:7,8,15,16;N030:1,2,3,4,11,12,15,16,17,18,19,20;N032:3,4,5,6,19,20;N036:9,10;N038:13,14;N039:13,14,17,18;N043:1,2,19,20;N082:1,3,9,13,17,19
 D01|Carry out the strategy set by the board
@@ -3811,9 +4303,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Growth, profit and service targets met
 K02|Long-term financial strength and return on investment
 K03|Serious incidents and breaches: none
@@ -3821,7 +4325,7 @@ K04|Yearly goals reached and reported truthfully
 K05|Lower loss from slow decisions, overlapping units and idle capital across the organization
 K06|Trust of the board, investors, staff and regulators, measured by survey or review
 K07|Successors ready for key roles
-=1120-008|EXC|GOVN|1120-002;1120-007|1120-004;1120-003;1330-004;1211-007|1321-018;1211-006;1221-006;1212-002
+=1120-008|EXC|GOVN|1120-002;1120-007|1120-004;1120-003;1330-004;1211-007|1321-018;1211-006;1221-006;1212-002;1219-006
 O|To run a company, country or business unit as a whole, balancing customers, people, cost and long-term health of the business.
 *|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:3,4,13,14,19,20;N026:1,2,5,6,7,8,9,10,11,12,13,14,19,20;N028:5,6,9,10;N029:1,2,15,16;N030:1,2,3,4,9,10,15,16,17,18,19,20;N032:3,4,17,18,19,20;N036:5,6;N038:7,8,11,12,13,14;N039:3,4,5,6,17,18;N043:1,2,13,14,17,18;N082:1,3,9,13,19
 D01|Direct all functions of the business unit
@@ -3901,9 +4405,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Growth, profit and service targets met
 K02|Trust and satisfaction of the board, investors, staff and regulators
 K03|Long-term financial strength and return on investment
@@ -3987,9 +4503,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Growth, profit and service targets met
 K02|Leadership succession and staff engagement
 K03|Trust and satisfaction of the board, investors, staff and regulators
@@ -4073,9 +4601,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Growth, profit and service targets met
 K02|Leadership succession and staff engagement
 K03|Trust and satisfaction of the board, investors, staff and regulators
@@ -4170,9 +4710,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Growth, profit and service targets met
 K02|Long-term financial strength and return on investment
 K03|Serious incidents and breaches: none
@@ -4260,9 +4812,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Growth, profit and service targets met
 K02|Trust and satisfaction of the board, investors, staff and regulators
 K03|Long-term financial strength and return on investment
@@ -4270,3 +4834,97 @@ K04|Yearly goals reached and reported truthfully
 K05|Lower loss from slow decisions, overlapping units and idle capital across the organization
 K06|Trust of the board, investors, staff and regulators, measured by survey or review
 K07|Successors ready for key roles
+=1120-013|REG|GOVN|1120-007|1211-010;1212-011;1221-017|~Direct reports of the area
+O|To bring the policy and plan of the business to every site of the region, compare and support the sites, and answer for their joint results.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N027:1,2,5,6,17,18;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N032:3,4,17,18,19,20;N036:5,6;N038:7,8,11,12,13,14;N039:3,4,5,6,17,18;N043:1,2,13,14,17,18;N082:1,3,9,13,19
+D01|Agree targets of the business with each site of the region|See that together they reach the goal of the region.
+D02|Visit every site on a fixed plan|Look at the work, speak with people and agree actions with a date.
+D03|Compare the business between sites and spread the best way|Show the gap, name the cause and pair sites.
+D04|Support a site that falls behind|Send help, set a short plan and follow it weekly.
+D05|Coach site managers in the business|Meet each of them monthly and help with hard decisions.
+D06|Report the results of the region|Give one clear picture with risks and needs.
+D07|Decide on people and money of the region within the given limits|Share them by value and need, and pass larger decisions on with a clear recommendation.
+D08|Represent the business with authorities and large customers of the region|Prepare each meeting, keep promises and inform the head office.
+X01|Leading at a distance|Goals, visits, coaching and trust with sites that are not seen daily.
+X02|Comparison between sites|Fair measures, reasons for gaps and transfer of good practice.
+X03|Company policies|The set of rules that govern the activity of a company.
+X04|Business management principles|Principles governing business management methods such as strategy planning, methods of efficient production, people and resources coordination.
+X05|Marketing management|The academic discipline and function in an organization which focuses on the market research, market development, and the creation of marketing campaigns to raise awareness on the company's services and products.
+X06|Financial management|The field of finance that concerns the practical process analysis and tools for designating financial resources. It encompasses the structure of businesses, the investment sources, and the value increase of corporations due to managerial decision-making.
+X07|Corporate governance|Duties of owners, board and management, delegation of authority, conflicts of interest and reporting.
+X08|Strategy and business planning|Analysis of market, strengths and risks, setting of goals, business models and follow-up of results.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@GOVN
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@GOVN
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@GOVN
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@GOVN
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@GOVN
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@GOVN
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@GOVN
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
+W01|@W1
+W02|@W2
+W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
+K01|Sites of the region that reach their target
+K02|Gap between best and weakest site
+K03|Agreed site visits done
+K04|Actions of site visits closed on time
+K05|Turnover of site managers

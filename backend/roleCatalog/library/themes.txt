@@ -19,6 +19,24 @@ q|Who else could be hurt, and how do you warn them?
 e|Risk assessment or pre-start check completed by the person
 e|Observation of the area check before a real job
 e|Record of a hazard that the person reported and followed to closure
+CHF|Set how much risk the organization accepts|Decide which dangers are never acceptable, fund the controls and ask for the top risks at every executive meeting.
+DIR|Turn risk limits into rules for the function|Name the largest risks of the function, choose the standard controls and check that every area uses them.
+REG|Compare risk control between sites|Visit each site, compare its main risks and controls with the best one and close the gaps in the same year.
+MGR|Keep the risk assessment of the site true|See that every job has a current risk assessment for {haz}, and pay for the controls that are missing.
+SEC|Control the main dangers of the section|Walk the section each week, check the controls for {haz} and remove what does not work.
+SUP|Check the risks with the team before the shift|Go through the hazards of today's work, check controls on the spot and stop work that is not under control.
+SPC|Assess risks in own field and advise on controls|Study {haz} for each job or project, propose controls that remove the hazard first and write down what remains.
+EXE|Look for hazards before starting to work|Check the area, tools and people for {haz}, remove or report what is unsafe and start only when it is safe.
+at|Can name the five largest risks of the organization or area and the control for each
+at|Has approved money or people for a risk control in the last year
+at|Asks for risk facts, not only accident numbers
+at|Stops or delays a decision when the risk is not clear
+at|Checks on site that agreed controls exist
+am|Shows a current risk assessment for each main job
+am|Has closed the last three risk actions on time
+am|Checks controls in the work area at least once a week
+am|Explains which risk is highest today and why
+am|Involves the people who do the work in the assessment
 =S2|Work safely and use protection correctly
 do|Follow the safe method each time you {job}. Wear the right protective equipment, keep guards in place and never take shortcuts to save time.
 kn|Apply safe methods, permits and isolation in own work and advice. Check that protective equipment suits {haz}, and correct unsafe practice when you see it.
@@ -40,6 +58,24 @@ q|When did you last refuse or stop unsafe work, and what happened next?
 e|Observed work with a safety checklist
 e|Valid safety training and permit authorizations
 e|Protective equipment inspection or issue record
+CHF|Show that no result is worth an injury|Follow every safety rule in person, speak about safety first and remove pressure that pushes people into shortcuts.
+DIR|Set the safe work standards of the function|Approve safe methods, permits and protective equipment for the function, and refuse exceptions without a control.
+REG|See that safe work is the same at every site|Observe work during each visit, coach site managers on what is seen and share good methods between sites.
+MGR|Give people what safe work needs|Provide trained staff, safe equipment, time and permits, and act on unsafe conditions the same day.
+SEC|Keep safe methods alive in the section|Check permits, guards and protective equipment by observation, and correct the method where people work around it.
+SUP|Brief, watch and correct safe work|Explain the safe method and protection before the job, watch the first steps and correct unsafe acts at once.
+SPC|Apply safe methods and check them in own work|Use permits, isolation and protection correctly, and correct unsafe practice when it is seen.
+EXE|Follow the safe method every time|Use the right protection, keep guards in place, respect permits and never take a shortcut to save time.
+at|Follows every site safety rule during visits
+at|Speaks with workers about safety and records what was heard
+at|Has refused a result that needed an unsafe act
+at|Reviews safety observations and trends each month
+at|Recognizes safe behaviour in public
+am|Does planned safety observations and gives feedback on the spot
+am|Can show that each person is trained for the work they do
+am|Provides protective equipment that fits and is replaced in time
+am|Stops work when permits or guards are missing
+am|Follows up repeated unsafe acts to their cause
 =S3|Report incidents and learn from them
 do|Report every injury, near miss and unsafe condition on the same day. Say what happened truthfully, and help to find the cause without blaming others.
 kn|Investigate incidents and near misses in own field, find the real cause and propose actions that prevent them. Share the lesson with others who face {haz}.
@@ -61,6 +97,24 @@ q|What stops people from reporting, and how would you help?
 e|Incident or near-miss report written by the person
 e|Action list with closed items
 e|Talk or notice used to share the lesson
+CHF|Learn from serious incidents in person|Review each serious incident, ask what the system allowed to happen and make lessons reach every part of the organization.
+DIR|Find patterns behind incidents of the function|Compare incidents and near misses, name the common causes and change the standard, not only the site.
+REG|Spread lessons between sites|Bring each serious incident of one site to all others within a week and check that the same condition is gone.
+MGR|Lead the investigation and close the actions|Protect the scene, find root causes with the people involved and confirm that each action works.
+SEC|See that every report leads to a change|Collect near misses of the section, fix simple ones within the shift and bring the others to the manager.
+SUP|Take reports seriously and act on the same shift|Care for the person, make the area safe, report on time and thank people for telling the truth.
+SPC|Investigate causes in own field|Find the direct and the root cause with facts, propose lasting actions and share the lesson.
+EXE|Report every incident and near miss at once|Tell the supervisor the same day what happened, truthfully, and help to find the cause.
+at|Has personally reviewed the last serious incident
+at|Can name one rule or system that changed because of an incident
+at|Protects people who report bad news
+at|Asks for proof that actions work
+at|Shares lessons across the organization
+am|Starts the investigation within the set time
+am|Uses facts and witnesses, not assumptions
+am|Separates direct cause from root cause
+am|Closes actions by the agreed date and checks the effect
+am|Increases near-miss reporting without blame
 =S4|Respond to emergencies and protect health
 do|Know the alarm, exits, first aid point and own duty in an emergency. Come to work fit, rest enough and speak up early when tired or unwell.
 kn|Know the emergency plan for own work and the worst events that {haz} can cause. Watch workload, posture and exposure, and act before health suffers.
@@ -82,6 +136,24 @@ q|What did the last drill show, and what changed?
 e|Drill attendance and drill report
 e|First aid or fire training certificate
 e|Demonstration of the first actions in a drill
+CHF|Prepare the organization for a crisis|Approve the crisis plan, know the own part in it and take part in a drill every year.
+DIR|Keep the function ready for emergencies|Name who acts, what must keep running and who replaces key people, and test it.
+REG|Test emergency plans of each site|Join one drill at each site every year, compare response times and correct weak plans.
+MGR|Keep the site ready to respond|Keep trained teams, equipment, exits and contacts in order, run drills and fix what fails.
+SEC|Know who does what in an emergency|Keep the list of trained people, exits and equipment of the section correct for every shift.
+SUP|Lead people out and account for everyone|Give clear orders, count the team at the meeting point and call help without delay.
+SPC|Protect health and give expert help|Know the emergency steps of own field and advise on health risks such as {haz}.
+EXE|Know the alarm, the exit and own duty|React at once, go to the meeting point, help others when it is safe and tell when unwell.
+at|Knows the own duty in the crisis plan without reading it
+at|Took part in a drill in the last twelve months
+at|Has approved money for a weakness found in a drill
+at|Knows who decides in own absence
+at|Speaks to staff and public with facts in an emergency
+am|Can show the date and result of the last drill
+am|Has enough trained first aiders and fire wardens on each shift
+am|Checks exits, alarms and equipment on schedule
+am|Accounts for all people in a drill within the set time
+am|Corrects each weakness found in a drill
 =Q1|Know the standard and work to it
 do|Know what good work looks like before starting to {job}. Compare the work with {qual}, and ask when the standard is not clear.
 kn|Turn needs into clear standards, using {qual}. Agree what will be accepted before work starts, and keep the standard up to date.
@@ -103,6 +175,24 @@ q|What would the customer notice first if the standard was missed?
 e|Sample of work compared with the standard
 e|Signed instruction, specification or acceptance criteria
 e|Short test on limits and tolerances
+CHF|Decide what quality the organization stands for|Approve the quality promise to customers and protect it when time or money is short.
+DIR|Set the standards of the function|Turn the quality promise into clear standards for {qual}, and approve every change to them.
+REG|Keep one standard across the region|Check that each site uses the current standard and settle different readings of it.
+MGR|Make the standard work in daily life|Give each job a clear standard, train people in it and check that it is used.
+SEC|Keep standards visible and current|Remove old instructions, show the limits at the place of work and explain each change.
+SUP|Explain the standard before the work starts|Show what good and bad look like, check that everybody understands and help who is unsure.
+SPC|Write and interpret the standard|Know the rules behind {qual}, write clear instructions and answer questions about them.
+EXE|Know the standard and work to it|Read or ask for the current instruction, follow it exactly and stop when it cannot be met.
+at|States the quality promise in one sentence
+at|Has protected quality against pressure on time or cost
+at|Approves changes to standards in writing
+at|Asks customers how they see quality
+at|Sees that standards are the same for everyone
+am|Shows the current standard for any job in the area
+am|Can prove that people were trained in the last change
+am|Removes old documents from the workplace
+am|Checks use of the standard by observation
+am|Asks for a change where a standard does not work
 =Q2|Check the work and prove the result
 do|Check own work at each important step, not only at the end. Use the right tool or checklist, and record the result as it is.
 kn|Plan checks where errors matter most. Verify results against {qual} with reliable tools, and keep evidence that others can follow.
@@ -124,6 +214,24 @@ q|Show me the record of your last check. What does it tell us?
 e|Completed check sheet, test report or review note
 e|Comparison of the person's results with those of an expert
 e|Observation of a check on real work
+CHF|Ask for true quality results|Read quality figures with the same care as financial ones and question results that look too good.
+DIR|Set how quality is proven|Decide what is checked, how often and by whom, and keep the check independent from the maker.
+REG|Compare quality results between sites|Look at {qual} side by side, ask for reasons and send help where results fall behind.
+MGR|Follow quality results and act on drift|Review results every week, look for trends and act before the limit is reached.
+SEC|See that checks are done and recorded|Verify by sample that checks of the section are real, complete and on time.
+SUP|Check the first result and spot checks|Confirm the first good result of the shift, take samples and stop when the result is out of limits.
+SPC|Test, analyse and judge results|Use valid methods, know the uncertainty of a result and explain what it means for {qual}.
+EXE|Check own work before passing it on|Compare the result with the limits, write it down truthfully and set aside what is not right.
+at|Knows the three main quality results of the organization or area
+at|Asks how a figure was measured
+at|Keeps checkers free from pressure
+at|Acts within a month on a falling trend
+at|Reports quality results openly to owners
+am|Reviews results at a fixed time with the team
+am|Finds trends before limits are crossed
+am|Proves by sample that records are true
+am|Has calibrated equipment and trained checkers
+am|Stops release when proof is missing
 =Q3|Act on defects and complaints
 do|Set faulty work aside, mark it and tell the supervisor at once. Never pass on or hide a defect.
 kn|Contain the problem, protect the customer and find the cause. Correct the method so that the defect does not come back.
@@ -145,6 +253,24 @@ q|How do you know that it has not returned?
 e|Defect, hold or complaint record handled by the person
 e|Corrective action with before and after results
 e|Feedback from the customer or next user
+CHF|Make sure customers get an honest answer|Follow serious complaints to the end and decide quickly on recall, repair or compensation.
+DIR|Remove the causes of repeated defects|Rank complaints and defects by effect, and put the best people on the largest cause.
+REG|Settle complaints that a site cannot solve|Bring sites, experts and customer together and make the solution known in the region.
+MGR|Lead the answer to complaints and defects|Contain the problem the same day, find the cause and tell the customer what will change.
+SEC|Stop a defect from travelling further|Hold doubtful work of the section, sort it with the team and correct the cause.
+SUP|Separate, mark and report faulty work|Act at once, keep faulty work apart and show the team what went wrong.
+SPC|Find the cause of defects|Collect evidence, test ideas about the cause and prove that the correction works.
+EXE|Set faulty work aside and tell the supervisor|Never hide a defect, mark it clearly and help to find how it happened.
+at|Knows the most serious open complaint
+at|Has decided on a costly correction to protect customers
+at|Asks for the cause, not only for the repair
+at|Sees that lessons from complaints change the standard
+at|Answers customers within the promised time
+am|Contains defects on the same day
+am|Uses a cause-finding method with evidence
+am|Informs the customer before being asked
+am|Checks after a month that the defect stayed away
+am|Shows a falling number of repeat defects
 =Q4|Keep the method steady and improve it
 do|Follow the approved method every time you {job}, so that results stay the same whoever does the work. Suggest a better way through the right channel.
 kn|Keep methods, data and tools under control, so that results can be repeated. Introduce changes only after they have been tested and approved.
@@ -166,6 +292,24 @@ q|What did the last audit find in your area?
 e|Results over time that show steady performance
 e|Improved instruction or change request
 e|Audit report with answers
+CHF|Expect every process to be under control|Ask each director which processes are not stable and what is done about it.
+DIR|Improve the methods of the function|Choose the few processes that matter most, reduce their variation and make the better method standard.
+REG|Move the best method to every site|Find the site with the most stable result, describe its method and help the others to adopt it.
+MGR|Keep processes stable and improve them|Agree limits, follow variation and change the method only after a controlled trial.
+SEC|Hold the improved method in the section|Check that people keep to the new method and correct it when results move back.
+SUP|Keep the method the same on every shift|Compare shifts, agree one way of working and hand over changes clearly.
+SPC|Study variation and design better methods|Use data to separate normal variation from a real change, and test before advising a change.
+EXE|Work the same good way every time|Keep to the agreed settings and steps, and suggest a better way instead of changing it alone.
+at|Can name the least stable key process
+at|Funds improvement of processes, not only checking
+at|Rewards methods that last
+at|Asks for trial results before a wide change
+at|Follows a few process measures personally
+am|Shows limits and trend for the main process
+am|Changes methods only after a recorded trial
+am|Trains all shifts in the change
+am|Checks after three months that the gain is held
+am|Collects and answers ideas of the team
 =V1|Plan and prepare the work
 do|Know the plan for the day and prepare tools, materials and information early, so that {out} can start on time.
 kn|Plan own work backwards from the date when {out} are needed. Agree scope, steps, needs and dates with those who depend on the result.
@@ -187,6 +331,24 @@ q|Who must agree with your plan, and why?
 e|Plan, schedule or preparation list made by the person
 e|Comparison of plan and actual for a recent job
 e|Feedback from those who depend on the plan
+CHF|Agree the yearly plan with the capacity to do it|Balance demand, people, money and time, and drop goals that cannot be reached with them.
+DIR|Plan the function for the year and the quarter|Break yearly goals into quarters, settle capacity gaps early and agree the plan with other functions.
+REG|Balance work between sites|Move work, people or stock between sites so that peaks are covered without waste.
+MGR|Plan the month and the week|Match orders, people, equipment and material, and agree the plan with everyone who depends on it.
+SEC|Turn the week plan into daily work|Assign {out} to teams, check that all is ready a day before and solve what is missing.
+SUP|Prepare the shift|Know the target, place people by skill and check material, tools and information before the start.
+SPC|Plan own projects and tasks|Agree scope, steps and dates with the user of the result, and allow time for checks.
+EXE|Prepare the work before starting|Read the plan, get material, tools and information ready and ask when something is missing.
+at|Links the yearly plan to real capacity
+at|Has dropped or moved a goal that could not be met
+at|Agrees plans across departments before the period starts
+at|Keeps a reserve for surprises
+at|Reviews the plan at least each quarter
+am|Has a plan that names people, material and time
+am|Checks readiness before the period starts
+am|Agrees the plan with other departments
+am|Updates the plan when facts change
+am|Reaches at least the agreed plan adherence
 =V2|Deliver the quantity on time
 do|Reach the agreed quantity and time without cutting safety or quality. Follow progress during the day against {meas}.
 kn|Deliver {out} at the agreed date and depth. Break large work into stages, and show progress openly.
@@ -208,6 +370,24 @@ q|When did you have to choose between speed and quality?
 e|Output, delivery or progress records over a month
 e|Example of a gap that was recovered
 e|Statement from the customer or next department
+CHF|Deliver what the organization promised|Follow the few delivery promises that matter most to customers and remove barriers between departments.
+DIR|Answer for the output of the function|Review output against demand each week, decide on extra capacity and protect promised dates.
+REG|Reach the volume of the region|Follow results of each site daily, move resources where the region falls behind and explain the result.
+MGR|Reach the output of the site or department|Review yesterday, today and tomorrow every morning, and decide on the actions that bring {out} back on plan.
+SEC|Reach the output of the section|Follow output during the day, remove the largest stop and move people where they help most.
+SUP|Keep the team on target during the shift|Compare output with the target every hour, act on delays and ask for help early.
+SPC|Finish own results on the agreed date|Deliver complete work that can be used, and say early when a date is at risk.
+EXE|Finish the agreed quantity on time|Work at the agreed pace, keep quality right and tell the supervisor when the target cannot be reached.
+at|Knows the delivery result of last week
+at|Removes a barrier between departments when asked
+at|Keeps promises to key customers
+at|Balances speed with safety and quality
+at|Explains misses with facts and a plan
+am|Runs a short daily review with facts
+am|Acts on the largest loss first
+am|Moves people or work in time
+am|Reaches the agreed output in most weeks
+am|Recovers a delay without unsafe or poor work
 =V3|Warn early and keep others informed
 do|Tell the supervisor and the next person at once when materials are missing or time will be exceeded. Give facts, not excuses.
 kn|Warn those who wait for {out} as soon as a date is at risk, and offer options. Never let them find out by themselves.
@@ -229,6 +409,24 @@ q|How do you make sure that bad news travels fast?
 e|Message, report or call record of an early warning
 e|Recovery plan and its result
 e|Feedback from planning or customers
+CHF|Speak early about results that will be missed|Tell the board and the leaders the truth in time, with the options and own recommendation.
+DIR|Warn other functions before they are hurt|Share changes in plan, capacity or cost as soon as they are known and agree the answer together.
+REG|Give one clear picture of the region|Report facts of all sites in the same way and bring forward what needs a decision.
+MGR|Keep upstream and downstream informed|Tell suppliers, customers and other departments about changes before they notice them.
+SEC|Report delays the moment they appear|Give the manager the cause, the effect and the new time, not only the problem.
+SUP|Tell the next team and the manager in time|Escalate what the shift cannot solve within the agreed minutes.
+SPC|Report progress and doubts openly|Say what is known, what is not and when the answer will come.
+EXE|Say early when something will be late|Tell the supervisor at once when material, machines or time do not allow the target.
+at|Has brought bad news before it was found by others
+at|Gives options and a recommendation with each problem
+at|Answers questions with facts
+at|Keeps the same message for all audiences
+at|Asks for early warnings and thanks people for them
+am|Informs affected people before the promised date
+am|States cause, effect and new date
+am|Uses the agreed escalation path
+am|Follows up that the message was understood
+am|Has few surprises reported by others
 =V4|Hand over completely and cleanly
 do|Leave work, tools and records in good order for the next person. Say what is finished, what is open and what to watch.
 kn|Hand over results that others can use without asking again: complete, checked, explained and filed.
@@ -250,6 +448,24 @@ q|Which records prove that the work was accepted?
 e|Handover note, log or acceptance record
 e|Observation of a real handover
 e|Feedback from the person who took over
+CHF|Hand over leadership without a gap|Keep decisions, risks and contacts in order, so that a deputy can lead at any time.
+DIR|Close projects and periods completely|Finish what was started, hand over open points with an owner and learn from the period.
+REG|See that work passes well between sites|Agree what a complete handover contains when goods, data or people move from one site to another.
+MGR|Set and check handover between shifts and departments|Agree one short format, watch handovers and correct missing information.
+SEC|Hand over the section in order|Leave the area, the figures and the open points clear for the next period.
+SUP|Give and receive a full shift handover|Go through safety, quality, output and open points together at the place of work.
+SPC|Hand over results that others can use|Give complete files, explain limits and stay available for the first questions.
+EXE|Leave the job ready for the next person|Clean the place, return tools and tell the next person what is open or unusual.
+at|Has a deputy who can act today
+at|Closes decisions with owner and date
+at|Hands over projects with proof that they work
+at|Keeps key records where others find them
+at|Reviews the lessons of a finished period
+am|Uses one format for handover
+am|Observes handovers at least once a month
+am|Has no open point without an owner
+am|Leaves areas clean and ready
+am|Corrects losses caused by poor handover
 =C1|Know the cost of the work
 do|Know which items cost the most in the work, above all {cost}. Treat them as if they were your own.
 kn|Know the cost drivers, above all {cost}. Show the money value of choices before recommending one.
@@ -271,6 +487,24 @@ q|Where do you find the figures?
 e|Simple cost estimate made by the person
 e|Cost report explained in own words
 e|Example of a decision based on cost
+CHF|Know what drives cost and margin|Know the few costs that decide the result, and compare them with the best in the industry.
+DIR|Own the cost structure of the function|Understand fixed and variable cost, set cost targets with managers and explain changes to the executives.
+REG|Compare unit cost between sites|Use the same measure for each site, ask for reasons behind the gap and share what works.
+MGR|Know and explain the cost of the department|Follow {cost} every week and explain each difference to plan in plain words.
+SEC|Know the cost per unit of the section|Follow material, hours and losses of the section and show the team what they cost.
+SUP|Know what an hour and a unit cost|Tell the team what a stop, a defect or extra hours cost, and act on the largest one.
+SPC|Know the cost effect of own advice|Compare options by whole-life cost and state the figures with each proposal.
+EXE|Know what materials and mistakes cost|Know the value of what is used each day, above all {cost}, and avoid waste.
+at|Names the three largest costs without notes
+at|Compares cost with other organizations
+at|Links cost decisions to customer value
+at|Explains cost changes in plain words
+at|Follows a cost measure every month
+am|Explains last month's difference to plan
+am|Shows cost per unit and its trend
+am|Shares cost facts with the team
+am|Finds the real driver behind a cost
+am|Agrees cost actions with owner and date
 =C2|Use materials, time and equipment with care
 do|Take only what is needed to {job}, return what is left and look after tools and equipment.
 kn|Specify the right amount and grade. Avoid over-design, waste and unplanned work.
@@ -292,6 +526,24 @@ q|How would you use ten percent less?
 e|Material or time record compared with the standard
 e|Inspection of tools and storage place
 e|Example of a loss that was avoided
+CHF|Use the assets of the organization to the full|Ask how buildings, machines, stock and people are used before approving more of them.
+DIR|Raise the use of resources in the function|Set goals for equipment, stock and hours, and stop what is hardly used.
+REG|Share resources between sites|Move spare equipment, stock and skills to where they earn more before buying new ones.
+MGR|Use people, machines and material well|Plan hours, keep stock at the right level and act on idle time and waste.
+SEC|Keep material and time under control|Follow use against standard in the section and correct differences the same week.
+SUP|Use the team and the material of the shift well|Avoid waiting, overuse and damage, and return what is not needed.
+SPC|Use time and budget of projects with care|Work on what matters most and avoid studies that nobody needs.
+EXE|Handle materials, time and equipment with care|Take what is needed, protect it from damage and return what is left.
+at|Asks for use figures before approving new assets
+at|Has stopped or sold something that was hardly used
+at|Sets a goal for stock or cash tied up
+at|Shares assets across units
+at|Treats organization money as own money
+am|Shows use of machines and hours
+am|Acts on overuse of material within a week
+am|Keeps stock within limits
+am|Plans overtime only when needed
+am|Has reduced one kind of waste this year
 =C3|Respect budgets, approvals and limits
 do|Use or order only what has been approved, and ask before spending more.
 kn|Work within the approved budget and prepare complete requests for anything extra. Never split a purchase to avoid an approval.
@@ -313,6 +565,24 @@ q|Explain the largest difference in your last report.
 e|Approved request or business case prepared by the person
 e|Budget report with explanations
 e|Audit trail of a purchase or expense
+CHF|Respect the limits set by the owners|Decide within own authority, ask the board above it and never split a decision to avoid approval.
+DIR|Approve spending only when it is justified|Check need, budget and alternatives before signing, and refuse what fails one of them.
+REG|Keep sites within budget and authority|Review spending of each site monthly and stop commitments made without approval.
+MGR|Manage the budget of the department|Commit money only with approval, keep a forecast and correct overspending in time.
+SEC|Request in time and within budget|Prepare complete requests for the section and check what was received and charged.
+SUP|Use hours and materials within limits|Approve overtime and issues only within own limits and explain exceptions.
+SPC|Keep project spending inside the approved amount|Follow commitments, warn early and ask for approval before more is spent.
+EXE|Spend only what was approved|Ask before using money, overtime or special material, and keep the receipt.
+at|Knows own authority limits
+at|Has refused an unjustified request
+at|Never splits or backdates a commitment
+at|Reviews exceptions to the approval rules
+at|Reports own expenses in full and on time
+am|Has no commitment without approval
+am|Keeps a forecast that is close to the result
+am|Gives a complete reason with each request
+am|Checks charges against what was received
+am|Corrects overspending with an agreed plan
 =C4|Find savings and prevent losses
 do|Report leaks, theft, damage and idle running. Suggest savings that do not harm safety or quality.
 kn|Look for lower-cost ways to reach the same result, and confirm the saving with real figures.
@@ -334,6 +604,24 @@ q|Which saving would be a mistake, and why?
 e|Savings idea with figures before and after
 e|Report of a loss, leak or irregularity
 e|Confirmation by finance or the supervisor
+CHF|Lead a yearly programme against losses|Agree how much loss to remove, put strong people on it and follow it each month.
+DIR|Find the large savings of the function|Study {loss}, choose the largest ones and assign each to a manager.
+REG|Copy savings from site to site|Keep one list of proven savings and check that each site has used those that fit.
+MGR|Reduce the losses of the department|Measure {loss}, agree actions with the team and confirm savings with finance.
+SEC|Remove the daily losses of the section|Show {loss} on a board, choose one each week and work until it is gone.
+SUP|Stop small losses during the shift|Act on {loss} as soon as they are seen and record what caused them.
+SPC|Find savings by analysis|Use data to show where money is lost, and calculate the gain of each solution honestly.
+EXE|Point out waste and save where possible|Tell the supervisor where {loss} happen and suggest a way to avoid them.
+at|Knows the yearly loss in money
+at|Has a savings goal with named owners
+at|Follows the programme every month
+at|Keeps safety and quality out of the cuts
+at|Celebrates proven savings
+am|Has a ranked list of losses
+am|Shows two finished savings this year
+am|Confirms savings with finance
+am|Involves operators in finding losses
+am|Keeps the gain after six months
 =E1|Remove waste and delays
 do|Help to remove {loss}. Point out waiting, searching, double handling and rework.
 kn|Study the process, find the causes of {loss} and remove them with those who do the work.
@@ -355,6 +643,24 @@ q|Who had to agree with the change?
 e|Process map with marked losses
 e|Before and after figures of an improvement
 e|Observation of the improved work
+CHF|Make the organization simple and fast|Remove steps, layers and reports that add no value, beginning with own office.
+DIR|Shorten the main processes of the function|Follow one case from start to end, count waiting time and take out what the customer does not need.
+REG|Remove delays between sites|Study transport, approvals and information between sites and cut the waiting time.
+MGR|Take waste out of the workflow|Map the work, remove waiting, transport and rework, and measure the gain.
+SEC|Remove the bottleneck of the section|Find the slowest step, support it first and balance the others around it.
+SUP|Clear obstacles for the team|Solve what makes people wait or walk, and bring the rest to the section manager.
+SPC|Analyse and redesign processes|Measure times and causes of waiting, and design a flow that is simpler to follow.
+EXE|Avoid waiting and double work|Keep tools close, do things right the first time and say what slows the work.
+at|Has removed a rule or report this year
+at|Follows a real case through the organization
+at|Asks for lead time, not only for cost
+at|Decides within the promised time
+at|Protects simple ways of working
+am|Shows the flow with its waiting times
+am|Has removed a bottleneck this year
+am|Measures time before and after
+am|Involves those who do the work
+am|Prevents waste from coming back
 =E2|Organize the workplace and the day
 do|Keep a place for everything and everything in its place, so that nobody has to search before starting to {job}.
 kn|Organize files, tools and time so that important work gets quiet hours and nothing is lost.
@@ -376,6 +682,24 @@ q|What have you changed to save time?
 e|Workplace inspection or photo before and after
 e|Work plan or diary for a week
 e|Feedback from colleagues who share the area
+CHF|Keep own time for what only the chief can do|Plan the week around strategy, people and customers, and delegate the rest.
+DIR|Give the function a clear rhythm|Fix the few meetings that are needed, with purpose, facts and decisions, and drop the others.
+REG|Plan visits and reviews of the region|Keep a yearly calendar of site visits with a clear aim for each.
+MGR|Organize the department day by day|Run a daily routine of review, walk and follow-up, and keep the workplace in order.
+SEC|Keep order in the section|Give everything a place, check order each week and fix the cause of disorder.
+SUP|Start the shift on time and in order|Run a short start meeting, share tasks fairly and keep the area tidy.
+SPC|Organize own work and files|Plan the week, keep data and documents in order and protect time for deep work.
+EXE|Keep the workplace clean and ready|Sort, clean and return tools during the work, not only at the end.
+at|Spends most time on own priorities
+at|Has short meetings with decisions
+at|Keeps promises about time
+at|Delegates with clear authority
+at|Leaves room for people and thinking
+am|Keeps a daily routine that others know
+am|Has a workplace that passes an order check
+am|Starts meetings on time with facts
+am|Finds any record within minutes
+am|Fixes causes of disorder with the team
 =E3|Improve skills, methods and productivity
 do|Try better ways to {job} with the team, and keep those that work.
 kn|Compare own practice with good examples elsewhere, test ideas on a small scale and spread what works.
@@ -397,6 +721,24 @@ q|How do you keep the gain?
 e|Improvement record or project summary
 e|Trend of {meas} over several months
 e|Instruction changed after the improvement
+CHF|Raise productivity through people and technology|Agree a productivity goal and invest in skills, methods and equipment that make it possible.
+DIR|Improve output per hour of the function|Compare with the best, choose methods and tools that close the gap and train people in them.
+REG|Raise the weaker sites to the level of the best|Pair sites, send experts and follow the gap every month.
+MGR|Improve skills and methods of the department|Use a skill matrix, train for gaps and improve one method each month.
+SEC|Improve one task each week with the team|Watch the work, agree a better way and write it into the standard.
+SUP|Coach people on the job|Show the better way, let them try and give feedback until it works.
+SPC|Bring better methods from own field|Study what others do, test it on a small scale and explain what it brings.
+EXE|Learn faster and better ways of working|Practise, ask for advice and share a tip that helped.
+at|Follows a productivity measure over years
+at|Has invested in skills this year
+at|Learns from other organizations
+at|Shares gains with people
+at|Checks that gains do not harm safety or quality
+am|Has a skill matrix that is current
+am|Shows a better result per hour
+am|Runs small trials with facts
+am|Trains people before changing the method
+am|Shares results with other teams
 =E4|Welcome change and new ways of working
 do|Learn new methods, machines and systems willingly, and say early what does not work.
 kn|Help to choose and introduce new methods and technology, and support users until they are confident.
@@ -418,6 +760,24 @@ q|How do you know that the change was worth it?
 e|Training record for a new method or system
 e|Feedback from users after a change
 e|Review of benefits against the plan
+CHF|Explain why change is needed|Give the reason, the direction and what stays the same, and be the first to change.
+DIR|Lead change in the function|Plan who is affected, involve them early and follow whether the new way is really used.
+REG|Bring change to all sites at the right pace|Begin where people are ready, use their example and help the others.
+MGR|Prepare people for the new way|Explain, train and listen, solve what blocks people and keep going until it is normal.
+SEC|Help the section through change|Answer questions, try the new way first and report what does not work.
+SUP|Win the team for the new way|Explain the change in their words, show it and support those who struggle.
+SPC|Support change with knowledge|Explain what is new, prepare material and help users in the first weeks.
+EXE|Try new ways with an open mind|Take part in training, use the new way and say what would make it better.
+at|Explains the reason for a change in one minute
+at|Has changed own habits first
+at|Listens to people who disagree
+at|Follows whether a change is used
+at|Ends changes that do not work
+am|Has a plan for training and support
+am|Names who may lose from a change and speaks with them
+am|Solves blocking points within a week
+am|Measures use of the new way
+am|Keeps the change after the first months
 =T1|Use tools, machines and systems correctly
 do|Choose the right tool, machine or system to {job}. Check it before use and use it within its limits.
 kn|Master the tools, instruments and software of the field, and know their limits. Keep settings, versions and calibration under control.
@@ -439,6 +799,24 @@ q|What do you do when it fails in the middle of the work?
 e|Observed use of the main tools or systems
 e|Operator, user or equipment authorization
 e|Inspection, calibration or maintenance record
+CHF|Invest in the right technology|Choose the few technologies that serve the strategy and ask for proof of their benefit.
+DIR|Decide tools and systems of the function|Agree one set of tools, replace what is outdated and plan their care.
+REG|Use the same systems at every site|Avoid own solutions of sites, and help each site to use the common one well.
+MGR|Provide tools and machines that work|Plan care and replacement, and see that only trained people use them.
+SEC|Keep equipment of the section in good order|Follow inspections, small repairs and user faults, and correct wrong use.
+SUP|Check tools and machines before the shift|Remove unsafe ones, assign trained users and report faults at once.
+SPC|Master the tools of own field|Use the full ability of tools and software, and choose the right one for each task.
+EXE|Use tools and machines as shown|Check them before use, stay within limits, clean them and report faults.
+at|Asks for the benefit of a system after one year
+at|Has a view of technology for three years
+at|Avoids double systems
+at|Uses the common systems personally
+at|Listens to users before buying
+am|Has a care plan for main equipment
+am|Allows only trained people to use it
+am|Removes unsafe tools at once
+am|Follows faults caused by wrong use
+am|Plans replacement before failure
 =T2|Record and use data
 do|Write down figures at the moment they arise, completely and truthfully. Look at them to see how the work is going.
 kn|Collect, check and analyse data, and turn it into conclusions that others can use.
@@ -460,6 +838,24 @@ q|Which decision did you make from data?
 e|Records or data sheets filled by the person
 e|Short report with a chart and a conclusion
 e|Check of entries against the source
+CHF|Decide with facts|Ask for figures that can be trusted, look at trends and know where they come from.
+DIR|Own the data of the function|Define each measure once, name who keeps it right and stop figures that nobody uses.
+REG|Make figures of sites comparable|Use the same definitions and dates, and check samples during visits.
+MGR|Use data to run the department|Read the figures every day, look for causes and check that records are true.
+SEC|Keep records of the section complete|Check entries daily, correct gaps at the source and explain why they matter.
+SUP|See that the team records during the work|Check entries before the end of the shift and correct them with the person.
+SPC|Analyse data and explain it simply|Check quality of data, choose the right method and tell what it means and what it does not.
+EXE|Write down true figures at the right time|Record results when they happen, clearly and honestly, and never guess.
+at|Asks where a figure comes from
+at|Uses the same figures as everybody
+at|Looks at trends, not single results
+at|Corrects a decision when data show it was wrong
+at|Accepts unwelcome facts
+am|Checks records by sample each week
+am|Has one definition for each measure
+am|Uses data in the daily review
+am|Finds the cause behind a change
+am|Corrects wrong records openly
 =T3|Protect information and systems
 do|Keep passwords, phones, keys and papers safe. Never share access, and report a strange message or a lost device at once.
 kn|Protect personal, confidential and technical information in all systems and papers. Give access only to those who need it.
@@ -481,6 +877,24 @@ q|Who may see these records, and who may not?
 e|Completed security training or test
 e|Check of access rights or clean desk
 e|Report of a suspicious event
+CHF|Protect information as a valuable asset|Know the largest information risks, fund protection and follow the rules in person.
+DIR|Decide who may see what|Approve access by need, review it each year and protect personal and business secrets.
+REG|Check protection at every site|Look at access, visitors and equipment during visits and close weak points.
+MGR|Keep access and information safe|Remove access the day somebody leaves, train people and report every breach.
+SEC|Keep documents and screens protected|Check that information of the section is stored, shared and destroyed correctly.
+SUP|Teach safe use of systems on the shift|See that nobody shares passwords and that screens are locked.
+SPC|Handle sensitive data by the rules|Share only what is needed, use approved systems and remove data that is no longer needed.
+EXE|Keep passwords and information private|Use only own access, lock the screen and report suspicious messages.
+at|Follows the same security rules as staff
+at|Knows the last serious breach or test result
+at|Approves access by need
+at|Has a plan when systems fail
+at|Asks for a yearly review of access
+am|Reviews access at least twice a year
+am|Removes access on the day of leaving
+am|Reports breaches within the set time
+am|Shows that the team was trained
+am|Keeps sensitive papers and files protected
 =T4|Use digital ways of working
 do|Use the digital forms, scanners, apps and screens provided for the work, and enter information once and correctly.
 kn|Use digital tools, automation and artificial intelligence with judgement. Check results before relying on them.
@@ -502,6 +916,24 @@ q|Which paper step could disappear?
 e|Demonstration in the real system
 e|Sample of digital records without errors
 e|Example of an automated or simplified step
+CHF|Lead the way into digital working|Use digital tools in own work and choose where they change the business most.
+DIR|Digitize the main processes of the function|Remove paper and double entry, and check that the digital way is simpler.
+REG|Support sites in digital working|Find users who can teach others and share their solutions.
+MGR|Move daily work to digital tools|Train people, stop paper copies and use the live figures for decisions.
+SEC|Use digital boards and records in the section|Keep them current during the day and help those who struggle.
+SUP|Help the team to use digital tools|Show each step, be patient and report what is not practical.
+SPC|Automate and improve own work|Use software to remove routine and to share knowledge.
+EXE|Use the app or system for daily tasks|Record, read and confirm tasks digitally and ask for help when needed.
+at|Uses live figures instead of asking for reports
+at|Has ended a paper process
+at|Asks whether a tool really saves time
+at|Learns a new tool when needed
+at|Protects people who need more time to learn
+am|Runs the daily review from live data
+am|Has no double entry on paper
+am|Trains all users before the start
+am|Collects and passes on user problems
+am|Uses more of the tool each quarter
 =R1|Solve problems at the root
 do|When something goes wrong while you {job}, stop, look and think before acting. Solve what you can and call for help with clear facts.
 kn|Define the problem with facts, test possible causes one by one and choose the solution that removes the cause.
@@ -523,6 +955,24 @@ q|How do you know that it will not return?
 e|Problem solving record or fault report
 e|Explanation of a solved problem by the person
 e|Result data after the solution
+CHF|Solve the problems that nobody else can|Take on conflicts between functions and causes that lie in strategy, structure or culture.
+DIR|Remove the root causes of the function|Choose the problems that return, give time to study them and change the system.
+REG|Solve problems that several sites share|Bring people of different sites together and make one solution for all.
+MGR|Lead problem solving in the department|Describe the problem with facts, find the root cause and check that the solution lasts.
+SEC|Work on the largest problem of the section|Use a simple method with the team and keep the result visible.
+SUP|Solve problems on the spot|Go to the place, look at the facts and fix the cause, not only the effect.
+SPC|Find causes with method|Ask, measure and test until the cause is proven, and explain it clearly.
+EXE|Help to find and fix the cause|Tell what was seen, try the agreed solution and report whether it works.
+at|Takes on a problem that crosses functions
+at|Asks why until the system cause is clear
+at|Gives time and people for problem solving
+at|Does not accept the same problem twice
+at|Shares what was learned
+am|Uses a written method with facts
+am|Proves the root cause
+am|Checks the solution after a month
+am|Involves the people concerned
+am|Reduces the number of repeat problems
 =R2|Make sound decisions within own limits
 do|Decide quickly on matters within own duty, and pass on the rest. Never guess where safety, quality or money is at stake.
 kn|Weigh options with facts, risk and cost, state assumptions openly and recommend one.
@@ -544,6 +994,24 @@ q|Which decision would you make differently today?
 e|Decision note, log or recommendation
 e|Case exercise with explanation
 e|Feedback from the manager
+CHF|Decide what only the chief executive can decide|Decide in time on strategy, people and money, and explain the reason.
+DIR|Decide for the function and delegate the rest|Say who decides what, decide quickly on large points and stand by it.
+REG|Decide on differences between sites|Listen to each side, use the same rules and decide within days.
+MGR|Decide within own authority, in time|Collect the facts that matter, compare options and decide before the delay costs more.
+SEC|Decide on daily priorities of the section|Choose what comes first by safety, customer and cost, and tell everybody.
+SUP|Decide on the spot within own limits|Act at once on safety and quality, and pass on what is above own limits.
+SPC|Give advice that leads to a decision|State options, effects and own recommendation in a few lines.
+EXE|Know what to decide and when to ask|Decide on own work, stop when unsure and ask the supervisor.
+at|Decides within the promised time
+at|Explains the reason for a decision
+at|Has changed a decision when facts changed
+at|Lets others decide what is theirs
+at|Records large decisions
+am|Knows own authority
+am|Uses facts and options
+am|Decides before the delay costs more
+am|Tells affected people the reason
+am|Reviews one past decision each quarter
 =R3|See risks early and prepare for them
 do|Notice small signs that something may go wrong with {out}, and tell the supervisor before it does.
 kn|Name the main risks to {out}, rate them and agree actions with those who own them.
@@ -565,6 +1033,24 @@ q|Which risk have you reduced, and how?
 e|Risk list or register entry kept by the person
 e|Fallback or continuity plan
 e|Example of a risk reported early
+CHF|Know the risks that could end the organization|Keep a short list of these risks, name an owner for each and test the reserve.
+DIR|Manage the main risks of the function|Rate likelihood and effect, choose the answer and review it each quarter.
+REG|See risks that grow across sites|Combine signals of all sites and warn early about suppliers, skills, law or climate.
+MGR|Plan for what could go wrong|Prepare a second way for key people, suppliers and equipment, and test it.
+SEC|Watch for early signs in the section|Follow small changes in results, people and equipment and act before they grow.
+SUP|Think ahead for the shift|Ask what could stop the team today and prepare for it.
+SPC|Point out risks in own field|Describe the risk with facts, its effect and the ways to reduce it.
+EXE|Speak up when something looks wrong|Tell the supervisor about strange sounds, results or behaviour before it becomes a problem.
+at|Keeps a risk list with owners
+at|Tests the plan for the largest risk
+at|Listens to weak signals
+at|Balances risk and opportunity
+at|Reports risks to owners openly
+am|Has a current risk list for the area
+am|Has a tested second way for key resources
+am|Acts on early signs
+am|Reviews risks each quarter
+am|Closes risk actions on time
 =R4|Stay effective under pressure
 do|Stay calm when work piles up or something unexpected happens. Keep to the safe method and ask for help early.
 kn|Keep clear judgement in tight or uncertain situations, and say what is known and what is not.
@@ -586,6 +1072,24 @@ q|What did you change afterwards?
 e|Simulation or drill with observer notes
 e|Account of a real event, confirmed by a witness
 e|Feedback from the team
+CHF|Stay calm and clear in hard times|Keep direction, speak with one voice and protect people from panic.
+DIR|Protect the function from overload|Choose what stops when pressure rises and carry bad news upward.
+REG|Support the site that is under pressure|Be present, bring help and take away what can wait.
+MGR|Lead steadily when plans break|Set new priorities within the hour, share facts and look after the team.
+SEC|Keep the section calm and focused|Give one task at a time and shield the team from conflicting orders.
+SUP|Keep order when the shift goes wrong|Speak calmly, share tasks and ask for help before people are overloaded.
+SPC|Deliver sound work under time pressure|Keep the checks that matter and say what cannot be done in time.
+EXE|Stay calm and do the most important thing first|Take a breath, follow instructions and ask for help when it is too much.
+at|Stays respectful under pressure
+at|Sets clear priorities in a crisis
+at|Shows the truth without panic
+at|Protects time to rest and think
+at|Supports leaders who struggle
+am|Resets priorities quickly
+am|Gives clear and short orders
+am|Notices overload in people
+am|Keeps safety and quality checks
+am|Reviews what was learned afterwards
 =B1|Understand and serve customers and users
 do|Know who uses the result of the work: {ppl}. Treat each of them with respect and care about what they need.
 kn|Find out what {ppl} really need, and check that the result helps them.
@@ -607,6 +1111,24 @@ q|What did a user teach you?
 e|Feedback or survey from users
 e|Record of a request handled from start to finish
 e|Observed contact with a user
+CHF|Meet key customers and hear them in person|Know what the largest customers need next, and make the organization answer to it.
+DIR|Bring the voice of the user into the function|Ask those who use the results what is missing and agree service levels with them.
+REG|Keep customers of the region satisfied|Visit main customers of each site, settle open points and compare satisfaction.
+MGR|Agree and keep service to users|Know what {ppl} expect, measure it and act on every gap.
+SEC|Serve the next step as a customer|Ask the next team weekly what they need and correct what disturbs them.
+SUP|See that users get a quick and friendly answer|Help the team to serve {ppl} well and take over difficult cases.
+SPC|Advise users in words they understand|Listen first, find the real need and give advice that can be used.
+EXE|Serve users politely and correctly|Listen, answer what is known and find somebody who knows the rest.
+at|Meets customers at least each month
+at|Can say what customers value most
+at|Has changed something because of a customer
+at|Keeps promises made to customers
+at|Shares customer facts with all leaders
+am|Has agreed service levels
+am|Measures satisfaction or complaints
+am|Answers within the promised time
+am|Corrects causes of bad service
+am|Trains people who meet customers
 =B2|Speak, write and report clearly
 do|Give and take instructions clearly. Repeat back what is important, and write notes that others can read.
 kn|Explain technical or complex matters in plain words, and write reports that lead to a decision.
@@ -628,6 +1150,24 @@ q|Which message was misunderstood, and why?
 e|Written report, log or message by the person
 e|Short explanation or presentation, observed
 e|Feedback from readers or listeners
+CHF|Speak clearly to all who depend on the organization|Give the same honest message to staff, owners, authorities and public.
+DIR|Explain direction and results of the function|Say in simple words what matters, what was reached and what comes next.
+REG|Keep sites informed in both directions|Bring decisions to the sites and their questions back to the leaders.
+MGR|Keep the department informed|Share goals, results and changes each week and ask for questions.
+SEC|Pass on information the same day|Tell the section what changed, why and what to do.
+SUP|Give clear and short instructions|Say what, how, by when and why, and let people repeat it.
+SPC|Write and present so that others can act|Begin with the result, keep it short and explain terms.
+EXE|Speak and write so that others understand|Give complete information, ask when unsure and confirm what was heard.
+at|Speaks without jargon
+at|Gives the same message to all
+at|Listens more than speaks in visits
+at|Answers difficult questions openly
+at|Writes decisions so that they can be followed
+am|Holds a regular talk with the team
+am|Checks that messages were understood
+am|Brings questions upward and returns with answers
+am|Writes short and clear reports
+am|Handles conflict in person, not by message
 =B3|Work across departments and with partners
 do|Agree with colleagues before and after own step, so that work flows without gaps.
 kn|Work with other fields and partners as one team, and settle differences on facts.
@@ -649,6 +1189,24 @@ q|When did you put the whole before your own area?
 e|Meeting notes or agreements with other departments
 e|Feedback from two partners
 e|Example of a problem solved together
+CHF|Make leaders work as one team|Set shared goals and settle conflicts between functions early.
+DIR|Build strong work with other functions|Agree goals, handovers and one contact, and solve disputes without passing them up.
+REG|Connect sites and central functions|Make both sides see the same facts and keep promises to each other.
+MGR|Work with other departments on shared results|Meet them regularly, agree what each gives and solve problems together.
+SEC|Agree daily work with neighbouring sections|Speak every day about needs, delays and changes.
+SUP|Work well with the teams before and after|Meet the other supervisor at each handover and help when they are in trouble.
+SPC|Bring different experts together|Share knowledge early and look for the solution that is best for all.
+EXE|Help other teams when needed|Share information and tools and keep agreements with them.
+at|Has settled a conflict between functions
+at|Shares goals with peers
+at|Speaks well of other functions
+at|Shares people and money for the common good
+at|Builds partnerships outside the organization
+am|Has agreed handovers with neighbours
+am|Solves disputes without escalation
+am|Shares facts early
+am|Helps another team without being asked
+am|Reviews the cooperation twice a year
 =B4|Protect the good name of the organization
 do|Look after appearance, manners and property, and speak fairly about the organization inside and outside.
 kn|Give correct and balanced information in public, and leave official statements to those who are appointed.
@@ -670,6 +1228,24 @@ q|How do you treat a visitor who has lost the way?
 e|Observation of contact with visitors or customers
 e|Signed code of conduct
 e|Feedback from outside the team
+CHF|Protect the reputation of the organization|Do what the organization says, speak for it in hard moments and refuse deals that would harm its name.
+DIR|Represent the function with integrity|Speak for it before partners and authorities, and keep every commitment.
+REG|Be the face of the organization in the region|Keep good relations with communities, partners and authorities around each site.
+MGR|Make a good impression at the site|See that visitors, suppliers and neighbours are treated well and that the site looks in order.
+SEC|Keep the section ready for visitors|Keep order and respect at any time, not only for an audit.
+SUP|Lead the team to behave well|Correct behaviour that would harm the good name.
+SPC|Give professional advice that can be trusted|Say what is true, also when it is not welcome.
+EXE|Represent the organization well|Be polite, look tidy and leave public statements to those who are allowed to make them.
+at|Has refused something that would harm the name
+at|Corrects mistakes in public when needed
+at|Keeps promises to community and partners
+at|Is prepared for questions of the media
+at|Chooses partners with care
+am|Treats visitors and suppliers fairly
+am|Keeps the area ready for an unplanned visit
+am|Leaves media questions to the right person
+am|Answers neighbours in time
+am|Corrects poor conduct at once
 =P1|Be a reliable and respectful team member
 do|Be on time, keep agreements and help colleagues when the load is high. Treat everyone with the same respect.
 kn|Share knowledge and credit, listen to other views and give honest and kind feedback.
@@ -691,6 +1267,24 @@ q|Which feedback has changed you?
 e|Feedback from three colleagues
 e|Attendance and roster record
 e|Observed team meeting
+CHF|Treat every person with respect|Greet, listen and thank people at every level, and act against disrespect by anyone.
+DIR|Be fair and reliable to managers and staff|Keep promises, give credit and use the same rules for everybody.
+REG|Know the people of each site|Speak with staff during every visit and follow up what they raised.
+MGR|Be present and fair in the department|Know each person, hear every voice and settle conflict early.
+SEC|Treat the section as one team|Share good and hard tasks fairly and thank people for good work.
+SUP|Be fair, patient and present|Help where the work is hard and speak privately about mistakes.
+SPC|Be a colleague others like to work with|Share credit, keep promises and respect other opinions.
+EXE|Be a reliable and respectful team member|Keep promises, help others and speak with respect.
+at|Knows people beyond own office by name
+at|Acts on disrespect at any level
+at|Gives credit to others
+at|Keeps small promises
+at|Asks for opinions and uses them
+am|Shares tasks and shifts fairly
+am|Speaks with each person at least monthly
+am|Settles conflict within days
+am|Praises in public and corrects in private
+am|Uses the same rules for everybody
 =P2|Teach others and pass on know-how
 do|Show new colleagues how to {job} safely and well, and let them try under your eyes.
 kn|Coach less experienced colleagues, explain the reason behind each step and keep guides current.
@@ -712,6 +1306,24 @@ q|What have you written down for others?
 e|Observed training of a colleague
 e|Skill sign-off by the learner's supervisor
 e|Guide, checklist or video made by the person
+CHF|Make learning part of the strategy|Agree which skills the organization needs in three years and protect the money for them.
+DIR|Build the skills of the function|Plan skills, academies and experts, and secure knowledge that only one person has.
+REG|Exchange skills between sites|Send people to learn and to teach, and build a group of experts for the region.
+MGR|Develop each person in the department|Keep a skill matrix, plan training and give time for it.
+SEC|Train the section for more than one task|Plan who learns what and check the skill on the job.
+SUP|Teach on the job|Explain, show, let them do and check, until the person can work alone.
+SPC|Share expert knowledge|Write it down, teach it and answer questions with patience.
+EXE|Show new colleagues how the work is done|Explain the safe and correct way and share useful tips.
+at|Knows the critical skills of the organization
+at|Protects training money in hard times
+at|Teaches leaders personally
+at|Has named successors who are learning
+at|Follows skill gaps each year
+am|Has a current skill matrix
+am|Reaches the training plan
+am|Has a second person for each key task
+am|Checks skill at work, not only by attendance
+am|Speaks with each person about growth
 =P3|Care for morale and wellbeing
 do|Notice when a colleague is under strain or left out, and offer help or tell the supervisor.
 kn|Help to keep workload fair, and speak up when pressure harms people or quality.
@@ -733,6 +1345,24 @@ q|What lowers morale here, and what can you do about it?
 e|Feedback from the team
 e|Example of a workload or conflict that was settled
 e|Engagement, absence or turnover figures where they apply
+CHF|Watch the mood of the organization|Follow engagement, turnover and absence as closely as money, and act on what people say.
+DIR|Keep a healthy climate in the function|Look for overload, unfairness and fear, and change what causes them.
+REG|Compare mood and turnover between sites|Ask staff openly, find the reason for differences and support weak sites.
+MGR|Look after wellbeing of the department|Follow absence, overtime and conflicts, and speak early with people.
+SEC|Notice when people are not well|Speak with them in private and adjust work where possible.
+SUP|Keep the team in good spirit|Know how each person is, share breaks fairly and thank people.
+SPC|Support a good climate among experts|Help others under pressure and speak well of colleagues.
+EXE|Contribute to a good mood|Be friendly, include others and tell the supervisor when something weighs on the team.
+at|Knows engagement and turnover figures
+at|Has acted on the last staff survey
+at|Speaks openly about wellbeing
+at|Limits overload of leaders
+at|Celebrates people, not only results
+am|Speaks with people after absence
+am|Keeps overtime within limits
+am|Acts on the main cause of leaving
+am|Recognizes good work each week
+am|Handles harassment at once and correctly
 =P4|Reach goals together
 do|Know the goal of the team and how own work adds to it. Celebrate results and learn from misses.
 kn|Link own work to the goals of the organization, and review progress with the manager.
@@ -754,6 +1384,24 @@ q|What did you learn from a missed goal?
 e|Goal sheet or review record
 e|Team results over the period
 e|Minutes of a goal or performance review
+CHF|Give the organization a few shared goals|Translate the strategy into goals for each leader and review them openly.
+DIR|Cascade goals to every manager|Agree goals, measures and support with each manager, and review them monthly.
+REG|Hold each site to its goals|Review results of each site with facts, help and clear consequences.
+MGR|Agree clear goals with every person|Set goals, follow them monthly and deal early with weak performance.
+SEC|Show the section how it is doing|Keep goals visible, talk about them every week and act together.
+SUP|Give the team a target for each shift|Say what counts today, show the result and learn from it.
+SPC|Link own goals to those of the team|Agree what is expected and show progress regularly.
+EXE|Know own target and help the team to reach it|Follow the result of the day and do own part.
+at|Has no more than a few goals
+at|Reviews leaders with facts each quarter
+at|Links reward to results and conduct
+at|Shows own goals openly
+at|Changes goals when the situation changes
+am|Has written goals for each person
+am|Reviews them at least monthly
+am|Gives feedback with examples
+am|Acts on weak performance early
+am|Shares success with the team
 =N1|Know and limit environmental effects
 do|Know how the work affects the environment, above all through {env}, and keep the effect as small as possible.
 kn|Include {env} in every plan, design or recommendation, and choose the option with the lower effect over its whole life.
@@ -775,6 +1423,24 @@ q|Which choice of yours reduced the effect?
 e|Environmental check or inspection by the person
 e|Spill, leak or emission report
 e|Observation of controls in use
+CHF|Set the direction for the environment|Approve goals for {env}, and report honestly on progress.
+DIR|Reduce the environmental effects of the function|Name the largest effects, set yearly goals and include them in projects.
+REG|Compare environmental results between sites|Follow permits, spills and use at each site and help those above limits.
+MGR|Keep environmental effects within limits|Know the effects of the area, above all {env}, control them and correct breaches at once.
+SEC|Watch emissions, leaks and spills in the section|Check daily, repair small leaks and report large ones.
+SUP|Prevent and contain spills on the shift|Know where the equipment is, act at once and report.
+SPC|Assess environmental effects|Measure or estimate {env} and advise how to reduce them.
+EXE|Know how own work affects the environment|Prevent leaks and spills and report them at once.
+at|States the environmental goals of the organization
+at|Has funded an environmental improvement
+at|Reports breaches openly
+at|Includes environment in investment decisions
+at|Asks suppliers about their effects
+am|Knows permit limits and results
+am|Checks controls on schedule
+am|Reports and corrects breaches in time
+am|Trains the team for spills
+am|Shows a falling effect over the year
 =N2|Save energy, water and materials
 do|Switch off, close, repair or report whatever wastes energy, water or material.
 kn|Measure the use of energy, water and materials in own field, and design savings into the work.
@@ -796,6 +1462,24 @@ q|How do you check that it lasts?
 e|Meter or use record with comments
 e|Saving idea with before and after figures
 e|Photo or inspection of a repaired loss
+CHF|Invest in savings of energy, water and material|Approve projects that pay back and set a goal per unit for the organization.
+DIR|Lower the use of resources in the function|Follow use per unit, choose the largest users and plan improvements.
+REG|Share savings between sites|Compare use per unit and copy the best solution.
+MGR|Reach the energy, water and material target|Follow use every week, find the cause of increases and act.
+SEC|Stop waste of energy, water and material in the section|Look for leaks, idle running and overuse on each walk.
+SUP|Switch off and save during the shift|Check idle machines, air and water, and correct at once.
+SPC|Find savings by measurement|Measure use, calculate the gain and propose the best option.
+EXE|Save energy, water and material every day|Switch off, close and reuse where possible, and report leaks.
+at|Knows use per unit and its goal
+at|Has approved a saving project this year
+at|Asks for life-cycle cost
+at|Links saving to climate goals
+at|Reports results in public
+am|Follows use per unit weekly
+am|Has finished two savings this year
+am|Finds leaks and idle running
+am|Involves the team
+am|Keeps the saving over time
 =N3|Reduce, sort and recover waste
 do|Create as little waste as possible. Sort the rest correctly and keep hazardous waste apart.
 kn|Look for ways to prevent, reuse and recycle waste, and choose lawful and safe disposal for what remains.
@@ -817,6 +1501,24 @@ q|Where does it go after it leaves the site?
 e|Inspection of sorting and storage
 e|Waste record or transfer note
 e|Example of waste prevented or reused
+CHF|Aim for products and services that leave less waste|Set a waste goal and choose partners who handle waste lawfully.
+DIR|Design waste out of the function|Study where waste begins and change material, method or supplier.
+REG|Find common uses for waste of the region|Join volumes of sites, find lawful buyers and share methods.
+MGR|Reduce and sort waste of the department|Measure amounts by type, act on the largest and keep proof of disposal.
+SEC|Keep waste sorted in the section|Place clear bins, check them daily and correct mistakes.
+SUP|See that the team sorts and reuses|Show how, check at the end of the shift and keep hazardous waste apart.
+SPC|Advise on lawful and better use of waste|Know the rules, test reuse and calculate its value.
+EXE|Sort waste and avoid making it|Use the right bin, reuse what is allowed and keep hazardous waste apart.
+at|Has a waste goal with an owner
+at|Checks lawful disposal by partners
+at|Supports reuse with money
+at|Asks for waste in product decisions
+at|Reports waste results openly
+am|Knows amounts by type
+am|Has proof of lawful disposal
+am|Reduced the largest waste this year
+am|Trains people in sorting
+am|Keeps hazardous waste under control
 =N4|Act with care for community and future
 do|Respect neighbours, shared places and local customs, and take part in efforts that help the community.
 kn|Consider effects on communities, workers and future users, and make only claims that can be proven.
@@ -838,6 +1540,24 @@ q|What will our work leave behind in twenty years?
 e|Record of a concern that was answered
 e|Participation in a community or environmental activity
 e|Source that supports a sustainability claim
+CHF|Balance profit, people and nature|Think beyond the year in large decisions and be open about the difficult ones.
+DIR|Include community and future in plans|Ask who is affected by a plan and reduce harm before it starts.
+REG|Keep trust of communities around the sites|Meet local leaders, listen to concerns and keep promises.
+MGR|Be a good neighbour|Answer concerns about noise, traffic, smell or safety, and support useful local projects.
+SEC|Avoid disturbance by the section|Keep noise, dust and traffic within agreed limits.
+SUP|Make the team aware of neighbours and nature|Remind people of quiet times, safe driving and cleanliness.
+SPC|Consider long-term effects in advice|Show effects on people and nature beside cost.
+EXE|Act with care for people and nature around|Drive safely, avoid noise and litter, and take part in local activities.
+at|Meets community representatives
+at|Has changed a plan to reduce harm
+at|Reports social and environmental results
+at|Supports local suppliers and skills
+at|Thinks in decades for large investments
+am|Answers complaints of neighbours in time
+am|Knows who is affected by the work
+am|Supports one local activity a year
+am|Keeps traffic and noise within limits
+am|Records and closes concerns
 =G1|Follow laws, standards and internal rules
 do|Know the rules that apply when you {job}, and follow them also when nobody is watching.
 kn|Keep up with laws, standards and codes in own field, and build them into the work.
@@ -859,6 +1579,24 @@ q|What would you do if a superior asked you to break a rule?
 e|Short test on the main rules
 e|Audit or inspection result
 e|Licence, permit or certificate where required
+CHF|Answer for lawful conduct of the organization|Give compliance a direct voice, ask for open breaches and act on them.
+DIR|Keep the function lawful|Know which laws apply, name an owner for each and check them every year.
+REG|Check that every site meets laws and rules|Follow permits, audits and findings of each site until they are closed.
+MGR|Keep the department within laws and rules|Know the duties, train people, keep proof and close findings on time.
+SEC|Apply the rules in the section|Explain them, check that they are followed and report breaches.
+SUP|See that the shift follows the rules|Explain why a rule exists and correct breaches at once.
+SPC|Know the laws and standards of own field|Follow changes, explain them simply and advise how to comply.
+EXE|Follow laws, instructions and house rules|Know the rules of own work, follow them and ask when unsure.
+at|Knows the open legal breaches
+at|Meets compliance without filters
+at|Has never asked for a rule to be bent
+at|Closes audit findings on time
+at|Reviews legal changes each year
+am|Has a list of duties with owners
+am|Closes findings by the due date
+am|Can show proof of training
+am|Reports breaches without delay
+am|Prepares openly for audits
 =G2|Keep complete and truthful records
 do|Fill in records on the same day, with true values, date and name. Correct mistakes openly.
 kn|Document work so that another expert could follow it, and keep versions and approvals traceable.
@@ -880,6 +1618,24 @@ q|How long must this record be kept?
 e|Sample of records checked for completeness
 e|Audit finding or clean audit
 e|Record traced from the result back to the source
+CHF|Sign only what is true and complete|Read reports to owners and authorities carefully and correct mistakes openly.
+DIR|Keep records of the function in order|Decide what is kept, for how long and by whom, and have it checked.
+REG|Check records of sites by sample|Compare reports with source records during visits.
+MGR|Keep records of the department complete|Check by sample, act on gaps and protect records from change.
+SEC|Review records of the section each week|Correct gaps with the person who made them and explain why.
+SUP|Check records before the shift ends|See that entries are complete, readable and true.
+SPC|Document work so that others can check it|Keep sources, assumptions and results together.
+EXE|Fill in records completely and truthfully|Write at the time of the work and never sign for others.
+at|Reads before signing
+at|Corrects reports openly
+at|Asks for proof behind key figures
+at|Protects those who find mistakes
+at|Delivers reports on time
+am|Samples records every week
+am|Has no missing signature or date
+am|Keeps records safe and easy to find
+am|Corrects without hiding the old entry
+am|Submits reports on time
 =G3|Act with honesty and integrity
 do|Refuse bribes, theft and false statements. Tell the supervisor or the reporting line when you see them.
 kn|Give independent and honest advice, declare conflicts of interest and never bend facts to please.
@@ -901,6 +1657,24 @@ q|When was it hard to tell the truth, and what did you do?
 e|Declaration of interests and code signed
 e|Answers to case questions
 e|Reference from a former or present supervisor
+CHF|Set the tone for integrity|Act on misconduct at every level, declare own interests and protect people who speak up.
+DIR|Keep the function free from fraud and favour|Look for weak points, declare interests and act on every sign.
+REG|Be the person sites can trust with concerns|Hear concerns in confidence and see that they are examined.
+MGR|Lead by example in honesty|Treat everyone by the same rules and protect those who report wrongdoing.
+SEC|Keep the section honest in small things|Correct wrong entries, private use and unfair advantage.
+SUP|Be honest with the team and the manager|Admit own mistakes and expect the same.
+SPC|Give independent and honest advice|Say what is true and declare any interest.
+EXE|Be honest in work, time and property|Admit mistakes, refuse gifts that oblige and report wrongdoing.
+at|Declares interests each year
+at|Has acted on misconduct of a senior person
+at|Refuses favours
+at|Protects those who report
+at|Speaks about integrity regularly
+am|Knows the weak points for fraud
+am|Acts on each sign
+am|Declares interests and gifts
+am|Treats everybody by the same rules
+am|Keeps reports of concerns confidential
 =G4|Respect approvals and separation of duties
 do|Start controlled work only with the right approval, and never sign for somebody else.
 kn|Prepare, check and approve as separate steps, and do not approve own work.
@@ -922,6 +1696,24 @@ q|How could this control be avoided, and how would you notice?
 e|Approved request with complete facts
 e|Test of approvals in a sample of records
 e|Explanation of own limits by the person
+CHF|Approve and respect the chart of authority|Decide who may approve what, keep to it and have it tested.
+DIR|Keep request, approval and check apart|Design duties so that nobody controls a whole transaction.
+REG|Check approvals of sites|Sample transactions and stop approvals given by the wrong person.
+MGR|Use own authority only within limits|Keep request, approval, execution and check in different hands.
+SEC|Prepare complete requests for approval|Send them in time and do not begin before approval.
+SUP|See that approvals are there before work starts|Check permits, releases and signatures.
+SPC|Respect approval of own proposals|Give full facts and accept the decision.
+EXE|Begin controlled work only after approval|Ask to see the approval and never approve own work.
+at|Has approved the chart of authority this year
+at|Never approves for self or family
+at|Delegates in writing during absence
+at|Reviews exceptions
+at|Accepts being checked
+am|Has no approval above own limit
+am|Keeps duties apart on every shift
+am|Delegates correctly when away
+am|Checks approvals by sample
+am|Reports an attempt to avoid approval
 =L1|Set direction and priorities
 le|Turn the goals of the organization into clear priorities for {out}. Say what comes first and what can wait.
 he|Define purpose, vision and strategy for {out}, and keep them simple enough for everybody to repeat.
@@ -943,6 +1735,24 @@ q|How does the work to {job} serve the strategy?
 e|Plan or strategy paper prepared by the person
 e|Answers of team members about the goals
 e|Results against priorities over a year
+CHF|Set purpose, vision and strategy|Agree where the organization goes, what it will not do and how success is seen.
+DIR|Turn strategy into the plan of the function|Choose a few priorities, agree them with other directors and stop work that does not serve them.
+REG|Turn the plan into priorities for each site|Agree what comes first at each site, given its market, people and condition.
+MGR|Turn goals into priorities for the department|Say what comes first, what can wait and why.
+SEC|Set priorities of the section for the week|Link them to the plan of the department and keep them visible.
+SUP|Set priorities for the shift|Say what comes first today and change it when facts change.
+SPC|Choose what matters most in own work|Agree priorities with the manager and say no to what does not serve them.
+EXE|Know the priorities of the day|Ask what comes first and follow it.
+at|Explains the strategy in one minute
+at|Has said no to an attractive idea outside it
+at|Reviews direction each year with facts
+at|Links money to strategy
+at|Hears the same strategy from staff
+am|Shows how own priorities serve the strategy
+am|Has few priorities that people know
+am|Changes them only with a reason
+am|Stops work that does not serve them
+am|Reviews them every month
 =L2|Build and lead a strong team
 le|Choose, develop and keep people who can {job}. Give clear duties, honest feedback and a fair chance to grow.
 he|Build a leadership team with different strengths, and plan succession for key posts.
@@ -964,6 +1774,24 @@ q|Who could take over from you, and by when?
 e|Feedback from direct reports
 e|Development and succession plan
 e|Observed team meeting or talk
+CHF|Build a leadership team that can succeed the chief|Choose leaders with different strengths, develop them and plan succession.
+DIR|Build strong managers|Choose, coach and, where needed, replace managers, and have a successor for each.
+REG|Develop site managers|Coach them in person, move them between sites and prepare the next ones.
+MGR|Build a capable team|Choose people well, give clear duties and honest feedback, and prepare deputies.
+SEC|Form supervisors and key people|Give them responsibility step by step and correct with patience.
+SUP|Form a team that works together|Place people by strength, settle disputes and build trust.
+SPC|Guide junior colleagues|Give tasks they can grow with and useful feedback.
+EXE|Support the team and the leader|Do own part and help new members to feel at home.
+at|Has a successor for each key post
+at|Has decided on a leader who did not fit
+at|Coaches leaders regularly
+at|Builds a team with different views
+at|Spends time on people every week
+am|Has a deputy who can act
+am|Chooses people with clear criteria
+am|Gives honest feedback each month
+am|Develops one person for a higher role
+am|Loses few good people
 =L3|Lead change, growth and innovation
 le|Prepare the area for new products, technology and demand, and lead people through the change.
 he|Look ahead at markets, technology and society, and renew the organization before it is forced to change.
@@ -985,6 +1813,24 @@ q|What did the change bring in figures?
 e|Business case or change plan
 e|Benefit review after a change
 e|Feedback from people affected
+CHF|Renew the organization before it is forced|Look ahead at markets, technology and society, and decide early.
+DIR|Bring new ideas into the function|Keep a small budget for trials, choose the best and scale them.
+REG|Try new ideas at one site and spread them|Choose the site, follow the trial and bring the result to the others.
+MGR|Prepare the department for new products, technology and demand|Plan skills, space and method in time.
+SEC|Support trials in the section|Give people time for the trial and report honestly.
+SUP|Encourage ideas of the team|Collect them, try simple ones and tell what became of each.
+SPC|Develop and test new solutions|Follow what is new, build a trial and share the result.
+EXE|Bring ideas for better work|Say what could be better and help to try it.
+at|Knows what could replace the business
+at|Funds trials and accepts some failures
+at|Has ended an old activity
+at|Learns from outside the industry
+at|Follows a measure of renewal
+am|Has one trial running
+am|Answers every idea in time
+am|Decides with trial results
+am|Prepares people before a change
+am|Shares results, good and bad
 =L4|Answer for results
 le|Answer for safety, quality, cost, delivery and people of the area. Share success and own failure.
 he|Answer to owners, board and society for performance, risk and conduct of the organization.
@@ -1006,6 +1852,24 @@ q|When did you take the blame for your team?
 e|Results of the area over a year
 e|Review presentation with actions
 e|Feedback from superior and peers
+CHF|Answer to owners, board and society|Take responsibility for performance, risk and conduct of the whole organization.
+DIR|Answer for results of the function|Explain results, take responsibility for failure and share success.
+REG|Answer for results of all sites in the region|Know each figure, explain it and act where it is weak.
+MGR|Answer for safety, quality, cost, delivery and people|Know the results of the department and own them.
+SEC|Answer for results of the section|Explain yesterday, act today and tell what comes next.
+SUP|Answer for the shift|Report results honestly and take responsibility for the team.
+SPC|Answer for own advice and results|Stand by it, correct errors and explain them.
+EXE|Answer for own work|Stand by the result, correct mistakes and learn from them.
+at|Explains results without blaming others
+at|Shares success
+at|Corrects failure with a plan and a date
+at|Asks to be reviewed
+at|Keeps the long-term view
+am|Knows own results every day
+am|Explains gaps with facts
+am|Has a plan for each weak result
+am|Shares success with the team
+am|Keeps commitments
 =W1|Keep skills and licences up to date
 do|Keep the skills and permits needed to {job} valid, and ask for training in time.
 kn|Follow new knowledge in the field and keep registration and certificates valid.
@@ -1027,6 +1891,24 @@ q|Who can help you to learn faster?
 e|Valid certificates and licences
 e|Learning plan with progress
 e|Example of new knowledge used at work
+CHF|Keep learning as a leader|Study new fields, ask experts and show that nobody has finished learning.
+DIR|Stay current in the profession and in leading|Plan own learning each year and require it from managers.
+REG|Learn from every site and share it|Use visits to learn and take part in professional networks.
+MGR|Plan own learning and that of the team|Keep licences valid and learn one new skill each year.
+SEC|Learn to lead a section better|Ask for training in planning, coaching and cost.
+SUP|Learn to lead people and use new methods|Take training and try what was learned with the team.
+SPC|Keep professional knowledge and licences current|Follow journals, courses and changes in rules.
+EXE|Keep skills and licences valid|Know expiry dates, take training and practise.
+at|Has learned something new this year and used it
+at|Shares what was learned
+at|Asks younger staff to teach
+at|Keeps own licences or duties current
+at|Protects time for learning
+am|Has a learning plan with dates
+am|Has no expired licence in the area
+am|Uses new knowledge at work
+am|Passes on what was learned
+am|Asks for help in weak areas
 =W2|Learn from experience and feedback
 do|Look back after each important job: what went well, what did not and what will be different next time.
 kn|Review finished work with others, and turn lessons into better methods.
@@ -1048,6 +1930,24 @@ q|Whose feedback do you ask for?
 e|Learning diary or review note
 e|Two examples of a changed habit
 e|Feedback from supervisor and colleague
+CHF|Ask for honest feedback on own leadership|Use board, leaders and staff as a mirror and act on what they say.
+DIR|Learn from results and feedback of the function|Review large successes and failures openly.
+REG|Learn from good and weak sites|Compare why results differ and test the reasons.
+MGR|Hold short reviews after important work|Ask what went well, what did not and what will change.
+SEC|Learn from each week|Use the weekly review to choose one thing to do better.
+SUP|Learn from each shift|Ask the team what helped and what hindered.
+SPC|Learn from reviews of own work|Ask peers to check it and use their comments.
+EXE|Learn from mistakes and advice|Ask how the work was and use the answer.
+at|Asks for feedback at least twice a year
+at|Has changed own behaviour because of it
+at|Speaks about own mistakes
+at|Thanks people for hard feedback
+at|Reviews large decisions afterwards
+am|Holds reviews after important work
+am|Turns lessons into actions
+am|Accepts feedback calmly
+am|Gives feedback with examples
+am|Shows one habit that changed
 =W3|Prepare for the next step
 do|Learn a related task and get to know the next role, so that you can give cover and grow.
 kn|Broaden own field and take on tasks with more responsibility.
@@ -1069,3 +1969,465 @@ q|What have you done this quarter to prepare?
 e|Development plan with dates
 e|Successful cover or project assignment
 e|Mentor's report
+CHF|Prepare own succession in good time|Agree a plan with the board and give successors real responsibility.
+DIR|Prepare for the executive role and name a successor|Take on tasks for the whole organization.
+REG|Prepare to lead a function|Take part in projects of the head office and learn its view.
+MGR|Prepare for a region or a larger area|Take responsibility beyond the own department and prepare a deputy.
+SEC|Prepare to lead a department|Learn budget, planning and people law, and stand in for the manager.
+SUP|Prepare to lead a section|Learn planning and cost and take over tasks of the section manager.
+SPC|Choose expert or leadership path|Agree it with the manager and take steps towards it.
+EXE|Prepare for the next step|Learn tasks of the next role and tell the supervisor about own goals.
+at|Has a written succession plan
+at|Gives successors real decisions
+at|Speaks openly about own plans
+at|Moves talent across the organization
+at|Supports careers of others
+am|Has a deputy who has acted in the role
+am|Has a development plan agreed with the manager
+am|Has worked on a task above own level
+am|Prepares people for other areas
+am|Reviews the plan yearly
+=L5|Policy direction
+do|Know the rules that touch own work, follow them and report problems.
+kn|Study effects, propose wording and warn about conflicts with law or practice.
+le|Turn rules into clear procedures, train people and check that they work.
+he|Approve the few policies that guide everybody, keep them short and follow them in person.
+a|Names the policies that touch own work
+a|Explains the reason behind one of them
+a|Follows them also when nobody checks
+a|Asks when a rule is not clear
+a|Reports a rule that cannot be followed
+l|Policies and procedures of the organization that apply to the role
+l|How a policy is made, approved and changed
+l|Practice in turning a rule into a clear step
+q|Which policy guides most of your work, and what does it ask of you?
+q|Where does practice differ from the rule, and why?
+q|What would you change in one policy?
+e|Policy or procedure written, explained or followed by the person
+e|Observation of the rule in practice
+e|Feedback given on a policy
+CHF|Set policy and decide what the organization stands for|Approve the few policies that guide everybody, keep them short and follow them in person.
+DIR|Translate policy into rules of the function|Write what the policy means for the function, agree it with the others and explain the reason.
+REG|Bring policy to every site and hear what does not fit|Explain it to site managers, check how it is applied and bring back what needs a change.
+MGR|Put policy into procedures and daily practice|Turn rules into clear procedures, train people and check that they work.
+SEC|Explain and check policy in the section|Tell people what it means for their work and correct wrong practice.
+SUP|Make policy clear on the shift|Give one simple instruction for each rule and answer questions.
+SPC|Advise on policy and its effects|Study effects, propose wording and warn about conflicts with law or practice.
+EXE|Follow policy and say where it does not work|Know the rules that touch own work, follow them and report problems.
+at|Can name the policies approved this year
+at|Follows them without exception
+at|Has withdrawn a policy that was not needed
+at|Hears from staff how policies work
+at|Sees that policies agree with the strategy
+am|Shows how a policy became a procedure
+am|Can prove that people know it
+am|Checks practice against the rule
+am|Brings back what does not work
+am|Keeps rules short and current
+=L6|Allocation of resources
+do|Take care of it, share it and return it.
+kn|State time, people and cost honestly, with the reason.
+le|Match resources to the plan, defend what is needed and return what is not.
+he|Give resources to the few goals that matter most and take them from what no longer serves.
+a|Knows what was allocated for the work
+a|Uses it only for that purpose
+a|Asks in time for what is missing
+a|Shares equipment with others
+a|Returns what is not needed
+l|How budget, people and equipment are planned and approved
+l|Priorities and capacity
+l|Practice in preparing a request with facts
+q|What do you do when two tasks need the same person or machine?
+q|What did you give back or share this year?
+q|How do you show that you need more?
+e|Allocation, plan or request made by the person
+e|Record of use against plan
+e|Example of a resource that was moved or shared
+CHF|Decide where money, people and time go|Give resources to the few goals that matter most and take them from what no longer serves.
+DIR|Share resources of the function by value and risk|Compare requests with facts, decide openly and move resources during the year.
+REG|Balance people, stock and equipment between sites|Give more where the return or risk is highest, and explain it to all sites.
+MGR|Allocate staff, budget and equipment of the department|Match resources to the plan, defend what is needed and return what is not.
+SEC|Place people and equipment of the section|Match skills and machines to the work of the week.
+SUP|Assign people, tools and tasks of the shift|Share work by skill and load, and adjust when somebody is absent.
+SPC|Estimate what a task or project needs|State time, people and cost honestly, with the reason.
+EXE|Use what was allocated and ask early for what is missing|Take care of it, share it and return it.
+at|Can show money moved from a low to a high priority
+at|Decides with facts, not by habit
+at|Explains why a request was refused
+at|Reviews use after the decision
+at|Keeps a reserve
+am|Matches resources to the plan
+am|Gives reasons for each request
+am|Moves people or equipment when needed
+am|Returns what is not used
+am|Shows the use of what was given
+=L7|Culture and values
+do|Be honest, helpful and careful, and welcome new colleagues.
+kn|Ask, listen and let better arguments win.
+le|Listen, act on what is said and stop blame and fear.
+he|Live the values, reward those who live them and act when leaders do not.
+a|Names the values and gives an own example
+a|Speaks up when something is wrong
+a|Treats new colleagues well
+a|Admits a mistake
+a|Encourages good habits in others
+l|Values of the organization and what they mean at work
+l|How habits and example shape a team
+l|Talk with a respected colleague about conduct
+q|Which value is hardest to live, and why?
+q|Tell about a time when you spoke up.
+q|What would a new colleague learn from watching you?
+e|Feedback from colleagues
+e|Observed conduct at work
+e|Example told by the team
+CHF|Shape the culture by own example|Live the values, reward those who live them and act when leaders do not.
+DIR|Make the values visible in the function|Choose, promote and correct leaders by the values, not only by results.
+REG|Keep one culture across different sites|Respect local ways and insist on the same values everywhere.
+MGR|Create a climate where people speak up|Listen, act on what is said and stop blame and fear.
+SEC|Keep good habits alive in the section|Agree a few habits, keep to them first and remind others kindly.
+SUP|Lead the team by example|Be on time, be fair, admit mistakes and thank people.
+SPC|Share a culture of learning and facts|Ask, listen and let better arguments win.
+EXE|Live the values in daily work|Be honest, helpful and careful, and welcome new colleagues.
+at|Is described by staff as living the values
+at|Has acted on a leader who broke them
+at|Rewards conduct as well as results
+at|Tells true stories that show the values
+at|Measures culture and follows it
+am|Gives examples of people speaking up
+am|Acts on concerns within a week
+am|Corrects blame and disrespect
+am|Uses values in selection and review
+am|Improves results of the staff survey
+=L8|Goals and measures at every level
+do|Follow them daily and say what influences them.
+kn|Choose formula, source and limits, and explain them.
+le|Choose the drivers that a section can influence and review them weekly.
+he|Agree the few results of the organization and see that each level carries its part.
+a|Names own measures and targets
+a|Knows the result of last week
+a|Explains what influences them
+a|Acts when a result is red
+a|Knows which higher goal they serve
+l|Measures of the role, their formula and source
+l|How drivers lead to a result
+l|Practice in reading a trend
+q|Which measure of yours is red or closest to red, and why?
+q|How does your result help the level above?
+q|What will you do this week to improve it?
+e|Board or report with own results
+e|Action taken on a red result
+e|Explanation given to an assessor
+CHF|Turn strategy into measures for every level|Agree the few results of the organization and see that each level carries its part.
+DIR|Break results of the function into targets for regions and managers|Agree who carries which measure and review it each month.
+REG|Break targets of the region into targets for each site|Allow for differences of sites and see that the sum meets the goal.
+MGR|Break targets of the site into targets for each section|Choose the drivers that a section can influence and review them weekly.
+SEC|Break section targets into targets for teams and shifts|Show how each team adds to the result.
+SUP|Explain to each person how the daily target is reached|Follow it during the shift and remove what stands in the way.
+SPC|Define measures that are fair and clear|Choose formula, source and limits, and explain them.
+EXE|Know own measures and what they add to|Follow them daily and say what influences them.
+at|Can follow a measure from the top to the workplace
+at|Has few measures with one definition each
+at|Reviews results at fixed times
+at|Changes measures that drive wrong conduct
+at|Links own reward to them
+am|Shows how own measures serve the level above
+am|Gives each team a measure it can influence
+am|Reviews results on schedule
+am|Acts on red results at once
+am|Keeps definitions the same
+=M1|Report to duty when required
+do|Arrive before the start, be fit and dressed for work, and tell the supervisor early when you cannot come.
+kn|Be on time, tell where you work and agree absence in time.
+le|Start the day with the team, be reachable during working hours and plan absence with a deputy.
+he|Keep to the agreed working times, be on time for meetings and be reachable for matters that cannot wait.
+a|Arrives on time and ready to work
+a|Records attendance truthfully
+a|Tells the supervisor early about lateness or absence
+a|Returns from breaks on time
+a|Is available when called for agreed duty
+l|Working time, attendance and leave rules
+l|How absence affects the team
+l|Planning the way to work and a second way
+q|What do you do when you will be late?
+q|How often were you late or absent in this period, and why?
+q|Who covers your work when you are away?
+e|Attendance record of the period
+e|Leave requests made in time
+e|Feedback from the supervisor or team
+CHF|Be present where and when leadership is needed|Keep to the agreed working times, be on time for meetings and be reachable for matters that cannot wait.
+DIR|Be on time and present for the function|Keep working times, be reachable for urgent matters and name a deputy when away.
+REG|Keep the visit plan and be reachable for sites|Arrive as announced, tell sites about changes and name a deputy when away.
+MGR|Be at work on time and present in the department|Start the day with the team, be reachable during working hours and plan absence with a deputy.
+SEC|Be there when the section starts|Arrive before the start, stay reachable and agree absence in time.
+SUP|Arrive before the shift and stay until handover|Be ready before the team, take over in person and leave only after handover.
+SPC|Keep agreed hours and be reachable|Be on time, tell where you work and agree absence in time.
+EXE|Report to duty on time and ready to work|Arrive before the start, be fit and dressed for work, and tell the supervisor early when you cannot come.
+at|Is on time for agreed meetings
+at|Keeps working hours as an example for others
+at|Is reachable for urgent matters
+at|Names a deputy before each absence
+at|Tells others early about a change
+am|Is at work before the team starts
+am|Has no unexplained absence
+am|Plans leave with a deputy
+am|Is reachable during working hours
+am|Records own time truthfully
+=M2|Follow own performance
+do|Compare own output and quality with the target and ask for help when below.
+kn|Follow deadlines, corrections and feedback on own work.
+le|Follow own measures, name the cause of gaps and correct them.
+he|Compare own goals with results every quarter, and ask the board for an honest review.
+a|Knows own target and result
+a|Tells the difference between own and other causes
+a|Corrects own work when below target
+a|Asks for help in time
+a|Keeps a simple record of results
+l|How own results are measured
+l|Reading a simple trend
+l|Talk with the supervisor about results
+q|What was your result last week?
+q|Which part of the gap could you influence?
+q|What will you do differently?
+e|Own scorecard or record
+e|Correction made after a weak result
+e|Review notes
+CHF|Review own results openly|Compare own goals with results every quarter, and ask the board for an honest review.
+DIR|Follow own goals and those of the function|Know own results each month and explain differences before being asked.
+REG|Follow own goals across the sites|Keep own scorecard and review it monthly with the director.
+MGR|Know own results every week|Follow own measures, name the cause of gaps and correct them.
+SEC|Follow own and section results every day|Compare them with the target and act on the largest gap.
+SUP|Check own results after each shift|Ask what went well and choose one thing to do better tomorrow.
+SPC|Measure own quality and dates|Follow deadlines, corrections and feedback on own work.
+EXE|Know own target and how the day went|Compare own output and quality with the target and ask for help when below.
+at|Knows own results without notes
+at|Explains gaps honestly
+at|Has changed own plan because of results
+at|Shares own scorecard
+at|Asks for a review
+am|Follows own measures weekly
+am|Names the cause of a gap
+am|Agrees a correction with the manager
+am|Shows improvement over the period
+am|Keeps the scorecard current
+=M3|Close actions and keep promises
+do|Do them by the date, show that they are done and say when something blocks them.
+kn|Keep a list, finish it and tell early when a date will move.
+le|Follow them weekly, agree a new date before the old one passes and check the effect.
+he|Keep one list of decisions with owner and date, and finish own points first.
+a|Knows own open actions
+a|Closes them by the date
+a|Shows proof when closing
+a|Tells early when an action is blocked
+a|Does not close what is not done
+l|How actions are recorded and closed in the system
+l|Setting a realistic date
+l|What counts as proof
+q|Which of your actions is oldest, and why is it open?
+q|How do you prove that an action worked?
+q|What do you do when you will miss a date?
+e|Action list with dates of closing
+e|Proof attached to closed actions
+e|Share of actions closed on time
+CHF|Close own actions and expect the same from leaders|Keep one list of decisions with owner and date, and finish own points first.
+DIR|Close actions of the function on time|Review open actions every two weeks and remove what blocks them.
+REG|Close actions agreed at each site|Check them at the next visit and ask for proof.
+MGR|Close own and department actions by the date|Follow them weekly, agree a new date before the old one passes and check the effect.
+SEC|Close actions of the section|Look at the list daily and finish small ones within the shift.
+SUP|Finish what the shift can finish|Close actions the same day and hand over the rest with a name.
+SPC|Deliver promised work by the agreed date|Keep a list, finish it and tell early when a date will move.
+EXE|Finish tasks that were agreed|Do them by the date, show that they are done and say when something blocks them.
+at|Has no overdue own action
+at|Asks for proof before closing
+at|Keeps few actions with clear owners
+at|Finishes difficult points first
+at|Asks for a new date in time
+am|Closes at least nine of ten actions on time
+am|Agrees new dates before the old one passes
+am|Proves that the action worked
+am|Follows actions of the team weekly
+am|Leaves no action without an owner
+=M4|Manage own time and priorities
+do|Begin with what matters most, avoid distraction and ask for the next task when finished.
+kn|Estimate time, group small tasks and agree priorities.
+le|Reserve time for the workplace, people and planning, and limit meetings.
+he|Look at the calendar each month and take out what others can do.
+a|Starts with the most important task
+a|Limits private use of phone and internet
+a|Keeps to break times
+a|Asks for the next task when finished
+a|Tells when there is too much to do
+l|Planning a day and a week
+l|Important and urgent work
+l|Habits that save time
+q|What took most of your time last week?
+q|What did you say no to?
+q|How do you decide what comes first?
+e|Plan or calendar
+e|Observation during a day
+e|Work finished on time
+CHF|Protect time for strategy, people and customers|Look at the calendar each month and take out what others can do.
+DIR|Plan own time around the priorities of the function|Keep time for managers, sites and thinking.
+REG|Plan travel, visits and office time well|Combine visits, prepare them and leave time for follow-up.
+MGR|Plan the week and keep to it|Reserve time for the workplace, people and planning, and limit meetings.
+SEC|Balance floor time and paper work|Be most of the day with the section and plan fixed times for records.
+SUP|Use the shift time well|Prepare before the start and do records during quiet times.
+SPC|Plan own work and protect time to concentrate|Estimate time, group small tasks and agree priorities.
+EXE|Use working time well|Begin with what matters most, avoid distraction and ask for the next task when finished.
+at|Can show time spent on priorities
+at|Declines meetings without purpose
+at|Answers important messages in time
+at|Delegates what others can do
+at|Keeps time to rest
+am|Plans the week in advance
+am|Spends agreed time at the workplace
+am|Finishes important work before urgent small things
+am|Keeps meetings short
+am|Finishes on time without constant overtime
+=M5|Conduct, appearance and respect for rules
+do|Wear the correct clothing, keep clean and follow house rules.
+kn|Be polite, prepared and correct in words and dress.
+le|Follow the rules first and correct others with respect.
+he|Follow every house rule, dress and speak as expected from all.
+a|Wears correct and clean clothing
+a|Follows house rules without reminder
+a|Speaks politely also in conflict
+a|Keeps the own place clean
+a|Accepts correction
+l|Code of conduct and house rules
+l|Dress and hygiene rules of the workplace
+l|Dealing with conflict
+q|Which rule is hardest for you to keep?
+q|How do you react when a colleague corrects you?
+q|What does your appearance tell a visitor?
+e|Observation at work
+e|Feedback from colleagues
+e|Record without repeated warnings
+CHF|Be the example of conduct that others follow|Follow every house rule, dress and speak as expected from all.
+DIR|Model the conduct expected in the function|Keep to the same rules as staff and accept correction.
+REG|Behave as a good guest and leader at every site|Follow site rules, meet people with respect and thank them.
+MGR|Show correct conduct every day|Follow the rules first and correct others with respect.
+SEC|Show the section what good conduct is|Speak calmly, follow the rules and dress correctly.
+SUP|Set the example for the team|Follow each rule that is asked from the team.
+SPC|Act as a professional|Be polite, prepared and correct in words and dress.
+EXE|Behave and dress as the work requires|Wear the correct clothing, keep clean and follow house rules.
+at|Follows the same rules as everybody
+at|Accepts correction from anyone
+at|Speaks with respect in conflict
+at|Dresses for the place and occasion
+at|Uses no privileges against the rules
+am|Follows rules without reminder
+am|Corrects others with respect
+am|Has no justified complaint about conduct
+am|Keeps own workplace in order
+am|Speaks correctly in conflict
+=M6|Stay healthy and fit for work
+do|Tell the supervisor when ill, too tired or on medicine that affects work.
+kn|Take breaks from the screen and change posture.
+le|Take breaks and leave, and ask for help early.
+he|Rest, exercise and take leave, and show that it is allowed.
+a|Comes rested and sober
+a|Reports illness or medicine that affects work
+a|Takes breaks as planned
+a|Uses correct posture and lifting
+a|Takes part in health checks
+l|Rules for fitness for work
+l|Sleep, food, drink and posture
+l|Where to find confidential help
+q|How do you know that you are too tired to work safely?
+q|What do you do when you feel unwell on duty?
+q|How do you recover after a hard week?
+e|Talk with the assessor about habits
+e|Valid health check where the work needs one
+e|No case of work when unfit
+CHF|Take care of own health and strength|Rest, exercise and take leave, and show that it is allowed.
+DIR|Keep own load within limits|Take leave, share tasks and speak early about overload.
+REG|Stay fit in spite of travel|Plan rest after long journeys and drive only when fit.
+MGR|Look after own health and be open about it|Take breaks and leave, and ask for help early.
+SEC|Stay fit for a demanding day|Eat, drink and rest, and tell the manager when it is too much.
+SUP|Be rested and fit before leading a shift|Never lead a shift when ill, too tired or under influence.
+SPC|Keep body and mind fit for careful work|Take breaks from the screen and change posture.
+EXE|Come to work rested, sober and fit|Tell the supervisor when ill, too tired or on medicine that affects work.
+at|Takes own leave
+at|Speaks openly about limits
+at|Does not travel or drive when too tired
+at|Respects free time of others
+at|Asks for help in time
+am|Takes breaks and leave
+am|Never works when unfit
+am|Notices own signs of overload
+am|Uses health checks offered
+am|Tells the manager early
+=M7|Use time, property and information of the organization responsibly
+do|Use them for work only, keep them clean and report loss or damage.
+kn|Keep them safe on site and on the way.
+le|Return what is not needed and settle advances in time.
+he|Use cars, travel and expenses modestly and account for every one.
+a|Uses property for work only
+a|Keeps it clean and safe
+a|Reports loss or damage at once
+a|Returns it when leaving
+a|Keeps information private
+l|Rules for property, vehicles, phones and expenses
+l|Care of the tools given to the role
+l|Reporting loss or damage
+q|What was issued to you, and in which condition is it?
+q|What do you do when something is lost?
+q|When may you use property for private needs?
+e|Issue and return record
+e|Condition of tools
+e|Expense claims settled in time
+CHF|Treat property of the organization as entrusted|Use cars, travel and expenses modestly and account for every one.
+DIR|Account for own use of resources|Travel, buy and host only when it serves the work.
+REG|Travel and spend with care|Choose reasonable travel and settle expenses in time.
+MGR|Use equipment and money only for work|Return what is not needed and settle advances in time.
+SEC|Look after keys, tools and equipment of the section|Know who has what and report loss at once.
+SUP|Look after equipment given to the shift|Count it at the start, check its condition and hand it over in writing at the end.
+SPC|Protect equipment and data used for own work|Keep them safe on site and on the way.
+EXE|Look after tools, clothing and property|Use them for work only, keep them clean and report loss or damage.
+at|Settles own expenses on time and in full
+at|Uses no property for private purpose without approval
+at|Declares interests
+at|Chooses modest options
+at|Accepts checks of own spending
+am|Knows what was issued to the area
+am|Reports loss at once
+am|Settles advances in time
+am|Prevents private use
+am|Returns what is not needed
+=M8|Take part in own review and development
+do|Say what goes well and what does not, and work on it.
+kn|Compare own work with the criteria and collect proof.
+le|Score own work truthfully, agree actions and finish them.
+he|Prepare own assessment, listen and agree what will change.
+a|Completes the self-assessment on time
+a|Scores own work truthfully
+a|Brings proof
+a|Agrees at least one learning goal
+a|Finishes agreed actions
+l|How the capability assessment works
+l|Collecting proof during daily work
+l|Giving and taking feedback
+q|Where did you score yourself lower than last time, and why?
+q|Which proof shows your best result?
+q|What do you want to learn next?
+e|Self-assessment sent on time
+e|Proof collected by the person
+e|Finished development actions
+CHF|Ask for an honest yearly review|Prepare own assessment, listen and agree what will change.
+DIR|Prepare and use own reviews|Assess own work truthfully and bring proof.
+REG|Review own work with the director every quarter|Bring facts of each site and ask for advice.
+MGR|Prepare for reviews with facts|Score own work truthfully, agree actions and finish them.
+SEC|Use reviews to grow|Name own strengths and gaps and ask for coaching.
+SUP|Speak openly in reviews|Bring examples and agree what to learn next.
+SPC|Assess own capability truthfully|Compare own work with the criteria and collect proof.
+EXE|Assess own work honestly and take advice|Say what goes well and what does not, and work on it.
+at|Assesses own work truthfully
+at|Asks difficult questions about own leadership
+at|Finishes agreed actions
+at|Shares own development goal
+at|Thanks for feedback
+am|Completes self-assessment on time
+am|Brings proof for each claim
+am|Agrees and finishes actions
+am|Accepts a lower score calmly
+am|Shows growth since the last period

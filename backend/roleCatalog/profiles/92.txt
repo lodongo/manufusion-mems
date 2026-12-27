@@ -68,9 +68,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos picked or rows finished per day
 K02|Rework, damage or complaints linked to harvesting crop
 K03|Attendance and support to the team
@@ -152,9 +164,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos picked or rows finished per day
 K02|Rework, damage or complaints linked to tending vines
 K03|Attendance and support to the team
@@ -241,9 +265,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos picked or rows finished per day
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -318,9 +354,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Kilos picked or rows finished per day
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -395,9 +443,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals attended each day
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to controlling animal movement
@@ -478,9 +538,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals attended each day
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -565,9 +637,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals attended each day
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -649,9 +733,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals attended each day
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -738,9 +834,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Animals attended each day
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -826,9 +934,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily farm tasks completed
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -915,9 +1035,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Daily farm tasks completed
 K02|Rework, damage or complaints linked to repairing fences
 K03|Attendance and support to the team
@@ -1001,9 +1133,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plants handled per day
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1090,9 +1234,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plants handled per day
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1179,9 +1335,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plants handled per day
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to weeding beds
@@ -1269,9 +1437,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Seedlings planted or area cleared
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1356,9 +1536,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Seedlings planted or area cleared
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1451,9 +1643,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cages or nets attended per day
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1539,9 +1743,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cages or nets attended per day
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1616,9 +1832,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cages or nets attended per day
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1707,9 +1935,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cages or nets attended per day
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -1794,9 +2034,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AGRI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Cages or nets attended per day
 K02|Rework, damage or complaints linked to hauling nets
 K03|Attendance and support to the team

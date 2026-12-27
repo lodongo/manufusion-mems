@@ -77,9 +77,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -173,10 +185,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of anthropology current|Read new publications, meet others who teach or practise anthropology, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -270,10 +294,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of archaeology current|Read new publications, meet others who teach or practise archaeology, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Advice or solutions put into use
 K03|Satisfaction of students, faculty colleagues and research partners
@@ -368,10 +404,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of architecture current|Read new publications, meet others who teach or practise architecture, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -466,10 +514,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of art studies current|Read new publications, meet others who teach or practise art studies, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -561,9 +621,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -658,10 +730,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of biology current|Read new publications, meet others who teach or practise biology, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -756,10 +840,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of business current|Read new publications, meet others who teach or practise business, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -854,10 +950,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of chemistry current|Read new publications, meet others who teach or practise chemistry, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -952,10 +1060,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of classical languages current|Read new publications, meet others who teach or practise classical languages, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -1050,10 +1170,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of communications current|Read new publications, meet others who teach or practise communications, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -1149,10 +1281,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of computer science current|Read new publications, meet others who teach or practise computer science, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Advice or solutions put into use
 K03|Satisfaction of students, faculty colleagues and research partners
@@ -1248,10 +1392,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of dentistry current|Read new publications, meet others who teach or practise dentistry, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Advice or solutions put into use
 K03|Satisfaction of students, faculty colleagues and research partners
@@ -1345,10 +1501,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of earth science current|Read new publications, meet others who teach or practise earth science, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -1442,10 +1610,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of economics current|Read new publications, meet others who teach or practise economics, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Advice or solutions put into use
 K03|Satisfaction of students, faculty colleagues and research partners
@@ -1540,10 +1720,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of education studies current|Read new publications, meet others who teach or practise education studies, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Satisfaction of students, faculty colleagues and research partners
 K03|Benefits confirmed against cost
@@ -1639,10 +1831,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of engineering current|Read new publications, meet others who teach or practise engineering, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -1736,10 +1940,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of fine arts current|Read new publications, meet others who teach or practise fine arts, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -1834,10 +2050,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of food science current|Read new publications, meet others who teach or practise food science, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Advice or solutions put into use
 K03|Satisfaction of students, faculty colleagues and research partners
@@ -1933,10 +2161,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of healthcare specialist current|Read new publications, meet others who teach or practise healthcare specialist, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -2030,10 +2270,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of history current|Read new publications, meet others who teach or practise history, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -2127,10 +2379,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of journalism current|Read new publications, meet others who teach or practise journalism, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Advice or solutions put into use
 K03|Satisfaction of students, faculty colleagues and research partners
@@ -2225,10 +2489,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of law current|Read new publications, meet others who teach or practise law, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -2323,10 +2599,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of linguistics current|Read new publications, meet others who teach or practise linguistics, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Advice or solutions put into use
 K03|Satisfaction of students, faculty colleagues and research partners
@@ -2421,10 +2709,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of mathematics current|Read new publications, meet others who teach or practise mathematics, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -2519,10 +2819,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of medicine current|Read new publications, meet others who teach or practise medicine, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -2616,10 +2928,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of modern languages current|Read new publications, meet others who teach or practise modern languages, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Satisfaction of students, faculty colleagues and research partners
 K03|Benefits confirmed against cost
@@ -2711,10 +3035,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of music current|Read new publications, meet others who teach or practise music, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Satisfaction of students, faculty colleagues and research partners
 K03|Benefits confirmed against cost
@@ -2811,10 +3147,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of nursing current|Read new publications, meet others who teach or practise nursing, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -2907,9 +3255,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Satisfaction of students, faculty colleagues and research partners
 K03|Benefits confirmed against cost
@@ -3004,10 +3364,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of performing arts theatre current|Read new publications, meet others who teach or practise performing arts theatre, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -3103,10 +3475,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of pharmacy current|Read new publications, meet others who teach or practise pharmacy, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -3200,10 +3584,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of philosophy current|Read new publications, meet others who teach or practise philosophy, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -3298,10 +3694,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of physics current|Read new publications, meet others who teach or practise physics, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Satisfaction of students, faculty colleagues and research partners
 K03|Benefits confirmed against cost
@@ -3396,10 +3804,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of politics current|Read new publications, meet others who teach or practise politics, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Advice or solutions put into use
 K03|Satisfaction of students, faculty colleagues and research partners
@@ -3494,10 +3914,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of psychology current|Read new publications, meet others who teach or practise psychology, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -3591,10 +4023,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of religious studies current|Read new publications, meet others who teach or practise religious studies, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -3687,10 +4131,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of social work current|Read new publications, meet others who teach or practise social work, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -3785,10 +4241,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of sociology current|Read new publications, meet others who teach or practise sociology, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -3883,10 +4351,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of space science current|Read new publications, meet others who teach or practise space science, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -3978,9 +4458,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -4070,9 +4562,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -4154,9 +4658,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Advice or solutions put into use
 K03|Satisfaction of students, faculty colleagues and research partners
@@ -4253,10 +4769,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of veterinary medicine current|Read new publications, meet others who teach or practise veterinary medicine, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Advice or solutions put into use
 K03|Satisfaction of students, faculty colleagues and research partners
@@ -4354,10 +4882,22 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of social work practice educator current|Read new publications, meet others who teach or practise social work practice educator, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -4433,9 +4973,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -4510,9 +5062,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Courses completed and research outputs accepted
 K02|Advice or solutions put into use
 K03|Satisfaction of students, faculty colleagues and research partners
@@ -4601,10 +5165,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of vocational current|Read new publications, meet others who teach or practise vocational, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -4695,10 +5271,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of agriculture, forestry and fishery current|Read new publications, meet others who teach or practise agriculture, forestry and fishery, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -4786,10 +5374,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of air traffic current|Read new publications, meet others who teach or practise air traffic, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -4878,10 +5478,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of armed forces training and education officer current|Read new publications, meet others who teach or practise armed forces training and education officer, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -4971,10 +5583,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of auxiliary nursing and midwifery current|Read new publications, meet others who teach or practise auxiliary nursing and midwifery, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Advice or solutions put into use
 K03|Satisfaction of learners, employers and examination bodies
@@ -5066,10 +5690,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of beauty current|Read new publications, meet others who teach or practise beauty, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -5160,10 +5796,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of business administration current|Read new publications, meet others who teach or practise business administration, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -5255,10 +5903,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of business and marketing current|Read new publications, meet others who teach or practise business and marketing, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -5347,10 +6007,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of cabin crew current|Read new publications, meet others who teach or practise cabin crew, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -5442,10 +6114,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of design and applied arts current|Read new publications, meet others who teach or practise design and applied arts, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -5537,10 +6221,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of electricity and energy current|Read new publications, meet others who teach or practise electricity and energy, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Satisfaction of learners, employers and examination bodies
 K03|Benefits confirmed against cost
@@ -5631,10 +6327,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of electronics and automation current|Read new publications, meet others who teach or practise electronics and automation, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -5724,10 +6432,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of firefighter current|Read new publications, meet others who teach or practise firefighter, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -5817,10 +6537,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of food service current|Read new publications, meet others who teach or practise food service, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -5912,10 +6644,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of hairdressing current|Read new publications, meet others who teach or practise hairdressing, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Advice or solutions put into use
 K03|Satisfaction of learners, employers and examination bodies
@@ -6007,10 +6751,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of hospitality current|Read new publications, meet others who teach or practise hospitality, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -6101,10 +6857,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of industrial arts current|Read new publications, meet others who teach or practise industrial arts, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -6194,10 +6962,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of maritime current|Read new publications, meet others who teach or practise maritime, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -6288,10 +7068,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of medical laboratory technology current|Read new publications, meet others who teach or practise medical laboratory technology, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Advice or solutions put into use
 K03|Satisfaction of learners, employers and examination bodies
@@ -6380,10 +7172,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of occupational driving current|Read new publications, meet others who teach or practise occupational driving, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Advice or solutions put into use
 K03|Satisfaction of learners, employers and examination bodies
@@ -6471,10 +7275,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of occupational railway current|Read new publications, meet others who teach or practise occupational railway, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -6568,10 +7384,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of physical education current|Read new publications, meet others who teach or practise physical education, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Advice or solutions put into use
 K03|Satisfaction of learners, employers and examination bodies
@@ -6660,10 +7488,22 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of police trainer current|Read new publications, meet others who teach or practise police trainer, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -6755,10 +7595,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of transport technology current|Read new publications, meet others who teach or practise transport technology, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -6851,10 +7703,22 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of travel and tourism current|Read new publications, meet others who teach or practise travel and tourism, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -6945,10 +7809,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of technical trainer current|Read new publications, meet others who teach or practise technical trainer, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing the trade test
 K02|Satisfaction of learners, employers and examination bodies
 K03|Benefits confirmed against cost
@@ -7039,9 +7915,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -7133,10 +8021,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of art current|Read new publications, meet others who teach or practise art, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -7228,10 +8128,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of biology current|Read new publications, meet others who teach or practise biology, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -7324,10 +8236,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of business studies and economics current|Read new publications, meet others who teach or practise business studies and economics, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Satisfaction of learners, parents and fellow teachers
 K03|Benefits confirmed against cost
@@ -7419,10 +8343,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of chemistry current|Read new publications, meet others who teach or practise chemistry, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -7514,10 +8450,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of classical languages current|Read new publications, meet others who teach or practise classical languages, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Satisfaction of learners, parents and fellow teachers
 K03|Benefits confirmed against cost
@@ -7611,10 +8559,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of drama current|Read new publications, meet others who teach or practise drama, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -7706,10 +8666,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of geography current|Read new publications, meet others who teach or practise geography, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -7801,10 +8773,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of history current|Read new publications, meet others who teach or practise history, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Satisfaction of learners, parents and fellow teachers
 K03|Benefits confirmed against cost
@@ -7900,10 +8884,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of ICT current|Read new publications, meet others who teach or practise ICT, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -7995,10 +8991,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of literature current|Read new publications, meet others who teach or practise literature, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -8090,10 +9098,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of mathematics current|Read new publications, meet others who teach or practise mathematics, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -8185,10 +9205,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of modern languages current|Read new publications, meet others who teach or practise modern languages, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -8281,10 +9313,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of music current|Read new publications, meet others who teach or practise music, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Satisfaction of learners, parents and fellow teachers
 K03|Benefits confirmed against cost
@@ -8376,10 +9420,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of philosophy current|Read new publications, meet others who teach or practise philosophy, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -8474,10 +9530,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of physical education current|Read new publications, meet others who teach or practise physical education, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Satisfaction of learners, parents and fellow teachers
 K03|Benefits confirmed against cost
@@ -8569,10 +9637,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of physics current|Read new publications, meet others who teach or practise physics, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -8665,10 +9745,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of religious education current|Read new publications, meet others who teach or practise religious education, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -8761,10 +9853,22 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|Keep own knowledge of science current|Read new publications, meet others who teach or practise science, and bring what is new into lessons.
 W02|@W1
 W03|@W2
 W04|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -8842,9 +9946,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners reaching the expected grade
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
@@ -8934,9 +10050,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Children reaching the reading and number level for their age
 K02|Satisfaction of children, parents and school leaders
 K03|Benefits confirmed against cost
@@ -9026,9 +10154,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Children reaching the reading and number level for their age
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -9122,9 +10262,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Children reaching the reading and number level for their age
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -9214,9 +10366,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Children reaching early milestones
 K02|Advice or solutions put into use
 K03|Satisfaction of young children, parents and assistants
@@ -9309,9 +10473,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Children reaching early milestones
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -9404,9 +10580,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Children reaching early milestones
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -9488,9 +10676,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Materials approved and taken into use
 K02|Advice or solutions put into use
 K03|Satisfaction of teachers, school heads and examination bodies
@@ -9580,9 +10780,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Materials approved and taken into use
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -9593,6 +10805,9 @@ K07|Own assessment and learning plan kept current
 =2351-003|PRO|QUAL|1321-026;1349-028|2351-001;2351-002;2359-008;2145-014|~No direct reports, guides assistants, juniors and project members
 O|To visit schools to ensure that the staff perform their tasks compliant with educational rules and regulations, as well as overseeing that the school's administration, premises, and equipment conform to regulations, so that curricula, inspections and teaching guides meet professional standards and real needs.
 *|M112:8;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,13,14,15,16,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+D12|@QLT1
+D13|@QLT2
+D14|@QLT3
 D01|Inspect education institutions|Inspect the operations, policy compliance and management of specific educational institutions in order to ensure they comply with education legislation, manage operations efficiently, and provide proper care for students.
 D02|Monitor educational developments|Monitor the changes in educational policies, methodologies and research by reviewing relevant literature and liaising with education officials and institutions.
 D03|Observe teaching activities|Observe the activities conducted during a class or lecture in order to analyse the quality of the teaching methods, class materials, and curriculum standards.
@@ -9665,9 +10880,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@QUAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Materials approved and taken into use
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -9751,9 +10978,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Materials approved and taken into use
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -9848,9 +11087,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Materials approved and taken into use
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -9941,9 +11192,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners meeting individual goals
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -10031,9 +11294,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners meeting individual goals
 K02|Satisfaction of learners, families, therapists and class teachers
 K03|Benefits confirmed against cost
@@ -10125,9 +11400,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners meeting individual goals
 K02|Satisfaction of learners, families, therapists and class teachers
 K03|Benefits confirmed against cost
@@ -10214,9 +11501,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners meeting individual goals
 K02|Advice or solutions put into use
 K03|Satisfaction of learners, families, therapists and class teachers
@@ -10300,9 +11599,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners meeting individual goals
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -10395,9 +11706,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners meeting individual goals
 K02|Advice or solutions put into use
 K03|Satisfaction of learners, families, therapists and class teachers
@@ -10488,9 +11811,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners meeting individual goals
 K02|Satisfaction of learners, families, therapists and class teachers
 K03|Benefits confirmed against cost
@@ -10582,9 +11917,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners meeting individual goals
 K02|Advice or solutions put into use
 K03|Satisfaction of learners, families, therapists and class teachers
@@ -10674,9 +12021,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners moving up a level
 K02|Satisfaction of language learners, employers and schools
 K03|Benefits confirmed against cost
@@ -10758,9 +12117,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners moving up a level
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -10849,9 +12220,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners passing grades or performing
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -10927,9 +12310,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works or performances completed
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -11019,9 +12414,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works or performances completed
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -11113,9 +12520,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works or performances completed
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -11208,9 +12627,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works or performances completed
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -11298,9 +12729,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works or performances completed
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -11390,9 +12833,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Works or performances completed
 K02|Advice or solutions put into use
 K03|Satisfaction of learners, parents and exhibition partners
@@ -11476,9 +12931,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners able to do the task unaided
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -11565,9 +13032,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners able to do the task unaided
 K02|Advice or solutions put into use
 K03|Satisfaction of staff learners, IT support and course owners
@@ -11646,9 +13125,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -11733,9 +13224,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -11815,9 +13318,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Advice or solutions put into use
 K03|Satisfaction of learners, parents and teaching staff
@@ -11899,9 +13414,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -11990,9 +13517,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -12077,9 +13616,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Satisfaction of learners, parents and teaching staff
 K03|Benefits confirmed against cost
@@ -12165,9 +13716,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Advice or solutions put into use
 K03|Satisfaction of learners, parents and teaching staff
@@ -12250,9 +13813,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -12340,9 +13915,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -12432,9 +14019,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -12517,9 +14116,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -12603,9 +14214,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -12687,9 +14310,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -12772,9 +14407,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -12860,9 +14507,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners making the agreed progress
 K02|Work accepted at first review
 K03|Advice or solutions put into use

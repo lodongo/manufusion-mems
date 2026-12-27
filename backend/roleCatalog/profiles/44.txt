@@ -1,6 +1,9 @@
 =4411-001|CLR|ADMI|1349-016|4415-002;4419-001;4413-001;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To assist the librarian in the day-to-day activities of the library, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,12;N022:10,12;N104:2,4,6,8,10
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Display library material|Assemble, sort and arrange library materials for display.
 D02|Maintain library equipment|Maintaining, cleaning and repairing of library resources, equipment and facilities, such as dusting or fixing printer paper jams.
 D03|Manage library users queries|Search library databases and standard reference materials, including online sources, to help users should they have questions.
@@ -71,9 +74,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items returned to the right place the same day
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -84,6 +99,9 @@ K07|Own assessment and learning plan kept current
 =4412-001|CLR|ADMI|~Post office supervisor;~Post office manager|4412-002;4412-003;4110-001;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To perform mail handling, sorting, recording and other duties in connection with mail services from post offices or related organizations, so that households, businesses and sorting staff get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N085:2,14,20;N086:2,8,10,12,14,16
+D09|@ADM1
+D10|@ADM2
+D11|@ADM3
 D01|Ensure the integrity of mail|Ensure the integrity of letters and packages to avoid damage. Ensure that packages are delivered to clients in the same condition they were collected in.
 D02|Handle mail|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail.
 D03|Differentiate types of packages|Identify and differentiate different kinds of mail items and packages to be delivered. Consider their differences to foresee the necessary tools required for delivery.
@@ -157,9 +175,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items delivered on the first attempt
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -170,6 +200,9 @@ K07|Own assessment and learning plan kept current
 =4412-002|CLR|ADMI|~Post office supervisor;~Post office manager|4412-003;4412-001;4413-001;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To deliver mails and parcel posts to residences and businesses, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N085:2,14,20;N086:2,8,12,14,16
+D09|@ADM1
+D10|@ADM2
+D11|@ADM3
 D01|Ensure the integrity of mail|Ensure the integrity of letters and packages to avoid damage. Ensure that packages are delivered to clients in the same condition they were collected in.
 D02|Handle mail|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail.
 D03|Differentiate types of packages|Identify and differentiate different kinds of mail items and packages to be delivered. Consider their differences to foresee the necessary tools required for delivery.
@@ -242,9 +275,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items delivered on the first attempt
 K02|Backlog at the end of the day
 K03|Response time to households, businesses and sorting staff
@@ -255,6 +300,9 @@ K07|Own assessment and learning plan kept current
 =4412-003|CLR|ADMI|~Post office supervisor;~Post office manager|4412-002;4412-001;4414-001;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To deliver letters and parcels, so that households, businesses and sorting staff get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N085:4,8,20;N086:2,8,12,14,16
+D15|@ADM1
+D16|@ADM2
+D17|@ADM3
 D01|Sort mail in walking order
 D02|Deliver letters and parcels
 D03|Collect signatures and return failed items
@@ -333,9 +381,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items delivered on the first attempt
 K02|Backlog at the end of the day
 K03|Response time to households, businesses and sorting staff
@@ -346,6 +406,9 @@ K07|Own assessment and learning plan kept current
 =4413-001|CLR|ADMI|1219-015;3341-007|3343-012;4415-002;4419-002;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To examine facsimiles of the finished products such as books, newspaper and magazines, so that authors, printers and data teams get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,10,12,16;N022:10,12;N059:4,18,20
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Follow newspaper house style|Produce concise and accurate copy according to newspaper's house style and to strict deadlines-daily newspapers may have several each day.
 D02|Rewrite manuscripts|Rewrite unpublished manuscripts to correct errors and to make them more appealing to the target audience.
 D03|Apply grammar and spelling rules|Apply the rules of spelling and grammar and ensure consistency throughout texts.
@@ -416,9 +479,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pages checked without missed errors
 K02|Records found complete at audit
 K03|Errors found after release
@@ -429,6 +504,9 @@ K07|Own assessment and learning plan kept current
 =4414-001|CLR|ADMI|3341-005;3341-007|4414-002;4412-003;4413-001;4416-002|~No direct reports, guides new clerks and temporary staff
 O|To write letters and fill forms for people, so that clients and public offices get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,8,12,14,16,20;N022:10,12
+D09|@ADM1
+D10|@ADM2
+D11|@ADM3
 D01|Listen and write letters for clients
 D02|Explain official letters
 D03|Check spelling before signing
@@ -493,9 +571,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Forms accepted the first time
 K02|Records found complete at audit
 K03|Errors found after release
@@ -506,6 +596,9 @@ K07|Own assessment and learning plan kept current
 =4414-002|CLR|ADMI|3341-005;3341-007|4414-001;4413-001;4412-003;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To help people complete online forms, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,8,10,12;N022:10,12
+D09|@ADM1
+D10|@ADM2
+D11|@ADM3
 D01|Fill online forms with the client present
 D02|Scan and upload documents
 D03|Give the client proof of submission
@@ -570,9 +663,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Forms accepted the first time
 K02|Response time to clients and public offices
 K03|Records found complete at audit
@@ -583,6 +688,9 @@ K07|Own assessment and learning plan kept current
 =4415-001|CLR|ADMI|3341-005;3341-007|4415-002;4110-001;3343-001;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To be responsible for maintaining records of a company and managing forms and information, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,12,14;N022:10,12;N104:6,10,12,14,18
+D09|@ADM1
+D10|@ADM2
+D11|@ADM3
 D01|Facilitate access to information|Prepare documents for archiving; ensure that the information can easily be accessed at all times.
 D02|Fill out forms|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner.
 D03|Ensure information transparency|Ensure that required or requested information is provided clearly and completely, in a manner which does not explicitly withhold information, to the public or requesting parties.
@@ -654,9 +762,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files found within minutes
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -667,6 +787,9 @@ K07|Own assessment and learning plan kept current
 =4415-002|CLR|ADMI|3341-005;1219-015|4415-001;4412-001;4416-002;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To file and find records, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,12;N022:10,12;N104:2,4,6,8,10
+D16|@ADM1
+D17|@ADM2
+D18|@ADM3
 D01|Index, file and retrieve records
 D02|Track files lent out
 D03|Prepare records for archive or destruction
@@ -745,9 +868,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files found within minutes
 K02|Backlog at the end of the day
 K03|Response time to all departments, auditors and visitors
@@ -758,6 +893,9 @@ K07|Own assessment and learning plan kept current
 =4416-001|CLR|PEOP|1212-002|4416-002;4419-001;2422-033;4313-001|~No direct reports, guides new clerks and temporary staff
 O|To provide support in all the processes and efforts carried by human resources managers, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N046:2,4,12,14,18;N059:2,4,6
+D12|@HRM1
+D13|@HRM2
+D14|@HRM3
 D01|Support managers|Provide support and solutions to managers and directors in regards with their business needs and requests for the running of a business or the daily operations of a business unit.
 D02|Profile people|Create a profile of someone, by outlining this person's characteristics, personality, skills and motives, often by the use of information obtained from an interview or questionnaire.
 D03|Assess character|Assess how a certain person will react, verbally or physically, in a specific situation or to a specific happening.
@@ -833,9 +971,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@PEOP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files updated the same week
 K02|Records found complete at audit
 K03|Errors found after release
@@ -846,6 +996,9 @@ K07|Own assessment and learning plan kept current
 =4416-002|CLR|PEOP|1212-002|4416-001;4415-002;4415-001;4313-001|~No direct reports, guides new clerks and temporary staff
 O|To keep staff records, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N046:2,4,6,12,14;N059:4,8,20
+D11|@HRM1
+D12|@HRM2
+D13|@HRM3
 D01|Open and update staff files
 D02|Record leave, contracts and warnings
 D03|Prepare letters and staff lists
@@ -917,9 +1070,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@PEOP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Files updated the same week
 K02|Records found complete at audit
 K03|Errors found after release
@@ -930,6 +1095,9 @@ K07|Own assessment and learning plan kept current
 =4419-001|CLR|ADMI|3341-005;3341-007|3343-004;4415-001;4415-002;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To provide support in all the operations carried out in advertising departments or advertising agencies, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,8,10,12,16;N022:10,12;N104:2,4,6
+D12|@ADM1
+D13|@ADM2
+D14|@ADM3
 D01|Support managers|Provide support and solutions to managers and directors in regards with their business needs and requests for the running of a business or the daily operations of a business unit.
 D02|Perform business research|Search and collect information relevant for the development of businesses in different fields ranging from legal, accounting, finance, up to commercial matters.
 D03|Develop creative ideas|Developing new artistic concepts and creative ideas.
@@ -1004,9 +1172,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items completed by the deadline
 K02|Records found complete at audit
 K03|Errors found after release
@@ -1017,6 +1197,9 @@ K07|Own assessment and learning plan kept current
 =4419-002|CLR|ADMI|3341-005;3341-007|4413-001;4419-001;4110-001;4416-002|~No direct reports, guides new clerks and temporary staff
 O|To read and reply to a company's correspondence in foreign languages, so that clients, colleagues and managers get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,10,12,14,16;N022:10,12;N104:6,8,10
+D09|@ADM1
+D10|@ADM2
+D11|@ADM3
 D01|Translate foreign language
 D02|Master language rules|Master the techniques and practices of the languages to be translated.
 D03|Apply grammar and spelling rules|Apply the rules of spelling and grammar and ensure consistency throughout texts.
@@ -1088,9 +1271,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@ADMI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Items completed by the deadline
 K02|Response time to clients, colleagues and managers
 K03|Records found complete at audit

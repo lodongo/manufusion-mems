@@ -30,6 +30,10 @@ async function directoryRow(user: { id: string; data: Record<string, unknown> },
   const photoUrl = path.startsWith('users/' + user.id + '/') ? await signedUrl(path).catch(() => '') : '';
   return { ...row, jobRoleTitle: title, photoUrl };
 }
+function capabilityOf(d:Awaited<ReturnType<typeof getDoc>>){
+  if(!d||!Number(d.data.cycle))return null;
+  return {percent:Number(d.data.percent)||0,confirmed:d.data.confirmed===true,target:Number(d.data.target)||85,month:Number(d.data.latestMonth)||0,kpiPercent:typeof d.data.kpiPercent==='number'?d.data.kpiPercent:null};
+}
 function assignedNodeIds(ctx: OrgContext): string[] {
   const direct = Array.isArray(ctx.me.data.assignments) ? ctx.me.data.assignments.filter(isObj) : [];
   return direct.filter(a=>str(a.type)==='primary').map(a=>str(a.nodeId)).filter(Boolean);
@@ -193,6 +197,8 @@ export const hrReadRoutes = {
             ? await signedUrl(str(employee.data.photoPath)) : '',
           department:str(nodes.get(departmentId||'')?.name),site:str(nodes.get(siteId||'')?.name),operatingScope,
         },
+        // The latest capability score, for whoever may see the assessment.
+        capability:hrVisibleTabs(scope,rules).includes('capability')?capabilityOf(await getDoc(`organizations/${ctx.orgId}/hr_capability/${uid}`)):null,
         deployments, roles, requiredSkills,
         skillFit:makeSkillFit(uid,employee.data,positions,skillDocs),
         access: {

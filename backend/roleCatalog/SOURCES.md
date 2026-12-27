@@ -37,3 +37,14 @@ A change here reaches every organization with the next release. What MEMS Admin 
 - `library/functions.txt` holds the duties of senior functions, such as finance or operations, with places for the words of an industry. `roles` names the general roles that use them, `in` the only sections where they fit. The last part of a line is the kind of duty that guides it. Written for MEMS.
 - An industry version, `1120-002-H21`, is put together when it is read (`src/shared/roleIndustry.ts`). Its own responsibilities start at number 61. Put a new line at the end of its section, so that the other numbers stay.
 - Core skills are the line `*|N026:1,2;M116:1` of a profile: `N026:1` is `HR_NSK_026_001` and `M116:1` is `HR_MSK_116_001`. Every code comes from the HR skills catalog (`backend/hrSkillsExpanded.ts`). They were matched by the subject of the role and its level.
+
+## Hierarchy, self-management and KPIs
+
+Written by MEMS (`src/shared/roleCascade.ts` reads them).
+
+- Eight levels: `CHF` chief, `DIR` director, `REG` regional manager, `MGR` manager, `SEC` section manager, `SUP` supervisor, `SPC` specialist, `EXE` execution. The level of a role gives its place.
+- `library/themes.txt`: each shared responsibility has a title and an explanation for every level (`MGR|title|explanation`), criteria for the top (`at`) and for people who lead (`am`). `a` holds the ones for people who do.
+- `library/cascades.txt`: three core duties for each function on all levels. `k` names the kind of duty on each of the eight levels.
+- `library/ladders.txt`: the role that stands on each level of a function.
+- `library/kpis.txt`: KPIs with area, unit, direction (`hi`, `lo`, `in`), typical target, warning limit, frequency, functions, levels, the KPI above (`parent`), formula and variants (`v|name|formula|target`). Typical targets are common reference values and starting points, not a benchmark of one industry. The code of `EFF01` is `KPI-EFF-01`, of its second variant `KPI-EFF-01.V2`. A code is never used again.
+- Section 17, self-management, is the same for everybody and changes with the level.

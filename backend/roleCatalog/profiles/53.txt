@@ -72,9 +72,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Routines kept and children accounted for
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -154,9 +166,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Routines kept and children accounted for
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -239,9 +263,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Routines kept and children accounted for
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -341,9 +377,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Routines kept and children accounted for
 K02|Rework, damage or complaints linked to supporting social service users with specific communication needs
 K03|Attendance and support to the team
@@ -423,9 +471,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Routines kept and children accounted for
 K02|Rework, damage or complaints linked to handling children's problems
 K03|Attendance and support to the team
@@ -506,9 +566,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Routines kept and children accounted for
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -597,9 +669,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Routines kept and children accounted for
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to leading play
@@ -687,9 +771,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners supported and materials ready
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -777,9 +873,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners supported and materials ready
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -868,9 +976,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners supported and materials ready
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to providing teacher support
@@ -958,9 +1078,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners supported and materials ready
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1050,9 +1182,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@EDUC
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Learners supported and materials ready
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -1144,9 +1288,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Care rounds completed
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to advising on healthcare users' informed consent
@@ -1236,9 +1392,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Care rounds completed
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -1328,9 +1496,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Care rounds completed
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1419,9 +1599,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits completed as planned
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1510,9 +1702,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Visits completed as planned
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -1602,9 +1806,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed within the requested time
 K02|Rework, damage or complaints linked to transferring patients
 K03|Attendance and support to the team
@@ -1690,9 +1906,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed within the requested time
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1776,9 +2004,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed within the requested time
 K02|Rework, damage or complaints linked to using technical equipment for sterilization
 K03|Attendance and support to the team
@@ -1868,9 +2108,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@HEAL
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed within the requested time
 K02|Attendance and support to the team
 K03|Material and time used against the standard

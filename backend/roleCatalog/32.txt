@@ -58,6 +58,7 @@
 3257-012|Public health inspector|QUAL|3||mems|Sanitary inspector;Health inspector|Inspects hygiene of premises, food and water.
 3257-013|Permit to work coordinator|SAFE|3||mems|Work permit officer|Controls permits for hazardous work.
 3257-014|Fire safety officer|SAFE|3||mems|Fire marshal, workplace|Checks fire prevention and leads drills.
+3257-015|Safety supervisor|SAFE|3||mems|HSE supervisor|Leads a safety, health and environment team in its daily work.
 3258-001|Emergency ambulance driver|HEALTH|3|L|64e909ad-1bd0-493c-a8dc-1afbed0c9c2f|Ambulance technician;ECA;Assistant in emergency care;Medical emergency assistant;Technician in emergency medical care;Ambulance emergency care assistant;Emergency medical vehicle assistant;Ambulance emergency medical technician|Emergency ambulance drivers use emergency vehicles to respond to medical emergencies and support the work of paramedics, move patients safely, take note of changes in the patient's vital signs and report to the paramedics in.
 3258-002|Paramedic in emergency responses|HEALTH|3|L|0b5dfc02-b825-4445-811d-d39ed442657e|Paramedic practitioner;Emergency response paramedic;Paramedic;Expert paramedic;Specialist paramedic;Ambulance paramedic;EMT|Paramedics in emergency responses provide emergency care to sick, injured, and vulnerable persons in emergency medical situations, before and during transport to a medical facility.
 3258-003|Emergency medical technician|HEALTH|3|L|mems|EMT;Ambulance attendant;Basic paramedic|Gives emergency care and moves patients.

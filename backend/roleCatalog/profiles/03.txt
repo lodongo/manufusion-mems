@@ -80,9 +80,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Rework, damage or complaints linked to undertaking procedures to meet aircraft flight requirements
 K03|Attendance and support to the team
@@ -166,9 +178,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Rework, damage or complaints linked to advising superiors on military operations
 K03|Attendance and support to the team
@@ -249,9 +273,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -335,9 +371,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -429,9 +477,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -506,9 +566,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Attendance and support to the team
 K03|Material and time used against the standard
@@ -583,9 +655,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -660,9 +744,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Rework, damage or complaints linked to handling and storing ammunition by the safety distance rules
 K03|Attendance and support to the team
@@ -747,9 +843,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Material and time used against the standard
 K03|Work area found clean, safe and ready at inspection
@@ -830,9 +938,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to preparing aircraft, runways and ground equipment
@@ -922,9 +1042,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Work area found clean, safe and ready at inspection
 K03|Instructions and records followed when checked
@@ -1006,9 +1138,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Rework, damage or complaints linked to checking medical packs
 K03|Attendance and support to the team
@@ -1097,9 +1241,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Useful improvement ideas put into practice
 K03|Injuries and unsafe acts: none, with near misses reported
@@ -1186,9 +1342,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Instructions and records followed when checked
 K03|Useful improvement ideas put into practice
@@ -1263,9 +1431,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Injuries and unsafe acts: none, with near misses reported
 K03|Rework, damage or complaints linked to patroling agreed zones and observation posts
@@ -1343,9 +1523,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@DEFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Tasks completed to orders
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct

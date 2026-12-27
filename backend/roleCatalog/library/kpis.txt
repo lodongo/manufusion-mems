@@ -1,0 +1,1345 @@
+=SAF01|Total recordable injury frequency rate
+area|SAF
+unit|per million hours
+dir|lo
+target|2
+amber|4
+freq|month
+fn|*
+tiers|CHF DIR REG MGR
+parent|-
+how|Recordable injuries × 1,000,000 ÷ hours worked
+about|Injuries that need more than first aid, compared with the hours worked. The main result of safety.
+v|Per 200,000 hours|Recordable injuries × 200,000 ÷ hours worked|0.4
+v|Severity rate|Lost days × 1,000 ÷ hours worked|0.05
+=SAF02|Lost time injury frequency rate
+area|SAF
+unit|per million hours
+dir|lo
+target|0.5
+amber|1.5
+freq|month
+fn|*
+tiers|CHF DIR REG MGR SEC
+parent|SAF01
+how|Injuries with lost time × 1,000,000 ÷ hours worked
+about|Injuries that keep a person away from work for one shift or longer.
+v|Per 200,000 hours|Lost time injuries × 200,000 ÷ hours worked|0.1
+v|Days without lost time|Days since the last lost time injury|365
+=SAF03|Injuries in the team
+area|SAF
+unit|number
+dir|lo
+target|0
+amber|1
+freq|month
+fn|*
+tiers|SEC SUP
+parent|SAF02
+how|Count of all injuries in the team in the period
+about|Every injury counts, also first aid.
+v|Recordable only|Count of recordable injuries|0
+v|Injury-free shifts|Shifts without injury ÷ all shifts|100%
+=SAF04|Near misses and hazards reported
+area|SAF
+unit|per person
+dir|hi
+target|1
+amber|0.5
+freq|month
+fn|*
+tiers|MGR SEC SUP SPC EXE
+parent|SAF02
+how|Reports ÷ people in the area
+about|Early warnings that are reported before somebody is hurt.
+v|Total reports|Count of reports in the period|as agreed
+v|Reports with action|Reports closed with an action ÷ reports|90%
+=SAF05|Safety observations and walks done
+area|SAF
+unit|%
+dir|hi
+target|100
+amber|80
+freq|month
+fn|*
+tiers|CHF DIR REG MGR SEC SUP
+parent|SAF04
+how|Done ÷ planned
+about|Planned visits of leaders to workplaces, with a talk about safe work.
+v|Quality of observations|Observations with feedback ÷ all|90%
+v|Count per leader|Observations by each leader|4 a month
+=SAF06|Safety actions closed on time
+area|SAF
+unit|%
+dir|hi
+target|95
+amber|85
+freq|month
+fn|*
+tiers|DIR REG MGR SEC SUP SPC
+parent|SAF01
+how|Closed by due date ÷ due in the period
+about|Shows whether findings lead to change.
+v|Overdue actions|Count of overdue actions|0
+v|Average age|Average days that actions stay open|30
+=SAF07|Own safe work
+area|SAF
+unit|%
+dir|hi
+target|100
+amber|95
+freq|month
+fn|*
+tiers|SUP SPC EXE
+parent|SAF03
+how|Checks passed ÷ checks made on own work
+about|Use of protection, permits, isolation and safe method in observations of the person.
+v|Unsafe acts|Count of unsafe acts observed|0
+v|Safety training valid|Valid trainings ÷ required|100%
+=SAF08|Permits and isolations correct
+area|SAF
+unit|%
+dir|hi
+target|100
+amber|95
+freq|month
+fn|HSE,MNT,ENG,OPS,FAC,PRJ,PRO,TRA
+tiers|MGR SEC SUP SPC EXE
+parent|SAF02
+how|Correct permits ÷ permits sampled
+about|Quality of permits, lockout and isolation in the field.
+v|Isolation audit score|Points reached ÷ points possible|95%
+=SAF09|Emergency readiness
+area|SAF
+unit|%
+dir|hi
+target|100
+amber|90
+freq|quarter
+fn|HSE,FAC,OPS,SEQ
+tiers|REG MGR SEC SUP
+parent|SAF01
+how|Drills, equipment checks and trained people done ÷ planned
+about|Shows whether the site can respond.
+v|Evacuation time|Minutes until all are counted|5 min
+=QUA01|Right first time
+area|QUA
+unit|%
+dir|hi
+target|98
+amber|95
+freq|month
+fn|OPS,QLT,MNT,ENG,RND,SRV,PRO
+tiers|CHF DIR REG MGR SEC SUP SPC EXE
+parent|-
+how|Good at the first attempt ÷ all made
+about|Work or product that is right without repair, repeat or sorting.
+v|First pass yield|Units passed at first test ÷ units tested|97%
+v|Defects per million|Defects × 1,000,000 ÷ units|500
+=QUA02|Customer complaints on quality
+area|QUA
+unit|per million units
+dir|lo
+target|5
+amber|10
+freq|month
+fn|OPS,QLT,SCM
+tiers|CHF DIR REG MGR SEC
+parent|QUA01
+how|Justified complaints × 1,000,000 ÷ units sold
+about|Defects that reached the customer.
+v|Total complaints|Count of justified complaints|as agreed
+v|Complaint cost|Cost of complaints ÷ sales|0.1%
+=QUA03|Cost of poor quality
+area|QUA
+unit|% of sales
+dir|lo
+target|1
+amber|2
+freq|month
+fn|QLT,OPS,FIN
+tiers|CHF DIR REG MGR
+parent|QUA01
+how|(Scrap + rework + returns + claims) ÷ sales
+about|Money lost because work was not right.
+v|Per unit|Cost of poor quality ÷ units|as agreed
+=QUA04|Reject and rework rate
+area|QUA
+unit|%
+dir|lo
+target|1
+amber|2
+freq|day
+fn|OPS,QLT,ENG,PRO
+tiers|MGR SEC SUP SPC EXE
+parent|QUA01
+how|Rejected or reworked ÷ made
+about|The daily driver of right first time.
+v|Scrap only|Scrapped ÷ made|0.5%
+v|Rework hours|Rework hours ÷ hours worked|1%
+=QUA05|Quality checks done on time
+area|QUA
+unit|%
+dir|hi
+target|100
+amber|95
+freq|day
+fn|QLT,OPS,PRO
+tiers|SEC SUP SPC EXE
+parent|QUA04
+how|Checks done on time ÷ planned
+about|Shows that the process was watched.
+v|Checks recorded truthfully|Correct records ÷ sampled|100%
+=QUA06|Audit result
+area|QUA
+unit|%
+dir|hi
+target|90
+amber|80
+freq|quarter
+fn|*
+tiers|CHF DIR REG MGR SEC
+parent|-
+how|Points reached ÷ points possible
+about|Result of internal or external audit of the area.
+v|Major findings|Count of major findings|0
+v|Findings closed on time|Closed by due date ÷ due|95%
+=QUA07|Errors in own work
+area|QUA
+unit|%
+dir|lo
+target|1
+amber|3
+freq|month
+fn|*
+tiers|SUP SPC EXE
+parent|-
+how|Items returned or corrected ÷ items completed
+about|Accuracy of records, tasks, documents or products of the person or team.
+v|Correct at first check|Correct items ÷ checked|99%
+=QUA08|Measuring equipment valid
+area|QUA
+unit|%
+dir|hi
+target|100
+amber|98
+freq|month
+fn|QLT,ENG,MNT
+tiers|MGR SEC SPC EXE
+parent|QUA01
+how|Calibrated in time ÷ due
+about|Results can only be trusted with valid instruments.
+v|Test repeatability|Repeat results within limits ÷ repeats|95%
+=QUA09|Preventive and corrective actions that worked
+area|QUA
+unit|%
+dir|hi
+target|90
+amber|75
+freq|quarter
+fn|QLT,OPS,HSE,RSK
+tiers|DIR REG MGR SEC SPC
+parent|QUA02
+how|Actions without repeat after 3 months ÷ closed actions
+about|A defect that returns was not solved.
+v|Repeat defects|Count of repeated defects|0
+=DEL01|Delivered on time and in full
+area|DEL
+unit|%
+dir|hi
+target|97
+amber|93
+freq|week
+fn|SCM,OPS,COM,PRC,CUS,TRA,GEN
+tiers|CHF DIR REG MGR SEC
+parent|-
+how|Orders complete on the promised date ÷ all orders
+about|The promise to the customer: right goods, right quantity, right day.
+v|On time only|Orders on time ÷ orders|98%
+v|In full only|Orders complete ÷ orders|98%
+v|To customer request date|Complete on requested date ÷ orders|95%
+=DEL02|Production plan adherence
+area|DEL
+unit|%
+dir|hi
+target|95
+amber|90
+freq|week
+fn|OPS,SCM,MNT,PRO
+tiers|CHF DIR REG MGR SEC SUP
+parent|DEL01
+how|Planned items made in the planned period ÷ planned items
+about|Shows whether the plan can be trusted.
+v|Volume attainment|Volume made ÷ volume planned|98%
+v|Sequence adherence|Orders made in planned order ÷ orders|90%
+=DEL03|Shift output against target
+area|DEL
+unit|%
+dir|hi
+target|100
+amber|95
+freq|day
+fn|OPS,PRO
+tiers|SEC SUP EXE
+parent|DEL02
+how|Good output ÷ target output of the shift
+about|The daily result that a team can influence.
+v|Per hour|Good units ÷ hour|line standard
+v|Per person|Good units ÷ hours of people|as agreed
+=DEL04|Tasks completed on the agreed date
+area|DEL
+unit|%
+dir|hi
+target|95
+amber|85
+freq|week
+fn|*
+tiers|MGR SEC SUP SPC EXE
+parent|-
+how|Tasks finished by the date ÷ tasks due
+about|Reliability of an area or a person in office, service and support work.
+v|Average delay|Average days late|0
+v|Service time|Requests answered within the agreed time ÷ requests|95%
+=DEL05|Projects on schedule
+area|DEL
+unit|%
+dir|hi
+target|90
+amber|75
+freq|month
+fn|PRJ,ENG,RND,ITC,STR
+tiers|CHF DIR REG MGR SEC
+parent|-
+how|Projects within agreed dates ÷ active projects
+about|Share of projects that keep their dates.
+v|Schedule performance index|Earned value ÷ planned value|0.95
+v|Milestones on time|Milestones on time ÷ due|90%
+=DEL06|Milestones and work packages on time
+area|DEL
+unit|%
+dir|hi
+target|90
+amber|80
+freq|week
+fn|PRJ,ENG,RND,ITC
+tiers|SEC SUP SPC EXE
+parent|DEL05
+how|Finished on time ÷ due
+about|Drives the schedule of the project.
+v|Schedule performance index|Earned value ÷ planned value|0.95
+=DEL07|Service requests closed in the agreed time
+area|DEL
+unit|%
+dir|hi
+target|95
+amber|88
+freq|week
+fn|ITC,CUS,ADM,FAC,HRM,LEG,SRV
+tiers|DIR REG MGR SEC SUP EXE
+parent|-
+how|Closed in time ÷ closed
+about|Speed of support to users.
+v|First contact resolution|Solved at first contact ÷ contacts|75%
+v|Average time to close|Average hours to close|as agreed
+=DEL08|Supplier delivery on time
+area|DEL
+unit|%
+dir|hi
+target|95
+amber|90
+freq|month
+fn|PRC,SCM
+tiers|CHF DIR REG MGR SEC SPC
+parent|DEL01
+how|Deliveries on time and complete ÷ deliveries
+about|Suppliers drive own delivery.
+v|Lead time|Average days from order to receipt|as agreed
+=DEL09|Order handling time
+area|DEL
+unit|days
+dir|lo
+target|2
+amber|4
+freq|week
+fn|PRC,COM,SCM,ADM
+tiers|MGR SEC SUP EXE
+parent|DEL01
+how|Average days from request to order sent
+about|Waiting time in the office.
+v|Orders without correction|Orders right first time ÷ orders|98%
+=COS01|Cost against budget
+area|COS
+unit|%
+dir|in
+target|0 to -2
+amber|2
+freq|month
+fn|*
+tiers|CHF DIR REG MGR SEC
+parent|-
+how|(Actual cost − budget) ÷ budget
+about|Overspending of the unit. Below budget is good while results are reached.
+v|Flexible budget|(Actual − budget at actual volume) ÷ budget|0%
+v|Forecast accuracy|1 − difference between forecast and actual ÷ actual|97%
+=COS02|Cost per unit
+area|COS
+unit|money per unit
+dir|lo
+target|budget rate
+amber|+3%
+freq|month
+fn|OPS,SCM,MNT,FIN,PRO
+tiers|CHF DIR REG MGR SEC
+parent|COS01
+how|Total cost of the area ÷ good units
+about|Compares periods and sites whatever the volume.
+v|Conversion cost|Cost without material ÷ units|budget rate
+v|Per tonne or hectolitre|Cost ÷ tonnes or hectolitres|budget rate
+=COS03|Material loss against standard
+area|COS
+unit|%
+dir|lo
+target|1
+amber|2
+freq|day
+fn|OPS,SCM,QLT,PRO
+tiers|MGR SEC SUP EXE
+parent|COS02
+how|(Used − standard) ÷ standard
+about|Overuse, spills, short fills and rejects.
+v|Yield|Good output ÷ input|98.5%
+v|Loss in money|Value of loss|as agreed
+=COS04|Overtime
+area|COS
+unit|% of hours
+dir|lo
+target|5
+amber|8
+freq|week
+fn|*
+tiers|MGR SEC SUP
+parent|COS01
+how|Overtime hours ÷ normal hours
+about|Shows planning quality and load of people.
+v|Overtime cost|Overtime cost ÷ wage cost|6%
+=COS05|Savings delivered
+area|COS
+unit|% of target
+dir|hi
+target|100
+amber|85
+freq|month
+fn|*
+tiers|CHF DIR REG MGR SEC SPC
+parent|COS01
+how|Confirmed savings ÷ target
+about|Savings confirmed by finance.
+v|Per year in money|Confirmed savings|3% of cost
+v|Ideas used|Ideas put to work ÷ ideas|40%
+=COS06|Maintenance cost to asset value
+area|COS
+unit|%
+dir|in
+target|2 to 3
+amber|4
+freq|month
+fn|MNT,FAC,ENG
+tiers|CHF DIR REG MGR
+parent|COS01
+how|Yearly maintenance cost ÷ replacement value
+about|Too low can harm assets, too high is waste.
+v|Per unit|Maintenance cost ÷ units|budget rate
+=COS07|Purchase savings
+area|COS
+unit|%
+dir|hi
+target|3
+amber|1.5
+freq|month
+fn|PRC
+tiers|CHF DIR REG MGR SEC SPC
+parent|COS05
+how|(Earlier price − new price) × volume ÷ spending
+about|Value of negotiation and competition.
+v|Cost avoidance|Increase avoided ÷ increase asked|50%
+=COS08|Project cost performance
+area|COS
+unit|index
+dir|hi
+target|1
+amber|0.95
+freq|month
+fn|PRJ,ENG
+tiers|CHF DIR REG MGR SEC SPC
+parent|COS01
+how|Earned value ÷ actual cost
+about|Below 1 the project costs more than the work done.
+v|Cost variance|(Budget − actual) ÷ budget|0%
+=COS09|Own use of time and material
+area|COS
+unit|%
+dir|hi
+target|95
+amber|90
+freq|week
+fn|*
+tiers|SUP SPC EXE
+parent|COS03
+how|Productive hours or standard use ÷ actual
+about|Care for time, material and tools in daily work.
+v|Waste made|Quantity wasted by the person or team|as agreed
+=EFF01|Unconstrained system line efficiency
+area|EFF
+unit|%
+dir|hi
+target|75
+amber|65
+freq|week
+fn|OPS,MNT,ENG
+tiers|CHF DIR REG MGR
+parent|-
+how|Good output ÷ output possible at rated speed in the time that the line was free to run
+about|Efficiency of the line without the time lost to outside limits such as no demand, no power or no material.
+v|Overall equipment effectiveness|Availability × speed × quality|75%
+v|System line efficiency|Good output ÷ output possible in scheduled time|70%
+v|Asset utilisation|Good output ÷ output possible in calendar time|60%
+v|Total effective equipment performance|Good time ÷ all time|55%
+=EFF02|Line efficiency of the section
+area|EFF
+unit|%
+dir|hi
+target|75
+amber|65
+freq|day
+fn|OPS,MNT
+tiers|SEC SUP
+parent|EFF01
+how|Good output ÷ output possible at rated speed, for the lines of the section
+about|The same measure as the plant, for own lines and shifts.
+v|Overall equipment effectiveness|Availability × speed × quality|75%
+v|Mechanical efficiency|Run time ÷ (run time + machine stops)|92%
+=EFF03|Unplanned stops
+area|EFF
+unit|% of time
+dir|lo
+target|5
+amber|8
+freq|day
+fn|OPS,MNT
+tiers|MGR SEC SUP EXE
+parent|EFF02
+how|Unplanned stop time ÷ scheduled time
+about|The availability driver of line efficiency.
+v|Number of stops|Stops per shift|as agreed
+v|Short stops|Stops below 5 minutes per hour|2
+=EFF04|Speed against rated speed
+area|EFF
+unit|%
+dir|hi
+target|97
+amber|93
+freq|day
+fn|OPS,ENG
+tiers|SEC SUP EXE
+parent|EFF02
+how|Actual speed ÷ rated speed while running
+about|The speed driver of line efficiency.
+v|Speed loss time|Minutes lost to slow running|as agreed
+=EFF05|Changeover time
+area|EFF
+unit|minutes
+dir|lo
+target|standard
+amber|+15%
+freq|week
+fn|OPS,MNT
+tiers|MGR SEC SUP EXE
+parent|EFF02
+how|Last good unit of old product to first good unit of new
+about|Time lost between products.
+v|Changeovers within standard|Within standard ÷ all|90%
+v|Start-up time|Minutes from start to stable output|as agreed
+=EFF06|Operator care of machine done
+area|EFF
+unit|%
+dir|hi
+target|100
+amber|95
+freq|day
+fn|OPS
+tiers|SEC SUP EXE
+parent|EFF03
+how|Cleaning, inspection and lubrication tasks done ÷ planned
+about|Basic care that prevents stops.
+v|Defects tagged|Machine defects found and tagged|as agreed
+=EFF07|Technical availability
+area|EFF
+unit|%
+dir|hi
+target|95
+amber|92
+freq|week
+fn|MNT,ENG,FAC,ITC,PRO,TRA
+tiers|CHF DIR REG MGR SEC
+parent|EFF01
+how|(Scheduled time − breakdown time) ÷ scheduled time
+about|Share of time when equipment can be used.
+v|System uptime|Up time ÷ agreed service time|99.5%
+=EFF08|Mean time between failures
+area|EFF
+unit|hours
+dir|hi
+target|trend up
+amber|flat
+freq|month
+fn|MNT,ENG
+tiers|DIR REG MGR SEC SPC
+parent|EFF07
+how|Run time ÷ number of failures
+about|How long equipment runs before it fails.
+v|Failures of critical assets|Count on critical assets|0
+=EFF09|Mean time to repair
+area|EFF
+unit|hours
+dir|lo
+target|trend down
+amber|flat
+freq|week
+fn|MNT
+tiers|MGR SEC SUP EXE
+parent|EFF07
+how|Repair time ÷ number of repairs
+about|Speed of getting equipment back.
+v|Response time|Minutes from call to arrival|15 min
+=EFF10|Planned maintenance completed
+area|EFF
+unit|%
+dir|hi
+target|95
+amber|88
+freq|week
+fn|MNT,FAC
+tiers|DIR REG MGR SEC SUP EXE
+parent|EFF08
+how|Planned jobs done in time ÷ planned
+about|Prevention that is really carried out.
+v|Planned share|Planned hours ÷ all maintenance hours|80%
+v|Critical jobs|Critical jobs done in time ÷ due|100%
+=EFF11|Repeat failures
+area|EFF
+unit|%
+dir|lo
+target|5
+amber|10
+freq|month
+fn|MNT
+tiers|MGR SEC SUP SPC EXE
+parent|EFF08
+how|Failures that return within 30 days ÷ failures
+about|Quality of repair and cause finding.
+v|Repairs right first time|Without return ÷ repairs|95%
+=EFF12|Output per hour worked
+area|EFF
+unit|units per hour
+dir|hi
+target|standard
+amber|-5%
+freq|week
+fn|OPS,SCM,FAC,PRO
+tiers|CHF DIR REG MGR SEC SUP
+parent|EFF01
+how|Good output ÷ hours of people
+about|Labour productivity.
+v|Sales per employee|Sales ÷ employees|as agreed
+=EFF13|Stock turns
+area|EFF
+unit|times per year
+dir|hi
+target|12
+amber|8
+freq|month
+fn|SCM,FIN,PRC,COM
+tiers|CHF DIR REG MGR SEC
+parent|-
+how|Yearly cost of goods sold ÷ average stock
+about|How fast stock turns into sales.
+v|Days of stock|Stock ÷ daily use|30 days
+v|Old stock|Value older than 6 months ÷ stock|3%
+=EFF14|Stock accuracy
+area|EFF
+unit|%
+dir|hi
+target|99
+amber|97
+freq|month
+fn|SCM
+tiers|DIR REG MGR SEC SUP EXE
+parent|EFF13
+how|Correct places ÷ counted
+about|System and shelf agree.
+v|By value|1 − value of differences ÷ stock value|99.5%
+=EFF15|Process time
+area|EFF
+unit|days
+dir|lo
+target|standard
+amber|+20%
+freq|month
+fn|FIN,HRM,PRC,LEG,ADM,ITC,CUS,STR,RSK
+tiers|DIR REG MGR SEC SUP
+parent|-
+how|Average time from request to finished result
+about|Speed of office processes such as closing, hiring or approval.
+v|Days to close the books|Working days after month end|5
+v|Time to hire|Days from approval to acceptance|40
+v|Share within standard|In time ÷ all|90%
+=EFF16|Vehicle and space use
+area|EFF
+unit|%
+dir|hi
+target|85
+amber|75
+freq|week
+fn|SCM,FAC,TRA
+tiers|DIR REG MGR SEC SUP EXE
+parent|EFF12
+how|Used capacity ÷ available
+about|Load of vehicles, stores or buildings.
+v|Empty running|Empty distance ÷ distance|15%
+=EFF17|Improvement ideas put to work
+area|EFF
+unit|per person per year
+dir|hi
+target|2
+amber|1
+freq|quarter
+fn|*
+tiers|CHF DIR REG MGR SEC SUP SPC EXE
+parent|-
+how|Ideas used ÷ people
+about|Shows whether people improve their own work.
+v|Share answered in time|Answered in 2 weeks ÷ ideas|90%
+=SUS01|Greenhouse gas emissions
+area|SUS
+unit|kg CO₂e per unit
+dir|lo
+target|-5% a year
+amber|-2%
+freq|quarter
+fn|*
+tiers|CHF DIR REG
+parent|-
+how|Emissions of own operations and energy ÷ units
+about|Effect of the organization on climate.
+v|Total|Tonnes CO₂e a year|as agreed
+v|With supply chain|Emissions with supply chain ÷ units|as agreed
+=SUS02|Energy use per unit
+area|SUS
+unit|kWh per unit
+dir|lo
+target|standard
+amber|+3%
+freq|week
+fn|OPS,MNT,FAC,ENG,HSE,ITC,PRO,TRA
+tiers|CHF DIR REG MGR SEC SUP
+parent|SUS01
+how|Energy used ÷ units
+about|Largest driver of cost and emissions at most sites.
+v|Per square metre|kWh ÷ m²|as agreed
+v|Renewable share|Renewable ÷ all energy|30%
+=SUS03|Water use per unit
+area|SUS
+unit|litres per unit
+dir|lo
+target|standard
+amber|+3%
+freq|week
+fn|OPS,HSE,FAC,MNT,PRO
+tiers|CHF DIR REG MGR SEC SUP
+parent|SUS01
+how|Water used ÷ units
+about|Care for water and cost.
+v|Water use ratio|Litres of water ÷ litres of product|1.7
+=SUS04|Waste recovered
+area|SUS
+unit|%
+dir|hi
+target|95
+amber|85
+freq|month
+fn|*
+tiers|DIR REG MGR SEC SUP
+parent|SUS01
+how|Reused, recycled or recovered ÷ all waste
+about|Waste kept away from landfill.
+v|Waste per unit|kg of waste ÷ units|standard
+v|Hazardous waste|kg of hazardous waste|trend down
+=SUS05|Environmental incidents
+area|SUS
+unit|number
+dir|lo
+target|0
+amber|1
+freq|month
+fn|HSE,OPS,MNT,SCM,FAC,PRO,TRA
+tiers|CHF DIR REG MGR SEC SUP
+parent|-
+how|Spills, breaches and complaints in the period
+about|Events that harm or could harm nature or neighbours.
+v|Permit limits met|Results within limits ÷ results|100%
+=SUS06|Savings of energy, water and paper in own area
+area|SUS
+unit|checks passed %
+dir|hi
+target|95
+amber|85
+freq|month
+fn|*
+tiers|MGR SEC SUP SPC EXE
+parent|SUS01
+how|Checks passed ÷ checks: idle machines, lights, leaks, sorting
+about|Habits of the team and the person.
+v|Waste sorted correctly|Correct bins ÷ checked|95%
+=SUS07|Sustainable suppliers
+area|SUS
+unit|% of spending
+dir|hi
+target|80
+amber|60
+freq|quarter
+fn|PRC,STR,SCM
+tiers|CHF DIR REG MGR
+parent|SUS01
+how|Spending with assessed suppliers ÷ spending
+about|Social and environmental checks of partners.
+v|Suppliers signed the code|Signed ÷ active|100%
+=MOR01|Employee engagement
+area|MOR
+unit|%
+dir|hi
+target|75
+amber|65
+freq|year
+fn|*
+tiers|CHF DIR REG MGR
+parent|-
+how|Positive answers ÷ answers in the survey
+about|How strongly people are committed to their work.
+v|Would recommend as employer|Promoters − critics|+30
+v|Short monthly survey|Average score of 5|4
+=MOR02|Employee turnover
+area|MOR
+unit|% a year
+dir|lo
+target|8
+amber|12
+freq|month
+fn|*
+tiers|CHF DIR REG MGR SEC
+parent|MOR01
+how|People who left ÷ average number of people
+about|Loss of people and knowledge.
+v|Voluntary only|Resigned ÷ average|5%
+v|First-year leavers|Left in first year ÷ hired|10%
+=MOR03|Absence
+area|MOR
+unit|% of hours
+dir|lo
+target|3
+amber|5
+freq|month
+fn|*
+tiers|DIR REG MGR SEC SUP
+parent|MOR01
+how|Hours absent without leave ÷ planned hours
+about|Health, motivation and reliability of a team.
+v|Sickness only|Sick hours ÷ planned|2.5%
+=MOR04|Training plan completed
+area|MOR
+unit|%
+dir|hi
+target|95
+amber|80
+freq|month
+fn|*
+tiers|DIR REG MGR SEC SUP
+parent|MOR01
+how|Training done ÷ planned
+about|Development that really takes place.
+v|Hours per person|Training hours ÷ people|40 a year
+=MOR05|Capability score
+area|MOR
+unit|%
+dir|hi
+target|85
+amber|70
+freq|quarter
+fn|*
+tiers|CHF DIR REG MGR SEC SUP SPC EXE
+parent|MOR04
+how|Criteria okay ÷ criteria adopted for the role
+about|Result of the capability assessment of a person or the average of a team.
+v|Unit Standards competent|Competent ÷ all|100%
+v|Growth since baseline|Score − baseline|+20 points
+=MOR06|Reviews held on time
+area|MOR
+unit|%
+dir|hi
+target|100
+amber|85
+freq|quarter
+fn|*
+tiers|CHF DIR REG MGR SEC SUP
+parent|MOR05
+how|Reviews closed on time ÷ due
+about|Leaders who give feedback.
+v|One-to-one talks|Talks held ÷ planned|100%
+=MOR07|Successors ready
+area|MOR
+unit|%
+dir|hi
+target|80
+amber|50
+freq|year
+fn|*
+tiers|CHF DIR REG MGR
+parent|MOR05
+how|Key posts with a ready successor ÷ key posts
+about|Continuity of leadership.
+v|Internal appointments|Filled from inside ÷ filled|70%
+=MOR08|Attendance and punctuality
+area|MOR
+unit|%
+dir|hi
+target|98
+amber|95
+freq|month
+fn|*
+tiers|SEC SUP SPC EXE
+parent|MOR03
+how|Shifts or days on time ÷ planned
+about|Reporting to duty when required.
+v|Late arrivals|Count in the period|0
+=MOR09|Vacant posts
+area|MOR
+unit|%
+dir|lo
+target|5
+amber|8
+freq|month
+fn|HRM,GEN
+tiers|CHF DIR REG MGR
+parent|MOR02
+how|Open posts ÷ approved posts
+about|Work that has no one to do it.
+v|Critical posts|Open critical posts|0
+=MOR10|Pay correct and on time
+area|MOR
+unit|%
+dir|hi
+target|100
+amber|99
+freq|month
+fn|HRM,FIN
+tiers|DIR REG MGR SEC SUP EXE
+parent|MOR01
+how|Payments correct and on time ÷ payments
+about|A basic condition of trust.
+v|Corrections|Corrections ÷ payslips|0.5%
+=CUS01|Customer satisfaction
+area|CUS
+unit|%
+dir|hi
+target|90
+amber|80
+freq|quarter
+fn|COM,MKT,CUS,OPS,SCM,RND,STR,SRV,GEN
+tiers|CHF DIR REG MGR
+parent|-
+how|Satisfied answers ÷ answers
+about|How customers judge the organization.
+v|Net promoter score|Promoters − critics|+40
+v|Average score|Average of 5|4.5
+=CUS02|User satisfaction
+area|CUS
+unit|%
+dir|hi
+target|85
+amber|75
+freq|quarter
+fn|FIN,HRM,ITC,ADM,FAC,PRC,LEG,MNT,QLT,HSE,RSK,ENG,PRJ
+tiers|CHF DIR REG MGR SEC SUP
+parent|-
+how|Satisfied answers ÷ answers of internal users
+about|How colleagues judge a support function.
+v|Average score|Average of 5|4.3
+=CUS03|Complaints closed on time
+area|CUS
+unit|%
+dir|hi
+target|95
+amber|85
+freq|week
+fn|CUS,COM,QLT,SCM,SRV
+tiers|DIR REG MGR SEC SUP EXE
+parent|CUS01
+how|Closed in time ÷ closed
+about|Speed and care after a mistake.
+v|Repeat complaints|Same cause ÷ complaints|5%
+=CUS04|Service level
+area|CUS
+unit|%
+dir|hi
+target|80
+amber|70
+freq|day
+fn|CUS
+tiers|DIR REG MGR SEC SUP
+parent|CUS01
+how|Contacts answered in 20 seconds ÷ contacts
+about|Waiting time of customers.
+v|Lost contacts|Contacts given up ÷ contacts|5%
+v|Average waiting|Average seconds|30
+=CUS05|Quality of contact
+area|CUS
+unit|%
+dir|hi
+target|90
+amber|80
+freq|week
+fn|CUS,COM,ADM,FAC,SRV,TRA,SEQ
+tiers|SEC SUP SPC EXE
+parent|CUS01
+how|Points reached ÷ points possible in checked contacts
+about|How a person serves customers or users.
+v|Thanks received|Count of written thanks|as agreed
+=CUS06|Customers kept
+area|CUS
+unit|%
+dir|hi
+target|95
+amber|90
+freq|quarter
+fn|COM,CUS,MKT
+tiers|CHF DIR REG MGR SEC
+parent|CUS01
+how|Customers at the end from those at the start ÷ customers at the start
+about|Trust that lasts.
+v|Sales kept|Sales of last year's customers ÷ last year|100%
+=GRO01|Sales growth
+area|GRO
+unit|%
+dir|hi
+target|10
+amber|5
+freq|month
+fn|COM,MKT,STR,RND,GEN
+tiers|CHF DIR REG MGR SEC
+parent|-
+how|(Sales − sales last year) ÷ sales last year
+about|Growth of the business.
+v|Volume growth|(Volume − last year) ÷ last year|8%
+=GRO02|Sales against target
+area|GRO
+unit|%
+dir|hi
+target|100
+amber|95
+freq|day
+fn|COM
+tiers|CHF DIR REG MGR SEC SUP SPC EXE
+parent|GRO01
+how|Sales ÷ target
+about|Result of a region, team or seller.
+v|By margin|Margin ÷ target|100%
+v|Order intake|Orders ÷ target|100%
+=GRO03|Operating profit margin
+area|GRO
+unit|% of sales
+dir|hi
+target|15
+amber|12
+freq|month
+fn|FIN,OPS,COM,STR,SCM,GEN
+tiers|CHF DIR REG
+parent|-
+how|Operating profit ÷ sales
+about|What remains after the cost of running the business.
+v|Before interest, tax and depreciation|EBITDA ÷ sales|20%
+v|Gross margin|(Sales − cost of goods) ÷ sales|35%
+=GRO04|Return on capital
+area|GRO
+unit|%
+dir|hi
+target|15
+amber|10
+freq|quarter
+fn|FIN,STR,GEN
+tiers|CHF DIR
+parent|GRO03
+how|Operating profit after tax ÷ capital used
+about|Whether the money of owners works well.
+v|Return on equity|Profit ÷ equity|18%
+=GRO05|Cash conversion
+area|GRO
+unit|days
+dir|lo
+target|45
+amber|60
+freq|month
+fn|FIN,COM,SCM,PRC,GEN
+tiers|CHF DIR REG MGR
+parent|GRO04
+how|Days of stock + days to collect − days to pay
+about|Time that cash is tied up.
+v|Free cash flow|Cash from operations − investment|plan
+=GRO06|Overdue accounts
+area|GRO
+unit|% of receivables
+dir|lo
+target|10
+amber|15
+freq|week
+fn|FIN,COM
+tiers|DIR REG MGR SEC SUP EXE
+parent|GRO05
+how|Overdue ÷ all receivables
+about|Cash that is late.
+v|Days to collect|Receivables ÷ daily sales|40
+=GRO07|Market share
+area|GRO
+unit|%
+dir|hi
+target|+1 point
+amber|0
+freq|quarter
+fn|COM,MKT,STR,GEN
+tiers|CHF DIR REG MGR
+parent|GRO01
+how|Own sales ÷ market sales
+about|Position against competitors.
+v|By value|Own value ÷ market value|+1 point
+=GRO08|Conversion of offers
+area|GRO
+unit|%
+dir|hi
+target|30
+amber|20
+freq|month
+fn|COM
+tiers|DIR REG MGR SEC SUP SPC EXE
+parent|GRO02
+how|Orders won ÷ offers made
+about|Quality of selling.
+v|Visits done|Visits ÷ planned|95%
+v|Average order|Sales ÷ orders|as agreed
+=GRO09|Return on marketing
+area|GRO
+unit|times
+dir|hi
+target|4
+amber|2.5
+freq|month
+fn|MKT
+tiers|CHF DIR REG MGR SEC SPC
+parent|GRO01
+how|Sales caused ÷ marketing cost
+about|Value of campaigns.
+v|Cost per lead|Cost ÷ leads|as agreed
+v|Reach|People reached ÷ target|100%
+=GRO10|Campaign results
+area|GRO
+unit|% of target
+dir|hi
+target|100
+amber|85
+freq|week
+fn|MKT
+tiers|SEC SUP SPC EXE
+parent|GRO09
+how|Reached ÷ planned leads, visits or views
+about|What a channel or person brings.
+v|Content on time|Published on time ÷ planned|95%
+=GRO11|Share of sales from new products
+area|GRO
+unit|%
+dir|hi
+target|20
+amber|10
+freq|quarter
+fn|RND,MKT,COM
+tiers|CHF DIR REG MGR SEC
+parent|GRO01
+how|Sales of products younger than 3 years ÷ sales
+about|Renewal of the business.
+v|Launches on time|On time ÷ planned|85%
+=GRO12|Forecast accuracy
+area|GRO
+unit|%
+dir|hi
+target|85
+amber|75
+freq|month
+fn|COM,SCM,FIN
+tiers|CHF DIR REG MGR SEC SPC
+parent|-
+how|1 − difference between forecast and actual ÷ actual
+about|Quality of planning.
+v|Bias|(Forecast − actual) ÷ actual|±5%
+=GRO13|Projects that reach their value
+area|GRO
+unit|%
+dir|hi
+target|80
+amber|60
+freq|year
+fn|PRJ,STR,RND,ITC,ENG,GEN
+tiers|CHF DIR REG MGR
+parent|-
+how|Benefits reached ÷ benefits promised
+about|Whether investment pays.
+v|Payback|Years until money is back|as approved
+=GOV01|Legal and policy breaches
+area|GOV
+unit|number
+dir|lo
+target|0
+amber|1
+freq|month
+fn|*
+tiers|CHF DIR REG MGR SEC SUP
+parent|-
+how|Confirmed breaches in the period
+about|Lawful and correct conduct.
+v|Fines|Amount of fines|0
+=GOV02|Audit findings closed on time
+area|GOV
+unit|%
+dir|hi
+target|95
+amber|85
+freq|month
+fn|*
+tiers|CHF DIR REG MGR SEC SPC
+parent|GOV01
+how|Closed by due date ÷ due
+about|Answer to weak points.
+v|Overdue high-risk findings|Count|0
+=GOV03|Approvals by the rule
+area|GOV
+unit|%
+dir|hi
+target|100
+amber|98
+freq|month
+fn|FIN,PRC,HRM,ITC,PRJ,LEG,RSK,SCM,COM
+tiers|DIR REG MGR SEC SUP SPC EXE
+parent|GOV01
+how|Transactions with correct approval ÷ sampled
+about|Chart of authority and separation of duties at work.
+v|Purchases without order|Count|0
+=GOV04|Licences, permits and contracts valid
+area|GOV
+unit|%
+dir|hi
+target|100
+amber|98
+freq|month
+fn|LEG,HSE,ADM,FAC,ITC,QLT,MNT,PRC,SEQ
+tiers|DIR REG MGR SEC SUP EXE
+parent|GOV01
+how|Valid ÷ required
+about|Nothing expires unseen.
+v|Renewed before expiry|In time ÷ due|100%
+=GOV05|Security of information
+area|GOV
+unit|incidents
+dir|lo
+target|0
+amber|1
+freq|month
+fn|ITC,RSK
+tiers|CHF DIR REG MGR SEC SPC
+parent|GOV01
+how|Confirmed incidents in the period
+about|Protection of systems and data.
+v|Updates in time|Systems updated ÷ due|98%
+v|Training done|Trained ÷ staff|100%
+=GOV06|Records complete and correct
+area|GOV
+unit|%
+dir|hi
+target|99
+amber|96
+freq|month
+fn|*
+tiers|MGR SEC SUP SPC EXE
+parent|GOV02
+how|Correct records ÷ sampled
+about|Proof of work.
+v|Entries on time|On time ÷ entries|98%
+=GOV07|Books closed without correction
+area|GOV
+unit|%
+dir|hi
+target|99
+amber|97
+freq|month
+fn|FIN
+tiers|CHF DIR REG MGR SEC SUP EXE
+parent|GOV02
+how|Entries without later correction ÷ entries
+about|Reliability of accounts.
+v|Open reconciling items|Items older than 30 days|0
+=GOV08|Risk actions completed
+area|GOV
+unit|%
+dir|hi
+target|90
+amber|75
+freq|quarter
+fn|RSK,STR,FIN,LEG,PRJ,GEN
+tiers|CHF DIR REG MGR SEC SPC
+parent|GOV01
+how|Done by date ÷ due
+about|Risks that are really treated.
+v|Risks above limit|Count|0
+=SLF01|Own actions closed on time
+area|SLF
+unit|%
+dir|hi
+target|95
+amber|85
+freq|month
+fn|*
+tiers|CHF DIR REG MGR SEC SUP SPC EXE
+parent|-
+how|Own actions closed by the date ÷ own actions due
+about|Keeping promises.
+v|Overdue actions|Count|0
+=SLF02|Own learning plan completed
+area|SLF
+unit|%
+dir|hi
+target|90
+amber|70
+freq|quarter
+fn|*
+tiers|CHF DIR REG MGR SEC SUP SPC EXE
+parent|MOR05
+how|Learning goals reached ÷ planned
+about|Growth of the person.
+v|Hours of learning|Hours in the period|10
+=DEL10|Goals of the period on schedule
+area|DEL
+unit|%
+dir|hi
+target|90
+amber|75
+freq|month
+fn|*
+tiers|CHF DIR REG MGR
+parent|-
+how|Goals on schedule ÷ goals agreed
+about|Whether the plan of the organization, function, region or site is moving as agreed.
+v|Milestones on time|Milestones on time ÷ due|90%

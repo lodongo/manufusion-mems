@@ -1,6 +1,9 @@
 =4311-001|CLR|FINA|1211-002;1211-006|4311-003;4312-006;4312-005;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To create credit memos, invoices and monthly customer statements and issue them to customers by all necessary means, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N038:2,4,10,12,14,16,20;N039:4,16,18;N040:2,6,8,12,16
+D12|@FIN1
+D13|@FIN2
+D14|@FIN3
 D01|Allocate bills|Prepare and issue bills to clients and debtors taken from the accounts receivable of the financial statements. Disclose the amount to pay, the due date, taxing information, and additional details as necessary.
 D02|Follow up accounts receivables|Revise the accounts receivables section in the financial statements in order to breakdown the financial rights that the company has over other entities. Take actions in order to close the accounts and collect the money.
 D03|Fill out forms|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner.
@@ -73,9 +76,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Documents posted without error
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -86,6 +101,9 @@ K07|Own assessment and learning plan kept current
 =4311-002|CLR|FINA|1211-002;1211-006|4311-003;4312-006;4311-001;3323-010|~No direct reports, guides new clerks and temporary staff
 O|To perform a variety of general sales support tasks, such as supporting the development of sales plans, managing clerical activities of sales efforts, verifying client invoices and other accounting documents, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N038:2,4,6,10,16;N039:4,10,16,18,20;N040:2
+D12|@FIN1
+D13|@FIN2
+D14|@FIN3
 D01|Perform office routine activities|Program, prepare, and perform activities required to be performed everyday in offices such as mailing, receiving supplies, updating managers and employees, and keeping operations running smoothly.
 D02|Perform clerical duties|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence.
 D03|Handle mail|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail.
@@ -158,9 +176,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Documents posted without error
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -171,6 +201,9 @@ K07|Own assessment and learning plan kept current
 =4311-003|CLR|FINA|1211-006;1211-002|4311-001;4312-005;4311-002;3323-010|~No direct reports, guides new clerks and temporary staff
 O|To record invoices, payments and receipts, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N038:2,4,6,8,10,12,14,20;N039:4,6,14,18,20;N040:2,6,8,12,16
+D17|@FIN1
+D18|@FIN2
+D19|@FIN3
 D01|Match invoices with orders and receipts
 D02|Post payments and receipts
 D03|Prepare supplier and bank reconciliations
@@ -254,9 +287,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Documents posted without error
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -267,6 +312,9 @@ K07|Own assessment and learning plan kept current
 =4312-001|CLR|AUDI|2411-003;2519-002|4312-005;4312-006;4312-008;2411-001|~No direct reports, guides new clerks and temporary staff
 O|To collect and examine financial data, such as inventory transactions, for organizations and companies and ensure they are accurate, properly maintained, and that they add up, so that brokers, auditors and clients get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:2,6,14;N060:8,10,12,16,18
+D12|@RSK1
+D13|@RSK2
+D14|@RSK3
 D01|Conduct financial audits|Evaluate and monitor the financial health, the operations and financial movements expressed in the financial statements of the company. Revise the financial records to ensure stewardship and governability.
 D02|Adhere to questionnaires|Follow and ask the questions laid out in questionnaires when interviewing somebody.
 D03|Prepare audit activities|Prepare an audit plan including both pre-audits and certification audits. Communicate with the different processes in order to implement the improvement actions that lead to certification.
@@ -343,9 +391,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@AUDI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records completed by the cut-off time
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -356,6 +416,9 @@ K07|Own assessment and learning plan kept current
 =4312-002|CLR|FINA|1211-006;1346-005|4312-003;4312-005;4312-006;3323-010|~No direct reports, guides new clerks and temporary staff
 O|To perform operations of administrative and organizational nature in a financial company, in support of the front office, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:4,6,10;N060:2,4,8,12,16
+D12|@FIN1
+D13|@FIN2
+D14|@FIN3
 D01|Manage financial aspects of a company|Manage the company-related legal and financial issues. Calculate and analyse numbers and figures. Look how to save costs and how to maximize income and productivity.
 D02|Offer financial services|Provide a broad range of financial services to clients such as assistance with financial products, financial planning, insurances, money and investment management.
 D03|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
@@ -429,9 +492,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records completed by the cut-off time
 K02|Response time to brokers, auditors and clients
 K03|Records found complete at audit
@@ -442,6 +517,9 @@ K07|Own assessment and learning plan kept current
 =4312-003|CLR|FINA|1211-006;1346-005|4312-002;4312-005;4312-006;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To perform administrative tasks for all the transactions registered in the trading room, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:2,6,10;N060:2,4,8,12,16
+D09|@FIN1
+D10|@FIN2
+D11|@FIN3
 D01|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
 D02|Handle paperwork|Handle work-related paperwork ensuring that all relevant requirements are met.
 D03|Perform clerical duties|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence.
@@ -510,9 +588,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records completed by the cut-off time
 K02|Response time to brokers, auditors and clients
 K03|Records found complete at audit
@@ -523,6 +613,9 @@ K07|Own assessment and learning plan kept current
 =4312-004|CLR|FINA|1211-006;1346-005|4312-006;4312-005;4211-001;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To process cash transactions from clients in national and foreign currencies, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:2,6,10;N060:2,4,8,12,16
+D09|@FIN1
+D10|@FIN2
+D11|@FIN3
 D01|Trade foreign currencies
 D02|Operate cash register|Register and handle cash transactions by using point of sale register.
 D03|Provide financial product information|Give the customer or client information about financial products, the financial market, insurances, loans or other types of financial data.
@@ -589,9 +682,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records completed by the cut-off time
 K02|Records found complete at audit
 K03|Errors found after release
@@ -602,6 +707,9 @@ K07|Own assessment and learning plan kept current
 =4312-005|CLR|FINA|1346-005;1211-006|4312-006;4312-007;4312-002;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To perform general clerical and administrative duties in an insurance company, other service institution, for a self-employed insurance agent or broker or for a government institution, so that brokers, auditors and clients get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:6,10,12,16,18;N060:2,4,8,12,16
+D11|@FIN1
+D12|@FIN2
+D13|@FIN3
 D01|Perform clerical duties|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence.
 D02|Offer financial services|Provide a broad range of financial services to clients such as assistance with financial products, financial planning, insurances, money and investment management.
 D03|Handle paperwork|Handle work-related paperwork ensuring that all relevant requirements are met.
@@ -673,9 +781,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records completed by the cut-off time
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -686,6 +806,9 @@ K07|Own assessment and learning plan kept current
 =4312-006|CLR|FINA|1211-006;2412-010|4312-005;4312-007;4312-003;4313-001|~No direct reports, guides new clerks and temporary staff
 O|To assist with the administration of investments such as stocks, bonds or other securities and perform general clerical duties in the investment sector of a financial company, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:6,10,18;N060:2,4,8,12,16
+D09|@FIN1
+D10|@FIN2
+D11|@FIN3
 D01|Perform clerical duties|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence.
 D02|Offer financial services|Provide a broad range of financial services to clients such as assistance with financial products, financial planning, insurances, money and investment management.
 D03|Provide financial product information|Give the customer or client information about financial products, the financial market, insurances, loans or other types of financial data.
@@ -759,9 +882,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records completed by the cut-off time
 K02|Response time to brokers, auditors and clients
 K03|Records found complete at audit
@@ -772,6 +907,9 @@ K07|Own assessment and learning plan kept current
 =4312-007|CLR|FINA|1211-006;1346-005|4312-006;4312-005;4312-008;4313-001|~No direct reports, guides new clerks and temporary staff
 O|To perform several duties including administrative tasks in the real estate sector, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:6,16,18;N060:2,4,6,8,10
+D12|@FIN1
+D13|@FIN2
+D14|@FIN3
 D01|Collect property financial information|Collect information concerning the previous transactions involving the property, such as the prices at which the property had been previously sold and the costs that went into renovations and repairs, in order to obtain a clear image of the property's value.
 D02|Inform on renting agreements|Inform landlords or tenants of a property on the duties and rights of the landlord and tenant, such as the landlord's responsibility for the upkeep of the property and the eviction rights in the event of a breach of contract, and the tenant's responsibility to pay rent in a timely manner and avoid negligence.
 D03|Provide information on properties|Provide information on the positive and negative aspects of a property and the practicalities concerning any financial transactions or insurance procedures; such as location, composition of the property, renovation or repair needs, the cost of the property and the costs related to insurance.
@@ -847,9 +985,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records completed by the cut-off time
 K02|Records found complete at audit
 K03|Errors found after release
@@ -860,6 +1010,9 @@ K07|Own assessment and learning plan kept current
 =4312-008|CLR|FINA|1211-006;1346-005|4312-006;4312-005;4312-007;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To collect financial information in order to prepare accounting and tax documents, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:4,6,12;N060:2,4,8,12,16
+D12|@FIN1
+D13|@FIN2
+D14|@FIN3
 D01|Prepare tax returns forms|Totalise all the deductible tax collected during the quarter or fiscal year in order to fill tax return forms and claim it back to the governmental authorities for declaring taxation liability. Keep the documents and records supporting the transaction.
 D02|Perform clerical duties|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence.
 D03|Inform on fiscal duties|Inform organizations and individuals on their specific fiscal duties and the legislation and regulations involving fiscal processes, such as tax duties.
@@ -932,9 +1085,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Records completed by the cut-off time
 K02|Response time to brokers, auditors and clients
 K03|Records found complete at audit
@@ -945,6 +1110,9 @@ K07|Own assessment and learning plan kept current
 =4313-001|CLR|FINA|1211-002;1211-006|4313-002;4311-003;4311-001;3323-010|~No direct reports, guides new clerks and temporary staff
 O|To manage the time sheets and pay checks of the employees and ensure the accuracy and correctness of the information, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N041:4,10,12,14,20;N046:2,4,6,12,14;N048:2,6,12,14,16
+D12|@FIN1
+D13|@FIN2
+D14|@FIN3
 D01|Procure time sheet approval|Get the time sheet approval of employees from the relevant supervisor or manager.
 D02|Check payrolls|Control and ensure employees are being paid correctly by their employers.
 D03|Manage payroll|Manage and be responsible for employees receiving their wages, review salaries and benefit plans and advise management on payroll and other employment conditions.
@@ -1016,9 +1184,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Payroll run on date without error
 K02|Backlog at the end of the day
 K03|Response time to employees, HR, finance and authorities
@@ -1029,6 +1209,9 @@ K07|Own assessment and learning plan kept current
 =4313-002|CLR|FINA|1211-002;1211-006|4313-001;4312-008;4311-003;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To record hours and prepare pay, so that decisions rest on correct information.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N041:4,10,12,14,20;N046:2,4,6,12,14;N048:2,8,12,14,16
+D14|@FIN1
+D15|@FIN2
+D16|@FIN3
 D01|Collect and check attendance records
 D02|Calculate hours, overtime and leave
 D03|Prepare pay sheets for approval
@@ -1106,9 +1289,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@FINA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Payroll run on date without error
 K02|Response time to employees, HR, finance and authorities
 K03|Records found complete at audit
@@ -1119,6 +1314,9 @@ K07|Own assessment and learning plan kept current
 =4321-001|CLR|SUPP|~Warehouse supervisor;1324-080|4321-008;4321-005;4321-007;4311-003|4321-010
 O|To keep track of products stored in warehouses for transport to stores, wholesalers and individual customers, so that decisions rest on correct information.
 *|M113:12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,4,10,14,16,18,20;N085:2,10,12,14,20;N087:2,4,10,14,16
+D09|@SCM1
+D10|@SCM2
+D11|@SCM3
 D01|Maintain stock control systems|Keep stock control systems up to date and ensure inventory accuracy.
 D02|Check for damaged items|Identify products that have been damaged and report the situation.
 D03|Monitor stock level|Evaluate how much stock is used and determine what should be ordered.
@@ -1191,9 +1389,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stock accuracy and orders issued on time
 K02|Backlog at the end of the day
 K03|Response time to production, drivers, buyers and stock controllers
@@ -1204,6 +1414,9 @@ K07|Own assessment and learning plan kept current
 =4321-002|CLR|SUPP|~Warehouse supervisor;1324-080|4321-006;4321-005;4321-003;4311-003|4321-010
 O|To be responsible for storing the raw and subsidiaries materials, the working devices and the components for footwear production, so that production, drivers, buyers and stock controllers get accurate and timely service.
 *|M113:2,8,12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:10,20;N085:2,8,10,12,14;N087:4,10,12
+D09|@SCM1
+D10|@SCM2
+D11|@SCM3
 D01|Determine footwear warehouse layout|Select the suitable warehouse layouts according to the specific conditions of the footwear company. Plan the warehouse layout. Implement the warehouse management system.
 D02|Operate warehouse materials|Be able to operate pallet jack and similar motorized warehouse equipment, for loading and storage purposes.
 D03|Perform packing of footwear and leather goods|Perform packing and expedition of footwear and leather goods. Perform a final inspection, pack, label, store the orders in the warehouse.
@@ -1270,9 +1483,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stock accuracy and orders issued on time
 K02|Backlog at the end of the day
 K03|Response time to production, drivers, buyers and stock controllers
@@ -1283,6 +1508,9 @@ K07|Own assessment and learning plan kept current
 =4321-003|CLR|SUPP|~Warehouse supervisor;1324-080|4321-006;4321-008;4321-002;4311-003|4321-010
 O|To take responsibility for the warehouse of leather, components, other materials and production devises, so that decisions rest on correct information.
 *|M113:12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,10,16,18;N085:2,4,8,10,14;N087:10,16
+D09|@SCM1
+D10|@SCM2
+D11|@SCM3
 D01|Determine leather goods warehouse layout|Select the suitable warehouse layouts according to the specific conditions of the leather goods company. Plan the warehouse layout. Implement the warehouse management system.
 D02|Manage production of footwear or leather goods|Plan the production of footwear or leather goods according to the company's objectives, deadlines and available resources. Distribute, coordinate and control all activities and the various production phases using information from technical sheets and organization and methods. Strive to optimize quality, productivity and safety.
 D03|Use a warehouse management system|Use software in order to store materials within a warehouse and perform operations such as shipping, receiving and picking.
@@ -1349,9 +1577,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stock accuracy and orders issued on time
 K02|Response time to production, drivers, buyers and stock controllers
 K03|Records found complete at audit
@@ -1362,6 +1602,9 @@ K07|Own assessment and learning plan kept current
 =4321-004|CLR|SUPP|~Warehouse supervisor;9333-007|4321-005;4321-007;4321-006;3323-010|4321-010
 O|To operate and maintain tools and equipment to ensure that qualitative and quantitative requirements in the reception of the raw material are met, so that production, drivers, buyers and stock controllers get accurate and timely service.
 *|M113:12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,10,16,18;N085:2,16,20;N087:4,10
+D17|@SCM1
+D18|@SCM2
+D19|@SCM3
 D01|Weigh raw materials at reception|Perform weighing procedures to estimate the quantity of the raw materials. Record the weight accurately and care for minimizing any losses of raw materials.
 D02|Avoid backlogs in receiving raw materials|Avoid backlogs in the procurement, receiving, production and bulk outloading to maintain a fluent receiving point of raw materials.
 D03|Handle bulk transfer of raw material|Transfer dry raw materials using suitable mechanical handling systems like screw feeders, or using gravity or pneumatic means.
@@ -1444,9 +1687,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stock accuracy and orders issued on time
 K02|Backlog at the end of the day
 K03|Response time to production, drivers, buyers and stock controllers
@@ -1457,6 +1712,9 @@ K07|Own assessment and learning plan kept current
 =4321-005|CLR|SUPP|~Warehouse supervisor;1324-080|4321-004;4321-006;4321-008;4311-003|4321-010
 O|To organize and monitor the reception and storage of raw materials in the warehouse according to the required conditions, keeping records complete, secure and easy to trace.
 *|M113:12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,10,16,18,20;N085:2,10,12,14,20;N087:2,4,10,12,20
+D12|@SCM1
+D13|@SCM2
+D14|@SCM3
 D01|Manage warehouse operations|Manage warehouse operations such as delivering orders and maintaining stock. Control safety and risk prevention in the warehouse. Follow plans to maximize efficiency of the supply chain.
 D02|Identify with the company's goals|Act for the benefit of the company and for the achievement of its targets.
 D03|Execute working instructions|Understand, interpret and properly apply work instructions regarding different tasks in the workplace.
@@ -1527,9 +1785,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stock accuracy and orders issued on time
 K02|Backlog at the end of the day
 K03|Response time to production, drivers, buyers and stock controllers
@@ -1540,6 +1810,9 @@ K07|Own assessment and learning plan kept current
 =4321-006|CLR|SUPP|1324-080;~Warehouse supervisor|4321-002;4321-003;4321-008;3323-010|4321-010
 O|To be responsible for storing textile fabrics, accessories and components for clothing production, so that decisions rest on correct information.
 *|M113:12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,10,16,18,20;N085:2,8,10,14,18;N087:2,4,10,12,16
+D12|@SCM1
+D13|@SCM2
+D14|@SCM3
 D01|Use a warehouse management system|Use software in order to store materials within a warehouse and perform operations such as shipping, receiving and picking.
 D02|Manage warehouse operations|Manage warehouse operations such as delivering orders and maintaining stock. Control safety and risk prevention in the warehouse. Follow plans to maximize efficiency of the supply chain.
 D03|Maintain physical condition of warehouse|Develop and Implement new warehouse layouts in order to maintain facilities in good working order; issue work orders for repair and replacement operations.
@@ -1610,9 +1883,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stock accuracy and orders issued on time
 K02|Records found complete at audit
 K03|Errors found after release
@@ -1623,6 +1908,9 @@ K07|Own assessment and learning plan kept current
 =4321-007|CLR|SUPP|~Warehouse supervisor;9333-007|4321-009;4321-008;4321-001;3323-010|4321-010
 O|To receive, keep and issue materials, so that decisions rest on correct information.
 *|M113:2,6,8,12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:10,16;N085:2,10,18;N087:4,12
+D10|@SCM1
+D11|@SCM2
+D12|@SCM3
 D01|Receive materials against the delivery note
 D02|Store by code, batch and expiry
 D03|Issue on approved request only
@@ -1690,9 +1978,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stock accuracy and orders issued on time
 K02|Response time to production, drivers, buyers and stock controllers
 K03|Records found complete at audit
@@ -1703,6 +2003,9 @@ K07|Own assessment and learning plan kept current
 =4321-008|CLR|SUPP|~Warehouse supervisor;1324-080|4321-001;4322-003;4321-006;4322-002|4321-010
 O|To record movement and count of stock, so that decisions rest on correct information.
 *|M113:2;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,4,10,16,18,20;N085:6,8,10,14,20;N087:12
+D17|@SCM1
+D18|@SCM2
+D19|@SCM3
 D01|Enter stock movements the same day
 D02|Count bins and report differences
 D03|Prepare picking and loading papers
@@ -1788,9 +2091,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stock accuracy and orders issued on time
 K02|Backlog at the end of the day
 K03|Response time to production, drivers, buyers and stock controllers
@@ -1801,6 +2116,9 @@ K07|Own assessment and learning plan kept current
 =4321-009|CLR|SUPP|~Warehouse supervisor;9333-007|4321-008;4321-007;4322-003;3323-010|4321-010
 O|To weigh vehicles and loads, so that decisions rest on correct information.
 *|M113:2;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,4,10,16;N085:2,10,18;N087:4
+D17|@SCM1
+D18|@SCM2
+D19|@SCM3
 D01|Weigh vehicles in and out
 D02|Issue weight tickets
 D03|Check seals, plates and scale zero
@@ -1882,9 +2200,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stock accuracy and orders issued on time
 K02|Backlog at the end of the day
 K03|Response time to production, drivers, buyers and stock controllers
@@ -1895,6 +2225,9 @@ K07|Own assessment and learning plan kept current
 =4321-010|TRN|SUPP|~Warehouse supervisor;1324-092|~Fellow trainees and interns in the same field|~No direct reports
 O|To learn receipt, storage and issue of goods, and prepare for a permanent role in the field.
 *|M113:12;N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2;N084:2,4,10,16,18,20;N085:2,10,12,14,20;N087:2,14,16
+D12|@SCM1
+D13|@SCM2
+D14|@SCM3
 D01|Help with receipt, counting and labelling
 D02|Learn scanning and stock records
 D03|Learn safe stacking and rotation of stock
@@ -1962,18 +2295,128 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Stock accuracy and orders issued on time
 K02|Training stages passed on schedule
 K03|Mentor rating of skill, safety and conduct
 K04|Learning plan completed and signed off by the mentor
 K05|Own work accepted after a check of delivery note, item code, batch and expiry
 K06|Questions, mistakes and lessons written in the training log
+=4321-011|SUV|SUPP|1324-099|3323-013;3512-006;3123-030|4322-004;9333-008
+O|To lead a supply chain team at work, share and check its tasks, and reach the target of each day safely and correctly.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:3,4,5,6,7,8,9,10,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12,19,20;N028:11,12;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N083:5,6,7,8,9,10,11,12,16,17,18,19,20;N084:1,2,9,10,15,16,17,18,19,20;N085:1,2,13,14,19,20;N086:1,2,7,8,11,12,13,14,17,18;N087:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+D07|@SCM1
+D08|@SCM2
+D09|@SCM3
+D01|Share the tasks of the day in the team|Match them with skill and load, and explain what matters today.
+D02|Check the work of the team while it is done|Correct early and confirm the result.
+D03|Help with difficult tasks in supply chain|Show the way and stay until it works.
+D04|Train new members of the team|Explain the steps and check until they work alone.
+D05|Keep attendance, hours and records of the team|Check them before the end of the day.
+D06|Pass on problems and ideas of the team|Give facts and bring back the answer.
+X01|Leading a team at work|Sharing tasks, feedback, fairness and simple conflict solving.
+X02|Coaching on the job|Explain, show, let do and check.
+X03|Supply chain principles|Characteristics, operations and resources involved in moving a product or service from supplier to the customer.
+X04|Supply chain management|The flow of goods in the supply chain, movement and storage of raw materials, work-in-process inventory, and finished goods from point of origin to point of consumption.
+X05|Product data management|The use of software to track all information concerning a product such as technical specifications, drawings, design specifications, and production costs.
+X06|Product life-cycle|The management of the life-cycle of a product from the development stages to the market entry and market removal.
+X07|Supplier management|The methods and techniques to ensure that external services and configuration items, which are necessary for the service delivery, are available as requested and as agreed at the service level.
+X08|Corporate social responsibility|The handling or managing of business processes in a responsible and ethical manner considering the economic responsibility towards shareholders as equally important as the responsibility towards environmental and social stakeholders.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@SUPP
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@SUPP
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@SUPP
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@SUPP
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@SUPP
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@SUPP
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@SUPP
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
+W01|@W1
+W02|@W2
+W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
+K01|Target of the team reached each day
+K02|Correct work at the first check
+K03|Tasks finished in the agreed time
+K04|Attendance and punctuality of the team
+K05|New members who work alone on time
 =4322-001|TEC|SUPP|1321-022;1324-087|4322-002;4322-004;3323-010;4311-003|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To prepare and plan the manufacturing of machinery, so that production plans, material needs and output records can be relied on.
 *|M113:1,2;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N072:1,2,3,4,5,6,11,12,13,14;N079:1,2;N087:1,2,3,4,9,10,17,18,19,20
+D12|@SCM1
+D13|@SCM2
+D14|@SCM3
 D01|Plan manufacturing processes|Determine and schedule production and assembly steps. Plan manpower and equipment needs taking ergonomic considerations into account.
 D02|Manage resources|Manage personnel, machinery and equipment in order to optimize production results, in accordance with the policies and plans of the company.
 D03|Oversee production requirements|Oversee production processes and prepare all the resources needed to maintain an efficient and continuous flow of production.
@@ -2053,9 +2496,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plan followed and orders finished on date
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -2066,6 +2521,9 @@ K07|Own assessment and learning plan kept current
 =4322-002|TEC|SUPP|1324-087;1321-022|4322-004;2141-011;3122-002;4311-003|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To plan production, materials and capacity, so that production plans, material needs and output records can be relied on.
 *|M113:1,2;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N072:5,6,11,12,19,20;N079:1,2;N084:1,2,15,16,17,18,19,20;N087:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+D09|@SCM1
+D10|@SCM2
+D11|@SCM3
 D01|Schedule orders on lines by capacity
 D02|Check material availability before release
 D03|Replan after breakdown or urgent order
@@ -2140,9 +2598,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plan followed and orders finished on date
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -2153,6 +2623,9 @@ K07|Own assessment and learning plan kept current
 =4322-003|CLR|SUPP|1321-022;1324-087|4321-008;4321-009;4321-007;4322-002|~No direct reports, guides new clerks and temporary staff
 O|To record output, downtime and waste, so that production, stores, sales and purchasing get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N072:6,12,18;N084:2,4,16,18,20;N087:2,4,6,8,10,12,16,20
+D09|@SCM1
+D10|@SCM2
+D11|@SCM3
 D01|Record output, stops and waste
 D02|Check counts against machine data
 D03|Prepare shift and daily reports
@@ -2226,9 +2699,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plan followed and orders finished on date
 K02|Backlog at the end of the day
 K03|Response time to production, stores, sales and purchasing
@@ -2239,6 +2724,9 @@ K07|Own assessment and learning plan kept current
 =4322-004|PRO|SUPP|1324-087;1321-022|4322-002;3122-002;2141-011;3323-010|~No direct reports, guides assistants, juniors and project members
 O|To forecast sales for planning, giving sound advice and results that can be used by production, stores, sales and purchasing.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N072:5,6,11,12,19,20;N084:1,2,15,16,17,18,19,20;N087:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+D17|@SCM1
+D18|@SCM2
+D19|@SCM3
 D01|Forecast sales by product and region
 D02|Agree the plan with sales and operations
 D03|Measure forecast error and correct it
@@ -2338,9 +2826,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Plan followed and orders finished on date
 K02|Advice or solutions put into use
 K03|Satisfaction of production, stores, sales and purchasing
@@ -2424,9 +2924,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Records found complete at audit
 K03|Errors found after release
@@ -2508,9 +3020,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Backlog at the end of the day
 K03|Response time to drivers, warehouses, customers and port or rail staff
@@ -2600,9 +3124,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Attendance, turnover and skills cover
 K03|Overtime and material use against the standard
@@ -2690,9 +3226,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Reject, rework or complaint rate of the team
 K03|Attendance, turnover and skills cover
@@ -2703,6 +3251,9 @@ K07|Team members with a current assessment and learning plan
 =4323-005|CLR|SAFE|1324-003;1324-093|4323-022;4323-009;4323-014;2423-003|~No direct reports, guides new clerks and temporary staff
 O|To inspect and make transport recommendations in line with the European regulations regarding the transport of dangerous goods, keeping records complete, secure and easy to trace.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,8,10,12,14;N113:10,18,20
+D09|@HSE1
+D10|@HSE2
+D11|@HSE3
 D01|Coordinate import transportation activities|Oversee import transportation operations; optimize import processes and service strategies.
 D02|Inspect cargo|Conduct quality checks on cargo before loading and after unloading commences. Ensure total on-board cargo load is secure.
 D03|Follow ethical code of conduct in transport services|Carry out transport services according to accepted principles of right and wrong. This includes principles of fairness, transparency, and impartiality.
@@ -2775,9 +3326,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Response time to drivers, warehouses, customers and port or rail staff
 K03|Records found complete at audit
@@ -2860,9 +3423,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Response time to drivers, warehouses, customers and port or rail staff
 K03|Records found complete at audit
@@ -2944,9 +3519,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -3030,9 +3617,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Backlog at the end of the day
 K03|Response time to drivers, warehouses, customers and port or rail staff
@@ -3115,9 +3714,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -3203,9 +3814,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -3294,9 +3917,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Response time to drivers, warehouses, customers and port or rail staff
 K03|Records found complete at audit
@@ -3307,6 +3942,9 @@ K07|Own assessment and learning plan kept current
 =4323-012|CLR|SUPP|1324-003;1324-007|4323-013;4323-009;4323-019;3323-010|~No direct reports, guides new clerks and temporary staff
 O|To manage shipments by rail including or excluding other transport modes, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,6,8,10,12,14,16;N113:2,10,16,20
+D09|@SCM1
+D10|@SCM2
+D11|@SCM3
 D01|Keep track of shipment payments|Monitor the progress of payments made for shipping products.
 D02|Resolve shipment issues|Provide solutions and settlements for all issues related to product shipment.
 D03|Negotiate logistics services
@@ -3379,9 +4017,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Response time to drivers, warehouses, customers and port or rail staff
 K03|Records found complete at audit
@@ -3466,9 +4116,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Backlog at the end of the day
 K03|Response time to drivers, warehouses, customers and port or rail staff
@@ -3479,6 +4141,9 @@ K07|Own assessment and learning plan kept current
 =4323-014|CLR|MAIN|3122-031;7231-009|4323-019;7231-010;4323-009;3122-012|~No direct reports, guides new clerks and temporary staff
 O|To take responsibility for the effective execution of all maintenance work control processes of vehicles for urban transport, and for the efficient and effective use of planning and scheduling of all resources to conduct maintenance activities, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
 *|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,8,12,14;N113:4,10,16,18,20
+D09|@MNT1
+D10|@MNT2
+D11|@MNT3
 D01|Connect vehicle maintenance and operations departments|Establish communication between maintenance and operations planning departments. Ensure professional operations that meet designated schedules; ensure equipment performance and availability.
 D02|Maintain vehicle spare parts|Maintain the availability of spare parts for vehicles available in order to reduce the amount of time vehicles spend under repair.
 D03|Organize technical operating information for vehicles|Gather and process technical information documents such as vendor manuals.
@@ -3550,9 +4215,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@MAIN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Response time to drivers, warehouses, customers and port or rail staff
 K03|Records found complete at audit
@@ -3632,9 +4309,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -3736,9 +4425,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -3821,9 +4522,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Errors found after release
 K03|Backlog at the end of the day
@@ -3903,9 +4616,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Backlog at the end of the day
 K03|Response time to drivers, warehouses, customers and port or rail staff
@@ -3997,9 +4722,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Records found complete at audit
 K03|Errors found after release
@@ -4085,9 +4822,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Records found complete at audit
 K03|Errors found after release
@@ -4162,9 +4911,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Records found complete at audit
 K03|Errors found after release
@@ -4248,9 +5009,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Records found complete at audit
 K03|Errors found after release
@@ -4335,9 +5108,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TRAN
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Departures on time and loads complete
 K02|Records found complete at audit
 K03|Errors found after release

@@ -62,6 +62,18 @@ export function standardRoleTemplates(groups: PermGroup[]): StandardRoleTemplate
         permissions:['HRM.shell.view','HRM.benefits.manage']});
       assigned.add('HRM.benefits.manage');
     }
+    if(enabled.get('HRM')?.has('HRM.performance.manage')){
+      templates.push({id:'std_hrm_performance_maintainer',module:'HRM',name:'HR – Performance Officer',
+        description:'Prepare what job roles are assessed on, name assessors and start capability assessments; never approves a set-up.',
+        permissions:['HRM.shell.view','HRM.performance.manage','HRM.capability.manage']});
+      assigned.add('HRM.performance.manage');assigned.add('HRM.capability.manage');
+    }
+    if(enabled.get('HRM')?.has('HRM.performance.approve')){
+      templates.push({id:'std_hrm_performance_approver',module:'HRM',name:'HR – Performance Approver',
+        description:'Approve the assessment set-up of job roles prepared by someone else.',
+        permissions:['HRM.shell.view','HRM.performance.approve']});
+      assigned.add('HRM.performance.approve');
+    }
     if(enabled.get('HRM')?.has('HRM.roles.narrow')){
       templates.push({id:'std_hrm_roles_narrow',module:'HRM',name:'HR – Company Role List',
         description:'Propose which universal roles the company does not use; an organization administrator confirms.',

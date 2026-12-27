@@ -1,6 +1,9 @@
 =2511-001|PRO|TECH|1330-014;1330-007|2511-012;2511-004;2511-002;3512-005|2512-016
 O|To conduct research in computer and information science, directed toward greater knowledge and understanding of fundamental aspects of ICT phenomena, so that requirements, system designs and process models meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,7,8,9,10,13,14,19,20;N054:1,2;N056:13,14;N059:3,4,7,8;N062:1,2,11,12,15,16
+D17|@ITC1
+D18|@ITC2
+D19|@ITC3
 D01|Conduct scholarly research|Plan scholarly research by formulating the research question and conducting empirical or literature research in order to investigate the truth of the research question.
 D02|Synthesize research publications|Read and interpret scientific publications that present a research problem, the methodology, its solution and hypothesis. Compare them and extract the information needed.
 D03|Write research proposals|Synthetise and write proposals aiming to solve research problems. Draft the proposal baseline and objectives, the estimated budget, risks and impact. Document the advances and new developments on the relevant subject and field of study.
@@ -80,9 +83,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -93,6 +108,9 @@ K07|Own assessment and learning plan kept current
 =2511-002|PRO|TECH|1330-014;1330-007|2511-011;2511-021;2511-004;3512-005|2512-016
 O|To research, design, develop, and train artificial intelligence algorithms and machine learning primitives that understand the content of digital images based on a large amount of data, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,13,14,17,18,19,20;N054:1,2;N056:11,12;N059:3,4,5,6,7,8,17,18,19,20;N062:11,12,15,16,19,20
+D13|@ITC1
+D14|@ITC2
+D15|@ITC3
 D01|Develop data processing applications|Create a customized software for processing data by selecting and using the appropriate computer programming language in order for an ICT system to produce demanded output based on expected input.
 D02|Normalize data|Reduce data to their accurate core form (normal forms) in order to achieve such results as minimization of dependency, elimination of redundancy, increase of consistency.
 D03|Handle data samples|Collect and select a set of data from a population by a statistical or other defined procedure.
@@ -170,9 +188,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -183,6 +213,9 @@ K07|Own assessment and learning plan kept current
 =2511-003|PRO|TECH|1330-014;1330-007|2511-004;2511-021;2519-001;3512-005|2512-016
 O|To import, inspect, clean, transform, validate, model, or interpret collections of data with regard to the business goals of the company, giving sound advice and results that can be used by business users, developers and vendors.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,19,20;N054:1,2,9,10,11,12,15,16,19,20;N056:1,2;N059:3,4,7,8,17,18,19,20;N062:11,12,15,16,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Interpret current data|Analyse data gathered from sources such as market data, scientific papers, customer requirements and questionnaires which are current and up-to-date in order to assess development and innovation in areas of expertise.
 D02|Handle data samples|Collect and select a set of data from a population by a statistical or other defined procedure.
 D03|Normalize data|Reduce data to their accurate core form (normal forms) in order to achieve such results as minimization of dependency, elimination of redundancy, increase of consistency.
@@ -258,9 +291,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -271,6 +316,9 @@ K07|Own assessment and learning plan kept current
 =2511-004|PRO|SCIE|1223-009;1349-028|2511-003;2511-001;2511-021;3111-015|~No direct reports, guides assistants, juniors and project members
 O|To find and interpret rich data sources, manage large amounts of data, merge data sources, ensure consistency of data-sets, and create visualizations to aid in understanding data, so that requirements, system designs and process models meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,13,14;N054:1,2,9,10,11,12,15,16;N056:1,2;N059:3,4,7,8;N062:11,12,15,16,19,20
+D17|@RND1
+D18|@RND2
+D19|@RND3
 D01|Manage data collection systems|Develop and manage methods and strategies used to maximize data quality and statistical efficiency in the collection of data, in order to ensure the gathered data are optimized for further processing.
 D02|Interpret current data|Analyse data gathered from sources such as market data, scientific papers, customer requirements and questionnaires which are current and up-to-date in order to assess development and innovation in areas of expertise.
 D03|Manage findable accessible interoperable and reusable data|Produce, describe, store, preserve and (re) use scientific data based on FAIR (Findable, Accessible, Interoperable, and Reusable) principles, making data as open as possible, and as closed as necessary.
@@ -355,9 +403,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@SCIE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -368,6 +428,9 @@ K07|Own assessment and learning plan kept current
 =2511-005|PRO|TECH|1330-014;1330-007|2514-003;2511-016;2512-004;2529-010|2512-016
 O|To translate and design requirements and the high-level plan or architecture of an embedded control system according to technical software specifications, so that requirements, system designs and process models meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,11,12,13,14,17,18,19,20;N054:19,20;N056:13,14;N059:9,10;N062:11,12,15,16,19,20
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Define technical requirements|Specify technical properties of goods, materials, methods, processes, services, systems, software and functionalities by identifying and responding to the particular needs that are to be satisfied according to customer requirements.
 D02|Create flowchart diagram|Compose a diagram that illustrates systematic progress through a procedure or system using connecting lines and a set of symbols.
 D03|Develop creative ideas|Developing new artistic concepts and creative ideas.
@@ -436,9 +499,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Satisfaction of business users, developers and vendors
 K03|Benefits confirmed against cost
@@ -449,6 +524,9 @@ K07|Own assessment and learning plan kept current
 =2511-006|PRO|TECH|1330-014;1330-007|2511-023;2511-014;2512-003;2529-010|2512-016
 O|To balance technological opportunities with business requirements, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,13,14,19,20;N054:15,16;N056:17,18;N059:3,4,7,8,9,10,17,18,19,20;N062:3,4,5,6,11,12,13,14,15,16,17,18,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Design enterprise architecture|Analyse the business structure and provide a logical organization of business processes and information infrastructure. Apply principles and practices which help organizations to realize their strategies, respond to disruptions and achieve their goals.
 D02|Identify processes for re-engineering|Identify potential to restructure a company or part of its operations, e.g. By exploiting information technology.
 D03|Review development process of an organization|Judge, review and decide on directions of innovation and development processes in an organization in order to improve efficiency and reduce costs.
@@ -529,9 +607,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -542,6 +632,9 @@ K07|Own assessment and learning plan kept current
 =2511-007|PRO|TECH|1330-014;1330-007|2511-010;2511-017;2511-012;3512-005|2512-016
 O|To advise organizations on their green ICT strategy and its implementation in the most effective and efficient manner to allow the organization to reach their short, mid, and long term ICT environmental objectives, so that requirements, system designs and process models meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,7,8,11,12,13,14,19,20;N054:19,20;N056:13,14;N059:3,4;N062:1,2,11,12,19,20
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Advise on environmental remediation|Advise on the development and implementation of actions which aim to remove sources of pollution and contamination from the environment.
 D02|Identify processes for re-engineering|Identify potential to restructure a company or part of its operations, e.g. By exploiting information technology.
 D03|Track key performance indicators|Identify the quantifiable measures that a company or industry uses to gauge or compare performance in terms of meeting their operational and strategic goals, using preset performance indicators.
@@ -612,9 +705,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -625,6 +730,9 @@ K07|Own assessment and learning plan kept current
 =2511-008|MGT|TECH|1330-004;1330-005|1330-007;2519-003;2519-005;1211-006|2511-009;2511-013;2511-022;2511-010
 O|To identify areas where information system changes are needed to support business plans and monitor the impact in terms of change management, in line with strategy, budget and the law.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N052:1,2,3,4,7,8,9,10,19,20;N054:19,20;N056:13,14;N059:3,4;N062:9,10,11,12,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Perform business analysis|Evaluate the condition of a business on its own and in relation to the competitive business domain, performing research, placing data in context of the business' needs and determining areas of opportunity.
 D02|Create business process models|Develop formal and informal descriptions of the business processes and the organizational structure by using business process models, notations and tools.
 D03|Analyse business requirements|Study clients' needs and expectations for a product or service in order to identify and resolve inconsistencies and possible disagreements of involved stakeholders.
@@ -707,9 +815,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Injury rate and actions closed on time
 K03|Staff engagement and turnover
@@ -720,6 +840,9 @@ K07|Team members with a current assessment and learning plan
 =2511-009|PRO|TECH|1330-014;1330-007|2511-013;2511-022;2511-018;3512-005|2512-016
 O|To be responsible for analysing and designing an organization's processes and systems, assessing the business model and its integration with technology, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,19,20;N054:1,2;N056:1,2,13,14;N059:3,4;N062:3,4,9,10,11,12,13,14
+D11|@ITC1
+D12|@ITC2
+D13|@ITC3
 D01|Create business process models|Develop formal and informal descriptions of the business processes and the organizational structure by using business process models, notations and tools.
 D02|Analyse business processes|Study the contribution of the work processes to the business goals and monitor their efficiency and productivity.
 D03|Analyse the context of an organization|Study the external and internal environment of an organization by identifying its strengths and weaknesses in order to provide a base for company strategies and further planning.
@@ -792,9 +915,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Satisfaction of business users, developers and vendors
 K03|Benefits confirmed against cost
@@ -805,6 +940,9 @@ K07|Own assessment and learning plan kept current
 =2511-010|PRO|TECH|1330-014;1330-007|2511-017;2511-013;2511-016;2529-010|2512-016
 O|To provide advice on how to optimize the use of existing tools and systems, make recommendations for the development and implementation of a business project or technological solution and contribute to project definitions, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,7,8,9,10,17,18,19,20;N054:19,20;N056:1,2,9,10;N059:3,4;N062:1,2,3,4,11,12,13,14,15,16,17,18,19,20
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Identify technological needs|Assess needs and identify digital tools and possible technological responses to address them.
 D02|Monitor system performance|Measure system reliability and performance before, during and after component integration and during system operation and maintenance. Select and use performance monitoring tools and techniques, such as special software.
 D03|Define technical requirements|Specify technical properties of goods, materials, methods, processes, services, systems, software and functionalities by identifying and responding to the particular needs that are to be satisfied according to customer requirements.
@@ -879,9 +1017,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -892,6 +1042,9 @@ K07|Own assessment and learning plan kept current
 =2511-011|PRO|TECH|1330-017;1330-014|2511-002;2529-009;2511-021;2511-022|2512-016
 O|To apply methods of artificial intelligence in engineering, robotics and computer science to design programs which simulate intelligence, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,11,12,13,14,19,20;N054:1,2;N056:11,12;N059:3,4,5,6,7,8,17,18,19,20;N062:9,10,11,12,15,16
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Design process|Identify the workflow and resource requirements for a particular process, using a variety of tools such as process simulation software, flowcharting and scale models.
 D02|Create data sets|Generate a collection of new or existing related data sets that are made up out of separate elements but can be manipulated as one unit.
 D03|Analyse big data|Collect and evaluate numerical data in large quantities, especially for the purpose of identifying patterns between the data.
@@ -966,9 +1119,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -979,6 +1144,9 @@ K07|Own assessment and learning plan kept current
 =2511-012|PRO|TECH|1330-007;1330-014|2511-001;2511-010;2511-007;3512-005|2512-016
 O|To perform targeted ICT research and provide a final report to the client, so that requirements, system designs and process models meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,17,18,19,20;N054:1,2;N056:11,12;N059:3,4,7,8;N062:11,12,15,16,19,20
+D17|@ITC1
+D18|@ITC2
+D19|@ITC3
 D01|Plan research process|Outline the research methodologies and schedule in order to ensure that the research can be thoroughly and efficiently executed and that the objectives can be met in a timely manner.
 D02|Conduct scholarly research|Plan scholarly research by formulating the research question and conducting empirical or literature research in order to investigate the truth of the research question.
 D03|Create prototype of user experience solutions|Design and prepare mock-ups, prototypes and flows in order to test User Experience (UX) solutions or to collect feedback from users, customers, partners or stakeholders.
@@ -1061,9 +1229,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -1074,6 +1254,9 @@ K07|Own assessment and learning plan kept current
 =2511-013|PRO|TECH|1330-014;1330-007|2511-009;2511-014;2511-022;3512-005|2512-016
 O|To specify the system needs to meet the end user requirements, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,13,14,19,20;N054:1,2,3,4,19,20;N056:1,2;N059:3,4,9,10;N062:11,12,15,16,17,18
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Interact with users to gather requirements|Communicate with users to identify their requirements and collect them. Define all relevant user requirements and document them in an understandable and logical way for further analysis and specification.
 D02|Manage system testing|Select, perform and track testings on software or hardware to detect system defects both within the integrated system units, the inter-assemblages and the system as a whole. Organize testings such as installation testing, security testing and graphical user interface testing.
 D03|Monitor system performance|Measure system reliability and performance before, during and after component integration and during system operation and maintenance. Select and use performance monitoring tools and techniques, such as special software.
@@ -1150,9 +1333,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -1163,6 +1358,9 @@ K07|Own assessment and learning plan kept current
 =2511-014|PRO|TECH|1330-014;1330-007|2511-023;2511-006;2511-013;3512-005|2512-016
 O|To design architecture, components, modules, interfaces, and data for a multi-components system to meet specified requirements, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,13,14,19,20;N054:15,16;N056:9,10;N059:3,4,9,10;N062:3,4,9,10,11,12,13,14,15,16,17,18,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Acquire system component|Obtain hardware, software or network components which match other system components in order to expand it and perform necessary tasks.
 D02|Design enterprise architecture|Analyse the business structure and provide a logical organization of business processes and information infrastructure. Apply principles and practices which help organizations to realize their strategies, respond to disruptions and achieve their goals.
 D03|Manage system testing|Select, perform and track testings on software or hardware to detect system defects both within the integrated system units, the inter-assemblages and the system as a whole. Organize testings such as installation testing, security testing and graphical user interface testing.
@@ -1242,9 +1440,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Advice or solutions put into use
 K03|Satisfaction of business users, developers and vendors
@@ -1255,6 +1465,9 @@ K07|Own assessment and learning plan kept current
 =2511-015|PRO|TECH|1330-014;1330-007|2512-005;2511-014;2511-023;2529-010|2512-016
 O|To design architecture, components, modules, interfaces, and data for a decentralized system to meet specified requirements, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,19,20;N054:13,14;N056:1,2;N059:9,10;N062:11,12,15,16,17,18
+D10|@ITC1
+D11|@ITC2
+D12|@ITC3
 D01|Design process for blockchain-based systems
 D02|Outline blockchain-based identity management|Outline blockchain-based identity management and access control in terms of how they work, what their benefits are compared to current solutions, and how they can be applied for specific applications.
 D03|Analyse blockchain use cases|Analyse blockchain use cases in different sectors against their needs in terms of blockchain technology and architecture. Particularly, key blockchain use cases in Business, Finance and Banking such as International Payments, Peer-to-Peer Transactions, Capital Markets, Trade Finance or Regulatory Finance and Audit.
@@ -1328,9 +1541,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -1341,6 +1566,9 @@ K07|Own assessment and learning plan kept current
 =2511-016|PRO|TECH|1330-014;1330-007|2514-002;2512-004;2514-003;2511-022|2512-016
 O|To maintain, audit and improve organizational support systems, so that requirements, system designs and process models meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,11,12,13,14,17,18,19,20;N054:3,4,11,12,19,20;N056:1,2,9,10;N059:3,4;N062:3,4,11,12,13,14
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Migrate existing data|Apply migration and conversion methods for existing data, in order to transfer or convert data between formats, storage or computer systems.
 D02|Develop automated migration methods|Create automated transfer of ICT information between storage types, formats and systems to save human resources from performing the task manually.
 D03|Create flowchart diagram|Compose a diagram that illustrates systematic progress through a procedure or system using connecting lines and a set of symbols.
@@ -1416,9 +1644,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -1429,6 +1669,9 @@ K07|Own assessment and learning plan kept current
 =2511-017|PRO|TECH|1330-007;1330-014|2511-018;2511-010;2511-007;2511-022|2512-016
 O|To advise on bringing together different systems to interoperate within an organization for enabling data sharing and reducing redundancy, so that requirements, system designs and process models meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,7,8,11,12,13,14,19,20;N054:11,12,15,16;N056:1,2;N059:3,4;N062:3,4,11,12,13,14
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Define integration strategy|Specify strategies for system integration, incorporating the time schedule, the processes required to combine components into subsystems and systems, the means on how components will interface as well as the risks associated with the integration.
 D02|Monitor system performance|Measure system reliability and performance before, during and after component integration and during system operation and maintenance. Select and use performance monitoring tools and techniques, such as special software.
 D03|Integrate system components|Select and use integration techniques and tools to plan and implement integration of hardware and software modules and components in a system.
@@ -1506,9 +1749,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -1519,6 +1774,9 @@ K07|Own assessment and learning plan kept current
 =2511-018|PRO|TECH|1330-014;1330-007|2511-017;2511-006;2511-023;2529-010|2512-016
 O|To develop and implement solutions which coordinate applications across the enterprise or its units and departments, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,11,12,13,14,19,20;N054:1,2;N056:1,2;N059:3,4;N062:1,2,3,4,7,8,11,12,13,14,15,16,19,20
+D10|@ITC1
+D11|@ITC2
+D12|@ITC3
 D01|Define integration strategy|Specify strategies for system integration, incorporating the time schedule, the processes required to combine components into subsystems and systems, the means on how components will interface as well as the risks associated with the integration.
 D02|Design component interfaces|Use methods and tools to design and program interfaces of software and system components.
 D03|Analyse network bandwidth requirements|Study the requirements on the transmission capacity of an ICT network or other telecommunication system.
@@ -1589,9 +1847,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -1602,6 +1872,9 @@ K07|Own assessment and learning plan kept current
 =2511-019|PRO|AUDI|2519-002;2411-003|2411-016;2511-013;2411-015;2422-033|~No direct reports, guides assistants, juniors and project members
 O|To perform audits of information systems, platforms, and operating procedures in accordance with established corporate standards for efficiency, accuracy and security, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,7,8,11,12,13,14,19,20;N054:19,20;N056:13,14;N059:3,4,9,10;N062:11,12,15,16,17,18
+D09|@RSK1
+D10|@RSK2
+D11|@RSK3
 D01|Develop audit plan|Define all organizational tasks (time, place and order) and develop a checklist concerning the topics to be audited.
 D02|Improve business processes|Optimize the series of operations of an organization to achieve efficiency. Analyse and adapt existing business operations in order to set new objectives and meet new goals.
 D03|Prepare financial auditing reports|Compile information on audit findings of financial statements and financial management in order to prepare reports, point out improvement possibilities, and confirm governability.
@@ -1671,9 +1944,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@AUDI
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Advice or solutions put into use
 K03|Satisfaction of business users, developers and vendors
@@ -1684,6 +1969,9 @@ K07|Own assessment and learning plan kept current
 =2511-020|PRO|TECH|1330-014;1330-007|2519-012;2511-022;2511-013;3512-005|2512-016
 O|To assess client interaction and experience and analyse users' behaviours, attitudes, and emotions about the usage of a particular product, system or service, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,11,12,19,20;N054:1,2;N056:9,10;N059:3,4;N062:11,12,15,16,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Create prototype of user experience solutions|Design and prepare mock-ups, prototypes and flows in order to test User Experience (UX) solutions or to collect feedback from users, customers, partners or stakeholders.
 D02|Use experience map|Examine all the interactions and touchpoints people have with a product, brand or service. Determine key variables such as duration and frequency of every touchpoint.
 D03|Analyse business requirements|Study clients' needs and expectations for a product or service in order to identify and resolve inconsistencies and possible disagreements of involved stakeholders.
@@ -1757,9 +2045,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -1770,6 +2070,9 @@ K07|Own assessment and learning plan kept current
 =2511-021|PRO|TECH|1330-014;1330-007|2511-004;2511-003;2511-002;2529-010|2512-016
 O|To develop the architecture needed to process, manage, and store large amounts of data which will be used by data scientists for analysis, so that requirements, system designs and process models meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,11,12,19,20;N054:1,2,9,10,11,12,13,14,15,16;N056:17,18;N059:1,2,3,4,5,6,7,8,9,10;N062:11,12,15,16,19,20
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Develop data processing applications|Create a customized software for processing data by selecting and using the appropriate computer programming language in order for an ICT system to produce demanded output based on expected input.
 D02|Process data|Enter information into a data storage and data retrieval system via processes such as scanning, manual keying or electronic data transfer in order to process large amounts of data.
 D03|Implement data warehousing techniques|Apply models and tools such as online analytical processing (OLAP) and Online transaction processing (OLTP), to integrate structured or unstructured data from sources, in order to create a central depository of historical and current data.
@@ -1838,9 +2141,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -1851,6 +2166,9 @@ K07|Own assessment and learning plan kept current
 =2511-022|PRO|TECH|1330-014;1330-007|2511-013;2511-009;2511-010;2529-010|2512-016
 O|To match business needs to information systems, giving sound advice and results that can be used by business users, developers and vendors.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,11,12;N054:1,2;N056:11,12;N059:3,4,5,6;N062:1,2,11,12,17,18
+D11|@ITC1
+D12|@ITC2
+D13|@ITC3
 D01|Collect and document business requirements
 D02|Design screens, data and rules
 D03|Support user tests and go-live
@@ -1926,9 +2244,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -1939,6 +2269,9 @@ K07|Own assessment and learning plan kept current
 =2511-023|PRO|TECH|1330-014;1330-007|2511-006;2511-014;2512-007;2511-022|2512-016
 O|To design how systems fit together, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,13,14,19,20;N054:1,2;N056:3,4;N059:9,10;N062:1,2,7,8,9,10,11,12,15,16,17,18,19,20
+D11|@ITC1
+D12|@ITC2
+D13|@ITC3
 D01|Choose platforms and draw system landscapes
 D02|Define interfaces, security and capacity
 D03|Review designs of delivery teams
@@ -2018,9 +2351,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Designs accepted by business owners
 K02|Advice or solutions put into use
 K03|Satisfaction of business users, developers and vendors
@@ -2031,6 +2376,9 @@ K07|Own assessment and learning plan kept current
 =2512-001|PRO|TECH|1330-014;1330-007|2512-009;2512-008;2512-007;3512-005|2512-016
 O|To take responsibility for the design, planning, management and maintenance of cloud-based systems, so that working software and releases meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,13,14,15,16,17,18,19,20;N053:1,2,3,4,19,20;N054:1,2,9,10,11,12,15,16;N056:5,6,9,10,17,18;N057:9,10,15,16,17,18
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Respond to incidents in cloud|Troubleshoot issues with the cloud and determine how to restore operations. Design and automate disaster recovery strategies and evaluate a deployment for points of failure.
 D02|Do cloud refactoring|Optimize application to best use cloud services and features, migrate existing application code to run on cloud infrastructure.
 D03|Develop with cloud services|Write code that interacts with cloud services by using APIs, SDKs, and cloud CLI. Write code for serverless applications, translate functional requirements into application design, implement application design into application code.
@@ -2107,9 +2455,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Satisfaction of product owners, testers and operations teams
 K03|Benefits confirmed against cost
@@ -2120,6 +2480,9 @@ K07|Own assessment and learning plan kept current
 =2512-002|PRO|TECH|1330-014;1330-008|2512-004;2512-011;2512-003;3512-005|2512-016
 O|To elicit and prioritise user requirements, produce and document software specifications, test their application, and review them during software development, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,11,12,13,14,17,18,19,20;N053:1,2,3,4,11,12;N054:1,2;N056:1,2;N057:11,12,15,16
+D11|@ITC1
+D12|@ITC2
+D13|@ITC3
 D01|Interact with users to gather requirements|Communicate with users to identify their requirements and collect them. Define all relevant user requirements and document them in an understandable and logical way for further analysis and specification.
 D02|Translate requirements into visual design|Develop visual design from given specifications and requirements, based on the analysis of the scope and target audience. Create a visual representation of ideas such as logos, website graphics, digital games and layouts.
 D03|Define technical requirements|Specify technical properties of goods, materials, methods, processes, services, systems, software and functionalities by identifying and responding to the particular needs that are to be satisfied according to customer requirements.
@@ -2195,9 +2558,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -2208,6 +2583,9 @@ K07|Own assessment and learning plan kept current
 =2512-003|PRO|TECH|1330-008;1330-014|2512-004;2512-002;2511-014;2511-022|2512-016
 O|To create the technical design and the functional model of a software system, based on functional specifications, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,13,14,15,16,19,20;N053:1,2,3,4,5,6;N054:1,2,3,4,13,14,19,20;N056:17,18;N057:15,16,17,18
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Design process|Identify the workflow and resource requirements for a particular process, using a variety of tools such as process simulation software, flowcharting and scale models.
 D02|Create flowchart diagram|Compose a diagram that illustrates systematic progress through a procedure or system using connecting lines and a set of symbols.
 D03|Define technical requirements|Specify technical properties of goods, materials, methods, processes, services, systems, software and functionalities by identifying and responding to the particular needs that are to be satisfied according to customer requirements.
@@ -2285,9 +2663,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Advice or solutions put into use
 K03|Satisfaction of product owners, testers and operations teams
@@ -2298,6 +2688,9 @@ K07|Own assessment and learning plan kept current
 =2512-004|PRO|TECH|1330-008;1330-014|2514-002;2514-004;2512-011;3512-005|2512-016
 O|To implement or program all kinds of software systems based on specifications and designs by using programming languages, tools, and platforms, giving sound advice and results that can be used by product owners, testers and operations teams.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N053:1,2,3,4,17,18;N054:3,4,11,12,19,20;N056:11,12;N057:13,14
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Develop automated migration methods|Create automated transfer of ICT information between storage types, formats and systems to save human resources from performing the task manually.
 D02|Create flowchart diagram|Compose a diagram that illustrates systematic progress through a procedure or system using connecting lines and a set of symbols.
 D03|Interpret technical requirements|Analyse, understand and apply the information provided regarding technical conditions.
@@ -2374,9 +2767,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Satisfaction of product owners, testers and operations teams
 K03|Benefits confirmed against cost
@@ -2387,6 +2792,9 @@ K07|Own assessment and learning plan kept current
 =2512-005|PRO|TECH|1330-014;1330-007|2511-015;2512-015;2512-004;2511-022|2512-016
 O|To implement or program blockchain-based software systems based on specifications and designs by using programming languages, tools, and blockchain platforms, so that working software and releases meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,11,12,13,14,19,20;N053:1,2,3,4,19,20;N054:1,2;N056:5,6;N057:3,4,15,16
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Design process for blockchain-based systems
 D02|Outline blockchain-based identity management|Outline blockchain-based identity management and access control in terms of how they work, what their benefits are compared to current solutions, and how they can be applied for specific applications.
 D03|Implement smart contracts|Implement smart contracts for various applications, and in the most important smart contract frameworks such as Bitcoin and Ethereum, and in the most suitable programming languages such as Solidity, Rust, JavaScript, Vyper and Yul.
@@ -2462,9 +2870,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -2475,6 +2895,9 @@ K07|Own assessment and learning plan kept current
 =2512-006|PRO|TECH|1330-014;1330-007|2512-004;2513-003;2512-011;2529-010|2512-016
 O|To implement, code, document and maintain the interface of a software system by using front-end development technologies, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,13,14,17,18,19,20;N053:1,2,3,4,17,18;N054:3,4,19,20;N056:9,10;N057:13,14
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Design user interface|Create software or device components which enable interaction between humans and systems or machines, using appropriate techniques, languages and tools so as to streamline interaction while using the system or machine.
 D02|Use an application-specific interface|Understand and use interfaces particular to an application or use case.
 D03|Design graphics|Apply a variety of visual techniques in order to design graphic material. Combine graphical elements to communicate concepts and ideas.
@@ -2548,9 +2971,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -2561,6 +2996,9 @@ K07|Own assessment and learning plan kept current
 =2512-007|PRO|TECH|1330-014;1330-007|2512-001;2512-008;2512-009;3512-005|2512-016
 O|To be responsible for converting the technical features of a project into the architecture to lead to the final product, so that working software and releases meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,13,14,15,16,19,20;N053:1,2,3,4,5,6;N054:11,12;N056:5,6,17,18;N057:15,16,17,18
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Design cloud architecture|Design a multi-tier cloud architecture solution, which tolerates faults and is fit for the workload and other business needs. Identify elastic and scalable computing solutions, select high-performing and scalable storage solutions, and choose high-performing database solutions.
 D02|Plan migration to cloud|Select existing workloads and processes for potential migration to the cloud and choose migration tools. Determine a new cloud architecture for an existing solution, plan a strategy for migrating existing workloads to the cloud.
 D03|Deploy cloud resource|Identify and execute steps required to provision cloud resources, such as networks, servers, storage, applications, GPUs, and services. Define the cloud global infrastructure and remediate deployment issues.
@@ -2627,9 +3065,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -2640,6 +3090,9 @@ K07|Own assessment and learning plan kept current
 =2512-008|PRO|TECH|1330-014;1330-007|2512-009;2512-001;2512-007;3512-005|2512-016
 O|To implement and manage continuous software delivery systems and methodologies, giving sound advice and results that can be used by product owners, testers and operations teams.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:3,4,11,12,13,14,15,16,19,20;N053:1,2,11,12,19,20;N054:1,2,9,10,11,12,15,16;N056:1,2,3,4,11,12,13,14,17,18;N057:9,10,15,16,17,18
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Develop with cloud services|Write code that interacts with cloud services by using APIs, SDKs, and cloud CLI. Write code for serverless applications, translate functional requirements into application design, implement application design into application code.
 D02|Manage cloud data and storage|Create and manage cloud data retention. Identify and implement data protection, encryption, and capacity planning needs.
 D03|Do cloud refactoring|Optimize application to best use cloud services and features, migrate existing application code to run on cloud infrastructure.
@@ -2709,9 +3162,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -2722,6 +3187,9 @@ K07|Own assessment and learning plan kept current
 =2512-009|PRO|TECH|1330-014;1330-007|2512-001;2512-008;2512-007;2511-022|2512-016
 O|To create, deploy, and modernize software applications to run on the cloud using microservices, containers, and serverless technologies, giving sound advice and results that can be used by product owners, testers and operations teams.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,13,14,19,20;N053:1,2,3,4,19,20;N054:15,16;N056:1,2,17,18;N057:11,12,15,16,17,18
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Deploy cloud resource|Identify and execute steps required to provision cloud resources, such as networks, servers, storage, applications, GPUs, and services. Define the cloud global infrastructure and remediate deployment issues.
 D02|Develop with cloud services|Write code that interacts with cloud services by using APIs, SDKs, and cloud CLI. Write code for serverless applications, translate functional requirements into application design, implement application design into application code.
 D03|Design cloud architecture|Design a multi-tier cloud architecture solution, which tolerates faults and is fit for the workload and other business needs. Identify elastic and scalable computing solutions, select high-performing and scalable storage solutions, and choose high-performing database solutions.
@@ -2790,9 +3258,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -2803,6 +3283,9 @@ K07|Own assessment and learning plan kept current
 =2512-010|PRO|TECH|1330-014;1330-007|2512-004;2512-011;2512-009;2511-022|2512-016
 O|To analyse and gather data for interpreting the pattern and predicting the result, giving sound advice and results that can be used by product owners, testers and operations teams.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,11,12,19,20;N053:3,4,5,6,7,8;N054:1,2;N056:1,2;N057:15,16
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Analyse big data|Collect and evaluate numerical data in large quantities, especially for the purpose of identifying patterns between the data.
 D02|Use data processing techniques|Gather, process and analyse relevant data and information, properly store and update data and represent figures and data using charts and statistical diagrams.
 D03|Utilize machine learning|Use techniques and algorithms that are able to extract mastery out of data, learn from it and make predictions, to be used for program optimization, application adaptation, pattern recognition, filtering, search engines and computer vision.
@@ -2870,9 +3353,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -2883,6 +3378,9 @@ K07|Own assessment and learning plan kept current
 =2512-011|PRO|TECH|1330-014;1330-008|2512-004;2512-009;2519-013;2529-010|2512-016
 O|To design, write and test software, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N053:1,2,3,4,11,12;N054:1,2;N056:11,12;N057:11,12
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Design modules and write code
 D02|Review code of colleagues
 D03|Correct defects and improve performance
@@ -2957,9 +3455,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -2970,6 +3480,9 @@ K07|Own assessment and learning plan kept current
 =2512-012|PRO|TECH|1330-014;1330-007|2512-013;2511-021;2512-015;3512-005|2512-016
 O|To build and run models that learn from data, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,11,12,13,14,19,20;N053:1,2,11,12,13,14;N054:1,2;N056:11,12;N057:5,6
+D17|@ITC1
+D18|@ITC2
+D19|@ITC3
 D01|Prepare data and train models
 D02|Put models into service and watch drift
 D03|Test accuracy, bias and speed
@@ -3054,9 +3567,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Advice or solutions put into use
 K03|Satisfaction of product owners, testers and operations teams
@@ -3067,6 +3592,9 @@ K07|Own assessment and learning plan kept current
 =2512-013|PRO|TECH|1330-014;1330-007|2512-011;2512-012;2512-015;3512-005|2512-016
 O|To design and test instructions for AI models, giving sound advice and results that can be used by product owners, testers and operations teams.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,13,14,17,18,19,20;N053:1,2,3,4,11,12;N054:9,10,11,12;N056:5,6;N057:5,6
+D17|@ITC1
+D18|@ITC2
+D19|@ITC3
 D01|Write and version instructions for AI models
 D02|Build test sets and compare answers
 D03|Reduce wrong, unsafe or costly answers
@@ -3148,9 +3676,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Satisfaction of product owners, testers and operations teams
 K03|Benefits confirmed against cost
@@ -3161,6 +3701,9 @@ K07|Own assessment and learning plan kept current
 =2512-014|PRO|TECH|1330-014;1330-007|2512-008;2512-011;2512-004;2529-010|2512-016
 O|To automate release and running of software, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,13,14,17,18,19,20;N053:1,2,13,14,19,20;N054:9,10;N056:3,4,5,6,11,12,13,14,17,18;N057:11,12
+D15|@ITC1
+D16|@ITC2
+D17|@ITC3
 D01|Build release pipelines
 D02|Automate servers, containers and monitoring
 D03|Restore service after failed releases
@@ -3246,9 +3789,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -3259,6 +3814,9 @@ K07|Own assessment and learning plan kept current
 =2512-015|PRO|TECH|1330-014;1330-007|2512-005;2512-011;2513-005;3512-005|2512-016
 O|To build distributed ledger applications, so that working software and releases meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,13,14,19,20;N053:1,2,3,4,9,10,11,12,15,16,17,18,19,20;N054:13,14;N056:5,6,17,18;N057:1,2,11,12,17,18
+D14|@ITC1
+D15|@ITC2
+D16|@ITC3
 D01|Build and test smart contracts
 D02|Design ledger nodes and wallets
 D03|Review code for loss of funds
@@ -3334,9 +3892,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -3347,6 +3917,9 @@ K07|Own assessment and learning plan kept current
 =2512-016|TRN|TECH|1330-014;1330-007|2529-013|~No direct reports
 O|To learn programming, testing and release in a software team, under guidance, until the work can be done without help.
 *|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N052:2,4,8,10,12,14,18,20;N053:2,4,12;N054:2;N056:6,12;N057:6;N079:2
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Correct small defects under code review
 D02|Write tests and notes for each change
 D03|Learn version control and release steps
@@ -3412,9 +3985,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Features released with few defects
 K02|Mentor rating of skill, safety and conduct
 K03|Training stages passed on schedule
@@ -3424,6 +4009,9 @@ K06|Questions, mistakes and lessons written in the training log
 =2513-001|PRO|TECH|1330-014;1330-007|2513-005;2512-004;2514-002;2529-010|2512-016
 O|To program, implement and document digital games, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,7,8,9,10,11,12,13,14,17,18,19,20;N053:1,2,3,4,5,6,7,8,17,18;N118:1,2,11,12,17,18
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Interpret technical texts|Read and understand technical texts that provide information on how to perform a task, usually explained in steps.
 D02|Apply 3D imaging techniques|Implement a variety of techniques such as digital sculpting, curve modelling and 3D scanning to create, edit, preserve and use 3D images, such as point clouds, 3D vector graphic and 3D surface shapes.
 D03|Render 3D images|Use specialized tools to convert 3D wire frame models into 2D images with 3D photorealistic effects or non-photorealistic rendering on a computer.
@@ -3498,9 +4086,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pages or features published on date
 K02|Advice or solutions put into use
 K03|Satisfaction of designers, content owners and users
@@ -3511,6 +4111,9 @@ K07|Own assessment and learning plan kept current
 =2513-002|PRO|TECH|1330-014;1330-007|2513-005;2519-001;2513-001;2511-022|2512-016
 O|To increase the ranking of a company's web pages with regard to target queries in a search engine, giving sound advice and results that can be used by designers, content owners and users.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,11,12,19,20;N053:1,2,3,4,5,6,7,8,9,10,11,12,15,16,17,18,19,20;N118:1,2,7,8,13,14,15,16,19,20
+D11|@ITC1
+D12|@ITC2
+D13|@ITC3
 D01|Enhance website visibility|Promote the website to users, business partners and search engines. Optimize the website exposure to search engines, send out emails, determine pricing and policies and conduct marketing actions.
 D02|Perform online data analysis|Analyse online experiences and online data for purposes of understanding user behaviour, triggers of online attention, and other factors that could optimize webpage development and exposure.
 D03|Manage content development projects|Plan and implement the creation, delivery and management of digital or printed content, develop a system that describes the entire editorial content development and publishing process and use ICT tools to support the process.
@@ -3583,9 +4186,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pages or features published on date
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -3596,6 +4211,9 @@ K07|Own assessment and learning plan kept current
 =2513-003|PRO|TECH|1330-014;1330-007|2512-006;2519-009;2511-020;3512-005|2512-016
 O|To be responsible for designing user interfaces for applications and systems, giving sound advice and results that can be used by designers, content owners and users.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,19,20;N053:1,2,3,4,5,6,7,8,11,12;N118:1,2,7,8,13,14,15,16,17,18
+D14|@ITC1
+D15|@ITC2
+D16|@ITC3
 D01|Design user interface|Create software or device components which enable interaction between humans and systems or machines, using appropriate techniques, languages and tools so as to streamline interaction while using the system or machine.
 D02|Test system accessibility for users with special needs|Examine whether software interface complies with standards and regulations so that the system can be used by people with special needs.
 D03|Design graphics|Apply a variety of visual techniques in order to design graphic material. Combine graphical elements to communicate concepts and ideas.
@@ -3670,9 +4288,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pages or features published on date
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -3683,6 +4313,9 @@ K07|Own assessment and learning plan kept current
 =2513-004|MGT|TECH|1330-004;1330-005|1330-006;1321-026;1211-006|2513-005;3514-001;2513-001;2513-002
 O|To curate or create content for a web platform according to the long-term strategic goals, policies and procedures for an organization's online content or their customers, so that websites, games and interactive content meet targets for service, cost and safety.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N052:1,2,13,14,19,20;N053:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N118:1,2,7,8,11,12,13,14,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Create content title
 D02|Manage online content|Ensure the website content is up to date, organized, attractive and meets the target audience needs, the requirements of the company and international standards by checking the links, setting the publishing time framework and order.
 D03|Utilize content types|Use MIME types and subtypes as standard identifier to indicate the type of data that a file contains such as the type of link, object, script and style elements and the media type.
@@ -3764,9 +4397,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pages or features published on date
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -3777,6 +4422,9 @@ K07|Team members with a current assessment and learning plan
 =2513-005|PRO|TECH|1330-014;1330-007|2512-004;2514-002;2514-004;2511-022|2512-016
 O|To develop, implement and document web-accessible software based on the designs provided, so that websites, games and interactive content meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,13,14,17,18,19,20;N053:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N118:1,2,7,8,13,14,15,16,17,18
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Implement front-end website design|Develop website layout and enhance user experience based on provided design concepts.
 D02|Translate requirements into visual design|Develop visual design from given specifications and requirements, based on the analysis of the scope and target audience. Create a visual representation of ideas such as logos, website graphics, digital games and layouts.
 D03|Create flowchart diagram|Compose a diagram that illustrates systematic progress through a procedure or system using connecting lines and a set of symbols.
@@ -3853,9 +4501,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pages or features published on date
 K02|Satisfaction of designers, content owners and users
 K03|Benefits confirmed against cost
@@ -3866,6 +4526,9 @@ K07|Own assessment and learning plan kept current
 =2513-006|PRO|TECH|1330-014;1330-007|2513-001;2513-005;2512-004;2529-010|2512-016
 O|To build immersive digital experiences, giving sound advice and results that can be used by designers, content owners and users.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,11,12,13,14,19,20;N053:1,2,3,4,7,8,11,12,19,20;N118:11,12,13,14,17,18
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Build three-dimensional scenes and interactions
 D02|Tune speed for headsets and phones
 D03|Test comfort and safety with users
@@ -3940,9 +4603,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Pages or features published on date
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -3953,6 +4628,9 @@ K07|Own assessment and learning plan kept current
 =2514-001|PRO|TECH|1330-014;1330-007|2514-002;2514-004;2522-003;2511-022|2512-016
 O|To identify, record, and maintain user-specific application configurations based upon user requirements and business rules, so that configured and working applications meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,9,10,11,12,13,14,15,16,17,18,19,20;N053:3,4,9,10,17,18;N054:11,12,15,16
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Develop automated migration methods|Create automated transfer of ICT information between storage types, formats and systems to save human resources from performing the task manually.
 D02|Migrate existing data|Apply migration and conversion methods for existing data, in order to transfer or convert data between formats, storage or computer systems.
 D03|Create flowchart diagram|Compose a diagram that illustrates systematic progress through a procedure or system using connecting lines and a set of symbols.
@@ -4028,9 +4706,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Changes delivered and accepted
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -4041,6 +4731,9 @@ K07|Own assessment and learning plan kept current
 =2514-002|PRO|TECH|1330-008;1330-014|2514-004;2512-004;2514-001;2529-010|2512-016
 O|To implement the ICT (software) applications based on the designs provided using application domain specific languages, tools, platforms and experience, so that configured and working applications meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N053:3,4,9,10,17,18;N054:3,4,11,12,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Use an application-specific interface|Understand and use interfaces particular to an application or use case.
 D02|Manage business knowledge|Set up structures and distribution policies to enable or improve information exploitation using appropriate tools to extract, create and expand business mastery.
 D03|Develop automated migration methods|Create automated transfer of ICT information between storage types, formats and systems to save human resources from performing the task manually.
@@ -4116,9 +4809,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Changes delivered and accepted
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -4129,6 +4834,9 @@ K07|Own assessment and learning plan kept current
 =2514-003|PRO|TECH|1330-014;1330-007|2514-005;2512-004;2511-005;2511-022|2512-016
 O|To program, implement, document and maintain software to be run on an embedded system, giving sound advice and results that can be used by users, analysts and testers.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N053:1,2,3,4,17,18;N054:11,12
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Create flowchart diagram|Compose a diagram that illustrates systematic progress through a procedure or system using connecting lines and a set of symbols.
 D02|Interpret technical texts|Read and understand technical texts that provide information on how to perform a task, usually explained in steps.
 D03|Integrate system components|Select and use integration techniques and tools to plan and implement integration of hardware and software modules and components in a system.
@@ -4204,9 +4912,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Changes delivered and accepted
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -4217,6 +4937,9 @@ K07|Own assessment and learning plan kept current
 =2514-004|PRO|TECH|1330-014;1330-007|2514-005;2514-002;2514-003;2529-010|2512-016
 O|To implement applications software for mobile devices, based on the designs provided, using general or specific development tools for device operating systems, so that configured and working applications meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,11,12,13,14,17,18,19,20;N053:3,4,5,6,7,8,9,10,11,12,15,16,17,18;N054:11,12
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Use an application-specific interface|Understand and use interfaces particular to an application or use case.
 D02|Develop automated migration methods|Create automated transfer of ICT information between storage types, formats and systems to save human resources from performing the task manually.
 D03|Migrate existing data|Apply migration and conversion methods for existing data, in order to transfer or convert data between formats, storage or computer systems.
@@ -4292,9 +5015,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Changes delivered and accepted
 K02|Advice or solutions put into use
 K03|Satisfaction of users, analysts and testers
@@ -4305,6 +5040,9 @@ K07|Own assessment and learning plan kept current
 =2514-005|PRO|TECH|1330-014;1330-007|2514-004;2514-003;2514-002;2529-010|2512-016
 O|To implement applications software for specific, professional industrial mobile (handheld) devices, based on the industry needs, using general or specific development tools for device operating systems, giving sound advice and results that can be used by users, analysts and testers.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N053:1,2,3,4,5,6,7,8,11,12,15,16,17,18;N054:1,2
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Use an application-specific interface|Understand and use interfaces particular to an application or use case.
 D02|Create flowchart diagram|Compose a diagram that illustrates systematic progress through a procedure or system using connecting lines and a set of symbols.
 D03|Interpret technical texts|Read and understand technical texts that provide information on how to perform a task, usually explained in steps.
@@ -4380,9 +5118,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Changes delivered and accepted
 K02|Advice or solutions put into use
 K03|Satisfaction of users, analysts and testers
@@ -4393,6 +5143,9 @@ K07|Own assessment and learning plan kept current
 =2514-006|PRO|TECH|1330-014;1330-007|2514-002;2514-004;2511-001;2529-010|2512-016
 O|To develop computer programs to control automatic machines and equipment involved in manufacturing processes, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N053:1,2,3,4,5,6;N054:1,2
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Apply control process statistical methods|Apply statistical methods from Design of Experiments (DOE) and Statistical Process Control (SPC) in order to control manufacturing processes.
 D02|Program a CNC controller|Set up the desired product design in the CNC controller of the CNC machine for product manufacturing.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -4465,9 +5218,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Changes delivered and accepted
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -4478,6 +5243,9 @@ K07|Own assessment and learning plan kept current
 =2514-007|MGT|TECH|1330-004;1330-005|1212-002;1324-091|2512-001;2512-008;2512-009;2512-007
 O|To work with identity access management's applications, in line with strategy, budget and the law.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N052:1,2,3,4,11,12,13,14,19,20;N053:1,2,3,4,19,20;N054:15,16
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Automate cloud tasks|Automate manual or repeatable processes to minimize management overhead. Evaluate cloud automation alternatives for network deployments and tool-based alternatives for network operations and management.
 D02|Manage cloud data and storage|Create and manage cloud data retention. Identify and implement data protection, encryption, and capacity planning needs.
 D03|Deploy cloud resource|Identify and execute steps required to provision cloud resources, such as networks, servers, storage, applications, GPUs, and services. Define the cloud global infrastructure and remediate deployment issues.
@@ -4552,9 +5320,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Changes delivered and accepted
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -4565,6 +5345,9 @@ K07|Team members with a current assessment and learning plan
 =2519-001|PRO|TECH|1330-007;1330-014|2511-003;2511-004;2511-021;2511-022|2512-016
 O|To review organization's data for accuracy, recommend enhancements to record systems and data acquisition processes and assess referential and historical integrity of data, giving sound advice and results that can be used by developers, users and product owners.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:3,4,7,8,9,10,11,12,13,14;N056:13,14;N057:3,4,5,6,11,12;N059:3,4,7,8,17,18,19,20;N061:5,6
+D10|@ITC1
+D11|@ITC2
+D12|@ITC3
 D01|Handle data samples|Collect and select a set of data from a population by a statistical or other defined procedure.
 D02|Normalize data|Reduce data to their accurate core form (normal forms) in order to achieve such results as minimization of dependency, elimination of redundancy, increase of consistency.
 D03|Perform data cleansing|Detect and correct corrupt records from data sets, ensure that the data become and remain structured according to guidelines.
@@ -4640,9 +5423,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Advice or solutions put into use
 K03|Satisfaction of developers, users and product owners
@@ -4653,6 +5448,9 @@ K07|Own assessment and learning plan kept current
 =2519-002|MGT|AUDI|1213-016;~Audit committee of the board|2519-005;2519-003;1324-091;1321-026|2511-019;2411-003;2411-016;4312-001
 O|To monitor ICT auditors responsible for auditing information systems, platforms, and operating procedures in accordance with established corporate standards for efficiency, accuracy and security, building a capable team and steady improvement.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N052:1,2,5,6,7,8,9,10,19,20;N056:9,10;N057:11,12,13,14,15,16,17,18;N059:3,4;N061:5,6,9,10,19,20
+D09|@RSK1
+D10|@RSK2
+D11|@RSK3
 D01|Develop audit plan|Define all organizational tasks (time, place and order) and develop a checklist concerning the topics to be audited.
 D02|Implement corporate governance|Apply a set of principles and mechanisms by which an organization is managed and directed, set procedures of information, control flow and decision making, distribute rights and responsibilities among departments and individuals, set corporate objectives and monitor and evaluate actions and results.
 D03|Use markup languages|Utilize computer languages that are syntactically distinguishable from the text, to add annotations to a document, specify layout and process types of documents such as HTML.
@@ -4732,9 +5530,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -4745,6 +5555,9 @@ K07|Team members with a current assessment and learning plan
 =2519-003|MGT|TECH|1330-004;1330-005|2519-005;1330-007;1330-008;1321-026|2514-001;2519-011;2519-007;2514-002
 O|To organize and implement a process to manage changes throughout the lifecycle of ICT assets such as software, applications, ICT systems, etc, and be accountable for people, cost, quality and results of the area.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N052:7,8,11,12,13,14,17,18,19,20;N056:5,6,13,14,17,18;N057:11,12,15,16,17,18;N059:3,4,9,10;N061:7,8
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Integrate system components|Select and use integration techniques and tools to plan and implement integration of hardware and software modules and components in a system.
 D02|Use scripting programming|Utilize specialized ICT tools to create computer code that is interpreted by the corresponding run-time environments in order to extend applications and automate common computer operations. Use programming languages which support this method such as Unix Shell scripts, JavaScript, Python and Ruby.
 D03|Develop automated migration methods|Create automated transfer of ICT information between storage types, formats and systems to save human resources from performing the task manually.
@@ -4819,9 +5632,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -4832,6 +5657,9 @@ K07|Team members with a current assessment and learning plan
 =2519-004|PRO|TECH|2529-005;1330-014|2511-009;2519-006;2511-013;2529-010|2512-016
 O|To develop, maintain, and implement ICT continuity and disaster recovery strategies and solutions, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:3,4,5,6,7,8,9,10,11,12;N056:1,2,9,10;N057:1,2,7,8,11,12,13,14,15,16,17,18;N059:3,4;N061:12
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Maintain plan for continuity of operations|Update methodology which contains steps to ensure that facilities of an organization are able to continue operating, in case of broad range of unforeseen events.
 D02|Manage disaster recovery plans|Prepare, test and execute, when necessary, a plan of action to retrieve or compensate lost information system data.
 D03|Develop information security strategy|Create company strategy related to the safety and security of information in order to maximize information integrity, availability and data privacy.
@@ -4908,9 +5736,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -4921,6 +5761,9 @@ K07|Own assessment and learning plan kept current
 =2519-005|MGT|TECH|1330-004;1330-005|2519-003;1330-007;2519-002;1211-006|2519-006;2519-011;2519-010;2519-007
 O|To establish and operate an ICT quality approach through quality management systems, in compliance with internal and external standards and the organization's culture, in line with strategy, budget and the law.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N052:1,2,11,12,13,14,17,18,19,20;N056:13,14;N057:3,4,11,12,17,18;N059:3,4;N061:1,2
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Provide technical training|Explain and demonstrate the use of training equipment and system functions.
 D02|Coordinate technological activities|Give instructions to colleagues and other cooperating parties in order to reach the desired outcome of a technological project or achieve set goals within an organization dealing with technology.
 D03|Manage data|Administer all types of data resources through their lifecycle by performing data profiling, parsing, standardization, identity resolution, cleansing, enhancement and auditing. Ensure the data is fit for purpose, using specialized ICT tools to fulfil the data quality criteria.
@@ -4997,9 +5840,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -5010,6 +5865,9 @@ K07|Team members with a current assessment and learning plan
 =2519-006|PRO|TECH|1330-014;1330-007|2519-011;2519-010;2519-007;2529-010|2512-016
 O|To work in testing environments, assessing products, checking for quality and accuracy, or creating tests scripts, giving sound advice and results that can be used by developers, users and product owners.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,7,8,11,12,13,14,19,20;N056:13,14;N057:1,2,3,4,5,6;N059:3,4;N061:1,2
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Give live presentation|Deliver a speech or talk in which a new product, service, idea, or piece of work is demonstrated and explained to an audience.
 D02|Use scripting programming|Utilize specialized ICT tools to create computer code that is interpreted by the corresponding run-time environments in order to extend applications and automate common computer operations. Use programming languages which support this method such as Unix Shell scripts, JavaScript, Python and Ruby.
 D03|Apply statistical analysis techniques|Use models (descriptive or inferential statistics) and techniques (data mining or machine learning) for statistical analysis and ICT tools to analyse data, uncover correlations and forecast trends.
@@ -5079,9 +5937,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -5092,6 +5962,9 @@ K07|Own assessment and learning plan kept current
 =2519-007|PRO|TECH|1330-008;1330-014|2519-011;2519-010;2519-008;2529-010|2512-016
 O|To perform software tests, so that tested software, audits and quality reports meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,11,12,13,14,19,20;N056:1,2;N057:1,2,3,4,5,6;N059:3,4;N061:7,8
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Execute integration testing|Perform testing of system or software components grouped in multiple ways to evaluate their ability to interconnect, their interface and their ability to provide global functionality.
 D02|Use scripting programming|Utilize specialized ICT tools to create computer code that is interpreted by the corresponding run-time environments in order to extend applications and automate common computer operations. Use programming languages which support this method such as Unix Shell scripts, JavaScript, Python and Ruby.
 D03|Manage schedule of tasks|Maintain an overview of all the incoming tasks in order to prioritise the tasks, plan their execution, and integrate new tasks as they present themselves.
@@ -5157,9 +6030,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -5170,6 +6055,9 @@ K07|Own assessment and learning plan kept current
 =2519-008|PRO|TECH|1330-014;1330-007|2519-007;2519-010;2519-011;3512-005|2512-016
 O|To review and test various genres of digital games by playing them in order to find bugs and glitches within the game's functionality or graphics, so that tested software, audits and quality reports meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,7,8,11,12,13,14,19,20;N056:13,14;N057:1,2,3,4,5,6;N059:3,4;N061:7,8
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Demonstrate functionality of video games|Demonstrate to customers the features and functionalities of video games.
 D02|Use scripting programming|Utilize specialized ICT tools to create computer code that is interpreted by the corresponding run-time environments in order to extend applications and automate common computer operations. Use programming languages which support this method such as Unix Shell scripts, JavaScript, Python and Ruby.
 D03|Manage schedule of tasks|Maintain an overview of all the incoming tasks in order to prioritise the tasks, plan their execution, and integrate new tasks as they present themselves.
@@ -5235,9 +6123,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -5248,6 +6148,9 @@ K07|Own assessment and learning plan kept current
 =2519-009|PRO|TECH|1330-014;1330-007|2519-012;2519-007;2519-011;2529-010|2512-016
 O|To evaluate websites, software applications, systems or user interface components with regards to friendliness, operability of the navigation and visibility to all types of users, especially, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,7,8,11,12,13,14,19,20;N056:13,14;N057:1,2,3,4,5,6;N059:3,4;N061:5,6
+D10|@ITC1
+D11|@ITC2
+D12|@ITC3
 D01|Test system accessibility for users with special needs|Examine whether software interface complies with standards and regulations so that the system can be used by people with special needs.
 D02|Use an application-specific interface|Understand and use interfaces particular to an application or use case.
 D03|Use experience map|Examine all the interactions and touchpoints people have with a product, brand or service. Determine key variables such as duration and frequency of every touchpoint.
@@ -5322,9 +6225,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -5335,6 +6250,9 @@ K07|Own assessment and learning plan kept current
 =2519-010|PRO|TECH|1330-014;1330-007|2519-011;2519-007;2519-006;2529-010|2512-016
 O|To perform tests in groups of system components, units or even applications, giving sound advice and results that can be used by developers, users and product owners.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,7,8,11,12,13,14,19,20;N056:1,2;N057:5,6,11,12,17,18;N059:1,2;N061:7,8
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Integrate system components|Select and use integration techniques and tools to plan and implement integration of hardware and software modules and components in a system.
 D02|Execute integration testing|Perform testing of system or software components grouped in multiple ways to evaluate their ability to interconnect, their interface and their ability to provide global functionality.
 D03|Manage system testing|Select, perform and track testings on software or hardware to detect system defects both within the integrated system units, the inter-assemblages and the system as a whole. Organize testings such as installation testing, security testing and graphical user interface testing.
@@ -5403,9 +6321,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -5416,6 +6346,9 @@ K07|Own assessment and learning plan kept current
 =2519-011|PRO|TECH|1330-014;1330-007|2519-007;2519-010;2519-006;2529-010|2512-016
 O|To perform testing activities and some test planning activities, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,7,8,11,12,13,14,19,20;N056:1,2;N057:5,6,7,8,11,12,15,16;N059:9,10;N061:7,8
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Manage system testing|Select, perform and track testings on software or hardware to detect system defects both within the integrated system units, the inter-assemblages and the system as a whole. Organize testings such as installation testing, security testing and graphical user interface testing.
 D02|Execute integration testing|Perform testing of system or software components grouped in multiple ways to evaluate their ability to interconnect, their interface and their ability to provide global functionality.
 D03|Monitor system performance|Measure system reliability and performance before, during and after component integration and during system operation and maintenance. Select and use performance monitoring tools and techniques, such as special software.
@@ -5486,9 +6419,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -5499,6 +6444,9 @@ K07|Own assessment and learning plan kept current
 =2519-012|PRO|TECH|1330-014;1330-007|2519-009;2519-007;2519-011;2511-022|2512-016
 O|To ensure compliance with requirements and strive for optimal usability within the software engineering cycle phases (analysis, design, implementation, and deployment), turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,11,12,13,14,19,20;N056:11,12;N057:1,2,3,4,5,6;N059:3,4,7,8,19,20;N061:5,6
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Use experience map|Examine all the interactions and touchpoints people have with a product, brand or service. Determine key variables such as duration and frequency of every touchpoint.
 D02|Create website wireframe|Develop an image or set of images that display the functional elements of a website or page, typically used for planning a website's functionality and structure.
 D03|Test for emotional patterns|Discern patterns in the emotions of individuals by using various tests in order to understand the causes of these emotions.
@@ -5571,9 +6519,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Satisfaction of developers, users and product owners
 K03|Benefits confirmed against cost
@@ -5584,6 +6544,9 @@ K07|Own assessment and learning plan kept current
 =2519-013|PRO|TECH|1330-014;1330-008|2512-011;2519-007;2512-002;3512-005|2512-016
 O|To check that software works as required, so that tested software, audits and quality reports meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,7,8,9,10,11,12,13,14,19,20;N056:5,6;N057:3,4,5,6,11,12;N059:3,4;N061:1,2
+D17|@ITC1
+D18|@ITC2
+D19|@ITC3
 D01|Write test cases from requirements
 D02|Run manual and automated tests
 D03|Report defects and confirm fixes
@@ -5665,9 +6628,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -5678,6 +6653,9 @@ K07|Own assessment and learning plan kept current
 =2519-014|PRO|TECH|1330-017;1330-014|2511-011;2519-015;2519-001;2511-022|2512-016
 O|To prepare examples and rate answers to improve AI models, so that tested software, audits and quality reports meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,13,14,19,20;N056:11,12;N057:1,2,3,4,5,6;N059:3,4,7,8,17,18,19,20;N061:1,2,5,6,9,10,12,19,20
+D17|@ITC1
+D18|@ITC2
+D19|@ITC3
 D01|Write examples and rate model answers
 D02|Apply guidelines to hard cases
 D03|Report bias and gaps in data
@@ -5752,9 +6730,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -5765,6 +6755,9 @@ K07|Own assessment and learning plan kept current
 =2519-015|PRO|SAFE|1213-010;1349-013|2519-014;2511-011;2511-019;2423-003|~No direct reports, guides assistants, juniors and project members
 O|To test AI systems for harmful or unreliable behaviour, so that tested software, audits and quality reports meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,11,12,13,14,19,20;N056:5,6;N057:3,4,11,12,17,18;N059:3,4;N061:1,2,7,8,9,10,12,19,20
+D17|@HSE1
+D18|@HSE2
+D19|@HSE3
 D01|Test models for harmful or unreliable behaviour
 D02|Design evaluations and safeguards
 D03|Publish findings and advise builders
@@ -5850,9 +6843,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SAFE
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -5863,6 +6868,9 @@ K07|Own assessment and learning plan kept current
 =2519-016|PRO|TECH|1330-014;1330-007|2512-004;2519-007;2519-013;3512-005|2512-016
 O|To automate office tasks with software robots, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N052:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N056:11,12;N057:11,12,15,16,17,18;N059:3,4,7,8,17,18,19,20;N061:13,14
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Map office tasks fit for robots
 D02|Build and schedule software robots
 D03|Handle exceptions and changes in screens
@@ -5937,9 +6945,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Defects found before release
 K02|Advice or solutions put into use
 K03|Satisfaction of developers, users and product owners
@@ -5950,6 +6970,9 @@ K07|Own assessment and learning plan kept current
 =2521-001|PRO|TECH|1330-014;1330-007|2521-003;2521-002;2521-004;2511-022|2512-016
 O|To test, implement and administer computer databases, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N054:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N057:9,10,11,12,17,18;N059:3,4,7,8,19,20
+D11|@ITC1
+D12|@ITC2
+D13|@ITC3
 D01|Create data models|Use specific techniques and methodologies to analyse the data requirements of an organization's business processes in order to create models for these data, such as conceptual, logical and physical models. These models have a specific structure and format.
 D02|Use scripting programming|Utilize specialized ICT tools to create computer code that is interpreted by the corresponding run-time environments in order to extend applications and automate common computer operations. Use programming languages which support this method such as Unix Shell scripts, JavaScript, Python and Ruby.
 D03|Interpret technical texts|Read and understand technical texts that provide information on how to perform a task, usually explained in steps.
@@ -6024,9 +7047,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Database availability and recovery tested
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -6037,6 +7072,9 @@ K07|Own assessment and learning plan kept current
 =2521-002|PRO|TECH|1330-014;1330-007|2521-005;2521-001;2521-003;3512-005|2512-016
 O|To specify the database's logical structure, processes, and information flows, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N054:1,2,3,4,5,6,9,10,11,12,13,14,15,16,17,18,19,20;N057:9,10,17,18;N059:3,4,7,8,19,20
+D10|@ITC1
+D11|@ITC2
+D12|@ITC3
 D01|Create data sets|Generate a collection of new or existing related data sets that are made up out of separate elements but can be manipulated as one unit.
 D02|Migrate existing data|Apply migration and conversion methods for existing data, in order to transfer or convert data between formats, storage or computer systems.
 D03|Perform data analysis|Collect data and statistics to test and evaluate in order to generate assertions and pattern predictions, with the aim of discovering useful information in a decision-making process.
@@ -6112,9 +7150,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Database availability and recovery tested
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -6125,6 +7175,9 @@ K07|Own assessment and learning plan kept current
 =2521-003|PRO|TECH|1330-014;1330-007|2521-001;2521-004;2521-002;2529-010|2512-016
 O|To program, implement and coordinate changes to computer databases based on their expertise of database management systems, so that databases, data models and backups meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N054:1,2,3,4,9,10,11,12,13,14,15,16,17,18,19,20;N057:9,10,11,12,13,14,17,18;N059:3,4,7,8,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Create data models|Use specific techniques and methodologies to analyse the data requirements of an organization's business processes in order to create models for these data, such as conceptual, logical and physical models. These models have a specific structure and format.
 D02|Perform backups|Implement backup procedures to backup data and systems to ensure permanent and reliable system operation. Execute data backups in order to secure information by copying and archiving to ensure integrity during system integration and after data loss occurrence.
 D03|Estimate duration of work|Produce accurate calculations on time necessary to fulfil future technical tasks based on past and present information and observations or plan the estimated duration of individual tasks in a given project.
@@ -6201,9 +7254,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Database availability and recovery tested
 K02|Advice or solutions put into use
 K03|Satisfaction of developers, analysts and system owners
@@ -6214,6 +7279,9 @@ K07|Own assessment and learning plan kept current
 =2521-004|PRO|TECH|1330-014;1330-007|2521-003;2521-001;2521-002;2529-010|2512-016
 O|To perform integration among different databases, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N054:1,2,5,6,9,10,11,12,13,14,15,16,19,20;N057:1,2;N059:3,4,7,8,19,20
+D11|@ITC1
+D12|@ITC2
+D13|@ITC3
 D01|Execute integration testing|Perform testing of system or software components grouped in multiple ways to evaluate their ability to interconnect, their interface and their ability to provide global functionality.
 D02|Use interface description language|Utilize specification language for describing interface connection among software components or programs in a programming-language-independent way. The languages which support this method are among others CORBA and WSDL.
 D03|Implement data warehousing techniques|Apply models and tools such as online analytical processing (OLAP) and Online transaction processing (OLTP), to integrate structured or unstructured data from sources, in order to create a central depository of historical and current data.
@@ -6288,9 +7356,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Database availability and recovery tested
 K02|Advice or solutions put into use
 K03|Satisfaction of developers, analysts and system owners
@@ -6301,6 +7381,9 @@ K07|Own assessment and learning plan kept current
 =2521-005|PRO|SUPP|1324-086;1324-080|2521-002;2521-003;2521-001;4322-002|~No direct reports, guides assistants, juniors and project members
 O|To be responsible for planning, connecting, designing, scheduling, and deploying data warehouse systems, so that databases, data models and backups meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N054:1,2,3,4,5,6,9,10,11,12,13,14,15,16,19,20;N057:9,10,17,18;N059:3,4,7,8,19,20
+D12|@SCM1
+D13|@SCM2
+D14|@SCM3
 D01|Create data sets|Generate a collection of new or existing related data sets that are made up out of separate elements but can be manipulated as one unit.
 D02|Migrate existing data|Apply migration and conversion methods for existing data, in order to transfer or convert data between formats, storage or computer systems.
 D03|Develop automated migration methods|Create automated transfer of ICT information between storage types, formats and systems to save human resources from performing the task manually.
@@ -6378,9 +7461,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@SUPP
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Database availability and recovery tested
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -6391,6 +7486,9 @@ K07|Own assessment and learning plan kept current
 =2522-001|PRO|TECH|1330-007;1330-014|2522-002;2522-003;2529-006;2511-022|2512-016
 O|To take responsibility for the upkeep, configuration, and reliable operation of computer and network systems, servers, workstations and peripheral devices, so that stable servers, accounts and configurations meet professional standards and real needs.
 *|M132:1,2;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N055:1,2,3,4,5,6,7,8,13,14;N056:1,2,9,10,11,12;N057:11,12,13,14;N058:1,2,5,6,11,12,17,18
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Manage system testing|Select, perform and track testings on software or hardware to detect system defects both within the integrated system units, the inter-assemblages and the system as a whole. Organize testings such as installation testing, security testing and graphical user interface testing.
 D02|Implement a virtual private network|Create an encrypted connection between private networks, such as different local networks of a company, over the internet to ensure that only authorized users can access it and that the data cannot be intercepted.
 D03|Monitor system performance|Measure system reliability and performance before, during and after component integration and during system operation and maintenance. Select and use performance monitoring tools and techniques, such as special software.
@@ -6464,9 +7562,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|System uptime and patches applied on time
 K02|Advice or solutions put into use
 K03|Satisfaction of users, network teams and vendors
@@ -6477,6 +7587,9 @@ K07|Own assessment and learning plan kept current
 =2522-002|PRO|TECH|1330-007;1330-014|2522-001;2523-002;3513-002;2529-010|2512-016
 O|To maintain operation of a reliable, secure, and efficient data communications network, including LAN, WAN, intranet, and internet, so that stable servers, accounts and configurations meet professional standards and real needs.
 *|M132:1,2,3,4;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N055:3,4,9,10,13,14,15,16,19,20;N056:1,2,13,14,17,18;N057:11,12;N058:3,4,9,10,11,12,17,18,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Maintain internet protocol configuration|Apply Internet Protocol Configuration (ipconfig) to gather data on Transmission Control Protocol/Internet Protocol (TCP/IP) configuration values in order to identify devices and their IP addresses.
 D02|Analyse network bandwidth requirements|Study the requirements on the transmission capacity of an ICT network or other telecommunication system.
 D03|Implement a virtual private network|Create an encrypted connection between private networks, such as different local networks of a company, over the internet to ensure that only authorized users can access it and that the data cannot be intercepted.
@@ -6554,9 +7667,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|System uptime and patches applied on time
 K02|Satisfaction of users, network teams and vendors
 K03|Benefits confirmed against cost
@@ -6567,6 +7692,9 @@ K07|Own assessment and learning plan kept current
 =2522-003|PRO|TECH|1330-014;1330-007|2514-001;2522-001;2511-016;2529-010|2512-016
 O|To tailor a computer system to the organization's and users' needs, turning knowledge into decisions that hold.
 *|M132:1,2,3,4;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N055:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N056:1,2,9,10,17,18;N057:9,10,17,18;N058:11,12,17,18
+D11|@ITC1
+D12|@ITC2
+D13|@ITC3
 D01|Integrate system components|Select and use integration techniques and tools to plan and implement integration of hardware and software modules and components in a system.
 D02|Develop automated migration methods|Create automated transfer of ICT information between storage types, formats and systems to save human resources from performing the task manually.
 D03|Migrate existing data|Apply migration and conversion methods for existing data, in order to transfer or convert data between formats, storage or computer systems.
@@ -6638,9 +7766,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|System uptime and patches applied on time
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -6651,6 +7791,9 @@ K07|Own assessment and learning plan kept current
 =2523-001|PRO|TECH|1330-014;1330-007|2523-004;2523-002;2523-003;2511-022|2512-016
 O|To ensure that the capacity of ICT services and ICT infrastructure is able to deliver agreed service level targets in a cost effective and timely manner, giving sound advice and results that can be used by users, telecom providers and security teams.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N057:11,12,15,16,17,18;N058:1,2,5,6,9,10,17,18,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Forecast workload|Predict and define workload needed to be done in a certain amount of time, and the time it would take to perform these tasks.
 D02|Perform business analysis|Evaluate the condition of a business on its own and in relation to the competitive business domain, performing research, placing data in context of the business' needs and determining areas of opportunity.
 D03|Perform resource planning|Estimate the expected input in terms of time, human and financial resources necessary to achieve the project objectives.
@@ -6726,9 +7869,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Network uptime and changes without fault
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -6739,6 +7894,9 @@ K07|Own assessment and learning plan kept current
 =2523-002|PRO|TECH|1330-007;1330-014|2523-003;2522-002;2523-004;2511-022|2512-016
 O|To design the topology and connectivity of ICT network such as hardware, infrastructure, communication and hardware components, so that network designs, links and capacity plans meet professional standards and real needs.
 *|M132:1,2,3,4;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N057:3,4,11,12,17,18;N058:1,2,3,4,5,6,7,8,9,10,11,12,17,18,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Maintain information network hardware|Assess the functionality and identify faults in the infrastructure of an information network, perform routine maintenance tasks which prevent failure and repair tasks in order to ensure permanent availability to system users.
 D02|Analyse network bandwidth requirements|Study the requirements on the transmission capacity of an ICT network or other telecommunication system.
 D03|Implement a virtual private network|Create an encrypted connection between private networks, such as different local networks of a company, over the internet to ensure that only authorized users can access it and that the data cannot be intercepted.
@@ -6818,9 +7976,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Network uptime and changes without fault
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -6831,6 +8001,9 @@ K07|Own assessment and learning plan kept current
 =2523-003|PRO|TECH|1330-007;1330-014|2523-002;2523-004;2522-002;3512-005|2512-016
 O|To implement, maintain and support computer networks, so that network designs, links and capacity plans meet professional standards and real needs.
 *|M132:1,2,3,4,5,6,15,16;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N057:1,2,11,12,13,14;N058:1,2,5,6,7,8,9,10,11,12,17,18,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Implement a virtual private network|Create an encrypted connection between private networks, such as different local networks of a company, over the internet to ensure that only authorized users can access it and that the data cannot be intercepted.
 D02|Analyse network configuration and performance|Analyse essential network data (e.g., router configuration files, routing protocols), network traffic capacity and performance characteristics of ICT networks, such as wide area network and local area network, that connect computers using cable or wireless connections and allow them to exchange data.
 D03|Develop automated migration methods|Create automated transfer of ICT information between storage types, formats and systems to save human resources from performing the task manually.
@@ -6908,9 +8081,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Network uptime and changes without fault
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -6921,6 +8106,9 @@ K07|Own assessment and learning plan kept current
 =2523-004|PRO|TECH|1330-014;1330-007|2523-003;2523-002;3513-003;2529-010|2512-016
 O|To design and run computer networks, giving sound advice and results that can be used by users, telecom providers and security teams.
 *|M132:1,2,3,4,5,6,11,12,13,14;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N057:11,12,15,16,17,18;N058:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20
+D17|@ITC1
+D18|@ITC2
+D19|@ITC3
 D01|Configure routers, switches and wireless
 D02|Monitor traffic and capacity
 D03|Secure and document the network
@@ -7016,9 +8204,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Network uptime and changes without fault
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -7029,6 +8229,9 @@ K07|Own assessment and learning plan kept current
 =2529-001|EXC|TECH|1120-002;1120-007|1330-015;1330-004;1330-005;1212-007|2529-008;2529-005
 O|To protect company and employee information against unauthorized access, creating lasting value for owners, staff and society.
 *|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N056:9,17;N057:1,3,5,7,9,11,13,15,17;N058:9,11,17;N082:1,3,5,7,9,13,17,19
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Establish an Information Security Management System|Design, apply, monitor and review an Information Security Management System (ISMS) that preserves the confidentiality, integrity and availability of information by applying a risk management process, and gives confidence to interested parties regarding the adequate management of such cybersecurity-related risks.
 D02|Lead disaster recovery exercises|Head exercises which educate people on what to do in case of an unforeseen disastrous event in the functioning or security of ICT systems, such as on recovery of data, protection of identity and information and which steps to take in order to prevent further problems.
 D03|Maintain plan for continuity of operations|Update methodology which contains steps to ensure that facilities of an organization are able to continue operating, in case of broad range of unforeseen events.
@@ -7119,9 +8322,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Threats detected and closed in time
 K02|Trust and satisfaction of system owners, users and investigators
 K03|Long-term financial strength and return on investment
@@ -7132,6 +8347,9 @@ K07|Successors ready for key roles
 =2529-002|PRO|TECH|1330-014;1330-007|2529-012;2529-007;2529-004;3512-005|2529-013
 O|To retrieve and analyse information from computers and other types of data storage devices, giving sound advice and results that can be used by system owners, users and investigators.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N056:11,12;N057:3,4,9,10,11,12,13,14,15,16,17,18;N058:1,2,5,6,9,10,11,12,15,16,17,18;N082:11,12
+D10|@ITC1
+D11|@ITC2
+D12|@ITC3
 D01|Gather data for forensic purposes|Collect protected, fragmented or corrupted data and other online communication. Document and present findings from this process.
 D02|Develop information security strategy|Create company strategy related to the safety and security of information in order to maximize information integrity, availability and data privacy.
 D03|Present evidence|Present evidence in a criminal or civil case to others, in a convincing and appropriate manner, in order to reach the right or most beneficial solution.
@@ -7208,9 +8426,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Threats detected and closed in time
 K02|Advice or solutions put into use
 K03|Satisfaction of system owners, users and investigators
@@ -7221,6 +8451,9 @@ K07|Own assessment and learning plan kept current
 =2529-003|PRO|TECH|1330-014;1330-007|2514-003;2529-004;2529-006;3512-005|2529-013
 O|To advise and implement solutions to control access to data and programs in embedded and connected systems, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N056:1,2;N057:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18;N058:9,10,11,12,17,18;N082:17,18
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Monitor system performance|Measure system reliability and performance before, during and after component integration and during system operation and maintenance. Select and use performance monitoring tools and techniques, such as special software.
 D02|Create flowchart diagram|Compose a diagram that illustrates systematic progress through a procedure or system using connecting lines and a set of symbols.
 D03|Interpret technical texts|Read and understand technical texts that provide information on how to perform a task, usually explained in steps.
@@ -7296,9 +8529,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Threats detected and closed in time
 K02|Work accepted at first review
 K03|Advice or solutions put into use
@@ -7309,6 +8554,9 @@ K07|Own assessment and learning plan kept current
 =2529-004|PRO|TECH|1330-014;1330-007|2529-011;2529-010;2529-003;3512-005|2529-013
 O|To perform security vulnerability assessments and penetration tests in accordance with industry-accepted methods and protocols, turning knowledge into decisions that hold.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N056:11,12;N057:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N058:9,10,11,12,17,18;N082:5,6,17,18
+D11|@ITC1
+D12|@ITC2
+D13|@ITC3
 D01|Execute social engineering tests|Perform simulated social engineering attacks to identify vulnerabilities in an organization's security posture. Social engineering tests may involve phishing emails, pretexting, or other forms of manipulation used by attackers to obtain sensitive information or unauthorized access to systems.
 D02|Manage system security|Analyse the critical assets of a company and identify weaknesses and vulnerabilities that lead to intrusion or attack. Apply security detection techniques. Understand cyber attack techniques and implement effective countermeasures.
 D03|Develop code exploits|Create and test software exploits in a controlled environment to uncover and check system bugs or vulnerabilities.
@@ -7385,9 +8633,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Threats detected and closed in time
 K02|Knowledge shared through guides, talks or coaching
 K03|Work accepted at first review
@@ -7398,6 +8658,9 @@ K07|Own assessment and learning plan kept current
 =2529-005|MGT|TECH|2529-001;1330-004|2529-008;1330-007;2519-005;1211-006|2519-004;2529-006;2529-004;2529-007
 O|To research, plan and develop models, policies, methods, techniques and tools that enhance an organization's cyber security, resilience and disaster recovery, so that protected systems, tests and incident reports meet targets for service, cost and safety.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N056:9,10;N057:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18;N058:3,4,9,10,17,18;N082:5,6,9,10,11,12,17,18,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Manage disaster recovery plans|Prepare, test and execute, when necessary, a plan of action to retrieve or compensate lost information system data.
 D02|Lead disaster recovery exercises|Head exercises which educate people on what to do in case of an unforeseen disastrous event in the functioning or security of ICT systems, such as on recovery of data, protection of identity and information and which steps to take in order to prevent further problems.
 D03|Manage system security|Analyse the critical assets of a company and identify weaknesses and vulnerabilities that lead to intrusion or attack. Apply security detection techniques. Understand cyber attack techniques and implement effective countermeasures.
@@ -7481,9 +8744,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Threats detected and closed in time
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -7494,6 +8769,9 @@ K07|Team members with a current assessment and learning plan
 =2529-006|PRO|TECH|1330-014;1330-007|2522-002;2522-001;2529-003;2529-010|2529-013
 O|To plan and carry out security measures to protect information and data from unauthorized access, deliberate attack, theft and corruption, so that protected systems, tests and incident reports meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N056:1,2,9,10;N057:3,4,9,10,11,12,13,14,15,16,17,18;N058:1,2,3,4,9,10,11,12,17,18;N082:17,18
+D10|@ITC1
+D11|@ITC2
+D12|@ITC3
 D01|Interpret technical texts|Read and understand technical texts that provide information on how to perform a task, usually explained in steps.
 D02|Manage keys for data protection|Select appropriate authentication and authorization mechanisms. Design, implement and troubleshoot key management and use. Design and implement a data encryption solution for data at rest and data in transit.
 D03|Manage cloud data and storage|Create and manage cloud data retention. Identify and implement data protection, encryption, and capacity planning needs.
@@ -7570,9 +8848,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Threats detected and closed in time
 K02|Satisfaction of system owners, users and investigators
 K03|Benefits confirmed against cost
@@ -7583,6 +8873,9 @@ K07|Own assessment and learning plan kept current
 =2529-007|PRO|TECH|1330-014;1330-007|2529-010;2529-006;2529-004;2511-022|2529-013
 O|To monitor and assess cybersecurity state systems, analysing, evaluating, and mitigating the impact of cybersecurity incidents, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N056:1,2,9,10,11,12;N057:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N058:11,12,15,16,17,18;N082:5,6,19,20
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Handle cybersecurity incidents|Detect, identify, analyze, and respond, to cybersecurity incidents in an organization's systems or network. It involves incident response plans such as intrusion detection systems, log analysis, and documenting detailed information about potential incidents.
 D02|Collect cyber defence data|Collect data for cyber defence using various data collection tools. Data may be gathered from a number of internal or external sources such as online trade records, DNS request logs, email servers' logs, digital communications packet capturing, deep web resources, etc.
 D03|Monitor system performance|Measure system reliability and performance before, during and after component integration and during system operation and maintenance. Select and use performance monitoring tools and techniques, such as special software.
@@ -7661,9 +8954,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Threats detected and closed in time
 K02|Agreed dates kept
 K03|Errors or gaps found by reviewers
@@ -7674,6 +8979,9 @@ K07|Own assessment and learning plan kept current
 =2529-008|MGT|TECH|2529-001;1330-004|2529-005;2519-005;1330-007;1324-091|2529-007;2529-010;2529-004;2529-006
 O|To identify, analyse, assess, estimate and mitigate cybersecurity-related risks of ICT infrastructures such as systems or services, and be accountable for people, cost, quality and results of the area.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N056:17,18;N057:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N058:9,10,11,12,17,18;N082:5,6,7,8,9,10,15,16,17,18
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Establish an Information Security Management System|Design, apply, monitor and review an Information Security Management System (ISMS) that preserves the confidentiality, integrity and availability of information by applying a risk management process, and gives confidence to interested parties regarding the adequate management of such cybersecurity-related risks.
 D02|Develop with cloud services|Write code that interacts with cloud services by using APIs, SDKs, and cloud CLI. Write code for serverless applications, translate functional requirements into application design, implement application design into application code.
 D03|Manage keys for data protection|Select appropriate authentication and authorization mechanisms. Design, implement and troubleshoot key management and use. Design and implement a data encryption solution for data at rest and data in transit.
@@ -7756,9 +9064,21 @@ L02|@L1
 L03|@L2
 L04|@L3
 L05|@L4
+L06|@L5
+L07|@L6
+L08|@L7
+L09|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Threats detected and closed in time
 K02|Spending against budget and savings confirmed
 K03|Injury rate and actions closed on time
@@ -7769,6 +9089,9 @@ K07|Team members with a current assessment and learning plan
 =2529-009|PRO|TECH|1330-014;1330-007|2511-011;2521-002;2511-014;2511-022|2529-013
 O|To integrate structured knowledge into computer systems (knowledge bases) in order to solve complex problems normally requiring a high level of human expertise or artificial intelligence methods, so that protected systems, tests and incident reports meet professional standards and real needs.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N056:1,2,13,14;N057:3,4,5,6,9,10,13,14,17,18;N058:1,2,11,12,17,18;N082:11,12
+D11|@ITC1
+D12|@ITC2
+D13|@ITC3
 D01|Manage business knowledge|Set up structures and distribution policies to enable or improve information exploitation using appropriate tools to extract, create and expand business mastery.
 D02|Create semantic trees|Create coherent lists and hierarchies of concepts and terms to ensure consistent indexing in knowledge organization systems.
 D03|Use markup languages|Utilize computer languages that are syntactically distinguishable from the text, to add annotations to a document, specify layout and process types of documents such as HTML.
@@ -7843,9 +9166,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Threats detected and closed in time
 K02|Benefits confirmed against cost
 K03|Agreed dates kept
@@ -7856,6 +9191,9 @@ K07|Own assessment and learning plan kept current
 =2529-010|PRO|TECH|1330-014;1330-007|2529-011;2529-006;2529-004;2511-022|2529-013
 O|To detect and stop attacks on systems, with integrity, evidence and good use of resources.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N056:9,10;N057:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N058:1,2,11,12,17,18;N082:17,18
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Watch alerts and hunt for threats
 D02|Contain incidents and close weaknesses
 D03|Report attack patterns to management
@@ -7928,9 +9266,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Threats detected and closed in time
 K02|Satisfaction of system owners, users and investigators
 K03|Benefits confirmed against cost
@@ -7941,6 +9291,9 @@ K07|Own assessment and learning plan kept current
 =2529-011|PRO|TECH|1330-014;1330-007|2529-004;2529-010;2519-011;2511-022|2529-013
 O|To test systems for weaknesses with permission, giving sound advice and results that can be used by system owners, users and investigators.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N056:17,18;N057:1,2,5,6,7,8,11,12,13,14,15,16,17,18;N058:1,2,5,6,9,10,11,12,17,18;N082:17,18
+D17|@ITC1
+D18|@ITC2
+D19|@ITC3
 D01|Agree scope and permission of tests
 D02|Attack systems as a real intruder would
 D03|Report weaknesses with fixes and retest
@@ -8019,9 +9372,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Threats detected and closed in time
 K02|Satisfaction of system owners, users and investigators
 K03|Benefits confirmed against cost
@@ -8032,6 +9397,9 @@ K07|Own assessment and learning plan kept current
 =2529-012|PRO|TECH|1330-014;1330-007|2529-002;2529-010;2529-004;3512-005|2529-013
 O|To recover and study digital evidence, giving sound advice and results that can be used by system owners, users and investigators.
 *|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N056:11,12;N057:7,8,11,12,13,14,15,16,17,18;N058:1,2,5,6,17,18;N082:9,10
+D14|@ITC1
+D15|@ITC2
+D16|@ITC3
 D01|Copy devices without changing evidence
 D02|Recover deleted files and trace activity
 D04|Write reports, sign affidavits, or give depositions for legal proceedings
@@ -8107,9 +9475,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Threats detected and closed in time
 K02|Errors or gaps found by reviewers
 K03|Knowledge shared through guides, talks or coaching
@@ -8120,6 +9500,9 @@ K07|Own assessment and learning plan kept current
 =2529-013|TRN|TECH|1330-014;1330-007|2512-016|~No direct reports
 O|To learn monitoring, access control and incident response, under guidance, until the work can be done without help.
 *|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N056:10;N057:2,4,8,10,12,14,16,18;N058:6,14,18;N079:2;N082:6,12,18
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Sort low-risk alerts with an analyst
 D02|Help to review access rights and patches
 D03|Write up lessons from practice incidents
@@ -8187,9 +9570,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Threats detected and closed in time
 K02|Mentor rating of skill, safety and conduct
 K03|Training stages passed on schedule

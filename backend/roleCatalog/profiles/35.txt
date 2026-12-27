@@ -1,6 +1,9 @@
 =3511-001|TEC|TECH|1330-014;1330-007|3511-002;2521-001;3511-003;2529-010|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To maintain computer operations within the data centre, so that running systems, backups and data jobs can be relied on.
 *|M132:1,2,3,4;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N055:13,14;N056:1,2,5,6,11,12,13,14,17,18;N058:1,2,5,6,9,10,11,12,17,18;N079:1,2
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Monitor system performance|Measure system reliability and performance before, during and after component integration and during system operation and maintenance. Select and use performance monitoring tools and techniques, such as special software.
 D02|Migrate existing data|Apply migration and conversion methods for existing data, in order to transfer or convert data between formats, storage or computer systems.
 D03|Integrate system components|Select and use integration techniques and tools to plan and implement integration of hardware and software modules and components in a system.
@@ -73,9 +76,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Jobs completed and uptime kept
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -86,6 +101,9 @@ K07|Own assessment and learning plan kept current
 =3511-002|TEC|TECH|1330-014;1330-007|3511-001;3511-003;3512-004;3512-005|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To run and watch computer systems, with proven methods and clear records.
 *|M132:1,2,3,4,5,6,13,14;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N055:3,4,13,14;N056:1,2,5,6,7,8,9,10,17,18;N058:1,2,3,4,5,6,7,8,9,10,11,12,17,18;N079:1,2
+D10|@ITC1
+D11|@ITC2
+D12|@ITC3
 D01|Watch servers, jobs and alerts
 D02|Run backups and restart services
 D03|Log incidents and call engineers
@@ -160,9 +178,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Jobs completed and uptime kept
 K02|Work accepted the first time
 K03|Repeat work needed after running backups and restart services
@@ -173,6 +203,9 @@ K07|Own assessment and learning plan kept current
 =3511-003|TEC|TECH|1330-014;1330-007|3511-002;3511-001;3514-002;2529-010|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To keep factory data systems running, keeping performance, safety and cost under control.
 *|M132:5,6,11,12,13,14,15,16;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N055:19,20;N056:1,2,3,4,5,6,7,8,9,10;N058:1,2,9,10,13,14;N079:1,2
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Keep machine data collection running
 D02|Check counters, tags and gateways
 D03|Correct wrong or missing production data
@@ -244,9 +277,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Jobs completed and uptime kept
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -257,6 +302,9 @@ K07|Own assessment and learning plan kept current
 =3512-001|TEC|TECH|3512-002;1330-014|3512-005;3512-004;3512-003;2511-022|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide technical assistance to computer users, answer questions or solve computer problems for clients via telephone or electronically, so that problems are found early and solved for good.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N056:1,2,7,8,9,10,13,14,17,18;N058:1,2,5,6,17,18;N062:11,12;N079:1,2
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Answer incoming calls|Respond to customers' inquiries and provide customers with appropriate information.
 D02|Perform escalation procedure|Assess situations in which a solution cannot be provided right away, and ensure that it is brought to the next levels of support.
 D03|Implement a virtual private network|Create an encrypted connection between private networks, such as different local networks of a company, over the internet to ensure that only authorized users can access it and that the data cannot be intercepted.
@@ -334,9 +382,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Requests solved at first contact
 K02|Repeat work needed after supporting ICT system users
 K03|Cost and time against the job plan
@@ -347,6 +407,9 @@ K07|Own assessment and learning plan kept current
 =3512-002|MGT|TECH|1330-004;1330-005|1330-007;1330-008;1330-018;1211-006|3512-001;3512-005;3512-004;3512-003
 O|To monitor the delivery of technical support services to clients according to the predefined deadlines, so that solved user problems and ready devices meet targets for service, cost and safety.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N056:3,4,7,8,9,10,13,14,17,18;N058:5,6,13,14,17,18;N062:11,12
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Supervise data entry|Supervise the entry of information such as addresses or names in a data storage and retrieval system via manual keying, electronic data transfer or by scanning.
 D02|Forecast workload|Predict and define workload needed to be done in a certain amount of time, and the time it would take to perform these tasks.
 D03|Perform project management|Manage and plan various resources, such as human resources, budget, deadline, results, and quality necessary for a specific project, and monitor the project's progress in order to achieve a specific goal within a set time and budget.
@@ -423,9 +486,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Requests solved at first contact
 K02|Staff engagement and turnover
 K03|Complaints and audit findings closed
@@ -436,6 +511,9 @@ K07|Team members with a current assessment and learning plan
 =3512-003|TEC|TECH|1330-014;1330-007|3512-004;3512-005;2529-004;2511-022|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To propose and implement necessary security updates and measures whenever is required, keeping performance, safety and cost under control.
 *|M132:1,2,3,4,5,6,13,14;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N056:1,2,9,10,11,12,13,14,15,16;N058:3,4,9,10,11,12,17,18;N062:11,12,17,18;N079:1,2
+D11|@ITC1
+D12|@ITC2
+D13|@ITC3
 D01|Set up cybersecurity training programmes|Design, develop and deliver educational activities (such as lectures and cyber ranges) to cover needs and/or raise awareness on cybersecurity.
 D02|Manage system security|Analyse the critical assets of a company and identify weaknesses and vulnerabilities that lead to intrusion or attack. Apply security detection techniques. Understand cyber attack techniques and implement effective countermeasures.
 D03|Integrate system components|Select and use integration techniques and tools to plan and implement integration of hardware and software modules and components in a system.
@@ -514,9 +592,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Requests solved at first contact
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -527,6 +617,9 @@ K07|Own assessment and learning plan kept current
 =3512-004|TEC|TECH|1330-014;1330-007|3512-005;3513-002;3512-003;2529-010|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To install, maintain, repair and operate information systems and any ICT related equipment (laptops, desktops, servers, tablets, smart phones, communications equipment, printers and any piece of computer related, so that problems are found early and solved for good.
 *|M132:1,2,5,6,9,10,11,12,13,14;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N056:1,2,3,4,5,6,9,10,17,18;N058:1,2,3,4,7,8,11,12,17,18;N062:11,12;N079:1,2
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Operate private branch exchange|Handle Private Branch Exchange (PBX), a telecommunication system within an organization that switches calls between users on local lines. At the same time the system allows all users to share external phone lines.
 D02|Use repair manuals|Apply the information, such as periodic maintenance charts, step by step repair instructions, troubleshooting information and overhaul procedures to perform routine maintenance and repairs.
 D03|Define firewall rules|Specify rules to govern a set of components aiming to limit access between groups of networks or a particular network and the internet.
@@ -600,9 +693,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Requests solved at first contact
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -613,6 +718,9 @@ K07|Own assessment and learning plan kept current
 =3512-005|TEC|TECH|1330-014;1330-007|3512-001;3512-004;3511-002;2511-022|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To solve computer problems of users, keeping performance, safety and cost under control.
 *|M132:5,6,11,12,13,14,15,16;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N056:1,2,3,4,5,6,7,8,9,10;N058:1,2,9,10,13,14;N062:9,10,11,12;N079:1,2
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Solve computer, printer and login problems
 D02|Install devices and software
 D03|Record tickets and repeat faults
@@ -684,9 +792,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Requests solved at first contact
 K02|Repeat work needed after installing devices and software
 K03|Cost and time against the job plan
@@ -694,9 +814,107 @@ K04|Own results within limits for service agreement, knowledge notes and user ra
 K05|Lower loss from repeat calls and unclear tickets in own work
 K06|Feedback from staff users, network teams and vendors
 K07|Own assessment and learning plan kept current
+=3512-006|SUV|TECH|1330-021|3123-030;2411-003;3411-015|2512-004;3512-005
+O|To lead a information technology team at work, share and check its tasks, and reach the target of each day safely and correctly.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:3,4,5,6,7,8,9,10,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12,19,20;N028:11,12;N031:9,10,15,16,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N052:13,14;N055:1,2,3,4,5,6,7,8,9,10;N056:1,2,5,6,9,10;N057:11,12,13,14,15,16,17,18;N058:1,2;N059:3,4;N062:11,12
+D07|@ITC1
+D08|@ITC2
+D09|@ITC3
+D01|Share the tasks of the day in the team|Match them with skill and load, and explain what matters today.
+D02|Check the work of the team while it is done|Correct early and confirm the result.
+D03|Help with difficult tasks in information technology|Show the way and stay until it works.
+D04|Train new members of the team|Explain the steps and check until they work alone.
+D05|Keep attendance, hours and records of the team|Check them before the end of the day.
+D06|Pass on problems and ideas of the team|Give facts and bring back the answer.
+X01|Leading a team at work|Sharing tasks, feedback, fairness and simple conflict solving.
+X02|Coaching on the job|Explain, show, let do and check.
+X03|ICT process quality models|The quality models for ICT services which address the maturity of the processes, the adoption of recommended practices and their definition and institutionalization that allow the organization to reliably and sustainably produce required outcomes. It includes models in a lot of ICT areas.
+X04|ICT system user requirements|The process intended to match user and organization's needs with system components and services, by taking into consideration the available technologies and the techniques required to elicit and specify requirements, interrogating users to establish symptoms of problem and analysing symptoms.
+X05|Information confidentiality|The mechanisms and regulations which allow for selective access control and guarantee that only authorized parties (people, processes, systems and devices) have access to data, the way to comply with confidential information and the risks of non-compliance.
+X06|Characteristics of services|The characteristics of a service that might include having acquired information about its application, function, features, use and support requirements.
+X07|ICT help platforms|The platforms for delivering help systems for operating systems.
+X08|Information security management|Threats, access control, protection of data, response to incidents and standards.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@TECH
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@TECH
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@TECH
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@TECH
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@TECH
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@TECH
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@TECH
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
+W01|@W1
+W02|@W2
+W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
+K01|Target of the team reached each day
+K02|Correct work at the first check
+K03|Tasks finished in the agreed time
+K04|Attendance and punctuality of the team
+K05|New members who work alone on time
 =3513-001|MGT|TECH|1330-004;1330-005|1330-007;1212-002;1324-091|3513-003;3513-002;2519-001
 O|To perform the planning, implementation and maintenance of data transmission networks, in line with strategy, budget and the law.
 *|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N057:1,2,5,6,11,12;N058:1,2,5,6,7,8,17,18,19,20
+D09|@ITC1
+D10|@ITC2
+D11|@ITC3
 D01|Perform risk analysis|Identify and assess factors that may jeopardize the success of a project or threaten the organization's functioning. Implement procedures to avoid or minimize their impact.
 D02|Present reports|Display results, statistics and conclusions to an audience in a transparent and straightforward way.
 D03|Write work-related reports|Compose work-related reports that support effective relationship management and a high standard of documentation and record keeping. Write and present results and conclusions in a clear and intelligible way so they are comprehensible to a non-expert audience.
@@ -767,9 +985,21 @@ L01|@L1
 L02|@L2
 L03|@L3
 L04|@L4
+L05|@L5
+L06|@L6
+L07|@L7
+L08|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Links restored within the target time
 K02|Complaints and audit findings closed
 K03|Spending against budget and savings confirmed
@@ -780,6 +1010,9 @@ K07|Team members with a current assessment and learning plan
 =3513-002|TEC|TECH|1330-007;1330-014|2522-002;3513-003;2523-002;2529-010|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To install, maintain and troubleshoot networks, data communications equipment and network installed devices such as printers and storage area networks, so that problems are found early and solved for good.
 *|M132:1,2,3,4,5,6,11,12,15,16;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N057:3,4,11,12,13,14;N058:1,2,3,4,5,6,7,8,9,10,11,12,17,18,19,20;N079:1,2
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Analyse network configuration and performance|Analyse essential network data (e.g., router configuration files, routing protocols), network traffic capacity and performance characteristics of ICT networks, such as wide area network and local area network, that connect computers using cable or wireless connections and allow them to exchange data.
 D02|Install signal repeaters|Set up and configure devices which enhance strength of signal of a communication channel to enable proper reception and reproduction in further places.
 D03|Maintain internet protocol configuration|Apply Internet Protocol Configuration (ipconfig) to gather data on Transmission Control Protocol/Internet Protocol (TCP/IP) configuration values in order to identify devices and their IP addresses.
@@ -853,9 +1086,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Links restored within the target time
 K02|Work accepted the first time
 K03|Repeat work needed after installing electronic communication equipment
@@ -866,6 +1111,9 @@ K07|Own assessment and learning plan kept current
 =3513-003|TEC|TECH|1330-007;1330-014|3513-002;2523-004;3512-005;2529-010|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To install and repair networks, so that installed and repaired networks can be relied on.
 *|M132:1,2,3,4,5,6,13,14,15,16;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N057:3,4,11,12,17,18;N058:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18;N079:1,2
+D17|@ITC1
+D18|@ITC2
+D19|@ITC3
 D01|Install cables, switches and access points
 D02|Test and trace network faults
 D03|Label and document connections
@@ -947,9 +1195,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Links restored within the target time
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -960,6 +1220,9 @@ K07|Own assessment and learning plan kept current
 =3514-001|TEC|TECH|1330-014;1330-007|3514-002;2513-005;3511-002;2511-022|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To deploy, maintain, monitor and support a web server to meet service requirements, keeping performance, safety and cost under control.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N053:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N079:1,2;N118:7,8,11,12,13,14;N126:1,2,5,6,15,16,19,20
+D11|@ITC1
+D12|@ITC2
+D13|@ITC3
 D01|Maintain responsive design|Ensure that the website runs on the latest technology and is multi-platform compatible and mobile-friendly.
 D02|Study website behaviour patterns|Research, analyse and optimize business results and user experience online through the use of tracking website metric tools.
 D03|Implement front-end website design|Develop website layout and enhance user experience based on provided design concepts.
@@ -1034,9 +1297,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Site availability and updates completed
 K02|Work accepted the first time
 K03|Repeat work needed after maintaining responsive design
@@ -1047,6 +1322,9 @@ K07|Own assessment and learning plan kept current
 =3514-002|TEC|TECH|1330-014;1330-007|3514-001;3511-002;3511-003;2511-022|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To keep websites running, so that available and up-to-date websites can be relied on.
 *|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N053:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N079:1,2;N118:1,2,5,6,13,14;N126:1,2
+D17|@ITC1
+D18|@ITC2
+D19|@ITC3
 D01|Update pages, links and plug-ins
 D02|Watch uptime and backups
 D03|Correct broken forms and slow pages
@@ -1134,9 +1412,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Site availability and updates completed
 K02|Work accepted the first time
 K03|Repeat work needed after updating pages, links and plug-ins
@@ -1221,9 +1511,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Repeat work needed after maintaining electronic equipment
 K03|Cost and time against the job plan
@@ -1306,9 +1608,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -1398,9 +1712,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Repeat work needed after setting up cameras
 K03|Cost and time against the job plan
@@ -1493,9 +1819,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Repeat work needed after managing performance light quality
 K03|Cost and time against the job plan
@@ -1593,9 +1931,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Work accepted the first time
 K03|Repeat work needed after interpreting artistic intentions
@@ -1670,9 +2020,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -1762,9 +2124,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Work accepted the first time
 K03|Repeat work needed after setting up sound equipment
@@ -1870,9 +2244,21 @@ G06|@G2
 G07|@G3
 G08|@G4
 G09|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -1956,9 +2342,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -2035,9 +2433,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -2142,9 +2552,21 @@ G07|@G2
 G08|@G3
 G09|@G4
 G10|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -2235,9 +2657,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -2323,9 +2757,21 @@ G04|@G2
 G05|@G3
 G06|@G4
 G07|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -2409,9 +2855,21 @@ G05|@G2
 G06|@G3
 G07|@G4
 G08|@CREA
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Programmes on air without interruption
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
@@ -2422,6 +2880,9 @@ K07|Own assessment and learning plan kept current
 =3522-001|TEC|TECH|1330-012|2522-001;3522-002;3511-002;2511-022|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To deploy, maintain and monitor a telecommunication system that provides interactions between data and voice communications, such as telephone, video conferencing, computer, and voicemail systems, with proven methods and clear records.
 *|M132:3,4,5,6,7,8,9,10,11,12,13,14,17,18;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N058:1,2,7,8,17,18;N079:1,2
+D12|@ITC1
+D13|@ITC2
+D14|@ITC3
 D01|Install monitors for process control|Plan and deploy a system of monitors for controlling specific processes in an organization or a system.
 D02|Manage system testing|Select, perform and track testings on software or hardware to detect system defects both within the integrated system units, the inter-assemblages and the system as a whole. Organize testings such as installation testing, security testing and graphical user interface testing.
 D03|Integrate system components|Select and use integration techniques and tools to plan and implement integration of hardware and software modules and components in a system.
@@ -2496,9 +2957,21 @@ G03|@G2
 G04|@G3
 G05|@G4
 G06|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Links commissioned and faults cleared
 K02|Cost and time against the job plan
 K03|Safety steps completed and recorded
@@ -2509,6 +2982,9 @@ K07|Own assessment and learning plan kept current
 =3522-002|TEC|TECH|1330-012|3522-001;3513-003;3513-002;3512-005|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To install and maintain telecom networks, so that problems are found early and solved for good.
 *|M132:5,6,7,8,9,10,11,12,15,16;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N058:1,2,5,6,17,18;N079:1,2
+D17|@ITC1
+D18|@ITC2
+D19|@ITC3
 D01|Splice and test fibre
 D02|Install masts, ducts and cabinets
 D03|Locate cuts and restore links
@@ -2584,9 +3060,21 @@ G02|@G2
 G03|@G3
 G04|@G4
 G05|@TECH
+L01|@L5
+L02|@L6
+L03|@L7
+L04|@L8
 W01|@W1
 W02|@W2
 W03|@W3
+M01|@M1
+M02|@M2
+M03|@M3
+M04|@M4
+M05|@M5
+M06|@M6
+M07|@M7
+M08|@M8
 K01|Links commissioned and faults cleared
 K02|Safety steps completed and recorded
 K03|Work accepted the first time
