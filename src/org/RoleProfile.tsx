@@ -5,6 +5,8 @@ import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { messageOf } from '../components/screen';
 import Sheet from '../components/Sheet';
 import RichTable from '../components/RichTable';
+import { IndustryButton, IndustrySheet, type VersionReader } from './RoleIndustry';
+import { SkillField, SkillGroups, type SkillReader } from './RoleSkills';
 import { CLASSES, GUIDE, GUIDE_KEYS, LEVELS, MAX_DUTIES, MIN_SECTIONS, SCALE, SECTIONS, SECTION_NO, TIES, className, levelName, sectionsOf, two, type DutyView, type Guide, type ProfileView, type Tie, type TiePlace } from '../shared/roleProfile';
 
 // The profile of a role: read as a card, walked through its reporting line, and written in one form.
@@ -28,6 +30,7 @@ export function ProfileCard({ p, onRole, ours, guide }: { p: ProfileView; onRole
             <button type='button' aria-expanded={on} onClick={() => setOpen(on ? open.filter((x) => x !== k) : [...open, k])} className='flex min-h-12 w-full items-center justify-between gap-3 px-3 text-left'><span className='min-w-0 font-semibold text-ink'><span className='mr-2 font-mono text-xs font-normal text-muted'>{SECTION_NO[k]}</span>{SECTIONS[k]}</span><span className='flex shrink-0 items-center gap-2 text-xs text-muted'>{p.parts[k].length}<ChevronDown className={`h-4 w-4 transition-transform ${on ? 'rotate-180' : ''}`} /></span></button>
             {on && <ul className='divide-y divide-line border-t border-line px-3'>{p.parts[k].map((d) => { const text = <><Code>{d.code}</Code><span className='block break-words font-semibold text-ink'>{d.title}</span>{d.detail && <span className='block break-words text-soft'>{d.detail}</span>}</>; return <li key={d.code}>{guide && k !== 'K' ? <button type='button' onClick={() => setItem({ k, d })} className='flex min-h-14 w-full items-center gap-3 py-2.5 text-left'><span className='min-w-0 flex-1 space-y-0.5'>{text}</span><ChevronRight className='h-4 w-4 shrink-0 text-muted' /></button> : <div className='space-y-0.5 py-2.5'>{text}</div>}</li>; })}</ul>}
         </section>; })}</div>
+        {p.skills && <SkillGroups skills={p.skills} />}
         {item && guide && <GuideSheet d={item.d} item={`${item.k}${two(item.d.n)}`} guide={guide} onClose={() => setItem(null)} />}
     </div>;
 }
@@ -45,21 +48,22 @@ export function AssessmentSheet({ code, name, read, onClose }: { code: string; n
     return <Sheet title={`Assessment, ${name}`} onClose={onClose}>{error && <Alert tone='error'>{error}</Alert>}{!data && !error && <Spinner />}{data && <div className='h-[70dvh]'><RichTable id='hr.universal.assessment' title='Assessment' fileName={`MEMS_assessment_${code}`} height='h-full' rows={data.rows} rowKey={(r) => r.code} mobileRecordFields={['code', 'title', 'kind', 'text']} empty='Nothing to assess yet.' columns={[{ key: 'code', label: 'Code', value: (r) => r.code }, { key: 'section', label: 'Section', value: (r) => r.section }, { key: 'duty', label: 'Responsibility code', value: (r) => r.duty, hidden: true }, { key: 'title', label: 'Responsibility', value: (r) => r.title }, { key: 'kind', label: 'Kind', value: (r) => r.kind }, { key: 'text', label: 'Text', value: (r) => r.text }, { key: 'answer', label: `Answer 0 to ${SCALE.length - 1}`, value: () => '' }, { key: 'note', label: 'Assessor note', value: () => '' }]} /></div>}</Sheet>;
 }
 
-export type ProfileReader = (code: string) => Promise<{ role: { code: string; name: string; description?: string }; profile: ProfileView | null }>;
+export type ProfileReader = (code: string) => Promise<{ role: { code: string; name: string; description?: string; versions?: boolean; /** Of an industry version: the role it comes from. */ general?: { code: string; name: string }; industry?: { key: string; title: string } }; profile: ProfileView | null }>;
 /** Loads a role and lets the reader walk from role to role and back. */
-export function ProfileWalk({ code, read, guide, table, ours, top, foot }: { code: string; read: ProfileReader; guide?: GuideReader; /** Reads the whole assessment of a role. */ table?: (code: string) => Promise<{ rows: AssessmentRow[] }>; ours?: Partial<Record<Tie, string[]>>; top?: ReactNode; foot?: ReactNode }) {
-    const [path, setPath] = useState([code]), [sheet, setSheet] = useState(false), now = path[path.length - 1]; useEffect(() => setPath([code]), [code]);
-    const { data, error } = useLoad(() => read(now), [now]), here = data?.role.code === now ? data : null;
+export function ProfileWalk({ code, read, guide, table, versions, ours, top, foot }: { code: string; read: ProfileReader; /** The industries of a senior role. */ versions?: VersionReader; guide?: GuideReader; /** Reads the whole assessment of a role. */ table?: (code: string) => Promise<{ rows: AssessmentRow[] }>; ours?: Partial<Record<Tie, string[]>>; top?: ReactNode; foot?: ReactNode }) {
+    const [path, setPath] = useState([code]), [sheet, setSheet] = useState(false), [industries, setIndustries] = useState(false), now = path[path.length - 1]; useEffect(() => setPath([code]), [code]);
+    const { data, error } = useLoad(() => read(now), [now]), here = data?.role.code === now ? data : null, senior = here && versions && (here.role.versions || here.role.general);
     return <div className='space-y-3 text-sm'>
         {path.length > 1 && <button type='button' onClick={() => setPath(path.slice(0, -1))} className='flex min-h-11 items-center gap-2 text-left font-semibold text-brand'><ArrowLeft className='h-4 w-4 shrink-0' /> Back</button>}
         {path.length > 1 && here && <div><p className='text-base font-semibold text-ink'>{here.role.name}</p><p className='text-xs text-soft'>{here.role.code}</p></div>}
         {path.length === 1 && top}{error && <Alert tone='error'>{error}</Alert>}{!here && !error && <Spinner />}
+        {senior && <IndustryButton industry={here.role.industry?.title} onClick={() => setIndustries(true)} />}{senior && industries && <IndustrySheet code={here.role.general?.code ?? now} now={now} read={versions} onClose={() => setIndustries(false)} onPick={(v) => { setIndustries(false); if (v.code !== now) setPath([...path, v.code]); }} />}
         {here && (here.profile ? <>{table && <Button variant='secondary' className='w-full' onClick={() => setSheet(true)}><ClipboardCheck className='h-4 w-4' /> Assessment as a table</Button>}<ProfileCard key={now} p={here.profile} guide={guide} ours={path.length === 1 ? ours : undefined} onRole={(c) => setPath([...path, c])} />{sheet && table && <AssessmentSheet code={now} name={here.role.name} read={table} onClose={() => setSheet(false)} />}</> : <p className='text-soft'>This role has no profile yet.</p>)}
         {path.length === 1 && here && foot}
     </div>;
 }
-export function ProfileSheet({ code, title, read, guide, table, ours, onClose }: { code: string; title: string; read: ProfileReader; guide?: GuideReader; table?: (code: string) => Promise<{ rows: AssessmentRow[] }>; ours?: Partial<Record<Tie, string[]>>; onClose: () => void }) {
-    return <Sheet title={title} onClose={onClose}><ProfileWalk code={code} read={read} guide={guide} table={table} ours={ours} /></Sheet>;
+export function ProfileSheet({ code, title, read, guide, table, versions, ours, onClose }: { code: string; title: string; read: ProfileReader; versions?: VersionReader; guide?: GuideReader; table?: (code: string) => Promise<{ rows: AssessmentRow[] }>; ours?: Partial<Record<Tie, string[]>>; onClose: () => void }) {
+    return <Sheet title={title} onClose={onClose}><ProfileWalk code={code} read={read} guide={guide} table={table} versions={versions} ours={ours} /></Sheet>;
 }
 
 // ----- Writing -----
@@ -71,13 +75,13 @@ export const EMPTY_DRAFT: ProfileDraft = { level: '', cls: '', objective: '', pa
 let made = 0; const newId = () => `d${++made}`;
 /** `fresh` fills a new role from another one, so its responsibilities get numbers of their own. */
 export const draftOf = (p: ProfileView | null, fresh = false): ProfileDraft => (p ? { ...p, parts: Object.fromEntries(Object.entries(p.parts).map(([k, l]) => [k, l.map((d) => ({ id: newId(), n: fresh ? 0 : d.n, title: d.title, detail: d.detail, raw: d.raw, changed: false, own: d.own }))])) } : EMPTY_DRAFT);
-export const draftBody = (d: ProfileDraft) => ({ level: d.level, cls: d.cls, objective: d.objective, up: d.up, peer: d.peer, down: d.down, parts: Object.fromEntries(Object.entries(d.parts).map(([k, l]) => [k, l.map((x) => ({ n: x.n, raw: x.raw, ...(x.changed ? { title: x.title, detail: x.detail } : {}), ...(x.own ? { own: x.own } : {}) }))])) });
+export const draftBody = (d: ProfileDraft) => ({ level: d.level, cls: d.cls, objective: d.objective, up: d.up, peer: d.peer, down: d.down, ...(d.skills ? { skills: d.skills.map((s) => s.code) } : {}), parts: Object.fromEntries(Object.entries(d.parts).map(([k, l]) => [k, l.map((x) => ({ n: x.n, raw: x.raw, ...(x.changed ? { title: x.title, detail: x.detail } : {}), ...(x.own ? { own: x.own } : {}) }))])) });
 const filled = (d: ProfileDraft) => Object.keys(SECTIONS).filter((k) => k !== 'K' && d.parts[k]?.length).length;
 /** What is still missing, in words. Empty when the profile can be saved. */
 export const draftMissing = (d: ProfileDraft) => (!d.level ? 'Choose the level' : !d.cls ? 'Choose the technical classification' : d.objective.trim().length < 20 ? 'Describe the objective' : !d.up.length ? 'Give whom this role reports to' : !d.parts.D?.length ? 'Give the key duties' : filled(d) < MIN_SECTIONS ? `Fill ${MIN_SECTIONS - filled(d)} more sections` : '');
 export type RoleFinder = (q: string) => Promise<Array<{ code: string; name: string; level?: string }>>;
 
-export function ProfileFields({ d, put, find, code = '', guide }: { d: ProfileDraft; put: (p: Partial<ProfileDraft>) => void; find: RoleFinder; /** The role being changed, empty for a new one. */ code?: string; guide?: GuideReader }) {
+export function ProfileFields({ d, put, find, code = '', guide, skills }: { /** Reads the HR skills catalog. */ skills?: SkillReader; d: ProfileDraft; put: (p: Partial<ProfileDraft>) => void; find: RoleFinder; /** The role being changed, empty for a new one. */ code?: string; guide?: GuideReader }) {
     const [tie, setTie] = useState<Tie | null>(null), [open, setOpen] = useState(''), [item, setItem] = useState<{ k: string; x: DutyDraft } | null>(null), setPart = (k: string, l: DutyDraft[]) => put({ parts: { ...d.parts, [k]: l } });
     return <>
         <SelectField label='Level *' hint={d.level ? LEVELS[d.level].about : undefined} value={d.level} onChange={(e) => put({ level: e.target.value })}><option value=''>Choose</option>{Object.entries(LEVELS).map(([k, l]) => <option key={k} value={k}>{l.name}</option>)}</SelectField>
@@ -89,6 +93,7 @@ export function ProfileFields({ d, put, find, code = '', guide }: { d: ProfileDr
             <button type='button' aria-expanded={on} onClick={() => setOpen(on ? '' : k)} className='flex min-h-12 w-full items-center justify-between gap-3 px-3 text-left'><span className='min-w-0 font-semibold text-ink'><span className='mr-2 font-mono text-xs font-normal text-muted'>{SECTION_NO[k]}</span>{l}{k === 'D' ? ' *' : ''}</span><span className='flex shrink-0 items-center gap-2 text-xs text-muted'>{mine.length}<ChevronDown className={`h-4 w-4 transition-transform ${on ? 'rotate-180' : ''}`} /></span></button>
             {on && <div className='border-t border-line px-3 pb-3'><ul className='divide-y divide-line'>{mine.map((x) => <li key={x.id}><button type='button' onClick={() => setItem({ k, x })} className='flex min-h-12 w-full items-center gap-3 py-2 text-left'><span className='min-w-0 flex-1 break-words text-ink'>{x.n > 0 && <span className='mr-2 font-mono text-xs text-muted'>{two(x.n)}</span>}{x.title}</span><Pencil className='h-4 w-4 shrink-0 text-muted' /></button></li>)}</ul>{mine.length < MAX_DUTIES && <Button variant='secondary' className='mt-2 w-full' onClick={() => setItem({ k, x: { id: newId(), n: 0, title: '', detail: '', raw: '', changed: true } })}><Plus className='h-4 w-4' /> {k === 'K' ? 'Measure' : 'Responsibility'}</Button>}</div>}
         </section>; })}</div>
+        {skills && <SkillField value={d.skills ?? []} read={skills} onChange={(v) => put({ skills: v })} />}
         {item && <DutySheet k={item.k} x={item.x} code={code} guide={guide} taken={(d.parts[item.k] ?? []).filter((y) => y.id !== item.x.id).map((y) => y.title.toLowerCase())} onClose={() => setItem(null)} onDone={(v) => { const l = d.parts[item.k] ?? []; setPart(item.k, !v ? l.filter((y) => y.id !== item.x.id) : l.some((y) => y.id === v.id) ? l.map((y) => (y.id === v.id ? v : y)) : [...l, v]); setItem(null); }} />}
         {tie && <TiePicker title={TIES[tie]} value={d[tie]} find={find} onClose={() => setTie(null)} onDone={(v) => { put({ [tie]: v }); setTie(null); }} />}
     </>;

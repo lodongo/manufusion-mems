@@ -1,5 +1,6 @@
 =2310-001|PRO|EDUC|1345-011;1345-002|2310-017;2310-036;2310-016;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, which is predominantly academic in nature, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,11,12,19,20;N100:3,4,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:7,8,9,10,15,16,17,18
 D01|Teach in academic or vocational contexts|Instruct students in the theory and practice of academic or vocational subjects, transferring the content of own and others' research activities.
 D02|Assist students in their learning|Support and coach students in their work, give learners practical support and encouragement.
 D03|Assess students|Evaluate the students' (academic) progress, achievements, course knowledge and skills through assignments, tests, and examinations. Diagnose their needs and track their progress, strengths, and weaknesses. Formulate a summative statement of the goals the student achieved.
@@ -88,6 +89,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-002|PRO|EDUC|1345-011;1345-002|2310-017;2310-001;2310-023;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, anthropology, which is predominantly academic in nature, giving sound advice and results that can be used by students, faculty colleagues and research partners.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in anthropology in simple steps|Build each lesson in anthropology on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for anthropology|Select sources, equipment and tasks for anthropology that are correct, current and right for the age and level of the learners.
 D03|Teach human cultures, kinship and field methods with real case studies
@@ -184,6 +186,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-003|PRO|EDUC|1345-011;1345-002|2310-017;2310-016;2310-005;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, archaeology, which is predominantly academic in nature, giving sound advice and results that can be used by students, faculty colleagues and research partners.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in archaeology in simple steps|Build each lesson in archaeology on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for archaeology|Select sources, equipment and tasks for archaeology that are correct, current and right for the age and level of the learners.
 D03|Teach excavation, dating and heritage care through field schools
@@ -280,6 +283,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-004|PRO|EDUC|1345-011;1345-002|2310-017;2310-016;2310-005;2622-002|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, architecture, which is predominantly academic in nature, giving sound advice and results that can be used by students, faculty colleagues and research partners.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:3,4,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,17,18
 D01|Explain difficult ideas in architecture in simple steps|Build each lesson in architecture on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for architecture|Select sources, equipment and tasks for architecture that are correct, current and right for the age and level of the learners.
 D03|Teach design studio, structures and building history and review student projects
@@ -377,6 +381,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-005|PRO|EDUC|1345-011;1345-002|2310-016;2310-017;2310-001;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, art studies, which is predominantly academic in nature, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,15,16,17,18
 D01|Explain difficult ideas in art studies in simple steps|Build each lesson in art studies on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for art studies|Select sources, equipment and tasks for art studies that are correct, current and right for the age and level of the learners.
 D03|Teach history and theory of art and lead gallery visits
@@ -474,6 +479,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-006|PRO|EDUC|1345-011;1345-002|2310-001;2310-017;2310-016;2359-008|2330-020
 O|To share university or college lecturers' academic workload, specifically the provision of lectures to students, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:11,12,15,16,19,20;N100:1,2,3,4,5,6,9,10,11,12;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:9,10,17,18
 D01|Teach university class|Instruct university students in the theory and practice of a certain subject or field taught by an assistant lecturer or professor with the aim of enriching their knowledge.
 D02|Provide assistance to lecturer|Assist the lecturer or professor by doing several educational tasks including helping with the preparation of lessons or the grading of students. Support the professor with academic and scientific research.
 D03|Teach in academic or vocational contexts|Instruct students in the theory and practice of academic or vocational subjects, transferring the content of own and others' research activities.
@@ -567,6 +573,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-007|PRO|EDUC|1345-011;1345-002|2310-017;2310-001;2310-040;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, biology, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,15,16,17,18
 D01|Explain difficult ideas in biology in simple steps|Build each lesson in biology on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for biology|Select sources, equipment and tasks for biology that are correct, current and right for the age and level of the learners.
 D03|Teach cells, genetics and ecology with microscope and field practicals
@@ -664,6 +671,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-008|PRO|EDUC|1345-011;1345-002|2310-017;2310-023;2310-011;2622-002|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, business, which is predominantly academic in nature, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in business in simple steps|Build each lesson in business on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for business|Select sources, equipment and tasks for business that are correct, current and right for the age and level of the learners.
 D03|Teach markets, accounts and enterprise through company cases
@@ -761,6 +769,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-009|PRO|EDUC|1345-011;1345-002|2310-017;2310-040;2310-019;2622-002|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, chemistry, which is predominantly academic in nature, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,15,16,19,20;N100:3,4,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,15,16,17,18
 D01|Explain difficult ideas in chemistry in simple steps|Build each lesson in chemistry on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for chemistry|Select sources, equipment and tasks for chemistry that are correct, current and right for the age and level of the learners.
 D03|Teach reactions, analysis and laboratory safety through experiments
@@ -858,6 +867,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-010|PRO|EDUC|1345-011;1345-002|2310-027;2310-016;2310-017;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, classical languages, which is predominantly academic in nature, giving sound advice and results that can be used by students, faculty colleagues and research partners.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in classical languages in simple steps|Build each lesson in classical languages on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for classical languages|Select sources, equipment and tasks for classical languages that are correct, current and right for the age and level of the learners.
 D03|Teach Latin, Greek or other ancient languages through original texts
@@ -955,6 +965,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-011|PRO|EDUC|1345-011;1345-002|2310-017;2310-022;2310-001;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, communications, which is predominantly academic in nature, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:3,4,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:7,8,9,10,13,14,15,16,17,18
 D01|Explain difficult ideas in communications in simple steps|Build each lesson in communications on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for communications|Select sources, equipment and tasks for communications that are correct, current and right for the age and level of the learners.
 D03|Teach media, speech and public communication with practical assignments
@@ -1052,6 +1063,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-012|PRO|EDUC|1345-011;1345-002|2310-017;2310-040;2310-001;2622-002|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, computer science, which is predominantly academic in nature, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,15,16,17,18
 D01|Explain difficult ideas in computer science in simple steps|Build each lesson in computer science on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for computer science|Select sources, equipment and tasks for computer science that are correct, current and right for the age and level of the learners.
 D03|Teach algorithms, programming and systems through coded projects
@@ -1150,6 +1162,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-013|PRO|EDUC|1345-011;1345-002|2310-017;2310-016;2310-026;2622-002|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, dentistry, which is predominantly academic in nature, giving sound advice and results that can be used by students, faculty colleagues and research partners.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:1,2,13,14,19,20;N100:3,4,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,17,18
 D01|Explain difficult ideas in dentistry in simple steps|Build each lesson in dentistry on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for dentistry|Select sources, equipment and tasks for dentistry that are correct, current and right for the age and level of the learners.
 D03|Teach tooth anatomy, restoration and patient care in the training clinic
@@ -1248,6 +1261,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-014|PRO|EDUC|1345-011;1345-002|2310-017;2310-040;2310-013;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, earth science, which is predominantly academic in nature, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:3,4,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,17,18
 D01|Explain difficult ideas in earth science in simple steps|Build each lesson in earth science on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for earth science|Select sources, equipment and tasks for earth science that are correct, current and right for the age and level of the learners.
 D03|Teach rocks, climate and earth processes with maps and field trips
@@ -1344,6 +1358,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-015|PRO|EDUC|1345-011;1345-002|2310-017;2310-001;2310-016;2359-008|2330-020
 O|To instruct students in their own specialized field of study, economics, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,15,16,17,18
 D01|Explain difficult ideas in economics in simple steps|Build each lesson in economics on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for economics|Select sources, equipment and tasks for economics that are correct, current and right for the age and level of the learners.
 D03|Teach markets, growth and public finance with current data
@@ -1440,6 +1455,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-016|PRO|EDUC|1345-011;1345-002|2310-005;2310-017;2310-001;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, education studies, so they can become teachers themselves, giving sound advice and results that can be used by students, faculty colleagues and research partners.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:7,8,17,18
 D01|Explain difficult ideas in education studies in simple steps|Build each lesson in education studies on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for education studies|Select sources, equipment and tasks for education studies that are correct, current and right for the age and level of the learners.
 D03|Teach learning theory, lesson design and school practice
@@ -1537,6 +1553,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-017|PRO|EDUC|1345-011;1345-002|2310-001;2310-040;2310-026;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, engineering, which is predominantly academic in nature, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:3,4,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:7,8,17,18
 D01|Explain difficult ideas in engineering in simple steps|Build each lesson in engineering on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for engineering|Select sources, equipment and tasks for engineering that are correct, current and right for the age and level of the learners.
 D03|Teach design, mechanics and materials through laboratory and design projects
@@ -1635,6 +1652,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-018|PRO|EDUC|1345-011;1345-002|2310-028;2310-030;2310-017;2359-008|2330-020
 O|To educate students in specific theory and, primarily, practice-based fine arts courses at a specialized fine arts school or conservatory at a higher education level, including drawing, painting and sculpturing, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:11,12,13,14,19,20;N100:1,2,3,4,9,10,11,12,17,18;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:7,8,15,16
 D01|Explain difficult ideas in fine arts in simple steps|Build each lesson in fine arts on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for fine arts|Select sources, equipment and tasks for fine arts that are correct, current and right for the age and level of the learners.
 D03|Teach drawing, painting and sculpture in the studio and hold open reviews
@@ -1731,6 +1749,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-019|PRO|EDUC|1345-011;1345-002|2310-017;2310-040;2310-001;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, food science, which is predominantly academic in nature, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in food science in simple steps|Build each lesson in food science on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for food science|Select sources, equipment and tasks for food science that are correct, current and right for the age and level of the learners.
 D03|Teach food chemistry, hygiene and processing in the pilot kitchen
@@ -1828,6 +1847,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-020|PRO|EDUC|1345-011;1345-002|2310-017;2310-026;2310-029;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of healthcare, which is predominantly academic in nature, as specialist in healthcare specialist, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:1,2,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in healthcare specialist in simple steps|Build each lesson in healthcare specialist on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for healthcare specialist|Select sources, equipment and tasks for healthcare specialist that are correct, current and right for the age and level of the learners.
 D03|Teach clinical skills of the specialty by simulation and supervised practice
@@ -1926,6 +1946,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-021|PRO|EDUC|1345-011;1345-002|2310-017;2310-023;2310-011;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, history, which is predominantly academic in nature, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in history in simple steps|Build each lesson in history on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for history|Select sources, equipment and tasks for history that are correct, current and right for the age and level of the learners.
 D03|Teach past events and how to judge sources and different viewpoints
@@ -2022,6 +2043,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-022|PRO|EDUC|1345-011;1345-002|2310-011;2310-016;2310-017;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, journalism and media, which is predominantly academic in nature, giving sound advice and results that can be used by students, faculty colleagues and research partners.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:3,4,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:1,2,7,8,9,10,13,14,17,18
 D01|Explain difficult ideas in journalism in simple steps|Build each lesson in journalism on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for journalism|Select sources, equipment and tasks for journalism that are correct, current and right for the age and level of the learners.
 D03|Teach reporting, checking and press law in a student newsroom
@@ -2118,6 +2140,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-023|PRO|EDUC|1345-011;1345-002|2310-017;2310-001;2310-011;2622-002|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, law, which is predominantly academic in nature, giving sound advice and results that can be used by students, faculty colleagues and research partners.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:1,2,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in law in simple steps|Build each lesson in law on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for law|Select sources, equipment and tasks for law that are correct, current and right for the age and level of the learners.
 D03|Teach legal reasoning, cases and mock trials
@@ -2215,6 +2238,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-024|PRO|EDUC|1345-011;1345-002|2310-017;2310-001;2310-023;2622-002|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, linguistics, which is predominantly academic in nature, giving sound advice and results that can be used by students, faculty colleagues and research partners.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in linguistics in simple steps|Build each lesson in linguistics on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for linguistics|Select sources, equipment and tasks for linguistics that are correct, current and right for the age and level of the learners.
 D03|Teach sound, grammar and meaning of language with real recordings
@@ -2312,6 +2336,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-025|PRO|EDUC|1345-011;1345-002|2310-017;2310-034;2310-011;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, mathematics, which is predominantly academic in nature, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,15,16,17,18
 D01|Explain difficult ideas in mathematics in simple steps|Build each lesson in mathematics on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for mathematics|Select sources, equipment and tasks for mathematics that are correct, current and right for the age and level of the learners.
 D03|Teach proof, calculation and problem solving step by step
@@ -2409,6 +2434,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-026|PRO|EDUC|1345-011;1345-002|2310-017;2310-001;2310-032;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, medicine, which is predominantly academic in nature, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:1,2,11,12,19,20;N100:3,4,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:7,8,15,16,17,18
 D01|Explain difficult ideas in medicine in simple steps|Build each lesson in medicine on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for medicine|Select sources, equipment and tasks for medicine that are correct, current and right for the age and level of the learners.
 D03|Teach diagnosis and treatment at the bedside and in simulation
@@ -2506,6 +2532,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-027|PRO|EDUC|1345-011;1345-002|2310-017;2310-010;2310-001;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, modern languages, which is predominantly academic in nature, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,15,16,17,18
 D01|Explain difficult ideas in modern languages in simple steps|Build each lesson in modern languages on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for modern languages|Select sources, equipment and tasks for modern languages that are correct, current and right for the age and level of the learners.
 D03|Teach speaking, reading and culture of living languages
@@ -2602,6 +2629,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-028|PRO|EDUC|1345-011;1345-002|2354-001;2330-014;2310-018;2359-008|2330-020
 O|To educate students in specific theory and, primarily, practice-based music courses at a specialized music school or conservatory at a higher education level, including musical instruments and vocal training, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,11,12,13,14;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in music in simple steps|Build each lesson in music on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for music|Select sources, equipment and tasks for music that are correct, current and right for the age and level of the learners.
 D03|Teach instrument, theory and ensemble playing and prepare concerts
@@ -2696,6 +2724,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-029|PRO|EDUC|1345-011;1345-002|2310-017;2310-001;2310-026;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, nursing, which is predominantly academic in nature, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:3,4,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:7,8,17,18
 D01|Explain difficult ideas in nursing in simple steps|Build each lesson in nursing on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for nursing|Select sources, equipment and tasks for nursing that are correct, current and right for the age and level of the learners.
 D03|Teach nursing assessment, care and ethics in class and on wards
@@ -2795,6 +2824,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-030|PRO|EDUC|1345-011;1345-002|2310-031;2310-028;2310-018;2622-002|2330-020
 O|To educate students in specific theory and, primarily, practice-based dance courses at a specialized dance school or conservatory at a higher education level, giving sound advice and results that can be used by students, faculty colleagues and research partners.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:3,4,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:9,10,17,18
 D01|Teach technique, rhythm and choreography with care for the body
 D02|Teach dance|Instruct students in the theory and practice of dance, recreationally or with the aim of assisting them in pursuing a future career in this field.
 D03|Compile course material|Write, select or recommend a syllabus of learning material for the students enrolled in the course.
@@ -2889,6 +2919,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-031|PRO|EDUC|1345-011;1345-002|2310-030;2310-018;2310-028;2359-008|2330-020
 O|To educate students in specific theory and, primarily, practice-based theatre courses at a specialized theatre, or acting, school or conservatory at a higher education level, as specialist in performing arts theatre, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:11,12,13,14,19,20;N100:1,2,3,4,9,10,11,12,17,18;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,19,20;N120:17,18
 D01|Explain difficult ideas in performing arts theatre in simple steps|Build each lesson in performing arts theatre on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for performing arts theatre|Select sources, equipment and tasks for performing arts theatre that are correct, current and right for the age and level of the learners.
 D03|Teach acting, voice and stage craft and direct student plays
@@ -2986,6 +3017,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-032|PRO|EDUC|1345-011;1345-002|2310-017;2310-026;2310-001;2622-002|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, pharmacy, which is predominantly academic in nature, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in pharmacy in simple steps|Build each lesson in pharmacy on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for pharmacy|Select sources, equipment and tasks for pharmacy that are correct, current and right for the age and level of the learners.
 D03|Teach medicine action, preparation and patient advice
@@ -3084,6 +3116,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-033|PRO|EDUC|1345-011;1345-002|2310-017;2310-001;2310-023;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, philosophy, which is predominantly academic in nature, giving sound advice and results that can be used by students, faculty colleagues and research partners.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:3,4,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in philosophy in simple steps|Build each lesson in philosophy on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for philosophy|Select sources, equipment and tasks for philosophy that are correct, current and right for the age and level of the learners.
 D03|Teach logic, ethics and critical discussion
@@ -3180,6 +3213,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-034|PRO|EDUC|1345-011;1345-002|2310-017;2310-001;2310-025;2622-002|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, physics, which is predominantly academic in nature, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,15,16,17,18
 D01|Explain difficult ideas in physics in simple steps|Build each lesson in physics on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for physics|Select sources, equipment and tasks for physics that are correct, current and right for the age and level of the learners.
 D03|Teach motion, energy and electricity through experiments
@@ -3277,6 +3311,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-035|PRO|EDUC|1345-011;1345-002|2310-017;2310-016;2310-005;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, politics, which is predominantly academic in nature, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in politics in simple steps|Build each lesson in politics on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for politics|Select sources, equipment and tasks for politics that are correct, current and right for the age and level of the learners.
 D03|Teach government, institutions and international relations with debate
@@ -3374,6 +3409,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-036|PRO|EDUC|1345-011;1345-002|2310-017;2310-001;2310-023;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, psychology, which is predominantly academic in nature, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:3,4,5,6,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in psychology in simple steps|Build each lesson in psychology on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for psychology|Select sources, equipment and tasks for psychology that are correct, current and right for the age and level of the learners.
 D03|Teach behaviour, research methods and ethics with small experiments
@@ -3471,6 +3507,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-037|PRO|EDUC|1345-011;1345-002|2310-016;2310-005;2310-017;2622-002|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, theology, which is predominantly academic in nature, as specialist in religious studies, giving sound advice and results that can be used by students, faculty colleagues and research partners.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in religious studies in simple steps|Build each lesson in religious studies on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for religious studies|Select sources, equipment and tasks for religious studies that are correct, current and right for the age and level of the learners.
 D03|Teach beliefs, texts and respect between faiths
@@ -3567,6 +3604,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-038|PRO|EDUC|1345-011;1345-002|2310-045;2310-017;2310-001;2359-008|2330-020
 O|To exercise dual roles, on one hand they practice the academic discipline that provides social services, such as counselling, therapy or advocacy, to individuals or groups of people, as specialist in social work, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,11,12,13,14;N100:1,2,3,4,9,10,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Explain difficult ideas in social work in simple steps|Build each lesson in social work on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for social work|Select sources, equipment and tasks for social work that are correct, current and right for the age and level of the learners.
 D03|Teach casework, law and community practice with field visits
@@ -3662,6 +3700,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-039|PRO|EDUC|1345-011;1345-002|2310-017;2310-040;2310-020;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, sociology, which is predominantly academic in nature, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:1,2,3,4,9,10,11,12,13,14;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,9,10,15,16,17,18
 D01|Explain difficult ideas in sociology in simple steps|Build each lesson in sociology on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for sociology|Select sources, equipment and tasks for sociology that are correct, current and right for the age and level of the learners.
 D03|Teach society, inequality and survey methods with local studies
@@ -3759,6 +3798,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-040|PRO|EDUC|1345-011;1345-002|2310-017;2310-014;2310-001;2622-002|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, space science, which is predominantly academic in nature, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:3,4,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,15,16,17,18
 D01|Explain difficult ideas in space science in simple steps|Build each lesson in space science on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for space science|Select sources, equipment and tasks for space science that are correct, current and right for the age and level of the learners.
 D03|Teach orbits, satellites and planets with observation data
@@ -3856,6 +3896,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-041|PRO|EDUC|1345-011;1345-002|2310-017;2310-001;2310-023;2359-008|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, literature, which is predominantly academic in nature, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,13,14,19,20;N100:3,4,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:7,8,9,10,17,18
 D01|Teach novels, poetry and drama and guide critical essays
 D02|Teach principles of literature|Instruct students in the theory and practice of literature, more specifically in reading and writing techniques, etymology and literary analysis.
 D03|Teach in academic or vocational contexts|Instruct students in the theory and practice of academic or vocational subjects, transferring the content of own and others' research activities.
@@ -3949,6 +3990,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-042|PRO|EDUC|1345-011;1345-002|2310-006;2310-001;2310-043;2359-008|2330-020
 O|To conduct academic research for the university or college they are employed in, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:3,4,5,6,13,14,15,16,19,20;N100:1,2;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:15,16
 D01|Collect data, search literature and prepare results for the research leader
 D02|Conduct scholarly research|Plan scholarly research by formulating the research question and conducting empirical or literature research in order to investigate the truth of the research question.
 D03|Discuss research proposals|Discuss proposals and projects with researchers, decide on resources to allocate and whether to move forward with the study.
@@ -4040,6 +4082,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-043|PRO|EDUC|1345-011;1345-002|2310-001;2310-006;2310-042;2622-002|2330-020
 O|To support university teaching with tutorials, marking and preparation of classes, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:3,4,13,14,19,20;N100:1,2,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N120:7,8,9,10,15,16,17,18
 D01|Lead tutorials, mark work and answer students' questions
 D02|Supervise practical courses|Prepare the content and the material required for practical lessons, explain technical notions to students, answer their questions and evaluate their progress on a regular basis.
 D03|Provide assistance to lecturer|Assist the lecturer or professor by doing several educational tasks including helping with the preparation of lessons or the grading of students. Support the professor with academic and scientific research.
@@ -4123,6 +4166,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-044|PRO|EDUC|1345-011;1345-002|2310-026;2310-017;2310-013;2622-002|2330-020
 O|To instruct students who have obtained an upper secondary education diploma in their own specialized field of study, veterinary medicine, which is predominantly academic in nature, so that lectures, supervised theses and published research meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:1,2,13,14,19,20;N100:3,4,9,10,11,12,13,14,17,18;N102:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N120:7,8,15,16,17,18
 D01|Explain difficult ideas in veterinary medicine in simple steps|Build each lesson in veterinary medicine on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for veterinary medicine|Select sources, equipment and tasks for veterinary medicine that are correct, current and right for the age and level of the learners.
 D03|Teach diagnosis and treatment at the bedside and in simulation
@@ -4222,6 +4266,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-045|PRO|EDUC|1345-011;1345-002|2310-038;2310-028;2310-017;2359-008|2330-020
 O|To teach, supervise and assess social work students prior, during and after they have obtained their degree, giving sound advice and results that can be used by students, faculty colleagues and research partners.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:5,6,11,12,13,14;N100:1,2,3,4,9,10,11,12,17,18;N102:5,6,7,8,9,10,13,14,19,20;N120:13,14
 D01|Explain difficult ideas in social work practice educator in simple steps|Build each lesson in social work practice educator on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for social work practice educator|Select sources, equipment and tasks for social work practice educator that are correct, current and right for the age and level of the learners.
 D03|Coach students during casework and assess their field practice
@@ -4322,6 +4367,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-046|PRO|EDUC|1345-011;1345-002|2310-042;2310-047;2310-017;2622-002|2330-020
 O|To teach and lead research at a university, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:3,4,13,14,15,16;N100:7,8,9,10,13,14,15,16,19,20;N102:3,4,5,6,9,10,17,18,19,20;N120:15,16
 D01|Shape the field through original research and advanced seminars
 D02|Lead a research group and win funding
 D03|Teach advanced courses and supervise doctoral students
@@ -4399,6 +4445,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2310-047|PRO|EDUC|1345-011;1345-002|2310-006;2310-015;2310-017;2359-008|2330-020
 O|To teach students at a university or college, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N099:3,4,13,14,15,16;N100:7,8,9,10,11,12,13,14,19,20;N102:1,2,3,4,5,6,17,18,19,20;N120:15,16
 D01|Give lectures, tutorials and practicals
 D02|Set and mark examinations
 D03|Advise students and publish research
@@ -4475,6 +4522,7 @@ K06|Feedback from students, faculty colleagues and research partners
 K07|Own assessment and learning plan kept current
 =2320-001|PRO|EDUC|1345-008;1345-003|2320-024;2320-017;2320-016;2622-002|2330-020
 O|To instruct students in their specialized field of study, which is predominantly practical in nature, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in vocational in simple steps|Build each lesson in vocational on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for vocational|Select sources, equipment and tasks for vocational that are correct, current and right for the age and level of the learners.
 D03|Adapt teaching to student's capabilities|Identify the learning struggles and successes of students. Select teaching and learning strategies that support students' individual learning needs and goals.
@@ -4566,6 +4614,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-002|PRO|EDUC|1345-008;1345-003|2320-017;2320-001;2320-016;2359-008|2330-020
 O|To instruct students in their specialized field of study, agriculture, forestry and fishery, which is predominantly practical in nature, so that practical lessons, workshops and assessed skills meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,9,10,11,12,13,14,15,16,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in agriculture, forestry and fishery in simple steps|Build each lesson in agriculture, forestry and fishery on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for agriculture, forestry and fishery|Select sources, equipment and tasks for agriculture, forestry and fishery that are correct, current and right for the age and level of the learners.
 D03|Teach crop, livestock and fishing practice on the school farm
@@ -4659,6 +4708,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-003|PRO|EDUC|1345-008;1345-003|2320-009;2320-026;2320-018;2622-002|2330-020
 O|To train people in all the matters regarding with the operations in air navigation services such as the management of flight traffic and the communication for navigation in aerodromes, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,9,10,11,12,13,14,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in air traffic in simple steps|Build each lesson in air traffic on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for air traffic|Select sources, equipment and tasks for air traffic that are correct, current and right for the age and level of the learners.
 D03|Train controllers on simulators and assess phraseology and separation
@@ -4749,6 +4799,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-004|PRO|EDUC|1345-008;1345-003|2320-023;2320-013;2320-018;2622-002|2330-020
 O|To train probationary, new academy recruits, or cadets, on the theory and practice necessary to become a soldier or a military officer, and need experience as a military officer themselves as a requirement to instruct, so that practical lessons, workshops and assessed skills meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18;N103:5,6,7,8,9,10,11,12,13,14,19,20
 D01|Explain difficult ideas in armed forces training and education officer in simple steps|Build each lesson in armed forces training and education officer on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for armed forces training and education officer|Select sources, equipment and tasks for armed forces training and education officer that are correct, current and right for the age and level of the learners.
 D03|Train recruits in drill, law of conflict and military skills
@@ -4840,6 +4891,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-005|PRO|EDUC|1345-008;1345-003|2320-001;2320-017;2320-016;2622-002|2330-020
 O|To instruct students in their specialized field of study, auxiliary nursing and midwifery, which is predominantly practical in nature, giving sound advice and results that can be used by learners, employers and examination bodies.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,9,10,11,12,13,14,15,16,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in auxiliary nursing and midwifery in simple steps|Build each lesson in auxiliary nursing and midwifery on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for auxiliary nursing and midwifery|Select sources, equipment and tasks for auxiliary nursing and midwifery that are correct, current and right for the age and level of the learners.
 D03|Teach basic nursing, birth support and hygiene in a skills room
@@ -4932,6 +4984,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-006|PRO|EDUC|1345-008;1345-003|2320-015;2320-016;2320-017;2622-002|2330-020
 O|To instruct students in their specialized field of study, beauty, which is predominantly practical in nature, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,9,10,11,12,13,14,15,16,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in beauty in simple steps|Build each lesson in beauty on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for beauty|Select sources, equipment and tasks for beauty that are correct, current and right for the age and level of the learners.
 D03|Teach skin care, make-up and nail treatment|Demonstrate each treatment on a model, then watch hygiene, touch and client talk of each learner.
@@ -5026,6 +5079,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-007|PRO|EDUC|1345-008;1345-003|2320-008;2320-017;2320-001;2359-008|2330-020
 O|To instruct students in their specialized field of study, business administration, which is predominantly practical in nature, giving sound advice and results that can be used by learners, employers and examination bodies.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,9,10,11,12,13,14,15,16,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in business administration in simple steps|Build each lesson in business administration on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for business administration|Select sources, equipment and tasks for business administration that are correct, current and right for the age and level of the learners.
 D03|Teach office practice, bookkeeping and customer service in a practice firm
@@ -5119,6 +5173,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-008|PRO|EDUC|1345-008;1345-003|2320-007;2320-016;2320-017;2359-008|2330-020
 O|To instruct students in their specialized field of study, sales and marketing, which is predominantly practical in nature, so that practical lessons, workshops and assessed skills meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in business and marketing in simple steps|Build each lesson in business and marketing on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for business and marketing|Select sources, equipment and tasks for business and marketing that are correct, current and right for the age and level of the learners.
 D03|Teach selling, pricing and promotion through real campaigns
@@ -5213,6 +5268,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-009|PRO|EDUC|1345-008;1345-003|2320-003;2320-026;2320-023;2622-002|2330-020
 O|To teach trainees all the matters regarding the operations in aircraft cabins, so that practical lessons, workshops and assessed skills meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18;N103:3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in cabin crew in simple steps|Build each lesson in cabin crew on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for cabin crew|Select sources, equipment and tasks for cabin crew that are correct, current and right for the age and level of the learners.
 D03|Train crews in safety drills, first aid and passenger service in a cabin mock-up
@@ -5230,7 +5286,7 @@ X03|Pedagogy|The discipline that concerns the theory and practice of education i
 X04|Geographic areas|The detailed knowledge of a geographical area where different organizations carry out operations.
 X05|Air traffic control operations|The procedures for organizing air traffic, preventing collisions and ensuring smooth operations during flights, and the tasks performed by air traffic controllers, including Interaction and effective communication between aircraft and air traffic controllers.
 X06|Surveillance radars|Types of surveillance radars such as Mode A/C Secondary Surveillance Radar stations, which continuously interrogate all aircraft within their range, and Mode S Secondary Surveillance Radar stations, which carry out individually addressed interrogations of aircraft within their coverage.
-S01|Conduct full-scale emergency plan exercises|Conduct and mobilize all efforts, support organizations, resources, and communications within the airport, to carry out prevention plan exercises in order to prepare and train airport personnel for real-life emergency situations.
+S01|Conduct full-scale emergency plan exercises|Practise the emergency plan with all teams and outside services, time each step and correct what did not work.
 S02|@S1
 S03|@S2
 S04|@S3
@@ -5304,6 +5360,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-010|PRO|EDUC|1345-008;1345-003|2320-017;2320-001;2320-016;2622-002|2330-020
 O|To instruct students in their specialized field of study, applied arts and crafts, which is predominantly practical in nature, so that practical lessons, workshops and assessed skills meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in design and applied arts in simple steps|Build each lesson in design and applied arts on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for design and applied arts|Select sources, equipment and tasks for design and applied arts that are correct, current and right for the age and level of the learners.
 D03|Teach pattern, material and product design in the workshop
@@ -5398,6 +5455,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-011|PRO|EDUC|1345-008;1345-003|2320-017;2320-016;2320-001;2359-008|2330-020
 O|To instruct students in their specialized field of study, electricity and energy, which is predominantly practical in nature, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,9,10,11,12,13,14,15,16,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in electricity and energy in simple steps|Build each lesson in electricity and energy on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for electricity and energy|Select sources, equipment and tasks for electricity and energy that are correct, current and right for the age and level of the learners.
 D03|Teach wiring, testing and safe isolation on practice boards
@@ -5492,6 +5550,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-012|PRO|EDUC|1345-008;1345-003|2320-017;2320-016;2320-001;2359-008|2330-020
 O|To instruct students in their specialized field of study, electronics and automation, which is predominantly practical in nature, giving sound advice and results that can be used by learners, employers and examination bodies.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in electronics and automation in simple steps|Build each lesson in electronics and automation on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for electronics and automation|Select sources, equipment and tasks for electronics and automation that are correct, current and right for the age and level of the learners.
 D03|Teach circuits, controllers and fault finding on training rigs
@@ -5585,6 +5644,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-013|PRO|EDUC|1345-008;1345-003|2320-023;2320-026;2320-018;2622-002|2330-020
 O|To train probationary, new academy recruits, or cadets, on the theory and practice necessary to become a firefighter, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,9,10,11,12,13,14,17,18,19,20;N103:5,6,7,8,9,10,13,14,19,20
 D01|Explain difficult ideas in firefighter in simple steps|Build each lesson in firefighter on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for firefighter|Select sources, equipment and tasks for firefighter that are correct, current and right for the age and level of the learners.
 D03|Train fire crews in hose, breathing and rescue drills under live fire
@@ -5677,6 +5737,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-014|PRO|EDUC|1345-008;1345-003|2320-016;2320-024;2320-001;2622-002|2330-020
 O|To instruct students in their specialized field of study, food service, which is predominantly practical in nature, so that practical lessons, workshops and assessed skills meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,9,10,11,12,13,14,15,16,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in food service in simple steps|Build each lesson in food service on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for food service|Select sources, equipment and tasks for food service that are correct, current and right for the age and level of the learners.
 D03|Teach cooking, service and hygiene in the training restaurant
@@ -5769,6 +5830,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-015|PRO|EDUC|1345-008;1345-003|2320-016;2320-006;2320-017;2359-008|2330-020
 O|To instruct students in their specialized field of study, hairdressing, which is predominantly practical in nature, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,9,10,11,12,13,14,15,16,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in hairdressing in simple steps|Build each lesson in hairdressing on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for hairdressing|Select sources, equipment and tasks for hairdressing that are correct, current and right for the age and level of the learners.
 D03|Teach cutting, colouring and styling of hair|Practise on training heads and then on clients, with patch tests, sections and even results.
@@ -5863,6 +5925,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-016|PRO|EDUC|1345-008;1345-003|2320-015;2320-017;2320-014;2359-008|2330-020
 O|To instruct students in their specialized field of study, hospitality, which is predominantly practical in nature, so that practical lessons, workshops and assessed skills meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in hospitality in simple steps|Build each lesson in hospitality on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for hospitality|Select sources, equipment and tasks for hospitality that are correct, current and right for the age and level of the learners.
 D03|Teach reception, rooms and guest service in a practice hotel
@@ -5957,6 +6020,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-017|PRO|EDUC|1345-008;1345-003|2320-024;2320-016;2320-001;2359-008|2330-020
 O|To instruct students in their specialized field of study, industrial arts, which is predominantly practical in nature, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,9,10,11,12,13,14,15,16,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in industrial arts in simple steps|Build each lesson in industrial arts on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for industrial arts|Select sources, equipment and tasks for industrial arts that are correct, current and right for the age and level of the learners.
 D03|Teach safe use of workshop tools and machines|Show measuring, sawing, drilling and joining, and allow machine work only after a safety test.
@@ -6050,6 +6114,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-018|PRO|EDUC|1345-008;1345-003|2320-020;2320-021;2320-026;2622-002|2330-020
 O|To teach all those occupationally piloting a boat or a ship, such as skippers and ship captains, how to operate their inland water boats or maritime ships according to regulations, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18;N103:5,6,7,8,13,14,17,18,19,20
 D01|Explain difficult ideas in maritime in simple steps|Build each lesson in maritime on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for maritime|Select sources, equipment and tasks for maritime that are correct, current and right for the age and level of the learners.
 D03|Train seafarers in navigation, survival and ship handling
@@ -6142,6 +6207,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-019|PRO|EDUC|1345-008;1345-003|2320-024;2320-017;2320-001;2622-002|2330-020
 O|To teach students medical laboratory technology, mainly through practical work, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,9,10,11,12,13,14,15,16,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in medical laboratory technology in simple steps|Build each lesson in medical laboratory technology on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for medical laboratory technology|Select sources, equipment and tasks for medical laboratory technology that are correct, current and right for the age and level of the learners.
 D03|Teach sampling, microscopy and test methods|Practise blood taking, staining and control samples until results agree within limits.
@@ -6235,6 +6301,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-020|PRO|EDUC|1345-008;1345-003|2320-021;2320-018;2320-001;2359-008|2330-020
 O|To teach occupational drivers how to operate their vehicles according to driving regulations, so that practical lessons, workshops and assessed skills meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18;N103:5,6,7,8,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in occupational driving in simple steps|Build each lesson in occupational driving on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for occupational driving|Select sources, equipment and tasks for occupational driving that are correct, current and right for the age and level of the learners.
 D03|Train bus, truck and taxi drivers in defensive driving
@@ -6326,6 +6393,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-021|PRO|EDUC|1345-008;1345-003|2320-020;2320-018;2320-001;2359-008|2330-020
 O|To teach future occupational drivers of railway transportation, such as train, tram, metro and trolley drivers how to operate their railway vehicle according to regulations, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18;N103:5,6,7,8,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in occupational railway in simple steps|Build each lesson in occupational railway on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for occupational railway|Select sources, equipment and tasks for occupational railway that are correct, current and right for the age and level of the learners.
 D03|Train rail staff in signals, braking and rail rules
@@ -6416,6 +6484,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-022|PRO|EDUC|1345-008;1345-003|2320-017;2320-001;2320-014;2359-008|2330-020
 O|To instruct students in their specialized field of study, physical education, which is predominantly practical in nature, giving sound advice and results that can be used by learners, employers and examination bodies.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,9,10,11,12,13,14,15,16,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in physical education in simple steps|Build each lesson in physical education on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for physical education|Select sources, equipment and tasks for physical education that are correct, current and right for the age and level of the learners.
 D03|Teach fitness, games and fair play and check equipment before use
@@ -6512,6 +6581,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-023|PRO|EDUC|1345-008;1345-003|2320-013;2320-026;2320-018;2359-008|2330-020
 O|To train probationary, new academy recruits, or cadets, and seasoned veterans on the theory and practice necessary to become a police officer, giving sound advice and results that can be used by learners, employers and examination bodies.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18;N103:5,6,7,8,11,12,13,14,19,20
 D01|Explain difficult ideas in police trainer in simple steps|Build each lesson in police trainer on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for police trainer|Select sources, equipment and tasks for police trainer that are correct, current and right for the age and level of the learners.
 D03|Train officers in law, defence and community policing
@@ -6603,6 +6673,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-024|PRO|EDUC|1345-008;1345-003|2320-017;2320-019;2320-001;2359-008|2330-020
 O|To instruct students in their specialized field of study, transport technology, which is predominantly practical in nature, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,9,10,11,12,13,14,15,16,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in transport technology in simple steps|Build each lesson in transport technology on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for transport technology|Select sources, equipment and tasks for transport technology that are correct, current and right for the age and level of the learners.
 D03|Teach vehicle repair and transport systems in the workshop
@@ -6697,6 +6768,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-025|PRO|EDUC|1345-008;1345-003|2320-016;2320-015;2320-008;2622-002|2330-020
 O|To instruct students in their specialized field of study, travel and tourism, which is predominantly practical in nature, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in travel and tourism in simple steps|Build each lesson in travel and tourism on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for travel and tourism|Select sources, equipment and tasks for travel and tourism that are correct, current and right for the age and level of the learners.
 D03|Teach tour planning, bookings and guiding
@@ -6792,6 +6864,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2320-026|PRO|EDUC|1345-008;1345-003|2320-023;2320-018;2320-013;2622-002|2330-020
 O|To teach a trade or technical skill, giving sound advice and results that can be used by learners, employers and examination bodies.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,9,10,11,12,13,14,17,18;N103:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Explain difficult ideas in technical trainer in simple steps|Build each lesson in technical trainer on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for technical trainer|Select sources, equipment and tasks for technical trainer that are correct, current and right for the age and level of the learners.
 D03|Teach trade skills by demonstration
@@ -6885,6 +6958,7 @@ K06|Feedback from learners, employers and examination bodies
 K07|Own assessment and learning plan kept current
 =2330-001|PRO|EDUC|1345-008;1345-003|2330-019;2330-018;2330-009;2622-002|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,7,8,11,12,13,14,17,18,19,20
 D01|Provide learning support|Provide the necessary support to students with general learning difficulties in literacy and numeracy to facilitate learning by assessing the learner's development needs and preferences. Design formal and informal outcomes of learning and deliver materials that facilitate learning and development.
 D02|Cooperate with education professionals|Communicate with teachers or other professionals working in education in order to identify needs and areas of improvement in education systems, and to establish a collaborative relationship.
 D03|Monitor student's behaviour|Supervise the student's social behaviour to discover anything unusual. Help solve any issues if necessary.
@@ -6977,6 +7051,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-002|PRO|EDUC|1345-008;1345-003|2330-019;2330-001;2330-005;2359-008|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in art, so that lessons, assessments and prepared examination classes meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in art in simple steps|Build each lesson in art on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for art|Select sources, equipment and tasks for art that are correct, current and right for the age and level of the learners.
 D03|Teach drawing, colour and design and show learners' work
@@ -7071,6 +7146,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-003|PRO|EDUC|1345-008;1345-003|2330-019;2330-001;2330-005;2359-008|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in biology, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in biology in simple steps|Build each lesson in biology on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for biology|Select sources, equipment and tasks for biology that are correct, current and right for the age and level of the learners.
 D03|Teach cells, genetics and ecology with microscope and field practicals
@@ -7165,6 +7241,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-004|PRO|EDUC|1345-008;1345-003|2330-001;2330-019;2330-005;2359-008|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in business studies and economics, giving sound advice and results that can be used by learners, parents and fellow teachers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in business studies and economics in simple steps|Build each lesson in business studies and economics on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for business studies and economics|Select sources, equipment and tasks for business studies and economics that are correct, current and right for the age and level of the learners.
 D03|Teach markets, accounts and enterprise through company cases
@@ -7260,6 +7337,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-005|PRO|EDUC|1345-008;1345-003|2330-019;2330-001;2330-017;2622-002|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in chemistry, so that lessons, assessments and prepared examination classes meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in chemistry in simple steps|Build each lesson in chemistry on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for chemistry|Select sources, equipment and tasks for chemistry that are correct, current and right for the age and level of the learners.
 D03|Teach reactions, analysis and laboratory safety through experiments
@@ -7354,6 +7432,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-006|PRO|EDUC|1345-008;1345-003|2330-001;2330-013;2330-019;2359-008|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in classical languages, so that lessons, assessments and prepared examination classes meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in classical languages in simple steps|Build each lesson in classical languages on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for classical languages|Select sources, equipment and tasks for classical languages that are correct, current and right for the age and level of the learners.
 D03|Teach Latin, Greek or other ancient languages through original texts
@@ -7448,6 +7527,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-007|PRO|EDUC|1345-008;1345-003|2330-002;2330-001;2330-019;2359-008|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in drama, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in drama in simple steps|Build each lesson in drama on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for drama|Select sources, equipment and tasks for drama that are correct, current and right for the age and level of the learners.
 D03|Teach acting, voice and group work and stage a school play
@@ -7544,6 +7624,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-008|PRO|EDUC|1345-008;1345-003|2330-019;2330-001;2330-005;2359-008|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in geography, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in geography in simple steps|Build each lesson in geography on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for geography|Select sources, equipment and tasks for geography that are correct, current and right for the age and level of the learners.
 D03|Teach landforms, climate and people with maps and field work
@@ -7638,6 +7719,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-009|PRO|EDUC|1345-008;1345-003|2330-001;2330-019;2330-005;2359-008|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in history, giving sound advice and results that can be used by learners, parents and fellow teachers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in history in simple steps|Build each lesson in history on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for history|Select sources, equipment and tasks for history that are correct, current and right for the age and level of the learners.
 D03|Teach past events and how to judge sources and different viewpoints
@@ -7732,6 +7814,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-010|PRO|EDUC|1345-008;1345-003|2330-001;2330-019;2330-005;2622-002|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in ict, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in ICT in simple steps|Build each lesson in ICT on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for ICT|Select sources, equipment and tasks for ICT that are correct, current and right for the age and level of the learners.
 D03|Teach safe use of computers, programming and data to learners
@@ -7830,6 +7913,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-011|PRO|EDUC|1345-008;1345-003|2330-019;2330-001;2330-005;2359-008|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in literature, so that lessons, assessments and prepared examination classes meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in literature in simple steps|Build each lesson in literature on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for literature|Select sources, equipment and tasks for literature that are correct, current and right for the age and level of the learners.
 D03|Teach novels, poetry and drama and guide critical essays
@@ -7924,6 +8008,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-012|PRO|EDUC|1345-008;1345-003|2330-001;2330-019;2330-017;2622-002|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in mathematics, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in mathematics in simple steps|Build each lesson in mathematics on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for mathematics|Select sources, equipment and tasks for mathematics that are correct, current and right for the age and level of the learners.
 D03|Teach proof, calculation and problem solving step by step
@@ -8018,6 +8103,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-013|PRO|EDUC|1345-008;1345-003|2330-001;2330-019;2330-005;2622-002|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in modern languages, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in modern languages in simple steps|Build each lesson in modern languages on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for modern languages|Select sources, equipment and tasks for modern languages that are correct, current and right for the age and level of the learners.
 D03|Teach speaking, reading and culture of living languages
@@ -8112,6 +8198,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-014|PRO|EDUC|1345-008;1345-003|2330-019;2330-001;2330-002;2622-002|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in music, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in music in simple steps|Build each lesson in music on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for music|Select sources, equipment and tasks for music that are correct, current and right for the age and level of the learners.
 D03|Teach instrument, theory and ensemble playing and prepare concerts
@@ -8207,6 +8294,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-015|PRO|EDUC|1345-008;1345-003|2330-019;2330-001;2330-005;2622-002|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in philosophy, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in philosophy in simple steps|Build each lesson in philosophy on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for philosophy|Select sources, equipment and tasks for philosophy that are correct, current and right for the age and level of the learners.
 D03|Teach logic, ethics and critical discussion
@@ -8301,6 +8389,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-016|PRO|EDUC|1345-008;1345-003|2330-019;2330-001;2330-005;2359-008|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in physical education, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in physical education in simple steps|Build each lesson in physical education on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for physical education|Select sources, equipment and tasks for physical education that are correct, current and right for the age and level of the learners.
 D03|Teach fitness, games and fair play and check equipment before use
@@ -8398,6 +8487,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-017|PRO|EDUC|1345-008;1345-003|2330-019;2330-001;2330-005;2359-008|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in physics, giving sound advice and results that can be used by learners, parents and fellow teachers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in physics in simple steps|Build each lesson in physics on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for physics|Select sources, equipment and tasks for physics that are correct, current and right for the age and level of the learners.
 D03|Teach motion, energy and electricity through experiments
@@ -8492,6 +8582,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-018|PRO|EDUC|1345-008;1345-003|2330-001;2330-019;2330-005;2359-008|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in religious education, so that lessons, assessments and prepared examination classes meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in religious education in simple steps|Build each lesson in religious education on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for religious education|Select sources, equipment and tasks for religious education that are correct, current and right for the age and level of the learners.
 D03|Teach beliefs, texts and respect between faiths
@@ -8587,6 +8678,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-019|PRO|EDUC|1345-008;1345-009|2330-001;2330-005;2330-017;2622-002|2330-020
 O|To provide education to students, commonly children and young adults, in a secondary school setting, as specialist in science, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,9,10,11,12,13,14,17,18,19,20
 D01|Explain difficult ideas in science in simple steps|Build each lesson in science on what learners already know, with examples, practice and questions that show who needs more help.
 D02|Choose texts, examples and practical work for science|Select sources, equipment and tasks for science that are correct, current and right for the age and level of the learners.
 D03|Teach scientific method through safe classroom experiments
@@ -8682,6 +8774,7 @@ K06|Feedback from learners, parents and fellow teachers
 K07|Own assessment and learning plan kept current
 =2330-020|TRN|EDUC|1345-008;1345-003|~Fellow trainees and interns in the same field|~No direct reports
 O|To learn to plan and give lessons under an experienced teacher, and prepare for a permanent role in the field.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2;N100:2,4,8,10,12,14,18,20;N101:6,10,12
 D01|Observe and then teach selected lessons
 D02|Prepare lesson plans and class materials
 D03|Reflect on feedback after each lesson
@@ -8760,6 +8853,7 @@ K05|Own work accepted after a check of curriculum, marking schemes and lesson ob
 K06|Questions, mistakes and lessons written in the training log
 =2341-001|PRO|EDUC|1345-003;1345-007|2341-002;2341-003;2342-002;2622-002|2330-020
 O|To instruct students on a primary school level, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:1,2,5,6,11,12,13,14,19,20;N130:1,2,5,6,7,8,11,12,19,20
 D01|Teach reading, writing and counting step by step|Check each child every week, group children by need and give extra practice before gaps grow.
 D02|Teach primary education class content|Instruct primary school students in the theory and practice of a variety of subjects, such as mathematics, languages, and nature studies, building the course content based on students' existing knowledge and encouraging them to deepen their understanding on the subjects they're interested in.
 D03|Encourage students to acknowledge their achievements|Stimulate students to appreciate their own achievements and actions to nurture confidence and educational growth.
@@ -8852,6 +8946,7 @@ K06|Feedback from children, parents and school leaders
 K07|Own assessment and learning plan kept current
 =2341-002|PRO|EDUC|1345-003;1345-012|2341-001;2342-003;2342-002;2622-002|2330-020
 O|To educate students using approaches that reflect the (Waldorf) Steiner philosophy and principles, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N101:1,2,5,6,13,14,17,18,19,20;N130:5,6,7,8,11,12,19,20
 D01|Teach main lessons through art, story and handwork|Build blocks of several weeks in which head, heart and hand work on one subject.
 D02|Apply Steiner teaching strategies|Employ the (Waldorf) Steiner teaching approaches, which emphasize a balance of artistic, practical, and intellectual teaching and underline the development of social skills and spiritual values when educating students.
 D03|Encourage students to acknowledge their achievements|Stimulate students to appreciate their own achievements and actions to nurture confidence and educational growth.
@@ -8943,6 +9038,7 @@ K06|Feedback from children, parents and school leaders
 K07|Own assessment and learning plan kept current
 =2341-003|PRO|EDUC|1345-003;1345-007|2341-001;2341-002;2342-003;2359-008|2330-020
 O|To teach all basic subjects to children, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N101:1,2,5,6,9,10,13,14,17,18;N130:1,2,11,12,19,20
 D01|Teach reading, mathematics, science and life skills
 D02|Mark work and track each child
 D03|Meet parents and keep class order
@@ -9038,6 +9134,7 @@ K06|Feedback from children, parents and school leaders
 K07|Own assessment and learning plan kept current
 =2342-001|PRO|EDUC|1341-001;1341-002|2342-002;2342-003;2352-003;2359-008|2330-020
 O|To instruct students, primarily young children, in basic subjects and creative play with the aim of developing their social and intellectual skills in an informal way in preparation for future formal learning, so that play, early learning and daily routines meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N101:5,6,13,14,17,18,19,20;N130:5,6,7,8,9,10,11,12,13,14,19,20
 D01|Assist children in developing personal skills|Encourage and facilitate the development of children's natural curiosity and social and language abilities through creative and social activities such as storytelling, imaginative play, songs, drawing, and games.
 D02|Assist students in their learning|Support and coach students in their work, give learners practical support and encouragement.
 D03|Monitor children's physical development|Recognize and describe the development of children, observing the following criteria: weight, length, and head size, nutritional requirements, renal function, hormonal influences on development, response to stress, and infection.
@@ -9129,6 +9226,7 @@ K06|Feedback from young children, parents and assistants
 K07|Own assessment and learning plan kept current
 =2342-002|PRO|EDUC|1341-001;1341-002|2342-003;2341-002;2342-001;2359-008|2330-020
 O|To educate students using approaches that reflect the Freinet philosophy and principles, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,7,8,9,10,11,12,13,14,17,18,19,20;N101:5,6,13,14,17,18,19,20;N130:5,6,7,8,9,10,11,12,19,20
 D01|Let pupils learn through free text, printing and joint projects|Guide the class council, work plans and enquiries that start from questions of the pupils.
 D02|Apply Freinet teaching strategies|Employ the Freinet teaching approaches to instruct students, such as the use of Enquiry-Based Learning, Centres of Interest, Co-operative Learning, Pedagogy of Work, and The Natural Method.
 D03|Assist students in their learning|Support and coach students in their work, give learners practical support and encouragement.
@@ -9223,6 +9321,7 @@ K06|Feedback from young children, parents and assistants
 K07|Own assessment and learning plan kept current
 =2342-003|PRO|EDUC|1341-001;1341-002|2342-002;2341-002;2342-001;2622-002|2330-020
 O|To educate students using approaches that reflect the Montessori philosophy and principles, so that play, early learning and daily routines meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N101:5,6,13,14,17,18,19,20;N130:5,6,7,8,9,10,11,12,13,14,19,20
 D01|Prepare the environment and materials for self-chosen work|Present each material once and exactly, then observe, protect concentration and offer the next step.
 D02|Apply Montessori teaching strategies|Instruct students using Montessori teaching approaches, such as non-structural learning through the use of specially developed learning materials, and encouraging students to explore and learn concepts through discovery.
 D03|Encourage students to acknowledge their achievements|Stimulate students to appreciate their own achievements and actions to nurture confidence and educational growth.
@@ -9317,6 +9416,7 @@ K06|Feedback from young children, parents and assistants
 K07|Own assessment and learning plan kept current
 =2351-001|PRO|EDUC|1345-008;1345-011|2351-005;1345-004;2351-003;2622-002|2330-020
 O|To develop and improve the curricula of education institutions, turning knowledge into decisions that hold.
+*|M112:5,6;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,15,16,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Develop learning curriculum|Develop and plan the learning goals and outcomes for education institutions, as well as the required teaching methods and potential education resources. Organize content, form, methods and technologies for delivery of study experiences.
 D02|Analyse curriculum|Analyse the existing curricula of educational institutions and from government policy in order to identify gaps or issues, and to develop improvements.
 D03|Monitor curriculum implementation|Monitor the steps taken in educational institutions to implement the approved learning curriculum for said institution to ensure adherence and the use of proper teaching methods and resources.
@@ -9400,6 +9500,7 @@ K06|Feedback from teachers, school heads and examination bodies
 K07|Own assessment and learning plan kept current
 =2351-002|PRO|EDUC|1345-008;1345-011|2351-001;2351-004;2310-042;2622-002|2330-020
 O|To perform research in the area of education, so that curricula, inspections and teaching guides meet professional standards and real needs.
+*|M112:9,10,11,12;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,15,16;N100:9,10,11,12,13,14,15,16,17,18
 D01|Analyse education system|Analyse various aspects of the school and education system, such as the relation between the cultural origin of the students and their educational opportunities, the apprenticeship programmes or the objectives of adult education, in order to make recommendations to education professionals and decision makers.
 D02|Evaluate education programmes|Evaluate ongoing training programmes and advise on potential optimization.
 D03|Identify education needs|Identify the needs of students, organizations and companies in terms of provision of education in order to aid in the development of curricula and education policies.
@@ -9491,6 +9592,7 @@ K06|Feedback from teachers, school heads and examination bodies
 K07|Own assessment and learning plan kept current
 =2351-003|PRO|QUAL|1321-026;1349-028|2351-001;2351-002;2359-008;2145-014|~No direct reports, guides assistants, juniors and project members
 O|To visit schools to ensure that the staff perform their tasks compliant with educational rules and regulations, as well as overseeing that the school's administration, premises, and equipment conform to regulations, so that curricula, inspections and teaching guides meet professional standards and real needs.
+*|M112:8;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,13,14,15,16,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Inspect education institutions|Inspect the operations, policy compliance and management of specific educational institutions in order to ensure they comply with education legislation, manage operations efficiently, and provide proper care for students.
 D02|Monitor educational developments|Monitor the changes in educational policies, methodologies and research by reviewing relevant literature and liaising with education officials and institutions.
 D03|Observe teaching activities|Observe the activities conducted during a class or lecture in order to analyse the quality of the teaching methods, class materials, and curriculum standards.
@@ -9575,6 +9677,7 @@ K06|Feedback from teachers, school heads and examination bodies
 K07|Own assessment and learning plan kept current
 =2351-004|PRO|EDUC|1345-008;1345-011|2352-001;2359-005;2351-002;2359-008|2330-020
 O|To oversee programmes and activities that provide educational support to children with a variety of disabilities, so that curricula, inspections and teaching guides meet professional standards and real needs.
+*|M112:5,6;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12;N100:1,2,9,10,11,12,13,14,17,18
 D01|Follow research on special needs education|Keep up to date with new studies and related upcoming regulations concerning education for students with special needs.
 D02|Provide education management support
 D03|Promote education programmes|Promote ongoing research into education and the development of new education programmes and policies in order to obtain support and funds, and to raise awareness.
@@ -9660,6 +9763,7 @@ K06|Feedback from teachers, school heads and examination bodies
 K07|Own assessment and learning plan kept current
 =2351-005|PRO|EDUC|1345-008;1345-011|2359-010;2351-001;2359-007;2622-002|2330-020
 O|To design courses and learning materials, giving sound advice and results that can be used by teachers, school heads and examination bodies.
+*|M112:8,11,12;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,3,4,5,6,9,10,15,16;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Write learning outcomes and course outlines
 D02|Develop books, activities and tests
 D03|Pilot courses and revise from feedback
@@ -9756,6 +9860,7 @@ K06|Feedback from teachers, school heads and examination bodies
 K07|Own assessment and learning plan kept current
 =2352-001|PRO|EDUC|1345-008;1345-003|2352-003;2352-006;2352-007;2622-002|2330-020
 O|To work with and teach children, young people, and adults with an intellectual or physical disability, giving sound advice and results that can be used by learners, families, therapists and class teachers.
+*|M112:1,2;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,13,14,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:1,2,9,10,11,12,13,14,17,18
 D01|Assist children with special needs in education settings|Assist children with special needs, identifying their needs, modifying classroom equipment to accommodate them and helping them participate in school activities.
 D02|Provide specialized instruction for special needs students|Instruct students in need of specialized attention, often in small groups, catering to their individual needs, disorders, and disabilities.
 D03|Monitor children's physical development|Recognize and describe the development of children, observing the following criteria: weight, length, and head size, nutritional requirements, renal function, hormonal influences on development, response to stress, and infection.
@@ -9848,6 +9953,7 @@ K06|Feedback from learners, families, therapists and class teachers
 K07|Own assessment and learning plan kept current
 =2352-002|PRO|EDUC|1345-008;1345-003|2352-004;2353-001;2359-009;2622-002|2330-020
 O|To instruct adult students, including recent immigrants and early school leavers, in basic reading and writing skills, usually on primary school level, giving sound advice and results that can be used by learners, families, therapists and class teachers.
+*|M112:3,4,5,6;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,17,18;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:9,10,11,12,17,18
 D01|Teach basic numeracy skills|Instruct students in the principles of mathematical literacy including basic mathematical concepts and calculations.
 D02|Teach literacy as a social practice|Instruct adult learners in the theory and practice of basic literacy, more specifically in reading and writing, with the aim of facilitating future learning and of improving job prospects or optimal integration.
 D03|Teach reading strategies|Instruct students in the practice of discerning and understanding written communication. Use different materials and contexts when teaching.
@@ -9937,6 +10043,7 @@ K06|Feedback from learners, families, therapists and class teachers
 K07|Own assessment and learning plan kept current
 =2352-003|PRO|EDUC|1345-008;1345-003|2352-001;2352-006;2342-001;2359-008|2330-020
 O|To provide specially-designed instruction to students with a variety of disabilities on a kindergarten level and ensure they reach their learning potential, with integrity, evidence and good use of resources.
+*|M112:3,4,9,10;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N129:1,2,11,12,13,14,15,16,17,18
 D01|Provide specialized instruction for special needs students|Instruct students in need of specialized attention, often in small groups, catering to their individual needs, disorders, and disabilities.
 D02|Assist students in their learning|Support and coach students in their work, give learners practical support and encouragement.
 D03|Teach kindergarten class content|Instruct pre-primary students in basic learning principles, in preparation for future formal learning. Teach them the principles of certain basic subjects such as number, letter, and colour recognition, days of the week, and the categorization of animals and vehicles.
@@ -10030,6 +10137,7 @@ K06|Feedback from learners, families, therapists and class teachers
 K07|Own assessment and learning plan kept current
 =2352-004|PRO|EDUC|1345-008;1345-003|2352-002;2352-008;2359-009;2622-002|2330-020
 O|To assist students who have general learning difficulties, with integrity, evidence and good use of resources.
+*|M112:3,4;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,15,16,17,18;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:9,10,11,12,15,16,17,18
 D01|Provide learning support|Provide the necessary support to students with general learning difficulties in literacy and numeracy to facilitate learning by assessing the learner's development needs and preferences. Design formal and informal outcomes of learning and deliver materials that facilitate learning and development.
 D02|Assist students in their learning|Support and coach students in their work, give learners practical support and encouragement.
 D03|Tutor students|Provide private, supplementary instruction to students individually to enhance their learning. Support and mentor students who struggle with a certain subject or who have learning difficulties.
@@ -10118,6 +10226,7 @@ K06|Feedback from learners, families, therapists and class teachers
 K07|Own assessment and learning plan kept current
 =2352-005|PRO|EDUC|1345-008;1345-003|2352-001;2352-007;2352-004;2359-008|2330-020
 O|To instruct disabled or sick children in their homes, so that individual learning plans and adapted lessons meet professional standards and real needs.
+*|M112:1,2,11,12;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,15,16;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:9,10,11,12,17,18
 D01|Advise on strategies for special needs students|Recommend teaching methods and physical classroom alterations that educational staff can implement to facilitate transition for students with special needs.
 D02|Show consideration for student's situation|Take students' personal backgrounds into consideration when teaching, showing empathy and respect.
 D03|Provide lesson materials|Ensure that the necessary materials for teaching a class, such as visual aids, are prepared, up-to-date, and present in the instruction space.
@@ -10203,6 +10312,7 @@ K06|Feedback from learners, families, therapists and class teachers
 K07|Own assessment and learning plan kept current
 =2352-006|PRO|EDUC|1345-008;1345-003|2352-007;2352-001;2352-003;2622-002|2330-020
 O|To provide specially-designed instruction to students with a variety of disabilities on a primary school level and ensure they reach their learning potential, so that individual learning plans and adapted lessons meet professional standards and real needs.
+*|M112:3,4;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,15,16,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N129:1,2,9,10,11,12,13,14,17,18
 D01|Provide specialized instruction for special needs students|Instruct students in need of specialized attention, often in small groups, catering to their individual needs, disorders, and disabilities.
 D02|Assist children with special needs in education settings|Assist children with special needs, identifying their needs, modifying classroom equipment to accommodate them and helping them participate in school activities.
 D03|Teach primary education class content|Instruct primary school students in the theory and practice of a variety of subjects, such as mathematics, languages, and nature studies, building the course content based on students' existing knowledge and encouraging them to deepen their understanding on the subjects they're interested in.
@@ -10297,6 +10407,7 @@ K06|Feedback from learners, families, therapists and class teachers
 K07|Own assessment and learning plan kept current
 =2352-007|PRO|EDUC|1345-008;1345-003|2352-006;2352-001;2352-003;2359-008|2330-020
 O|To provide specially-designed instruction to students on with a variety of disabilities on a secondary school level and ensure they reach their learning potential, with integrity, evidence and good use of resources.
+*|M112:9,10;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,15,16,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:1,2,11,12,13,14,15,16,17,18
 D01|Provide specialized instruction for special needs students|Instruct students in need of specialized attention, often in small groups, catering to their individual needs, disorders, and disabilities.
 D02|Assist children with special needs in education settings|Assist children with special needs, identifying their needs, modifying classroom equipment to accommodate them and helping them participate in school activities.
 D03|Teach secondary education class content
@@ -10389,6 +10500,7 @@ K06|Feedback from learners, families, therapists and class teachers
 K07|Own assessment and learning plan kept current
 =2352-008|PRO|EDUC|1345-008;1345-003|2352-004;2352-001;2352-002;2622-002|2330-020
 O|To teach students who have strong skills in one or more areas, turning knowledge into decisions that hold.
+*|M112:5,6,11,12;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,15,16;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:1,2,11,12,13,14,15,16,17,18
 D01|Support gifted students|Assist students showing great academic promise or with an unusually high IQ with their learning processes and challenges. Set up an individual learning plan catered to their needs.
 D02|Encourage students to acknowledge their achievements|Stimulate students to appreciate their own achievements and actions to nurture confidence and educational growth.
 D03|Assist students with equipment|Provide assistance to students when working with (technical) equipment used in practice-based lessons and solve operational problems when necessary.
@@ -10482,6 +10594,7 @@ K06|Feedback from learners, families, therapists and class teachers
 K07|Own assessment and learning plan kept current
 =2353-001|PRO|EDUC|1345-008;1345-011|2353-002;2359-009;2330-013;2359-008|2330-020
 O|To educate non-age-specific students in a language that is not their native language at a specialized school, not bound by a level of education, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,7,8,9,10,12,15,16,17,18;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:9,10,11,12,17,18
 D01|Assess students' preliminary learning experiences|Evaluate students' preliminary learning experiences, including academic progress, achievements, course knowledge, and skills through assignments, tests, and examinations.
 D02|Supervise spoken language learning|Conduct active, foreign language learning classes focused on speaking and evaluate students on their progress regarding pronunciation, vocabulary, and grammar through oral tests and assignments.
 D03|Teach languages|Instruct students in the theory and practice of a language. Use a wide range of teaching and learning techniques to promote proficiency in reading, writing, listening, and speaking in that language.
@@ -10573,6 +10686,7 @@ K06|Feedback from language learners, employers and schools
 K07|Own assessment and learning plan kept current
 =2353-002|PRO|EDUC|1345-008;1345-011|2353-001;2352-001;2359-014;2359-008|2330-020
 O|To educate non-age-specific students in sign language, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,15,16;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:13,14
 D01|Teach sign language|Instruct students with hearing impairments in the theory and practice of sign language, and more specifically in the understanding, use, and interpretation of these signs.
 D02|Assess students|Evaluate the students' (academic) progress, achievements, course knowledge and skills through assignments, tests, and examinations. Diagnose their needs and track their progress, strengths, and weaknesses. Formulate a summative statement of the goals the student achieved.
 D03|Perform classroom management|Maintain discipline and engage students during instruction.
@@ -10656,6 +10770,7 @@ K06|Feedback from language learners, employers and schools
 K07|Own assessment and learning plan kept current
 =2354-001|PRO|EDUC|1345-008;1345-011|2310-028;2355-003;2330-014;2622-002|2330-020
 O|To instruct students in various musical genres and expression forms, such as classical, jazz, folk, pop, blues, rock, electronic etc, with integrity, evidence and good use of resources.
+*|M112:1,2,9,10;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:5,6,9,10,12,13,14,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:17,18
 D01|Teach instrument, theory and ensemble playing and prepare concerts
 D02|Teach music principles|Instruct students in the theory and practice of music, whether recreationally, as part of their general education, or with the aim of assisting them in pursuing a future career in this field.
 D03|Demonstrate a technical foundation in musical instruments|Demonstrate an appropriate foundation on the technical workings and terminology of musical instruments such as voice, piano, guitar, and percussion.
@@ -10746,6 +10861,7 @@ K06|Feedback from learners, parents and ensembles
 K07|Own assessment and learning plan kept current
 =2355-001|PRO|EDUC|1345-008;1345-011|2355-006;2355-002;2355-004;2622-002|2330-020
 O|To deal with all the activities concerning the cultural venue and art facilities visitors, both current and prospective, with integrity, evidence and good use of resources.
+*|M112:9,10;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,7,8,9,10,12,17,18;N100:11,12,13,14,15,16,17,18,19,20;N129:17,18
 D01|Promote cultural venue in schools|Contact schools and teachers to promote the use of museum collections and activities.
 D02|Plan art educational activities|Plan and implement artistic facilities, performance, venues and museum-related educational activities and events.
 D03|Create cultural venue learning strategies|Create and develop a learning strategy to engage the public in line with the ethos of the museum or the art facility.
@@ -10823,6 +10939,7 @@ K06|Feedback from learners, parents and exhibition partners
 K07|Own assessment and learning plan kept current
 =2355-002|PRO|EDUC|1345-008;1345-011|2355-006;2355-004;2355-003;2359-008|2330-020
 O|To instruct students in a recreational context in the various circus techniques and acts such as trapeze acts, juggling, mime, acrobatics, hooping, tightrope walking, object manipulation, unicycling tricks, etc, turning knowledge into decisions that hold.
+*|M112:1,2;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,13,14,15,16,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18,19,20;N129:11,12
 D01|Teach balance, juggling and aerial skills with spotters and mats
 D02|Teach circus acts|Share knowledge and abilities with other performers teaching them important circus skills.
 D03|Practice circus disciplines|Have a very high level of practical and technical skills and competences of one or several chosen circus disciplines in order to enter into the professional circus field.
@@ -10914,6 +11031,7 @@ K06|Feedback from learners, parents and exhibition partners
 K07|Own assessment and learning plan kept current
 =2355-003|PRO|EDUC|1345-008;1345-011|2355-004;2310-030;2355-002;2622-002|2330-020
 O|To instruct students in a recreational context in the various dance genres and forms, such as ballet, jazz, tap, ballroom, hip-hop, latin, folk dance etc, so that art lessons, workshops and shows meet professional standards and real needs.
+*|M112:11,12;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,15,16,19,20;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18,19,20;N129:17,18
 D01|Teach technique, rhythm and choreography with care for the body
 D02|Demonstrate technical expertise of your dance style
 D03|Teach dance|Instruct students in the theory and practice of dance, recreationally or with the aim of assisting them in pursuing a future career in this field.
@@ -11007,6 +11125,7 @@ K06|Feedback from learners, parents and exhibition partners
 K07|Own assessment and learning plan kept current
 =2355-004|PRO|EDUC|1345-008;1345-011|2355-003;2355-006;2330-007;2359-008|2330-020
 O|To instruct students in a recreational context in the various theatrical genres and dramatic expression forms, such as comedy, tragedy, prose, poetry, improvisation, monologues, dialogues etc, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,17,18;N100:9,10,11,12,13,14,15,16,17,18,19,20;N129:11,12
 D01|Teach acting, voice and group work and stage a school play
 D02|Develop drama production process|Have and develop a thorough understanding of the dramatic production process.
 D03|Consult students on learning content|Take students' opinions and preferences into consideration when determining learning content.
@@ -11101,6 +11220,7 @@ K06|Feedback from learners, parents and exhibition partners
 K07|Own assessment and learning plan kept current
 =2355-005|PRO|EDUC|1345-008;1345-011|2355-006;2355-002;2355-004;2622-002|2330-020
 O|To instruct students in the various techniques and styles of photography, such as (group) portrait, nature, travel, macro, underwater, black and white, panoramic, motion, etc, with integrity, evidence and good use of resources.
+*|M112:1,2,9,10;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:5,6,9,10,12,13,14,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:11,12,17,18
 D01|Teach light, composition and editing through picture assignments
 D02|Consult students on learning content|Take students' opinions and preferences into consideration when determining learning content.
 D03|Develop a coaching style|Develop a style for coaching individuals or groups that ensures all participants are at ease, and are able to acquire the necessary skills and competences provided in the coaching in a positive and productive manner.
@@ -11190,6 +11310,7 @@ K06|Feedback from learners, parents and exhibition partners
 K07|Own assessment and learning plan kept current
 =2355-006|PRO|EDUC|1345-008;1345-011|2355-004;2355-002;2355-005;2359-008|2330-020
 O|To instruct students in various styles of visual arts, such as drawing, painting, and sculpting, in a recreational context, so that art lessons, workshops and shows meet professional standards and real needs.
+*|M112:1,2;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,13,14,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:11,12,17,18
 D01|Teach painting, print and sculpture to all ages
 D02|Teach arts principles|Instruct students in the theory and practice of arts and crafts and the fine arts, whether recreationally, as part of their general education, or with the aim of assisting them in pursuing a future career in this field. Offer instruction in courses such as drawing, painting, sculpting and ceramics.
 D03|Select illustration styles|Select the appropriate style, medium, and techniques of illustration in line with the needs of the project and client's requests.
@@ -11281,6 +11402,7 @@ K06|Feedback from learners, parents and exhibition partners
 K07|Own assessment and learning plan kept current
 =2356-001|PRO|EDUC|1345-008;1345-011|2356-002;2359-007;2359-006;2622-002|2330-020
 O|To conduct training-needs analysis and design programs to train students in the use of software packages and information systems accordingly, with integrity, evidence and good use of resources.
+*|M112:5,6,8,9,10;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,3,4,5,6,9,10,12,15,16,19,20;N062:11,12;N100:3,4,7,8,9,10,11,12,13,14,15,16,17,18
 D01|Create training materials|Develop and compile training items and resources according to didactical methods and training needs and using specific types of media.
 D02|Set up cybersecurity training programmes|Design, develop and deliver educational activities (such as lectures and cyber ranges) to cover needs and/or raise awareness on cybersecurity.
 D03|Create SCORM packages|Develop educational packages for e-learning platforms using the Sharable Content Object Reference Model (SCORM) standard.
@@ -11366,6 +11488,7 @@ K06|Feedback from staff learners, IT support and course owners
 K07|Own assessment and learning plan kept current
 =2356-002|PRO|EDUC|1345-008;1345-011|2352-002;2356-001;2353-001;2359-008|2330-020
 O|To instruct students in the theory and practice of (basic) computer usage, with integrity, evidence and good use of resources.
+*|M112:1,2,9,10;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,3,4,5,6,9,10,12,13,14,15,16,19,20;N062:11,12;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18
 D01|Assist students with equipment|Provide assistance to students when working with (technical) equipment used in practice-based lessons and solve operational problems when necessary.
 D02|Adapt teaching to student's capabilities|Identify the learning struggles and successes of students. Select teaching and learning strategies that support students' individual learning needs and goals.
 D03|Design web-based courses|Create web-based training and instruction courses using dynamic and static online tools to deliver learning outcomes to the audience of the course. Web tools used here can include streaming video and audio, live internet broadcasts, information portals, chatrooms and bulletin boards.
@@ -11454,6 +11577,7 @@ K06|Feedback from staff learners, IT support and course owners
 K07|Own assessment and learning plan kept current
 =2359-001|PRO|EDUC|1345-008;1345-011|2359-008;2359-002;2359-014;2622-002|2330-020
 O|To assist students, at post-secondary level, in recognizing and achieving their educational goals, so that tutoring, learner advice and support plans meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,7,8,9,10,12,17,18,19,20;N100:1,2,7,8,9,10,11,12,17,18;N129:11,12,17,18
 D01|Counsel students|Provide assistance to students with educational, career-related or personal issues such as course selection, school adjustment en social integration, career exploration and planning, and family problems.
 D02|Monitor educational developments|Monitor the changes in educational policies, methodologies and research by reviewing relevant literature and liaising with education officials and institutions.
 D03|Advise on learning methods|Provide advice to help students study in a way that suits them best, propose different techniques such as using visual highlighting or speaking out loud, and help them draw up summaries and create learning schedules.
@@ -11534,6 +11658,7 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-002|PRO|EDUC|1345-008;1345-011|2359-011;2359-003;2359-001;2622-002|2330-020
 O|To provide assistance to students with learning problems and act as the main point of contact for these students, giving sound advice and results that can be used by learners, parents and teaching staff.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,7,8,9,10,12,15,16,17,18;N100:1,2,9,10,11,12,13,14,17,18;N129:11,12,15,16,17,18
 D01|Tackle issues that block academic progress|Address the issues that can block a pupil's school progress, such as social, psychological, emotional or physical difficulties, through counselling and intervention methods.
 D02|Tutor students|Provide private, supplementary instruction to students individually to enhance their learning. Support and mentor students who struggle with a certain subject or who have learning difficulties.
 D03|Counsel students|Provide assistance to students with educational, career-related or personal issues such as course selection, school adjustment en social integration, career exploration and planning, and family problems.
@@ -11620,6 +11745,7 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-003|PRO|EDUC|1345-008;1345-011|2359-002;2359-001;2359-014;2359-008|2330-020
 O|To take responsibility for the students' applications and admissions to a (private) school, college or university, giving sound advice and results that can be used by learners, parents and teaching staff.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,7,8,9,10;N100:1,2,9,10,11,12,13,14,17,18;N129:11,12
 D01|Manage student admissions|Assess students' applications and manage correspondence with them concerning their admission, or rejection, pursuant to the regulations of the school, university or other educational organization. This also includes obtaining educational information, such as personal records, on the student.
 D02|Assist students with their enrolment|Help the accepted students with the enrolment in a certain programme. Prepare legal documents and support the students as they settle in.
 D03|Provide information on school services|Present information on the educational and support services of a school or university to students and their parents, such as career guidance services or offered courses.
@@ -11701,6 +11827,7 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-004|PRO|EDUC|1345-008;1345-011|2359-006;2359-011;2359-007;2622-002|2330-020
 O|To measure the existing competences, skills and knowledge of a candidate against a given qualification or certificate, according to a pre-defined standard or procedure, and judge objectively if the candidate reaches the corresponding performance criteria, giving sound advice and results that can be used by learners, parents and teaching staff.
+*|M112:1,2,9,10;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:5,6,9,10,12,13,14,19,20;N100:7,8,9,10,11,12,15,16,17,18;N129:17,18
 D01|Assess prior learning|Evaluate the candidates' vocational competences, skills and knowledge through tests, interviews, simulations, and evidence of prior learning according to a pre-defined standard or procedure. Formulate summative statements of the displayed competences in comparison to set expectations.
 D02|Assess candidates|Evaluate the candidates' vocational competences, skills and knowledge through tests, interviews, simulations, and evidence of prior learning according to a pre-defined standard or procedure. Formulate summative statements of the displayed competences in comparison to set expectations.
 D03|Monitor assessment|Monitoring the assessment process in the workplace or educational context.
@@ -11784,6 +11911,7 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-005|PRO|EDUC|1345-008;1345-011|2351-004;2352-001;2359-008;2622-002|2330-020
 O|To work to improve access to learning or/and improving independence and participation for individuals with disabilities, with integrity, evidence and good use of resources.
+*|M112:5,6,9,10;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,17,18;N100:3,4,5,6,9,10,11,12,13,14,17,18;N129:1,2,3,4,11,12,13,14,17,18
 D01|Stimulate students' independence|Encourage students with special needs to perform tasks independently, without the help from a caregiver and teach them personal independence skills.
 D02|Promote education programmes|Promote ongoing research into education and the development of new education programmes and policies in order to obtain support and funds, and to raise awareness.
 D03|Manage government-funded programmes
@@ -11874,6 +12002,7 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-006|PRO|EDUC|1345-008;1345-011|2359-007;2359-010;2359-011;2622-002|2330-020
 O|To establish goals and procedures for the application of learning technologies within an organization and the creation of an infrastructure that supports these goals and procedures, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,3,4,5,6,9,10,12,15,16,17,18;N100:1,2,3,4,7,8,9,10,11,12,13,14,17,18,19,20;N129:11,12,15,16,17,18
 D01|Develop e-learning plan|Create a strategic plan to maximize the outputs of educational technology both within the organization and externally.
 D02|Analyse the context of an organization|Study the external and internal environment of an organization by identifying its strengths and weaknesses in order to provide a base for company strategies and further planning.
 D03|Identify technological needs|Assess needs and identify digital tools and possible technological responses to address them.
@@ -11960,6 +12089,7 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-007|PRO|EDUC|1345-008;1345-011|2359-006;2359-010;2359-011;2622-002|2330-020
 O|To design and develop simpler forms of digital learning content including reference materials, slides, assessments, screen-casts, interview videos and podcasts, so that tutoring, learner advice and support plans meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,3,4,5,6,7,8,9,10,12,15,16;N100:3,4,7,8,11,12,13,14,17,18;N129:1,2,5,6,9,10,11,12,17,18
 D01|Develop e-learning plan|Create a strategic plan to maximize the outputs of educational technology both within the organization and externally.
 D02|Design web-based courses|Create web-based training and instruction courses using dynamic and static online tools to deliver learning outcomes to the audience of the course. Web tools used here can include streaming video and audio, live internet broadcasts, information portals, chatrooms and bulletin boards.
 D03|Compile content|Retrieve, select and organize content from specific sources, according to the requirements of the output media such as printed materials, online applications, platforms, websites and video.
@@ -11968,7 +12098,6 @@ D05|Provide multimedia content|Develop multimedia materials such as screen shots
 D06|Create SCORM packages|Develop educational packages for e-learning platforms using the Sharable Content Object Reference Model (SCORM) standard.
 D07|Structure information|Organize information using systematic methods such as mental models and according to given standards in order to facilitate user information processing and understanding with respect to the specific requirements and characteristics of the output media.
 D08|Utilize content types|Use MIME types and subtypes as standard identifier to indicate the type of data that a file contains such as the type of link, object, script and style elements and the media type.
-D09|Create script for artistic production|Develop a script describing the scenes, actions, equipment, content and realization means for a play, film or broadcast.
 D10|Use markup languages|Utilize computer languages that are syntactically distinguishable from the text, to add annotations to a document, specify layout and process types of documents such as HTML.
 D11|Integrate system components|Select and use integration techniques and tools to plan and implement integration of hardware and software modules and components in a system.
 X01|Learning technologies|The technologies and channels, including digital, to enhance learning.
@@ -12048,6 +12177,7 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-008|PRO|EDUC|1345-008;1345-011|2359-002;2359-001;2359-011;2622-002|2330-020
 O|To provide practical and emotional support to students in a educational institution, either in small groups, classrooms, or individually, with integrity, evidence and good use of resources.
+*|M112:3,4,8,9,10;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,12,15,16;N100:1,2,3,4,9,10,11,12,17,18;N129:11,12
 D01|Consult student's support system|Communicate with multiple parties, including teachers and the family of the student, to discuss the student's behaviour or academic performance.
 D02|Perform educational testing|Carry out psychological and educational tests on the personal interests, personality, cognitive capabilities, or language or mathematic skills of a student.
 D03|Counsel students|Provide assistance to students with educational, career-related or personal issues such as course selection, school adjustment en social integration, career exploration and planning, and family problems.
@@ -12132,6 +12262,7 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-009|PRO|EDUC|1345-008;1345-011|2352-002;2359-014;2353-001;2359-008|2330-020
 O|To organize and teach programmes designed specifically for adult learners, turning knowledge into decisions that hold.
+*|M112:1,2;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,13,14,15,16;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:9,10,11,12,17,18
 D01|Teach further education|Instruct adult students, not participating in standard higher education, in the theory and practice of one or several subjects with the aim of self-enrichment, ranging from academic areas such as mathematics and history to practical courses including languages and IT.
 D02|Use pedagogic strategies for creativity|Communicate to others on devising and facilitating creative processes through the use of a range of tasks and activities appropriate to the target group.
 D03|Show consideration for student's situation|Take students' personal backgrounds into consideration when teaching, showing empathy and respect.
@@ -12221,11 +12352,11 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-010|PRO|EDUC|1345-008;1345-011|2359-007;2351-005;2359-006;2359-008|2330-020
 O|To develop instructional material for training courses using multimedia technology and authoring tools, turning knowledge into decisions that hold.
+*|M112:8;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,3,4,5,6,9,10,12,15,16;N100:7,8,9,10,11,12,13,14,17,18;N129:11,12,17,18
 D01|Design web-based courses|Create web-based training and instruction courses using dynamic and static online tools to deliver learning outcomes to the audience of the course. Web tools used here can include streaming video and audio, live internet broadcasts, information portals, chatrooms and bulletin boards.
 D02|Apply tools for content development|Use specialized content development tools such as content and terminology management systems, translation memory systems, language checker and editors to generate, compile and transform content according to specified standards.
 D03|Identify training needs|Analyse the training problems and identify the training requirements of an organization or individuals, so as to provide them with instruction tailored to their prior mastery, profile, means and problem.
 D04|Provide multimedia content|Develop multimedia materials such as screen shots, graphics, slide shows, animations and videos to be used as content integrated in a broader informational context.
-D05|Create script for artistic production|Develop a script describing the scenes, actions, equipment, content and realization means for a play, film or broadcast.
 D06|Translate requirement concepts into content|Develop digital content by following given requirements and guidelines.
 D07|Create SCORM packages|Develop educational packages for e-learning platforms using the Sharable Content Object Reference Model (SCORM) standard.
 D08|Teach writing|Teach basic or advanced writing principles to varying age groups in a fixed eduction organization setting or by running private writing workshops.
@@ -12313,6 +12444,7 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-011|PRO|EDUC|1345-008;1345-011|2359-002;2359-008;2352-004;2622-002|2330-020
 O|To support underperforming students both inside and outside of the classroom in order to increase their academic success, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,7,8,9,10,12,17,18,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N129:11,12,15,16,17,18
 D01|Consult student's support system|Communicate with multiple parties, including teachers and the family of the student, to discuss the student's behaviour or academic performance.
 D02|Assist students in their learning|Support and coach students in their work, give learners practical support and encouragement.
 D03|Counsel students|Provide assistance to students with educational, career-related or personal issues such as course selection, school adjustment en social integration, career exploration and planning, and family problems.
@@ -12397,6 +12529,7 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-012|PRO|EDUC|1345-008;1345-011|2359-009;2359-010;2359-014;2622-002|2330-020
 O|To educate legal offenders, including prisoners, on social rehabilitation and correctional behaviour, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,3,4,5,6,7,8,9,10,12,15,16;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N129:9,10,11,12,17,18
 D01|Oversee rehabilitation process|Oversee the rehabilitation process of offenders during their stay in a correctional facility, to ensure that they follow the instructions, show good behaviour, and work towards full re-integration when they are released.
 D02|Reinforce positive behaviour|Reinforce positive behaviour in people during rehabilitation and counseling activities, to ensure that the person takes the necessary actions for positive results in a positive manner, so that they remain encouraged to continue their efforts and reach goals.
 D03|Apply knowledge of human behaviour|Practice principles related to group behaviour, trends in society, and influence of societal dynamics.
@@ -12482,6 +12615,7 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-013|PRO|EDUC|1345-008;1345-011|2359-014;2359-011;2359-015;2622-002|2330-020
 O|To provide, often private, instruction to clients in theory and techniques on how to improve their public speaking skills, with integrity, evidence and good use of resources.
+*|M112:3,4,5,6;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:11,12,17,18
 D01|Teach public speaking principles|Instruct clients or students in the theory and practice of speaking in front of an audience in a captivating manner. Provide coaching in public speaking subjects, such as diction, breathing techniques, analysis of the space, and speech research and preparation.
 D02|Provide feedback to performers|Highlight positive points of a performance, as well as areas requiring improvement. Encourage discussion and propose avenues of exploration. Ensure performers are committed to following up on feedback.
 D03|Show consideration for student's situation|Take students' personal backgrounds into consideration when teaching, showing empathy and respect.
@@ -12565,6 +12699,7 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-014|PRO|EDUC|1345-008;1345-011|2359-009;2359-015;2359-011;2622-002|2330-020
 O|To provide personalized education to the children of employers or to adults, in addition to the main education system, turning knowledge into decisions that hold.
+*|M112:3,4;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,17,18,19,20;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N129:11,12,15,16,17,18
 D01|Tutor students|Provide private, supplementary instruction to students individually to enhance their learning. Support and mentor students who struggle with a certain subject or who have learning difficulties.
 D02|Assist children with homework|Help children with school tasks. Assist the child with the interpretation of the assignment and the solutions. Make sure the child studies for tests and exams.
 D03|Consult student's support system|Communicate with multiple parties, including teachers and the family of the student, to discuss the student's behaviour or academic performance.
@@ -12649,6 +12784,7 @@ K06|Feedback from learners, parents and teaching staff
 K07|Own assessment and learning plan kept current
 =2359-015|PRO|EDUC|1345-008;1345-011|2359-014;2359-007;2359-006;2622-002|2330-020
 O|To teach learners one to one or online, giving sound advice and results that can be used by learners, parents and teaching staff.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N049:1,2,5,6,9,10,12,13,14,15,16,17,18;N100:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:11,12,17,18
 D01|Teach one to one or in small online groups
 D02|Prepare exercises for each learner
 D03|Report progress to learner or parents

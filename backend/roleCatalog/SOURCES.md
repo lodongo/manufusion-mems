@@ -29,3 +29,11 @@ Written by MEMS: assessment criteria, learning, guided questions and evidence fo
 These texts are a sound starting point for assessors, not a certified standard. Where the law or a licensing body sets criteria for an occupation, those come first.
 
 A change here reaches every organization with the next release. What MEMS Admin changed stays, and the new text waits beside it.
+
+## General roles, industries and core skills
+
+- A general role names no industry. Duties, expertise and explanations that belong to one industry were taken out of the general roles. Their numbers are retired: a line such as `^D16;X07` keeps the highest number ever given, so no code is used twice.
+- `library/industries.txt` holds one entry for each named industry of the MEMS industry list (`backend/industryCatalog.ts`, letter and number of `IND-H-019` become `H19`), and two more: `H21` airport operations and `H22` port and harbour operations. Written for MEMS.
+- `library/functions.txt` holds the duties of senior functions, such as finance or operations, with places for the words of an industry. `roles` names the general roles that use them, `in` the only sections where they fit. The last part of a line is the kind of duty that guides it. Written for MEMS.
+- An industry version, `1120-002-H21`, is put together when it is read (`src/shared/roleIndustry.ts`). Its own responsibilities start at number 61. Put a new line at the end of its section, so that the other numbers stay.
+- Core skills are the line `*|N026:1,2;M116:1` of a profile: `N026:1` is `HR_NSK_026_001` and `M116:1` is `HR_MSK_116_001`. Every code comes from the HR skills catalog (`backend/hrSkillsExpanded.ts`). They were matched by the subject of the role and its level.

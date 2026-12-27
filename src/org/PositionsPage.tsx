@@ -10,7 +10,7 @@ import { parentSkillSources } from './skillAdoption';
 import { matchingRoleNodes, staffingSummary, type RoleStaffingRow, type RoleStaffingCount, type StaffingUnit } from './roleStaffing';
 import { appConfirm } from '../components/dialogs';
 import { withSodAcknowledgement } from '../lib/sod';
-import RolePicker, { PlaceRow, roleCall, type GroupRow, type Place } from './RolePicker';
+import RolePicker, { type Chosen, PlaceRow, roleCall, type GroupRow, type Place } from './RolePicker';
 import { EDU } from '../shared/roleCatalog';
 import { ProfileSheet } from './RoleProfile';
 import type { ProfileView } from '../shared/roleProfile';
@@ -255,7 +255,7 @@ export default function PositionsPage({ canEdit, code }: { canEdit: boolean; cod
 function StandsUnder({ code, up, down }: { code: string; up: string[]; down: string[] }) {
     const [open, setOpen] = useState<Place | null>(null);
     const { data } = useLoad(() => roleCall<{ jobRoles: Array<{ code: string; places: Place[] }> }>('home'), [code]), l = data?.jobRoles.find((x) => x.code === code)?.places ?? [];
-    return data ? <>{l.length ? l.map((x, i) => <Detail key={x.code} label={i ? 'Also' : 'Universal role'} value={`${x.name}, ${x.subName}`} />) : <Detail label='Universal role' value='Not placed yet' />}{l.map((x) => <Button key={x.code} variant='secondary' className='w-full' onClick={() => setOpen(x)}>Objective and responsibilities{l.length > 1 ? `, ${x.name}` : ''}</Button>)}{open && <ProfileSheet code={open.code} title={open.name} ours={{ up, down }} read={(c) => roleCall('profile', { code: c })} guide={(c, item) => roleCall('guide', { code: c, item })} table={(c) => roleCall('assessment', { code: c })} onClose={() => setOpen(null)} />}</> : null;
+    return data ? <>{l.length ? l.map((x, i) => <Detail key={x.code} label={i ? 'Also' : 'Universal role'} value={`${x.name}, ${x.subName}`} />) : <Detail label='Universal role' value='Not placed yet' />}{l.map((x) => <Button key={x.code} variant='secondary' className='w-full' onClick={() => setOpen(x)}>Objective and responsibilities{l.length > 1 ? `, ${x.name}` : ''}</Button>)}{open && <ProfileSheet code={open.code} title={open.name} ours={{ up, down }} read={(c) => roleCall('profile', { code: c })} guide={(c, item) => roleCall('guide', { code: c, item })} table={(c) => roleCall('assessment', { code: c })} versions={(c) => roleCall('versions', { code: c })} onClose={() => setOpen(null)} />}</> : null;
 }
 
 function Detail({ label, value }: { label: string; value: string }) {
@@ -359,7 +359,7 @@ export function PositionForm({
             return [...current.filter(r => r.nodeId !== nodeId), next];
         });
     };
-    const universal = useLoad(() => roleCall<{ groups: GroupRow[]; jobRoles: Array<{ code: string; places: Place[] }> }>('home'), []), [places, setPlaces] = useState<Array<{ code: string; name: string }> | null>(null), [placing, setPlacing] = useState(false);
+    const universal = useLoad(() => roleCall<{ groups: GroupRow[]; jobRoles: Array<{ code: string; places: Place[] }> }>('home'), []), [places, setPlaces] = useState<Chosen[] | null>(null), [placing, setPlacing] = useState(false);
     const known = universal.data?.jobRoles.find((x) => x.code === existing?.code)?.places ?? [], stands = places ?? known;
     const selectedUniversal = useLoad(() => stands[0]?.code ? roleCall<{ role: { code: string; edu: string } }>('profile', { code: stands[0].code, localOnly: true }) : Promise.resolve(null), [stands[0]?.code]);
     const usual = roleEducationHint(stands[0], known, selectedUniversal.data?.role);
@@ -527,7 +527,7 @@ export function PositionForm({
                         {(gradeOptions.data?.levels??[]).map(l=><option key={l.code} value={l.code}>{l.name}{l.rank!==null?' · Rank '+l.rank:''}</option>)}
                     </SelectField>
                 </Card>
-                <RoleCoreSkills value={coreSkills} onChange={setCoreSkills} sources={parentSkillSources(parent, positions, existing?.code)}/>
+                <RoleCoreSkills universal={stands} value={coreSkills} onChange={setCoreSkills} sources={parentSkillSources(parent, positions, existing?.code)}/>
                 <fieldset className='space-y-2'>
                     <legend className='text-sm font-medium text-slate-200'>Security roles (what this job role may do)</legend>
                     <p className='text-xs text-slate-500'>People holding this job role get these rights where they hold it and below. Administration rights are never passed on through job roles.</p>

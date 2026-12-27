@@ -1,5 +1,6 @@
 =9311-001|SUP|EXTR|3121-001;1322-002|9311-002;9313-002;9312-008;3257-011|~No direct reports
 O|To perform routine duties in mining and quarrying operations, serving miners, supervisors and fitters reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12,14,18;N092:2,6,8,10,14,18,20
 D01|Handle mining plant waste|Make sure mining plant waste is disposed of safely, efficiently, and in an environmentally sound manner.
 D02|Perform minor repairs to equipment|Conduct routine maintenance on equipment. Recognize and identify minor defects in equipment and make repairs if appropriate.
 D03|Clean waste materials from machines|Clean waste materials from machine using the adequate equipment or appliances as to ensure smooth operations, avoid accidents, and maintain clean working place.
@@ -83,6 +84,7 @@ K06|Feedback from miners, supervisors and fitters
 K07|Own assessment and learning plan kept current
 =9311-002|SUP|EXTR|3121-001;1322-002|9311-001;9313-002;9312-008;2114-001|~No direct reports
 O|To do simple work in mines and quarries, serving miners, supervisors and fitters reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,6,12,18;N092:4,6,8,10,14,18,20
 D01|Clear spillage and load stone
 D02|Carry timber and tools
 D03|Help set support and pipes
@@ -168,6 +170,7 @@ K06|Feedback from miners, supervisors and fitters
 K07|Own assessment and learning plan kept current
 =9312-001|SUP|CONS|3123-029;3123-001|9312-002;9313-001;9312-004;4321-007|~No direct reports
 O|To perform tasks concerning the cleaning and preparation of construction sites for civil engineering projects, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,14,18;N109:2,4,6,10,12,14,16,18
 D01|Operate drones in civil engineering|Operate drone technologies in the area of civil engineering in a number of different uses, such as topographic terrain mapping, building and land surveys, site inspections, remote monitoring, and thermal imaging recording.
 D02|Inspect construction sites|Ensure health and safety during the construction project by inspecting the construction site regularly. Identify risks of putting people in danger or of damaging construction equipment.
 D03|Guide operation of heavy construction equipment|Guide a colleague in operating a piece of heavy construction equipment. Follow the operation closely and understand when feedback is called for. Use communication techniques like voice, two-way radio, agreed-upon gestures and whistles to signal the appropriate information to the operator.
@@ -256,7 +259,7 @@ K06|Feedback from equipment operators, surveyors and the public
 K07|Own assessment and learning plan kept current
 =9312-002|SUP|CONS|3123-029;1323-004|9312-001;9312-003;9312-006;3257-011|~No direct reports
 O|To assemble and maintain drainage and dewatering systems, meeting the needs of customers and colleagues on time.
-D01|Keep airport drainage systems functional|Keep all the drainage systems in the airport functional-especially those in the runways. Aim to prevent the formation of standing water, ponds, and puddles.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N109:2,4,6,10,12,14,18
 D02|Create open drainage systems|Build drainage systems in compliance with technical specifications.
 D03|Inspect drainage channels|Maintain and clear gutters, sewer systems, and other water carrying facilities to ensure proper drainage and prevent damage to infrastructure such as roads and railways.
 D04|Assemble manufactured pipeline parts|Assemble parts and components made for pipelines in companies or sites. Construct pipeline infrastructures or re-assemble parts that were taken out for repair.
@@ -340,6 +343,7 @@ K06|Feedback from equipment operators, surveyors and the public
 K07|Own assessment and learning plan kept current
 =9312-003|SUP|CONS|3123-029;1323-004|9312-001;9312-002;9312-008;3257-011|~No direct reports
 O|To construct railway tracks on prepared sites, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12,14,18;N109:2,4,6,10,12,14,18
 D01|Keep heavy construction equipment in good condition|Inspect heavy equipment for construction projects before each use. Maintain the machine in good working order, taking care of small repairs and alerting the responsible person in case of serious defects.
 D02|Apply thermite welding techniques|Weld using equipment that operates based on an exothermic reaction fuelled by thermite.
 D03|Recognize signs of corrosion|Recognize the symptoms of metal showing oxidation reactions with the environment resulting in rusting, copper pitting, stress cracking, and others, and estimate the rate of corrosion.
@@ -425,6 +429,7 @@ K06|Feedback from equipment operators, surveyors and the public
 K07|Own assessment and learning plan kept current
 =9312-004|SUP|MAIN|3123-029;1323-004|9312-001;9312-005;9312-008;3122-012|~No direct reports
 O|To perform routine inspections of roads, and are sent out to perform repairs when called for, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8,14,18;N109:2,4,6,10,12,14,18
 D01|Remove road surface|Remove an existing road surface. Use the appropriate machinery or coordinate with machine operators to assist in the excavation of asphalt or concrete road coverings.
 D02|Perform traffic sign maintenance|Install and secure road signs, and replace them if needed. Maintain traffic lights by resolving issues, replacing light bulbs and cleaning the glass covering. Control telematic systems for proper functioning.
 D03|Inspect road signs|Inspect road signs for signs of corrosion, outdated information, nicks and dents, legilibility and reflectance. Decide on the course of action when problems are found.
@@ -508,6 +513,7 @@ K06|Feedback from equipment operators, surveyors and the public
 K07|Own assessment and learning plan kept current
 =9312-005|SUP|CONS|3123-029;3123-021|9312-006;9312-004;9312-008;2149-037|~No direct reports
 O|To apply markings to roads to increase safety, indicate traffic regulations, and help road users find the way, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12,14,18;N109:2,4,6,10,12,14,16,18
 D01|Operate road marking machine|Operate the machine used to renew or make new markings on roads and parking lots to ensure traffic order.
 D02|Place temporary road signage|Place temporary traffic signs, lights and barriers to alert road users of activities on the road.
 D03|Paint with a paint gun|Use a paint gun to coat or paint surfaces of items which are stationary or moving on a conveyor belt. Load the equipment with the suitable type of paint and spray the paint onto the surface in an even and controlled manner to prevent paint from dripping or splashing.
@@ -592,6 +598,7 @@ K06|Feedback from equipment operators, surveyors and the public
 K07|Own assessment and learning plan kept current
 =9312-006|SUP|CONS|3123-029;1323-004|9312-005;9312-004;9312-008;3257-011|~No direct reports
 O|To take road signs to the specified location and erect it, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N109:2,4,6,10,12,14,16,18
 D01|Operate hand drill|Use a hand drill to make holes in various types of material such as stone, brick and wood. Take care to use the appropriate equipment, settings, drill bit and pressure for the task.
 D02|Place temporary road signage|Place temporary traffic signs, lights and barriers to alert road users of activities on the road.
 D03|Inspect construction sites|Ensure health and safety during the construction project by inspecting the construction site regularly. Identify risks of putting people in danger or of damaging construction equipment.
@@ -674,6 +681,7 @@ K06|Feedback from equipment operators, surveyors and the public
 K07|Own assessment and learning plan kept current
 =9312-007|SUP|CONS|3123-029;3123-001|9312-001;9312-008;9312-002;3257-011|~No direct reports
 O|To maintain canals, dams and other waterway structures such as coastal or inland water plants, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8,12,18;N109:2,4,6,10,12,14,18
 D01|Construct dams|Dewater a suitable area through the construction of a diversion tunnel and use earthmoving equipment to build a coffer dam. Remove rocks and rubble in order to construct a plant, which uses concrete to prevent water leakages by using waterstops.
 D02|Construct canal locks|Install lock systems in sections of canals for the raising and lowering of vessels from one level to another. These are used for their passage over canals as well as for the control of the water level.
 D03|Maintain dredging equipment|Keep the dredging equipment in good condition. Regularly inspect suction elements, pumps, cables, cutterheads and other elements and take the necessary steps to repair any damage or wear.
@@ -761,6 +769,7 @@ K06|Feedback from equipment operators, surveyors and the public
 K07|Own assessment and learning plan kept current
 =9312-008|SUP|CONS|3123-029;1323-004|9312-004;9312-005;9313-002;3257-011|~No direct reports
 O|To do simple work on roads, dams and tracks, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N109:2,4,6,8,10
 D01|Dig, fill and compact by hand
 D02|Spread gravel and repair potholes
 D03|Place cones and direct traffic
@@ -846,6 +855,7 @@ K06|Feedback from equipment operators, surveyors and the public
 K07|Own assessment and learning plan kept current
 =9313-001|SUP|CONS|3123-029;1323-004|9313-002;9312-001;9312-007;4321-007|~No direct reports
 O|To prepare and maintain building construction activities on construction sites, right the first time, with little waste and no harm to people.
+*|M120:4,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12,14,18;N109:2,4,6,10,12,14,18,20
 D01|Prepare surface for plastering|Prepare the wall or other surface to be plastered. Make sure the wall is free of impurities and moisture, and is not too smooth as this will prevent proper adherence of the plastering materials. Decide whether an adhesive wall coating is called for, especially if the wall is damp or very porous.
 D02|Prepare wall for wallpaper|Make sure the wall is prepared for papering. Remove any dirt, grease, or debris. Make sure the wall is smooth and dry.
 D03|Operate digging construction equipment|Operate and use construction equipment, such as digger derricks, backhoes, track hoes, front-end loaders, trenchers, or cable ploughs.
@@ -933,6 +943,7 @@ K06|Feedback from bricklayers, carpenters and site supervisors
 K07|Own assessment and learning plan kept current
 =9313-002|SUP|CONS|3123-029;1323-004|9313-001;9312-008;9312-007;3257-011|~No direct reports
 O|To do simple work on building sites, keeping people safe and the next step of the work supplied.
+*|M120:10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,8;N109:2,4,6,10,12,14,18
 D01|Carry blocks, sand and cement
 D02|Mix mortar and clean the site
 D03|Dig foundations and help trades
@@ -1019,9 +1030,10 @@ K06|Feedback from bricklayers, carpenters and site supervisors
 K07|Own assessment and learning plan kept current
 =9321-001|SUP|OPER|3122-032;1321-028|9321-002;9329-003;4322-002;3115-029|~No direct reports
 O|To set haberdasheries, e.g, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,12,14;N074:2,4,8,12,18;N079:2,12
 D01|Pack goods|Pack different kinds of goods such as finished manufactured products or goods in use. Pack goods by hand in boxes, bags and other types of containers.
 D02|Manufacture wearing apparel products|Manufacture either mass-product or bespoke wearing apparels of various types, assembling and joining together wearing apparel components using processes such as sewing, gluing, bonding. Assemble wearing apparel components using stitches, seams such as collars, sleeves, top fronts, top backs, pockets.
-D03|Perform warehousing operations|Perform operations carried out in warehouses such as packing, carrying, stacking goods, sorting, loading and unloading freight from vans, trucks, wagons, ships or aircrafts.
+D03|Perform warehousing operations|Receive, label, store, pick and prepare goods so that they stay in good condition and are found at once.
 D04|Tend textile finishing machines|Operate textile finishing machines keeping efficiency and productivity at high levels.
 D05|Decorate textile articles|Decorate wearing apparels and made up textile articles by hand or using machines. Decorate textile articles with ornaments, braided cords, golden yarns, soutaches, jewellery, and cristals.
 D06|Cut textiles|Cut textiles fitting to customers' desires and needs.
@@ -1099,6 +1111,8 @@ K06|Feedback from line operators, storekeepers and drivers
 K07|Own assessment and learning plan kept current
 =9321-002|SUP|OPER|3122-032;1321-028|9321-001;9329-001;9329-003;7543-029|~No direct reports
 O|To collect, pack and label goods and materials by hand, right the first time, with little waste and no harm to people.
+^D11
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,6,14;N074:2,4,12,16,18,20;N079:2
 D01|Pack goods|Pack different kinds of goods such as finished manufactured products or goods in use. Pack goods by hand in boxes, bags and other types of containers.
 D02|Secure goods|Fasten bands around stacks or articles prior to shipment or storage.
 D03|Stack goods|Stack goods and manufactured products into containers. This may include anticipating the need for and utilizing additional protective materials in stacking the products.
@@ -1109,10 +1123,8 @@ D07|Pack vegetables or fruits|Sort and pack vegetables or fruits considering spe
 D08|Identify damaged goods before shipment|Identify damaged goods before packaging and shipping following established procedures.
 D09|Pack fragile items for transportation|Pack fragile items such as glass panes or glass objects using the appropriate boxes and cushioning materials such as air-encapsulated plastic or customized foam enclosures to make sure the content will not move during transportation.
 D10|Pack soap|Pack finished soap products such as soap flakes or soap bars into boxes.
-D11|Pack timber products|Ensure that the timber and the timber goods are wrapped or packed conforming to the provide specifications and the schedule agreed upon. Make sure the goods are not damaged during the packing or wrapping process.
 X01|Types of packaging materials|Properties of materials that make them suitable for packaging. Conversion of raw materials into packaging materials.
 X02|Packaging processes|Processes for the design and development of packaging, including decorating and printing processes and packaging machinery and line operations.
-X03|Apparel manufacturing technology|Traditional and advanced apparel manufacturing technologies. Technologies including processes, machinery, etc.
 X04|Clothing sizes|Sizes of clothing items in order to make appropriate suggestions to customers.
 X05|Clothing industry|Major suppliers, brands and products involved in the clothing industry.
 S01|@S1
@@ -1179,6 +1191,7 @@ K06|Feedback from line operators, storekeepers and drivers
 K07|Own assessment and learning plan kept current
 =9329-001|SUP|OPER|3122-012;3122-020|9329-003;9329-004;9329-002;4322-002|~No direct reports
 O|To assist machine operators and product assemblers, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12,18;N074:18;N079:2,6,12
 D01|Clean building floors|Clean the floors and stairways of buildings by sweeping, vacuuming, and mopping them, according to hygienic and organizational standards.
 D02|Clean equipment|Perform cleaning routines after equipment use.
 D03|Clean surfaces|Disinfect surfaces in accordance with sanitary standards.
@@ -1259,6 +1272,7 @@ K06|Feedback from machine operators, tradespeople and supervisors
 K07|Own assessment and learning plan kept current
 =9329-002|SUP|OPER|3122-012;3122-028|9329-001;9329-003;9329-005;4322-002|~No direct reports
 O|To drive oakum into the seams between planking in deck or hull of wooden ships to make them watertight, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,8,12,14;N074:18;N079:2,12,14,18
 D01|Ensure integrity of hull|Ensure sure that water does not break through the hull; prevent progressive flooding.
 D02|Calculate materials to build equipment|Determine the amount and the kind of materals necessary to build certain machines or equipment.
 D03|Clean equipment|Perform cleaning routines after equipment use.
@@ -1340,6 +1354,7 @@ K06|Feedback from machine operators, tradespeople and supervisors
 K07|Own assessment and learning plan kept current
 =9329-003|SUP|OPER|3122-012;1321-022|9329-001;9329-005;9329-004;7543-029|~No direct reports
 O|To do simple work in a factory, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:4,6,12,14,18;N074:12,18;N079:2,12,18
 D01|Move materials and clean the area
 D02|Sort, count and stack products
 D03|Help operators at changeover
@@ -1431,6 +1446,7 @@ K06|Feedback from machine operators, tradespeople and supervisors
 K07|Own assessment and learning plan kept current
 =9329-004|SUP|OPER|3122-012;1321-022|9329-003;9329-005;9329-001;4322-002|~No direct reports
 O|To feed machines and take away product, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12,14;N074:2;N079:2,6,12
 D01|Load material into machines
 D02|Take away and stack output
 D03|Stop feeding on jam or fault
@@ -1439,11 +1455,10 @@ D05|Record production and operational data|Examples are amount of materials proc
 D06|Push dual control buttons and move controls|The aim is to start, stop, or adjust machinery and equipment.
 D07|Open and close gates of belt and pneumatic conveyors on machines|Open and close gates of belt and pneumatic conveyors on machines that are fed directly from preceding machines.
 D08|Add chemicals, solutions, or ingredients to machines or equipment|Add chemicals, solutions, or ingredients to machines or equipment as required by the manufacturing process.
-X01|Prepared animal feeds contamination hazards|Contamination and spoilage hazards related to animal feeds. Prevention and reaction.
 X02|Food legislation|Legislation related to the food and feed industry including food manufacturing, hygiene, safety, raw materials, additives, GMOs, labelling, environmental and trade regulations.
 X03|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
-X04|Regulations for hygiene in feeding animals|The body of regulations that require feed business operators to comply with standards of hygiene and traceability and the registration and approval of their establishments.
 X05|Quality standards|The national and international requirements, specifications and guidelines to ensure that products, services and processes are of good quality and fit for purpose.
+X06|Industrial tools|The tools and equipment used for industrial purposes, both power and hand tools, and their various uses.
 S01|Clean and maintain machinery, equipment, and work areas to ensure proper functioning and safe working conditions
 S02|@S1
 S03|@S2
@@ -1508,6 +1523,7 @@ K06|Feedback from machine operators, tradespeople and supervisors
 K07|Own assessment and learning plan kept current
 =9329-005|SUP|OPER|3122-012;1321-022|9329-003;9329-004;9329-001;3115-029|~No direct reports
 O|To help skilled tradespeople, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14;N074:2;N079:2,12,14,18
 D01|Carry tools and hold parts for tradespeople
 D02|Prepare and clean the work area
 D03|Learn simple trade tasks
@@ -1593,6 +1609,7 @@ K06|Feedback from machine operators, tradespeople and supervisors
 K07|Own assessment and learning plan kept current
 =9331-001|SUP|TRAN|~Transport supervisor;1324-093|9331-002;9332-001;4323-022;7231-011|~No direct reports
 O|To collect and deliver packages and mail by bicycle, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N086:2,8,12,14,16
 D01|Ensure the integrity of mail|Ensure the integrity of letters and packages to avoid damage. Ensure that packages are delivered to clients in the same condition they were collected in.
 D02|Differentiate types of packages|Identify and differentiate different kinds of mail items and packages to be delivered. Consider their differences to foresee the necessary tools required for delivery.
 D03|Drive two-wheeled vehicles|Drive two-wheeled vehicles such as bicycles and motorcycles for the performance of different tasks relating to the transportation of goods and passengers.
@@ -1676,6 +1693,7 @@ K06|Feedback from customers, market traders and dispatchers
 K07|Own assessment and learning plan kept current
 =9331-002|SUP|TRAN|~Transport supervisor;1324-093|9331-001;9332-001;4323-022;7231-011|~No direct reports
 O|To move goods or people by hand or pedal, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N086:2,4,6,8,10
 D01|Push or pedal goods and people
 D02|Load evenly and tie down
 D03|Repair wheels and brakes
@@ -1752,6 +1770,7 @@ K06|Feedback from customers, market traders and dispatchers
 K07|Own assessment and learning plan kept current
 =9332-001|SUP|TRAN|~Transport supervisor;1324-093|9332-002;9331-001;7231-011;3257-011|~No direct reports
 O|To transport passengers in horse-drawn carriages, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,16;N086:2,8,10,12,14;N089:2,6,12
 D01|Harness horses to carriage|Hitch the horse(s) to the carriage by correctly fastening the reins and rigging ropes.
 D02|Drive carriage|Handle a horse-drawn carriage by instructing the horses through use of the reins and spoken commands.
 D03|Ensure passenger comfort|Ensure the safety and comfort of train passengers; help passengers to get on and off the train using any mechanical aids as necessary. Respond to passengers requests and pursue maximum customer satisfaction.
@@ -1833,6 +1852,7 @@ K06|Feedback from customers, farmers and other road users
 K07|Own assessment and learning plan kept current
 =9332-002|SUP|TRAN|~Transport supervisor;1324-093|9332-001;4323-022;7231-011|~No direct reports
 O|To drive animal carts, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N086:2,4,6,8,10;N089:2,6,16
 D01|Drive donkey or ox carts
 D02|Harness, feed and rest animals
 D03|Load within the animal's strength
@@ -1909,6 +1929,7 @@ K06|Feedback from customers, farmers and other road users
 K07|Own assessment and learning plan kept current
 =9333-001|SUP|SUPP|9333-007;~Warehouse supervisor|9333-006;9333-003;9333-008;4322-002|~No direct reports
 O|To receive and return the luggage of passengers at airport terminals, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N085:2,10,12,14,20;N086:4,6,8,12,14
 D01|Set up ramps in airports|Set up ramps in airports and assist in operations related to the storage of baggage and equipment on aircrafts.
 D02|Transfer luggage|Transfer cargo and luggage to gates, airlines and to passengers in a timely and safe manner.
 D03|Assist passengers|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings. Keep safety measures and procedures in mind.
@@ -1993,6 +2014,7 @@ K06|Feedback from drivers, storekeepers and tally clerks
 K07|Own assessment and learning plan kept current
 =9333-002|SUP|SUPP|9333-007;~Warehouse supervisor|9333-008;9333-004;9333-006;4311-003|~No direct reports
 O|To ensure efficient shipping of manufactured goods, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N085:2,10,12,14,20;N086:2,8,10,12,14
 D01|Stack goods|Stack goods and manufactured products into containers. This may include anticipating the need for and utilizing additional protective materials in stacking the products.
 D02|Plan the dispatching of products|Arrange and plan for sending the goods according to the schedule.
 D03|Determine itineraries of bulk trucks|Provide loading and transportation itineraries for bulk trucks along given orders.
@@ -2046,7 +2068,7 @@ R01|@R1
 R02|@R2
 R03|@R3
 R04|@R4
-B01|Liaise with transportation companies|Establish relationships with transportation companies in order to negotiate advantageous agreements for the transport of goods and livestock.
+B01|Liaise with transportation companies|Agree routes, rates, service and claims with carriers, and review their performance together.
 B02|@B1
 B03|@B2
 B04|@B3
@@ -2080,6 +2102,7 @@ K06|Feedback from drivers, storekeepers and tally clerks
 K07|Own assessment and learning plan kept current
 =9333-003|SUP|SUPP|9333-007;~Warehouse supervisor|9333-008;9333-009;9333-006;3323-010|~No direct reports
 O|To execute the handling and storage of materials through activities such as loading, unloading and moving articles in a warehouse or storage room, serving drivers, storekeepers and tally clerks reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N085:2,4,8,10,12,14,18,20;N086:8,10,12
 D01|Operate warehouse materials|Be able to operate pallet jack and similar motorized warehouse equipment, for loading and storage purposes.
 D02|Use warehouse marking tools|Label containers and container tags or products; use warehouse marking and labelling tools.
 D03|Maintain physical condition of warehouse|Develop and Implement new warehouse layouts in order to maintain facilities in good working order; issue work orders for repair and replacement operations.
@@ -2164,6 +2187,7 @@ K06|Feedback from drivers, storekeepers and tally clerks
 K07|Own assessment and learning plan kept current
 =9333-004|SUP|SUPP|9333-007;~Warehouse supervisor|9333-008;9333-006;9333-010;4311-003|~No direct reports
 O|To take responsibility for the physical handling of goods and belongings to be relocated or transported from one place to the other, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N085:2,10,14,18,20;N086:6,8,12,14,20
 D01|Follow detailed procedures for relocating specific goods|Adhere to detailed procedures required for the relocation of special items such as pianos, artifacts, antique furniture, and others.
 D02|Stack goods|Stack goods and manufactured products into containers. This may include anticipating the need for and utilizing additional protective materials in stacking the products.
 D03|Pack goods|Pack different kinds of goods such as finished manufactured products or goods in use. Pack goods by hand in boxes, bags and other types of containers.
@@ -2250,6 +2274,7 @@ K06|Feedback from drivers, storekeepers and tally clerks
 K07|Own assessment and learning plan kept current
 =9333-005|SUP|SUPP|9333-007;~Warehouse supervisor|9333-006;9333-003;9333-008;4322-002|~No direct reports
 O|To assist in the loading of trailers and containers on and off railcars and chassis, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8;N085:2,4,10,18,20;N086:6,14,18
 D01|Handle intermodal equipment|Handle intermodal equipment e.g. Cranes, sideloaders, forklifts and hostler trucks.
 D02|Climb on railcars|Have the physical abilities to climb on and into railcars following adequate security procedures.
 D03|Apply techniques for stacking goods into containers|Apply techniques required to stack materials into containers. Use techniques to maximize the space in containers.
@@ -2331,6 +2356,7 @@ K06|Feedback from drivers, storekeepers and tally clerks
 K07|Own assessment and learning plan kept current
 =9333-006|SUP|SUPP|9333-007;~Warehouse supervisor|9333-005;9333-010;9333-003;4322-002|~No direct reports
 O|To sort, handle, load and unload freight into over-the-road equipment in accordance with oral and written instructions, as well as state regulations, serving drivers, storekeepers and tally clerks reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8;N085:2,8,10,12,14,18,20;N086:6,10,18,20
 D01|Handle intermodal equipment|Handle intermodal equipment e.g. Cranes, sideloaders, forklifts and hostler trucks.
 D02|Operate material handling equipment|Perform general physical activities in warehouse such as loading, unloading and sorting goods; operate handling equipment.
 D03|Accommodate cargo in freight transport vehicle|Properly position, cushion, restrain and balance cargo.
@@ -2423,6 +2449,7 @@ K06|Feedback from drivers, storekeepers and tally clerks
 K07|Own assessment and learning plan kept current
 =9333-007|SUV|SUPP|1324-080;1324-092|3122-012;3122-033|9333-006;9333-004;4321-007;4321-009
 O|To supervise and monitor the freight handling and longshore labor in a dockyard to maximize productivity, so that each shift or job ends on plan, on cost and without harm.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N085:1,2,9,10,13,14,17,18,19,20;N086:5,6,7,8,9,10,11,12,19,20
 D01|Observe freight shipment loaders|Observe process of freight loading; ensure that crew complies with all applicable regulations and procedures; stow heavy and potentially dangerous cargo.
 D02|Supervise movement of crew|Oversee embarkation and disembarkation of crew members. Ensure that safety regulations are followed according to specifications.
 D03|Manage cargo handling|Manage safely the mechanical elements in the loading and unloading of cargo and stores. Organize stowing and unstowing of products to guarantee the stability of the vessel.
@@ -2519,6 +2546,7 @@ K06|Feedback from drivers, storekeepers and tally clerks
 K07|Team members with a current assessment and learning plan
 =9333-008|SUP|SUPP|9333-007;~Warehouse supervisor|9333-009;9333-003;9333-011;4322-002|~No direct reports
 O|To execute the accurate handling, packing and storage of materials in a warehouse, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N085:2,6,8,10,12,14,18,20;N086:2,8,10,12,14
 D01|Receive goods|Control documentation, unloading and booking of goods with which the receipt from a vendor or from production is posted.
 D02|Manage transport of goods from warehouse facilities|Know the goods transported from warehouse facilities. Understand the legal and safety requirements of goods, the hazards that materials may represent. Provide solutions and appropriate direction for the handling of goods.
 D03|Operate warehouse materials|Be able to operate pallet jack and similar motorized warehouse equipment, for loading and storage purposes.
@@ -2611,6 +2639,7 @@ K06|Feedback from drivers, storekeepers and tally clerks
 K07|Own assessment and learning plan kept current
 =9333-009|SUP|SUPP|9333-007;~Warehouse supervisor|9333-008;9333-011;9333-003;3323-010|~No direct reports
 O|To prepare orders manually, serving drivers, storekeepers and tally clerks reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8;N085:2,4,8,10,12,14,18,20;N086:8,10,14
 D01|Pick orders for dispatching|Pick orders in warehouses destined for dispatching, ensuring that correct numbers and types of goods are loaded and dispatched. Tag and mark product items as requested.
 D02|Use warehouse marking tools|Label containers and container tags or products; use warehouse marking and labelling tools.
 D03|Store warehouse goods|Transport goods in the warehouse and place them in the designated locations with precision in order maximize use of space. Operate forklifts or other instruments to facilitate this activity.
@@ -2699,6 +2728,7 @@ K06|Feedback from drivers, storekeepers and tally clerks
 K07|Own assessment and learning plan kept current
 =9333-010|SUP|SUPP|9333-007;~Warehouse supervisor|9333-008;9333-006;9333-009;4322-002|~No direct reports
 O|To load, unload and move goods, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N085:2,8,10,12,14,18,20;N086:10,14,20
 D01|Load and unload trucks by hand or trolley
 D02|Stack safely and count
 D03|Report damaged goods
@@ -2787,6 +2817,8 @@ K06|Feedback from drivers, storekeepers and tally clerks
 K07|Own assessment and learning plan kept current
 =9333-011|SUP|SUPP|9333-007;~Warehouse supervisor|9333-009;9333-008;9333-010;4322-002|~No direct reports
 O|To collect ordered goods in a warehouse, right the first time, with little waste and no harm to people.
+^X05
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N085:2,6,8,10,12,14,18,20;N086:8,12,14
 D01|Pick orders by list or scanner
 D02|Check code, quantity and expiry
 D03|Pack and place at dispatch
@@ -2807,7 +2839,6 @@ X01|Safety regulations for warehouses|The body of warehouse safety procedures an
 X02|Types of packaging used in industrial shipments|The various types of packaging materials used for industrial shipments, according to the type of goods to be shipped.
 X03|Warehousing regulations|The set of laws, regulations and security requirements governing the provision of warehousing activities in a given territory.
 X04|Products coding system|Packaging codes and markings required to implement proper handling procedures for goods.
-X05|Leather goods quality|The quality specifications of materials, processes, and final products, the most common defects in leather, quick tests procedures, laboratory tests procedures and standards, and the adequate equipment for quality checks.
 S01|Clean and maintain supplies, tools, equipment, and storage areas to ensure compliance with safety regulations
 S02|@S1
 S03|@S2
@@ -2885,6 +2916,7 @@ K06|Feedback from drivers, storekeepers and tally clerks
 K07|Own assessment and learning plan kept current
 =9334-001|SUP|COMM|5222-001;1420-048|4323-022;4311-003|~No direct reports
 O|To stock and rotate merchandise on shelves, identifying and removing expired products, with care for safety, quality and cost.
+*|M113:10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N084:10,16;N125:2,4,8,18
 D01|Assess shelf life of food products|Determine shelf life of products taking into account aspects such as type of ingredients, date of production, production process or packaging.
 D02|Stock shelves|Refill shelves with merchandise to be sold.
 D03|Change shelf labels|Change labels on shelves, according to the location of products displayed on vending machines.

@@ -1,5 +1,6 @@
 =0310-001|EXE|DEFE|0110-001;0210-006|0310-010;0310-011;0310-004;0310-012|0310-016
 O|To operate aircrafts in combat missions, patrol missions, or search and rescue missions, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4;N127:2,4,12,16,20;N128:6,10,20
 D01|Apply air force procedures|Apply the procedures present in a military air force and on a specific base and being compliant with all the regulations and policies.
 D02|Undertake procedures to meet aircraft flight requirements|Ensure that operation certificates are valid, guarantee that take-off mass is a maximum of 3,175 kg, verify that the minimum crew is adequate according to regulations and needs, ensure that the configuration settings are correct, and check if engines are suitable for the flight.
 D03|Operate cockpit control panels|Operates control panels in the cockpit or flight deck according to the needs of the flight. Manage on-board electronic systems to ensure a smooth flight.
@@ -91,6 +92,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-002|EXE|DEFE|0210-006;0110-002|0310-003;0210-003;0310-006;0310-013|0310-016
 O|To search areas using special equipment such as metal detectors, or using trained animals, for the presence of land mines and bombs, and remove the explosive materials according to safety regulations, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18,20;N127:4,10,12,16,20;N128:8,10,12,14,20
 D01|Disarm land mine|Disarm explosives and ammunition contained within land mines according to regulations to prevent and permanently avoid detonation and to ensure safety.
 D02|Operate metal detection equipment|Operate the equipment used in the detection of metal products and elements to identify presence in an area and search for potentially dangerous items.
 D03|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
@@ -176,6 +178,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-003|EXE|DEFE|0210-005;0210-006|0310-006;0310-012;0310-005;0310-013|0310-016
 O|To fight in combat missions or provide aid in peacekeeping missions and other humanitarian services, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,16,18;N127:2,4,12,16,20;N128:8,14,20
 D01|Provide humanitarian aid|Provide first-hand aid in dangerous or critical areas to the civilian population, such as handing out food and water, medical resources, setting up aid facilities, evacuation procedures, and ensuring the area's security.
 D02|Perform military operations|Perform military operations according to given instructions from superiors, such as battle operations, rescue missions, aid missions, search and intelligence missions or other operations concerning defense.
 D03|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
@@ -258,6 +261,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-004|EXE|DEFE|0210-006;0210-005|0310-001;0310-013;0310-010;0310-012|0310-016
 O|To work in the air force in the development of intelligence in places like headquarters and command posts, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:2,8,10,12,20;N128:6,12,18
 D01|Perform scrambling operations|Control and monitor the air force radio network and perform scrambling operations or intrusions, which mean to disrupt the functioning of adverse emissions. Scrambling is mostly performed on voice communication and signals by the use of Digital Signal Processors (DSP).
 D02|Identify electronic signals|Perform signal identification by analysing collected parameters in different languages and by electromagnetic radiation. These signals mostly originate in defense networks and are emitted from electronic parts such as radars and aircraft.
 D03|Coordinate the allocation of Mode S radars to Interrogator Codes|Ensure correct and safe operation of Mode S Secondary Surveillance Radars. Ensure they are configured with an Interrogator Code (IC) allocated specifically to each radar.
@@ -343,6 +347,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-005|EXE|DEFE|0210-006;0210-005|0310-013;0310-012;0310-011;0110-018|0310-016
 O|To perform technical and scientific functions in the military, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18,20;N127:2,6,8,10,12;N128:6,8,10,12,16
 D01|Supervise the maintenance of military equipment|Plan and supervise the routine maintenance and repair work of military equipment and weaponry to ensure proper working order.
 D02|Perform ground-handling maintenance procedures|Ensure safety during ground-handling procedures, maintain ground service equipment, and conduct equipment checks.
 D03|Advise superiors on military operations|Advise on the strategic decisions made by superiors on deployment, mission tactics, resource allocation or other military operation specifics, to help superiors reach a better decision and to provide them with any relevant information for a military operation or functioning of the military organizations in general.
@@ -436,6 +441,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-006|EXE|DEFE|0210-006;0210-005|0310-003;0310-013;0310-012;0110-018|0310-016
 O|To serve in an army unit and carry out military duties, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N127:2,4,6,10,20;N128:6,8,16
 D01|Guard posts, patrol and take part in field operations
 D02|Maintain personal weapon and kit
 D03|Follow drills and orders of the section leader
@@ -512,6 +518,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-007|EXE|DEFE|0210-006;0210-005|0310-008;0310-015;0310-009;0110-018|0310-016
 O|To drive, load or operate the weapons of an armoured vehicle, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:2,4,6,8,10;N128:2,6,18
 D01|Drive, load or fire the systems of an armoured vehicle
 D02|Check tracks, engine, gun and radios before use
 D03|Work as one crew during movement and firing
@@ -588,6 +595,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-008|EXE|DEFE|0110-006;0210-006|0310-007;0310-015;0310-009;0310-013|0310-016
 O|To operate guns, rockets or missiles in an artillery unit, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N127:2,4,6,8,10;N128:2,4,8
 D01|Load, aim and fire guns, rockets or missiles
 D02|Calculate or apply firing data
 D03|Handle and store ammunition by the safety distance rules
@@ -664,6 +672,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-009|EXE|DEFE|0210-006;0210-005|0310-006;0310-015;0310-008;0110-018|0310-016
 O|To work aboard naval ships in deck, engine or weapon duties, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,20;N127:2,4,6,8,10;N128:6,16,18
 D01|Stand deck, engine or weapon watches
 D02|Handle ropes, boats and stores on board
 D03|Take part in firefighting and damage control drills
@@ -750,6 +759,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-010|EXE|DEFE|0210-006;0110-001|0310-001;0310-015;0310-011;0310-013|0310-016
 O|To support aircraft, bases and equipment of an air force, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N127:2,4,6,10,20;N128:2,4,6
 D01|Prepare aircraft, runways and ground equipment
 D02|Guard air bases and aircraft
 D03|Load cargo, fuel or weapons under supervision
@@ -832,6 +842,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-011|EXE|DEFE|0210-005;0210-006|0310-015;0310-005;0310-013;0110-018|0310-016
 O|To enforce law and discipline within the armed forces, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12,18,20;N127:2,4,10,12,20;N128:8,16,18
 D01|Patrol bases and control military traffic
 D02|Investigate offences by service members
 D03|Escort convoys, prisoners and important persons
@@ -923,6 +934,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-012|EXE|DEFE|0210-006;0210-005|0310-003;0310-005;0310-013;0110-018|0310-016
 O|To give emergency care to the wounded in military operations, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18,20;N127:2,4,6,8,10;N128:2,4,8,14,16
 D01|Treat wounds, bleeding and shock in the field
 D02|Move casualties to safety and evacuation points
 D03|Check medical packs and teach soldiers first aid
@@ -1006,6 +1018,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-013|EXE|DEFE|0210-006;0210-005|0310-005;0310-014;0310-011;0110-018|0310-016
 O|To set up and operate military communications, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,20;N127:2,4,6,8,10;N128:4,12,16
 D01|Set up radio, satellite and field cable links
 D02|Send, receive and encrypt messages
 D03|Find and repair faults in field equipment
@@ -1096,6 +1109,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-014|EXE|DEFE|0210-006;0210-005|0310-005;0310-013;0310-011;0310-012|0310-016
 O|To fly unmanned aircraft for observation and defence, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N127:2,4,6,8,10;N128:2,6,14
 D01|Plan and fly unmanned aircraft missions
 D02|Watch live images and report what is seen
 D03|Check batteries, links and airframe before launch
@@ -1184,6 +1198,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-015|EXE|DEFE|0210-006;0210-005|0310-011;0310-001;0310-006;0310-012|0310-016
 O|To serve in an international force that protects civilians and monitor peace, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,16,18;N127:4,6,8,10,20;N128:8,18,20
 D01|Patrol agreed zones and observation posts
 D02|Report ceasefire breaches and threats to civilians
 D03|Escort aid convoys and work with local communities
@@ -1260,6 +1275,7 @@ K06|Feedback from fellow soldiers, commanders and civilians nearby
 K07|Own assessment and learning plan kept current
 =0310-016|TRN|DEFE|0210-006;0210-005|~Fellow trainees and interns in the same field|~No direct reports
 O|To learn drill, weapons safety and field skills in basic training, building safe habits, sound skills and good judgement.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2,12;N127:2,4,12,16,20;N128:8,14,16
 D01|Complete drill, fitness and weapons safety training
 D02|Learn field skills, first aid and orders
 D03|Keep kit, barracks and training records in order

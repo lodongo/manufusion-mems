@@ -1,0 +1,248 @@
+=ALL|For every senior role
+X|Knowledge of {ind}|How {ops} work together, what {cust} expect, and how money is earned and lost in this industry.
+X|Laws and standards of {ind}|What the industry has to meet, above all {rule}, who checks it and what follows when it is broken.
+S|Control the main dangers of {ind}|Know where {haz} can harm people in this industry, check that the controls work and stop work that is not safe.|SAF
+N|Limit the environmental effects of {ind}|Set goals for {env}, follow them through the year and act where they are missed.|SAF
+T|Use the systems of the industry|Base decisions on {tech}, and make sure that the data in them is right, safe and used.|ANL
+=LEAD|General leadership
+roles|1120-002, 1120-007, 1120-008, 1120-011, 1213-007, 1213-008, 1120-012
+D|Set the strategy for {ind}|Decide where to invest, grow, change or stop across {ops}, from demand, cost and risk, and explain the choice to owners and staff.|PLN
+D|Keep the right to operate|Make sure that the organization meets {rule} every day, and deal openly and early with the authorities.|RUL
+D|Build lasting relations with {cust}|Meet them in person, learn what they need next and settle large agreements and disputes.|COM
+D|Decide on large investments in {ops}|Ask for the case, the options, the whole-life cost and the effect on service before money is committed.|SEE
+D|Run the yearly plan of {ind}|Agree targets, budget and people for {ops}, review them every month and correct the course in time.|PLN
+Q|Set the standard for {qual}|State what is acceptable, ask for true figures and act when results drift, also when it costs money.|RUL
+C|Direct money to what drives cost|Follow {cost} closely, compare with the best in the industry and remove what adds no value.|MNG
+C|Cut losses from {loss}|Know what they cost in a year, give each one an owner and follow the plan to reduce them.|IMP
+R|Prepare the organization for {risk}|Agree how much risk is acceptable, test the plans for the worst case and keep reserves for it.|PLN
+B|Speak for the organization on {ind}|Represent it before government, media, communities and industry bodies with facts and one clear message.|COM
+L|Choose and develop leaders who know {ind}|Fill key posts with people who understand {ops}, and have a successor ready for each of them.|LEA
+K|Results for {qual}, against target
+K|Losses from {loss}, against last year
+=BOARD|Board and oversight
+roles|1120-009, 1120-010
+D|Oversee the direction of {ind}|Challenge and approve the strategy for {ops}, and check each year whether it still fits demand and risk.|MON
+D|Ask for proof of compliance|Have management show with evidence that {rule} are met, and follow every breach until it is closed.|RUL
+D|Test large investments in {ops}|Read the case, question the assumptions and ask what happens if demand, price or time turn out worse.|SEE
+D|Listen to {cust}|Hear their view of the organization through surveys, visits and complaints, not only from management.|COM
+R|Set the limits for {risk}|Agree what risk the organization accepts, ask for early warnings and hear a yearly test of the crisis plan.|SEE
+Q|Ask for true figures on {qual}|Look at trends and the worst cases, not only at averages, and speak with those who measure them.|MON
+C|Question losses from {loss}|Ask what they cost, who answers for them and what has changed since the last meeting.|ANL
+L|Make sure the board knows {ind}|Keep a mix of members who understand {ops}, finance, law and people, and close gaps by training.|TCH
+K|Share of board decisions on {ind} carried out on time
+=OPS|Operations
+roles|1120-004, 1219-017, 1321-018, 1219-006, 1349-021
+D|Plan and control {ops}|Match capacity, people, equipment and supplies to demand for the day, the week and the season.|PLN
+D|Keep {ind} running without gaps|Follow the work through every shift, remove obstacles between teams and decide quickly when plans change.|MNG
+D|Meet what was promised to {cust}|Know the open commitments, warn early about delays and agree a solution before the due date.|COM
+D|Write and keep standard work for {ops}|Agree the best known way with those who do the work, train it and check that it is followed.|REC
+Q|Hold {qual} within limits|Measure at the right points, stop when results drift and restart only when the cause is gone.|MON
+V|Raise the output of {ops}|Find the step that limits the whole, free it first and prove the gain with figures.|MNG
+C|Cut losses from {loss}|Show them daily where they arise, work on the largest first and keep the gain by changing the standard.|IMP
+C|Control the running cost of {ind}|Follow {cost} against plan each week and act on differences while they are small.|FIN
+E|Improve the flow between teams in {ind}|Walk the whole chain of {ops}, find waiting and double work, and test a better way.|IMP
+R|Keep operations ready for {risk}|Prepare spare capacity, stand-in staff and clear first steps, and practise them.|PLN
+P|Staff and train crews for {ind}|Plan shifts by skill and load, close gaps by training and keep key posts covered.|LEA
+K|Output and service of {ind}, against plan
+K|Losses from {loss}, each month
+=MANU|Production and plant
+roles|1219-007, 1321-002, 1321-003, 1321-022, 1321-023, 1321-031, 1321-027
+in|A, B, C, D, E
+D|Plan production across {ops}|Balance orders, material, crews and machine time, and freeze a plan that the floor can keep.|PLN
+D|Start, change over and stop {ops} in a controlled way|Use checklists, first-piece approval and clear handover between shifts.|OPR
+D|Review the last day with the team|Compare plan and result, name the largest losses and agree who does what by when.|ANL
+Q|Hold {qual} within limits at each step|Give every operator the limits, the check and the right to stop, and follow repeat faults to their cause.|MON
+V|Deliver what {cust} ordered|Follow orders against the promised date, and speak with planning and sales before a date is missed.|PLN
+C|Reduce losses from {loss}|Weigh and count them by line and shift, and work on the largest with the crew and engineers.|IMP
+C|Lower the cost of each unit|Follow {cost}, and prove each saving in the accounts.|IMP
+E|Shorten stops and changeovers in {ops}|Record every stop with its cause, remove the frequent ones and practise changeovers.|IMP
+R|Prepare the plant for {risk}|Keep critical parts, stand-by supply and clear first steps, and practise them with each shift.|PLN
+K|Good units per hour in {ind}, against plan
+K|Losses from {loss}, per shift
+=FIN|Finance
+roles|1211-001, 1211-002, 1211-004, 1211-005, 1211-006, 1211-007, 1211-008
+D|Show where money is earned and lost in {ind}|Report margin by service, site and customer group, and explain what moves it in words that managers understand.|ANL
+D|Build budgets and forecasts for {ops}|Link the figures to real drivers such as volume, price, {cost}, and update them when these change.|FIN
+D|Fund investments in {ops}|Test each case for cash, return and risk, choose the right source of money and check the result afterwards.|FIN
+D|Bill and collect from {cust}|Set fair terms, invoice at once and correctly, and follow overdue accounts before they become losses.|FIN
+C|Control what drives cost in {ind}|Watch {cost}, compare sites and periods, and give managers early signals.|FIN
+C|Put a price on losses from {loss}|Agree the measure with operations, report it monthly and confirm savings only when they reach the accounts.|ANL
+R|Protect cash against {risk}|Keep reserves, credit lines, insurance and limits that fit the worst case of this industry.|FIN
+G|Meet reporting, tax and duty rules of {ind}|Know the special treatment of assets, stock, income and levies in this industry, and keep proof for each figure.|RUL
+Q|Check the figures behind {qual}|Make sure that measures reported to owners and authorities agree with the source records.|INS
+B|Explain the finances of {ind} to lenders and owners|Give the same true picture to all, with the main risks and what is done about them.|COM
+K|Forecast accuracy for {ind}
+K|Days until {cust} pay
+=HR|People
+roles|1212-002, 1212-005, 1212-006, 1212-007, 1212-009, 1212-008
+D|Plan the workforce for {ops}|Forecast how many people with which skills are needed by season and shift, and start hiring or training in time.|PLN
+D|Find and keep people with skills in {ind}|Know where they learn and work, offer fair terms and act on the reasons why they leave.|HIR
+D|Build training for the work in {ind}|Turn the tasks in {ops} into skills, teach them on the job and prove them by assessment.|TCH
+D|Set shifts, pay and rest that fit {ind}|Agree rules that protect health, meet the law and still cover the work.|PLN
+S|Protect the health of staff in {ind}|Arrange checks, protection, rest and support for people who face {haz}.|SAF
+G|Keep licences and permits of staff in {ind} valid|Know which posts need them under {rule}, warn before they expire and stop work without them.|RUL
+C|Control labour cost in {ind}|Follow overtime, absence, turnover and agency use, and show managers what each costs.|FIN
+R|Keep key posts filled in the face of {risk}|Name stand-ins and successors for critical work, and prepare staff messages for a crisis.|PLN
+P|Build a culture that fits {ind}|Agree how people treat each other and {cust}, and reward those who live it.|LEA
+K|Critical posts in {ind} filled with qualified people
+K|Turnover and absence in {ops}
+=TECH|Technology and data
+roles|1330-001, 1330-003, 1330-004, 1330-005, 1330-007, 1330-014, 1330-015, 1330-016, 1330-017, 1330-018
+D|Plan the systems for {ind}|Decide which {tech} the organization needs, in which order, and retire what no longer serves.|PLN
+D|Connect the data of {ops}|Agree one source for each fact, link the systems and remove double entry.|SFT
+D|Give {cust} safe digital services|Make them simple on a phone, available when needed and open to everybody.|SRV
+D|Keep systems running when {ops} depend on them|Know which failures stop the work, build a second way and practise recovery.|MON
+R|Protect {ind} from cyber attack|Find the systems whose loss would stop work or harm people, close weak points and test the response.|SAF
+R|Prepare systems for {risk}|Agree how long each may be down, keep copies apart and rehearse the return.|PLN
+G|Keep the data rules of {ind}|Know which records the law and {rule} require, who may see them and how long they are kept.|RUL
+Q|Measure {qual} with trusted data|Check sensors, entries and reports against reality, and correct errors at the source.|ANL
+C|Spend on technology where it brings most in {ind}|Compare cost with less {loss}, better service or lower risk, and report the result.|FIN
+E|Automate routine work in {ops}|Choose steps that are frequent and clear, test with the users and keep a person in charge.|IMP
+K|Uptime of the systems that {ops} need
+K|Use of new systems by the staff
+=COM|Sales and marketing
+roles|1221-003, 1221-005, 1221-006, 1221-011, 1221-013, 1221-014, 1221-017, 1221-018, 1222-001, 1222-003, 1222-004, 1439-003
+D|Know what {cust} need and pay for|Speak with them, study the figures and divide them into groups that are served in different ways.|ANL
+D|Set offers and prices for {ind}|Start from the value for the customer, the cost of {ops} and what rivals ask.|SEL
+D|Win and keep key accounts among {cust}|Know who decides, make clear offers, keep promises and review the relation each year.|NEG
+D|Tell the truth about {ind}|Give clear messages on price, service and safety that operations can keep.|SEL
+B|Handle complaints from {cust}|Answer quickly, put it right and bring the cause back to those who can remove it.|SRV
+V|Forecast demand for {ops}|Give planning a figure by week and season, and correct it when orders change.|ANL
+Q|Sell only what meets the standard|Know the limits for {qual}, and do not promise more.|SEL
+G|Keep to the advertising and trade rules of {ind}|Check claims, contracts and data use against {rule} before they go out.|RUL
+R|Protect sales against {risk}|Spread income over several groups, watch early signs and prepare messages for a crisis.|PLN
+C|Spend on marketing where it brings {cust}|Measure the cost of each new customer, and stop what does not work.|FIN
+K|Income and margin from {ind}, against plan
+K|Satisfaction and return of {cust}
+=SCM|Procurement and supply
+roles|1213-005, 1324-003, 1324-086, 1324-088, 1324-091, 1324-092, 1324-093, 1324-087
+D|Plan supplies for {ops}|Know what is critical, how long it takes to arrive and how much stock protects the work.|PLN
+D|Choose suppliers who know {ind}|Check capacity, safety, permits and past work, and keep a second source for what is critical.|SEE
+D|Agree contracts that fit {ops}|Set quality, delivery, price change, service in emergencies and what happens on failure.|NEG
+D|Keep stores and transport ready for {ind}|Hold the right parts and materials, protected from damage, expiry and theft.|MNG
+Q|Buy to the standard for {qual}|Put the limits in the order, check them at receipt and return what does not meet them.|NEG
+C|Lower the whole cost of what is bought for {ind}|Look at {cost} over the whole life, not only at the price.|IMP
+C|Reduce losses from {loss} through better supply|Find where late, wrong or poor supplies cause them, and solve it with the supplier.|IMP
+G|Buy by the rules of {ind}|Make sure that goods and suppliers meet {rule}, and keep the proof.|RUL
+R|Secure supply against {risk}|Map weak points beyond the first supplier, hold reserves and test the other route.|PLN
+E|Shorten the way from request to delivery in {ind}|Remove needless steps, order repeat items by agreement and follow lead time.|IMP
+K|Critical supplies for {ops} available when needed
+K|Deliveries on time and right the first time
+=QUAL|Quality
+roles|1219-014, 1321-026, 1321-014
+D|Define what good means in {ind}|Turn the wishes of {cust} and {rule} into limits, checks and records that staff can use.|RUL
+D|Check {ops} where faults arise|Place checks early, use the right method and equipment and act on the result at once.|INS
+D|Handle complaints and faults in {ind}|Contain, find the cause, correct it and check after some weeks that it has gone.|SRV
+D|Audit {ops} against the standard|Follow a yearly plan by risk, report facts and close findings on time.|INS
+Q|Keep {qual} under control|Show results over time, tell normal change from a real signal and stop before the limit is passed.|MON
+G|Keep certificates and approvals of {ind} valid|Prepare for visits under {rule}, answer findings and keep records ready.|RUL
+C|Show the cost of poor quality in {ind}|Add up {loss}, complaints and rework, and use the figure to set priorities.|ANL
+R|Prepare for a serious quality failure|Know how to trace, stop, inform {cust} and authorities, and practise it.|PLN
+E|Prevent repeat faults in {ops}|Teach simple problem solving to teams and share each lesson with other sites.|IMP
+K|Results for {qual} within limits
+K|Repeat complaints from {cust}
+=SAFE|Safety, health and environment
+roles|1213-010
+D|Find the dangers in {ops}|Walk the sites, speak with staff and rate the risk of {haz} by how bad and how likely.|INS
+D|Set controls for {haz}|Remove the danger first, then use guards, rules and protection, and check that they work.|SAF
+D|Investigate accidents in {ind}|Protect the scene, look for causes behind the act and follow the actions to the end.|ANL
+D|Train everybody for the dangers of {ind}|Give each group what it needs, in its own language, and test it on the job.|TCH
+G|Meet the safety and environmental rules of {ind}|Keep the list of duties under {rule}, the permits and the proof up to date.|RUL
+R|Prepare the response to {risk}|Write simple plans, practise with emergency services and correct what fails.|PLN
+N|Reduce harm from {env}|Measure it, set yearly goals and report progress openly.|SAF
+C|Show what accidents cost in {ind}|Count harm, lost time, claims and stops, and use it to win support for prevention.|ANL
+B|Work with {cust}, contractors and neighbours on safety|Agree rules before work starts, listen to worries and answer them.|COM
+K|Accidents and near misses in {ops}, reported and closed
+K|Permit limits kept for {env}
+=SUST|Sustainability
+roles|1213-011, 1213-022, 1219-004
+D|Find what matters most for {ind}|Ask staff, {cust}, neighbours and owners, and rank effects such as {env} by weight.|ANL
+D|Set and follow sustainability goals for {ops}|Choose few goals with figures, owners and dates, and link them to the yearly plan.|PLN
+D|Report truthfully on {ind}|Collect data with proof, show good and bad results and avoid claims that cannot be shown.|REC
+D|Work with suppliers and {cust} on fair and clean practice|Agree rules on work, environment and honesty, and check them by risk.|COM
+G|Follow sustainability and disclosure rules for {ind}|Know what {rule} and lenders ask for, and keep the evidence.|RUL
+C|Save money by using less|Work on {loss} and energy together with operations, and confirm the gain with finance.|IMP
+R|Judge climate and social risks of {ind}|Link them to {risk}, and bring them to the risk table.|ANL
+B|Build trust with communities around {ops}|Meet them regularly, keep promises and answer complaints.|COM
+K|Progress on goals for {env}
+=MAIN|Maintenance, engineering and assets
+roles|1219-002, 1321-024, 1321-025, 1321-030, 1321-029
+D|Plan the care of the assets behind {ops}|Rank them by what a failure does to people, service and cost, and choose the right care for each.|PLN
+D|Keep critical equipment for {ind} available|Follow failures, spare parts, skilled staff and contractors, and close gaps before the peak season.|MNG
+D|Plan stops together with {ops}|Agree windows early, prepare parts and permits and hand back on time.|PLN
+D|Prepare renewal of assets in {ind}|Compare repair and replacement by whole-life cost and risk, and put it in the long-term plan.|PLN
+S|Isolate and control danger during work on {ops}|Use permits, lockout and rescue plans for {haz}.|SAF
+Q|Keep equipment able to hold {qual}|Check settings, wear and calibration that decide the result, and prove them after repair.|INS
+C|Reduce losses from {loss} caused by equipment|Record the cause of each stop, work on repeat failures and show the gain.|IMP
+G|Keep inspections and certificates of assets valid|Know which equipment falls under {rule}, plan the inspection and keep the proof.|RUL
+R|Prepare assets for {risk}|Have stand-by units, critical parts and tested first steps.|PLN
+E|Use data to find failure early in {ind}|Combine {tech} with inspection rounds, and act on the trend.|ANL
+K|Availability of critical equipment for {ops}
+K|Planned against unplanned work
+=PROJ|Projects and programmes
+roles|1219-013, 1213-006, 1213-017, 1213-018
+D|Define projects in {ind} with those who will use the result|Agree need, scope, limits and success with operations and {cust} before the design starts.|PLN
+D|Plan work around {ops}|Fit phases, stops and handover to the running business, and protect it from disturbance.|PLN
+D|Lead designers, suppliers and contractors who know {ind}|Agree roles, dates and acceptance, and solve conflicts between trades early.|LEA
+D|Hand over a result that works in {ind}|Test against {qual}, train the users, close defects and give complete records.|MNG
+S|Plan safe work for projects in {ind}|Put controls for {haz} into the plan, the contracts and the daily start.|SAF
+C|Control the budget of projects in {ind}|Follow commitments, changes and forecast at completion, and keep a reserve for {risk}.|FIN
+G|Get permits and approvals for projects in {ind}|Know what {rule} require, start early and keep the proof.|RUL
+R|Keep a live list of risks for projects in {ind}|Judge chance and effect with the team, name an owner and review it every month.|MON
+B|Keep {cust} and neighbours informed|Tell them what changes, when and whom to call.|COM
+K|Projects in {ind} finished on time, in budget and in use
+=RISK|Risk, compliance, legal and audit
+roles|1213-012, 1213-014, 1213-015, 1213-016, 1213-020, 1349-030, 1219-016
+D|Know the legal and licence duties of {ind}|Keep one list of what {rule} demand, who answers for each duty and how it is proved.|RUL
+D|Judge the main risks of {ops}|Work with those who do the work, rate each risk and test whether the controls are real.|ANL
+D|Check that promises and rules are kept in {ind}|Sample records, visit sites, speak with staff and report the facts without fear.|INS
+D|Advise leaders of {ind} before they decide|Explain the risk, the law and the options in plain words, early enough to matter.|ADV
+R|Test the plans for {risk}|Run a yearly exercise with leaders, note what failed and follow the correction.|INS
+G|Handle breaches in {ind} openly|Secure proof, inform the authority where required, correct the cause and protect those who speak up.|RUL
+Q|Test the controls behind {qual}|Follow a result from the report back to the source, and name weak points.|INS
+C|Follow losses from {loss} for signs of fraud or neglect|Look for unusual patterns, and check them with proof.|MON
+B|Deal with authorities, courts and partners of {ind}|Give complete and correct answers on time, with one contact person.|COM
+K|Duties under {rule}, met on time
+K|Findings in {ind} closed by the agreed date
+=STRA|Strategy and policy
+roles|1213-001, 1213-003, 1213-019
+D|Study how {ind} is changing|Follow demand, rules, technology and rivals, and say what it means for {ops}.|RES
+D|Prepare choices for the future of {ind}|Describe two or three real options with cost, risk and effect on {cust}.|SEE
+D|Turn strategy into plans for {ops}|Break goals into projects, owners, money and dates, and follow them each quarter.|PLN
+D|Measure whether plans in {ind} work|Choose few measures that show effect, and tell leaders early when they do not move.|MON
+R|Test the strategy against {risk}|Describe bad cases, find the first signs and prepare the answer.|ANL
+G|Follow policy and rules for {ind}|Read drafts of {rule} early, and give the view of the organization with facts.|RUL
+B|Bring departments and {cust} into planning|Ask before writing, show what was used and explain what was not.|COM
+K|Strategic goals for {ind} reached on time
+=SECU|Security
+roles|1219-003
+D|Find the security threats to {ops}|Study past cases, weak points and what would be worth taking or stopping.|ANL
+D|Protect people, sites and goods in {ind}|Combine access control, guards, cameras and staff habits to fit the threat.|SAF
+D|Lead the response to incidents in {ind}|Secure people first, call the authorities, keep proof and restore normal work.|LEA
+G|Keep to security and privacy rules of {ind}|Follow {rule}, the limits of force and the law on images and data.|RUL
+C|Reduce theft and damage behind {loss}|Find when and how they happen, and close the gap with managers.|IMP
+R|Prepare for {risk}|Practise alarm, evacuation and the handover to emergency services.|PLN
+B|Work with {cust}, neighbours and police|Share warnings, agree contact persons and stay polite at the gate.|COM
+K|Security incidents in {ind}, and time to respond
+=INNO|Products, research and innovation
+roles|1223-001, 1223-003, 1223-004, 1223-009, 1223-011, 1223-012, 1223-013, 1223-014
+D|Find what {cust} will need next|Watch them at work, study complaints and trends, and turn it into clear tasks.|RES
+D|Develop new products and services for {ind}|Move from idea to test in small steps, and stop early what does not work.|DSG
+D|Bring new solutions into {ops}|Test under real conditions, train the users and hand over with instructions.|MNG
+D|Choose which projects for {ind} get money|Compare value, chance and cost, and review the list every quarter.|SEE
+Q|Design for {qual} from the start|Put the limits into the first concept, and prove them before launch.|DSG
+G|Get approvals for new products in {ind}|Know what {rule} ask for, plan the tests and keep the file complete.|RUL
+C|Design out losses from {loss}|Work with operations to use less material, time and energy.|IMP
+R|Protect ideas and learn from failure|Check rights early, keep secrets and share what did not work.|RUL
+B|Work with universities, suppliers and start-ups for {ind}|Agree goals, rights and dates before work begins.|COM
+K|Income or savings from new solutions in {ind}
+=ADMI|Administration and shared services
+roles|1219-015, 1219-018, 1219-001
+D|Organize the services that {ops} rely on|Agree what offices, records, travel, transport and support deliver, how fast and at what cost.|PLN
+D|Keep the records of {ind} complete and easy to find|Know which papers {rule} require, how long to keep them and who may see them.|REC
+D|Plan space, supplies and contracts for {ind}|Fit them to season and number of staff, and check the services received.|PLN
+C|Control office and service cost in {ind}|Compare suppliers and sites, and show savings without harm to {ops}.|FIN
+B|Help staff and {cust} at the first contact|Answer clearly, pass on to the right person and follow until it is solved.|SRV
+G|Prepare meetings, decisions and papers in good order|Record what was decided on {ind}, by whom and until when.|PLN
+R|Keep services going during {risk}|Know which are vital, who stands in and where work continues.|MNG
+K|Service requests from {ops} answered on time

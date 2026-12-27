@@ -1,5 +1,6 @@
 =3411-001|TEC|LEGA|1349-022|3411-007;3411-005;3411-010;3323-010|3411-014
 O|To supervise the progress of criminal and civil cases from the point of opening to closing, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:5,6,7,8,13,14,15,16,17,18;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,15,16,17,18
 D01|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
 D02|Brief court officials|Brief court officials such as judges, barristers, and other representatives on the day's events, the details of the cases scheduled for that day, attendance, and other matters pertaining court proceedings which are significant.
 D03|Facilitate official agreement|Facilitate an official agreement between two disputing parties, ensuring that both parties agree on the resolution which has been decided on, as well as writing the necessary documents and ensuring both parties sign it.
@@ -83,6 +84,7 @@ K06|Feedback from lawyers, courts and members of the public
 K07|Own assessment and learning plan kept current
 =3411-002|TEC|LEGA|1349-022|3411-007;3411-011;3411-005;3323-010|3411-014
 O|To provide services for the legal transference of legal titles and properties from one party to another, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:5,6,9,10,11,12,13,14,17,18;N018:5,6,19,20;N079:1,2;N107:1,2,3,4,5,6,9,10,11,12,17,18
 D01|Monitor title procedures
 D02|Maintain contractual information|Update contractual records and documentation by periodically reviewing them.
 D03|Register deeds|Register authenticated legal documents concerning the passing, affirmation, or confirmation of interests, rights, or properties with the appropriate authority or government in order to officiate the procedure and for taxation and declaration purposes.
@@ -168,6 +170,7 @@ K06|Feedback from lawyers, courts and members of the public
 K07|Own assessment and learning plan kept current
 =3411-003|TEC|LEGA|1349-010;1349-022|3411-005;3411-004;3411-006;3323-010|3411-014
 O|To perform administrative and assisting duties for the court and judges, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:3,4,5,6,13,14,17,18;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,17,18
 D01|Assist judge|Assist the judge during court hearings to ensure the judge has access to all necessary case files, to help maintain order, see the judge is comfortable, and to ensure the hearing occurs without complications.
 D02|Maintain logbooks|Maintain the required logbooks according to practice and in established formats.
 D03|Handle case evidence|Handle evidence important for a case in a manner compliant with regulations, in order to not affect the state of the evidence in question and to ensure its pristine condition and usability in the case.
@@ -252,6 +255,7 @@ K06|Feedback from lawyers, courts and members of the public
 K07|Own assessment and learning plan kept current
 =3411-004|TEC|LEGA|1349-022;1349-010|3411-003;3411-006;3411-005;3323-010|3411-014
 O|To maintain order and security in courtrooms, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:5,6,13,14,15,16;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,11,12,17,18,19,20
 D01|Maintain court order|Ensure that order is kept between the parties during a hearing in court.
 D02|Maintain logbooks|Maintain the required logbooks according to practice and in established formats.
 D03|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
@@ -336,6 +340,7 @@ K06|Feedback from lawyers, courts and members of the public
 K07|Own assessment and learning plan kept current
 =3411-005|TEC|LEGA|1349-022|3411-003;3411-007;3411-004;2619-013|3411-014
 O|To provide assistance to judges in a court institution, so that case files, notices and legal support can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14,15,16,17,18;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,17,18
 D01|Assist judge|Assist the judge during court hearings to ensure the judge has access to all necessary case files, to help maintain order, see the judge is comfortable, and to ensure the hearing occurs without complications.
 D02|Brief court officials|Brief court officials such as judges, barristers, and other representatives on the day's events, the details of the cases scheduled for that day, attendance, and other matters pertaining court proceedings which are significant.
 D03|Respond to enquiries|Respond to enquiries and requests for information from other organizations and members of the public.
@@ -421,6 +426,7 @@ K06|Feedback from lawyers, courts and members of the public
 K07|Own assessment and learning plan kept current
 =3411-006|TEC|LEGA|1349-022;1349-010|3411-004;3411-005;3411-013;2422-033|3411-014
 O|To enforce orders of court judgements such as managing the recovery of money owed, seizing of goods, and selling goods in public auctions to obtain the money owed, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:1,2,3,4,5,6,13,14;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,17,18
 D01|Repossess goods|Reclaim or claim possession of goods in order to compensate for a debt which a debtor is unable to repay, such as a financial debt or money owed as ruled by a court of law.
 D02|Select items for auction|Research and select products to be auctioned.
 D03|Collect damages|Collect money which is owed by one party to another or to the government as compensation, as ruled by a court of law.
@@ -503,6 +509,7 @@ K06|Feedback from lawyers, courts and members of the public
 K07|Own assessment and learning plan kept current
 =3411-007|TEC|LEGA|1349-022|3411-011;3411-005;3411-002;2619-013|3411-014
 O|To work closely together with lawyers and legal representatives in the research and preparation of cases brought to courts, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:5,6,9,10,11,12,13,14,17,18;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,15,16,17,18
 D01|Study court hearings|Read and interpret court hearings in order to format and process the outcome information of these events.
 D02|Handle case evidence|Handle evidence important for a case in a manner compliant with regulations, in order to not affect the state of the evidence in question and to ensure its pristine condition and usability in the case.
 D03|Manage accounts|Manage the accounts and financial activities of an organization, supervising that all the documents are correctly maintained, that all the information and calculations are correct, and that proper decisions are being made.
@@ -589,6 +596,7 @@ K06|Feedback from lawyers, courts and members of the public
 K07|Own assessment and learning plan kept current
 =3411-008|TEC|LEGA|1349-022|3411-012;3411-009;3411-007;2619-013|3411-014
 O|To research and analyse information to uncover facts for personal, corporate or legal reasons, depending on their clients, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:3,4,5,6,13,14,15,16;N018:5,6,19,20;N079:1,2;N107:1,2,3,4,5,6,9,10,11,12,17,18
 D01|Provide information|Ensure quality and correctness of provided information, depending on the type of audience and context.
 D02|Conduct research interview|Use professional researching and interviewing methods and techniques to gather relevant data, facts or information, to gain new insights and to fully comprehend the message of the interviewee.
 D03|Check request legitimacy|Examine the customer's interest in a private investigation before accepting the agreement in order to make sure the interest does not go against the law or public morals.
@@ -673,6 +681,7 @@ K06|Feedback from lawyers, courts and members of the public
 K07|Own assessment and learning plan kept current
 =3411-009|TEC|LEGA|1349-022|3411-008;3411-012;3411-011;3323-010|3411-014
 O|To monitor the activities in the store in order to prevent and detect shoplifting, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:3,4,5,6,13,14,15,16;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,17,18
 D01|Monitor sales area for security reasons|Observe the behaviour of customers in sales areas, in order to maintain order and security and spot potential risks.
 D02|Interrogate individuals|Interview individuals in such a manner that they give information that could be of use in an investigation and that they possibly tried to conceal.
 D03|Prevent shoplifting|Identify shoplifters and methods by which shoplifters try to steal. Implement anti-shoplifting policies and procedures to protect against theft.
@@ -758,6 +767,7 @@ K06|Feedback from lawyers, courts and members of the public
 K07|Own assessment and learning plan kept current
 =3411-010|TEC|LEGA|1349-022|2612-001;2612-002;3411-003;3323-010|3411-014
 O|To deal with small claims and disputes, and minor offences, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14,15,16,19,20;N018:5,6,19,20;N079:1,2;N107:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Supervise court hearings|Supervise the procedures during a court hearing to ensure they are compliant with regulations, occur in an orderly and honest manner, and to ensure that no moral or ethical boundaries are crossed during questioning or the presentation of legal arguments.
 D02|Maintain court order|Ensure that order is kept between the parties during a hearing in court.
 D03|Interpret law|Interpret the law during the investigation of a case in order to know the correct procedures in handling the case, the specific status of the case and the parties involved, the possible outcomes, and how to present the best arguments for the most favourable outcome.
@@ -843,6 +853,7 @@ K06|Feedback from lawyers, courts and members of the public
 K07|Own assessment and learning plan kept current
 =3411-011|TEC|LEGA|1349-022|3411-007;3411-002;3411-005;3323-010|3411-014
 O|To support lawyers with research and document, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:1,2,3,4,5,6,13,14;N018:5,6,19,20;N079:1,2;N107:1,2,3,4,5,6,11,12,17,18
 D01|Research law and draft documents
 D02|Interview clients and prepare files
 D03|Help people use courts and tribunals
@@ -925,6 +936,7 @@ K06|Feedback from lawyers, courts and members of the public
 K07|Own assessment and learning plan kept current
 =3411-012|TEC|LEGA|1349-022|3411-008;3411-009;3411-011;2422-033|3411-014
 O|To find facts for private clients, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:5,6,13,14,15,16;N018:5,6,19,20;N079:1,2;N107:3,4,5,6,9,10,11,12,17,18
 D01|Trace people, assets and facts within the law
 D02|Observe and record events
 D03|Write reports with evidence
@@ -1009,6 +1021,7 @@ K06|Feedback from lawyers, courts and members of the public
 K07|Own assessment and learning plan kept current
 =3411-013|TEC|LEGA|1349-022|3411-006;3411-004;3411-003;3323-010|3411-014
 O|To deliver court documents, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:1,2,3,4,5,6,13,14;N018:5,6,19,20;N079:1,2;N107:1,2,3,4,5,6,7,8,9,10
 D01|Deliver summons and court orders
 D02|Record date, place and person served
 D03|Swear statements of service
@@ -1085,6 +1098,7 @@ K06|Feedback from lawyers, courts and members of the public
 K07|Own assessment and learning plan kept current
 =3411-014|TRN|LEGA|1349-022|2611-006|~No direct reports
 O|To learn court filing and legal research, building safe habits, sound skills and good judgement.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N013:2,6,14;N018:12;N019:4;N079:2;N107:2,4,6,10,12,18
 D01|File papers and track court dates
 D02|Prepare bundles and copies
 D03|Learn confidentiality and client handling
@@ -1163,6 +1177,7 @@ K05|Own work accepted after a check of court procedure, evidence and accurate re
 K06|Questions, mistakes and lessons written in the training log
 =3412-001|TEC|SOCI|2635-031;1344-001|3412-011;3412-009;3412-008;3253-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide advice and support to distraught callers via the telephone, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:7,8,9,10,13,14;N129:11,12,15,16;N130:5,6,7,8,11,12,17,18,19,20
 D01|Provide social guidance over the phone|Give social support and advice to individuals over the phone listening to their concerns and reacting accordingly.
 D02|Act discreetly|Be discreet and don't draw attention.
 D03|Develop professional identity in social work
@@ -1252,6 +1267,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-002|TEC|SOCI|2635-031;1344-001|3412-010;3412-009;3412-007;3253-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To legally assist and support minor children, mentally disabled persons or incapacitated older adults in their personal life, so that support plans, visits and safe placements can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:5,6,7,8,11,12;N129:1,2,9,10,11,12,13,14,15,16;N130:1,2,5,6,7,8,11,12,15,16,19,20
 D01|Assist with personal administration issues|Assist individuals with administration activities such as shopping, banking or paying bills.
 D02|Give advice on personal matters|Advise people on love and marriage issues, business and job opportunities, health or other personal aspects.
 D03|Apply person-centred care|Treat individuals as partners in planning, developing and assessing care, to make sure it is appropriate for their needs. Put them and their caregivers at the heart of all decisions.
@@ -1335,6 +1351,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-003|TEC|SOCI|2635-031;1344-001|3412-018;3412-002;3412-008;3253-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To help clients set clear objectives for their personal development and help them achieve their goals and personal vision, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:5,6,7,8,19,20;N129:15,16;N130:5,6,7,8,9,10,11,12,19,20
 D01|Give advice on personal matters|Advise people on love and marriage issues, business and job opportunities, health or other personal aspects.
 D02|Use consulting techniques|Advise clients in different personal or professional matters.
 D03|Keep personal administration|File and organize personal administration documents comprehensively.
@@ -1419,6 +1436,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-004|TEC|SOCI|2635-031;1344-001|3412-005;3412-006;3412-011;5412-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide support and help people with care services, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,9,10,11,12,13,14,15,16;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Support social service users' positiveness|Work with individuals to identify difficulties associated with their self esteem and sense of identity and support them to implement strategies like to develop more positive self images.
 D02|Refer service users to community resources|Refer clients to community resources for services such as job or debt counselling, legal aid, housing, medical treatment, or financial assistance, providing concrete information, such as where to go and how to apply.
 D03|Support service users in developing skills|Encourage and support social service users in sociocultural activities in the organization or in the community, supporting the development of leisure and work skills.
@@ -1519,6 +1537,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-005|TEC|SOCI|2635-031;1344-001|3412-006;3412-004;3412-014;5412-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To perform assessment and care management of communities of adults who live with physical impairments or convalescing states, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,5,6,11,12,13,14,15,16;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Support adults with disability or illness in their own homes|Help with washing, meals, shopping and appointments as the person wishes and the plan says.
 D02|Evaluate older adults' ability to take care of themselves
 D03|Assist individuals with disabilities in community activities|Facilitate the inclusion of individuals with disabilities in the community and support them to establish and maintain relationships through access to community activities, venues and services.
@@ -1618,6 +1637,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-006|TEC|SOCI|2635-031;1344-001|3412-005;3412-014;3412-015;3253-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide domiciliary services to vulnerable adults including frail elderly or disabled people who are living with physical impairment or convalescing, following a specific plan to provide day-to-day care to clients, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,5,6,11,12,13,14,15,16;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Support social service users to live at home|Support social service users to develop their own personal resources and work with them to access additional resources, services and facilities.
 D02|Evaluate older adults' ability to take care of themselves
 D03|Assist social service users with physical disabilities|Help service users with mobility problems and other physical disabilities such as incontinence, assisting in the use and care of aids and personal equipment.
@@ -1716,6 +1736,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-007|TEC|SOCI|2635-031;1344-001|3412-004;3412-009;3412-010;5412-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide early intervention and support to children and their families in order to improve their social and psychological functioning, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,5,6,11,12,13,14,15,16;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Support traumatised children|Support children who have experienced trauma, identifying their needs and working in ways that promote their rights, inclusion and well being.
 D02|Determine child welfare|Evaluate whether the child needs to be taken out of his home situation and assess child's placement in foster care. Make home visits to assess allegations of child abuse or neglect.
 D03|Support social service users' positiveness|Work with individuals to identify difficulties associated with their self esteem and sense of identity and support them to implement strategies like to develop more positive self images.
@@ -1818,6 +1839,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-008|TEC|SOCI|2635-031;1344-001|3412-011;3412-004;3412-006;5412-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide personal assistance and support to individuals of all ages with disability conditions, either intellectual or physical disabilities, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,11,12,13,14,15,16,17,18;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Support individuals to adjust to physical disability|Assist individuals to adjust to the implications of physical disability and to understand the new responsibilities and level of dependency.
 D02|Provide in-home support for disabled individuals|Assist individuals with disabilities in their own homes and with daily living tasks such as washing, dressing, eating and transport, helping them to achieve independence.
 D03|Assist social service users with physical disabilities|Help service users with mobility problems and other physical disabilities such as incontinence, assisting in the use and care of aids and personal equipment.
@@ -1916,6 +1938,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-009|TEC|SOCI|2635-031;1344-001|3412-004;3412-011;3412-006;5412-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide actionable advice and emotional support to families that go through difficulties such as addictions, disabilities, sickness, imprisoned parents, marital and financial difficulties, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,5,6,11,12,13,14,15,16;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Support social service users to manage their financial affairs|Work with individuals to access information and advice about their financial affairs and support them to manage and monitor their finances.
 D02|Assist individuals with disabilities in community activities|Facilitate the inclusion of individuals with disabilities in the community and support them to establish and maintain relationships through access to community activities, venues and services.
 D03|Support service users to use technological aids|Work with individuals to identify appropriate aids, supporting them to use specific technological aids and review their effectiveness.
@@ -2015,6 +2038,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-010|TEC|SOCI|2635-031;1344-001|3412-004;3412-006;3412-009;3253-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To assist and support mentally or physically abused children to be legally separated from their parents, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,5,6,11,12,13,14,15,16;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Evaluate prospective foster parents|Interview the potential foster parents, running an extensive background check related to their medical, financial or criminal records, paying visits to their homes to ensure safe living conditions for the child to be placed under their guardianship and drawing objective and informed conclusions.
 D02|Conduct foster care visits|Pay regular visits to the family, once the child has been assigned a foster family, to monitor the quality of care given to the child, as well as the progress of the child in that environment.
 D03|Support traumatised children|Support children who have experienced trauma, identifying their needs and working in ways that promote their rights, inclusion and well being.
@@ -2116,6 +2140,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-011|TEC|SOCI|2635-031;1344-001|3412-008;3412-009;3412-006;3253-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide support and assistance to elderly, people with a physical impairment or learning disability, homeless people, ex-drug addicts, ex-alcohol addicts or ex-offenders, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,11,12,13,14,15,16,17,18;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Advise on housing|Inform and support individuals or tenants in finding available housing opportunities, according to their particular needs, as well as liaise with authorities, in order to help individuals lead independent lives.
 D02|Support social service users to live at home|Support social service users to develop their own personal resources and work with them to access additional resources, services and facilities.
 D03|Support service users in developing skills|Encourage and support social service users in sociocultural activities in the organization or in the community, supporting the development of leisure and work skills.
@@ -2213,6 +2238,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-012|TEC|SOCI|2635-031;1344-001|3412-004;3412-011;3412-010;3253-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To assist and provide treatment to people with mental, emotional, or substance abuse problems, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,5,6,11,12,13,14,15,16;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Support people with mental illness in daily life|Notice early signs of relapse, keep to the crisis plan and strengthen routine and contact.
 D02|Assist individuals with disabilities in community activities|Facilitate the inclusion of individuals with disabilities in the community and support them to establish and maintain relationships through access to community activities, venues and services.
 D03|Monitor service users' health|Perform routine monitoring of client's health, such as taking temperature and pulse rate.
@@ -2312,6 +2338,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-013|TEC|SOCI|2635-031;1344-001|3412-014;3412-006;3412-016;5412-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To counsel and support children who have physical or mental disabilities, so that support plans, visits and safe placements can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,9,10,11,12,13,14,15,16;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Support traumatised children|Support children who have experienced trauma, identifying their needs and working in ways that promote their rights, inclusion and well being.
 D02|Assist social service users with physical disabilities|Help service users with mobility problems and other physical disabilities such as incontinence, assisting in the use and care of aids and personal equipment.
 D03|Work in a multicultural environment in health care|Interact, relate and communicate with individuals from a variety of different cultures, when working in a healthcare environment.
@@ -2411,6 +2438,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-014|TEC|SOCI|2635-031;1344-001|3412-015;3412-006;3412-013;3253-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To counsel and support vulnerable adults who have physical or mental disabilities or addiction issues, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,5,6,11,12,13,14,15,16;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Support adults with disabilities who live in a home|Plan the day with each resident, support choices and keep notes for the next shift.
 D02|Assist social service users with physical disabilities|Help service users with mobility problems and other physical disabilities such as incontinence, assisting in the use and care of aids and personal equipment.
 D03|Support social service users at the end of life|Support individuals to prepare for the end of life and to plan the care and support they wish to receive through the process of dying, providing care and support as death approaches and carrying out agreed actions immediately after death.
@@ -2508,6 +2536,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-015|TEC|SOCI|2635-031;1344-001|3412-014;3412-006;3412-013;3253-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To counsel and support elderly who have physical or mental disabilities, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,9,10,11,12,13,14,15,16;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Care for older residents, also with dementia|Help with eating, walking and rest, prevent falls and sores and keep memories alive.
 D02|Evaluate older adults' ability to take care of themselves
 D03|Assist social service users with physical disabilities|Help service users with mobility problems and other physical disabilities such as incontinence, assisting in the use and care of aids and personal equipment.
@@ -2605,6 +2634,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-016|TEC|SOCI|2635-031;1344-001|3412-014;3412-006;3412-013;5412-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide assistance and support to young people who face complex emotional needs expressed in challenging behaviours, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,5,6,11,12,13,14,15,16;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Guide young people who live in a care home|Keep fair house rules, help with school and conflicts and prepare them for own life.
 D02|Support social service users in skills management|Provide support to individuals in determining the skills they need in they everyday lives and help them in their skills development.
 D03|Support service users to use technological aids|Work with individuals to identify appropriate aids, supporting them to use specific technological aids and review their effectiveness.
@@ -2704,6 +2734,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-017|TEC|SOCI|2635-031;1344-001|2635-008;3412-004;3412-007;3253-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To promote social change and development, social cohesion, and the empowerment and liberation of people, so that support plans, visits and safe placements can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:11,12,15,16;N130:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Provide support to social services users|Help social service users identify and express their expectations and strengths, providing them with information and advice to make informed decisions about their circumstances. Give support to achieve change and improve life opportunities.
 D02|Plan social service process|Plan the social service process, defining the objective and considering the methods of implementation, identifying and accessing available resources, such as time, budget, personnel and defining indicators to evaluate the outcome.
 D03|Promote service users' rights|Supporting client's rights to control his or her life, making informed choices about the services they receive, respecting and, where appropriate, promoting the individual views and wishes of both the client and his or her caregivers.
@@ -2795,6 +2826,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-018|TEC|SOCI|2635-031;1344-001|3412-003;3412-009;3412-011;5412-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To guide volunteers through the integration process, introducing them to the host culture, and supporting them in responding to administrative, technical and practical needs of the community, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N129:1,2,11,12;N130:5,6,9,10,11,12,13,14,19,20
 D01|Coach young people|Mentor and support young individuals by interacting positively with them in order to facilitate their personal, social and educational growth.
 D02|Maintain professional boundaries in social work|Uphold key professional boundaries to protect oneself, clients and the organization. These boundaries are meant to ensure that relationships between social workers and clients remain professional, even when working on very personal and difficult issues.
 D03|Mentor individuals|Mentor individuals by providing emotional support, sharing experiences and giving advice to the individual to help them in their personal development, as well as adapting the support to the specific needs of the individual and heeding their requests and expectations.
@@ -2879,6 +2911,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3412-019|TEC|SOCI|2635-031;1344-005|3412-004;3412-009;3412-007;5412-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To organize help for displaced people, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,9,10,13,14,15,16,19,20;N129:11,12;N130:1,2,3,4,5,6,7,8,9,10
 D01|Register displaced people and families
 D02|Organize shelter, food and water
 D03|Coordinate aid partners and camp committees
@@ -2964,6 +2997,7 @@ K06|Feedback from families, social workers and shelters
 K07|Own assessment and learning plan kept current
 =3413-001|TEC|SOCI|2635-031;~Religious council or head of the community|2636-009;3413-002;2636-003;3253-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To live a life of prayer, work and service in a religious community, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N130:3,4,5,6,15,16
 D01|Promote religious activities|Promote events, attendance to religious services and ceremonies, and the participation in religious traditions and festivities in a community in order to enhance the role religion plays in that community.
 D02|Interpret religious texts|Interpret the contents and messages of religious texts in order to develop spiritually and help others in their spiritual development, to apply the appropriate passages and messages during services and ceremonies, or for theological learning.
 D03|Guide conversion|Guide individuals who wish to change their faith in the processes related to the conversion to a particular religion, in their religious development on their new religious path, and performing the conversion itself.
@@ -2973,7 +3007,7 @@ D06|Conduct religious missions|Conduct missions, developed in a religious contex
 D07|Prepare religious services|Perform the necessary actions for the preparation of religious services and ceremonies, such as gathering the necessary props and materials, cleaning tools, writing and practicing sermons and other speeches, and other preparation activities.
 D08|Represent religious institution|Perform public functions as a representative of a religious institution, which strive to promote the institution and its activities and strive for accurate representation and inclusion in umbrella organizations.
 D09|Perform religious ceremonies|Perform the ritual acts and apply the traditional religious texts during ceremonial events, such as funerals, confirmation, baptism, birth rites and other religious ceremonies.
-D10|Build community relations|Establish affectionate and long-lasting relationships with local communities, e.g. By organizing special programmes for kindergarten, schools and for disabled and older people, raising awareness and receiving community appreciation in return.
+D10|Build community relations|Keep regular and honest contact with neighbours and local groups, support useful projects and answer concerns early.
 D11|Perform church service|Perform the rites and traditions which are involved in a church service and leading communal worship, such as giving sermons, reading psalms and scriptures, singing hymns, performing eucharist, and other rites.
 X01|Theology|The study of systematically and rationally understanding, explaining, and criticizing religious ideas, concepts, and all things divine.
 X02|Prayer|The spiritual act of worship, thanksgiving or request for help to a deity.
@@ -3047,11 +3081,12 @@ K06|Feedback from worshippers, families and faith leaders
 K07|Own assessment and learning plan kept current
 =3413-002|TEC|SOCI|2635-031;~Religious council or head of the community|2636-001;3413-001;2636-002;3253-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To support religious communities, so that teaching, visits and community support can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,9,10,13,14,15,16,19,20;N130:5,6,15,16,19,20
 D01|Provide charity services|Provide services for charity causes, or perform an independent activity related to community service, such as providing food and shelter, performing fundraising activities for charitable causes, gathering support for charity, and other charitable services.
 D02|Provide spiritual counselling|Assist individuals and groups seeking guidance in their religious convictions, or support in their spiritual experience, so that they are affirmed and confident in their faith.
 D03|Perform religious ceremonies|Perform the ritual acts and apply the traditional religious texts during ceremonial events, such as funerals, confirmation, baptism, birth rites and other religious ceremonies.
 D04|Promote religious activities|Promote events, attendance to religious services and ceremonies, and the participation in religious traditions and festivities in a community in order to enhance the role religion plays in that community.
-D05|Build community relations|Establish affectionate and long-lasting relationships with local communities, e.g. By organizing special programmes for kindergarten, schools and for disabled and older people, raising awareness and receiving community appreciation in return.
+D05|Build community relations|Keep regular and honest contact with neighbours and local groups, support useful projects and answer concerns early.
 D06|Establish collaborative relations|Establish a connection between organizations or individuals which may benefit from communicating with one another in order to facilitate an enduring positive collaborative relationship between both parties.
 D07|Respond to enquiries|Respond to enquiries and requests for information from other organizations and members of the public.
 D08|Mentor individuals|Mentor individuals by providing emotional support, sharing experiences and giving advice to the individual to help them in their personal development, as well as adapting the support to the specific needs of the individual and heeding their requests and expectations.
@@ -3130,6 +3165,7 @@ K06|Feedback from worshippers, families and faith leaders
 K07|Own assessment and learning plan kept current
 =3413-003|TEC|SOCI|2635-031;~Religious council or head of the community|3413-002;3413-001;2636-003;5412-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To teach and preach without being ordained, so that teaching, visits and community support can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N105:1,2,5,6,9,10,13,14,19,20;N130:5,6,15,16,19,20
 D01|Teach and lead small gatherings
 D02|Visit members at home
 D03|Support ordained leaders
@@ -3214,6 +3250,7 @@ K06|Feedback from worshippers, families and faith leaders
 K07|Own assessment and learning plan kept current
 =3421-001|TEC|CREA|~Club or team manager;1349-023|3421-005;3421-006;3421-003;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To compete in sports and athletic events, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,13,14,15,16;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N121:1,2,3,4,5,6,11,12,17,18
 D01|Participate in sport events|Participate in sport events or competitions according to established rules and regulations to apply technical, physical and mental abilities.
 D02|Implement relevant tactical skills to perform at the highest level in sport
 D03|Adapt lifestyle for sports performance
@@ -3294,6 +3331,7 @@ K06|Feedback from coaches, team members and supporters
 K07|Own assessment and learning plan kept current
 =3421-002|TEC|CREA|~Club or team manager;1349-023|3421-005;3421-001;3421-004;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To play football for a club or team, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,7,8,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N121:1,2,3,4,5,6,11,12,17,18
 D01|Train and play matches for the club
 D02|Study tactics and opponents
 D03|Keep fitness and recovery plans
@@ -3374,6 +3412,7 @@ K06|Feedback from coaches, team members and supporters
 K07|Own assessment and learning plan kept current
 =3421-003|TEC|CREA|~Club or team manager;1349-023|3421-001;3421-004;3421-002;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To compete in running events, so that training, matches and competition results can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:1,2,5,6,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N121:1,2,3,4,5,6,7,8,9,10
 D01|Follow distance, speed and strength plans
 D02|Compete in races at target pace
 D03|Manage recovery and doping rules
@@ -3450,6 +3489,7 @@ K06|Feedback from coaches, team members and supporters
 K07|Own assessment and learning plan kept current
 =3421-004|TEC|CREA|~Club or team manager;1349-023|3421-006;3421-002;3421-003;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To compete in combat sports, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,7,8,15,16;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N121:1,2,3,4,5,6,11,12,17,18,19,20
 D01|Train technique, sparring and weight class
 D02|Compete under medical checks
 D03|Study opponents and ring tactics
@@ -3530,6 +3570,7 @@ K06|Feedback from coaches, team members and supporters
 K07|Own assessment and learning plan kept current
 =3421-005|TEC|CREA|~Club or team manager;1349-023|3421-001;3421-002;3421-006;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To play cricket or rugby for a team, so that training, matches and competition results can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,7,8,15,16;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N121:1,2,3,4,5,6,11,12,17,18
 D01|Train batting, bowling, scrum or tackling skills
 D02|Play matches to the team plan
 D03|Analyse performance with coaches
@@ -3610,6 +3651,7 @@ K06|Feedback from coaches, team members and supporters
 K07|Own assessment and learning plan kept current
 =3421-006|TEC|CREA|~Club or team manager;1349-023|3421-001;3421-004;3421-002;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To compete in video games, so that training, matches and competition results can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,7,8,15,16;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N121:1,2,3,4,5,6,11,12,17,18
 D01|Practise games and team tactics
 D02|Compete online and at events
 D03|Review recorded matches and reaction data
@@ -3690,6 +3732,7 @@ K06|Feedback from coaches, team members and supporters
 K07|Own assessment and learning plan kept current
 =3421-007|TEC|CREA|~Club or team manager;1349-023|3421-008;3421-002;3421-003;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To ride horses in races, so that training, matches and competition results can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,7,8,15,16;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N121:1,2,3,4,5,6,11,12,17,18
 D01|Exercise and ride race horses
 D02|Agree race tactics with trainers
 D03|Keep riding weight and fitness
@@ -3770,6 +3813,7 @@ K06|Feedback from coaches, team members and supporters
 K07|Own assessment and learning plan kept current
 =3421-008|TEC|CREA|~Club or team manager;1349-023|3421-007;3421-006;3421-003;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To compete in motor sport, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,7,8,15,16;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N121:1,2,3,4,5,6,11,12,17,18
 D01|Test and race vehicles at the limit
 D02|Give engineers feedback on set-up
 D03|Study track, tyres and fuel strategy
@@ -3850,6 +3894,7 @@ K06|Feedback from coaches, team members and supporters
 K07|Own assessment and learning plan kept current
 =3422-001|TEC|CREA|~Club or team manager;1349-023|3422-003;2653-002;2653-004;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To research, plan, organize and lead arts activities for sport practitioners in order to provide them with artistic abilities, so that training sessions, fair games and athlete progress can be relied on.
+*|M112:1,2,9,10;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:5,6,15,16;N049:1,2,13,14,19,20;N079:1,2
 D01|Provide arts coaching sessions|Devise and deliver arts activities that enhance the performance of practitioners while protecting the health and safety of participants to be able to draw out the most effective performance during competition.
 D02|Assess your competences for artistic coaching
 D03|Manage participants' expectations in arts|Manage expectations of people involved once the community arts programme is designed or being designed.
@@ -3934,6 +3979,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3422-002|TEC|CREA|~Club or team manager;1349-023|3422-006;3422-007;3422-010;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To teach future (professional) lifeguards the necessary programmes and methods needed to become a licensed lifeguard, so that problems are found early and solved for good.
+*|M112:8;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:1,2,3,4,5,6,7,8,13,14;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:15,16;N049:1,2,5,6,9,10,12,15,16,17,18;N079:1,2
 D01|Teach law enforcement principles|Instruct students in the theory and practice of law enforcement, more specifically in courses such as crime prevention, crash investigation, and firearms training, with the aim of assisting them in pursuing a future career in this field.
 D02|Swim to rescue people|Move through water by means of the limbs.
 D03|Provide lesson materials|Ensure that the necessary materials for teaching a class, such as visual aids, are prepared, up-to-date, and present in the instruction space.
@@ -4021,6 +4067,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3422-003|TEC|CREA|~Club or team manager;1349-023|3422-004;3422-005;3422-006;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide instruction in the sport of their specialization in a recreational context to non-age-specific and age specific participants, so that problems are found early and solved for good.
+*|M112:1,2;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:3,4,5,6,15,16;N049:1,2,5,6,9,10,13,14,15,16,19,20;N079:1,2
 D01|Plan sports instruction programme|Provide participants with an appropriate programme of activities to support progression to the required level of expertise in the specified time taking into account relevant scientific and sport-specific knowledge.
 D02|Assess performance in sport events|Assess performance following sport events and competitions, identify strengths and weaknesses, provide feedback to the coaching and supporting team, and make suggestions or adjustments to improve future performance.
 D03|Instruct in sport|Provide appropriate technical and tactical instruction related to the given sport using varied and sound pedagogical approaches to meet the needs of the participants and achieve the desired objectives. This requires skills such as communication, explanation, demonstration, modelling, feedback, questioning and correction.
@@ -4114,6 +4161,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3422-004|TEC|CREA|~Club or team manager;1349-023|3422-003;3422-006;3422-010;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To train amateur or professional football teams of either youths or adults, so that training sessions, fair games and athlete progress can be relied on.
+*|M112:1,2;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:1,2,3,4,5,6,7,8,9,10;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:3,4,5,6,15,16;N049:1,2,5,6,9,10,13,14,15,16,19,20;N079:1,2
 D01|Select tactics for a football match|Determine how an individual or a group will approach a competition tactically, choose the tactics such as playing a possession based game, focusing on counter attack as well as choosing the line up.
 D02|Coach during a sports competition|Support individuals or groups during a sports competition, advise them on how to improve their performance and support them as much as possible increasing their chances to perform successfully in the competition. This includes conducting substitutions in team sports.
 D03|Exercise sports|Exercise or practice under the direction of sports and athletic trainers or professional coaches to develop skills, improve physical condition, or prepare for competitions.
@@ -4199,6 +4247,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3422-005|TEC|CREA|~Club or team manager;1349-023|3422-012;3422-009;3422-010;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To introduce people to a sport and teach them the skills required for the performance of sport, keeping performance, safety and cost under control.
+*|M112:1,2;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:3,4,9,10,15,16;N049:1,2,15,16;N079:1,2
 D01|Assess performance in sport events|Assess performance following sport events and competitions, identify strengths and weaknesses, provide feedback to the coaching and supporting team, and make suggestions or adjustments to improve future performance.
 D02|Personalize sports programme|Observe and evaluate individual performance and determine personal needs and motivation to tailor programmes accordingly and in conjunction with the participant.
 D03|Instruct in sport|Provide appropriate technical and tactical instruction related to the given sport using varied and sound pedagogical approaches to meet the needs of the participants and achieve the desired objectives. This requires skills such as communication, explanation, demonstration, modelling, feedback, questioning and correction.
@@ -4285,6 +4334,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3422-006|TEC|CREA|~Club or team manager;1349-023|3422-010;3422-007;3422-005;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To train individuals or groups in boxing, so that training sessions, fair games and athlete progress can be relied on.
+*|M112:1,2;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,15,16,17,18,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:3,4,5,6,15,16;N049:1,2,13,14,15,16,19,20;N079:1,2
 D01|Organize training|Make the necessary preparations to conduct a training session. Provide equipment, supplies and exercise materials. Ensure the training runs smoothly.
 D02|Instruct in sport|Provide appropriate technical and tactical instruction related to the given sport using varied and sound pedagogical approaches to meet the needs of the participants and achieve the desired objectives. This requires skills such as communication, explanation, demonstration, modelling, feedback, questioning and correction.
 D03|Adapt teaching to target group|Instruct students in the most fitting manner in regards to the teaching context or the age group, such as a formal versus an informal teaching context, and teaching peers as opposed to children.
@@ -4367,6 +4417,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3422-007|TEC|CREA|~Club or team manager;1349-023|3422-006;3422-008;3422-004;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To train and teach golf to individuals or groups, so that problems are found early and solved for good.
+*|M112:8;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,15,16,17,18,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:3,4,5,6,15,16;N049:1,2,5,6,9,10,12,15,16,19,20;N079:1,2
 D01|Adapt teaching to target group|Instruct students in the most fitting manner in regards to the teaching context or the age group, such as a formal versus an informal teaching context, and teaching peers as opposed to children.
 D02|Develop sports programmes|Develop plans and policies for the inclusion of sporting activities and organizations in a community, and for the development of sporting activities for specific target groups.
 D03|Assess performance in sport events|Assess performance following sport events and competitions, identify strengths and weaknesses, provide feedback to the coaching and supporting team, and make suggestions or adjustments to improve future performance.
@@ -4447,6 +4498,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3422-008|TEC|CREA|~Club or team manager;1349-023|3422-007;3422-006;3422-005;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To teach and train individuals or groups in ice skating and related sports such as figure skating and speed skating, so that training sessions, fair games and athlete progress can be relied on.
+*|M112:1,2,8;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,15,16,17,18,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:3,4,5,6,9,10,15,16;N049:1,2,5,6,9,10,15,16,19,20;N079:1,2
 D01|Develop opportunities for progression in sport|Develop and implement plans and frameworks to increase participation and the progression of athletes.
 D02|Personalize sports programme|Observe and evaluate individual performance and determine personal needs and motivation to tailor programmes accordingly and in conjunction with the participant.
 D03|Assess performance in sport events|Assess performance following sport events and competitions, identify strengths and weaknesses, provide feedback to the coaching and supporting team, and make suggestions or adjustments to improve future performance.
@@ -4529,6 +4581,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3422-009|TEC|CREA|~Club or team manager;1349-023|3422-010;3422-005;3422-011;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To teach individuals or groups to ski and advanced skiing techniques, so that training sessions, fair games and athlete progress can be relied on.
+*|M112:8;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:3,4,5,6,15,16;N049:1,2,15,16,19,20;N079:1,2
 D01|Plan sports instruction programme|Provide participants with an appropriate programme of activities to support progression to the required level of expertise in the specified time taking into account relevant scientific and sport-specific knowledge.
 D02|Instruct in sport|Provide appropriate technical and tactical instruction related to the given sport using varied and sound pedagogical approaches to meet the needs of the participants and achieve the desired objectives. This requires skills such as communication, explanation, demonstration, modelling, feedback, questioning and correction.
 D03|Execute sports training programme|Supervise a sports training programme for individuals or groups by following the training plan, giving instructions on how to execute exercises, providing feedback on the performance on a technical and tactical level.
@@ -4611,6 +4664,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3422-010|TEC|CREA|~Club or team manager;1349-023|3422-009;3422-006;3422-005;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To teach groups or individuals how to ride a snowboard, so that problems are found early and solved for good.
+*|M112:1,2,8;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:3,4,15,16;N049:1,2,5,6,13,14,15,16,19,20;N079:1,2
 D01|Instruct in sport|Provide appropriate technical and tactical instruction related to the given sport using varied and sound pedagogical approaches to meet the needs of the participants and achieve the desired objectives. This requires skills such as communication, explanation, demonstration, modelling, feedback, questioning and correction.
 D02|Adapt teaching to target group|Instruct students in the most fitting manner in regards to the teaching context or the age group, such as a formal versus an informal teaching context, and teaching peers as opposed to children.
 D03|Execute sports training programme|Supervise a sports training programme for individuals or groups by following the training plan, giving instructions on how to execute exercises, providing feedback on the performance on a technical and tactical level.
@@ -4694,6 +4748,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3422-011|TEC|CREA|~Club or team manager;1349-023|3422-010;3422-009;3422-007;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To train and advise groups or individuals on swimming, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:3,4,5,6,15,16;N049:1,2,15,16,19,20;N079:1,2
 D01|Work with different target groups|Work with a variety of target groups based on age, gender and disability.
 D02|Give swimming lessons|Instruct children, adults, beginners and advanced students on swimming techniques and water safety.
 D03|Execute sports training programme|Supervise a sports training programme for individuals or groups by following the training plan, giving instructions on how to execute exercises, providing feedback on the performance on a technical and tactical level.
@@ -4774,6 +4829,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3422-012|TEC|CREA|~Club or team manager;1349-023|3422-005;3422-003;3422-007;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To advise and guide individuals and groups on playing tennis, so that training sessions, fair games and athlete progress can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,15,16,17,18,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:3,4,5,6,9,10,15,16;N049:1,2,5,6,15,16,19,20;N079:1,2
 D01|Assess performance in sport events|Assess performance following sport events and competitions, identify strengths and weaknesses, provide feedback to the coaching and supporting team, and make suggestions or adjustments to improve future performance.
 D02|Personalize sports programme|Observe and evaluate individual performance and determine personal needs and motivation to tailor programmes accordingly and in conjunction with the participant.
 D03|Instruct in sport|Provide appropriate technical and tactical instruction related to the given sport using varied and sound pedagogical approaches to meet the needs of the participants and achieve the desired objectives. This requires skills such as communication, explanation, demonstration, modelling, feedback, questioning and correction.
@@ -4859,6 +4915,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3422-013|TEC|CREA|1349-023;~Club or team manager|3422-014;3421-001;3422-003;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To be responsible for administering the rules and laws of a sport and for ensuring fair play according to the rules and laws, so that problems are found early and solved for good.
+*|M112:1,2,11,12;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:1,2,3,4,5,6,7,8,9,10;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:3,4;N049:7,8;N079:1,2
 D01|Interpret sport games rules|Interpret the rules and laws as an official, safeguarding the spirit of the sport activity and competition.
 D02|Judge sport performances|Judge performances in sporting competitions in order to award points, impose scoring penalties, and determine results.
 D03|Listen actively to sport players|Give attention to what players and participants are saying, understand the issues raised, and ask questions when necessary. Sport officials need to display professionalism, integrity and ethical conduct.
@@ -4936,6 +4993,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3422-014|TEC|CREA|~Club or team manager;1349-023|3422-013;3422-003;3422-005;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To apply the rules of a game, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:1,2,3,4,5,6,7,8,13,14;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N024:5,6;N049:7,8,15,16,19,20;N079:1,2
 D01|Enforce the rules and stop dangerous play
 D02|Check field, kit and player lists
 D03|Report results and misconduct
@@ -5023,6 +5081,7 @@ K06|Feedback from athletes, parents, clubs and officials
 K07|Own assessment and learning plan kept current
 =3423-001|SUV|CREA|1431-004;1431-011|3435-011|3423-003;3423-010
 O|To provide recreational services to people and children on vacation, so that each shift or job ends on plan, on cost and without harm.
+*|N010:5,6,11,12,13,14,17,18,19,20;N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N035:7,8,17,18,19,20;N079:1,2,17,18
 D01|Organize camp activities|Organize various recreational activities for participants (usually youth) at a camp, such as games, day trips, and sport activities.
 D02|Plan youth activities|Run projects organized for young people such as arts-based activities, outdoor education and sporting activities.
 D03|Demonstrate games|Explain and demonstrate games and game rules to new players/visitors.
@@ -5116,6 +5175,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Team members with a current assessment and learning plan
 =3423-002|TEC|CREA|1431-011;1431-004|3423-003;3423-007;3423-004;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To organize and manage work programmes and resources (especially staff) to deliver the organization's products and services, so that exercise classes, outings and leisure programmes can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N035:3,4,7,8,19,20;N079:1,2
 D01|Plan outdoor programmes, staff and permits|Match site, season, equipment and guide numbers to each group and approve the risk plan.
 D02|Manage outdoor resources|Recognize and relate meteorology to topography; apply the principal of ‘Leave no trace'.
 D03|Evaluate outdoor activities|Identify and report problems and incidents according to outdoor programme safety national and local regulations.
@@ -5201,6 +5261,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Own assessment and learning plan kept current
 =3423-003|TEC|CREA|3423-001;1431-011|3423-004;3423-007;3423-002;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To be responsible for planning and organizing outdoor activities, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:1,2,5,6,7,8,13,14,15,16;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N035:3,4,7,8,19,20;N079:1,2
 D01|Lead games, hikes and climbs for groups|Explain rules, adapt to the group, watch weather and bring everyone back safely.
 D02|Monitor use of outdoor equipment|Monitor the use of equipment. Recognize and remedy inadequate or unsafe use of equipment.
 D03|Research areas for outdoor activity|Study the area where outdoor activities are going to take place, taking into account the culture and history of the working place and the equipment required to develop the activities.
@@ -5285,6 +5346,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Own assessment and learning plan kept current
 =3423-004|TEC|CREA|1431-011;1431-004|3423-003;3423-007;3423-002;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To assist in planning outdoor activities, outdoor risk assessment and equipment monitoring, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:1,2,5,6,7,8,13,14,15,16;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N035:3,4,7,8,19,20;N079:1,2
 D01|Prepare equipment and help the lead animator|Fit helmets and harnesses, stay at the back of the group and report problems at once.
 D02|Monitor use of outdoor equipment|Monitor the use of equipment. Recognize and remedy inadequate or unsafe use of equipment.
 D03|Evaluate outdoor activities|Identify and report problems and incidents according to outdoor programme safety national and local regulations.
@@ -5367,6 +5429,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Own assessment and learning plan kept current
 =3423-005|TEC|CREA|1431-011;1431-004|3423-006;3423-003;3423-002;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To organize and lead recreational outdoor trips through which the participants learn skills such as hiking, climbing, skiing, snowboarding, canoeing, rafting, rope course climbing etc, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N035:7,8,9,10,19,20;N079:1,2
 D01|Instruct in outdoor activities|Instruct students in the theory and practice of one or several outdoor sport activities, usually for recreational purposes, such as hiking, climbing, skiing, snowboarding, canoeing, rafting, or rope course climbing.
 D02|Use rope access techniques|Apply ropework to work in elevated position. Safely ascend and descend ropes, wearing a harness.
 D03|Organize sporting environment|Organize people and the environment to achieve desired objectives safely and efficiently.
@@ -5454,6 +5517,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Own assessment and learning plan kept current
 =3423-006|TEC|CREA|1431-011;1431-004|3423-005;3423-008;3423-014;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To guide groups into vast, natural areas, and assist them in a self-directed instruction of basic survival needs without any comfort facilities or modern gear to fall back on, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:1,2,3,4,5,6,7,8,13,14;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N035:1,2,5,6,17,18;N079:1,2
 D01|Teach survival skills|Instruct participants in the theory and practice of wilderness survival, often, but not exclusively, for recreational purposes, more specifically in subjects such as food scavenging, setting up camp, building a fire, and animal behaviour.
 D02|Maintain camping facilities|Keep campsites or areas for recreation, including maintenance and supply selection.
 D03|Lead hiking trips|Guide participants on a nature walk on foot.
@@ -5544,6 +5608,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Own assessment and learning plan kept current
 =3423-007|TEC|CREA|1431-011;1431-004|3423-003;3423-004;3423-002;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To plan, organize, and safely deliver outdoor animator activities, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:1,2,5,6,7,8,13,14,15,16;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N035:1,2,5,6,7,8,9,10,19,20;N079:1,2
 D01|Lead difficult activities and groups with special needs|Adapt ropes, water or mountain activities to ability, with rescue plan and extra staff.
 D02|Evaluate outdoor activities|Identify and report problems and incidents according to outdoor programme safety national and local regulations.
 D03|Monitor use of outdoor equipment|Monitor the use of equipment. Recognize and remedy inadequate or unsafe use of equipment.
@@ -5628,6 +5693,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Own assessment and learning plan kept current
 =3423-008|TEC|CREA|1431-011;1431-004|3423-010;3423-009;3423-011;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To build fitness participation of new and existing members through fitness experiences that meet their needs, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,15,16,17,18,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N035:3,4,5,6,7,8,9,10,19,20;N079:1,2
 D01|Adapt fitness exercises|Suggest relevant exercise adaptations or options to allow for individual client differences or needs and provide participants with advice on intensity and how to progress their individual performance and results.
 D02|Analyse personal fitness information|Carry out fitness assessments to establish fitness and skill level and analyse information relating to individual clients.
 D03|Promote healthy fitness environment|Pursue and promote a clean and healthy fitness environment.
@@ -5712,6 +5778,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Own assessment and learning plan kept current
 =3423-009|TEC|CREA|1431-011;1431-004|3423-008;3423-010;3423-012;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To promote health and fitness participation for new and existing members, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N035:7,8,9,10,19,20;N079:1,2
 D01|Promote healthy fitness environment|Pursue and promote a clean and healthy fitness environment.
 D02|Maintain the exercise environment|Help to provide a safe, clean and friendly fitness environment.
 D03|Analyse personal fitness information|Carry out fitness assessments to establish fitness and skill level and analyse information relating to individual clients.
@@ -5789,6 +5856,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Own assessment and learning plan kept current
 =3423-010|TEC|CREA|3423-001;1431-011|3423-012;3423-011;3423-008;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To design, implement and evaluate exercise or physical activity programmes for one or more individual clients by collecting and analysing client information, so that exercise classes, outings and leisure programmes can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,7,8,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N035:5,6,7,8,9,10;N079:1,2
 D01|Integrate exercise science to the design of the programme|Design movements and exercises according to the functions of the musculoskeletal system and biomechanical concepts. Develop programme according to physiological concepts, the cardio-respiratory and energy systems.
 D02|Analyse personal fitness information|Carry out fitness assessments to establish fitness and skill level and analyse information relating to individual clients.
 D03|Prepare exercise session|Prepare equipment and facilities for the session ensuring compliance with industry and national guidelines for normal operating procedures and plan timings and sequences for the session.
@@ -5874,6 +5942,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Own assessment and learning plan kept current
 =3423-011|TEC|CREA|1431-011;1431-004|3423-010;3423-008;3423-012;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To plan, teach, and adapt exercises based on the work and principles of Joseph Pilates, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N035:5,6,7,8,9,10;N079:1,2
 D01|Adapt Pilates exercises|Suggest relevant Pilates matwork exercise adaptations or options to allow for individual client differences or needs and provide participants with advice on intensity and how to progress their individual performance and results.
 D02|Integrate principles of Pilates training|Apply the principles of Pilates matwork training and components of health related fitness to the design of an individual programme to meet client's abilities, needs, and lifestyle and exercise preferences.
 D03|Integrate exercise science to the design of the programme|Design movements and exercises according to the functions of the musculoskeletal system and biomechanical concepts. Develop programme according to physiological concepts, the cardio-respiratory and energy systems.
@@ -5957,6 +6026,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Own assessment and learning plan kept current
 =3423-012|TEC|CREA|1431-011;1431-004|3423-010;3423-011;3423-008;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To program and supervise rehabilitation exercises for individuals and groups, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,7,8,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N035:5,6,9,10,13,14;N079:1,2
 D01|Prescribe exercises for controlled health conditions|Provide a range of targeted exercise programmes by applying principles of exercise programming.
 D02|Identify health objectives|Identify the individual motives of the customer and define short, medium and long term fitness goals. Coordinate with health professionals who may be part of the team and advise on exercise interventions.
 D03|Prepare exercise session|Prepare equipment and facilities for the session ensuring compliance with industry and national guidelines for normal operating procedures and plan timings and sequences for the session.
@@ -6042,6 +6112,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Own assessment and learning plan kept current
 =3423-013|TEC|CREA|1431-011;1431-004|3422-006;3422-012;3422-007;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To advise and guide individuals and groups on riding horses, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N035:7,8,9,10,19,20;N079:1,2
 D01|Ride horses|Ride horses, and pay attention to ensuring the safety of the horse and rider, and applying proper horseback riding techniques.
 D02|Adapt teaching to target group|Instruct students in the most fitting manner in regards to the teaching context or the age group, such as a formal versus an informal teaching context, and teaching peers as opposed to children.
 D03|Organize sporting environment|Organize people and the environment to achieve desired objectives safely and efficiently.
@@ -6126,6 +6197,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Own assessment and learning plan kept current
 =3423-014|TEC|CREA|1431-011;1431-004|3423-003;3423-005;3423-002;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To assist visitors, interpret natural heritage and provide information and guidance to tourists on mountain expeditions, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N010:5,6,11,12,13,14,15,16,19,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N035:7,8,17,18,19,20;N079:1,2
 D01|Manage conservation of natural and cultural heritage|Use revenue from tourism activities and donations to fund and preserve natural protected areas and intangible cultural heritage such as crafts, songs and stories of communities.
 D02|Provide tourism related information|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner.
 D03|Manage tourist groups|Monitor and guide tourists ensuring positive group dynamics and address areas of conflict and concern where they occur.
@@ -6218,6 +6290,7 @@ K06|Feedback from participants, parents and centre managers
 K07|Own assessment and learning plan kept current
 =3431-001|TEC|CREA|1431-001;1431-003|3431-003;3431-004;3431-002;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To take pictures using digital or film cameras and equipment, so that photographs, footage and edited images can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N118:1,2,7,8,11,12,17,18,19,20;N119:1,2,5,6,11,12,13,14,17,18
 D01|Test photographic equipment|Test photographic equipment, tools and accessories.
 D02|Determine image composition|Determine image composition, select and adjust subjects, equipment and lighting to achieve desired effects.
 D03|Operate a camera|Capture moving images with a camera. Operate the camera skilfully and safely to obtain high quality material.
@@ -6305,6 +6378,7 @@ K06|Feedback from clients, editors and models
 K07|Own assessment and learning plan kept current
 =3431-002|TEC|CREA|1431-001;1431-003|2642-001;2642-004;2642-010;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To cover all kinds of news events by taken informative images, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N118:11,12,15,16,17,18;N119:1,2,5,6,7,8,9,10,11,12,13,14,17,18,19,20
 D01|Build contacts to maintain news flow|Build contacts to maintain a flow of news, for example, police and emergency services, local council, community groups, health trusts, press officers from a variety of organizations, the general public, etc.
 D02|Follow the news|Follow current events in politics, economics, social communities, cultural sectors, internationally, and in sports.
 D03|Adapt to type of media|Adapt to different types of media such as television, movies, commercials, and others. Adapt work to type of media, scale of production, budget, genres within type of media, and others.
@@ -6335,7 +6409,7 @@ Q02|@Q2
 Q03|@Q3
 Q04|@Q4
 Q05|@CREA
-V01|Write to a deadline|Schedule and respect tight deadlines, especially for theatre, screen and radio projects.
+V01|Write to a deadline|Plan backwards from the date, protect time for checking and hand in complete text.
 V02|@V1
 V03|@V2
 V04|@V3
@@ -6394,6 +6468,7 @@ K06|Feedback from clients, editors and models
 K07|Own assessment and learning plan kept current
 =3431-003|TEC|CREA|1431-001;1431-003|3431-001;3431-004;3431-002;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To take pictures and video from drones, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N118:1,2,5,6,11,12;N119:1,2,5,6,11,12,13,14,17,18
 D01|Plan legal flights and camera angles
 D02|Film and photograph from the air
 D03|Check batteries, wind and people below
@@ -6484,6 +6559,7 @@ K06|Feedback from clients, editors and models
 K07|Own assessment and learning plan kept current
 =3431-004|TEC|CREA|1431-003;1431-001|3431-001;3431-003;3431-002;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To film and photograph events, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N118:1,2,5,6,19,20;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Film events, interviews and products
 D02|Set light and sound
 D03|Edit and deliver finished video
@@ -6572,6 +6648,7 @@ K06|Feedback from clients, editors and models
 K07|Own assessment and learning plan kept current
 =3432-001|TEC|CREA|1431-001;1431-003|3432-002;3432-007;3432-003;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To design or renovate of internal spaces, including structural alterations, fixtures and fittings, lighting and colour schemes, furnishings, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N108:1,2,3,4,11,12,13,14,15,16,17,18,19,20;N118:1,2,7,8,11,12,13,14,15,16,17,18,19,20
 D01|Develop a specific interior design|Develop a conceptual interior design fitting the global mood the room(s) must convey, according to the quality standards agreed on. Adhere to the order of a client for a domestic area or to the concept of an artistic production, such as a movie or a theatre play.
 D02|Prepare detailed working drawings for interior design|Prepare sufficiently detailed working drawings or digital images using software to convey a realistic preview of the interior design project.
 D03|Collaborate with designers|Communicate and collaborate with fellow designers in order to coordinate new products and designs.
@@ -6657,6 +6734,7 @@ K06|Feedback from clients, trades and suppliers
 K07|Own assessment and learning plan kept current
 =3432-002|TEC|CREA|1431-001;1431-003|3432-001;3432-003;3432-007;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To help clients in planning their interiors for commercial and private use, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N108:3,4,5,6,9,10,11,12,13,14,15,16,17,18;N118:1,2,7,8,13,14,15,16,17,18
 D01|Measure interior space|Calculate measurements of the interior's size in addition to the materials and objects that will be used.
 D02|Evaluate spatial information|Manipulate, organize, and interpret spatial information to better determine the layout and placement of objects within the given space.
 D03|Create new concepts|Come up with new concepts.
@@ -6743,6 +6821,7 @@ K06|Feedback from clients, trades and suppliers
 K07|Own assessment and learning plan kept current
 =3432-003|TEC|CREA|1431-001;1431-003|3432-008;3432-002;3432-001;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To be responsible for positioning goods following standards and procedures, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N108:3,4,5,6,7,8;N118:1,2,7,8,13,14,17,18,19,20
 D01|Plan retail space|Effectively distribute retail space allotted to particular categories.
 D02|Carry out cross merchandising|Place a particular item in more than one location within the store, in order to attract customer attention and increase sales.
 D03|Monitor stock movement|Keep track of stock movements from the moment when products are put on sale and ready for distribution.
@@ -6834,6 +6913,7 @@ K06|Feedback from clients, trades and suppliers
 K07|Own assessment and learning plan kept current
 =3432-004|TEC|CREA|1431-001;1431-003|3432-005;3432-007;3435-019;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To design and build miniature props and sets of motion pictures, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N108:5,6,7,8,11,12,13,14,15,16;N118:1,2,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Build miniature sets|Build miniature sets from a variety of materials, working with the design staff to create the appropriate prop for the production.
 D02|Design miniature props|Draw miniature prop sketches and define prop materials and building methods.
 D03|Model sets|Produce plans, drawings and models of sets.
@@ -6921,6 +7001,7 @@ K06|Feedback from clients, trades and suppliers
 K07|Own assessment and learning plan kept current
 =3432-005|TEC|CREA|3435-024;1431-001|3435-019;3432-006;3435-013;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To construct, build, prepare, adapt and maintain scenic elements used on stage and for filming movies or television programs, so that interior layouts, displays and sets can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N108:3,4,5,6,7,8,11,12,17,18;N118:1,2,7,8,13,14,15,16,17,18
 D01|Build set constructions|Design and build wooden, metal or plastic set constructions and set up stage pieces using carpets and fabrics.
 D02|Adapt sets|Adapt and move set pieces during rehearsals and live performances.
 D03|Maintain theatre sets|Install, check, maintain and repair stages and sets.
@@ -7009,6 +7090,7 @@ K06|Feedback from clients, trades and suppliers
 K07|Own assessment and learning plan kept current
 =3432-006|TEC|CREA|1431-001;1431-003|3432-005;3432-007;3435-030;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To decorate sets for live performances, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N108:3,4,11,12,13,14;N118:1,2,7,8,13,14,15,16,17,18
 D01|Use genre painting techniques|Use a genre or academic painting and drawing techniques.
 D02|Define set painting methods|Define painting methods and materials.
 D03|Paint sets|Painting set constructions and stage props.
@@ -7094,6 +7176,7 @@ K06|Feedback from clients, trades and suppliers
 K07|Own assessment and learning plan kept current
 =3432-007|TEC|CREA|1431-001;1431-003|3435-021;2166-012;3432-005;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To develop a set concept for a performance and supervise the execution of it, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N108:11,12,13,14,17,18;N118:1,2,7,8,11,12,13,14,15,16,17,18,19,20
 D01|Analyse the artistic concept based on stage actions|Analyse the artistic concept, form and structure of a live performance based on observation during rehearsals or improvisation. Create a structured base for the design process of a specific production.
 D02|Develop design concept|Research information to develop new ideas and concepts for the design of a specific production. Read scripts and consult directors and other production staff members, in order to develop design concepts and plan productions.
 D03|Define set materials|Make set construction drawings, define a proper set building and select painting materials and methods.
@@ -7200,6 +7283,7 @@ K06|Feedback from clients, trades and suppliers
 K07|Own assessment and learning plan kept current
 =3432-008|TEC|CREA|1431-001;1431-003|3432-003;3432-007;3432-001;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To do specialized work in the promotion of the sale of goods, especially their presentation in retail outlets, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N108:11,12,13,14,15,16;N118:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Execute visual presentation changes|Prepare and execute visual presentation changes by moving items, changing shelving and fixtures, changing signs, adding and removing decorative accessories, etc.
 D02|Assess visual impact of displays|Analyse feedback from customers and co-workers on the visual impact of displays and showcases. Implement changes where needed.
 D03|Negotiate with suppliers for visual material|Negotiate with suppliers on the delivery of visual equipment; stay within the budget at all times.
@@ -7283,6 +7367,7 @@ K06|Feedback from clients, trades and suppliers
 K07|Own assessment and learning plan kept current
 =3433-001|TEC|CREA|1431-001|3433-003;2651-002;2654-016;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To move, pack, install and protect objects in museums and galleries, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N104:5,6,7,8,9,10,11,12,15,16,19,20;N117:11,12,13,14,17,18;N118:17,18
 D01|Assess museum object condition|Work together with the collection manager or restorer, to evaluate and document the condition of a museum object for a loan or an exhibition.
 D02|Advise on art handling|Advise and instruct other museum professionals and technicians on how to manipulate, move, store and present artifacts, according to their physical characteristics.
 D03|Supervise artefact movement|Oversee the transport and relocation of museum artefacts and ensure their security.
@@ -7362,6 +7447,7 @@ K06|Feedback from curators, visitors and lenders
 K07|Own assessment and learning plan kept current
 =3433-002|TEC|CREA|1431-001|3433-003;3433-001;3431-001;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To classify, catalogue and maintain libraries of digital media, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N104:1,2,3,4,5,6,7,8,9,10;N117:1,2,5,6,17,18;N118:11,12,17,18
 D01|Maintain data entry requirements|Uphold conditions for data entry. Follow procedures and apply data program techniques.
 D02|Manage content metadata|Apply content management methods and procedures to define and use metadata concepts, such as the data of creation, in order to describe, organize and archive content such as documents, video and audio files, applications and images.
 D03|Analyse big data|Collect and evaluate numerical data in large quantities, especially for the purpose of identifying patterns between the data.
@@ -7449,6 +7535,7 @@ K06|Feedback from curators, visitors and lenders
 K07|Own assessment and learning plan kept current
 =3433-003|TEC|CREA|1431-001|3433-001;3431-001;3435-027;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To mount and reproduce deceased animals or parts of animals, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N104:5,6,9,10,11,12,15,16,17,18;N117:1,2,5,6,15,16;N118:17,18
 D01|Clean animal body parts|Clean various body parts of animals for the preparation and tanning of animal skins. Clean body parts such as skin, skeleton, antlers or horns by using cleaning techniques, according to the animal species.
 D02|Finish animal structure|Finish the animals structure by attaching other parts and accessories to the structure, such as a nose, ears, eyes or tail. For bigger animals, glue also the skin to the structure of the animal.
 D03|Skin animals|Skin animals in an appropriate manner considering the end purpose of the skin. Strip off the hide of an animal to prepare for processing the carcass, or to use the skin or fur. Use case skinning for smaller animals, where an incision is made around the feet and the skin stripped off like a sock.
@@ -7532,6 +7619,7 @@ K06|Feedback from curators, visitors and lenders
 K07|Own assessment and learning plan kept current
 =3434-001|TEC|HOSP|3434-002;1412-001|3434-003;3434-005;4321-007;4226-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To create dishes and menus with skill and imagination, so that menus, dishes and a well-run kitchen can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N073:1,2,3,4,13,14,19,20;N079:1,2;N115:1,2,3,4,5,6,7,8,13,14,15,16,17,18
 D01|Use culinary finishing techniques|Apply culinary finishing techniques including garnishing, decorating, plating, glazing, presenting and portioning.
 D02|Think creatively about food and beverages|Generate innovative and creative ideas to come up with new recipes, preparations of food and beverages and new ways to present the products.
 D03|Plan menus|Organize menus taking into account the nature and style of the establishment, client feedback, cost and the seasonality of ingredients.
@@ -7622,6 +7710,7 @@ K06|Feedback from cooks, serving staff and suppliers
 K07|Own assessment and learning plan kept current
 =3434-002|SUV|HOSP|1412-001|3434-004;5131-006;5131-003;3122-012|3434-001;3434-003;5120-001;9411-001;5120-004
 O|To manage the kitchen to oversee the preparation, cooking and service of food, leading a safe, skilled and motivated team.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N073:3,4,13,14,19,20;N079:1,2,17,18;N115:1,2,3,4,5,6,7,8,13,14,17,18
 D01|Handover the food preparation area|Leave the kitchen area in conditions which follow safe and secure procedures, so that it is ready for the next shift.
 D02|Compile cooking recipes|Organize recipes with regards to taste balance, healthy eating and nutrition.
 D03|Monitor the use of kitchen equipment|Oversee correct use of kitchen equipment, such as knives, colour coded chopping boards, buckets and cloths.
@@ -7723,6 +7812,7 @@ K06|Feedback from cooks, serving staff and suppliers
 K07|Team members with a current assessment and learning plan
 =3434-003|TEC|HOSP|3434-002;3434-004|3434-001;3434-005;4321-007;4226-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To be responsible for preparing, cooking and presenting desserts, sweet products and bakery products, so that menus, dishes and a well-run kitchen can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N073:1,2,3,4,13,14,19,20;N079:1,2;N115:1,2,3,4,5,6,7,8,13,14,17,18
 D01|Cook pastry products|Prepare pastry products such as tarts, pies or croissants, combining with other products if necessary.
 D02|Use cooking techniques|Apply cooking techniques including grilling, frying, boiling, braising, poaching, baking or roasting.
 D03|Think creatively about food and beverages|Generate innovative and creative ideas to come up with new recipes, preparations of food and beverages and new ways to present the products.
@@ -7810,6 +7900,7 @@ K06|Feedback from cooks, serving staff and suppliers
 K07|Own assessment and learning plan kept current
 =3434-004|SUV|HOSP|1412-001|3434-002;5131-006;5246-002;3122-033|3434-003;7512-005;5120-001;5120-004;9412-001
 O|To manage pastry staff and ensure the preparation, cooking and presentation of desserts, sweet products and pastry products, so that each shift or job ends on plan, on cost and without harm.
+*|M004:5,6;N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N073:1,2,3,4,13,14,19,20;N079:1,2,17,18;N115:1,2,3,4,5,6,7,8,13,14,17,18
 D01|Decorate pastry for special events|Embellish pastry for special occasions such as weddings and birthdays.
 D02|Manage revenue|Manage revenues, including deposit reconciliation, cash handling, and delivery of deposits to the bank.
 D03|Manage stock rotation|Oversee stock levels, paying attention to expiry dates to diminish stock loss.
@@ -7911,6 +8002,7 @@ K06|Feedback from cooks, serving staff and suppliers
 K07|Team members with a current assessment and learning plan
 =3434-005|TEC|HOSP|3434-002;1412-001|3434-001;3434-003;3257-003;4321-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To comply with food and sanitation rules to prepare meals for their employers, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N073:3,4,13,14,19,20;N079:1,2;N115:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18
 D01|Prepare desserts|Cook, bake, decorate and present hot and cold savoury and sweet pastry products, desserts and puddings.
 D02|Prepare bakery products|Make bakery products such as bread and pasta by preparing dough, using proper techniques, recipes and equipment to achieve ready bakery items, combining with other products if necessary.
 D03|Execute chilling processes to food products|Carry out chilling, freezing and cooling operation processes to food products such as fruit and vegetables, fish, meat, catering food. Prepare food products for extended periods of storage or half prepared food. Ensure safety and nutrition qualities of frozen goods and preserve products in accordance with specified temperatures.
@@ -8000,6 +8092,7 @@ K06|Feedback from cooks, serving staff and suppliers
 K07|Own assessment and learning plan kept current
 =3435-001|TEC|CREA|3435-024;1431-003|2654-007;3435-032;3435-031;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To support the needs of the stage director and the production for each assigned stage production, and serve as a liaison between performers, theatre staff and stage directors, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:7,8,9,10,11,12,17,18,19,20;N121:1,2,3,4,13,14,17,18
 D01|Maintain a production book|Maintain an artistic production book and produce final script for archive purposes.
 D02|Find a replacement for stage manager|Take over tasks from the stage manager as required. Indicate key standby moments. Indicate when the house is open.
 D03|Analyse the artistic concept based on stage actions|Analyse the artistic concept, form and structure of a live performance based on observation during rehearsals or improvisation. Create a structured base for the design process of a specific production.
@@ -8082,6 +8175,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-002|TEC|CREA|1431-003|2654-009;3435-023;3435-001;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To take responsibility for the organization, scheduling and planning of the cast, crew and activities on a set, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:5,6,7,8,15,16,17,18,19,20;N121:1,2,13,14,15,16
 D01|Consult with production director|Consult with the director, producer and clients throughout the production and post-production process.
 D02|Coordinate transportation|Scheduling of transportation operations.
 D03|Coordinate rehearsals|Organize rehearsal schedules for actors and crew, collect and update necessary contact information as well as organize any additional meetings for the actors and crew.
@@ -8170,6 +8264,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-003|TEC|CREA|3435-024;1431-003|3435-016;3435-032;3435-017;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To set up, prepare, check and maintain equipment in order to provide optimal sound quality for a live performance, so that sets, lighting, effects and artistic support can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N121:1,2,13,14,15,16,17,18,19,20
 D01|Prepare sound equipment on stage|Set up, rig, connect, test and tune audio equipment on stage.
 D02|Set up sound reinforcement system|Set up an analogue sound reinforcement system in a live situation.
 D03|Store performance equipment|Dismantle sound, light and video equipment after a performance event and store in a safe place.
@@ -8265,6 +8360,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-004|TEC|CREA|3435-024;1431-003|3435-031;3435-029;3435-022;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To control the movements of sets and other elements in a performance based on the artistic or creative concept, in interaction with the performers, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:9,10,11,12,13,14,17,18,19,20;N121:1,2,3,4,11,12,13,14,15,16,17,18,19,20
 D01|Operate automated stage movement control system|Operate an automated controlling system for stage movement and flying systems. Prepare and program the system including multiple synchronized movements.
 D02|Translate artistic concepts to technical designs|Cooperate with the artistic team in order to facilitate the transition from the creative vision and its artistic concepts to a technical design.
 D03|Maintain stage equipment for horizontal movement|Execute maintenance activities on electro-mechanical equipment for horizontal movement on stage level.
@@ -8364,6 +8460,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-005|TEC|CREA|1431-003|3435-033;3435-008;3435-007;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To decorate clients' skin temporarily or permanently, so that sets, lighting, effects and artistic support can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,11,12;N121:1,2,5,6,17,18
 D01|Use body adornment equipment|Use hand tools and machines to decorate people's bodies, such as needles, brushes, tattoo machines or scalpels, depending on the kind of adornment.
 D02|Sterilize working environment|Make sure all working equipment, jewellery and skin is made sterile, before performing skin treatment or body modifications such as tattooing or piercing, to prevent infections or the transfer of diseases.
 D03|Provide customized products|Make and develop custom-made products and solutions for customer's specific needs.
@@ -8449,6 +8546,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-006|MGT|CREA|1349-003;1120-007|3435-012;3435-024;1349-019|2654-014;3435-010;3435-023;3435-011
 O|To make the programme schedule, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N119:1,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N121:1,2,13,14,15,16
 D01|Monitor broadcast programming|Monitor whether programming schedules are met and ensure that the quality of the programs is adequate. It includes reading the programming schedule in order to know which programs need to be recorded and aired.
 D02|Evaluate broadcast programs|Evaluate new and existing television and radio programs for suitability and assess the need for changes using information such as audience surveys and feedback.
 D03|Inspect data|Analyse, transform and model data in order to discover useful information and to support decision-making.
@@ -8541,6 +8639,7 @@ K06|Feedback from directors, performers and technicians
 K07|Team members with a current assessment and learning plan
 =3435-007|TEC|CREA|1431-003|3435-008;3435-020;3435-013;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To assist and support artists before, during and after the performance to ensure the performers costumes are in line with the artistic vision of the director and the artistic team, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:7,8,9,10,11,12,17,18,19,20;N121:1,2,13,14,17,18
 D01|Assist with dressing|Aid clients to choose clothes for different occasions, ensure that the chosen clothing pieces are clean and ready for wearing, and help the client with putting them on.
 D02|Translate artistic concepts to technical designs|Cooperate with the artistic team in order to facilitate the transition from the creative vision and its artistic concepts to a technical design.
 D03|Adapt to artists' creative demands|Work with artists, striving to understand the creative vision and adapting to it.
@@ -8625,6 +8724,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-008|TEC|CREA|1431-003|3435-007;3435-009;3435-025;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To help dress actors and extras, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,11,12,13,14,15,16,19,20;N121:1,2,13,14,17,18
 D01|Dress actors
 D02|Ensure continuous styling of artists|Ensure that artists are consistently styled during the production of a motion picture. Make sure that their look remains the same.
 D03|Assist with dressing|Aid clients to choose clothes for different occasions, ensure that the chosen clothing pieces are clean and ready for wearing, and help the client with putting them on.
@@ -8711,6 +8811,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-009|TEC|CREA|1431-003|3435-026;3435-025;3435-018;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To perform actions in the background or in crowds during filming, so that sets, lighting, effects and artistic support can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:9,10,11,12,15,16,17,18,19,20;N121:1,2,3,4,5,6,7,8,11,12,17,18,19,20
 D01|Perform scenes for filming|Perform the same scene several times in a row independently from the plot until the shot is deemed satisfactory.
 D02|Act discreetly|Be discreet and don't draw attention.
 D03|Harmonize body movements|Harmonize body movements in accordance to rhythm and melody, aestetic or dramatic concept, dramatic pace, etc.
@@ -8791,6 +8892,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-010|TEC|CREA|3435-024;1431-003|2653-001;3435-026;3435-015;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To coach performers to safely execute fight sequences, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:5,6,7,8,11,12,17,18,19,20;N121:1,2,3,4,5,6,7,8,11,12,17,18,19,20
 D01|Coach performers in your fight discipline
 D02|Create new fight sequences|Observe participants in groups or one by one to identify their potential. Create new movements tailored to make full use of performers' potential.
 D03|Analyse your fight discipline expertise
@@ -8873,6 +8975,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-011|SUV|CREA|3435-024;1431-003|3423-001|3435-031;3435-032;3435-022;3435-019
 O|To coordinate specialized workshops that construct, build, prepare, adapt and maintain elements used on stage, so that each shift or job ends on plan, on cost and without harm.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N119:1,2,9,10,11,12,17,18,19,20;N121:1,2,3,4,5,6,11,12,15,16,17,18,19,20
 D01|Plan workshop activity|Plan workshop activities according to production needs.
 D02|Commission set construction|Meet with specialized set construction companies and commission sets.
 D03|Adapt to artists' creative demands|Work with artists, striving to understand the creative vision and adapting to it.
@@ -8973,6 +9076,7 @@ K06|Feedback from directors, performers and technicians
 K07|Team members with a current assessment and learning plan
 =3435-012|MGT|CREA|1349-003;1120-007|3435-024;3435-006;1349-019|2654-006;2654-004
 O|To be responsible for procuring locations for filming outside of the studio and all the logistics this includes, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N119:1,2,9,10,11,12,17,18,19,20;N121:5,6,15,16,17,18
 D01|Manage location logistics|Make sure cast, crew, and equipment reach the location on time and in an organized manner. Organize catering, power sources, parking, etc.
 D02|Search for a suitable filming location|Search for locations suitable for film or photo shoots.
 D03|Analyse logistic needs|Analysing the logistic needs of all the different departments on the organizational level.
@@ -9062,6 +9166,7 @@ K06|Feedback from directors, performers and technicians
 K07|Team members with a current assessment and learning plan
 =3435-013|TEC|CREA|1431-003|3435-019;3432-005;3435-007;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To construct, adapt and maintain masks for live performances, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,9,10,11,12,17,18,19,20;N121:1,2,15,16,17,18
 D01|Maintain workshop space
 D02|Maintain theatre equipment|Check up on, maintain and repair tools and machinery used for onstage purposes, such as lighting equipment, stage sets or scene-change machinery.
 D03|Translate artistic concepts to technical designs|Cooperate with the artistic team in order to facilitate the transition from the creative vision and its artistic concepts to a technical design.
@@ -9145,6 +9250,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-014|TEC|CREA|1431-003|3435-028;3435-029;3435-031;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To control the overall image, media content and/or the synchronization and distribution of communication signals between the execution of different disciplines of a performance based on the artistic or creative concept, in interaction with the performers, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:5,6,9,10,11,12,15,16,19,20;N121:1,2,3,4,11,12,13,14,15,16,17,18,19,20
 D01|Manage multi frequency wireless signal distribution|Manage the set-up of wireless equipment for distribution of wireless control signals for performing art and event applications. Develop frequency plans, configure, test and monitor equipment and measures frequency spectrum.
 D02|Maintain media integration equipment|Check and repair media integration equipment and maintain its software.
 D03|Translate artistic concepts to technical designs|Cooperate with the artistic team in order to facilitate the transition from the creative vision and its artistic concepts to a technical design.
@@ -9246,6 +9352,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-015|TEC|CREA|1431-003|3435-021;3435-031;3435-022;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To design people flying effects for a performance and supervise or perform the execution of it, so that sets, lighting, effects and artistic support can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,9,10,11,12,17,18,19,20;N121:1,2,3,4,7,8,9,10,13,14,17,18,19,20
 D01|Design flying movements|Design flying movements for artists in a live performance.
 D02|Maintain flying harnesses|Check, maintain and repair the harnesses and flying systems used to move actors through the air, giving the impression of flying.
 D03|Test artist flying systems|Monitor or try flying systems to ensure health and safety conditions are adequate.
@@ -9351,6 +9458,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-016|TEC|CREA|1431-003|3435-017;3435-003;3435-032;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To set up, prepare, check and maintain equipment in order to provide optimal lighting quality for live performances, so that sets, lighting, effects and artistic support can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N121:1,2,15,16,17,18
 D01|Maintain lighting equipment|Check, maintain and repair electrical, mechanical and optical lighting elements.
 D02|Store performance equipment|Dismantle sound, light and video equipment after a performance event and store in a safe place.
 D03|Operate dimmer equipment|Set up, connect and operate dimmer equipment (with plug and socket) in a live performance environment.
@@ -9446,6 +9554,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-017|TEC|CREA|1431-003|3435-016;3435-003;3435-032;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To set up, prepare, check and maintain digital and automated lighting equipment in order to provide optimal lighting quality for a live performance, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:5,6,9,10,11,12,17,18,19,20;N121:1,2,3,4,17,18,19,20
 D01|Maintain automated lighting equipment|Set up, check and repair automated lighting equipment and maintain its software.
 D02|Store performance equipment|Dismantle sound, light and video equipment after a performance event and store in a safe place.
 D03|Rig automated lights|Rig, connect, try out and de-rig automated lights, set up, try out and replace optical accessories.
@@ -9538,6 +9647,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-018|TEC|CREA|3435-024;1431-003|3435-025;3435-026;3435-001;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To prompt or cue performers when they forget their lines or neglect to move to the right position on the stage, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:9,10,11,12,13,14,17,18,19,20;N121:1,2,3,4,5,6,13,14,15,16,17,18
 D01|Memorize lines
 D02|Attend read-through|Attend the organized reading of the script, where the actors, director, producers, and scriptwriters read the script thoroughly.
 D03|Memorize script|Memorize a set of lines or specific information in order to convey it correctly to a target audience.
@@ -9622,6 +9732,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-019|TEC|CREA|3435-024;1431-003|3435-020;3432-005;3435-013;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To construct, build, prepare, adapt and maintain props used on stage and for filming movies or television programs, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,9,10,11,12,17,18,19,20;N121:1,2,17,18,19,20
 D01|Build props|Build props from a variety of materials, working with the design staff to create the appropriate prop for the production.
 D02|Maintain props|Check, maintain and repair props.
 D03|Adapt props|Adapt existing props for use in a specific production.
@@ -9710,6 +9821,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-020|TEC|CREA|3435-024;1431-003|3435-019;3435-007;3435-032;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To prepare, check and maintain objects used on stage by actors or other small movable objects called props, so that sets, lighting, effects and artistic support can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:9,10,11,12,13,14,17,18,19,20;N121:1,2,17,18,19,20
 D01|Prepare stage effects|Prepare stage food, blood and other effects.
 D02|Hand props to actors|Hand the right props to actors before each scene. Give them directions on how to use objects.
 D03|Maintain props|Check, maintain and repair props.
@@ -9802,6 +9914,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-021|TEC|CREA|1431-003|3435-022;3435-015;3432-007;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To develop a pyrotechnical design concept for a performance and supervise the execution of it, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:9,10,11,12,13,14,17,18,19,20;N121:1,2,3,4,7,8,9,10,13,14,17,18,19,20
 D01|Develop design concept|Research information to develop new ideas and concepts for the design of a specific production. Read scripts and consult directors and other production staff members, in order to develop design concepts and plan productions.
 D02|Plan pyrotechnical effects|Plan the pyrotechnical effects for a performance. Develop an artistic vision into a plan, taking safety into account.
 D03|Update design results during rehearsals|Updating the design results based on observation of the stage image during the rehearsals, especially where the different designs and the action are integrated.
@@ -9907,6 +10020,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-022|TEC|CREA|1431-003|3435-021;3435-028;3435-029;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To control the pyrotechnical elements of a performance based on the artistic or creative concept, in interaction with the performers, so that sets, lighting, effects and artistic support can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:5,6,9,10,11,12,13,14,19,20;N121:1,2,3,4,11,12,13,14,15,16,17,18,19,20
 D01|Operate pyrotechnical control|Take the necessary steps to operate pyrotechnical effects during a performance.
 D02|Understand artistic concepts|Interpret an artist's explanation or demonstration of their artistic concepts, inceptions and processes and strive to share their vision.
 D03|Build pyrotechnical devices|Build devices needed for the pyrotechnical effects in a performance.
@@ -10005,6 +10119,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-023|TEC|CREA|1431-003|3435-025;2654-004;3435-008;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To take responsibility for the continuity of the movie or television program, so that sets, lighting, effects and artistic support can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N121:1,2,5,6,15,16
 D01|Check continuity requirements|Make sure every scene and shot make verbal and visual sense. Make sure everything is according to the script.
 D02|Observe shots|Observe every movie shot closely during shooting and make notes.
 D03|Edit scripts
@@ -10092,6 +10207,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-024|MGT|CREA|1349-003;1120-007|3435-012;2654-008;3435-006|3435-011;3435-031;3432-005;2654-007;2654-001
 O|To coordinate and supervise the preparation and execution of the show to ensure the scenic image and the actions on stage comply with the artistic vision of the director and the artistic team, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N119:1,2,9,10,11,12,17,18,19,20;N121:1,2,3,4,9,10,13,14,15,16,17,18,19,20
 D01|Analyse the artistic concept based on stage actions|Analyse the artistic concept, form and structure of a live performance based on observation during rehearsals or improvisation. Create a structured base for the design process of a specific production.
 D02|Coordinate pre-show checks|Coordinate the final checks before a performance in order to ensure a safe, optimal functioning environment that is fully ready to start the show.
 D03|Coordinate the running of a performance|Coordinate all actions and activities during a performance in order to ensure a coherent and artistically sound result, faithful to the artistic project.
@@ -10188,6 +10304,7 @@ K06|Feedback from directors, performers and technicians
 K07|Team members with a current assessment and learning plan
 =3435-025|TEC|CREA|1431-003|3435-026;3435-018;3435-023;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To replace actors before the filming starts, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,11,12,13,14,17,18,19,20;N121:3,4,13,14,17,18
 D01|Work with the lighting crew|Work with the crew responsible for the lighting setup and operation to get directions from them on where to stand for an aesthetic result.
 D02|Interact with fellow actors|Perform together with other actors.
 D03|Work with the camera crew|Work with the crew responsible for the camera operation and movement to get directions from them on where to stand for an aesthetic result.
@@ -10270,6 +10387,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-026|TEC|CREA|1431-003|3435-025;3435-010;3435-009;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To execute actions that are too dangerous for actors to perform, that they are not physically able to do or require specialized skills such as fight scenes, jumping from building, dancing and others, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:7,8,11,12,13,14,17,18,19,20;N121:3,4,7,8,13,14,17,18
 D01|Perform stunts|Execute various physical movements concerning the technical realization of difficult acting performances.
 D02|Express yourself physically|Express emotions and ideas through movements, gestures, and actions.
 D03|Work with the camera crew|Work with the crew responsible for the camera operation and movement to get directions from them on where to stand for an aesthetic result.
@@ -10359,6 +10477,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-027|TEC|CREA|1431-003;3435-024|3435-032;3435-016;3435-031;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To execute all technical tasks to support live performances, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N121:1,2,3,4,7,8,13,14,15,16,17,18,19,20
 D01|Identify technical resources for performances|Identify the technical equipment required for rehearsals and performances and the necessary production elements such as sets, props and costumes.
 D02|Set up technical stage equipment|Install mechanical and technical stage equipment. Test the installation to make sure everything is in working order.
 D03|Modify scenic elements during performance|Change-over of scenic elements during performance, and follow the relevant documentation during performance.
@@ -10453,6 +10572,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-028|TEC|CREA|1431-003|3435-029;3435-014;3435-022;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To control follow spots based on the artistic or creative concept, in interaction with the performers, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:5,6,9,10,11,12,17,18,19,20;N121:1,2,3,4,11,12,13,14,17,18,19,20
 D01|Set up follow spots|Set up and test follow spots in different types of locations.
 D02|Understand artistic concepts|Interpret an artist's explanation or demonstration of their artistic concepts, inceptions and processes and strive to share their vision.
 D03|Adapt to artists' creative demands|Work with artists, striving to understand the creative vision and adapting to it.
@@ -10538,6 +10658,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-029|TEC|CREA|1431-003|3435-031;3435-028;3521-011;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To control the lighting of a performance based on the artistic or creative concept, in interaction with the performers, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:9,10,11,12,13,14,17,18,19,20;N121:1,2,3,4,11,12,13,14,15,16,17,18,19,20
 D01|Plot lighting states with automated lights|Technically manipulate light boards for automated lights. Set up and try out lighting states with automated lights.
 D02|Set up light board|Install, connect and try out light board in a live performance environment.
 D03|Translate artistic concepts to technical designs|Cooperate with the artistic team in order to facilitate the transition from the creative vision and its artistic concepts to a technical design.
@@ -10641,6 +10762,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-030|TEC|CREA|1431-003|3435-032;3435-027;3435-031;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To set up, prepare, check and maintain pre-assembled sets in order to provide optimal scenery quality for a live performance, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:5,6,9,10,11,12,17,18,19,20;N121:1,2,7,8,13,14,15,16,17,18
 D01|Assemble the rehearsal set|Put together all prepared scenic elements to prepare the rehearsal set.
 D02|Modify scenic elements during performance|Change-over of scenic elements during performance, and follow the relevant documentation during performance.
 D03|Store performance equipment|Dismantle sound, light and video equipment after a performance event and store in a safe place.
@@ -10733,6 +10855,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-031|TEC|CREA|3435-024;1431-003|3435-032;3435-004;3435-029;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To manipulate sets and other elements in a performance based on the artistic or creative concept, in interaction with the performers, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:7,8,11,12,13,14,17,18,19,20;N121:1,2,13,14,15,16,17,18
 D01|Set up technical stage equipment|Install mechanical and technical stage equipment. Test the installation to make sure everything is in working order.
 D02|Modify scenic elements during performance|Change-over of scenic elements during performance, and follow the relevant documentation during performance.
 D03|Translate artistic concepts to technical designs|Cooperate with the artistic team in order to facilitate the transition from the creative vision and its artistic concepts to a technical design.
@@ -10835,6 +10958,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-032|TEC|CREA|3435-024;1431-003|3435-027;3435-016;3435-031;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To control different aspects of a performance based on the artistic or creative concept, in interaction with the performers, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N121:1,2,7,8,13,14,15,16,17,18
 D01|Operate stage movement control system|Operate control systems for stage movement, e.g.
 D02|Understand artistic concepts|Interpret an artist's explanation or demonstration of their artistic concepts, inceptions and processes and strive to share their vision.
 D03|Organize stage|Making sure the scene elements like props and furniture are placed according to specifications, procuring the costumes and wigs and making sure everybody is ready in the right time and place.
@@ -10933,6 +11057,7 @@ K06|Feedback from directors, performers and technicians
 K07|Own assessment and learning plan kept current
 =3435-033|TEC|CREA|1431-003|3435-005;3435-007;3435-009;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To make tattoos, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10;N121:1,2,11,12,17,18
 D01|Draw and agree the design
 D02|Apply tattoos with sterile needles
 D03|Advise on healing and skin risks

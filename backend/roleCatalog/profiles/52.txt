@@ -1,5 +1,6 @@
 =5211-001|EXE|COMM|~Own business, answers to customers and the local authority|5212-001;5211-002;5249-015|~No direct reports, guides helpers and new staff on the job
 O|To sell products such as fruit, vegetables and household products on organized outdoor or indoor market places, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8,12,20;N079:2;N125:2,18,20
 D01|Organize product display|Arrange goods in attractive and safe way. Set up a counter or other display area where demonstrations take place in order to attract the attention of prospective customers. Organize and maintain stands for merchandise display.
 D02|Adapt to different weather conditions|Cope with regular exposure to extreme weather conditions and hazardous environments.
 D03|Maintain work area cleanliness|Keep the working area and equipment clean and orderly.
@@ -85,6 +86,7 @@ K06|Feedback from customers, farmers and market officials
 K07|Own assessment and learning plan kept current
 =5211-002|EXE|COMM|~Own business, answers to customers and the local authority|5211-001;5212-001;5249-015|~No direct reports, guides helpers and new staff on the job
 O|To sell goods at a market or stall, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:2,6,12,20;N079:2;N125:2,16,18
 D01|Buy, sort and display goods
 D02|Weigh and sell at agreed prices
 D03|Keep daily sales and stall fee records
@@ -168,6 +170,7 @@ K06|Feedback from customers, farmers and market officials
 K07|Own assessment and learning plan kept current
 =5212-001|EXE|COMM|~Own business, answers to customers and the local authority|5211-001;5211-002;5249-015|~No direct reports, guides helpers and new staff on the job
 O|To sell food preparations, dishes and products on organized outdoor or indoor market places, or on the streets, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N079:2;N115:4,6,8,14,16,18
 D01|Execute chilling processes to food products|Carry out chilling, freezing and cooling operation processes to food products such as fruit and vegetables, fish, meat, catering food. Prepare food products for extended periods of storage or half prepared food. Ensure safety and nutrition qualities of frozen goods and preserve products in accordance with specified temperatures.
 D02|Organize product display|Arrange goods in attractive and safe way. Set up a counter or other display area where demonstrations take place in order to attract the attention of prospective customers. Organize and maintain stands for merchandise display.
 D03|Adapt to different weather conditions|Cope with regular exposure to extreme weather conditions and hazardous environments.
@@ -253,6 +256,7 @@ K06|Feedback from customers, suppliers and health inspectors
 K07|Own assessment and learning plan kept current
 =5221-001|EXE|COMM|5222-001;~Own business, answers to customers and the local authority|5221-002;5223-006;5223-004;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To organize business processes and concepts in his/her personally owned business, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8,14,20;N037:8;N079:2;N084:2;N125:2,8,10,14,16,18,20
 D01|Develop business case|Gather relevant information in order to come up with a well-written and well-structured document that provides the trajectory of a given project.
 D02|Organize product display|Arrange goods in attractive and safe way. Set up a counter or other display area where demonstrations take place in order to attract the attention of prospective customers. Organize and maintain stands for merchandise display.
 D03|Handle financial overviews of the store|Monitor the financial situation, analyse the store's sales figures.
@@ -346,6 +350,7 @@ K06|Feedback from customers, suppliers and shop helpers
 K07|Own assessment and learning plan kept current
 =5221-002|EXE|COMM|~Own business, answers to customers and the local authority|5223-006;5221-001;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To run a small shop, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,18,20;N037:8,14;N079:2;N084:2,4,10,16,18;N125:2,10,18,20
 D01|Order and price stock
 D02|Serve customers and keep credit records
 D03|Count cash and stock
@@ -452,6 +457,7 @@ K06|Feedback from customers, suppliers and shop helpers
 K07|Own assessment and learning plan kept current
 =5222-001|SUV|COMM|1420-004;1420-048|5222-002;3122-031;3122-012|5221-001;5223-006;5223-004;9334-001;5230-002
 O|To take responsibility for the smooth operation of stores according to regulations and company policy, turning plans into dependable daily results through people.
+*|M113:11,12;N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:1,2,3,4,5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N125:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Monitor proper product handling|Supervise the handling of products in the store and storage area and issue instructions.
 D02|Manage revenue|Manage revenues, including deposit reconciliation, cash handling, and delivery of deposits to the bank.
 D03|Supervise sales activities|Monitor and oversee the activities related to the ongoing sales in the shop to ensure that sales goals are met, assess areas for improvement, and identify or solve problems that customers could encounter.
@@ -544,6 +550,7 @@ K06|Feedback from sales staff, shoppers and store managers
 K07|Team members with a current assessment and learning plan
 =5222-002|SUV|COMM|1420-004;1420-048|5222-001;3122-031;3122-012|5230-001
 O|To oversee cashiers in department stores and other big stores, leading a safe, skilled and motivated team.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:1,2,3,4,5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N084:3,4,7,8,9,10;N125:3,4,7,8,11,12,13,14,15,16
 D01|Supervise store opening and closing procedures|Supervise the procedures of opening and closing hours such as cleaning, stock shelfing, securing valuable items, etc.
 D02|Monitor check-out point|Ensure check-out points have adequate cash available and are staffed appropriately.
 D03|Use IT systems for commercial purposes|Convey and communicate data and make commercial decisions by using internal and external IT-systems where appropriate.
@@ -636,6 +643,7 @@ K06|Feedback from sales staff, shoppers and store managers
 K07|Team members with a current assessment and learning plan
 =5223-001|EXE|COMM|5222-001;1420-004|5223-004;5223-005;5249-014;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To represent businesses involved in financing vehicles, offering appropriate leasing schemes and additional services related to the vehicle, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:12,14;N035:8,14;N079:2;N125:6,16,18,20
 D01|Advise on vehicle characteristics|Provide advice to customers on the features, functionality and controls of a vehicle, such as colours, seating types, fabric, etc.
 D02|Moderate in negotiations|Oversee negotiations between two parties as a neutral witness to ensure that the negotiations occur in a friendly and productive manner, that a compromise is reached, and that everything is compliant with legal regulations.
 D03|Handle lease agreement administration|Draw up and handle the contract between a lessor and lessee that allows the lessee rights to the use of a property owned or managed by the lessor for a period of time.
@@ -724,6 +732,7 @@ K07|Own assessment and learning plan kept current
 =5223-002|EXE|COMM|5222-001;1420-004|5223-032;5223-005;5223-006;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To sell motor vehicle parts, order parts and identify alternative parts, dealing in vehicles, serving shoppers, supervisors and suppliers reliably and with respect.
 ~qual=inspection report, mileage and ownership papers|haz=test drives, fuel and battery hazards|loss=slow stock and paint damage|env=fuel use, electric options and end-of-life vehicles
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,20;N035:10;N079:2;N125:10,14,16,18
 D01|Explain vehicle options, finance and service history openly
 D02|Advise customers on the choice, use and care of vehicles|Ask what the customer needs, explain differences between vehicles in plain words and offer what fits.
 D03|Display, price and replenish vehicles|Keep vehicles clean, priced and easy to find, and bring older stock to the front.
@@ -817,6 +826,7 @@ K06|Feedback from shoppers, supervisors and suppliers
 K07|Own assessment and learning plan kept current
 =5223-003|EXE|COMM|5222-001;1420-004|5223-015;5223-007;5223-004;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To assist their individual clients in selecting and buying clothing items and other goods such as gifts, according to their personal tastes, desires and style, serving shoppers, supervisors and suppliers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,20;N035:8;N079:2;N125:2,6,8,16
 D01|Advise on clothing style|Provide advice to customers on fashionable styles of clothing and appropriateness of different garments for particular occasions.
 D02|Accompany people|Chaperon individuals on trips, to events or appointments or to go shopping.
 D03|Develop professional network|Reach out to and meet up with people in a professional context.
@@ -903,6 +913,7 @@ K06|Feedback from shoppers, supervisors and suppliers
 K07|Own assessment and learning plan kept current
 =5223-004|EXE|COMM|5222-001;1420-048|5223-006;5223-007;5223-012;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To represent the direct contact with clients, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8,12,20;N035:8,10,14,16;N079:2;N125:2,8,16,20
 D01|Prepare sales checks|Provide customers with official documents that prove their purchase and payment.
 D02|Order products|Order products for customers according to their specifications and provisions.
 D03|Plan aftersales arrangements|Come to an agreement with the customer about the delivery, setup and service of the goods; perform appropriate measures to ensure delivery.
@@ -992,6 +1003,7 @@ K06|Feedback from shoppers, supervisors and suppliers
 K07|Own assessment and learning plan kept current
 =5223-005|EXE|COMM|5222-001;1420-004|5223-004;5223-007;5223-006;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To handle sales, select channels of delivery, execute orders and inform clients about dispatching and procedures, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,12,14,20;N035:8;N079:2;N125:6,8,16,18
 D01|Work independently in sales
 D02|Issue sales invoices|Prepare the invoice of goods sold or services provided, containing individual prices, the total charge, and the terms. Complete order processing for orders received via telephone, fax and internet and calculate the customer's final bill.
 D03|Process data|Enter information into a data storage and data retrieval system via processes such as scanning, manual keying or electronic data transfer in order to process large amounts of data.
@@ -1074,6 +1086,7 @@ K06|Feedback from shoppers, supervisors and suppliers
 K07|Own assessment and learning plan kept current
 =5223-006|EXE|COMM|5222-001;1420-004|5223-004;5223-007;5223-025;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To work in shops where they perform assistance duties, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:8,20;N035:10;N079:2;N125:2,8,10,14,16,18,20
 D01|Package purchases in bags|Packet purchased items and place them in shopping bags.
 D02|Pack merchandise for gifts|Gift-wrap merchandise at the customer's request.
 D03|Put up price tags|Put price tags on products and ensure the prices are correctly displayed.
@@ -1159,6 +1172,7 @@ K06|Feedback from shoppers, supervisors and suppliers
 K07|Own assessment and learning plan kept current
 =5223-007|EXE|COMM|5222-001;1420-004|5223-042;5223-012;5223-031;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To sell goods in specialized shops, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8,20;N035:8,10,14,20;N079:2;N125:2,8,16,20
 D01|Organize storage facilities|Order the contents of a storage area to improve efficiency with respect to the inflow and outflow of the stored items.
 D02|Carry out products preparation|Assemble and prepare goods and demonstrate their functionalities to customers.
 D03|Maintain store cleanliness|Keep the store tidy and clean by hovering and mopping.
@@ -1251,6 +1265,7 @@ K07|Own assessment and learning plan kept current
 =5223-008|EXE|COMM|5222-001;1420-005|5223-007;5223-042;5223-020;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To sell weapons and ammunition for individual use in specialized shops, serving shoppers, supervisors and suppliers reliably and with respect.
 ~qual=licence checks, calibre and serial registers|haz=explosion, theft and unlawful use|loss=stock differences and expired powder|env=lead residue and safe destruction
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Verify the licence and record each round and firearm sold
 D02|Advise customers on the choice, use and care of ammunition and firearms|Ask what the customer needs, explain differences between ammunition and firearms in plain words and offer what fits.
 D03|Display, price and replenish ammunition and firearms|Keep ammunition and firearms clean, priced and easy to find, and bring older stock to the front.
@@ -1348,6 +1363,7 @@ K07|Own assessment and learning plan kept current
 =5223-009|EXE|COMM|5222-001;1420-007|5223-033;5223-007;5223-042;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To sell audio and video equipment such as radio and television, CD, DVD etc, to the agreed standard, quantity and time.
 ~qual=sound tests, connections and warranty terms|haz=electricity, lifting and theft|loss=outdated models and open boxes|env=power use and take-back of old devices
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Demonstrate sound and picture and explain connections
 D02|Advise customers on the choice, use and care of audio and video equipment|Ask what the customer needs, explain differences between audio and video equipment in plain words and offer what fits.
 D03|Display, price and replenish audio and video equipment|Keep audio and video equipment clean, priced and easy to find, and bring older stock to the front.
@@ -1445,6 +1461,7 @@ K07|Own assessment and learning plan kept current
 =5223-010|EXE|COMM|5222-001;1420-008|5223-007;5223-042;5223-008;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To sell goods and equipment in specialized shops, dealing in hearing equipment, meeting the needs of customers and colleagues on time.
 ~qual=device fit, battery life and hygiene|haz=infection and small battery hazards|loss=returns and expired batteries|env=battery recycling
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Explain hearing aid use, cleaning and batteries with patience
 D02|Advise customers on the choice, use and care of hearing equipment|Ask what the customer needs, explain differences between hearing equipment in plain words and offer what fits.
 D03|Display, price and replenish hearing equipment|Keep hearing equipment clean, priced and easy to find, and bring older stock to the front.
@@ -1543,6 +1560,7 @@ K07|Own assessment and learning plan kept current
 =5223-011|EXE|COMM|5222-001;1420-009|5223-007;5223-020;5223-030;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell bread and cakes in specialized shops, post-processing the products if required, keeping people safe and the next step of the work supplied.
 ~qual=bake time, allergens and shelf life|haz=hot trays, knives and allergens|loss=unsold bread at closing|env=unsold bread and paper bags
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8,18;N035:8,10;N079:2;N125:2,4,8,18
 D01|Plan baking and display|Plan baking and display so that bread stays fresh to closing time.
 D02|Advise customers on the choice, use and care of bread and cakes|Ask what the customer needs, explain differences between bread and cakes in plain words and offer what fits.
 D03|Display, price and replenish bread and cakes|Keep bread and cakes clean, priced and easy to find, and bring older stock to the front.
@@ -1638,6 +1656,7 @@ K07|Own assessment and learning plan kept current
 =5223-012|EXE|COMM|5222-001;1420-010|5223-007;5223-020;5223-042;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To sell beverages in specialized shops, dealing in drinks, serving shoppers, supervisors and suppliers reliably and with respect.
 ~qual=excise stamps, expiry dates and storage temperature|haz=glass breakage and lifting of crates|loss=breakage, short dates and unpaid duty|env=returnable bottles and packaging recovery
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,10,14;N079:2;N125:2,8,18,20
 D01|Manage excise papers, bottle deposits and rotation of drinks by date
 D02|Advise customers on the choice, use and care of drinks|Ask what the customer needs, explain differences between drinks in plain words and offer what fits.
 D03|Display, price and replenish drinks|Keep drinks clean, priced and easy to find, and bring older stock to the front.
@@ -1736,6 +1755,7 @@ K07|Own assessment and learning plan kept current
 =5223-013|EXE|COMM|5222-001;1420-012|5223-007;5223-036;5223-039;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell books in specialized shops, meeting the needs of customers and colleagues on time.
 ~qual=edition, author range and customer advice|haz=lifting of boxes and ladders|loss=unsold titles and late returns|env=returns, reuse and recycled paper
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8;N079:2;N125:2,8,16,18
 D01|Recommend titles and organize readings and school orders
 D02|Advise customers on the choice, use and care of books|Ask what the customer needs, explain differences between books in plain words and offer what fits.
 D03|Display, price and replenish books|Keep books clean, priced and easy to find, and bring older stock to the front.
@@ -1833,6 +1853,7 @@ K07|Own assessment and learning plan kept current
 =5223-014|EXE|COMM|5222-001;1420-013|5223-007;5223-042;5223-012;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To sell building materials in specialized shops, with care for safety, quality and cost.
 ~qual=strength marks, dates and quantities per square metre|haz=falling stacks, cement dust and forklifts|loss=damp cement and broken blocks|env=offcuts, dust and legal timber
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Calculate material needs from the customer's plan
 D02|Advise customers on the choice, use and care of building materials|Ask what the customer needs, explain differences between building materials in plain words and offer what fits.
 D03|Display, price and replenish building materials|Keep building materials clean, priced and easy to find, and bring older stock to the front.
@@ -1927,6 +1948,7 @@ K07|Own assessment and learning plan kept current
 =5223-015|EXE|COMM|5222-001;1420-014|5223-007;5223-042;5223-008;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To sell clothes in specialized shops, dealing in clothing, keeping people safe and the next step of the work supplied.
 ~qual=size ranges, fabric labels and seasonal samples|haz=lifting of cartons and storage fires|loss=out-of-season stock and missing sizes|env=unsold garments, fibre origin and fair labour
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Plan sizes, colours and seasons from real sales
 D02|Advise customers on the choice, use and care of clothing|Ask what the customer needs, explain differences between clothing in plain words and offer what fits.
 D03|Display, price and replenish clothing|Keep clothing clean, priced and easy to find, and bring older stock to the front.
@@ -2025,6 +2047,7 @@ K07|Own assessment and learning plan kept current
 =5223-016|EXE|COMM|5222-001;1420-015|5223-007;5223-028;5223-040;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To sell computers and other peripheral units in specialized shops, to the agreed standard, quantity and time.
 ~qual=serial numbers, configuration and warranty terms|haz=theft, battery fire and static discharge|loss=price drops and outdated models|env=take-back of electronic waste
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Compare processors, memory and warranty in terms customers understand
 D02|Advise customers on the choice, use and care of computers and accessories|Ask what the customer needs, explain differences between computers and accessories in plain words and offer what fits.
 D03|Display, price and replenish computers and accessories|Keep computers and accessories clean, priced and easy to find, and bring older stock to the front.
@@ -2123,6 +2146,7 @@ K07|Own assessment and learning plan kept current
 =5223-017|EXE|COMM|5222-001;1420-016|5223-016;5223-007;5223-044;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell software products in specialized shops, dealing in computer games and software, with care for safety, quality and cost.
 ~qual=age ratings, licences and version checks|haz=theft of small items and online fraud|loss=old titles and unsold discs|env=digital delivery in place of discs
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Advise on systems, age ratings and licence terms
 D02|Advise customers on the choice, use and care of computer games and software|Ask what the customer needs, explain differences between computer games and software in plain words and offer what fits.
 D03|Display, price and replenish computer games and software|Keep computer games and software clean, priced and easy to find, and bring older stock to the front.
@@ -2220,6 +2244,7 @@ K07|Own assessment and learning plan kept current
 =5223-018|EXE|COMM|5222-001;1420-017|5223-007;5223-020;5223-042;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To sell confectionery in specialized shops, dealing in sweets and chocolate, keeping people safe and the next step of the work supplied.
 ~qual=freshness, allergens and display temperature|haz=allergens, sugar burns and pests|loss=stale stock after holidays|env=wrappers and food waste
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8,20;N035:8;N079:2;N125:2,8,18,20
 D01|Plan seasonal sweets and gift packs and rotate by date
 D02|Advise customers on the choice, use and care of sweets and chocolate|Ask what the customer needs, explain differences between sweets and chocolate in plain words and offer what fits.
 D03|Display, price and replenish sweets and chocolate|Keep sweets and chocolate clean, priced and easy to find, and bring older stock to the front.
@@ -2317,6 +2342,7 @@ K07|Own assessment and learning plan kept current
 =5223-019|EXE|COMM|5222-001;1420-018|5223-007;5223-042;5223-020;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell cosmetics and toilet articles in specialized shops, right the first time, with little waste and no harm to people.
 ~qual=ingredient lists, batch codes and expiry|haz=allergy, flammable perfume and theft|loss=short dates and opened testers|env=refills, gentle ingredients and less plastic
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Advise on skin type, ingredients and patch testing
 D02|Advise customers on the choice, use and care of cosmetics and perfume|Ask what the customer needs, explain differences between cosmetics and perfume in plain words and offer what fits.
 D03|Display, price and replenish cosmetics and perfume|Keep cosmetics and perfume clean, priced and easy to find, and bring older stock to the front.
@@ -2413,6 +2439,7 @@ K07|Own assessment and learning plan kept current
 =5223-020|EXE|COMM|5222-001;1420-020|5223-007;5223-011;5223-018;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To sell delicatessen in specialized shops, dealing in cheese, cold meat and fine foods, keeping people safe and the next step of the work supplied.
 ~qual=temperature, slicing date and allergens|haz=slicers, cold and allergens|loss=dried cuts and short dates|env=food waste and packaging
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,10;N079:2;N125:2,8,18,20
 D01|Slice, taste and explain origin and storage of fine foods
 D02|Advise customers on the choice, use and care of cheese, cold meat and fine foods|Ask what the customer needs, explain differences between cheese, cold meat and fine foods in plain words and offer what fits.
 D03|Display, price and replenish cheese, cold meat and fine foods|Keep cheese, cold meat and fine foods clean, priced and easy to find, and bring older stock to the front.
@@ -2509,6 +2536,7 @@ K07|Own assessment and learning plan kept current
 =5223-021|EXE|COMM|5222-001;1420-021|5223-007;5223-037;5223-027;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To sell domestic appliances in specialized shops, dealing in household appliances, with care for safety, quality and cost.
 ~qual=energy labels, test marks and warranty terms|haz=heavy lifting and electrical testing|loss=transport damage and old models|env=energy use and take-back of old appliances
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Explain energy labels, installation and warranty of appliances
 D02|Advise customers on the choice, use and care of household appliances|Ask what the customer needs, explain differences between household appliances in plain words and offer what fits.
 D03|Display, price and replenish household appliances|Keep household appliances clean, priced and easy to find, and bring older stock to the front.
@@ -2605,6 +2633,7 @@ K07|Own assessment and learning plan kept current
 =5223-022|EXE|COMM|5222-001;1420-023|5223-007;5223-010;5223-042;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To sell glasses in specialized shops, serving shoppers, supervisors and suppliers reliably and with respect.
 ~qual=prescription, frame fit and lens marks|haz=sharp lens edges and cleaning fluids|loss=remakes and slow frames|env=frame recycling and lens waste
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,16;N079:2;N125:2,8,18,20
 D01|Adjust frames and explain lenses and care
 D02|Advise customers on the choice, use and care of glasses and optical goods|Ask what the customer needs, explain differences between glasses and optical goods in plain words and offer what fits.
 D03|Display, price and replenish glasses and optical goods|Keep glasses and optical goods clean, priced and easy to find, and bring older stock to the front.
@@ -2702,6 +2731,7 @@ K07|Own assessment and learning plan kept current
 =5223-023|EXE|COMM|5222-001;1420-024|5223-007;5223-018;5223-020;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To sell fish, crustaceans and molluscs in specialized shops, to the agreed standard, quantity and time.
 ~qual=freshness, ice cover and catch certificates|haz=slippery floors, knives, cold and allergens|loss=spoilage and weight loss|env=legal catch, protected species and ice water
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,20;N035:8,10;N079:2;N125:2,8,14,18
 D01|Judge freshness by eye, gill and smell, and check catch papers
 D02|Advise customers on the choice, use and care of fish and seafood|Ask what the customer needs, explain differences between fish and seafood in plain words and offer what fits.
 D03|Display, price and replenish fish and seafood|Keep fish and seafood clean, priced and easy to find, and bring older stock to the front.
@@ -2798,6 +2828,7 @@ K07|Own assessment and learning plan kept current
 =5223-024|EXE|COMM|5222-001;1420-025|5223-007;5223-016;5223-042;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell wall and floor coverings in specialized shops, keeping people safe and the next step of the work supplied.
 ~qual=batch colour, wear class and room measure|haz=heavy rolls, knives and ladders|loss=roll ends and wrong measure|env=low-emission glue and offcuts
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8;N079:2;N125:2,8,18,20
 D01|Measure rooms and calculate rolls, tiles and glue
 D02|Advise customers on the choice, use and care of floor and wall coverings|Ask what the customer needs, explain differences between floor and wall coverings in plain words and offer what fits.
 D03|Display, price and replenish floor and wall coverings|Keep floor and wall coverings clean, priced and easy to find, and bring older stock to the front.
@@ -2895,6 +2926,7 @@ K07|Own assessment and learning plan kept current
 =5223-025|EXE|COMM|5222-001;1420-026|5223-007;5223-012;5223-030;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To sell flowers, plants, seeds and/or fertilizers in specialized shops, right the first time, with little waste and no harm to people.
 ~qual=stem length, vase life and plant health papers|haz=sprays, wet floors and lifting|loss=wilting and missed peak days|env=water use, pesticide residue and air freight
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,20;N035:8,10;N079:2;N125:2,8,16,18
 D01|Plan flower and plant supply for peak days and keep the cold chain
 D02|Advise customers on the choice, use and care of flowers and plants|Ask what the customer needs, explain differences between flowers and plants in plain words and offer what fits.
 D03|Display, price and replenish flowers and plants|Keep flowers and plants clean, priced and easy to find, and bring older stock to the front.
@@ -2991,6 +3023,7 @@ K07|Own assessment and learning plan kept current
 =5223-026|EXE|COMM|5222-001;1420-027|5223-007;5223-018;5223-020;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To sell fruit and vegetables in specialized shops, keeping people safe and the next step of the work supplied.
 ~qual=ripeness, size grade and residue limits|haz=lifting, wet floors and knives|loss=bruising, overripe stock and rejects|env=food waste, local supply and plastic packing
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8;N079:2;N125:2,4,18,20
 D01|Buy and rotate produce by ripeness, season and shelf life
 D02|Advise customers on the choice, use and care of fruit and vegetables|Ask what the customer needs, explain differences between fruit and vegetables in plain words and offer what fits.
 D03|Display, price and replenish fruit and vegetables|Keep fruit and vegetables clean, priced and easy to find, and bring older stock to the front.
@@ -3086,6 +3119,7 @@ K07|Own assessment and learning plan kept current
 =5223-027|EXE|COMM|5222-001;1420-029|5223-007;5223-016;5223-040;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell furniture and other household articles in specialized shops, right the first time, with little waste and no harm to people.
 ~qual=finish, joints, fire rating and assembly|haz=heavy lifting and bulky loads|loss=delivery damage and slow lines|env=certified wood, repair and long life
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,20;N035:8,14;N079:2;N125:2,8,16,18
 D01|Help customers to measure rooms and choose durable pieces
 D02|Advise customers on the choice, use and care of furniture|Ask what the customer needs, explain differences between furniture in plain words and offer what fits.
 D03|Display, price and replenish furniture|Keep furniture clean, priced and easy to find, and bring older stock to the front.
@@ -3185,6 +3219,7 @@ K07|Own assessment and learning plan kept current
 =5223-028|EXE|COMM|5222-001;1420-030|5223-007;5223-016;5223-040;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To sell hardware, paints and other hardware in specialized shops, keeping people safe and the next step of the work supplied.
 ~qual=colour match, load ratings and safety sheets|haz=flammable paint, ladders and sharp tools|loss=dried paint and slow small parts|env=low-solvent paint and safe disposal
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,20;N035:8,14;N079:2;N125:2,8,18,20
 D01|Mix paint to colour and advise on tools, fixings and surfaces
 D02|Advise customers on the choice, use and care of hardware and paint|Ask what the customer needs, explain differences between hardware and paint in plain words and offer what fits.
 D03|Display, price and replenish hardware and paint|Keep hardware and paint clean, priced and easy to find, and bring older stock to the front.
@@ -3281,6 +3316,7 @@ K07|Own assessment and learning plan kept current
 =5223-029|EXE|COMM|5222-001;1420-031|5223-007;5223-020;5223-012;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell, maintain and clean jewels and watches in specialized shops, with care for safety, quality and cost.
 ~qual=purity marks, stones certificates and movement tests|haz=armed robbery and counterfeit goods|loss=theft, slow designs and valuation error|env=conflict-free stones and recycled metal
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,10,14;N079:2;N125:2,8,18,20
 D01|Verify purity, stone papers and serial numbers of each piece
 D02|Advise customers on the choice, use and care of watches and jewellery|Ask what the customer needs, explain differences between watches and jewellery in plain words and offer what fits.
 D03|Display, price and replenish watches and jewellery|Keep watches and jewellery clean, priced and easy to find, and bring older stock to the front.
@@ -3377,6 +3413,7 @@ K07|Own assessment and learning plan kept current
 =5223-030|EXE|COMM|5222-001;1420-033|5223-007;5223-020;5223-011;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To cut up and sell meat in specialized shops, keeping people safe and the next step of the work supplied.
 ~qual=inspection stamps, temperature and cut specification|haz=knives, saws, cold and infection|loss=trimming loss and broken cold chain|env=animal welfare, by-products and cooling energy
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,20;N035:8,14;N079:2;N125:2,8,14,18
 D01|Check inspection stamps, temperature and yield of each delivery
 D02|Advise customers on the choice, use and care of meat and meat products|Ask what the customer needs, explain differences between meat and meat products in plain words and offer what fits.
 D03|Display, price and replenish meat and meat products|Keep meat and meat products clean, priced and easy to find, and bring older stock to the front.
@@ -3471,6 +3508,7 @@ K07|Own assessment and learning plan kept current
 =5223-031|EXE|COMM|5222-001;1420-004|5223-007;5223-012;5223-042;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To dispense medicinal drugs and provide advice, dealing in medical goods, right the first time, with little waste and no harm to people.
 ~qual=sterile seals, size and medical device marks|haz=infection, sharp items and lifting of aids|loss=expired sterile stock|env=safe disposal and reuse of aids
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,20;N035:8,14;N079:2;N125:2,8,10,14,16,18,20
 D01|Fit and explain braces, meters and home care products
 D02|Advise customers on the choice, use and care of medical goods|Ask what the customer needs, explain differences between medical goods in plain words and offer what fits.
 D03|Display, price and replenish medical goods|Keep medical goods clean, priced and easy to find, and bring older stock to the front.
@@ -3565,6 +3603,7 @@ K07|Own assessment and learning plan kept current
 =5223-032|EXE|COMM|5222-001;1420-035|5223-007;5223-042;5223-008;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To sell cars and motors vehicles in specialized shops, to the agreed standard, quantity and time.
 ~qual=inspection report, mileage and ownership papers|haz=test drives, fuel and battery hazards|loss=slow stock and paint damage|env=fuel use, electric options and end-of-life vehicles
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,20;N035:8,14;N079:2;N125:2,8,18,20
 D01|Explain vehicle options, finance and service history openly
 D02|Advise customers on the choice, use and care of vehicles|Ask what the customer needs, explain differences between vehicles in plain words and offer what fits.
 D03|Display, price and replenish vehicles|Keep vehicles clean, priced and easy to find, and bring older stock to the front.
@@ -3663,6 +3702,7 @@ K07|Own assessment and learning plan kept current
 =5223-033|EXE|COMM|5222-001;1420-036|5223-009;5223-007;5223-008;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To sell musical records, audio tapes, compact discs, video tapes and DVDs in specialized shops, with care for safety, quality and cost.
 ~qual=format, condition and licence|haz=theft of small items and crowds|loss=old titles and unsold discs|env=second-hand discs and digital formats
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8;N079:2;N125:2,8,18,20
 D01|Recommend artists and titles and arrange special orders
 D02|Advise customers on the choice, use and care of music and films|Ask what the customer needs, explain differences between music and films in plain words and offer what fits.
 D03|Display, price and replenish music and films|Keep music and films clean, priced and easy to find, and bring older stock to the front.
@@ -3760,6 +3800,7 @@ K07|Own assessment and learning plan kept current
 =5223-034|EXE|COMM|5222-001;1420-004|5223-007;5223-042;5223-020;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell orthopaedic goods in specialized shops, right the first time, with little waste and no harm to people.
 ~qual=measurement, fit and prescription|haz=patient falls and lifting|loss=remakes and wrong sizes|env=repair and reuse of aids
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Measure and fit supports with respect for privacy
 D02|Advise customers on the choice, use and care of orthopaedic supplies|Ask what the customer needs, explain differences between orthopaedic supplies in plain words and offer what fits.
 D03|Display, price and replenish orthopaedic supplies|Keep orthopaedic supplies clean, priced and easy to find, and bring older stock to the front.
@@ -3857,6 +3898,7 @@ K07|Own assessment and learning plan kept current
 =5223-035|EXE|COMM|5222-001;1420-038|5223-007;5223-016;5223-020;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To sell pets, pet foods, accessories, care products and related services in specialized shops, meeting the needs of customers and colleagues on time.
 ~qual=animal health, feed dates and cage hygiene|haz=bites, allergy and animal disease|loss=expired feed and sick animals|env=animal welfare and legal species
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8,20;N035:8,14;N079:2;N125:2,8,16,18
 D01|Advise owners on feeding, housing and care of each species
 D02|Advise customers on the choice, use and care of pets, feed and accessories|Ask what the customer needs, explain differences between pets, feed and accessories in plain words and offer what fits.
 D03|Display, price and replenish pets, feed and accessories|Keep pets, feed and accessories clean, priced and easy to find, and bring older stock to the front.
@@ -3952,6 +3994,7 @@ K07|Own assessment and learning plan kept current
 =5223-036|EXE|COMM|5222-001;1420-040|5223-007;5223-013;5223-042;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell newspapers and office supplies such as pens, pencils, paper, etc, right the first time, with little waste and no harm to people.
 ~qual=issue dates, counts and school lists|haz=lifting of bundles and paper dust|loss=unsold issues and slow stationery|env=returned papers and recycled stock
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8;N079:2;N125:2,8,18,20
 D01|Return unsold issues on time and plan for school season
 D02|Advise customers on the choice, use and care of newspapers and stationery|Ask what the customer needs, explain differences between newspapers and stationery in plain words and offer what fits.
 D03|Display, price and replenish newspapers and stationery|Keep newspapers and stationery clean, priced and easy to find, and bring older stock to the front.
@@ -4047,6 +4090,7 @@ K07|Own assessment and learning plan kept current
 =5223-037|EXE|COMM|5222-001;1420-041|5223-007;5223-013;5223-021;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell second-hand goods such as books, clothes, appliances etc, to the agreed standard, quantity and time.
 ~qual=condition, ownership proof and safe function|haz=dust, sharp items and faulty electrics|loss=unsellable goods and wrong price|env=reuse in place of new purchases
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Check ownership, clean, test and price each item
 D02|Advise customers on the choice, use and care of second-hand goods|Ask what the customer needs, explain differences between second-hand goods in plain words and offer what fits.
 D03|Display, price and replenish second-hand goods|Keep second-hand goods clean, priced and easy to find, and bring older stock to the front.
@@ -4142,6 +4186,7 @@ K07|Own assessment and learning plan kept current
 =5223-038|EXE|COMM|5222-001;1420-042|5223-007;5223-016;5223-040;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell footwear in specialized shops, dealing in shoes and leather accessories, meeting the needs of customers and colleagues on time.
 ~qual=size pairs, stitching and leather labels|haz=ladders and crowded stockrooms|loss=single pairs and missing sizes|env=durable leather care and repair services
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Measure feet and advise on fit, leather care and repair
 D02|Advise customers on the choice, use and care of shoes and leather accessories|Ask what the customer needs, explain differences between shoes and leather accessories in plain words and offer what fits.
 D03|Display, price and replenish shoes and leather accessories|Keep shoes and leather accessories clean, priced and easy to find, and bring older stock to the front.
@@ -4239,6 +4284,7 @@ K07|Own assessment and learning plan kept current
 =5223-039|EXE|COMM|5222-001;1420-006|5223-007;5223-013;5223-027;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To sell antique goods in specialized shops, dealing in antiques, keeping people safe and the next step of the work supplied.
 ~qual=authenticity, condition and ownership history|haz=fragile pieces, dust and theft|loss=wrong valuation and restoration cost|env=reuse of old objects and protected materials
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Research age, maker and ownership of each piece
 D02|Advise customers on the choice, use and care of antiques|Ask what the customer needs, explain differences between antiques in plain words and offer what fits.
 D03|Display, price and replenish antiques|Keep antiques clean, priced and easy to find, and bring older stock to the front.
@@ -4334,6 +4380,7 @@ K07|Own assessment and learning plan kept current
 =5223-040|EXE|COMM|5222-001;1420-004|5223-007;5223-016;5223-041;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To sell sports goods, fishing gear, camping goods, boats and bicycles in specialized shops, right the first time, with little waste and no harm to people.
 ~qual=size, load rating and safety marks|haz=hunting knives, ladders and test equipment|loss=season changes and missing sizes|env=repair, rental and durable goods
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Fit shoes, rackets and protective gear to the sport
 D02|Advise customers on the choice, use and care of sports and outdoor goods|Ask what the customer needs, explain differences between sports and outdoor goods in plain words and offer what fits.
 D03|Display, price and replenish sports and outdoor goods|Keep sports and outdoor goods clean, priced and easy to find, and bring older stock to the front.
@@ -4431,6 +4478,7 @@ K07|Own assessment and learning plan kept current
 =5223-041|EXE|COMM|5222-001;1420-044|5223-007;5223-016;5223-040;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell telecommunication equipment and services in specialized shops, serving shoppers, supervisors and suppliers reliably and with respect.
 ~qual=type approval, network settings and warranty terms|haz=battery fire, theft and customer data exposure|loss=outdated models and missing accessories|env=take-back of phones and batteries
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Set up devices and explain plans, coverage and data safety
 D02|Advise customers on the choice, use and care of telecom equipment|Ask what the customer needs, explain differences between telecom equipment in plain words and offer what fits.
 D03|Display, price and replenish telecom equipment|Keep telecom equipment clean, priced and easy to find, and bring older stock to the front.
@@ -4528,6 +4576,7 @@ K07|Own assessment and learning plan kept current
 =5223-042|EXE|COMM|5222-001;1420-045|5223-007;5223-020;5223-012;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To sell textiles, fabrics and haberdashery, etc, with care for safety, quality and cost.
 ~qual=count, width, shrinkage and colour fastness|haz=lifting of rolls, dust and storage fire|loss=colour differences and roll ends|env=fibre origin, dye chemicals and fabric waste
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,16,18
 D01|Check width, weight, shade and shrinkage from roll samples
 D02|Advise customers on the choice, use and care of textiles and raw fibre|Ask what the customer needs, explain differences between textiles and raw fibre in plain words and offer what fits.
 D03|Display, price and replenish textiles and raw fibre|Keep textiles and raw fibre clean, priced and easy to find, and bring older stock to the front.
@@ -4625,6 +4674,7 @@ K07|Own assessment and learning plan kept current
 =5223-043|EXE|COMM|5222-001;1420-046|5223-007;5223-020;5223-012;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell tobacco products in specialized shops, right the first time, with little waste and no harm to people.
 ~qual=age checks, tax stamps and moisture|haz=fire, theft and health effects|loss=dried stock and smuggled goods|env=cigarette litter and health warnings
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,20;N035:8,10,14;N079:2;N125:2,8,18,20
 D01|Apply age limits, tax stamps and health warning rules
 D02|Advise customers on the choice, use and care of tobacco products|Ask what the customer needs, explain differences between tobacco products in plain words and offer what fits.
 D03|Display, price and replenish tobacco products|Keep tobacco products clean, priced and easy to find, and bring older stock to the front.
@@ -4722,6 +4772,7 @@ K07|Own assessment and learning plan kept current
 =5223-044|EXE|COMM|5222-001;1420-047|5223-007;5223-042;5223-008;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell toys and games in specialized shops, right the first time, with little waste and no harm to people.
 ~qual=age mark, small parts and safety labels|haz=choking hazards and falling boxes|loss=unsold season stock|env=less plastic and longer-lasting toys
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N035:8,14;N079:2;N125:2,8,18,20
 D01|Advise parents on age, safety and learning value of toys
 D02|Advise customers on the choice, use and care of toys and games|Ask what the customer needs, explain differences between toys and games in plain words and offer what fits.
 D03|Display, price and replenish toys and games|Keep toys and games clean, priced and easy to find, and bring older stock to the front.
@@ -4817,6 +4868,7 @@ K06|Feedback from shoppers, supervisors and suppliers
 K07|Own assessment and learning plan kept current
 =5230-001|EXE|COMM|5222-002;5222-001|5230-002;5223-006;5230-004;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To operate the cash register, receive payments from customers, issue receipts and return change due, serving customers, supervisors and cash office reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N045:2,4,12,14,20;N079:2;N125:2,14,16,18
 D01|Operate cash register|Register and handle cash transactions by using point of sale register.
 D02|Issue sales invoices|Prepare the invoice of goods sold or services provided, containing individual prices, the total charge, and the terms. Complete order processing for orders received via telephone, fax and internet and calculate the customer's final bill.
 D03|Process payments|Accept payments such as cash, credit cards and debit cards. Handle reimbursement in case of returns or administer vouchers and marketing instruments such as bonus cards or membership cards. Pay attention to safety and the protection of personal data.
@@ -4899,6 +4951,7 @@ K06|Feedback from customers, supervisors and cash office
 K07|Own assessment and learning plan kept current
 =5230-002|EXE|COMM|5222-001;1420-004|5230-001;5230-003;5230-004;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To exchange the registration of set of numbers or symbols for money and give tickets to the players, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N045:2,4,12,14,20;N079:2;N125:2,10,14,16,18,20
 D01|Prevent money laundering in gambling|Take steps to prevent the abuse of the casino for avoiding taxation or obscuring the origin of money.
 D02|Show good manners with players|Be polite and show good manners towards players, by-standers and other audience.
 D03|Handle cash flow|Handle the movement of money into or out of a business, project, or financial product. Take bets, pay out winnings and manage the cash flow.
@@ -4979,6 +5032,7 @@ K06|Feedback from customers, supervisors and cash office
 K07|Own assessment and learning plan kept current
 =5230-003|EXE|COMM|5222-001;1420-004|5230-001;5230-002;5223-007;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To provide service to customers, sell tickets and fit the reservation offer to customers' needs, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N045:2,4,14;N079:2;N125:2,8,18,20
 D01|Sell tickets|Exchange tickets for money in order to finalize the selling process by issuing the tickets as a proof of payment.
 D02|Monitor ticketing|Keep track of ticket sale for live events. Monitor how many tickets are available and how many have been sold.
 D03|Quote prices|Refer to prices for the client by researching and estimating fare rates.
@@ -5072,6 +5126,7 @@ K06|Feedback from customers, supervisors and cash office
 K07|Own assessment and learning plan kept current
 =5230-004|EXE|COMM|5222-001;1420-004|5230-001;5230-002;5221-002;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To collect road or parking fees, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N045:2,4,12,14,20;N079:2;N125:2,8,16,18
 D01|Collect fees and issue receipts
 D02|Lift barriers and count vehicles
 D03|Balance cash at shift end
@@ -5163,6 +5218,7 @@ K06|Feedback from customers, supervisors and cash office
 K07|Own assessment and learning plan kept current
 =5241-001|EXE|COMM|~Modelling agency manager|5241-002;4323-022;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To pose for visual artists as reference or inspiration for their creative work, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N034:2,4,6,10,18;N079:2;N118:8,18,20
 D01|Pose nude|Pose nude as the object of an artistic creation. Model nude before an audience.
 D02|Pose for artistic creation|Pose for an artist as the object of an artistic creation. Model for the creation of an artistic painting, drawing, sculpture or photograph. Pose without moving and control body movements for specified periods of time.
 D03|Adapt to artists' creative demands|Work with artists, striving to understand the creative vision and adapting to it.
@@ -5246,6 +5302,7 @@ K06|Feedback from designers, photographers and agencies
 K07|Own assessment and learning plan kept current
 =5241-002|EXE|COMM|~Modelling agency manager;1222-002|5241-001;4311-003;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To help promote products such as clothes, cosmetics and appliances by posing for journalists, photographers and in front of an audience on catwalks, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N034:2,8,12,14,18;N079:2;N118:8,16,18
 D01|Pose in front of a camera|Perform poses in front of cameras in order to advertise products. Listen to the directions of the photographer or director.
 D02|Attend castings
 D03|Harmonize body movements|Harmonize body movements in accordance to rhythm and melody, aestetic or dramatic concept, dramatic pace, etc.
@@ -5329,6 +5386,7 @@ K06|Feedback from designers, photographers and agencies
 K07|Own assessment and learning plan kept current
 =5242-001|EXE|COMM|1221-012;1221-006|5223-004;5223-006;2431-020;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To proactively seek out and engage with new potential clients, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8,12,20;N035:4,8,20;N079:2
 D01|Hand out product samples|Hand out brochures, coupons, product samples; come up with new incentives to persuade customers to buy products/services.
 D02|Demonstrate products' features|Demonstrate how to use a product in a correct and safe manner, provide customers with information on the product's main features and benefits, explain operation, correct use and maintenance. Persuade potential customers to purchase items.
 D03|Ensure product preparation|Ensure that products such as food items are correctly prepared and made ready for consumption; combine different parts until they form one sellable unit.
@@ -5413,6 +5471,7 @@ K06|Feedback from shoppers, brand owners and store staff
 K07|Own assessment and learning plan kept current
 =5243-001|EXE|COMM|1221-006;1221-012|5223-007;5223-004;5242-001;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To sell goods and services door to door, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:2,6,12,20;N079:2
 D01|Work independently in sales
 D02|Adapt to different weather conditions|Cope with regular exposure to extreme weather conditions and hazardous environments.
 D03|Prepare presentation material|Prepare the documents, slide shows, posters and any other media needed for specific audiences.
@@ -5498,6 +5557,7 @@ K06|Feedback from households, sales supervisors and delivery teams
 K07|Own assessment and learning plan kept current
 =5244-001|EXE|COMM|3341-003;1439-001|5244-002;5249-002;5223-005;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To handle incoming or outgoing customer calls for a business, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:4,6,8,20;N035:8,10,14,16;N079:2
 D01|Handle tasks independently|Handle inquiries or information independently with little or no supervision.
 D02|Process data|Enter information into a data storage and data retrieval system via processes such as scanning, manual keying or electronic data transfer in order to process large amounts of data.
 D03|Answer incoming calls|Respond to customers' inquiries and provide customers with appropriate information.
@@ -5583,6 +5643,7 @@ K06|Feedback from customers, team leaders and fulfilment
 K07|Own assessment and learning plan kept current
 =5244-002|EXE|COMM|3341-003;1439-001|5244-001;5249-014;4225-001;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To sell by telephone, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:2,4,6,12,20;N035:8,16,20;N079:2
 D01|Call leads and present the offer
 D02|Answer objections honestly
 D03|Record orders and call-back dates
@@ -5666,6 +5727,7 @@ K07|Own assessment and learning plan kept current
 =5245-001|EXE|COMM|1420-050;1420-028|5223-007;5223-032;5223-042;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To sell fuel, ​lubricating and cooling products for motor vehicles and motorcycles in a fuel station, serving drivers, station managers and tanker crews reliably and with respect.
 ~qual=pump accuracy, tank dips and fuel grade|haz=fire, vapour, traffic and robbery|loss=tank losses and queues|env=fuel spills and oily water
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:8,14,20;N079:2;N125:2,8,10,14,16,18,20
 D01|Guide drivers to the right fuel and keep the forecourt safe
 D02|Advise customers on the choice, use and care of fuel and shop goods|Ask what the customer needs, explain differences between fuel and shop goods in plain words and offer what fits.
 D03|Display, price and replenish fuel and shop goods|Keep fuel and shop goods clean, priced and easy to find, and bring older stock to the front.
@@ -5765,6 +5827,7 @@ K07|Own assessment and learning plan kept current
 =5245-002|EXE|COMM|1420-050|5245-001;5230-001;5221-002;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To serve fuel to vehicles, right the first time, with little waste and no harm to people.
 ~qual=pump accuracy, tank dips and fuel grade|haz=fire, vapour, traffic and robbery|loss=tank losses and queues|env=fuel spills and oily water
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:8,10,20;N079:2;N125:8,14,16,18
 D01|Guide drivers to the right fuel and keep the forecourt safe
 D02|Advise customers on the choice, use and care of fuel and shop goods|Ask what the customer needs, explain differences between fuel and shop goods in plain words and offer what fits.
 D03|Display, price and replenish fuel and shop goods|Keep fuel and shop goods clean, priced and easy to find, and bring older stock to the front.
@@ -5858,6 +5921,7 @@ K06|Feedback from drivers, station managers and tanker crews
 K07|Own assessment and learning plan kept current
 =5246-001|EXE|HOSP|5131-003;1412-001|5120-005;5120-001;4226-001;3257-003|~No direct reports, guides helpers and new staff on the job
 O|To prepare food and serve customers, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2;N115:4,6,8,14,16,18
 D01|Store raw food materials|Keep in reserve raw materials and other food supplies, following stock control procedures.
 D02|Follow hygienic procedures during food processing|Ensure a clean working space according to hygienic standards in the food processing industry.
 D03|Clean kitchen equipment|Disinfect kitchen equipment, utensils and other facilities such as trolleys and hot cupboards.
@@ -5937,6 +6001,7 @@ K06|Feedback from customers, cooks and cashiers
 K07|Own assessment and learning plan kept current
 =5246-002|SUV|HOSP|1412-001;1412-003|3434-002;5131-003;5131-006;3122-033|9411-002;9411-003;5246-001;5132-002
 O|To manage operations in a quick service restaurant, turning plans into dependable daily results through people.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N035:7,8,9,10,19,20;N079:1,2,17,18;N115:3,4,7,8,9,10,13,14,17,18
 D01|Execute opening and closing procedures|Apply standard opening and closing procedures for bar, store or restaurant.
 D02|Supervise crew|Supervise and observe the behaviour of employees.
 D03|Upsell products|Persuade customers to buy additional or more expensive products.
@@ -6028,6 +6093,7 @@ K06|Feedback from customers, cooks and cashiers
 K07|Team members with a current assessment and learning plan
 =5249-001|MGT|COMM|1221-013;1221-003|1221-008;1420-050;1420-048;1321-026|5249-002;5249-009
 O|To supervise the activities of a rental office or station and its staff, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:1,2,3,4,5,6,11,12,15,16;N035:7,8,9,10,15,16;N036:5,6;N039:13,14
 D01|Analyse marketplace competition in rental industry|Stay informed about the activities and competitive advantages of the competitors in the rental industry.
 D02|Forecast products' demand|Collect, analyse and calculate the demand of products and services based on reports and purchasing activity of customers.
 D03|Perform acquisition of vehicles|Acquire the proper amount of vehicles for the shop from the dealership. Deal with the involved paperwork.
@@ -6122,6 +6188,7 @@ K06|Feedback from customers, workshop staff and suppliers
 K07|Team members with a current assessment and learning plan
 =5249-002|EXE|COMM|5249-001;1221-006|5249-009;5249-008;5249-010;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for renting out equipment and determining specific periods of usage, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:4,6,12,18,20;N035:8,14,20;N079:2
 D01|Work independently in rental services|Perform tasks such as communicating with customers, answering the telephone, renting out products, resolving technical issues without the guidance or support of others, taking decisions autonomously and assuming responsibility for them.
 D02|Handle rental overdues|Identifying rental delays of return and applying the appropriate measures such as additional payment and adjust availability of rentable items.
 D03|Review completed contracts|Review content and check accuracy of completed contracts.
@@ -6210,6 +6277,7 @@ K07|Own assessment and learning plan kept current
 =5249-003|EXE|COMM|5249-001|5249-002;5249-004;5249-008;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To take charge of renting out equipment and determining specific periods of usage, to the agreed standard, quantity and time.
 ~qual=function test, manual and condition report|haz=heavy lifts and unfamiliar tools|loss=idle equipment and late return|env=shared use and repair of equipment
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,12,18,20;N035:8,14,20;N079:2
 D01|Explain safe use of hired equipment and test it at return
 D02|Explain use, limits and return conditions of equipment and tangible goods to renters|Show the renter how equipment and tangible goods work, what is forbidden, what it costs and what happens in case of damage.
 D03|Check equipment and tangible goods before and after each rental|Compare the condition of equipment and tangible goods with the last record, note damage together with the renter and arrange repair.
@@ -6301,6 +6369,7 @@ K07|Own assessment and learning plan kept current
 =5249-004|EXE|COMM|5249-001;1221-006|5249-002;5249-008;5249-003;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for renting out equipment and determining specific periods of usage, renting out agricultural machinery, serving customers, workshop staff and suppliers reliably and with respect.
 ~qual=serial numbers, spare part support and field tests|haz=heavy machine loading and moving shafts|loss=seasonal stock left after planting|env=fuel use and engine emissions of machines
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,12,18,20;N035:8,14,20;N079:2
 D01|Advise on tractor power, implements and spare part supply before the season
 D02|Explain use, limits and return conditions of agricultural machinery to renters|Show the renter how agricultural machinery work, what is forbidden, what it costs and what happens in case of damage.
 D03|Check agricultural machinery before and after each rental|Compare the condition of agricultural machinery with the last record, note damage together with the renter and arrange repair.
@@ -6392,6 +6461,7 @@ K07|Own assessment and learning plan kept current
 =5249-005|EXE|COMM|5249-001;1221-006|5249-010;5249-002;5249-009;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for renting out equipment and determining specific periods of usage, renting out aircraft and air transport equipment, with care for safety, quality and cost.
 ~qual=airworthiness papers, flight hours and insurance|haz=fuel, propellers and airfield traffic|loss=idle aircraft and late return|env=fuel burn, noise and shared use
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:4,6,12,20;N035:8,14,20;N079:2
 D01|Check airworthiness, pilot licence and insurance before each lease
 D02|Explain use, limits and return conditions of aircraft and air transport equipment to renters|Show the renter how aircraft and air transport equipment work, what is forbidden, what it costs and what happens in case of damage.
 D03|Check aircraft and air transport equipment before and after each rental|Compare the condition of aircraft and air transport equipment with the last record, note damage together with the renter and arrange repair.
@@ -6485,6 +6555,7 @@ K07|Own assessment and learning plan kept current
 =5249-006|EXE|COMM|5249-001;1221-006|5249-002;5249-009;5249-008;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for renting out vehicles and determining specific periods of usage, right the first time, with little waste and no harm to people.
 ~qual=inspection report, mileage and ownership papers|haz=test drives, fuel and battery hazards|loss=slow stock and paint damage|env=fuel use, electric options and end-of-life vehicles
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:4,6,12,20;N035:8,14,20;N079:2
 D01|Explain vehicle options, finance and service history openly
 D02|Explain use, limits and return conditions of vehicles to renters|Show the renter how vehicles work, what is forbidden, what it costs and what happens in case of damage.
 D03|Check vehicles before and after each rental|Compare the condition of vehicles with the last record, note damage together with the renter and arrange repair.
@@ -6576,6 +6647,7 @@ K07|Own assessment and learning plan kept current
 =5249-007|EXE|COMM|5249-001|5249-002;5249-004;5249-003;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for renting out equipment and determining specific periods of usage, renting out construction machinery for hire, keeping people safe and the next step of the work supplied.
 ~qual=machine hours, inspection sheets and operator licence|haz=heavy lifts, overturning and hydraulic pressure|loss=idle machines and damage between hires|env=fuel use, noise and soil damage
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,12,18,20;N035:8,14,20;N079:2
 D01|Match machine, attachments and operator to the site
 D02|Explain use, limits and return conditions of construction machinery for hire to renters|Show the renter how construction machinery for hire work, what is forbidden, what it costs and what happens in case of damage.
 D03|Check construction machinery for hire before and after each rental|Compare the condition of construction machinery for hire with the last record, note damage together with the renter and arrange repair.
@@ -6666,6 +6738,7 @@ K07|Own assessment and learning plan kept current
 =5249-008|EXE|COMM|5249-001;1221-006|5249-002;5249-009;5249-004;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for renting out equipment and determining specific periods of usage, renting out office machinery and equipment, serving customers, workshop staff and suppliers reliably and with respect.
 ~qual=page yield, warranty and network test|haz=lifting, toner dust and electricity|loss=outdated models and wrong consumables|env=toner recovery, power use and repair
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:4,6,12,20;N035:8,14,20;N079:2
 D01|Compare running cost per page, service terms and network fit
 D02|Explain use, limits and return conditions of office machinery and equipment to renters|Show the renter how office machinery and equipment work, what is forbidden, what it costs and what happens in case of damage.
 D03|Check office machinery and equipment before and after each rental|Compare the condition of office machinery and equipment with the last record, note damage together with the renter and arrange repair.
@@ -6757,6 +6830,7 @@ K07|Own assessment and learning plan kept current
 =5249-009|EXE|COMM|5249-001;1221-006|5249-002;5249-008;5249-005;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for renting out equipment and determining specific periods of usage, renting out trucks, to the agreed standard, quantity and time.
 ~qual=driver licence class, tyres and tachograph|haz=road crash, overload and theft|loss=idle trucks and tyre damage|env=fuel use, load factor and emissions
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:4,6,12,20;N035:8,14,20;N079:2
 D01|Match payload, body type and licence class to the haul
 D02|Explain use, limits and return conditions of trucks to renters|Show the renter how trucks work, what is forbidden, what it costs and what happens in case of damage.
 D03|Check trucks before and after each rental|Compare the condition of trucks with the last record, note damage together with the renter and arrange repair.
@@ -6848,6 +6922,7 @@ K07|Own assessment and learning plan kept current
 =5249-010|EXE|COMM|5249-001;1221-006|5249-005;5249-002;5249-009;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for renting out equipment and determining specific periods of usage, renting out boats and water transport equipment, right the first time, with little waste and no harm to people.
 ~qual=seaworthiness, life-saving gear and licence|haz=drowning, fuel vapour and storms|loss=weather cancellations and hull damage|env=fuel spills and wildlife disturbance
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:4,6,12,20;N035:8,14,20;N079:2
 D01|Check life-saving gear, weather and skipper licence before hire
 D02|Explain use, limits and return conditions of boats and water transport equipment to renters|Show the renter how boats and water transport equipment work, what is forbidden, what it costs and what happens in case of damage.
 D03|Check boats and water transport equipment before and after each rental|Compare the condition of boats and water transport equipment with the last record, note damage together with the renter and arrange repair.
@@ -6941,6 +7016,7 @@ K07|Own assessment and learning plan kept current
 =5249-011|EXE|COMM|5249-001;1221-006|5249-002;5249-009;5249-003;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for renting out equipment and determining specific periods of usage, renting out household goods, keeping people safe and the next step of the work supplied.
 ~qual=product labels, expiry and safety marks|haz=lifting and mixed chemical goods|loss=damaged cartons and slow lines|env=packaging and refill products
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,12,18,20;N035:8,14,20;N079:2
 D01|Balance a wide range of household items by turnover
 D02|Explain use, limits and return conditions of household goods to renters|Show the renter how household goods work, what is forbidden, what it costs and what happens in case of damage.
 D03|Check household goods before and after each rental|Compare the condition of household goods with the last record, note damage together with the renter and arrange repair.
@@ -7032,6 +7108,7 @@ K07|Own assessment and learning plan kept current
 =5249-012|EXE|COMM|5249-001;1221-006|5249-002;5249-009;5249-011;4225-001|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for renting out equipment and determining specific periods of usage, renting out sports and outdoor goods, meeting the needs of customers and colleagues on time.
 ~qual=size, load rating and safety marks|haz=hunting knives, ladders and test equipment|loss=season changes and missing sizes|env=repair, rental and durable goods
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:4,6,12,20;N035:8,14,20;N079:2
 D01|Fit shoes, rackets and protective gear to the sport
 D02|Explain use, limits and return conditions of sports and outdoor goods to renters|Show the renter how sports and outdoor goods work, what is forbidden, what it costs and what happens in case of damage.
 D03|Check sports and outdoor goods before and after each rental|Compare the condition of sports and outdoor goods with the last record, note damage together with the renter and arrange repair.
@@ -7123,6 +7200,7 @@ K07|Own assessment and learning plan kept current
 =5249-013|EXE|COMM|5249-001;1221-006|5249-002;5249-009;5249-008;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for renting out equipment and determining specific periods of usage, renting out films and games for hire, with care for safety, quality and cost.
 ~qual=disc condition, age rating and count|haz=theft and lifting|loss=late return and scratched discs|env=shared use in place of buying
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,12,18,20;N035:8,14,20;N079:2
 D01|Advise on titles and collect late items politely
 D02|Explain use, limits and return conditions of films and games for hire to renters|Show the renter how films and games for hire work, what is forbidden, what it costs and what happens in case of damage.
 D03|Check films and games for hire before and after each rental|Compare the condition of films and games for hire with the last record, note damage together with the renter and arrange repair.
@@ -7213,6 +7291,7 @@ K06|Feedback from customers, workshop staff and suppliers
 K07|Own assessment and learning plan kept current
 =5249-014|EXE|COMM|5249-001|5249-002;5249-009;5249-006;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To represent businesses involved in renting out vehicles and determine short periods of usage, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:4,6,18,20;N035:8,10,20;N079:2
 D01|Audit closed vehicle rental contracts|Ensure the accuracy of refuelling charges, applicable taxes for the returned vehicles.
 D02|Complete transaction procedures for returned vehicles|Finish the transaction procedures for returned vehicles. Verify the accuracy of closing calculations.
 D03|Arrange rental car drop-off|Organize the drop-off of cars rented by customers on specific locations.
@@ -7299,6 +7378,7 @@ K06|Feedback from customers, workshop staff and suppliers
 K07|Own assessment and learning plan kept current
 =5249-015|EXE|COMM|5249-001|5211-001;5223-007;5223-041;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To sell airtime and phone services, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,12,18,20;N035:4,8,20;N079:2
 D01|Sell airtime and register lines
 D02|Set up phone services
 D03|Balance float and cash

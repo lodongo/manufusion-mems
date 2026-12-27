@@ -11,13 +11,17 @@
  *   =7233-018|EXE|MAIN|3122-031;1321-024|7233-019;7411-001|7233-019     code, level, classification, up, peers, down
  *   O|To install, align and fit machine parts ...                       objective
  *   ~qual=alignment, clearance and test run|loss=...                    words of this role for its guides, where the subcategory does not fit
+ *   *|N063:19,20;N070:1,2                                              core skills, codes of the HR skills master (roleSkills.ts)
+ *   ^D16;X07                                                            numbers that were given once and are not used again
  *   D02|Overhaul bearings, seals and couplings|Strip, clean ...         section, number, title, explanation
  *   S01|@S1                                                             a responsibility kept in the library
  *
  * In the database one responsibility is the same text without its section: 02|title|explanation|flag. The flag says
- * which library entry guides it, or = where a person wrote the explanation. A place in the reporting line is a role
+ * which library entry guides it, or = where a person wrote the explanation, with the kind of duty as in =SAF where it is fixed. A place in the reporting line is a role
  * code, or ~words where no role of the list fits.
  */
+import type { SkillView } from './roleSkills';
+
 export const LEVELS: Record<string, { name: string; rank: number; about: string }> = {
     TRN: { name: 'Training and internship', rank: 0, about: 'Learns under guidance and is assessed' },
     SUP: { name: 'Support', rank: 1, about: 'Does simple and routine tasks under direct supervision' },
@@ -42,7 +46,7 @@ export const SECTIONS: Record<string, string> = {
 };
 /** The number of a section inside a code. Fixed for good: a new section takes the next number. */
 export const SECTION_NO: Record<string, string> = { D: '01', X: '02', S: '03', Q: '04', V: '05', C: '06', E: '07', T: '08', R: '09', B: '10', P: '11', N: '12', G: '13', L: '14', W: '15', K: '16' };
-export const MAX_DUTIES = 30;
+export const MAX_DUTIES = 45;
 export const two = (n: number) => String(n).padStart(2, '0');
 export const dutyCode = (role: string, k: string, n: number) => `${role}.${SECTION_NO[k]}.${two(n)}`;
 export const MIN_SECTIONS = 5;
@@ -56,6 +60,7 @@ export const GUIDE_KEYS = Object.keys(GUIDE) as Array<keyof Guide>;
 export const SCALE = ['Not yet', 'With guidance', 'Alone', 'Can teach others'];
 export interface RoleProfile {
     level: string; cls: string; objective: string; parts: Record<string, string[]>; up: string[]; peer: string[]; down: string[];
+    /** Core skills in their short form. */ skills?: string;
     /** Words of this role for its guides. */ words?: Record<string, string>;
     /** Guides written for one responsibility, by section letter and number. */ guides?: Record<string, Guide>;
     /** The highest number ever given in a section, where it is above the ones in use. Numbers are not used twice. */ last?: Record<string, number>;
@@ -65,7 +70,7 @@ export interface Duty { n: number; title: string; detail: string; flag: string }
 export interface DutyView { n: number; code: string; title: string; detail: string; raw: string; own?: Guide }
 /** A place in the reporting line with its name. The code is empty where words were given. */
 export interface TiePlace { code: string; name: string }
-export type ProfileView = Omit<RoleProfile, Tie | 'parts' | 'guides'> & Record<Tie, TiePlace[]> & { parts: Record<string, DutyView[]> };
+export type ProfileView = Omit<RoleProfile, Tie | 'parts' | 'guides' | 'skills'> & Record<Tie, TiePlace[]> & { parts: Record<string, DutyView[]>; skills?: SkillView[] };
 
 const own = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
 export const levelName = (k: string | undefined) => (k && own(LEVELS, k) ? LEVELS[k].name : '');
@@ -79,7 +84,7 @@ export function readDuty(s: string, at: number): Duty {
 export const writeDuty = (d: Duty) => (!d.title ? `${two(d.n)}|${d.flag}` : `${two(d.n)}|${d.title}${d.flag ? `|${d.detail}|${d.flag}` : d.detail ? `|${d.detail}` : ''}`);
 export const dutiesOf = (p: Pick<RoleProfile, 'parts'>, k: string) => (p.parts[k] ?? []).map(readDuty);
 const ties = (s: string) => s.split(';').filter(Boolean);
-export const isTie = (s: string) => /^\d{4}-(\d{3}|X\d{2,3})$/.test(s) || (s.startsWith('~') && s.length > 3);
+export const isTie = (s: string) => /^\d{4}-(\d{3}(-[A-V]\d{2})?|X\d{2,3})$/.test(s) || (s.startsWith('~') && s.length > 3);
 
 /** Reads the profiles of one category. */
 export function parseProfiles(text: string): Array<[string, RoleProfile]> {
@@ -90,6 +95,8 @@ export function parseProfiles(text: string): Array<[string, RoleProfile]> {
         if (l[0] === '=') { const [code, level, cls, up, peer, down] = l.slice(1).split('|'); if (!/^\d{4}-\d{3}$/.test(code) || !own(LEVELS, level) || !own(CLASSES, cls) || down === undefined) throw bad(); p = { level, cls, objective: '', parts: {}, up: ties(up), peer: ties(peer), down: ties(down) }; out.push([code, p]); return; }
         if (!p) throw bad();
         if (l[0] === '~') { p.words = Object.fromEntries(l.slice(1).split('|').map((x) => x.split('=') as [string, string])); return; }
+        if (l.startsWith('*|')) { p.skills = l.slice(2); return; }
+        if (l[0] === '^') { p.last = Object.fromEntries(l.slice(1).split(';').map((x) => { if (!own(SECTIONS, x[0]) || !/^.\d{2,3}$/.test(x)) throw bad(); return [x[0], Number(x.slice(1))]; })); return; }
         if (l.startsWith('O|')) { p.objective = l.slice(2); return; }
         if (!own(SECTIONS, l[0]) || !/^.\d{2,3}\|./.test(l)) throw bad(); (p.parts[l[0]] ??= []).push(l.slice(1));
     });
@@ -122,7 +129,7 @@ export function cleanProfile(raw: unknown, code: string, known: (c: string) => {
             if (!title && !raw) continue;
             const flag = raw && /^@[A-Z][A-Z0-9]{1,4}$/.test(raw.flag) ? raw.flag : '';
             // Untouched text comes back as it was stored, so that it keeps following the library.
-            const d: Duty = raw && !title ? { n: 0, title: txt(raw.title, 260), detail: txt(raw.detail, 700), flag: flag || (raw.flag === '=' ? '=' : '') } : { n: 0, title, detail, flag: flag || (detail ? '=' : '') };
+            const d: Duty = raw && !title ? { n: 0, title: txt(raw.title, 260), detail: txt(raw.detail, 700), flag: flag || (/^=([A-Z]{3})?$/.test(raw.flag) ? raw.flag : '') } : { n: 0, title, detail, flag: flag || (detail ? '=' : '') };
             if (!d.title && !flag) continue;
             if (d.title && d.title.length < 5) throw new Error(`${SECTIONS[k]}: each responsibility needs at least 5 characters.`);
             const id = (d.title || flag).toLowerCase(); if (names.has(id)) throw new Error(`${SECTIONS[k]}: “${d.title || flag}” is there twice.`); names.add(id);
@@ -136,7 +143,7 @@ export function cleanProfile(raw: unknown, code: string, known: (c: string) => {
     if (!parts.D) throw new Error('Give the key duties.');
     if (Object.keys(parts).filter((k) => k !== 'K').length < MIN_SECTIONS) throw new Error(`Fill at least ${MIN_SECTIONS} sections of responsibilities.`);
     const line = (k: Tie, most: number) => {
-        const l = Array.from(new Set((Array.isArray(o[k]) ? (o[k] as unknown[]) : []).map((x) => { const v = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>, s = typeof x === 'string' ? x : txt(v.code, 12) || `~${txt(v.name, 120)}`; return s.startsWith('~') ? `~${txt(s.slice(1), 120).replace(/;/g, ',')}` : s; }).filter((s) => s.length > 1)));
+        const l = Array.from(new Set((Array.isArray(o[k]) ? (o[k] as unknown[]) : []).map((x) => { const v = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>, s = typeof x === 'string' ? x : txt(v.code, 16) || `~${txt(v.name, 120)}`; return s.startsWith('~') ? `~${txt(s.slice(1), 120).replace(/;/g, ',')}` : s; }).filter((s) => s.length > 1)));
         if (l.length > most) throw new Error(`${TIES[k]}: at most ${most}.`);
         for (const s of l) {
             if (!isTie(s)) throw new Error(`${TIES[k]}: choose a role from the list or write at least 3 letters.`);
@@ -152,7 +159,7 @@ export function cleanProfile(raw: unknown, code: string, known: (c: string) => {
     const up = line('up', 3), peer = line('peer', 8), down = line('down', 10);
     if (!up.length) throw new Error('Give whom this role reports to.');
     if (up.some((c) => c[0] !== '~' && down.includes(c))) throw new Error('A role cannot both lead and report to the same role.');
-    return { level, cls, objective, parts, up, peer, down, ...(before?.words ? { words: before.words } : {}), ...(Object.keys(guides).length ? { guides } : {}), ...(Object.keys(last).length ? { last } : {}) };
+    return { level, cls, objective, parts, up, peer, down, ...(before?.skills ? { skills: before.skills } : {}), ...(before?.words ? { words: before.words } : {}), ...(Object.keys(guides).length ? { guides } : {}), ...(Object.keys(last).length ? { last } : {}) };
 }
 /** The same profile with names in its reporting line and the texts of the library in place. `say` is `dutyText` of roleGuide.ts. */
 export const viewProfile = (code: string, p: RoleProfile, name: (c: string) => string, say: (k: string, d: Duty) => { title: string; detail: string }): ProfileView => {

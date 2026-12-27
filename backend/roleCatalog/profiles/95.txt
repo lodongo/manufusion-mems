@@ -1,5 +1,6 @@
 =9510-001|SUP|PERS|~Own business, answers to customers and the local authority|9510-002|~No direct reports
 O|To hand out flyers, leaflet and advertisements in order to inform people or sell products and services, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N022:2,12,14,18,20;N027:4;N079:2,8;N125:6,16
 D01|Hand out flyers|Give flyers and leaflets to passers-by on the street.
 D02|Distribute local information materials|Hand out leaflets, maps and tour brochures to visitors with information and tips about local sites, attractions and events.
 D03|Work in outdoor conditions|Can cope with the different climate conditions such as heat, rain, cold or in strong wind.
@@ -81,6 +82,7 @@ K06|Feedback from passers-by and shop owners
 K07|Own assessment and learning plan kept current
 =9510-002|SUP|PERS|~Own business, answers to customers and the local authority|9510-001|~No direct reports
 O|To give simple services on the street, serving passers-by and shop owners reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N022:2,4,6,10,18;N027:4;N079:2;N125:2,6,16
 D01|Clean and polish shoes
 D02|Do simple repairs and errands
 D03|Keep a tidy place on the street
@@ -157,6 +159,7 @@ K06|Feedback from passers-by and shop owners
 K07|Own assessment and learning plan kept current
 =9520-001|SUP|COMM|~Own business, answers to customers and the local authority|~Others who hold the same office or do the same work nearby|~No direct reports
 O|To sell goods and services on established routes, street and market locations, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N033:6,8;N079:2,18;N125:2,6,16,18,20
 D01|Ensure product preparation|Ensure that products such as food items are correctly prepared and made ready for consumption; combine different parts until they form one sellable unit.
 D02|Adapt to different weather conditions|Cope with regular exposure to extreme weather conditions and hazardous environments.
 D03|Perform manual work autonomously

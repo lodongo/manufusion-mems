@@ -5,6 +5,10 @@ import { execFileSync } from 'node:child_process';
 import { AREAS, cleanRole, findRoles, parseGroups, parseRoles, plain, suggest } from '../../src/shared/roleCatalog.ts';
 import { CLASSES, LEVELS, SECTIONS, cleanProfile, dutiesOf, dutyCode, parseProfiles, sectionsOf, viewProfile } from '../../src/shared/roleProfile.ts';
 import { KINDS, actionOf, cleanEntry, dutyText, guideLines, guideOf, parseLibrary } from '../../src/shared/roleGuide.ts';
+import { baseOf, fitsIndustry, functionsOf, splitSearch, versionCode, versionOf } from '../../src/shared/roleIndustry.ts';
+import { packSkills, skillGroups, unpackSkills } from '../../src/shared/roleSkills.ts';
+import { HR_SKILL_EXPANDED } from '../../backend/hrSkillsExpanded.ts';
+import { INDUSTRY_SUBCATEGORIES } from '../../backend/industryCatalog.ts';
 import { DEFAULT_TEAM, TEAM_AREAS, readTeamRules } from '../../src/shared/projectSetup.ts';
 
 const dir = new URL('../../backend/roleCatalog/', import.meta.url), read = (f) => readFileSync(new URL(f, dir), 'utf8'), groups = parseGroups(read('groups.txt')), all = readdirSync(dir).filter((f) => /^\d\d\.txt$/.test(f)).sort().flatMap((f) => parseRoles(read(f)).map((r) => { assert.equal(r.code.slice(0, 2), f.slice(0, 2)); return r; }));
@@ -59,6 +63,24 @@ test('numbers are never used twice and untouched text keeps following the librar
     const again = cleanProfile({ ...base, parts: { ...sent(fewer), D: [...sent(fewer).D, { title: 'Balance rotors' }] } }, '7233-018', known, fewer); assert.ok(again.parts.D.at(-1).startsWith(`${top + 2}|`));
     const own = { a: ['Names the parts', 'Shows the method', 'Checks the result', 'Records the work', 'Teaches a colleague'], l: ['Course on lasers', 'Practice with a mentor'], q: ['How do you start?', 'How do you check?'], e: ['Observed job', 'Job record'] }, mine = { ...sent(was) }; mine.D[0] = { ...mine.D[0], own }; const g = cleanProfile({ ...base, parts: mine }, '7233-018', known, was); assert.deepEqual(guideOf({ lib, role: '7233-018', p: g }, 'D', dutiesOf(g, 'D')[0]), own);
     mine.D[0] = { ...mine.D[0], own: { ...own, a: own.a.slice(1) } }; assert.throws(() => cleanProfile({ ...base, parts: mine }, '7233-018', known, was), /at least 5 lines for assessment criteria/); assert.throws(() => cleanEntry('actions', lib.actions.REP, { ...lib.actions.REP, f: { ...lib.actions.REP.f, a: ['One', 'Two {nobody}', 'Three', 'Four', 'Five'] } }), /not known/);
+});
+const senior = functionsOf(lib), titles = new Map(HR_SKILL_EXPANDED.map((s) => [s.code, s]));
+test('general senior roles name no industry', () => {
+    const word = /\b(airports?|aircraft|airlines?|leather|gambling|casinos?|nuclear|hospitals?|patients?|kindergarten|pupils?|crops?|livestock|hotels?|restaurants?|museums?|railways?|tourism|sales floor|merchandise|tanner\w*|petroleum)\b/i; assert.ok(senior.size >= 100);
+    for (const c of senior.keys()) { const r = role.get(c), p = profiles.get(c); assert.ok(r, c); for (const s of [r.name, r.description, p.objective, ...Object.values(p.parts).flat()]) assert.ok(!word.test(s), `${r.name}: ${s}`); }
+    for (const [, p] of profiles) for (const [k, n] of Object.entries(p.last ?? {})) assert.ok(n > Math.max(0, ...dutiesOf(p, k).map((d) => d.n)), 'a retired number stays above the ones in use');
+});
+test('every role has core skills, by category, from the HR skills catalog and nowhere else', () => {
+    for (const r of all) { const l = unpackSkills(profiles.get(r.code).skills); assert.ok(l.length >= 15, r.name); assert.equal(new Set(l).size, l.length); assert.ok(l.every((c) => titles.has(c)), r.name); assert.ok(skillGroups(l.map((c) => titles.get(c))).length >= 4, r.name); assert.equal(packSkills(l), profiles.get(r.code).skills); }
+    assert.throws(() => packSkills(['HR_NSK_1_1']), /not a skill/); assert.throws(() => unpackSkills('N1:2'), /not readable/);
+});
+test('every senior role has a version for every industry that its function serves', () => {
+    const keys = Object.keys(lib.industries), named = INDUSTRY_SUBCATEGORIES.filter((x) => /^IND-[A-V]-0\d\d$/.test(x.code) && !/^Other /i.test(x.label)); assert.equal(named.length, 414);
+    for (const x of named) assert.ok(lib.industries[`${x.code[4]}${x.code.slice(-2)}`], x.label); for (const e of Object.values(lib.industries)) assert.ok(unpackSkills(e.f.sk[0]).length >= 8 && unpackSkills(e.f.sk[0]).every((c) => titles.has(c)), e.title);
+    let n = 0; for (const c of senior.keys()) for (const [i, k] of keys.entries()) { if (!fitsIndustry(lib, c, k)) continue; n++; if ((i + n) % 9) continue; const p = profiles.get(c), v = versionOf(lib, c, p, k), code = versionCode(lib, c, k), seen = new Set(); assert.equal(baseOf(code), c); for (const s of sectionsOf(v)) dutiesOf(v, s).forEach((d) => { const at = dutyCode(code, s, d.n), t = dutyText({ lib, role: code, p: v }, s, d); assert.ok(!seen.has(at) && t.title.length > 2 && !/[{}]|undefined/.test(t.title + t.detail), at); seen.add(at); }); assert.ok(v.objective.length > p.objective.length && unpackSkills(v.skills).length > unpackSkills(p.skills).length); }
+    assert.ok(n > 38000, String(n)); const ceo = versionOf(lib, '1120-002', profiles.get('1120-002'), 'H21'), read = { lib, role: '1120-002-H21', p: ceo }, safe = dutiesOf(ceo, 'S')[0]; assert.match(dutyText(read, 'S', safe).detail, /aircraft/); assert.ok(guideOf(read, 'S', safe).a.length >= 5); assert.ok(ceo.up.includes('1120-009-H21'));
+    for (const l of Object.values(lib.functions)) for (const [k, x] of Object.entries(l.f)) if (k.length === 1 && !'KX'.includes(k)) for (const s of x) assert.ok(lib.actions[s.split('|')[2]], `${l.key} ${s}`);
+    assert.deepEqual(splitSearch(lib, 'ceo airport', plain)[0].rest, 'ceo'); assert.equal(splitSearch(lib, 'ceo', plain).length, 0);
 });
 test('own roles are checked', () => { assert.throws(() => cleanRole({ name: 'X' }), /3 characters/); assert.throws(() => cleanRole({ name: 'Sorter', description: 'Sorts things', area: 'PROD', edu: '9' }), /education/); assert.deepEqual(cleanRole({ name: 'Sorter', description: 'Sorts things', area: 'PROD', edu: '1', alt: 'sorter; Picker, picker' }).alt, ['picker']); });
 test('project teams use the work areas, and a compulsory area must be in use', () => {

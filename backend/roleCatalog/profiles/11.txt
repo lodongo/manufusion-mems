@@ -1,8 +1,9 @@
 =1111-001|GOV|PUBL|~Citizens and the law that created the office|1111-007;1111-005;1111-011|~No direct reports, oversees through the council, house or board
 O|To represent residents of a city in the city's council and perform local legislative duties, in the lasting interest of the people served.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:1,2,17,18,19,20;N023:7,8,9,10,11,12,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,9,10,11,12,15,16,17,18,19,20;N082:1,3,5,9,11,13,17,19;N104:1,3,5,7,13;N107:17
 D01|Maintain relations with local representatives|Maintain good relations with representatives of the local scientific, economic and civil society.
 D02|Perform political negotiation|Perform debate and argumentative dialogue in a political context, using negotiation techniques specific to political contexts in order to obtain the desired goal, ensure compromise, and maintain cooperative relations.
-D03|Build community relations|Establish affectionate and long-lasting relationships with local communities, e.g. By organizing special programmes for kindergarten, schools and for disabled and older people, raising awareness and receiving community appreciation in return.
+D03|Build community relations|Keep regular and honest contact with neighbours and local groups, support useful projects and answer concerns early.
 D04|Promote political campaign|Promote the political party or politician before and during election when the political campaign is being held to ensure a wide audience and the most beneficial outcome possible for the political candidate or party, by performing promotional activities.
 D05|Analyse community needs|Identify and respond to specific social problems in a community, delineating the extent of the problem and outline the level of resources required to address it and identifying the existing community assets and resources that are available to address the problem.
 D06|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
@@ -89,6 +90,7 @@ K06|Trust of citizens, colleagues in office and interest groups, measured by sur
 K07|Successors ready for key roles
 =1111-002|EXC|PUBL|~The electorate, parliament and the constitution|1111-006;1111-009;1111-003|1112-002
 O|To function as decision-makers in national or regional governments, and head government ministries, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:1,2,9,10,11,12;N023:7,8,9,10,11,12,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,9,10,11,12,15,16,17,18,19,20;N082:1,3,5,9,11,13,17,19;N104:3,5,9,11,17;N107:7
 D01|Brainstorm ideas
 D02|Perform political negotiation|Perform debate and argumentative dialogue in a political context, using negotiation techniques specific to political contexts in order to obtain the desired goal, ensure compromise, and maintain cooperative relations.
 D03|Perform government ceremonies|Perform the ritual tasks and duties, according to traditions and regulations, as a representative of the government during an official government ceremonial event.
@@ -179,6 +181,7 @@ K06|Trust of citizens, colleagues in office and interest groups, measured by sur
 K07|Successors ready for key roles
 =1111-003|EXC|PUBL|~The electorate, parliament and the constitution|1111-010;1111-004;1111-006|1112-008
 O|To supervise staff, perform administrative and ceremonial duties, and function as the main representative for their governed region, in the lasting interest of the people served.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:1,2,3,4,11,12;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,9,10,11,12,13,14,15,16,17,18,19,20;N082:1,3,5,9,11,13,15,17,19;N104:1,3,5,9,13;N107:9
 D01|Perform government ceremonies|Perform the ritual tasks and duties, according to traditions and regulations, as a representative of the government during an official government ceremonial event.
 D02|Engage in debates|Construct and present arguments used in a constructive debate and discussion in order to convince the opposing party or a neutral third party of the debater's stance.
 D03|Maintain relations with local representatives|Maintain good relations with representatives of the local scientific, economic and civil society.
@@ -187,8 +190,8 @@ D05|Inspect government incomes|Inspect the resources available to a national or 
 D06|Apply diplomatic principles|Apply the processes involved in the creation of international treaties by conducting negotiations between representatives of different countries, protecting the home government's interests, and facilitating compromise.
 D07|Represent national interests|Represent the national government's and industries' interests concerning various matters such as trade, human rights, development aid, environmental issues and other aspects of the political, economic or scientific cooperation.
 D08|Perform political negotiation|Perform debate and argumentative dialogue in a political context, using negotiation techniques specific to political contexts in order to obtain the desired goal, ensure compromise, and maintain cooperative relations.
-D09|Build community relations|Establish affectionate and long-lasting relationships with local communities, e.g. By organizing special programmes for kindergarten, schools and for disabled and older people, raising awareness and receiving community appreciation in return.
-D10|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D09|Build community relations|Keep regular and honest contact with neighbours and local groups, support useful projects and answer concerns early.
+D10|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 X01|Constitutional law|The regulations dealing with the fundamental principles or established precedents which govern a state or organization.
 X02|Good governance|The political and governmental processes and results that needs to be taken for the development of the society. It manifests itself when there is a correspondence between the political promises on human rights and the actual outcomes.
 X03|Legislation procedure|The procedures involved in the making of laws and legislation, such as which organizations and individuals are involved, the process of how bills become laws, the proposal and reviewing process, and other steps in the legislation procedure.
@@ -268,16 +271,17 @@ K06|Trust of citizens, colleagues in office and interest groups, measured by sur
 K07|Successors ready for key roles
 =1111-004|EXC|PUBL|~The electorate, parliament and the constitution|1111-003;1111-002;1111-009|1112-008;1112-002
 O|To chair their jurisdiction's council meetings and act as main supervisor of the local government's administrative and operational policies, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:1,2,11,12,19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,9,10,15,16,17,18,19,20;N082:1,3,5,9,11,13,17,19;N104:1,3,5,9,13;N107:7
 D01|Perform government ceremonies|Perform the ritual tasks and duties, according to traditions and regulations, as a representative of the government during an official government ceremonial event.
 D02|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
 D03|Maintain relations with local representatives|Maintain good relations with representatives of the local scientific, economic and civil society.
-D04|Build community relations|Establish affectionate and long-lasting relationships with local communities, e.g. By organizing special programmes for kindergarten, schools and for disabled and older people, raising awareness and receiving community appreciation in return.
+D04|Build community relations|Keep regular and honest contact with neighbours and local groups, support useful projects and answer concerns early.
 D05|Advise on public finance|Advise public organizations such as governmental organizations on their financial operations and procedures, to ensure optimal efficiency.
 D06|Engage in debates|Construct and present arguments used in a constructive debate and discussion in order to convince the opposing party or a neutral third party of the debater's stance.
 D07|Perform political negotiation|Perform debate and argumentative dialogue in a political context, using negotiation techniques specific to political contexts in order to obtain the desired goal, ensure compromise, and maintain cooperative relations.
 D08|Conduct public presentations|Speak in public and interact with those present. Prepare notices, plans, charts, and other information to support the presentation.
 D09|Analyse community needs|Identify and respond to specific social problems in a community, delineating the extent of the problem and outline the level of resources required to address it and identifying the existing community assets and resources that are available to address the problem.
-D10|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D10|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 D11|Perform project management|Manage and plan various resources, such as human resources, budget, deadline, results, and quality necessary for a specific project, and monitor the project's progress in order to achieve a specific goal within a set time and budget.
 X01|Public administration|The field where policy acts to pursue the improvement of public goods and produce beneficial changes in societies. Includes the set of public entities and bodies that serve the public interest, within the framework of local, regional, or state government.
 X02|Government representation|The legal and public representation methods and procedures of the government during trial cases or for communication purposes, and the specific aspects of the governmental bodies being represented in order to ensure accurate representation.
@@ -358,6 +362,7 @@ K06|Trust of citizens, colleagues in office and interest groups, measured by sur
 K07|Successors ready for key roles
 =1111-005|GOV|PUBL|~Citizens and the law that created the office|1111-007;1111-001;1111-011|~No direct reports, oversees through the council, house or board
 O|To represent their political party's interests in parliaments, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:1,2,9,10,11,12;N023:7,8,9,10,11,12,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,9,10,13,14,15,16,17,18,19,20;N082:1,3,5,9,11,13,15,17,19;N104:3,5,9,11,17;N107:7
 D01|Perform political negotiation|Perform debate and argumentative dialogue in a political context, using negotiation techniques specific to political contexts in order to obtain the desired goal, ensure compromise, and maintain cooperative relations.
 D02|Engage in debates|Construct and present arguments used in a constructive debate and discussion in order to convince the opposing party or a neutral third party of the debater's stance.
 D03|Ensure information transparency|Ensure that required or requested information is provided clearly and completely, in a manner which does not explicitly withhold information, to the public or requesting parties.
@@ -367,7 +372,7 @@ D06|Perform government ceremonies|Perform the ritual tasks and duties, according
 D07|Build international relations|Build positive communication dynamics with organizations from different countries in order to build a cooperative relationship and optimize information exchange.
 D08|Conduct public presentations|Speak in public and interact with those present. Prepare notices, plans, charts, and other information to support the presentation.
 D09|Establish collaborative relations|Establish a connection between organizations or individuals which may benefit from communicating with one another in order to facilitate an enduring positive collaborative relationship between both parties.
-D10|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D10|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 X01|Good governance|The political and governmental processes and results that needs to be taken for the development of the society. It manifests itself when there is a correspondence between the political promises on human rights and the actual outcomes.
 X02|Constitutional law|The regulations dealing with the fundamental principles or established precedents which govern a state or organization.
 X03|Legislation procedure|The procedures involved in the making of laws and legislation, such as which organizations and individuals are involved, the process of how bills become laws, the proposal and reviewing process, and other steps in the legislation procedure.
@@ -448,13 +453,14 @@ K06|Trust of citizens, colleagues in office and interest groups, measured by sur
 K07|Successors ready for key roles
 =1111-006|EXC|PUBL|~The electorate, parliament and the constitution|1111-002;1111-009;1111-008|1112-012;1112-008
 O|To assist heads of government departments, such as ministers, and aid in the supervision of proceedings in the department, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:1,2,7,8,11,12;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,3,4,5,6,9,10,13,14,17,18,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,9,10,11,12,15,16,17,18,19,20;N082:1,3,5,9,11,13,17,19;N104:5,9,11,13,17;N107:1
 D01|Perform political negotiation|Perform debate and argumentative dialogue in a political context, using negotiation techniques specific to political contexts in order to obtain the desired goal, ensure compromise, and maintain cooperative relations.
 D02|Conduct financial audits|Evaluate and monitor the financial health, the operations and financial movements expressed in the financial statements of the company. Revise the financial records to ensure stewardship and governability.
 D03|Ensure cross-department cooperation|Guarantee communication and cooperation with all the entities and teams in a given organization, according to the company strategy.
 D04|Advise on public finance|Advise public organizations such as governmental organizations on their financial operations and procedures, to ensure optimal efficiency.
 D05|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
 D06|Represent the organization|Act as representative of the institution, company or organization to the outside world.
-D07|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D07|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 D08|Perform project management|Manage and plan various resources, such as human resources, budget, deadline, results, and quality necessary for a specific project, and monitor the project's progress in order to achieve a specific goal within a set time and budget.
 X01|Public administration|The field where policy acts to pursue the improvement of public goods and produce beneficial changes in societies. Includes the set of public entities and bodies that serve the public interest, within the framework of local, regional, or state government.
 X02|Legislation procedure|The procedures involved in the making of laws and legislation, such as which organizations and individuals are involved, the process of how bills become laws, the proposal and reviewing process, and other steps in the legislation procedure.
@@ -536,11 +542,12 @@ K06|Trust of citizens, colleagues in office and interest groups, measured by sur
 K07|Successors ready for key roles
 =1111-007|GOV|PUBL|~Citizens and the law that created the office|1111-005;1111-001;1111-011|~No direct reports, oversees through the council, house or board
 O|To perform legislative duties on a central government level, such as working on constitutional reforms, negotiating on bills of law, and settling conflicts between other governmental institutions, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:1,2,9,10,11,12;N023:7,8,9,10,11,12,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,11,12,15,16,17,18,19,20;N082:1,3,5,9,11,13,17,19;N104:5,9,11,13,17;N107:7
 D01|Engage in debates|Construct and present arguments used in a constructive debate and discussion in order to convince the opposing party or a neutral third party of the debater's stance.
 D02|Perform political negotiation|Perform debate and argumentative dialogue in a political context, using negotiation techniques specific to political contexts in order to obtain the desired goal, ensure compromise, and maintain cooperative relations.
 D03|Monitor political conflicts|Monitor the possibility and development of political conflicts in specific contexts, such as in or between political parties, governments, or between different countries, as well as identifying its potential impact on government operations, and public safety.
 D04|Perform government ceremonies|Perform the ritual tasks and duties, according to traditions and regulations, as a representative of the government during an official government ceremonial event.
-D05|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D05|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 D06|Build international relations|Build positive communication dynamics with organizations from different countries in order to build a cooperative relationship and optimize information exchange.
 D07|Conduct public presentations|Speak in public and interact with those present. Prepare notices, plans, charts, and other information to support the presentation.
 D08|Establish collaborative relations|Establish a connection between organizations or individuals which may benefit from communicating with one another in order to facilitate an enduring positive collaborative relationship between both parties.
@@ -623,6 +630,7 @@ K06|Trust of citizens, colleagues in office and interest groups, measured by sur
 K07|Successors ready for key roles
 =1111-008|EXC|PUBL|~The electorate, parliament and the constitution|1111-006;1111-003;1111-002|0110-013;1112-002
 O|To represent and lead a state under its constitution, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:3,4;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,9,10,11,12,15,16,17,18,19,20;N082:1,3,9,11,13,17,19;N104:3,5,7,9,13;N107:17
 D01|Represent the nation at home and abroad|Speak for the whole country at state visits, national days and times of grief, above party interest.
 D02|Sign laws and appoint high officials as the constitution provides|Check that each law and appointment follows the constitution, and return or question what does not.
 D03|Represent the state at home and abroad
@@ -724,6 +732,7 @@ K06|Trust of citizens, colleagues in office and interest groups, measured by sur
 K07|Successors ready for key roles
 =1111-009|EXC|PUBL|~The electorate, parliament and the constitution|1111-002;1111-006;1111-004|1112-002
 O|To lead the government and its ministers, in the lasting interest of the people served.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:3,4;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,9,10,11,12,15,16,17,18,19,20;N082:1,3,5,9,11,13,17,19;N104:3,5,7,9,13;N107:17
 D01|Lead the cabinet and settle differences between ministries|Set the agenda of cabinet, bring ministers to one decision and follow it until it is carried out.
 D02|Present the government programme and budget to parliament|Explain goals, money and results, answer questions and correct the course when facts change.
 D03|Lead the cabinet and set government priorities
@@ -825,6 +834,7 @@ K06|Trust of citizens, colleagues in office and interest groups, measured by sur
 K07|Successors ready for key roles
 =1111-010|EXC|PUBL|~The electorate, parliament and the constitution|1111-003;1111-008;1111-006|1112-012
 O|To lead the executive of a county, state or region, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:11,12;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,9,10,11,12,15,16,17,18,19,20;N082:1,3,5,9,11,13,17,19;N104:1,3,5,9,11;N107:1
 D01|Lead the executive committee of the region
 D02|Present the regional budget and development plan
 D03|Coordinate services with the national government
@@ -908,6 +918,7 @@ K06|Trust of citizens, colleagues in office and interest groups, measured by sur
 K07|Successors ready for key roles
 =1111-011|GOV|PUBL|~Citizens and the law that created the office|1111-005;1111-007;1111-001|~No direct reports, oversees through the council, house or board
 O|To make regional laws and oversee the regional executive, in the lasting interest of the people served.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:3,4;N023:7,8,9,10,11,12,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,11,12,15,16,17,18,19,20;N082:1,3,13,19;N104:5,7,9,11,17;N107:1
 D01|Debate and vote on regional laws and budgets
 D02|Question the regional executive on spending and services
 D03|Hold meetings with residents of the ward
@@ -988,11 +999,12 @@ K06|Trust of citizens, colleagues in office and interest groups, measured by sur
 K07|Successors ready for key roles
 =1112-001|EXC|PUBL|~Minister or cabinet|1111-003;1112-009;1112-004|1112-002;1112-008;1112-005
 O|To set the monetary and regulatory policy, determine interest rates, maintain price stability, control the national money supply and issuance and foreign exchange currency rates and gold reserves, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:1,2,3,4,19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,9,10,11,12,15,16,17,18,19,20;N082:1,3,5,9,11,13,17,19;N104:1,3,5,9,15;N107:15
 D01|Monitor national economy|Supervise the economy of a country and their financial institutions such as banks and other credit institutions.
 D02|Monitor credit institutes|Perform bank supervision and control the subsidiaries' activities, for example credit operations and cash reserve ratio.
 D03|Manage securities trading|Administer and control the sale and purchase of tradable financial products such as equity and debt securities.
 D04|Create a financial plan|Develop a financial plan according to financial and client regulations, including an investor profile, financial advice, and negotiation and transaction plans.
-D05|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D05|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 D06|Perform currency reserve management|Administer the bank's gold and currency holdings which are used as a way to settle international debts or to influence the national exchange rate.
 D07|Monitor banking sector development|Observe changes in the national and international banking industry such as the introduction of new laws, innovative trends and products, or the level of cooperation between banks.
 D08|Advise on economic development|Advise organizations and institutions on the factors and steps they could take which would promote and ensure economic stability and growth.
@@ -1080,6 +1092,7 @@ K06|Trust of ministers, public servants and citizens, measured by survey or revi
 K07|Successors ready for key roles
 =1112-002|SNR|PUBL|1112-010;1112-011|1112-012|1112-003;1112-005;1112-008
 O|To represent governments in foreign institutions such as embassies in order to facilitate economic and political cooperation between the two nations, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:1,2,13,14,19,20;N023:7,8,9,10,11,12,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,9,10,11,12,13,14,15,16,17,18,19,20;N082:1,3,5,9,11,13,15,17,19;N104:1,5,7,9,11;N107:19
 D01|Advise on public finance|Advise public organizations such as governmental organizations on their financial operations and procedures, to ensure optimal efficiency.
 D02|Offer assistance to national citizens|Offer assistance to national citizens abroad in emergency situations or for matters related to the national jurisdiction.
 D03|Build international relations|Build positive communication dynamics with organizations from different countries in order to build a cooperative relationship and optimize information exchange.
@@ -1170,6 +1183,7 @@ K06|Trust of ministers, public servants and citizens, measured by survey or revi
 K07|Successors ready for key roles
 =1112-003|PRO|PUBL|1112-008;1112-012|3411-007;2422-011|~No direct reports, guides assistants, juniors and project members
 O|To represent their home nation and government in international organizations, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:1,2,9,10,13,14;N023:11,12;N026:19,20;N030:1,2,5,6,9,10,11,12,13,14,17,18,19,20;N082:5,6,9,10,15,16,17,18,19,20;N104:1,2,3,4,5,6,9,10,11,12;N107:5,6,9,10
 D01|Coordinate government activities in foreign institutions|Coordinate the activities of the home country's government in foreign institutions, such as decentralized government services, resource management, policy management, and other government activities.
 D02|Develop international cooperation strategies|Develop plans which ensure a cooperation between international public organizations such as researching different international organizations and their goals and assessing possible alignment with other organizations.
 D03|Represent national interests|Represent the national government's and industries' interests concerning various matters such as trade, human rights, development aid, environmental issues and other aspects of the political, economic or scientific cooperation.
@@ -1257,6 +1271,7 @@ K06|Feedback from ministers, public servants and citizens
 K07|Own assessment and learning plan kept current
 =1112-004|EXC|PUBL|~Minister or cabinet|1112-009;1112-013;1112-006|1112-005;1112-002;1112-008
 O|To represent their own government in foreign countries for diplomatic and peace-keeping purposes, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:3,4,7,8,19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,9,10,11,12,13,14,15,16,17,18,19,20;N082:1,3,5,9,11,13,15,17,19;N104:1,3,5,9,15;N107:5
 D01|Coordinate government activities in foreign institutions|Coordinate the activities of the home country's government in foreign institutions, such as decentralized government services, resource management, policy management, and other government activities.
 D02|Observe new developments in foreign countries|Observe political, economic and societal developments in the assigned country, gather and report relevant information to the relevant institution.
 D03|Apply diplomatic principles|Apply the processes involved in the creation of international treaties by conducting negotiations between representatives of different countries, protecting the home government's interests, and facilitating compromise.
@@ -1349,6 +1364,7 @@ K06|Trust of ministers, public servants and citizens, measured by survey or revi
 K07|Successors ready for key roles
 =1112-005|MGT|PUBL|1112-012;1112-010|1112-008|1112-003
 O|To supervise specific sections in an embassy, such as economics, defence or political affairs, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,3,4,7,8,11,12,19,20;N023:1,2;N024:1,2,5,6,7,8;N026:17,18,19,20;N028:1,2,5,6;N029:3,4,7,8;N030:1,2,9,10,13,14,17,18,19,20;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N082:1,2,5,6,9,10,15,16,17,18;N104:1,2,3,4,5,6,9,10,13,14;N107:11,12
 D01|Observe new developments in foreign countries|Observe political, economic and societal developments in the assigned country, gather and report relevant information to the relevant institution.
 D02|Represent national interests|Represent the national government's and industries' interests concerning various matters such as trade, human rights, development aid, environmental issues and other aspects of the political, economic or scientific cooperation.
 D03|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
@@ -1440,6 +1456,7 @@ K06|Feedback from ministers, public servants and citizens
 K07|Team members with a current assessment and learning plan
 =1112-006|EXC|PUBL|~Minister or cabinet|1112-007;1112-013;1112-004|1349-007;1349-027
 O|To oversee the activity of the fire department making sure the services supplied are effective and the necessary equipment is provided, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N027:7,8,15,16,17,18;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,9,10,15,16,17,18,19,20;N082:1,3,13,19;N104:5,9,11;N128:1,11,13,15,17
 D01|Inspect fire equipment|Inspect fire equipment, such as fire extinguishers, sprinkler systems, and fire vehicle systems, to ensure the equipment is functional and to assess its faults.
 D02|Perform maintenance on fire alarm systems|Monitor the fire alarm system in the building and maintain emergency lights and smoke detectors by performing regular testing.
 D03|Organize fire drills|Organize emergency procedures, practices and actions that should be performed to safely leave a building in case of fire.
@@ -1529,6 +1546,7 @@ K06|Trust of ministers, public servants and citizens, measured by survey or revi
 K07|Successors ready for key roles
 =1112-007|EXC|PUBL|~Minister or cabinet|1112-013;1112-006;1112-004|1349-025;1112-002;1112-005;1112-008
 O|To supervise an entire police department by monitoring and regulating the administrative and operational activities of a police department, as well as developing policies and procedural methods, in the lasting interest of the people served.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N027:1,2,5,6,7,8,15,16,17,18;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,9,10,15,16,17,18,19,20;N082:1,3,13,19;N104:1,5,9,13;N127:1,3,9,11,13,17
 D01|Manage security clearance|Manage the systems and monitor the functioning of the security clearance system and staff working to ensure security of the facility, to ensure no non-authorized individuals acquire access and to monitor potential risks and threats.
 D02|Ensure information security|Ensure that the information gathered during surveillance or investigations remains in the hands of those authorized to receive and use it, and does not fall into enemy or otherwise non-authorized individuals' hands.
 D03|Ensure law application|Ensure the laws are followed, and where they are broken, that the correct measures are taken to ensure compliance to the law and law enforcement.
@@ -1622,6 +1640,7 @@ K06|Trust of ministers, public servants and citizens, measured by survey or revi
 K07|Successors ready for key roles
 =1112-008|MGT|PUBL|1112-012;1112-011|1120-005;1112-005;1213-002|1112-003;3359-009;3353-003;3354-003;3354-002
 O|To direct, monitor and evaluate the implementation of government policies, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12,19,20;N023:1,2,11,12;N024:1,2,5,6,7,8;N026:7,8,9,10,13,14,17,18,19,20;N028:1,2,5,6;N029:3,4,7,8;N030:1,2,3,4,5,6,9,10,11,12,13,14,17,18,19,20;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N082:5,6,9,10,11,12,17,18;N104:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18;N107:17,18
 D01|Ensure cross-department cooperation|Guarantee communication and cooperation with all the entities and teams in a given organization, according to the company strategy.
 D02|Estimate duration of work|Produce accurate calculations on time necessary to fulfil future technical tasks based on past and present information and observations or plan the estimated duration of individual tasks in a given project.
 D03|Conduct public presentations|Speak in public and interact with those present. Prepare notices, plans, charts, and other information to support the presentation.
@@ -1718,11 +1737,12 @@ K06|Feedback from ministers, public servants and citizens
 K07|Team members with a current assessment and learning plan
 =1112-009|EXC|PUBL|~Member states or cabinet|1112-010;1111-006;1112-004|1112-012;1112-002;1112-008;1112-005
 O|To supervise staff, direct policy and strategy development, and function as main representative of the organization, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:1,2,11,12,19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,17,18,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,9,10,11,12,15,16,17,18,19,20;N082:1,3,5,9,11,13,17,19;N104:1,3,5,9,13;N107:3
 D01|Represent the organization|Act as representative of the institution, company or organization to the outside world.
 D02|Coordinate government activities in foreign institutions|Coordinate the activities of the home country's government in foreign institutions, such as decentralized government services, resource management, policy management, and other government activities.
 D03|Represent national interests|Represent the national government's and industries' interests concerning various matters such as trade, human rights, development aid, environmental issues and other aspects of the political, economic or scientific cooperation.
 D04|Conduct financial audits|Evaluate and monitor the financial health, the operations and financial movements expressed in the financial statements of the company. Revise the financial records to ensure stewardship and governability.
-D05|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D05|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 D06|Perform project management|Manage and plan various resources, such as human resources, budget, deadline, results, and quality necessary for a specific project, and monitor the project's progress in order to achieve a specific goal within a set time and budget.
 D07|Build international relations|Build positive communication dynamics with organizations from different countries in order to build a cooperative relationship and optimize information exchange.
 D08|Apply diplomatic principles|Apply the processes involved in the creation of international treaties by conducting negotiations between representatives of different countries, protecting the home government's interests, and facilitating compromise.
@@ -1810,6 +1830,7 @@ K06|Trust of ministers, public servants and citizens, measured by survey or revi
 K07|Successors ready for key roles
 =1112-010|EXC|PUBL|~Minister or cabinet|1112-009;1111-006;1112-011|1112-012;1112-002;1213-002
 O|To head the administration of a ministry, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:13,14;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,9,10,13,14,15,16,17,18,19,20;N082:1,3,9,13,19;N104:1,3,5,7,9,11,13,15,17;N107:1
 D01|Run the administration of the ministry
 D02|Account for the ministry budget before the audit office
 D03|Advise the minister on policy options and risks
@@ -1901,6 +1922,7 @@ K06|Trust of ministers, public servants and citizens, measured by survey or revi
 K07|Successors ready for key roles
 =1112-011|EXC|PUBL|~Minister or cabinet|1112-013;1112-009;1112-006|1112-002;1112-008;1120-005;1213-002
 O|To lead a government agency or authority, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:11,12;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,9,10,11,12,15,16,17,18,19,20;N082:1,3,5,9,11,13,17,19;N104:3,5,7,9,13;N107:17
 D01|Lead the agency to its legal mandate
 D02|Agree performance targets with the ministry
 D03|Report results and accounts to the board and public
@@ -2002,6 +2024,7 @@ K06|Trust of ministers, public servants and citizens, measured by survey or revi
 K07|Successors ready for key roles
 =1112-012|SNR|PUBL|1112-010;1112-011|1112-002|1112-008;1112-005;1120-005
 O|To head the administration of a county or municipality, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:1,2;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,17,18,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,9,10,11,12,15,16,17,18,19,20;N082:1,3,11,13,19;N104:1,3,5,7,9,11,13,15,17;N107:1
 D01|Coordinate departments of the county or municipality
 D02|Keep records of the executive and carry its decisions through
 D03|Oversee public service rules across departments
@@ -2095,6 +2118,7 @@ K06|Trust of ministers, public servants and citizens, measured by survey or revi
 K07|Successors ready for key roles
 =1112-013|EXC|PUBL|~Minister or cabinet|1112-007;1112-006;1112-009|1349-025;1112-002;1112-008
 O|To lead a national or regional police service, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:9,10;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,9,10,11,12,15,16,17,18,19,20;N082:1,3,9,13,19;N104:1,5,9,11,17;N107:5,9
 D01|Set policing priorities and deploy commands
 D02|Oversee discipline, complaints and use of force
 D03|Report crime and safety results to government
@@ -2187,6 +2211,7 @@ K06|Trust of ministers, public servants and citizens, measured by survey or revi
 K07|Successors ready for key roles
 =1112-014|GOV|PUBL|~Citizens and the law that created the office|1113-001;1111-007;1113-002|~No direct reports, oversees through the council, house or board
 O|To organize and oversee public elections, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:1,2;N023:1,2,7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,15,16,17,18,19,20;N082:1,3,13,15,19;N104:5,7,9,11,17;N107:1
 D01|Register voters, parties and candidates
 D02|Plan polling stations, materials and staff
 D03|Announce verified results and settle election complaints
@@ -2267,6 +2292,7 @@ K06|Trust of ministers, public servants and citizens, measured by survey or revi
 K07|Successors ready for key roles
 =1113-001|GOV|PUBL|~Customary council and community|1113-002;1113-004;1113-003|~No direct reports, oversees through the council, house or board
 O|To lead a community under custom and settle local matters, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:1,2,5,6;N019:19,20;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N082:1,3,13,19;N104:5,9,11;N105:1,5,9,13,15,19;N107:1
 D01|Settle family, land and boundary disputes by custom
 D02|Call and chair community meetings
 D03|Represent the community before government
@@ -2347,6 +2373,7 @@ K06|Trust of elders, families and local authorities, measured by survey or revie
 K07|Successors ready for key roles
 =1113-002|GOV|PUBL|~Customary council and community|1113-004;1113-001;1111-007|~No direct reports, oversees through the council, house or board
 O|To represent a village, keep order and allocate shared resources, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:1,2,5,6,11,12,13,14;N019:19,20;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N082:1,3,13,19;N104:5,9,11;N105:1,3,5,9,19;N107:1
 D01|Allocate shared land and water fairly
 D02|Keep a list of households and newcomers
 D03|Mobilize the village for shared work
@@ -2427,6 +2454,7 @@ K06|Trust of elders, families and local authorities, measured by survey or revie
 K07|Successors ready for key roles
 =1113-003|GOV|PUBL|~Customary council and community|1113-001;1113-002;1113-004|~No direct reports, oversees through the council, house or board
 O|To hold a hereditary customary office over a people or area, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:1,2,5,6;N019:19,20;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N082:1,3,13,19;N104:5,9,11;N105:1,3,5,7,11;N107:7
 D01|Preside over ceremonies and customary courts
 D02|Appoint and guide lesser chiefs
 D03|Protect the heritage and unity of the people
@@ -2507,6 +2535,7 @@ K06|Trust of elders, families and local authorities, measured by survey or revie
 K07|Successors ready for key roles
 =1113-004|GOV|PUBL|~Customary council and community|1113-001;1113-002;1111-007|~No direct reports, oversees through the council, house or board
 O|To advise on custom, land and family disputes, in the lasting interest of the people served.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6,7,8,17,18;N019:19,20;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N082:1,3,13,19;N104:1,3,5;N105:1,5,9,13,19;N107:9
 D01|Advise the chief on custom and precedent
 D02|Hear family and land disputes with other elders
 D03|Teach customs to younger members
@@ -2587,6 +2616,7 @@ K06|Trust of elders, families and local authorities, measured by survey or revie
 K07|Successors ready for key roles
 =1114-001|MGT|SOCI|1344-004;1114-003|1114-005;1344-005|~The team assigned to the area
 O|To represent and act on behalf of special-interest groups such as trade unions, employer organizations, trade and industry associations, sports associations and humanitarian organizations, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,3,4,9,10,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:1,2,5,6,9,10,11,12,13,14,17,18,19,20;N032:1,2,5,6,19,20;N036:5,6,15,16,17,18;N039:13,14;N104:3,4,5,6,9,10;N105:5,6,7,8,11,12,13,14,15,16
 D01|Represent special-interest groups' members|Replace and speak for the members of special-interest groups in negotiations about policies, safety and working conditions.
 D02|Represent the organization|Act as representative of the institution, company or organization to the outside world.
 D03|Analyse issues|Examine social, economic or political aspects in order to deliver a report or briefing.
@@ -2686,6 +2716,7 @@ K06|Feedback from members, partner bodies and authorities
 K07|Team members with a current assessment and learning plan
 =1114-002|EXC|SOCI|~Elected board and general meeting of members|1114-004;1112-009;1114-003|1114-001;1114-005
 O|To lead a union and negotiate for its members, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:13,14;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,15,16,17,18,19,20;N036:19,20;N082:1,3,13,19;N104:1;N105:1,3,5,7,9
 D01|Negotiate pay and working conditions
 D02|Represent members in disputes
 D03|Organize elections, meetings and industrial action within the law
@@ -2766,6 +2797,7 @@ K06|Trust of members, partner bodies and authorities, measured by survey or revi
 K07|Successors ready for key roles
 =1114-003|EXC|SOCI|~Elected board and general meeting of members|1114-002;1114-004|1344-004;1114-005;1344-005;1114-001
 O|To lead a charity, foundation or non-governmental organization, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:19,20;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,9,10,11,12,15,16,17,18,19,20;N036:15,16;N082:1,3,13,19;N104:5,7,9;N105:5,9,11,13,15
 D01|Lead programmes that serve the charity's purpose
 D02|Raise funds and report to donors
 D03|Answer to the board for results and accounts
@@ -2849,7 +2881,6 @@ G01|Interpret and explain policies, rules, regulations, or laws|The aim is to or
 G02|Review and analyse legislation, laws, or public policy and recommend changes to promote or support interests of the general population or special groups
 G03|Refer major policy matters to elected representatives for final decisions
 G04|Formulate policies and procedures related to fundraising programs
-G05|Produce films and other video products, regulate their distribution, and operate film library
 G06|@G1
 G07|@G2
 G08|@G3
@@ -2874,6 +2905,7 @@ K06|Trust of members, partner bodies and authorities, measured by survey or revi
 K07|Successors ready for key roles
 =1114-004|EXC|SOCI|~Elected board and general meeting of members|1114-002;1114-003|1114-001;1114-005
 O|To lead an association that represents businesses, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:5,6;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,9,10,11,12,15,16,17,18,19,20;N036:5,6;N082:1,3,13,19;N104:1;N105:1,3,5,7,9
 D01|Speak for member companies on law and policy
 D02|Organize member services, training and events
 D03|Prepare positions for collective bargaining
@@ -2954,6 +2986,7 @@ K06|Trust of members, partner bodies and authorities, measured by survey or revi
 K07|Successors ready for key roles
 =1114-005|MGT|SOCI|1114-003;1344-004|1114-001|~The team assigned to the area
 O|To run the organization and campaigns of a political party, so that member services, agreements and campaigns meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12,13,14;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:1,2,5,6,9,10,13,14,17,18;N032:1,2,5,6,19,20;N036:5,6,19,20;N039:13,14;N104:1,2;N105:1,2,3,4,5,6,7,8,9,10
 D01|Run party offices, membership and events
 D02|Organize election campaigns within the law
 D03|Prepare policy positions and candidate lists
@@ -3034,6 +3067,7 @@ K06|Feedback from members, partner bodies and authorities
 K07|Team members with a current assessment and learning plan
 =1114-006|GOV|SOCI|~General meeting of members or shareholders|~Others who hold the same office or do the same work nearby|~No direct reports, oversees through the council, house or board
 O|To lead the elected board of a cooperative, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N021:3,4;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,5,6,15,16,17,18,19,20;N036:17,18;N082:1,3,13,19;N104:9;N105:1,3,5,9,19
 D01|Chair board and general meetings of members
 D02|Oversee the manager, loans and share of surplus
 D03|Protect member interests in contracts and audits
@@ -3114,6 +3148,7 @@ K06|Trust of members, partner bodies and authorities, measured by survey or revi
 K07|Successors ready for key roles
 =1120-001|MGT|AGRI|1219-017;1120-007|1120-005|5164-015;5164-013;2250-004;2250-003;3240-007
 O|To coordinate and plan all activities of a zoo, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,3,4,5,6,7,8;N026:1,2,3,4,7,8,13,14,17,18,19,20;N027:1,2,5,6;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N089:1,2,3,4,7,8,9,10,15,16
 D01|Oversee animal management|Oversee all aspects of animal management.
 D02|Work effectively with animal-related organizations|Develop and sustain relationships with other organizations such as charities, government agencies, Non-Governmental Organizations and representative bodies, in relation to furthering animal health and welfare.
 D03|Organize zoological exhibitions|Organize zoological exhibitions and the display of live animals and zoological collections.
@@ -3198,7 +3233,8 @@ K05|Lower loss from slow decisions, overlapping units and idle capital than in t
 K06|Feedback from the board, investors, staff and regulators
 K07|Team members with a current assessment and learning plan
 =1120-002|EXC|GOVN|1120-009;~Board of directors|1120-004;1120-007;1120-008|1120-004;1211-007;1212-007;1330-004;1349-030
-O|To hold the highest ranking in a pyramidal corporate structure, so that the organization stays trusted, sound and ready for the future.
+O|To lead the whole organization, set its direction with the board, and answer for its results, people, reputation and lawful conduct.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:3,4,13,14,19,20;N026:1,2,3,4,5,6,9,10,13,14,17,18,19,20;N028:5,6,9,10;N029:3,4,15,16;N030:1,2,3,4,11,12,15,16,17,18,19,20;N032:3,4,5,6,19,20;N036:5,6,19,20;N038:5,6,11,12,13,14;N039:3,4,7,8,9,10;N043:7,8,17,18,19,20;N082:1,3,11,13,19
 D01|Integrate shareholders' interests in business plans|Listen to the perspectives, interests, and vision of the owners of the company in order to translate those guidelines into pragmatic business actions and plans.
 D02|Shape corporate culture|Observe and define the elements in the corporate culture of a company in order to reinforce, integrate and shape further the codes, values, beliefs and behaviours aligned with the company's aims.
 D03|Lead managers of company departments|Collaborate and guide the managers of the departments of a company in terms of the objectives of the company, the actions, and expectations required from their managerial scope.
@@ -3210,14 +3246,20 @@ D08|Interpret financial statements|Read, understand, and interpret the key lines
 D09|Analyse financial performance of a company|Analyse the performance of the company in financial matters in order to identify improvement actions that could increase profit, based on accounts, records, financial statements and external information of the market.
 D10|Define the corporate structure|Study different company structures and define that one that best represent the interest and goals of the company. Decide among horizontal, functional, or product structures, and managerial independency in the case of multinationals.
 D11|Disseminate general corporate information|Answer questions, resolve doubts, and solve inquiries in regard to general institutional and corporate information such as program rules, regulations and procedures. Assist with information to both, employees and public at large.
+D12|Set direction and yearly goals|Agree with owners where the organization goes, turn it into a few clear goals and explain them until every team knows its part.
+D13|Lead the management team|Hold regular meetings with facts and decisions, give clear mandates and deal with conflict between departments early.
+D14|Decide where money and people go|Compare requests with the goals, choose openly and stop work that no longer serves them.
+D15|Review results every month|Look at customers, people, quality, cost and cash together, ask for causes and agree corrections with a date.
+D16|Build and keep the trust of owners, staff and authorities|Report good and bad news early, keep promises and act the same way in public and in private.
+D17|Prepare successors for key posts|Know who could step in tomorrow and in three years, and give them tasks in which they can grow.
 X01|Business process modelling|The tools, methods and notations such as Business Process Model and Notation (BPMN) and Business Process Execution Language (BPEL), used to describe and analyse the characteristics of a business process and model its further development.
 X02|Marketing management|The academic discipline and function in an organization which focuses on the market research, market development, and the creation of marketing campaigns to raise awareness on the company's services and products.
 X03|Financial statements|The set of financial records disclosing the financial position of a company at the end of a set period or of the accounting year.
 X04|Financial management|The field of finance that concerns the practical process analysis and tools for designating financial resources. It encompasses the structure of businesses, the investment sources, and the value increase of corporations due to managerial decision-making.
 X05|Company policies|The set of rules that govern the activity of a company.
 X06|Business law|The field of law concerned with the trade and commerce activities of businesses and private persons and their legal interactions. This relates to numerous legal disciplines, including tax and employment law.
-S01|Implement airport emergency plans|Design and execute the plan to ensure full implementation of emergency procedures during any crisis or disaster situations. During development of the plan, envision the way crew members should work together during preventative, and actual emergency situations.
-S02|Identify airport safety hazards|Spot threats related to security at the airport and apply procedures to counteract them in a quick, safe, and efficient way.
+X07|Corporate governance|Duties of owners, board and management, delegation of authority, conflicts of interest and reporting.
+X08|Organizational leadership|How structure, culture, reward and example shape the way people work.
 S03|@S1
 S04|@S2
 S05|@S3
@@ -3273,7 +3315,6 @@ N03|@N3
 N04|@N4
 N05|@GOVN
 G01|Develop organizational policies|Develop and supervise the implementation of policies aimed at documenting and detailing the procedures for the operations of the organization in the lights of its strategic planning.
-G02|Apply airport standards and regulations
 G03|@G1
 G04|@G2
 G05|@G3
@@ -3299,6 +3340,7 @@ K06|Trust of the board, investors, staff and regulators, measured by survey or r
 K07|Successors ready for key roles
 =1120-003|EXC|TRAN|1120-002;1120-007|1120-004;1120-008;1330-004;1211-007|1324-001;1324-095;1120-012;1120-001
 O|To lead a group of airport directors who are responsible for all areas of the airport, creating lasting value for owners, staff and society.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:3,4,15,16,19,20;N026:1,2,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N028:5,6,9,10;N029:3,4,15,16;N030:1,2,3,4,11,12,15,16,17,18,19,20;N032:3,4;N036:19,20;N038:5,6;N039:3,4,13,14,17,18;N043:7,8,13,14;N082:1,3,9,13,19
 D01|Direct airport subcontractors|Direct the work of consulting architects, engineers and related subcontractors. Establish project schedules and cost estimates, and communicate developments to senior management.
 D02|Compile airport certification manuals|Compose and keep up-to-date airport certification manuals; provide exhaustive information on airport facilities, equipment and procedures.
 D03|Monitor airport service performance|Assess the day-to-day service quality delivered by the different departments of an air transport operator to its customers. Short- and long-term summaries of this information provide a vital input to the company.
@@ -3394,7 +3436,8 @@ K05|Lower loss from slow decisions, overlapping units and idle capital across th
 K06|Trust of the board, investors, staff and regulators, measured by survey or review
 K07|Successors ready for key roles
 =1120-004|EXC|GOVN|1120-002;1120-007|1120-008;1120-003;1330-004;1211-007|1219-017;1324-086;1324-094;1322-001
-O|To ensure that the daily operations of the company run smoothly, so that the organization stays trusted, sound and ready for the future.
+O|To turn the strategy into daily work across all operating units, so that output, service, cost, quality and safety meet what was agreed.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:3,4,19,20;N026:1,2,3,4,5,6,7,8,9,10,13,14,17,18,19,20;N028:5,6,9,10;N029:7,8,15,16;N030:1,2,3,4,9,10,11,12,15,16,17,18,19,20;N032:3,4,5,6;N036:5,6,19,20;N038:5,6,11,12,13,14;N039:3,4,7,8,9,10;N043:5,6,7,8,19,20;N082:1,3,11,13,19
 D01|Collaborate in company's daily operations|Collaborate and perform hands-on work with other departments, managers, supervisors, and workers in different aspects of the business from preparing accounting reports, envisioning the marketing campaigns up to having contact with clients.
 D02|Ensure lawful business operations|Comply with legislation in the daily operations of a company.
 D03|Lead managers of company departments|Collaborate and guide the managers of the departments of a company in terms of the objectives of the company, the actions, and expectations required from their managerial scope.
@@ -3403,15 +3446,21 @@ D05|Conclude business agreements|Negotiate, revise, and sign mercantile and busi
 D06|Establish collaborative relations|Establish a connection between organizations or individuals which may benefit from communicating with one another in order to facilitate an enduring positive collaborative relationship between both parties.
 D07|Track key performance indicators|Identify the quantifiable measures that a company or industry uses to gauge or compare performance in terms of meeting their operational and strategic goals, using preset performance indicators.
 D08|Interpret financial statements|Read, understand, and interpret the key lines and indicators in financial statements. Extract the most important information from financial statements depending on the needs and integrate this information in the development of the department's plans.
-D09|Analyse business plans|Analyse the formal statements from businesses which outline their business goals and the strategies they set in place to meet them, in order to assess the feasibility of the plan and verify the business' ability to meet external requirements such as the repayment of a loan or return of investments.
+D09|Analyse business plans|Test goals, figures and assumptions against facts, and say what has to change before money is committed.
 D10|Develop professional network|Reach out to and meet up with people in a professional context.
 D11|Define the corporate structure|Study different company structures and define that one that best represent the interest and goals of the company. Decide among horizontal, functional, or product structures, and managerial independency in the case of multinationals.
+D12|Plan capacity against demand|Compare orders or bookings with people, equipment and supplies for weeks ahead, and solve gaps before they are felt.
+D13|Remove obstacles between departments|Follow the work from request to delivery, find where it waits and settle who decides.
+D14|Agree and follow service levels|Say clearly what is delivered, when and at what quality, measure it and discuss it with the users.
+D15|Prepare for disturbance|Know what could stop the work, have a second way ready and practise it with the team.
 X01|Operations management|The backend business functions that are implemented with the aim of achieving the high efficiency and profitability within an organization.
 X02|Marketing management|The academic discipline and function in an organization which focuses on the market research, market development, and the creation of marketing campaigns to raise awareness on the company's services and products.
 X03|Business process modelling|The tools, methods and notations such as Business Process Model and Notation (BPMN) and Business Process Execution Language (BPEL), used to describe and analyse the characteristics of a business process and model its further development.
 X04|Financial statements|The set of financial records disclosing the financial position of a company at the end of a set period or of the accounting year.
 X05|Company policies|The set of rules that govern the activity of a company.
 X06|Lean manufacturing|Lean manufacturing is a methodology that focuses on minimizing waste within manufacturing systems while simultaneously maximizing productivity.
+X07|Process improvement methods|Mapping of processes, root cause analysis, waste reduction and control of results.
+X08|Business continuity|Critical activities, recovery times, fallback methods and exercises.
 S01|@S1
 S02|@S2
 S03|@S3
@@ -3488,6 +3537,7 @@ K06|Trust of the board, investors, staff and regulators, measured by survey or r
 K07|Successors ready for key roles
 =1120-005|MGT|PUBL|1112-012;1112-011|1112-008;1120-001|~The team assigned to the area
 O|To supervise the operations of a public employment agency, so that the strategy, results and long-term value of the organization meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:7,8,17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N047:1,2;N051:11,12,13,14,17,18;N104:1,2,3,4,5,6,9,10,11,12
 D01|Negotiate employment agreements|Find agreements between employers and potential employees on salary, working conditions and non-statutory benefits.
 D02|Promote gender equality in business contexts|Raise awareness and campaign for the equalization between the sexes by the assessment of their participation in the position and the activities carried out by companies and businesses at large.
 D03|Coordinate operational activities|Synchronize activities and responsibilities of the operational staff to ensure that the resources of an organization are used most efficiently in pursuit of the specified objectives.
@@ -3579,6 +3629,7 @@ K06|Feedback from the board, investors, staff and regulators
 K07|Team members with a current assessment and learning plan
 =1120-006|EXC|GOVN|~Lenders, partners and the law, as owner|1120-011;1120-008;1120-002;1330-004|1120-012
 O|To create innovative products or service models to tackle social and environmental challenges, pursuing through their profits a social mission that benefits a wider community or the environment, and be accountable for strategy, risk and results.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,15,16,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N036:13,14;N037:1,2,7,8,11,12;N082:1,3,13,19;N105:1,5,7,9,13,15,19
 D01|Create social alliances|Build cross-sector long-term relationships with stakeholders (from public, private or non-profit sector) to achieve common goals and address common societal challenges through their joint capabilities.
 D02|Monitor social impact|Monitor the practices of organizations and companies with regard to ethics and impact on the larger community.
 D03|Assume responsibility for the management of a business|Adopt and assume the responsibility that entails running a business, prioritising the interest of its owners, the societal expectation, and the welfare of employees.
@@ -3674,28 +3725,29 @@ K05|Lower loss from slow decisions, overlapping units and idle capital across th
 K06|Trust of the board, investors, staff and regulators, measured by survey or review
 K07|Successors ready for key roles
 =1120-007|EXC|GOVN|1120-009;~Board of directors|1120-008;1120-002;1120-004|1219-017;1211-006;1212-002;1221-013;1349-030
-O|To direct a whole company and answer to its board, so that the organization stays trusted, sound and ready for the future.
+O|To direct the whole company on behalf of its board, and answer for growth, profit, people and lawful conduct.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:3,4,19,20;N026:1,2,3,4,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:7,8,15,16;N030:1,2,3,4,11,12,15,16,17,18,19,20;N032:3,4,5,6,19,20;N036:9,10;N038:13,14;N039:13,14,17,18;N043:1,2,19,20;N082:1,3,9,13,17,19
 D01|Carry out the strategy set by the board
 D02|Direct the executive team and allocate capital
 D03|Report company performance to the board
-D04|Direct, plan, or implement policies, objectives, or activities of organizations or businesses to ensure continuing operations|The aim is to maximize returns on investments, or to increase productivity.
-D05|Implement corrective action plans|The aim is to solve organizational or departmental problems.
 D06|Direct or coordinate activities of businesses or departments concerned|Direct or coordinate activities of businesses or departments concerned with production, pricing, sales, or distribution of products.
 D07|Direct human resources activities|Examples are the approval of human resource plans or activities, the selection of directors or other high-level staff, or establishment or organization of major departments.
 D08|Appoint department heads or managers and assign or delegate responsibilities to them
-D09|Establish departmental responsibilities and coordinate functions among departments and sites
 D10|Serve as liaisons between organizations, shareholders, and outside organizations
-D11|Preside over, or serve on, boards of directors, management committees, or other governing boards
-D12|Attend and participate in meetings of municipal councils or council committees
-D13|Organize or approve promotional campaigns
-D14|Nominate citizens to boards or commissions
-D15|Conduct or direct investigations or hearings|The aim is to resolve complaints or violations of laws, or testify at such hearings.
-D16|Prepare bylaws approved by elected officials, and ensure that bylaws are enforced
+D17|Set direction and yearly goals|Agree with owners where the organization goes, turn it into a few clear goals and explain them until every team knows its part.
+D18|Lead the management team|Hold regular meetings with facts and decisions, give clear mandates and deal with conflict between departments early.
+D19|Decide where money and people go|Compare requests with the goals, choose openly and stop work that no longer serves them.
+D20|Review results every month|Look at customers, people, quality, cost and cash together, ask for causes and agree corrections with a date.
+D21|Build and keep the trust of owners, staff and authorities|Report good and bad news early, keep promises and act the same way in public and in private.
+D22|Prepare successors for key posts|Know who could step in tomorrow and in three years, and give them tasks in which they can grow.
 X01|Company policies|The set of rules that govern the activity of a company.
 X02|Financial statements|The set of financial records disclosing the financial position of a company at the end of a set period or of the accounting year.
 X03|Marketing management|The academic discipline and function in an organization which focuses on the market research, market development, and the creation of marketing campaigns to raise awareness on the company's services and products.
 X04|Financial management|The field of finance that concerns the practical process analysis and tools for designating financial resources. It encompasses the structure of businesses, the investment sources, and the value increase of corporations due to managerial decision-making.
 X05|Business process modelling|The tools, methods and notations such as Business Process Model and Notation (BPMN) and Business Process Execution Language (BPEL), used to describe and analyse the characteristics of a business process and model its further development.
+X06|Corporate governance|Duties of owners, board and management, delegation of authority, conflicts of interest and reporting.
+X07|Strategy and business planning|Analysis of market, strengths and risks, setting of goals, business models and follow-up of results.
+X08|Organizational leadership|How structure, culture, reward and example shape the way people work.
 S01|@S1
 S02|@S2
 S03|@S3
@@ -3706,7 +3758,6 @@ Q02|@Q2
 Q03|@Q3
 Q04|@Q4
 Q05|@GOVN
-V01|Deliver speeches, write articles, or present information at meetings or conventions to promote services, exchange ideas, or accomplish objectives
 V02|@V1
 V03|@V2
 V04|@V3
@@ -3714,8 +3765,6 @@ V05|@V4
 C01|Direct or coordinate an organization's financial or budget activities|The aim is to fund operations, maximize investments, or increase efficiency.
 C02|Prepare budgets for approval|Examples are those for funding or implementation of programs.
 C03|Coordinate the development or implementation of budgetary control systems, record-keeping systems, or other administrative control processes
-C04|Make presentations to legislative or other government committees regarding policies, programs, or budgets
-C05|Administer programs for selection of sites, construction of buildings, or provision of equipment or supplies
 C06|@C1
 C07|@C2
 C08|@C3
@@ -3752,8 +3801,6 @@ N03|@N3
 N04|@N4
 N05|@GOVN
 G01|Interpret and explain policies, rules, regulations, or laws|The aim is to organizations, government or corporate officials, or individuals.
-G02|Review and analyse legislation, laws, or public policy and recommend changes to promote or support interests of the general population or special groups
-G03|Refer major policy matters to elected representatives for final decisions
 G04|@G1
 G05|@G2
 G06|@G3
@@ -3775,24 +3822,24 @@ K05|Lower loss from slow decisions, overlapping units and idle capital across th
 K06|Trust of the board, investors, staff and regulators, measured by survey or review
 K07|Successors ready for key roles
 =1120-008|EXC|GOVN|1120-002;1120-007|1120-004;1120-003;1330-004;1211-007|1321-018;1211-006;1221-006;1212-002
-O|To manage all activities of a company, country or business unit, creating lasting value for owners, staff and society.
+O|To run a company, country or business unit as a whole, balancing customers, people, cost and long-term health of the business.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:3,4,13,14,19,20;N026:1,2,5,6,7,8,9,10,11,12,13,14,19,20;N028:5,6,9,10;N029:1,2,15,16;N030:1,2,3,4,9,10,15,16,17,18,19,20;N032:3,4,17,18,19,20;N036:5,6;N038:7,8,11,12,13,14;N039:3,4,5,6,17,18;N043:1,2,13,14,17,18;N082:1,3,9,13,19
 D01|Direct all functions of the business unit
 D02|Set yearly targets and review them each month
 D03|Decide on people, investment and pricing within limits
-D04|Direct and coordinate activities of businesses or departments concerned|Direct and coordinate activities of businesses or departments concerned with the production, pricing, sales, or distribution of products.
-D05|Direct administrative activities directly related to making products or providing services
-D06|Monitor suppliers to ensure|Monitor suppliers to ensure that they efficiently and effectively provide needed goods or services within budgetary limits.
-D07|Manage the movement of goods into and out of production facilities|The aim is to ensure efficiency, effectiveness, or sustainability of operations.
-D08|Set prices or credit terms for goods or services|The work is based on forecasts of customer demand.
-D09|Perform sales floor work|Examples are greeting or assisting customers, stocking shelves, or taking inventory.
-D10|Direct non-merchandising departments of businesses|Examples are advertising or purchasing.
-D11|Plan store layouts or design displays
-D12|Recommend locations for new facilities, or oversee the remodeling or renovating of current facilities
+D13|Set direction and yearly goals|Agree with owners where the organization goes, turn it into a few clear goals and explain them until every team knows its part.
+D14|Lead the management team|Hold regular meetings with facts and decisions, give clear mandates and deal with conflict between departments early.
+D15|Decide where money and people go|Compare requests with the goals, choose openly and stop work that no longer serves them.
+D16|Review results every month|Look at customers, people, quality, cost and cash together, ask for causes and agree corrections with a date.
+D17|Build and keep the trust of owners, staff and authorities|Report good and bad news early, keep promises and act the same way in public and in private.
+D18|Prepare successors for key posts|Know who could step in tomorrow and in three years, and give them tasks in which they can grow.
 X01|Company policies|The set of rules that govern the activity of a company.
 X02|Business management principles|Principles governing business management methods such as strategy planning, methods of efficient production, people and resources coordination.
 X03|Marketing management|The academic discipline and function in an organization which focuses on the market research, market development, and the creation of marketing campaigns to raise awareness on the company's services and products.
 X04|Financial management|The field of finance that concerns the practical process analysis and tools for designating financial resources. It encompasses the structure of businesses, the investment sources, and the value increase of corporations due to managerial decision-making.
-X05|Market entry planning|The processes contained in the pursuit of entering a new market such as researching the market, segmentation, defining the target groups, and developing a viable financial business model to approach the market.
+X06|Corporate governance|Duties of owners, board and management, delegation of authority, conflicts of interest and reporting.
+X07|Strategy and business planning|Analysis of market, strengths and risks, setting of goals, business models and follow-up of results.
+X08|Organizational leadership|How structure, culture, reward and example shape the way people work.
 S01|@S1
 S02|@S2
 S03|@S3
@@ -3832,7 +3879,6 @@ B02|@B2
 B03|@B3
 B04|@B4
 P01|Prepare staff work schedules and assign specific duties
-P02|Perform personnel functions|Examples are selection, training, or evaluation.
 P03|Establish or implement departmental policies, goals, objectives, or procedures in conjunction with board members, organization officials, or staff members
 P04|@P1
 P05|@P2
@@ -3866,7 +3912,8 @@ K05|Lower loss from slow decisions, overlapping units and idle capital across th
 K06|Trust of the board, investors, staff and regulators, measured by survey or review
 K07|Successors ready for key roles
 =1120-009|GOV|GOVN|~General meeting of members or shareholders|1120-010|1120-002;2619-013;1213-016
-O|To lead the board of directors, and be accountable for strategy, risk and results.
+O|To lead the board, make sure that it asks the right questions, and keep the chief executive answerable for strategy, risk and results.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:3,4,19,20;N026:1,2,3,4,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:1,2,15,16;N030:1,2,3,4,11,12,15,16,17,18,19,20;N032:3,4,19,20;N036:9,10;N038:3,4;N039:13,14;N043:17,18;N082:1,3,13,17,19
 D01|Set the agenda of the board and chair its meetings
 D02|Lead the appointment and review of the chief executive
 D03|Represent shareholders and the board to outside parties
@@ -3875,11 +3922,16 @@ D05|Review strategy, risk and succession with the chief executive
 D06|Settle differences between directors
 D07|Lead the annual meeting of shareholders
 D08|Protect the independence of audit and control
+D09|Approve strategy, budget and large commitments|Read the papers beforehand, ask for alternatives and record the reasons for each decision.
+D10|Hold management to account|Compare results with what was promised, ask for causes and follow agreed actions to the end.
+D11|Declare and manage conflicts of interest|State personal interests before a matter is discussed, and leave the room where the rules require it.
 X01|Company policies|The set of rules that govern the activity of a company.
 X02|Financial statements|The set of financial records disclosing the financial position of a company at the end of a set period or of the accounting year.
 X03|Marketing management|The academic discipline and function in an organization which focuses on the market research, market development, and the creation of marketing campaigns to raise awareness on the company's services and products.
 X04|Financial management|The field of finance that concerns the practical process analysis and tools for designating financial resources. It encompasses the structure of businesses, the investment sources, and the value increase of corporations due to managerial decision-making.
 X05|Business process modelling|The tools, methods and notations such as Business Process Model and Notation (BPMN) and Business Process Execution Language (BPEL), used to describe and analyse the characteristics of a business process and model its further development.
+X06|Corporate governance|Duties of directors, committees, delegation of authority, minutes and relations with owners.
+X07|Audit, control and enterprise risk|How assurance works, what controls can and cannot do, and how risks are rated and reported.
 S01|@S1
 S02|@S2
 S03|@S3
@@ -3946,7 +3998,8 @@ K05|Lower loss from slow decisions, overlapping units and idle capital across th
 K06|Trust of the board, investors, staff and regulators, measured by survey or review
 K07|Successors ready for key roles
 =1120-010|GOV|GOVN|~General meeting of members or shareholders|1120-009|1120-002;2619-013;1213-016
-O|To oversee a company from its board without managing it, creating lasting value for owners, staff and society.
+O|To give independent judgement on strategy, performance, risk and people from the board, without taking part in daily management.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:7,8,9,10,11,12,15,16,19,20;N024:15,16,19,20;N026:1,2,3,4,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:1,2,15,16;N030:1,2,3,4,11,12,13,14,15,16,17,18,19,20;N032:19,20;N036:9,10;N038:3,4;N039:13,14;N043:1,2,17,18;N082:1,3,13,17,19
 D01|Question strategy, risk and performance at board level
 D02|Serve on audit, pay or risk committees
 D03|Give independent judgement on conflicts of interest
@@ -3955,11 +4008,16 @@ D05|Test assumptions behind major investments
 D06|Review pay and succession of executives
 D07|Watch related-party transactions
 D08|Speak with auditors without management present
+D09|Approve strategy, budget and large commitments|Read the papers beforehand, ask for alternatives and record the reasons for each decision.
+D10|Hold management to account|Compare results with what was promised, ask for causes and follow agreed actions to the end.
+D11|Declare and manage conflicts of interest|State personal interests before a matter is discussed, and leave the room where the rules require it.
 X01|Company policies|The set of rules that govern the activity of a company.
 X02|Financial management|The field of finance that concerns the practical process analysis and tools for designating financial resources. It encompasses the structure of businesses, the investment sources, and the value increase of corporations due to managerial decision-making.
 X03|Marketing management|The academic discipline and function in an organization which focuses on the market research, market development, and the creation of marketing campaigns to raise awareness on the company's services and products.
 X04|Financial statements|The set of financial records disclosing the financial position of a company at the end of a set period or of the accounting year.
 X05|Business process modelling|The tools, methods and notations such as Business Process Model and Notation (BPMN) and Business Process Execution Language (BPEL), used to describe and analyse the characteristics of a business process and model its further development.
+X06|Corporate governance|Duties of directors, committees, delegation of authority, minutes and relations with owners.
+X07|Audit, control and enterprise risk|How assurance works, what controls can and cannot do, and how risks are rated and reported.
 S01|@S1
 S02|@S2
 S03|@S3
@@ -4026,28 +4084,23 @@ K05|Lower loss from slow decisions, overlapping units and idle capital across th
 K06|Trust of the board, investors, staff and regulators, measured by survey or review
 K07|Successors ready for key roles
 =1120-011|EXC|GOVN|~Lenders, partners and the law, as owner|1120-006;1120-008;1120-007;1330-004|5163-004;1120-012
-O|To start, own and direct a business, and be accountable for strategy, risk and results.
+O|To start, own and direct a business that serves its customers, pays its people and stays sound.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:3,4,19,20;N026:1,2,3,4,5,6,9,10,13,14,19,20;N028:5,6,9,10;N029:13,14,15,16;N030:1,2,3,4,11,12,15,16,17,18,19,20;N032:3,4,17,18,19,20;N036:5,6;N038:1,2,11,12,13,14;N039:9,10,13,14,17,18;N043:1,2,13,14,15,16;N082:1,3,9,13,19
 D01|Decide what the business sells and to whom
 D02|Raise money and manage cash day by day
 D03|Hire staff and agree terms with customers and suppliers
-D04|Direct and coordinate activities of businesses or departments concerned|Direct and coordinate activities of businesses or departments concerned with the production, pricing, sales, or distribution of products.
-D05|Direct administrative activities directly related to making products or providing services
-D06|Monitor suppliers to ensure|Monitor suppliers to ensure that they efficiently and effectively provide needed goods or services within budgetary limits.
-D07|Manage the movement of goods into and out of production facilities|The aim is to ensure efficiency, effectiveness, or sustainability of operations.
-D08|Set prices or credit terms for goods or services|The work is based on forecasts of customer demand.
-D09|Perform sales floor work|Examples are greeting or assisting customers, stocking shelves, or taking inventory.
-D10|Direct non-merchandising departments of businesses|Examples are advertising or purchasing.
-D11|Plan store layouts or design displays
-D12|Recommend locations for new facilities, or oversee the remodeling or renovating of current facilities
-D13|Direct and coordinate activities involving sales of manufactured products, services, commodities, real estate, or other subjects of sale
-D14|Confer or consult with department heads|The aim is to plan advertising services and to secure information on equipment and customer specifications.
-D15|Visit franchised dealers to stimulate interest|Visit franchised dealers to stimulate interest in establishment or expansion of leasing programs.
-D16|Represent company at trade association meetings to promote products
+D17|Set direction and yearly goals|Agree with owners where the organization goes, turn it into a few clear goals and explain them until every team knows its part.
+D18|Lead the management team|Hold regular meetings with facts and decisions, give clear mandates and deal with conflict between departments early.
+D19|Decide where money and people go|Compare requests with the goals, choose openly and stop work that no longer serves them.
+D20|Review results every month|Look at customers, people, quality, cost and cash together, ask for causes and agree corrections with a date.
+D21|Build and keep the trust of owners, staff and authorities|Report good and bad news early, keep promises and act the same way in public and in private.
+D22|Prepare successors for key posts|Know who could step in tomorrow and in three years, and give them tasks in which they can grow.
 X01|Corporate social responsibility|The handling or managing of business processes in a responsible and ethical manner considering the economic responsibility towards shareholders as equally important as the responsibility towards environmental and social stakeholders.
-X02|Crowdfunding|The process of collecting money via internet to fund a project or a business, using digital strategies to collect small amounts of money from a large group of contributors.
-X03|Philanthropy|The private activities supporting social causes on a large scale, often by donating large sums of money. These donations are usually made by wealthy individuals to a range of organizations to help them in their activities.
 X04|Business management principles|Principles governing business management methods such as strategy planning, methods of efficient production, people and resources coordination.
 X05|Digital marketing techniques|The marketing techniques used on the web to reach and engage with stakeholders, customers and clients.
+X06|Corporate governance|Duties of owners, board and management, delegation of authority, conflicts of interest and reporting.
+X07|Strategy and business planning|Analysis of market, strengths and risks, setting of goals, business models and follow-up of results.
+X08|Organizational leadership|How structure, culture, reward and example shape the way people work.
 S01|@S1
 S02|@S2
 S03|@S3
@@ -4086,13 +4139,11 @@ R03|@R3
 R04|@R4
 B01|Resolve customer complaints regarding sales and service
 B02|Monitor customer preferences to determine focus of sales efforts
-B03|Confer with potential customers regarding equipment needs, and advise customers on types of equipment to purchase
 B04|@B1
 B05|@B2
 B06|@B3
 B07|@B4
 P01|Prepare staff work schedules and assign specific duties
-P02|Perform personnel functions|Examples are selection, training, or evaluation.
 P03|Establish or implement departmental policies, goals, objectives, or procedures in conjunction with board members, organization officials, or staff members
 P04|Oversee regional and local sales managers and their staffs
 P05|Plan and direct staffing, training, and performance evaluations|The aim is to develop and control sales and service programs.
@@ -4108,7 +4159,6 @@ N04|@N3
 N05|@N4
 N06|@GOVN
 G01|Review operational records and reports|The aim is to project sales and determine profitability.
-G02|Advise dealers and distributors on policies and operating procedures|The aim is to ensure functional effectiveness of business.
 G03|Direct, coordinate, and review sales and service accounting and record-keeping|Direct, coordinate, and review sales and service accounting and record-keeping, as well as receiving and shipping.
 G04|@G1
 G05|@G2
@@ -4131,28 +4181,25 @@ K05|Lower loss from slow decisions, overlapping units and idle capital across th
 K06|Trust of the board, investors, staff and regulators, measured by survey or review
 K07|Successors ready for key roles
 =1120-012|SNR|GOVN|1120-002;1120-007|1349-030;1219-017|3341-007;1219-006;1219-001;2622-001;1213-008
-O|To coordinate the priorities and office of a chief executive, and be accountable for strategy, risk and results.
+O|To keep the priorities, meetings and decisions of the chief executive in order, and see that what was decided is carried out.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N013:5,6,7,8,17,18;N016:15,16;N017:5,6;N019:19,20;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N027:5,6,7,8;N028:5,6,9,10;N029:1,2,7,8,15,16;N030:1,2,3,4,9,10,11,12,15,16,17,18,19,20;N031:1,2,13,14,15,16;N082:1,3,13,19
 D01|Set priorities and meetings of the chief executive
 D02|Follow decisions through to completion
 D03|Prepare briefings and settle matters between departments
 D04|Manage and maintain executives' schedules
-D05|Make travel arrangements for executives
-D06|Prepare invoices, reports, memos, letters, financial statements, and other documents|Use word processing, spreadsheet, database, or presentation software.
-D07|Coordinate and direct office services|Examples are records, departmental finances, budget preparation, personnel issues, and housekeeping, to aid executives.
-D08|Answer phone calls and direct calls|The aim is to appropriate parties or take messages.
-D09|Prepare responses to correspondence containing routine inquiries
-D10|Open, sort, and distribute incoming correspondence|Examples are faxes and email.
 D11|Prepare agendas and make arrangements|Examples are coordinating catering for luncheons, for committee, board, and other meetings.
-D12|Conduct research, compile data, and prepare papers|Conduct research, compile data, and prepare papers for consideration and presentation by executives, committees, and boards of directors.
-D13|Perform general office duties|Examples are ordering supplies, maintaining records management database systems, and performing basic bookkeeping work.
-D14|Provide clerical support to other departments
-D15|Process payroll information
-D16|Meet with individuals, special interest groups, and others|Meet with individuals, special interest groups, and others on behalf of executives, committees, and boards of directors.
+D17|Prepare meetings and decisions of the leaders|Collect facts, options and views beforehand, and make sure that the right people are in the room.
+D18|Follow what was decided|Keep one list with owner and date, ask early about delays and report what is stuck.
+D19|Lead special tasks for the chief executive|Clarify the aim, bring the departments together and hand over a finished result.
+D20|Guard confidential matters|Limit who knows, store papers safely and speak only for the office when asked to.
+D21|Judge what needs the chief executive|Solve what others can settle, and bring forward what is urgent, large or sensitive.
 X01|Company policies|The set of rules that govern the activity of a company.
 X02|Financial management|The field of finance that concerns the practical process analysis and tools for designating financial resources. It encompasses the structure of businesses, the investment sources, and the value increase of corporations due to managerial decision-making.
 X03|Financial statements|The set of financial records disclosing the financial position of a company at the end of a set period or of the accounting year.
 X04|Marketing management|The academic discipline and function in an organization which focuses on the market research, market development, and the creation of marketing campaigns to raise awareness on the company's services and products.
 X05|Business process modelling|The tools, methods and notations such as Business Process Model and Notation (BPMN) and Business Process Execution Language (BPEL), used to describe and analyse the characteristics of a business process and model its further development.
+X06|Executive office management|Agendas, briefings, follow-up, protocol and use of time.
+X07|Coordination across departments|Mandates, conflicts of priority, influence without authority and clear messages.
 S01|@S1
 S02|@S2
 S03|@S3
@@ -4187,15 +4234,11 @@ R03|@R1
 R04|@R2
 R05|@R3
 R06|@R4
-B01|Greet visitors and determine whether they should be given access|The aim is to specific individuals.
 B02|@B1
 B03|@B2
 B04|@B3
 B05|@B4
-P01|Supervise and train other clerical staff and arrange for employee training|This is done by scheduling training or organizing training material.
 P02|Confer with personnel concerned|The aim is to ensure successful functioning of newly implemented systems or procedures.
-P03|Interview personnel and conduct on-site observation|The aim is to ascertain unit functions, work performed, and methods, equipment, and personnel used.
-P04|Prepare manuals and train workers|Prepare manuals and train workers in use of new forms, reports, procedures or equipment, according to organizational policy.
 P05|@P1
 P06|@P2
 P07|@P3
@@ -4206,9 +4249,6 @@ N02|@N2
 N03|@N3
 N04|@N4
 N05|@GOVN
-G01|File and retrieve corporate documents, records, and reports
-G02|Read and analyse incoming memos, submissions, and reports|The aim is to determine their significance and plan their distribution.
-G03|Attend meetings to record minutes
 G04|Interpret administrative and operating policies and procedures
 G05|Set up and oversee administrative policies and procedures
 G06|@G1

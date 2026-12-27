@@ -3,6 +3,9 @@ import { Copy, GitBranch, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { Alert, Field, SelectField } from '../components/ui';
 import { Button, Spinner, useLoad } from '../admin/kit';
+import { roleCall } from './RolePicker';
+import { SkillGroups } from './RoleSkills';
+import type { ProfileView } from '../shared/roleProfile';
 import { adoptSkillCodes, type SkillSourceRole } from './skillAdoption';
 
 interface Skill {
@@ -13,9 +16,20 @@ interface Skill {
     description: string;
 }
 
+/** The core skills that the universal roles of this job role ask for, added with one tap. */
+function UniversalSkills({ roles, value, available, onAdd }: { roles: Array<{ code: string; name: string }>; value: string[]; available: Set<string>; onAdd: (codes: string[]) => void }) {
+    const { data, error } = useLoad(async () => (await Promise.all(roles.map((r) => roleCall<{ profile: ProfileView | null }>('profile', { code: r.code, localOnly: true })))).flatMap((x) => x.profile?.skills ?? []), [roles.map((r) => r.code).join()]), [open, setOpen] = useState(false);
+    const all = Array.from(new Map((data ?? []).map((s) => [s.code, s])).values()).filter((s) => available.has(s.code)), missing = all.filter((s) => !value.includes(s.code));
+    if (error) return <Alert tone='warn'>The skills of the universal role are not available: {error}</Alert>;
+    if (!data) return <Spinner />;
+    if (!all.length) return null;
+    return <div className='min-w-0 space-y-3 rounded-xl border border-line bg-page p-3 text-sm'><div className='flex items-start justify-between gap-2'><div className='min-w-0'><p className='font-semibold text-ink'>From the universal role</p><p className='break-words text-xs text-soft'>{roles.map((r) => r.name).join(', ')}. {all.length} catalog entries, {missing.length} not added yet.</p></div><button type='button' aria-expanded={open} onClick={() => setOpen(!open)} className='min-h-11 shrink-0 font-semibold text-brand'>{open ? 'Hide' : 'Show'}</button></div>{open && <SkillGroups skills={all} />}<Button type='button' variant='secondary' className='w-full' disabled={!missing.length} onClick={() => onAdd(missing.map((s) => s.code))}><Copy className='h-4 w-4' /> {missing.length ? `Add ${missing.length} entries` : 'All added'}</Button></div>;
+}
 export default function RoleCoreSkills({
-    value, onChange, sources = [],
+    value, onChange, sources = [], universal = [],
 }: {
+    /** The universal roles under which this job role stands. */
+    universal?: Array<{ code: string; name: string }>;
     value: string[];
     onChange: (v: string[]) => void;
     sources?: SkillSourceRole[];
@@ -66,6 +80,7 @@ export default function RoleCoreSkills({
             {loading && !data && <Spinner />}
             {data && !data.ready && <Alert tone='warn'>Load the HRM Skills Master to select new skills. Roles can still be saved without skills.</Alert>}
 
+            {data?.ready && universal.length > 0 && <UniversalSkills roles={universal} value={value} available={availableCodes} onAdd={(codes) => onChange(adoptSkillCodes(value, codes, availableCodes))} />}
             {sources.length > 0 && (
                 <div className='min-w-0 max-w-full space-y-3 overflow-hidden rounded-xl border border-line bg-page p-3'>
                     <button type='button' className='flex w-full min-w-0 items-center justify-between gap-2 text-left text-sm font-semibold text-ink' aria-expanded={parentExpanded} onClick={()=>setParentExpanded(x=>!x)}><span className='min-w-0 truncate'>Adopt from reporting role</span><span className='shrink-0 text-brand'>{parentExpanded?'Hide':'Show'}</span></button>

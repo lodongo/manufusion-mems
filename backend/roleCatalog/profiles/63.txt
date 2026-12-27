@@ -1,5 +1,6 @@
 =6310-001|EXE|AGRI|~Head of the household|6330-001;6114-002;6310-002|~No direct reports, guides helpers and new staff on the job
 O|To grow crops mainly to feed the household, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N088:2,4,6,8,12,14,16,20
 D01|Plant, weed and harvest food crops
 D02|Save seed and store grain
 D03|Share labour with neighbours
@@ -76,6 +77,7 @@ K06|Feedback from household members and neighbours
 K07|Own assessment and learning plan kept current
 =6310-002|EXE|AGRI|~Head of the household|6310-001;6114-002;6112-004|~No direct reports, guides helpers and new staff on the job
 O|To grow crops on land that rests between seasons, serving household members and neighbours reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N088:2,4,6,8,12,14,16,20
 D01|Clear and plant resting land
 D02|Mix crops on small plots
 D03|Move plots so soil recovers
@@ -155,6 +157,7 @@ K06|Feedback from household members and neighbours
 K07|Own assessment and learning plan kept current
 =6320-001|EXE|AGRI|~Head of the household|6320-002;6340-002;6340-001|~No direct reports, guides helpers and new staff on the job
 O|To keep animals mainly for the needs of the household, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,6,10,12,16,18,20
 D01|Herd animals to grass and water
 D02|Milk and treat animals
 D03|Watch for theft and predators
@@ -243,6 +246,7 @@ K06|Feedback from household members and animal health workers
 K07|Own assessment and learning plan kept current
 =6320-002|EXE|AGRI|~Head of the household|6320-001;6122-003;6122-002|~No direct reports, guides helpers and new staff on the job
 O|To keep a few birds mainly for home use, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,8,10,16
 D01|Feed and house a few birds
 D02|Collect eggs and hatch chicks
 D03|Protect birds from disease and predators
@@ -319,6 +323,7 @@ K06|Feedback from household members and animal health workers
 K07|Own assessment and learning plan kept current
 =6330-001|EXE|AGRI|~Head of the household|6310-001;6130-002;6114-002|~No direct reports, guides helpers and new staff on the job
 O|To grow crops and keep animals mainly for home use, serving household members and neighbours reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N088:2,4,6,8,12,14,16,20;N089:2,6,16
 D01|Grow crops and keep animals together
 D02|Use manure on fields
 D03|Store food and feed for dry months
@@ -395,6 +400,7 @@ K06|Feedback from household members and neighbours
 K07|Own assessment and learning plan kept current
 =6340-001|EXE|AGRI|~Head of the household|6222-002;6340-002;6320-001|~No direct reports, guides helpers and new staff on the job
 O|To catch fish mainly to feed the household, serving household members and local leaders reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N088:2,4,6;N090:2,6,8,12,14,20
 D01|Catch fish with simple gear
 D02|Clean, dry or smoke fish
 D03|Repair nets and canoe
@@ -471,6 +477,7 @@ K06|Feedback from household members and local leaders
 K07|Own assessment and learning plan kept current
 =6340-002|EXE|AGRI|~Head of the household|6340-001;6224-001;6340-003|~No direct reports, guides helpers and new staff on the job
 O|To hunt mainly to feed the household, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N088:2,4,6;N090:2,4,6,8,10
 D01|Track and hunt permitted animals
 D02|Prepare and share meat
 D03|Respect seasons and protected animals
@@ -547,6 +554,7 @@ K06|Feedback from household members and local leaders
 K07|Own assessment and learning plan kept current
 =6340-003|EXE|AGRI|~Head of the household|6340-002;6123-002;6224-001|~No direct reports, guides helpers and new staff on the job
 O|To collect wild foods, honey and medicines, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N088:4,6,20;N090:2,4,6,8,10
 D01|Find wild fruit, honey and plants
 D02|Tell safe from poisonous plants
 D03|Harvest so that plants grow back

@@ -1,5 +1,6 @@
 =1411-001|MGT|HOSP|1120-008;1120-007|1411-002;1412-001;1411-003;1212-002|4224-001;4224-003
 O|To be responsible for managing the operations and overseeing the strategy for a hospitality establishment, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:5,6,7,8;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:5,6;N036:5,6;N039:3,4,13,14,17,18,19,20;N114:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N115:3,4,7,8,9,10,13,14,19,20;N116:15,16
 D01|Manage different departments in a hospitality establishment|Monitor and coordinate the departments in a hospitality establishment and maintain frequent communication with department supervisors.
 D02|Ensure price competitiveness
 D03|Assist at check-in|Help guests and visitors with their check-in and show them their accommodation.
@@ -96,6 +97,7 @@ K06|Feedback from guests, housekeeping, kitchen and travel agents
 K07|Team members with a current assessment and learning plan
 =1411-002|MGT|HOSP|1120-008;1120-007|1411-001;1411-004;1411-003;1321-026|4224-001
 O|To be responsible for managing the team which creates entertainment activities for the guests of a hospitality establishment, so that occupied rooms and satisfied guests meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:1,2,5,6,7,8,9,10,19,20;N036:5,6;N039:13,14;N114:1,2,5,6,7,8,9,10,17,18,19,20;N117:1,2,3,4,5,6,7,8,9,10,13,14,17,18,20
 D01|Evaluate entertainment programme|Assess and improve the entertainment programme on offer by obtaining guest feedback and making use of available resources.
 D02|Plan multi-agenda event|Organize events and programmes which deliver content for multiple groups in parallel.
 D03|Negotiate price|Arrange an agreement on price of products or services provided or offered.
@@ -191,6 +193,7 @@ K06|Feedback from guests, housekeeping, kitchen and travel agents
 K07|Team members with a current assessment and learning plan
 =1411-003|MGT|HOSP|1120-008;1120-007|1411-001;1411-002;1439-002;1211-006|4224-001;4224-003;4229-001;4229-002
 O|To be responsible for managing and coordinating a team of employees at front desk, reservations, housekeeping and maintenance departments, so that occupied rooms and satisfied guests meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:1,2,5,6,7,8;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:7,8;N036:5,6;N039:3,4,13,14,17,18;N114:1,2,3,4,5,6,7,8,9,10,15,16,17,18,19,20;N115:3,4,13,14,19,20;N116:15,16
 D01|Coordinate activities across hospitality rooms division|Lead activities among maintenance staff, reception staff and housekeeping in a hospitality establishment.
 D02|Manage front operations|Monitor daily scheduling of room bookings, following quality standards and resolving special situations in front operations.
 D03|Ensure cross-department cooperation|Guarantee communication and cooperation with all the entities and teams in a given organization, according to the company strategy.
@@ -281,6 +284,7 @@ K06|Feedback from guests, housekeeping, kitchen and travel agents
 K07|Team members with a current assessment and learning plan
 =1411-004|MGT|HOSP|1120-008;1120-007|1411-001;1411-002;1411-003;1212-002|~The team assigned to the area
 O|To manage a lodge, camp or small accommodation, so that occupied rooms and satisfied guests meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:5,6,7,8;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:1,2;N036:5,6;N039:1,2,5,6,13,14;N114:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N115:3,4,15,16,19,20;N116:3,4,7,8,9,10
 D01|Run rooms, meals, camp staff and supplies
 D02|Plan guest activities and transfers
 D03|Agree access and safety with parks and communities
@@ -379,6 +383,7 @@ K06|Feedback from guests, housekeeping, kitchen and travel agents
 K07|Team members with a current assessment and learning plan
 =1412-001|MGT|HOSP|1120-008;1120-007|3332-003;1412-003;1412-002;1211-006|3434-002;5131-003;5246-002;5131-006;3434-004
 O|To be responsible for managing food and beverage operations in the kitchen and other food and beverage outlets or units in a hospitality establishment, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:3,4,5,6,7,8,9,10,19,20;N036:5,6;N039:3,4,13,14,19,20;N114:9,10,15,16;N115:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18
 D01|Manage restaurant service|Oversee the entire process of running the restaurant establishment such as managing employees and the mise-en-place.
 D02|Ensure maintenance of kitchen equipment|Guarantee coordination and supervision of cleaning and maintenance of kitchen equipment.
 D03|Ensure portion control|Guarantee appropriate serving sizes in line with the style of the menu, customer expectations and cost considerations.
@@ -484,6 +489,7 @@ K06|Feedback from guests, chefs, serving staff and suppliers
 K07|Team members with a current assessment and learning plan
 =1412-002|MGT|HOSP|1120-008;1120-007|1412-001;1412-003;3332-002;1212-002|3332-001;5246-001;5120-005
 O|To manage catering for staff, institutions or events, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:13,14;N036:5,6;N039:3,4,13,14;N114:5,6,7,8,15,16;N115:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Plan menus, volumes and delivery for staff, institutions or events
 D02|Agree contracts and prices with clients
 D03|Control food safety from kitchen to serving point
@@ -586,6 +592,7 @@ K06|Feedback from guests, chefs, serving staff and suppliers
 K07|Team members with a current assessment and learning plan
 =1412-003|MGT|HOSP|1120-008;1120-007|1412-001;1412-002;1411-001;1324-091|5132-001;5131-006;5131-003;5246-002
 O|To manage a bar, pub or nightclub, so that meals, drinks and events served meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:7,8,13,14,19,20;N036:5,6;N039:13,14;N115:1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20;N127:1,2
 D01|Run bar, door, music and licence rules
 D02|Control drink stock and cash
 D03|Prevent disorder and service to minors
@@ -693,6 +700,7 @@ K06|Feedback from guests, chefs, serving staff and suppliers
 K07|Team members with a current assessment and learning plan
 =1420-001|MGT|COMM|1221-013;~Business owner|1420-002;1420-004;1420-048;1211-006|5222-001;5223-006;5223-004;5221-001
 O|To organize and control the operations and staff of establishments which provide retail services, building a capable team and steady improvement.
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,15,16,19,20;N035:7,8;N036:5,6;N039:13,14,17,18,19,20;N084:1,2;N125:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:9,10,15,16
 D01|Manage the store image|Ensure the store's concept is properly advertised through different channels, and that the image is consistent with the product display and staff behaviour.
 D02|Monitor shelves loading|Monitor the loading of products on shelves; ensure that items are placed correctly and in a timely fashion.
 D03|Set sales promotions|Reduce the selling price of products, in order to maximize revenue at various periods of the year.
@@ -781,6 +789,7 @@ K06|Feedback from shoppers, sales staff and suppliers
 K07|Team members with a current assessment and learning plan
 =1420-002|MGT|COMM|1221-013;~Business owner|1420-001;1420-004;1420-048;1211-006|5222-001;5221-001
 O|To take responsibility for activities and staff in a section in a store, in line with strategy, budget and the law.
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,15,16,19,20;N035:7,8;N036:5,6;N039:3,4,13,14,15,16;N125:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:9,10
 D01|Supervise sales activities|Monitor and oversee the activities related to the ongoing sales in the shop to ensure that sales goals are met, assess areas for improvement, and identify or solve problems that customers could encounter.
 D02|Manage revenue|Manage revenues, including deposit reconciliation, cash handling, and delivery of deposits to the bank.
 D03|Set sales promotions|Reduce the selling price of products, in order to maximize revenue at various periods of the year.
@@ -876,6 +885,7 @@ K06|Feedback from shoppers, sales staff and suppliers
 K07|Team members with a current assessment and learning plan
 =1420-003|MGT|COMM|1221-013;~Business owner|2434-001;2431-006;1420-001;1324-091|5223-004;3322-006;2433-006
 O|To serve as intermediators between clients and the organization, managing both sales and long term relations with the client, building a capable team and steady improvement.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:1,2,5,6,11,12,13,14,15,16,17,18,19,20;N035:7,8,9,10,19,20;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:17,18;N125:7,8,11,12,15,16,17,18,19,20;N126:15,16
 D01|Forecast account metrics|Make predictions on the movement of account measurements and data which give insight into an organization's financial state in order to aid analyses and evaluate potential risks.
 D02|Study sales levels of products|Collect and analyse sales levels of products and services in order to use this information for determining the quantities to be produced in the following batches, customer feedback, price trends, and the efficiency of sales methods.
 D03|Maximize sales revenues|Increase possible sales volumes and avoid losses through cross-selling, upselling or promotion of additional services.
@@ -967,6 +977,7 @@ K06|Feedback from shoppers, sales staff and suppliers
 K07|Team members with a current assessment and learning plan
 =1420-004|MGT|COMM|1221-013;~Business owner|1420-019;1420-039;1420-011;1211-006|5222-001;5222-002;5223-006;5223-007;5230-002
 O|To take responsibility for activities and staff in specialized shops, in line with strategy, budget and the law.
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:9,10,15,16
 D01|Ensure infrastructure accessibility|Consult designers, builders, and people with disabilities to determine how best to provide accessible infrastructure.
 D02|Supervise merchandise displays|Work closely together with visual display staff to decide how items should be displayed, in order to maximize customer interest and product sales.
 D03|Perform procurement processes|Undertake ordering of services, equipment, goods or ingredients, compare costs and check the quality to ensure optimal payoff for the organization.
@@ -1065,6 +1076,7 @@ K07|Team members with a current assessment and learning plan
 =1420-005|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-039;1324-091|5223-008;5222-001
 O|To take responsibility for activities and staff in specialized shops, dealing in ammunition and firearms, building a capable team and steady improvement.
 ~qual=licence checks, calibre and serial registers|haz=explosion, theft and unlawful use|loss=stock differences and expired powder|env=lead residue and safe destruction
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
 D01|Verify the licence and record each round and firearm sold
 D02|Choose the range, prices and display of ammunition and firearms|Decide which ammunition and firearms the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on ammunition and firearms|Teach the features, use and care of ammunition and firearms, and listen to real sales talks to coach the team.
@@ -1168,6 +1180,7 @@ K07|Team members with a current assessment and learning plan
 =1420-006|MGT|COMM|1221-013;~Business owner|1420-004;1420-029;1420-019;1324-091|5223-039;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in antiques, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=authenticity, condition and ownership history|haz=fragile pieces, dust and theft|loss=wrong valuation and restoration cost|env=reuse of old objects and protected materials
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:1,2,9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:9,10,17,18
 D01|Research age, maker and ownership of each piece
 D02|Choose the range, prices and display of antiques|Decide which antiques the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on antiques|Teach the features, use and care of antiques, and listen to real sales talks to coach the team.
@@ -1274,6 +1287,7 @@ K07|Team members with a current assessment and learning plan
 =1420-007|MGT|COMM|1221-013;~Business owner|1420-004;1420-036;1420-019;1211-006|5223-009;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in audio and video equipment, and be accountable for people, cost, quality and results of the area.
 ~qual=sound tests, connections and warranty terms|haz=electricity, lifting and theft|loss=outdated models and open boxes|env=power use and take-back of old devices
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:9,10,17,18
 D01|Demonstrate sound and picture and explain connections
 D02|Choose the range, prices and display of audio and video equipment|Decide which audio and video equipment the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on audio and video equipment|Teach the features, use and care of audio and video equipment, and listen to real sales talks to coach the team.
@@ -1375,6 +1389,7 @@ K07|Team members with a current assessment and learning plan
 =1420-008|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-039;1321-026|5223-010;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in hearing equipment, and be accountable for people, cost, quality and results of the area.
 ~qual=device fit, battery life and hygiene|haz=infection and small battery hazards|loss=returns and expired batteries|env=battery recycling
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:1,2;N125:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:15,16,17,18
 D01|Explain hearing aid use, cleaning and batteries with patience
 D02|Choose the range, prices and display of hearing equipment|Decide which hearing equipment the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on hearing equipment|Teach the features, use and care of hearing equipment, and listen to real sales talks to coach the team.
@@ -1478,6 +1493,7 @@ K07|Team members with a current assessment and learning plan
 =1420-009|MGT|COMM|1221-013;~Business owner|1420-004;1420-017;1420-019;1321-026|5223-011;5222-001
 O|To assume responsibility for baking activities and staff in bakeries, dealing in bread and cakes, in line with strategy, budget and the law.
 ~qual=bake time, allergens and shelf life|haz=hot trays, knives and allergens|loss=unsold bread at closing|env=unsold bread and paper bags
+*|M113:9,10;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,15,16,17,18;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18;N084:3,4;N125:1,2,3,4,11,12,13,14,17,18,19,20;N126:17,18
 D01|Plan baking and display|Plan baking and display so that bread stays fresh to closing time.
 D02|Choose the range, prices and display of bread and cakes|Decide which bread and cakes the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on bread and cakes|Teach the features, use and care of bread and cakes, and listen to real sales talks to coach the team.
@@ -1581,6 +1597,7 @@ K07|Team members with a current assessment and learning plan
 =1420-010|MGT|COMM|1221-013;~Business owner|1420-004;1420-020;1420-019;1212-002|5223-012;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in drinks, in line with strategy, budget and the law.
 ~qual=excise stamps, expiry dates and storage temperature|haz=glass breakage and lifting of crates|loss=breakage, short dates and unpaid duty|env=returnable bottles and packaging recovery
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
 D01|Manage excise papers, bottle deposits and rotation of drinks by date
 D02|Choose the range, prices and display of drinks|Decide which drinks the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on drinks|Teach the features, use and care of drinks, and listen to real sales talks to coach the team.
@@ -1688,6 +1705,7 @@ K07|Team members with a current assessment and learning plan
 =1420-011|MGT|COMM|1221-013;~Business owner|1420-004;1420-039;1420-019;1211-006|5222-001
 O|To take responsibility for activities and staff in specialized shops that sell and repair bicycles, and be accountable for people, cost, quality and results of the area.
 ~qual=frame size, brakes and torque checks|haz=lifting, tools and test rides|loss=season changes and missing parts|env=repair, reuse and low-emission travel
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:3,4;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
 D01|Fit frame size and offer service after the first rides
 D02|Choose the range, prices and display of bicycles|Decide which bicycles the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on bicycles|Teach the features, use and care of bicycles, and listen to real sales talks to coach the team.
@@ -1791,6 +1809,7 @@ K07|Team members with a current assessment and learning plan
 =1420-012|MGT|COMM|1221-013;~Business owner|1420-040;1420-004;1420-006;1212-002|5223-013;5222-001
 O|To assume responsibility for activities and staff in this specialized store, dealing in books, building a capable team and steady improvement.
 ~qual=edition, author range and customer advice|haz=lifting of boxes and ladders|loss=unsold titles and late returns|env=returns, reuse and recycled paper
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
 D01|Recommend titles and organize readings and school orders
 D02|Choose the range, prices and display of books|Decide which books the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on books|Teach the features, use and care of books, and listen to real sales talks to coach the team.
@@ -1897,6 +1916,7 @@ K07|Team members with a current assessment and learning plan
 =1420-013|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-030;1321-026|5223-014;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in building materials, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=strength marks, dates and quantities per square metre|haz=falling stacks, cement dust and forklifts|loss=damp cement and broken blocks|env=offcuts, dust and legal timber
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:3,4,9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:9,10,17,18
 D01|Calculate material needs from the customer's plan
 D02|Choose the range, prices and display of building materials|Decide which building materials the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on building materials|Teach the features, use and care of building materials, and listen to real sales talks to coach the team.
@@ -1998,6 +2018,7 @@ K07|Team members with a current assessment and learning plan
 =1420-014|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-039;1212-002|5223-015;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in clothing, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=size ranges, fabric labels and seasonal samples|haz=lifting of cartons and storage fires|loss=out-of-season stock and missing sizes|env=unsold garments, fibre origin and fair labour
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:9,10,17,18
 D01|Plan sizes, colours and seasons from real sales
 D02|Choose the range, prices and display of clothing|Decide which clothing the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on clothing|Teach the features, use and care of clothing, and listen to real sales talks to coach the team.
@@ -2101,6 +2122,7 @@ K07|Team members with a current assessment and learning plan
 =1420-015|MGT|COMM|1221-013;~Business owner|1420-004;1420-030;1420-011;1211-006|5223-016;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in computers and accessories, in line with strategy, budget and the law.
 ~qual=serial numbers, configuration and warranty terms|haz=theft, battery fire and static discharge|loss=price drops and outdated models|env=take-back of electronic waste
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:9,10,17,18
 D01|Compare processors, memory and warranty in terms customers understand
 D02|Choose the range, prices and display of computers and accessories|Decide which computers and accessories the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on computers and accessories|Teach the features, use and care of computers and accessories, and listen to real sales talks to coach the team.
@@ -2205,6 +2227,7 @@ K07|Team members with a current assessment and learning plan
 =1420-016|MGT|COMM|1221-013;~Business owner|1420-015;1420-004;1420-019;1324-091|5223-017;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in software and multimedia products, and be accountable for people, cost, quality and results of the area.
 ~qual=licences, versions and system needs|haz=online fraud and theft of small items|loss=old versions and unsold discs|env=digital delivery in place of discs
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:9,10,15,16,17,18
 D01|Match software versions and licences with the customer's system
 D02|Choose the range, prices and display of software and multimedia products|Decide which software and multimedia products the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on software and multimedia products|Teach the features, use and care of software and multimedia products, and listen to real sales talks to coach the team.
@@ -2308,6 +2331,7 @@ K07|Team members with a current assessment and learning plan
 =1420-017|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-020;1321-026|5223-018;5222-001
 O|To assume responsibility for activities and staff in specialized shops for confectionery e.g, dealing in sweets and chocolate, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=freshness, allergens and display temperature|haz=allergens, sugar burns and pests|loss=stale stock after holidays|env=wrappers and food waste
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
 D01|Plan seasonal sweets and gift packs and rotate by date
 D02|Choose the range, prices and display of sweets and chocolate|Decide which sweets and chocolate the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on sweets and chocolate|Teach the features, use and care of sweets and chocolate, and listen to real sales talks to coach the team.
@@ -2411,6 +2435,7 @@ K07|Team members with a current assessment and learning plan
 =1420-018|MGT|COMM|1221-013;~Business owner|1420-004;1420-039;1420-019;1212-002|5223-019;5222-001
 O|To assume responsibility for staff and activities in a drugstore, dealing in cosmetics and perfume, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=ingredient lists, batch codes and expiry|haz=allergy, flammable perfume and theft|loss=short dates and opened testers|env=refills, gentle ingredients and less plastic
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
 D01|Advise on skin type, ingredients and patch testing
 D02|Choose the range, prices and display of cosmetics and perfume|Decide which cosmetics and perfume the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on cosmetics and perfume|Teach the features, use and care of cosmetics and perfume, and listen to real sales talks to coach the team.
@@ -2512,6 +2537,7 @@ K07|Team members with a current assessment and learning plan
 =1420-019|MGT|COMM|1221-013;~Business owner|1420-004;1420-011;1420-030;1321-026|5222-001;5223-006
 O|To take responsibility for activities and staff in specialized shops that sell equipment and supplies for craft activities such as sewing, painting or pottery making, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=colour, fibre content and age suitability|haz=blades, glue and small parts|loss=odd lots and unsold season items|env=natural materials and offcut packs
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:3,4,9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
 D01|Show techniques and calculate material for projects
 D02|Choose the range, prices and display of craft supplies|Decide which craft supplies the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on craft supplies|Teach the features, use and care of craft supplies, and listen to real sales talks to coach the team.
@@ -2615,6 +2641,7 @@ K07|Team members with a current assessment and learning plan
 =1420-020|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-038;1321-026|5223-020;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in cheese, cold meat and fine foods, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=temperature, slicing date and allergens|haz=slicers, cold and allergens|loss=dried cuts and short dates|env=food waste and packaging
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
 D01|Slice, taste and explain origin and storage of fine foods
 D02|Choose the range, prices and display of cheese, cold meat and fine foods|Decide which cheese, cold meat and fine foods the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on cheese, cold meat and fine foods|Teach the features, use and care of cheese, cold meat and fine foods, and listen to real sales talks to coach the team.
@@ -2719,6 +2746,7 @@ K07|Team members with a current assessment and learning plan
 =1420-021|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-011;1324-091|5223-021;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in household appliances, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=energy labels, test marks and warranty terms|haz=heavy lifting and electrical testing|loss=transport damage and old models|env=energy use and take-back of old appliances
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:9,10,17,18
 D01|Explain energy labels, installation and warranty of appliances
 D02|Choose the range, prices and display of household appliances|Decide which household appliances the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on household appliances|Teach the features, use and care of household appliances, and listen to real sales talks to coach the team.
@@ -2820,6 +2848,7 @@ K06|Feedback from shoppers, sales staff and suppliers
 K07|Team members with a current assessment and learning plan
 =1420-022|MGT|COMM|1221-013;~Business owner|1420-034;1420-004;1420-018;1212-002|5222-001
 O|To take responsibility for activities and staff in drugstores that sell items such as magazines, household products, medicines, cosmetics, candy or refreshments, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,15,16,19,20;N035:9,10;N036:5,6;N039:3,4,13,14,17,18;N084:3,4,9,10;N125:1,2,7,8,11,12,13,14,19,20;N126:9,10
 D01|Monitor proper product handling|Supervise the handling of products in the store and storage area and issue instructions.
 D02|Advise on medical products|Provide advice to customers on what medical products can be used for various medical conditions.
 D03|Manage theft prevention|Apply theft and robbery prevention; monitor security surveillance equipment; enforce security procedures if needed.
@@ -2832,7 +2861,6 @@ D09|Ensure store security|Implement and monitor security measures within the sto
 D10|Study sales levels of products|Collect and analyse sales levels of products and services in order to use this information for determining the quantities to be produced in the following batches, customer feedback, price trends, and the efficiency of sales methods.
 D11|Handle financial overviews of the store|Monitor the financial situation, analyse the store's sales figures.
 X01|Medicines for self-medication|Medication which can be self-administered by individuals for psychological or physical problems. This type is sold in supermarkets and drugstores and does not require a doctors prescription.
-X02|Beverage products|The offered beverage products, their functionalities, properties and legal and regulatory requirements.
 X03|Cosmetics|The various types of substances used to enhance the appearance of the human body.
 X04|Types of written press|The various types, ranges, styles and subject matter of the written press such as magazines, journals and newspapers.
 X05|Accounting|The documentation and processing of data regarding financial activities.
@@ -2915,6 +2943,7 @@ K07|Team members with a current assessment and learning plan
 =1420-023|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-039;1212-002|5223-022;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in glasses and optical goods, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=prescription, frame fit and lens marks|haz=sharp lens edges and cleaning fluids|loss=remakes and slow frames|env=frame recycling and lens waste
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10,15,16;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:15,16,17,18
 D01|Adjust frames and explain lenses and care
 D02|Choose the range, prices and display of glasses and optical goods|Decide which glasses and optical goods the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on glasses and optical goods|Teach the features, use and care of glasses and optical goods, and listen to real sales talks to coach the team.
@@ -3019,6 +3048,7 @@ K07|Team members with a current assessment and learning plan
 =1420-024|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-017;1212-002|5223-023;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in fish and seafood, in line with strategy, budget and the law.
 ~qual=freshness, ice cover and catch certificates|haz=slippery floors, knives, cold and allergens|loss=spoilage and weight loss|env=legal catch, protected species and ice water
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:3,4;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
 D01|Judge freshness by eye, gill and smell, and check catch papers
 D02|Choose the range, prices and display of fish and seafood|Decide which fish and seafood the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on fish and seafood|Teach the features, use and care of fish and seafood, and listen to real sales talks to coach the team.
@@ -3121,6 +3151,7 @@ K07|Team members with a current assessment and learning plan
 =1420-025|MGT|COMM|1221-013;~Business owner|1420-004;1420-011;1420-039;1211-006|5223-024;5222-001
 O|To assume responsibility for activities and staff in specialized shops for wall and floor coverings, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=batch colour, wear class and room measure|haz=heavy rolls, knives and ladders|loss=roll ends and wrong measure|env=low-emission glue and offcuts
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
 D01|Measure rooms and calculate rolls, tiles and glue
 D02|Choose the range, prices and display of floor and wall coverings|Decide which floor and wall coverings the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on floor and wall coverings|Teach the features, use and care of floor and wall coverings, and listen to real sales talks to coach the team.
@@ -3224,6 +3255,7 @@ K07|Team members with a current assessment and learning plan
 =1420-026|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-017;1211-006|5223-025;5222-001;5223-006
 O|To assume responsibility for activities and staff in specialized shops, dealing in flowers and plants, building a capable team and steady improvement.
 ~qual=stem length, vase life and plant health papers|haz=sprays, wet floors and lifting|loss=wilting and missed peak days|env=water use, pesticide residue and air freight
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
 D01|Plan flower and plant supply for peak days and keep the cold chain
 D02|Choose the range, prices and display of flowers and plants|Decide which flowers and plants the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on flowers and plants|Teach the features, use and care of flowers and plants, and listen to real sales talks to coach the team.
@@ -3328,6 +3360,7 @@ K07|Team members with a current assessment and learning plan
 =1420-027|MGT|COMM|1221-013;~Business owner|1420-004;1420-020;1420-017;1321-026|5223-026;5222-001
 O|To assume responsibility for activities and staff in specialized shops for fruit and vegetables, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=ripeness, size grade and residue limits|haz=lifting, wet floors and knives|loss=bruising, overripe stock and rejects|env=food waste, local supply and plastic packing
+*|M113:9,10;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,3,4,11,12,13,14,17,18,19,20;N126:17,18
 D01|Buy and rotate produce by ripeness, season and shelf life
 D02|Choose the range, prices and display of fruit and vegetables|Decide which fruit and vegetables the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on fruit and vegetables|Teach the features, use and care of fruit and vegetables, and listen to real sales talks to coach the team.
@@ -3432,6 +3465,7 @@ K07|Team members with a current assessment and learning plan
 =1420-028|MGT|COMM|1221-013;~Business owner|1420-004;1420-050;1420-019;1324-091|5245-001;5245-002;5222-001
 O|To assume responsibility for activities and staff in a fuel station, and be accountable for people, cost, quality and results of the area.
 ~qual=pump accuracy, tank dips and fuel grade|haz=fire, vapour, traffic and robbery|loss=tank losses and queues|env=fuel spills and oily water
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:15,16;N125:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:17,18
 D01|Guide drivers to the right fuel and keep the forecourt safe
 D02|Choose the range, prices and display of fuel and shop goods|Decide which fuel and shop goods the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on fuel and shop goods|Teach the features, use and care of fuel and shop goods, and listen to real sales talks to coach the team.
@@ -3541,6 +3575,7 @@ K07|Team members with a current assessment and learning plan
 =1420-029|MGT|COMM|1221-013;~Business owner|1420-004;1420-043;1420-039;1324-091|5223-027;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in furniture, building a capable team and steady improvement.
 ~qual=finish, joints, fire rating and assembly|haz=heavy lifting and bulky loads|loss=delivery damage and slow lines|env=certified wood, repair and long life
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,15,16,17,18;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
 D01|Help customers to measure rooms and choose durable pieces
 D02|Choose the range, prices and display of furniture|Decide which furniture the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on furniture|Teach the features, use and care of furniture, and listen to real sales talks to coach the team.
@@ -3648,6 +3683,7 @@ K07|Team members with a current assessment and learning plan
 =1420-030|MGT|COMM|1221-013;~Business owner|1420-004;1420-015;1420-019;1211-006|5223-028;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in hardware and paint, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=colour match, load ratings and safety sheets|haz=flammable paint, ladders and sharp tools|loss=dried paint and slow small parts|env=low-solvent paint and safe disposal
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
 D01|Mix paint to colour and advise on tools, fixings and surfaces
 D02|Choose the range, prices and display of hardware and paint|Decide which hardware and paint the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on hardware and paint|Teach the features, use and care of hardware and paint, and listen to real sales talks to coach the team.
@@ -3749,6 +3785,7 @@ K07|Team members with a current assessment and learning plan
 =1420-031|MGT|COMM|1221-013;~Business owner|1420-004;1420-017;1420-020;1212-002|5223-029;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in watches and jewellery, building a capable team and steady improvement.
 ~qual=purity marks, stones certificates and movement tests|haz=armed robbery and counterfeit goods|loss=theft, slow designs and valuation error|env=conflict-free stones and recycled metal
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:1,2;N125:1,2,11,12,13,14,17,18,19,20;N126:15,16,17,18
 D01|Verify purity, stone papers and serial numbers of each piece
 D02|Choose the range, prices and display of watches and jewellery|Decide which watches and jewellery the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on watches and jewellery|Teach the features, use and care of watches and jewellery, and listen to real sales talks to coach the team.
@@ -3856,6 +3893,7 @@ K07|Team members with a current assessment and learning plan
 =1420-032|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-011;1212-002|5222-001
 O|To take responsibility for activities and staff in specialized shops that sell kitchens and bathrooms, and be accountable for people, cost, quality and results of the area.
 ~qual=plans, water and power points and finish|haz=lifting and installation work|loss=wrong measurements and late parts|env=water-saving taps and efficient appliances
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
 D01|Plan kitchens and bathrooms with exact measurements
 D02|Choose the range, prices and display of kitchens and bathrooms|Decide which kitchens and bathrooms the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on kitchens and bathrooms|Teach the features, use and care of kitchens and bathrooms, and listen to real sales talks to coach the team.
@@ -3959,6 +3997,7 @@ K07|Team members with a current assessment and learning plan
 =1420-033|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-017;1212-002|5223-030;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in meat and meat products, and be accountable for people, cost, quality and results of the area.
 ~qual=inspection stamps, temperature and cut specification|haz=knives, saws, cold and infection|loss=trimming loss and broken cold chain|env=animal welfare, by-products and cooling energy
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:3,4;N125:1,2,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:17,18
 D01|Check inspection stamps, temperature and yield of each delivery
 D02|Choose the range, prices and display of meat and meat products|Decide which meat and meat products the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on meat and meat products|Teach the features, use and care of meat and meat products, and listen to real sales talks to coach the team.
@@ -4061,6 +4100,7 @@ K07|Team members with a current assessment and learning plan
 =1420-034|MGT|COMM|1221-013;~Business owner|1420-004;1420-022;1420-039;1211-006|5222-001;5223-031
 O|To take responsibility for activities and staff in specialized shops, dealing in medical goods, in line with strategy, budget and the law.
 ~qual=sterile seals, size and medical device marks|haz=infection, sharp items and lifting of aids|loss=expired sterile stock|env=safe disposal and reuse of aids
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:9,10,15,16,17,18
 D01|Fit and explain braces, meters and home care products
 D02|Choose the range, prices and display of medical goods|Decide which medical goods the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on medical goods|Teach the features, use and care of medical goods, and listen to real sales talks to coach the team.
@@ -4163,6 +4203,7 @@ K07|Team members with a current assessment and learning plan
 =1420-035|MGT|COMM|1221-013;~Business owner|1420-004;1420-039;1420-019;1211-006|5223-032;5222-001
 O|To assume responsibility for activities and staff in a vehicle showroom, dealing in vehicles, and be accountable for people, cost, quality and results of the area.
 ~qual=inspection report, mileage and ownership papers|haz=test drives, fuel and battery hazards|loss=slow stock and paint damage|env=fuel use, electric options and end-of-life vehicles
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18;N084:9,10;N125:1,2,11,12,13,14,17,18,19,20;N126:15,16,17,18
 D01|Explain vehicle options, finance and service history openly
 D02|Choose the range, prices and display of vehicles|Decide which vehicles the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on vehicles|Teach the features, use and care of vehicles, and listen to real sales talks to coach the team.
@@ -4271,6 +4312,7 @@ K07|Team members with a current assessment and learning plan
 =1420-036|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-011;1321-026|5223-033;5222-001
 O|To assume responsibility for the activities and staff in specialized shops, dealing in music and films, and be accountable for people, cost, quality and results of the area.
 ~qual=format, condition and licence|haz=theft of small items and crowds|loss=old titles and unsold discs|env=second-hand discs and digital formats
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:9,10,17,18
 D01|Recommend artists and titles and arrange special orders
 D02|Choose the range, prices and display of music and films|Decide which music and films the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on music and films|Teach the features, use and care of music and films, and listen to real sales talks to coach the team.
@@ -4374,6 +4416,7 @@ K07|Team members with a current assessment and learning plan
 =1420-037|MGT|COMM|1221-013;~Business owner|1420-004;1420-039;1420-011;1324-091|5223-034;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in orthopaedic supplies, building a capable team and steady improvement.
 ~qual=measurement, fit and prescription|haz=patient falls and lifting|loss=remakes and wrong sizes|env=repair and reuse of aids
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
 D01|Measure and fit supports with respect for privacy
 D02|Choose the range, prices and display of orthopaedic supplies|Decide which orthopaedic supplies the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on orthopaedic supplies|Teach the features, use and care of orthopaedic supplies, and listen to real sales talks to coach the team.
@@ -4477,6 +4520,7 @@ K07|Team members with a current assessment and learning plan
 =1420-038|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-011;1324-091|5223-035;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in pets, feed and accessories, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=animal health, feed dates and cage hygiene|haz=bites, allergy and animal disease|loss=expired feed and sick animals|env=animal welfare and legal species
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:15,16,17,18
 D01|Advise owners on feeding, housing and care of each species
 D02|Choose the range, prices and display of pets, feed and accessories|Decide which pets, feed and accessories the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on pets, feed and accessories|Teach the features, use and care of pets, feed and accessories, and listen to real sales talks to coach the team.
@@ -4580,6 +4624,7 @@ K07|Team members with a current assessment and learning plan
 =1420-039|MGT|COMM|1221-013;~Business owner|1420-004;1420-034;1420-011;1212-002|5222-001
 O|To take responsibility for activities and staff in a photography store, dealing in cameras and photo supplies, building a capable team and steady improvement.
 ~qual=lens test, sensor and memory check|haz=theft and battery hazards|loss=outdated models and opened boxes|env=repair, trade-in and battery recycling
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
 D01|Show how lenses, light and settings change a picture
 D02|Choose the range, prices and display of cameras and photo supplies|Decide which cameras and photo supplies the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on cameras and photo supplies|Teach the features, use and care of cameras and photo supplies, and listen to real sales talks to coach the team.
@@ -4682,6 +4727,7 @@ K07|Team members with a current assessment and learning plan
 =1420-040|MGT|COMM|1221-013;~Business owner|1420-004;1420-012;1420-019;1321-026|5223-036;5222-001
 O|To assume responsibility for the activities and staff in specialized shops, dealing in newspapers and stationery, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
 ~qual=issue dates, counts and school lists|haz=lifting of bundles and paper dust|loss=unsold issues and slow stationery|env=returned papers and recycled stock
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:17,18
 D01|Return unsold issues on time and plan for school season
 D02|Choose the range, prices and display of newspapers and stationery|Decide which newspapers and stationery the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on newspapers and stationery|Teach the features, use and care of newspapers and stationery, and listen to real sales talks to coach the team.
@@ -4783,6 +4829,7 @@ K07|Team members with a current assessment and learning plan
 =1420-041|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-039;1324-091|5223-037;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in second-hand goods, building a capable team and steady improvement.
 ~qual=condition, ownership proof and safe function|haz=dust, sharp items and faulty electrics|loss=unsellable goods and wrong price|env=reuse in place of new purchases
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
 D01|Check ownership, clean, test and price each item
 D02|Choose the range, prices and display of second-hand goods|Decide which second-hand goods the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on second-hand goods|Teach the features, use and care of second-hand goods, and listen to real sales talks to coach the team.
@@ -4885,6 +4932,7 @@ K07|Team members with a current assessment and learning plan
 =1420-042|MGT|COMM|1221-013;~Business owner|1420-004;1420-039;1420-011;1212-002|5223-038;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in shoes and leather accessories, and be accountable for people, cost, quality and results of the area.
 ~qual=size pairs, stitching and leather labels|haz=ladders and crowded stockrooms|loss=single pairs and missing sizes|env=durable leather care and repair services
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N126:15,16,17,18
 D01|Measure feet and advise on fit, leather care and repair
 D02|Choose the range, prices and display of shoes and leather accessories|Decide which shoes and leather accessories the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on shoes and leather accessories|Teach the features, use and care of shoes and leather accessories, and listen to real sales talks to coach the team.
@@ -4987,6 +5035,7 @@ K07|Team members with a current assessment and learning plan
 =1420-043|MGT|COMM|1221-013;~Business owner|1420-004;1420-039;1420-029;1321-026|5223-040;5222-001
 O|To assume responsibility for the activities and staff in specialized shops, dealing in sports and outdoor goods, building a capable team and steady improvement.
 ~qual=size, load rating and safety marks|haz=hunting knives, ladders and test equipment|loss=season changes and missing sizes|env=repair, rental and durable goods
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
 D01|Fit shoes, rackets and protective gear to the sport
 D02|Choose the range, prices and display of sports and outdoor goods|Decide which sports and outdoor goods the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on sports and outdoor goods|Teach the features, use and care of sports and outdoor goods, and listen to real sales talks to coach the team.
@@ -5091,6 +5140,7 @@ K07|Team members with a current assessment and learning plan
 =1420-044|MGT|COMM|1221-013;~Business owner|1420-004;1420-039;1420-011;1321-026|5223-041;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in telecom equipment, and be accountable for people, cost, quality and results of the area.
 ~qual=type approval, network settings and warranty terms|haz=battery fire, theft and customer data exposure|loss=outdated models and missing accessories|env=take-back of phones and batteries
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
 D01|Set up devices and explain plans, coverage and data safety
 D02|Choose the range, prices and display of telecom equipment|Decide which telecom equipment the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on telecom equipment|Teach the features, use and care of telecom equipment, and listen to real sales talks to coach the team.
@@ -5194,6 +5244,7 @@ K07|Team members with a current assessment and learning plan
 =1420-045|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-039;1324-091|5223-042;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in textiles and raw fibre, and be accountable for people, cost, quality and results of the area.
 ~qual=count, width, shrinkage and colour fastness|haz=lifting of rolls, dust and storage fire|loss=colour differences and roll ends|env=fibre origin, dye chemicals and fabric waste
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
 D01|Check width, weight, shade and shrinkage from roll samples
 D02|Choose the range, prices and display of textiles and raw fibre|Decide which textiles and raw fibre the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on textiles and raw fibre|Teach the features, use and care of textiles and raw fibre, and listen to real sales talks to coach the team.
@@ -5297,6 +5348,7 @@ K07|Team members with a current assessment and learning plan
 =1420-046|MGT|COMM|1221-013;~Business owner|1420-004;1420-033;1420-017;1321-026|5223-043;5222-001
 O|To assume responsibility for activities and staff in specialized shops, dealing in tobacco products, building a capable team and steady improvement.
 ~qual=age checks, tax stamps and moisture|haz=fire, theft and health effects|loss=dried stock and smuggled goods|env=cigarette litter and health warnings
+*|M113:11,12;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N125:1,2,11,12,13,14,17,18,19,20;N126:17,18
 D01|Apply age limits, tax stamps and health warning rules
 D02|Choose the range, prices and display of tobacco products|Decide which tobacco products the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on tobacco products|Teach the features, use and care of tobacco products, and listen to real sales talks to coach the team.
@@ -5399,6 +5451,7 @@ K07|Team members with a current assessment and learning plan
 =1420-047|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-011;1212-002|5223-044;5222-001
 O|To assume responsibility for the activities and staff in specialized shops, dealing in toys and games, building a capable team and steady improvement.
 ~qual=age mark, small parts and safety labels|haz=choking hazards and falling boxes|loss=unsold season stock|env=less plastic and longer-lasting toys
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16;N035:7,8,9,10;N036:5,6;N039:3,4,13,14,17,18,19,20;N084:9,10;N125:1,2,7,8,11,12,13,14,17,18,19,20;N126:17,18
 D01|Advise parents on age, safety and learning value of toys
 D02|Choose the range, prices and display of toys and games|Decide which toys and games the shop carries, at what price and place, from sales, season and the wishes of customers.
 D03|Train shop staff to advise customers on toys and games|Teach the features, use and care of toys and games, and listen to real sales talks to coach the team.
@@ -5500,6 +5553,7 @@ K06|Feedback from shoppers, sales staff and suppliers
 K07|Team members with a current assessment and learning plan
 =1420-048|MGT|COMM|1221-013;~Business owner|1420-004;1420-019;1420-010;1324-091|5222-001;5222-002;5223-004;9334-001
 O|To take responsibility for activities and staff in a supermarket, so that stocked shelves, sales and served customers meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,13,14,15,16,19,20;N035:9,10;N036:5,6;N039:3,4,13,14,17,18;N084:9,10;N125:1,2,7,8,11,12,13,14,19,20;N126:9,10
 D01|Manage the store image|Ensure the store's concept is properly advertised through different channels, and that the image is consistent with the product display and staff behaviour.
 D02|Monitor proper product handling|Supervise the handling of products in the store and storage area and issue instructions.
 D03|Supervise merchandise displays|Work closely together with visual display staff to decide how items should be displayed, in order to maximize customer interest and product sales.
@@ -5544,7 +5598,6 @@ E03|@E2
 E04|@E3
 E05|@E4
 E06|@COMM
-T01|Use resource-efficient technologies in hospitality|Implement technological improvements in hospitality establishments, as connectionless food steamers, pre-rinse spray valves and low flow sink taps, which optimize the water and energy consumption in dishwashing, cleaning and food preparation.
 T02|@T1
 T03|@T2
 T04|@T3
@@ -5601,6 +5654,7 @@ K06|Feedback from shoppers, sales staff and suppliers
 K07|Team members with a current assessment and learning plan
 =1420-049|MGT|COMM|1221-013;~Business owner|1420-001;1420-004;1420-002;1211-006|5221-001;5223-004
 O|To take responsibility for activities and staff in an assigned region for a specific chain of stores, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:1,2,5,6,11,12,13,14,15,16,19,20;N035:9,10;N036:5,6;N039:13,14,15,16,17,18;N084:1,2,9,10;N125:7,8,9,10,11,12,15,16,17,18;N126:15,16
 D01|Expand store regional presence|Identify and develop strategies to expand the company's regional coverage.
 D02|Handle financial overviews of the store|Monitor the financial situation, analyse the store's sales figures.
 D03|Enforce company values|Implement and monitor the values and ethical principles of the company, throughout the chain stores under its supervision.
@@ -5699,6 +5753,7 @@ K06|Feedback from shoppers, sales staff and suppliers
 K07|Team members with a current assessment and learning plan
 =1420-050|MGT|COMM|1221-013;~Business owner|1420-028;1420-004;1420-051;1324-091|5245-002;5245-001
 O|To manage a fuel station and its shop, building a capable team and steady improvement.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,15,16,19,20;N035:9,10;N036:5,6;N039:9,10,13,14,17,18;N084:1,2,7,8,9,10,17,18,19,20;N125:1,2,9,10,11,12,17,18,19,20;N126:9,10,17,18
 D01|Run fuel, shop and cash operations
 D02|Reconcile tanks, pumps and sales each day
 D03|Control fire safety and tanker deliveries
@@ -5795,6 +5850,7 @@ K06|Feedback from shoppers, sales staff and suppliers
 K07|Team members with a current assessment and learning plan
 =1420-051|MGT|COMM|1221-013;~Business owner|1420-049;1420-050;1420-022;1321-026|3324-006;3324-032
 O|To manage wholesale trade and stock, building a capable team and steady improvement.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,11,12,15,16,19,20;N035:13,14;N036:5,6;N039:9,10,13,14,17,18;N084:1,2,9,10;N125:1,2,7,8,9,10,11,12,15,16,17,18,19,20;N126:9,10,17,18
 D01|Buy in bulk and set trade prices
 D02|Manage credit customers and deliveries
 D03|Plan stock by season and turnover
@@ -5897,6 +5953,7 @@ K06|Feedback from shoppers, sales staff and suppliers
 K07|Team members with a current assessment and learning plan
 =1431-001|MGT|CREA|1431-002;1349-003|1431-004;1431-003;1431-007|2641-002;3433-003;2641-007;2643-007;3521-006
 O|To direct the operations of facilities that provide cultural services such as theatre, museums and concert halls, so that programmes, events and open facilities meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:1,2,5,6,7,8;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N034:9,10;N035:5,6,7,8,13,14;N036:5,6;N039:5,6,13,14,17,18;N117:1,2,3,4,5,6,9,10,13,14,17,18,20
 D01|Manage cultural facility|Manage the daily operations of a cultural facility. Organize all activities and coordinate the different departments functioning within a cultural facility. Develop a plan of action and arrange the necessary funds.
 D02|Organize cultural events|Arrange events in cooperation with local stakeholders which promote local culture and heritage.
 D03|Supervise daily information operations|Direct daily operations of different units. Coordinate program/project activities to assure the respect of costs and time.
@@ -5997,11 +6054,12 @@ K06|Feedback from visitors, performers, clubs and sponsors
 K07|Team members with a current assessment and learning plan
 =1431-002|SNR|CREA|1120-007;1120-008|1349-003;1349-018|1431-001;1431-003;1349-008;1349-019
 O|To manage operations of a cultural community centre, they organize and promote cultural activities and events, manage staff, and aim to promote the overall inclusion of cultural programmes in the community, creating lasting value for owners, staff and society.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:7,8,9,10,15,16,19,20;N024:19,20;N026:1,2,5,6,9,10,13,14,19,20;N027:1,2,5,6,7,8;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N034:9,10;N035:7,8,13,14,15,16;N039:11,12,13,14,17,18;N082:1,3,13,19;N117:1,3,5,9,13,17,20
 D01|Organize cultural events|Arrange events in cooperation with local stakeholders which promote local culture and heritage.
 D02|Evaluate cultural venue programmes|Assist with the appraisal and evaluation of museum and any art facility programmes and activities.
 D03|Develop cultural activities|Develop activities adapted to the outreach and/or audience. Take into account difficulties and needs observed and identified from the perspective of enhancing curiosity and general capability to access to art and culture.
 D04|Promote inclusion|Promote and respect diversity, and advocate for equal treatment of genders, ethnicities and minority groups in organizations in order to prevent discrimination and ensure inclusion and a positive environment.
-D05|Build community relations|Establish affectionate and long-lasting relationships with local communities, e.g. By organizing special programmes for kindergarten, schools and for disabled and older people, raising awareness and receiving community appreciation in return.
+D05|Build community relations|Keep regular and honest contact with neighbours and local groups, support useful projects and answer concerns early.
 D06|Manage logistics|Create logistic framework for transporting goods to customers and for receiving returns, execute and follow up the logistics processes and guidelines. Adapt the production processes to the contingencies and constraints of the medium.
 D07|Supervise daily information operations|Direct daily operations of different units. Coordinate program/project activities to assure the respect of costs and time.
 D08|Develop promotional tools|Generate promotional material and collaborate in the production of promotional text, videos, photos, etc. Keep previous promotional material organized.
@@ -6094,6 +6152,7 @@ K06|Trust of visitors, performers, clubs and sponsors, measured by survey or rev
 K07|Successors ready for key roles
 =1431-003|MGT|CREA|1431-002;1349-003|1431-001;1431-007;1431-009|2654-010;3431-004;3435-027;2654-006;3435-015
 O|To take care of a range of practical issues concerning the production of a performance or entertainment event, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:1,2,5,6,7,8,15,16;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N034:1,2;N035:7,8,13,14,15,16;N036:5,6;N039:3,4,13,14,17,18;N117:1,2,3,4,5,6,9,10,11,12,13,14,17,18,20
 D01|Estimate needs of artistic production|Analyse, estimate and list the artistic production needs.
 D02|Plan artistic production activities|Allocate staff and resources to different activities in the artistic production. Take into account the needs of the production and coordinate with the involved parties.
 D03|Organize performance space|Keep the stage and backstage areas organized. Define and label areas for different purposes, such as storage, dressing and meeting. Coordinate organizational decisions with the users of the space.
@@ -6195,6 +6254,7 @@ K06|Feedback from visitors, performers, clubs and sponsors
 K07|Team members with a current assessment and learning plan
 =1431-004|MGT|CREA|1431-002;1349-003|1431-009;1431-001;1431-007|3423-001;3423-009
 O|To direct the operations of facilities that provide recreational services such as gardens, spas, zoos, gambling and lottery facilities, so that programmes, events and open facilities meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:1,2,5,6;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N034:5,6;N035:7,8,9,10,13,14;N036:5,6;N039:5,6,13,14,17,18;N117:1,2,3,4,5,6,9,10,13,14,17,18
 D01|Manage recreational facility|Manage the daily operations of a cultural facility. Organize all activities and coordinate the different departments functioning within a cultural facility. Develop a plan of action and arrange the necessary funds.
 D02|Supervise daily information operations|Direct daily operations of different units. Coordinate program/project activities to assure the respect of costs and time.
 D03|Promote recreation activities|Promote the implementation of recreation programs in a community, as well as recreation services provided by an organization or institution.
@@ -6293,6 +6353,7 @@ K06|Feedback from visitors, performers, clubs and sponsors
 K07|Team members with a current assessment and learning plan
 =1431-005|MGT|CREA|1431-002;1349-003|1431-009;1431-004;1431-007|5142-002;5141-003;5142-011;5141-001;5169-003
 O|To oversee the daily operations and staff management in a beauty salon, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,11,12,19,20;N035:3,4,7,8,9,10,13,14,19,20;N036:5,6;N039:13,14;N125:9,10,11,12
 D01|Supervise daily information operations|Direct daily operations of different units. Coordinate program/project activities to assure the respect of costs and time.
 D02|Supervise the management of an establishment|Run the management of an establishment and ensure that every need for an smooth running of the operations is looked after.
 D03|Manage a small-to-medium business|Manage the organizational, financial and day-to-day operation of a small-to-medium enterprise.
@@ -6396,6 +6457,7 @@ K06|Feedback from visitors, performers, clubs and sponsors
 K07|Team members with a current assessment and learning plan
 =1431-006|MGT|CREA|1431-002;1349-003|1431-007;1431-008;1431-009|4212-010;4212-002
 O|To organize and coordinate the activities of a betting shop, building a capable team and steady improvement.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:1,2,5,6,7,8;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N034:9,10;N035:5,6,7,8,9,10,13,14,19,20;N036:5,6;N039:9,10,13,14,17,18;N117:1,2,3,4,5,6,7,8,9,10
 D01|Supervise daily information operations|Direct daily operations of different units. Coordinate program/project activities to assure the respect of costs and time.
 D02|Advise on betting|Provide visitors with accurate betting advice. Inform visitors about the official laws and restrictions concerning betting.
 D03|Display betting information|Answer betting queries and put betting information on display.
@@ -6494,6 +6556,7 @@ K06|Feedback from visitors, performers, clubs and sponsors
 K07|Team members with a current assessment and learning plan
 =1431-007|MGT|CREA|1431-002;1349-003|1431-006;1431-008;1431-004|4212-004;4212-002;2166-009
 O|To organize and coordinate the activities of a gambling facility, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:1,2,5,6,7,8;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N034:9,10;N035:7,8,13,14,19,20;N036:5,6;N039:13,14,17,18;N117:1,2,3,4,5,6,7,8,9,10
 D01|Supervise daily information operations|Direct daily operations of different units. Coordinate program/project activities to assure the respect of costs and time.
 D02|Analyse gambling data|Analyse relevant data points collected during gambling, betting or lottery activities. Process the data to obtain conclusions useful for the efficient running of the betting or lottery operation.
 D03|Supervise game operations|Circulate between gaming tables watching the games to ensure that operations are conducted properly. Note irregularities and malfunctions, ensure that dealers follow house rules and that players don't cheat.
@@ -6594,6 +6657,7 @@ K06|Feedback from visitors, performers, clubs and sponsors
 K07|Team members with a current assessment and learning plan
 =1431-008|MGT|CREA|1431-002;1349-003|1431-007;1431-006;1431-009|4212-007
 O|To organize and coordinate the activities of a lottery organization, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:1,2,5,6,7,8;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N034:5,6;N035:5,6,7,8,13,14;N036:5,6;N039:9,10,13,14,17,18;N117:1,2,3,4,9,10,13,14,17,18
 D01|Manage lottery operations|Manage all lottery activities to ensure that operations are conducted properly. Note procedure problems and ensure that all lottery activities run according to the law and the organization's rules. Ensure the financing of lottery prices and implement action plans to ensure the lottery organization's sustainability.
 D02|Maintain lottery equipment|Manage lottery equipments (mechanics and electronics) and monitor selling procedures.
 D03|Perform fundraising activities|Perform activities which will raise funds for an organization or campaign, such as speaking with the public, gathering funds during fundraising or other general events, and using online fundraising tools.
@@ -6690,6 +6754,7 @@ K06|Feedback from visitors, performers, clubs and sponsors
 K07|Team members with a current assessment and learning plan
 =1431-009|MGT|CREA|1431-002;1349-003|1431-005;1431-004;1431-007|5142-010;5142-001;5141-001;5141-002
 O|To coordinate the day-to-day operations of the spa establishment in order to provide guests with the best customer experiences, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,11,12,19,20;N035:3,4,5,6,7,8,9,10,11,12,13,14,15,16,19,20;N036:5,6;N039:13,14
 D01|Plan spa services|Direct diverse spa services and programs according to company or facility quality standards and guidelines.
 D02|Oversee spa maintenance|Inspect, direct and execute preventive maintenance and repair of spa facilities. Check for the proper functioning and availability of equipment and supplies. Contact and coordinate on-site maintenance of contractors and their operational costs.
 D03|Supervise the management of an establishment|Run the management of an establishment and ensure that every need for an smooth running of the operations is looked after.
@@ -6797,6 +6862,7 @@ K06|Feedback from visitors, performers, clubs and sponsors
 K07|Team members with a current assessment and learning plan
 =1431-010|MGT|CREA|1431-002;1349-003|1431-004;1431-009;1431-005|~The team assigned to the area
 O|To manage the animal collection of a zoo, its care, breeding and exhibits, building a capable team and steady improvement.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N089:1,2,3,4,5,6,9,10,15,16;N117:1,2,3,4,5,6,9,10,13,14,17,18
 D01|Oversee animal management|Oversee all aspects of animal management.
 D02|Advise on animal purchase|Advise clients and customers on the purchase of animals.
 D03|Work effectively with animal-related organizations|Develop and sustain relationships with other organizations such as charities, government agencies, Non-Governmental Organizations and representative bodies, in relation to furthering animal health and welfare.
@@ -6860,7 +6926,7 @@ R03|@R2
 R04|@R3
 R05|@R4
 B01|Liaise with local authorities|Maintain the liaison and exchange of information with regional or local authorities.
-B02|Liaise with transportation companies|Establish relationships with transportation companies in order to negotiate advantageous agreements for the transport of goods and livestock.
+B02|Liaise with transportation companies|Agree routes, rates, service and claims with carriers, and review their performance together.
 B03|@B1
 B04|@B2
 B05|@B3
@@ -6902,6 +6968,7 @@ K06|Feedback from visitors, performers, clubs and sponsors
 K07|Team members with a current assessment and learning plan
 =1431-011|MGT|CREA|1431-002;1349-003|1349-023;1431-007;1431-009|3423-012;3423-008
 O|To lead and manage a sport facility or venue, including its operations, programming, sales, promotion, health and safety, development, and staffing, so that programmes, events and open facilities meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:7,8,11,12,17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N034:5,6;N035:7,8,9,10,19,20;N036:5,6;N039:13,14,17,18;N117:1,2,3,4,5,6,9,10,13,14,17,18,20
 D01|Manage personal professional development in sport|Take responsibility for developing own knowledge, skills and competence to meet the current and future requirements of the work and to support personal and career development in sport.
 D02|Manage sport facility finances|Manage finance in sport and physical activity to achieve the stated objectives for the organization. Develop a master budget and use this to monitor, evaluate and control performance and take action to deal with identified variances. Delegate responsibility for budgets for clearly defined activities.
 D03|Supervise maintenance of sport facilities|Ensure sport equipment and facilities are properly checked and maintained. It also covers supervising major and minor repairs and improvements to equipment and facilities.
@@ -6996,6 +7063,7 @@ K06|Feedback from visitors, performers, clubs and sponsors
 K07|Team members with a current assessment and learning plan
 =1439-001|MGT|CUST|1221-013;1120-004|1439-003;1439-010;1439-004;1321-026|5244-001;5244-002
 O|To set the objectives of the service per month, week, and day, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:5,6,7,8,17,18,19,20;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,11,12,13,14,15,16,19,20;N035:3,4,7,8,9,10,15,16,19,20;N036:5,6;N039:11,12,13,14,15,16,17,18
 D01|Manage key performance indicators of call centres|Understand, follow up and manage the achievement of the most important key performance indicators (KPI) of call centres such as time average operation (TMO), service quality, questionnaires filled, and sales per hour if applicable.
 D02|Analyse call centre activities|Research data such as call time, waiting time for customers and review company targets to seek measures to improve service level and customer satisfaction.
 D03|Interpret automatic call distribution data|Interpret information of call distribution system, a device that transmits incoming calls to specific groups of terminals.
@@ -7094,6 +7162,7 @@ K06|Feedback from customers, team leaders and service partners
 K07|Team members with a current assessment and learning plan
 =1439-002|MGT|HOSP|1120-008;1120-007|1439-007;1439-008;1411-003;1321-026|4224-002
 O|To plan, direct, or coordinate all campsite facilities and manage employees, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:3,4,7,8,19,20;N036:5,6;N039:13,14;N116:5,6,9,10,11,12,13,14,15,16
 D01|Maintain camping facilities|Keep campsites or areas for recreation, including maintenance and supply selection.
 D02|Manage guest support services|Monitor guest services to ensure that clients have a positive feeling.
 D03|Manage front operations|Monitor daily scheduling of room bookings, following quality standards and resolving special situations in front operations.
@@ -7108,7 +7177,6 @@ D11|Develop working procedures|Create standardized series of actions of a certai
 X01|Local area tourism industry|The characteristics of local sights and events, accommodation, bars and restaurants and leisure activities.
 X02|Energy conservation|The practice of reducing energy consumption and using fewer energy services. As a sustainable process, energy conservation is done by replacing used energy with alternative sources, using more efficient energy products, or refraining from particular energy products or services to conserve it.
 X03|Air passenger behaviour|The study and analysis of the expectations of air passengers in order to predict air passenger behaviour and generate appropriate responses.
-X04|Air transport law|The rules and regulations governing air transport, including international law.
 X05|Customer service|Processes and principles related to the customer, client, service user and to personal services; these may include procedures to evaluate customer's or service user's satisfaction.
 S01|Manage health and safety standards|Oversee all personnel and processes to comply with health, safety and hygiene standards. Communicate and support alignment of these requirements with the company's health and safety programmes.
 S02|Comply with food safety and hygiene|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products.
@@ -7188,21 +7256,29 @@ K05|Lower loss from repeat contacts, idle agents and overbooking than in the per
 K06|Feedback from customers, team leaders and service partners
 K07|Team members with a current assessment and learning plan
 =1439-003|MGT|CUST|1221-013;1120-004|1439-001;1439-010;1439-004;1324-091|4222-001;4225-001;4223-001;4222-002;4223-002
-O|To coordinate and plan the daily operations of contact centres, in line with strategy, budget and the law.
+O|To lead a contact centre, so that people get a quick, correct and friendly answer.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:1,2,5,6,7,8,11,12,15,16,17,18,19,20;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:13,14;N035:3,4,5,6,7,8,15,16,19,20;N036:5,6;N039:11,12,13,14,15,16,17,18
 D01|Coordinate operational activities|Synchronize activities and responsibilities of the operational staff to ensure that the resources of an organization are used most efficiently in pursuit of the specified objectives.
-D02|Analyse business plans|Analyse the formal statements from businesses which outline their business goals and the strategies they set in place to meet them, in order to assess the feasibility of the plan and verify the business' ability to meet external requirements such as the repayment of a loan or return of investments.
+D02|Analyse business plans|Test goals, figures and assumptions against facts, and say what has to change before money is committed.
 D03|Assess the feasibility of implementing developments|Study developments and innovation proposals in order to determine their applicability in the business and their feasibility of implementation from various fronts such as economic impact, business image, and consumer response.
 D04|Manage resources|Manage personnel, machinery and equipment in order to optimize production results, in accordance with the policies and plans of the company.
-D05|Fix meetings|Fix and schedule professional appointments or meetings for clients or superiors.
 D06|Supervise work|Direct and supervise the day-to-day activities of subordinate personnel.
 D07|Manage contracts|Negotiate the terms, conditions, costs and other specifications of a contract while making sure they comply with legal requirements and are legally enforceable. Oversee the execution of the contract, agree on and document any changes in line with any legal limitations.
 D08|Provide customers with cordial, prompt communication to accept orders, notify them in the event of shipment issues, and provide quick resolutions
+D09|Know customers and markets|Study needs, behaviour, prices and rivals, and share the findings with those who design and deliver.
+D10|Plan activities with goals and budget|Agree target group, message, channel, cost and measure before work starts.
+D11|Keep promises to customers|Make sure that what is said and sold can be delivered, and warn early when it cannot.
+D12|Follow results and learn from them|Compare effect and cost, keep what works and stop what does not.
+D13|Guard the good name of the organization|Watch what is said in public, answer honestly and involve leaders early in a crisis.
 X01|Customer relationship management|The customer-oriented management approach and basic principles of successful customer relations that focus on interactions with customers such as technical support, customer services, after-sales support and direct communication with the customer.
 X02|Characteristics of services|The characteristics of a service that might include having acquired information about its application, function, features, use and support requirements.
 X03|Characteristics of products|The tangible characteristics of a product such as its materials, properties and functions, as well as its different applications, features, use and support requirements.
 X04|Corporate social responsibility|The handling or managing of business processes in a responsible and ethical manner considering the economic responsibility towards shareholders as equally important as the responsibility towards environmental and social stakeholders.
 X05|Customer insight|The marketing concept referring to the deep understanding of the customer's motivations, behaviours, beliefs, preferences, and values that help understand the reasons why the way they do. This information is then useful for commercial purposes.
 X06|Knowledge base|An online library that contains information about a product or service to help customers finding answers to their queries.
+X07|Market and customer analysis|Segments, needs, demand, rivals and use of figures.
+X08|Brand and communication|Position, messages, channels, tone and measurement of effect.
+X09|Consumer, advertising and data protection rules|What may be claimed, how consent works and what customers are entitled to.
 S01|Plan health and safety procedures|Set up procedures for maintaining and improving health and safety in the establishment or workplace.
 S02|@S1
 S03|@S2
@@ -7283,6 +7359,7 @@ K07|Team members with a current assessment and learning plan
 =1439-004|MGT|MAIN|1321-023;1219-017|1439-001;1439-005;1439-003;1321-026|7231-009;7231-011
 O|To oversee the work of road vehicle mechanics and administrative personnel, so that customer contacts, trips and services completed meet targets for service, cost and safety.
 ~out=repaired, aligned and reliable machines|meas=repairs completed without repeat failure|haz=stored energy, rotating parts, lifting and hydraulic pressure|qual=alignment, clearance, torque and test run|cost=spares, bearings, seals and downtime|loss=waiting for spares and repeat breakdowns|env=used oil, grease, seals and air leaks|ppl=operators, planners, stores and electricians
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:7,8,9,10,13,14;N036:5,6;N039:13,14;N113:5,6,9,10,13,14,15,16,17,18,19,20
 D01|Identify vehicles service requirements|Interpret customers' descriptions of vehicle problems; translate these issues into concrete instructions for mechanics and technicians.
 D02|Visit manufacturers|Visit manufacturers in order to learn about production process and to assess product quality.
 D03|Supervise the management of an establishment|Run the management of an establishment and ensure that every need for an smooth running of the operations is looked after.
@@ -7379,7 +7456,7 @@ K07|Team members with a current assessment and learning plan
 =1439-005|MGT|FACI|1219-017;1120-007|1439-004;1439-001;1431-009;1321-026|~The team assigned to the area
 O|To oversee the laundry operations in an institutional laundry, and be accountable for people, cost, quality and results of the area.
 ~out=safe, clean and working buildings|meas=faults fixed and rounds completed|haz=ladders, electricity, fire and lone work|qual=round checklist, repair quality and access rules|cost=small repairs, bulbs and utilities|loss=repeat faults and late reporting|env=lighting, water leaks and waste sorting|ppl=tenants, visitors and contractors
-D01|Oversee guest laundry service|Ensure that guest laundry is collected, cleaned and returned to a high standard and in a timely fashion.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:1,2,3,4,5,6,7,8;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:19,20;N035:3,4,7,8,11,12,15,16,19,20;N036:5,6;N039:3,4,9,10,13,14,17,18
 D02|Collaborate in company's daily operations|Collaborate and perform hands-on work with other departments, managers, supervisors, and workers in different aspects of the business from preparing accounting reports, envisioning the marketing campaigns up to having contact with clients.
 D03|Supervise the management of an establishment|Run the management of an establishment and ensure that every need for an smooth running of the operations is looked after.
 D04|Ensure equipment maintenance|Ensure that the equipment required for operations is regularly checked for faults, that routine maintenance tasks are performed, and that repairs are scheduled and performed in the case of damage or flaws.
@@ -7479,6 +7556,7 @@ K06|Feedback from tenants, visitors and contractors
 K07|Team members with a current assessment and learning plan
 =1439-006|MGT|HOSP|1120-008;1120-007|1439-007;1439-008;1439-002;1212-002|4221-005
 O|To be responsible for managing employees and activities of a centre which provides information and advice to travellers and visitors about local attractions, events, travelling and accommodation, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:5,6,7,8,15,16;N036:5,6;N039:13,14;N116:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Develop tourist information materials|Create documents such as leaflets, brochures or city guides to inform tourists about local, cultural, social and historical activities and places of interest.
 D02|Distribute local information materials|Hand out leaflets, maps and tour brochures to visitors with information and tips about local sites, attractions and events.
 D03|Provide tourism related information|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner.
@@ -7578,6 +7656,7 @@ K06|Feedback from customers, team leaders and service partners
 K07|Team members with a current assessment and learning plan
 =1439-007|MGT|HOSP|1120-008;1120-007|1439-008;1439-006;1439-002;1211-006|4221-006;4221-007;5113-001;5113-005
 O|To be responsible for managing employees and of activities within tour operators related to the organization of package tours and other tourism services, building a capable team and steady improvement.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:3,4,5,6,9,10,13,14,17,18,19,20;N039:13,14;N116:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Negotiate tourism rates|Reach agreements in tourism sales by discussing services, volumes, discounts and commission rates.
 D02|Prepare travel packages|Make holiday and travel packages ready and arrange accommodation, logistics and transportation services such as chartered airplanes, taxis or rental cars for clients and additional services and excursions.
 D03|Develop tourism products|Develop and promote tourism products, activities, services and package deals.
@@ -7678,6 +7757,7 @@ K06|Feedback from customers, team leaders and service partners
 K07|Team members with a current assessment and learning plan
 =1439-008|MGT|HOSP|1120-008;1120-007|1439-006;1439-007;1439-001;1321-026|4221-008;4221-009;5113-003;5113-001
 O|To be responsible for managing employees and activities of a travel agency, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:5,6,11,12,15,16;N036:5,6;N039:13,14;N116:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Prepare travel packages|Make holiday and travel packages ready and arrange accommodation, logistics and transportation services such as chartered airplanes, taxis or rental cars for clients and additional services and excursions.
 D02|Oversee all travel arrangements|Make sure that travel arrangements run according to plan and ensure effective and satisfactory service, accommodation and catering.
 D03|Coordinate operational activities|Synchronize activities and responsibilities of the operational staff to ensure that the resources of an organization are used most efficiently in pursuit of the specified objectives.
@@ -7786,6 +7866,7 @@ K07|Team members with a current assessment and learning plan
 =1439-009|MGT|FACI|1219-017;1120-007|1219-002;1439-004;1439-010;1324-091|3334-003;3334-004
 O|To manage buildings, services and contractors, in line with strategy, budget and the law.
 ~out=safe, clean and working buildings|meas=faults fixed and rounds completed|haz=ladders, electricity, fire and lone work|qual=round checklist, repair quality and access rules|cost=small repairs, bulbs and utilities|loss=repeat faults and late reporting|env=lighting, water leaks and waste sorting|ppl=tenants, visitors and contractors
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:5,6,15,16,17,18;N036:5,6;N039:13,14;N110:1,2,5,6,7,8,11,12,13,14,17,18,19,20
 D01|Let, inspect and maintain commercial buildings
 D02|Agree service charges and contracts
 D03|Resolve tenant complaints and repairs
@@ -7883,6 +7964,7 @@ K06|Feedback from tenants, visitors and contractors
 K07|Team members with a current assessment and learning plan
 =1439-010|MGT|CUST|1221-013;1120-004|1439-001;1439-003;1349-021;1321-026|4225-001
 O|To manage customer service staff and results, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N027:3,4,5,6,15,16;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N033:11,12;N035:3,4,5,6,7,8,9,10,15,16,19,20;N036:5,6;N039:13,14,17,18
 D01|Plan agents, shifts and call volumes
 D02|Review quality, queue time and complaints
 D03|Coach team leaders and improve scripts
@@ -7967,7 +8049,6 @@ N04|@N4
 N05|@CUST
 G01|Develop or update procedures, policies, or standards
 G02|Complete contract forms, prepare change of address records, or issue service discontinuance orders|Use computers.
-G03|Review insurance policy terms|The aim is to determine whether a particular loss is covered by insurance.
 G04|@G1
 G05|@G2
 G06|@G3

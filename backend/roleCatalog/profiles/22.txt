@@ -1,5 +1,6 @@
 =2211-001|PRO|HEAL|~Head of clinical department;1342-003|2211-002;2212-026;2211-004;3212-002|2211-003;2211-005
 O|To promote health, prevent, identify ill health, diagnose and treat diseases and promote recovery of physical and mental illness and health disorders of all kinds for all persons regardless of their age, sex or type of health problem, so that consultations, diagnoses and treatment plans meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,15,16,19,20;N095:1,2,5,6,7,8,9,10,11,12,13,14,15,16;N097:11,12;N098:3,4,7,8,9,10,13,14,15,16;N099:11,12,15,16,19,20
 D01|Provide healthcare services to patients in general medical practice|In the exercise of the medical doctor's profession, provide healthcare services to patients in order to assess, maintain and restore patients' state of health.
 D02|Monitor children's physical development|Recognize and describe the development of children, observing the following criteria: weight, length, and head size, nutritional requirements, renal function, hormonal influences on development, response to stress, and infection.
 D03|Manage research data|Produce and analyse scientific data originating from qualitative and quantitative research methods. Store and maintain the data in research databases. Support the re-use of scientific data and be familiar with open data management principles.
@@ -88,6 +89,7 @@ K06|Feedback from patients, nurses, specialists and families
 K07|Own assessment and learning plan kept current
 =2211-002|PRO|HEAL|~Head of clinical department;1342-003|2211-001;2240-001;2211-004;3212-002|2211-003;2211-005
 O|To diagnose and treat common illness and refer patients, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,11,12,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20;N097:5,6;N098:3,4,7,8,11,12,15,16,18;N099:11,12
 D01|Examine, diagnose and treat common illness
 D02|Manage admissions, wards and night calls
 D03|Refer complex cases to specialists
@@ -171,6 +173,7 @@ K06|Feedback from patients, nurses, specialists and families
 K07|Own assessment and learning plan kept current
 =2211-003|TRN|HEAL|~Head of clinical department|2211-005;2262-008;2221-014|~No direct reports
 O|To practise medicine under supervision after medical school, under guidance, until the work can be done without help.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2;N094:2,4,6,12,14,16,18,20;N095:2,4,10,14,16;N097:10,12,16;N098:16;N099:2,12
 D01|Take histories and examine patients under supervision
 D02|Order tests and present cases on ward rounds
 D03|Learn procedures in each hospital department
@@ -249,6 +252,7 @@ K05|Own work accepted after a check of clinical guidelines, records and patient 
 K06|Questions, mistakes and lessons written in the training log
 =2211-004|PRO|HEAL|~Head of clinical department;1342-003|2211-002;2211-001;2221-010;2262-007|2211-003;2211-005
 O|To protect workers from illness caused by work, so that consultations, diagnoses and treatment plans meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,11,12,15,16;N095:1,2,7,8,9,10,13,14,15,16,17,18,19,20;N097:1,2;N098:3,4,11,12,13,14,15,16,18;N099:5,6,11,12,15,16
 D01|Examine workers for fitness and exposure
 D02|Advise on work limits and return to work
 D03|Investigate illness caused by work
@@ -347,6 +351,7 @@ K06|Feedback from patients, nurses, specialists and families
 K07|Own assessment and learning plan kept current
 =2211-005|TRN|HEAL|~Head of clinical department;3344-002|2211-003;2221-014|~No direct reports
 O|To learn clinical practice in hospital under doctors, building safe habits, sound skills and good judgement.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2;N094:2,4,6,12,14,16,18,20;N095:2,4,10,14,16;N097:10,12,16;N098:16;N099:2,12
 D01|Take histories and examine patients with consent
 D02|Attend ward rounds and clinics
 D03|Write case reports for assessment
@@ -425,6 +430,7 @@ K05|Own work accepted after a check of clinical guidelines, records and patient 
 K06|Questions, mistakes and lessons written in the training log
 =2212-001|PRO|HEAL|~Head of clinical department;1342-003|2212-019;2212-029;2212-026;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To prevent, diagnose and treat diseases depending on their medical or surgical specialty, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16;N095:1,2,3,4,5,6,7,8,9,10,13,14,15,16;N097:15,16
 D01|Diagnose rheumatic diseases|Diagnose rheumatic disorders such as rheumatoid arthritis, autoimmune rheumatic diseases, gout, lupus, back pain, osteoporosis, musculoskeletal pain disorders, osteoarthritis, fibromyalgia, and tendonitis.
 D02|Diagnose brain death|Determine brain death for patients who have suffered a massive, irreversible brain injury of identifiable cause, identifying brain death by watching for coma, absence of brainstem reflexes, and apnoea.
 D03|Treat endocrine disorders|Identify and provide medication treatment to endocrine-related disorders such as dysmenorrhea or amenorrhea.
@@ -524,6 +530,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-002|PRO|HEAL|~Head of clinical department;1342-003|2212-023;2212-009;2221-011;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To give anaesthesia and care for patients around surgery, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,9,10,11,12,15,16;N095:1,2,3,4,9,10,13,14,15,16,17,18,19,20;N097:5,6
 D01|Assess patients before surgery
 D02|Give general or regional anaesthesia
 D03|Control pain, breathing and recovery after surgery
@@ -613,6 +620,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-003|PRO|HEAL|~Head of clinical department;1342-003|2212-033;2212-031;2212-008;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To treat diseases of the heart and vessels, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,13,14,15,16;N097:5,6
 D01|Read heart traces, scans and stress tests
 D02|Treat heart failure, rhythm and artery disease
 D03|Fit or follow stents and pacemakers
@@ -701,6 +709,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-004|PRO|HEAL|~Head of clinical department;1342-003|2212-031;2212-015;2212-006;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To treat diseases of the skin, so that specialist diagnoses, procedures and care plans meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,15,16;N095:1,2,9,10,13,14;N097:1,2
 D01|Diagnose skin, hair and nail disease
 D02|Take biopsies and remove lesions
 D03|Plan long-term treatment of eczema and psoriasis
@@ -787,6 +796,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-005|PRO|HEAL|~Head of clinical department;1342-003|2212-013;2212-032;2212-010;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To treat urgent illness and injury, giving sound advice and results that can be used by patients, referring doctors, nurses and families.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,7,8,9,10,11,12,15,16,19,20;N095:1,2,3,4,9,10,13,14,15,16,17,18,19,20;N097:5,6,15,16
 D01|Triage and stabilize emergency patients
 D02|Lead resuscitation and trauma care
 D03|Decide on admission, transfer or discharge
@@ -874,6 +884,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-006|PRO|HEAL|~Head of clinical department;1342-003|2212-004;2212-015;2212-031;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To treat hormone disorders and diabetes, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,11,12,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20;N097:5,6
 D01|Diagnose diabetes, thyroid and hormone disorders
 D02|Adjust insulin and hormone treatment
 D03|Teach patients long-term self-care
@@ -964,6 +975,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-007|PRO|HEAL|~Head of clinical department;1342-003|2212-024;2212-029;2212-002;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To find the cause of sudden or suspicious death, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16;N095:3,4,7,8,9,10;N097:5,6
 D01|Perform post-mortem examinations
 D02|Collect tissue and evidence for investigators
 D03|Give expert opinion in court
@@ -1062,6 +1074,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-008|PRO|HEAL|~Head of clinical department;1342-003|2212-019;2212-028;2212-011;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To treat diseases of the digestive system, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,11,12,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20;N097:5,6
 D01|Examine the digestive tract by endoscopy
 D02|Treat liver, stomach and bowel disease
 D03|Screen for bowel cancer
@@ -1152,6 +1165,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-009|PRO|HEAL|~Head of clinical department;1342-003|2212-023;2212-034;2212-033;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To operate on common surgical conditions, giving sound advice and results that can be used by patients, referring doctors, nurses and families.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,15,16,19,20;N095:1,2,3,4,5,6,9,10,13,14,15,16,19,20;N097:5,6
 D01|Operate on the abdomen, hernias and soft tissue|Decide between surgery and watching, operate cleanly and follow wound, pain and bowel after surgery.
 D02|Operate on hernia, appendix, gall bladder and wounds
 D03|Plan care before and after surgery
@@ -1238,6 +1252,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-010|PRO|HEAL|~Head of clinical department;1342-003|2212-005;2212-026;2212-035;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To treat illness of older people, giving sound advice and results that can be used by patients, referring doctors, nurses and families.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,11,12,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20;N097:5,6,15,16
 D01|Assess memory, falls and frailty
 D02|Simplify medicines of older patients
 D03|Plan care with family and home services
@@ -1321,6 +1336,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-011|PRO|HEAL|~Head of clinical department;1342-003|2212-018;2212-014;2212-008;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To treat diseases of the blood, so that specialist diagnoses, procedures and care plans meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,13,14,15,16,17,18;N095:7,8,9,10,13,14;N097:1,2
 D01|Diagnose anaemia, clotting and blood cancers
 D02|Direct transfusion and chemotherapy
 D03|Perform bone marrow tests
@@ -1411,6 +1427,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-012|PRO|HEAL|~Head of clinical department;1342-003|2212-004;2212-031;2212-008;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To treat and control infectious and tropical diseases, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,7,8,11,12,15,16;N095:1,2,7,8,9,10,13,14,15,16,17,18,19,20;N097:15,16
 D01|Diagnose tropical and resistant infections
 D02|Guide antibiotic use in the hospital
 D03|Lead control of outbreaks
@@ -1496,6 +1513,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-013|PRO|HEAL|~Head of clinical department;1342-003|2212-032;2212-005;2212-010;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To treat complex illness of adults, so that specialist diagnoses, procedures and care plans meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,11,12,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20;N097:5,6,15,16
 D01|Manage adults with several complex diseases
 D02|Lead medical ward rounds
 D03|Coordinate tests and specialist opinions
@@ -1586,6 +1604,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-014|PRO|HEAL|~Head of clinical department;1342-003|2212-034;2212-011;2212-028;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To treat kidney disease, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,11,12,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20;N097:5,6,15,16
 D01|Treat kidney failure and blood pressure
 D02|Plan dialysis and transplant care
 D03|Protect kidney function through medicine review
@@ -1676,6 +1695,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-015|PRO|HEAL|~Head of clinical department;1342-003|2212-016;2212-004;2212-006;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To treat diseases of the brain and nerves, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,13,14,15,16;N097:5,6
 D01|Diagnose stroke, epilepsy and nerve disease
 D02|Read brain scans and nerve tests
 D03|Plan long-term treatment of movement disorders
@@ -1766,6 +1786,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-016|PRO|HEAL|~Head of clinical department;1342-003|2212-015;2212-009;2212-023;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To operate on the brain, spine and nerves, so that specialist diagnoses, procedures and care plans meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,15,16,19,20;N095:1,2,3,4,9,10,13,14,15,16,17,18,19,20;N097:5,6
 D01|Operate on brain tumours, bleeding and spine
 D02|Plan surgery from scans
 D03|Monitor nerve function after surgery
@@ -1852,6 +1873,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-017|PRO|HEAL|~Head of clinical department;1342-003|2212-034;2212-008;2212-019;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To care for pregnancy, birth and women's health, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,11,12,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20;N097:5,6
 D01|Manage pregnancy, labour and caesarean birth
 D02|Treat disease of the reproductive organs
 D03|Screen for cervical and breast disease
@@ -1937,6 +1959,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-018|PRO|HEAL|~Head of clinical department;1342-003|2212-030;2212-011;2212-008;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To treat cancer, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,11,12,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20;N097:5,6
 D01|Plan chemotherapy and targeted treatment
 D02|Discuss cases in the tumour board
 D03|Control pain and side effects of cancer treatment
@@ -2027,6 +2050,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-019|PRO|HEAL|~Head of clinical department;1342-003|2212-008;2212-009;2212-031;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To treat diseases of the eye, so that specialist diagnoses, procedures and care plans meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,13,14,15,16;N095:1,2,3,4,5,6,7,8,9,10,13,14,15,16;N097:5,6
 D01|Treat cataract, glaucoma and retinal disease
 D02|Operate with microscope and laser
 D03|Screen diabetic patients for eye damage
@@ -2114,6 +2138,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-020|PRO|HEAL|~Head of clinical department;1342-003|2212-009;2212-023;2212-033;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To operate on bones, joints and injuries, giving sound advice and results that can be used by patients, referring doctors, nurses and families.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,15,16;N095:1,2,3,4,9,10,13,14,15,16,17,18,19,20;N097:5,6
 D01|Set fractures and replace joints
 D02|Operate on ligaments and spine injuries
 D03|Plan recovery with physiotherapists
@@ -2199,6 +2224,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-021|PRO|HEAL|~Head of clinical department;1342-003|2212-009;2212-019;2212-034;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To treat diseases of the ear, nose and throat, so that specialist diagnoses, procedures and care plans meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,15,16,19,20;N095:1,2,3,4,9,10,13,14,15,16,17,18,19,20;N097:5,6
 D01|Operate on tonsils, sinuses and middle ear
 D02|Test and treat hearing and balance
 D03|Remove airway and throat obstructions
@@ -2285,6 +2311,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-022|PRO|HEAL|~Head of clinical department;1342-003|2212-026;2212-010;2212-001;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To treat illness of children, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20;N097:5,6
 D01|Treat illness of babies and children
 D02|Follow growth, development and vaccination
 D03|Advise parents on feeding and care
@@ -2372,6 +2399,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-023|PRO|HEAL|~Head of clinical department;1342-003|2212-009;2212-002;2212-020;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To operate on children, giving sound advice and results that can be used by patients, referring doctors, nurses and families.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,15,16,19,20;N095:1,2,3,4,9,10,13,14,15,16,17,18,19,20;N097:5,6
 D01|Operate on birth defects and injuries of children
 D02|Plan surgery with children's anaesthetists
 D03|Support parents before and after surgery
@@ -2458,6 +2486,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-024|PRO|HEAL|~Head of clinical department;1342-003|2212-007;2212-019;2212-008;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To find disease by studying tissue and body fluids, so that specialist diagnoses, procedures and care plans meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,13,14,15,16,17,18;N095:7,8,9,10,13,14;N097:1,2
 D01|Examine tissue and cells under the microscope
 D02|Report cancer type and margins to surgeons
 D03|Direct the quality of the pathology laboratory
@@ -2548,6 +2577,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-025|PRO|HEAL|~Head of clinical department;1342-003|2212-009;2212-023;2212-033;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To repair and rebuild body tissue, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,15,16,19,20;N095:1,2,3,4,9,10,13,14,15,16,17,18,19,20;N097:5,6
 D01|Repair burns, scars and birth defects
 D02|Rebuild tissue with grafts and flaps
 D03|Advise patients on realistic results
@@ -2634,6 +2664,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-026|PRO|HEAL|~Head of clinical department;1342-003|2212-022;2212-010;2212-001;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To treat mental illness, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,15,16;N095:1,2,3,4,9,10,13,14,15,16,17,18,19,20;N097:5,6,15,16
 D01|Diagnose and treat mental illness
 D02|Assess risk of harm to self or others
 D03|Combine medicine with talking therapy
@@ -2717,6 +2748,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-027|PRO|HEAL|~Head of clinical department;1342-003|2212-013;2212-032;2212-005;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To protect health of whole populations, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,7,8,11,12,15,16;N095:1,2,7,8,9,10,13,14,15,16,17,18,19,20;N097:15,16
 D01|Study disease patterns in the population
 D02|Plan vaccination and screening programmes
 D03|Advise government on outbreaks
@@ -2802,6 +2834,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-028|PRO|HEAL|~Head of clinical department;1342-003|2212-033;2212-008;2212-031;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To treat diseases of the lungs, so that specialist diagnoses, procedures and care plans meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,11,12,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20;N097:5,6
 D01|Treat asthma, tuberculosis and lung disease
 D02|Measure lung function and examine airways
 D03|Manage breathing support
@@ -2892,6 +2925,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-029|PRO|HEAL|~Head of clinical department;1342-003|2212-001;2212-015;2212-003;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To read medical images and perform guided treatment, giving sound advice and results that can be used by patients, referring doctors, nurses and families.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,13,14,15,16,17,18,19,20;N095:1,2,5,6,7,8,9,10,13,14,15,16,19,20;N097:11,12
 D01|Read X-ray, scan and ultrasound images
 D02|Perform image-guided procedures
 D03|Advise doctors on the right examination and dose
@@ -2982,6 +3016,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-030|PRO|HEAL|~Head of clinical department;1342-003|2212-018;2212-011;2212-008;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To treat cancer with radiation, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,15,16,19,20;N095:1,2,9,10,13,14;N097:11,12
 D01|Plan radiation dose and treatment fields
 D02|Follow tumour response and side effects
 D03|Combine radiation with other cancer treatment
@@ -3077,6 +3112,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-031|PRO|HEAL|~Head of clinical department;1342-003|2212-004;2212-019;2212-008;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To treat diseases of the joints, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,11,12,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20;N097:5,6,15,16
 D01|Treat arthritis, gout and immune disease
 D02|Inject joints and adjust immune medicine
 D03|Follow long-term joint damage
@@ -3167,6 +3203,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-032|PRO|HEAL|~Head of clinical department;1342-003|2212-013;2212-005;2212-010;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To treat and prevent sports injury, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,9,10,11,12;N095:3,4,7,8,13,14,15,16;N097:5,6,15,16
 D01|Assess fitness and sports injuries
 D02|Plan safe return to training
 D03|Advise teams on prevention and doping rules
@@ -3256,6 +3293,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-033|PRO|HEAL|~Head of clinical department;1342-003|2212-009;2212-028;2212-003;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To operate on the heart and chest, giving sound advice and results that can be used by patients, referring doctors, nurses and families.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,15,16,19,20;N095:1,2,3,4,9,10,13,14,15,16,17,18,19,20;N097:5,6
 D01|Operate on heart valves, arteries and lungs
 D02|Lead the theatre team with heart-lung support
 D03|Follow patients through intensive care
@@ -3342,6 +3380,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-034|PRO|HEAL|~Head of clinical department;1342-003|2212-009;2212-014;2212-019;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To treat urinary and male reproductive disease, giving sound advice and results that can be used by patients, referring doctors, nurses and families.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,13,14,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20;N097:5,6
 D01|Treat kidney stones, prostate and bladder disease
 D02|Operate by scope or open surgery
 D03|Manage male reproductive disorders
@@ -3426,6 +3465,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2212-035|PRO|HEAL|~Head of clinical department;1342-003|2212-005;2212-010;2212-028;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To treat patients whose life is in danger, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,7,8,11,12,15,16,19,20;N095:1,2,3,4,9,10,13,14,15,16,17,18,19,20;N097:5,6
 D01|Support breathing, circulation and organs
 D02|Lead daily intensive care rounds
 D03|Speak with families on hard decisions
@@ -3511,6 +3551,7 @@ K06|Feedback from patients, referring doctors, nurses and families
 K07|Own assessment and learning plan kept current
 =2221-001|PRO|HEAL|2221-013;1342-005|2221-003;2221-002;2221-012;2221-004|2221-014
 O|To promote and restore patients' health with diagnosis and care in advanced settings, coordinated care for chronic disease and supervision of the care team, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16,17,18,19,20;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:1,2;N098:3,4,9,10,11,12,13,14,15,16
 D01|Provide comprehensive care for patients with surgical conditions|Provide comprehensive care of critically ill patients with underlying surgical conditions.
 D02|Conduct research in advanced nursing care|Identify research priorities in advanced nursing care, lead, conduct and disseminate research findings that shape and advance nursing practice, education and policy.
 D03|Manage information in health care|Retrieve, apply and share information among patients and healthcare professionals and across healthcare facilities and community.
@@ -3614,6 +3655,7 @@ K06|Feedback from patients, doctors, families and care assistants
 K07|Own assessment and learning plan kept current
 =2221-002|PRO|HEAL|2221-013;1342-005|2221-003;2221-001;2221-005;2262-007|2221-014
 O|To be responsible for promoting and restoring patients' health by providing physical and psychological support to patients, friends, and families, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16,17,18;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:5,6;N098:9,10,11,12,13,14,15,16,18
 D01|Provide comprehensive care for patients with surgical conditions|Provide comprehensive care of critically ill patients with underlying surgical conditions.
 D02|Manage information in health care|Retrieve, apply and share information among patients and healthcare professionals and across healthcare facilities and community.
 D03|Contribute to continuity of health care|Contribute to the delivery of coordinated and continuous healthcare.
@@ -3715,6 +3757,7 @@ K06|Feedback from patients, doctors, families and care assistants
 K07|Own assessment and learning plan kept current
 =2221-003|PRO|HEAL|2221-013;1342-005|2221-002;2221-001;2221-012;2221-004|2221-014
 O|To promote and restore people's health, and diagnose and care within a specific branch of the nursing field, so that nursing assessments, care plans and treatments meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16,17,18,19,20;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:1,2;N098:9,10,11,12,13,14,15,16,18
 D01|Promote health in specialized care|Identify health promotion and education needs for patients within the field of specialization and develop and implement strategies as appropriate.
 D02|Diagnose nursing care|A judgment based on a comprehensive nursing assessment.
 D03|Promote a positive image of nursing|Present and preserve a positive image of nursing in specific environments of the healthcare and educational spectra.
@@ -3815,6 +3858,7 @@ K06|Feedback from patients, doctors, families and care assistants
 K07|Own assessment and learning plan kept current
 =2221-004|PRO|HEAL|2221-013;1342-005|2221-002;2221-003;3221-001;3212-002|2221-014
 O|To plan and give nursing care, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,9,10,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:5,6,15,16;N098:9,10,11,12,13,14,15,16,18
 D01|Assess patients and write nursing care plans
 D02|Give medicines and treatments
 D03|Supervise nurse aides and students
@@ -3905,6 +3949,7 @@ K06|Feedback from patients, doctors, families and care assistants
 K07|Own assessment and learning plan kept current
 =2221-005|PRO|HEAL|2221-013;1342-005|2221-002;2221-003;2221-004;2262-007|2221-014
 O|To care for patients in intensive care, giving sound advice and results that can be used by patients, doctors, families and care assistants.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,9,10,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:5,6;N098:15,16
 D01|Watch ventilators, drips and monitors
 D02|Act at once on changes in vital signs
 D03|Support families of critically ill patients
@@ -3993,6 +4038,7 @@ K06|Feedback from patients, doctors, families and care assistants
 K07|Own assessment and learning plan kept current
 =2221-006|PRO|HEAL|2221-013;1342-005|2221-002;2221-003;2221-004;2262-007|2221-014
 O|To assist before, during and after surgery, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,9,10,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:5,6;N098:9,10,11,12,13,14,15,16,18
 D01|Prepare theatre, instruments and patient position
 D02|Count swabs and instruments
 D03|Keep the sterile field during surgery
@@ -4083,6 +4129,7 @@ K06|Feedback from patients, doctors, families and care assistants
 K07|Own assessment and learning plan kept current
 =2221-007|PRO|HEAL|2221-013;1342-005|2221-002;2221-003;2221-004;2262-007|2221-014
 O|To care for sick children, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,9,10,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:5,6,11,12,15,16;N098:9,10,11,12,13,14,15,16,18
 D01|Give medicines in doses for children
 D02|Watch breathing, fluids and pain of children
 D03|Comfort children and teach parents
@@ -4173,6 +4220,7 @@ K06|Feedback from patients, doctors, families and care assistants
 K07|Own assessment and learning plan kept current
 =2221-008|PRO|HEAL|2221-013;1342-005|2221-010;2221-002;2221-004;2262-007|2221-014
 O|To care for people with mental illness, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:1,2,5,6,15,16;N098:9,10,11,12,13,14,15,16,18
 D01|Observe mood, behaviour and risk
 D02|Give medicines and calm crises
 D03|Run group and daily living activities
@@ -4262,6 +4310,7 @@ K06|Feedback from patients, doctors, families and care assistants
 K07|Own assessment and learning plan kept current
 =2221-009|PRO|HEAL|2221-013;1342-005|2221-002;2221-010;2221-008;3212-002|2221-014
 O|To give prevention and care in communities and schools, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,9,10,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:5,6;N098:3,4,11,12,13,14,15,16,18
 D01|Vaccinate and screen in schools and communities
 D02|Trace contacts of infectious disease
 D03|Teach families healthy habits
@@ -4352,6 +4401,7 @@ K06|Feedback from patients, doctors, families and care assistants
 K07|Own assessment and learning plan kept current
 =2221-010|PRO|HEAL|2221-013;1342-005|2221-008;2221-002;2221-009;2262-007|2221-014
 O|To give care and health checks at a workplace, giving sound advice and results that can be used by patients, doctors, families and care assistants.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,9,10,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:5,6;N098:9,10,11,12,13,14,15,16,18
 D01|Treat injuries and illness at the workplace
 D02|Run health checks and hearing tests
 D03|Keep records of work-related illness
@@ -4442,6 +4492,7 @@ K06|Feedback from patients, doctors, families and care assistants
 K07|Own assessment and learning plan kept current
 =2221-011|PRO|HEAL|2221-013;1342-005|2212-002;2221-004;2221-007;2262-007|2221-014
 O|To give anaesthesia under agreed protocols, giving sound advice and results that can be used by patients, doctors, families and care assistants.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:5,6,9,10;N098:18
 D01|Give anaesthesia under agreed protocols
 D02|Monitor airway, pulse and pain in theatre
 D03|Prepare and check anaesthetic machines
@@ -4531,6 +4582,7 @@ K06|Feedback from patients, doctors, families and care assistants
 K07|Own assessment and learning plan kept current
 =2221-012|PRO|HEAL|2221-013;1342-005|2221-001;2221-003;2221-004;3212-002|2221-014
 O|To diagnose and treat within an extended nursing role, giving sound advice and results that can be used by patients, doctors, families and care assistants.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,9,10,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:5,6,9,10;N098:3,4,13,14,15,16
 D01|Examine, diagnose and prescribe within scope
 D02|Follow patients with long-term disease
 D03|Refer to doctors when limits are reached
@@ -4623,6 +4675,7 @@ K06|Feedback from patients, doctors, families and care assistants
 K07|Own assessment and learning plan kept current
 =2221-013|SUV|HEAL|1342-005|3122-033;3122-031|2221-002;2221-004;3221-001;5321-002;3221-002
 O|To lead the nurses of a ward, leading a safe, skilled and motivated team.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N094:1,2,3,4,9,10,11,12,15,16,17,18;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:5,6;N098:9,10,11,12,13,14,15,16,18
 D01|Plan the ward roster and assignments
 D02|Lead handover and ward rounds
 D03|Check care quality, stock and incidents
@@ -4717,6 +4770,7 @@ K06|Feedback from patients, doctors, families and care assistants
 K07|Team members with a current assessment and learning plan
 =2221-014|TRN|HEAL|2221-013;1342-005|2211-005;2211-003|~No direct reports
 O|To learn nursing care in wards and clinics under registered nurses, under guidance, until the work can be done without help.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2;N094:2,6,12,14,16;N095:2,4,8,10,14,16,18,20;N097:6,16;N098:18
 D01|Give basic care under supervision
 D02|Learn medicine safety and charting
 D03|Complete the clinical skills logbook
@@ -4795,6 +4849,7 @@ K05|Own work accepted after a check of nursing protocols, charts and patient fee
 K06|Questions, mistakes and lessons written in the training log
 =2222-001|PRO|HEAL|~Head of maternity services;1342-004|3222-001;2222-002;2221-002;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To assist women in childbirth by providing the necessary support, care and advice during pregnancy, labour and the postpartum period, conduct births and provide care for the new-born, so that safe births and care before and after birth meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:9,10;N098:9,10,11,12,13,14,15,16
 D01|Provide care for the mother during labour|Actively manage women in labour, prescribing and administer pain relief medication as needed and providing emotional support and comfort for the mother.
 D02|Provide pregnancy termination care|Strive to accommodate the physical and psychological needs of a woman undergoing an abortion.
 D03|Care for the new-born infant
@@ -4892,6 +4947,7 @@ K06|Feedback from mothers, families, obstetricians and nurses
 K07|Own assessment and learning plan kept current
 =2222-002|PRO|HEAL|~Head of maternity services;1342-004|2222-001;2221-004;3222-002;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To care for women and babies in pregnancy, birth and after, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,13,14,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N097:3,4;N098:11,12,13,14,15,16,18,19,20
 D01|Monitor mother and baby in pregnancy and labour
 D02|Deliver babies and manage normal births
 D03|Refer complications and support breastfeeding
@@ -4981,6 +5037,7 @@ K06|Feedback from mothers, families, obstetricians and nurses
 K07|Own assessment and learning plan kept current
 =2230-001|PRO|HEAL|1342-005;1342-003|3230-001;2230-005;2230-003;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To use essential oils extracted from herbal products at the level of the interface skin and mucous membranes to improve the clients' well-being, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16,17,18;N097:1,2,9,10,19,20
 D01|Apply massage oil|Administer oil on the client, either through sprays, salt baths, massage oils or inhalation techniques.
 D02|Prepare oils|Select the appropriate oils for the client, mix and blend them in order to create individualized compounds with specific needs and ratios for clients, keeping records of applied treatments and the blends used during the therapy.
 D03|Discuss the medical history of the healthcare user|Ask the healthcare user about his medical condition and physical well-being and the desired results to be achieved through the suggested therapy and follow the prescribed treatment.
@@ -5070,6 +5127,7 @@ K06|Feedback from clients, doctors and herb suppliers
 K07|Own assessment and learning plan kept current
 =2230-002|PRO|HEAL|1342-005;1342-003|2230-004;2230-005;2230-003;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To use a range of complementary and alternative therapies to work simultaneously with the clients' body, mind, and spirit in a holistic approach, giving sound advice and results that can be used by clients, doctors and herb suppliers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,7,8,11,12,15,16;N097:3,4,5,6,15,16
 D01|Carry out preventative internal medicine interventions|Recommend to patients, depending on their condition, preventive and therapeutic treatments such as the use of medications, lifestyle changes, modification of addictive behaviours, physical therapies, nutrition or complementary medicine.
 D02|Follow-up on healthcare users' treatment|Review and evaluate the progress of the prescribed treatment, taking further decisions with the healthcare users and their carers.
 D03|Accept own accountability|Accept accountability for own own professional activities and recognize the limits of own own scope of practice and competencies.
@@ -5155,6 +5213,7 @@ K06|Feedback from clients, doctors and herb suppliers
 K07|Own assessment and learning plan kept current
 =2230-003|PRO|HEAL|1342-005;1342-003|2230-004;2230-001;2230-002;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To make use of thin needles and insert them into acupuncture points in the body in order to restore the imbalances of the human body and overall good health, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16,17,18;N097:1,2,3,4,5,6
 D01|Select acupuncture points|Based on the examination of the patient and his/hers symptoms, decide on which acupuncture points to be stimulated and with what technique.
 D02|Apply acupuncture|Use procedures involving the stimulation of anatomical points on the body by a variety of techniques, such as penetrating the skin with thin, metallic needles manipulated by the hands or by electrical stimulation in order to relieve pain or achieve other therapeutic benefits.
 D03|Advise on mental health|Advise persons of all ages and groups in terms of the health-promoting aspects of individual behaviour and institutions with regard to the personal, social and structural factors on physical and mental health.
@@ -5244,6 +5303,7 @@ K06|Feedback from clients, doctors and herb suppliers
 K07|Own assessment and learning plan kept current
 =2230-004|PRO|HEAL|1342-005;1342-003|2230-002;2230-003;2230-001;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To treat clients based on the selection and prescription of homeopathic remedies using the homeopathy principle of “like cures like.”, giving sound advice and results that can be used by clients, doctors and herb suppliers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,11,12,13,14,15,16,17,18;N097:1,2,5,6,15,16
 D01|Conduct a homeopathic consultation|Inquire about the patient's lifestyle, eating habits, personality, emotional balance, and medical history in order to get a complete understanding of the patient's situation.
 D02|Follow-up on healthcare users' treatment|Review and evaluate the progress of the prescribed treatment, taking further decisions with the healthcare users and their carers.
 D03|Maintain work area cleanliness|Keep the working area and equipment clean and orderly.
@@ -5330,6 +5390,7 @@ K06|Feedback from clients, doctors and herb suppliers
 K07|Own assessment and learning plan kept current
 =2230-005|PRO|HEAL|1342-005;1342-003|2230-002;2230-001;2230-003;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To use alternative medicine approaches to cure illnesses in all its forms, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16,17,18;N097:3,4,5,6,15,16
 D01|Counsel healthcare users on medicines|Discuss and agree with healthcare users on the appropriate use of medicines, providing the healthcare user with sufficient information to assure the safe and proper use of the medicine.
 D02|Monitor patient's health condition
 D03|Advise on healthy lifestyles|Promote healthy lifestyles, preventive measures and self-care by strengthening empowerment, promoting health and enhancing behaviours and therapeutic compliance, providing patients with the adequate information in order to support compliance with and adherence to prescribed treatments, medication and nursing care.
@@ -5413,6 +5474,7 @@ K06|Feedback from clients, doctors and herb suppliers
 K07|Own assessment and learning plan kept current
 =2230-006|PRO|HEAL|1342-005;1342-003|2230-001;2230-005;2230-002;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To treat illness with traditional knowledge and medicines, giving sound advice and results that can be used by clients, doctors and herb suppliers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,7,8,11,12,15,16;N097:1,2,5,6,15,16
 D01|Diagnose by custom and experience
 D02|Prepare herbs and treatments
 D03|Refer danger signs to a clinic
@@ -5489,6 +5551,7 @@ K06|Feedback from clients, doctors and herb suppliers
 K07|Own assessment and learning plan kept current
 =2230-007|PRO|HEAL|1342-005;1342-003|2230-001;2230-004;2230-003;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To treat with the Ayurvedic or Unani system, giving sound advice and results that can be used by clients, doctors and herb suppliers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,15,16;N097:3,4,9,10,15,16
 D01|Assess pulse, constitution and diet
 D02|Prescribe herbs, oils and cleansing therapy
 D03|Advise on food, sleep and daily routine
@@ -5575,6 +5638,7 @@ K06|Feedback from clients, doctors and herb suppliers
 K07|Own assessment and learning plan kept current
 =2240-001|PRO|HEAL|1342-005;~Head of clinical department|2211-002;3256-002;2212-001;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To diagnose and treat common conditions with less scope than a doctor, so that clinical assessments, treatment and referrals meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,9,10,11,12,13,14,15,16,17,18,19,20;N095:1,2,3,4,5,6,7,8,9,10,13,14,15,16;N128:13,14
 D01|Diagnose and treat common conditions in clinics
 D02|Perform minor procedures and prescribe within scope
 D03|Refer complicated cases to doctors
@@ -5658,6 +5722,7 @@ K06|Feedback from patients, doctors, nurses and referral hospitals
 K07|Own assessment and learning plan kept current
 =2240-002|PRO|HEAL|1342-005;~Head of clinical department|2240-004;3258-002;2240-003;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To give advanced emergency treatment outside hospital, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,7,8,11,12,15,16;N095:1,2,5,6,7,8,9,10,11,12,13,14,15,16;N128:1,2,3,4,7,8,15,16
 D01|Give advanced airway, drug and heart treatment
 D02|Lead the ambulance crew at the scene
 D03|Hand over patients to emergency departments
@@ -5740,6 +5805,7 @@ K06|Feedback from patients, doctors, nurses and referral hospitals
 K07|Own assessment and learning plan kept current
 =2240-003|PRO|HEAL|1342-005;~Head of clinical department|2240-002;2212-009;2240-001;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To perform set surgical procedures under protocols, giving sound advice and results that can be used by patients, doctors, nurses and referral hospitals.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,7,8,15,16;N095:1,2,3,4,5,6,7,8,9,10,13,14,15,16;N128:1,2
 D01|Perform set surgical procedures under protocols
 D02|Prepare patients and close wounds
 D03|Follow recovery and report complications
@@ -5830,6 +5896,7 @@ K06|Feedback from patients, doctors, nurses and referral hospitals
 K07|Own assessment and learning plan kept current
 =2240-004|PRO|HEAL|1342-005;~Head of clinical department|2240-002;2240-001;2211-001;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To give general medical care in areas with few doctors, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14;N128:13,14
 D01|Run general consultations in areas with few doctors
 D02|Give urgent treatment and stabilize patients
 D03|Follow chronic patients and visits
@@ -5912,6 +5979,7 @@ K06|Feedback from patients, doctors, nurses and referral hospitals
 K07|Own assessment and learning plan kept current
 =2250-001|PRO|HEAL|~Veterinary practice owner;1120-001|2250-003;2250-004;2250-002;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To provide a therapeutic treatment following veterinary diagnosis or referral, so that animal diagnoses, treatment and disease control meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N089:1,2,3,4,7,8,11,12,15,16;N094:1,2,11,12,13,14;N097:5,6
 D01|Adjust the spine and joints of animals by hand|Feel for loss of movement, adjust with controlled force and check gait before and after.
 D02|Prepare animal therapy equipment|Ensure that animal therapy equipment is assembled and prepared for use, including personal protective equipment.
 D03|Use animal chiropractic techniques|Provide chiropractic treatment to animals, including designing a treatment plan and applying appropriate chiropractic techniques to animals.
@@ -5994,6 +6062,7 @@ K06|Feedback from animal owners, farmers and public health officers
 K07|Own assessment and learning plan kept current
 =2250-002|PRO|HEAL|~Veterinary practice owner;1120-001|2250-004;2250-003;2250-006;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To provide a therapeutic treatment following veterinary diagnosis or referral, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N089:1,2,3,4,7,8,11,12,15,16;N094:1,2,11,12,13,14;N097:5,6
 D01|Provide osteopathic treatment to animals|Apply osteopathic techniques and advise on and formulate plans for osteopathic treatment of animals.
 D02|Prepare animal therapy equipment|Ensure that animal therapy equipment is assembled and prepared for use, including personal protective equipment.
 D03|Plan physical rehabilitation of animals|Develop a plan for the handling of animals undergoing physical rehabilitation treatment, considering relevant characteristics, such as age, species, surroundings, prior experiences, owner's influence, current health status, clinical history. Follow referral from a veterinary surgeon.
@@ -6078,6 +6147,7 @@ K06|Feedback from animal owners, farmers and public health officers
 K07|Own assessment and learning plan kept current
 =2250-003|PRO|HEAL|~Veterinary practice owner;1120-001|2250-004;2250-002;2250-005;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To provide a therapeutic treatment following veterinary diagnosis or referral, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N089:1,2,3,4,7,8,11,12,15,16;N094:1,2,11,12,13,14;N097:5,6
 D01|Restore movement of animals after injury or surgery|Use exercise, heat, laser and stretching in stages and measure range, strength and pain.
 D02|Use physiotherapy for treatment of animals|Adapt human physical therapy techniques to increase function and mobility of joints and muscles in animals. The goal of physical therapy for animals is to improve quality of life and decrease pain. Cooperate with veterinarians and owners to design a physiotherapy treatment and care package.
 D03|Prepare animal therapy equipment|Ensure that animal therapy equipment is assembled and prepared for use, including personal protective equipment.
@@ -6160,6 +6230,7 @@ K06|Feedback from animal owners, farmers and public health officers
 K07|Own assessment and learning plan kept current
 =2250-004|PRO|HEAL|~Veterinary practice owner;1120-001|2250-002;2250-006;2250-003;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To provide a therapeutic treatment following veterinary diagnosis or referral, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N089:1,2,3,4,11,12,13,14,15,16;N094:1,2,3,4,5,6,11,12,13,14,15,16,17,18;N097:5,6
 D01|Prepare animal therapy equipment|Ensure that animal therapy equipment is assembled and prepared for use, including personal protective equipment.
 D02|Assess the animal's rehabilitation requirements|Assess the animal's rehabilitation requirements in accordance with its current condition and according to referral from a veterinary surgeon, taking into account pre-existing health conditions such as diabetes, epilepsy and medication.
 D03|Plan physical rehabilitation of animals|Develop a plan for the handling of animals undergoing physical rehabilitation treatment, considering relevant characteristics, such as age, species, surroundings, prior experiences, owner's influence, current health status, clinical history. Follow referral from a veterinary surgeon.
@@ -6247,6 +6318,7 @@ K06|Feedback from animal owners, farmers and public health officers
 K07|Own assessment and learning plan kept current
 =2250-005|PRO|HEAL|~Veterinary practice owner;1120-001|2250-003;2250-002;2250-004;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To provide a therapeutic treatment following veterinary diagnosis or referral, so that animal diagnoses, treatment and disease control meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N089:1,2,3,4,7,8,11,12,15,16;N094:1,2,11,12,13,14;N097:5,6
 D01|Treat animals in pool or water treadmill|Control water depth, heat, speed and hygiene, support the animal and watch heart rate and stress.
 D02|Assess the animal's rehabilitation requirements|Assess the animal's rehabilitation requirements in accordance with its current condition and according to referral from a veterinary surgeon, taking into account pre-existing health conditions such as diabetes, epilepsy and medication.
 D03|Prepare animal therapy equipment|Ensure that animal therapy equipment is assembled and prepared for use, including personal protective equipment.
@@ -6328,6 +6400,7 @@ K06|Feedback from animal owners, farmers and public health officers
 K07|Own assessment and learning plan kept current
 =2250-006|PRO|HEAL|~Veterinary practice owner;1120-001|2250-004;2250-001;2250-002;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To provide a therapeutic treatment following veterinary diagnosis or referral concentrating on manual and mechanical manipulation of soft tissues to promote healing and recovery in animals in accordance with national legislation, giving sound advice and results that can be used by animal owners, farmers and public health officers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N089:1,2,3,4,7,8,11,12,15,16;N094:1,2,11,12,13,14;N097:5,6
 D01|Relieve tense muscles of animals by massage|Find tight and sore areas, choose stroke and pressure, and stop when the animal shows pain.
 D02|Assess the animal's rehabilitation requirements|Assess the animal's rehabilitation requirements in accordance with its current condition and according to referral from a veterinary surgeon, taking into account pre-existing health conditions such as diabetes, epilepsy and medication.
 D03|Prepare animal therapy equipment|Ensure that animal therapy equipment is assembled and prepared for use, including personal protective equipment.
@@ -6408,6 +6481,7 @@ K06|Feedback from animal owners, farmers and public health officers
 K07|Own assessment and learning plan kept current
 =2250-007|PRO|HEAL|~Veterinary practice owner;1120-001|2250-012;2250-004;2250-003;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To diagnose, prevent and treat diseases, injuries and dysfunctions of aquatic animals by implementing appropriate sampling protocols, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N089:1,2,3,4,9,10,11,12,15,16;N094:3,4,5,6,15,16;N097:1,2
 D01|Diagnose aquatic animals disease symptoms|Observe and describe symptoms and lesions of fish, molluscs, and crustaceans. Monitor abnormal fish behaviour in feeding, swimming, and surfacing.
 D02|Treat fish diseases|Identify the symptoms of fish diseases. Apply appropriate measures to treat or eliminate diagnosed conditions.
 D03|Monitor fish health status|Monitor the health of fish, based on feeding and general behaviour. Interpret environmental parameters and analyse mortalities.
@@ -6506,6 +6580,7 @@ K06|Feedback from animal owners, farmers and public health officers
 K07|Own assessment and learning plan kept current
 =2250-008|PRO|HEAL|~Veterinary practice owner;1120-001|2250-010;2250-009;2250-002;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To protect the health and welfare of animals and prevent disease passed to people, so that animal diagnoses, treatment and disease control meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N089:1,2,3,4,11,12,15,16,19,20;N094:1,2,5,6,11,12,13,14,15,16,17,18;N097:3,4,5,6,15,16
 D01|Practise veterinary professional codes of conduct|Adhere to veterinary professional codes of practice and legislation.
 D02|Treat pain for veterinary patients|Select, administer and monitor analgesics in animals.
 D03|Inspect animal welfare management|Monitor animal health and welfare management and husbandry, and analyse risk factors in relation to animal health, disease and welfare status.
@@ -6599,6 +6674,7 @@ K06|Feedback from animal owners, farmers and public health officers
 K07|Own assessment and learning plan kept current
 =2250-009|PRO|HEAL|~Veterinary practice owner;1120-001|2250-008;2250-010;2250-002;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To protect animal and public health through official controls and certification, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N089:1,2,3,4,5,6,7,8,11,12,13,14,15,16,19,20;N094:1,2,3,4,5,6,11,12,13,14,15,16,17,18;N097:1,2
 D01|Perform inspections of food-processing plants|Perform inspection activities at an abattoir or at a group of miscellaneous meat processing or handling establishments. Inspect establishments engaged in slaughtering livestock and processing meat. Examine animal and carcass before and after slaughtering to detect evidence of disease or other abnormal conditions.
 D02|Advise on livestock disease control|Advise livestock owners of economic aspects of disease eradication. Advise consumers of public health implications of diseases transmissible from animals to humans.
 D03|Issue certificates for animal products
@@ -6693,6 +6769,7 @@ K06|Feedback from animal owners, farmers and public health officers
 K07|Own assessment and learning plan kept current
 =2250-010|PRO|HEAL|~Veterinary practice owner;1120-001|2250-008;2250-009;2250-011;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To treat complex animal disease in a recognized specialty, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N089:1,2,3,4,7,8,11,12,15,16;N094:5,6,9,10,13,14,15,16,17,18;N097:3,4,15,16
 D01|Apply specialized veterinary knowledge|Resolve problems which are beyond the competence of a general practice veterinarian.
 D02|Practise veterinary professional codes of conduct|Adhere to veterinary professional codes of practice and legislation.
 D03|Perform euthanasia on animals|Kill painlessly an animal suffering from an incurable and painful disease.
@@ -6787,6 +6864,7 @@ K06|Feedback from animal owners, farmers and public health officers
 K07|Own assessment and learning plan kept current
 =2250-011|PRO|HEAL|~Veterinary practice owner;1120-001|2250-010;2250-012;2250-008;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To develop and do research in animal models, compare basic biology across animals, and translate research findings to different species, including humans, giving sound advice and results that can be used by animal owners, farmers and public health officers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N089:1,2,3,4,11,12,13,14,15,16;N094:1,2,5,6,11,12,13,14,15,16,17,18;N097:1,2
 D01|Apply specialized veterinary knowledge|Resolve problems which are beyond the competence of a general practice veterinarian.
 D02|Develop professional network with researchers and scientists|Develop alliances, contacts or partnerships, and exchange information with others. Foster integrated and open collaborations where different stakeholders co-create shared value research and innovations.
 D03|Conduct research across disciplines|Work and use research findings and data across disciplinary and/or functional boundaries.
@@ -6879,6 +6957,7 @@ K06|Feedback from animal owners, farmers and public health officers
 K07|Own assessment and learning plan kept current
 =2250-012|PRO|HEAL|~Veterinary practice owner;1120-001|2250-011;2250-002;2250-003;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To treat animals and control animal disease, giving sound advice and results that can be used by animal owners, farmers and public health officers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N089:1,2,3,4,9,10,11,12,15,16;N094:3,4,5,6,9,10;N097:15,16
 D01|Operate on and treat sick animals
 D02|Vaccinate herds and control outbreaks
 D03|Inspect meat and certify animal health
@@ -6966,6 +7045,7 @@ K06|Feedback from animal owners, farmers and public health officers
 K07|Own assessment and learning plan kept current
 =2261-001|PRO|HEAL|~Dental practice owner;1342-005|2261-002;2261-004;2261-003;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To prevent, diagnose and treat anomalies and diseases affecting the teeth, mouth, jaws and adjoining tissues, so that oral examinations, treatments and prevention advice meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20
 D01|Treat exposure of dental pulp|Treat exposure of tooth pulp by pulp capping, removal of pulp from pulp chamber, or root canal, using dental instruments.
 D02|Diagnose abnormalities of dental-facial structures|Assess abnormalities in jaw development, tooth position, and other structures of the teeth and face.
 D03|Fit dental appliances|Fit dental appliances in the patient's mouth to alter the position of teeth and jaws or realign teeth.
@@ -7067,6 +7147,7 @@ K06|Feedback from patients, dental assistants and technologists
 K07|Own assessment and learning plan kept current
 =2261-002|PRO|HEAL|~Dental practice owner;1342-005|2261-001;2261-004;2261-005;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To prevent, diagnose and treat anomalies and diseases affecting the teeth, mouth, jaws and adjoining tissues specialized in oral surgery or orthodontics, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,13,14,15,16,17,18;N095:1,2,7,8,9,10,13,14,15,16
 D01|Perform reconstructive oral surgery|Correct problems of the jaw and facial bone resulting from previous trauma or removal of pathology.
 D02|Diagnose abnormalities of dental-facial structures|Assess abnormalities in jaw development, tooth position, and other structures of the teeth and face.
 D03|Treat tooth decay|Treat tooth decay by assessing the risk, extent and activity of tooth decay, and recommend and provide appropriate therapy, whether surgical or non-surgical.
@@ -7152,6 +7233,7 @@ K06|Feedback from patients, dental assistants and technologists
 K07|Own assessment and learning plan kept current
 =2261-003|PRO|SAFE|~Dental practice owner;1342-005|2261-001;2261-004;2263-006;3122-012|~No direct reports, guides assistants, juniors and project members
 O|To work in cleaning and polishing teeth, supra- and sub-gingival scaling of the teeth, application of prophylactic materials to the teeth, collecting data, administering comprehensive advice on oral hygiene and the, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16,17,18;N095:1,2,7,8,9,10,13,14,15,16
 D01|Perform dental hygiene interventions|Intervene in dental hygiene to eliminate and control local etiologic factors, in order to prevent caries, periodontal diseases and other oral conditions, or control them when they occur according to the dentist's directions and under the dentist's supervision.
 D02|Apply antibacterial substance to teeth|Apply preventive and prophylactic substances, such as sealants and fluoride, to the teeth according to the dentist's directions and under the dentist' supervision.
 D03|Polish dental restorations|Maintain metal, gold and amalgam dental restorations by polishing in order to mitigate the effects of surface corrosion and maintain the esthetic appearance of the restoration according to the dentist's directions and under the dentist's supervision.
@@ -7245,6 +7327,7 @@ K06|Feedback from patients, dental assistants and technologists
 K07|Own assessment and learning plan kept current
 =2261-004|PRO|HEAL|~Dental practice owner;1342-005|2261-001;2261-003;3214-003;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To manufacture dental custom-made devices like bridges, crowns, dentures and appliances under the supervision of dental practitioners following their directions and specifications, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,13,14,15,16,17,18;N095:1,2,7,8,9,10,11,12,13,14,15,16
 D01|Manufacture dental prostheses|Design and fabricate dental prosthesis or appliances such as space maintainers, crowns, veneers, bridges, and dentures, retainers, and labial and lingual arch wires.
 D02|Maintain laboratory dental tools|Maintain laboratory tools and equipment such as lathes, trimmers, grinders, articulators, and cleaning devices.
 D03|Repair denture prostheses|Use the appropriate soldering and welding techniques to modify or repair components of removable and fixed denture prostheses.
@@ -7334,6 +7417,7 @@ K06|Feedback from patients, dental assistants and technologists
 K07|Own assessment and learning plan kept current
 =2261-005|PRO|HEAL|~Dental practice owner;1342-005|2261-002;2261-006;2261-001;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To correct the position of teeth and jaws, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,7,8,9,10,11,12,15,16;N095:1,2,9,10,13,14
 D01|Assess bite and jaw growth
 D02|Fit and adjust braces and aligners
 D03|Follow tooth movement by images
@@ -7348,7 +7432,6 @@ D11|Design and fabricate appliances|Examples are space maintainers, retainers, a
 X01|Orthodontics|The prevention or correction of irregularities of the teeth by examining, diagnosis and treating dental malocclusions and oral cavity anomalies, usually through the application of dental braces.
 X02|Mouth anatomy|The structure and function of the teeth, mouth, jaws and associated tissues, both healthy and diseased, and their relationship to the general state of health and to the physical and social well-being of the patient.
 X03|Impact of social contexts on health|The social and cultural contexts of individuals' behaviours, and the impact on their health within their social and cultural context.
-X04|Pedagogy|The discipline that concerns the theory and practice of education including the various instructional methods for educating individuals or groups.
 X05|Employment law|The law which mediates the relationship between employees and employers. It concerns employees' rights at work which are binding by the work contract.
 S01|@S1
 S02|@S2
@@ -7414,6 +7497,7 @@ K06|Feedback from patients, dental assistants and technologists
 K07|Own assessment and learning plan kept current
 =2261-006|PRO|HEAL|~Dental practice owner;1342-005|2261-005;2261-002;2212-020;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To operate on the mouth, jaws and face, so that oral examinations, treatments and prevention advice meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,7,8,9,10;N095:3,4,7,8,15,16
 D01|Remove impacted teeth and cysts
 D02|Repair jaw fractures and deformities
 D03|Place implants and bone grafts
@@ -7497,6 +7581,7 @@ K06|Feedback from patients, dental assistants and technologists
 K07|Own assessment and learning plan kept current
 =2262-001|PRO|HEAL|~Chief pharmacist;1342-005|2262-004;2262-005;2262-003;2262-007|2262-008
 O|To prepare, dispense, and provide prescriptions for, over the counter medication, so that checked prescriptions, medicines and advice meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N084:1,2,3,4,9,10,15,16,17,18;N094:1,2,3,4,5,6,11,12,13,14,15,16,17,18;N097:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Provide medicines information|Provide accurate, quality and safe information and advice to patients, the public and other healthcare professionals regarding medicines, advising them on the safe and rational use of medicines and devices such as the use, contraindications, storage, and side effects of non-prescription and prescription medicines.
 D02|Prepare doses of medication according to patient needs|Ensure the patient receives the appropriate dose and form of medication.
 D03|Dispense medicines|Review and dispense medicines and validate prescriptions ensuring that they are authentic, correctly interpreted and in line with legal requirements, selecting the correct medicine, strength and pharmaceutical form in accordance with the prescription, package and label of medicines.
@@ -7595,6 +7680,7 @@ K06|Feedback from patients, prescribers and suppliers
 K07|Own assessment and learning plan kept current
 =2262-002|PRO|QUAL|~Chief pharmacist;1342-005|2262-006;2262-005;2262-001;3257-011|2262-008
 O|To perform inspections and precision measurements in order to test and ensure the quality of pharmaceutical products, so that checked prescriptions, medicines and advice meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N084:1,2,9,10,15,16,17,18;N094:1,2,11,12,15,16;N097:1,2,5,6,7,8,9,10,15,16
 D01|Test pharmaceutical process|Test the systems used to manufacture pharmaceuticals measuring and analysing the processes to ensure that the products are produced according to specifications.
 D02|Test medicinal products|Test medicinal products and their effects and interactions in a laboratory.
 D03|Perform product testing|Test processed workpieces or products for basic faults.
@@ -7683,6 +7769,7 @@ K06|Feedback from patients, prescribers and suppliers
 K07|Own assessment and learning plan kept current
 =2262-003|PRO|HEAL|~Chief pharmacist;1342-005|2262-005;2262-001;2262-004;2262-007|2262-008
 O|To provide specialist services for companies in the pharmacy industry and in hospital pharmacies, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N084:9,10;N094:1,2,3,4,5,6,11,12,13,14,15,16,17,18;N097:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Provide specialist pharmaceutical advice|Provide specialist information and advice on medicinal products such as the appropriate use, the adverse reactions and the interactions with other medications.
 D02|Provide medication information|Provide patients with information about their medication, possible side effects, and contra-indications.
 D03|Provide anti-cancer medical treatment|Determine the cancer treatment appropriate for the patient, considering chemotherapy, hormonal therapy and targeted therapy such as immunotherapy.
@@ -7778,6 +7865,7 @@ K06|Feedback from patients, prescribers and suppliers
 K07|Own assessment and learning plan kept current
 =2262-004|PRO|HEAL|~Chief pharmacist;1342-005|2262-001;2262-003;2262-005;2262-007|2262-008
 O|To prepare, dispense and provide medication to patients in hospitals, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N084:9,10;N094:1,2,5,6,11,12,13,14,15,16,17,18;N097:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Prepare medication from prescription|Prepare the pharmaceutical form of medicinal products according to the prescription received from the medical doctor.
 D02|Monitor patients' medication|Monitor medicines use and patient adherence to ensure positive clinical outcomes are achieved and patient needs are met.
 D03|Provide pharmaceutical advice|Provide information and advice on medicinal products such as the appropriate use, the adverse reactions and the interactions with other medications.
@@ -7871,6 +7959,7 @@ K06|Feedback from patients, prescribers and suppliers
 K07|Own assessment and learning plan kept current
 =2262-005|PRO|HEAL|~Chief pharmacist;1342-005|2262-003;2262-001;2262-004;3212-002|2262-008
 O|To take part in the research and creation of medications, so that checked prescriptions, medicines and advice meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N084:9,10;N094:1,2,5,6,11,12,13,14,15,16,17,18;N097:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Develop pharmaceutical drugs|Develop new therapeutic products according to the potential formulas, studies and indications recorded during the research process which involved also collaboration with physicians, biochemists and pharmacologists.
 D02|Apply context specific clinical competences|Apply professional and evidence based assessment, goal setting, delivery of intervention and evaluation of clients, taking into account the developmental and contextual history of the clients, within own own scope of practice.
 D03|Accept own accountability|Accept accountability for own own professional activities and recognize the limits of own own scope of practice and competencies.
@@ -7957,6 +8046,7 @@ K06|Feedback from patients, prescribers and suppliers
 K07|Own assessment and learning plan kept current
 =2262-006|PRO|HEAL|~Chief pharmacist;1342-005|3213-001;2262-001;2262-003;2262-007|2262-008
 O|To check incoming goods, control stock, handle and store pharmaceuticals properly, turning knowledge into decisions that hold.
+*|M113:11,12;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N084:1,2,9,10,15,16,17,18;N094:1,2,5,6,11,12,13,14,15,16;N097:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Handle the logistics of medicinal products|Store, preserve and distribute medicinal products at the wholesale stage.
 D02|Ensure the appropriate supply in pharmacy|Guarantee the correct distribution of the pharamacy products.
 D03|Check information on prescriptions|Verify the information on prescriptions from patients or from the doctor's office ensuring that it is complete and accurate.
@@ -8055,6 +8145,7 @@ K06|Feedback from patients, prescribers and suppliers
 K07|Own assessment and learning plan kept current
 =2262-007|PRO|HEAL|~Chief pharmacist;1342-005|2262-004;2262-001;2262-005;2221-004|2262-008
 O|To check and advise on medicines for patients, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N084:9,10,15,16;N094:1,2,5,6,11,12,13,14,15,16,17,18;N097:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Review patient charts and medicine doses
 D02|Join ward rounds and advise prescribers
 D03|Report side effects and medicine errors
@@ -8145,6 +8236,7 @@ K06|Feedback from patients, prescribers and suppliers
 K07|Own assessment and learning plan kept current
 =2262-008|TRN|HEAL|~Chief pharmacist;1342-005|2211-003|~No direct reports
 O|To learn dispensing, stock and patient advice before registration, under guidance, until the work can be done without help.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2;N084:10;N094:2,6,12,14,16;N097:2,4,6,10,12,14,16,20
 D01|Prepare prescriptions for a pharmacist's check
 D02|Learn interactions and dosage checks
 D03|Practise patient advice and stock control
@@ -8223,6 +8315,7 @@ K05|Own work accepted after a check of pharmacopoeia, storage conditions and dis
 K06|Questions, mistakes and lessons written in the training log
 =2263-001|PRO|SAFE|1213-010;1219-017|2263-004;2263-006;2263-003;3115-029|2263-009
 O|To analyse potential risks such as disasters and emergencies for a community or institution and develop a strategy for reacting to these risks, with integrity, evidence and good use of resources.
+*|M110:11,12,15,16,17,18;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:5,6,13,14,17,18;N079:1,2,3,4,15,16,17,18,19,20;N080:3,4,13,14,17,18;N098:11,12,13,14,15,16
 D01|Estimate damage|Estimate damage in case of accidents or natural disasters.
 D02|Handle veterinary emergencies|Handle unforeseen incidents concerning animals and circumstances which call for urgent action in an appropriate professional manner.
 D03|Undertake inspections|Undertake safety inspections in areas of concern to identify and report potential hazards or security breaches; take measures to maximize safety standards.
@@ -8304,6 +8397,7 @@ K06|Feedback from workers, supervisors, contractors and inspectors
 K07|Own assessment and learning plan kept current
 =2263-002|PRO|SAFE|1213-010;1219-017|3257-002;2263-003;2263-004;2423-003|2263-009
 O|To organize processes and implement procedures to avoid problems with food safety, giving sound advice and results that can be used by workers, supervisors, contractors and inspectors.
+*|M110:11,12,15,16,17,18;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:17,18;N079:1,2,3,4,13,14,15,16,17,18;N080:1,2;N098:11,12,13,14,15,16
 D01|Evaluate retail food inspection findings|List, process and evaluate data gathered during retail food inspections undertaken in supermarkets or shops.
 D02|Plan inspections for prevention of sanitation violations|Health inspection of retail shops and supermarkets; identification and prevention of sanitation violations and health risks.
 D03|Monitor packaging operations|Observe and supervise the packaging operations undertaken by the workers for compliance to production requirements. Check products for proper packaging such as labelling and date coding in order to ensure appropriate and safe transportation.
@@ -8389,6 +8483,7 @@ K06|Feedback from workers, supervisors, contractors and inspectors
 K07|Own assessment and learning plan kept current
 =2263-003|PRO|SAFE|1213-010;2263-007|2263-006;2149-029;2263-008;2423-003|2263-009
 O|To execute plans for the improvement of work environments and cultures, with integrity, evidence and good use of resources.
+*|M110:5,6,7,8,17,18;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:5,6,13,14,15,16;N079:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N080:3,4,13,14;N098:3,4,9,10,11,12,13,14,15,16,18
 D01|Advise on conflict management|Advise private or public organizations on monitoring possible conflict risk and development, and on conflict resolution methods specific to the identified conflicts.
 D02|Perform health assessment autonomously|Autonomously perform comprehensive health assessment, using professional judgement to refer patients requiring specialist attention to other health professionals and agencies as appropriate.
 D03|Conduct workplace audits|Conduct work site audits and inspections in order to ensure compliance with rules and regulations.
@@ -8476,6 +8571,7 @@ K06|Feedback from workers, supervisors, contractors and inspectors
 K07|Own assessment and learning plan kept current
 =2263-004|PRO|SAFE|1213-010;1219-017|2263-006;2263-003;2263-005;3122-012|2263-009
 O|To analyse the design of equipment, furniture, and systems in order to improve it toward safer, healthier, and more efficient ones, turning knowledge into decisions that hold.
+*|M110:15,16;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:19,20;N079:1,2,3,4,5,6,7,8,13,14;N080:1,2;N098:1,2,3,4,5,6
 D01|Draw design sketches|Create rough pictures to assist in creating and communicating design concepts.
 D02|Determine suitability of materials|While designing products, determine if materials are suitable and available for production.
 D03|Follow a brief|Interpret and meet requirements and expectations, as discussed and agreed upon with the customers.
@@ -8565,6 +8661,7 @@ K06|Feedback from workers, supervisors, contractors and inspectors
 K07|Own assessment and learning plan kept current
 =2263-005|PRO|SAFE|1213-010;1219-017|2263-006;2263-003;2263-004;3122-012|2263-009
 O|To take responsibility for the protection from harmful effects caused by exposure to ionizing radiation, with integrity, evidence and good use of resources.
+*|M110:1,2,11,12,17,18;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:5,6,13,14,17,18;N079:3,4,7,8,13,14,17,18,19,20;N080:7,8,15,16,19,20;N098:11,12,13,14,15,16
 D01|Develop radiation protection strategies|Develop strategies for facilities and organizations which are at risk for exposure to radiation or radioactive substances, such as hospitals and nuclear facilities, for the protection of people within the premises in case of risk, as well as the minimization of radiation exposure during working operations.
 D02|Apply radiation protection procedures|Inspect rules related to ionizing radiation and ensure these abide by the Medical Exposure Directive (MED).
 D03|Calculate exposure to radiation|Calculate radiation data about procedures, such as length and intensity of exposure.
@@ -8653,6 +8750,7 @@ K06|Feedback from workers, supervisors, contractors and inspectors
 K07|Own assessment and learning plan kept current
 =2263-006|PRO|SAFE|1213-010;1219-017|2263-003;2263-005;2261-003;2423-003|2263-009
 O|To measure and control harmful exposure at work, so that risk assessments, inspections and prevention programmes meet professional standards and real needs.
+*|M110:1,2,13,14,17,18;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:17,18;N079:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N080:7,8;N098:3,4,9,10,11,12,13,14,15,16,18
 D01|Measure dust, noise, vapour and heat
 D02|Compare exposure with legal limits
 D03|Design ventilation and protection measures
@@ -8740,6 +8838,7 @@ K06|Feedback from workers, supervisors, contractors and inspectors
 K07|Own assessment and learning plan kept current
 =2263-007|MGT|SAFE|1219-017;1120-004|1213-010;1349-013;3112-017;1211-006|2263-003;3257-011;2263-005;2263-002
 O|To manage safety, health and environmental protection at work, so that risk assessments, inspections and prevention programmes meet targets for service, cost and safety.
+*|M110:1,2,13,14,17,18;N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N069:5,6,13,14,15,16,17,18;N079:3,4,13,14,15,16,17,18,19,20;N080:7,8,15,16;N098:3,4,9,10,11,12,13,14,15,16,18
 D01|Lead the safety, health and environment management system
 D02|Approve risk assessments and emergency plans
 D03|Investigate serious incidents and report to management
@@ -8843,6 +8942,7 @@ K06|Feedback from workers, supervisors, contractors and inspectors
 K07|Team members with a current assessment and learning plan
 =2263-008|PRO|SAFE|1213-010;1219-017|2263-003;2263-006;2263-004;2423-003|2263-009
 O|To track and control spread of disease, turning knowledge into decisions that hold.
+*|M110:3,4;N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N069:5,6;N079:1,2,3,4,5,6,7,8,15,16;N080:19,20;N098:3,4,5,6,7,8,11,12,13,14,15,16,18
 D01|Track cases and map disease spread
 D02|Investigate outbreaks and their source
 D03|Advise on control and vaccination
@@ -8928,6 +9028,8 @@ K06|Feedback from workers, supervisors, contractors and inspectors
 K07|Own assessment and learning plan kept current
 =2263-009|TRN|SAFE|2263-007;1213-010|2262-008|~No direct reports
 O|To learn inspection, risk assessment and incident reporting, building safe habits, sound skills and good judgement.
+^D11
+*|M110:8,16,18;N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N069:6,16,18;N079:2,4,10,12,14,16,18,20;N080:2;N098:4,10,12,14,16
 D01|Join inspections and toolbox talks
 D02|Draft risk assessments for review
 D03|Update incident and action registers
@@ -8938,7 +9040,6 @@ D07|Help to apply basic safety standards and machine-specific technical standard
 D08|Help to provide information and advice to employees related to the possible occupational hazards, such as industrial solvents, radiation, noise and vibration
 D09|Help to provide advice on risk management policies and prevention strategies and their implementation, being aware of different kinds of risks to a specific organization
 D10|Help to advise on conflict management
-D11|Help to implement strict control of food safety standards ensuring production, transportation, storage or livestock breeding is according to law and regulations
 X01|Assessment of risks and threats|The security documentation and any security-related communications and information.
 X02|Safety engineering|The study of the risks associated with engineered designs and systems, accident prevention as well as the safety benefits of reducing deaths and injuries. The discipline focuses on analysing and mitigating potential hazards in engineering processes.
 X03|Incidents and accidents recording|The methods to report and record incidents and accidents in the workplace.
@@ -9006,6 +9107,7 @@ K05|Own work accepted after a check of safety law, exposure limits and audit fin
 K06|Questions, mistakes and lessons written in the training log
 =2264-001|PRO|HEAL|1342-005;~Head of clinical department|2264-002;3255-002;2269-016;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To make complex decisions and manage risks in unpredictable contexts and within a defined area, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N095:1,2,7,8,9,10,13,14,15,16;N129:11,12,15,16,17,18
 D01|Provide advanced clinical practice in physiotherapy|Provide advanced clinical advice to individual clients or groups in relation to physiotherapy diagnosis and planning of complex interventions, supporting other physiotherapists in planning client care and in understanding the role and responsibilities of the advanced physiotherapist.
 D02|Supervise physiotherapist assistants|Supervise and provide learning opportunities for physiotherapist assistants.
 D03|Prescribe tests for physiotherapy|Prescribe diagnostic imaging, laboratory tests and other investigations as part of the physiotherapist client's assessment in certain situations, where applicable, and in accordance with local or national legislation and/or policy.
@@ -9107,6 +9209,7 @@ K06|Feedback from patients, doctors and carers
 K07|Own assessment and learning plan kept current
 =2264-002|PRO|HEAL|1342-005;~Head of clinical department|2264-001;2269-004;2269-016;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To be responsible for developing, maintaining or restoring motor function and movement throughout the lifespan using evidence-based practice, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,7,8,13,14,15,16,17,18,19,20;N095:1,2,9,10,13,14,15,16;N129:11,12,15,16
 D01|Supervise physiotherapist assistants|Supervise and provide learning opportunities for physiotherapist assistants.
 D02|Advocate health|Advocate for health promotion, well-being and disease or injury prevention on behalf of clients and the profession to enhance community, public and population health.
 D03|Conduct health related research|Conduct research in health related topics and communicate findings orally, through public presentations or by writing reports and other publications.
@@ -9211,6 +9314,7 @@ K06|Feedback from patients, doctors and carers
 K07|Own assessment and learning plan kept current
 =2265-001|PRO|HEAL|1342-005;~Head of clinical department|2267-002;3259-005;2266-001;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To assess specific nutritional requirements of populations or individuals throughout their lives and translate this into advice which will maintain, reduce risk to, or restore people's health, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,13,14,15,16,17,18;N098:3,4,7,8,9,10,11,12,13,14,15,16,18;N115:1,2,3,4,5,6,13,14,19,20
 D01|Intervene to reduce sub-optimal nutritional status of individuals|Suggest remediation to improve the nutritional status of individuals to an optimal state.
 D02|Measure nutritional health status of patients|Review patient's clinical information obtained through physician referral, laboratory reports and health records, conducting consultations with patients to obtain relevant information and assess their nutritional status.
 D03|Identify the health benefits of nutritional changes|Recognize the effects of nutritional changes on human organism and how they impact it positively.
@@ -9311,6 +9415,7 @@ K06|Feedback from patients, chefs and doctors
 K07|Own assessment and learning plan kept current
 =2265-002|PRO|HEAL|1342-005;~Head of clinical department|2265-001;2262-005;2269-002;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To value ingredients, manufacturing processes, and foodstuffs in order to assure nutritional quality and suitability of prepared meals and dishes, so that nutrition assessments, menus and diet plans meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,13,14,15,16,19,20;N098:3,4,9,10,18;N115:1,2,3,4,5,6,7,8,13,14
 D01|Research new food ingredients|Assess new food ingredients by undergoing research activities in order to develop or improve foodstuffs.
 D02|Manage the use of additives in food manufacturing|Managing the use of additives or preservatives for food.
 D03|Identify nutritional properties of food|Identify the nutritional value of food, including proportion of fats, carbohydrates, sugars, vitamins. Label products appropriately if required.
@@ -9398,6 +9503,7 @@ K06|Feedback from patients, chefs and doctors
 K07|Own assessment and learning plan kept current
 =2266-001|PRO|HEAL|1342-005;~Head of clinical department|2267-002;2266-002;2269-023;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To assess, diagnose and treat patients ( children or adults) with audiological and vestibular disorders caused by infectious, genetic, traumatic or degenerative conditions, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,9,10,11,12,13,14,15,16,17,18;N129:3,4,15,16,19,20
 D01|Diagnose hearing impairement|Measure hearing loss and balance disorders and determine their cause.
 D02|Instruct on the use of hearing aids|Instruct patients on how to use and maintain the prescribed hearing aids.
 D03|Adapt hearing tests|Adapt hearing tests to suit the age and ability of the patient.
@@ -9495,6 +9601,7 @@ K06|Feedback from clients, teachers, doctors and families
 K07|Own assessment and learning plan kept current
 =2266-002|PRO|HEAL|1342-005;~Head of clinical department|2266-001;2269-004;2267-002;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To focus on the aetiology, assessment, diagnosis, treatment, and prevention of communication and swallowing disorders in people of all ages in order to help them maintain, promote, improve, initiate, so that hearing, speech and swallowing assessments and therapy meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,11,12,13,14,15,16;N129:5,6,11,12,15,16
 D01|Diagnose speech disorders|Assess and diagnose patients' speech and communication disorders, identifying a variety of causes like congenital problems or disorders acquired after a stroke or injury.
 D02|Treat swallowing disorders|Work with patients to develop and strengthen the muscles used to swallow.
 D03|Conduct research on speech-related topics|Conduct and direct research on topics related to speech, reporting the results to help in the development of new procedures, technology, or treatments, or the refinement of existing ones.
@@ -9595,6 +9702,7 @@ K06|Feedback from clients, teachers, doctors and families
 K07|Own assessment and learning plan kept current
 =2267-001|PRO|HEAL|1342-005;~Head of clinical department|2267-002;3254-001;2266-001;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To examine and test eyes to identify abnormalities, visual problems, or disease, so that eye tests, prescriptions and referrals meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,13,14,15,16,17,18
 D01|Fit contact lenses|Measure the curvature of the cornea or front surface of the eye to assure that the fitting curve of the lens properly fits the curvature of the anterior surface of the eye.
 D02|Prescribe corrective lenses|Prescribe eyeglasses and contact lenses, according to measurements and tests conducted.
 D03|Test visual acuity|Test patients' visual acuity, perception of depth colour, and ability to focus and coordinate the eyes.
@@ -9694,6 +9802,7 @@ K06|Feedback from patients, opticians and eye doctors
 K07|Own assessment and learning plan kept current
 =2267-002|PRO|HEAL|1342-005;~Head of clinical department|2267-001;2266-001;2269-008;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To diagnose and treat anomalies of binocular vision, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,13,14,15,16,17,18
 D01|Perform vision rehabilitation|Maximize the remaining sight in people with low vision using rehabilitation strategies and magnification aids.
 D02|Receive patient referrals with eye conditions|Receive patient referrals from the eye casualty and neurology departments, eye clinics, general practitioners, health visitors and community clinics.
 D03|Determine eye disease progression|Determine the effects and progression of eye disease by applying specialized diagnostic and imaging techniques, such as ultrasonography and topography.
@@ -9792,6 +9901,7 @@ K06|Feedback from patients, opticians and eye doctors
 K07|Own assessment and learning plan kept current
 =2269-001|PRO|HEAL|1342-005;~Head of clinical department|2269-016;2269-017;2269-004;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To take responsibility for the diagnosis, treatment and prevention of disorders related to the neuromusculoskeletal system and the effects of these disorders on general health, giving sound advice and results that can be used by patients, families and other health workers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16,17,18;N129:11,12,15,16,19,20;N130:5,6,7,8
 D01|Monitor patients' progress related to treatment|Observe and report on healthcare users' response to medical treatment, monitoring their progress or decay on a daily basis and modifying the treatment procedures whenever necessary.
 D02|Provide neuromusculoskeletal therapy|Provide neuromusculoskeletal therapy and care, which involves adjusting a patient's spinal column and other joints, principally by hand.
 D03|Develop chiropractic treatment plans|Develop new chiropractic treatment plan and review the existing components such as chiropractic manual therapy, manual therapy of soft tissue and other tissue, therapeutic range of motion, therapeutic rehabilitative exercise and the application of technological equipment (ultrasound, traction, electrical and light modalities).
@@ -9890,6 +10000,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-002|PRO|HEAL|1342-005;~Head of clinical department|2250-011;2269-019;2269-006;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To study and research the movement of the body; its muscles and parts, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,7,8,13,14,15,16;N129:11,12,13,14,15,16;N130:5,6
 D01|Correct potentially harmful movements|Recognize when a particpant performs a movement that could cause short or long term damage to the body. Respond with verbal instructions and/or physical demonstration to ensure competence is achieved.
 D02|Apply for research funding|Identify key relevant funding sources and prepare research grant application in order to obtain funds and grants.
 D03|Publish academic research|Conduct academic research, in universities and research institutions, or on a personal account, publish it in books or academic journals with the aim of contributing to a field of expertise and achieving personal academic accreditation.
@@ -9984,6 +10095,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-003|PRO|HEAL|1342-005;~Head of clinical department|2269-008;2263-005;2269-009;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To advise on matters related to radiation physics applied to medical exposure, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,13,14,15,16,17,18;N129:3,4,11,12,15,16;N130:1,2,7,8
 D01|Calculate exposure to radiation|Calculate radiation data about procedures, such as length and intensity of exposure.
 D02|Assess radiation response|Analyse the patient's response to radiation treatment and determine the course of action to be taken such as interrupting the treatment.
 D03|Advise on medical device features|Provide information on how the medical device is functioning, what are its features, advantages and usability terms.
@@ -10074,6 +10186,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-004|PRO|HEAL|1342-005;~Head of clinical department|2269-005;2269-015;2269-013;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To assist individuals or groups who have occupational limitations due to diseases, physical disorders, and temporary or permanent mental disabilities, in regaining their ability to perform daily activities, so that therapy sessions, health assessments and treatment records meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,9,10,15,16;N129:1,2,3,4,11,12,13,14,15,16;N130:5,6,7,8,11,12,13,14,19,20
 D01|Instruct on the use of special equipment for daily activities|Instruct on how to use specialized equipment such as wheelchairs and eating aids in their daily activities.
 D02|Create individual treatment programmes|Develop treatment programmes to suit each individual patient, helping patients achieve more independence and confidence in their daily lives.
 D03|Remediate healthcare user's occupational performance|Remediate or restore the cognitive, sensorimotor, or psychosocial components of the healthcare user's occupational performance.
@@ -10174,6 +10287,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-005|TEC|HEAL|1342-005;~Head of clinical department|2269-004;2269-015;2269-017;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To support occupational therapists by working with people and communities to enhance their ability to engage in the occupations they want to, need to, or are expected to do, or by modifying the, so that therapy sessions, health assessments and treatment records can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,13,14,15,16,17,18;N129:9,10,11,12,15,16;N130:5,6,7,8,19,20
 D01|Apply techniques of occupational therapy|Apply occupational therapy techniques, such as retraining, and splinting in the rehabilitation and recovery of patients, and advising patients on their daily activities.
 D02|Remediate healthcare user's occupational performance|Remediate or restore the cognitive, sensorimotor, or psychosocial components of the healthcare user's occupational performance.
 D03|Advise healthcare users on occupational health
@@ -10260,6 +10374,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-006|PRO|HEAL|1342-005;~Head of clinical department|2269-007;2269-016;2269-018;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To study foot physiology and pathology from a structural and functional standpoint, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16,17,18;N129:9,10,11,12,15,16;N130:5,6
 D01|Promote foot health
 D02|Conduct podiatry consultation|Asses the condition of the patient's feet by cutting his/hers toenails, removing any hard skin and checking for corns, calluses or verrucas and decide on a diagnosis.
 D03|Recommend orthotic devices|Suggest patients to use tailor-made insoles, padding and arch supports to relieve feet pain.
@@ -10344,6 +10459,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-007|TEC|HEAL|1342-005;~Head of clinical department|2269-006;2269-001;2269-008;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To help the podiatrist by carrying out supportive tasks such as assisting in diagnosing and treating the disorders, diseases and deformities of the feet, advising people on foot care techniques and the importance, so that therapy sessions, health assessments and treatment records can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,11,12,13,14,15,16,17,18;N129:9,10,11,12,15,16;N130:5,6,15,16,19,20
 D01|Promote foot health
 D02|Treat patients' nails|Use a nail drill to reduce thickening toenails and remove debris from their sulci by inserting nail packs.
 D03|Provide footwear advice to patients|Inform patients on the types of footwear available and suitable for their feet conditions or disorders to increase foot well being.
@@ -10431,6 +10547,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-008|PRO|HEAL|1342-005;~Head of clinical department|2269-009;2269-010;3211-002;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To use a range of technologies to examine, treat and care for patients, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,9,10,13,14,15,16,17,18,19,20;N129:3,4,11,12,15,16;N130:1,2,5,6,7,8,15,16
 D01|Provide psychological support to patients|Provide accurate psychological and emotional support to anxious, vulnerable and confused healthcare users related to the treatment undergone.
 D02|Prepare patients for imaging procedures|Instruct patients prior to their exposure to imaging equipment, correctly positioning the patient and imaging equipment to obtain the best image of the area being examined.
 D03|Interpret requests for imaging examinations|Receive and interpret requests from medical practitioners for imaging examinations to be performed on patients.
@@ -10527,6 +10644,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-009|PRO|HEAL|1342-005;~Head of clinical department|2269-008;2269-010;3211-003;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To plan, prepare and perform diagnostic imaging examinations and post processing, with a wide range of equipment and techniques using X-rays, strong magnetic fields or Magnetic Resonance Imaging (MRI) and high frequency sound (Ultrasound), turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,15,16,19,20;N129:3,4,11,12,15,16;N130:5,6,7,8,15,16
 D01|Prepare for diagnostic imaging procedures|Set up the equipment for diagnostic imaging procedures, ensuring that the room is ready for the patient.
 D02|Apply medical imaging techniques|Use imaging techniques such as X-rays and ultrasound for looking at the designated body part of the patient. Use a wide range of technology and equipment for this purpose.
 D03|Undertake post-examination activities|Perform post-examination activities such as liaising with the doctor, cleaning the room and speaking with the patient.
@@ -10624,6 +10742,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-010|PRO|HEAL|1342-005;~Head of clinical department|2269-009;2269-008;3211-002;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To plan, prepare and perform nuclear medicine examinations, post-processing and treatment with a wide range of equipment and techniques using X-rays, magnetic resonance imaging and radiopharmaceuticals, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,15,16,19,20;N129:3,4,11,12,15,16;N130:5,6,7,8,15,16
 D01|Use nuclear medicine techniques|Utilize nuclear medicine techniques such as the administration of radiopharmaceuticals to treat and diagnose the patient. Use a wide range of technology and equipment.
 D02|Undertake post-examination activities|Perform post-examination activities such as liaising with the doctor, cleaning the room and speaking with the patient.
 D03|Maintain imaging equipment|Inspect imaging equipment and quality assurance processes.
@@ -10720,6 +10839,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-011|PRO|HEAL|1342-005;~Head of clinical department|2269-015;2269-012;2269-014;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To offer treatment to persons who have behavioural disorders or conditions, giving sound advice and results that can be used by patients, families and other health workers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,7,8,11,12,15,16;N129:3,4,11,12,15,16;N130:5,6,7,8,11,12,15,16,19,20
 D01|Review music therapy treatment approaches|Modify and revise treatment plans as needed based on patient's response to therapy.
 D02|Respond to incidents in music therapy sessions|Recognize, interpret, and respond appropriately to significant incidents in music therapy sessions.
 D03|Perform therapeutic musical repertoire|Perform appropriate undergraduate repertoire in music therapy sessions, according to the needs of the patient.
@@ -10808,6 +10928,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-012|PRO|HEAL|1342-005;~Head of clinical department|2269-011;2269-014;2269-013;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To provide support to individuals with cognitive, motoric, or social-emotional disabilities through animal assisted intervention, giving sound advice and results that can be used by patients, families and other health workers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,7,8,15,16;N129:1,2,5,6,9,10,11,12,13,14,15,16,17,18;N130:5,6,11,12,15,16,17,18,19,20
 D01|Instruct animals for therapy purposes|Control animals in order to provide therapeutic treatments for psychologically or medically ill patients.
 D02|Provide health education|Provide evidence based strategies to promote healthy living, disease prevention and management.
 D03|Assess the patient's therapeutic needs|Observe and assess the patient's behaviour, attitudes and emotions in order to understand if and how their therapeutic needs can be met with a specific kind of therapy, collecting and analysing information on how the client makes, responds to, and relates to artistic stimulae.
@@ -10891,6 +11012,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-013|PRO|HEAL|1342-005;~Head of clinical department|2269-015;2269-004;2269-014;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To help patients overcome psychological and emotional difficulties through an artistic process which reflects emotions and feelings, focusing on patients who suffer a variety of problems such as mental, psychological, with integrity, evidence and good use of resources.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,7,8,15,16,19,20;N129:3,4,11,12,15,16;N130:5,6,7,8,13,14,15,16,17,18
 D01|Challenge patient behaviour by means of art|Constructively challenge the behaviour, attitude and mind-set of patients through art therapy sessions.
 D02|Prepare treatment plan for art therapy|Make a treatment plan outlining possible art therapy strategies such as drawing, painting, sculpture, and collage with patients ranging from young children to the elderly, looking for forms of art therapy that might be helpful in meeting the patient's needs.
 D03|Assess art therapy sessions|Evaluate the effectiveness of art therapy sessions to aid the planning of subsequent sessions.
@@ -10988,6 +11110,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-014|PRO|HEAL|1342-005;~Head of clinical department|2269-011;2269-012;2269-013;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To support individuals with their emotional, mental or physical health problems helping them to improve their body awareness, self-esteem, social integration and personal development through dance and movement patterns within a therapeutic environment, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,7,8,11,12,13,14,15,16;N129:1,2,11,12,15,16;N130:5,6,7,8,11,12,15,16,19,20
 D01|Harmonize body movements|Harmonize body movements in accordance to rhythm and melody, aestetic or dramatic concept, dramatic pace, etc.
 D02|Perform dances|Perform in artistic productions of differents disciplines such as classical ballet, modern dance, contemporary dance, early dance, ethnic dance, folk dance, acrobatic dances and street dance.
 D03|Develop codified movements|Identify codified movements to be used. Use and demonstrate codified movements to the performers.
@@ -11074,6 +11197,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-015|PRO|HEAL|1342-005;~Head of clinical department|2269-013;2269-011;2269-004;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To use music-therapeutic interventions to treat patients with behavioural disorders and pathogenic conditions to prevent, mitigate or eliminate symptoms and to change behaviours and attitudes requiring treatment, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,9,10,15,16,19,20;N129:5,6,11,12,15,16;N130:5,6,7,8,11,12,17,18,19,20
 D01|Identify patients' behaviours|Analyse and identify patient's functional and dysfunctional behaviours.
 D02|Apply music therapy treatment methods|Use various active and receptive intervention techniques in music therapy such as singing, playing instruments, improvising or rhythmic based experiences.
 D03|Use music according to the needs of patients|Select and adapt music, musical instruments, and equipment to accord with the strengths and needs of the patients.
@@ -11174,6 +11298,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-016|PRO|HEAL|1342-005;~Head of clinical department|2269-001;2264-002;2264-001;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To treat complex spine and joint conditions with advanced chiropractic skill, giving sound advice and results that can be used by patients, families and other health workers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N129:11,12,15,16,17,18;N130:5,6,7,8,11,12
 D01|Apply clinical chiropractic competencies in sport|Apply specialized knowledge, skills, and competencies of chiropractic techniques and principles to provide care in all sport and sport injuries with safe, clinically appropriate, and highly professional standard, showing abilities to interact, coordinate and be part of the of the sport health care team.
 D02|Provide clinical chiropractic neurology|Apply advanced knowledge, skills and competences of clinical neurology to chiropractic techniques and principles to provide specialized chiropractic service to patient with safe, clinically appropriate, and highly professional standard.
 D03|Provide chiropractic maternal healthcare|Apply chiropractic techniques and principles to provide care to pregnant women with safe, clinically appropriate, and highly professional standards.
@@ -11276,6 +11401,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-017|PRO|HEAL|1342-005;~Head of clinical department|2269-001;2269-008;2269-004;3212-002|~No direct reports, guides assistants, juniors and project members
 O|To provide therapeutic treatment of disorders in the musculoskeletal system to patients with physical issues such as back pain, joint pain and digestive disorders, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,15,16,19,20;N129:11,12,13,14,15,16;N130:7,8
 D01|Monitor patients' progress related to treatment|Observe and report on healthcare users' response to medical treatment, monitoring their progress or decay on a daily basis and modifying the treatment procedures whenever necessary.
 D02|Develop osteopathic treatment plans|Develop new osteopathic treatment plans and review existing components such as osteopathic manual therapy, manual therapy of soft tissue and other tissue, therapeutic range of motion, therapeutic rehabilitative exercise and the application of technological equipment (ultrasound, traction, electrical and light modalities).
 D03|Provide osteopathic diagnosis|Provide a diagnosis and an inter-disciplinary or osteopathic treatment/management plan by performing an interview, working with patients to identify physical problems and difficulties resulting from illness, injury, disability or aging and by performing an examination.
@@ -11361,6 +11487,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-018|PRO|HEAL|1342-005;~Head of clinical department|2269-020;2269-006;2269-008;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To assist specialized doctors in pathology in conducting post-mortem examinations, keeping records of the samples, specimens, organs and the respective findings and taking care of their appropriate, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,11,12,13,14,15,16,17,18;N129:9,10,11,12,15,16;N130:5,6,7,8,19,20
 D01|Take samples during autopsy|Collect samples from the deceased body such as bodily fluids and tissues for clinical examination, transplant purposes or research.
 D02|Assist with reconstructing the body after autopsy|Assist with the reconstruction and cleaning of the deceased body after post-mortem examinations.
 D03|Perform pathology consultations|Perform pathology consultations by preparing a complete report and making recommendations in response to a request from another health care professional or a medico-legal authority.
@@ -11452,6 +11579,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-019|PRO|HEAL|1342-005;~Head of clinical department|2269-023;2269-021;2269-020;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To perform all laboratory methods required as part of medical examination, monitoring, treatment, and research activities which involves designing, planning, organizing, applying, evaluating, interpreting and validating all analytical processes, giving sound advice and results that can be used by patients, families and other health workers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,13,14,15,16,17,18,19,20;N129:3,4,11,12,15,16;N130:5,6
 D01|Label medical laboratory samples|Correctly label samples of the medical laboratory with the accurate information, according to the implemented quality system in place.
 D02|Maintain medical laboratory equipment|Regularly check the condition of medical laboratory equipment used, clean, and perform maintenance operations, as necessary.
 D03|Validate biomedical analysis results|Clinically validate the results of the biomedical analysis, according to the expertise and authorization level.
@@ -11553,6 +11681,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-020|PRO|HEAL|1342-005;~Head of clinical department|2269-019;2269-008;2269-006;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To examine under a miscrocope samples of human cells obtained from various body parts such as the female reproductive tract, the lung or gastrointestinal tract, assist in identifying cell abnormality and disease, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,13,14,15,16,17,18;N129:3,4,11,12,15,16;N130:5,6,19,20
 D01|Examine cell specimens microscopically|Prepare and put the cell specimens received for examination on slides, stain and mark cellular changes and abnormalities.
 D02|Check the received biological samples|Ensure that the received biological samples such as blood and tissues, are correctly labeled, registered and contain the appropriate information about the patient.
 D03|Label medical laboratory samples|Correctly label samples of the medical laboratory with the accurate information, according to the implemented quality system in place.
@@ -11646,6 +11775,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-021|PRO|HEAL|1342-005;~Head of clinical department|2269-019;2269-023;2269-002;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To undertake advanced translational research in the biomedical laboratory sciences field and perform as educators of their professions or as other professionals, as well as acting as consultants in the field, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,13,14,15,16,17,18,19,20;N129:3,4,5,6,15,16;N130:7,8
 D01|Validate biomedical analysis results|Clinically validate the results of the biomedical analysis, according to the expertise and authorization level.
 D02|Conduct health related research|Conduct research in health related topics and communicate findings orally, through public presentations or by writing reports and other publications.
 D03|Perform cerebrospinal fluid analysis|Perform and interpret a group of laboratory tests that measure chemicals in the fluid that surrounds and protects the brain and spinal cord.
@@ -11731,6 +11861,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-022|PRO|HEAL|1342-005;~Head of clinical department|2269-008;2269-002;2269-006;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To design, create, fit and repair supportive devices, such as braces, joints, arch supports, and other surgical and medical appliances, giving sound advice and results that can be used by patients, families and other health workers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,7,8,15,16;N129:7,8,11,12,15,16;N130:5,6
 D01|Repair prosthetic-orthotic devices|Perform repairs, fix and modify prosthetic-orthotic devices according to the specifications.
 D02|Repair orthopedic goods|Replace and repair orthopaedic material such as prostheses, technical supports and rehabilitation aids.
 D03|Interpret prescriptions|Interpret the specifications written down by doctors or other professionals to determine the type of product or device that needs to be created, as well as the materials that need to be used.
@@ -11813,6 +11944,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-023|PRO|HEAL|1342-005;~Head of clinical department|2269-019;2269-021;2269-016;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To lead a department or specialist area, undertaking clinical research projects and working as a diagnostic partner within the health care team (investigating and diagnosing patient illnesses like, giving sound advice and results that can be used by patients, families and other health workers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,3,4,5,6,9,10,11,12,13,14,15,16,17,18;N129:3,4,11,12,15,16;N130:7,8
 D01|Conduct health related research|Conduct research in health related topics and communicate findings orally, through public presentations or by writing reports and other publications.
 D02|Monitor biomedical equipment stock|Keep track of the day-to-day biomedical equipment usage. Maintain stock levels and records, such as blood transfusion stock levels.
 D03|Contribute to continuity of health care|Contribute to the delivery of coordinated and continuous healthcare.
@@ -11912,6 +12044,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-024|PRO|HEAL|1342-005;~Head of clinical department|2269-008;2269-003;2269-017;2262-007|~No direct reports, guides assistants, juniors and project members
 O|To assess emergency calls and guide care, giving sound advice and results that can be used by patients, families and other health workers.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,7,8,13,14,15,16,17,18;N129:5,6,13,14,17,18;N130:5,6,7,8,11,12,15,16
 D01|Assess callers by medical protocol
 D02|Guide first aid by telephone
 D03|Send the right crew and hospital alert
@@ -12001,6 +12134,7 @@ K06|Feedback from patients, families and other health workers
 K07|Own assessment and learning plan kept current
 =2269-025|PRO|HEAL|1342-005;~Head of clinical department|2269-004;2269-020;2269-001;2221-004|~No direct reports, guides assistants, juniors and project members
 O|To explain inherited conditions and tests, turning knowledge into decisions that hold.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:1,2,17,18;N015:3,4;N016:1,2;N018:7,8,19,20;N094:1,2,5,6,9,10,11,12,13,14,15,16,17,18;N129:9,10,11,12,15,16;N130:5,6
 D01|Take family histories and explain test results
 D02|Estimate risk of inherited disease
 D03|Support families in informed choices

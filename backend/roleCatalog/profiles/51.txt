@@ -1,5 +1,6 @@
 =5111-001|MGT|TRAN|1219-017;1120-004|1321-026;1211-006|5111-003;5111-006
 O|To be responsible for motivating the cabin crew team to surpass passengers' expectations and for the application of safety regulations on board the plane, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N035:3,4,5,6,7,8,9,10,11,12,19,20;N036:5,6;N039:13,14;N111:1,2,7,8,11,12,13,14;N128:7,8,15,16,17,18
 D01|Inspect cabin service equipment|Inspect cabin service equipment, such as trolleys and catering equipment, and safety equipment such as life jackets, inflatable life rafts or first-aid kits. Record inspections in logbooks.
 D02|Carry out pre-flight duties|Check on-board safety equipment; ensure that the plane is clean; ensure that documents in the seat pockets are up to date; check if all meals and other required stock are on board.
 D03|Sell souvenirs|Exchange souvenirs for money by displaying them in an attractive way and communicating with customers.
@@ -16,7 +17,7 @@ X02|Air transport law|The rules and regulations governing air transport, includi
 X03|Geostationary satellites|The functioning and purpose of geostationary satellites, their movement in the same direction as rotation of the Earth, and their application for telecommunication and commercial purposes.
 X04|Health and safety measures in transportation|The body of rules, procedures and regulations related to health and safety measures intended to prevent accidents or incidents in transportation.
 X05|Passenger transport regulations|The applicable conventions and regulations governing the provision of passenger transport services.
-S01|Conduct full-scale emergency plan exercises|Conduct and mobilize all efforts, support organizations, resources, and communications within the airport, to carry out prevention plan exercises in order to prepare and train airport personnel for real-life emergency situations.
+S01|Conduct full-scale emergency plan exercises|Practise the emergency plan with all teams and outside services, time each step and correct what did not work.
 S02|Provide first aid|Administer cardiopulmonary resuscitation or first aid in order to provide help to a sick or injured person until they receive more complete medical treatment.
 S03|@S1
 S04|@S2
@@ -93,6 +94,7 @@ K06|Feedback from passengers, pilots and ground staff
 K07|Team members with a current assessment and learning plan
 =5111-002|EXE|TRAN|5111-001|5111-005;5111-003;5111-004;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To perform food and beverage service activities on all land, sea and air travel services, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:8,10,20;N079:2;N111:2,4,8,12,14;N128:8,16
 D01|Serve food in table service|Provide food at the table whilst maintaining high level of customer service and food safety standards.
 D02|Assist passengers|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings. Keep safety measures and procedures in mind.
 D03|Greet guests|Welcome guests in a friendly manner in a certain place.
@@ -181,6 +183,7 @@ K06|Feedback from passengers, pilots and ground staff
 K07|Own assessment and learning plan kept current
 =5111-003|EXE|TRAN|5111-001|5111-002;5111-006;5111-004;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To perform a variety of personal services conducive to the safety and comfort of airline passengers during flight, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,6,8,10,20;N079:2;N111:2,8,12,14;N128:8,16
 D01|Inspect cabin service equipment|Inspect cabin service equipment, such as trolleys and catering equipment, and safety equipment such as life jackets, inflatable life rafts or first-aid kits. Record inspections in logbooks.
 D02|Carry out pre-flight duties|Check on-board safety equipment; ensure that the plane is clean; ensure that documents in the seat pockets are up to date; check if all meals and other required stock are on board.
 D03|Execute flight plans|Listen to the briefing given by the captain or the crew manager; understand service requirements and apply the commissioned tasks in an appropriate manner.
@@ -201,7 +204,7 @@ X03|Health and safety measures in transportation|The body of rules, procedures a
 X04|Air traffic control operations|The procedures for organizing air traffic, preventing collisions and ensuring smooth operations during flights, and the tasks performed by air traffic controllers, including Interaction and effective communication between aircraft and air traffic controllers.
 X05|Vessel safety equipment|Safety equipment used in vessels, including devices such as lifeboats, life rings, splash doors and fire doors, sprinkler systems, etc, and how these must be operated during emergency situations.
 S01|Comply with food safety and hygiene|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products.
-S02|Conduct full-scale emergency plan exercises|Conduct and mobilize all efforts, support organizations, resources, and communications within the airport, to carry out prevention plan exercises in order to prepare and train airport personnel for real-life emergency situations.
+S02|Conduct full-scale emergency plan exercises|Practise the emergency plan with all teams and outside services, time each step and correct what did not work.
 S03|Provide first aid|Administer cardiopulmonary resuscitation or first aid in order to provide help to a sick or injured person until they receive more complete medical treatment.
 S04|@S1
 S05|@S2
@@ -275,6 +278,7 @@ K06|Feedback from passengers, pilots and ground staff
 K07|Own assessment and learning plan kept current
 =5111-004|EXE|TRAN|5111-001|5111-002;5111-005;5111-003;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To work on board the vessel to provide services to passengers such as serving meals, housekeeping, welcoming passengers and explaining safety procedures, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,6,8,10,20;N079:2;N111:2,8,12,14;N128:8,12,14,16,18
 D01|Provide information to passengers|Provide passengers with correct information in a polite and efficient manner; use proper etiquette to assist physically challenged travellers.
 D02|Check passenger tickets|Check passenger tickets and boarding passes upon entrance. Greet passengers and direct them to their seats or cabins.
 D03|Provide food and beverages|Provide people with food and drink during trip, a flight, an event, or any other occurrence.
@@ -367,6 +371,7 @@ K06|Feedback from passengers, pilots and ground staff
 K07|Own assessment and learning plan kept current
 =5111-005|EXE|TRAN|5111-001|5111-002;5111-004;5111-003;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To work on trains to provide services to passengers such as welcoming passengers, answering their questions and serving meals, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:2,6,8,10,20;N079:2;N111:8,10,12,18;N128:12
 D01|Install passenger service units|Install PSUs in ceiling of an aircraft by using hand and power tools.
 D02|Research passenger needs|Conduct research and investigations in order to identify and classify the needs and desires of passengers; enhance non-aviation related revenues from restaurant and retail offerings in the airport.
 D03|Serve food in table service|Provide food at the table whilst maintaining high level of customer service and food safety standards.
@@ -379,10 +384,8 @@ D09|Restrict passenger access to specific areas on board|Delimit access points f
 D10|Check carriages|Check train carriages to ensure cleanliness before the start of a train journey. Ensure that on-board services and entertainment (if any) are functioning as required.
 D11|Manage lost and found articles|Make sure that all articles or objects lost are identified and that the owners gets them back in their possession.
 X01|Health and safety measures in transportation|The body of rules, procedures and regulations related to health and safety measures intended to prevent accidents or incidents in transportation.
-X02|Airport planning|The principles and procedures that govern the development of airports in order to meet the demand for aviation services and comply with the applicable regulations.
-X03|Physical parts of the vessel|The different physical components of the vessel and their maintenance and care effort.
-X04|Vessel safety equipment|Safety equipment used in vessels, including devices such as lifeboats, life rings, splash doors and fire doors, sprinkler systems, etc, and how these must be operated during emergency situations.
-X05|Air transport law|The rules and regulations governing air transport, including international law.
+X06|Passenger transport regulations|The applicable conventions and regulations governing the provision of passenger transport services.
+X07|Mechanics of trains|The mechanical aspects and principles of the mechanics involved in trains.
 S01|Comply with food safety and hygiene|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products.
 S02|Facilitate safe disembarkation of passengers|Assist passengers when they leave the vessel, aircraft, train, or other mode of transport. Keep the safety measures and procedures in mind.
 S03|@S1
@@ -452,6 +455,7 @@ K06|Feedback from passengers, pilots and ground staff
 K07|Own assessment and learning plan kept current
 =5111-006|EXE|TRAN|5111-001|5111-003;5111-005;5111-002;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To look after safety and comfort of passengers, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:2,4,6;N079:2;N111:2,4,12,14;N128:2,8,14,16
 D01|Show safety drills and check the cabin
 D02|Serve meals and assist passengers
 D03|Lead evacuation and first aid
@@ -545,6 +549,7 @@ K06|Feedback from passengers, pilots and ground staff
 K07|Own assessment and learning plan kept current
 =5112-001|SUV|TRAN|1324-085;1219-017|3122-033;3122-031|5112-003;5112-004
 O|To take responsibility for the safe performance of all operational tasks on board of passenger trains outside the drivers cab, such as supervising safe opening and closing of the train's doors, turning plans into dependable daily results through people.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N035:1,2,7,8,9,10;N079:1,2,17,18;N113:7,8,9,10,13,14,15,16,19,20
 D01|Control the opening and closing of train doors|Control the opening and closing of train doors during stops. Ensure and enforce security measures for passengers entering and leaving the train. Ensure that equipment, train doors and controls are functioning properly.
 D02|Provide information on train routes|Know principal train routes and quickly search for relevant information to respond to customer questions. Provide advice on potential shortcuts and itinerary options.
 D03|Sell train tickets|Sell train tickets to railway travellers, taking into account destinations, schedules, and discounts available. Accurately check the validity of a range of tickets.
@@ -633,6 +638,7 @@ K06|Feedback from passengers, drivers and station staff
 K07|Team members with a current assessment and learning plan
 =5112-002|EXE|TRAN|5112-001;1324-085|5112-003;5112-004;5112-005;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To spend time with railway station customers, answer their questions and react quickly and safely to unexpected situations, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:8,16,20;N079:2;N113:2,10,14,16,18,20
 D01|React calmly in stressful situations|React quickly, calmly, and safely to unexpected situations; provide a solution that solves the problem or diminishes its impact.
 D02|Provide information to passengers|Provide passengers with correct information in a polite and efficient manner; use proper etiquette to assist physically challenged travellers.
 D03|Assist passengers|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings. Keep safety measures and procedures in mind.
@@ -720,6 +726,7 @@ K06|Feedback from passengers, drivers and station staff
 K07|Own assessment and learning plan kept current
 =5112-003|EXE|TRAN|5112-001;1324-085|5112-004;5112-005;5111-005;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To assist passengers in the boarding and leaving of the train, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:2,6,8,10,20;N079:2;N113:2,10,16,20
 D01|Assist passengers with timetable information|Listen to railway travellers and respond to their enquiries related to train times; read timetables to assist travellers with the planning of a trip. Identify in a timetable when a particular train service is scheduled to depart and arrive at its destination.
 D02|Answer questions about the train transport service|Respond to all questions customers may have about the transportation services on a train. The conductor should posses a broad range of knowledge on fares, schedules, train services, passwords or web services, etc.
 D03|Research passenger needs|Conduct research and investigations in order to identify and classify the needs and desires of passengers; enhance non-aviation related revenues from restaurant and retail offerings in the airport.
@@ -803,6 +810,8 @@ K06|Feedback from passengers, drivers and station staff
 K07|Own assessment and learning plan kept current
 =5112-004|EXE|TRAN|5112-001;1324-085|5112-003;5112-005;5112-002;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To collect tickets, fares, and passes from passengers, with care for safety, quality and cost.
+^X05
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2;N113:10,14,16,18,20
 D01|Answer questions about the train transport service|Respond to all questions customers may have about the transportation services on a train. The conductor should posses a broad range of knowledge on fares, schedules, train services, passwords or web services, etc.
 D02|Collect fares|Collects fares, the fees paid by passengers for use of a public transportation system. This includes counting and returning money.
 D03|Check passenger tickets|Check passenger tickets and boarding passes upon entrance. Greet passengers and direct them to their seats or cabins.
@@ -816,7 +825,6 @@ X01|Customs regulations for passengers|The customs regulations applicable to pas
 X02|Regulations for international transportation|The relevant regulations and legislation that applies to transportation of national or foreign cargo or passengers to and from different countries via vessels or aircraft.
 X03|Passenger transport regulations|The applicable conventions and regulations governing the provision of passenger transport services.
 X04|Health and safety measures in transportation|The body of rules, procedures and regulations related to health and safety measures intended to prevent accidents or incidents in transportation.
-X05|Railway framework legislation|The legislative framework governing the different aspects of railway transport, including licensing of railway undertakings, railway infrastructure capacity, railway safety and the legislation that applies to the field of cross-border freight transit.
 S01|Assist passengers in emergency situations|Assist train passengers in emergency situations, following specific procedures to ensure their safety; minimize the damage that unexpected situations may cause.
 S02|Facilitate safe disembarkation of passengers|Assist passengers when they leave the vessel, aircraft, train, or other mode of transport. Keep the safety measures and procedures in mind.
 S03|Provide first aid|Administer cardiopulmonary resuscitation or first aid in order to provide help to a sick or injured person until they receive more complete medical treatment.
@@ -888,6 +896,7 @@ K06|Feedback from passengers, drivers and station staff
 K07|Own assessment and learning plan kept current
 =5112-005|EXE|TRAN|5112-001;1324-085|5112-004;5112-003;8331-001;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To collect fares and help passengers, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2;N113:2,8,10,14,16,20
 D01|Collect fares and issue tickets
 D02|Help passengers on and off
 D03|Signal the driver when doors are clear
@@ -978,6 +987,7 @@ K06|Feedback from passengers, drivers and station staff
 K07|Own assessment and learning plan kept current
 =5113-001|EXE|HOSP|1439-007;1439-008|5113-003;5113-005;4221-007;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To assist individuals or groups during travel or sightseeing tours or at places of touristic interest, such as museums, art facilities, monuments and public places, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2,6,8,20;N018:4,12;N020:14;N027:4;N079:2;N116:2,4,6,10,12,14,16,20
 D01|Manage tourist groups|Monitor and guide tourists ensuring positive group dynamics and address areas of conflict and concern where they occur.
 D02|Train guides|Give training to fellow guides and volunteers in the tourism industry, the arts and cultural industry and any other relevant industry.
 D03|Conduct educational activities|Plan, perform and supervise educational activities for a variety of audiences, such as for school children, university students, specialist groups, or members of the public.
@@ -1068,6 +1078,7 @@ K06|Feedback from visitors, parks, drivers and local communities
 K07|Own assessment and learning plan kept current
 =5113-002|EXE|SAFE|1439-007;1439-008|5113-004;5113-005;5113-001;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for promoting environmental conservation and development, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2,6,8,16;N018:4,12;N020:14;N027:4;N079:2;N116:2,4,6,8,10,12,14,18
 D01|Advise on nature conservation|Provide information and suggested actions relating to the conservation of nature.
 D02|Educate the public about wildlife|Speak with groups of adults and children to teach them how to enjoy the forest without harming it or themselves. Speak in schools or with specific youth groups if called upon. Develop and teach programs related to nature conservation.
 D03|Monitor interventions in the outdoors|Monitor, demonstrate and explain the use of equipment according to the operational guidelines issued by manufacturers.
@@ -1151,6 +1162,7 @@ K06|Feedback from visitors, parks, drivers and local communities
 K07|Own assessment and learning plan kept current
 =5113-003|EXE|HOSP|1439-008;1439-007|5113-001;5113-005;4221-005;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To assist visitors, interpret cultural and natural heritage and provide information and guidance to tourists in parks such as wildlife, amusement and nature parks, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2,6,8,20;N018:4,12;N020:14;N027:4;N079:2;N116:2,4,6,10,12,14,16,20
 D01|Manage conservation of natural and cultural heritage|Use revenue from tourism activities and donations to fund and preserve natural protected areas and intangible cultural heritage such as crafts, songs and stories of communities.
 D02|Train guides|Give training to fellow guides and volunteers in the tourism industry, the arts and cultural industry and any other relevant industry.
 D03|Manage tourist groups|Monitor and guide tourists ensuring positive group dynamics and address areas of conflict and concern where they occur.
@@ -1242,12 +1254,13 @@ K06|Feedback from visitors, parks, drivers and local communities
 K07|Own assessment and learning plan kept current
 =5113-004|EXE|HOSP|1439-007;1439-008|5113-002;5113-003;5113-005;3257-003|~No direct reports, guides helpers and new staff on the job
 O|To teach visitors about the animals living at the zoo/aquarium as well as other species and habitats, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2,6,8,16;N018:4,12;N020:14;N027:4;N079:2;N116:4,8,10,14,16
 D01|Educate people about nature|Speak to a variety of audiences about e.g. Information, concepts, theories and/or activities related to nature and its conservation. Produce written information.
 D02|Coordinate educational programmes|Plan and coordinate educational and public outreach programs such as workshops, tours, lectures and classes.
 D03|Establish educational network|Establish a sustainable network of useful and productive educational partnerships to explore business opportunities and collaborations, as well as stay current about trends in education and topics relevant to the organization. Networks should ideally be developed on a local, regional, national and international scale.
 D04|Develop educational resources|Create and develop educational resources for visitors, school groups, families and special interest groups.
 D05|Conduct educational activities|Plan, perform and supervise educational activities for a variety of audiences, such as for school children, university students, specialist groups, or members of the public.
-D06|Build community relations|Establish affectionate and long-lasting relationships with local communities, e.g. By organizing special programmes for kindergarten, schools and for disabled and older people, raising awareness and receiving community appreciation in return.
+D06|Build community relations|Keep regular and honest contact with neighbours and local groups, support useful projects and answer concerns early.
 D07|Ensure cross-department cooperation|Guarantee communication and cooperation with all the entities and teams in a given organization, according to the company strategy.
 D08|Coordinate events|Lead events by managing budget, logistics, event support, security, emergency plans and follow up.
 D09|Fix meetings|Fix and schedule professional appointments or meetings for clients or superiors.
@@ -1326,6 +1339,7 @@ K06|Feedback from visitors, parks, drivers and local communities
 K07|Own assessment and learning plan kept current
 =5113-005|EXE|HOSP|1439-007;1439-008|5113-003;5113-001;5113-004;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To guide visitors in parks and place of interest, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2,4,8,16;N018:4,12;N020:14;N027:4;N079:2;N116:2,4,8,10,14,16,20
 D01|Track and explain wildlife
 D02|Drive or walk groups safely
 D03|Follow park rules and distances
@@ -1416,6 +1430,7 @@ K06|Feedback from visitors, parks, drivers and local communities
 K07|Own assessment and learning plan kept current
 =5120-001|EXE|HOSP|3434-002;3434-004|5120-003;5120-004;5120-002;3257-003|5120-006
 O|To prepare and present food in homes and institutions, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:4,14,20;N079:2;N115:4,6,8,14,18
 D01|Ensure cleanliness of food preparation area|Guarantee the continuous cleanliness of kitchen preparation, production and storage areas according to hygiene, safety and health regulations.
 D02|Use culinary finishing techniques|Apply culinary finishing techniques including garnishing, decorating, plating, glazing, presenting and portioning.
 D03|Use food cutting tools|Trim, peel and slice products with knives, paring or food cutting tools or equipment according to guidelines.
@@ -1505,6 +1520,7 @@ K06|Feedback from kitchen team, serving staff and diners
 K07|Own assessment and learning plan kept current
 =5120-002|EXE|HOSP|3434-002;3434-004|5120-001;5120-004;5120-003;3257-003|5120-006
 O|To prepare and present meals according to special dietary or nutrition needs, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:4,14,20;N079:2;N115:4,6,8,14,18,20
 D01|Identify nutritional properties of food|Identify the nutritional value of food, including proportion of fats, carbohydrates, sugars, vitamins. Label products appropriately if required.
 D02|Maintain kitchen equipment at correct temperature|Keep the refrigeration and storage of kitchen equipment at the correct temperature.
 D03|Ensure cleanliness of food preparation area|Guarantee the continuous cleanliness of kitchen preparation, production and storage areas according to hygiene, safety and health regulations.
@@ -1592,6 +1608,7 @@ K06|Feedback from kitchen team, serving staff and diners
 K07|Own assessment and learning plan kept current
 =5120-003|EXE|HOSP|3434-002;3434-004|5120-001;5120-004;5120-002;4226-001|5120-006
 O|To be responsible for preparing and presenting fish dishes using a variety of techniques, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:4,14,20;N079:2;N115:4,6,8,14,18
 D01|Cook seafood
 D02|Slice fish|Cut fish or fish parts into fillets and smaller pieces.
 D03|Use culinary finishing techniques|Apply culinary finishing techniques including garnishing, decorating, plating, glazing, presenting and portioning.
@@ -1680,6 +1697,7 @@ K06|Feedback from kitchen team, serving staff and diners
 K07|Own assessment and learning plan kept current
 =5120-004|EXE|HOSP|3434-002;3434-004|5120-001;5120-003;5120-002;4321-007|5120-006
 O|To prepare and present meat, vegetables and fish using grill equipment such as grills and rotisseries, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:4,14,20;N079:2;N115:4,6,8,14,18
 D01|Maintain kitchen equipment at correct temperature|Keep the refrigeration and storage of kitchen equipment at the correct temperature.
 D02|Ensure cleanliness of food preparation area|Guarantee the continuous cleanliness of kitchen preparation, production and storage areas according to hygiene, safety and health regulations.
 D03|Use culinary finishing techniques|Apply culinary finishing techniques including garnishing, decorating, plating, glazing, presenting and portioning.
@@ -1767,6 +1785,7 @@ K06|Feedback from kitchen team, serving staff and diners
 K07|Own assessment and learning plan kept current
 =5120-005|EXE|HOSP|3434-002;3434-004|5120-001;5120-003;5120-002;4321-007|5120-006
 O|To create new food designs and recipes, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,14,20;N079:2;N115:4,6,8,14,16,18
 D01|Research new food ingredients|Assess new food ingredients by undergoing research activities in order to develop or improve foodstuffs.
 D02|Knead food products|Perform all kinds of kneading operations of raw materials, half-finished products and foodstuffs.
 D03|Research new cooking methods|Assess new cooking methods by undergoing research activities in order to develop or improve food technological processes.
@@ -1859,6 +1878,7 @@ K06|Feedback from kitchen team, serving staff and diners
 K07|Own assessment and learning plan kept current
 =5120-006|TRN|HOSP|3434-002;3434-004|~Fellow trainees and interns in the same field|~No direct reports
 O|To learn cooking and kitchen hygiene, under guidance, until the work can be done without help.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N073:4,14,20;N079:2;N115:4,6,8,14,18
 D01|Prepare ingredients and simple dishes
 D02|Learn each kitchen section in turn
 D03|Practise hygiene and temperature checks
@@ -1937,6 +1957,7 @@ K05|Own work accepted after a check of recipes, cooking temperature and tasting
 K06|Questions, mistakes and lessons written in the training log
 =5131-001|EXE|HOSP|5131-003;1412-001|5131-002;5131-004;4221-002;3257-003|~No direct reports, guides helpers and new staff on the job
 O|To welcome customers to a hospitality service unit and provide initial services, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2;N115:4,8,14
 D01|Welcome restaurant guests|Greet guests and take them to their tables and make sure they are properly seated at a convenient table.
 D02|Accommodate special seating|Give requested special seating to guests whenever possible, such as special seating arrangements for babies, disabled or obese people.
 D03|Assist guest departure|Aid guests during their departure, receive feedback on satisfaction and invite guests to come back once more.
@@ -2021,6 +2042,7 @@ K06|Feedback from guests, chefs and bar staff
 K07|Own assessment and learning plan kept current
 =5131-002|EXE|HOSP|5131-003;3434-002|5131-008;5131-001;5131-004;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To serve guests with food and drinks and care for their comfort, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:8,10,20;N079:2;N115:4,8,14
 D01|Welcome restaurant guests|Greet guests and take them to their tables and make sure they are properly seated at a convenient table.
 D02|Prepare the restaurant for service|Make the restaurant ready for service, including arranging and setting tables, preparing service areas and ensuring the cleanliness of the dining area.
 D03|Advise guests on menus for special events|Offer recommendations to guests on meal and drink items available for special events or parties in a professional and friendly manner.
@@ -2115,6 +2137,7 @@ K06|Feedback from guests, chefs and bar staff
 K07|Own assessment and learning plan kept current
 =5131-003|SUV|HOSP|1412-001;1412-003|5131-006;3434-002;5246-002;3122-033|5131-002;5131-008;5132-002;5132-001;5246-001
 O|To manage the food and beverage service in a hospitality outlet or unit, leading a safe, skilled and motivated team.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N035:3,4,5,6,7,8,9,10,19,20;N079:1,2,17,18;N115:1,2,3,4,5,6,9,10,13,14,17,18
 D01|Attend to detail regarding food and beverages|Perform great attention to all steps in the creation and the presentation of a qualitative product.
 D02|Manage restaurant service|Oversee the entire process of running the restaurant establishment such as managing employees and the mise-en-place.
 D03|Apply foreign languages in hospitality|Use the mastery of foreign languages orally or written in the hospitality sector in order to communicate with colleagues, customers or guests.
@@ -2218,6 +2241,7 @@ K06|Feedback from guests, chefs and bar staff
 K07|Team members with a current assessment and learning plan
 =5131-004|EXE|HOSP|5131-006;5131-003|5131-007;5131-009;5131-002;3257-003|~No direct reports, guides helpers and new staff on the job
 O|To stock, prepare, advise on and serve wine and other alcoholic beverages, serving guests, chefs and bar staff reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2;N115:4,8,14
 D01|Prepare alcoholic beverages|Make and serve alcoholic beverages according to the customer's wants.
 D02|Serve wines|Provide wine using proper techniques in front of the customers. Open the bottle correctly, decant the wine if needed, serve and keep the wine in the proper temperature and container.
 D03|Decant wines|Identify when wine should be decanted. Decant the bottles in presence of guests in a professional and safe way. Decanting especially benefits red wines.
@@ -2301,6 +2325,7 @@ K06|Feedback from guests, chefs and bar staff
 K07|Own assessment and learning plan kept current
 =5131-005|EXE|HOSP|5131-003;5131-006|5131-007;5131-004;5131-009;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To understand and advise on styles, brewing and best pairing of beers with foods in locations such as restaurants, breweries and shops, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:6,8,20;N079:2;N115:4,8,14,18
 D01|Apply extensive study of beer styles|Study and analyse beer styles from different countries and consult companies and people in the industry.
 D02|Pair beer with food|Pairs beer with dishes in order to match the right tastes.
 D03|Advise on beer production|Advise beer companies, small brewers and managers within the beer industry to improve the quality of the product or of the production process.
@@ -2388,6 +2413,7 @@ K06|Feedback from guests, chefs and bar staff
 K07|Own assessment and learning plan kept current
 =5131-006|SUV|HOSP|1412-001;1412-003|5131-003;3434-002;3434-004;3122-033|5131-004;5131-007
 O|To manage the ordering, preparing and servicing of wine and other related beverages in a hospitality service unit, turning plans into dependable daily results through people.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N035:7,8,9,10,19,20;N079:1,2,17,18;N115:1,2,3,4,5,6,13,14,17,18
 D01|Recommend wines|Offer recommendations to customers on available wines and advise combinations of wines with specific dishes on the menu.
 D02|Compile wine lists|Create and update wine lists ensuring it complements the food menu and brand characteristics.
 D03|Organize wine cellar|Systematise the wine cellar to ensure an appropriate amount and variation of wine and carry-out efficient and effective stock rotation.
@@ -2480,6 +2506,7 @@ K06|Feedback from guests, chefs and bar staff
 K07|Team members with a current assessment and learning plan
 =5131-007|EXE|HOSP|5131-006;5131-003|5131-004;5131-009;5131-005;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To select, recommend and serve wine and manage the cellar, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:6,8,20;N079:2;N115:4,8,14,18
 D01|Match food with wine|Give advice on the matching of food with wine, the different types of wines, the production processes, about the character of the wine, harvest, type of grape and other related advice.
 D02|Host wine-tasting events|Hosting and attending wine-tasting events in order to share information relating the last trends in the industry, for network purposes and self updating.
 D03|Taste wines|Taste wines to have a sensory examination and evaluation of wine, and to check wine appearance and evaluate characteristics such as the in glass aroma, the in mouth sensations and the aftertaste.
@@ -2567,6 +2594,7 @@ K06|Feedback from guests, chefs and bar staff
 K07|Own assessment and learning plan kept current
 =5131-008|EXE|HOSP|5131-003;1412-001|5131-002;5131-004;5131-009;3257-003|~No direct reports, guides helpers and new staff on the job
 O|To serve food and drinks, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2;N115:4,6,8,14,18
 D01|Take orders and serve dishes
 D02|Check allergies and guest wishes
 D03|Present the bill and clear tables
@@ -2658,6 +2686,7 @@ K06|Feedback from guests, chefs and bar staff
 K07|Own assessment and learning plan kept current
 =5131-009|EXE|HOSP|5131-006;5131-003|5131-004;5131-007;5131-005;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To recommend and serve wine, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2;N115:4,6,14,18
 D01|Advise on wine and food
 D02|Open, taste and serve wine
 D03|Keep the cellar and wine list
@@ -2749,6 +2778,7 @@ K06|Feedback from guests, chefs and bar staff
 K07|Own assessment and learning plan kept current
 =5132-001|EXE|HOSP|5131-003;1412-003|5132-003;5132-002;5131-002;3257-003|~No direct reports, guides helpers and new staff on the job
 O|To serve alcoholic or non-alcoholic drinks as requested by clients in a hospitality service bar outlet, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2;N115:4,14,18
 D01|Serve beers|Provide beers from bottle or draught, specific to the type of beer.
 D02|Maintain bar cleanliness|Keep cleanliness in all the bar areas including counters, sinks, glasses, shelves, floors and storage areas.
 D03|Clear the bar at closing time|Free the bar at closing time by politely encouraging patrons to leave at closing time according to policy.
@@ -2837,6 +2867,7 @@ K06|Feedback from guests, waiters and suppliers
 K07|Own assessment and learning plan kept current
 =5132-002|EXE|HOSP|5131-003;1412-001|5132-001;5132-003;5131-002;3257-003|~No direct reports, guides helpers and new staff on the job
 O|To prepare specialized types of coffee using professional equipment in a hospitality/coffee shop/bar unit, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2;N115:4,8,12,14
 D01|Prepare specialized coffee|Prepare coffee using specialized methods and equipment. Ensure a high quality preparation process.
 D02|Set up the coffee area|Set the coffee area so that it is ready and in conditions which follow safe and secure procedures, so that it is ready for the upcoming shift.
 D03|Maintain equipment for non-alcoholic drinks|Operate and care for the coffee and espresso machine and blending and juicing equipment. Thoroughly clean the machinery at the end of each business day.
@@ -2923,6 +2954,7 @@ K06|Feedback from guests, waiters and suppliers
 K07|Own assessment and learning plan kept current
 =5132-003|EXE|HOSP|5131-003;1412-001|5132-001;5132-002;5131-002;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To perform expert mixing of alcoholic and non-alcoholic cocktails, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2;N115:4,8,14,18
 D01|Assemble cocktail garnishes|Create cocktail garnishes by applying decorations such as straws, stirrers, spices and condiments.
 D02|Prepare mixed beverages|Make a range of mixed alcoholic drinks, such as cocktails and long drinks and non-alcoholic drinks according to the recipes.
 D03|Handle bar equipment|Use bar equipment such as cocktail shakers, blenders and cutting boards.
@@ -3011,6 +3043,7 @@ K06|Feedback from guests, waiters and suppliers
 K07|Own assessment and learning plan kept current
 =5141-001|EXE|PERS|1431-005;1431-009|5141-003;5141-002;5141-004;5230-001|5141-007
 O|To offer beauty services such as cutting, colouring, bleaching, permanent waving and styling clients' hair, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:2,6,10,14;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,10,12,20;N079:2
 D01|Curl hair|Curl a person's hair using the appropriate techniques and products.
 D02|Wash hair|Use shampoo to clean clients' hair and scalp, use hair conditioners to create volume or make hair more smooth and shiny and afterwards dry the hair with a blow dryer or a towel.
 D03|Use equipment for hair care|Use tools to cut, trim or shave hair, such as scissors, clippers, razors and combs.
@@ -3098,6 +3131,7 @@ K06|Feedback from clients, colleagues and product suppliers
 K07|Own assessment and learning plan kept current
 =5141-002|EXE|PERS|1431-005;1431-009|5141-001;5141-003;5141-006;4226-001|5141-007
 O|To cut, trim, taper and style men's hair, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:2,6,10,14;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,10,12,20;N079:2
 D01|Treat facial hair|Shape, trim or shave beards and moustaches, using scissors and razors.
 D02|Advise on hair style
 D03|Use equipment for hair care|Use tools to cut, trim or shave hair, such as scissors, clippers, razors and combs.
@@ -3185,6 +3219,7 @@ K06|Feedback from clients, colleagues and product suppliers
 K07|Own assessment and learning plan kept current
 =5141-003|EXE|PERS|1431-005;1431-009|5141-001;5141-002;5141-005;3322-004|5141-007
 O|To clean the hair of clients, apply hair conditioner and dying treatment in a beauty salon, serving clients, colleagues and product suppliers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:2,4,6,10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,10,12,20;N079:2
 D01|Wash hair|Use shampoo to clean clients' hair and scalp, use hair conditioners to create volume or make hair more smooth and shiny and afterwards dry the hair with a blow dryer or a towel.
 D02|Use equipment for hair care|Use tools to cut, trim or shave hair, such as scissors, clippers, razors and combs.
 D03|Dye hair|Dye hair using a special solution to change its colour.
@@ -3269,6 +3304,7 @@ K06|Feedback from clients, colleagues and product suppliers
 K07|Own assessment and learning plan kept current
 =5141-004|EXE|PERS|1431-005;1431-009|5141-005;5141-006;5141-001;3322-004|5141-007
 O|To wash, dry, cut and style the hair of singers and presenters and various types of actors, including stage, movie, tv and music video actors, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:2,6,10,14;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:2,4,6,8,16;N079:2
 D01|Style hair|Style a person's hair using the appropriate techniques and products.
 D02|Perform quick hair changeovers|Quickly make changes to a performer's hairstyle during a performance.
 D03|Apply hair cutting techniques|Apply various techniques that can be used in the process of cutting a person's hair, such as layering, slicing and face framing. Give artists haircuts and shaves for stage performances.
@@ -3355,6 +3391,7 @@ K06|Feedback from clients, colleagues and product suppliers
 K07|Own assessment and learning plan kept current
 =5141-005|EXE|PERS|1431-005;1431-009|5141-004;5141-001;5141-003;4226-001|5141-007
 O|To assist and support artists before, during and after the performance to ensure the hairdressing is in line with the artistic vision of the stage director and the artistic team, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:2,6,10,14;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,6,8,16,18;N079:2
 D01|Translate artistic concepts to technical designs|Cooperate with the artistic team in order to facilitate the transition from the creative vision and its artistic concepts to a technical design.
 D02|Adapt to artists' creative demands|Work with artists, striving to understand the creative vision and adapting to it.
 D03|Maintain wigs|Organize, maintain and repair wigs and hairpieces. Use special shampoos, conditioners and combs. Store wigs in a safe environment.
@@ -3439,6 +3476,7 @@ K06|Feedback from clients, colleagues and product suppliers
 K07|Own assessment and learning plan kept current
 =5141-006|EXE|PERS|1431-005;1431-009|5141-004;5141-001;5141-002;3322-004|5141-007
 O|To braid and style hair, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:4,6,10,12;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,10,12,20;N079:2
 D01|Part, braid and extend hair
 D02|Advise on scalp care and style life
 D03|Clean combs and hooks between clients
@@ -3526,6 +3564,7 @@ K06|Feedback from clients, colleagues and product suppliers
 K07|Own assessment and learning plan kept current
 =5141-007|TRN|PERS|1431-005;1431-009|9629-010|~No direct reports
 O|To learn cutting, styling and client care, and prepare for a permanent role in the field.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N010:2,4,6;N011:2,8;N018:12;N019:4;N035:4,8,10,12,20;N079:2
 D01|Wash and prepare clients
 D02|Practise cuts and colour under guidance
 D03|Keep tools and station clean
@@ -3604,6 +3643,7 @@ K05|Own work accepted after a check of client wishes, patch test and finish
 K06|Questions, mistakes and lessons written in the training log
 =5142-001|EXE|PERS|1431-005;1431-009|5142-008;5142-003;5142-006;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To offer skin care treatments, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10,12,16,20;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,10,12,20;N079:2
 D01|Perform facial treatment|Perform all kinds of treatments to improve the health and attractiveness of the facial skin, such as facial masks, scrubs, eyebrow tinting, peels, hair removal and make-up.
 D02|Determine skin type|Determine what type of skin a person has in order to use the right make-up for that particular skin type.
 D03|Use laser therapy for skin conditions|Apply laser treatments to remove undesirable body hairs, to lighten or eradicate pigmented lesions, or to remove tattoos.
@@ -3691,6 +3731,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5142-002|EXE|PERS|1431-005;1431-009|5142-011;5142-010;5142-001;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To schedule clients' appointments, greet clients on the premises, give detailed information on the salon's services and treatments and gather clients' complaints, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:2,10,14,20;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,10,12,20;N079:2
 D01|Administer appointments|Accept, schedule and cancel appointments.
 D02|Greet guests|Welcome guests in a friendly manner in a certain place.
 D03|Clean toilet facilities|Clean the toilets and wipe the sinks, mirrors and cubicle furniture according to the required standards, providing special attention to details.
@@ -3777,6 +3818,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5142-003|EXE|PERS|1431-005;1431-009|5142-001;5142-006;5142-008;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To provide cosmetic services to their clients by removing unwanted hair on various body parts, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:2,4,6,10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,10,12,20;N079:2
 D01|Use laser therapy for skin conditions|Apply laser treatments to remove undesirable body hairs, to lighten or eradicate pigmented lesions, or to remove tattoos.
 D02|Maintain equipment|Regularly inspect and perform all required activities to maintain the equipment in functional order prior or after its use.
 D03|Wax body parts|Remove hair by spreading wax on the skin and afterwards removing it either without a strip when it is hardened, this is called strip-less waxing, or by firmly pressing a strip on the wax and then rip it against the direction of the hair growth, which is called strip or soft waxing.
@@ -3863,6 +3905,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5142-004|EXE|PERS|1431-005;1431-009|5142-005;5141-004;5142-014;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To develop a design concept for make-up and hair of performers and supervise the execution of it, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:6,10,14,18;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:2,4,6,8,16;N079:2
 D01|Develop design concept|Research information to develop new ideas and concepts for the design of a specific production. Read scripts and consult directors and other production staff members, in order to develop design concepts and plan productions.
 D02|Design make-up effects|Develop and apply special make-up including effects.
 D03|Update design results during rehearsals|Updating the design results based on observation of the stage image during the rehearsals, especially where the different designs and the action are integrated.
@@ -3966,6 +4009,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5142-005|EXE|PERS|1431-005;1431-009|5142-004;5142-001;5141-005;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To assist and support artists before, during and after the performance and filming of movies or television programs to ensure the make-up is in line with the artistic vision of the director and the artistic team, serving clients, colleagues and suppliers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:6,10,14,20;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:6,8,14,16,18;N079:2
 D01|Follow directions of the artistic director|Follow the instructions of the director while understanding his creative vision.
 D02|Make up performing artists|Use cosmetics on artists for stage performances.
 D03|Ensure continuous styling of artists|Ensure that artists are consistently styled during the production of a motion picture. Make sure that their look remains the same.
@@ -4059,6 +4103,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5142-006|EXE|PERS|1431-005;1431-009|5142-008;5142-013;5142-003;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To provide fingernail care, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10,12,16,20;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,6,8,12,20;N079:2
 D01|Apply nail polish|Remove previously applied nail polish, using liquid remover or swabs, clean customers' nails and apply undercoat and clear or colored polish onto nails with brushes.
 D02|Shape nails|Shape nails by cutting and smoothening the ends of the nails, with the use of files, scissors or emery boards.
 D03|Treat nails|Wrap nails to repair them or make them stronger and more resilient. Soften, trim or push back nail cuticles and provide treatment to people who bite their nails.
@@ -4144,6 +4189,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5142-007|EXE|PERS|1431-005;1431-009|5142-001;5142-011;5142-008;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To perform massages to help their clients relax and de-stress according to their preferences, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:2,10,16,20;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,10,12,20;N079:2
 D01|Develop personalized massage plan|Determine the massage treatment to be applied based on the medical diagnosis, the prescription plan, and according to the condition of the patient.
 D02|Give massages|Provide clients with head, hand, neck, facial or full body massages.
 D03|Apply massage therapy|Apply massage therapy to relieve patient's pain by using various specialized techniques.
@@ -4230,6 +4276,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5142-008|EXE|PERS|1431-005;1431-009|5142-006;5142-013;5142-001;3322-004|~No direct reports, guides helpers and new staff on the job
 O|To offer cosmetic treatment and care for their clients' feet and toenails, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10,12,16,20;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,6,8,12,20;N079:2
 D01|Apply nail polish|Remove previously applied nail polish, using liquid remover or swabs, clean customers' nails and apply undercoat and clear or colored polish onto nails with brushes.
 D02|Shape nails|Shape nails by cutting and smoothening the ends of the nails, with the use of files, scissors or emery boards.
 D03|Decorate nails|Use artificial nails, piercings, ornaments, or customized designs to decorate customers' nails.
@@ -4316,6 +4363,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5142-009|EXE|PERS|1431-005;1431-009|5142-005;5142-011;5142-001;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To assist their clients in making fashion choices, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10,12,16,20;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,6,8,12,20;N079:2
 D01|Assist with dressing|Aid clients to choose clothes for different occasions, ensure that the chosen clothing pieces are clean and ready for wearing, and help the client with putting them on.
 D02|Offer cosmetic beauty advice|Provide customers with advice and beauty tips for creating a new look.
 D03|Develop professional network|Reach out to and meet up with people in a professional context.
@@ -4404,6 +4452,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5142-010|EXE|PERS|1431-009;1431-005|5142-002;5142-011;5142-008;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To interact with guests at the reception desk to provide indications and explain the available services in the spa center, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:2,10,16,20;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:8,10,14,16,20;N079:2
 D01|Clean spa work areas|Set up and use equipment to clean spa work areas and to work with the recommended temperatures and humidity levels to cleanse wet spa treatment areas. Avoid the spread of infections and possible risks.
 D02|Sell services|Encourage sales by identifying the customer's buying needs and by promoting benefits and features of the organization's services. Respond to and resolve customer objections and agree to mutually beneficial terms and conditions.
 D03|Greet guests|Welcome guests in a friendly manner in a certain place.
@@ -4494,6 +4543,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5142-011|EXE|PERS|1431-005;1431-009|5142-002;5142-008;5142-001;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To assist clients with their tanning needs, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:2,10,14,16;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,10,12,20;N079:2
 D01|Advise on tanning treatments|Offer advice to customers on products such as lotions, tanning techniques and protectice eyewear.
 D02|Ensure sanitation|Keep workspaces and equipment free from dirt, infection, and disease by removing waste, trash and providing for appropriate cleaning.
 D03|Maintain equipment|Regularly inspect and perform all required activities to maintain the equipment in functional order prior or after its use.
@@ -4578,6 +4628,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5142-012|EXE|PERS|1431-005;1431-009|5142-009;5142-001;5142-011;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To assist clients in obtaining and maintaining a healthy lifestyle, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:4,6,8,10,12,16;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:2,6,8,10,18;N079:2
 D01|Discuss weight loss plan
 D02|Support individuals on nutrition changes|Encourage and support individuals in their strive to keep realistic nutritional goals and practices in their day to day diet.
 D03|Offer advice on diet-related concerns|Offer advice on dietary concerns such as overweight or elevated cholesterol levels.
@@ -4661,6 +4712,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5142-013|EXE|PERS|1431-005;1431-009|5142-006;5142-008;5142-001;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To care for hands and nails, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:2,6,10,14;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,12,18,20;N079:2
 D01|Shape, treat and polish nails
 D02|Apply gel or acrylic
 D03|Sterilize tools and spot infection
@@ -4749,6 +4801,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5142-014|EXE|PERS|1431-005;1431-009|5142-005;5142-001;5142-004;3322-004|~No direct reports, guides helpers and new staff on the job
 O|To decorate skin with henna, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:2,4,6,10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,6,8,12,20;N079:2
 D01|Draw henna designs for events
 D02|Mix safe natural paste
 D03|Advise on skin test and care
@@ -4825,6 +4878,7 @@ K06|Feedback from clients, colleagues and suppliers
 K07|Own assessment and learning plan kept current
 =5151-001|EXE|FACI|5151-002;1219-002|5152-004;5152-003;5152-001;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To provide personalized services to guests in high level hospitality establishment, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N024:4,16;N027:4;N079:2;N110:2,18;N114:4,6,8,16,20
 D01|Handle guest luggage|Manage, pack, unpack and store guest luggage on request.
 D02|Greet guests|Welcome guests in a friendly manner in a certain place.
 D03|Explain features in accommodation venue|Clarify guests' accommodation facilities and demonstrate and show how to use them.
@@ -4909,6 +4963,7 @@ K06|Feedback from cleaners, guests and reception
 K07|Own assessment and learning plan kept current
 =5151-002|SUV|FACI|1219-002;1219-017|3122-033;3122-031|5152-002;5151-001;9112-004;7544-003;9112-007
 O|To be responsible for supervising and coordinating the daily running of cleaning and housekeeping activities hospitality establishments, leading a safe, skilled and motivated team.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:3,4,5,6,7,8,11,12,15,16,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N110:7,8,17,18,19,20;N114:3,4,5,6,9,10,17,18,19,20
 D01|Coordinate redecoration of hospitality establishment|Lead redecoration of hospitality establishment by staying up to date with trends in decoration, fabrics and textiles and implementing necessary changes in order to meet changing desires and expectations.
 D02|Manage cleaning activities|Oversee cleaning activities undertaken by employees.
 D03|Supervise housekeeping operations|Oversee the day-to-day service and cleaning of rooms and public areas to ensure continuous operations.
@@ -5003,6 +5058,7 @@ K06|Feedback from cleaners, guests and reception
 K07|Team members with a current assessment and learning plan
 =5152-001|EXE|FACI|~Head of the household|5151-001;5152-004;5152-002|~No direct reports, guides helpers and new staff on the job
 O|To manage the daily operations of a bed and breakfast establishment, serving family, guests and suppliers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N110:18;N114:2,6,8,16,20
 D01|Manage hospitality revenue|Oversee a hospitality revenue by understanding, monitoring, predicting and reacting to consumer behaviour, in order to maximize revenue or profits, maintain budgeted gross profit and minimize expenditures.
 D02|Greet guests|Welcome guests in a friendly manner in a certain place.
 D03|Forecast occupancy demand|Predict the number of hotel rooms that will be booked, schedule occupancies and estimate demand forecast.
@@ -5092,6 +5148,7 @@ K06|Feedback from family, guests and suppliers
 K07|Own assessment and learning plan kept current
 =5152-002|EXE|FACI|5151-002;~Head of the household|5152-004;5152-003;5153-004;5414-001|~No direct reports, guides helpers and new staff on the job
 O|To take responsibility for all the household activities in a private house, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N110:2,18;N114:4,8,20
 D01|Supervise housekeeping operations|Oversee the day-to-day service and cleaning of rooms and public areas to ensure continuous operations.
 D02|Buy groceries|Purchase ingredients, products and tools that are necessary for daily housekeeping activities.
 D03|Clean rooms|Clean rooms by cleaning glasswork and windows, polishing furniture, vacuuming carpets, scrubing hard floors, and removing garbage.
@@ -5181,6 +5238,7 @@ K06|Feedback from family, guests and suppliers
 K07|Own assessment and learning plan kept current
 =5152-003|EXE|FACI|~Head of the household|5152-004;5152-002;5151-001|~No direct reports, guides helpers and new staff on the job
 O|To serve at official meals, monitor meal preparations and table setting and manage the household staff, serving family, guests and suppliers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N110:18;N114:2,6,16,20
 D01|Serve food in table service|Provide food at the table whilst maintaining high level of customer service and food safety standards.
 D02|Arrange tables|Organize and dress tables to accommodate special events.
 D03|Serve wines|Provide wine using proper techniques in front of the customers. Open the bottle correctly, decant the wine if needed, serve and keep the wine in the proper temperature and container.
@@ -5268,6 +5326,7 @@ K06|Feedback from family, guests and suppliers
 K07|Own assessment and learning plan kept current
 =5152-004|EXE|FACI|~Head of the household|5152-003;5151-001;5152-002|~No direct reports, guides helpers and new staff on the job
 O|To manage a private household, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N110:2;N114:2,4,6,8
 D01|Direct household staff and routines
 D02|Serve meals and receive guests
 D03|Care for wardrobe, silver and cellar
@@ -5347,6 +5406,7 @@ K06|Feedback from family, guests and suppliers
 K07|Own assessment and learning plan kept current
 =5153-001|EXE|FACI|~Building or office supervisor;1219-002|5153-004;5153-002;5153-003;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To maintain and monitor the condition and security of buildings, meeting the needs of customers and colleagues on time.
+*|M109:12,14,16,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14;N110:2,18
 D01|Examine the conditions of buildings|Monitor and assess the conditions of buildings in order to detect faults, structural problems, and damages. Assess general building cleanliness for grounds maintenance and real estate purposes.
 D02|Register information on arrivals and departures|Write down information about visitors, patrons or employees, such as identity, the company they represent and time of arrival or departure.
 D03|Manage cleaning activities|Oversee cleaning activities undertaken by employees.
@@ -5432,6 +5492,7 @@ K06|Feedback from tenants, visitors and contractors
 K07|Own assessment and learning plan kept current
 =5153-002|EXE|FACI|~Building or office supervisor;1219-002|5153-001;5153-004;5153-003;5414-001|~No direct reports, guides helpers and new staff on the job
 O|To move in the house of their employers in order to maintain security of the property during their absence, with care for safety, quality and cost.
+*|M109:16;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N110:18
 D01|Ensure private property security|Make sure that gates and doors are locked, windows are closed and alarm systems are active, in order to prevent burglaries or theft.
 D02|Monitor building security|Check on a regular basis that the building's doors, windows, and locks are properly and securely closed and that no hazards are likely to happen.
 D03|Collect mail|Empty the letter box on a regular basis, organizing it on importance and deal with urgent mail.
@@ -5512,6 +5573,7 @@ K06|Feedback from tenants, visitors and contractors
 K07|Own assessment and learning plan kept current
 =5153-003|EXE|FACI|~Building or office supervisor;1219-002|5153-004;5153-001;5153-002;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To perform administrative duties for churches and parishes, ensure equipment maintenance and support the parish priest or other superiors, meeting the needs of customers and colleagues on time.
+*|M128:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N110:2,18
 D01|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
 D02|Prepare religious services|Perform the necessary actions for the preparation of religious services and ceremonies, such as gathering the necessary props and materials, cleaning tools, writing and practicing sermons and other speeches, and other preparation activities.
 D03|Ensure equipment availability|Ensure that the necessary equipment is provided, ready and available for use before start of procedures.
@@ -5593,6 +5655,7 @@ K06|Feedback from tenants, visitors and contractors
 K07|Own assessment and learning plan kept current
 =5153-004|EXE|FACI|~Building or office supervisor;1219-002|5153-001;5153-002;5153-003;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To look after a building, with care for safety, quality and cost.
+*|M109:12,14,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14;N110:18
 D01|Open, close and patrol the building
 D02|Carry out small repairs
 D03|Take meter readings and call contractors
@@ -5686,6 +5749,7 @@ K06|Feedback from tenants, visitors and contractors
 K07|Own assessment and learning plan kept current
 =5161-001|EXE|PERS|~Own practice, answers to clients and the licensing body|5161-002;5161-004;5161-003|~No direct reports, guides helpers and new staff on the job
 O|To analyse constellation and motions of celestial objects and specific stellar and planetary alignments, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2,4,6,8,10;N018:4,12;N020:14;N022:2,12,18;N027:4;N079:2
 D01|Observe celestial objects|Study the relative positions and movements of stars and planets, by using and interpreting data provided by specialized software and publications such as ephemeris.
 D02|Prepare horoscopes|Make a prediction of a person's future, analyse a person's character, including talents, compatibility of two persons, the best moment to start a journey or get married, based on that person's birth date and the relative positioning of celestial objects based on astrological interpretation.
 D03|Assess character|Assess how a certain person will react, verbally or physically, in a specific situation or to a specific happening.
@@ -5767,6 +5831,7 @@ K06|Feedback from clients
 K07|Own assessment and learning plan kept current
 =5161-002|EXE|PERS|~Own practice, answers to clients and the licensing body|5161-004;5161-001;5161-003|~No direct reports, guides helpers and new staff on the job
 O|To use their intuition and other skills to foretell future events about a person's life and provide clients with their interpretation, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2,4,6,8,10;N018:4,12;N020:14;N022:2,18,20;N027:4;N079:2
 D01|Assess character|Assess how a certain person will react, verbally or physically, in a specific situation or to a specific happening.
 D02|Give advice on personal matters|Advise people on love and marriage issues, business and job opportunities, health or other personal aspects.
 D03|Use consulting techniques|Advise clients in different personal or professional matters.
@@ -5851,6 +5916,7 @@ K06|Feedback from clients
 K07|Own assessment and learning plan kept current
 =5161-003|EXE|PERS|~Own practice, answers to clients and the licensing body|5161-004;5161-002;5161-001|~No direct reports, guides helpers and new staff on the job
 O|To act as communicators between the natural world and the spiritual world, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2,4,6,8,10;N018:4,12;N020:14;N022:2,18,20;N027:4;N079:2
 D01|Use séance tools|Utilize tools to communicate with spirits of the dead, such as Ouija boards, spirit tables or cabinets.
 D02|Use consulting techniques|Advise clients in different personal or professional matters.
 D03|Develop professional network|Reach out to and meet up with people in a professional context.
@@ -5935,6 +6001,7 @@ K06|Feedback from clients
 K07|Own assessment and learning plan kept current
 =5161-004|EXE|PERS|~Own practice, answers to clients and the licensing body|5161-002;5161-003;5161-001|~No direct reports, guides helpers and new staff on the job
 O|To claim to have extra-sensory talents to gather information and insight into people's lives, events or situations, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2,4,6,8,10;N018:4,12;N020:14;N022:2,12,18;N027:4;N079:2
 D01|Read people|Gather information on people by closely observing body language, registering vocal cues and asking questions.
 D02|Give advice on personal matters|Advise people on love and marriage issues, business and job opportunities, health or other personal aspects.
 D03|Use consulting techniques|Advise clients in different personal or professional matters.
@@ -6017,6 +6084,7 @@ K06|Feedback from clients
 K07|Own assessment and learning plan kept current
 =5162-001|EXE|PERS|5151-002;1219-002|5169-003;5169-004;5161-004;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To perform housekeeping duties and meal preparation for the people they assist on their own premises such as elderly people or people with special needs or who suffer from an illness, serving the person supported, family and carers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N022:4,18,20;N027:4;N079:2;N130:4,6,8,16,20
 D01|Accompany people|Chaperon individuals on trips, to events or appointments or to go shopping.
 D02|Use food preparation techniques|Apply food preparation techniques including the selecting, washing, cooling, peeling, marinating, preparing of dressings and cutting of ingredients.
 D03|Keep company|Be with people to do stuff together, such as talking, playing games or having a drink.
@@ -6101,6 +6169,7 @@ K06|Feedback from the person supported, family and carers
 K07|Own assessment and learning plan kept current
 =5163-001|EXE|PERS|5163-004|5163-002;5163-003;5164-003;3322-004|~No direct reports, guides helpers and new staff on the job
 O|To maintain the cemetery ground in good condition, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N022:2,4,8,14,18;N027:4;N079:2
 D01|Prepare graves|Make sure that graves are excavated and ready for burial prior to funerals and backfilled when the coffin is in the grave.
 D02|Cooperate with funeral directors
 D03|Advise on funeral services|Provide relatives of the deceased person with information and advice on ceremonial, burial and cremation services.
@@ -6185,6 +6254,7 @@ K06|Feedback from bereaved families, clergy and mortuaries
 K07|Own assessment and learning plan kept current
 =5163-002|EXE|PERS|5163-004|5163-001;5163-003;5169-004;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To arrange for the removal of bodies of deceased persons from the place of death and they prepare the bodies for burials and cremations, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N022:2,6,8,12,18;N027:4;N079:2
 D01|Move bodies of deceased persons|Transfer bodies of deceased persons or arrange transport from the place of death to the morgue or funeral home, in and out of the hearse and from the funeral home to the cemetery.
 D02|Dress bodies
 D03|Embalm bodies|Prepare bodies for funeral ceremonies, by cleaning and disinfecting them, using make-up to create the impression of a natural appearance and hiding or correcting any visible damages or injuries.
@@ -6267,6 +6337,7 @@ K06|Feedback from bereaved families, clergy and mortuaries
 K07|Own assessment and learning plan kept current
 =5163-003|EXE|PERS|5163-004|5163-001;5163-002;5142-010;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To lift and carry coffins prior and during the funeral service, placing it in the chapel and into the cemetery, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N022:2,4,12,14,18;N027:4;N079:2
 D01|Transfer coffins|Lift and carry coffins prior and during the funeral service. Place the coffins into the chapel and the cemetery.
 D02|Manage funeral equipment|Issue, store and manage funeral equipment, which may include memorial cards, candles, crucifixes and lowering straps.
 D03|Provide directions to guests|Show guests the way through buildings or on domains, to their seats or performance setting, helping them with any additional information so that they can reach the foreseen event destination.
@@ -6348,6 +6419,7 @@ K06|Feedback from bereaved families, clergy and mortuaries
 K07|Own assessment and learning plan kept current
 =5163-004|MGT|PERS|1120-011;1120-007|1212-002;1324-091|5163-003;5163-001
 O|To coordinate the logistics of funerals, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N022:1,2,7,8,11,12,13,14,17,18;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14
 D01|Advise on funeral services|Provide relatives of the deceased person with information and advice on ceremonial, burial and cremation services.
 D02|Prepare ceremonial locations|Decorate rooms or other locations for ceremonies, such as funerals, cremations, weddings or baptism.
 D03|Oversee cremations|Keep records on the cremations that are or will be executed and make sure that the cremated remains are identified correctly.
@@ -6441,6 +6513,7 @@ K06|Feedback from bereaved families, clergy and mortuaries
 K07|Team members with a current assessment and learning plan
 =5164-001|EXE|PERS|5164-013;1120-001|5164-005;5164-006;5164-002;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To provide routine care for non-production animals, which may include feeding, watering, cleaning, exercise and enrichment, grooming, training and monitoring of the health and welfare, in accordance with national legislation, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N089:2,4,6,12,16
 D01|Provide animal training|Provide training in basic handling, habituation, and obedience to enable the completion of day-to-day tasks while minimizing the risks to the animal, the handler, and others.
 D02|Implement exercise activities for animals|Provide exercise opportunities that are suitable for respective animals and meet their particular physical requirements.'.
 D03|Manage animal welfare|Plan, manage and evaluate the application of the five universally recognized animal welfare needs as appropriate to species, situation and own occupation.
@@ -6524,6 +6597,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Own assessment and learning plan kept current
 =5164-002|EXE|PERS|5164-013;1120-001|5164-005;5164-006;5164-001;3322-004|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for grooming a range of animals, using the correct equipment, materials and methods, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N089:2,6,10,12,14,16
 D01|Provide facilities for animal grooming services|Provide appropriate facilities for animal grooming services. This includes selection of the types of equipment and ensuring hygiene and bio-security standards.
 D02|Plan dog grooming work|Assess customer wishes and plan dog grooming work; assess the dog's head shape and its type of coat, recognizing signs of abnormalities, and select the appropriate methods and equipment.
 D03|Groom animals|Prepare the environment for grooming, select the correct grooming equipment and grooming methods for the animal. Apply occupational health and safety principles, of basic animal anatomy and physiology, including the identification and reporting of any abnormalities.
@@ -6611,6 +6685,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Own assessment and learning plan kept current
 =5164-003|EXE|PERS|5164-013;1120-001|5164-001;5164-010;5164-002;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To handle animals in kennels or catteries and provide care for pets, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N089:2,4,8,12,16
 D01|Feed pets|Make sure that pets are given appropriate food and water on time.
 D02|Groom animals|Prepare the environment for grooming, select the correct grooming equipment and grooming methods for the animal. Apply occupational health and safety principles, of basic animal anatomy and physiology, including the identification and reporting of any abnormalities.
 D03|Provide dog walking services|Provide dog-walking services, including activities such as agreement of services with the customer, selection and use of handling equipment, interaction with the dog, and safe and responsible dog walking.'.
@@ -6695,6 +6770,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Own assessment and learning plan kept current
 =5164-004|EXE|PERS|5164-013;1120-001|5164-001;5164-005;5164-012;3322-004|~No direct reports, guides helpers and new staff on the job
 O|To manage animals that are kept in captivity for conservation, education, research and/or to be displayed to the public, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N089:2,6,12,14,16
 D01|Manage animal biosecurity|Plan and use appropriate biosafety measures to prevent transmission of diseases and ensure effective overall biosecurity.
 D02|Assess environment of animals|Evaluate the domain of the animal including the quantification of ventilation, space and living quarters and measure them against the "five freedoms": freedom from hunger or thirst, freedom from discomfort, freedom from pain, injury or disease, freedom to express normal behaviour, freedom from fear and distress.
 D03|Promote animal welfare|Promote good practice and work with compassion to sustain and promote high standards of animal welfare at all times by adapting personal behaviour and managing environmental factors.
@@ -6780,6 +6856,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Own assessment and learning plan kept current
 =5164-005|EXE|PERS|5164-013;1120-001|5164-001;5164-006;5164-014;3322-004|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for handling animals in a working role and continue the training of the animal, in accordance with national legislation, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N089:2,4,8,12,16
 D01|Handle working animals|Handle and care for working animals. This includes preparation of animal, working environment and equipment, control and monitoring of the animal during work activities, and care afterwards.
 D02|Provide animal training|Provide training in basic handling, habituation, and obedience to enable the completion of day-to-day tasks while minimizing the risks to the animal, the handler, and others.
 D03|Implement exercise activities for animals|Provide exercise opportunities that are suitable for respective animals and meet their particular physical requirements.'.
@@ -6863,6 +6940,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Own assessment and learning plan kept current
 =5164-006|EXE|PERS|5164-013;1120-001|5164-007;5164-005;5164-009;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To train animals and/or animal handlers for general and specific purposes, serving owners, veterinarians and visitors reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N089:2,4,12,14,16
 D01|Train animals and individuals to work together
 D02|Design training programmes for individuals and animals|Develop programmes to train humans and animals work together. Set objectives and targets. Evaluate the implementation of the training programme and progress by both the person and animal concerned.
 D03|Implement exercise activities for animals|Provide exercise opportunities that are suitable for respective animals and meet their particular physical requirements.'.
@@ -6950,6 +7028,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Own assessment and learning plan kept current
 =5164-007|EXE|PERS|5164-013;1120-001|5164-006;5164-009;5164-005;3322-004|~No direct reports, guides helpers and new staff on the job
 O|To train animals and/or dog handlers for general and specific purposes, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N089:2,4,8,12,16
 D01|Train animals and individuals to work together
 D02|Provide animal training|Provide training in basic handling, habituation, and obedience to enable the completion of day-to-day tasks while minimizing the risks to the animal, the handler, and others.
 D03|Implement exercise activities for animals|Provide exercise opportunities that are suitable for respective animals and meet their particular physical requirements.'.
@@ -7035,6 +7114,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Own assessment and learning plan kept current
 =5164-008|EXE|PERS|5164-013;1120-001|5164-007;5164-006;5164-012;3322-004|~No direct reports, guides helpers and new staff on the job
 O|To train dogs to be responsible in guiding blind people to travel effectively, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N089:2,4,8,12,16
 D01|Evaluate dogs|Assess whether certain dogs are ready to work as a guide dog or not, whether certain dogs should be withdrawn from the training programme, need extra training or a different approach, etc.
 D02|Train animals and individuals to work together
 D03|Provide animal training|Provide training in basic handling, habituation, and obedience to enable the completion of day-to-day tasks while minimizing the risks to the animal, the handler, and others.
@@ -7119,6 +7199,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Own assessment and learning plan kept current
 =5164-009|EXE|PERS|5164-013;1120-001|5164-006;5164-007;5164-005;3322-004|~No direct reports, guides helpers and new staff on the job
 O|To train animals and/or riders for general and specific purposes, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N089:2,4,8,12,16
 D01|Train horses|Harness, dress and train horses as per the instructions provided. Take into account the age and breed of the horse and the preparation purposes.
 D02|Train animals and individuals to work together
 D03|Design training programmes for individuals and animals|Develop programmes to train humans and animals work together. Set objectives and targets. Evaluate the implementation of the training programme and progress by both the person and animal concerned.
@@ -7205,6 +7286,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Own assessment and learning plan kept current
 =5164-010|EXE|PERS|5164-013;1120-001|5164-003;5164-001;5164-005;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To provide animal care routine services at the animal shelter, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N089:2,4,8,12,16
 D01|Instruct on animal care|Provide employees in animal care with information on how to treat the animal, the animals eating habits, nutrition and medical condition and needs.
 D02|Provide nutrition to animals|Provide food and water to animals. This includes preparing food and water for animals and reporting any changes in the animal feeding or drinking habits.'.
 D03|Manage animal adoption|Find people who want to adopt animals from the shelter, help them in their choice and manage all the necessary paperwork.
@@ -7289,6 +7371,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Own assessment and learning plan kept current
 =5164-011|EXE|PERS|5164-013;1120-001|5164-004;5164-014;5164-005;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To trim and care for the hooves of cattle, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N089:2,4,8,14,16
 D01|Assess the care requirements of bovine feet|Inspect the foot and hoof for signs of injury, wear, or damage. Decide how to care for the health and wellbeing of the bovine.
 D02|Operate hooves trimming tools|Selection and usage of appropriate tools and equipment for trimming bovine hooves. Carry out the trimming of bovine hooves to maintain hoof health, welfare of the animal and productivity taking into account safe working practices for self and animal.
 D03|Assess environmental influences on bovine feet|Assess the environment and how it can influence the health of the bovine foot. Environmental factors include diet, housing, and exposure to the environment.
@@ -7364,6 +7447,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Own assessment and learning plan kept current
 =5164-012|EXE|PERS|5164-013;1120-001|5164-004;5164-014;5164-007;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To oversee the production and day-to-day care of dogs, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N089:2,4,6,12,14,16
 D01|Breed dogs|Prepare a suitable environment for dog breeding. Select and prepare the appropriate habitats for specific kinds of dogs. Monitor the dog's growth and health and ensure correct feeding.
 D02|Care for juvenile animals|Assess the needs of the offspring and juvenile animals. Take appropriate action without delay in case of problems with the health of the offspring or juvenile.
 D03|Maintain animal accommodation hygienic|Make sure animal enclosures such as habitats, terrariums, cages or kennels are in the appropriate and hygienic condition. Clean the enclosure and provide new bedding material if called for.
@@ -7449,6 +7533,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Own assessment and learning plan kept current
 =5164-013|SUV|PERS|1120-001|5164-015;3122-033;3122-031|5164-003;5164-010
 O|To monitor the daily operations of the kennel under their supervision, so that each shift or job ends on plan, on cost and without harm.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N089:1,2,3,4,7,8,11,12,15,16
 D01|Monitor the welfare of animals|Monitor animals' physical condition and behaviour and report any concerns or unexpected changes, including signs of health or ill-health, appearance, condition of the animals' accommodation, intake of food and water and environmental conditions.
 D02|Instruct on animal care|Provide employees in animal care with information on how to treat the animal, the animals eating habits, nutrition and medical condition and needs.
 D03|Work with veterinarians|Consult veterinarians and assist them in the examination and nursing of animals.
@@ -7542,6 +7627,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Team members with a current assessment and learning plan
 =5164-014|EXE|PERS|5164-013;1120-001|5164-005;5164-006;5164-001;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To provide animal-sitting services including dog walking, home-boarding, pet/home sitting, day boarding and animal transportation services, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N089:2,4,8,12,16
 D01|Provide an enriching environment for animals|Provide an enriching environment for animals to allow the expression of natural behaviour, and including adjusting environmental conditions, delivering feeding and puzzle exercises, and implementing manipulation, social, and training activities.'.
 D02|Assist in transportation of animals|Assist with the transportation of animals, including the loading and unloading of animals, the preparation of the transport vehicle, and maintaining the wellbeing of the animal throughout the transport process.
 D03|Implement exercise activities for animals|Provide exercise opportunities that are suitable for respective animals and meet their particular physical requirements.'.
@@ -7627,6 +7713,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Own assessment and learning plan kept current
 =5164-015|SUV|PERS|1120-001|5164-013;3122-031;3122-012|5164-004;5164-012;5164-003;5164-014
 O|To be responsible for managing and leading a team of zoo keepers, so that each shift or job ends on plan, on cost and without harm.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N089:1,2,5,6,11,12,13,14,15,16
 D01|Assess management of animals|Evaluate the management of a wide range of animals including the care, welfare and housing environment of animals in a zoo, wildlife park, stable, farm or animal research facility.
 D02|Chair a meeting|Chairing a meeting for a group of people, in order to formulate plans and decisions that are carried out by the company.
 D03|Organize zoological exhibitions|Organize zoological exhibitions and the display of live animals and zoological collections.
@@ -7722,6 +7809,7 @@ K06|Feedback from owners, veterinarians and visitors
 K07|Team members with a current assessment and learning plan
 =5165-001|EXE|PERS|~Driving school manager|5165-003;5165-002;5165-004;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To teach people the theory and practice on how to operate a vehicle safely and according to regulations, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N103:6,14,20;N113:2,6,8,10,14,18,20
 D01|Teach driving practices|Instruct students in the practice of driving a vehicle such as a bus, taxi, truck, motorcycle or tractor safely, practice mechanical operation on roads with little traffic, and promote an anticipatory way of driving. Recognize the student's difficulties and repeat the learning steps until the student feels at ease.
 D02|Ensure vehicles are equipped with accessibility equipment|Ensure that the vehicle is equipped with accessibility equipment such as passenger lift, seat belts, restraining harnesses, and wheelchair clamps or webbing straps.
 D03|Park vehicles|Park motorized vehicles without compromising the integrity of vehicles and safety of people.
@@ -7812,6 +7900,7 @@ K06|Feedback from learners, examiners and other road users
 K07|Own assessment and learning plan kept current
 =5165-002|EXE|PERS|~Driving school manager|5165-001;5165-003;5165-005;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To teach people the theory and practice of how to operate a bus safely and according to regulations, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N103:6,14,20;N113:2,6,8,10,14,18,20
 D01|Teach smooth driving with passengers on board|Practise gentle braking, doors, stops, kneeling and care for standing and older passengers.
 D02|Teach routes, timetables and evacuation of a bus|Explain stops, delays, emergency doors and what to say to passengers in danger.
 D03|Manoeuvre bus|Drive a bus in reverse and make turns.
@@ -7901,6 +7990,7 @@ K06|Feedback from learners, examiners and other road users
 K07|Own assessment and learning plan kept current
 =5165-003|EXE|PERS|~Driving school manager|5165-001;5165-005;5165-004;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To teach people the theory and practice of how to operate a car safely and according to regulations, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N103:6,14,20;N113:2,6,8,10,14,18,20
 D01|Teach parking, junctions and motorway driving in cars|Practise tight parking, roundabouts, overtaking and joining fast traffic until the learner does them calmly alone.
 D02|Prepare learners for the car test|Drive the usual test routes, repeat common faults and tell the learner honestly when the time is right.
 D03|Perform defensive driving|Drive defensively to maximize road safety and save time, money, and lives; anticipate the actions of other road users.
@@ -7990,6 +8080,7 @@ K06|Feedback from learners, examiners and other road users
 K07|Own assessment and learning plan kept current
 =5165-004|EXE|PERS|~Driving school manager|5165-001;5165-003;5165-002;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To teach people the theory and practice of how to operate a motorcycle safely and according to regulations, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N103:6,14,20;N113:2,6,8,10,14,18,20
 D01|Teach balance, clutch and slow riding|Start on closed ground with walking pace, figures of eight and emergency stops before going on the road.
 D02|Teach road position and hazard reading on two wheels|Show how to be seen, where to ride in the lane, and how rain, sand and wind change grip.
 D03|Teach driving practices|Instruct students in the practice of driving a vehicle such as a bus, taxi, truck, motorcycle or tractor safely, practice mechanical operation on roads with little traffic, and promote an anticipatory way of driving. Recognize the student's difficulties and repeat the learning steps until the student feels at ease.
@@ -8079,6 +8170,7 @@ K06|Feedback from learners, examiners and other road users
 K07|Own assessment and learning plan kept current
 =5165-005|EXE|PERS|~Driving school manager|5165-001;5165-003;5165-002;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To teach people the theory and practice of how to operate a truck safely and according to regulations, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N103:6,14,20;N113:2,6,8,10,14,18,20
 D01|Teach coupling, load securing and axle weight of trucks|Show how to couple a trailer, spread and tie the load and read the weight on each axle.
 D02|Teach reversing and turning with a long vehicle|Practise blind spots, swing of the trailer, docking and narrow turns on closed ground first.
 D03|Teach driving practices|Instruct students in the practice of driving a vehicle such as a bus, taxi, truck, motorcycle or tractor safely, practice mechanical operation on roads with little traffic, and promote an anticipatory way of driving. Recognize the student's difficulties and repeat the learning steps until the student feels at ease.
@@ -8168,6 +8260,7 @@ K06|Feedback from learners, examiners and other road users
 K07|Own assessment and learning plan kept current
 =5165-006|EXE|PERS|~Driving school manager|5165-001;5165-004;5165-003;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To teach people the theory and practice of how to operate a vessel safely and according to regulations, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N103:6,8,20;N113:2,6,8,10,14,20
 D01|Inspect vessel|Inspect vessels to ensure their effective and safe operation. Keep the vessel and its equipment in conformance to regulations.
 D02|Show consideration for student's situation|Take students' personal backgrounds into consideration when teaching, showing empathy and respect.
 D03|Interpret traffic signals|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety. Interpret traffic signals and act accordingly.
@@ -8251,6 +8344,7 @@ K06|Feedback from learners, examiners and other road users
 K07|Own assessment and learning plan kept current
 =5165-007|EXE|PERS|~Driving school manager|5165-001;5165-003;5165-005;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To teach people to drive, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N103:4,6,20;N113:6,8,10,14,16,18,20
 D01|Teach vehicle control and road rules
 D02|Correct errors in real traffic
 D03|Prepare learners for the test
@@ -8329,6 +8423,7 @@ K06|Feedback from learners, examiners and other road users
 K07|Own assessment and learning plan kept current
 =5169-001|EXE|PERS|1431-005;1349-021|5169-005;5169-003;5169-004;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To welcome customers to the club, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N022:2,6,8,18,20;N027:4;N079:2
 D01|Assist guest departure|Aid guests during their departure, receive feedback on satisfaction and invite guests to come back once more.
 D02|Deal with aggressive behaviour|Respond promptly to adverse behaviour in a professional manner by taking appropriate and legal action to prevent further aggressiveness, such as verbal warning, lawful removal from the premises or apprehension of the person involved. Report details of adverse behaviour in line with the organization's procedures.
 D03|Monitor guest access|Oversee guests access, ensuring that guest needs are addressed and security is maintained at all times.
@@ -8412,6 +8507,7 @@ K06|Feedback from clients, guests and venues
 K07|Own assessment and learning plan kept current
 =5169-002|EXE|PERS|1349-021;1431-005|5169-004;5161-001;5161-004;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To provide support to clients in searching and finding a partner and setting up the date, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N022:2,12,14,18,20;N027:4;N079:2
 D01|Advise on dating|Give clients tips on how to approach someone and how to behave on dates, make suggestions on what to wear and which activities are popular or original to do on a date.
 D02|Set up dates
 D03|Match people|Compare profiles of clients to see whether they have similar interests or have characteristics that would be a good match. Select the best matches and get people into contact with each other.
@@ -8495,6 +8591,7 @@ K06|Feedback from clients, guests and venues
 K07|Own assessment and learning plan kept current
 =5169-003|EXE|PERS|1431-005;1349-021|5162-001;5169-005;5169-001;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To accompany persons to social events but also on more private occasions, such as dinners or visits of night clubs, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N022:2,6,8,14,20;N027:4;N079:2
 D01|Provide escort services|Offer companionship to clients in both private and public settings.
 D02|Accompany people|Chaperon individuals on trips, to events or appointments or to go shopping.
 D03|Provide physical intimacy|Provide physical intimacy such as sexual services to clients according to laws and regulations.
@@ -8572,6 +8669,7 @@ K06|Feedback from clients, guests and venues
 K07|Own assessment and learning plan kept current
 =5169-004|EXE|PERS|1431-005;1349-021|5169-002;5169-003;5169-005;5230-001|~No direct reports, guides helpers and new staff on the job
 O|To introduce people who want to marry, serving clients, guests and venues reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N022:2,4,6,10,20;N027:4;N079:2
 D01|Interview clients and families
 D02|Propose suitable matches
 D03|Arrange first meetings with discretion
@@ -8648,6 +8746,7 @@ K06|Feedback from clients, guests and venues
 K07|Own assessment and learning plan kept current
 =5169-005|EXE|PERS|1431-005;1349-021|5169-001;5169-003;5169-004;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To welcome guests at events, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N022:2,4,8,10,18;N027:4;N079:2
 D01|Welcome and seat guests
 D02|Guide the event programme
 D03|Solve guest problems quietly

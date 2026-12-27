@@ -1,5 +1,6 @@
 =4211-001|CLR|FINA|1346-007;1346-001|4211-002;4312-004;4312-005;4313-001|~No direct reports, guides new clerks and temporary staff
 O|To deal most frequently with customers of the bank, so that customers, branch supervisors and cash officers get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:8;N040:2,6,8,12,16;N045:2,4,6,10,12,14,20
 D01|Provide financial product information|Give the customer or client information about financial products, the financial market, insurances, loans or other types of financial data.
 D02|Offer financial services|Provide a broad range of financial services to clients such as assistance with financial products, financial planning, insurances, money and investment management.
 D03|Convert currency|Convert valuta from one currency to another at a financial institution such as a bank at the right exchange rate.
@@ -87,6 +88,7 @@ K06|Feedback from customers, branch supervisors and cash officers
 K07|Own assessment and learning plan kept current
 =4211-002|CLR|FINA|1346-007;1346-001|4211-001;4311-003;4213-001;3323-010|~No direct reports, guides new clerks and temporary staff
 O|To sell products and services at a post office, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:8;N040:2,6,8,12,16;N045:2,4,6,10,12,14,20
 D01|Sell post office products|Sell envelopes, parcelsand stamps. Collect cash for these products or electronic transfers.
 D02|Issue sales invoices|Prepare the invoice of goods sold or services provided, containing individual prices, the total charge, and the terms. Complete order processing for orders received via telephone, fax and internet and calculate the customer's final bill.
 D03|Process payments|Accept payments such as cash, credit cards and debit cards. Handle reimbursement in case of returns or administer vouchers and marketing instruments such as bonus cards or membership cards. Pay attention to safety and the protection of personal data.
@@ -171,6 +173,7 @@ K06|Feedback from customers, branch supervisors and cash officers
 K07|Own assessment and learning plan kept current
 =4212-001|CLR|CREA|4212-004;1431-007|4212-002;4212-003;4212-008;3521-014|~No direct reports, guides new clerks and temporary staff
 O|To organize and run games of bingo in a bingo hall, social club or other entertainment facility, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N045:2,4,6,8,10;N082:2,4,6
 D01|Announce bingo numbers|Call out the bingo numbers during the game to the audience in a clear and understandable manner.
 D02|Explain bingo rules|Make the bingo rules clear before the game to the audience.
 D03|Show good manners with players|Be polite and show good manners towards players, by-standers and other audience.
@@ -252,6 +255,7 @@ K06|Feedback from players, supervisors and inspectors
 K07|Own assessment and learning plan kept current
 =4212-002|CLR|CREA|4212-004;1431-007|4212-008;4212-010;4212-009;3332-002|~No direct reports, guides new clerks and temporary staff
 O|To take bets on sports games and other events at agreed upon odds, they calculate odds and pay out winnings, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N045:2,4,10,14,20;N082:2,4,6
 D01|Place bets|Place bets for sports and racing activities.
 D02|Carry out end of day accounts|Execute end of day accounts to ensure that business transactions from the current day have been correctly processed.
 D03|Handle cash flow|Handle the movement of money into or out of a business, project, or financial product. Take bets, pay out winnings and manage the cash flow.
@@ -336,6 +340,7 @@ K06|Feedback from players, supervisors and inspectors
 K07|Own assessment and learning plan kept current
 =4212-003|CLR|CREA|4212-004;1431-007|4212-006;4212-002;4212-005;3332-002|~No direct reports, guides new clerks and temporary staff
 O|To exchange tokens, coins or chips for money, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N045:2,4,10,12,20;N082:6,16,18
 D01|Exchange money for chips|Exchange legal tender for gaming chips, tokens or ticket redemption.
 D02|Prevent money laundering in gambling|Take steps to prevent the abuse of the casino for avoiding taxation or obscuring the origin of money.
 D03|Monitor casino finances|Monitor and review the finances and betting accounts of a casino.
@@ -420,10 +425,11 @@ K06|Feedback from players, supervisors and inspectors
 K07|Own assessment and learning plan kept current
 =4212-004|SUV|CREA|1431-007;1349-003|3122-033;3122-031|4212-005;4212-006
 O|To oversee the day-to-day operations of gaming facilities, leading a safe, skilled and motivated team.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N045:1,2,3,4,5,6,9,10,19,20;N079:1,2,17,18;N082:1,2,3,4,5,6
 D01|Manage casino facilities|Manage opportunities for cost and process efficiencies in relation to the maintenance, cleaning, security, administration and other peripheral functions within the casino.
 D02|Monitor gaming room|Pay close attention to the gaming room and notice details to make sure operations run smoothly and that security is ensured.
 D03|Monitor casino finances|Monitor and review the finances and betting accounts of a casino.
-D04|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D04|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 D05|Maintain gaming equipment|Maintenance of gaming tools, equipment and supplies.
 D06|Schedule gaming tables|Schedule use of casino gaming tables and staff working schemes.
 D07|Ensure legal gaming|Monitor gaming operations to ensure that juridical regulations and house rules are respected at all times.
@@ -505,6 +511,7 @@ K06|Feedback from players, supervisors and inspectors
 K07|Team members with a current assessment and learning plan
 =4212-005|CLR|CREA|4212-004;1431-007|4212-006;4212-003;4212-002;3521-014|~No direct reports, guides new clerks and temporary staff
 O|To support the management team and are able to manage, inspect and deal with all gaming activities, so that players, supervisors and inspectors get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N045:4,6,8,16,20;N082:4,6,10
 D01|Sell gaming activities in casino|Persuade players to participate in specific gaming activities and opportunities on a casino gaming floor.
 D02|Monitor casino finances|Monitor and review the finances and betting accounts of a casino.
 D03|Remove cheating players|Detect and expel suspected cheating players.
@@ -513,7 +520,7 @@ D05|Inspect casino floor|Monitor and inspect gaming activities on a casino floor
 D06|Maintain gaming equipment|Maintenance of gaming tools, equipment and supplies.
 D07|Attract gamers|Attract customers to the casino games and engage with them.
 D08|Monitor check-out point|Ensure check-out points have adequate cash available and are staffed appropriately.
-D09|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D09|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 D10|Show diplomacy|Deal with people in a sensitive and tactful way.
 X01|Casino policies|The policies and requirements that govern the activities of a casino.
 X02|Casino game rules|The rules and principles that govern the different games played within a casino.
@@ -590,6 +597,7 @@ K06|Feedback from players, supervisors and inspectors
 K07|Own assessment and learning plan kept current
 =4212-006|CLR|CREA|4212-004;1431-007|4212-005;4212-003;4212-007;3332-002|~No direct reports, guides new clerks and temporary staff
 O|To operate table games, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N045:2,4,8,10,12;N082:2,4,6
 D01|Participate in games for player distribution|Participate in casino games to ensure the minimum amount of players at a given table.
 D02|Operate games
 D03|Train dealers in gaming|Instruct and teach new dealers about the description of their job and introduce them to the team.
@@ -674,6 +682,7 @@ K06|Feedback from players, supervisors and inspectors
 K07|Own assessment and learning plan kept current
 =4212-007|CLR|CREA|4212-004;1431-008|4212-008;4212-009;4212-001;3332-002|~No direct reports, guides new clerks and temporary staff
 O|To run the day-to-day functions of lotteries, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N045:2,4,6,10,20;N082:2,4,6
 D01|Maintain lottery equipment|Manage lottery equipments (mechanics and electronics) and monitor selling procedures.
 D02|Manage lottery operations|Manage all lottery activities to ensure that operations are conducted properly. Note procedure problems and ensure that all lottery activities run according to the law and the organization's rules. Ensure the financing of lottery prices and implement action plans to ensure the lottery organization's sustainability.
 D03|Analyse gambling data|Analyse relevant data points collected during gambling, betting or lottery activities. Process the data to obtain conclusions useful for the efficient running of the betting or lottery operation.
@@ -755,6 +764,7 @@ K06|Feedback from players, supervisors and inspectors
 K07|Own assessment and learning plan kept current
 =4212-008|CLR|CREA|4212-004;1431-007|4212-002;4212-007;4212-001;3332-002|~No direct reports, guides new clerks and temporary staff
 O|To be responsible for counting the odds in gambling, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N045:2,4,6,10,20;N082:2,16,18
 D01|Work out odds|Make informed decisions to work out the odds for sports and races.
 D02|Calculate betting target odds|Calculate betting target odds to guarantee profitability for the house and fair share for the customers.
 D03|Place bets|Place bets for sports and racing activities.
@@ -832,6 +842,7 @@ K06|Feedback from players, supervisors and inspectors
 K07|Own assessment and learning plan kept current
 =4212-009|CLR|CREA|4212-004;1431-007|4212-002;4212-007;4212-001;3521-014|~No direct reports, guides new clerks and temporary staff
 O|To run the day-to-day functions of the tote operation at a horse race track, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N045:2,4,6,10,20;N082:4,6,16
 D01|Set up tote board|Install and the tote board used to display information relevant to tote betting at an event.
 D02|Calculate tote price|Calculate the current dividend pay-out on the event of an outcome happening.
 D03|Process data|Enter information into a data storage and data retrieval system via processes such as scanning, manual keying or electronic data transfer in order to process large amounts of data.
@@ -915,6 +926,7 @@ K06|Feedback from players, supervisors and inspectors
 K07|Own assessment and learning plan kept current
 =4212-010|CLR|CREA|4212-004;1431-006|4212-002;4212-003;4212-008;3332-002|~No direct reports, guides new clerks and temporary staff
 O|To take bets and pay winnings, so that players, supervisors and inspectors get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N045:2,6,10,12,14;N082:2,6,10
 D01|Take bets and issue slips
 D02|Pay winnings after checks
 D03|Balance the till and report suspicion
@@ -1003,6 +1015,7 @@ K06|Feedback from players, supervisors and inspectors
 K07|Own assessment and learning plan kept current
 =4213-001|CLR|FINA|3312-004;1346-008|4214-002;4214-001;4211-001;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To offer loans to clients by securing them with personal objects or items, so that borrowers, members and authorities get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:2,4,10,14,16;N082:2,6,16
 D01|Determine resale value of items|Examine items to search for any damages or signs of deterioration and take into account the current demand for used goods of the item's nature in order to set a likely price at which the item can be resold, and to determine the manner in which the item can be sold.
 D02|Decide on loan applications|Take into account the risk assessment and analysis and perform the final reviewing of the loan application in order to approve or deny the loan, and set in motion the necessary procedures following the decision.
 D03|Estimate value of used goods|Examine items owned by an individual in order to determine its current price by assessing damage and taking into account the original retail price and the current demand for such items.
@@ -1088,6 +1101,7 @@ K06|Feedback from borrowers, members and authorities
 K07|Own assessment and learning plan kept current
 =4213-002|CLR|FINA|1346-008;3312-004|4213-001;4211-001;4311-003;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To keep records of a savings group, so that borrowers, members and authorities get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:2,4,6,10,18;N082:2,4,6
 D01|Record savings, shares and loans
 D02|Count cash before the group
 D03|Prepare the share-out at period end
@@ -1180,6 +1194,7 @@ K06|Feedback from borrowers, members and authorities
 K07|Own assessment and learning plan kept current
 =4214-001|CLR|FINA|3312-004;1346-008|4214-002;4213-001;4312-008;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To compile debt owned to the organization or third parties, mostly in cases when the debt is past its due date, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N021:2,14,16;N022:10,12;N044:2,4,6,16,18
 D01|Perform debt investigation|Use research techniques and tracing strategies to identify overdue payment arrangements and address them.
 D02|Facilitate official agreement|Facilitate an official agreement between two disputing parties, ensuring that both parties agree on the resolution which has been decided on, as well as writing the necessary documents and ensuring both parties sign it.
 D03|Show diplomacy|Deal with people in a sensitive and tactful way.
@@ -1262,6 +1277,7 @@ K06|Feedback from debtors, credit teams and courts
 K07|Own assessment and learning plan kept current
 =4214-002|CLR|FINA|3312-004;1346-005|4214-001;4213-001;4312-005;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To collect payment for an overdue insurance bill, so that debtors, credit teams and courts get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N021:2,6,16;N022:10,12;N044:2,4,6,12,14,16,18,20
 D01|Create cooperation modalities|Prepare, determine and agree on the conditions for cooperation contracts with a company, by comparing products, following evolutions or shifts in the market and negotiating terms and prices.
 D02|Perform debt investigation|Use research techniques and tracing strategies to identify overdue payment arrangements and address them.
 D03|Provide support in financial calculation|Provide colleagues, clients or other parties with financial support for complex files or calculations.
@@ -1345,6 +1361,7 @@ K06|Feedback from debtors, credit teams and courts
 K07|Own assessment and learning plan kept current
 =4221-001|CLR|HOSP|1439-007;1439-008|4221-008;4221-003;4221-004;3257-003|~No direct reports, guides new clerks and temporary staff
 O|To assist rail passengers before they board, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:4,6,8,10,20;N116:2,6,8,14,16
 D01|Assist passengers|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings. Keep safety measures and procedures in mind.
 D02|Check in passengers|Compare passenger identity documents with the information in the system. Print boarding passes and direct passengers to the correct boarding gate.
 D03|Check in luggage|Weigh luggage to ensure it does not exceed the weight limit. Attach tags to bags and place them on the luggage belt.
@@ -1426,6 +1443,7 @@ K06|Feedback from travellers, airlines and hotels
 K07|Own assessment and learning plan kept current
 =4221-002|CLR|HOSP|1439-007;1439-008|4221-007;4221-005;5131-001;4321-007|~No direct reports, guides new clerks and temporary staff
 O|To welcome and inform visitors at airports, train stations, hotels, exhibitions fairs, and function events and/or attend to passengers in the mean of transport, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:4,8,20;N116:4,8,10,14,16
 D01|Inform tourist groups on logistical times|Brief groups of tourists on departure and arrival times as part of their itinerary.
 D02|Welcome tour groups|Greet newly arrived groups of tourists at their starting point to announce details of upcoming events and travel arrangements.
 D03|Demonstrate intercultural competences in hospitality services|Understand, respect and build constructive and positive relations with intercultural clients, guests and collaborators in the field of hospitality.
@@ -1511,6 +1529,7 @@ K06|Feedback from travellers, airlines and hotels
 K07|Own assessment and learning plan kept current
 =4221-003|CLR|HOSP|1439-007;1439-008|4221-008;4221-009;4221-004;4226-001|~No direct reports, guides new clerks and temporary staff
 O|To provide initial service to customers, sell travel tickets and fit the reservation offer to customers' queries and needs, so that travellers, airlines and hotels get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:4,8,20;N116:2,6,8,10,12,14,16,20
 D01|Sell tickets|Exchange tickets for money in order to finalize the selling process by issuing the tickets as a proof of payment.
 D02|Provide tourism related information|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner.
 D03|Quote prices|Refer to prices for the client by researching and estimating fare rates.
@@ -1596,6 +1615,7 @@ K06|Feedback from travellers, airlines and hotels
 K07|Own assessment and learning plan kept current
 =4221-004|CLR|HOSP|1439-007;1439-008|4221-003;4221-008;4221-005;4321-007|~No direct reports, guides new clerks and temporary staff
 O|To provide service to customers who visit the ticket counter, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:8,10,20;N116:2,4,6,8,14
 D01|Sell train tickets|Sell train tickets to railway travellers, taking into account destinations, schedules, and discounts available. Accurately check the validity of a range of tickets.
 D02|Handle petty cash|Handle petty cash for minor expenses and transactions required for the daily running of a business.
 D03|Update message displays|Update message displays that show passenger information.
@@ -1677,6 +1697,7 @@ K06|Feedback from travellers, airlines and hotels
 K07|Own assessment and learning plan kept current
 =4221-005|CLR|HOSP|1439-006;1439-007|4221-008;4221-007;4221-006;4226-001|~No direct reports, guides new clerks and temporary staff
 O|To provide information and advice to travellers about local attractions, events, travelling and accommodation, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:4,8,20;N116:2,4,6,10,12,14,16,20
 D01|Develop tourist information materials|Create documents such as leaflets, brochures or city guides to inform tourists about local, cultural, social and historical activities and places of interest.
 D02|Distribute local information materials|Hand out leaflets, maps and tour brochures to visitors with information and tips about local sites, attractions and events.
 D03|Provide tourism related information|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner.
@@ -1767,6 +1788,7 @@ K06|Feedback from travellers, airlines and hotels
 K07|Own assessment and learning plan kept current
 =4221-006|CLR|HOSP|1439-007;1439-008|4221-007;4221-005;4221-008;3257-003|~No direct reports, guides new clerks and temporary staff
 O|To act on behalf of the tour operator to give practical information, provide assistance, handle services and sell excursions to tourists while at their destinations, so that travellers, airlines and hotels get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:4,8,20;N116:2,4,6,8,10,12,14,16
 D01|Collect tourist information|Gather and compile relevant touristic information from a variety of sources.
 D02|Handle personal identifiable information|Administer sensitive personal information on customers securely and discreetly.
 D03|Provide performance feedback|Provide performance feedback and observation remarks to third parties with regard to quality.
@@ -1857,6 +1879,7 @@ K06|Feedback from travellers, airlines and hotels
 K07|Own assessment and learning plan kept current
 =4221-007|CLR|HOSP|1439-007;1439-008|4221-006;4221-005;4221-008;4226-001|~No direct reports, guides new clerks and temporary staff
 O|To be responsible for managing and supervising the itinerary of a touristic voyage and provide practical information to tourists, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:4,8,20;N116:2,4,8,10,12,14,16,20
 D01|Organize transportation of tour groups|Arrange the rent of cars or buses for groups and schedule timely departures and returns.
 D02|Inform tourist groups on logistical times|Brief groups of tourists on departure and arrival times as part of their itinerary.
 D03|Coordinate performance tours|Schedule planning for a series of event dates, plan timetables, organize venues, accommodations and transportation for longer tours.
@@ -1946,6 +1969,7 @@ K06|Feedback from travellers, airlines and hotels
 K07|Own assessment and learning plan kept current
 =4221-008|CLR|HOSP|1439-008;1439-007|4221-009;4221-003;4221-006;4321-007|~No direct reports, guides new clerks and temporary staff
 O|To design and market travel programme itineraries for potential travellers or visitors, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:6,8,20;N116:2,4,6,10,12,14,16,20
 D01|Advertise travel insurance
 D02|Oversee all travel arrangements|Make sure that travel arrangements run according to plan and ensure effective and satisfactory service, accommodation and catering.
 D03|Sell tourist packages|Exchange tourist services or packages for money on behalf of the tour operator and manage transportation and accommodation.
@@ -2044,6 +2068,7 @@ K06|Feedback from travellers, airlines and hotels
 K07|Own assessment and learning plan kept current
 =4221-009|CLR|HOSP|1439-008;1439-007|4221-008;4221-003;4221-005;3257-003|~No direct reports, guides new clerks and temporary staff
 O|To provide customized information and consultation on travel offers, make reservations and sell travel services together with other related services, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:8,14,20;N116:2,4,6,10,12,14,16,20
 D01|Provide tourism related information|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner.
 D02|Customize travel package|Personalize and present custom-made travel packages for customer's approval.
 D03|Sell tourist packages|Exchange tourist services or packages for money on behalf of the tour operator and manage transportation and accommodation.
@@ -2136,6 +2161,7 @@ K06|Feedback from travellers, airlines and hotels
 K07|Own assessment and learning plan kept current
 =4222-001|CLR|CUST|3341-004;1439-003|4225-001;4223-001;4226-001;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To provide information to customers via the telephone and other media such as email, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:2,8,10,12,18;N035:4,8,12,16,20
 D01|Answer incoming calls|Respond to customers' inquiries and provide customers with appropriate information.
 D02|Draft corporate emails|Prepare, compile, and write mails with the adequate information and an appropriate language to make internal or external communications.
 D03|Carry out active selling|Deliver thoughts and ideas in impactful and influencing manner to persuade customers to become interested in new products and promotions. Persuade clients that a product or service will satisfy their needs.
@@ -2218,6 +2244,7 @@ K06|Feedback from callers, back office and team leaders
 K07|Own assessment and learning plan kept current
 =4222-002|CLR|CUST|3341-004;1439-003|4225-001;4226-001;4227-003;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To respond to answers and requests posed by customers of all nature through online platforms in websites and online assistance services in real time, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:4,8,10,12,18;N035:4,8,10,14,20
 D01|Respond to inquiries in written form|Draft concise and to-the-point answers in order to reply, in a written form, to entering inquiries formulated in written formats as well.
 D02|Use internet chat|Chat online using dedicated chat websites, messenger applications or social media websites.
 D03|Work with e-services available to citizens|Use, manage and work with public and private online services, such as e-commerce, e-governance, e-banking, e-health services.
@@ -2305,6 +2332,7 @@ K06|Feedback from callers, back office and team leaders
 K07|Own assessment and learning plan kept current
 =4223-001|CLR|CUST|3341-004;1439-003|4226-001;4222-001;4226-003;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To establish telephone connections by using switchboards and consoles, so that decisions rest on correct information.
+*|M132:10;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:4,8,12,16,20
 D01|Answer incoming calls|Respond to customers' inquiries and provide customers with appropriate information.
 D02|Maintain telephony system
 D03|Redirect callers|Answer the phone as first contact person. Connect callers to the correct department or person.
@@ -2312,7 +2340,7 @@ D04|Implement a virtual private network|Create an encrypted connection between p
 D05|Greet guests|Welcome guests in a friendly manner in a certain place.
 D06|Handle helpdesk problems|Investigate what causes problems, test and improve solutions in order to reduce number of calls to the helpdesk.
 D07|Use computer telephony integration|Utilize technology that allows interaction between telephone and computer in order to enable call services directly within a desktop environment.
-D08|Organize and maintain the reception area, including hygiene, to keep up appearances for incoming guests and visitors
+D09|Maintain reception area|Organize and maintain the reception area, including hygiene, to keep up appearances for incoming guests and visitors.
 X01|Electronic communication|Data communication performed through digital means such as computers, telephone or e-mail.
 X02|ICT communications protocols|The system of rules which allow the exchange of information between computers or other devices via computer networks.
 X03|Concepts of telecommunications|The telecommunication principles, theories, models, equipment and processes such as transfer rate, bandwidth, signal-to-noise ratio, bit error ratio and C/N ratio, as well as the effect of the qualities of the transmission path on the operation and quality of telecommunications.
@@ -2383,6 +2411,7 @@ K06|Feedback from callers, staff and emergency crews
 K07|Own assessment and learning plan kept current
 =4223-002|CLR|CUST|3341-004;1439-003|4223-001;4226-001;4227-003;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To respond to urgent calls made to the control center, take information about the emergency situation, the address and other details and dispatch the nearest ambulance or paramedic helicopter, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:2,8,10,16,18
 D01|Dispatch ambulance|Send the appropriate emergency response vehicle to the indicated location in order to offer support to individuals who find themselves in life-threatening situations.
 D02|Manage multiple patients simultaneously|Coordinate and supervise the management of several patients simultaneously and manage mass-casualty incidents.
 D03|Show intercultural awareness|Show sensibility towards cultural differences by taking actions which facilitate positive interaction between international organizations, between groups or individuals of different cultures, and to promote integration in a community.
@@ -2467,6 +2496,7 @@ K06|Feedback from callers, staff and emergency crews
 K07|Own assessment and learning plan kept current
 =4224-001|CLR|HOSP|1411-003;1411-001|4224-003;4229-001;4224-002;4226-001|~No direct reports, guides new clerks and temporary staff
 O|To provide first point of contact and assistance to the guests of a hospitality establishment, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:8,10,16;N114:2,6,8,16,20
 D01|Provide tourism related information|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner.
 D02|Greet guests|Welcome guests in a friendly manner in a certain place.
 D03|Deal with departures in accommodation|Handle departures, guest's luggage, client's check-out in line with company standards and local legislation ensuring high levels of customer service.
@@ -2553,6 +2583,7 @@ K06|Feedback from guests, housekeeping and porters
 K07|Own assessment and learning plan kept current
 =4224-002|CLR|HOSP|1439-002;1411-003|4224-003;4224-001;4229-001;3257-003|~No direct reports, guides new clerks and temporary staff
 O|To perform customer care in a campsite facility and other operational work, so that guests, housekeeping and porters get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:8,10,20;N114:4,6,16,20
 D01|Clean camping facilities|Disinfect and maintain camping facilities such as cabins, caravans, grounds and recreational facilities.
 D02|Assist at check-in|Help guests and visitors with their check-in and show them their accommodation.
 D03|Provide tourism related information|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner.
@@ -2638,6 +2669,7 @@ K06|Feedback from guests, housekeeping and porters
 K07|Own assessment and learning plan kept current
 =4224-003|CLR|HOSP|1411-003;1411-001|4224-001;4224-002;4229-001;4226-001|~No direct reports, guides new clerks and temporary staff
 O|To oversee night customer care in hospitality establishment and perform a wide variety of activities from front desk to bookkeeping, so that guests, housekeeping and porters get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:8,10,20;N114:2,4,6,8,16,20
 D01|Deal with arrivals in accommodation|Handle arrivals, guest's luggage, check-in clients in line with company standards and local legislation ensuring high levels of customer service.
 D02|Carry out end of day accounts|Execute end of day accounts to ensure that business transactions from the current day have been correctly processed.
 D03|Process reservations|Execute customers' reservations in accordance to their schedules and needs by phone, electronically or in person.
@@ -2720,12 +2752,13 @@ K06|Feedback from guests, housekeeping and porters
 K07|Own assessment and learning plan kept current
 =4225-001|CLR|CUST|3341-004;1439-003|4225-002;4222-001;4222-002;3322-004|~No direct reports, guides new clerks and temporary staff
 O|To handle complaints and keep goodwill between an organization and its customers, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:4,8,10,12,18;N035:2,4,6,8,10,12,14,20
 D01|Perform escalation procedure|Assess situations in which a solution cannot be provided right away, and ensure that it is brought to the next levels of support.
 D02|Provide information|Ensure quality and correctness of provided information, depending on the type of audience and context.
 D03|Apply knowledge of human behaviour|Practice principles related to group behaviour, trends in society, and influence of societal dynamics.
 D04|Process data|Enter information into a data storage and data retrieval system via processes such as scanning, manual keying or electronic data transfer in order to process large amounts of data.
 D05|Process refunds|Resolve customer inquiries for returns, exchange of merchandise, refunds or bill adjustments. Follow organizational guidelines during this process.
-D06|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D06|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 D07|Facilitate official agreement|Facilitate an official agreement between two disputing parties, ensuring that both parties agree on the resolution which has been decided on, as well as writing the necessary documents and ensuring both parties sign it.
 D08|Show diplomacy|Deal with people in a sensitive and tactful way.
 D09|Upsell products|Persuade customers to buy additional or more expensive products.
@@ -2808,6 +2841,7 @@ K06|Feedback from visitors, customers and back office
 K07|Own assessment and learning plan kept current
 =4225-002|CLR|CUST|3341-004;1439-003|4225-001;4226-001;4227-003;3322-004|~No direct reports, guides new clerks and temporary staff
 O|To give information to visitors, so that visitors, customers and back office get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:2,8,10,12,18;N035:4,8,12,14,20
 D01|Greet visitors and find what they need
 D02|Give correct forms and directions
 D03|Record questions and complaints
@@ -2897,6 +2931,7 @@ K06|Feedback from visitors, customers and back office
 K07|Own assessment and learning plan kept current
 =4226-001|CLR|CUST|~Front office supervisor;3341-007|4226-002;4226-003;4225-002;3322-004|~No direct reports, guides new clerks and temporary staff
 O|To take responsibility for the reception area of a business, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:2,8,10,12,18;N035:4,8,12,14,20
 D01|Maintain reception area|Organize and maintain the reception area, including hygiene, to keep up appearances for incoming guests and visitors.
 D02|Greet guests|Welcome guests in a friendly manner in a certain place.
 D03|Maintain logbooks|Maintain the required logbooks according to practice and in established formats.
@@ -2983,6 +3018,7 @@ K06|Feedback from visitors, staff and security
 K07|Own assessment and learning plan kept current
 =4226-002|CLR|CUST|~Front office supervisor;3341-007|4226-001;4226-003;4227-003;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To greet clients and patients as they arrive at the medical facility and check them in, collect patient notes and make appointments work under the supervision and direction of healthcare institution manager, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12,16,18,20;N035:2,6,8,16,18
 D01|Collect healthcare user's general data|Collect qualitative and quantitative data related to the healthcare user's anagraphic data and provide support on filling out the present and past history questionnaire and record the measures/tests performed by the practitioner.
 D02|Answer patients' questions|Respond in a friendly and professional manner to all inquiries from current or potential patients, and their families, of a healthcare establishment.
 D03|Administer appointments|Accept, schedule and cancel appointments.
@@ -3069,6 +3105,7 @@ K06|Feedback from visitors, staff and security
 K07|Own assessment and learning plan kept current
 =4226-003|CLR|CUST|~Front office supervisor;3341-007|4226-001;4226-002;4224-001;4323-022|~No direct reports, guides new clerks and temporary staff
 O|To provide reception and office/administrative support in a veterinary practice, scheduling appointments and receiving clients, sale and advice on animal related products, in accordance with national legislation, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:6,8,10,12,18;N035:4,8,12,18,20
 D01|Manage veterinary practice waiting area|Manage the waiting area in a veterinary practice and ensure that both the clients' and the animals' needs are monitored and prioritised.
 D02|Apply animal hygiene practices|Plan and use appropriate hygiene measures to prevent transmission of diseases and ensure an effective overall hygiene. Maintain and follow hygiene procedures and regulations when working with animals, communicate site hygiene controls and protocols to others.
 D03|Maintain reception area|Organize and maintain the reception area, including hygiene, to keep up appearances for incoming guests and visitors.
@@ -3157,6 +3194,7 @@ K06|Feedback from visitors, staff and security
 K07|Own assessment and learning plan kept current
 =4227-001|CLR|CUST|~Field survey supervisor;3341-006|4227-002;4227-003;4225-001;3322-004|~No direct reports, guides new clerks and temporary staff
 O|To strive to collect information on the perceptions, opinions, and preferences of customers in relation to commercial products or services, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:6,8,16;N060:8,10,12,16,18
 D01|Conduct research interview|Use professional researching and interviewing methods and techniques to gather relevant data, facts or information, to gain new insights and to fully comprehend the message of the interviewee.
 D02|Tabulate survey results|Collate and organize the answers gathered in interviews or polls in order to be analysed and draw conclusions from them.
 D03|Explain interview purposes|Explain the main purpose and objective of the interview in a manner that the recipient understands and responds to the questions accordingly.
@@ -3244,6 +3282,7 @@ K06|Feedback from respondents, supervisors and analysts
 K07|Own assessment and learning plan kept current
 =4227-002|CLR|CUST|~Field survey supervisor;3341-006|4227-003;4227-001;4226-001;4323-022|~No direct reports, guides new clerks and temporary staff
 O|To perform interviews and fill in forms in order to collect the data provided by interviewees, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:4,6,18;N060:8,10,12,16,18
 D01|Fill out forms|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner.
 D02|Tabulate survey results|Collate and organize the answers gathered in interviews or polls in order to be analysed and draw conclusions from them.
 D03|Interview people|Interview people in a range of different circumstances.
@@ -3328,6 +3367,7 @@ K06|Feedback from respondents, supervisors and analysts
 K07|Own assessment and learning plan kept current
 =4227-003|CLR|CUST|~Field survey supervisor;3341-006|4227-002;4226-001;4227-001;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To collect survey answers in the field, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N035:8,16,20;N060:2,4,8,12,16
 D01|Find sampled households
 D02|Ask questions exactly as written
 D03|Upload clean answers each day
@@ -3414,6 +3454,7 @@ K06|Feedback from respondents, supervisors and analysts
 K07|Own assessment and learning plan kept current
 =4229-001|CLR|CUST|3341-004;1411-003|4224-001;4224-002;4226-001;3322-004|~No direct reports, guides new clerks and temporary staff
 O|To provide information to customers, assist guests with various tasks such as making restaurant reservations, recommending entertainment highlights, booking transportation (limousines, airplanes, boats, etc.) and, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,12;N022:10,12;N035:4,8,10,12,20
 D01|Provide tourism related information|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner.
 D02|Assist at check-in|Help guests and visitors with their check-in and show them their accommodation.
 D03|Greet guests|Welcome guests in a friendly manner in a certain place.
@@ -3501,6 +3542,7 @@ K06|Feedback from guests or patients, billing and service staff
 K07|Own assessment and learning plan kept current
 =4229-002|CLR|CUST|3341-004;1411-003|4229-001;4226-001;4227-003;4323-022|~No direct reports, guides new clerks and temporary staff
 O|To register patients, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,12;N022:10,12;N035:2,4,6,8,10
 D01|Register patients and check cover
 D02|Assign beds or clinics
 D03|Collect deposits and consent forms

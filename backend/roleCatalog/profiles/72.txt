@@ -1,5 +1,6 @@
 =7211-001|EXE|OPER|3122-012;3122-030|7211-002;7211-004;7211-005;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To manufacture castings, including pipes, tubes, hollow profiles and other products of the first processing of steel, by operating hand-controlled equipment in a foundry, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16,20;N079:2,6,12
 D01|Mix moulding and casting material|Measure and mix ingredients for casting and moulding materials, according to appropriate formula.
 D02|Extract products from moulds|Remove finished products from moulds and examine them in detail for anomalies.
 D03|Handle metal work orders|Interpret work orders in order to determine which metal parts should be produced.
@@ -83,6 +84,7 @@ K06|Feedback from pattern makers, furnace crew and fettlers
 K07|Own assessment and learning plan kept current
 =7211-002|EXE|OPER|3122-012;3122-030|7211-001;7211-003;7211-005;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To manufacture castings, including pipes, tubes, hollow profiles and other products of the first processing of steel, by operating hand-controlled equipment in a foundry, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16,20;N079:2,6,12
 D01|Extract products from coquilles|Remove finished products from coquilles and examine them in detail for anomalies.
 D02|Move filled coquilles|Correctly replace filled-up coquilles, understand how to load coquilles into the oven and how to store filled-up coquilles onto a rack.
 D03|Select coquille types|Select the appropriate coquille types and coquille sizes.
@@ -166,6 +168,7 @@ K06|Feedback from pattern makers, furnace crew and fettlers
 K07|Own assessment and learning plan kept current
 =7211-003|EXE|OPER|3122-012;3122-030|7211-002;7211-005;7211-001;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To manufacture cores for metal moulds, which are used to fill a space in the mould that must remain unfilled during casting, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,8,10,12,14,16;N079:2,8,12,18
 D01|Pour molten metal into cores|Pour molten steel or metal into cores; operate by hand, for example or by using cranes.
 D02|Construct cores|Construct cores for the casting of objects in plaster, clay or metal. Use casting machines and materials such as rubber, plaster or fibreglass.
 D03|Ensure core uniformity|Oversee uniformity of cores; use casting machinery and equipment and tools such as a hand press.
@@ -250,6 +253,7 @@ K06|Feedback from pattern makers, furnace crew and fettlers
 K07|Own assessment and learning plan kept current
 =7211-004|EXE|OPER|3122-012;3122-030|7211-001;7223-022;7211-003;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To manually create moulds for the production of metal products, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,8,10,12,14;N079:2,6,12
 D01|Match product moulds|Changing moulds to match product specification. Run test samples and check for proper specifications.
 D02|Provide pouring holes in moulds|Cut spouts, runner holes, and sprue holes into moulds.
 D03|Insert mould structures|Inject molten raw material into a mould to solidify them using cooling systems.
@@ -332,6 +336,7 @@ K06|Feedback from pattern makers, furnace crew and fettlers
 K07|Own assessment and learning plan kept current
 =7211-005|EXE|OPER|3122-012;3122-030|7211-003;7211-001;7211-002;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To make castings from molten metal, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,8,10,12,14,16;N079:2,4,14,18
 D01|Ram moulds and set cores
 D02|Pour molten metal
 D03|Knock out and check castings
@@ -419,6 +424,7 @@ K06|Feedback from pattern makers, furnace crew and fettlers
 K07|Own assessment and learning plan kept current
 =7212-001|EXE|MAIN|3122-031;3115-007|7212-002;7212-007;7212-003;3122-012|7212-010;9329-005
 O|To operate various equipment and machinery in order to join two metal pieces together, by heating, melting and forming a metal filler between them, often brass or copper, right the first time, with little waste and no harm to people.
+*|M001:2,22;M122:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16,20;N079:2,18
 D01|Operate brazing equipment|Use equipment designed for brazing processes in order to melt and join together pieces of metal or steel.
 D02|Select filler metal|Select optimal metal used for metal joining purposes, such as zinc, lead or copper metals, specifically for welding, soldering or brazing practices.
 D03|Prepare pieces for joining|Prepare metal or other material workpieces for joining processes by cleaning the workpieces, checking their measurements with the technical plan and marking on the pieces where they'll be joined.
@@ -500,6 +506,7 @@ K06|Feedback from fitters, inspectors and pipefitters
 K07|Own assessment and learning plan kept current
 =7212-002|EXE|MAIN|3122-031;3115-007|7212-001;7212-007;7212-003;3122-012|7212-010;9329-005
 O|To operate various equipment and machinery, meeting the needs of customers and colleagues on time.
+*|M001:2,22;M122:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16,20;N079:2,12
 D01|Operate soldering equipment|Use soldering equipment to melt and join together pieces of metal or steel, such as a soldering gun, soldering torch, gas-powered iron, and others.
 D02|Select filler metal|Select optimal metal used for metal joining purposes, such as zinc, lead or copper metals, specifically for welding, soldering or brazing practices.
 D03|Ensure correct metal temperature|Ensure the necessary, usually constant, temperature of processed metal workpieces during metal fabrication processes.
@@ -581,6 +588,7 @@ K06|Feedback from fitters, inspectors and pipefitters
 K07|Own assessment and learning plan kept current
 =7212-003|EXE|MAIN|3122-031;3115-007|7212-007;7212-001;7212-002;3257-011|7212-010;9329-005
 O|To operate welding equipment in order to join metal workpieces together, serving fitters, inspectors and pipefitters reliably and with respect.
+*|M001:2;M101:20;M122:10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16,20;N079:2,18
 D01|Operate welding equipment|Use welding equipment to melt and join together pieces of metal or steel, wearing protective eyewear during the working process.
 D02|Perform metal inert gas welding|Weld metal workpieces together using inert gasses or gas mixtures such as argon and helium. This technique is usually used for welding aluminium and other non-ferrous metals.
 D03|Apply arc welding techniques|Apply and work with a variety of techniques in the process of arc welding, such as shielded metal arc welding, gas metal arc welding, submerged arc welding, flux-cored arc welding, and others.
@@ -673,6 +681,7 @@ K06|Feedback from fitters, inspectors and pipefitters
 K07|Own assessment and learning plan kept current
 =7212-004|EXE|MAIN|3122-031;3115-007|7212-007;7212-005;7212-003;3122-012|7212-010;9329-005
 O|To set up and tend machines designed to join separate metal workpieces together through the use of a high-velocity electron beam, to the agreed standard, quantity and time.
+*|M001:2;M122:2,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:2,4,6,8,10,12,14,16;N079:2,12
 D01|Tend electron beam welding machine|Tend a metalworking machine designed to join metal pieces by use of an electron beam exuding a concentrated heat source, monitor and operate it according to regulations.
 D02|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
 D03|Ensure correct metal temperature|Ensure the necessary, usually constant, temperature of processed metal workpieces during metal fabrication processes.
@@ -759,6 +768,7 @@ K06|Feedback from fitters, inspectors and pipefitters
 K07|Own assessment and learning plan kept current
 =7212-005|EXE|MAIN|3122-031;3115-007|7212-004;7212-007;7212-003;4321-007|7212-010;9329-005
 O|To set up and tend laser beam welding machines designed to join separate metal workpieces together through the use of a laser beam radiating a concentrated heat source that allows for precise welding, keeping people safe and the next step of the work supplied.
+*|M001:2,6,22;M122:2,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:2,4,6,8,10,12,14,16;N079:2,12
 D01|Tend laser beam welding machine|Tend a metalworking machine designed to join metal pieces by use of a laser beam exuding a concentrated heat source, monitor and operate it according to regulations.
 D02|Verify laser beam measurement|Safely carry out power measurement, including power stability. Carry out beam profiling in different areas of the build platform and use other measurement equipment to determine other laser beam properties.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -846,6 +856,7 @@ K06|Feedback from fitters, inspectors and pipefitters
 K07|Own assessment and learning plan kept current
 =7212-006|EXE|MAIN|3122-031;3115-007|7212-009;7212-003;7126-007;3122-012|7212-010;9329-005
 O|To assemble and install parts and components of pipelines for the transport of goods such as water, steam and chemicals through them, keeping people safe and the next step of the work supplied.
+*|M001:2,6,22;M122:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2;N075:4,8,10,12,20;N079:2
 D01|Assemble manufactured pipeline parts|Assemble parts and components made for pipelines in companies or sites. Construct pipeline infrastructures or re-assemble parts that were taken out for repair.
 D02|Clear pipelines|Clear pipelines by pumping water or other substances through them, or wash the pipelines manually or using suitable machinery.
 D03|Consider the impact of material characteristics on pipeline flows|Consider the characteristics of goods in order to ensure that pipeline flows are uninterrupted. Anticipate the density of goods in the design of pipelines or in daily maintenance of pipeline infrastructures.
@@ -936,6 +947,7 @@ K06|Feedback from fitters, inspectors and pipefitters
 K07|Own assessment and learning plan kept current
 =7212-007|EXE|MAIN|3122-031;3115-007|7212-004;7212-003;7212-002;3257-011|7212-010;9329-005
 O|To set up and tend spot welding machines designed to press and join metal workpieces together, with care for safety, quality and cost.
+*|M001:2,22;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2;N075:4,6,8,10,12,14,16,20;N079:2,18
 D01|Apply spot welding techniques|Apply and work with a variety of techniques in the process of welding metal workpieces under pressure exercised by electrodes, such as projection welding, radius style electrodes spot welding, concentric electrodes spot welding, and others.
 D02|Spot metal imperfections|Observe and identify various kinds of imperfections in metal workpieces or finished products. Recognize the best fitted manner of fixing the problem, which could be caused by corrosion, rust, fractures, leaks, and other signs of wear.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -1018,6 +1030,7 @@ K06|Feedback from fitters, inspectors and pipefitters
 K07|Own assessment and learning plan kept current
 =7212-008|SUV|MAIN|1321-024;1321-023|3115-007;3122-031;7215-007;3122-012|7212-003;7212-007;7212-002;7212-001
 O|To supervise the workflow of welding applications, turning plans into dependable daily results through people.
+*|M001:1,2,19,20;M114:5,6;N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N075:3,4,7,8,9,10,11,12,15,16,19,20;N079:1,2,17,18,19,20
 D01|Perform welding inspection|Inspect and assure the quality of welded metals using diverse testing techniques.
 D02|Apply arc welding techniques|Apply and work with a variety of techniques in the process of arc welding, such as shielded metal arc welding, gas metal arc welding, submerged arc welding, flux-cored arc welding, and others.
 D03|Operate welding equipment|Use welding equipment to melt and join together pieces of metal or steel, wearing protective eyewear during the working process.
@@ -1116,6 +1129,7 @@ K06|Feedback from fitters, inspectors and pipefitters
 K07|Team members with a current assessment and learning plan
 =7212-009|EXE|MAIN|3122-031;3115-007|7212-006;7212-003;7212-007;3122-012|7212-010;9329-005
 O|To weld pressure parts to tested standards, meeting the needs of customers and colleagues on time.
+*|M001:2;M122:10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:8;N075:4,8,10,12,18;N079:2,4,14
 D01|Weld pressure parts to approved procedures
 D02|Keep welder certificates valid
 D03|Prepare joints for X-ray and pressure tests
@@ -1204,6 +1218,7 @@ K06|Feedback from fitters, inspectors and pipefitters
 K07|Own assessment and learning plan kept current
 =7212-010|TRN|MAIN|3122-031;3115-007|7233-023;7412-016|~No direct reports
 O|To learn welding and cutting under a tradesperson, building safe habits, sound skills and good judgement.
+*|M001:22;M101:2;M122:4;N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N075:4,6,8,10,12,14,16;N079:2,18
 D01|Practise joints in each position
 D02|Prepare edges, clean and grind
 D03|Learn gas safety and welding symbols
@@ -1282,6 +1297,7 @@ K05|Own work accepted after a check of weld procedure, root and cap, and test re
 K06|Questions, mistakes and lessons written in the training log
 =7213-001|EXE|OPER|3122-012;3122-030|7213-003;7213-002;7212-003;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To operate a variety of equipment and machinery to create, repipe and retube hot water and steam boilers, producing them in all steps of the production process, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16,20;N079:2,12,14,18
 D01|Operate welding equipment|Use welding equipment to melt and join together pieces of metal or steel, wearing protective eyewear during the working process.
 D02|Operate oxy-fuel cutting torch|Operate a cutting torch fueled by oxyacetylene gas safely to perform cutting processes on a workpiece.
 D03|Handle gas cylinders|Grip gas cylinders in a safe manner and ensure they are compliant with safety and health regulations.
@@ -1366,6 +1382,7 @@ K06|Feedback from welders, fitters and draughtspersons
 K07|Own assessment and learning plan kept current
 =7213-002|EXE|OPER|3122-005;3122-012|8211-003;7213-001;8212-015;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To manufacture containers such as boilers or pressure vessels, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:2,4,6,8,10,12,14,16;N079:2,12,14,18
 D01|Install containers|Prepare transportable components and assemble the container body, piping, fittings and control systems on site using technical documentation and various specific tools such as welding equipment.
 D02|Assemble machines|Put together devices, and components according to drawings. Program and install the components where needed.
 D03|Resolve equipment malfunctions|Identify, report and repair equipment damage and malfunctions. Communicate with field representatives and manufacturers to obtain repair and replacement components.
@@ -1449,6 +1466,7 @@ K06|Feedback from welders, fitters and draughtspersons
 K07|Own assessment and learning plan kept current
 =7213-003|EXE|OPER|3122-012;3122-030|7213-001;7213-005;7213-004;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To craft and repair items made of non-ferrous metals such as copper, brass and similar materials, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16,20;N079:2,4,6
 D01|Manipulate copper|Shape and manipulate copper materials using the appropriate non-ferrous metal processing techniques. Form the copper object into a product of practical or artistic use.
 D02|Cast metal|Pour liquid metal into the hollow cavity of a mould, which contains the future product's desired shape, place it into a furnace and then cool it and let it solidify.
 D03|Assess suitability of metal types for specific application|Assess the physical nature and structural composition of various metals and alloys, and analyse how the materials behave in different circumstances.
@@ -1532,6 +1550,7 @@ K06|Feedback from welders, fitters and draughtspersons
 K07|Own assessment and learning plan kept current
 =7213-004|EXE|OPER|3122-012;3122-030|7213-005;7214-003;7213-001;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To use sheet metal to construct roofs, ducts for heating, ventilation and air-conditioning, gutters and other metal structures, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16,20;N079:2,10,12,18
 D01|Use sheet metal shears|Use specialized heavy duty shears to safely cut sheet metal objects.
 D02|Tend metal sawing machine|Tend sawing machine designed for metal cutting processes, monitor and operate it, according to regulations.
 D03|Operate handheld riveting equipment|Operate various kinds of tools and equipment used in riveting processes, such a pin hammer and a rivet set, handheld squeezers, a hammer and bucking bar, a pneumatic hammer, a rivet gun, and others.
@@ -1617,6 +1636,7 @@ K06|Feedback from welders, fitters and draughtspersons
 K07|Own assessment and learning plan kept current
 =7213-005|EXE|OPER|3122-012;3122-030|7213-004;7213-003;7213-001;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To make products from sheet metal, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,8,10,12,16;N079:2,6,12
 D01|Mark, cut and bend sheet metal
 D02|Rivet, weld and seam ducts and guards
 D03|Finish edges and fit on site
@@ -1702,6 +1722,7 @@ K06|Feedback from welders, fitters and draughtspersons
 K07|Own assessment and learning plan kept current
 =7214-001|EXE|MAIN|3122-031;1321-024|7214-002;7215-003;7214-004;3122-012|9329-005
 O|To perform the dismantling of industrial equipment, machinery and buildings as instructed by the team leader, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,10,12;N079:2,12;N109:2,4,6,10,12,14,18,20
 D01|Operate heavy construction machinery without supervision|Work with heavy construction machinery independently without the intervention of a supervisor.
 D02|Inspect heavy underground mining machinery|Inspect heavy-duty surface mining machinery and equipment. Identify and report defects and abnormalities.
 D03|Prepare building site|Draw up building plans and prepare building sites for erecting buildings or other structures.
@@ -1786,6 +1807,7 @@ K06|Feedback from crane crews, welders and engineers
 K07|Own assessment and learning plan kept current
 =7214-002|EXE|MAIN|3122-031;1321-024|7215-004;7214-004;7233-011;4321-007|9329-005
 O|To build and repair small type of water vessels from pleasure craft to naval vessels, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:12,16,20;N079:2,12;N109:4,6,12,14,18
 D01|Prepare pieces for joining|Prepare metal or other material workpieces for joining processes by cleaning the workpieces, checking their measurements with the technical plan and marking on the pieces where they'll be joined.
 D02|Use caulking tools|Use caulking mallet and iron to drive oakum (hemp fibers soaked in pine tar) into the seam between planks to make boats watertight.
 D03|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
@@ -1872,6 +1894,7 @@ K06|Feedback from crane crews, welders and engineers
 K07|Own assessment and learning plan kept current
 =7214-003|EXE|MAIN|3122-031;1321-024|7214-005;7213-004;7214-004;3257-011|9329-005
 O|To install iron elements into structures, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,8,10,12;N079:2,10,18;N109:2,4,6,8,10,12,14,18
 D01|Set up reinforcing steel|Set up reinforcing steel, or rebar, to be used for reinforced concrete construction. Set mats and columns securely in place to prepare for concrete pouring. Use separator blocks called dobies to keep the construction from the ground.
 D02|Remove rust from motor vehicles|Wash the surface of the chrome to remove the dirt by using sponge. Scrape the rust off from the more difficult areas using an abrasive material such as steel wool. Apply chrome polish to buff out minor scratches.
 D03|Operate rust proofing spray gun|Operate a semi-automatic or handheld spray gun designed to provide the surface of a workpiece with a permanent, corrosion-protective finishing coat, safely and according to regulations.
@@ -1957,6 +1980,7 @@ K06|Feedback from crane crews, welders and engineers
 K07|Own assessment and learning plan kept current
 =7214-004|EXE|MAIN|3122-031;1321-024|7212-001;7212-002;7214-002;4321-007|9329-005
 O|To assemble several metal parts together by riveting guns, rivet set and hammers, or by operating a riveting machine that all perform the purpose of drilling holes on the rivet shank of the metal part and of inserting rivets, bolts, into these holes in order to fasten them together, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:2,4,8,10,16;N079:2,12;N109:2,6,8,12,18
 D01|Prepare pieces for joining|Prepare metal or other material workpieces for joining processes by cleaning the workpieces, checking their measurements with the technical plan and marking on the pieces where they'll be joined.
 D02|Apply preliminary treatment to workpieces|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation.
 D03|Remove inadequate workpieces|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations.
@@ -2042,6 +2066,7 @@ K06|Feedback from crane crews, welders and engineers
 K07|Own assessment and learning plan kept current
 =7214-005|EXE|MAIN|3122-031;1321-024|7214-003;7214-004;7214-001;3257-011|9329-005
 O|To erect steel frames, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,8,10;N079:2,12;N109:2,6,8,12,14
 D01|Lift and bolt steel frames
 D02|Plumb and brace columns
 D03|Read erection drawings
@@ -2126,6 +2151,7 @@ K06|Feedback from crane crews, welders and engineers
 K07|Own assessment and learning plan kept current
 =7215-001|EXE|MAIN|3122-031;1321-024|7215-005;7215-006;7215-002;3257-011|9329-005
 O|To set up and dismantle temporary seating, stages and structures which support performance equipment, artists and the audience, to the agreed standard, quantity and time.
+*|M110:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8,10,18;N109:4,6,10,12,18
 D01|Install temporary audience accommodation|Place audience accommodation, fixing it into place with a scaffolding system if required.
 D02|Set up stage decks|Set heavy duty decks in place on top of stage scaffolding to serve as a secure space for performance, seating, or crew activities. Cover it with flooring planks if called for.
 D03|Assemble performance equipment|Set up sound, light and video equipment on stage before performance event according to specifications.
@@ -2209,6 +2235,7 @@ K06|Feedback from crane operators, fitters and site supervisors
 K07|Own assessment and learning plan kept current
 =7215-002|EXE|MAIN|7215-007;3122-031|7215-005;7215-006;7215-001;3257-011|9329-005
 O|To assist stage technicians setting up and preparing equipment for live performance, with care for safety, quality and cost.
+*|M110:6,16;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8,10,14;N109:4,6,10,12,18
 D01|Assemble scenic elements on stage|Assemble scenic elements, dance and stage floors and stage cloths, based on written documents.
 D02|Modify scenic elements during performance|Change-over of scenic elements during performance, and follow the relevant documentation during performance.
 D03|Prevent fire in a performance environment|Take steps to prevent fire in a performance environment. Make sure the space complies with fire safety rules, with sprinklers and fire extinguishers installed where necessary. Make sure staff are aware of fire prevention measures.
@@ -2294,6 +2321,7 @@ K06|Feedback from crane operators, fitters and site supervisors
 K07|Own assessment and learning plan kept current
 =7215-003|EXE|MAIN|3122-031;1321-024|7215-005;7215-006;7215-004;3122-012|9329-005
 O|To specialize in the lifting of heavy objects, often helped by a crane or derrick, keeping people safe and the next step of the work supplied.
+*|M110:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,14,18;N109:2,4,6,10,12,14,16,18
 D01|Rig loads|Safely attach loads to different types of hooks and attachments, taking into account the weight of the load, the power available to move it, static and dynamic tolerances of all instruments and materials, and the mass distribution of the system.
 D02|Secure heavy construction equipment|Secure heavy equipment such as tower cranes or concrete pumps before, during, and after use to prevent damage to the machines, workforce or construction site. Take precautionary steps such as retracting the robotic arm of concrete pumps or bringing the hook block back to the jib.
 D03|Inspect construction sites|Ensure health and safety during the construction project by inspecting the construction site regularly. Identify risks of putting people in danger or of damaging construction equipment.
@@ -2377,6 +2405,7 @@ K06|Feedback from crane operators, fitters and site supervisors
 K07|Own assessment and learning plan kept current
 =7215-004|EXE|MAIN|3122-031;1321-024|7214-002;7215-003;7215-005;3257-011|9329-005
 O|To use hand and power tools to install motors, gauges, controls and accessories such as batteries, lights, fuel tanks and ignition switches, serving crane operators, fitters and site supervisors reliably and with respect.
+*|M110:14,16;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N109:2,4,10,12,14
 D01|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
 D02|Recognize signs of corrosion|Recognize the symptoms of metal showing oxidation reactions with the environment resulting in rusting, copper pitting, stress cracking, and others, and estimate the rate of corrosion.
 D03|Align components|Align and lay out components in order to put them together correctly according to blueprints and technical plans.
@@ -2463,9 +2492,9 @@ K06|Feedback from crane operators, fitters and site supervisors
 K07|Own assessment and learning plan kept current
 =7215-005|EXE|MAIN|7215-007;3122-031|7215-006;7215-001;7215-003;3257-011|9329-005
 O|To assist level riggers assembling temporary suspension structures to support performance equipment, to the agreed standard, quantity and time.
+*|M110:16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12,14,20;N109:2,4,6,8,10,12,16,18
 D01|Assemble performance equipment|Set up sound, light and video equipment on stage before performance event according to specifications.
 D02|Assemble truss constructions|Use trusses, metal structures that derive strength from their construction involving triangular shapes, to construct stages for performances.
-D03|Organize resources for artistic production|Coordinate human, material and capital resources within artistic productions, based on the given documentation e.g.
 D04|Perform regular checks on rigging equipment|Perform regular in-depth checks on rigging equipment at the workshop and make the necessary repairs.
 D05|Calculate rigging plots|Calculate the right data to determine how the rigging will operate during a performance.
 D06|Operate telehandler|Transfer materials in a construction environment by using a telescopic handler.
@@ -2547,13 +2576,13 @@ K06|Feedback from crane operators, fitters and site supervisors
 K07|Own assessment and learning plan kept current
 =7215-006|EXE|MAIN|7215-007;3122-031|7215-005;7215-003;7215-001;4321-007|9329-005
 O|To assemble and hoist temporary suspension structures on heights to support performance equipment, meeting the needs of customers and colleagues on time.
+*|M110:16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,14,20;N109:4,6,10,12,14,16,18
 D01|Assemble performance equipment|Set up sound, light and video equipment on stage before performance event according to specifications.
 D02|Hang chain hoists|Install chain hoists in building constructions.
 D03|Maintain rigging equipment|Check rigging equipment before fitting up, and make small repairs if necessary.
 D04|Assemble truss constructions|Use trusses, metal structures that derive strength from their construction involving triangular shapes, to construct stages for performances.
 D05|Use rope access techniques|Apply ropework to work in elevated position. Safely ascend and descend ropes, wearing a harness.
 D06|Provide power distribution|Provide power distribution for light, stage, sound, video and recording purposes.
-D07|Organize resources for artistic production|Coordinate human, material and capital resources within artistic productions, based on the given documentation e.g.
 D08|Calculate rigging plots|Calculate the right data to determine how the rigging will operate during a performance.
 D09|Operate telehandler|Transfer materials in a construction environment by using a telescopic handler.
 D10|Define rigging needs for circus acts|Define the specific safety, technical and performance needs for circus acts rigging in a technical rider or description.
@@ -2634,6 +2663,7 @@ K06|Feedback from crane operators, fitters and site supervisors
 K07|Own assessment and learning plan kept current
 =7215-007|SUV|MAIN|1321-024;1321-025|3122-031;3115-007;3122-033;3122-012|7215-002;7215-005
 O|To oversee rigging operations, leading a safe, skilled and motivated team.
+*|M110:13,14;N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,3,4,9,10,17,18;N109:1,2,5,6,9,10,11,12,15,16
 D01|Direct rigging equipment operators|Provide guidance to rigging equipment operator; provide assistance during setting up and removing rigging equipment.
 D02|Provide rigging plans|Provide rigging and lifting plans; accept and support project supplied lifting plans. This plan includes information regarding the rigging equipment used, weight of the lift, crane capacity, atmospheric and environmental conditions, lifting capacity and floor loading capacity.
 D03|Understand rigging work orders|Read work orders, work permits and safety instruction to determine nature and location of work, job instructions, safety requirements, hazard information and evacuation plan.
@@ -2719,6 +2749,7 @@ K06|Feedback from crane operators, fitters and site supervisors
 K07|Team members with a current assessment and learning plan
 =7215-008|EXE|MAIN|3122-031;1321-024|7215-006;7215-002;7215-003;3257-011|9329-005
 O|To work at height on ropes, keeping people safe and the next step of the work supplied.
+*|M110:20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8,10,12;N109:2,6,8,10,12
 D01|Work on ropes to inspect or repair
 D02|Rig anchors and backups
 D03|Plan rope rescue
@@ -2803,6 +2834,7 @@ K06|Feedback from crane operators, fitters and site supervisors
 K07|Own assessment and learning plan kept current
 =7221-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7221-002;7221-003;7221-004;3322-004|9329-005
 O|To heat metal, usually steel, in a forge and shape it with a hammer, chisel, and an anvil, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16;N079:2,4,6
 D01|Shape metal over anvils|Forge pieces of metal over an anvil using the appropriate hand tools and heating equipment.
 D02|Heat metals|Heat steel and metals in fire; adjust and regulate heat controls to reach appropriate pouring temperature.
 D03|Operate metal heating equipment|Use heating machinery to bake filled-up moulds or to melt steel, metal and other materials.
@@ -2886,6 +2918,7 @@ K06|Feedback from machinists, horse owners and fabricators
 K07|Own assessment and learning plan kept current
 =7221-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7221-001;7221-004;7221-003;4321-007|9329-005
 O|To inspect, trim and shape the hooves of horses and make and fit horseshoes, in compliance with any regulatory requirements, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,8,10,12,16;N079:2,4,14,18
 D01|Advise horse owners on farriery requirements|Discuss and agree the farriery and hoof care requirements of the equine with the responsible person.
 D02|Prepare equid hooves|Trim and dress horse hooves using the appropriate tools and methods. Comply with the agreed footcare plan.
 D03|Assess equid footcare requirements|Inspect the horse's leg, foot and hoof while they are stationary as well as in motion to check for irregularities, interference, peculiarities in gait (how the horse walks) or abnormalities in size and shape of hooves and wear of shoes in discussion with the owner and given purpose and use of horse.
@@ -2966,6 +2999,7 @@ K06|Feedback from machinists, horse owners and fabricators
 K07|Own assessment and learning plan kept current
 =7221-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7221-005;7221-004;7221-001;7543-029|9329-005
 O|To utilize forging machinery and equipment, specifically machined hammers, in order to form ferrous and non-ferrous metal workpieces to their desired shape, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16,20;N079:2,12,14,18
 D01|Tend drop forging hammer|Tend a drop forging hammer, designed for forming hot or cold metal by use of a high energy force, monitor and operate it, according to regulations.
 D02|Remove scale from metal workpiece|Remove the accumulated scale, or metal 'flakes', on the surface of the metal workpiece caused by oxidation after removal from the furnace by spraying it with an oil-based liquid that will cause it to flake off during the forging process.
 D03|Operate forging tongs|Operate the appropriate forging tools and equipment safely, including forging tongs for handling and moving hot metal workpieces during forging processes.
@@ -3049,6 +3083,7 @@ K06|Feedback from machinists, horse owners and fabricators
 K07|Own assessment and learning plan kept current
 =7221-004|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7221-005;7221-003;7221-001;7543-029|9329-005
 O|To set up and tend hydraulic forging presses, designed to shape ferrous and non-ferrous metal workpieces including pipes, tubes and hollow profiles and other products of the first processing of steel, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16,20;N079:2,6,12
 D01|Set pressure, stroke and dwell of the hydraulic press|Heat the billet, press slowly to shape and check for cracks and die fill.
 D02|Maintain hydraulic forging press|Tend a hydraulic forging press, designed for forming hot or cold metal by use of a high energy force hydraulically, monitor and operate it, according to regulations.
 D03|Remove scale from metal workpiece|Remove the accumulated scale, or metal 'flakes', on the surface of the metal workpiece caused by oxidation after removal from the furnace by spraying it with an oil-based liquid that will cause it to flake off during the forging process.
@@ -3132,6 +3167,7 @@ K06|Feedback from machinists, horse owners and fabricators
 K07|Own assessment and learning plan kept current
 =7221-005|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7221-003;7221-004;7223-034;7543-029|9329-005
 O|To set up and tend mechanical forging presses, designed to shape ferrous and non-ferrous metal workpieces including pipes, tubes and hollow profiles and other products of the first processing of, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16,20;N079:2,6,12
 D01|Set stroke, timing and clutch of the mechanical press|Feed the billet in rhythm, check die alignment and stop for wear or misfeeds.
 D02|Tend mechanical forging press|Tend a mechanical forging press, designed for forming hot or cold metal by use of a high energy force mechanically, monitor and operate it, according to regulations.
 D03|Remove scale from metal workpiece|Remove the accumulated scale, or metal 'flakes', on the surface of the metal workpiece caused by oxidation after removal from the furnace by spraying it with an oil-based liquid that will cause it to flake off during the forging process.
@@ -3140,7 +3176,6 @@ D05|Set up the controller of a machine|Set up and give commands to a machine by 
 D06|Monitor automated machines|Continuously check up on the automated machine's set-up and execution or make regular control rounds. If necessary, record and interpret data on the operating conditions of installations and equipment in order to identify abnormalities.
 D07|Ensure equipment availability|Ensure that the necessary equipment is provided, ready and available for use before start of procedures.
 D08|Maintain hydraulic forging press|Tend a hydraulic forging press, designed for forming hot or cold metal by use of a high energy force hydraulically, monitor and operate it, according to regulations.
-D09|Set up automotive robot|Set up and programme an automotive robot working on machine processes and substituting or collaboratively supporting human labour, such as the six-axis automotive robot.
 D10|Operate forging tongs|Operate the appropriate forging tools and equipment safely, including forging tongs for handling and moving hot metal workpieces during forging processes.
 D11|Hold metal work piece in machine|Manually position and hold a, potentially heated, metal work piece for the machine to perform the necessary metalworking processes on it. Take the forming character of the machine into account in order to optimally place and maintain the processed work piece.
 X01|Mechanical forging press parts|The various part of a mechanical press used for forging metalworking processes, such as cams, cranks and toggles in the preset, a ram, upper die, lower die, and others.
@@ -3215,6 +3250,7 @@ K06|Feedback from machinists, horse owners and fabricators
 K07|Own assessment and learning plan kept current
 =7222-001|EXE|MAIN|3122-031;3115-007|7222-006;7222-005;7222-002;3257-011|9329-005
 O|To create metal, wooden or plastic models of the finished product to be cast, serving production, designers and machinists reliably and with respect.
+*|M129:8,10,22;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:2,4,6,8,10,12,14,20;N079:2,12
 D01|Calculate allowances for shrinkage in casting processes|Calculate and take into account the level of allowance and shrinkage of the casted material that occur during casting when designing the pattern for the mould. Convert the margin calculation and dimensions to exact tolerances, ensuring the pattern will be larger than the casting.
 D02|Repair patterns|Repair and rework various kinds of templates and patterns in manufacturing processes.
 D03|Mark processed workpiece|Inspect and mark parts of the workpiece to indicate how they will fit into the finished product.
@@ -3298,6 +3334,7 @@ K06|Feedback from production, designers and machinists
 K07|Own assessment and learning plan kept current
 =7222-002|EXE|MAIN|3122-031;3115-007|7222-003;7222-006;7222-004;3257-011|9329-005
 O|To modify and repair metal fabricated firearms for special costumer specifications, meeting the needs of customers and colleagues on time.
+*|M129:10,14,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16;N079:2,12
 D01|Repair firearms|Identify problems or deviations on firearms, check for deterioration, disassemble parts, regulate, adjust, and replace deficient components.
 D02|Assemble guns|Replace or attach firearm components such as optical sights, pistol grips, recoil pads and choking devices.
 D03|Customize guns|Make modifications or attach custom-made components on guns based on the wishes of a particular customer.
@@ -3385,6 +3422,7 @@ K06|Feedback from production, designers and machinists
 K07|Own assessment and learning plan kept current
 =7222-003|EXE|MAIN|3122-031;3115-007|7222-006;7222-005;7222-002;3257-011|9329-005
 O|To install and repair mechanical and electronic lock systems using specialized tools, right the first time, with little waste and no harm to people.
+*|M129:2,8,10,20,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12;N079:2,20
 D01|Cut keys|Use machines or tools to cut profiles of keys.
 D02|Use locksmith equipment|Use specialized tools and equipment to operate on locking devices and keys such as lock picks, tension wrenches, key turners and lever picks, destructive opening tools and grinders and milling machines.
 D03|Repair lockable devices|Provide repairing and troubleshooting services for automatic door openers, door closing devices and other access control systems, in compliance with specifications.
@@ -3471,6 +3509,7 @@ K06|Feedback from production, designers and machinists
 K07|Own assessment and learning plan kept current
 =7222-004|EXE|MAIN|3122-031;3115-007|7223-017;7222-002;7222-003;3122-012|9329-005
 O|To manufacture precision metal components for machines and assemble them into functional units, keeping people safe and the next step of the work supplied.
+*|M129:2,8,10,14,22;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:2,4,6,8,10,12,16,20;N079:2,12,14
 D01|Assemble machines|Put together devices, and components according to drawings. Program and install the components where needed.
 D02|Use precision tools|Use electronic, mechanical, electric, or optical precision tools, such as drilling machines, grinders, gear cutters and milling machines to boost accuracy while machining products.
 D03|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
@@ -3556,6 +3595,7 @@ K06|Feedback from production, designers and machinists
 K07|Own assessment and learning plan kept current
 =7222-005|EXE|MAIN|3122-031;3115-007|7222-006;7222-003;7222-002;3257-011|9329-005
 O|To operate a variety of equipment and machinery designed to create metal tools and dies, which are both needed in several areas of manufacturing, and produce these tools in all steps of the production process, to the agreed standard, quantity and time.
+*|M129:2,8,14,22,28;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:2,4,6,8,10,12,14,16;N079:2,10
 D01|Operate metal polishing equipment|Operate equipment designed to buff and polish metal workpieces, such as diamond solutions, silicon-made polishing pads, or working wheels with a leather polishing strop, and others.
 D02|Operate grinding hand tools|Operate a variety of hand tools designed for grinding production materials, such as angle grinders, die grinders, grindstones, bench grinders, and others.
 D03|Operate file for deburring|Operate various sizes and types of files used for removing burrs from and smoothening the edges of a workpiece.
@@ -3642,6 +3682,7 @@ K06|Feedback from production, designers and machinists
 K07|Own assessment and learning plan kept current
 =7222-006|EXE|MAIN|3122-031;3115-007|7222-005;7222-001;7222-003;4321-007|9329-005
 O|To make tools, dies and moulds, right the first time, with little waste and no harm to people.
+*|M129:2,10,14,20,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16;N079:2,12
 D01|Make and repair tools, dies and moulds
 D02|Grind and fit to fine tolerance
 D03|Prove tools at trial
@@ -3727,6 +3768,7 @@ K06|Feedback from production, designers and machinists
 K07|Own assessment and learning plan kept current
 =7223-001|EXE|OPER|3122-012;3122-030|7223-015;7223-028;7223-025;4322-002|7223-037
 O|To prepare, operate, and maintain single or multiple spindle machines using a boring bar with a hardened, rotary, multipointed cutting tool in order to enlarge an existing hole in a fabricated workpiece, serving assemblers, toolmakers and quality checkers reliably and with respect.
+*|M104:14;M105:20;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,8,10,12,16,20;N078:18,20;N079:2
 D01|Tend boring machine|Tend a boring machine, monitor and operate it, according to regulations.
 D02|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
 D03|Dispose of cutting waste material|Dispose of possibly hazardous waste material created in the cutting process, such as swarf, scrap and slugs, sort according to regulations, and clean up workplace.
@@ -3810,6 +3852,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-002|EXE|OPER|3122-012;3122-030|7223-027;7223-031;7223-035;3115-029|7223-037
 O|To tend equipment to dry, mix, and compress metal chips into briquettes for use in a smelter, right the first time, with little waste and no harm to people.
+*|M104:14;M116:4,6;M127:10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N066:14;N075:4,6,8,10,12,14,16,20;N078:4,18;N079:2,10,12
 D01|Operate metal fabricating machines|Set up and operate fabricating equipment to bend, cut and straighten pieces of metal.
 D02|Perform minor repairs to equipment|Conduct routine maintenance on equipment. Recognize and identify minor defects in equipment and make repairs if appropriate.
 D03|Resolve equipment malfunctions|Identify, report and repair equipment damage and malfunctions. Communicate with field representatives and manufacturers to obtain repair and replacement components.
@@ -3892,6 +3935,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-003|EXE|OPER|3122-012;3122-030|7223-028;7223-020;7223-032;7543-029|7223-037
 O|To tend and operate the proper equipment and machinery for the creation of metal chains, including precious metal chains such as for jewellery, and produce these in all steps of the production process, keeping people safe and the next step of the work supplied.
+*|M104:14;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:14,18;N066:6;N075:4,6,8,10,12,14,16,20;N078:14,18,20;N079:2,12
 D01|Tend chain making machine|Tend a metalworking machine designed to form metal chains, monitor and operate it according to regulations.
 D02|Operate hand tools in chain making|Operate hand tools such as pliers in the production of various types of chains, hooking the ends of a chain, formed by a machine, together.
 D03|Monitor moving workpiece in a machine|Monitor the processing of a workpiece in motion, such as a piece of metal or wood moved linearly over a static manufacturing machine.
@@ -3974,6 +4018,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-004|EXE|OPER|3122-012;3122-030|7223-011;7223-005;7223-014;7543-029|7223-037
 O|To set up, maintain and control a computer numerical control machine in order to execute the product orders, keeping people safe and the next step of the work supplied.
+*|M104:14;M116:4,6;M127:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N066:14;N075:2,4,6,8,10,12,16,20;N078:4,14,18;N079:2,12
 D01|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
 D02|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
 D03|Monitor automated machines|Continuously check up on the automated machine's set-up and execution or make regular control rounds. If necessary, record and interpret data on the operating conditions of installations and equipment in order to identify abnormalities.
@@ -4061,6 +4106,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-005|EXE|OPER|3122-012;3122-030|7223-011;7223-007;7223-004;7543-029|7223-037
 O|To set up, programme, and tend engraving machines designed to precisely carve a design in the surface of a metal workpiece by a diamond stylus on the mechanical cutting machine that creates small, separate printing dots existing from cut cells, meeting the needs of customers and colleagues on time.
+*|M105:10;M116:4,6;M127:6,8;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,8,10,12,16,20;N078:4,8,18;N079:2,12
 D01|Engrave letters, patterns and codes in metal|Load the artwork, choose cutter, depth and speed, and check the first piece under a lens.
 D02|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
 D03|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
@@ -4149,6 +4195,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-006|EXE|OPER|3122-012;3122-030|7223-011;7223-005;7223-007;7543-029|7223-037
 O|To set up, program and control grinding machines, designed to apply abrasive processes in order to remove small amounts of excess material and smoothen metal workpieces by using an abrasive wheel with, with care for safety, quality and cost.
+*|M104:14;M105:2;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,8,10,12,16,20;N078:4,8,18;N079:2,12
 D01|Apply control process statistical methods|Apply statistical methods from Design of Experiments (DOE) and Statistical Process Control (SPC) in order to control manufacturing processes.
 D02|Remove inadequate workpieces|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -4237,6 +4284,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-007|EXE|OPER|3122-012;3122-030|7223-011;7223-005;7223-004;4322-002|7223-037
 O|To set up, program and tend laser cutting machines, designed to cut, or rather burn off and melt, excess material from a metal workpiece by directing a computer-motion-controlled powerful laser beam through laser optics, right the first time, with little waste and no harm to people.
+*|M105:14;M116:4,6;M127:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:14,18;N066:6,8;N075:2,4,6,8,10,12,16,20;N078:4,8,18;N079:2,12
 D01|Verify laser beam measurement|Safely carry out power measurement, including power stability. Carry out beam profiling in different areas of the build platform and use other measurement equipment to determine other laser beam properties.
 D02|Dispose of cutting waste material|Dispose of possibly hazardous waste material created in the cutting process, such as swarf, scrap and slugs, sort according to regulations, and clean up workplace.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -4324,6 +4372,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-008|EXE|OPER|3122-012;3122-030|7223-011;7223-005;7223-007;3115-029|7223-037
 O|To set up, program and tend lathe and turning machines designed to cut excess metal from a metal workpiece using a hardened cutting tool moved by computer-controlled motors, meeting the needs of customers and colleagues on time.
+*|M104:14;M105:20;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,8,10,12,16,20;N078:4,8,18;N079:2,12
 D01|Turn shafts, bushes and threads|Clamp and centre the piece, set speed and feed, and measure diameter and run-out.
 D02|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
 D03|Dispose of cutting waste material|Dispose of possibly hazardous waste material created in the cutting process, such as swarf, scrap and slugs, sort according to regulations, and clean up workplace.
@@ -4412,6 +4461,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-009|EXE|OPER|3122-012;3122-030|7223-028;7223-021;7223-020;4322-002|7223-037
 O|To set up and tend a metalworking lathe manually, which is responsible for cutting metal to its desired size and shape by usage of a gear train or a swapping gear that propels the main lead-screw at a, to the agreed standard, quantity and time.
+*|M105:2,14;M116:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:14,18;N075:4,6,8,10,12,14,16,20;N078:18,20;N079:2,12
 D01|Set up lathe compound|Set up the compound of a lathe by tying it in place to a steady position and feed the work material to the compound by hand. Use both hands while turning the lever, setting up the compound, to maintain constant speed for an optimal smooth cutting process.
 D02|Tend lathe|Tend a lathe designed for cutting manufacturing processes on metal, wooden, plastic materials and others, monitor and operate it, according to regulations.
 D03|Position cross slide of a lathe|Position, by turning a specific lever, the cross slide of a lathe machine perpendicularly, calculating the size of the workpiece and the type of lathe cutting tools used for ideal positioning.
@@ -4495,6 +4545,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-010|EXE|OPER|3122-012;3122-030|7223-011;7223-005;7223-006;4322-002|7223-037
 O|To set up and operate metal sawing machines designed to cut excess metal from a metal workpiece by the use of a (or several) large toothed-edges blade(s), keeping people safe and the next step of the work supplied.
+*|M104:14;M105:20;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,8,10,12,16,20;N078:14,18,20;N079:2,12
 D01|Tend metal sawing machine|Tend sawing machine designed for metal cutting processes, monitor and operate it, according to regulations.
 D02|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
 D03|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
@@ -4579,6 +4630,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-011|EXE|OPER|3122-012;3122-030|7223-004;7223-007;7223-005;4322-002|7223-037
 O|To set up, program and control milling machines, designed to cut excess material from metal workpieces using a computer-controlled rotary-cutting, milling cutter, right the first time, with little waste and no harm to people.
+*|M104:14;M105:2;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,8,10,12,16,20;N078:4,18;N079:2,12
 D01|Mill flat faces, slots and gears|Choose cutter and direction, clamp firmly and measure depth, square and finish.
 D02|Dispose of cutting waste material|Dispose of possibly hazardous waste material created in the cutting process, such as swarf, scrap and slugs, sort according to regulations, and clean up workplace.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -4666,6 +4718,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-012|EXE|OPER|3122-012;3122-030|7223-011;7223-005;7223-007;7543-029|7223-037
 O|To set up and tend punch presses designed to cut workpieces into their desired shape by propelling a hydraulic ram to punch holes into them with a single die set that pushes through the top dead centre, through the surface, and to the bottom dead centre of the workpiece, to the agreed standard, quantity and time.
+*|M105:20;M116:4,6;M127:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,10,12,20;N078:18,20;N079:2,12
 D01|Tend punch press|Tend a punch press, monitor and operate it, according to regulations.
 D02|Remove inadequate workpieces|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -4751,6 +4804,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-013|EXE|OPER|3122-012;3122-030|7223-025;7223-007;7223-011;7543-029|7223-037
 O|To set up and operate a water jet cutter, designed to cut excess material from a metal workpiece by using a high-pressure jet of water, or an abrasive substance mixed with water, keeping people safe and the next step of the work supplied.
+*|M104:14;M105:2;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,8,10,12,16,20;N078:14,18,20;N079:2
 D01|Tend water jet cutter machine|Tend a jet cutter machine, operating and monitoring the machine, according to regulations.
 D02|Dispose of cutting waste material|Dispose of possibly hazardous waste material created in the cutting process, such as swarf, scrap and slugs, sort according to regulations, and clean up workplace.
 D03|Operate precision measuring equipment|Measure the size of a processed part when checking and marking it to check if it is up to standard by use of two and three dimensional precision measuring equipment such as a caliper, a micrometer, and a measuring gauge.
@@ -4766,7 +4820,6 @@ X01|Water pressure|Physical laws, qualities and applications of liquid or water 
 X02|CAM software|Different tools for computer-aided manufacturing (CAM) to control machinery and machine tools in the creation, modification, analysis, or optimization as part of the manufacturing processes of workpieces.
 X03|Types of metal|Qualities, specifications, applications and reactions to different fabricating processes of various types of metal, such as steel, aluminium, brass, copper and others.
 X04|Quality standards|The national and international requirements, specifications and guidelines to ensure that products, services and processes are of good quality and fit for purpose.
-X05|Abrasive blasting processes|The various processes, methods and materials used in abrasive blasting technologies, such as wet abrasive blasting, wheel blasting, hydro-blasting, sand blasting, and others.
 X06|Cutting technologies|The variety of cutting technologies, such as software or mechanics, guiding cutting processes through lasering, sawing, milling etc.
 S01|@S1
 S02|@S2
@@ -4836,6 +4889,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-014|EXE|OPER|3122-012;3122-030|7223-011;7223-005;7223-004;7543-029|7223-037
 O|To set up, program and control drilling machines, designed to drill holes in workpieces using a computer-controlled, rotary-cutting, multipointed cutting tool, inserted into the workpiece axially, keeping people safe and the next step of the work supplied.
+*|M104:14;M105:20;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,10,12;N078:4,14,18;N079:2,12
 D01|Operate drilling equipment|Operate a range of drilling equipment, pneumatic as well as electrical and mechanical. Tend drilling equipment, monitor and operate it, according to regulations. Safely and efficiently drill holes using the correct equipment, settings, and drill bits.
 D02|Dispose of cutting waste material|Dispose of possibly hazardous waste material created in the cutting process, such as swarf, scrap and slugs, sort according to regulations, and clean up workplace.
 D03|Remove inadequate workpieces|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations.
@@ -4845,7 +4899,6 @@ D06|Tend CNC drilling machine|Tend a computer numerical controlled (CNC) drillin
 D07|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
 D08|Mark processed workpiece|Inspect and mark parts of the workpiece to indicate how they will fit into the finished product.
 D09|Program a CNC controller|Set up the desired product design in the CNC controller of the CNC machine for product manufacturing.
-D10|Connect equipment to wellheads
 D11|Advise on machinery malfunctions|Offer advice to service technicians in case of machinery malfunctions and other technical repair tasks.
 X01|CAM software|Different tools for computer-aided manufacturing (CAM) to control machinery and machine tools in the creation, modification, analysis, or optimization as part of the manufacturing processes of workpieces.
 X02|CADD software|The computer-aided design and drafting (CADD) is the use of computer technology for design and design documentation. CAD software replaces manual drafting with an automated process.
@@ -4923,6 +4976,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-015|EXE|OPER|3122-012;3122-030|7223-014;7223-001;7223-012;4322-002|7223-037
 O|To set up and operate drill presses designed to cut excess material from or enlarge a hole in a fabricated workpiece using a hardened, rotary, multipointed cutting tool that inserts the drill into the workpiece axially, meeting the needs of customers and colleagues on time.
+*|M105:20;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,8,10,12,16,20;N078:18,20;N079:2
 D01|Operate drill press|Operate a semi-automated, semi-manual drill press to drill holes in a work piece, safely and according to regulations.
 D02|Dispose of cutting waste material|Dispose of possibly hazardous waste material created in the cutting process, such as swarf, scrap and slugs, sort according to regulations, and clean up workplace.
 D03|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
@@ -5006,6 +5060,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-016|EXE|OPER|3122-012;3122-030|7223-035;7223-023;7223-028;3115-029|7223-037
 O|To use machine tools to create and modify metal parts according to set specifications in order to fit components for machinery, with care for safety, quality and cost.
+*|M104:14;M105:14,18;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:4,6,8,10,12,14,16,20;N078:20;N079:2,12,14
 D01|Fabricate metal parts|Fabricate metal parts, using equipment such as drill presses and engine lathes.
 D02|Operate metal fabricating machines|Set up and operate fabricating equipment to bend, cut and straighten pieces of metal.
 D03|Cut metal products|Operate cutting and measuring instruments in order to cut/shape pieces of metal into given dimensions.
@@ -5090,6 +5145,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-017|EXE|OPER|3122-012;3122-030|7223-028;7223-035;7223-033;7543-029|7223-037
 O|To make precision parts for gears and other driving elements, to the agreed standard, quantity and time.
+*|M104:14;M105:16;M116:4,6;M127:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,8,10,12,16,20;N078:20;N079:2,12,14
 D01|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
 D02|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
 D03|Monitor automated machines|Continuously check up on the automated machine's set-up and execution or make regular control rounds. If necessary, record and interpret data on the operating conditions of installations and equipment in order to identify abnormalities.
@@ -5174,6 +5230,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-018|EXE|OPER|3122-012;3122-030|8142-011;8131-009;8121-008;7543-029|7223-037
 O|To monitor the process of heat treatment of castings, right the first time, with little waste and no harm to people.
+*|M104:16;M105:2,14;M116:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N066:18;N075:2,8,12,14,16;N078:20;N079:2,18
 D01|Operate heat treatment furnace|Operate or tend furnaces such as gas, oil, electric to heat treat castings in order to reach the correct mechanical properties. Adjust furnace controls to heat parts the prescribed time to the right temperature.
 D02|Extract materials from furnace|Remove materials from the furnace using a crane, a conveyor, by tilting the furnace, or using other methods.
 D03|Maintain system logs|Maintain system logs or manuals to document equipment testing and operation.
@@ -5258,6 +5315,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-019|EXE|OPER|3122-012;3122-030|7223-007;7223-005;7223-015;7543-029|7223-037
 O|To set up and tend laser marking or engraving machines designed to precisely carve a design in the surface of a metal workpiece by use of a moving controller and an engraving laser beam point attached to it that traces patterns on the metal workpiece's surface, meeting the needs of customers and colleagues on time.
+*|M104:14;M105:14;M116:4,6;M127:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N066:6,8;N075:2,4,6,8,10,12,16,20;N078:18,20;N079:2,12
 D01|Tend laser marking machine|Tend a machine designed to mark and engrave metal or plastic pieces by use of a laser beam exuding a concentrated heat source, monitor and operate it according to regulations.
 D02|Verify laser beam measurement|Safely carry out power measurement, including power stability. Carry out beam profiling in different areas of the build platform and use other measurement equipment to determine other laser beam properties.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -5341,6 +5399,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-020|EXE|OPER|3122-012;3122-030|7223-028;7223-015;7223-021;3115-029|7223-037
 O|To cut detailed patterns from metal surfaces by using manual or powered metal nibblers, such as a handheld nibbling drill or a nibbling machine, right the first time, with little waste and no harm to people.
+*|M105:20;M116:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:14,18;N075:2,4,6,8,10,12,14,16;N078:20;N079:2,12
 D01|Monitor moving workpiece in a machine|Monitor the processing of a workpiece in motion, such as a piece of metal or wood moved linearly over a static manufacturing machine.
 D02|Operate scrap vibratory feeder|Operate a vibratory feeder which gradually feeds scrap or other waste material into a bin.
 D03|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
@@ -5425,6 +5484,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-021|EXE|OPER|3122-012;3122-030|7223-028;7223-009;7223-008;4322-002|7223-037
 O|To set up and operate a planer, which is a metalworking machine designed to cut excess material from a metal workpiece using linear relative motion between the planer's cutting tool and the workpiece in order to create a linear toolpath and cut, to the agreed standard, quantity and time.
+*|M104:14;M105:20;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:14,18;N075:4,6,8,10,12,14,16,20;N078:18,20;N079:2,12
 D01|Tend metal planer|Tend a planer machine designed to cut excess material from a workpiece in order to create a flat surface, monitor and operate it according to regulations.
 D02|Operate metal sheet shaker|Operate shaker by opening up an air valve allowing for slugs, the parts of the workpiece punched out, to fall into the shaker and be mixed and shaken before they're either recycled and reused or discarded, depending on the material.
 D03|Monitor moving workpiece in a machine|Monitor the processing of a workpiece in motion, such as a piece of metal or wood moved linearly over a static manufacturing machine.
@@ -5507,6 +5567,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-022|EXE|OPER|3122-012;3122-030|7211-004;7211-001;8142-016;7543-029|7223-037
 O|To operate machines that are part of the production process of moulds for the manufacturing of castings or other moulded materials, right the first time, with little waste and no harm to people.
+*|M104:14;M105:20;M116:4,6;M127:10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:4,6,8,10,12,14,16;N078:20;N079:2,12
 D01|Tend mouldmaking machines|Tend and monitor machines designed for mouldmaking processes, such as mixers, belt conveyors, air conveyors, grabs, and others.
 D02|Provide pouring holes in moulds|Cut spouts, runner holes, and sprue holes into moulds.
 D03|Insert mould structures|Inject molten raw material into a mould to solidify them using cooling systems.
@@ -5588,6 +5649,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-023|EXE|OPER|3122-012;3122-030|7223-020;7223-016;7223-021;3115-029|7223-037
 O|To use finishing equipment and machinery to shape and finish fabricated ornamental metal workpieces, often used for the installation process in construction, to the agreed standard, quantity and time.
+*|M116:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:8,18;N066:4;N075:4,6,8,10,12,14,16,20;N078:18;N079:2,12
 D01|Shape ornamental design|Form and shape decorative designs from a work piece of various materials, such as metal or wood, using hand tools or semi-automatic equipment.
 D02|Mark a metal workpiece|Handle and operate a punch and hammer to mark a metal work piece, for example for the purpose of carving a serial number, or for drilling to mark the exact place where a the hole should be places in order to keep the drill steady.
 D03|Shape metal over anvils|Forge pieces of metal over an anvil using the appropriate hand tools and heating equipment.
@@ -5670,6 +5732,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-024|EXE|OPER|3122-012;3122-030|7223-025;7223-029;7223-021;3115-029|7223-037
 O|To set up and tend machines designed to cut, or rather burn off, excess material from the metal workpiece using a torch that heats the metal workpiece to its kindling temperature and subsequently, keeping people safe and the next step of the work supplied.
+*|M104:14;M105:2,14;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,8,10,12,16,20;N078:14,18,20;N079:2
 D01|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
 D02|Dispose of cutting waste material|Dispose of possibly hazardous waste material created in the cutting process, such as swarf, scrap and slugs, sort according to regulations, and clean up workplace.
 D03|Remove inadequate workpieces|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations.
@@ -5755,6 +5818,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-025|EXE|OPER|3122-012;3122-030|7223-024;7223-013;7223-029;3115-029|7223-037
 O|To set up and operate plasma cutting machines designed to cut and shape excess material from a metal workpiece using a plasma torch at a temperature hot enough to melt and cut the metal by burning it, keeping people safe and the next step of the work supplied.
+*|M104:14;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N066:4;N075:2,4,6,8,10,12,16,20;N078:14,18,20;N079:2
 D01|Tend plasma cutting machine|Monitor and operate a plasma cutting machine according to regulations.
 D02|Dispose of cutting waste material|Dispose of possibly hazardous waste material created in the cutting process, such as swarf, scrap and slugs, sort according to regulations, and clean up workplace.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -5840,6 +5904,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-026|EXE|OPER|3122-012;3122-030|7223-028;7223-001;8189-002;7543-029|7223-037
 O|To set up and operate multi-spindle routing machines, in order to hollow-out or cut various hard materials such as wood, composites, aluminium, steel, plastics; and others, such as foams, to the agreed standard, quantity and time.
+*|M104:14;M105:20;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,8,10,12;N078:18,20;N079:2,12
 D01|Operate router machinery|Operate machines and equipment used for cutting various hard materials, such as wood, composites, aluminium, steel, plastics and foams.
 D02|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
 D03|Dispose of cutting waste material|Dispose of possibly hazardous waste material created in the cutting process, such as swarf, scrap and slugs, sort according to regulations, and clean up workplace.
@@ -5926,6 +5991,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-027|EXE|OPER|3122-030;3122-012|7223-002;7223-020;7223-021;7543-029|7223-037
 O|To cut big sheets of metal scrap in order to prepare them for being used in a smelter, serving assemblers, toolmakers and quality checkers reliably and with respect.
+*|M116:4;M127:10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N066:14;N075:4,6,8,10,12,14,16,20;N078:4,18;N079:2,10
 D01|Operate metal fabricating machines|Set up and operate fabricating equipment to bend, cut and straighten pieces of metal.
 D02|Apply various lifting techniques|Use different methods for lifting heavy objects using a crane.
 D03|Operate hydraulic machinery controls|Use correctly the controls of specialized machinery by turning valves, handwheels, or rheostats to move and control flow of fuels, water, and dry or liquid binders to machines.
@@ -6005,6 +6071,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-028|EXE|OPER|3122-012;3122-030|7223-021;7223-020;7223-009;4322-002|7223-037
 O|To set up and tend mechanical screw machines designed to manufacture (threaded) screws out of processed metal workpieces, specifically small- to medium-sized ones that have been turned by a lathe and turn machine, with care for safety, quality and cost.
+*|M105:20;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:10,14,18;N075:2,4,6,8,10,12,14,16;N078:18;N079:2,12
 D01|Tend screw machine|Tend a metalworking machine designed to produce metal screws, by process of cold heading and thread rolling, monitor and operate it according to regulations.
 D02|Monitor moving workpiece in a machine|Monitor the processing of a workpiece in motion, such as a piece of metal or wood moved linearly over a static manufacturing machine.
 D03|Remove processed workpiece|Remove individual workpieces after processing, from the manufacturing machine or the machine tool. In case of a conveyor belt this involves quick, continuous movement.
@@ -6012,7 +6079,6 @@ D04|Set up the controller of a machine|Set up and give commands to a machine by 
 D05|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
 D06|Dispose of cutting waste material|Dispose of possibly hazardous waste material created in the cutting process, such as swarf, scrap and slugs, sort according to regulations, and clean up workplace.
 D07|Ensure equipment availability|Ensure that the necessary equipment is provided, ready and available for use before start of procedures.
-D08|Set up automotive robot|Set up and programme an automotive robot working on machine processes and substituting or collaboratively supporting human labour, such as the six-axis automotive robot.
 D09|Apply preliminary treatment to workpieces|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation.
 D10|Advise on machinery malfunctions|Offer advice to service technicians in case of machinery malfunctions and other technical repair tasks.
 D11|Replace die|Evaluate if a replacement of the die of a machine is deemed beneficial and take the necessary actions for replacing it either manually (depending on its size, by the use of a manual lifting tackle) or mechanically.
@@ -6089,6 +6155,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-029|EXE|OPER|3122-012;3122-030|7223-025;7223-021;7223-028;3115-029|7223-037
 O|To set up and tend spark erosion machines designed to cut excess material from a metal workpiece by the use of electrical discharges, or sparks, caused by electric voltage and separated by a dielectric liquid, which removes pieces of metal from the electrodes, to the agreed standard, quantity and time.
+*|M104:14;M105:2;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,8,10,12,16,20;N078:18,20;N079:2,14,18
 D01|Tend spark erosion machine|Monitor and operate a spark erosion machine according to regulations.
 D02|Remove inadequate workpieces|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -6175,6 +6242,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-030|EXE|OPER|3122-012;3122-030|7223-031;7223-012;7223-033;7543-029|7223-037
 O|To set up and tend stamping presses designed to form metal workpieces in their desired shape by applying pressure through the up and down movement of a bolster plate and a die attached to a stamping ram on, to the agreed standard, quantity and time.
+*|M104:22;M105:2,14;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N066:2;N075:2,4,6,8,10,12,14,16;N078:18;N079:2
 D01|Tend stamping press|Tend an automated or semi-automated stamping press, monitor and operate it, according to regulations.
 D02|Remove inadequate workpieces|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -6260,6 +6328,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-031|EXE|OPER|3122-012;3122-030|7223-030;7223-021;7223-033;7543-029|7223-037
 O|To set up and tend straightening machines designed to form metal workpieces into their desired shape using pressing practices, right the first time, with little waste and no harm to people.
+*|M104:14;M105:22;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,8,10,12,14,16;N078:18,20;N079:2,12
 D01|Tend straightening press|Tend an automated stamping press, designed to straighten sheet metal and steel, monitor and operate it, according to regulations.
 D02|Position straightening rolls|Position the rolls of a straightening press automatically or manually by using button commands to move the rolls over pieces of sheet metal, steel, or plastic in order to flatten it.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -6345,6 +6414,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-032|EXE|OPER|3122-012;3122-030|7223-034;7223-028;7223-021;7543-029|7223-037
 O|To set up and tend rotary swaging machines, designed to alter round ferrous and non-ferrous metal workpieces into their desired shape by first hammering them into a smaller diameter through the compressive, keeping people safe and the next step of the work supplied.
+*|M104:14;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:14,18;N066:4;N075:4,6,8,10,12,14,16,20;N078:14,18,20;N079:2,12
 D01|Tend swaging machine|Tend a swaging machine, designed for forming usually cold metal by use of a high energy force and swage blocks, monitor and operate it, according to regulations.
 D02|Hold metal work piece in machine|Manually position and hold a, potentially heated, metal work piece for the machine to perform the necessary metalworking processes on it. Take the forming character of the machine into account in order to optimally place and maintain the processed work piece.
 D03|Monitor moving workpiece in a machine|Monitor the processing of a workpiece in motion, such as a piece of metal or wood moved linearly over a static manufacturing machine.
@@ -6428,6 +6498,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-033|EXE|OPER|3122-012;3122-030|7223-028;7223-031;7223-030;7543-029|7223-037
 O|To set up and tend thread rolling machines designed to form metal workpieces into external and internal screw threads by pressing a thread rolling die against metal blank rods, creating a larger diameter than those of the original blank workpieces, keeping people safe and the next step of the work supplied.
+*|M104:14;M105:20;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N075:2,4,6,8,10,12,14,16;N078:14,18;N079:2
 D01|Tend thread rolling machine|Tend automated or semi-automated thread rolling machine creating threads, monitor and operate it, according to regulations.
 D02|Adjust rolling slide|Use manual switch for adjusting the rolling slide, which holds the die block, of a thread rolling machine.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -6435,7 +6506,6 @@ D04|Supply machine with appropriate tools|Supply the machine with the necessary 
 D05|Remove inadequate workpieces|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations.
 D06|Monitor automated machines|Continuously check up on the automated machine's set-up and execution or make regular control rounds. If necessary, record and interpret data on the operating conditions of installations and equipment in order to identify abnormalities.
 D07|Ensure equipment availability|Ensure that the necessary equipment is provided, ready and available for use before start of procedures.
-D08|Set up automotive robot|Set up and programme an automotive robot working on machine processes and substituting or collaboratively supporting human labour, such as the six-axis automotive robot.
 D09|Mark processed workpiece|Inspect and mark parts of the workpiece to indicate how they will fit into the finished product.
 D10|Advise on machinery malfunctions|Offer advice to service technicians in case of machinery malfunctions and other technical repair tasks.
 D11|Apply cross-reference tools for product identification|Employ cross-reference tools and programmes, listing file names and line numbers, to identify part numbers, descriptions, and the vendor as source of origin.
@@ -6513,13 +6583,13 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-034|EXE|OPER|3122-012;3122-030|7223-032;7223-030;7223-031;3115-029|7223-037
 O|To set up and tend upsetting machines, primarily crank presses, designed to form through forging processes metal workpieces, usually wires, rods, or bars, into their desired shape by having split dies, meeting the needs of customers and colleagues on time.
+*|M104:14;M116:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:14,18;N066:4;N075:4,6,8,10,12,14,16,20;N078:18,20;N079:2,12
 D01|Tend upsetting machine|Tend an upsetting machine such as a crank press, designed for forming hot or cold metal by use of a high energy force and split dies, monitor and operate it, according to regulations.
 D02|Hold metal work piece in machine|Manually position and hold a, potentially heated, metal work piece for the machine to perform the necessary metalworking processes on it. Take the forming character of the machine into account in order to optimally place and maintain the processed work piece.
 D03|Monitor moving workpiece in a machine|Monitor the processing of a workpiece in motion, such as a piece of metal or wood moved linearly over a static manufacturing machine.
 D04|Ensure correct metal temperature|Ensure the necessary, usually constant, temperature of processed metal workpieces during metal fabrication processes.
 D05|Remove inadequate workpieces|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations.
 D06|Ensure equipment availability|Ensure that the necessary equipment is provided, ready and available for use before start of procedures.
-D07|Set up automotive robot|Set up and programme an automotive robot working on machine processes and substituting or collaboratively supporting human labour, such as the six-axis automotive robot.
 D08|Operate forging tongs|Operate the appropriate forging tools and equipment safely, including forging tongs for handling and moving hot metal workpieces during forging processes.
 D09|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
 D10|Replace die|Evaluate if a replacement of the die of a machine is deemed beneficial and take the necessary actions for replacing it either manually (depending on its size, by the use of a manual lifting tackle) or mechanically.
@@ -6595,6 +6665,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-035|EXE|OPER|3122-012;3122-030|7223-016;7223-028;7223-036;7543-029|7223-037
 O|To shape metal on machine tools, with care for safety, quality and cost.
+*|M104:14;M116:4,6;M127:2;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N066:10,18;N075:2,4,6,8,10,12,14,16;N078:6,20;N079:2,12
 D01|Turn, mill, drill and grind parts
 D02|Measure with micrometer and gauges
 D03|Regrind tools and set feeds
@@ -6684,6 +6755,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-036|EXE|OPER|3122-012;3122-030|7223-004;7223-011;7223-035;7543-029|7223-037
 O|To set and run computer controlled machine tools, with care for safety, quality and cost.
+*|M104:4;M116:4,6;M127:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N065:18;N066:10;N075:2,4,8,10,12;N078:18;N079:2,12,18
 D01|Set tools and offsets on computer-controlled machines
 D02|Edit and prove programs
 D03|Check first part and tool wear
@@ -6712,7 +6784,6 @@ S04|@S4
 S05|@OPER
 Q01|Implement changes to machine programs, and enter new specifications|Use computers.
 Q02|Monitor machine operation and control panel displays, and compare readings to specifications to detect malfunctions
-Q03|Analyse job orders, drawings, blueprints, specifications, printed circuit board pattern films, and design data to calculate dimensions, tool selection, machine speeds, and feed rates
 Q04|@Q1
 Q05|@Q2
 Q06|@Q3
@@ -6778,6 +6849,7 @@ K06|Feedback from assemblers, toolmakers and quality checkers
 K07|Own assessment and learning plan kept current
 =7223-037|TRN|OPER|3122-012;3122-030|8189-007;3122-034|~No direct reports
 O|To learn turning, milling and measuring, and prepare for a permanent role in the field.
+*|M104:14;M105:2;M116:6;N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N065:18;N075:4,6,8,10,12,14,16,20;N078:6;N079:2,4,12
 D01|Set and run simple jobs under guidance
 D02|Measure parts and record sizes
 D03|Learn tool grinding and safe set-up
@@ -6856,6 +6928,7 @@ K05|Own work accepted after a check of drawing, gauges and first-piece check
 K06|Questions, mistakes and lessons written in the training log
 =7224-001|EXE|OPER|3122-012;3122-030|7223-028;8122-012;7223-021;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To use metal working equipment and machinery to polish and buff almost finished metal workpieces in order to enhance their smoothness and appearance and to remove oxidization, tarnishing the metal after the other fabrication processes, meeting the needs of customers and colleagues on time.
+*|M129:2,4,14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,6,8,10,12,14,16,20;N079:2,12
 D01|Remove inadequate workpieces|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations.
 D02|Spot metal imperfections|Observe and identify various kinds of imperfections in metal workpieces or finished products. Recognize the best fitted manner of fixing the problem, which could be caused by corrosion, rust, fractures, leaks, and other signs of wear.
 D03|Monitor moving workpiece in a machine|Monitor the processing of a workpiece in motion, such as a piece of metal or wood moved linearly over a static manufacturing machine.
@@ -6939,6 +7012,7 @@ K06|Feedback from machinists, platers and assemblers
 K07|Own assessment and learning plan kept current
 =7224-002|EXE|OPER|3122-012;3122-030|7223-006;8122-004;7224-001;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To perform precision grinding processes on metal objects and tools, serving machinists, platers and assemblers reliably and with respect.
+*|M129:8,10,20,22,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:2,4,6,8,10,12,16,20;N079:2
 D01|Operate surface grinder|Operate the grinder in order to grind the brake strips according to the specified thickness.
 D02|Use metalworking tools|Use the appropriate metalworking tools to manipulate metal objects or surfaces. Use adequate instruments to grind, smoothen or sharpen metals.
 D03|Manipulate metal|Manipulate the properties, shape and size of metal.
@@ -7020,6 +7094,7 @@ K06|Feedback from machinists, platers and assemblers
 K07|Own assessment and learning plan kept current
 =7231-001|EXE|MAIN|7231-009;1439-004|7231-010;7231-011;7412-002;3257-011|7231-015;9329-005
 O|To inspect, maintain, diagnose and repair braking, steering and suspension systems as well as wheels and tyres, with care for safety, quality and cost.
+*|M101:30,32;M103:6;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:6,10;N079:2,12;N113:14,18,20
 D01|Use automotive diagnostic equipment|Use diagnostic equipment to perform test on motor vehicles, components and systems to detect defects.
 D02|Maintain suspension system|Maintain the system that creates the motion of wheels of motor vehicles such as shock absorbers, springs and linkages. Repair them if necessary by using hand and power tools.
 D03|Inspect repaired tyres|Inspect the rebuffed and fully vulcanized tyres in order to detect if any flaws are still present.
@@ -7100,6 +7175,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Own assessment and learning plan kept current
 =7231-002|EXE|MAIN|7231-009;1439-004|7231-014;7231-004;7231-010;3122-012|7231-015;9329-005
 O|To execute work on vehicle bodies and coaches, to the agreed standard, quantity and time.
+*|M001:22;M115:2;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2;N064:2,10;N079:2,14;N113:10,18,20
 D01|Build bodies for vehicles|Manufacture bodies for passenger-carrying vehicles, such as car, bus, horse-drawn carriage or railroad passenger car. Use wood, metal, fibreglass and other materials.
 D02|Install vehicle accessories|Build in the vehicle accessories, such as door handles, hinges, locks and audio systems. Customize following clients' requests.
 D03|Prepare vehicle trim|Prepare vehicle trim work in accordance with technical drawings and preliminary sketches.
@@ -7188,6 +7264,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Own assessment and learning plan kept current
 =7231-003|EXE|MAIN|7231-009;1439-004|7231-012;7231-011;7233-019;4321-007|7231-015;9329-005
 O|To repair and maintain all types of diesel engines, right the first time, with little waste and no harm to people.
+*|M001:2,6;M002:2;M114:6;M115:2;M122:14;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2;N064:16;N079:2,14,18;N113:4,12,20
 D01|Re-assemble engines|Re-assemble transport equipment engines after overhaul, inspection, repair, maintenace or cleaning according to blueprints and technical plans.
 D02|Adjust tightness of engine parts|Tighten or unscrew engine parts using hand and power tools; maintenance of tubing, casing and connecting rods.
 D03|Disassemble engines|Disassemble internal combustion engines, generators, pumps, transmissions and other components of mechanical equipment.
@@ -7273,6 +7350,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Own assessment and learning plan kept current
 =7231-004|EXE|MAIN|7231-009;1439-004|7231-012;7231-010;7231-002;3257-011|7231-015;9329-005
 O|To overhaul and refurbish inner parts of vehicles, such as engine parts and diesel pumps, right the first time, with little waste and no harm to people.
+*|M001:6,20,22;M002:2;M103:4;M114:6;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2;N064:6;N079:2,12;N113:4,10,18
 D01|Measure parts of manufactured products|Operate measurement instruments to measure parts of manufactured objects. Take into consideration specifications of manufacturers to perform the measuring.
 D02|Perform metal work|Work with metal and iron materials in order to assemble individual pieces or structures.
 D03|Perform technical tasks with great care|Avoiding possible risks and unwanted outcomes by watching carefully over all parts of a machine, device or vehicle and executing processes of production, maintenance or repair with great care.
@@ -7352,6 +7430,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Own assessment and learning plan kept current
 =7231-005|EXE|MAIN|7231-009;1439-004|7231-010;7231-002;7231-008;3122-012|7231-015;9329-005
 O|To overhaul old and classic vehicles as cars, with care for safety, quality and cost.
+*|M103:18;M114:6;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N113:2,4,18
 D01|Restore upholstery of classic cars|Preserve and repair/restore the upholstery of vintage or classic cars. Add a new look to the vehicles' original aspect.
 D02|Perform full leather conversions|Decorate the inside of a vehicle with customized leather upholstery.
 D03|Carry out repairs of convertible roof covers|Repair/replace the vinyl or canvas roof covers of convertible cars.
@@ -7438,6 +7517,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Own assessment and learning plan kept current
 =7231-006|EXE|MAIN|7231-009;1439-004|7231-010;7231-008;7231-011;3257-011|7231-015;9329-005
 O|To perform onsite repairs, tests and maintenance to roadside vehicles, meeting the needs of customers and colleagues on time.
+*|M001:20;M002:2;M101:12;M103:22;M114:6;M122:4,6;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:16;N079:2,14;N113:4,6,10,12,18
 D01|Carry out repairs and maintenance of vehicle bodies|Execute repair and maintenance tasks to damaged vehicle bodies; follow customers' individual requests and instructions.
 D02|Identify vehicles service requirements|Interpret customers' descriptions of vehicle problems; translate these issues into concrete instructions for mechanics and technicians.
 D03|Organize vehicle breakdown support|Take all the measures necessary to provide technical support and assistance in case of vehicle breakdown.
@@ -7523,6 +7603,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Own assessment and learning plan kept current
 =7231-007|EXE|MAIN|7231-009;1439-004|7231-010;7233-018;7231-013;4321-007|7231-015;9329-005
 O|To inspect, maintain, repair and fit tyres to vehicles, right the first time, with little waste and no harm to people.
+*|M001:2,12;M002:2;M122:12,14;M126:4;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:20;N064:6;N079:2;N113:4,12,18
 D01|Inspect repaired tyres|Inspect the rebuffed and fully vulcanized tyres in order to detect if any flaws are still present.
 D02|Replace tyres|Replace worn out or broken tyres of motor vehicles by using hand and power tools. Choose new tyres according to customer requirements and motor vehicle model.
 D03|Sell tyres|Identify the customer' needs, advise them on the right type of tyres and process payments.
@@ -7606,6 +7687,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Own assessment and learning plan kept current
 =7231-008|EXE|MAIN|7231-009;1439-004|7231-006;7231-010;7231-005;4321-007|7231-015;9329-005
 O|To execute basic tasks such as changing oil, changing filters, changing spark plugs at a vehicle maintenance station, right the first time, with little waste and no harm to people.
+*|M103:22;M114:6;M122:2,6;M126:4;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:14,16;N064:6;N079:2,12;N113:4,10,18
 D01|Execute vehicle maintenance|Execute vehicle maintenance based on supplier or manufacturer instructions. This might include cleaning vehicle engine, cleaning vehicle interior and exterior, maintaining mileage and fuel records, performing non-mechanical maintenance tasks. Service small engines including hydraulic equipment.
 D02|Position vehicles for maintenance and repair|Place vehicles in the right position (such as on top of a pneumatic lift) for repair and maintenance tasks.
 D03|Identify vehicles service requirements|Interpret customers' descriptions of vehicle problems; translate these issues into concrete instructions for mechanics and technicians.
@@ -7689,6 +7771,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Own assessment and learning plan kept current
 =7231-009|SUV|MAIN|1439-004;1324-093|3122-031;3115-007;7232-004;3122-033|7231-008;7231-006;4323-014
 O|To assume responsibility for the day-to-day operation of a service station, turning plans into dependable daily results through people.
+*|M101:29,30;M103:23,24,25,26;M114:5,6;M122:1,2,5,6,7,8;M126:3,4;M130:1,2,5,6,7,8,9,10,11,12;N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N064:3,4,5,6;N079:1,2,13,14,17,18;N113:3,4,9,10,11,12,17,18
 D01|Monitor vehicle maintenance activities|Supervise and perform vehicle maintenance activities, which can be either mechanical, electrical or computerized. It consists of replacing a number of vehicle parts and checking instrumentation and liquid levels.
 D02|Identify vehicles service requirements|Interpret customers' descriptions of vehicle problems; translate these issues into concrete instructions for mechanics and technicians.
 D03|Drive vehicles|Be able to drive vehicles; have the appropriate type of driving license according to the type of motor vehicle used.
@@ -7779,6 +7862,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Team members with a current assessment and learning plan
 =7231-010|EXE|MAIN|7231-009;1439-004|7231-006;7231-011;7231-008;4321-007|7231-015;9329-005
 O|To inspect, test and maintain vehicles, motorcycles, engine tune-ups and tyre replacements, meeting the needs of customers and colleagues on time.
+*|M101:12,30;M103:24;M114:4;M122:4,6;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:6,16;N079:2,14,18;N113:4,6,10,18,20
 D01|Perform vehicle tests|Test, inspect and maintain vehicles; refresh oil and change tires; balance wheels and replace filters.
 D02|Repair vehicle electrical systems|Use appropriate tools, machinery, and equipment to solve problems related to components of the electrical system of vehicles, such as the battery, alternator, or starter.
 D03|Carry out repair of vehicles|Provide repair for vehicles and routine level checks, such as engine tune-ups, oil changes, tire rotation and changes, wheel balancing, replacing filters, repair engine failures; repair mechanical and electrical systems malfunctions; replace parts and components; repair body damage.
@@ -7870,6 +7954,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Own assessment and learning plan kept current
 =7231-011|EXE|MAIN|7231-009;1439-004|7231-010;7231-012;7231-006;3122-012|7231-015;9329-005
 O|To repair cars, buses and trucks, serving drivers, service advisers and parts stores reliably and with respect.
+*|M001:4,6;M101:30;M103:6,26;M122:8;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:10;N064:6;N079:2,14;N113:6,10,18
 D01|Diagnose and repair cars, buses and trucks
 D02|Service brakes, engines and steering
 D03|Road test before return
@@ -7960,6 +8045,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Own assessment and learning plan kept current
 =7231-012|EXE|MAIN|7231-009;1439-004|7231-003;7231-011;7231-010;3257-011|7231-015;9329-005
 O|To repair diesel engines and heavy vehicles, meeting the needs of customers and colleagues on time.
+*|M001:6,8;M103:6,26;M126:4;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:10,12,16;N079:2,12;N113:4,10,18
 D01|Overhaul diesel engines and injectors
 D02|Repair clutches, gearboxes and axles
 D03|Check compression, smoke and oil
@@ -8048,6 +8134,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Own assessment and learning plan kept current
 =7231-013|EXE|MAIN|7231-009;1439-004|7231-010;7231-004;7231-006;3257-011|7231-015;9329-005
 O|To repair electric vehicles and batteries, serving drivers, service advisers and parts stores reliably and with respect.
+*|M001:4;M103:22,24;M122:8,14;M126:4;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2,14;N079:2,18;N113:4,10,18
 D01|Isolate and test high voltage batteries
 D02|Repair drives, chargers and cooling
 D03|Update vehicle software
@@ -8145,6 +8232,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Own assessment and learning plan kept current
 =7231-014|EXE|MAIN|7231-009;1439-004|7231-002;7231-011;7231-010;3257-011|7231-015;9329-005
 O|To repair vehicle bodies, to the agreed standard, quantity and time.
+*|M001:10,20;M103:18;M115:2;M122:4;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:8,14;N064:16;N079:2,14;N113:6,10,18
 D01|Pull, beat and replace panels
 D02|Fill, sand and align bodywork
 D03|Weld and seal joints
@@ -8231,6 +8319,7 @@ K06|Feedback from drivers, service advisers and parts stores
 K07|Own assessment and learning plan kept current
 =7231-015|TRN|MAIN|7231-009;1439-004|7412-016;7233-023;7212-010|~No direct reports
 O|To learn vehicle service and repair, and prepare for a permanent role in the field.
+*|M002:2;M101:30;M103:6;M130:2,6,8,10,12;N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N063:8;N064:6;N079:2,4;N113:4,6,10,18,20
 D01|Change oil, brakes and tyres under guidance
 D02|Use diagnostic tools with a mechanic
 D03|Learn workshop safety and job cards
@@ -8309,6 +8398,7 @@ K05|Own work accepted after a check of maker data, torque and road test
 K06|Questions, mistakes and lessons written in the training log
 =7232-001|EXE|MAIN|7232-004;~Aircraft maintenance manager|7232-005;7232-002;7232-003;3122-012|9329-005
 O|To assemble, install, test, maintain and repair mechanical de-icing and anti-icing systems that prevent ice accumulation or formation on aircrafts and spacecrafts, right the first time, with little waste and no harm to people.
+*|M001:2,6,8;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2,8;N079:2,14;N111:4,6,10
 D01|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
 D02|Align components|Align and lay out components in order to put them together correctly according to blueprints and technical plans.
 D03|Fasten components|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products.
@@ -8390,6 +8480,7 @@ K06|Feedback from pilots, licensed engineers and planners
 K07|Own assessment and learning plan kept current
 =7232-002|EXE|MAIN|7232-004;~Aircraft maintenance manager|7232-005;7232-001;7232-003;4321-007|9329-005
 O|To advise on maintaining procedures to engines of aircrafts and helicopters, to the agreed standard, quantity and time.
+*|M001:2;M101:30;M114:6;M122:6;M130:6,8,10,12,14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2;N079:2,14;N111:6,10,18
 D01|Follow manufacturer guidelines in use of airport equipment|Follow advice provided by manufacturers on the use and maintenance of the different vehicles, equipment, and instruments used in airports. Establish communication processes with manufacturers and understand all the mechanical, electrical, and preventive, actions needed to utilize equipment effectively.
 D02|Read engineering drawings|Read the technical drawings of a product made by the engineer in order to suggest improvements, make models of the product or operate it.
 D03|Inspect aircraft manufacturing|Conduct inspections in the aviation industry; inspect plants where aircraft parts are manufactured to ensure safety and quality control. Ensure that aircraft components are manufactured in compliance with safety and design specifications.
@@ -8477,6 +8568,7 @@ K06|Feedback from pilots, licensed engineers and planners
 K07|Own assessment and learning plan kept current
 =7232-003|EXE|MAIN|7232-004;~Aircraft maintenance manager|7232-005;7232-001;7232-002;3122-012|9329-005
 O|To perform overhaul, maintenance and repair work on gas turbine engines, with care for safety, quality and cost.
+*|M001:6;M114:6;M122:10,18;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2;N079:2,14;N111:6,8,10,12,16
 D01|Adjust tightness of engine parts|Tighten or unscrew engine parts using hand and power tools; maintenance of tubing, casing and connecting rods.
 D02|Re-assemble engines|Re-assemble transport equipment engines after overhaul, inspection, repair, maintenace or cleaning according to blueprints and technical plans.
 D03|Disassemble engines|Disassemble internal combustion engines, generators, pumps, transmissions and other components of mechanical equipment.
@@ -8562,6 +8654,7 @@ K06|Feedback from pilots, licensed engineers and planners
 K07|Own assessment and learning plan kept current
 =7232-004|SUV|MAIN|~Aircraft maintenance manager;1321-023|3122-031;7231-009;3115-007;3122-012|7232-005;7232-002
 O|To plan, schedule, and manage the preparation and maintenance works in the hangars and workshops, leading a safe, skilled and motivated team.
+*|M114:5,6;M122:1,2,5,6,7,8,11,12;M130:1,2,3,4,5,6,7,8,9,10,11,12;N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,3,4,15,16,17,18;N111:1,2,5,6,7,8,9,10,11,12,15,16,17,18
 D01|Manage airport workshops|Manage airport workshops to organize operations and ensure completion of all necessary tasks. Prepare maintenance activities according to the requirements and needs of the airport.
 D02|Manage human resources|Conduct employee recruitment, helping employees to develop their personal and organizational skills, knowledge, and competencies as well as providing feedback and performance appraisals.
 D03|Detect bottlenecks|Identify bottlenecks in the supply chain.
@@ -8650,6 +8743,7 @@ K06|Feedback from pilots, licensed engineers and planners
 K07|Team members with a current assessment and learning plan
 =7232-005|EXE|MAIN|7232-004;~Aircraft maintenance manager|7232-002;7421-002;7232-001;3257-011|9329-005
 O|To perform preventive maintenance to aircrafts, aircraft components, engines and assemblies, such as airframes and hydraulic and pneumatic systems, with care for safety, quality and cost.
+*|M001:6;M114:6;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2,14,16;N079:2,14;N111:6,10,16,18,20
 D01|Repair engines|Repair identified problems with internal combustion engines, external combustion engines and electrical motors. Replace and fix faulty parts by using hand and machine tools.
 D02|Disassemble engines|Disassemble internal combustion engines, generators, pumps, transmissions and other components of mechanical equipment.
 D03|Assemble electrical components|Assemble switches, electrical controls, circuit boards and other electrical components by using hand and soldering equipment.
@@ -8737,6 +8831,7 @@ K06|Feedback from pilots, licensed engineers and planners
 K07|Own assessment and learning plan kept current
 =7233-001|EXE|MAIN|3122-031;3115-007|7233-005;7233-019;7233-009;3257-011|7233-023;9329-005
 O|To inspect, maintain and repair heavy-duty vehicles used in construction, forestry and earthworks such as bulldozers, excavators and harvesters, to the agreed standard, quantity and time.
+*|M003:4;M005:2;M102:2,4,6,8,12;M105:20;M110:8,14,18;M111:10,12;M114:6;M122:6,8,10;M124:6;M129:6,14,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:14;N070:14;N071:8,20;N079:2,4
 D01|Keep heavy construction equipment in good condition|Inspect heavy equipment for construction projects before each use. Maintain the machine in good working order, taking care of small repairs and alerting the responsible person in case of serious defects.
 D02|Monitor heavy machinery|Monitor the performance of heavy-duty equipment. Record troubleshooting, ensure that all operations comply with safety and health requirements.
 D03|Operate soldering equipment|Use soldering equipment to melt and join together pieces of metal or steel, such as a soldering gun, soldering torch, gas-powered iron, and others.
@@ -8824,6 +8919,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-002|EXE|MAIN|3122-031;3115-007|7233-019;7233-007;7233-018;3122-012|7233-023;9329-005
 O|To assemble industrial and harbor cranes components, right the first time, with little waste and no harm to people.
+*|M001:18;M005:2;M101:12;M102:14,18;M105:16;M110:12,14,16;M111:12;M114:6;M122:2,4,6,10;M124:12;M129:10,14,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:16;N070:8,14;N071:8,20;N079:2,4,10,14
 D01|Repair crane equipment|Repair cranes and crane equipment, and replace defective components, parts and systems when necessary, using hand and power tools.
 D02|Secure crane|Assemble and fix the crane and its elements so that they will Not move, fall or cause damage under extreme weather conditions. Take the soil composition and stability into account.
 D03|Set up crane|Set up cranes taking all safety measures into account.
@@ -8910,6 +9006,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-003|EXE|MAIN|3122-031;3115-007|7233-012;7233-019;7233-007;4321-007|7233-023;9329-005
 O|To assist the marine chief engineer with checking operations and maintenance of the propulsion plant, machinery and auxiliary equipment of the ship, right the first time, with little waste and no harm to people.
+*|M102:22;M105:16;M106:12;M110:18;M111:10;M114:6;M122:2,6,8;M129:10,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2;N070:2,6;N071:10,12,20;N079:2,14,18,20
 D01|Operate ship rescue machinery|Operate rescue boats and survival craft. Launch the boats as required and operate their equipment. Take care of survivors and survival craft after abandoning ship.
 D02|Operate ship propulsion system|Perform start-up and subsequent observation of the working parameters of the ship's propulsion system. Check the operating parameters of electric generators in the switchboard, power sources and electrical and electronic equipment and navigation lights.
 D03|Survive at sea in the event of ship abandonment|Identify muster signals and what emergencies they signal. Comply with established procedures. Don and use a lifejacket or an immersion suit.
@@ -8991,6 +9088,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-004|EXE|MAIN|3122-031;3115-007|7233-015;7233-005;7233-001;3122-012|7233-023;9329-005
 O|To install and assemble equipment that uses liquid or gas pressure to transmit or regulate power, to the agreed standard, quantity and time.
+*|M001:6;M005:2;M101:12,30;M102:2,4,6,8,12;M106:10;M110:2,12,20;M111:10,12;M114:6;M122:4,6;M129:10,20,28;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2,14;N066:2;N070:6;N071:8,20;N079:2,14
 D01|Install hydraulic systems|Install systems and components that use liquid fluid power to create mechanical movements such as hydraulic pumps, valves, hydraulic motors, hydraulic cylinders and other elements that power hydraulic machinery.
 D02|Operate soldering equipment|Use soldering equipment to melt and join together pieces of metal or steel, such as a soldering gun, soldering torch, gas-powered iron, and others.
 D03|Resolve equipment malfunctions|Identify, report and repair equipment damage and malfunctions. Communicate with field representatives and manufacturers to obtain repair and replacement components.
@@ -9079,6 +9177,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-005|EXE|MAIN|3122-031;3115-007|7233-014;7233-009;7233-001;3257-011|7233-023;9329-005
 O|To maintain and repair forge machinery such as presses and material handling equipment, to the agreed standard, quantity and time.
+*|M001:6,22;M102:2,4,6,8,12;M105:14,16;M106:32;M110:2,6,20;M111:10,12,16;M122:4,6,12,14;M129:14,26,28;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2,14;N066:8;N071:8,12,20;N079:2,4
 D01|Perform maintenance on installed equipment|Perform the maintenance on installed equipment on-site. Follow procedures to avoid uninstalling equipment from machinery or vehicles.
 D02|Operate welding equipment|Use welding equipment to melt and join together pieces of metal or steel, wearing protective eyewear during the working process.
 D03|Conduct routine machinery checks|Check machinery and equipment to ensure reliable performance during use and operations in worksites.
@@ -9169,6 +9268,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-006|EXE|MAIN|3122-031;3115-007|7233-007;7233-014;7233-009;3257-011|7233-023;9329-005
 O|To make sure industrial machines are properly lubricated to maintain operations, with care for safety, quality and cost.
+*|M001:4;M101:2,4,6,24;M102:12,22,24,26,30;M105:16;M106:16;M110:8,18;M111:4,6,10;M122:6,8;M124:4,12;M129:2,20,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:10;N071:8,12,20;N079:2,12
 D01|Operate grease gun|Use a grease gun loaded with oil to lubricate industrial machinery in order to ensure proper operations.
 D02|Clean up spilled oil|Safely clean up and dispose of spilled oil.
 D03|Maintain machinery|Maintain machinery and equipment in order to ensure that it is clean and in safe, working order. Perform routine maintenance on equipment and adjust or repair when necessary, using hand and power tools. Replace defective parts components or systems.
@@ -9249,6 +9349,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-007|EXE|MAIN|3122-031;3115-007|7233-018;7233-006;7233-019;3257-011|7233-023;9329-005
 O|To work on new machinery and equipment in operation, right the first time, with little waste and no harm to people.
+*|M001:2,18;M003:4;M102:4,8,14,18,20;M106:24;M110:12,16,20;M111:10,12;M114:2,6;M122:4,6;M124:12,18;M129:6,10,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:14,16;N066:18;N070:6;N071:8,12,20;N079:2,14
 D01|Inspect industrial equipment|Inspect equipment used during industrial activities such as manufacturing or construction equipment in order to ensure that the equipment complies with health, safety, and environmental legislation.
 D02|Perform maintenance on installed equipment|Perform the maintenance on installed equipment on-site. Follow procedures to avoid uninstalling equipment from machinery or vehicles.
 D03|Conduct routine machinery checks|Check machinery and equipment to ensure reliable performance during use and operations in worksites.
@@ -9338,6 +9439,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-008|EXE|MAIN|3122-031;3115-007|7233-009;7233-007;7233-010;3257-011|7233-023;9329-005
 O|To maintain, overhaul and repair agricultural equipment and machinery, right the first time, with little waste and no harm to people.
+*|M001:16,20;M102:18;M110:16;M111:4,10,12;M122:6,8,10;M124:6;M129:2,10,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:14;N071:8,12;N079:2,14
 D01|Maintain agricultural machinery|Maintain agricultural facilities and equipment in order to ensure that it is clean and in safe, working order. Perform routine maintenance on equipment and adjust or repair when necessary, using hand and power tools. Replace defective parts components or systems.
 D02|Repair equipment on site|Identify malfunctions and repair or replace multi-media, audio-visual and computer systems, hardware and equipment on site.
 D03|Inspect machinery|Check machine equipment for proper performance and detect faults and malfunctions. Diagnose malfunctions using testing equipment to determine the required repair.
@@ -9421,6 +9523,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-009|EXE|MAIN|3122-031;3115-007|7233-005;7233-001;7233-007;3122-012|7233-023;9329-005
 O|To repair, overhaul and maintain agricultural equipment including tractors, tillage equipment, seeding equipment and harvesting equipment, keeping people safe and the next step of the work supplied.
+*|M001:6;M005:2;M101:12;M102:2,4,6,8,12;M105:20;M106:24,28,32;M110:2,12,20;M111:10,12;M114:6;M122:4,6,8,10;M129:2,26,28;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:14;N070:14;N071:8,20;N079:2,16
 D01|Maintain agricultural machinery|Maintain agricultural facilities and equipment in order to ensure that it is clean and in safe, working order. Perform routine maintenance on equipment and adjust or repair when necessary, using hand and power tools. Replace defective parts components or systems.
 D02|Drive agricultural machines|Drive tractors, forklifts and other vehicles to transport crops as well as to deliver high torque at low speeds. Move equipment in fields and around buildings, making the appropriate adjustments and maneuvers.
 D03|Perform maintenance on installed equipment|Perform the maintenance on installed equipment on-site. Follow procedures to avoid uninstalling equipment from machinery or vehicles.
@@ -9510,6 +9613,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-010|EXE|MAIN|3122-031;3115-007|7233-007;7233-019;7233-016;4321-007|7233-023;9329-005
 O|To maintain and transport forestry machinery, keeping people safe and the next step of the work supplied.
+*|M001:6,22;M005:2;M101:8;M102:22;M105:14,16;M106:32;M110:8,20;M111:10,16;M122:6,10;M129:2,20,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:8;N070:18;N071:8,12;N079:2,14
 D01|Operate forestry machinery|Operate machinery on and off road for harvesting, forwarding and transportation of wood.
 D02|Maintain forestry equipment|Check forestry equipment to make sure that it is in working order.
 D03|Drive timber machine|Drive and manoeuver the machine to the timber in a safe and effective way within site restraints.
@@ -9596,6 +9700,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-011|EXE|MAIN|3122-031;3115-007|7233-018;7233-012;7214-002;3257-011|7233-023;9329-005
 O|To work primarily in fabrication, subassembly, assembly and final assembly of all structural components on commercial and naval vessels, to include but not limited to hulls, superstructures, masts, pilot house, and engine rooms, keeping people safe and the next step of the work supplied.
+*|M001:2,16;M101:4;M102:18;M105:14;M106:12;M110:2;M111:16;M122:4;M129:8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2;N070:14,18;N071:8;N079:2,12
 D01|Fasten components|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products.
 D02|Use caulking tools|Use caulking mallet and iron to drive oakum (hemp fibers soaked in pine tar) into the seam between planks to make boats watertight.
 D03|Fabricate metal parts|Fabricate metal parts, using equipment such as drill presses and engine lathes.
@@ -9682,6 +9787,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-012|EXE|MAIN|3122-031;3115-007|7233-019;7233-013;7233-011;4321-007|7233-023;9329-005
 O|To take responsibility for the engines and mechanical parts of the vessel and replace defective equipment and parts, serving operators, planners, stores and electricians reliably and with respect.
+*|M001:6,10,22;M102:18;M105:16;M106:12,32;M110:2,16,20;M111:10;M114:6;M122:2,6,8;M129:6,10,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2;N070:6,18;N071:8,12,20;N079:2,14
 D01|Repair vessel mechanical systems|Repair mechanical systems of vessels while on-board. Ensure that vessel malfunctions are repaired without affecting the voyage in progress.
 D02|Operate vessel engine room|Operate and maintain the engine room of vessels. Operate the main engine room where the engine and propulsion machinery are located.
 D03|Clean parts of vessels|Clean engine rooms and vessel components using appropriate cleaning materials; ensure compliance with environmental regulations.
@@ -9780,6 +9886,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-013|EXE|MAIN|3122-031;3115-007|7233-019;7412-009;7233-007;3257-011|7233-023;9329-005
 O|To install, remove, maintain and repair mining equipment, meeting the needs of customers and colleagues on time.
+*|M005:2,4;M102:22;M105:16;M110:8,14,16;M111:10,12;M114:6;M122:2,6,8,10;M124:6;M129:2,4,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N070:14;N071:20;N079:2,12,14
 D01|Install mining machinery|Assemble, install and disassemble mining equipment. Outstanding eye-hand coordination and spatial awareness are required.
 D02|Maintain mine machinery|Inspect and conduct planned maintenance of mining equipment. Execute routine repairs and replace damaged components. Analyse test results and interpret machine error messages.
 D03|Test mine equipment|Test repaired machinery or mining equipment to ensure correct operation.
@@ -9857,6 +9964,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-014|EXE|MAIN|3122-031;3115-007|7233-005;7233-009;7233-007;3257-011|7233-023;9329-005
 O|To service machinery used in the casting and moulding of plastics and other materials, keeping people safe and the next step of the work supplied.
+*|M001:6,22;M102:2,4,6,8,12;M105:14,20;M106:32;M110:8,12,20;M111:10,12,16;M122:4,6,12,14;M129:14,24,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2,14;N066:18;N071:8,12,20;N079:2,12
 D01|Conduct routine machinery checks|Check machinery and equipment to ensure reliable performance during use and operations in worksites.
 D02|Maintain moulds|Maintain, repair and clean moulds and mould parts, e.g. By smoothening out imperfections on the surface. Use water, grease or oil to wash and scrape the moulds by hand.
 D03|Perform maintenance on installed equipment|Perform the maintenance on installed equipment on-site. Follow procedures to avoid uninstalling equipment from machinery or vehicles.
@@ -9945,6 +10053,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-015|EXE|MAIN|3122-031;3115-007|7233-005;7233-004;7233-001;3257-011|7233-023;9329-005
 O|To use blueprints and technical documentation to assemble and install equipment operated by gas or air under pressure, serving operators, planners, stores and electricians reliably and with respect.
+*|M001:8;M005:2;M101:12,30;M102:14,16,18,20,22;M105:2,20;M106:24,26,28;M110:12,16,20;M111:10,12;M114:6;M122:4,6,8;M129:10,14,28;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:16;N066:2;N070:6;N071:8,20;N079:2,14
 D01|Install pneumatic systems|Install systems and components that use pneumatics to create mechanical movements such as air brakes, pneumatic cylinders, air compressors and other systems.
 D02|Install electrical and electronic equipment|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields. This equipment includes switchboards, electric motors, generators or direct current systems.
 D03|Operate soldering equipment|Use soldering equipment to melt and join together pieces of metal or steel, such as a soldering gun, soldering torch, gas-powered iron, and others.
@@ -10032,6 +10141,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-016|EXE|MAIN|3122-031;3115-007|7233-020;7233-019;7233-007;4321-007|7233-023;9329-005
 O|To take responsibility for preventive and corrective maintenance activities for rotating equipment such as turbines, compressors, engines, and pumps, keeping people safe and the next step of the work supplied.
+*|M001:6,8;M102:6,22;M105:16;M106:18,32;M110:8,14,18;M111:10,12;M114:2,6;M122:6,8,10,18;M124:6;M129:10,12,14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N070:6;N071:2,4,8;N079:2,14
 D01|Maintain rotating equipment|Perform routine maintenance on rotating equipment to ensure that it is clean and in safe, working order.
 D02|Operate welding equipment|Use welding equipment to melt and join together pieces of metal or steel, wearing protective eyewear during the working process.
 D03|Resolve equipment malfunctions|Identify, report and repair equipment damage and malfunctions. Communicate with field representatives and manufacturers to obtain repair and replacement components.
@@ -10117,6 +10227,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-017|EXE|MAIN|3122-031;3115-007|7233-007;7233-009;7233-014;3122-012|7233-023;9329-005
 O|To set up, maintain, inspect and repair mechanical and computer-controlled machinery used in textile manufacturing such as weaving, dyeing and finishing machines, right the first time, with little waste and no harm to people.
+*|M001:22;M102:2,4,6,8,12;M105:16;M110:8,12,20;M111:10,12;M114:6;M122:4,6,8,10;M124:2;M129:10,14,26;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2,14;N070:6;N071:2,4,8;N079:2,12
 D01|Maintain footwear assembling equipment|Produce plans for the frequency, operations, components and materials to be used in the maintenance of footwear. Install, program, tune and provide preventive and corrective maintenance for different machines and equipment involved in the footwear manufacturing.
 D02|Conduct routine machinery checks|Check machinery and equipment to ensure reliable performance during use and operations in worksites.
 D03|Manufacture weft knitted fabrics|Perform the operation, monitoring and maintenance of machines and processes to manufacture weft knitting fabrics.
@@ -10209,6 +10320,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-018|EXE|MAIN|3122-031;3115-007|7233-007;7233-011;7233-019;4321-007|7233-023;9329-005
 O|To install, align and repair machines, right the first time, with little waste and no harm to people.
+*|M001:2,10,18;M101:6;M102:2,4,6,8,18;M105:16;M110:8;M111:10;M122:6,10;M124:12;M129:10,20,28;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:10,14;N066:18;N070:6,18;N071:2,8,12;N079:2,14
 D01|Install, align and fit machine parts
 D02|Overhaul bearings, seals and couplings
 D03|Read drawings and make fits
@@ -10299,6 +10411,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-019|EXE|MAIN|3122-031;3115-007|7233-013;7233-012;7233-001;3122-012|7233-023;9329-005
 O|To repair heavy mobile plant, keeping people safe and the next step of the work supplied.
+*|M101:2,4,6;M102:2,4,8,14,24;M110:16,18,20;M111:4,10;M114:6;M122:10;M124:12;M129:2,10,28;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:10,14,16;N066:14,18;N070:18;N071:8,12,20;N079:2,14
 D01|Repair excavators, loaders and dumpers
 D02|Service engines, tracks and hydraulics
 D03|Attend breakdowns in the field
@@ -10388,6 +10501,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-020|EXE|MAIN|3122-031;3115-007|7233-016;7233-019;7233-013;4321-007|7233-023;9329-005
 O|To overhaul pumps, compressors and turbines, with care for safety, quality and cost.
+*|M001:6,8,12;M003:4;M005:2;M102:6;M106:18,32;M110:12,18,20;M111:4,10;M114:2;M122:6,18;M124:12;M129:10,22,28;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:20;N070:18;N071:8,12;N079:2,18
 D01|Overhaul pumps, compressors and turbines
 D02|Set clearances and balance
 D03|Test flow, pressure and vibration
@@ -10475,6 +10589,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-021|EXE|MAIN|3122-031;3115-007|7233-015;7233-019;7233-004;3257-011|7233-023;9329-005
 O|To repair hydraulic and pneumatic systems, right the first time, with little waste and no harm to people.
+*|M003:4;M005:2;M102:2,4,8,14,16;M105:22;M106:12,20;M110:8,12,18;M111:6,10;M122:6,8,10;M124:12;M129:10,22,28;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:14,16;N066:14;N070:18;N071:8,12;N079:2,18
 D01|Repair cylinders, valves and hoses
 D02|Set pressure and flow
 D03|Find leaks and clean oil
@@ -10562,6 +10677,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-022|EXE|MAIN|3122-031;3115-007|7233-019;7233-020;7233-002;4321-007|7233-023;9329-005
 O|To service wind turbines, meeting the needs of customers and colleagues on time.
+*|M101:12;M102:2,4,6,8,12;M110:16,20;M111:10,12;M114:6;M122:4,6,18;M124:6;M129:6,10,14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N063:2,12,14;N066:18;N070:18;N071:10,12,20;N079:2,14
 D01|Climb and service turbines
 D02|Check bolts, blades and gearbox
 D03|Repair pitch, yaw and generator faults
@@ -10642,6 +10758,7 @@ K06|Feedback from operators, planners, stores and electricians
 K07|Own assessment and learning plan kept current
 =7233-023|TRN|MAIN|3122-031;3115-007|7412-016;7231-015;7212-010|~No direct reports
 O|To learn fitting and machine repair under a tradesperson, building safe habits, sound skills and good judgement.
+*|M001:2,10;M005:2;M101:2,4,6,12;M102:18;M105:22;M110:8;M122:20;M124:12;M129:10,12,28;N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N063:10;N070:2,6,18;N079:2,12
 D01|File, drill and fit parts to size
 D02|Help to strip and rebuild machines
 D03|Learn lock-out, alignment and drawings
@@ -10720,6 +10837,7 @@ K05|Own work accepted after a check of alignment, clearance, torque and test run
 K06|Questions, mistakes and lessons written in the training log
 =7234-001|EXE|MAIN|3122-031;1321-024|7234-002;7233-019;7421-003;3122-012|9329-005
 O|To maintain and repair a variety of bicycle models and component parts, with care for safety, quality and cost.
+*|M101:26,30;M114:6;M122:8,10;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4
 D01|Perform repairs on bicycles|Identify mechanical/technical bicycle problems, perform intermediate or permanent repairs, taking into account individual customer requests.
 D02|Assemble bicycles|Fit together component parts of bicycles, making sure that every part is fastened properly and that the bicycle is ready for use. Install bicycle accessories such as speedometers, lights and bottle holders.
 D03|Wash bicycles|Clean and dry bicycles with the appropriate tools and products, making sure that no corrosion appears and that the bicycle chain is properly smeared.
@@ -10807,6 +10925,7 @@ K06|Feedback from riders and part suppliers
 K07|Own assessment and learning plan kept current
 =7234-002|EXE|MAIN|3122-031;1321-024|7234-001;7233-019;7233-007;3257-011|9329-005
 O|To repair bicycles, meeting the needs of customers and colleagues on time.
+*|M101:12,14,16,30;M122:4;M130:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2
 D01|Repair brakes, gears and wheels
 D02|True rims and mend tubes
 D03|Assemble new bicycles
