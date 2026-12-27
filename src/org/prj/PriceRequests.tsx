@@ -10,13 +10,14 @@ import RichTable, { type Column } from '../../components/RichTable';
 import { Facts, Section, money, todayIso } from '../PoExtras';
 import { AttachButton, openFile } from './Files';
 import { CurrencySelect } from './Items';
+import { useProjectHistory, type HistoryItem } from './ProjectHistory';
 
 // Budgetary prices for project scopes: a price idea from suppliers, never an order.
 
 const BASE = 'organization_home/prj_prices', call = <T,>(path: string, body: Record<string, unknown> = {}) => callBackend<T>(`/api/org/prj/quotes/${path}`, body);
 interface Item { code: string; label: string; detail: string; qty: number; unit: string }
 interface Price { vendorId: string; name: string; currency: string; rate: number; reference: string; validUntil: string; leadDays: number; file?: string; fileName?: string; lines: Array<{ code: string; price: number; amount: number }>; byName: string }
-interface Request { id: string; ideaId: string; title: string; status: string; by: string; needBy: string; note: string; currency: string; minQuotes: number; items: Item[]; suppliers: Array<{ vendorId: string; name: string; emailed: boolean }>; prices: Price[]; askedByName: string; createdAt: string; test: boolean; mine?: boolean }
+interface Request { id: string; ideaId: string; title: string; status: string; by: string; needBy: string; note: string; currency: string; minQuotes: number; items: Item[]; suppliers: Array<{ vendorId: string; name: string; emailed: boolean }>; prices: Price[]; askedByName: string; createdAt: string; test: boolean; mine?: boolean; history?: HistoryItem[] }
 const STATUS: Record<string, [string, 'brand' | 'warn' | 'muted']> = { open: ['Open', 'warn'], done: ['Used in the scope', 'brand'], cancelled: ['Cancelled', 'muted'] };
 const COLS: Array<Column<Request>> = [
     { key: 'title', label: 'Project', value: (r) => r.title, render: (r) => <span className='font-semibold text-ink'>{r.title}</span> }, { key: 'status', label: 'Status', value: (r) => STATUS[r.status]?.[0] ?? r.status, render: (r) => <Badge tone={STATUS[r.status]?.[1]}>{STATUS[r.status]?.[0]}</Badge> }, { key: 'items', label: 'Items', value: (r) => r.items.map((i) => i.label).join(', ') },
@@ -29,6 +30,7 @@ function List() {
 }
 function One({ id }: { id: string }) {
     const { data, error, reload } = useLoad(() => call<{ request: Request; collect: boolean; use: boolean; emailReady: boolean }>('get', { id }), [id]), [notice, setNotice] = useState(''), [open, setOpen] = useState<'supplier' | 'price' | ''>(''), [picks, setPicks] = useState<Record<string, string>>({}), confirm = useConfirm();
+    useProjectHistory(data ? `${data.request.id} · ${data.request.title}` : '', data?.request.history, 2);
     if (error) return <Screen title='Budgetary prices' onBack={() => navigate(BASE)}><Alert tone='error'>{error}</Alert></Screen>;
     if (!data) return <Spinner />;
     const q = data.request, done = (m: string) => { setOpen(''); setNotice(m); reload(); }, of = (code: string) => q.prices.flatMap((p) => p.lines.filter((l) => l.code === code).map((l) => ({ ...p, ...l }))), few = q.items.some((i) => of(i.code).length < q.minQuotes), none = q.items.some((i) => !of(i.code).length), mid = (l: number[]) => { const s = [...l].sort((a, b) => a - b); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };

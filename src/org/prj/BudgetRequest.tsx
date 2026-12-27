@@ -8,6 +8,7 @@ import { Facts, Section, money, todayIso } from '../PoExtras';
 import { EARLY, type Kind } from '../../shared/projectBudget';
 import { BUDGET, REQ_STATUS, budgetCall } from './Budget';
 import { RequestFiles } from './Files';
+import { useProjectHistory } from './ProjectHistory';
 
 // One budget request: what it changes, who decided, and only the step that is yours.
 
@@ -22,6 +23,7 @@ const DOES: Record<string, [string, string]> = { budget: ['Is there budget for t
 
 export default function BudgetRequest({ id }: { id: string }) {
     const { data: d, error, reload } = useLoad(() => budgetCall<Detail>('get', { id }), [id]), confirm = useConfirm(), [notice, setNotice] = useState(''), [source, setSource] = useState(''), [plan, setPlan] = useState({ method: '', date: '', value: '', proceeds: '', costs: '0' });
+    useProjectHistory(d ? `${d.request.id} · ${d.request.title}` : '', d?.request.history, 2);
     if (error) return <Screen title='Budget request' onBack={() => navigate(BUDGET)}><Alert tone='error'>{error}</Alert></Screen>;
     if (!d) return <Spinner />;
     const r = d.request, done = (m: string) => { setNotice(m); reload(); }, act = (action: string, more: Obj = {}) => budgetCall<{ approved?: boolean; problem?: string; result?: Obj }>('act', { id, action, ...more }), [title, sure] = DOES[d.step ?? 'level'] ?? DOES.level, planOk = !!plan.method && !!plan.date && plan.value !== '' && plan.proceeds !== '' && plan.costs !== '';
@@ -47,7 +49,6 @@ export default function BudgetRequest({ id }: { id: string }) {
             <Section title='What is asked'><p className='text-2xl font-bold tabular-nums text-ink'>{money(r.amount, r.currency)}</p><What d={d} /><p className='whitespace-pre-line break-words text-sm text-soft'>{r.why}</p></Section>
             <RequestFiles owner={id} />
             <Section title='Path'><ol className='space-y-2'>{r.steps.map((s, i) => { const on = s.status === 'approved', now = !on && r.status === 'open' && r.steps.findIndex((x) => x.status !== 'approved') === i; return <li key={i} className='flex items-start gap-3 text-sm'>{on ? <Check aria-hidden className='mt-0.5 h-5 w-5 shrink-0 text-brand' /> : <Circle aria-hidden className={`mt-0.5 h-5 w-5 shrink-0 ${now ? 'text-brand' : 'text-line'}`} />}<span className='min-w-0'><span className={`block ${now ? 'font-semibold' : ''} text-ink`}>{s.label}</span><span className='block text-xs text-muted'>{on ? `${s.byName}, ${new Date(s.at).toLocaleString()}` : s.who || (now ? 'Waits now' : 'Next')}</span>{s.note && <span className='block break-words text-xs text-soft'>{s.note}</span>}</span></li>; })}</ol></Section>
-            <Section title='History'><ul className='divide-y divide-line'>{r.history.map((h, i) => <li key={i} className='py-2 text-sm'><p className='text-ink'>{h.action[0].toUpperCase() + h.action.slice(1)}{h.override ? ' (test)' : ''}</p><p className='text-xs text-muted'>{h.byName}, {new Date(h.at).toLocaleString()}</p></li>)}</ul></Section>
             <div className='flex flex-wrap gap-2'>{d.can.edit && <Button onClick={() => navigate(`${BUDGET}/ask-${r.kind}-${r.id}`)}>Correct and send again</Button>}{d.can.withdraw && <Button variant='secondary' onClick={() => confirm.ask({ title: 'Withdraw', message: r.title, confirmLabel: 'Withdraw' }, async () => { await act('withdraw'); done('Withdrawn.'); })}>Withdraw</Button>}</div>
             {confirm.sheet}
         </Screen>

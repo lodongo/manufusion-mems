@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useModalLifecycle } from './useModalLifecycle';
 import { useWorkspaceHeight } from './useWorkspaceLayout';
@@ -18,6 +18,12 @@ export function messageOf(err: unknown, fallback = 'Something went wrong. Please
     if (err instanceof Error && err.message) return err.message.replace(/^Error:\s*/, '');
     if (typeof err === 'string' && err) return err.replace(/^Error:\s*/, '');
     return fallback;
+}
+
+/** Optional module-wide control in the screen header. */
+const ScreenCorner = createContext<ReactNode>(null);
+export function ScreenCornerProvider({ value, children }: { value: ReactNode; children: ReactNode }) {
+    return <ScreenCorner.Provider value={value}>{children}</ScreenCorner.Provider>;
 }
 
 /**
@@ -54,6 +60,7 @@ export function Screen({
 }) {
     const frame=useRef<HTMLDivElement>(null);
     const height=useWorkspaceHeight(frame);
+    const moduleCorner = useContext(ScreenCorner);
     return (
         <div ref={frame} style={height?{height}:undefined} className='flex h-[calc(100dvh-7rem)] min-w-0 max-w-full flex-col'>
             <header className='shrink-0 min-w-0 space-y-2 border-b border-line bg-page pb-2'>
@@ -69,6 +76,7 @@ export function Screen({
                         {subtitle && <p className='truncate text-xs text-muted'>{subtitle}</p>}
                     </div>
                     {corner && <div className='shrink-0'>{corner}</div>}
+                    {moduleCorner && <div className='shrink-0'>{moduleCorner}</div>}
                     {actions && <div className={number ? 'flex w-full min-w-0 items-center gap-2 empty:hidden sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none' : 'flex min-w-0 max-w-full flex-wrap items-center gap-2'}>{actions}</div>}
                 </div>
                 {toolbar&&<div className='min-w-0 max-w-full'>{toolbar}</div>}

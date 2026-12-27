@@ -9,6 +9,7 @@ import Sheet from '../../components/Sheet';
 import RichTable, { type Column } from '../../components/RichTable';
 import { Facts, money } from '../PoExtras';
 import { RequestFiles } from './Files';
+import { ProjectRecordHistoryButton } from './ProjectHistory';
 
 // Everything projects ask for, on one page: where it stands, whose turn it is, and the decision that is yours.
 
@@ -16,7 +17,7 @@ interface Row { id: string; source: string; kind: string; title: string; project
 interface Action { key: string; label: string; tone: 'primary' | 'secondary' | 'danger'; route: string; body: Record<string, unknown>; comment: string; needed: boolean; confirm: string }
 interface One { id: string; source: string; title: string; editor: string; facts: Array<[string, string]>; changed: { from: number; to: number; after: string[] } | null; returnReason: string; actions: Action[]; why: string; alone: boolean; history: Array<{ at: string; byName: string; action: string; note: string }> }
 type View = 'turn' | 'mine' | 'open' | 'returned' | 'done';
-const HERE = ['idea', 'budget', 'plan'], open = (r: Row) => navigate(`organization_home/${r.link}`), cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : '');
+const HERE = ['idea', 'budget', 'plan'], open = (r: Row) => navigate(`organization_home/${r.link}`);
 const COLS: Array<Column<Row>> = [
     { key: 'title', label: 'Request', value: (r) => r.title, render: (r) => <span className='font-semibold text-ink'>{r.title}</span> }, { key: 'kind', label: 'Kind', value: (r) => r.kind },
     { key: 'status', label: 'Status', value: (r) => (r.turn ? 'Your turn' : r.returned ? 'Returned' : r.status), render: (r) => <span className='flex items-center gap-1'><Badge tone={r.turn ? 'warn' : r.returned ? 'danger' : r.tone}>{r.turn ? 'Your turn' : r.returned ? 'Returned' : r.status}</Badge>{r.test && <Badge>Test</Badge>}</span> },
@@ -33,7 +34,7 @@ export default function Requests() {
     </Screen>;
 }
 function Detail({ r, onClose, onDone }: { r: Row; onClose: () => void; onDone: (m: string) => void }) {
-    const here = HERE.includes(r.source), { data: d, error } = useLoad(() => (here ? callBackend<One>('/api/org/prj/requests/get', { id: r.id }) : Promise.resolve(null)), [r.id]), [act, setAct] = useState<Action | null>(null), [note, setNote] = useState(''), [sure, setSure] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), [all, setAll] = useState(false);
+    const here = HERE.includes(r.source), { data: d, error } = useLoad(() => (here ? callBackend<One>('/api/org/prj/requests/get', { id: r.id }) : Promise.resolve(null)), [r.id]), [act, setAct] = useState<Action | null>(null), [note, setNote] = useState(''), [sure, setSure] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState('');
     const ready = !!act && (!act.needed || note.trim().length >= 10) && (!act.confirm || sure), send = async () => { if (!act) return; setBusy(true); setProblem(''); try { await callBackend(`/api/org/${act.route}`, { ...act.body, note, confirm: act.confirm ? sure : true }); onDone(act.key === 'return' ? `Returned to ${d?.editor || 'its editor'}.` : act.key === 'reject' ? 'Rejected.' : 'Recorded.'); } catch (e) { setProblem(messageOf(e)); setBusy(false); } };
     const icon = { approve: Check, return: CornerUpLeft, reject: X } as Record<string, typeof Check>;
     return <Sheet title={r.title} onClose={onClose} footer={act ? <><Button className='flex-1' variant='secondary' onClick={() => { setAct(null); setProblem(''); }}>Back</Button><Button className='flex-1' variant={act.tone === 'danger' ? 'danger' : 'primary'} busy={busy} disabled={!ready} onClick={() => void send()}>{act.label}</Button></>
@@ -52,7 +53,7 @@ function Detail({ r, onClose, onDone }: { r: Row; onClose: () => void; onDone: (
             {d && <div className='space-y-2'>{d.facts.map(([l, v]) => <div key={l}><p className='text-xs text-muted'>{l}</p><p className='whitespace-pre-line break-words text-sm text-ink'>{v}</p></div>)}</div>}
             <Facts rows={[['Asked by', r.byName], ['Asked on', r.at ? new Date(r.at).toLocaleDateString() : ''], ['Project', r.project]].filter(([, v]) => v) as Array<[string, string]>} />
             {here && <RequestFiles owner={r.id} />}
-            {d && d.history.length > 0 && <div><p className='text-sm font-semibold text-ink'>Comments and steps</p><ul className='divide-y divide-line'>{d.history.slice(0, all ? 30 : 4).map((h, i) => <li key={i} className='py-2 text-sm'><p className='text-ink'>{cap(h.action)}</p>{h.note && <p className='break-words text-soft'>{h.note}</p>}<p className='text-xs text-muted'>{h.byName}, {new Date(h.at).toLocaleString()}</p></li>)}</ul>{d.history.length > 4 && !all && <button type='button' className='min-h-11 text-sm font-semibold text-brand' onClick={() => setAll(true)}>Show all</button>}</div>}
+            {d && <div className='flex items-center gap-2 text-sm text-soft'><ProjectRecordHistoryButton title={`${r.id} · ${r.title}`} rows={d.history} /><span>History and comments</span></div>}
             {d && d.actions.length > 0 && <Button className='w-full' variant='secondary' onClick={() => open(r)}><ExternalLink className='h-4 w-4' /> See everything</Button>}
         </>}
     </Sheet>;

@@ -62,7 +62,7 @@ export async function peopleOf(ctx: OrgContext, d: Obj, rules: IdeaRules): Promi
     if (!SETUP_STATUS.includes(s) && !isObj(d.core)) return null;
     const { rules: fin } = await financeRules(ctx.orgId), core = coreOf(d, rules, fin.on), needs = objs(d.needs) as unknown as Need[], team = objs(d.team) as unknown as Member[], days = rules.team.answerDays, now = nowIso(), me = ctx.uid, alone = solo(ctx, d), judged = objs(d.judgements) as unknown as Judgement[], done = !!d.teamResult, joint = o(d.jointForm);
     return {
-        lead: o(d.lead), core, coreGaps: coreGaps(core, strs(d.replaces).length > 0), certified: str(o(d.certified).byName), certifiedAt: str(o(d.certified).at), setBy: str(o(d.coreSet).byName), needs, size: teamSize(needs), titles: await titlesOf(ctx.orgId, needs), must: mustAreas(rules.team, str(d.kind), str(d.size)), least: rules.team.minTeam[(str(d.size) || 'small') as 'small'] ?? 1, open: openPlaces(needs, team).map((x) => ({ id: x.need.id, open: x.open })), canSkip: canSkipTeam(ctx, d, rules), skipTest: testSkip(ctx, d), skipped: !!str(o(d.teamSkip).by), sponsorReview: !!str(o(d.teamSkip).by) && !team.length,
+        lead: o(d.lead), core, coreGaps: coreGaps(core, strs(d.replaces).length > 0), certified: str(o(d.certified).byName), certifiedAt: str(o(d.certified).at), setBy: str(o(d.coreSet).byName), needs, size: teamSize(needs), titles: await titlesOf(ctx.orgId, needs), must: mustAreas(rules.team, str(d.kind), str(d.size)), least: rules.team.minTeam[(str(d.size) || 'small') as 'small'] ?? 1, open: openPlaces(needs, team).map((x) => ({ id: x.need.id, open: x.open })), canSkip: canSkipTeam(ctx, d, rules), skipTest: testSkip(ctx, d), skipped: !!str(o(d.teamSkip).by), sponsorReview: !!str(o(d.teamSkip).by) && !team.length, removeUids: strs(o(d.revision).removeUids),
         team: team.map((m, i) => { const a = answers(m, days, now); return { ...m, index: i, waits: a.who, waitsFor: a.title, late: a.late, mine: s === 'team_accept' && !!a.who && (a.uids.includes(me) || alone) }; }),
         // Nobody sees the scores of others before all are given.
         judgements: done || s !== 'case_team' ? judged.map((x) => ({ name: x.name, role: x.role, weight: x.weight, pct: judgePct(x.marks), note: x.note, at: x.at })) : [], judged: judged.length, result: d.teamResult ?? null,
@@ -109,6 +109,8 @@ export const prjPeopleRoutes = {
             const put = (patch: Obj, action: string, note = '', override = turn.override) => save(ctx, doc.id, doc, { ...d, returnReason: '', ...patch }, action, note, override);
             const person = (uid: unknown, what: string) => { const u = users.find((x) => x.id === str(uid) && active(x)); if (!u) throw new HttpError(400, `Choose ${what}.`); return { uid: u.id, name: nameOfUser(u) }; };
             const startCase = async () => {
+                // Returning to setup must never replace a written business case with a fresh one.
+                if (isObj(d.case)) return { ...d.case, managerUid: str(o(d.owner).uid), sponsorUid: str(o(d.sponsor).uid) };
                 const core = coreOf(d, rules, fin.on), names = new Map(await Promise.all(core.replaces.map(async (t) => [t, str((await getDoc(`organizations/${ctx.orgId}/assets/${t}`))?.data.name)] as const))), c = starterCase(d, rules, core, fin, '', await (async () => { const { listsFor, quoteRuleFor } = await import('./projectLists'), x = await listsFor(ctx.orgId); return { lists: x.lists, rule: await quoteRuleFor(ctx.orgId, str(d.nodeId), x.rules) }; })());
                 if (c.replacement) c.replacement.assets = c.replacement.assets.map((a) => ({ ...a, name: names.get(a.tag) || a.name || a.tag }));
                 return c;
@@ -141,7 +143,11 @@ export const prjPeopleRoutes = {
                 await put({ status: 'certify', core: core as unknown as Fields, coreSet: me }, 'core settings sent to certify');
             } else if (act === 'certify') {
                 need('certify'); sure(b, 'you checked every setting');
-                await put({ status: 'team_plan', certified: me }, 'core settings certified', str(b.note));
+                const rev = o(d.revision), prior = str(rev.from), resume = str(rev.target) === 'settings' ? (isObj(d.case) ? 'case' : ['team_plan', 'team_pick', 'team_accept'].includes(prior) ? prior : 'team_plan') : 'team_plan';
+                const was = readCore(rev.originalCore, rules.team, { method: suggestMethod(d.kind, str(d.size)), models: fin.on, replaces: strs(d.replaces) }), core = coreOf(d, rules, fin.on), c = o(d.case), changed = (key: keyof Core) => JSON.stringify(was[key]) !== JSON.stringify(core[key]);
+                // Carry only settings that were changed into the existing case. Other written case values remain intact.
+                const nextCase = str(rev.target) === 'settings' && isObj(d.case) ? { ...c, ...(changed('method') ? { method: core.method } : {}), ...(changed('start') ? { start: core.start } : {}), ...(changed('finish') ? { finish: core.finish } : {}), ...(changed('reservePct') ? { contingencyPct: core.reservePct } : {}), ...(changed('life') ? { plan: { ...o(c.plan), life: core.life } } : {}) } : null;
+                await put({ status: resume, certified: me, ...(nextCase ? { case: nextCase } : {}), ...(str(rev.target) === 'settings' && !isObj(d.case) ? { revision: null } : {}) }, 'core settings certified', str(b.note));
             } else if (act === 'core_return') {
                 need('certify'); const why = reason(b, 'Say what must change'); await put({ status: 'core', returnReason: why, coreSet: null }, 'core settings returned', why);
             } else if (act === 'skip_team') {
@@ -155,9 +161,10 @@ export const prjPeopleRoutes = {
                 return { ok: true, complete: true };
             } else if (act === 'plan_save' || act === 'plan_send') {
                 need('plan');
-                const units = await unitsOf(ctx.orgId), needs = readNeeds(b.needs, rules.team), least = rules.team.minTeam[(str(d.size) || 'small') as 'small'] ?? 1;
+                const units = await unitsOf(ctx.orgId), needs = readNeeds(b.needs, rules.team), least = rules.team.minTeam[(str(d.size) || 'small') as 'small'] ?? 1, rev = o(d.revision), editing = str(rev.target) === 'people', remove = editing ? strs(b.removeUids) : [];
+                if (remove.some((uid) => !objs(d.team).some((m) => str(m.uid) === uid))) throw new HttpError(400, 'Choose a current team member to remove.');
                 for (const n of needs) { const u = units.get(n.nodeId); if (n.nodeId !== ORG && (!u || u.status === 'inactive')) throw new HttpError(400, 'Choose the section for every role.'); }
-                if (act === 'plan_save') { await put({ needs: needs as unknown as Fields }, 'team plan saved'); return { ok: true }; }
+                if (act === 'plan_save') { await put({ needs: needs as unknown as Fields, ...(editing ? { revision: { ...rev, removeUids: remove } } : {}) }, 'team plan saved'); return { ok: true }; }
                 const { orgRoles } = await import('./hrRoleCatalog'), { by } = await orgRoles(ctx.orgId), { positions, held } = await staffOf(ctx.orgId, d), areaName = (c: string) => rules.team.roles.find((r) => r.code === c)?.label ?? c;
                 for (const n of needs) {
                     const p = positions.find((x) => x.id === n.position), places = placesOf(p?.data.standardRoles); if (!p) throw new HttpError(409, `${areaName(n.role)}: choose the job role.`);
@@ -167,7 +174,15 @@ export const prjPeopleRoutes = {
                 }
                 const gone = missingAreas(needs, rules.team, str(d.kind), str(d.size)); if (gone.length) { if (!alone) throw new HttpError(409, `This project also needs ${gone.map(areaName).join(', ')}.`); bypass(ctx, 'prj.idea.team_areas'); }
                 if (teamSize(needs) < least) { if (!alone || !needs.length) throw new HttpError(409, `A ${str(d.size)} project needs a team of at least ${least}.`); bypass(ctx, 'prj.idea.team_size'); }
-                await put({ status: 'team_pick', needs: needs as unknown as Fields, team: [] }, 'team plan sent to the sponsor', `${teamSize(needs)} people`);
+                if (!editing) { await put({ status: 'team_pick', needs: needs as unknown as Fields, team: [] }, 'team plan sent to the sponsor', `${teamSize(needs)} people`); return { ok: true }; }
+                const old = objs(rev.originalNeeds) as unknown as Need[], team = objs(d.team) as unknown as Member[], kept: Member[] = [];
+                for (const n of needs) {
+                    const was = old.find((x) => x.id === n.id);
+                    if (!was || was.role !== n.role || was.nodeId !== n.nodeId || was.position !== n.position || was.days !== n.days) continue;
+                    kept.push(...team.filter((m) => m.needId === n.id && !remove.includes(m.uid) && m.status !== 'declined' && m.manager.status !== 'declined' && held.some((h) => h.uid === m.uid && h.position === n.position && inside(units, h.nodeId, n.nodeId))).slice(0, n.count));
+                }
+                const full = allIn(needs, kept), open = openPlaces(needs, kept).length > 0, c = full ? await startCase() : null;
+                await put({ status: full ? 'case' : open ? 'team_pick' : 'team_accept', needs: needs as unknown as Fields, team: kept as unknown as Fields, teamSkip: null, revision: { ...rev, removeUids: remove }, ...(c ? { case: c as unknown as Fields } : {}) }, 'team plan updated', `${teamSize(needs)} people; ${team.length - kept.length} removed or changed`);
             } else if (act === 'plan_return') {
                 need('pick'); const why = reason(b, 'Say what must change'); await put({ status: 'team_plan', returnReason: why }, 'team plan returned', why);
             } else if (act === 'pick') {
