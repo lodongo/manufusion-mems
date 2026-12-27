@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { itemOn, planGaps, readPlan, rollUp, scheduled, waitsFor } from '../../src/shared/projectPlan.ts';
+import { attached, itemOn, leftOf, linked, mapTo, planGaps, planNotes, readPlan, rollUp, scheduled, unmap, waitsFor } from '../../src/shared/projectPlan.ts';
 
 const owner = { uid: 'A', name: 'A', status: 'accepted', manager: { uids: [], title: '', status: 'accepted', byName: '', at: '' } };
 const act = (id, milestone, d, more = {}) => ({ id, milestone, name: 'Work ' + id, days: d, parts: [{ phase: 'F1', start: '2027-01-01', end: '2027-01-02' }], after: [], ...more });
@@ -24,4 +24,18 @@ test('a purchase line is carried by activities in shares that add up to the cent
     assert.equal(n.items[0].milestone, b.id);
     const part = rollUp({ ...n, items: [{ ...n.items[0], split: [{ on: a.id, pct: 40 }] }] });
     assert.equal(part.costs[0].total, 40); assert.ok(planGaps(part, { startMonth: 1 }).some((g) => /100% in all/.test(g)));
+});
+test('a line is linked by amount and percentage together, and an amount stays when the price changes', () => {
+    const p = make(), [a, b] = p.costs, line = { id: 'I1', kind: 'service', name: 'Cabling', price: 100.01, parts: [{ phase: 'F1', qty: 1 }], split: [{ on: a.id, pct: 0, amount: 30 }, { on: b.id, pct: 70 }] };
+    const n = readPlan({ ...p, items: [line] }), i = n.items[0];
+    assert.deepEqual([n.costs[0].total, n.costs[1].total, linked(i)], [30, 70.01, true]); const saved = readPlan(n); assert.deepEqual(saved, n);
+    const dear = rollUp({ ...n, items: [{ ...i, price: 200 }] }); assert.deepEqual([dear.costs[0].total, leftOf(dear.items[0]), linked(dear.items[0]), attached(dear.items[0])], [30, 30, false, 85]);
+    assert.ok(leftOf({ ...i, split: [{ on: a.id, pct: 0, amount: 150 }] }) < 0);
+});
+test('an activity waits in the list without a milestone, and goes in and out of a phase with its milestone', () => {
+    const p = make(), a = { id: 'T-009', days: 4, overlap: false, milestone: '', code: '', name: 'Survey', note: '', owner: null, after: [], parts: [] }, n = readPlan(rollUp(scheduled({ ...p, activities: [...p.activities, a] }))), at = (x) => x.activities.find((y) => y.id === 'T-009');
+    assert.deepEqual([at(n).milestone, at(n).parts, at(n).days], ['', [], 4]); assert.ok(!planGaps(n, { startMonth: 1 }).some((g) => /Survey/.test(g))); assert.ok(planNotes(n).some((g) => /not in a milestone/.test(g)));
+    const cost = n.costs.find((c) => c.activity === 'T-009').id, paid = readPlan({ ...n, items: [{ id: 'I1', kind: 'service', name: 'Survey work', price: 10, parts: [{ phase: 'F1', qty: 1 }], split: [{ on: cost, pct: 100 }] }] }); assert.ok(planGaps(paid, { startMonth: 1 }).some((g) => /Survey: a milestone/.test(g)), 'cost needs a phase');
+    const m = rollUp(scheduled({ ...n, activities: n.activities.map((x) => (x.id === 'T-009' ? mapTo(n, x, 'K2') : x)) })); assert.deepEqual([at(m).parts[0].phase, at(m).parts[0].start, at(m).parts[0].end], ['F1', '2027-03-16', '2027-03-19']);
+    const o = rollUp(scheduled(unmap(m, 'K2'))); assert.deepEqual([o.controls.map((k) => k.id), at(o).milestone, at(o).parts], [['K1'], '', []]);
 });
