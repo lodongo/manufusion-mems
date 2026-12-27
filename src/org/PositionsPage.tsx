@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Briefcase, ChevronRight, Eye, Home, Pencil, Plus, ShieldCheck, Trash2, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
@@ -36,6 +36,12 @@ export interface RoleOption {
     permissions: number;
     effectivePermissions?: number;
     admin: boolean;
+}
+
+/** The education hint belongs to the currently selected universal role, never a stale result. */
+export function roleEducationHint(selected: { code: string } | undefined, known: Array<{ code: string; edu?: string }>, loaded: { code: string; edu?: string } | null | undefined): string {
+    if (!selected?.code) return '';
+    return known.find((role) => role.code === selected.code)?.edu || (loaded?.code === selected.code ? loaded.edu ?? '' : '');
 }
 
 interface PositionsData {
@@ -308,7 +314,7 @@ function RoleVacancyOverview({ role, units }: { role: Position; units: StaffingU
     </Card>;
 }
 
-function PositionForm({
+export function PositionForm({
     existing,
     parentCode,
     positions,
@@ -327,6 +333,8 @@ function PositionForm({
     onDone: () => void;
     onCancel: () => void;
 }) {
+    const formTop = useRef<HTMLDivElement>(null);
+    useEffect(() => { formTop.current?.scrollIntoView({ block: 'start', behavior: 'auto' }); }, []);
     const [title, setTitle] = useState(existing?.title ?? '');
     const [description, setDescription] = useState(existing?.description ?? '');
     const [parent, setParent] = useState(parentCode);
@@ -354,7 +362,7 @@ function PositionForm({
     const universal = useLoad(() => roleCall<{ groups: GroupRow[]; jobRoles: Array<{ code: string; places: Place[] }> }>('home'), []), [places, setPlaces] = useState<Array<{ code: string; name: string }> | null>(null), [placing, setPlacing] = useState(false);
     const known = universal.data?.jobRoles.find((x) => x.code === existing?.code)?.places ?? [], stands = places ?? known;
     const selectedUniversal = useLoad(() => stands[0]?.code ? roleCall<{ role: { code: string; edu: string } }>('profile', { code: stands[0].code, localOnly: true }) : Promise.resolve(null), [stands[0]?.code]);
-    const usual = known.find((x) => x.code === stands[0]?.code)?.edu || (selectedUniversal.data?.role.code === stands[0]?.code ? selectedUniversal.data.role.edu : '');
+    const usual = roleEducationHint(stands[0], known, selectedUniversal.data?.role);
     const [securityRoles, setSecurityRoles] = useState<string[]>(existing?.securityRoles ?? []);
     const [coreSkills,setCoreSkills]=useState<string[]>(existing?.coreSkills??[]);
     const [jobGradeByLegalEntity,setJobGradeByLegalEntity]=useState<Record<string,string>>(existing?.jobGradeByLegalEntity??{});
@@ -386,7 +394,7 @@ function PositionForm({
     };
 
     return (
-        <div className='space-y-4'>
+        <div ref={formTop} className='scroll-mt-20 space-y-4 pb-20'>
             <div className='flex items-center justify-between'>
                 <PageTitle title={existing ? `Edit ${existing.code}` : 'New job role'} subtitle={reportsTo ? `Reports to ${reportsTo.code} ${reportsTo.title}` : 'Top of the role structure'} />
                 <button onClick={onCancel} aria-label='Cancel' className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-700 text-slate-300'>
