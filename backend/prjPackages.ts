@@ -12,7 +12,7 @@ import { P, commit, entityOf, financeState, fxRate, leOf, mappingOf, post, roleA
 import { boughtFor, planLines, raiseForInvestment } from './investmentPurchases';
 import { ideaRules, nameOfUser, requireProjects } from './prjIdeas';
 import { lotPdf } from './lotPdf';
-import { placed, readPlan } from '../src/shared/projectPlan';
+import { itemOn, itemQty, placed, readPlan, splitOf } from '../src/shared/projectPlan';
 import { PACKAGE_STATUS, EQUIPMENT, lotBudget, byPhase, lotGaps, readLot, readSpec, sharesOf, scopeElsewhere, scopeLeft, shareCosts, type CostRow, type CostWay, type Lot, type PackageStatus, type ScopeItem, type SpecRow } from '../src/shared/projectIdeas';
 
 // ---------------------------------------------------------------------------
@@ -456,7 +456,7 @@ export const prjPackageRoutes = {
 async function planned(ctx: OrgContext, proj: Doc): Promise<Obj> {
     if (!isObj(proj.data.plan)) return { phases: [], planItems: [], planNeeded: proj.data.planNeeded === true };
     const { purchases, usedMoney } = await import('./prjTrail'), { roomsOf } = await import('./prjPlan'), plan = readPlan(proj.data.plan), list = await purchases(ctx.orgId, str(proj.data.currency), (id) => id === proj.id, isTest(proj.data)), used = usedMoney(list, (w, f) => `${plan.costs.find((c) => c.wbs === w.split('.')[0])?.id ?? ''}|${f || plan.phases[0]?.id}`), rooms = roomsOf(plan, used);
-    return { planNeeded: false, phases: plan.phases.map((f) => ({ id: f.id, name: f.name, status: f.status, start: f.start, end: f.end, milestones: rooms.filter((r) => r.phase === f.id && (r.money > 0 || r.used > 0)).map((r) => ({ wbs: plan.costs.find((c) => c.id === r.milestone)!.wbs, name: plan.costs.find((c) => c.id === r.milestone)!.name, left: r.left })) })), planItems: plan.items.filter(placed).flatMap((i) => i.parts.filter((q) => q.qty > 0).map((q) => ({ id: i.id, phase: q.phase, wbs: plan.costs.find((c) => c.id === i.milestone)!.wbs, kind: i.kind, category: i.category, subcategory: i.subcategory, name: i.name, note: i.note, qty: q.qty, uom: i.uom, budget: r2(q.qty * i.price), needed: plan.costs.find((c) => c.id === i.milestone)!.parts.find((x) => x.phase === q.phase)?.end ?? '' }))) };
+    return { planNeeded: false, phases: plan.phases.map((f) => ({ id: f.id, name: f.name, status: f.status, start: f.start, end: f.end, milestones: rooms.filter((r) => r.phase === f.id && (r.money > 0 || r.used > 0)).map((r) => ({ wbs: plan.costs.find((c) => c.id === r.milestone)!.wbs, name: plan.costs.find((c) => c.id === r.milestone)!.name, left: r.left })) })), planItems: plan.items.filter(placed).flatMap((i) => splitOf(i).flatMap((s) => { const c = plan.costs.find((x) => x.id === s.on), q = c?.parts[0], qty = Math.round(itemQty(i) * s.pct * 10) / 1000; return c && q && qty > 0 ? [{ id: i.id, phase: q.phase, wbs: c.wbs, kind: i.kind, category: i.category, subcategory: i.subcategory, name: i.name, note: i.note, qty, uom: i.uom, budget: itemOn(i, s.on), needed: q.end }] : []; })) };
 }
 /** A line with the phases that pay for it. */
 const paid = (lot: Lot, line: Obj): Obj => ({ ...line, shares: sharesOf(lot, line) });
