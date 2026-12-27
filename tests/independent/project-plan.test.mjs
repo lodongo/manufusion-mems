@@ -20,17 +20,25 @@ test('percentages always share the whole amount, to the last cent', () => {
 });
 test('a changed total keeps percentages, and typed amounts must be placed again', () => {
     const p = make(), a = settleCost({ ...p.costs[0], total: 200 }); assert.equal(unplaced(a), 0); assert.equal(Math.round(a.parts.reduce((s, x) => s + x.amount, 0) * 100) / 100, 200);
-    const b = settleCost({ ...p.costs[1], total: 1000 }); assert.equal(unplaced(b), 100); assert.ok(planGaps({ ...p, costs: [a, b] }, { startMonth: 1 }).length > 0);
+    const b = settleCost({ ...p.costs[1], how: 'amount', total: 1000 }); assert.equal(unplaced(b), 100); assert.ok(planGaps({ ...p, costs: [a, b] }, { startMonth: 1 }).length > 0);
 });
 test('moving a phase moves its open work by the same days and leaves finished work', () => {
     const p = make(), m = movePhase(p, 'F1', addDays('2027-01-01', 10), addDays('2027-06-30', 10)); assert.equal(m.delta, 10);
     assert.equal(m.plan.costs[1].parts[0].start, '2027-02-11'); assert.equal(m.plan.costs[2].parts[0].start, '2027-01-05'); assert.equal(m.plan.phases[1].start, '2027-07-01');
 });
-test('open work moves to another phase with the money not used yet, and each milestone stays in one phase', () => {
+test('open work moves to another phase; an activity with money used stays with its purchases', () => {
     const p = make(), n = moveOpen(p, 'F1', 'F2', (id) => (id === 'M2' ? 300 : 0)), one = (id) => { const c = n.costs.find((x) => x.id === id); assert.equal(c.parts.length, 1); return [c.parts[0].phase, c.total]; };
-    assert.equal(planTotal(n), planTotal(p)); assert.deepEqual([one('M1'), one('M2'), one('M3'), one('M4')], [['F2', 100], ['F1', 300], ['F1', 50], ['F2', 600]]); assert.equal(n.costs.find((c) => c.id === 'M4').name, 'Machines');
+    assert.equal(planTotal(n), planTotal(p)); assert.deepEqual([one('M1'), one('M2'), one('M3')], [['F2', 100], ['F1', 900], ['F1', 50]]);
     for (const c of n.costs) { assert.equal(unplaced(c), 0); const q = c.parts[0], f = n.phases.find((x) => x.id === q.phase); if (q.phase === 'F2') assert.ok(q.start >= f.start && q.end <= f.end); }
     assert.equal(milestoneProgress(n, n.costs[2], 'F1'), 100);
+});
+test('a milestone that carried money becomes an activity; money comes only from purchase lines', () => {
+    const p = make();
+    assert.deepEqual(p.activities.map((a) => a.name), ['Site work', 'Machines', 'Finished']); assert.deepEqual(p.costs.map((c) => [c.id, c.total]), [['M1', 100], ['M2', 900], ['M3', 50]]);
+    assert.deepEqual(p.items.map((i) => [i.milestone, i.price, /not yet itemised/.test(i.name)]), [['M1', 100, true], ['M2', 900, true], ['M3', 50, true]]);
+    assert.deepEqual(readPlan(p), p);
+    const more = readPlan({ ...p, items: [...p.items, { ...p.items[0], id: 'I9', price: 25 }] }); assert.equal(more.costs[0].total, 125);
+    assert.equal(readPlan({ ...p, costs: [{ ...p.costs[0], total: 5000 }, ...p.costs.slice(1)] }).costs[0].total, 100);
 });
 test('the first plan has a milestone in each phase, and names and money add up', () => {
     const { lists } = fromGithub(), rough = [{ name: 'Phase 1', start: '2027-01-01', finish: '2027-06-30', pct: 33.33 }, { name: 'Phase 2', start: '2027-07-01', finish: '2027-12-31', pct: 66.67 }];
