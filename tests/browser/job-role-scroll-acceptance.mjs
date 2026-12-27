@@ -23,6 +23,12 @@ async function mockApi(page, saves) {
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data) });
     });
 }
+async function choose(page, selector, label) {
+    await page.locator(selector).click();
+    const sheet = page.getByRole('dialog');
+    await sheet.getByRole('option', { name: label }).click();
+    await sheet.getByRole('button', { name: 'Confirm selection' }).click();
+}
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
 try {
     for (const theme of ['daylight', 'emerald']) for (const width of [360, 390, 768, 1280]) {
@@ -47,8 +53,8 @@ try {
             const dialog = page.getByRole('dialog'); await dialog.getByRole('checkbox', { name: /Fictional executive role/ }).click();
             await dialog.getByRole('button', { name: 'Use this role' }).click();
             await page.getByText('Usual for this universal role: Degree or higher.').waitFor();
-            await page.locator('#pos-job-grade-LE1').selectOption('JG09');
-            await page.locator('#pos-min-education').selectOption('BACHELOR');
+            await choose(page, '#pos-job-grade-LE1', /Grade 9.*Executive.*JG09/);
+            await choose(page, '#pos-min-education', /Bachelor degree.*Rank 5/);
             await Promise.all([page.waitForResponse(response => response.url().endsWith('/api/org/positions/save')), save.click()]);
             assert.equal(saves.length, 1); assert.deepEqual(saves[0].standardRoles, [place.code]);
             assert.equal(saves[0].jobGradeByLegalEntity.LE1, 'JG09'); assert.equal(saves[0].minEducation, 'BACHELOR');
