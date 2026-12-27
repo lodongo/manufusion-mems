@@ -26,7 +26,7 @@ export default function AssetCosts({ projectId }: { projectId: string }) {
     const cols: Array<Column<Cost>> = [
         { key: 'item', label: 'Cost', value: (c) => c.item, render: (c) => <span className='font-semibold text-ink'>{c.item}</span> }, { key: 'amount', label: 'Amount', type: 'number', value: (c) => c.amount, render: (c) => money(c.amount) },
         { key: 'way', label: 'Treatment', value: (c) => (c.done ? 'Done' : COST_WAY[of(c).way]), render: (c) => (c.done ? <Badge tone='brand'>Done</Badge> : <span className='text-ink'>{COST_WAY[of(c).way]}{of(c).tag ? `, ${of(c).tag}` : ''}</span>) },
-        { key: 'lot', label: 'Lot', value: (c) => c.lot }, { key: 'vendor', label: 'Supplier', value: (c) => c.vendor }, { key: 'date', label: 'Date', type: 'date', value: (c) => c.date }, { key: 'ref', label: 'Receipt', value: (c) => c.ref }, { key: 'po', label: 'Order', value: (c) => c.poId }, { key: 'gl', label: 'Account', value: (c) => `${c.glCode} ${c.glName}`.trim() },
+        { key: 'lot', label: 'Item', value: (c) => c.lot }, { key: 'vendor', label: 'Supplier', value: (c) => c.vendor }, { key: 'date', label: 'Date', type: 'date', value: (c) => c.date }, { key: 'ref', label: 'Receipt', value: (c) => c.ref }, { key: 'po', label: 'Order', value: (c) => c.poId }, { key: 'gl', label: 'Account', value: (c) => `${c.glCode} ${c.glName}`.trim() },
     ];
     return (
         <div className='space-y-3'>

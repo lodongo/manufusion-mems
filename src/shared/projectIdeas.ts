@@ -238,7 +238,10 @@ export type PackageStatus = 'draft' | 'technical_review' | 'sponsor_review' | 'r
 export const PACKAGE_STATUS: Record<PackageStatus, [string, 'brand' | 'warn' | 'danger' | 'muted']> = { draft: ['Draft', 'muted'], technical_review: ['Technical review', 'warn'], sponsor_review: ['With the sponsor', 'warn'], releasing: ['Being sent', 'warn'], released: ['With Procurement', 'brand'], cancelled: ['Cancelled', 'muted'] };
 export interface SpecRow { name: string; value: string; unit: string }
 export interface LotRfp { full: boolean; criteria: Criterion[]; qualification: string; submit: string; terms: string }
+export interface Share { wbs: string; phase: string; pct: number }
+/** One item of the request for proposal: it becomes its own order and its line items are the order lines. */
 export interface Lot {
+    kind: 'asset' | 'service'; categoryCode: string; /** How its money is split over the phases. */ alloc: 'full' | 'percent' | 'line'; shares: Share[];
     no: number; name: string; covers: string[]; turnkey: boolean; /** Its cost milestone, and the phase that pays for it. */ wbs: string; phase: string; form: string; method: string; completion: string; scope: string; exclusions: string; spec: SpecRow[]; standards: string; tests: string; documents: string; training: string; warranty: string; delivery: string;
     rfp: LotRfp; lines: Obj[]; requests: string[]; requirementId: string; problem: string;
 }
@@ -246,25 +249,48 @@ const rows = (raw: unknown): SpecRow[] => arr(raw).slice(0, 80).map((x) => ({ na
 export const readSpec = rows;
 export function readLot(raw: unknown, no: number): Lot {
     const o = obj(raw), f = obj(o.rfp);
+    const alloc = o.alloc === 'percent' || o.alloc === 'line' ? o.alloc : 'full', shares = alloc === 'percent' ? arr(o.shares).slice(0, 6).map((x) => ({ wbs: txt(x.wbs, 12), phase: txt(x.phase, 6), pct: r2(num(x.pct)) })) : [];
+    const first = alloc === 'percent' ? shares[0] : alloc === 'line' ? obj(arr(o.lines)[0]) : o;
     return {
-        no, name: txt(o.name, 120), covers: Array.from(new Set(Array.isArray(o.covers) ? o.covers.map((x) => txt(x, 8)) : [])), turnkey: o.turnkey === true, wbs: txt(o.wbs, 12), phase: txt(o.phase, 6), form: txt(o.form, 20), method: txt(o.method, 20), completion: DATE.test(txt(o.completion)) ? txt(o.completion) : '',
+        kind: o.kind === 'service' ? 'service' : 'asset', categoryCode: txt(o.categoryCode, 40), alloc, shares,
+        no, name: txt(o.name, 120), covers: Array.from(new Set(Array.isArray(o.covers) ? o.covers.map((x) => txt(x, 8)) : [])), turnkey: o.turnkey === true, wbs: txt(first?.wbs, 12), phase: txt(first?.phase, 6), form: txt(o.form, 20), method: txt(o.method, 20), completion: DATE.test(txt(o.completion)) ? txt(o.completion) : '',
         scope: txt(o.scope, 6000), exclusions: txt(o.exclusions, 2000), spec: rows(o.spec), standards: txt(o.standards, 2000), tests: txt(o.tests, 3000), documents: txt(o.documents, 2000), training: txt(o.training, 2000), warranty: txt(o.warranty, 1000), delivery: txt(o.delivery, 1000),
         rfp: { full: f.full === true, criteria: arr(f.criteria).slice(0, 15).map((c, i) => ({ code: txt(c.code, 12).toUpperCase().replace(/[^A-Z0-9_]/g, '') || `C${i + 1}`, label: txt(c.label, 80), weight: Math.round(num(c.weight)) })), qualification: txt(f.qualification, 3000), submit: txt(f.submit, 3000), terms: txt(f.terms, 3000) },
         lines: arr(o.lines).slice(0, 40), requests: Array.from(new Set(Array.isArray(o.requests) ? o.requests.map((x) => txt(x, 12)) : [])), requirementId: '', problem: '',
     };
+}
+/** The phases that pay for one line, with the part each pays. */
+export function sharesOf(l: Pick<Lot, 'alloc' | 'shares' | 'wbs' | 'phase'>, line: Record<string, unknown>): Share[] {
+    return l.alloc === 'percent' ? l.shares : l.alloc === 'line' ? [{ wbs: String(line.wbs ?? ''), phase: String(line.phase ?? ''), pct: 100 }] : [{ wbs: l.wbs, phase: l.phase, pct: 100 }];
+}
+/** An amount for each milestone and phase of these lines, in the order met. Lines carry `shares`, or one `wbs` and `phase`. */
+export function byPhase<T extends Record<string, unknown>>(lines: T[], amount: (l: T) => number, whole: { wbs: string; phase: string } = { wbs: '', phase: '' }): Array<{ wbs: string; phase: string; amount: number; lines: T[] }> {
+    const out = new Map<string, { wbs: string; phase: string; amount: number; lines: T[] }>();
+    for (const l of lines) {
+        const own = l.shares as Share[] | undefined, list = own?.length ? own : [{ wbs: String(l.wbs ?? '') || whole.wbs, phase: String(l.phase ?? '') || whole.phase, pct: 100 }], value = amount(l);
+        let left = r2(value);
+        list.forEach((s, i) => { const part = i === list.length - 1 ? left : r2((value * s.pct) / 100), k = `${s.wbs}|${s.phase}`, row = out.get(k) ?? { wbs: s.wbs, phase: s.phase, amount: 0, lines: [] }; left = r2(left - part); row.amount = r2(row.amount + part); row.lines.push(l); out.set(k, row); });
+    }
+    return [...out.values()];
 }
 export const lotBudget = (l: Pick<Lot, 'lines'>) => r2(l.lines.reduce((s, x) => s + (Number(x.budget) || 0), 0));
 export function lotGaps(l: Lot): string[] {
     const out: string[] = [], need = (ok: boolean, m: string) => { if (!ok) out.push(m); };
     need(l.name.length >= 5, 'a name of 5 characters or more');
     need(l.covers.length > 0, 'the work it covers');
-    need(!!l.wbs, 'its cost milestone');
+    need(!!l.categoryCode, 'its category');
+    if (l.alloc === 'percent') {
+        const sum = r2(l.shares.reduce((s, x) => s + x.pct, 0));
+        need(l.shares.length >= 2 && l.shares.every((x) => x.wbs && x.pct > 0) && sum === 100, `two or more phases that add up to 100% (now ${sum}%)`);
+        need(new Set(l.shares.map((x) => `${x.wbs}|${x.phase}`)).size === l.shares.length, 'each phase once');
+    } else if (l.alloc === 'line') need(l.lines.length > 0 && l.lines.every((x) => !!x.wbs), 'the phase of every line item');
+    else need(!!l.wbs, 'its phase');
     need(l.scope.length >= 30, 'the scope of work, in at least 30 characters');
     need(l.spec.filter((x) => x.name && x.value).length > 0 || l.requests.length > 0 || l.standards.length >= 20, 'technical specifications');
     need(l.tests.length >= 10, 'the tests and acceptance');
     need(!!l.form && !!l.method, 'the contract form and buying method');
     need(!!l.completion, 'the time for completion');
-    need(l.lines.length > 0, 'what to buy');
+    need(l.lines.length > 0, 'its line items');
     if (l.rfp.full) {
         const sum = l.rfp.criteria.reduce((s, c) => s + c.weight, 0);
         need(l.rfp.criteria.length >= 2 && l.rfp.criteria.every((c) => c.label.length >= 3) && sum === 100, `evaluation criteria that add up to 100 (now ${sum})`);

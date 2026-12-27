@@ -25,6 +25,11 @@ export async function lotPdf(x: { orgName: string; reference: string; project: s
     block('Scope of work', l.scope); block('Not included', l.exclusions);
     for (const a of x.assets) { head(`Equipment: ${a.name}, ${a.quantity}`); table(a.spec); if (a.notes.trim()) para(a.notes); }
     if (l.spec.length) { head('Technical specification'); table(l.spec); }
+    if (l.lines.length) { head('Line items'); l.lines.forEach((x, i) => {
+        para(`${i + 1}. ${String(x.requirement ?? '')}: ${String(x.quantity ?? '')} ${String(x.unit ?? '')}`, 10, 'bold');
+        if (x.entryName) para(String(x.entryName), 9.5, 'normal', SOFT);
+        table(((x.attributeView as Array<{ name: string; value: string; unit: string }> | undefined) ?? []).map((a) => ({ name: a.name, value: a.value, unit: a.unit })));
+    }); }
     block('Standards and codes', l.standards); block('Tests and acceptance', l.tests); block('Delivery and logistics', l.delivery); block('Documents to hand over', l.documents); block('Training', l.training); block('Warranty and support', l.warranty);
     head('Time and contract'); para(`Complete by ${l.completion}. Contract form: ${x.form}.`);
     if (l.rfp.full) { block('What a supplier must prove', l.rfp.qualification); block('What the proposal must contain', l.rfp.submit); block('Commercial terms', l.rfp.terms); head('How proposals are scored'); table(l.rfp.criteria.map((c) => ({ name: c.label, value: String(c.weight), unit: '%' }))); }

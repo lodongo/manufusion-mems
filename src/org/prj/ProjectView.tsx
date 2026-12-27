@@ -37,7 +37,7 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
     const tabs: Array<{ key: Tab; label: string }> = [
         { key: 'home', label: 'Dashboard' }, { key: 'plan', label: 'Phase plan' }, { key: 'overview', label: 'Steps and KPIs' }, { key: 'funding', label: 'Budget by year' }, { key: 'money', label: 'Project finance' }, ...(d.method === 'phases' ? [] : [{ key: 'sprints' as const, label: 'Sprints' }]),
         { key: 'actions', label: `Action tracker (${count(['action'])})` },
-        { key: 'charter', label: 'Charter & team' }, { key: 'schedule', label: 'Schedule and baselines' }, { key: 'scope', label: 'Scope packages' }, { key: 'tenders', label: 'Buying & tenders' }, { key: 'assetcosts', label: 'Asset costs' },
+        { key: 'charter', label: 'Charter & team' }, { key: 'schedule', label: 'Schedule and baselines' }, { key: 'scope', label: 'Request for proposal' }, { key: 'tenders', label: 'Buying & tenders' }, { key: 'assetcosts', label: 'Asset costs' },
         ...(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).map((g) => ({ key: g as Tab, label: `${GROUPS[g]} (${count(GROUP_TYPES(g))})` })),
         { key: 'performance', label: 'Performance & scorecards' }, { key: 'versions', label: `Versions (v${p.version})` },
     ];

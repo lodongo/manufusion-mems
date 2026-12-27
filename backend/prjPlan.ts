@@ -1,3 +1,4 @@
+import { byPhase } from '../src/shared/projectIdeas';
 import { HttpError, commitChecked, getDoc, isObj, listDocs, nowIso, rateLimit, str, writeDoc, type Doc, type Fields } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
@@ -139,14 +140,14 @@ export async function needPlan(orgId: string, currency: string, proj: Doc, asks:
 export async function needPlanPrice(orgId: string, currency: string, order: Doc): Promise<void> {
     const all = objs(order.data.lines), goods = all.reduce((s, l) => s + (Number(l.total) || 0), 0) || 1, rate = (Number(order.data.baseTotal) || 0) / goods, by = new Map<string, Map<string, Ask>>();
     if (isTest(order.data)) return;
-    for (const l of all) { const inv = o(l.investment); if (str(inv.kind) !== 'project') continue; const m = by.get(str(inv.id)) ?? new Map<string, Ask>(), k = `${str(inv.wbs)}|${str(inv.phase)}`, a = m.get(k) ?? { wbs: str(inv.wbs), phase: str(inv.phase), amount: 0, lines: [], name: 'This order' }; a.amount = r2(a.amount + (Number(l.total) || 0) * rate); m.set(k, a); by.set(str(inv.id), m); }
+    for (const l of all) { const inv = o(l.investment); if (str(inv.kind) !== 'project') continue; const m = by.get(str(inv.id)) ?? new Map<string, Ask>(); for (const q of byPhase([inv], () => (Number(l.total) || 0) * rate)) { const k = `${q.wbs}|${q.phase}`, a = m.get(k) ?? { wbs: q.wbs, phase: q.phase, amount: 0, lines: [], name: 'This order' }; a.amount = r2(a.amount + q.amount); m.set(k, a); } by.set(str(inv.id), m); }
     for (const [id, m] of by) { const proj = await getDoc(`${root(orgId)}/prj_projects/${id}`); if (proj) await needPlan(orgId, currency, proj, [...m.values()], { order: order.id }, true); }
 }
 
 // ----- What a phase still needs before it closes -----
 
 export function closeGaps(plan: Plan, f: Phase, buys: Purchase[]): string[] {
-    const out: string[] = [], home = homeOf(plan), mine = buys.filter((b) => home(b.milestone, b.phase).endsWith(`|${f.id}`)), last = plan.phases.every((x) => x.id === f.id || x.status === 'closed');
+    const out: string[] = [], home = homeOf(plan), mine = buys.filter((b) => (b.split?.length ? b.split : [b]).some((q) => home(q.milestone, q.phase).endsWith(`|${f.id}`))), last = plan.phases.every((x) => x.id === f.id || x.status === 'closed');
     for (const c of plan.costs) if (partOf(c, f.id) && milestoneProgress(plan, c, f.id) < 100) out.push(`${c.name} is ${milestoneProgress(plan, c, f.id)}% done`);
     for (const k of plan.controls.filter((x) => x.phase === f.id && !x.done && !x.step && !(last && x.check === 'closeout'))) out.push(`${k.name} is not reached`);
     const open = mine.filter((b) => b.step !== ''); if (open.length) out.push(`${open.length} purchase(s) are not received and paid`);

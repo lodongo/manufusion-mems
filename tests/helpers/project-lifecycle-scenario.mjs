@@ -300,17 +300,18 @@ await assert.rejects(() => as('plan', 'ASSET', { id: ar, classCode: cls.code, sp
 const plan = await as('plan', 'ASSET', { id: ar, classCode: cls.code, spec: [{ name: 'Capacity', value: '1000', unit: 'nuts per hour' }], notes: '' });
 assert.equal(plan.tags.length, 2); assert.deepEqual([get('assets/' + plan.tags[0]).status, get('assets/' + plan.tags[0]).project.id], ['planned', pid]);
 
-// ----- The package: complete, reviewed, released, one requirement for each lot -----
-const lot = (more) => ({ covers: [], wbs: '2', phase: 'F1', form: 'PCF-007', method: 'PPM-003', completion: d(120), scope: 'Supply as described in the specification', spec: [{ name: 'Voltage', value: '400', unit: 'V' }], tests: 'Test at the factory and on site', lines: [], requests: [], ...more });
+// ----- The package: complete, reviewed, released, one requirement, one request for proposal -----
+const lot = (more) => ({ kind: 'service', categoryCode: svc('x', 1).categoryCode, covers: [], wbs: '2', phase: 'F1', form: 'PCF-007', method: 'PPM-003', completion: d(120), scope: 'Supply as described in the specification', spec: [{ name: 'Voltage', value: '400', unit: 'V' }], tests: 'Test at the factory and on site', lines: [], requests: [], ...more });
 const svc = (what, budget) => ({ ...study[0], requirement: what, budget, dateRequired: d(100) });
 const press = { type: 'asset', categoryCode: 'PLT', subcategoryCode: 'PUMP', source: 'description', requirement: 'Nut press', technical: '', quantity: 2, uomCode: unit.code, dateRequired: d(100), urgency: 'medium', budget: 600_000, request: 'AR-01' };
-const lots = [lot({ name: 'Nut presses', covers: ['SL1', 'SL3', 'SL5', 'SL6', 'SH4', 'SH5'], requests: ['AR-01'], lines: [press], rfp: { full: true, criteria: [{ code: 'SPEC', label: 'Meets the specification', weight: 60 }, { code: 'PLAN', label: 'Delivery plan', weight: 40 }], qualification: 'Three similar machines sold', submit: 'Drawings and test plan' } }),
+const lots = [lot({ kind: 'asset', categoryCode: 'PLT', name: 'Nut presses', covers: ['SL1', 'SL3', 'SL5', 'SL6', 'SH4', 'SH5'], requests: ['AR-01'], lines: [press] }),
     lot({ name: 'Shipping and installation', covers: ['SL4', 'SL7', 'SI2', 'SI3', 'SI4', 'SH1', 'SH2'], wbs: '4', lines: [svc('Ship and install the presses', 250_000)] }), lot({ name: 'Operator training', covers: ['SH3'], wbs: '5', lines: [svc('Train the operators', 80_000)] })];
+const offer = { method: 'PPM-003', rfp: { full: true, criteria: [{ code: 'SPEC', label: 'Meets the specification', weight: 60 }, { code: 'PLAN', label: 'Delivery plan', weight: 40 }], qualification: 'Three similar machines sold', submit: 'Drawings and test plan' } };
 const notNeeded = Object.fromEntries(['DE1', 'DE2', 'DE3', 'DE4', 'SL2', 'SI1', 'SI5', 'SI6', 'SI7'].map((c) => [c, 'Not in this project']));
-await assert.rejects(() => pk('save', 'CLERK', { projectId: pid, title: 'Complete scope', lots, notNeeded }), /project team/);
-const { id: kid } = await pk('save', 'OWNER', { projectId: pid, title: 'Complete scope', lots, notNeeded: {} }), K = () => get('prj_packages/' + kid);
+await assert.rejects(() => pk('save', 'CLERK', { projectId: pid, title: 'Complete scope', ...offer, lots, notNeeded }), /project team/);
+const { id: kid } = await pk('save', 'OWNER', { projectId: pid, title: 'Complete scope', ...offer, lots, notNeeded: {} }), K = () => get('prj_packages/' + kid);
 await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true }), /say why they are not needed: Surveys/);
-await pk('save', 'OWNER', { projectId: pid, id: kid, title: 'Complete scope', lots: K().lots, notNeeded });
+await pk('save', 'OWNER', { projectId: pid, id: kid, title: 'Complete scope', ...offer, lots: K().lots, notNeeded });
 await pk('file', 'OWNER', { id: kid, lot: 1, name: 'drawing.pdf', type: 'application/pdf', data: 'data:application/pdf;base64,JVBERi0xLjQK' });
 assert.ok((await pk('preview', 'OWNER', { id: kid, lot: 1 })).data.length > 2000);
 // ----- The phase plan: rough from the case, completed by the project manager, approved by the sponsor with the reserve -----
@@ -332,28 +333,29 @@ await pl('decide', 'SPON', { id: pid, action: 'approve', confirm: true }); asser
 await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true }), /ANN has not accepted/);
 await assert.rejects(() => pl('act', 'BEN', { id: pid, phase: 'F1', action: 'accept', confirm: true }), /not found|Waits for/); await pl('act', 'ANN', { id: pid, phase: 'F1', action: 'accept', confirm: true }); assert.equal(PL().phases[0].owner.manager.status, 'asked'); await pl('act', 'HEAD', { id: pid, phase: 'F1', action: 'accept', confirm: true }); assert.equal(PL().phases[0].owner.manager.status, 'accepted');
 // What the plan does not carry is not bought.
-{ const other = K().lots; await pk('save', 'OWNER', { projectId: pid, id: kid, title: 'Complete scope', lots: other.map((l) => (l.no === 3 ? { ...l, lines: [{ ...l.lines[0], budget: 90_000 }] } : l)), notNeeded }); await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true }), /needs 90,000 and .* has 80,000 left/);
-  await pk('save', 'OWNER', { projectId: pid, id: kid, title: 'Complete scope', lots: other.map((l) => (l.no === 3 ? { ...l, wbs: '1' } : l)), notNeeded }); await pk('save', 'OWNER', { projectId: pid, id: kid, title: 'Complete scope', lots: other, notNeeded }); }
+{ const other = K().lots; await pk('save', 'OWNER', { projectId: pid, id: kid, title: 'Complete scope', ...offer, lots: other.map((l) => (l.no === 3 ? { ...l, lines: [{ ...l.lines[0], budget: 90_000 }] } : l)), notNeeded }); await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true }), /needs 90,000 and .* has 80,000 left/);
+  await pk('save', 'OWNER', { projectId: pid, id: kid, title: 'Complete scope', ...offer, lots: other.map((l) => (l.no === 3 ? { ...l, wbs: '1' } : l)), notNeeded }); await pk('save', 'OWNER', { projectId: pid, id: kid, title: 'Complete scope', ...offer, lots: other, notNeeded }); }
 await pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true });
 await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'technical_ok', confirm: true, note: text }), /technical reviewer/); await assert.rejects(() => pk('act', 'SPON', { id: kid, action: 'release', confirm: true }), /technical reviewer/);
 await assert.rejects(() => as('plan', 'ASSET', { id: ar, spec: [], notes: text }), /no longer changes/);
 await pk('act', 'TECH', { id: kid, action: 'technical_ok', confirm: true, note: text });
 const out = await pk('act', 'SPON', { id: kid, action: 'release', confirm: true, contingency: true });
-assert.deepEqual([out.sent.length, out.problems], [3, []]); assert.equal(K().status, 'released'); assert.equal(await projectRoom(org, pid, ''), 0);
-const main = R(out.sent[0]); assert.deepEqual([main.status, main.source, main.investment.package, main.lines[0].investment.assets, main.attachments.length, main.rfpDraft.criteria.length], ['approved', 'project', kid, plan.tags, 2, 2]);
-await pk('act', 'SPON', { id: kid, action: 'release', confirm: true }).catch(() => undefined); assert.equal((await listDocs(r + '/procurement_requirements')).length, 4, 'nothing is sent twice');
+assert.deepEqual([out.sent.length, out.problems], [1, []]); assert.equal(K().status, 'released'); assert.equal(await projectRoom(org, pid, ''), 0);
+const main = R(out.sent[0]); assert.deepEqual([main.status, main.source, main.investment.package, main.lines[0].investment.assets, main.attachments.length, main.rfpDraft.criteria.length, main.lines.map((l) => [l.no, l.investment.lot])], ['approved', 'project', kid, plan.tags, 4, 2, [[10, 1], [20, 2], [30, 3]]]);
+await pk('act', 'SPON', { id: kid, action: 'release', confirm: true }).catch(() => undefined); assert.equal((await listDocs(r + '/procurement_requirements')).length, 2, 'nothing is sent twice');
 seed(`${r}/procurement_requirements/${out.sent[0]}`, { ...main, status: 'acknowledged' });
-const qtn = get('procurement_quotations/' + (await call('procurement/quotes/create', 'BUYER', { requirementId: out.sent[0], lineNos: [10] })).id);
-assert.deepEqual([qtn.rfp.criteria.length, qtn.documents.length], [2, 2], 'the proposal and the specification go on to the suppliers');
+await assert.rejects(() => call('procurement/quotes/create', 'BUYER', { requirementId: out.sent[0], lineNos: [10] }), /one request for proposal/);
+const qtn = get('procurement_quotations/' + (await call('procurement/quotes/create', 'BUYER', { requirementId: out.sent[0], lineNos: [10, 20, 30] })).id);
+assert.deepEqual([qtn.rfp.criteria.length, qtn.documents.length], [2, 4], 'the proposal and the specification go on to the suppliers');
 
 // ----- Received, registered as the planned asset, and the project costs shared -----
 seed(r + '/fin_entities/LE01', { status: 'active', functionalCurrency: 'KES' }); const fy = new Date().getUTCFullYear();
 seed(`${r}/fin_years/LE01_${fy}`, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: fy + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: fy + '-12-31', status: 'open' }] });
 seed(r + '/fin_mapping/LE01', { ...get('fin_mapping/LE01'), roles: { GRIR: '2150', INVENTORY: '1500', ASSET_CLEARING: '1590', FIXED_ASSET: '1500' } });
-const line = (reqId) => R(reqId).lines[0], po = (n, reqId, total, more) => seed(`${r}/procurement_orders/PO0000000${n}-V1`, { number: 'PO0000000' + n, status: 'full', vendorId: 'V1', vendorName: 'Supplier', currency: 'KES', total, grandTotal: total, baseTotal: total, lines: [{ ...line(reqId), requirementId: reqId, quantity: more.qty, netUnitPrice: total / more.qty, total, receivedQty: more.qty, glCode: more.gl, costCenterId: 'CC01' }], ...more.rest });
+const po = (n, reqId, total, more) => seed(`${r}/procurement_orders/PO0000000${n}-V1`, { number: 'PO0000000' + n, status: 'full', vendorId: 'V1', vendorName: 'Supplier', currency: 'KES', total, grandTotal: total, baseTotal: total, lines: [{ ...R(reqId).lines[n - 1], no: 10, requirementLineNo: n * 10, requirementId: reqId, quantity: more.qty, netUnitPrice: total / more.qty, total, receivedQty: more.qty, glCode: more.gl, costCenterId: 'CC01' }], ...more.rest });
 po(1, out.sent[0], 600_000, { qty: 2, gl: '', rest: { deliveries: [{ id: 'D1', recNo: 'REC1', status: 'posted', date: d(0), lines: [{ no: 10, qty: 2 }], posted: [{ no: 10, leId: 'LE01', qty: 2, value: 600_000 }], rates: { LE01: 1 } }] } });
-po(2, out.sent[1], 240_000, { qty: 1, gl: '6100', rest: { deliveries: [{ id: 'D1', recNo: 'REC2', kind: 'service', status: 'posted', date: d(0), lines: [{ no: 10, qty: 1 }] }], receipts: [{ id: 'S1', recNo: 'REC2', status: 'accepted', lines: [{ no: 10, qty: 1, amount: 240_000 }] }] } });
-po(3, out.sent[2], 80_000, { qty: 1, gl: '6100', rest: { deliveries: [{ id: 'D1', recNo: 'REC3', kind: 'service', status: 'posted', date: d(0), lines: [{ no: 10, qty: 1 }] }], receipts: [{ id: 'S1', recNo: 'REC3', status: 'accepted', lines: [{ no: 10, qty: 1, amount: 80_000 }] }] } });
+po(2, out.sent[0], 240_000, { qty: 1, gl: '6100', rest: { deliveries: [{ id: 'D1', recNo: 'REC2', kind: 'service', status: 'posted', date: d(0), lines: [{ no: 10, qty: 1 }] }], receipts: [{ id: 'S1', recNo: 'REC2', status: 'accepted', lines: [{ no: 10, qty: 1, amount: 240_000 }] }] } });
+po(3, out.sent[0], 80_000, { qty: 1, gl: '6100', rest: { deliveries: [{ id: 'D1', recNo: 'REC3', kind: 'service', status: 'posted', date: d(0), lines: [{ no: 10, qty: 1 }] }], receipts: [{ id: 'S1', recNo: 'REC3', status: 'accepted', lines: [{ no: 10, qty: 1, amount: 80_000 }] }] } });
 const rec = 'PO00000001__REC1__10', reg = await call('ast/received/register', 'ASSET', { id: rec, count: 2, classCode: cls.code, name: 'Press' });
 assert.deepEqual(reg.tags, plan.tags, 'the planned assets keep their numbers'); assert.equal(get('assets/' + plan.tags[0]).status, 'draft');
 assert.equal((await projectReady(org, pid)).assetsReady, false);

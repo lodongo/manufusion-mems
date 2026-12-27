@@ -173,7 +173,10 @@ async function needProjectRoom(ctx: OrgContext, id: string, d: Obj, lines: Obj[]
     if (ask > room + 0.005) throw new HttpError(409, `This asks for ${ask.toLocaleString('en-US')} and project ${str(inv.id)} has ${room.toLocaleString('en-US')} left. Raise a change request on the project first.`);
     if (!rooms!.hasBudget) throw new HttpError(409, (await import('./prjBudget')).NOT_FUNDED);
     const proj = await getDoc(`organizations/${ctx.orgId}/prj_projects/${str(inv.id)}`);
-    if (proj) await (await import('./prjPlan')).needPlan(ctx.orgId, str(proj.data.currency), proj, [{ wbs: str(inv.wbs), phase: str(inv.phase), amount: ask, lines, name: str(d.title) || 'This requirement' }], { requirement: id });
+    if (proj) {
+        const { byPhase } = await import('../src/shared/projectIdeas'), asks = byPhase(lines.map((l) => ({ ...l, ...object(l.investment) })), (l) => numOf((l as Obj).budget) ?? 0, { wbs: str(inv.wbs), phase: str(inv.phase) });
+        await (await import('./prjPlan')).needPlan(ctx.orgId, str(proj.data.currency), proj, asks.map((q) => ({ ...q, name: str(d.title) || 'This requirement' })), { requirement: id });
+    }
     if (ask > rooms!.funded + 0.005) throw new HttpError(409, `This asks for ${ask.toLocaleString('en-US')} and ${rooms!.funded.toLocaleString('en-US')} of the yearly budget is released to project ${str(inv.id)} now. Ask for an early release in Projects › Budget.`);
 }
 
@@ -277,6 +280,10 @@ function row(d: Obj, id: string, now: Now) {
 async function specOf(type: LineKind, code: string): Promise<ItemSpec | null> {
     if (type === 'asset') return assetClassSpec(code);
     return catalogItemSpec(type === 'material' ? 'materials' : 'services', code);
+}
+/** True when the catalogue holds entries for this subcategory, so a project line must pick one and give its attributes. */
+export async function catalogueNeeded(type: LineKind, categoryCode: string, subcategoryCode: string): Promise<boolean> {
+    return !!(await treeOf(type, categoryCode, subcategoryCode))?.items.length;
 }
 async function treeOf(type: LineKind, categoryCode: string, subcategoryCode: string): Promise<TreeOut | null> {
     if (type === 'asset') return assetClassTree(categoryCode, subcategoryCode);

@@ -152,7 +152,7 @@ interface Trail {
     requisitions: TrailDoc[];
     orders: Array<TrailDoc & { poType: string; received: boolean; servicesAccepted: number; servicesWaiting: number }>;
 }
-interface Attr {
+export interface Attr {
     code: string;
     name: string;
     dataType: string;
@@ -506,7 +506,7 @@ export function GlPicker({ costCenterId, code, name, onChange, categoryCode = ''
 
 // ----- One technical attribute -----
 
-function AttrInput({ a, value, onChange }: { a: Attr; value: unknown; onChange: (v: unknown) => void }) {
+export function AttrInput({ a, value, onChange }: { a: Attr; value: unknown; onChange: (v: unknown) => void }) {
     const id = `attr-${a.code}`;
     const label = `${a.name}${a.required ? ' * (required)' : ''}${a.unit ? ` (${a.unit})` : ''}`;
     // Plain guidance from the catalogue (where to find the value), so nobody has to guess.

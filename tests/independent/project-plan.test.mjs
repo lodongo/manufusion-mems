@@ -46,3 +46,11 @@ test('more money than approved needs the chart of authority; new dates need the 
     const c = changeOf(p, more, 1050); assert.equal(c.level, 'authority'); assert.equal(c.over, 1000);
     assert.equal(changeOf(p, movePhase(p, 'F1', '2027-01-11', '2027-07-10').plan, 5000).level, 'sponsor');
 });
+
+test('an item split by percentage pays each phase its part, to the cent', async () => {
+    const { byPhase, sharesOf } = await import('../../src/shared/projectIdeas.ts');
+    const item = { alloc: 'percent', shares: [{ wbs: '1', phase: 'F1', pct: 33.33 }, { wbs: '2', phase: 'F2', pct: 66.67 }], wbs: '1', phase: 'F1' };
+    const out = byPhase([{ budget: 100.01, shares: sharesOf(item, {}) }], (l) => l.budget);
+    assert.deepEqual(out.map((x) => [x.phase, x.amount]), [['F1', 33.33], ['F2', 66.68]]);
+    assert.deepEqual(sharesOf({ ...item, alloc: 'line' }, { wbs: '2', phase: 'F2' }), [{ wbs: '2', phase: 'F2', pct: 100 }]);
+});

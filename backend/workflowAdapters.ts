@@ -834,7 +834,7 @@ const prjBudgets: Adapter = {
     },
 };
 const prjPackages: Adapter = {
-    key: 'prj.package', module: 'Projects', label: 'Project scope package', ...PRJ_LINK,
+    key: 'prj.package', module: 'Projects', label: 'Project request for proposal', ...PRJ_LINK,
     collection: (org) => `${root(org)}/prj_packages`, statuses: ['draft', 'technical_review', 'sponsor_review', 'releasing'],
     routes: /^org\.prj\.packages/,
     ref: (id) => id.replace('__', ' '), title: (id, d) => `${str(d.projectName)}: ${str(d.title)}`,
@@ -842,7 +842,7 @@ const prjPackages: Adapter = {
     async stage(env, id, d) {
         const s = str(d.status), proj = await getDoc(`${root(env.orgId)}/prj_projects/${str(d.projectId)}`);
         if (!proj || (s === 'draft' && !str(d.returnReason))) return null;
-        const details = [{ label: 'Project', value: `${proj.id} ${str(proj.data.name)}` }, { label: 'Lots', value: String(objs(d.lots).length) }];
+        const details = [{ label: 'Project', value: `${proj.id} ${str(proj.data.name)}` }, { label: 'Items', value: String(objs(d.lots).length) }];
         if (s === 'draft') return stage(`returned|${short(str(d.returnReason))}`, 'Correct the returned package', only(env, str(o(proj.data.manager).uid), str(d.createdBy)), { details });
         const { packageTurn } = await import('./prjPackages');
         return stage(`${s}|${str(d.submittedAt)}`, s === 'technical_review' ? 'Review the specifications and proposal drafts' : s === 'releasing' ? 'Finish sending the package to Procurement' : 'Release the package to Procurement', rule(env, async (p) => !!packageTurn(p.ctx, d, proj.data, await env.at(p, 'PRJ.technical', str(proj.data.nodeId))).turn), { details });
