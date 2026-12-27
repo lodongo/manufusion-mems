@@ -18,7 +18,7 @@ import { STEP_KEYS, purchases, usedMoney, withTurns, type Purchase } from './prj
 import { asMethod, phasesFor } from '../src/shared/projectMethod';
 import { ITEM_KIND } from '../src/shared/projectItems';
 import { yearLabel, yearOf } from '../src/shared/projectBudget';
-import { carry, changeOf, closedTouched, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan } from '../src/shared/projectPlan';
+import { carry, changeOf, closedTouched, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, rollUp, scheduled, splitOf, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan } from '../src/shared/projectPlan';
 
 // ---------------------------------------------------------------------------
 // The plan of a project: phases, milestones, activities, purchase lines and their money.
@@ -127,7 +127,7 @@ export async function needPlan(orgId: string, currency: string, proj: Doc, asks:
         if (priceOnly) continue;
         if (f.status === 'closed') out.push(`${f.name} is closed`);
         if (!accepted(f)) out.push(`${f.owner?.name || 'The person responsible'} has not accepted ${f.name} yet`);
-        for (const l of a.lines) { const kind = str(l.type), hit = plan.items.some((i) => i.kind === kind && i.category === str(l.categoryCode) && (!str(l.subcategoryCode) || i.subcategory === str(l.subcategoryCode)) && i.milestone === c.id && i.parts.some((y) => y.phase === f.id && y.qty > 0)); if (!hit) out.push(`${str(l.requirement) || a.name}: no purchase line for this ${ITEM_KIND[kind as keyof typeof ITEM_KIND]?.toLowerCase() ?? 'kind'} category is planned under ${c.name} in ${f.name}`); }
+        for (const l of a.lines) { const kind = str(l.type), hit = plan.items.some((i) => i.kind === kind && i.category === str(l.categoryCode) && (!str(l.subcategoryCode) || i.subcategory === str(l.subcategoryCode)) && splitOf(i).some((y) => y.on === c.id)); if (!hit) out.push(`${str(l.requirement) || a.name}: no purchase line for this ${ITEM_KIND[kind as keyof typeof ITEM_KIND]?.toLowerCase() ?? 'kind'} category is planned under ${c.name} in ${f.name}`); }
     }
     // Money of a later year is spent now only when it is there and no other phase of this year needs it.
     if (!priceOnly) {
@@ -212,7 +212,7 @@ export const prjPlanRoutes = {
             const rt = await rights(ctx, x.p); if (phase ? !x.mine.includes(phase) && !x.alone : !x.isLead && !(ctx.testMode === true && rt.manage)) throw new HttpError(403, phase ? 'Only the person responsible for this phase changes it.' : 'Only the project manager writes the plan.');
             if (str(x.p.status) !== 'active') throw new HttpError(409, 'The project is not active.');
             if (OPEN.includes(s)) throw new HttpError(409, 'This plan is with its approver. Take it back first.');
-            const next = readPlan(ctx.body.plan); try { settlePlan(x.lists.lists, next, x.plan); } catch (e) { return bad(e); }
+            const said = readPlan(ctx.body.plan), next = rollUp(scheduled(said, phase)); try { settlePlan(x.lists.lists, next, x.plan); } catch (e) { return bad(e); }
             const touched = x.written ? closedTouched(x.plan, next) || (phase ? outsidePhase(x.plan, next, phase) : '') : ''; if (touched) throw new HttpError(409, touched);
             const keep = s === 'returned';
             await save(ctx, key, prior, { status: keep ? 'returned' : 'draft', phase, plan: { ...next, rev: x.plan.rev } as unknown as Fields, baseRev: x.plan.rev, by: ctx.uid, byName: nameOfUser(ctx.me), ...(keep ? {} : { steps: [], returned: null, returnReason: '' }) }, 'plan saved', `${next.phases.length} phases, ${next.costs.length + next.controls.length} milestones, ${next.activities.length} activities, ${next.items.length} purchase lines`, x.p);
