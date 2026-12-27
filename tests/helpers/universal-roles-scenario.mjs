@@ -14,7 +14,7 @@ const PERMS = { ADM: ['ADM.structure', 'ADM.users'], ADM2: ['ADM.structure'], HR
 for (const u of Object.keys(PERMS)) seed('users/' + u, { orgId: org, firstName: u, email: u + '@x.test', status: 'active', assignments: [{ type: 'primary', nodeId: u === 'OP2' ? 'CC-LE02' : 'CC-LE01', positionCode: u.startsWith('OP') ? 'ROL_000001' : 'ROL_000002' }] });
 seed(r + '/positions/ROL_000001', { title: 'Machine Operator', parentCode: '', operatingLevel: 'cost_center', securityRoles: ['org_user'] }); seed(r + '/positions/ROL_000002', { title: 'HR Manager', parentCode: '', operatingLevel: '', securityRoles: ['org_user'] }); seed(r + '/positions/ROL_000003', { title: 'Welder', parentCode: '', operatingLevel: '', securityRoles: ['org_user'] });
 seed(r + '/roles/org_user', { name: 'User', permissions: [] });
-const routes = { ...roleCatalogRoutes, ...positionRoutes }, ctx = (uid, body = {}) => ({ uid, orgId: org, role: 'x', testMode: false, bypassed: [], org: snapshot(r), me: snapshot('users/' + uid), permissions: PERMS[uid], directPermissions: PERMS[uid], actor: { uid, email: uid }, meta: {}, body }), call = (p, uid, body) => routes['POST /api/org/' + p][0](ctx(uid, body)), sr = (p, uid, body) => call((uid === 'HR1' && ['home', 'list', 'table', 'history', 'profile', 'profiles', 'guide', 'assessment'].includes(p) ? 'hr/' : '') + 'standard-roles/' + p, uid, body), home = () => sr('home', 'ADM');
+const routes = { ...roleCatalogRoutes, ...positionRoutes }, ctx = (uid, body = {}) => ({ uid, orgId: org, role: 'x', testMode: false, bypassed: [], org: snapshot(r), me: snapshot('users/' + uid), permissions: PERMS[uid], directPermissions: PERMS[uid], actor: { uid, email: uid }, meta: {}, body }), call = (p, uid, body) => routes['POST /api/org/' + p][0](ctx(uid, body)), sr = (p, uid, body) => call((uid === 'HR1' && ['home', 'list', 'table', 'history', 'profile', 'profiles', 'guide', 'assessment', 'directory'].includes(p) ? 'hr/' : '') + 'standard-roles/' + p, uid, body), home = () => sr('home', 'ADM');
 
 // The first reader brings the GitHub release into the database, once.
 const m = await masterRoles(); assert.ok(m.roles.length > 3600); assert.equal(m.version, 1); assert.equal((await listDocs('hr_role_catalog/index/changes')).length, 1); await masterRoles(true); assert.equal((await listDocs('hr_role_catalog/index/changes')).length, 1);
@@ -72,4 +72,71 @@ await roleAdmin.saveProfile(staff({ action: 'save', code: made.code, version: pv
 // MEMS Admin changes the library: every role shows it, the history keeps both texts and the next release waits beside it.
 const lb = await roleAdmin.library(staff({ kind: 'themes' })), s1 = lb.rows.find((x) => x.key === 'S1'), save = (b) => roleAdmin.saveLibrary(staff({ action: 'save', kind: 'themes', key: 'S1', version: lb.version, ...b })); await assert.rejects(() => save({ entry: { title: s1.title, f: s1.f } }), /Nothing has changed/); await assert.rejects(() => save({ entry: { title: s1.title, f: { ...s1.f, a: s1.f.a.slice(0, 4) } } }), /at least 5/); await assert.rejects(() => save({ kind: 'constructor', entry: {} }), /not found/);
 await save({ entry: { title: 'Find hazards first', f: s1.f } }); assert.equal((await sr('guide', 'HR1', { code: '7233-018', item: 'S01' })).title, 'Find hazards first'); await assert.rejects(() => save({ entry: { title: 'Again and again', f: s1.f } }), /Someone else/); const inDb = JSON.parse(snapshot('hr_role_library/themes').data.entries).S1; assert.equal(mergeLibrary({ S1: inDb }, { S1: { ...s1, title: 'New in GitHub' } }).offered, 1); assert.ok((await roleAdmin.history(staff({ code: 'S1' }))).changes.some((c) => c.action === 'library_save' && c.before.title === s1.title));
+
+// The responsibility directory contains the actual adopted roles and respects both permissions and pagination.
+const selected = await sr('directory', 'ADM', { scope: 'selected', limit: 1 });
+assert.equal(selected.rows.length, 1); assert.ok(selected.total >= 3); assert.equal(selected.organization, 'Group');
+const nextPage = await sr('directory', 'ADM', { scope: 'selected', limit: 1, offset: selected.next, version: selected.version, masterVersion: selected.masterVersion, positionVersion: selected.positionVersion });
+assert.notEqual(nextPage.rows[0].code, selected.rows[0].code);
+await assert.rejects(() => sr('directory', 'ADM', { scope: 'selected', version: selected.version + 1 }), /changed/);
+await assert.rejects(() => sr('directory', 'ADM', { scope: 'selected', positionVersion: 'stale' }), /changed/);
+await assert.rejects(() => sr('directory', 'OP', { scope: 'selected' }), /ermission/);
+const full = await sr('directory', 'HR1', { scope: 'selected', limit: 250 });
+assert.ok(full.rows.every(x => x.jobRoles.length > 0)); assert.ok(full.rows.some(x => x.code === '7233-018' && x.profile.parts.D.length));
+assert.equal((await sr('directory', 'ADM', { scope: 'selected', q: '7233-018' })).rows.length, 1);
+assert.ok((await sr('directory', 'ADM', { scope: 'adopted', group: '72' })).total > full.total);
+
+// Local edits and deletion never write shared MEMS catalog/profile documents or another organization's roles.
+const sharedPaths = ['hr_role_catalog/index', 'hr_role_catalog/72', 'hr_role_profiles/7233', 'hr_role_profiles/9329', 'hr_role_library/themes'];
+const sharedBefore = sharedPaths.map(snapshot), globalFitter = (await sr('list', 'ADM', { group: '7233' })).rows.find(x => x.code === '7233-018');
+seed('organizations/otherorg', { status: 'active', name: 'Other organization' });
+seed('organizations/otherorg/hr_settings/roles', { on: ['7233'], off: [], own: [], version: 1 });
+const otherCtx = { ...ctx('ADM', { scope: 'adopted', group: '7233' }), orgId: 'otherorg', org: snapshot('organizations/otherorg') };
+const otherBefore = await roleCatalogRoutes['POST /api/org/standard-roles/directory'][0](otherCtx);
+let version = (await home()).version;
+const originalGuide = await sr('guide', 'ADM', { code: globalFitter.code, item: 'S01' });
+const localGuide = Object.fromEntries(['a','l','q','e'].map(k => [k, originalGuide.lines.filter(x => x.kind === k).map(x => x.text)]));
+localGuide.a[0] = 'Our organization verifies this safety criterion in the field.';
+const localProfile = back(fitter.profile); localProfile.parts.S[0].own = localGuide;
+await assert.rejects(() => sr('local', 'HR1', { action: 'save', code: globalFitter.code, version, role: globalFitter, profile: localProfile }), /ermission/);
+await sr('local', 'ADM', { action: 'save', code: globalFitter.code, version, role: { ...globalFitter, description: 'Fits and maintains machinery for this organization' }, profile: { ...localProfile, objective: 'To maintain our machinery safely and reliably for our organization' } }); version++;
+const ownGuide = await sr('guide', 'ADM', { code: globalFitter.code, item: 'S01' });
+assert.equal(ownGuide.code, originalGuide.code); assert.equal(ownGuide.own, true); assert.ok(ownGuide.lines.some(x => x.text === localGuide.a[0]));
+const edited = await sr('directory', 'ADM', { scope: 'selected', q: globalFitter.code });
+assert.equal(edited.rows[0].profile.objective, 'To maintain our machinery safely and reliably for our organization');
+assert.equal(edited.rows[0].description, 'Fits and maintains machinery for this organization'); assert.equal(edited.rows[0].local, true);
+assert.deepEqual(edited.rows[0].profile.parts.S.map(x => x.code), fitter.profile.parts.S.map(x => x.code), 'existing responsibility identifiers remain stable');
+assert.equal((await sr('profile', 'ADM', { code: globalFitter.code })).profile.objective, edited.rows[0].profile.objective);
+assert.deepEqual(await roleCatalogRoutes['POST /api/org/standard-roles/directory'][0](otherCtx), otherBefore);
+await assert.rejects(() => sr('local', 'ADM', { action: 'save', code: globalFitter.code, version: version - 1, role: globalFitter, profile: fitter.profile }), /Someone else/);
+await assert.rejects(() => sr('local', 'ADM', { action: 'delete', code: globalFitter.code, version, note }), /universal role/);
+await sr('local', 'ADM', { action: 'reset', code: globalFitter.code, version }); version++;
+assert.equal((await sr('profile', 'ADM', { code: globalFitter.code })).profile.objective, fitter.profile.objective);
+await sr('local', 'ADM', { action: 'delete', code: '9329-X01', version, note }); version++;
+assert.ok(!(await sr('directory', 'ADM', { scope: 'adopted', q: '9329-X01' })).rows.length);
+assert.equal((await sr('own', 'ADM', { sub: '9329', role, profile, version })).code, '9329-X02', 'deleted identifiers are never reused'); version++;
+seed(`${r}/hr_role_profiles/ref-test`, { profile: { ...profile, up: ['9329-X02'] } });
+await assert.rejects(() => sr('local', 'ADM', { action: 'delete', code: '9329-X02', version, note }), /profiles refer/);
+seed(`${r}/hr_role_profiles/ref-test`, { deleted: true });
+const roleBeforeReference = snapshot(`${r}/positions/ROL_000003`).data;
+seed(`${r}/positions/ROL_000003`, { ...roleBeforeReference, standardRoles: [...roleBeforeReference.standardRoles, '9329-X02'] });
+await assert.rejects(() => sr('local', 'ADM', { action: 'delete', code: '9329-X02', version, note }), /Still used/);
+seed(`${r}/positions/ROL_000003`, roleBeforeReference);
+assert.deepEqual(sharedPaths.map(snapshot), sharedBefore, 'organization CRUD leaves MEMS role definitions unchanged');
+seed(`${r}/roles/admin_only`, { name: 'Administrator', permissions: ['ADM.structure', 'ADM.users'] });
+seed(`${r}/roles/mixed`, { name: 'Mixed role', permissions: ['ADM.roles', 'HRM.shell.view'] });
+const options = (await call('positions/list', 'ADM')).roleOptions;
+assert.deepEqual(options.filter(x => x.id === 'admin_only' || x.id === 'mixed').map(x => [x.id, x.effectivePermissions, x.admin]), [['admin_only', 0, true], ['mixed', 1, true]]);
+
+// Existing grades from removed or inactive entities do not block a valid role edit, but new foreign mappings do.
+seed(`${r}/structure/LE_OLD`, { level: 'legal_entity', code: 'LE_OLD', name: 'Former company', status: 'inactive' });
+const oldPos = snapshot(`${r}/positions/ROL_000003`).data;
+seed(`${r}/positions/ROL_000003`, { ...oldPos, jobGradeByLegalEntity: { LE_OLD: 'JG01', REMOVED: 'JG02' } });
+const editRole = { code: 'ROL_000003', title: 'Welder', description: '', parentCode: '', operatingLevel: '', securityRoles: [], standardRoles: oldPos.standardRoles, jobGradeByLegalEntity: { LE01: 'JG09', LE_OLD: 'JG01', REMOVED: 'JG02', LE02: '' }, minEducation: 'BACHELOR' };
+await assert.rejects(() => call('positions/save', 'ADM', { ...editRole, minEducation: '' }), /minimum level of education/);
+await assert.rejects(() => call('positions/save', 'ADM', { ...editRole, jobGradeByLegalEntity: { ...editRole.jobGradeByLegalEntity, FOREIGN: 'JG09' } }), /active legal entities/);
+await assert.rejects(() => call('positions/save', 'ADM', { ...editRole, jobGradeByLegalEntity: { ...editRole.jobGradeByLegalEntity, LE_OLD: 'JG03' } }), /active legal entities/);
+await call('positions/save', 'ADM', editRole);
+assert.deepEqual(snapshot(`${r}/positions/ROL_000003`).data.jobGradeByLegalEntity, { LE01: 'JG09', LE_OLD: 'JG01', REMOVED: 'JG02' });
+
 console.log('universal roles scenario passed');

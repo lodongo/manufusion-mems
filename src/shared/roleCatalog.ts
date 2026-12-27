@@ -23,7 +23,7 @@ export const AREAS: Record<string, string> = {
 export const EDU: Record<string, string> = { '1': 'Primary school', '2': 'Secondary school or trade', '3': 'Certificate or diploma', '4': 'Degree or higher' };
 
 export interface Group { code: string; name: string; description: string }
-export interface StdRole { code: string; name: string; description: string; alt: string[]; area: string; edu: string; licence: boolean; hazard: boolean; /** ESCO reference, or `mems`. */ ref: string; active: boolean; own?: boolean; /** Level and technical classification, from the profile of the role (roleProfile.ts). */ level?: string; cls?: string }
+export interface StdRole { code: string; name: string; description: string; alt: string[]; area: string; edu: string; licence: boolean; hazard: boolean; /** ESCO reference, or `mems`. */ ref: string; active: boolean; own?: boolean; /** This organization has its own copy of a standard role. */ local?: boolean; /** Level and technical classification, from the profile of the role (roleProfile.ts). */ level?: string; cls?: string }
 export const ROLE_CODE = /^\d{4}-(\d{3}|X\d{2,3})$/;
 export const subOf = (code: string) => code.slice(0, 4);
 export const catOf = (code: string) => code.slice(0, 2);

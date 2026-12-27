@@ -222,7 +222,7 @@ const PATH_RULES: Rule[] = [
     [/^org\/hr\/standard-roles\//, 'HRM', 'POS', 'VW'],
     [/^org\/standard-roles\/narrow$/, 'HRM', 'POS', 'ED'],
     [/^org\/standard-roles\/decide$/, 'ADM', 'JBR', 'AP'],
-    [/^org\/standard-roles\/(home|list|table|history|suggest)$/, 'ADM', 'JBR', 'VW'],
+    [/^org\/standard-roles\/(home|list|table|history|suggest|profile|profiles|directory|guide|assessment)$/, 'ADM', 'JBR', 'VW'],
     [/^org\/standard-roles\//, 'ADM', 'JBR', 'ED'],
     [/^org\/positions\//, 'ADM', 'JBR'],
     [/^org\/structure\/site-roles/, 'ADM', 'ORG', 'ED'],

@@ -96,14 +96,23 @@ async function change(index: Doc | null, docs: Record<string, Doc | null>, next:
 
 export const orgRolesPath = (orgId: string) => `organizations/${orgId}/hr_settings/roles`;
 export const companyPath = (orgId: string, entity: string) => `organizations/${orgId}/hr_settings/roles_${entity}`;
+const localRolesPath = (orgId: string) => `organizations/${orgId}/hr_role_metadata`;
 const ownRole = (x: Obj): StdRole => ({ level: str(x.level), cls: str(x.cls), code: str(x.code), name: str(x.name), description: str(x.description), alt: strs(x.alt), area: str(x.area), edu: str(x.edu), licence: x.licence === true, hazard: x.hazard === true, ref: 'own', active: x.active !== false, own: true });
 const listOf = (d: Doc | null): OrgRoleList => (d ? { on: strs(d.data.on), off: strs(d.data.off), own: objs(d.data.own).map(ownRole), version: Number(d.data.version) || 0 } : { ...NO_LIST });
-export async function orgRoles(orgId: string): Promise<{ list: OrgRoleList; doc: Doc | null; all: StdRole[]; by: Map<string, StdRole>; release: number }> {
-    const [doc, m] = await Promise.all([getDoc(orgRolesPath(orgId)), masterRoles()]), list = listOf(doc);
-    return { list, doc, release: m.version, all: [...m.roles, ...list.own], by: list.own.length ? new Map([...m.by, ...list.own.map((r) => [r.code, r] as const)]) : m.by };
+/** A read-only view for organization edits: never triggers the global GitHub-to-MEMS synchronization. */
+async function masterReadOnly(): Promise<Master> {
+    const index = await getDoc(INDEX);
+    if (kept && Number(index?.data.version) === kept.version) return kept;
+    const g = fromGithub(), found = await Promise.all(g.cats.map((c) => getDoc(at(c)))), docs = Object.fromEntries(g.cats.map((c, i) => [c, found[i]])), stored = Object.fromEntries(g.cats.map((c) => [c, unpack(docs[c])]));
+    return build(index, stored, docs);
 }
-const ownProfile = (d: Doc | null): RoleProfile | null => { const p = o(d?.data.profile); return str(p.objective) ? { level: str(p.level), cls: str(p.cls), objective: str(p.objective), parts: Object.fromEntries(Object.entries(o(p.parts)).map(([k, l]) => [k, strs(l)])), up: strs(p.up), peer: strs(p.peer), down: strs(p.down), ...(isObj(p.guides) ? { guides: p.guides as unknown as RoleProfile['guides'] } : {}), ...(isObj(p.last) ? { last: p.last as Record<string, number> } : {}) } : null; };
-/** A profile as people read it: names in the reporting line, texts of the library in place. */
+export async function orgRoles(orgId: string, sync = true): Promise<{ list: OrgRoleList; doc: Doc | null; all: StdRole[]; by: Map<string, StdRole>; masterVersion: number; release: number }> {
+    const [doc, m, local] = await Promise.all([getDoc(orgRolesPath(orgId)), sync ? masterRoles() : masterReadOnly(), listDocs(localRolesPath(orgId))]), list = listOf(doc), overrides = new Map(local.filter((d) => d.data.deleted !== true).map((d) => [d.id, d.data]));
+    const roles = m.roles.map((r) => { const d = overrides.get(r.code); if (!d) return r; const x = o(d.role); return { ...r, name: str(x.name) || r.name, description: str(x.description) || r.description, alt: Array.isArray(x.alt) ? strs(x.alt) : r.alt, area: str(x.area) || r.area, edu: str(x.edu) || r.edu, licence: x.licence === true, hazard: x.hazard === true, level: str(d.level) || r.level, cls: str(d.cls) || r.cls, local: true }; });
+    const all = [...roles, ...list.own]; return { list, doc, all, by: new Map(all.map((r) => [r.code, r])), masterVersion: m.version, release: m.version };
+}
+const ownProfile = (d: Doc | null): RoleProfile | null => { const p = o(d?.data.profile); return d?.data.deleted !== true && str(p.objective) ? { level: str(p.level), cls: str(p.cls), objective: str(p.objective), parts: Object.fromEntries(Object.entries(o(p.parts)).map(([k, l]) => [k, strs(l)])), up: strs(p.up), peer: strs(p.peer), down: strs(p.down), ...(isObj(p.words) ? { words: p.words as Record<string, string> } : {}), ...(isObj(p.guides) ? { guides: p.guides as unknown as RoleProfile['guides'] } : {}), ...(isObj(p.last) ? { last: p.last as Record<string, number> } : {}) } : null; };
+/** Expand the shared library without changing it. */
 const shown = (lib: Library, code: string, p: RoleProfile, by: Map<string, StdRole>): ProfileView => viewProfile(code, p, (c) => by.get(c)?.name ?? c, (k, d) => dutyText({ lib, role: code, p }, k, d));
 /** A profile from a form, checked against the roles that may be named. */
 const profileIn = (raw: unknown, code: string, by: Map<string, StdRole>, before: RoleProfile | null): RoleProfile => { try { return cleanProfile(raw, code, (c) => { const r = by.get(c); return r ? { name: r.name, level: r.level ?? '' } : null; }, before); } catch (e) { throw new HttpError(400, (e as Error).message); } };
@@ -156,8 +165,8 @@ const codesIn = (v: unknown, known: (c: string) => boolean): string[] => { const
 
 /** The role that was asked for, with its profile and the library. */
 async function one(ctx: OrgContext) {
-    const code = str(ctx.body.code), { by, release } = await orgRoles(ctx.orgId), r = ROLE_CODE.test(code) ? by.get(code) : undefined; if (!r) throw new HttpError(404, 'This role was not found.');
-    const [p, lib] = await Promise.all([r.own ? getDoc(ownProfilePath(ctx.orgId, code)).then(ownProfile) : storedProfile(code).then((x) => x.item), libraryOf(release)]); return { code, r, by, p, lib };
+    const code = str(ctx.body.code), { by, release } = await orgRoles(ctx.orgId, ctx.body.localOnly !== true), r = ROLE_CODE.test(code) ? by.get(code) : undefined; if (!r) throw new HttpError(404, 'This role was not found.');
+    const [local, global, lib] = await Promise.all([r.own || r.local ? getDoc(ownProfilePath(ctx.orgId, code)).then(ownProfile) : null, r.own ? null : storedProfile(code).then((x) => x.item), libraryOf(release)]); return { code, r, by, p: local ?? global, lib };
 }
 /** `item` is the section letter and the number, S02. */
 function guideFor(lib: Library, code: string, p: RoleProfile | null, item: string) {
@@ -183,7 +192,7 @@ const reading = {
         };
     },
     async list(ctx: OrgContext) {
-        const b = ctx.body, { list, all } = await orgRoles(ctx.orgId), group = str(b.group), q = str(b.q).slice(0, 80), area = str(b.area), level = str(b.level), cls = str(b.cls), pool = all.filter((r) => r.active && (b.adopted !== true || isAdopted(r.code, list)) && (!group || r.code.startsWith(group)) && (!area || r.area === area) && (!level || r.level === level) && (!cls || r.cls === cls));
+        const b = ctx.body, { list, all } = await orgRoles(ctx.orgId, b.localOnly !== true), group = str(b.group), q = str(b.q).slice(0, 80), area = str(b.area), level = str(b.level), cls = str(b.cls), pool = all.filter((r) => r.active && (b.adopted !== true || isAdopted(r.code, list)) && (!group || r.code.startsWith(group)) && (!area || r.area === area) && (!level || r.level === level) && (!cls || r.cls === cls));
         if (group && !/^\d{1,4}$/.test(group)) throw new HttpError(400, 'Choose a category.');
         const rows = q ? findRoles(pool, q, 80) : pool.slice(0, 400);
         return { rows: rows.map((r) => ({ ...r, on: isAdopted(r.code, list) })), more: q ? false : pool.length > rows.length, version: list.version };
@@ -206,9 +215,24 @@ const reading = {
         await rateLimit('role-profiles', ctx.uid, 120, 3600);
         const group = str(ctx.body.group), g = fromGithub(); if (!/^\d{2,4}$/.test(group) || !g.by.has(group)) throw new HttpError(400, 'Choose a category.');
         const { list, all, by, release } = await orgRoles(ctx.orgId), lib = await libraryOf(release), roles = all.filter((r) => r.active && r.code.startsWith(group) && (ctx.body.adopted !== true || isAdopted(r.code, list))), subs = Array.from(new Set(roles.filter((r) => !r.own).map((r) => subOf(r.code)))), docs = await Promise.all(subs.map((s) => getDoc(profilePath(s)))), items: Record<string, RoleProfile> = Object.assign({}, ...docs.map(unpackProfiles));
-        await Promise.all(roles.filter((r) => r.own).map(async (r) => { const p = ownProfile(await getDoc(ownProfilePath(ctx.orgId, r.code))); if (p) items[r.code] = p; }));
+        await Promise.all(roles.filter((r) => r.own || r.local).map(async (r) => { const p = ownProfile(await getDoc(ownProfilePath(ctx.orgId, r.code))); if (p) items[r.code] = p; }));
         const line = (l: string[]) => l.map((c) => (c[0] === '~' ? c.slice(1) : by.get(c)?.name ?? c)).join('; ');
         return { rows: roles.map((r) => { const p = items[r.code]; return { ...facts(r.code, by), objective: p?.objective ?? '', up: p ? line(p.up) : '', peer: p ? line(p.peer) : '', down: p ? line(p.down) : '', parts: p ? Object.fromEntries(sectionsOf(p).map((k) => [k, dutiesOf(p, k).map((d) => `${dutyCode(r.code, k, d.n)} ${dutyText({ lib, role: r.code, p }, k, d).title}`).join('\n')])) : {} }; }) };
+    },
+    /** One consolidated, paged directory of adopted or actually selected roles and their responsibilities. */
+    async directory(ctx: OrgContext) {
+        const b = ctx.body, { list, all, by, masterVersion } = await orgRoles(ctx.orgId, false), positions = await positionsOf(ctx.orgId), group = str(b.group), q = plain(str(b.q).slice(0, 80)), selected = b.scope === 'selected';
+        if (group && (!/^\d{2,4}$/.test(group) || !fromGithub().by.has(group))) throw new HttpError(400, 'Choose a category from the list.');
+        if (b.version !== undefined && Number(b.version) !== list.version) throw new HttpError(409, 'The adopted roles changed. Refresh the directory.');
+        if (b.masterVersion !== undefined && Number(b.masterVersion) !== masterVersion) throw new HttpError(409, 'The universal roles changed. Refresh the directory.');
+        const positionVersion = createHash('sha256').update(JSON.stringify(positions.map((p) => [p.code, p.title, p.places]))).digest('hex').slice(0, 16);
+        if (b.positionVersion !== undefined && str(b.positionVersion) !== positionVersion) throw new HttpError(409, 'The selected job roles changed. Refresh the directory.');
+        const placed = new Map<string, string[]>(); for (const p of positions) for (const c of p.places) placed.set(c, [...(placed.get(c) ?? []), p.title]);
+        const roles = all.filter((r) => r.active && isAdopted(r.code, list) && (!selected || placed.has(r.code)) && (!group || r.code.startsWith(group)) && (!q || plain(`${r.code} ${r.name} ${r.alt.join(' ')} ${r.description}`).includes(q))).sort((a, b) => a.code.localeCompare(b.code));
+        const offset = Math.max(0, Math.min(roles.length, Math.floor(Number(b.offset) || 0))), limit = Math.max(1, Math.min(250, Math.floor(Number(b.limit) || 150))), page = roles.slice(offset, offset + limit), subs = Array.from(new Set(page.filter((r) => !r.own).map((r) => subOf(r.code))));
+        const [docs, lib] = await Promise.all([Promise.all(subs.map((s) => getDoc(profilePath(s)))), libraryOf(masterVersion)]), profiles: Record<string, RoleProfile> = Object.assign({}, ...docs.map(unpackProfiles));
+        await Promise.all(page.filter((r) => r.own || r.local).map(async (r) => { const p = ownProfile(await getDoc(ownProfilePath(ctx.orgId, r.code))); if (p) profiles[r.code] = p; }));
+        return { rows: page.map((r) => ({ ...r, ...facts(r.code, by), jobRoles: placed.get(r.code) ?? [], profile: profiles[r.code] ? shown(lib, r.code, profiles[r.code], by) : null })), total: roles.length, next: offset + page.length < roles.length ? offset + page.length : null, version: list.version, masterVersion, positionVersion, organization: str(ctx.org.data.name) || 'Organization' };
     },
     async history(ctx: OrgContext) {
         const mine = new Set(companies(ctx, await unitsOf(ctx.orgId)).map((u) => u.id)), rows = (await listDocs(`organizations/${ctx.orgId}/hr_role_changes`)).map((d) => ({ id: d.id, action: str(d.data.action), what: str(d.data.what), note: str(d.data.note), at: str(d.data.at), byName: str(d.data.byName), entity: str(d.data.entity) }));
@@ -235,6 +259,8 @@ export const roleCatalogRoutes = {
     'POST /api/org/hr/standard-roles/assessment': [orgRoute('org.hr.standard_roles.assessment', 'HRM.shell.view', (ctx) => reading.assessment(ctx))],
     'POST /api/org/standard-roles/profiles': [orgRoute('org.standard_roles.profiles', 'ADM.structure', (ctx) => reading.profiles(ctx))],
     'POST /api/org/hr/standard-roles/profiles': [orgRoute('org.hr.standard_roles.profiles', 'HRM.shell.view', (ctx) => reading.profiles(ctx))],
+    'POST /api/org/standard-roles/directory': [orgRoute('org.standard_roles.directory', 'ADM.structure', (ctx) => reading.directory(ctx))],
+    'POST /api/org/hr/standard-roles/directory': [orgRoute('org.hr.standard_roles.directory', 'HRM.shell.view', (ctx) => reading.directory(ctx))],
     'POST /api/org/standard-roles/history': [orgRoute('org.standard_roles.history', 'ADM.structure', (ctx) => reading.history(ctx))],
     'POST /api/org/hr/standard-roles/history': [orgRoute('org.hr.standard_roles.history', 'HRM.roles.narrow', (ctx) => reading.history(ctx))],
     // Adopt or leave categories and subcategories, switch single roles off or on.
@@ -254,16 +280,49 @@ export const roleCatalogRoutes = {
     // A role that the universal list does not have, under a standard subcategory.
     'POST /api/org/standard-roles/own': [
         orgRoute('org.standard_roles.own', 'ADM.structure', async (ctx) => {
-            const b = ctx.body, { list, doc, all, by } = await orgRoles(ctx.orgId), raw = o(b.role), code = str(raw.code), had = list.own.find((x) => x.code === code), sub = had ? subOf(code) : str(b.sub);
+            const b = ctx.body, { list, doc, all, by } = await orgRoles(ctx.orgId, false), raw = o(b.role), code = str(raw.code), had = list.own.find((x) => x.code === code), sub = had ? subOf(code) : str(b.sub);
             if (Number(b.version) !== list.version) throw new HttpError(409, 'Someone else changed the adopted roles. Open them again.');
             if (code && !had) throw new HttpError(404, 'Only roles of your organization can be changed here.');
             if (!/^\d{4}$/.test(sub) || !fromGithub().by.has(sub)) throw new HttpError(400, 'Choose the subcategory.');
             let r: ReturnType<typeof cleanRole>; try { r = cleanRole(raw); } catch (e) { throw new HttpError(400, (e as Error).message); }
             const twin = all.find((x) => x.code !== code && plain(x.name) === plain(r.name)); if (twin) throw new HttpError(409, `${twin.name} is already in the list, code ${twin.code}.`);
             const active = raw.active !== false; if (had && had.active && !active) { const lost = loses(await positionsOf(ctx.orgId), (c) => c === code); if (lost.length) throw new HttpError(409, `Still used by your job roles: ${some(lost.map((x) => x.title))}.`); }
-            const top = Math.max(0, ...list.own.filter((x) => subOf(x.code) === sub).map((x) => Number(x.code.slice(6)))), newCode = code || `${sub}-X${String(top + 1).padStart(2, '0')}`, prior = await getDoc(ownProfilePath(ctx.orgId, newCode)), p = profileIn(b.profile, newCode, by, ownProfile(prior)), next: StdRole = { ...r, code: newCode, ref: 'own', active, own: true, level: p.level, cls: p.cls };
+            const reserved = code ? [] : await listDocs(`organizations/${ctx.orgId}/hr_role_profiles`), top = Math.max(0, ...list.own.filter((x) => subOf(x.code) === sub).map((x) => Number(x.code.slice(6))), ...reserved.filter((x) => x.id.startsWith(`${sub}-X`)).map((x) => Number(x.id.slice(6)) || 0));
+            if (!code && top >= 999) throw new HttpError(400, 'This subcategory has reached its limit of organization role codes.');
+            const newCode = code || `${sub}-X${String(top + 1).padStart(2, '0')}`, prior = await getDoc(ownProfilePath(ctx.orgId, newCode)), p = profileIn(b.profile, newCode, by, ownProfile(prior)), next: StdRole = { ...r, code: newCode, ref: 'own', active, own: true, level: p.level, cls: p.cls };
             await keep(ctx, orgRolesPath(ctx.orgId), doc, { on: Array.from(new Set([...list.on, sub])).sort(), off: list.off, own: [...list.own.filter((x) => x.code !== next.code), next].sort((x, y) => x.code.localeCompare(y.code)) }, 'own', `${had ? 'Changed' : 'Added'} ${next.code} ${next.name}: ${next.description}${active ? '' : ', switched off'}. ${LEVELS[p.level].name}, ${CLASSES[p.cls]}. ${p.objective}${had ? `. ${profileChange(ownProfile(prior), p)}` : ''}`, str(b.note).slice(0, 500), [{ path: ownProfilePath(ctx.orgId, newCode), data: { code: newCode, profile: p, before: ownProfile(prior), updatedAt: nowIso(), updatedBy: ctx.uid, updatedByName: nameOf(ctx) } as unknown as Fields, precondition: prior ? { updateTime: prior.updateTime! } : { exists: false } }]);
             return { ok: true, code: next.code };
+        }),
+    ],
+    // Organization-local role and responsibility changes. The MEMS and GitHub catalogues are read only here.
+    'POST /api/org/standard-roles/local': [
+        orgRoute('org.standard_roles.local', 'ADM.structure', async (ctx) => {
+            const b = ctx.body, code = str(b.code), action = str(b.action), { list, doc, all, by } = await orgRoles(ctx.orgId, false), role = ROLE_CODE.test(code) ? by.get(code) : undefined;
+            if (Number(b.version) !== list.version) throw new HttpError(409, 'Someone else changed the adopted roles. Open them again.');
+            if (!role || !role.active || !isAdopted(code, list)) throw new HttpError(404, 'Choose an adopted role.');
+            const path = ownProfilePath(ctx.orgId, code), metadataPath = `${localRolesPath(ctx.orgId)}/${code}`, [prior, meta] = await Promise.all([getDoc(path), getDoc(metadataPath)]), condition = (d: Doc | null) => d ? { updateTime: d.updateTime! } : { exists: false }, now = nowIso();
+            let own = list.own, more: Array<{ path: string; data: Fields; precondition: { updateTime: string } | { exists: boolean } }> = [], what = '', note = str(b.note).trim().slice(0, 500);
+            if (action === 'save') {
+                let value: ReturnType<typeof cleanRole>; try { value = cleanRole(b.role); } catch (e) { throw new HttpError(400, (e as Error).message); }
+                const twin = all.find((x) => x.code !== code && plain(x.name) === plain(value.name)); if (twin) throw new HttpError(409, `${twin.name} is already in the list, code ${twin.code}.`);
+                const before = ownProfile(prior) ?? (role.own ? null : (await storedProfile(code)).item), profile = profileIn(b.profile, code, by, before);
+                if (role.own) own = list.own.map((x) => x.code === code ? { ...x, ...value, level: profile.level, cls: profile.cls } : x);
+                else more.push({ path: metadataPath, data: { code, role: value, level: profile.level, cls: profile.cls, deleted: false, updatedAt: now, updatedBy: ctx.uid } as unknown as Fields, precondition: condition(meta) });
+                more.push({ path, data: { code, profile, before: ownProfile(prior), deleted: false, updatedAt: now, updatedBy: ctx.uid, updatedByName: nameOf(ctx) } as unknown as Fields, precondition: condition(prior) });
+                what = `Changed our ${code} ${value.name}: ${profileChange(ownProfile(prior), profile)}`;
+            } else if (action === 'reset') {
+                if (role.own || !role.local) throw new HttpError(409, 'There is no organization copy of this universal role to reset.');
+                more = [{ path: metadataPath, data: { code, deleted: true, updatedAt: now, updatedBy: ctx.uid } as unknown as Fields, precondition: condition(meta) }, { path, data: { code, deleted: true, before: ownProfile(prior), updatedAt: now, updatedBy: ctx.uid } as unknown as Fields, precondition: condition(prior) }];
+                what = `Removed our copy of ${code} ${role.name}; the universal profile is shown again`;
+            } else if (action === 'delete') {
+                if (!role.own) throw new HttpError(400, 'A universal role can be switched off or its organization copy reset.');
+                note = reason(b); const used = loses(await positionsOf(ctx.orgId), (c) => c === code); if (used.length) throw new HttpError(409, `Still used by your job roles: ${some(used.map((x) => x.title))}.`);
+                const refs = (await listDocs(`organizations/${ctx.orgId}/hr_role_profiles`)).filter((x) => x.id !== code).filter((x) => { const p = ownProfile(x); return p && [...p.up, ...p.peer, ...p.down].includes(code); });
+                if (refs.length) throw new HttpError(409, `Other organization profiles refer to this role: ${some(refs.map((x) => by.get(x.id)?.name ?? x.id))}.`);
+                own = list.own.filter((x) => x.code !== code); more = [{ path, data: { code, deleted: true, before: ownProfile(prior), updatedAt: now, updatedBy: ctx.uid } as unknown as Fields, precondition: condition(prior) }]; what = `Removed our role ${code} ${role.name}`;
+            } else throw new HttpError(400, 'Choose how to change this role.');
+            await keep(ctx, orgRolesPath(ctx.orgId), doc, { on: list.on, off: list.off.filter((x) => action !== 'delete' || x !== code), own }, `local_${action}`, what, note, more);
+            return { ok: true, code };
         }),
     ],
     // Likely standard roles for job roles without one, or for a title being typed.

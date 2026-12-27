@@ -174,7 +174,7 @@ export const positionRoutes = {
                 design: designOf(ctx.org),
                 roleOptions: Array.from(roles.entries())
                     .filter(([id]) => id !== 'org_super_admin')
-                    .map(([id, r]) => ({ id, name: r.name, permissions: r.permissions.length, admin: r.permissions.some((p) => p.startsWith('ADM.')) }))
+                    .map(([id, r]) => ({ id, name: r.name, permissions: r.permissions.length, effectivePermissions: r.permissions.filter((p) => p !== '*' && !p.startsWith('ADM.')).length, admin: r.permissions.some((p) => p === '*' || p.startsWith('ADM.')) }))
                     .sort((a, b) => a.name.localeCompare(b.name)),
             };
         }),
@@ -289,20 +289,24 @@ export const positionRoutes = {
             const entityNodes=nodeDocs.filter(d=>str(d.data.level)==='legal_entity'&&str(d.data.status)!=='inactive');
             const entityIds=new Set(entityNodes.map(d=>d.id));
             const jobGradeByLegalEntity:Record<string,string>={};
-            if(Object.keys(supplied).length>entityIds.size)
-                throw new HttpError(400,'Job grades may be mapped only to this organization’s legal entities.');
             for(const [legalEntityId,value] of Object.entries(supplied)){
-                const grade=str(value);
-                if(!entityIds.has(legalEntityId))throw new HttpError(400,'Unknown legal entity in role job grades.');
+                const grade=str(value).trim();
                 if(!grade)continue;
+                // Preserve an unchanged legacy mapping when its entity was deactivated or removed.
+                // It is never used as a current legal entity, and cannot be introduced or changed here.
+                const unchanged=!!code&&str(previouslyAssigned[legalEntityId]).trim()===grade;
+                if(!entityIds.has(legalEntityId)){
+                    if(unchanged){jobGradeByLegalEntity[legalEntityId]=grade;continue;}
+                    throw new HttpError(400,'Choose job grades only for active legal entities of this organization.');
+                }
                 const conf=await getEducationConfig(ctx.orgId,legalEntityId);
-                if(!conf.jobGrades.some(g=>g.enabled&&g.code===grade))
+                if(!conf.jobGrades.some(g=>g.enabled&&g.code===grade)&&!unchanged)
                     throw new HttpError(400,'Choose an enabled job grade configured for the selected legal entity.');
                 jobGradeByLegalEntity[legalEntityId]=grade;
             }
             // One universal minimum level of education for the role (the same in every legal entity). Required when the role has a job grade.
             const previousEdu=oldGradeDoc?universalMinEducation(oldGradeDoc.data):'';
-            const minEducation=await resolveMinEducation(ctx.body.minEducation,previousEdu,Object.keys(jobGradeByLegalEntity).length>0,
+            const minEducation=await resolveMinEducation(ctx.body.minEducation,previousEdu,Object.keys(jobGradeByLegalEntity).some(id=>entityIds.has(id)),
                 entityNodes.map(d=>({id:d.id,name:str(d.data.name)})),
                 async(id)=>(await getEducationConfig(ctx.orgId,id)).levels);
             const gradeAudit=[...Object.entries(jobGradeByLegalEntity).map(([e,g])=>`${e}:${g}`),minEducation?`min education ${minEducation}`:'',`universal role ${standardRoles.join(' + ')}`].filter(Boolean).join(', ');
