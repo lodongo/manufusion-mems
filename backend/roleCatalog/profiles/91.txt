@@ -1,809 +1,1784 @@
 =9111-001|SUP|FACI|~Head of the household|9111-002;9112-002;9112-006|~No direct reports
 O|To perform all necessary cleaning activities in order to clean their clients' houses, keeping people safe and the next step of the work supplied.
-D|Clean the toilets and wipe the sinks, mirrors and cubicle furniture according to the required standards, providing special attention to details
-D|Wash linens such as sheets, towels and table cloths with water and soap or detergent
-D|Clean rooms by cleaning glasswork and windows, polishing furniture, vacuuming carpets, scrubing hard floors, and removing garbage
-D|Use cleaning products to clean any surface covered by glass
-D|Wash plates, glasses, silverware and cooking gear used for a meal, by hand or by use of a dish washer
-D|Clean surfaces
-D|Clean and preserve the equipment and material used for cleaning purposes in a proper state
-S|Guarantee the continuous cleanliness of kitchen preparation, production and storage areas according to hygiene, safety and health regulations
-S|Report injuries, near misses and unsafe conditions linked to cleaning chemicals, burns and lifting
-S|Keep exits, lifts, lighting and fire equipment in working order
-Q|Maintain personal hygiene standards when cleaning
-Q|Check own work against household wishes and hygiene
-Q|Inspect finished rooms and areas before release
-V|Deliver clean homes, laundry and meals in the quantity and at the time agreed
-V|Prepare tools and materials early so that cleaning surfaces starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply
-C|Make sure that toilet supplies such as soap and toilet paper are always available for customer use
-C|Use cleaning products, water and food with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-E|Help to prevent repeated work and missing supplies
-E|Plan rounds so that supplies and tools are at hand
-E|Suggest small improvements to cleaning toilet facilities and try them with the team
-P|Work well with the household and other helpers
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn cleaning rooms
-N|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area
-N|Limit environmental impact, with attention to water, detergents and kitchen waste
-N|Use the right dose of cleaning product and separate waste
-G|Follow work instructions, site rules and the law that applies to the work
-G|Keep key, access and inspection registers
-G|Carry the licences, permits or certificates required for cleaning rooms
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for cleaning glass surfaces valid
-W|Keep knowledge current in cleaning techniques
-K|Household tasks done each day
-K|Rework, damage or complaints linked to washing the dishes
-K|Attendance and support to the team
+D01|Clean toilet facilities|Clean the toilets and wipe the sinks, mirrors and cubicle furniture according to the required standards, providing special attention to details.
+D02|Clean household linens|Wash linens such as sheets, towels and table cloths with water and soap or detergent. Clean linens by hand or by the use of a washing machine.
+D03|Clean rooms|Clean rooms by cleaning glasswork and windows, polishing furniture, vacuuming carpets, scrubing hard floors, and removing garbage.
+D04|Clean glass surfaces|Use cleaning products to clean any surface covered by glass.
+D05|Perform cleaning duties|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area. Cleaning activities should follow health and safety regulations if required.
+D06|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+D07|Wash the dishes|Wash plates, glasses, silverware and cooking gear used for a meal, by hand or by use of a dish washer. Put everything back in its place afterwards.
+D08|Remove dust|Remove dust from furniture, blinds and windowsills using specialized dust cloths or hand-cleaning items.
+D09|Vacuum surfaces|Use a vacuum cleaner to remove dust and small particles from floors, drapes, carpets or furniture.
+D10|Make the beds|Clean sheets, turn mattresses, plump pillows and change cushions.
+D11|Wash the laundry|Wash or clean clothes by hand or by use of a washing machine.
+D12|Ensure cleanliness of food preparation area|Guarantee the continuous cleanliness of kitchen preparation, production and storage areas according to hygiene, safety and health regulations.
+D13|Iron textiles|Pressing and ironing in order to shape or flatten textiles giving them their final finishing appearance. Iron by hand or with steam pressers.
+X01|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X02|Cleaning products|The ingredients used in the development of cleaning products, their properties and risks.
+X03|Train cleaning procedures|Field of knowledge which distinguishes different types of equipment and their processes for cleaning and maintaining the interior of trains.
+X04|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X05|Personal protective equipment|Types of protective materials and equipment foreseen for various types of tasks such as general or specialized cleaning activities.
+S01|Maintain a safe, hygienic and secure working environment|Preserve health, hygiene, safety and security in the workplace in accordance with relevant regulations.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@FACI
+Q01|Maintain personal hygiene standards when cleaning
+Q02|@Q1
+Q03|@Q2
+Q04|@Q3
+Q05|@Q4
+Q06|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Maintain inventory of cleaning supplies|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply.
+C02|Wash costumes|Make sure that costumes are clean and ready for use when required. Take care to preserve the costumes in good condition as long as possible.
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Household tasks done each day
+K02|Rework, damage or complaints linked to washing the dishes
+K03|Attendance and support to the team
+K04|Own results within limits for household wishes and hygiene
+K05|Lower loss from repeated work and missing supplies in own work
+K06|Feedback from the household and other helpers
+K07|Own assessment and learning plan kept current
 =9111-002|SUP|FACI|~Head of the household|9111-001;9112-008;9112-007|~No direct reports
 O|To clean, cook and wash in homes, with care for safety, quality and cost.
-D|Clean, cook and wash in homes
-D|Shop and care for clothes
-D|Follow household rules and privacy
-D|Clean household linens
-D|Clean rooms
-D|Wash the laundry
-S|Control the risks of cleaning chemicals, burns and lifting before and during the work
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Check tools, workplace and protective equipment before shopping and caring for clothes
-Q|Check own work against household wishes and hygiene
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when shopping and caring for clothes
-V|Deliver clean homes, laundry and meals in the quantity and at the time agreed
-V|Prepare tools and materials early so that following household rules and privacy starts on time
-V|Meet the daily target: household tasks done each day
-C|Use cleaning products, water and food with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Ask for the right quantity, not more, before shopping and caring for clothes
-E|Help to prevent repeated work and missing supplies
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for shopping and caring for clothes
-P|Work well with the household and other helpers
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn following household rules and privacy
-N|Limit environmental impact, with attention to water, detergents and kitchen waste
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after shopping and caring for clothes
-G|Carry the licences, permits or certificates required for shopping and caring for clothes
-G|Keep key, access and inspection registers
-G|Record following household rules and privacy truthfully, completely and on the same day
-W|Take short courses that open the way to a senior or lead role
-W|Keep licences and skills for following household rules and privacy valid
-K|Household tasks done each day
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Clean, cook and wash in homes
+D02|Shop and care for clothes
+D03|Follow household rules and privacy
+D04|Keep storage areas and carts well-stocked, clean, and tidy
+D05|Clean rooms, hallways, lobbies, lounges, restrooms, corridors, elevators, stairways, locker rooms, and other work areas|Clean rooms, hallways, lobbies, lounges, restrooms, corridors, elevators, stairways, locker rooms, and other work areas so that health standards are met.
+D06|Empty wastebaskets, empty and clean ashtrays, and transport other trash and waste to disposal areas
+D07|Sweep, scrub, wax, or polish floors|Use brooms, mops, or powered scrubbing and waxing machines.
+D08|Clean rugs, carpets, upholstered furniture, and draperies|Use vacuum cleaners and shampooers.
+D09|Wash windows, walls, ceilings, and woodwork, waxing and polishing
+D10|Dust and polish furniture and equipment
+D11|Sort, count, and mark clean linens and store them in linen closets
+D12|Sort clothing and other articles, load washing machines, and iron and fold dried items
+D13|Move and arrange furniture and turn mattresses
+D14|Replace light bulbs
+D15|Hang draperies and dust window blinds
+D16|Prepare rooms for meetings and arrange decorations, media equipment, and furniture for social or business functions
+X01|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X02|Dietary regimes|The field of food habits and dietary regimes, including those inspired by religious beliefs.
+X03|Lawn care|Procedures, equipment and products used to maintain the cleanliness of lawns and other grass surfaces in parks or residences.
+X04|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+X05|Car cleaning procedures|The procedure and appropriate equipment necessary for proper wash and polish of different types of cars.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|Deliver television sets, ironing boards, baby cribs, and rollaway beds|The aim is to guests' rooms.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|Carry linens, towels, toilet items, and cleaning supplies|Use wheeled carts.
+C02|Replenish supplies, such as drinking glasses, linens, writing supplies, and bathroom items
+C03|Disinfect equipment and supplies|Use germicides or steam-operated sterilizers.
+C04|@C1
+C05|@C2
+C06|@C3
+C07|@C4
+C08|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Request repair services and wait for repair workers to arrive
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|Observe precautions required to protect hotel and guest property and report damage, theft, and found articles to supervisors
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Household tasks done each day
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for household wishes and hygiene
+K05|Lower loss from repeated work and missing supplies in own work
+K06|Feedback from the household and other helpers
+K07|Own assessment and learning plan kept current
 =9112-001|SUP|FACI|5151-002;1219-002|9112-007;9112-008;9112-002;4321-007|~No direct reports
 O|To clean aircraft cabins and airplanes after usage, right the first time, with little waste and no harm to people.
-D|Identify flaws within the interior of aircraft, such as seats and lavatories, etc., and report them to control manager according to safety procedures
-D|Conduct inspections to ensure the aircraft is clean
-D|Use a vacuum cleaner to remove dust and small particles from floors, drapes, carpets or furniture
-D|Communicate transparent instructions
-D|Ensure a clean working space according to hygienic standards in the food processing industry
-D|Carry out transport services according to accepted principles of right and wrong
-S|Ensure public safety and security
-S|Control the risks of wet floors, chemicals and moving machines before and during the work
-S|Keep exits, lifts, lighting and fire equipment in working order
-Q|Check own work against cleaning checklist, dilution and inspection
-Q|Inspect finished rooms and areas before release
-Q|Follow the approved method when following ethical code of conduct in transport services, and report any deviation
-V|Deliver clean rooms, washrooms and work areas in the quantity and at the time agreed
-V|Prepare tools and materials early so that inspecting aircraft cleanliness starts on time
-V|Meet the daily target: areas cleaned to checklist
-C|Use chemicals, cloths and water with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Ask for the right quantity, not more, before reporting anomalies in aircraft interiors
-E|Help to prevent repeat cleaning and missing supplies
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for vacuuming surfaces
-P|Work well with building users, supervisors and visitors
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn following ethical code of conduct in transport services
-N|Sort waste
-N|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area
-N|Limit environmental impact, with attention to detergents, water and sorted waste
-N|Use the right dose of cleaning product and separate waste
-G|Follow checklists and ensure compliance with all the items included in them
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Keep key, access and inspection registers
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for following ethical code of conduct in transport services valid
-K|Areas cleaned to checklist
-K|Rework, damage or complaints linked to reporting anomalies in aircraft interiors
-K|Attendance and support to the team
+D01|Inspect aircraft cleanliness|Conduct inspections to ensure the aircraft is clean; inspect whether refuse has been removed, whether the seats are arranged properly, and the cleanliness of galleys and lavatories.
+D02|Vacuum surfaces|Use a vacuum cleaner to remove dust and small particles from floors, drapes, carpets or furniture.
+D03|Sort waste|Manually or automatically sort waste by separating it into its different elements.
+D04|Perform cleaning duties|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area. Cleaning activities should follow health and safety regulations if required.
+D05|Follow hygienic procedures during food processing|Ensure a clean working space according to hygienic standards in the food processing industry.
+D06|Manage cleaning activities|Oversee cleaning activities undertaken by employees.
+D07|Perform manual work autonomously
+D08|Lift heavy weights|Lift heavy weights and apply ergonomic lifting techniques to avoid damaging the body.
+X01|Personal protective equipment|Types of protective materials and equipment foreseen for various types of tasks such as general or specialized cleaning activities.
+X02|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X03|Teamwork principles|The cooperation between people characterized by a unified commitment to achieving a given goal, participating equally, maintaining open communication, facilitating effective usage of ideas etc.
+X04|Train cleaning procedures|Field of knowledge which distinguishes different types of equipment and their processes for cleaning and maintaining the interior of trains.
+X05|Types of vehicles|Field of information which distinguishes rental agency classification systems, containing types and classes of vehicles and their functioning and components.
+S01|Ensure public safety and security|Implement the relevant procedures, strategies and use the proper equipment to promote local or national security activities for the protection of data, people, institutions, and property.
+S02|Manage health and safety standards|Oversee all personnel and processes to comply with health, safety and hygiene standards. Communicate and support alignment of these requirements with the company's health and safety programmes.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Communicate verbal instructions|Communicate transparent instructions. Ensure that messages are understood and followed correctly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|Work in an aviation team|Work confidently in a group in general aviation services, in which each individual operates in their own area of responsibility to reach a common goal, such as a good customer interaction, air safety, and aircraft maintenance.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|Report anomalies in aircraft interiors|Identify flaws within the interior of aircraft, such as seats and lavatories, etc., and report them to control manager according to safety procedures.
+G02|Follow ethical code of conduct in transport services|Carry out transport services according to accepted principles of right and wrong. This includes principles of fairness, transparency, and impartiality.
+G03|Comply with checklists|Follow checklists and ensure compliance with all the items included in them.
+G04|@G1
+G05|@G2
+G06|@G3
+G07|@G4
+G08|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Areas cleaned to checklist
+K02|Rework, damage or complaints linked to reporting anomalies in aircraft interiors
+K03|Attendance and support to the team
+K04|Own results within limits for cleaning checklist, dilution and inspection
+K05|Lower loss from repeat cleaning and missing supplies in own work
+K06|Feedback from building users, supervisors and visitors
+K07|Own assessment and learning plan kept current
 =9112-002|SUP|FACI|5151-002;1219-002|9112-006;9112-007;9112-005;3257-011|~No direct reports
 O|To maintain the cleanliness and overall functionality of various types of buildings such as offices, hospitals and public institutions, with care for safety, quality and cost.
-D|Make minor repairs and adjustment to the heating, cooling or plumbing system or other electrical systems
-D|Perform cleaning activities of the main face of a building, using appropriate equipment, as required by the complexity and height of the building
-D|Use janitorial tools and equipment such as floor buffers, dust clothes, vacuum cleaners, and cleaning chemical solutions
-D|Clean the floors and stairways of buildings by sweeping, vacuuming, and mopping them, according to hygienic and organisational standards
-D|Notify the supervisors or managers concerning the need to undertake major repairs or adjustments to the building
-D|Perform cleaning activities in specific areas by hand, when the surface is small or obstructed and the only means to clean such places is manually
-D|Report to the concerned services when the toilet is not functioning properly or when related equipment is broken and post "out of order" sign on the respective cubicles
-S|Ensure that proper and functional security systems are in place, including alarm systems, fire alarms, sprinklers and emergency exits
-S|Control the risks of wet floors, chemicals and moving machines before and during the work
-S|Keep exits, lifts, lighting and fire equipment in working order
-Q|Maintain personal hygiene standards when cleaning
-Q|Ask for clear instructions when cleaning checklist, dilution and inspection are missing or unclear
-Q|Inspect finished rooms and areas before release
-V|Arrange furniture
-V|Meet the daily target: areas cleaned to checklist
-V|Prepare tools and materials early so that operating janitorial tools starts on time
-C|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply
-C|Use chemicals, cloths and water with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-E|Help to prevent repeat cleaning and missing supplies
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for cleaning building facade
-P|Work well with building users, supervisors and visitors
-P|Respect the privacy and property of occupants
-P|Help colleagues with cleaning particular areas manually when their load is high
-N|Undertake all cleaning duties in a manner which minimises environmental damage, follow methods that lessen pollution and wastage of resources
-N|Limit environmental impact, with attention to detergents, water and sorted waste
-N|Use the right dose of cleaning product and separate waste
-G|Carry the licences, permits or certificates required for operating janitorial tools
-G|Keep key, access and inspection registers
-G|Record cleaning building floors truthfully, completely and on the same day
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for cleaning particular areas manually valid
-W|Keep knowledge current in cleaning industry health and safety measures
-K|Areas cleaned to checklist
-K|Rework, damage or complaints linked to performing minor repairs to buildings' systems
-K|Attendance and support to the team
+D01|Perform minor repairs to buildings' systems|Make minor repairs and adjustment to the heating, cooling or plumbing system or other electrical systems.
+D02|Clean building facade|Perform cleaning activities of the main face of a building, using appropriate equipment, as required by the complexity and height of the building.
+D03|Maintain facility security systems|Ensure that proper and functional security systems are in place, including alarm systems, fire alarms, sprinklers and emergency exits.
+D04|Operate janitorial tools|Use janitorial tools and equipment such as floor buffers, dust clothes, vacuum cleaners, and cleaning chemical solutions.
+D05|Arrange furniture|Move and set up pieces of furniture, such as chairs and tables, in order to prepare seminars and meetings or restore the initial appearance of a room or building after an event or meeting.
+D06|Clean particular areas manually|Perform cleaning activities in specific areas by hand, when the surface is small or obstructed and the only means to clean such places is manually.
+D07|Inform on toilet facilities malfunctions|Report to the concerned services when the toilet is not functioning properly or when related equipment is broken and post "out of order" sign on the respective cubicles.
+D08|Perform cleaning activities in an environmentally friendly way|Undertake all cleaning duties in a manner which minimizes environmental damage, follow methods that lessen pollution and wastage of resources.
+D09|Operate floor cleaning equipment|Set up, maintain and operate roto, extractor and walk behind scrubbers and other floor care equipment to clean carpets and scrub hard floors.
+D10|Manage routine waste|Treat routine waste carefully when performing cleaning activities and ensure that the waste collection and surrounding areas are maintained clean at all times.
+D11|Remove dust|Remove dust from furniture, blinds and windowsills using specialized dust cloths or hand-cleaning items.
+D12|Follow organizational guidelines in the cleaning industry
+D13|Clean glass surfaces|Use cleaning products to clean any surface covered by glass.
+D14|Sort waste|Manually or automatically sort waste by separating it into its different elements.
+D15|Perform cleaning duties|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area. Cleaning activities should follow health and safety regulations if required.
+D16|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+X01|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X02|Lawn care|Procedures, equipment and products used to maintain the cleanliness of lawns and other grass surfaces in parks or residences.
+X03|Locking mechanisms|Types and characteristics of locking devices and key types such as tumble, rotating disc or rotating pin.
+X04|Wood preservation|Measures and techniques used to ensure the wood's durability and resistance against humidity, insects, and fungi.
+X05|Snow removal safety hazards|Range of dangerous situations faced when conducting snow-removing activities such as falling from heights and roofs, frostbite, eye injuries, and other injuries associated with the use of snowblowers and other mechanical equipment.
+X06|Hardware, plumbing and heating equipment products|The offered hardware, plumbing and heating equipment products, their functionalities, properties and legal and regulatory requirements.
+S01|Dispose of hazardous waste|Dispose of dangerous materials such as chemical or radioactive substances according to environmental and to health and safety regulations.
+S02|Follow safety procedures when working at heights|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground. Prevent endangering people working under these structures and avoid falls from ladders, mobile scaffolding, fixed working bridges, single person lifts etc.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@FACI
+Q01|Maintain personal hygiene standards when cleaning
+Q02|@Q1
+Q03|@Q2
+Q04|@Q3
+Q05|@Q4
+Q06|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Maintain inventory of cleaning supplies|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply.
+C02|Restock toilet facilities' supplies|Make sure that toilet supplies such as soap and toilet paper are always available for customer use.
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Communicate with waste collectors|Communicate with workers who collect waste from various places and transport it to the waste treatment facilities in order to ensure optimal cooperation and efficient operation of waste treatment and disposal procedures.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|Supervise the work of cleaning staff|Coordinate the work of staff in the cleaning areas by planning and monitoring the work of cleaning staff and giving feedback on their activity.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|Report major building repairs|Notify the supervisors or managers concerning the need to undertake major repairs or adjustments to the building.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Areas cleaned to checklist
+K02|Rework, damage or complaints linked to performing minor repairs to buildings' systems
+K03|Attendance and support to the team
+K04|Own results within limits for cleaning checklist, dilution and inspection
+K05|Lower loss from repeat cleaning and missing supplies in own work
+K06|Feedback from building users, supervisors and visitors
+K07|Own assessment and learning plan kept current
 =9112-003|SUP|FACI|5151-002;1219-002|9112-007;9112-008;9112-002;4321-007|~No direct reports
 O|To maintain furniture items by removing dust, applying furniture polish, cleaning stains and maintaining colouring, to the agreed standard, quantity and time.
-D|Use tools such as feather duster or treated cloths to remove dust from furniture surfaces
-D|Apply polish to the furniture in order to maintain its wooden quality and natural beauty
-D|Provide advice on furniture maintenance
-D|Set up furniture for standard or custom paint job, protect any parts that should not be painted and prepare painting equipment
-D|Remove dirt, marks and other unwanted material from furniture
-D|Follow organisational guidelines in the cleaning industry
-D|Ensure proper handling, storage, management and disposal of cleaning chemicals in accordance with regulations
-S|Control the risks of wet floors, chemicals and moving machines before and during the work
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Stop work and report at once when preparing furniture for application of paint cannot be done safely
-Q|Ask for clear instructions when cleaning checklist, dilution and inspection are missing or unclear
-Q|Inspect finished rooms and areas before release
-Q|Follow the approved method when using furniture dust removing tools, and report any deviation
-V|Deliver clean rooms, washrooms and work areas in the quantity and at the time agreed
-V|Prepare tools and materials early so that providing advice on furniture maintenance starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use chemicals, cloths and water with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Avoid damage and rework when using furniture dust removing tools
-E|Help to prevent repeat cleaning and missing supplies
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for preparing furniture for application of paint
-P|Work well with building users, supervisors and visitors
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn using furniture dust removing tools
-N|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area
-N|Limit environmental impact, with attention to detergents, water and sorted waste
-N|Use the right dose of cleaning product and separate waste
-G|Record preparing furniture for application of paint truthfully, completely and on the same day
-G|Keep key, access and inspection registers
-G|Carry the licences, permits or certificates required for using furniture dust removing tools
-W|Take short courses that open the way to a senior or lead role
-W|Keep licences and skills for polishing furniture valid
-W|Keep knowledge current in furniture care products, furniture wood types and furniture industry
-K|Areas cleaned to checklist
-K|Injuries and unsafe acts: none, with near misses reported
-K|Rework, damage or complaints linked to preparing furniture for application of paint
+D01|Use furniture dust removing tools|Use tools such as feather duster or treated cloths to remove dust from furniture surfaces.
+D02|Polish furniture|Apply polish to the furniture in order to maintain its wooden quality and natural beauty.
+D03|Provide advice on furniture maintenance|Provide information to clients on the products or methods to use in order to maintain the appearance and quality of their furniture, according to its type of fabric or material.
+D04|Prepare furniture for application of paint|Set up furniture for standard or custom paint job, protect any parts that should not be painted and prepare painting equipment.
+D05|Clean furniture|Remove dirt, marks and other unwanted material from furniture.
+D06|Follow organizational guidelines in the cleaning industry
+D07|Perform cleaning duties|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area. Cleaning activities should follow health and safety regulations if required.
+D08|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+D09|Age furniture artificially|Use various techniques such as sanding, denting, painting and others to make new furniture look distressed and aged.
+D10|Repair furniture frames|Repair dents, cracks or holes and replace broken parts of furniture frames.
+D11|Perform cleaning activities in an environmentally friendly way|Undertake all cleaning duties in a manner which minimizes environmental damage, follow methods that lessen pollution and wastage of resources.
+X01|Furniture care products|The products used to clean and maintain the quality of furniture in the cleaning process such as furniture cleaners, wax, polish or oil.
+X02|Furniture wood types|Types of wood used in the manufacturing of wooden furniture and their characteristics.
+X03|Furniture industry|Companies and activities involved in the design, manufacture, distribution and sale of functional and decorative objects of household equipment.
+X04|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain customer service|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way. Help customers or participants feel at ease and support special requirements.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Areas cleaned to checklist
+K02|Injuries and unsafe acts: none, with near misses reported
+K03|Rework, damage or complaints linked to preparing furniture for application of paint
+K04|Own results within limits for cleaning checklist, dilution and inspection
+K05|Lower loss from repeat cleaning and missing supplies in own work
+K06|Feedback from building users, supervisors and visitors
+K07|Own assessment and learning plan kept current
 =9112-004|SUP|FACI|5151-002;1219-002|9112-005;9112-007;9121-001;5414-001|~No direct reports
 O|To clean, tidy and restock guest rooms as well as other public areas as directed, to the agreed standard, quantity and time.
-D|Clean rooms by cleaning glasswork and windows, polishing furniture, vacuuming carpets, scrubing hard floors, and removing garbage
-D|Offer room service and, where appropriate, service public areas, including cleaning surfaces, bathrooms, replacing linen and towels and restocking guest items
-D|Clean the toilets and wipe the sinks, mirrors and cubicle furniture according to the required standards, providing special attention to details
-D|Keep daily operations of a linen stock, including its distribution, maintenance, rotation and storage
-D|Ensure proper handling, storage, management and disposal of cleaning chemicals in accordance with regulations
-D|Administer complaints and negative feedback from customers in order to address concerns and where applicable provide a quick service recovery
-D|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way
-S|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products
-S|Report injuries, near misses and unsafe conditions linked to wet floors, chemicals and moving machines
-S|Keep exits, lifts, lighting and fire equipment in working order
-Q|Check own work against cleaning checklist, dilution and inspection
-Q|Inspect finished rooms and areas before release
-Q|Follow the approved method when handling chemical cleaning agents, and report any deviation
-V|Meet the daily target: areas cleaned to checklist
-V|Prepare tools and materials early so that cleaning rooms starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use chemicals, cloths and water with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Avoid damage and rework when handling chemical cleaning agents
-E|Help to prevent repeat cleaning and missing supplies
-E|Plan rounds so that supplies and tools are at hand
-E|Suggest small improvements to cleaning toilet facilities and try them with the team
-P|Work well with building users, supervisors and visitors
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn handling chemical cleaning agents
-N|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area
-N|Limit environmental impact, with attention to detergents, water and sorted waste
-N|Use the right dose of cleaning product and separate waste
-G|Guarantee that employees' activities follow company regulations, as implemented through client and corporate guidelines, directives, policies and programmes
-G|Follow work instructions, site rules and the law that applies to the work
-G|Keep key, access and inspection registers
-W|Learn new tools and methods used in the trade
-W|Keep licences and skills for handling chemical cleaning agents valid
-W|Keep knowledge current in health and safety regulations
-K|Areas cleaned to checklist
-K|Injuries and unsafe acts: none, with near misses reported
-K|Rework, damage or complaints linked to cleaning rooms
+D01|Clean rooms|Clean rooms by cleaning glasswork and windows, polishing furniture, vacuuming carpets, scrubing hard floors, and removing garbage.
+D02|Maintain linen operation|Keep daily operations of a linen stock, including its distribution, maintenance, rotation and storage.
+D03|Perform cleaning duties|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area. Cleaning activities should follow health and safety regulations if required.
+D04|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+D05|Clean toilet facilities|Clean the toilets and wipe the sinks, mirrors and cubicle furniture according to the required standards, providing special attention to details.
+D06|Clean furniture|Remove dirt, marks and other unwanted material from furniture.
+D07|Clean building floors|Clean the floors and stairways of buildings by sweeping, vacuuming, and mopping them, according to hygienic and organizational standards.
+D08|Clean glass surfaces|Use cleaning products to clean any surface covered by glass.
+D09|Greet guests|Welcome guests in a friendly manner in a certain place.
+D10|Collect items for laundry service|Collect the dirty pieces of clothing or other linen within the facility and send them to the laundry service.
+D11|Make the beds|Clean sheets, turn mattresses, plump pillows and change cushions.
+X01|Health and safety regulations|Necessary health, safety, hygiene and environmental standards and legislation rules in the sector of particular activity.
+X02|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X03|Cleaning products|The ingredients used in the development of cleaning products, their properties and risks.
+X04|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X05|Personal protective equipment|Types of protective materials and equipment foreseen for various types of tasks such as general or specialized cleaning activities.
+S01|Comply with food safety and hygiene|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Manage supplies|Monitor and control the flow of supplies that includes the purchase, storage and movement of the required quality of raw materials, and also work-in-progress inventory. Manage supply chain activities and synchronize supply with demand of production and customer.
+C02|Order supplies|Command products from relevant suppliers to get convenient and profitable products to purchase.
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Handle customer complaints|Administer complaints and negative feedback from customers in order to address concerns and where applicable provide a quick service recovery.
+B02|Maintain customer service|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way. Help customers or participants feel at ease and support special requirements.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|Ensure compliance with company regulations|Guarantee that employees' activities follow company regulations, as implemented through client and corporate guidelines, directives, policies and programmes.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Areas cleaned to checklist
+K02|Injuries and unsafe acts: none, with near misses reported
+K03|Rework, damage or complaints linked to cleaning rooms
+K04|Own results within limits for cleaning checklist, dilution and inspection
+K05|Lower loss from repeat cleaning and missing supplies in own work
+K06|Feedback from building users, supervisors and visitors
+K07|Own assessment and learning plan kept current
 =9112-005|SUP|FACI|5151-002;1219-002|9112-007;9112-002;9112-006;4321-007|~No direct reports
 O|To clean and maintain toilet facilities in accordance with company standards and policies, meeting the needs of customers and colleagues on time.
-D|Clean the toilets and wipe the sinks, mirrors and cubicle furniture according to the required standards, providing special attention to details
-D|Report to the concerned services when the toilet is not functioning properly or when related equipment is broken and post "out of order" sign on the respective cubicles
-D|Clean and preserve the equipment and material used for cleaning purposes in a proper state
-D|Make sure that toilet supplies such as soap and toilet paper are always available for customer use
-D|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply
-D|Use cleaning products to clean any surface covered by glass
-D|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way
-S|Report injuries, near misses and unsafe conditions linked to wet floors, chemicals and moving machines
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Stop work and report at once when cleaning glass surfaces cannot be done safely
-Q|Ask for clear instructions when cleaning checklist, dilution and inspection are missing or unclear
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when restocking toilet facilities' supplies
-V|Deliver clean rooms, washrooms and work areas in the quantity and at the time agreed
-V|Prepare tools and materials early so that maintaining inventory of cleaning supplies starts on time
-V|Meet the daily target: areas cleaned to checklist
-C|Use chemicals, cloths and water with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Ask for the right quantity, not more, before restocking toilet facilities' supplies
-E|Help to prevent repeat cleaning and missing supplies
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for cleaning glass surfaces
-P|Work well with building users, supervisors and visitors
-P|Respect the privacy and property of occupants
-P|Help colleagues with restocking toilet facilities' supplies when their load is high
-N|Treat routine waste carefully when performing cleaning activities and ensure that the waste collection and surrounding areas are maintained clean at all times
-N|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area
-N|Limit environmental impact, with attention to detergents, water and sorted waste
-N|Use the right dose of cleaning product and separate waste
-G|Keep written records of the service provided on a regular or punctual basis, with explicit hours of work performed and signature
-G|Carry the licences, permits or certificates required for cleaning toilet facilities
-G|Keep key, access and inspection registers
-W|Train as a backup for a related task
-W|Keep licences and skills for maintaining cleaning equipment valid
-W|Keep knowledge current in cleaning industry health and safety measures and personal protective equipment
-K|Areas cleaned to checklist
-K|Rework, damage or complaints linked to restocking toilet facilities' supplies
-K|Attendance and support to the team
+D01|Clean toilet facilities|Clean the toilets and wipe the sinks, mirrors and cubicle furniture according to the required standards, providing special attention to details.
+D02|Maintain cleaning equipment|Clean and preserve the equipment and material used for cleaning purposes in a proper state.
+D03|Clean glass surfaces|Use cleaning products to clean any surface covered by glass.
+D04|Perform cleaning duties|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area. Cleaning activities should follow health and safety regulations if required.
+D05|Manage routine waste|Treat routine waste carefully when performing cleaning activities and ensure that the waste collection and surrounding areas are maintained clean at all times.
+D06|Perform cleaning activities in an environmentally friendly way|Undertake all cleaning duties in a manner which minimizes environmental damage, follow methods that lessen pollution and wastage of resources.
+D07|Clean public areas|Disinfect the areas to which the public has access.
+D08|Follow organizational guidelines in the cleaning industry
+D09|Maintain professional administration|File and organize professional administration documents comprehensively, keep customer records, fill in forms or log books and prepare documents about company-related matter.
+D10|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+D11|Greet guests|Welcome guests in a friendly manner in a certain place.
+X01|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X02|Personal protective equipment|Types of protective materials and equipment foreseen for various types of tasks such as general or specialized cleaning activities.
+X03|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X04|Cleaning products|The ingredients used in the development of cleaning products, their properties and risks.
+X05|Train cleaning procedures|Field of knowledge which distinguishes different types of equipment and their processes for cleaning and maintaining the interior of trains.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain customer service|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way. Help customers or participants feel at ease and support special requirements.
+B02|Determine charges for customer services|Determine prices and charges for services as requested by customers. Collect payments or deposits.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|Supervise the work of cleaning staff|Coordinate the work of staff in the cleaning areas by planning and monitoring the work of cleaning staff and giving feedback on their activity.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|Complete report sheets of activity|Keep written records of the service provided on a regular or punctual basis, with explicit hours of work performed and signature.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Areas cleaned to checklist
+K02|Rework, damage or complaints linked to restocking toilet facilities' supplies
+K03|Attendance and support to the team
+K04|Own results within limits for cleaning checklist, dilution and inspection
+K05|Lower loss from repeat cleaning and missing supplies in own work
+K06|Feedback from building users, supervisors and visitors
+K07|Own assessment and learning plan kept current
 =9112-006|SUP|FACI|5151-002;1219-002|9112-007;9112-002;9112-008;3257-011|~No direct reports
 O|To keep the interiors of trains tidy and clean, right the first time, with little waste and no harm to people.
-D|Use cleaning techniques such as sweeping, dusting and vacuuming to clean railway cars
-D|Use high pressure equipment in order to clean areas, surfaces and materials
-D|Clean public areas
-D|Set up, maintain and operate roto, extractor and walk behind scrubbers and other floor care equipment to clean carpets and scrub hard floors
-D|Follow organisational guidelines in the cleaning industry
-D|Perform cleaning routines after equipment use
-D|Use cleaning products to clean any surface covered by glass
-S|Control the risks of wet floors, chemicals and moving machines before and during the work
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Stop work and report at once when following organisational guidelines in the cleaning industry cannot be done safely
-Q|Check own work against cleaning checklist, dilution and inspection
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when cleaning public areas
-V|Deliver clean rooms, washrooms and work areas in the quantity and at the time agreed
-V|Prepare tools and materials early so that operating floor cleaning equipment starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply
-C|Use chemicals, cloths and water with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-E|Help to prevent repeat cleaning and missing supplies
-E|Plan rounds so that supplies and tools are at hand
-E|Suggest small improvements to following organisational guidelines in the cleaning industry and try them with the team
-P|Work well with building users, supervisors and visitors
-P|Respect the privacy and property of occupants
-P|Help colleagues with carrying out pressure washing activities when their load is high
-N|Treat routine waste carefully when performing cleaning activities and ensure that the waste collection and surrounding areas are maintained clean at all times
-N|Limit environmental impact, with attention to detergents, water and sorted waste
-N|Use the right dose of cleaning product and separate waste
-G|Respect private and confidential matters seen at work
-G|Keep key, access and inspection registers
-G|Carry the licences, permits or certificates required for cleaning train interiors
-W|Learn new tools and methods used in the trade
-W|Keep licences and skills for carrying out pressure washing activities valid
-W|Keep knowledge current in train cleaning procedures, cleaning techniques and personal protective equipment
-K|Areas cleaned to checklist
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Clean train interiors|Use cleaning techniques such as sweeping, dusting and vacuuming to clean railway cars. Undertake more extensive cleaning by washing and shampooing the upholstery and carpets or floor of the train.
+D02|Carry out pressure washing activities|Use high pressure equipment in order to clean areas, surfaces and materials.
+D03|Clean public areas|Disinfect the areas to which the public has access.
+D04|Operate floor cleaning equipment|Set up, maintain and operate roto, extractor and walk behind scrubbers and other floor care equipment to clean carpets and scrub hard floors.
+D05|Follow organizational guidelines in the cleaning industry
+D06|Clean equipment|Perform cleaning routines after equipment use.
+D07|Clean glass surfaces|Use cleaning products to clean any surface covered by glass.
+D08|Perform cleaning duties|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area. Cleaning activities should follow health and safety regulations if required.
+D09|Manage routine waste|Treat routine waste carefully when performing cleaning activities and ensure that the waste collection and surrounding areas are maintained clean at all times.
+D10|Perform cleaning activities in an environmentally friendly way|Undertake all cleaning duties in a manner which minimizes environmental damage, follow methods that lessen pollution and wastage of resources.
+D11|Clean toilet facilities|Clean the toilets and wipe the sinks, mirrors and cubicle furniture according to the required standards, providing special attention to details.
+X01|Train cleaning procedures|Field of knowledge which distinguishes different types of equipment and their processes for cleaning and maintaining the interior of trains.
+X02|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X03|Personal protective equipment|Types of protective materials and equipment foreseen for various types of tasks such as general or specialized cleaning activities.
+X04|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X05|Discharge of collected waste|The procedures to be followed to discharge the collected waste safely and in the designated place for doing this. Waste incineration treatments are excluded.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Maintain inventory of cleaning supplies|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Communicate with customers|Respond to and communicate with customers in the most efficient and appropriate manner to enable them to access the desired products or services, or any other help they may require.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|Cooperate with colleagues|Cooperate with colleagues in order to ensure that operations run effectively.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|Complete report sheets of activity|Keep written records of the service provided on a regular or punctual basis, with explicit hours of work performed and signature.
+G02|Ensure compliance with waste legislative regulations|Implement and monitor company procedures for the collection, transport and disposal of waste, in compliance with all regulations and legal requirements.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Areas cleaned to checklist
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for cleaning checklist, dilution and inspection
+K05|Lower loss from repeat cleaning and missing supplies in own work
+K06|Feedback from building users, supervisors and visitors
+K07|Own assessment and learning plan kept current
 =9112-007|SUP|FACI|5151-002;1219-002|9112-008;9112-005;9112-002;5414-001|~No direct reports
 O|To clean buildings, keeping people safe and the next step of the work supplied.
-D|Clean rooms, floors and washrooms
-D|Refill supplies and empty bins
-D|Report damage and lost items
-D|Clean glass surfaces
-D|Maintain inventory of cleaning supplies
-D|Complete report sheets of activity
-S|Report injuries, near misses and unsafe conditions linked to wet floors, chemicals and moving machines
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Stop work and report at once when refilling supplies cannot be done safely
-Q|Ask for clear instructions when cleaning checklist, dilution and inspection are missing or unclear
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when reporting damage and lost items
-V|Meet the daily target: areas cleaned to checklist
-V|Prepare tools and materials early so that cleaning rooms, floors and washrooms starts on time
-V|Deliver clean rooms, washrooms and work areas in the quantity and at the time agreed
-C|Use chemicals, cloths and water with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Avoid damage and rework when refilling supplies
-E|Help to prevent repeat cleaning and missing supplies
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for refilling supplies
-P|Work well with building users, supervisors and visitors
-P|Respect the privacy and property of occupants
-P|Help colleagues with reporting damage and lost items when their load is high
-N|Limit environmental impact, with attention to detergents, water and sorted waste
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after refilling supplies
-G|Carry the licences, permits or certificates required for cleaning rooms, floors and washrooms
-G|Keep key, access and inspection registers
-G|Record refilling supplies truthfully, completely and on the same day
-W|Take short courses that open the way to a senior or lead role
-W|Keep licences and skills for cleaning rooms, floors and washrooms valid
-K|Areas cleaned to checklist
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Clean rooms, floors and washrooms
+D02|Refill supplies and empty bins
+D03|Report damage and lost items
+D04|Keep storage areas and carts well-stocked, clean, and tidy
+D05|Clean rooms, hallways, lobbies, lounges, restrooms, corridors, elevators, stairways, locker rooms, and other work areas|Clean rooms, hallways, lobbies, lounges, restrooms, corridors, elevators, stairways, locker rooms, and other work areas so that health standards are met.
+D06|Empty wastebaskets, empty and clean ashtrays, and transport other trash and waste to disposal areas
+D07|Sweep, scrub, wax, or polish floors|Use brooms, mops, or powered scrubbing and waxing machines.
+D08|Clean rugs, carpets, upholstered furniture, and draperies|Use vacuum cleaners and shampooers.
+D09|Wash windows, walls, ceilings, and woodwork, waxing and polishing
+D10|Dust and polish furniture and equipment
+D11|Sort, count, and mark clean linens and store them in linen closets
+D12|Sort clothing and other articles, load washing machines, and iron and fold dried items
+D13|Move and arrange furniture and turn mattresses
+D14|Replace light bulbs
+D15|Hang draperies and dust window blinds
+D16|Prepare rooms for meetings and arrange decorations, media equipment, and furniture for social or business functions
+X01|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X02|Personal protective equipment|Types of protective materials and equipment foreseen for various types of tasks such as general or specialized cleaning activities.
+X03|Furniture care products|The products used to clean and maintain the quality of furniture in the cleaning process such as furniture cleaners, wax, polish or oil.
+X04|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X05|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|Deliver television sets, ironing boards, baby cribs, and rollaway beds|The aim is to guests' rooms.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|Carry linens, towels, toilet items, and cleaning supplies|Use wheeled carts.
+C02|Replenish supplies, such as drinking glasses, linens, writing supplies, and bathroom items
+C03|Disinfect equipment and supplies|Use germicides or steam-operated sterilizers.
+C04|@C1
+C05|@C2
+C06|@C3
+C07|@C4
+C08|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Request repair services and wait for repair workers to arrive
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|Observe precautions required to protect hotel and guest property and report damage, theft, and found articles to supervisors
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Areas cleaned to checklist
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for cleaning checklist, dilution and inspection
+K05|Lower loss from repeat cleaning and missing supplies in own work
+K06|Feedback from building users, supervisors and visitors
+K07|Own assessment and learning plan kept current
 =9112-008|SUP|FACI|5151-002;1219-002|9112-007;9112-006;9112-003;4321-007|~No direct reports
 O|To clean machines and production areas, keeping people safe and the next step of the work supplied.
-D|Clean machines, floors and drains in production
-D|Dilute chemicals correctly
-D|Follow isolation and hygiene rules
-D|Clean public areas
-D|Follow organisational guidelines in the cleaning industry
-D|Operate floor cleaning equipment
-S|Report injuries, near misses and unsafe conditions linked to wet floors, chemicals and moving machines
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Stop work and report at once when diluting chemicals correctly cannot be done safely
-Q|Ask for clear instructions when cleaning checklist, dilution and inspection are missing or unclear
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when following isolation and hygiene rules
-V|Meet the daily target: areas cleaned to checklist
-V|Prepare tools and materials early so that cleaning machines, floors and drains in production starts on time
-V|Deliver clean rooms, washrooms and work areas in the quantity and at the time agreed
-C|Use chemicals, cloths and water with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Ask for the right quantity, not more, before following isolation and hygiene rules
-E|Help to prevent repeat cleaning and missing supplies
-E|Plan rounds so that supplies and tools are at hand
-E|Suggest small improvements to following isolation and hygiene rules and try them with the team
-P|Work well with building users, supervisors and visitors
-P|Respect the privacy and property of occupants
-P|Help colleagues with following isolation and hygiene rules when their load is high
-N|Limit environmental impact, with attention to detergents, water and sorted waste
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after diluting chemicals correctly
-G|Follow work instructions, site rules and the law that applies to the work
-G|Keep key, access and inspection registers
-G|Record diluting chemicals correctly truthfully, completely and on the same day
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for cleaning machines, floors and drains in production valid
-K|Areas cleaned to checklist
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+D01|Clean machines, floors and drains in production
+D02|Dilute chemicals correctly
+D03|Follow isolation and hygiene rules
+D04|Service, clean, or supply restrooms
+D05|Gather and empty trash
+D06|Clean building floors by sweeping, mopping, scrubbing, or vacuuming
+D07|Notify managers concerning the need for major repairs or additions|The aim is to building operating systems.
+D08|Follow procedures for the use of chemical cleaners and power equipment|The aim is to prevent damage to floors and fixtures.
+D09|Mix water and detergents or acids in containers|The aim is to prepare cleaning solutions, according to specifications.
+D10|Clean windows, glass partitions, or mirrors|Use soapy water or other cleaners, sponges, or squeegees.
+D11|Dust furniture, walls, machines, or equipment
+D12|Clean and polish furniture and fixtures
+D13|Strip, seal, finish, and polish floors
+D14|Remove snow from sidewalks, driveways, or parking areas|Use snowplows, snow blowers, or snow shovels, or spread snow-melting chemicals.
+D15|Make adjustments or minor repairs|The aim is to heating, cooling, ventilating, plumbing, or electrical systems.
+D16|Drive vans, industrial trucks, or other vehicles required to travel to, or to perform, cleaning work
+X01|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+X02|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X03|Personal protective equipment|Types of protective materials and equipment foreseen for various types of tasks such as general or specialized cleaning activities.
+X04|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X05|Waste transport legislation|Regulations and legislation concerning the safe transportation of hazardous and non-hazardous waste materials, products, and appliances.
+S01|Monitor building security and safety by performing tasks|Examples are locking doors after operating hours or checking electrical appliance use to ensure that hazards are not created.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Requisition supplies or equipment needed|Requisition supplies or equipment needed for cleaning and maintenance duties.
+C02|Move heavy furniture, equipment, or supplies, either manually or with hand trucks
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Areas cleaned to checklist
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for cleaning checklist, dilution and inspection
+K05|Lower loss from repeat cleaning and missing supplies in own work
+K06|Feedback from building users, supervisors and visitors
+K07|Own assessment and learning plan kept current
 =9121-001|SUP|FACI|5151-002;1219-002|9112-004;9112-005;9121-003;3257-011|~No direct reports
 O|To retrieve linen or uniforms for cleaning, with care for safety, quality and cost.
-D|Keep daily operations of a linen stock, including its distribution, maintenance, rotation and storage
-D|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply
-D|Collect the dirty pieces of clothing or other linen within the facility and send them to the laundry service
-D|Wash linens such as sheets, towels and table cloths with water and soap or detergent
-D|Keep supplies of toiletries, towels, bedding, linens and manage supplies meant for guest cabins
-D|Ensure that guest laundry is collected, cleaned and returned to a high standard and in a timely fashion
-D|Meet commitments in hospitality
-S|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products
-S|Report injuries, near misses and unsafe conditions linked to burns, steam and wet floors
-S|Keep exits, lifts, lighting and fire equipment in working order
-Q|Ask for clear instructions when stains, creases and right owner are missing or unclear
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when maintaining stock supplies for guest cabin
-V|Meet the daily target: kilos or pieces returned on time
-V|Prepare tools and materials early so that overseeing guest laundry service starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Manage laundered items and store them in safe and hygienic conditions
-C|Use detergent, power and water with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-E|Help to prevent rewash and lost pieces
-E|Plan rounds so that supplies and tools are at hand
-E|Suggest small improvements to maintaining linen operation and try them with the team
-P|Work well with customers, housekeeping and shop staff
-P|Respect the privacy and property of occupants
-P|Help colleagues with cleaning household linens when their load is high
-N|Limit environmental impact, with attention to wash water and power
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after overseeing guest laundry service
-G|Record maintaining linen operation truthfully, completely and on the same day
-G|Keep key, access and inspection registers
-G|Carry the licences, permits or certificates required for cleaning household linens
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for maintaining stock supplies for guest cabin valid
-K|Kilos or pieces returned on time
-K|Rework, damage or complaints linked to overseeing guest laundry service
-K|Attendance and support to the team
+D01|Maintain linen operation|Keep daily operations of a linen stock, including its distribution, maintenance, rotation and storage.
+D02|Collect items for laundry service|Collect the dirty pieces of clothing or other linen within the facility and send them to the laundry service.
+D03|Handle linen in stock|Manage laundered items and store them in safe and hygienic conditions.
+D04|Clean household linens|Wash linens such as sheets, towels and table cloths with water and soap or detergent. Clean linens by hand or by the use of a washing machine.
+D05|Oversee guest laundry service|Ensure that guest laundry is collected, cleaned and returned to a high standard and in a timely fashion.
+D06|Maintain cleanliness in the cloak room|Keep the cloak room area clean and tidy at all times, in line with company standards.
+D07|Conduct cleaning in place|Conduct cleaning-in-place and sterilization on all process equipment, tanks, and lines. These systems support automatic cleaning and disinfecting without the need for major disassembly and assembly.
+D08|Meet commitments in hospitality|Fulfill tasks in hospitality such as the cleaning of uniforms and linen in a self-disciplined, reliable and goal-oriented manner.
+D09|Clean public furniture|Perform cleaning activities of objects or equipment in the public domain, on streets or other public places, used for various purposes.
+D10|Wash the laundry|Wash or clean clothes by hand or by use of a washing machine.
+D11|Sew textile-based articles|Sew different products based on textiles and wearing apparel articles. Combine good hand-eye coordination, manual dexterity, and physical and mental stamina.
+X01|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X02|Cleaning products|The ingredients used in the development of cleaning products, their properties and risks.
+X03|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X04|Personal protective equipment|Types of protective materials and equipment foreseen for various types of tasks such as general or specialized cleaning activities.
+X05|Customer service|Processes and principles related to the customer, client, service user and to personal services; these may include procedures to evaluate customer's or service user's satisfaction.
+S01|Comply with food safety and hygiene|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Maintain inventory of cleaning supplies|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply.
+C02|Maintain stock supplies for guest cabin|Keep supplies of toiletries, towels, bedding, linens and manage supplies meant for guest cabins.
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain customer service|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way. Help customers or participants feel at ease and support special requirements.
+B02|Handle customer complaints|Administer complaints and negative feedback from customers in order to address concerns and where applicable provide a quick service recovery.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Kilos or pieces returned on time
+K02|Rework, damage or complaints linked to overseeing guest laundry service
+K03|Attendance and support to the team
+K04|Own results within limits for stains, creases and right owner
+K05|Lower loss from rewash and lost pieces in own work
+K06|Feedback from customers, housekeeping and shop staff
+K07|Own assessment and learning plan kept current
 =9121-002|SUP|FACI|5151-002;1219-002|9121-003;9121-001;4321-007;5414-001|~No direct reports
 O|To use steam irons, vacuum pressers, or hand pressers to shape wearing apparel, meeting the needs of customers and colleagues on time.
-D|Perform process control in the wearing apparel industry
-D|Alter wearing apparel
-D|Manufacture wearing apparel products
-D|Iron textiles
-D|Sew pieces of fabric
-D|Distinguish fabrics in order to determine differences among them
-D|Distinguish accessories in order to determine differences among them
-S|Control the risks of burns, steam and wet floors before and during the work
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Stop work and report at once when sewing pieces of fabric cannot be done safely
-Q|Ask for clear instructions when stains, creases and right owner are missing or unclear
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when manufacturing wearing apparel products
-V|Coordinate manufacturing activities based on production strategies, policies and plans
-V|Prepare early models or prototypes in order to test concepts and replicability possibilities
-V|Deliver washed and pressed clothes and linen in the quantity and at the time agreed
-V|Prepare tools and materials early so that ironing textiles starts on time
-C|Use detergent, power and water with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Avoid damage and rework when performing process control in the wearing apparel industry
-E|Help to prevent rewash and lost pieces
-E|Plan rounds so that supplies and tools are at hand
-E|Suggest small improvements to sewing pieces of fabric and try them with the team
-P|Work well with customers, housekeeping and shop staff
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn performing process control in the wearing apparel industry
-N|Limit environmental impact, with attention to wash water and power
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after ironing textiles
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Keep key, access and inspection registers
-G|Carry the licences, permits or certificates required for altering wearing apparel
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for manufacturing wearing apparel products valid
-W|Keep knowledge current in manufacturing of wearing apparel and manufacturing of made-up textile articles
-K|Kilos or pieces returned on time
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Perform process control in the wearing apparel industry|Performs process control to wearing apparel products in order to assure mass production in an uninterrupted production manner. Control processes to ensure that processes are predictable, stable and consistent.
+D02|Manufacture wearing apparel products|Manufacture either mass-product or bespoke wearing apparels of various types, assembling and joining together wearing apparel components using processes such as sewing, gluing, bonding. Assemble wearing apparel components using stitches, seams such as collars, sleeves, top fronts, top backs, pockets.
+D03|Iron textiles|Pressing and ironing in order to shape or flatten textiles giving them their final finishing appearance. Iron by hand or with steam pressers.
+D04|Coordinate manufacturing production activities|Coordinate manufacturing activities based on production strategies, policies and plans. Study details of the planning such as expected quality of the products, quantities, cost, and labour required to foresee any action needed. Adjust processes and resources to minimize costs.
+D05|Distinguish fabrics|Distinguish fabrics in order to determine differences among them. Evaluate fabrics based on their characteristics and their application in wearing apparel manufacturing.
+D06|Distinguish accessories|Distinguish accessories in order to determine differences among them. Evaluate accessories based on their characteristics and their application in wearing apparel manufacturing.
+D07|Prepare production prototypes|Prepare early models or prototypes in order to test concepts and replicability possibilities. Create prototypes to assess for pre-production tests.
+D08|Sew pieces of fabric|Operate basic or specialized sewing machines whether domestic or industrial ones, sewing pieces of fabric, vinyl or leather in order to manufacture or repair wearing apparels, making sure the threads are selected according to specifications.
+X01|Manufacturing of wearing apparel|The processes used to fabricate wearing apparel and the different technologies and machinery involved in the manufacturing processes.
+X02|Apparel manufacturing technology|Traditional and advanced apparel manufacturing technologies. Technologies including processes, machinery, etc.
+X03|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X04|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X05|Waste management|The methods, materials and regulations used to collect, transport, treat and dispose of waste. This includes recycling and monitoring of waste disposal.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Kilos or pieces returned on time
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for stains, creases and right owner
+K05|Lower loss from rewash and lost pieces in own work
+K06|Feedback from customers, housekeeping and shop staff
+K07|Own assessment and learning plan kept current
 =9121-003|SUP|FACI|5151-002;1219-002|9121-002;9111-002;9121-001;3257-011|~No direct reports
 O|To wash and iron by hand, meeting the needs of customers and colleagues on time.
-D|Wash, dry and iron by hand
-D|Sort by colour and fabric
-D|Return clothes to the right owner
-D|Iron textiles
-D|Distinguish fabrics
-D|Prepare production prototypes
-S|Control the risks of burns, steam and wet floors before and during the work
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Check tools, workplace and protective equipment before returning clothes to the right owner
-Q|Ask for clear instructions when stains, creases and right owner are missing or unclear
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when returning clothes to the right owner
-V|Deliver washed and pressed clothes and linen in the quantity and at the time agreed
-V|Prepare tools and materials early so that sorting by colour and fabric starts on time
-V|Meet the daily target: kilos or pieces returned on time
-C|Use detergent, power and water with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Avoid damage and rework when sorting by colour and fabric
-E|Help to prevent rewash and lost pieces
-E|Plan rounds so that supplies and tools are at hand
-E|Suggest small improvements to sorting by colour and fabric and try them with the team
-P|Work well with customers, housekeeping and shop staff
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn sorting by colour and fabric
-N|Limit environmental impact, with attention to wash water and power
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after returning clothes to the right owner
-G|Follow work instructions, site rules and the law that applies to the work
-G|Keep key, access and inspection registers
-G|Record sorting by colour and fabric truthfully, completely and on the same day
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for sorting by colour and fabric valid
-K|Kilos or pieces returned on time
-K|Material and time used against the standard
-K|Work area found clean, safe and ready at inspection
+D01|Wash, dry and iron by hand
+D02|Sort by colour and fabric
+D03|Return clothes to the right owner
+D04|Operate steam, hydraulic, or other pressing machines to remove wrinkles|Operate steam, hydraulic, or other pressing machines to remove wrinkles from garments and flatwork items, or to shape, form, or patch articles.
+D05|Straighten, smooth, or shape materials to prepare them for pressing
+D06|Remove finished pieces from pressing machines and hang or stack them|Remove finished pieces from pressing machines and hang or stack them for cooling, or forward them for additional processing.
+D07|Finish pleated garments, determining sizes of pleats from evidence of old pleats or from work orders|Use machine presses or hand irons.
+D08|Lower irons, rams, or pressing heads of machines into position over material to be pressed
+D09|Identify and treat spots on garments
+D10|Push and pull irons over surfaces of articles to smooth or shape them
+D11|Finish pants, jackets, shirts, skirts and other dry-cleaned and laundered articles|Use hand irons.
+D12|Slide material back and forth over heated, metal, ball-shaped forms to smooth and press portions of garments that cannot be satisfactorily pressed with flat pressers or hand irons
+D13|Select appropriate pressing machines|The work is based on garment properties such as heat tolerance.
+D14|Spray water over fabric to soften fibers when not|Use steam irons.
+D15|Position materials such as cloth garments, felt, or straw on tables, dies, or feeding mechanisms of pressing machines, or on ironing boards or work tables
+D16|Moisten materials to soften and smooth them
+X01|Customer service|Processes and principles related to the customer, client, service user and to personal services; these may include procedures to evaluate customer's or service user's satisfaction.
+X02|Product comprehension|The offered products, their functionalities, properties and legal and regulatory requirements.
+X03|Quality standards|The national and international requirements, specifications and guidelines to ensure that products, services and processes are of good quality and fit for purpose.
+X04|Communication principles|The set of commonly shared principles in regards with communication such as active listening, establish rapport, adjusting the register, and respecting the intervention of others.
+X05|Corporate social responsibility|The handling or managing of business processes in a responsible and ethical manner considering the economic responsibility towards shareholders as equally important as the responsibility towards environmental and social stakeholders.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@FACI
+Q01|Shrink, stretch, or block articles by hand to conform|The aim is to original measurements, using forms, blocks, and steam.
+Q02|Examine and measure finished articles to verify conformance to standards|Use measuring devices such as tape measures and micrometers.
+Q03|Measure fabric to specifications, cut uneven edges with shears, fold material, and press it with an iron to form a heading
+Q04|@Q1
+Q05|@Q2
+Q06|@Q3
+Q07|@Q4
+Q08|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Hang, fold, package, and tag finished articles for delivery to customers
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Kilos or pieces returned on time
+K02|Material and time used against the standard
+K03|Work area found clean, safe and ready at inspection
+K04|Own results within limits for stains, creases and right owner
+K05|Lower loss from rewash and lost pieces in own work
+K06|Feedback from customers, housekeeping and shop staff
+K07|Own assessment and learning plan kept current
 =9122-001|SUP|FACI|5151-002;1219-002|9122-002;9112-007;9112-008;4321-007|~No direct reports
 O|To clean and polish surfaces of external parts and interiors of vehicles, meeting the needs of customers and colleagues on time.
-D|Remove dirt, rubbish or impurities of the interior of vehicles, including consoles and dashboards
-D|Remove grease and dirt from the engine and other mechanical vehicle parts
-D|Wash, clean, polish and wax vehicle's exterior glass and chrome parts
-D|Ensure that vehicle is fully operational and ready to use
-D|Wash and dry vehicle and ensure that paint is kept intact by waxing and polishing vehicle using the appropriate tools
-D|Treat vehicle fabrics
-D|Perform cleaning routines after equipment use
-S|Follow procedures to control substances hazardous to health
-S|Control the risks of slips, traffic and chemicals before and during the work
-S|Keep exits, lifts, lighting and fire equipment in working order
-Q|Check own work against no marks, clean cabin and dry finish
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when treating vehicle fabrics
-V|Meet the daily target: vehicles cleaned per day
-V|Prepare tools and materials early so that cleaning vehicle interiors starts on time
-V|Deliver clean vehicles inside and outside in the quantity and at the time agreed
-C|Maintain company material and stocked product inventory by keeping track of stock profiles and locations
-C|Use shampoo, water and polish with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-E|Help to prevent queues and rewash
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for cleaning vehicle interiors
-P|Work well with drivers, owners and depot staff
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn ensuring vehicle preparation for pick-up
-N|Limit environmental impact, with attention to wash water and oil traps
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after cleaning vehicle interiors
-G|Follow work instructions, site rules and the law that applies to the work
-G|Keep key, access and inspection registers
-G|Record ensuring vehicle preparation for pick-up truthfully, completely and on the same day
-W|Learn new tools and methods used in the trade
-W|Keep licences and skills for treating vehicle fabrics valid
-W|Keep knowledge current in car cleaning procedures, types of vehicles and car controls
-K|Vehicles cleaned per day
-K|Rework, damage or complaints linked to cleaning vehicle interiors
-K|Attendance and support to the team
+D01|Clean vehicle interiors|Remove dirt, rubbish or impurities of the interior of vehicles, including consoles and dashboards; vacuum car seats and carpets; clean hinges and door trims.
+D02|Ensure vehicle preparation for pick-up|Ensure that vehicle is fully operational and ready to use; prepare vehicle for customer pick-up.
+D03|Wash vehicles|Wash and dry vehicle and ensure that paint is kept intact by waxing and polishing vehicle using the appropriate tools.
+D04|Treat vehicle fabrics|Recondition fabrics for vehicles, add preservation agents and apply revitalizers on various surfaces in vinyl or leather.
+D05|Clean equipment|Perform cleaning routines after equipment use.
+D06|Manage stocked company material|Maintain company material and stocked product inventory by keeping track of stock profiles and locations.
+D07|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+D08|Maintain work area cleanliness|Keep the working area and equipment clean and orderly.
+D09|Execute working instructions|Understand, interpret and properly apply work instructions regarding different tasks in the workplace.
+D10|Fix minor vehicle scratches|Fix minor vehicle dents and scratches with touch-up paint.
+D11|Drive vehicles|Be able to drive vehicles; have the appropriate type of driving license according to the type of motor vehicle used.
+X01|Types of vehicles|Field of information which distinguishes rental agency classification systems, containing types and classes of vehicles and their functioning and components.
+X02|Car cleaning procedures|The procedure and appropriate equipment necessary for proper wash and polish of different types of cars.
+X03|Car controls|The functioning of specific car equipment such as how to operate and handle the clutch, throttle, lighting, instrumentation, transmission and the brakes.
+X04|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+X05|Teamwork principles|The cooperation between people characterized by a unified commitment to achieving a given goal, participating equally, maintaining open communication, facilitating effective usage of ideas etc.
+S01|Follow procedures to control substances hazardous to health|Adhere to the Control of Substances Hazardous to Health (COSHH) procedures for activities that involve hazardous substances, such as bacteria, allergens, waste oil, paint or brake fluids that result in illness or injury.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Ensure client orientation|Take actions which support business activities by considering client needs and satisfaction. This involves understanding what customers want, providing advices, selling products and services or processing complaints, while adopting a positive attitude.
+B02|Communicate with customers|Respond to and communicate with customers in the most efficient and appropriate manner to enable them to access the desired products or services, or any other help they may require.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|Cooperate with colleagues|Cooperate with colleagues in order to ensure that operations run effectively.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|Report accounts of the professional activity|Recount events and facts which happened in professional contexts.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Vehicles cleaned per day
+K02|Rework, damage or complaints linked to cleaning vehicle interiors
+K03|Attendance and support to the team
+K04|Own results within limits for no marks, clean cabin and dry finish
+K05|Lower loss from queues and rewash in own work
+K06|Feedback from drivers, owners and depot staff
+K07|Own assessment and learning plan kept current
 =9122-002|SUP|FACI|5151-002;1219-002|9122-001;9112-007;9123-001;4321-007|~No direct reports
 O|To clean vehicles, right the first time, with little waste and no harm to people.
-D|Wash, vacuum and polish vehicles
-D|Clean engine bays with care
-D|Report scratches and lost items
-D|Clean vehicle engine
-D|Clean vehicle interiors
-D|Clean vehicle exterior
-S|Report injuries, near misses and unsafe conditions linked to slips, traffic and chemicals
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Stop work and report at once when reporting scratches and lost items cannot be done safely
-Q|Ask for clear instructions when no marks, clean cabin and dry finish are missing or unclear
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when reporting scratches and lost items
-V|Meet the daily target: vehicles cleaned per day
-V|Prepare tools and materials early so that cleaning engine bays with care starts on time
-V|Deliver clean vehicles inside and outside in the quantity and at the time agreed
-C|Use shampoo, water and polish with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Ask for the right quantity, not more, before reporting scratches and lost items
-E|Help to prevent queues and rewash
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for reporting scratches and lost items
-P|Work well with drivers, owners and depot staff
-P|Respect the privacy and property of occupants
-P|Help colleagues with reporting scratches and lost items when their load is high
-N|Limit environmental impact, with attention to wash water and oil traps
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after reporting scratches and lost items
-G|Record cleaning engine bays with care truthfully, completely and on the same day
-G|Keep key, access and inspection registers
-G|Carry the licences, permits or certificates required for reporting scratches and lost items
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for cleaning engine bays with care valid
-K|Vehicles cleaned per day
-K|Rework, damage or complaints linked to reporting scratches and lost items
-K|Attendance and support to the team
+D01|Wash, vacuum and polish vehicles
+D02|Clean engine bays with care
+D03|Report scratches and lost items
+D04|Rinse objects and place them|Rinse objects and place them on drying racks or use cloth, squeegees, or air compressors to dry surfaces.
+D05|Apply paints, dyes, polishes, reconditioners, waxes, or masking materials|The aim is to vehicles to preserve, protect, or restore colour or condition.
+D06|Clean and polish vehicle windows
+D07|Scrub, scrape, or spray machine parts, equipment, or vehicles|Use scrapers, brushes, clothes, cleaners, disinfectants, insecticides, acid, abrasives, vacuums, or hoses.
+D08|Mix cleaning solutions, abrasive compositions, or other compounds|Follow formulas.
+D09|Pre-soak or rinse machine parts, equipment, or vehicles|This is done by immersing objects in cleaning solutions or water, manually or using hoists.
+D10|Turn valves or disconnect hoses|The aim is to eliminate water, cleaning solutions, or vapors from machinery or tanks.
+D11|Turn valves or handles on equipment|The aim is to regulate pressure or flow of water, air, steam, or abrasives from sprayer nozzles.
+D12|Sweep, shovel, or vacuum loose debris or salvageable scrap into containers and remove containers from work areas
+D13|Monitor operation of cleaning machines and stop machines or notify supervisors when malfunctions occur
+D14|Press buttons to activate cleaning equipment or machines
+D15|Connect hoses or lines to pumps or other equipment
+D16|Clean the plastic work inside cars|Use paintbrushes.
+X01|Car cleaning procedures|The procedure and appropriate equipment necessary for proper wash and polish of different types of cars.
+X02|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+X03|Car controls|The functioning of specific car equipment such as how to operate and handle the clutch, throttle, lighting, instrumentation, transmission and the brakes.
+X04|Types of vehicles|Field of information which distinguishes rental agency classification systems, containing types and classes of vehicles and their functioning and components.
+X05|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Maintain inventories of supplies
+C02|Transport materials, equipment, or supplies to or from work areas|Use carts or hoists.
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Drive vehicles to or from workshops or customers' workplaces or homes
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Vehicles cleaned per day
+K02|Rework, damage or complaints linked to reporting scratches and lost items
+K03|Attendance and support to the team
+K04|Own results within limits for no marks, clean cabin and dry finish
+K05|Lower loss from queues and rewash in own work
+K06|Feedback from drivers, owners and depot staff
+K07|Own assessment and learning plan kept current
 =9123-001|SUP|FACI|5151-002;1219-002|9112-002;9112-006;9112-005;3257-011|~No direct reports
 O|To use cleaning tools such as sponges and detergents to clean windows, mirrors and other glass surfaces of buildings, both on the interior and exterior, serving building managers and occupants reliably and with respect.
-D|Ensure the appropriate preparation of the cleaning products and equipment such as ladders, cradles and rope access equipment required to clean windows at heights
-D|Use cleaning products to clean any surface covered by glass
-D|Apply a protection sheet on the frames or borders of the windows in order to protect them against scratches or dirt
-D|Make use of poles fitted with brushes and water dispersing mechanisms to reach windows and facades at heights
-D|Follow organisational guidelines in the cleaning industry
-D|Inform the client or responsible authorities about damage occurred during or prior to the window cleaning activities
-D|Clean and preserve the equipment and material used for cleaning purposes in a proper state
-S|Dispose of waste materials which pose no risk to health and safety in a manner which complies with recycling and waste management procedures except for waste incineration
-S|Report injuries, near misses and unsafe conditions linked to falls, ladders and rope access
-S|Keep exits, lifts, lighting and fire equipment in working order
-Q|Maintain personal hygiene standards when cleaning
-Q|Ask for clear instructions when streak-free finish and dry frames are missing or unclear
-Q|Inspect finished rooms and areas before release
-V|Deliver clear windows and glass fronts in the quantity and at the time agreed
-V|Prepare tools and materials early so that cleaning glass surfaces starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply
-C|Use detergent, blades and access gear with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-E|Help to prevent bad weather and return visits
-E|Plan rounds so that supplies and tools are at hand
-E|Suggest small improvements to protecting window frames and try them with the team
-P|Work well with building managers and occupants
-P|Respect the privacy and property of occupants
-P|Help colleagues with reporting on window damage when their load is high
-N|Limit environmental impact, with attention to water and detergent
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after cleaning glass surfaces
-G|Apply and follow the procedures for reporting any damage, breakages and/or complaints or disagreements to the appropriate supervisory authority
-G|Keep written records of the service provided on a regular or punctual basis, with explicit hours of work performed and signature
-G|Carry the licences, permits or certificates required for using a water-fed pole system
-G|Keep key, access and inspection registers
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for reporting on window damage valid
-W|Keep knowledge current in risk assessment for window cleaning, cleaning industry health and safety measures and personal protective equipment
-K|Square metres cleaned
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Clean glass surfaces|Use cleaning products to clean any surface covered by glass.
+D02|Prepare cleaning materials for window cleaning|Ensure the appropriate preparation of the cleaning products and equipment such as ladders, cradles and rope access equipment required to clean windows at heights.
+D03|Protect window frames|Apply a protection sheet on the frames or borders of the windows in order to protect them against scratches or dirt.
+D04|Follow organizational guidelines in the cleaning industry
+D05|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+D06|Use a water-fed pole system|Make use of poles fitted with brushes and water dispersing mechanisms to reach windows and facades at heights.
+D07|Clean building facade|Perform cleaning activities of the main face of a building, using appropriate equipment, as required by the complexity and height of the building.
+D08|Clean public furniture|Perform cleaning activities of objects or equipment in the public domain, on streets or other public places, used for various purposes.
+D09|Clean particular areas manually|Perform cleaning activities in specific areas by hand, when the surface is small or obstructed and the only means to clean such places is manually.
+D10|Perform cleaning activities in an environmentally friendly way|Undertake all cleaning duties in a manner which minimizes environmental damage, follow methods that lessen pollution and wastage of resources.
+D11|Perform glazing reconditioning|Recondition and replace glass materials and windows.
+X01|Risk assessment for window cleaning|Risk assessment process that takes into consideration all the risk factors, monitoring of control measures and recording assessments related to working in the window cleaning field.
+X02|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X03|Personal protective equipment|Types of protective materials and equipment foreseen for various types of tasks such as general or specialized cleaning activities.
+X04|Customer service|Processes and principles related to the customer, client, service user and to personal services; these may include procedures to evaluate customer's or service user's satisfaction.
+S01|Dispose of non-hazardous waste|Dispose of waste materials which pose no risk to health and safety in a manner which complies with recycling and waste management procedures except for waste incineration.
+S02|Select hazard control|Perform appropriate selection of hazard control measures and risk management.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@FACI
+Q01|Maintain personal hygiene standards when cleaning
+Q02|@Q1
+Q03|@Q2
+Q04|@Q3
+Q05|@Q4
+Q06|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Maintain inventory of cleaning supplies|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Supervise the work of cleaning staff|Coordinate the work of staff in the cleaning areas by planning and monitoring the work of cleaning staff and giving feedback on their activity.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|Report on window damage|Inform the client or responsible authorities about damage occurred during or prior to the window cleaning activities.
+G02|Follow reporting procedures|Apply and follow the procedures for reporting any damage, breakages and/or complaints or disagreements to the appropriate supervisory authority.
+G03|Complete report sheets of activity|Keep written records of the service provided on a regular or punctual basis, with explicit hours of work performed and signature.
+G04|@G1
+G05|@G2
+G06|@G3
+G07|@G4
+G08|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Square metres cleaned
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for streak-free finish and dry frames
+K05|Lower loss from bad weather and return visits in own work
+K06|Feedback from building managers and occupants
+K07|Own assessment and learning plan kept current
 =9129-001|SUP|FACI|5151-002;1219-002|9129-005;9129-002;9111-001;5414-001|~No direct reports
 O|To clean draperies and carpets for their clients by removing stains, dust or odors, right the first time, with little waste and no harm to people.
-D|Set up and operate a machine which unwinds, spins and dries the rug, extracting the majority of the water out of it
-D|Inspect the rug and use a groom to set the nap in the direction in which the knots are tied
-D|Use stain removal equipment to remove stains without damaging the fabric
-D|Set up, maintain and operate roto, extractor and walk behind scrubbers and other floor care equipment to clean carpets and scrub hard floors
-D|Remove dust from furniture, blinds and windowsills using specialised dust cloths or hand-cleaning items
-D|Rinse cloth articles
-D|Clean and preserve the equipment and material used for cleaning purposes in a proper state
-S|Preserve health, hygiene, safety and security in the workplace in accordance with relevant regulations
-S|Report injuries, near misses and unsafe conditions linked to confined space, toxic gas, chemicals and drowning
-S|Keep exits, lifts, lighting and fire equipment in working order
-Q|Maintain personal hygiene standards when cleaning
-Q|Ask for clear instructions when gas test, water test and visual check are missing or unclear
-Q|Inspect finished rooms and areas before release
-V|Meet the daily target: units cleaned and passed for use
-V|Prepare tools and materials early so that eliminating stains starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use chemicals, water and pump hire with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Avoid damage and rework when operating carpet centrifugal machine
-E|Help to prevent repeat cleaning and long drying
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for operating floor cleaning equipment
-P|Work well with site supervisors, users and safety officers
-P|Respect the privacy and property of occupants
-P|Help colleagues with grooming carpets when their load is high
-N|Limit environmental impact, with attention to sludge, chlorine and wash water
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after operating floor cleaning equipment
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Keep key, access and inspection registers
-G|Record operating carpet centrifugal machine truthfully, completely and on the same day
-W|Keep licences and skills for grooming carpets valid
-W|Train as a backup for a related task
-W|Keep knowledge current in types of carpet, types of staining and types of brushes
-K|Units cleaned and passed for use
-K|Injuries and unsafe acts: none, with near misses reported
-K|Rework, damage or complaints linked to removing dust
+D01|Operate carpet centrifugal machine|Set up and operate a machine which unwinds, spins and dries the rug, extracting the majority of the water out of it. Hang it up to dry afterwards.
+D02|Groom carpets|Inspect the rug and use a groom to set the nap in the direction in which the knots are tied. Use detergents and non-chlorine bleaches to regroom, clean and brighten the fringes of the carpet, treating spots and odors.
+D03|Eliminate stains|Use stain removal equipment to remove stains without damaging the fabric. Carry out garment and stain detection to identify the specific staining type such as wet or dry side staining in a safe and appropriate manner.
+D04|Operate floor cleaning equipment|Set up, maintain and operate roto, extractor and walk behind scrubbers and other floor care equipment to clean carpets and scrub hard floors.
+D05|Remove dust|Remove dust from furniture, blinds and windowsills using specialized dust cloths or hand-cleaning items.
+D06|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+D07|Rinse cloth articles|Flush out detergents, soil and odors from cloth materials and articles using a water hose.
+D08|Use solvents|Clean products or surfaces by using solvents to dissolve or extract other unnecessary substances.
+D09|Vacuum surfaces|Use a vacuum cleaner to remove dust and small particles from floors, drapes, carpets or furniture.
+D10|Clean equipment|Perform cleaning routines after equipment use.
+D11|Clean upholstered furniture|Use appropriate cleaning techniques and materials to clean upholstered furniture depending on the type of fabric used in its fabrication: cotton, synthetic, microfibre or leather.
+X01|Types of carpet|Different types of carpet based on materials, production method, backing, fitting techniques, cost, durability, aesthetics and other criteria.
+X02|Types of brushes|Tools with bristles used for a wide variety of purposes such as cleaning, painting, putting on make up and grooming hair. Materials used for bristles include animal hair, synthetic fibers and plastic.
+X03|Types of staining|The different kinds of stains on fabrics such as invisible, perspirative, and oxidation stains. The nature of the stain, the type of fabric (absorbed, built up and compound staining) and the colour fastness of the dye.
+X04|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X05|Properties of textile materials|The characteristics and properties of different textile and fabric materials. These include strength, flexibility, elasticity, softness, durability, heat insulation, low weight, water absorbency/repellence, dyeability and resistance to chemicals.
+S01|Maintain a safe, hygienic and secure working environment|Preserve health, hygiene, safety and security in the workplace in accordance with relevant regulations.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@FACI
+Q01|Maintain personal hygiene standards when cleaning
+Q02|@Q1
+Q03|@Q2
+Q04|@Q3
+Q05|@Q4
+Q06|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Maintain inventory of cleaning supplies|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Guarantee customer satisfaction|Handle customer expectations in a professional manner, anticipating and addressing their needs and desires. Provide flexible customer service to ensure customer satisfaction and loyalty.
+B02|Maintain customer service|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way. Help customers or participants feel at ease and support special requirements.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Units cleaned and passed for use
+K02|Injuries and unsafe acts: none, with near misses reported
+K03|Rework, damage or complaints linked to removing dust
+K04|Own results within limits for gas test, water test and visual check
+K05|Lower loss from repeat cleaning and long drying in own work
+K06|Feedback from site supervisors, users and safety officers
+K07|Own assessment and learning plan kept current
 =9129-002|SUP|FACI|5151-002;1219-002|9129-005;9112-008;9112-007;4321-007|~No direct reports
 O|To maintain and clean sewerage systems and their pipes within communities, right the first time, with little waste and no harm to people.
-D|Clear out and clean items that block the flow of sewerage in the sewerage system by hand or with a machine
-D|Determine and locate the cause of blockage in the sewerage system
-D|Operate industrial pumps used to remove excess liquid
-D|Operate industrial sumps used to remove excess liquid such as water or chemicals
-D|Ensure proper handling, storage, management and disposal of cleaning chemicals in accordance with regulations
-D|Undertake all cleaning duties in a manner which minimises environmental damage, follow methods that lessen pollution and wastage of resources
-D|Ensure equipment maintenance
-S|Report injuries, near misses and unsafe conditions linked to confined space, toxic gas, chemicals and drowning
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Stop work and report at once when handling chemical cleaning agents cannot be done safely
-Q|Ask for clear instructions when gas test, water test and visual check are missing or unclear
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when operating pumps
-V|Deliver clean tanks, pools, carpets and drains in the quantity and at the time agreed
-V|Prepare tools and materials early so that operating sumps starts on time
-V|Meet the daily target: units cleaned and passed for use
-C|Use chemicals, water and pump hire with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Ask for the right quantity, not more, before operating pumps
-E|Help to prevent repeat cleaning and long drying
-E|Plan rounds so that supplies and tools are at hand
-E|Suggest small improvements to performing cleaning activities in an environmentally friendly way and try them with the team
-P|Work well with site supervisors, users and safety officers
-P|Respect the privacy and property of occupants
-P|Help colleagues with operating pumps when their load is high
-N|Manage waste
-N|Limit environmental impact, with attention to sludge, chlorine and wash water
-N|Use the right dose of cleaning product and separate waste
-G|Ensure compliance with legal requirements
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Keep key, access and inspection registers
-W|Take short courses that open the way to a senior or lead role
-W|Keep licences and skills for inspecting sewerage systems valid
-W|Keep knowledge current in waste transport legislation
-K|Units cleaned and passed for use
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Clean sewerage systems|Clear out and clean items that block the flow of sewerage in the sewerage system by hand or with a machine.
+D02|Perform cleaning activities in an environmentally friendly way|Undertake all cleaning duties in a manner which minimizes environmental damage, follow methods that lessen pollution and wastage of resources.
+D03|Operate pumps|Operate industrial pumps used to remove excess liquid.
+D04|Operate sumps|Operate industrial sumps used to remove excess liquid such as water or chemicals.
+D05|Manage waste|Manage or dispose of significant amounts of waste materials and/or hazardous materials, in accordance with legislation, thereby respecting environmental and company responsibilities.
+D06|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+D07|Ensure equipment maintenance|Ensure that the equipment required for operations is regularly checked for faults, that routine maintenance tasks are performed, and that repairs are scheduled and performed in the case of damage or flaws.
+D08|Clean industrial containers|Clean residual dirt particles from containers. Adapt cleaning process to the customer's requirements.
+D09|Maintain septic tanks|Maintain effluent sewer systems which use septic tanks to collect sewage, and separate solid waste from it, from residential buildings or organizations. Perform routine maintenance tasks and cleaning duties, identify and repair faults.
+D10|Clear pipelines|Clear pipelines by pumping water or other substances through them, or wash the pipelines manually or using suitable machinery.
+D11|Repair pipelines|Conduct maintenance and repair work on pipelines to prevent or remedy damages using, if necessary, remote-controlled robots.
+X01|Waste transport legislation|Regulations and legislation concerning the safe transportation of hazardous and non-hazardous waste materials, products, and appliances.
+X02|Excavation techniques|The methods to remove rock and soil, used in an excavation site and the associated risks.
+X03|Water policies|The framework of policies, strategies, institutions, and regulations concerning water.
+X04|Types of pipelines|The various types of pipelines and their different usages including the differences between pipelines used to transport goods over short and long distances, and their respective feeding systems.
+X05|Pollution prevention|The processes used to prevent pollution: precautions to pollution of the environment, procedures to counter pollution and associated equipment, and possible measures to protect the environment.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@FACI
+Q01|Read standard blueprints|Read and comprehend standard blueprints, machine, and process drawings.
+Q02|@Q1
+Q03|@Q2
+Q04|@Q3
+Q05|@Q4
+Q06|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|Ensure compliance with legal requirements|Guarantee compliance with established and applicable standards and legal requirements such as specifications, policies, standards or law for the goal that organizations aspire to achieve in their efforts.
+G02|Regulate the flow of substances in pipelines|Control of the flow of substances such as gases, chemicals, oils, and other materials transported via pipelines and pump stations.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Units cleaned and passed for use
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for gas test, water test and visual check
+K05|Lower loss from repeat cleaning and long drying in own work
+K06|Feedback from site supervisors, users and safety officers
+K07|Own assessment and learning plan kept current
 =9129-003|SUP|FACI|5151-002;1219-002|9129-005;9129-004;9129-002;5414-001|~No direct reports
 O|To handle the daily activities of a swimming facility such as a swimming pool, beach and lake, serving site supervisors, users and safety officers reliably and with respect.
-D|Monitor and inspect on a regular basis the condition of the swimming pool and it's surrounding infrastructure, such as diving boards, ladders and floors
-D|Maintain quality of pool water
-D|Supervise pool activities
-D|Maintain pool cleanliness
-D|Instruct children, adults, beginners and advanced students on swimming techniques and water safety
-D|Report to the concerned services when the toilet is not functioning properly or when related equipment is broken and post "out of order" sign on the respective cubicles
-D|Clean the toilets and wipe the sinks, mirrors and cubicle furniture according to the required standards, providing special attention to details
-S|Report injuries, near misses and unsafe conditions linked to confined space, toxic gas, chemicals and drowning
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Check tools, workplace and protective equipment before monitoring swimming-pool infrastructure
-Q|Check own work against gas test, water test and visual check
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when giving swimming lessons
-V|Deliver clean tanks, pools, carpets and drains in the quantity and at the time agreed
-V|Prepare tools and materials early so that informing on toilet facilities malfunctions starts on time
-V|Meet the daily target: units cleaned and passed for use
-C|Use chemicals, water and pump hire with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Avoid damage and rework when maintaining pool cleanliness
-E|Help to prevent repeat cleaning and long drying
-E|Plan rounds so that supplies and tools are at hand
-E|Suggest small improvements to maintaining quality of pool water and try them with the team
-P|Work well with site supervisors, users and safety officers
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn maintaining pool cleanliness
-N|Limit environmental impact, with attention to sludge, chlorine and wash water
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after monitoring swimming-pool infrastructure
-G|Carry the licences, permits or certificates required for supervising pool activities
-G|Keep key, access and inspection registers
-G|Record maintaining pool cleanliness truthfully, completely and on the same day
-W|Learn new tools and methods used in the trade
-W|Keep licences and skills for informing on toilet facilities malfunctions valid
-W|Keep knowledge current in swimming pool chemicals and swimming pool safety guidelines
-K|Units cleaned and passed for use
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Monitor swimming-pool infrastructure|Monitor and inspect on a regular basis the condition of the swimming pool and it's surrounding infrastructure, such as diving boards, ladders and floors.
+D02|Supervise pool activities|Ensure pool bathers' activities comply with the bathing regulations: Inform bathers of pool regulations, perform rescue activities, supervise diving activities and waterslides, take action in case of harassment or trespassing, and deal with misconduct appropriately.
+D03|Clean public areas|Disinfect the areas to which the public has access.
+D04|Maintain cleaning equipment|Clean and preserve the equipment and material used for cleaning purposes in a proper state.
+D05|Give swimming lessons|Instruct children, adults, beginners and advanced students on swimming techniques and water safety.
+D06|Assist pool users|Offer guidance to pool users within the facility and help them with any requirements such as towel provision or restroom direction.
+D07|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+D08|Rescue bathers|Help swimmers or water sport participants out of the water when they get into difficulties at a beach or a swimming pool.
+D09|Handle veterinary emergencies|Handle unforeseen incidents concerning animals and circumstances which call for urgent action in an appropriate professional manner.
+D10|Inform on toilet facilities malfunctions|Report to the concerned services when the toilet is not functioning properly or when related equipment is broken and post "out of order" sign on the respective cubicles.
+D11|Manage lost and found articles|Make sure that all articles or objects lost are identified and that the owners gets them back in their possession.
+X01|Swimming pool chemicals|Types of disinfectants and sanitizers which control the growth of certain bacteria in the pool water.
+X02|Swimming pool safety guidelines|The rules and guidelines related to swimming pool safety, such as rules related to child safety, running, diving, waterslides, electrical appliances, food and drinks, water hygiene, and inflatables.
+X03|Protective measures related to swimming pool chemicals|Type of equipment used to protect oneself to the exposure to swimming pool chemicals such as chemical goggles, impervious gloves and boots for any chemical handling activities.
+X04|Resuscitation|The emergency procedure applied to individuals with no pulse to restore them to consciousness.
+X05|Customer service|Processes and principles related to the customer, client, service user and to personal services; these may include procedures to evaluate customer's or service user's satisfaction.
+S01|Advise on safety measures|Provide advice to individuals, groups or organization on safety measures applicable for a specific activity or in a specific location.
+S02|Manage emergency evacuation plans|Monitor quick and safe emergency evacuation plans.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@FACI
+Q01|Maintain quality of pool water|Continuously monitoring the color, temperature and cleanliness of the pool water and take any required action to ensure high standards of water quality in the pool.
+Q02|@Q1
+Q03|@Q2
+Q04|@Q3
+Q05|@Q4
+Q06|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Restock toilet facilities' supplies|Make sure that toilet supplies such as soap and toilet paper are always available for customer use.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Communicate with customers|Respond to and communicate with customers in the most efficient and appropriate manner to enable them to access the desired products or services, or any other help they may require.
+B02|Report on customers' complaints related to toilet facilities|Inform supervisors of the customer's complaints related to the toilet facilities and cleanliness and take remedy measures.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Units cleaned and passed for use
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for gas test, water test and visual check
+K05|Lower loss from repeat cleaning and long drying in own work
+K06|Feedback from site supervisors, users and safety officers
+K07|Own assessment and learning plan kept current
 =9129-004|SUP|FACI|5151-002;1219-002|9129-005;9129-002;9112-006;4321-007|~No direct reports
 O|To work to keep the amusement park clean and take on small repairs, to the agreed standard, quantity and time.
-D|Clean amusement park facilities
-D|Assist visitors entering or exiting rides, boats, or ski lifts
-D|Maintain, control and repair rides and attractions, both mechanically and electronically
-D|Clean away contaminants detected on the runway tarmac such as fuel, lubricants, hydraulic oils, marking paint and rubber
-D|Conduct cleaning-in-place and sterilisation on all process equipment, tanks, and lines
-D|Perform cleaning activities in specific areas by hand, when the surface is small or obstructed and the only means to clean such places is manually
-D|Clean public areas
-S|Control the risks of confined space, toxic gas, chemicals and drowning before and during the work
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Check tools, workplace and protective equipment before assisting amusement park visitors
-Q|Check own work against gas test, water test and visual check
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when cleaning particular areas manually
-V|Deliver clean tanks, pools, carpets and drains in the quantity and at the time agreed
-V|Prepare tools and materials early so that cleaning amusement park facilities starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use chemicals, water and pump hire with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Avoid damage and rework when conducting cleaning in place
-E|Help to prevent repeat cleaning and long drying
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for assisting amusement park visitors
-P|Work well with site supervisors, users and safety officers
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn conducting cleaning in place
-N|Limit environmental impact, with attention to sludge, chlorine and wash water
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after assisting amusement park visitors
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Keep key, access and inspection registers
-G|Record conducting cleaning in place truthfully, completely and on the same day
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for cleaning amusement park facilities valid
-W|Keep knowledge current in amusement park emergency procedures
-K|Units cleaned and passed for use
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Clean amusement park facilities|Eliminate dirt, rubbish or impurities in amusement park facilities such as booths, sporting equipment, vehicles and ride units.
+D02|Maintain amusement park attractions|Maintain, control and repair rides and attractions, both mechanically and electronically. Keep an exhaustive inventory of equipment in amusement parks and venues.
+D03|Conduct cleaning in place|Conduct cleaning-in-place and sterilization on all process equipment, tanks, and lines. These systems support automatic cleaning and disinfecting without the need for major disassembly and assembly.
+D04|Clean particular areas manually|Perform cleaning activities in specific areas by hand, when the surface is small or obstructed and the only means to clean such places is manually.
+D05|Perform outdoor cleaning activities|Adapt the cleaning working methods and procedures to the environmental conditions and adapt to weather conditions such as rain, strong wind or snow, when this affects the performance of the equipment or machinery that is being used.
+D06|Clean glass surfaces|Use cleaning products to clean any surface covered by glass.
+D07|Perform minor repairs to equipment|Conduct routine maintenance on equipment. Recognize and identify minor defects in equipment and make repairs if appropriate.
+D08|Clean contaminants from airport runways|Clean away contaminants detected on the runway tarmac such as fuel, lubricants, hydraulic oils, marking paint and rubber. Use techniques for cleaning contaminants such as chemical cleaning, mechanical grinding, or high pressure water blasting.
+D09|Perform cleaning duties|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area. Cleaning activities should follow health and safety regulations if required.
+D10|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+D11|Maintain work area cleanliness|Keep the working area and equipment clean and orderly.
+X01|Amusement park emergency procedures|Shutdown and emergency evacuation procedures for amusement parks.
+X02|Cleaning products|The ingredients used in the development of cleaning products, their properties and risks.
+X03|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X04|Personal protective equipment|Types of protective materials and equipment foreseen for various types of tasks such as general or specialized cleaning activities.
+X05|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+S01|Monitor amusement park safety|Follow up activities to ensure permanent safety and decent behaviour of park visitors; remove unruly visitors if needed.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Assist amusement park visitors|Assist visitors entering or exiting rides, boats, or ski lifts.
+B02|Direct amusement park clients|Guide visitors to rides, seats, and attractions.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Units cleaned and passed for use
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for gas test, water test and visual check
+K05|Lower loss from repeat cleaning and long drying in own work
+K06|Feedback from site supervisors, users and safety officers
+K07|Own assessment and learning plan kept current
 =9129-005|SUP|FACI|5151-002;1219-002|9129-001;9129-003;9129-002;5414-001|~No direct reports
 O|To clean tanks, pools and carpets, with care for safety, quality and cost.
-D|Clean tanks and pools inside
-D|Test air and follow entry permit
-D|Remove sludge and rinse
-D|Clean public areas
-D|Remove dust
-D|Handle chemical cleaning agents
-S|Report injuries, near misses and unsafe conditions linked to confined space, toxic gas, chemicals and drowning
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Stop work and report at once when removing sludge and rinsing cannot be done safely
-Q|Check own work against gas test, water test and visual check
-Q|Inspect finished rooms and areas before release
-Q|Follow the approved method when removing sludge and rinsing, and report any deviation
-V|Meet the daily target: units cleaned and passed for use
-V|Prepare tools and materials early so that testing air starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use chemicals, water and pump hire with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Ask for the right quantity, not more, before cleaning tanks and pools inside
-E|Help to prevent repeat cleaning and long drying
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for removing sludge and rinsing
-P|Work well with site supervisors, users and safety officers
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn removing sludge and rinsing
-N|Limit environmental impact, with attention to sludge, chlorine and wash water
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after removing sludge and rinsing
-G|Carry the licences, permits or certificates required for testing air
-G|Keep key, access and inspection registers
-G|Record removing sludge and rinsing truthfully, completely and on the same day
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for testing air valid
-K|Units cleaned and passed for use
-K|Instructions and records followed when checked
-K|Useful improvement ideas put into practice
+D01|Clean tanks and pools inside
+D02|Test air and follow entry permit
+D03|Remove sludge and rinse
+D04|Rinse objects and place them|Rinse objects and place them on drying racks or use cloth, squeegees, or air compressors to dry surfaces.
+D05|Apply paints, dyes, polishes, reconditioners, waxes, or masking materials|The aim is to vehicles to preserve, protect, or restore colour or condition.
+D06|Clean and polish vehicle windows
+D07|Scrub, scrape, or spray machine parts, equipment, or vehicles|Use scrapers, brushes, clothes, cleaners, disinfectants, insecticides, acid, abrasives, vacuums, or hoses.
+D08|Mix cleaning solutions, abrasive compositions, or other compounds|Follow formulas.
+D09|Pre-soak or rinse machine parts, equipment, or vehicles|This is done by immersing objects in cleaning solutions or water, manually or using hoists.
+D10|Turn valves or disconnect hoses|The aim is to eliminate water, cleaning solutions, or vapors from machinery or tanks.
+D11|Turn valves or handles on equipment|The aim is to regulate pressure or flow of water, air, steam, or abrasives from sprayer nozzles.
+D12|Sweep, shovel, or vacuum loose debris or salvageable scrap into containers and remove containers from work areas
+D13|Monitor operation of cleaning machines and stop machines or notify supervisors when malfunctions occur
+D14|Press buttons to activate cleaning equipment or machines
+D15|Connect hoses or lines to pumps or other equipment
+D16|Clean the plastic work inside cars|Use paintbrushes.
+X01|Swimming pool chemicals|Types of disinfectants and sanitizers which control the growth of certain bacteria in the pool water.
+X02|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X03|Types of carpet|Different types of carpet based on materials, production method, backing, fitting techniques, cost, durability, aesthetics and other criteria.
+X04|Customer service|Processes and principles related to the customer, client, service user and to personal services; these may include procedures to evaluate customer's or service user's satisfaction.
+X05|Resuscitation|The emergency procedure applied to individuals with no pulse to restore them to consciousness.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Maintain inventories of supplies
+C02|Transport materials, equipment, or supplies to or from work areas|Use carts or hoists.
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Drive vehicles to or from workshops or customers' workplaces or homes
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Units cleaned and passed for use
+K02|Instructions and records followed when checked
+K03|Useful improvement ideas put into practice
+K04|Own results within limits for gas test, water test and visual check
+K05|Lower loss from repeat cleaning and long drying in own work
+K06|Feedback from site supervisors, users and safety officers
+K07|Own assessment and learning plan kept current

@@ -1,493 +1,1087 @@
 =4411-001|CLR|ADMI|1349-016|4415-002;4419-001;4413-001;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To assist the librarian in the day-to-day activities of the library, keeping records complete, secure and easy to trace.
-D|Assemble, sort and arrange library materials for display
-D|Classify, code and catalogue books, publications, audio-visual documents and other library materials based on subject matter or library classification standards
-D|Organise collections of books, publications, documents, audio-visual material and other reference materials for convenient access
-D|Maintain library equipment
-D|Teach library visitors basic computer skills, such as searching digital databases
-D|Explain the use of library services, resources and equipment
-S|Keep the workplace free of lifting, ladders and dust, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while maintaining library equipment
-Q|Communicate with clients or users in order to identify which information they require and the methods with which they can access it
-Q|Check entries and documents against catalogue order and loan records before release
-Q|Proofread names, dates and figures before sending
-V|Arrange information according to a specified set of rules
-V|Arrange interlibrary exchange of materials that are not available in a particular library
-V|Provide shelved, issued and returned books by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in classifying library materials
-C|Keep accurate records of circulation of library material, maintain an up-to-date inventory, and correct possible cataloguing errors
-C|Keep track of lost books and repair
-C|Order supplies against real use and compare prices
-E|Analyse library users' requests to determine extra information
-E|Reduce misplaced items and queues
-E|Keep shared folders, forms and calendars simple and current
-P|Serve readers, librarians and schools politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about organising library material
-N|Support greener working habits, with attention to book repair and reuse
-N|Reduce printing and reuse office supplies
-N|Print, travel and order supplies only when needed
-G|Follow approval limits and report irregularities in displaying library material
-G|Lock away confidential papers and screens when leaving the desk
-G|Protect personal and confidential information
-W|Learn the work of a colleague to give cover
-W|Keep skills in office systems and instructing library users in digital literacy current
-W|Keep knowledge current in copyright legislation
-K|Items returned to the right place the same day
-K|Errors found after release
-K|Backlog at the end of the day
+D01|Display library material|Assemble, sort and arrange library materials for display.
+D02|Maintain library equipment|Maintaining, cleaning and repairing of library resources, equipment and facilities, such as dusting or fixing printer paper jams.
+D03|Manage library users queries|Search library databases and standard reference materials, including online sources, to help users should they have questions.
+D04|Provide library information|Explain the use of library services, resources and equipment; provide information about library customs.
+D05|Assess informational needs|Communicate with clients or users in order to identify which information they require and the methods with which they can access it.
+D06|Organize information|Arrange information according to a specified set of rules. Catalogue and classify information based on the characteristics of that information.
+D07|Arrange interlibrary loans|Arrange interlibrary exchange of materials that are not available in a particular library.
+D08|Assist in library facility planning|Provide input into the future planning of library facilities.
+D09|Apply for library funding|Compose proposals for new research or project grants.
+D10|Compile library lists|Compile exhaustive lists of books, magazines, periodicals, articles, and audio-visual materials on particular subjects.
+D11|Select new library items to acquire|Select new library items to acquire by exchange or purchase.
+X01|Copyright legislation|Legislation describing the protection of the rights of original authors over their work, and how others can use it.
+X02|Collection management|The process of resource evaluation, selection and life-cycle planning to create and promote a coherent collection in line with the developing needs of the users or customers. Understanding legal deposit for long-term access to publications.
+X03|Digitization|The process of transforming an object from its analogical form to a digital format. It creates a digital representation of the object without making in-kind changes to it.
+X04|Literature|The body of artistic writing characterized by beauty of expression, form, and universality of intellectual and emotional appeal.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|Instruct library users in digital literacy|Teach library visitors basic computer skills, such as searching digital databases.
+T02|Use software for data preservation|Utilize specialized applications and software to collect and preserve digital information.
+T03|@T1
+T04|@T2
+T05|@T3
+T06|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Confer with library colleagues|Communicate with colleagues and collaborators; make collection decisions and determine present and future library services to offer.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|Digitise documents|Load analog documents by converting them into a digital format, using specialized hardware and software.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Items returned to the right place the same day
+K02|Errors found after release
+K03|Backlog at the end of the day
+K04|Own results within limits for catalogue order and loan records
+K05|Lower loss from misplaced items and queues in own work
+K06|Feedback from readers, librarians and schools
+K07|Own assessment and learning plan kept current
 =4412-001|CLR|ADMI|~Post office supervisor;~Post office manager|4412-002;4412-003;4110-001;4311-003|~No direct reports, guides new clerks and temporary staff
-O|To perform mail handling, sorting, recording and other duties in connection with mail services from post offices or related organisations, so that households, businesses and sorting staff get accurate and timely service.
-D|Ensure the integrity of letters and packages to avoid damage
-D|Organise mail and small package deliveries in an efficient, confidential, and safe manner
-D|Operate mailing information systems in order to record the processing and handling of mail
-D|Identify and differentiate different kinds of mail items and packages to be delivered
-D|Keep written records of the quantity of goods loaded or unloaded
-D|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail
-D|Establish daily priorities for staff personnel
-S|Keep the workplace free of dogs, traffic, weather and lifting, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while operating mailing information systems
-Q|Check entries and documents against address, signature and tracking before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when handling mail
-V|Provide sorted and delivered mail by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in organising mail deliveries
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of fuel, missorts and claims
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before handling mail
-E|Reduce missorted mail and failed delivery
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when operating mailing information systems
-P|Establish relationships with transportation companies in order to negotiate advantageous agreements for the transport of goods and livestock
-P|Serve households, businesses and sorting staff politely and promptly
-P|Answer requests politely, even when the answer is no
-N|Support greener working habits, with attention to route fuel and packaging
-N|Reduce printing and reuse office supplies
-N|Print, travel and order supplies only when needed
-G|Keep records of merchandise delivery
-G|Maintain privacy of service users
-G|Protect personal and confidential information
-G|Lock away confidential papers and screens when leaving the desk
-W|Learn the work of a colleague to give cover
-W|Keep skills in office systems and handling mail current
-K|Items delivered on the first attempt
-K|Errors found after release
-K|Backlog at the end of the day
+O|To perform mail handling, sorting, recording and other duties in connection with mail services from post offices or related organizations, so that households, businesses and sorting staff get accurate and timely service.
+D01|Ensure the integrity of mail|Ensure the integrity of letters and packages to avoid damage. Ensure that packages are delivered to clients in the same condition they were collected in.
+D02|Handle mail|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail.
+D03|Differentiate types of packages|Identify and differentiate different kinds of mail items and packages to be delivered. Consider their differences to foresee the necessary tools required for delivery.
+D04|Organize mail deliveries|Organize mail and small package deliveries in an efficient, confidential, and safe manner.
+D05|Establish daily priorities|Establish daily priorities for staff personnel; effectively deal with multi-task workload.
+D06|Maintain privacy of service users|Respect and maintain the dignity and privacy of the client, protecting his or her confidential information and clearly explaining policies about confidentiality to the client and other parties involved.
+D07|Keep written records of cargo|Keep written records of the quantity of goods loaded or unloaded. Track times, dates and tasks completed.
+D08|Classify incoming correspondence, select priority mails and packages, and distribute them in the different departments of the company
+X01|Accounting techniques|The techniques of recording and summarizing business and financial transactions and analysing, verifying, and reporting the results.
+X02|Document sharing procedures|The internal procedures concerning the circulation of documents in large organizations.
+X03|Company policies|The set of rules that govern the activity of a company.
+X04|Transcription methods|The methods to quickly transcribe spoken language into text, such as stenography.
+X05|Information confidentiality|The mechanisms and regulations which allow for selective access control and guarantee that only authorized parties (people, processes, systems and devices) have access to data, the way to comply with confidential information and the risks of non-compliance.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|Operate mailing information systems|Operate mailing information systems in order to record the processing and handling of mail. Record faults and identify packages that were not delivered. Ensure mail and small packages are traceable until they are delivered to the recipients.
+T02|Manage digital documents|Manage various data formats and files by naming, publishing, transforming and sharing files and documents and transforming file formats.
+T03|@T1
+T04|@T2
+T05|@T3
+T06|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Liaise with transportation companies|Establish relationships with transportation companies in order to negotiate advantageous agreements for the transport of goods and livestock.
+B02|Keep records of customer interaction|Recording details of inquiries, comments and complaints received from customers, as well as actions to be taken.
+B03|Record customers' personal data|Gather and record customers' personal data into the system; obtain all signatures and documents required for rental.
+B04|@B1
+B05|@B2
+B06|@B3
+B07|@B4
+P01|Liaise with colleagues|Liaise with fellow colleagues to ensure common understanding on work related affairs and agree on the necessary compromises the parties might need to face. Negotiate compromises between parties as to ensure that work in general run efficiently towards the achievement of the objectives.
+P02|Work in a logistics team|Ability to work confidently within a logistics team, with each member of the team fulfilling a role designed to increase the efficiency of the whole.
+P03|@P1
+P04|@P2
+P05|@P3
+P06|@P4
+P07|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|Keep records of merchandise delivery|Keep records of goods deliveries; report discrepancies to control costs in order to maintain correct inventory levels.
+G02|Apply information security policies|Implement policies, methods and regulations for data and information security in order to respect confidentiality, integrity and availability principles.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Items delivered on the first attempt
+K02|Errors found after release
+K03|Backlog at the end of the day
+K04|Own results within limits for address, signature and tracking
+K05|Lower loss from missorted mail and failed delivery in own work
+K06|Feedback from households, businesses and sorting staff
+K07|Own assessment and learning plan kept current
 =4412-002|CLR|ADMI|~Post office supervisor;~Post office manager|4412-003;4412-001;4413-001;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To deliver mails and parcel posts to residences and businesses, so that decisions rest on correct information.
-D|Ensure the integrity of letters and packages to avoid damage
-D|Organise mail and small package deliveries in an efficient, confidential, and safe manner
-D|Operate mailing information systems in order to record the processing and handling of mail
-D|Identify and differentiate different kinds of mail items and packages to be delivered
-D|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail
-D|Analyse prospective improvements in journey efficiency through reduction of travel time by modifying itineraries and outlining alternatives
-D|Work with computer data systems such as Geographic Information Systems
-S|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety
-S|Keep the workplace free of dogs, traffic, weather and lifting, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-Q|Check entries and documents against address, signature and tracking before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when differentiating types of packages
-V|Provide sorted and delivered mail by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in analysing travel alternatives
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of fuel, missorts and claims
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before differentiating types of packages
-E|Reduce missorted mail and failed delivery
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when ensuring the integrity of mail
-P|Serve households, businesses and sorting staff politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about differentiating types of packages
-N|Enforce environmental criteria to prevent environmental damage
-N|Support greener working habits, with attention to route fuel and packaging
-N|Reduce printing and reuse office supplies
-G|Maintain privacy of service users
-G|Follow approval limits and report irregularities in ensuring the integrity of mail
-G|Lock away confidential papers and screens when leaving the desk
-W|Learn the work of a colleague to give cover
-W|Keep skills in office systems and differentiating types of packages current
-W|Keep knowledge current in data protection, geographic areas and road traffic laws
-K|Items delivered on the first attempt
-K|Backlog at the end of the day
-K|Response time to households, businesses and sorting staff
+D01|Ensure the integrity of mail|Ensure the integrity of letters and packages to avoid damage. Ensure that packages are delivered to clients in the same condition they were collected in.
+D02|Handle mail|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail.
+D03|Differentiate types of packages|Identify and differentiate different kinds of mail items and packages to be delivered. Consider their differences to foresee the necessary tools required for delivery.
+D04|Analyse travel alternatives|Analyse prospective improvements in journey efficiency through reduction of travel time by modifying itineraries and outlining alternatives.
+D05|Interpret traffic signals|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety. Interpret traffic signals and act accordingly.
+D06|Execute working instructions|Understand, interpret and properly apply work instructions regarding different tasks in the workplace.
+D07|Drive two-wheeled vehicles|Drive two-wheeled vehicles such as bicycles and motorcycles for the performance of different tasks relating to the transportation of goods and passengers.
+D08|Drive in urban areas|Drive vehicles in urban areas. Interpret and understand transit signs in a city, the regulation of traffic, and the related common automobility agreements in an urban area.
+X01|Data protection|The principles, ethical issues, regulations and protocols of data protection.
+X02|Geographic areas|The detailed knowledge of a geographical area where different organizations carry out operations.
+X03|Road traffic laws|The rule governing the circulation of vehicles, such as national traffic codes and the rules of the road.
+X04|Customer relationship management|The customer-oriented management approach and basic principles of successful customer relations that focus on interactions with customers such as technical support, customer services, after-sales support and direct communication with the customer.
+X05|Project management|The discipline of project management, the activities which comprise this area and the variables implied in it, such as time, resources, requirements, deadlines, and responding to unexpected events.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Organize mail deliveries|Organize mail and small package deliveries in an efficient, confidential, and safe manner.
+V02|Establish daily priorities|Establish daily priorities for staff personnel; effectively deal with multi-task workload.
+V03|@V1
+V04|@V2
+V05|@V3
+V06|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|Operate mailing information systems|Operate mailing information systems in order to record the processing and handling of mail. Record faults and identify packages that were not delivered. Ensure mail and small packages are traceable until they are delivered to the recipients.
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Secure sensitive customer's information|Select and apply security measures and regulations related to sensitive customer information with the aim of protecting their privacy.
+B02|Contact customers|Contact customers by telephone in order to respond to inquiries or to notify them of claim investigation results or any planned adjustments.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|Implement environmental protection measures|Enforce environmental criteria to prevent environmental damage. Strive for the efficient use of resources in order to prevent waste and reduce costs. Motivate colleagues to take relevant steps to operate in an environmentally friendly manner.
+N02|@N1
+N03|@N2
+N04|@N3
+N05|@N4
+N06|@ADMI
+G01|Maintain privacy of service users|Respect and maintain the dignity and privacy of the client, protecting his or her confidential information and clearly explaining policies about confidentiality to the client and other parties involved.
+G02|Apply information security policies|Implement policies, methods and regulations for data and information security in order to respect confidentiality, integrity and availability principles.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Items delivered on the first attempt
+K02|Backlog at the end of the day
+K03|Response time to households, businesses and sorting staff
+K04|Own results within limits for address, signature and tracking
+K05|Lower loss from missorted mail and failed delivery in own work
+K06|Feedback from households, businesses and sorting staff
+K07|Own assessment and learning plan kept current
 =4412-003|CLR|ADMI|~Post office supervisor;~Post office manager|4412-002;4412-001;4414-001;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To deliver letters and parcels, so that households, businesses and sorting staff get accurate and timely service.
-D|Sort mail in walking order
-D|Deliver letters and parcels
-D|Collect signatures and return failed items
-D|Ensure the integrity of mail
-D|Use geographic information systems
-D|Handle mail
-S|Keep the workplace free of dogs, traffic, weather and lifting, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while delivering letters and parcels
-Q|Check entries and documents against address, signature and tracking before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when delivering letters and parcels
-V|Provide sorted and delivered mail by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in sorting mail in walking order
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of fuel, missorts and claims
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before delivering letters and parcels
-E|Reduce missorted mail and failed delivery
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when delivering letters and parcels
-P|Serve households, businesses and sorting staff politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about delivering letters and parcels
-N|Support greener working habits, with attention to route fuel and packaging
-N|Reduce printing and reuse office supplies
-N|Print, travel and order supplies only when needed
-G|Protect personal and confidential information
-G|Lock away confidential papers and screens when leaving the desk
-G|Follow approval limits and report irregularities in delivering letters and parcels
-W|Ask for training when rules or systems change
-W|Keep skills in office systems and sorting mail in walking order current
-K|Items delivered on the first attempt
-K|Backlog at the end of the day
-K|Response time to households, businesses and sorting staff
+D01|Sort mail in walking order
+D02|Deliver letters and parcels
+D03|Collect signatures and return failed items
+D04|Obtain signed receipts for registered, certified, and insured mail, collect associated charges, and complete any necessary paperwork
+D05|Return to the post office with mail collected|Return to the post office with mail collected from homes, businesses, and public mailboxes.
+D06|Sort mail for delivery, arranging it in delivery sequence
+D07|Deliver mail to residences and business establishments along specified routes by walking or driving|Use a combination of satchels, carts, cars, and small trucks.
+D08|Meet schedules for the collection and return of mail
+D09|Turn in money and receipts collected along mail routes
+D10|Leave notices telling patrons where to collect mail
+D11|Return incorrectly addressed mail to senders
+D12|Travel to post offices to pick up the mail for routes or pick up mail
+D13|Sell stamps and money orders
+D14|Complete forms that notify publishers of address changes
+X01|Data protection|The principles, ethical issues, regulations and protocols of data protection.
+X02|Geographic areas|The detailed knowledge of a geographical area where different organizations carry out operations.
+X03|Road traffic laws|The rule governing the circulation of vehicles, such as national traffic codes and the rules of the road.
+X04|Civil law|The legal rules and their applications used in disputes between different parties.
+X05|Office software|The characteristics and functioning of software programs for office tasks such as word processing, spreadsheets, presentation, email and database.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Sign for cash-on-delivery and registered mail|Sign for cash-on-delivery and registered mail before leaving the post office.
+V02|Bundle mail in preparation for delivery or transportation to relay boxes
+V03|@V1
+V04|@V2
+V05|@V3
+V06|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Hold mail for customers who are away from delivery locations
+B02|Answer customers' questions about postal services and regulations
+B03|Provide customers with change of address cards and other forms
+B04|@B1
+B05|@B2
+B06|@B3
+B07|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|Maintain accurate records of deliveries
+G02|Record address changes and redirect mail for those addresses
+G03|Report any unusual circumstances concerning mail delivery|Examples are the condition of street letter boxes.
+G04|@G1
+G05|@G2
+G06|@G3
+G07|@G4
+G08|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Items delivered on the first attempt
+K02|Backlog at the end of the day
+K03|Response time to households, businesses and sorting staff
+K04|Own results within limits for address, signature and tracking
+K05|Lower loss from missorted mail and failed delivery in own work
+K06|Feedback from households, businesses and sorting staff
+K07|Own assessment and learning plan kept current
 =4413-001|CLR|ADMI|1219-015;3341-007|3343-012;4415-002;4419-002;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To examine facsimiles of the finished products such as books, newspaper and magazines, so that authors, printers and data teams get accurate and timely service.
-D|Produce concise and accurate copy according to newspaper's house style and to strict deadlines-daily newspapers may have several each day
-D|Rewrite unpublished manuscripts to correct errors and to make them more appealing to the target audience
-D|Suggest adaptations and revisions of manuscripts to authors to make the manuscript more appealing to the target audience
-D|Track changes such as grammar and spelling corrections, element additions, and other modifications when editing texts
-D|Use glossaries and dictionaries to search for the meaning, the spelling, and synonyms of words
-D|Apply the rules of spelling and grammar and ensure consistency throughout texts
-D|Read a text thoroughly, search for, review and correct errors to ensure content is valid for publishing
-S|Keep the workplace free of eye strain and posture, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while rewriting manuscripts
-Q|Check entries and documents against style guide, original text and code list before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when using dictionaries
-V|Manage the sequence of activities in order to deliver completed work on agreed deadlines by following a work schedule
-V|Provide checked texts and coded data by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in following newspaper house style
-C|Keep track of reprints and checking hours
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before tracking changes in text editing
-E|Reduce late corrections
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when following newspaper house style
-P|Serve authors, printers and data teams politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about tracking changes in text editing
-N|Support greener working habits, with attention to reprints and paper
-N|Reduce printing and reuse office supplies
-N|Print, travel and order supplies only when needed
-G|Reproduce documents
-G|Keep files traceable, complete and within retention rules
-G|Lock away confidential papers and screens when leaving the desk
-W|Keep skills in office systems and tracking changes in text editing current
-W|Ask for training when rules or systems change
-W|Keep knowledge current in spelling, grammar and copyright legislation
-K|Pages checked without missed errors
-K|Records found complete at audit
-K|Errors found after release
+D01|Follow newspaper house style|Produce concise and accurate copy according to newspaper's house style and to strict deadlines-daily newspapers may have several each day.
+D02|Rewrite manuscripts|Rewrite unpublished manuscripts to correct errors and to make them more appealing to the target audience.
+D03|Apply grammar and spelling rules|Apply the rules of spelling and grammar and ensure consistency throughout texts.
+D04|Suggest revision of manuscripts|Suggest adaptations and revisions of manuscripts to authors to make the manuscript more appealing to the target audience.
+D05|Track changes in text editing|Track changes such as grammar and spelling corrections, element additions, and other modifications when editing (digital) texts.
+D06|Use dictionaries|Use glossaries and dictionaries to search for the meaning, the spelling, and synonyms of words.
+D07|Proofread text|Read a text thoroughly, search for, review and correct errors to ensure content is valid for publishing.
+D08|Master language rules|Master the techniques and practices of the languages to be translated.
+D09|Read books
+D10|Rewrite articles|Rewrite articles to correct errors, make them more appealing to the audience, and to ensure that they fit within time and space allotments.
+D11|Review unpublished articles|Read unpublished articles thoroughly to look for errors.
+X01|Spelling|The rules concerning the way words are spelled.
+X02|Grammar|The set of structural rules governing the composition of clauses, phrases, and words in any given natural language.
+X03|Copyright legislation|Legislation describing the protection of the rights of original authors over their work, and how others can use it.
+X04|Proofing methods|Various proofing methods are needed for certain kinds of products. They range from soft proofing, which presents the result on a monitor, to hard proofing, where an actual printed sample of the product is obtained.
+X05|Typography|The procedure of arranging written texts for printing processes.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Follow work schedule|Manage the sequence of activities in order to deliver completed work on agreed deadlines by following a work schedule.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|Lay out digital written content|Lay out pages by selecting sizes, styles and entering text and graphics into computer systems.
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|Reproduce documents|Reproduce documents such as reports, posters, booklets, brochures, and catalogues for a range of audiences.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Pages checked without missed errors
+K02|Records found complete at audit
+K03|Errors found after release
+K04|Own results within limits for style guide, original text and code list
+K05|Lower loss from late corrections in own work
+K06|Feedback from authors, printers and data teams
+K07|Own assessment and learning plan kept current
 =4414-001|CLR|ADMI|3341-005;3341-007|4414-002;4412-003;4413-001;4416-002|~No direct reports, guides new clerks and temporary staff
 O|To write letters and fill forms for people, so that clients and public offices get accurate and timely service.
-D|Listen and write letters for clients
-D|Explain official letters
-D|Check spelling before signing
-S|Keep the workplace free of privacy breach and online fraud, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while listening and writing letters for clients
-Q|Check entries and documents against client wishes, form rules and accuracy before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when listening and writing letters for clients
-V|Provide letters, forms and applications for clients by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in checking spelling before signing
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of printing and internet cost
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before listening and writing letters for clients
-E|Reduce rejected forms
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when listening and writing letters for clients
-P|Serve clients and public offices politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about listening and writing letters for clients
-N|Support greener working habits, with attention to paper and printing
-N|Reduce printing and reuse office supplies
-N|Choose digital records where the rules allow it
-G|Protect personal and confidential information
-G|Lock away confidential papers and screens when leaving the desk
-G|Follow approval limits and report irregularities in listening and writing letters for clients
-W|Keep skills in office systems and explaining official letters current
-W|Ask for training when rules or systems change
-K|Forms accepted the first time
-K|Records found complete at audit
-K|Errors found after release
+D01|Listen and write letters for clients
+D02|Explain official letters
+D03|Check spelling before signing
+D04|Ask for the aim and facts of the letter
+D05|Choose the right form and tone
+D06|Read the text back to the client
+D07|Address and post letters correctly
+D08|Keep client secrets
+X01|Copyright legislation|Legislation describing the protection of the rights of original authors over their work, and how others can use it.
+X02|Spelling|The rules concerning the way words are spelled.
+X03|Typography|The procedure of arranging written texts for printing processes.
+X04|Digitization|The process of transforming an object from its analogical form to a digital format. It creates a digital representation of the object without making in-kind changes to it.
+X05|Grammar|The set of structural rules governing the composition of clauses, phrases, and words in any given natural language.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Forms accepted the first time
+K02|Records found complete at audit
+K03|Errors found after release
+K04|Own results within limits for client wishes, form rules and accuracy
+K05|Lower loss from rejected forms in own work
+K06|Feedback from clients and public offices
+K07|Own assessment and learning plan kept current
 =4414-002|CLR|ADMI|3341-005;3341-007|4414-001;4413-001;4412-003;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To help people complete online forms, keeping records complete, secure and easy to trace.
-D|Fill online forms with the client present
-D|Scan and upload documents
-D|Give the client proof of submission
-S|Keep the workplace free of privacy breach and online fraud, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while filling online forms with the client present
-Q|Check entries and documents against client wishes, form rules and accuracy before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when filling online forms with the client present
-V|Provide letters, forms and applications for clients by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in giving the client proof of submission
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of printing and internet cost
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before filling online forms with the client present
-E|Reduce rejected forms
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when filling online forms with the client present
-P|Serve clients and public offices politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about filling online forms with the client present
-N|Support greener working habits, with attention to paper and printing
-N|Reduce printing and reuse office supplies
-N|Choose digital records where the rules allow it
-G|Protect personal and confidential information
-G|Lock away confidential papers and screens when leaving the desk
-G|Follow approval limits and report irregularities in filling online forms with the client present
-W|Ask for training when rules or systems change
-W|Keep skills in office systems and giving the client proof of submission current
-K|Forms accepted the first time
-K|Response time to clients and public offices
-K|Records found complete at audit
+D01|Fill online forms with the client present
+D02|Scan and upload documents
+D03|Give the client proof of submission
+D04|Check identity papers and requirements
+D05|Explain each question of the form
+D06|Enter data without error
+D07|Save and print proof of submission
+D08|Protect passwords and personal papers
+X01|Copyright legislation|Legislation describing the protection of the rights of original authors over their work, and how others can use it.
+X02|Proofing methods|Various proofing methods are needed for certain kinds of products. They range from soft proofing, which presents the result on a monitor, to hard proofing, where an actual printed sample of the product is obtained.
+X03|Sales promotion techniques|The techniques used to persuade customers to purchase a product or a service.
+X04|Spelling|The rules concerning the way words are spelled.
+X05|Grammar|The set of structural rules governing the composition of clauses, phrases, and words in any given natural language.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Forms accepted the first time
+K02|Response time to clients and public offices
+K03|Records found complete at audit
+K04|Own results within limits for client wishes, form rules and accuracy
+K05|Lower loss from rejected forms in own work
+K06|Feedback from clients and public offices
+K07|Own assessment and learning plan kept current
 =4415-001|CLR|ADMI|3341-005;3341-007|4415-002;4110-001;3343-001;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To be responsible for maintaining records of a company and managing forms and information, keeping records complete, secure and easy to trace.
-D|Facilitate access to information
-D|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner
-D|Ensure information transparency
-D|File documents
-D|Manage the life-cycle of records of institutions, indivduals, corporate bodies, collections, oral history
-D|Put together documents coming from the photocopier, the mail, or the daily operations of businesses
-D|Use office systems
-S|Keep the workplace free of lifting, dust and trip hazards, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while facilitating access to information
-Q|Check entries and documents against file index, retention rules and access rights before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when filing documents
-V|Provide filed, copied and traceable records by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in organising business documents
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of storage space and copying
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before filing documents
-E|Reduce missing and misfiled records
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when facilitating access to information
-P|Serve all departments, auditors and visitors politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about filing documents
-N|Support greener working habits, with attention to paper, toner and secure shredding
-N|Reduce printing and reuse office supplies
-N|Choose digital records where the rules allow it
-G|Ensure proper document management
-G|Protect personal and confidential information
-G|Lock away confidential papers and screens when leaving the desk
-W|Learn the work of a colleague to give cover
-W|Keep skills in office systems and performing records management current
-W|Keep knowledge current in digitization and information confidentiality
-K|Files found within minutes
-K|Errors found after release
-K|Backlog at the end of the day
+D01|Facilitate access to information|Prepare documents for archiving; ensure that the information can easily be accessed at all times.
+D02|Fill out forms|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner.
+D03|Ensure information transparency|Ensure that required or requested information is provided clearly and completely, in a manner which does not explicitly withhold information, to the public or requesting parties.
+D04|Use office systems|Make appropriate and timely use of office systems used in business facilities depending on the aim, whether for the collection of messages, client information storage, or agenda scheduling. It includes administration of systems such as customer relationship management, vendor management, storage, and voicemail systems.
+D05|Respect data protection principles|Ensure that access to personal or institutional data conforms to the legal and ethical framework governing such access.
+D06|Perform clerical duties|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence.
+D07|Develop classification systems|Organize archive or business records; develop classification systems to facilitate access to all information.
+D08|Index, file and retrieve records
+X01|Digitization|The process of transforming an object from its analogical form to a digital format. It creates a digital representation of the object without making in-kind changes to it.
+X02|Information confidentiality|The mechanisms and regulations which allow for selective access control and guarantee that only authorized parties (people, processes, systems and devices) have access to data, the way to comply with confidential information and the risks of non-compliance.
+X03|Health records management|The procedures and importance of record keeping in a healthcare system such as hospitals or clinics, the information systems used to keep and process records and how to achieve maximum accuracy of records.
+X04|Document sharing procedures|The internal procedures concerning the circulation of documents in large organizations.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|Manage digital documents|Manage various data formats and files by naming, publishing, transforming and sharing files and documents and transforming file formats.
+T02|Use software for data preservation|Utilize specialized applications and software to collect and preserve digital information.
+T03|@T1
+T04|@T2
+T05|@T3
+T06|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Liaise with typists|Give instructions to typists about the addressees, the appropriate format, the number of copies required, etc. For them to type the final documents.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|File documents
+G02|Organize business documents|Put together documents coming from the photocopier, the mail, or the daily operations of businesses.
+G03|Perform records management|Manage the life-cycle of records of institutions, indivduals, corporate bodies, collections, oral history.
+G04|Ensure proper document management|Guarantee that the tracking and recording standards and rules for document management are followed, such as ensuring that changes are identified, that documents remain readable and that obsoleted documents are not used.
+G05|Keep task records|Organize and classify records of prepared reports and correspondence related to the performed work and progress records of tasks.
+G06|@G1
+G07|@G2
+G08|@G3
+G09|@G4
+G10|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Files found within minutes
+K02|Errors found after release
+K03|Backlog at the end of the day
+K04|Own results within limits for file index, retention rules and access rights
+K05|Lower loss from missing and misfiled records in own work
+K06|Feedback from all departments, auditors and visitors
+K07|Own assessment and learning plan kept current
 =4415-002|CLR|ADMI|3341-005;1219-015|4415-001;4412-001;4416-002;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To file and find records, so that decisions rest on correct information.
-D|Index, file and retrieve records
-D|Track files lent out
-D|Prepare records for archive or destruction
-D|Fill out forms
-D|Use office systems
-D|File documents
-S|Keep the workplace free of lifting, dust and trip hazards, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while tracking files lent out
-Q|Check entries and documents against file index, retention rules and access rights before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when preparing records for archive or destruction
-V|Provide filed, copied and traceable records by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in preparing records for archive or destruction
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of storage space and copying
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before preparing records for archive or destruction
-E|Reduce missing and misfiled records
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when tracking files lent out
-P|Serve all departments, auditors and visitors politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about preparing records for archive or destruction
-N|Support greener working habits, with attention to paper, toner and secure shredding
-N|Reduce printing and reuse office supplies
-N|Choose digital records where the rules allow it
-G|Keep files traceable, complete and within retention rules
-G|Lock away confidential papers and screens when leaving the desk
-G|Follow approval limits and report irregularities in preparing records for archive or destruction
-W|Ask for training when rules or systems change
-W|Keep skills in office systems and preparing records for archive or destruction current
-K|Files found within minutes
-K|Backlog at the end of the day
-K|Response time to all departments, auditors and visitors
+D01|Index, file and retrieve records
+D02|Track files lent out
+D03|Prepare records for archive or destruction
+D04|Perform general office activities|Examples are typing, answering telephones, operating office machines, processing mail, or securing confidential materials.
+D05|Keep records of materials filed or removed|Use logbooks or computers and generate computerized reports.
+D06|Find, retrieve, and make copies of information from files in response|The aim is to requests and deliver information to authorized users.
+D07|Add new material to file records or create new records as necessary
+D08|Sort or classify information|Follow guidelines, such as content, purpose, user criteria, or chronological, alphabetical, or numerical order.
+D09|Scan or read incoming materials|The aim is to determine how and where they should be classified or filed.
+D10|Eliminate outdated or unnecessary materials, destroying them or transferring them to inactive storage|Follow file maintenance guidelines or legal requirements.
+D11|Place materials into storage receptacles|Examples are file cabinets, boxes, bins, or drawers, according to classification and identification information.
+D12|Complete general financial activities|Examples are processing accounts payable, reviewing invoices, collecting cash payments, or issuing receipts.
+D13|Track materials removed from files to ensure|Track materials removed from files to ensure that borrowed files are returned.
+D14|Perform periodic inspections of materials or files|The aim is to ensure correct placement, legibility, or proper condition.
+D15|Design forms related to filing systems
+X01|Health records management|The procedures and importance of record keeping in a healthcare system such as hospitals or clinics, the information systems used to keep and process records and how to achieve maximum accuracy of records.
+X02|Information confidentiality|The mechanisms and regulations which allow for selective access control and guarantee that only authorized parties (people, processes, systems and devices) have access to data, the way to comply with confidential information and the risks of non-compliance.
+X03|Digitization|The process of transforming an object from its analogical form to a digital format. It creates a digital representation of the object without making in-kind changes to it.
+X04|Document sharing procedures|The internal procedures concerning the circulation of documents in large organizations.
+X05|Conservation techniques|The procedures, instruments, techniques, materials and chemicals used in conservation and archiving.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|Modify or improve filing systems or implement new filing systems
+E02|@E1
+E03|@E2
+E04|@E3
+E05|@E4
+E06|@ADMI
+T01|Input data, such as file numbers, new or updated information, or document information codes into computer systems to support document and information retrieval
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Gather materials to be filed from departments or employees
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|Answer questions about records or files
+G02|Assign and record or stamp identification numbers or codes|The aim is to index materials for filing.
+G03|Retrieve documents stored in microfilm or microfiche and place them
+G04|Operate mechanized files that rotate to bring needed records|The aim is to a particular location.
+G05|@G1
+G06|@G2
+G07|@G3
+G08|@G4
+G09|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Files found within minutes
+K02|Backlog at the end of the day
+K03|Response time to all departments, auditors and visitors
+K04|Own results within limits for file index, retention rules and access rights
+K05|Lower loss from missing and misfiled records in own work
+K06|Feedback from all departments, auditors and visitors
+K07|Own assessment and learning plan kept current
 =4416-001|CLR|PEOP|1212-002|4416-002;4419-001;2422-033;4313-001|~No direct reports, guides new clerks and temporary staff
 O|To provide support in all the processes and efforts carried by human resources managers, keeping records complete, secure and easy to trace.
-D|Support managers
-D|Manage the process of hiring human resources, from identifying potential candidates to assessing the adequacy of their profiles to the vacancy
-D|Profile people
-D|Maintain personnel records as well as payroll reports
-D|Accept, schedule and cancel appointments
-D|Fix and schedule professional appointments or meetings for clients or superiors
-D|Liaise via telephone by making and answering calls in a timely, professional and polite manner
-S|Keep the workplace free of data breach and posture, and report what cannot be corrected at once
-S|Support wellbeing, safe working hours and return to work after illness
-S|Set up desk, screen and seating to prevent strain while managing payroll reports
-Q|Assess how a certain person will react, verbally or physically, in a specific situation or to a specific happening
-Q|Check entries and documents against contracts, policy and required documents before release
-Q|Use fair, job-related criteria that can be explained to every candidate
-V|Provide complete staff files and leave records by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in hiring human resources
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of clerk hours and leave cost
-C|Watch the cost of turnover, absence and overtime
-C|Check amounts, quantities and approvals before fixing meetings
-E|Reduce missing documents and repeat requests
-E|Give employees self-service for simple requests
-E|Use templates, shortcuts and system functions when profiling people
-P|Serve employees, HR officers and payroll politely and promptly
-P|Act as a trusted and neutral contact for employees and managers
-P|Keep colleagues informed so that nobody has to ask twice about fixing meetings
-N|Support greener working habits, with attention to paper files
-N|Promote responsible commuting, travel and paperless staff files
-N|Print, travel and order supplies only when needed
-G|File and organise professional administration documents comprehensively, keep customer records, fill in forms or log books and prepare documents about company-related matter
-G|Record, write, and capture answers and information collected during interviews for processing and analysis using shorthand or technical equipment
-G|Follow approval limits and report irregularities in managing payroll reports
-G|Protect personal data and apply labour law equally to everyone
-W|Ask for training when rules or systems change
-W|Keep skills in office systems and supporting managers current
-W|Keep knowledge current in job market offers
-K|Files updated the same week
-K|Records found complete at audit
-K|Errors found after release
+D01|Support managers|Provide support and solutions to managers and directors in regards with their business needs and requests for the running of a business or the daily operations of a business unit.
+D02|Profile people|Create a profile of someone, by outlining this person's characteristics, personality, skills and motives, often by the use of information obtained from an interview or questionnaire.
+D03|Assess character|Assess how a certain person will react, verbally or physically, in a specific situation or to a specific happening.
+D04|Maintain professional administration|File and organize professional administration documents comprehensively, keep customer records, fill in forms or log books and prepare documents about company-related matter.
+D05|Administer appointments|Accept, schedule and cancel appointments.
+D06|Fix meetings|Fix and schedule professional appointments or meetings for clients or superiors.
+D07|Identify with the company's goals|Act for the benefit of the company and for the achievement of its targets.
+D08|Apply knowledge of human behaviour|Practice principles related to group behaviour, trends in society, and influence of societal dynamics.
+D09|Negotiate with employment agencies|Establish arrangements with employment agencies to organize recruiting activities. Maintain communication with these agencies in order to ensure efficient and productive recruitment with high potential candidates as an outcome.
+D10|Ensure gender equality in the workplace|Deliver a fair and transparent strategy focussed on maintaining equality with regard to matters of promotion, pay, training opportunities, flexible working and family support. Adopt gender equality objectives and monitor and evaluate the implementation of gender equality practices in the workplace.
+D11|Disseminate messages to people|Receive, process, and pass messages to people coming from phone calls, faxes, postal, and emails.
+X01|Job market offers|Job opportunities available on the labour market, depending on the economic field concerned.
+X02|Human resource management|The function in an organization concerned with the recruitment of employees and the optimization of employee performance.
+X03|Human resources department processes|The different processes, duties, jargon, role in an organization, and other specificities of the human resources department within an organization such as recruitment, pension systems, and personnel development programs.
+X04|Business communication|The process of effectively communicating within the workplace and to external bodies to achieve organizational goals.
+X05|Advertising techniques|The communication strategies intended to persuade or encourage an audience, and the different media which are used to achieve this goal.
+X06|Labour legislation|Legislation, on a national or international level, that governs labour conditions in various fields between labour parties such as the government, employees, employers, and trade unions.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@PEOP
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@PEOP
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@PEOP
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PEOP
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Communicate by telephone|Liaise via telephone by making and answering calls in a timely, professional and polite manner.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|Hire human resources|Manage the process of hiring human resources, from identifying potential candidates to assessing the adequacy of their profiles to the vacancy.
+P02|Assist employee health programmes|Support and provide assistance to health and safety staff in implementing programmes targeted at the health and well-being of employees.
+P03|@P1
+P04|@P2
+P05|@P3
+P06|@P4
+P07|@PEOP
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PEOP
+G01|Manage payroll reports|Maintain personnel records as well as payroll reports. Record evaluations, promotions or disciplinary actions.
+G02|Document interviews|Record, write, and capture answers and information collected during interviews for processing and analysis using shorthand or technical equipment.
+G03|Observe confidentiality|Observe the set of rules establishing the nondisclosure of information except to another authorized person.
+G04|Write work-related reports|Compose work-related reports that support effective relationship management and a high standard of documentation and record keeping. Write and present results and conclusions in a clear and intelligible way so they are comprehensible to a non-expert audience.
+G05|@G1
+G06|@G2
+G07|@G3
+G08|@G4
+G09|@PEOP
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Files updated the same week
+K02|Records found complete at audit
+K03|Errors found after release
+K04|Own results within limits for contracts, policy and required documents
+K05|Lower loss from missing documents and repeat requests in own work
+K06|Feedback from employees, HR officers and payroll
+K07|Own assessment and learning plan kept current
 =4416-002|CLR|PEOP|1212-002|4416-001;4415-002;4415-001;4313-001|~No direct reports, guides new clerks and temporary staff
 O|To keep staff records, keeping records complete, secure and easy to trace.
-D|Open and update staff files
-D|Record leave, contracts and warnings
-D|Prepare letters and staff lists
-D|Hire human resources
-D|Communicate by telephone
-D|Fix meetings
-S|Keep the workplace free of data breach and posture, and report what cannot be corrected at once
-S|Support wellbeing, safe working hours and return to work after illness
-S|Set up desk, screen and seating to prevent strain while preparing letters
-Q|Check entries and documents against contracts, policy and required documents before release
-Q|Use fair, job-related criteria that can be explained to every candidate
-Q|Keep a consistent format and complete information when preparing letters
-V|Provide complete staff files and leave records by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in recording leave, contracts and warnings
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of clerk hours and leave cost
-C|Watch the cost of turnover, absence and overtime
-C|Check amounts, quantities and approvals before preparing letters
-E|Reduce missing documents and repeat requests
-E|Give employees self-service for simple requests
-E|Use templates, shortcuts and system functions when preparing letters
-P|Serve employees, HR officers and payroll politely and promptly
-P|Act as a trusted and neutral contact for employees and managers
-P|Keep colleagues informed so that nobody has to ask twice about preparing letters
-N|Support greener working habits, with attention to paper files
-N|Promote responsible commuting, travel and paperless staff files
-N|Choose digital records where the rules allow it
-G|Keep files traceable, complete and within retention rules
-G|Protect personal data and apply labour law equally to everyone
-G|Follow approval limits and report irregularities in preparing letters
-W|Learn the work of a colleague to give cover
-W|Keep skills in office systems and recording leave, contracts and warnings current
-K|Files updated the same week
-K|Records found complete at audit
-K|Errors found after release
+D01|Open and update staff files
+D02|Record leave, contracts and warnings
+D03|Prepare letters and staff lists
+D04|Answer questions regarding examinations, eligibility, salaries, benefits, and other pertinent information
+D05|Compile and prepare reports and documents pertaining|The aim is to personnel activities.
+D06|Interview job applicants|The aim is to obtain and verify information used to screen and evaluate them.
+D07|Process and review employment applications|The aim is to evaluate qualifications or eligibility of applicants.
+D08|Request information from law enforcement officials, previous employers, and other references to determine applicants' employment acceptability
+D09|Prepare badges, passes, and identification cards, and perform other security-related duties
+D10|Arrange for in-house and external training activities
+X01|Human resources department processes|The different processes, duties, jargon, role in an organization, and other specificities of the human resources department within an organization such as recruitment, pension systems, and personnel development programs.
+X02|Employment law|The law which mediates the relationship between employees and employers. It concerns employees' rights at work which are binding by the work contract.
+X03|Labour legislation|Legislation, on a national or international level, that governs labour conditions in various fields between labour parties such as the government, employees, employers, and trade unions.
+X04|Advertising techniques|The communication strategies intended to persuade or encourage an audience, and the different media which are used to achieve this goal.
+X05|Business communication|The process of effectively communicating within the workplace and to external bodies to achieve organizational goals.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@PEOP
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@PEOP
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@PEOP
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PEOP
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Process, verify, and maintain personnel related documentation|Examples are staffing, recruitment, training, grievances, performance evaluations, classifications, and employee leaves of absence.
+P02|Record data for each employee|Examples are such information as addresses, weekly earnings, absences, amount of sales or production, supervisory reports on performance, and dates of and reasons for terminations.
+P03|Explain company personnel policies, benefits, and procedures|The aim is to employees or job applicants.
+P04|Provide assistance in administering employee benefit programs and worker's compensation plans
+P05|Prepare and set up for new employee orientations
+P06|@P1
+P07|@P2
+P08|@P3
+P09|@P4
+P10|@PEOP
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PEOP
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@PEOP
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Files updated the same week
+K02|Records found complete at audit
+K03|Errors found after release
+K04|Own results within limits for contracts, policy and required documents
+K05|Lower loss from missing documents and repeat requests in own work
+K06|Feedback from employees, HR officers and payroll
+K07|Own assessment and learning plan kept current
 =4419-001|CLR|ADMI|3341-005;3341-007|3343-004;4415-001;4415-002;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To provide support in all the operations carried out in advertising departments or advertising agencies, so that decisions rest on correct information.
-D|Support managers
-D|Communicate and cooperate with advertising agencies in transmitting the goals and specifications of the marketing plan
-D|Create content title
-D|Communicate information in written form via digital or print media according to the needs of the target group
-D|Develop media strategy
-D|Develop creative ideas
-D|Create and edit digital content in different formats, express oneself through digital means
-S|Keep the workplace free of posture and confidentiality breach, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while creating content title
-Q|Check entries and documents against brief, language and layout before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when developing creative ideas
-V|Provide clerical support, copy and correspondence by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in liaising with advertising agencies
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of supplies and support hours
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before developing creative ideas
-E|Search and collect information relevant for the development of businesses in different fields ranging from legal, accounting, finance, up to commercial matters
-E|Reduce unclear instructions and rework
-E|Keep shared folders, forms and calendars simple and current
-P|Serve clients, colleagues and managers politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about developing media strategy
-N|Support greener working habits, with attention to paper and printing
-N|Reduce printing and reuse office supplies
-N|Print, travel and order supplies only when needed
-G|File documents
-G|Protect personal and confidential information
-G|Lock away confidential papers and screens when leaving the desk
-W|Keep skills in office systems and developing media strategy current
-W|Ask for training when rules or systems change
-W|Keep knowledge current in advertising techniques and digital media
-K|Items completed by the deadline
-K|Records found complete at audit
-K|Errors found after release
+D01|Support managers|Provide support and solutions to managers and directors in regards with their business needs and requests for the running of a business or the daily operations of a business unit.
+D02|Perform business research|Search and collect information relevant for the development of businesses in different fields ranging from legal, accounting, finance, up to commercial matters.
+D03|Develop creative ideas|Developing new artistic concepts and creative ideas.
+D04|Evaluate advertising campaign|Assess the performance of the advertising campaign after implementation and conclusion. Check if objectives were met and if the campaign was successful.
+D05|Provide written content|Communicate information in written form via digital or print media according to the needs of the target group. Structure the content according to specifications and standards. Apply grammar and spelling rules.
+D06|Perform media outlets research|Research what will be the best and most effective way to reach the majority of consumers by defining the target audience and the type of media outlet that better fit with the purpose.
+D07|Create advertisements
+D08|Examine advertisement layout|Examine and approve the layout of advertisements to ensure that they are according to customer and target audience requirements and specifications.
+D09|Create content title
+D10|Develop media strategy|Create the strategy on the type of content to be delivered to the target groups and which media to be used, taking into account the characteristics of the target audience and the media that will be used for content delivery.
+D11|Collaborate in the development of marketing strategies|Work together with a group of professionals to develop marketing strategies performing market analysis and financial viability while staying aligned with the company's goals.
+X01|Advertising techniques|The communication strategies intended to persuade or encourage an audience, and the different media which are used to achieve this goal.
+X02|Digital media|The set of medias that are transmitted through electronic devices.
+X03|Media planning|The process of selecting the best media to reach marketing and advertising strategy objectives in order to promote a client's product or service. This process encompasses research on target audiences, frequency of advertisements, budgets and media platforms.
+X04|Adobe creative suite|The set of software applications that are used to create visual content for personal or business use. Examples of items that can be generated are flyers, brochures, books, websites and videos.
+X05|Types of media|The means of mass communication, such as television, journals, and radio, that reach and influence the majority of the public.
+X06|Content marketing strategy|The process of creation and share of media and publishing content in order to acquire customers.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Create media schedule|Determine the pattern of advertising timing when ads must appear in the media and the frequency of these advertisements. Follow scheduling models such as Continuity and pulsing.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|Manage budgets|Plan, monitor, report on the budget and prepare set production budgets.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|Develop digital content|Create and edit digital content in different formats, express oneself through digital means.
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Liaise with advertising agencies|Communicate and cooperate with advertising agencies in transmitting the goals and specifications of the marketing plan. Liaise to develop an advertising and promotional campaign that represent the aim of the marketing plan.
+B02|Identify customer's needs|Use appropriate questions and active listening in order to identify customer expectations, desires and requirements according to product and services.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|File documents
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Items completed by the deadline
+K02|Records found complete at audit
+K03|Errors found after release
+K04|Own results within limits for brief, language and layout
+K05|Lower loss from unclear instructions and rework in own work
+K06|Feedback from clients, colleagues and managers
+K07|Own assessment and learning plan kept current
 =4419-002|CLR|ADMI|3341-005;3341-007|4413-001;4419-001;4110-001;4416-002|~No direct reports, guides new clerks and temporary staff
 O|To read and reply to a company's correspondence in foreign languages, so that clients, colleagues and managers get accurate and timely service.
-D|Translate foreign language
-D|Speak one or more foreign languages in order to communicate commercial and technical issues with various suppliers and clients
-D|Translate one language into another language
-D|Master language rules
-D|Disseminate internal communications using the different communication channels that a company has at its disposal
-D|Use computer software applications for composition, editing, formatting, and printing of any sort of written material
-D|Apply the rules of spelling and grammar and ensure consistency throughout texts
-S|Keep the workplace free of posture and confidentiality breach, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while disseminating internal communications
-Q|Check entries and documents against brief, language and layout before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when translating foreign language
-V|Provide clerical support, copy and correspondence by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in mastering language rules
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of supplies and support hours
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before translating foreign language
-E|Reduce unclear instructions and rework
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when disseminating internal communications
-P|Liaise with managers
-P|Serve clients, colleagues and managers politely and promptly
-P|Answer requests politely, even when the answer is no
-N|Support greener working habits, with attention to paper and printing
-N|Reduce printing and reuse office supplies
-N|Print, travel and order supplies only when needed
-G|File documents
-G|Ensure proper document management
-G|Follow approval limits and report irregularities in disseminating internal communications
-G|Lock away confidential papers and screens when leaving the desk
-W|Ask for training when rules or systems change
-W|Keep skills in office systems and translating foreign language current
-W|Keep knowledge current in spelling, grammar and company policies
-K|Items completed by the deadline
-K|Response time to clients, colleagues and managers
-K|Records found complete at audit
+D01|Translate foreign language
+D02|Master language rules|Master the techniques and practices of the languages to be translated.
+D03|Apply grammar and spelling rules|Apply the rules of spelling and grammar and ensure consistency throughout texts.
+D04|Draft corporate emails|Prepare, compile, and write mails with the adequate information and an appropriate language to make internal or external communications.
+D05|Handle mail|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail.
+D06|Perform office routine activities|Program, prepare, and perform activities required to be performed everyday in offices such as mailing, receiving supplies, updating managers and employees, and keeping operations running smoothly.
+D07|Use office systems|Make appropriate and timely use of office systems used in business facilities depending on the aim, whether for the collection of messages, client information storage, or agenda scheduling. It includes administration of systems such as customer relationship management, vendor management, storage, and voicemail systems.
+D08|Use an application-specific interface|Understand and use interfaces particular to an application or use case.
+X01|Grammar|The set of structural rules governing the composition of clauses, phrases, and words in any given natural language.
+X02|Spelling|The rules concerning the way words are spelled.
+X03|Company policies|The set of rules that govern the activity of a company.
+X04|Transcription methods|The methods to quickly transcribe spoken language into text, such as stenography.
+X05|Accounting techniques|The techniques of recording and summarizing business and financial transactions and analysing, verifying, and reporting the results.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Deliver correspondence|Distribute mail correspondence, newspapers, packages and private messages to customers.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|Manage digital documents|Manage various data formats and files by naming, publishing, transforming and sharing files and documents and transforming file formats.
+T02|Use word processing software|Use computer software applications for composition, editing, formatting, and printing of any sort of written material.
+T03|@T1
+T04|@T2
+T05|@T3
+T06|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Liaise with typists|Give instructions to typists about the addressees, the appropriate format, the number of copies required, etc. For them to type the final documents.
+B02|Disseminate internal communications|Disseminate internal communications using the different communication channels that a company has at its disposal.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|Ensure proper document management|Guarantee that the tracking and recording standards and rules for document management are followed, such as ensuring that changes are identified, that documents remain readable and that obsoleted documents are not used.
+G02|File documents
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Items completed by the deadline
+K02|Response time to clients, colleagues and managers
+K03|Records found complete at audit
+K04|Own results within limits for brief, language and layout
+K05|Lower loss from unclear instructions and rework in own work
+K06|Feedback from clients, colleagues and managers
+K07|Own assessment and learning plan kept current

@@ -1,0 +1,3924 @@
+=0110|Commissioned armed forces officers
+out|mission plans, orders and ready units
+meas|missions completed as ordered
+haz|weapons, live exercises and hostile action
+qual|doctrine, rules of engagement and readiness inspections
+cost|fuel, ammunition and unit equipment
+loss|late intelligence and duplicated orders
+env|fuel spills, range damage and base waste
+ppl|unit members, allied forces and higher command
+=0210|Non-commissioned armed forces officers
+out|trained sections and serviceable equipment
+meas|soldiers and equipment ready for duty
+haz|weapons handling, heat stress and vehicle movement
+qual|drill standards, equipment checklists and orders
+cost|stores, rations and spare parts
+loss|idle training time and missing kit
+env|field waste, noise and fuel leaks
+ppl|section members and platoon officers
+=0310|Armed forces occupations, other ranks
+out|completed patrols, watches and support tasks
+meas|tasks completed to orders
+haz|live weapons, blast, fatigue and hostile action
+qual|standing orders, drills and equipment inspections
+cost|ammunition, fuel and issued kit
+loss|repeated drills and equipment not ready
+env|spent casings, field waste and fuel leaks
+ppl|fellow soldiers, commanders and civilians nearby
+=1111|Legislators
+out|laws, budgets and public decisions
+meas|bills, motions and budgets decided on time
+haz|threats to public safety and personal security
+qual|the constitution, standing orders and evidence placed before the house
+cost|public funds and the cost of proposed laws
+loss|delayed sittings and overlapping mandates
+env|the effect of laws on land, water and climate
+ppl|citizens, colleagues in office and interest groups
+=1112|Senior government officials
+out|public services, national programmes and official advice
+meas|programme targets met in the year
+haz|security of staff, premises and official information
+qual|public service standards, law and audit opinions
+cost|approved votes, staffing and programme spending
+loss|duplicated approvals and slow decisions between offices
+env|the footprint of public buildings, vehicles and programmes
+ppl|ministers, public servants and citizens
+=1113|Traditional chiefs and heads of village
+out|settled disputes and fair use of shared land
+meas|disputes settled without further conflict
+haz|conflict between families and unsafe gatherings
+qual|custom, fairness and the law of the land
+cost|community contributions and shared resources
+loss|long unresolved disputes and unclear boundaries
+env|grazing land, forests and water sources
+ppl|elders, families and local authorities
+=1114|Senior officials of special-interest organisations
+out|member services, agreements and campaigns
+meas|members served and agreements reached
+haz|public events, travel and threats to staff
+qual|the constitution of the organization and member mandates
+cost|member fees, grants and campaign spending
+loss|low attendance and repeated campaigns
+env|event waste, travel and printed material
+ppl|members, partner bodies and authorities
+=1120|Managing directors and chief executives
+out|the strategy, results and long-term value of the organization
+meas|growth, profit and service targets met
+haz|serious incidents, crises and unsafe operations
+qual|governance codes, board policy and audited results
+cost|capital, operating budgets and debt
+loss|slow decisions, overlapping units and idle capital
+env|emissions, resource use and social impact across the organization
+ppl|the board, investors, staff and regulators
+=1211|Finance managers
+out|budgets, forecasts and financial reports
+meas|month-end closed on time
+haz|fraud, data loss and long working hours at close
+qual|accounting standards, internal controls and audit findings
+cost|funding cost, working capital and overheads
+loss|late reconciliations and manual reporting
+env|paper use and finance for greener investment
+ppl|department heads, auditors and banks
+=1212|Human resource managers
+out|filled posts, fair policies and people plans
+meas|vacancies filled in the agreed time
+haz|work stress, harassment and unsafe working conditions
+qual|labour law, policy and equal treatment
+cost|payroll, recruitment fees and training spend
+loss|long hiring steps and repeated paperwork
+env|commuting, paper files and green workplace habits
+ppl|employees, line managers and unions
+=1213|Policy and planning managers
+out|policies, plans and programmes
+meas|plan milestones reached on time
+haz|major risks named in the risk register
+qual|approved policy, governance rules and evidence
+cost|programme budgets, consultants and licences
+loss|overlapping initiatives and unclear ownership
+env|the environmental goals built into plans
+ppl|executives, department heads and regulators
+=1219|Business support, facilities and project managers
+out|reliable facilities, contracts and support services
+meas|service levels met each month
+haz|site hazards, contractor work and emergencies
+qual|service standards, contract terms and inspections
+cost|contracts, utilities and support staff
+loss|idle space, repeat call-outs and double handling
+env|energy, water and waste of the sites managed
+ppl|department managers, contractors and service users
+=1221|Sales and marketing managers
+out|sales plans, campaigns and customer accounts
+meas|revenue and margin targets met
+haz|travel fatigue, misleading claims and customer data leaks
+qual|brand standards, pricing rules and customer feedback
+cost|discounts, promotions and sales force cost
+loss|lost leads and slow quotations
+env|packaging, samples and responsible product claims
+ppl|customers, sales teams and product managers
+=1222|Advertising and public relations managers
+out|campaigns, statements and media coverage
+meas|campaigns launched on date
+haz|reputation damage, event hazards and data misuse
+qual|brand voice, factual accuracy and advertising rules
+cost|media spend, agencies and production cost
+loss|repeated approvals and missed media deadlines
+env|printed material and honest green claims
+ppl|journalists, agencies and internal departments
+=1223|Research and development managers
+out|new products, prototypes and research results
+meas|projects passing each stage on time
+haz|laboratory work, prototypes and trials
+qual|specifications, test evidence and user needs
+cost|development budgets, prototypes and test equipment
+loss|late design changes and repeated trials
+env|materials, energy and end of life of new products
+ppl|researchers, production teams and customers
+=1311|Agricultural and forestry production managers
+out|crops, timber and planned harvests
+meas|yield per hectare against plan
+haz|farm machinery, pesticides and tree felling
+qual|crop grades, residue limits and certification schemes
+cost|seed, fertilizer, fuel and seasonal labour
+loss|harvest losses and idle machinery
+env|soil, water, forest cover and wildlife
+ppl|farm workers, buyers and landowners
+=1312|Aquaculture and fisheries production managers
+out|fish stock, harvests and healthy breeding cycles
+meas|survival rate and harvest weight
+haz|deep water, boats and lifting of nets
+qual|water quality limits, feed standards and fish health
+cost|feed, fingerlings and energy for pumps
+loss|fish deaths, poor feed conversion and idle cages
+env|water discharge, escapes and wild stocks
+ppl|site crews, veterinarians and buyers
+=1321|Manufacturing managers
+out|finished goods made to plan
+meas|output against plan and overall equipment effectiveness
+haz|moving machinery, stored energy, noise and chemicals
+qual|product specifications, control plans and customer complaints
+cost|materials, labour hours, energy and scrap
+loss|stoppages, slow running and changeover time
+env|energy, water, waste and emissions per unit made
+ppl|shift teams, maintenance, quality and planning
+=1322|Mining managers
+out|ore, oil or gas produced to plan
+meas|tonnes or barrels against plan
+haz|ground failure, gas, explosives and heavy plant
+qual|grade control, survey data and permit conditions
+cost|energy, explosives, equipment hire and contractors
+loss|equipment downtime and dilution of ore
+env|tailings, dust, water use and land recovery
+ppl|shift supervisors, engineers and nearby communities
+=1323|Construction managers
+out|completed works handed over to the client
+meas|works completed to programme
+haz|falls from height, excavations, lifting and moving plant
+qual|drawings, specifications and inspection hold points
+cost|materials, subcontractors and plant hire
+loss|rework, waiting trades and late materials
+env|dust, noise, run-off and construction waste
+ppl|clients, consultants, subcontractors and site crews
+=1324|Supply, distribution and related managers
+out|goods received, stored and dispatched
+meas|orders delivered on time and in full
+haz|vehicle movement, falling loads and dangerous goods
+qual|delivery terms, stock accuracy and import rules
+cost|freight, storage, stock value and demurrage
+loss|empty runs, double handling and slow stock
+env|fuel, packaging and transport emissions
+ppl|suppliers, carriers, warehouse teams and customers
+=1330|Information and communications technology service managers
+out|digital services, systems and data the business relies on
+meas|system availability and projects delivered on time
+haz|cyber attack, data loss and electrical risk in server rooms
+qual|service agreements, security standards and user satisfaction
+cost|licences, cloud use, hardware and support contracts
+loss|unused licences, repeat incidents and manual work
+env|energy use of data centres and electronic waste
+ppl|users, vendors, developers and business owners
+=1341|Child care services managers
+out|safe places and good learning for young children
+meas|children cared for within safe staff ratios
+haz|injury, allergy, abuse and unauthorized collection
+qual|child care licences, safeguarding rules and parent feedback
+cost|staff rosters, meals and play equipment
+loss|empty places and last-minute cover
+env|food waste, water and safe materials
+ppl|parents, carers and social services
+=1342|Health services managers
+out|health services, beds and clinics
+meas|patients seen within the target time
+haz|infection, medicine errors and violence against staff
+qual|clinical guidelines, accreditation and patient outcomes
+cost|medicines, staffing and equipment upkeep
+loss|long queues, empty theatre time and lost records
+env|clinical waste, energy and water
+ppl|clinicians, patients, insurers and health authorities
+=1343|Aged care services managers
+out|safe homes and daily care for older people
+meas|residents with a current care plan
+haz|falls, infection, neglect and manual lifting
+qual|care standards, resident dignity and family feedback
+cost|care hours, meals and mobility equipment
+loss|agency cover and repeated paperwork
+env|laundry water, energy and medical waste
+ppl|residents, families and care staff
+=1344|Social welfare managers
+out|social programmes, shelters and support services
+meas|people supported against the programme target
+haz|abuse, violence, lone visits and burnout
+qual|case standards, donor terms and safeguarding rules
+cost|grants, case hours and partner contracts
+loss|long waiting lists and duplicate assessments
+env|travel and use of community buildings
+ppl|families, caseworkers and partner agencies
+=1345|Education managers
+out|taught programmes, timetables and learner results
+meas|learners completing with the expected grade
+haz|bullying, fire, laboratory work and school trips
+qual|curriculum, inspection findings and examination results
+cost|staffing, books and building upkeep
+loss|cancelled lessons and empty classes
+env|energy, paper and learner care for nature
+ppl|teachers, learners, parents and education authorities
+=1346|Financial and insurance services branch managers
+out|loans, deposits, policies and branch services
+meas|business written within risk limits
+haz|robbery, fraud and customer data leaks
+qual|credit policy, conduct rules and audit ratings
+cost|cash holding, bad debt and branch costs
+loss|slow approvals and long customer queues
+env|paper statements and lending to polluting activity
+ppl|customers, branch staff and regulators
+=1349|Public safety, transport, cultural and technical service managers
+out|professional services delivered to the public or clients
+meas|service targets met in the period
+haz|emergencies, unsafe premises and exposure of staff
+qual|professional standards, accreditation and user feedback
+cost|specialist staff, equipment and buildings
+loss|backlogs, idle equipment and overlapping work
+env|energy, waste and the wider effect of the service
+ppl|specialists, service users and oversight bodies
+=1411|Hotel managers
+out|occupied rooms and satisfied guests
+meas|occupancy and guest rating
+haz|fire, slips, food safety and guest security
+qual|service standards, hygiene and guest reviews
+cost|room labour, linen, energy and booking commission
+loss|empty rooms and slow room turnaround
+env|water, laundry chemicals and food waste
+ppl|guests, housekeeping, kitchen and travel agents
+=1412|Restaurant managers
+out|meals, drinks and events served
+meas|covers served and average spend
+haz|burns, knives, food poisoning and alcohol misuse
+qual|hygiene rules, recipes and guest feedback
+cost|food cost, portion size and staff hours
+loss|slow table turns and spoiled stock
+env|food waste, cooking oil and single-use packaging
+ppl|guests, chefs, serving staff and suppliers
+=1420|Retail and wholesale trade managers
+out|stocked shelves, sales and served customers
+meas|sales per day and stock accuracy
+haz|theft, lifting, trips and robbery
+qual|product knowledge, display standards and expiry dates
+cost|stock value, shrinkage and staff hours
+loss|empty shelves, slow stock and long queues
+env|packaging, refrigeration and unsold goods
+ppl|shoppers, sales staff and suppliers
+=1431|Sports, recreation and cultural centre managers
+out|programmes, events and open facilities
+meas|visits and bookings against plan
+haz|crowds, water safety, equipment failure and fire
+qual|safety certificates, programme quality and visitor feedback
+cost|event cost, upkeep and artists or staff
+loss|empty sessions and double bookings
+env|noise, water, energy and event waste
+ppl|visitors, performers, clubs and sponsors
+=1439|Contact centre, travel, garage and property service managers
+out|customer contacts, trips and services completed
+meas|service level and customer satisfaction
+haz|work stress, vehicle movement and visitor accidents
+qual|service scripts, contract terms and complaints
+cost|staffing, premises and outsourced services
+loss|repeat contacts, idle agents and overbooking
+env|energy, water and visitor waste
+ppl|customers, team leaders and service partners
+=2111|Physicists and astronomers
+out|theories, measurements and published results
+meas|studies completed and results reproduced
+haz|radiation, lasers, vacuum and cryogenic liquids
+qual|peer review, calibration and measurement uncertainty
+cost|instrument time, computing and specialist materials
+loss|failed runs and poorly planned experiments
+env|radioactive waste, helium loss and energy use
+ppl|research partners, technicians and funding bodies
+=2112|Meteorologists
+out|forecasts, warnings and climate records
+meas|forecast accuracy and warnings issued in time
+haz|storm exposure and remote station visits
+qual|observation standards and forecast verification
+cost|station upkeep, satellite data and computing
+loss|missing observations and late model runs
+env|climate trends and air quality
+ppl|pilots, farmers, emergency services and the public
+=2113|Chemists
+out|formulas, analyses and test reports
+meas|samples analysed with valid results
+haz|toxic, corrosive and flammable substances
+qual|validated methods, reference standards and purity limits
+cost|reagents, instrument time and calibration
+loss|repeat tests and expired reagents
+env|solvent waste, vapours and safer substitutes
+ppl|production, quality teams and regulators
+=2114|Geologists and geophysicists
+out|maps, models and ground reports
+meas|surveys and models delivered on date
+haz|unstable ground, remote sites and drilling rigs
+qual|core logs, survey control and data confidence
+cost|drilling metres, field crews and laboratory assays
+loss|dry holes and repeated site visits
+env|groundwater, habitats and disturbed land
+ppl|engineers, miners, landowners and planners
+=2120|Mathematicians, actuaries and statisticians
+out|models, forecasts and tested conclusions
+meas|models validated and delivered on time
+haz|privacy breaches, screen fatigue and wrong decisions from weak data
+qual|statistical assumptions, back testing and peer review
+cost|computing, data purchase and analyst hours
+loss|poor data and models nobody uses
+env|paper, computing energy and climate risk in models
+ppl|decision makers, actuaries and researchers
+=2131|Biologists, botanists, zoologists and related professionals
+out|studies, specimens and scientific advice
+meas|studies completed and data accepted
+haz|pathogens, field hazards and laboratory chemicals
+qual|sampling protocols, ethics approval and peer review
+cost|field trips, cultures and laboratory supplies
+loss|lost samples and repeated field seasons
+env|habitats, protected species and biological waste
+ppl|researchers, conservation bodies and health agencies
+=2132|Farming, forestry and fisheries advisers
+out|advice, trials and farm plans
+meas|farmers advised and practices taken up
+haz|pesticides, animals, boats and rural travel
+qual|trial design, soil tests and extension guidelines
+cost|trial plots, field travel and demonstration inputs
+loss|missed seasons and advice not followed up
+env|soil health, water use and biodiversity
+ppl|farmers, cooperatives and input suppliers
+=2133|Environmental protection professionals
+out|environmental assessments, permits and action plans
+meas|permit conditions met without breach
+haz|contaminated sites, chemicals and field work
+qual|environmental law, sampling methods and permit limits
+cost|monitoring, consultants and clean-up cost
+loss|late permits and duplicate sampling
+env|emissions, effluent, waste and natural habitats
+ppl|site managers, regulators and communities
+=2141|Industrial and production engineers
+out|process designs, work standards and capacity plans
+meas|output gained from improved processes
+haz|machinery trials, ergonomics and unsafe work methods
+qual|process capability, work standards and specifications
+cost|cycle time, labour, scrap and investment
+loss|bottlenecks, long changeovers and excess stock
+env|material yield, energy and waste per unit
+ppl|operators, production managers and quality teams
+=2142|Civil engineers
+out|designs, drawings and supervised civil works
+meas|designs issued and works accepted
+haz|structural failure, excavations and traffic at sites
+qual|design codes, soil data and test certificates
+cost|concrete, steel, earthworks and design hours
+loss|design clashes and rework on site
+env|drainage, erosion and embodied carbon
+ppl|contractors, clients and road or water users
+=2143|Environmental engineers
+out|treatment designs, studies and control plans
+meas|discharge and recovery targets reached
+haz|biological hazards, toxic gases and contaminated ground
+qual|discharge limits, sampling plans and design codes
+cost|treatment chemicals, energy and plant investment
+loss|undersized plant and untreated overflow
+env|air, water, soil and material recovery
+ppl|plant operators, authorities and communities
+=2144|Mechanical engineers
+out|machine designs, calculations and commissioned equipment
+meas|equipment commissioned and available
+haz|pressure, rotating parts, stored energy and hot surfaces
+qual|design codes, tolerances and test results
+cost|materials, spares, energy and design hours
+loss|breakdowns, over-design and late drawings
+env|energy efficiency, refrigerants and lubricants
+ppl|fitters, operators, suppliers and project teams
+=2145|Chemical engineers
+out|process designs, recipes and stable plant operation
+meas|yield and throughput gained
+haz|fire, explosion, toxic release and hot liquids
+qual|process limits, product specifications and safety studies
+cost|raw material yield, steam, chemicals and energy
+loss|yield loss, long cleaning and batch rework
+env|effluent, solvent, steam and by-products
+ppl|plant operators, laboratories and safety teams
+=2146|Mining engineers, metallurgists and related professionals
+out|mine plans, assays and metal recovery
+meas|metal recovery and plan compliance
+haz|ground collapse, gas, dust and molten metal
+qual|assay accuracy, geotechnical limits and mine law
+cost|drilling, blasting, reagents and energy
+loss|ore loss, dilution and plant stoppage
+env|tailings, acid drainage and mine closure
+ppl|miners, plant operators and inspectors
+=2149|Design, quality, safety and specialized engineers
+out|engineered solutions, studies and approved designs
+meas|design milestones met
+haz|risks named in design and field trials
+qual|standards, calculations and verification tests
+cost|design hours, prototypes and installed cost
+loss|late changes and unclear requirements
+env|energy, materials and life-cycle impact
+ppl|clients, technicians and other engineering disciplines
+=2151|Electrical engineers
+out|electrical designs, studies and energized systems
+meas|systems energized and supply availability
+haz|electric shock, arc flash and high voltage
+qual|electrical codes, protection studies and test sheets
+cost|cable, switchgear, energy losses and design hours
+loss|outages, voltage dips and oversizing
+env|power losses, insulating gas and renewable supply
+ppl|electricians, network operators and plant teams
+=2152|Electronics engineers
+out|circuits, control systems and tested prototypes
+meas|designs passing test first time
+haz|static discharge, live circuits and laser light
+qual|circuit simulation, test coverage and compliance marks
+cost|components, prototype runs and test equipment
+loss|board respins and obsolete parts
+env|hazardous substances and electronic waste
+ppl|software developers, technicians and suppliers
+=2153|Telecommunications engineers
+out|networks, links and coverage
+meas|network availability and links commissioned
+haz|work at height, radio energy and live power
+qual|signal standards, licences and acceptance tests
+cost|equipment, spectrum, site rent and power
+loss|congestion, dropped calls and repeat visits
+env|tower sites, diesel use and retired equipment
+ppl|operators, installers and business customers
+=2161|Building architects
+out|building designs, drawings and permits
+meas|design stages approved on time
+haz|fire escape, structural safety and site visits
+qual|building codes, client brief and accessibility rules
+cost|floor area, materials and consultant fees
+loss|design changes after approval
+env|daylight, energy demand and low-carbon materials
+ppl|clients, engineers, contractors and planning officers
+=2162|Landscape architects
+out|landscape plans, planting schemes and public spaces
+meas|schemes approved and planted in season
+haz|flooding, slopes and public safety in open space
+qual|planting specifications, planning rules and survival rate
+cost|plants, soil works and upkeep
+loss|plant losses and out-of-season work
+env|native planting, rainwater and shade
+ppl|municipalities, contractors and park users
+=2163|Product and garment designers
+out|designs, samples and collections
+meas|designs approved for production
+haz|sharp tools, adhesives and unsafe product features
+qual|brand brief, fit or function tests and product rules
+cost|samples, materials and tooling
+loss|repeat samples and late sign-off
+env|material choice, durability and offcuts
+ppl|makers, buyers and product managers
+=2164|Town and traffic planners
+out|land use plans, traffic studies and transport schemes
+meas|plans adopted and schemes delivered
+haz|road crashes, unsafe crossings and site surveys
+qual|planning law, traffic models and public consultation
+cost|survey cost, land and infrastructure budgets
+loss|congestion and conflicting land uses
+env|air quality, green space and public transport use
+ppl|residents, municipalities and developers
+=2165|Cartographers and surveyors
+out|surveys, maps and spatial data
+meas|surveys delivered within the accuracy limit
+haz|traffic, water, heights and remote terrain
+qual|survey control, datum and positional accuracy
+cost|field crews, instruments and imagery
+loss|return visits and duplicate data
+env|protected land, coastlines and flood zones
+ppl|engineers, land registries and property owners
+=2166|Graphic and multimedia designers
+out|visuals, layouts and animations
+meas|artwork approved by the deadline
+haz|eye strain, posture and repetitive movement
+qual|brand guide, print or screen specification and client brief
+cost|licences, stock images and design hours
+loss|revision rounds and lost files
+env|paper, ink and print waste
+ppl|clients, writers, developers and printers
+=2211|Generalist medical practitioners
+out|consultations, diagnoses and treatment plans
+meas|patients seen and followed up
+haz|infection, needle injury and missed diagnosis
+qual|clinical guidelines, records and patient outcomes
+cost|tests, medicines and consultation time
+loss|repeat visits and missing results
+env|clinical waste and careful antibiotic use
+ppl|patients, nurses, specialists and families
+=2212|Specialist medical practitioners
+out|specialist diagnoses, procedures and care plans
+meas|patients treated within the clinical target time
+haz|bleeding, infection, radiation and medicine reactions
+qual|specialty guidelines, clinical audit and patient outcomes
+cost|theatre time, implants, tests and medicines
+loss|cancelled procedures and long waiting lists
+env|clinical waste, anaesthetic gases and single-use items
+ppl|patients, referring doctors, nurses and families
+=2221|Nursing professionals
+out|nursing assessments, care plans and treatments
+meas|patients cared for with no missed care
+haz|infection, needle injury, lifting and medicine errors
+qual|nursing protocols, charts and patient feedback
+cost|dressings, medicines and nursing hours
+loss|repeated charting and searching for supplies
+env|clinical waste, linen and water
+ppl|patients, doctors, families and care assistants
+=2222|Midwifery professionals
+out|safe births and care before and after birth
+meas|mothers and babies seen on schedule
+haz|bleeding, infection and distress of mother or baby
+qual|maternity protocols, partograph records and referral rules
+cost|delivery kits, medicines and ward time
+loss|late referrals and missed visits
+env|placenta and clinical waste
+ppl|mothers, families, obstetricians and nurses
+=2230|Traditional and complementary medicine professionals
+out|consultations, remedies and therapy plans
+meas|clients showing the agreed improvement
+haz|allergy, infection and harm from delayed medical care
+qual|recognized practice standards and safe preparation
+cost|remedies, equipment and consultation time
+loss|missed appointments and unclear treatment aims
+env|wild plant harvesting and safe disposal
+ppl|clients, doctors and herb suppliers
+=2240|Paramedical practitioners
+out|clinical assessments, treatment and referrals
+meas|patients treated or referred in time
+haz|infection, medicine errors and unstable patients
+qual|clinical protocols, scope of practice and case review
+cost|medicines, tests and transport
+loss|late referral and repeat visits
+env|clinical waste and medicine disposal
+ppl|patients, doctors, nurses and referral hospitals
+=2250|Veterinarians
+out|animal diagnoses, treatment and disease control
+meas|animals treated and herds vaccinated
+haz|bites, kicks, zoonotic disease and radiation
+qual|veterinary guidelines, withdrawal periods and records
+cost|medicines, vaccines and call-out travel
+loss|repeat treatments and late disease reports
+env|medicine residues, carcasses and clinical waste
+ppl|animal owners, farmers and public health officers
+=2261|Dentists
+out|oral examinations, treatments and prevention advice
+meas|treatments completed and recalls kept
+haz|infection, radiation and needle injury
+qual|dental protocols, radiographs and patient comfort
+cost|dental materials, laboratory work and chair time
+loss|missed appointments and remade restorations
+env|amalgam, plastic waste and water
+ppl|patients, dental assistants and technologists
+=2262|Pharmacists
+out|checked prescriptions, medicines and advice
+meas|prescriptions dispensed without error
+haz|medicine interactions, wrong doses and hazardous drugs
+qual|pharmacopoeia, storage conditions and dispensing checks
+cost|stock value, expiry and purchasing price
+loss|stock-outs, expired medicines and long queues
+env|medicine disposal and cold chain energy
+ppl|patients, prescribers and suppliers
+=2263|Environmental and occupational health and hygiene professionals
+out|risk assessments, inspections and prevention programmes
+meas|recordable incident rate and actions closed
+haz|chemicals, noise, machinery, fire and work at height
+qual|safety law, exposure limits and audit findings
+cost|protective equipment, monitoring and incident cost
+loss|repeat incidents and overdue actions
+env|emissions, spills and hazardous waste
+ppl|workers, supervisors, contractors and inspectors
+=2264|Physiotherapists
+out|assessments, exercise plans and recovery of movement
+meas|patients reaching recovery goals
+haz|falls, strain and patient handling
+qual|treatment protocols, measured range of movement and feedback
+cost|session time, equipment and aids
+loss|missed sessions and slow referrals
+env|reusable aids and laundry
+ppl|patients, doctors and carers
+=2265|Dieticians and nutritionists
+out|nutrition assessments, menus and diet plans
+meas|clients meeting nutrition goals
+haz|allergens, malnutrition and unsafe food
+qual|dietary guidelines, laboratory results and food safety
+cost|food budgets, supplements and consultation time
+loss|menus not followed and plate waste
+env|food waste and sustainable ingredients
+ppl|patients, chefs and doctors
+=2266|Audiologists and speech therapists
+out|hearing, speech and swallowing assessments and therapy
+meas|clients reaching therapy goals
+haz|choking, infection and loud test tones
+qual|test protocols, calibrated equipment and progress records
+cost|devices, session time and test equipment
+loss|missed sessions and late fittings
+env|batteries and device recycling
+ppl|clients, teachers, doctors and families
+=2267|Optometrists and ophthalmic opticians
+out|eye tests, prescriptions and referrals
+meas|tests completed and remakes avoided
+haz|infection and missed eye disease
+qual|test protocols, prescription accuracy and referral rules
+cost|lenses, frames and test equipment
+loss|remade lenses and repeat tests
+env|contact lens waste and packaging
+ppl|patients, opticians and eye doctors
+=2269|Therapists, radiographers and rehabilitation professionals
+out|therapy sessions, health assessments and treatment records
+meas|patients completing the planned treatment
+haz|infection, radiation, strain and patient distress
+qual|professional protocols, consent and outcome measures
+cost|session time, equipment and consumables
+loss|missed sessions and unclear referrals
+env|clinical waste and equipment energy
+ppl|patients, families and other health workers
+=2310|University and higher education teachers
+out|lectures, supervised theses and published research
+meas|courses completed and research outputs accepted
+haz|laboratory work, field trips and student distress
+qual|curriculum, peer review and student evaluation
+cost|teaching hours, books and research grants
+loss|cancelled lectures and late grading
+env|paper, travel and laboratory waste
+ppl|students, faculty colleagues and research partners
+=2320|Vocational education teachers
+out|practical lessons, workshops and assessed skills
+meas|learners passing the trade test
+haz|machines, tools and materials in the workshop
+qual|competence standards, lesson plans and employer feedback
+cost|training materials, tools and workshop time
+loss|idle equipment and learners waiting for tools
+env|offcuts, oils and safe waste habits
+ppl|learners, employers and examination bodies
+=2330|Secondary education teachers
+out|lessons, assessments and prepared examination classes
+meas|learners reaching the expected grade
+haz|bullying, laboratory practicals and school trips
+qual|curriculum, marking schemes and lesson observation
+cost|textbooks, laboratory supplies and lesson time
+loss|lost lesson time and unprepared classes
+env|paper, energy and environmental awareness
+ppl|learners, parents and fellow teachers
+=2341|Primary school teachers
+out|lessons in reading, numbers and life skills
+meas|children reaching the reading and number level for their age
+haz|playground injury, illness and safeguarding
+qual|curriculum, child progress records and parent feedback
+cost|books, craft materials and lesson time
+loss|absence and unplanned lessons
+env|paper, water and care for the school garden
+ppl|children, parents and school leaders
+=2342|Early childhood educators
+out|play, early learning and daily routines
+meas|children reaching early milestones
+haz|choking, falls, allergies and unsafe collection
+qual|early years framework, observation notes and safeguarding
+cost|play materials, snacks and staff ratios
+loss|long transitions and unplanned time
+env|reused materials and outdoor learning
+ppl|young children, parents and assistants
+=2351|Education methods specialists
+out|curricula, inspections and teaching guides
+meas|materials approved and taken into use
+haz|data privacy and visits to schools
+qual|learning outcomes, research evidence and national standards
+cost|pilot trials, printing and expert time
+loss|unused materials and repeated revisions
+env|digital in place of printed materials
+ppl|teachers, school heads and examination bodies
+=2352|Special needs teachers
+out|individual learning plans and adapted lessons
+meas|learners meeting individual goals
+haz|seizures, distress, lifting and safeguarding
+qual|individual plans, progress reviews and inclusion rules
+cost|aids, assistants and session time
+loss|late assessments and missed support
+env|durable and reused learning aids
+ppl|learners, families, therapists and class teachers
+=2353|Language teachers outside schools
+out|language lessons and graded practice
+meas|learners moving up a level
+haz|lone teaching and online safety
+qual|language level descriptors and speaking tests
+cost|course books, platforms and lesson time
+loss|missed lessons and mixed-level groups
+env|digital materials and less travel
+ppl|language learners, employers and schools
+=2354|Private music teachers
+out|music lessons, practice plans and recitals
+meas|learners passing grades or performing
+haz|hearing damage, posture and safeguarding
+qual|technique, tuning and performance standards
+cost|instruments, sheet music and lesson time
+loss|missed lessons and lack of practice
+env|instrument repair and reuse
+ppl|learners, parents and ensembles
+=2355|Dance, drama and visual arts teachers
+out|art lessons, workshops and shows
+meas|works or performances completed
+haz|solvents, tools, dance injury and safeguarding
+qual|technique, creative aims and learner progress
+cost|art materials, studio time and costumes
+loss|unused materials and cancelled classes
+env|paints, solvents and reused materials
+ppl|learners, parents and exhibition partners
+=2356|Information technology trainers
+out|digital skills courses and exercises
+meas|learners able to do the task unaided
+haz|online threats, trip hazards from cables and eye strain
+qual|course objectives, practical tests and learner ratings
+cost|licences, devices and trainer time
+loss|unprepared rooms and mixed skill groups
+env|energy use and reuse of devices
+ppl|staff learners, IT support and course owners
+=2359|Education advisers, tutors and learning designers
+out|tutoring, learner advice and support plans
+meas|learners making the agreed progress
+haz|online safety, lone work and safeguarding
+qual|learning goals, progress records and learner feedback
+cost|session hours, platforms and materials
+loss|missed sessions and unclear goals
+env|paper and travel saved by online sessions
+ppl|learners, parents and teaching staff
+=2411|Accountants
+out|accounts, reconciliations and audit reports
+meas|reports issued on time without restatement
+haz|fraud, data leaks and fatigue at period end
+qual|accounting and auditing standards and supporting evidence
+cost|close hours, audit fees, tax and penalties
+loss|manual entries, late documents and repeat queries
+env|paper files and accuracy of sustainability figures
+ppl|managers, auditors, tax authorities and suppliers
+=2412|Financial and investment advisers
+out|investment plans, valuations and advice
+meas|client goals met within agreed risk
+haz|market loss, fraud and unsuitable advice
+qual|suitability rules, risk limits and valuation methods
+cost|fees, funding cost and research subscriptions
+loss|slow decisions and idle cash
+env|climate risk and responsible investment
+ppl|clients, fund managers and regulators
+=2413|Financial analysts
+out|financial models, ratings and recommendations
+meas|reports issued and forecasts close to result
+haz|insider information, bias and data leaks
+qual|model checks, source evidence and disclosure rules
+cost|data subscriptions and analyst hours
+loss|outdated models and duplicate analysis
+env|climate and social risk in ratings
+ppl|investors, lenders and executives
+=2421|Management and organisation analysts
+out|process maps, analyses and change plans
+meas|savings and benefits confirmed
+haz|change fatigue, data leaks and unsafe process changes
+qual|agreed requirements, evidence and project standards
+cost|project hours, consultants and tools
+loss|non-value steps, rework and waiting
+env|resource use built into process design
+ppl|process owners, project teams and executives
+=2422|Policy administration professionals
+out|policy papers, records and compliance reports
+meas|policies and reviews completed on time
+haz|security of confidential information and official visits
+qual|law, policy guidelines and evidence
+cost|programme funds and consultation cost
+loss|repeated consultations and unclear rules
+env|environmental effect of policy options
+ppl|departments, citizens and partner bodies
+=2423|Personnel and careers professionals
+out|hires, job evaluations and staff support
+meas|posts filled and cases closed in time
+haz|discrimination, stress and privacy breaches
+qual|labour law, fair selection and job standards
+cost|recruitment cost, benefits and staff turnover
+loss|long hiring time and incomplete files
+env|paper files and remote interviews
+ppl|candidates, employees and line managers
+=2424|Training and staff development professionals
+out|training plans, courses and skill records
+meas|staff trained and competent on the job
+haz|practical exercises and unsafe habits passed on
+qual|training needs, course evaluation and job results
+cost|trainer hours, venues and time off the job
+loss|empty seats and training not used at work
+env|printed handouts and travel to courses
+ppl|trainees, supervisors and subject experts
+=2431|Advertising and marketing professionals
+out|campaigns, market insight and customer offers
+meas|leads, reach and return on spend
+haz|misleading claims and customer data misuse
+qual|brand guide, test results and advertising rules
+cost|media spend, agencies and samples
+loss|untargeted campaigns and late content
+env|print, giveaways and honest green claims
+ppl|customers, sales teams and agencies
+=2432|Public relations professionals
+out|stories, events and public messages
+meas|coverage and engagement gained
+haz|crowds at events and reputation damage
+qual|factual accuracy, message plan and media rules
+cost|event cost, agencies and production
+loss|late approvals and mixed messages
+env|event waste and printed material
+ppl|journalists, communities and leaders
+=2433|Technical and medical sales professionals
+out|technical offers, demonstrations and sales
+meas|orders won and quotations converted
+haz|site visits, product demonstrations and road travel
+qual|technical fit, certified claims and customer needs
+cost|discounts, demonstration units and travel
+loss|wrong specifications and long quotations
+env|energy-saving products and sample waste
+ppl|engineers, buyers, health workers and distributors
+=2434|Information and communications technology sales professionals
+out|digital product offers, contracts and renewals
+meas|contracts signed and renewed
+haz|data privacy and over-promised features
+qual|solution fit, service terms and customer satisfaction
+cost|discounts, demonstrations and pre-sales hours
+loss|poorly qualified leads and late proposals
+env|paperless offers and efficient hosting choices
+ppl|business customers, solution architects and vendors
+=2511|Systems analysts
+out|requirements, system designs and process models
+meas|designs accepted by business owners
+haz|security gaps and loss of personal data
+qual|requirements traceability, architecture rules and reviews
+cost|build effort, licences and integration cost
+loss|unclear requirements and duplicate systems
+env|efficient system design and shared platforms
+ppl|business users, developers and vendors
+=2512|Software developers
+out|working software and releases
+meas|features released with few defects
+haz|security flaws and unsafe automatic decisions
+qual|code review, automated tests and coding standards
+cost|developer hours, cloud use and licences
+loss|failed builds, waiting reviews and technical debt
+env|computing energy and efficient code
+ppl|product owners, testers and operations teams
+=2513|Web and multimedia developers
+out|websites, games and interactive content
+meas|pages or features published on date
+haz|unsafe content, privacy and photosensitive effects
+qual|usability tests, accessibility rules and page speed
+cost|design hours, assets and hosting
+loss|rework after late feedback
+env|page weight and hosting energy
+ppl|designers, content owners and users
+=2514|Applications programmers
+out|configured and working applications
+meas|changes delivered and accepted
+haz|faulty control of devices and data loss
+qual|specifications, unit tests and user acceptance
+cost|programming hours, tools and support effort
+loss|unclear change requests and repeat defects
+env|efficient use of devices and power
+ppl|users, analysts and testers
+=2519|Software testers, quality and data annotation specialists
+out|tested software, audits and quality reports
+meas|defects found before release
+haz|weak security and missed critical defects
+qual|test plans, coverage and quality standards
+cost|test environments, tools and tester hours
+loss|late testing and unstable environments
+env|shared test environments and less computing
+ppl|developers, users and product owners
+=2521|Database designers and administrators
+out|databases, data models and backups
+meas|database availability and recovery tested
+haz|data loss, leaks and unauthorized access
+qual|data integrity rules, backup tests and response time
+cost|storage, licences and administration hours
+loss|slow queries and duplicate data
+env|storage energy and data clean-up
+ppl|developers, analysts and system owners
+=2522|Systems administrators
+out|stable servers, accounts and configurations
+meas|system uptime and patches applied on time
+haz|intrusion, electrical risk and lone night work
+qual|configuration standards, logs and recovery tests
+cost|servers, licences and power
+loss|manual set-up and repeat incidents
+env|server energy and retired equipment
+ppl|users, network teams and vendors
+=2523|Computer network professionals
+out|network designs, links and capacity plans
+meas|network uptime and changes without fault
+haz|intrusion, live equipment and work at height
+qual|network standards, monitoring and change records
+cost|bandwidth, hardware and support contracts
+loss|congestion and repeated faults
+env|equipment power and electronic waste
+ppl|users, telecom providers and security teams
+=2529|Cybersecurity and digital forensics professionals
+out|protected systems, tests and incident reports
+meas|threats detected and closed in time
+haz|cyber attack, extortion and evidence tampering
+qual|security standards, penetration tests and audit trails
+cost|security tools, breach cost and analyst hours
+loss|false alarms and unpatched systems
+env|safe wiping and reuse of equipment
+ppl|system owners, users and investigators
+=2611|Lawyers
+out|legal opinions, pleadings and contracts
+meas|cases and contracts completed in time
+haz|threats, confidentiality breaches and missed limitation dates
+qual|law, precedent and professional conduct rules
+cost|legal fees, court cost and exposure
+loss|adjournments and unclear instructions
+env|electronic filing and environmental law advice
+ppl|clients, courts and opposing counsel
+=2612|Judges
+out|hearings, rulings and reasoned judgments
+meas|cases decided within the time standard
+haz|courtroom security and pressure on witnesses
+qual|law, evidence and judicial ethics
+cost|court time and witness expenses
+loss|adjournments and case backlog
+env|electronic files and fair environmental rulings
+ppl|parties, advocates and court staff
+=2619|Notaries, mediators and legal advisers outside court
+out|contracts, mediations, filings and legal records
+meas|filings and agreements completed on date
+haz|confidentiality breach and conflict between parties
+qual|law, procedure and accurate records
+cost|legal cost, claims and penalties
+loss|late filings and repeated drafts
+env|electronic records and less travel
+ppl|parties, boards, lawyers and authorities
+=2621|Archivists and curators
+out|catalogued collections, exhibitions and archives
+meas|items catalogued and preserved
+haz|dust, mould, handling of heavy or fragile items
+qual|conservation standards, provenance and climate control
+cost|storage, insurance and conservation materials
+loss|uncatalogued items and lost loans
+env|climate control energy and safe materials
+ppl|visitors, researchers and lenders
+=2622|Librarians and related information professionals
+out|catalogued knowledge and reader services
+meas|requests answered and loans returned
+haz|lifting, ladders and public behaviour
+qual|cataloguing rules, copyright and user feedback
+cost|subscriptions, books and systems
+loss|unused titles and duplicate subscriptions
+env|paper, book reuse and digital lending
+ppl|readers, researchers and publishers
+=2631|Economists
+out|economic studies, forecasts and advice
+meas|studies delivered and used in decisions
+haz|political pressure and data confidentiality
+qual|sound method, reliable data and peer review
+cost|surveys, data and research hours
+loss|outdated data and late papers
+env|economic cost of pollution and resources
+ppl|policy makers, businesses and researchers
+=2632|Sociologists, anthropologists and related professionals
+out|field studies, reports and social insight
+meas|studies completed and findings shared
+haz|field travel, community conflict and heritage sites
+qual|research ethics, method and peer review
+cost|field work, transcription and travel
+loss|low response and repeated interviews
+env|heritage landscapes and field footprint
+ppl|communities, heritage bodies and researchers
+=2633|Philosophers, historians and political scientists
+out|histories, analyses and published work
+meas|works published and advice delivered
+haz|archive dust, travel and contested subjects
+qual|source criticism, logic and citation
+cost|archive access, translation and research time
+loss|unverified sources and duplicated research
+env|digital archives and care of original documents
+ppl|publishers, students and public institutions
+=2634|Psychologists
+out|assessments, therapy and behaviour studies
+meas|clients or cases with goals met
+haz|risk of harm, distress and breach of confidence
+qual|professional ethics, validated tests and supervision
+cost|session time, tests and referrals
+loss|missed sessions and long waiting lists
+env|online sessions and paperless records
+ppl|clients, families, employers and doctors
+=2635|Social work and counselling professionals
+out|case plans, counselling and protection measures
+meas|cases reviewed and closed safely
+haz|violence, abuse, lone visits and burnout
+qual|case standards, safeguarding law and supervision
+cost|case hours, emergency funds and travel
+loss|late assessments and repeated interviews
+env|shared transport and community resources
+ppl|clients, families, courts and support agencies
+=2636|Religious professionals
+out|worship, teaching and pastoral care
+meas|services held and people cared for
+haz|crowds, travel and emotional strain
+qual|scripture or tradition, ethics and safeguarding
+cost|donations, building upkeep and charity funds
+loss|poorly planned gatherings and uneven visits
+env|care of places of worship and creation
+ppl|worshippers, families and community leaders
+=2641|Authors and related writers
+out|books, scripts, manuals and edited texts
+meas|manuscripts accepted by the deadline
+haz|eye strain, posture and defamation
+qual|style guide, facts and reader feedback
+cost|editing, research and rights
+loss|rewrites and missing source material
+env|paper, printing and digital editions
+ppl|editors, publishers and readers
+=2642|Journalists
+out|verified news stories and programmes
+meas|stories published by the deadline
+haz|conflict zones, threats and distress
+qual|fact checking, press ethics and right of reply
+cost|travel, production and freelance fees
+loss|missed deadlines and unchecked leads
+env|travel footprint and fair climate reporting
+ppl|sources, editors and audiences
+=2643|Translators, interpreters and other linguists
+out|translations, interpreting and language studies
+meas|words or sessions delivered without error
+haz|fatigue, travel and exposure to distressing content
+qual|terminology, meaning and professional conduct
+cost|translation tools, reviewers and hours
+loss|unclear source text and late glossaries
+env|remote sessions and digital documents
+ppl|clients, speakers and publishers
+=2651|Visual artists
+out|original artworks and commissions
+meas|works completed and sold or shown
+haz|solvents, dust, kilns and sharp tools
+qual|craft skill, durability and the agreed brief
+cost|paint, clay, stone and studio rent
+loss|spoiled pieces and unsold stock
+env|solvents, dust and reused materials
+ppl|collectors, galleries and communities
+=2652|Musicians, singers and composers
+out|compositions, recordings and performances
+meas|performances and recordings completed
+haz|hearing damage, voice strain and stage electricity
+qual|pitch, rhythm, interpretation and audience response
+cost|studio time, instruments and musicians
+loss|unprepared rehearsals and retakes
+env|tour travel and stage power
+ppl|fellow musicians, producers and audiences
+=2653|Dancers and choreographers
+out|choreography, rehearsals and dance performances
+meas|performances delivered as rehearsed
+haz|sprains, falls and unsafe stage floors
+qual|technique, timing and artistic intent
+cost|studio hire, costumes and rehearsal hours
+loss|unclear cues and lost rehearsals
+env|reused costumes and tour travel
+ppl|dancers, musicians and stage crew
+=2654|Film, stage and related directors and producers
+out|films, programmes and stage productions
+meas|productions finished on schedule and budget
+haz|stunts, rigging, lighting heat and long hours
+qual|script, artistic concept and technical standards
+cost|crew hours, sets, equipment and rights
+loss|reshoots and idle crew
+env|set reuse, travel and generator fuel
+ppl|cast, crew, producers and audiences
+=2655|Actors
+out|performances and recorded roles
+meas|performances delivered and lines ready
+haz|stunts, voice strain and long hours
+qual|script, direction and character truth
+cost|rehearsal time, costumes and travel
+loss|retakes and late learning of lines
+env|travel and reused costumes
+ppl|directors, fellow actors and audiences
+=2656|Announcers on radio, television and other media
+out|live programmes, announcements and interviews
+meas|programmes delivered to time
+haz|voice strain, pressure and unsafe locations
+qual|accuracy, clear speech and broadcast rules
+cost|studio time and production support
+loss|dead air and unprepared guests
+env|studio energy and travel
+ppl|listeners, guests and producers
+=2659|Circus, street and entertainment artists
+out|shows, acts and creative content
+meas|shows performed or content published
+haz|falls, fire, props and crowd behaviour
+qual|originality, timing and audience response
+cost|props, venues and production
+loss|cancelled shows and weak planning
+env|props reuse, travel and event waste
+ppl|audiences, venues and fellow performers
+=3111|Chemical and physical science technicians
+out|test results, samples and calibrated instruments
+meas|samples reported within the agreed time
+haz|chemicals, glassware, gases and radiation
+qual|test methods, calibration status and control samples
+cost|reagents, glassware and instrument repair
+loss|repeat tests and waiting samples
+env|solvent and chemical waste
+ppl|scientists, production and quality teams
+=3112|Civil engineering technicians
+out|site measurements, material tests and drawings
+meas|inspections and tests completed ahead of the works
+haz|excavations, moving plant, height and fire systems
+qual|drawings, codes and laboratory results
+cost|test samples, materials and site hours
+loss|late inspections and rework
+env|dust, run-off and material waste
+ppl|engineers, contractors and inspectors
+=3113|Electrical engineering technicians
+out|tested, repaired and calibrated electrical equipment
+meas|faults cleared in the planned time
+haz|electric shock, arc flash and stored charge
+qual|circuit diagrams, test values and lock-out rules
+cost|components, cable and call-out hours
+loss|repeat faults and waiting for isolation
+env|batteries, transformer oil and energy losses
+ppl|engineers, operators and electricians
+=3114|Electronics engineering technicians
+out|assembled, programmed and tested electronic equipment
+meas|units tested and returned to service
+haz|live circuits, static discharge and solder fumes
+qual|test procedures, tolerances and firmware versions
+cost|components, test equipment and programming hours
+loss|unknown faults and missing spares
+env|lead solder and electronic waste
+ppl|engineers, operators and suppliers
+=3115|Mechanical engineering technicians
+out|serviced machines, test reports and technical data
+meas|planned work completed and repeat failures avoided
+haz|rotating parts, stored energy, pressure and hot surfaces
+qual|maker limits, measured readings and work standards
+cost|spare parts, lubricants and downtime hours
+loss|breakdowns, waiting for parts and poor job plans
+env|used oil, seals, filters and air leaks
+ppl|production operators, engineers and stores
+=3116|Chemical engineering technicians
+out|tested batches, pilot runs and process data
+meas|tests completed before batch release
+haz|corrosive, flammable and toxic substances
+qual|process parameters, sampling plans and specifications
+cost|chemicals, samples and laboratory time
+loss|batch adjustment and repeat sampling
+env|chemical effluent and vapour emissions
+ppl|process engineers, operators and quality teams
+=3117|Mining and metallurgical technicians
+out|samples, survey data and metallurgical tests
+meas|samples and readings taken to plan
+haz|ground collapse, dust, brine and furnace heat
+qual|survey accuracy, assay checks and test methods
+cost|drill samples, reagents and field crews
+loss|lost samples and late results
+env|tailings, brine and dust
+ppl|engineers, geologists and plant operators
+=3118|Draughtspersons
+out|drawings, models and parts lists
+meas|drawings issued right first time
+haz|eye strain, posture and hot printer parts
+qual|drawing standards, dimensions and revision control
+cost|drafting hours, software and printed prototypes
+loss|clashes and late revisions
+env|material use designed into parts and less printing
+ppl|engineers, fabricators and project teams
+=3119|Production, commissioning and automation technicians
+out|measured processes, inspections and technical records
+meas|studies and checks completed on time
+haz|machinery, site traffic and test equipment
+qual|inspection plans, measured data and procedures
+cost|labour time, materials and test equipment
+loss|waiting, rework and missing data
+env|material yield, energy and waste streams
+ppl|engineers, supervisors and operators
+=3121|Mining supervisors
+out|safe shifts and tonnes moved to plan
+meas|tonnes per shift and shift plan reached
+haz|ground failure, gas, dust, blasting and heavy plant
+qual|shift plan, support rules and grade limits
+cost|fuel, explosives, support materials and overtime
+loss|equipment downtime and slow shift change
+env|dust, water discharge and waste rock
+ppl|miners, mine engineers and maintenance crews
+=3122|Manufacturing supervisors
+out|finished units and safe, staffed production lines
+meas|units per shift against plan
+haz|moving machinery, noise, chemicals and lifting
+qual|work instructions, checks at the line and reject rate
+cost|labour hours, material yield and scrap
+loss|line stops, slow running and changeovers
+env|scrap, energy and cleaning water
+ppl|operators, maintenance, quality and planners
+=3123|Construction supervisors
+out|completed trade work and ready work areas
+meas|work sections handed over on programme
+haz|falls, excavations, lifting, electricity and moving plant
+qual|drawings, method statements and inspections
+cost|materials, tools, plant hire and labour gangs
+loss|rework, late materials and trade clashes
+env|dust, noise, concrete wash-out and offcuts
+ppl|work gangs, site managers and other trades
+=3131|Power production plant operators
+out|steady electricity supply
+meas|energy generated and plant availability
+haz|high voltage, steam, rotating machines and radiation
+qual|frequency, voltage and operating limits
+cost|fuel, water, auxiliary power and spares
+loss|trips, slow start-up and part-load running
+env|stack emissions, cooling water and fuel use
+ppl|grid controllers, maintenance and shift engineers
+=3132|Incinerator and water treatment plant operators
+out|treated water and safely handled waste
+meas|volume treated within limits
+haz|toxic gas, chlorine, drowning and confined spaces
+qual|discharge or drinking water limits and samples
+cost|treatment chemicals, power and spare parts
+loss|blocked filters, overflow and overdosing
+env|effluent, sludge, odour and flue gas
+ppl|laboratory staff, maintenance and water users
+=3133|Chemical processing plant controllers
+out|chemical batches and stable process conditions
+meas|batches completed in specification
+haz|toxic release, fire, pressure and corrosive liquids
+qual|process limits, alarms and batch records
+cost|raw materials, steam and catalysts
+loss|off-specification batches and slow start-up
+env|vapours, effluent and flaring
+ppl|field operators, laboratory and maintenance
+=3134|Petroleum and natural gas refining plant operators
+out|refined products and safe unit operation
+meas|throughput and unit availability
+haz|flammable vapour, hydrogen sulphide, pressure and heat
+qual|product specifications, operating envelope and alarms
+cost|crude yield, energy and catalysts
+loss|trips, slops and unplanned flaring
+env|flaring, leaks and oily water
+ppl|panel and field operators, inspectors and planners
+=3135|Metal production process controllers
+out|molten or finished metal to grade
+meas|heats completed and yield of good metal
+haz|molten metal, heat, gas and heavy loads
+qual|composition, temperature and furnace curves
+cost|energy, alloys, electrodes and linings
+loss|furnace delays and off-grade heats
+env|fume, slag and furnace energy
+ppl|casting crews, laboratory and maintenance
+=3139|Automated line and robot control technicians
+out|controlled lines and robots running to setpoint
+meas|line output and time in control
+haz|robot movement, stored energy and moving belts
+qual|setpoints, trends and first-piece checks
+cost|materials, energy and stoppage minutes
+loss|alarms, jams and slow cycles
+env|rejects, energy and compressed air
+ppl|operators, technicians and production supervisors
+=3141|Life science technicians
+out|cultures, analyses and laboratory records
+meas|tests completed without contamination
+haz|pathogens, sharp items and laboratory chemicals
+qual|aseptic method, control strains and records
+cost|media, reagents and incubator energy
+loss|contaminated cultures and repeat tests
+env|biological waste and sterilizer energy
+ppl|scientists, quality teams and health workers
+=3142|Agricultural technicians
+out|field trials, stock records and breeding or crop support
+meas|trials and checks completed in season
+haz|animals, pesticides, machinery and water
+qual|sampling plans, growth records and health checks
+cost|feed, seed, semen and field travel
+loss|missed timing and lost records
+env|soil, water quality and chemical run-off
+ppl|farmers, scientists and farm crews
+=3143|Forestry technicians
+out|forest inventories, plantings and protection patrols
+meas|hectares measured, planted or protected
+haz|fire, falling trees, wild animals and remote areas
+qual|inventory method, boundaries and permits
+cost|field crews, seedlings and vehicles
+loss|poor access and missed seasons
+env|illegal logging, fire damage and wildlife
+ppl|foresters, communities and logging crews
+=3151|Ships' engineers
+out|running engines, power and ship services
+meas|voyages without engine delay
+haz|hot engines, fuel fire, noise and enclosed spaces
+qual|maker limits, engine logs and class rules
+cost|fuel, lubricating oil and spares
+loss|breakdown at sea and unplanned repair
+env|bilge water, exhaust and oil spills
+ppl|deck officers, engine crew and port engineers
+=3152|Ships' deck officers and pilots
+out|safe voyages and secured cargo
+meas|voyages completed on schedule
+haz|collision, grounding, storms and mooring lines
+qual|passage plan, collision rules and ship certificates
+cost|fuel, port charges and crew time
+loss|waiting for berths and poor routing
+env|oil, garbage, ballast water and exhaust
+ppl|crew, port authorities, pilots and cargo owners
+=3153|Aircraft pilots and related associate professionals
+out|safe flights or serviceable aircraft
+meas|departures on time and flights completed
+haz|weather, collision, fatigue and fuel fire
+qual|flight manuals, checklists and airworthiness rules
+cost|fuel, flight hours and maintenance checks
+loss|delays, holding and avoidable diversions
+env|fuel burn, noise and emissions
+ppl|crew, controllers, passengers and ground teams
+=3154|Air traffic controllers
+out|separated traffic and accurate flight information
+meas|movements handled without loss of separation
+haz|mid-air conflict, runway incursion and fatigue
+qual|separation standards, phraseology and aviation rules
+cost|sector staffing and systems upkeep
+loss|holding, congestion and unclear coordination
+env|extra fuel burn from delays and aircraft noise
+ppl|pilots, neighbouring sectors and airport operations
+=3155|Air traffic safety electronics technicians
+out|working radar, navigation and radio systems
+meas|system availability and tests passed
+haz|high voltage, masts and radio energy
+qual|signal tolerances, flight checks and maintenance records
+cost|spares, test equipment and site travel
+loss|system outage and repeat faults
+env|equipment energy and electronic waste
+ppl|controllers, engineers and airport teams
+=3211|Medical imaging and therapeutic equipment technicians
+out|clear images, treatments and working equipment
+meas|patients scanned or treated on schedule
+haz|radiation, magnetic fields, infection and lifting
+qual|image quality, dose limits and patient identity
+cost|contrast media, tubes and machine time
+loss|repeat images and idle machine time
+env|contrast, radioactive and clinical waste
+ppl|patients, radiologists and doctors
+=3212|Medical and pathology laboratory technicians
+out|tested samples and reliable laboratory results
+meas|results reported within the target time
+haz|blood infection, sharp items and reagents
+qual|control samples, sample labels and test methods
+cost|reagents, test kits and instrument service
+loss|rejected samples and repeat tests
+env|biohazard waste and reagent disposal
+ppl|doctors, nurses and patients
+=3213|Pharmaceutical technicians and assistants
+out|prepared medicines, labels and stock records
+meas|prescriptions prepared without error
+haz|hazardous medicines, allergy and wrong labels
+qual|prescription checks, storage temperature and expiry dates
+cost|medicine stock, packaging and expiry
+loss|stock-outs and queue time
+env|expired medicines and packaging
+ppl|pharmacists, patients and suppliers
+=3214|Medical and dental prosthetic technicians
+out|fitted prostheses, dentures and hearing aids
+meas|devices delivered and fitted first time
+haz|dust, resins, sharp tools and heat
+qual|measurements, fit, bite and finish
+cost|alloys, resins and bench time
+loss|remakes and late impressions
+env|plaster, resin and metal dust
+ppl|patients, dentists and doctors
+=3221|Nursing associate professionals
+out|nursing care, observations and treatments
+meas|care tasks completed in the shift
+haz|infection, needle injury and patient lifting
+qual|care plan, observation charts and hand hygiene
+cost|dressings, medicines and linen
+loss|missed observations and searching for supplies
+env|clinical waste and linen washing
+ppl|registered nurses, patients and families
+=3222|Midwifery associate professionals
+out|support for mothers and newborn babies
+meas|mothers visited and referred in time
+haz|bleeding, infection and late referral
+qual|birth protocols, danger signs and hygiene
+cost|birth kits and visit time
+loss|missed visits and late transport
+env|birth waste and clean water use
+ppl|mothers, midwives and families
+=3230|Traditional and complementary medicine associate professionals
+out|remedies, manipulation and care advice
+meas|clients improved or referred
+haz|allergy, contamination and wrong manipulation
+qual|safe preparation, dosage notes and referral limits
+cost|herbs, oils and session time
+loss|missed sessions and spoiled remedies
+env|wild harvesting and plant waste
+ppl|clients, healers and health workers
+=3240|Veterinary technicians and assistants
+out|treated, vaccinated and bred animals
+meas|animals attended and conception or recovery rate
+haz|bites, kicks, needle injury and zoonotic disease
+qual|treatment records, cold chain and dosage
+cost|vaccines, semen, medicines and travel
+loss|repeat visits and spoiled vaccines
+env|medicine residues and carcass disposal
+ppl|animal owners, veterinarians and farmers
+=3251|Dental assistants and therapists
+out|prepared surgeries, sterile instruments and patient support
+meas|patients seated on time with instruments ready
+haz|infection, sharp items and mercury
+qual|sterilization records, tray set-up and materials handling
+cost|consumables, instruments and chair time
+loss|chair idle time and missing trays
+env|clinical waste, amalgam and plastic
+ppl|dentists, patients and suppliers
+=3252|Medical records and health information technicians
+out|complete, coded and protected patient records
+meas|records coded and available on request
+haz|privacy breach, posture and eye strain
+qual|coding rules, completeness and confidentiality
+cost|claim rejections, storage and clerk hours
+loss|missing files and duplicate records
+env|paper files and digital archiving
+ppl|clinicians, insurers and patients
+=3253|Community health workers
+out|home visits, health education and referrals
+meas|households visited and referrals completed
+haz|infection, dogs, road travel and lone visits
+qual|health messages, visit records and referral rules
+cost|visit kits, travel and stipends
+loss|missed households and repeated forms
+env|clean water, sanitation and waste habits
+ppl|families, clinics and community leaders
+=3254|Dispensing opticians
+out|fitted glasses and lenses
+meas|glasses delivered and accepted first time
+haz|lens dust, sharp edges and solvents
+qual|prescription, frame fit and lens centring
+cost|lenses, frames and remakes
+loss|remade lenses and late orders
+env|lens waste and packaging
+ppl|patients, optometrists and lens suppliers
+=3255|Physiotherapy technicians and assistants
+out|therapy sessions, exercises and massage
+meas|sessions completed as prescribed
+haz|strain, falls and skin reaction
+qual|treatment plan, technique and patient response
+cost|oils, linen and session time
+loss|missed sessions and idle treatment rooms
+env|linen washing and oils
+ppl|patients, physiotherapists and doctors
+=3256|Medical assistants
+out|prepared patients, clinic rooms and records
+meas|patients prepared on time
+haz|infection, needle injury and aggressive behaviour
+qual|clinic protocol, patient identity and records
+cost|consumables and clinic hours
+loss|waiting patients and missing results
+env|clinical waste and disposable items
+ppl|doctors, nurses and patients
+=3257|Environmental and occupational health inspectors and associates
+out|inspections, reports and closed actions
+meas|inspections completed and actions closed
+haz|chemicals, height, machinery and hostile sites
+qual|safety law, checklists and evidence
+cost|test equipment, travel and incident cost
+loss|repeat findings and overdue actions
+env|spills, effluent, noise and hazardous waste
+ppl|managers, workers, contractors and authorities
+=3258|Ambulance workers
+out|emergency care and safe patient transport
+meas|response time and care given on the way
+haz|traffic, violence, infection and heavy lifting
+qual|emergency protocols, vehicle checks and patient handover
+cost|fuel, oxygen, medicines and dressings
+loss|slow turnout and hospital handover delay
+env|clinical waste and vehicle fuel
+ppl|patients, dispatchers and emergency departments
+=3259|Anaesthesia, respiratory and clinical support associates
+out|prepared equipment, tests and patient support
+meas|clients attended and results recorded
+haz|infection, gases, needles and distress
+qual|procedure checklists, consent and test control
+cost|test kits, equipment and session time
+loss|missing equipment and repeat tests
+env|clinical waste and gas leaks
+ppl|clinicians, patients and families
+=3311|Securities and finance dealers and brokers
+out|executed trades and managed portfolios
+meas|orders executed at agreed price and time
+haz|market loss, fraud and high stress
+qual|mandate limits, market rules and trade confirmation
+cost|trading fees, spreads and data feeds
+loss|missed orders and settlement breaks
+env|climate risk in assets and energy markets
+ppl|clients, traders and settlement teams
+=3312|Credit and loans officers
+out|assessed applications and well-kept accounts
+meas|loans decided on time and kept in good order
+haz|fraud, over-lending and threats from borrowers
+qual|credit policy, documents and affordability
+cost|bad debt, funding cost and visit travel
+loss|incomplete files and slow approvals
+env|lending checks on polluting activity
+ppl|borrowers, branch staff and credit committee
+=3313|Accounting associate professionals
+out|posted entries, ledgers and reports
+meas|entries posted and balanced by the closing date
+haz|fraud, data loss and eye strain
+qual|supporting documents, account codes and reconciliations
+cost|late fees, audit adjustments and clerk hours
+loss|missing invoices and duplicate entry
+env|paper vouchers and digital filing
+ppl|accountants, suppliers and department heads
+=3314|Statistical, mathematical and related associate professionals
+out|cleaned data, tables and calculations
+meas|datasets completed and checked on time
+haz|privacy breach and eye strain
+qual|formulas, samples and source data
+cost|data collection and computing time
+loss|data errors and repeated runs
+env|paper questionnaires and digital capture
+ppl|statisticians, actuaries and survey teams
+=3315|Valuers and loss assessors
+out|valuations, claims and loss reports
+meas|cases assessed within the agreed days
+haz|unsafe premises, disputes and road travel
+qual|evidence, market data and policy terms
+cost|inspection travel, repair cost and leakage
+loss|missing evidence and repeat inspections
+env|salvage, repair and safe disposal
+ppl|claimants, insurers, owners and repairers
+=3321|Insurance representatives
+out|issued policies, renewals and advice
+meas|policies placed and renewed
+haz|mis-selling, fraud and data leaks
+qual|policy terms, risk information and conduct rules
+cost|commission, claims ratio and visits
+loss|lapsed policies and incomplete proposals
+env|cover for climate and pollution risk
+ppl|clients, underwriters and claims teams
+=3322|Commercial sales representatives
+out|orders, visits and new accounts
+meas|orders taken against target
+haz|road travel, lifting samples and lone visits
+qual|price list, product knowledge and customer satisfaction
+cost|discounts, fuel, samples and unpaid invoices
+loss|unplanned routes and missed follow-up
+env|route fuel, returns and packaging
+ppl|shop owners, buyers and dispatch teams
+=3323|Buyers
+out|orders, tenders and supplier agreements
+meas|orders placed on time at agreed price
+haz|fraud, conflict of interest and supplier site visits
+qual|specifications, purchasing rules and complete records
+cost|purchase price, freight and supplier terms
+loss|urgent orders and unclear requests
+env|low-impact materials and packaging take-back
+ppl|requesting departments, suppliers and finance
+=3324|Trade brokers
+out|matched buyers and sellers of goods
+meas|deals closed and shipped in full
+haz|price swings, fraud and storage hazards
+qual|contract terms, grades and market rules
+cost|margin, storage and freight
+loss|idle stock and failed deals
+env|certified sources and transport distance
+ppl|buyers, producers and carriers
+=3331|Clearing and forwarding agents
+out|cleared shipments and correct trade documents
+meas|shipments released without delay
+haz|port traffic, dangerous goods and fraud
+qual|customs rules, classification codes and trade terms
+cost|duty, demurrage and freight
+loss|missing documents and held cargo
+env|packaging, dangerous goods and shorter routes
+ppl|customs, carriers, importers and exporters
+=3332|Conference and event planners
+out|planned conferences and events
+meas|events delivered on date and budget
+haz|crowds, fire, temporary structures and catering
+qual|event brief, permits and guest feedback
+cost|venue, suppliers and staffing
+loss|late changes and unused bookings
+env|event waste, power and guest travel
+ppl|clients, venues, suppliers and guests
+=3333|Employment agents and contractors
+out|matched candidates and filled vacancies
+meas|placements made and kept
+haz|exploitation of workers and privacy breach
+qual|labour law, honest job information and checks
+cost|advertising, screening and visits
+loss|poor matches and slow feedback
+env|online interviews and paperless files
+ppl|job seekers, employers and labour officers
+=3334|Real estate agents and property managers
+out|sold, let and maintained property
+meas|occupied units and rent collected
+haz|lone viewings, unsafe buildings and fraud
+qual|title checks, lease terms and inspections
+cost|vacancy, repairs and commission
+loss|empty units and slow repairs
+env|energy, water and waste of buildings
+ppl|tenants, owners, buyers and contractors
+=3339|Agents for talent, rights, auctions and promotion
+out|agreements, sales and services for clients
+meas|deals or transactions completed
+haz|fraud, robbery and crowds
+qual|contract terms, rights and transaction records
+cost|commission, float and marketing
+loss|failed transactions and late payments
+env|paperless agreements and event waste
+ppl|clients, rights holders and the public
+=3341|Office supervisors
+out|completed office work and staffed desks
+meas|service level and backlog cleared
+haz|posture, stress and fire in offices
+qual|work standards, sampled calls or records and deadlines
+cost|staff hours, office supplies and overtime
+loss|backlogs, uneven workload and repeat queries
+env|paper, power and office waste
+ppl|office staff, managers and customers
+=3342|Legal secretaries
+out|legal files, court papers and registers
+meas|papers filed before the legal date
+haz|confidentiality breach and posture strain
+qual|court rules, dates and accurate records
+cost|filing fees, copies and postage
+loss|missing papers and refiled documents
+env|electronic filing in place of paper
+ppl|lawyers, courts and clients
+=3343|Administrative and executive secretaries
+out|organized diaries, documents and meetings
+meas|tasks and documents completed on time
+haz|posture, confidentiality breach and online fraud
+qual|accuracy, format and deadlines
+cost|office supplies, travel bookings and overtime
+loss|double bookings and missing papers
+env|paper, printing and business travel
+ppl|managers, visitors and other departments
+=3344|Medical secretaries
+out|appointments, medical letters and patient files
+meas|letters and bookings completed the same day
+haz|infection at the desk, privacy breach and posture
+qual|medical terms, patient identity and confidentiality
+cost|claims, supplies and clinic time
+loss|missed appointments and missing results
+env|paper records and digital letters
+ppl|patients, doctors and insurers
+=3351|Customs and border inspectors
+out|cleared travellers and goods
+meas|inspections completed without undue delay
+haz|weapons, smuggling, disease and violence
+qual|border law, identity checks and seizure records
+cost|inspection equipment, storage and staff rosters
+loss|long queues and unfocused searches
+env|illegal waste, wildlife and banned chemicals
+ppl|travellers, carriers, police and importers
+=3352|Government tax and excise officials
+out|assessed returns and collected revenue
+meas|returns assessed and revenue collected
+haz|threats, bribery and field visits
+qual|tax law, evidence and fair treatment
+cost|collection cost and travel
+loss|late returns and disputed assessments
+env|electronic returns and environmental levies
+ppl|taxpayers, accountants and courts
+=3353|Government social benefits officials
+out|decided benefit claims and payments
+meas|claims decided within the time limit
+haz|threats, distress and data breach
+qual|eligibility rules, evidence and equal treatment
+cost|wrong payments and case hours
+loss|missing documents and repeat visits
+env|paperless claims
+ppl|claimants, employers and medical assessors
+=3354|Government licensing officials
+out|issued licences, permits and passports
+meas|applications decided within the service time
+haz|forged documents, bribery and queues
+qual|law, identity checks and complete files
+cost|fees, forms and office hours
+loss|incomplete applications and long queues
+env|environmental conditions in licences
+ppl|applicants, police and other agencies
+=3355|Police inspectors and detectives
+out|solved cases and secured evidence
+meas|cases sent to prosecution
+haz|violence, weapons and distressing scenes
+qual|law of evidence, chain of custody and human rights
+cost|operations, forensic tests and overtime
+loss|lost evidence and stale leads
+env|safe disposal of seized goods
+ppl|victims, witnesses, prosecutors and officers
+=3359|Inspectors of trade, farming, fisheries and measures
+out|inspections, notices and compliance reports
+meas|inspections completed against the yearly plan
+haz|hostile sites, machinery, animals and travel
+qual|legislation, inspection checklists and evidence
+cost|travel, samples and legal cost
+loss|repeat breaches and unfocused visits
+env|pollution, overuse of resources and waste
+ppl|business owners, workers and courts
+=3411|Legal and related associate professionals
+out|case files, notices and legal support
+meas|files complete and served on time
+haz|threats, confidentiality breach and lone visits
+qual|court procedure, evidence and accurate records
+cost|copying, travel and filing fees
+loss|failed service and missing documents
+env|electronic files
+ppl|lawyers, courts and members of the public
+=3412|Social work associate professionals
+out|support plans, visits and safe placements
+meas|people visited and plans followed
+haz|violence, abuse, infection and burnout
+qual|care plans, safeguarding rules and case notes
+cost|case hours, food and activity supplies
+loss|missed visits and repeated referrals
+env|shared meals, transport and water
+ppl|families, social workers and shelters
+=3413|Religious associate professionals
+out|teaching, visits and community support
+meas|visits and gatherings held
+haz|crowds, travel and emotional strain
+qual|teachings, ethics and safeguarding
+cost|donations and travel
+loss|poorly planned visits
+env|care of grounds and shared resources
+ppl|worshippers, families and faith leaders
+=3421|Athletes and sports players
+out|training, matches and competition results
+meas|competitions entered and performance reached
+haz|muscle injury, concussion and heat
+qual|rules, technique and performance data
+cost|equipment, travel and coaching
+loss|missed recovery and poor preparation
+env|kit reuse and travel
+ppl|coaches, team members and supporters
+=3422|Sports coaches, instructors and officials
+out|training sessions, fair games and athlete progress
+meas|athletes improving and sessions held
+haz|sports injury, heat, water and safeguarding
+qual|technique, rules and session plans
+cost|equipment, venue and travel
+loss|low attendance and idle time in sessions
+env|outdoor areas, water and equipment reuse
+ppl|athletes, parents, clubs and officials
+=3423|Fitness and recreation instructors and program leaders
+out|exercise classes, outings and leisure programmes
+meas|participants attending and returning
+haz|injury, water, heat and heart problems
+qual|participant health check, technique and equipment checks
+cost|equipment, venue and instructor hours
+loss|empty classes and broken equipment
+env|trails, parks and water use
+ppl|participants, parents and centre managers
+=3431|Photographers
+out|photographs, footage and edited images
+meas|images delivered by the deadline
+haz|traffic, heights, batteries and lone work
+qual|client brief, focus, light and image rights
+cost|cameras, travel and editing hours
+loss|reshoots and lost files
+env|battery disposal and wildlife disturbance
+ppl|clients, editors and models
+=3432|Interior designers and decorators
+out|interior layouts, displays and sets
+meas|spaces completed on date and budget
+haz|ladders, tools, paint fumes and lifting
+qual|client brief, building rules and finish
+cost|furniture, fabrics and trades
+loss|late deliveries and repeated changes
+env|reused fittings and low-emission paint
+ppl|clients, trades and suppliers
+=3433|Gallery, museum and library technicians
+out|preserved, catalogued and displayed objects
+meas|objects handled without damage
+haz|dust, chemicals, sharp tools and lifting
+qual|conservation methods, climate records and labels
+cost|packing materials, storage and preparation time
+loss|misplaced items and repeat handling
+env|preservatives and climate control energy
+ppl|curators, visitors and lenders
+=3434|Chefs
+out|menus, dishes and a well-run kitchen
+meas|dishes served on time and to recipe
+haz|burns, knives, slips and food poisoning
+qual|recipes, tasting and food safety plan
+cost|food cost, portions and kitchen labour
+loss|spoiled stock and slow service
+env|food waste, gas and cooking oil
+ppl|cooks, serving staff and suppliers
+=3435|Stage, broadcast and body art technicians
+out|sets, lighting, effects and artistic support
+meas|cues and builds ready for the opening
+haz|height, rigging, electricity, needles and pyrotechnics
+qual|artistic concept, cue sheets and safety checks
+cost|materials, hire and crew hours
+loss|missed cues and late builds
+env|set reuse, power and hazardous materials
+ppl|directors, performers and technicians
+=3511|Information and communications technology operations technicians
+out|running systems, backups and data jobs
+meas|jobs completed and uptime kept
+haz|electrical risk, noise and lone night work
+qual|run books, logs and backup checks
+cost|media, power and overtime
+loss|failed jobs and repeat alerts
+env|server room energy and cooling
+ppl|system administrators, users and vendors
+=3512|Information and communications technology user support technicians
+out|solved user problems and ready devices
+meas|requests solved at first contact
+haz|electricity, lifting and data exposure
+qual|service agreement, knowledge notes and user rating
+cost|spares, licences and support hours
+loss|repeat calls and unclear tickets
+env|repair before replacement and safe disposal
+ppl|staff users, network teams and vendors
+=3513|Computer network and systems technicians
+out|installed and repaired networks
+meas|links restored within the target time
+haz|height, live power and cable ducts
+qual|cable tests, configuration standards and records
+cost|cable, switches and site visits
+loss|repeat faults and undocumented changes
+env|cable offcuts and old equipment
+ppl|users, network engineers and contractors
+=3514|Web technicians
+out|available and up-to-date websites
+meas|site availability and updates completed
+haz|hacking and data loss
+qual|page tests, links and security updates
+cost|hosting, licences and support hours
+loss|broken pages and slow loading
+env|efficient pages and hosting
+ppl|content owners, developers and visitors
+=3521|Broadcasting and audiovisual technicians
+out|recorded, mixed and broadcast sound and pictures
+meas|programmes on air without interruption
+haz|electricity, height, noise and cables underfoot
+qual|signal levels, sound balance and running order
+cost|equipment hire, media and crew hours
+loss|equipment failure and retakes
+env|power, batteries and old equipment
+ppl|producers, presenters and performers
+=3522|Telecommunications engineering technicians
+out|working lines, fibre and radio links
+meas|links commissioned and faults cleared
+haz|height, laser light, live power and traffic
+qual|signal loss, splice quality and acceptance tests
+cost|fibre, equipment and travel
+loss|repeat faults and wrong records
+env|trench repair, cable waste and batteries
+ppl|network operators, customers and civil crews
+=4110|General office clerks
+out|processed documents, records and enquiries
+meas|items processed the same day
+haz|posture, fire and trip hazards
+qual|accuracy, office procedure and completeness
+cost|stationery, postage and clerk hours
+loss|missing papers and repeated entry
+env|paper, toner and office power
+ppl|staff, visitors and suppliers
+=4120|Secretaries
+out|letters, minutes, diaries and files
+meas|letters and minutes issued on time
+haz|posture, eye strain and confidential papers
+qual|format, spelling and correct distribution
+cost|stationery, courier and overtime
+loss|retyping and double bookings
+env|paper and printing
+ppl|managers, visitors and colleagues
+=4131|Typists and word processing operators
+out|typed letters, reports and transcripts
+meas|pages typed without error
+haz|repetitive strain and eye strain
+qual|source document, layout and spelling
+cost|paper, ink and typing hours
+loss|unclear drafts and retyping
+env|paper and energy
+ppl|authors, secretaries and managers
+=4132|Data entry clerks
+out|complete and accurate data records
+meas|records entered per hour with few errors
+haz|repetitive strain and exposure to disturbing content
+qual|source documents, coding rules and sample checks
+cost|entry hours and correction work
+loss|missing fields and duplicate entry
+env|paper forms and digital capture
+ppl|data owners, analysts and supervisors
+=4211|Bank tellers and related clerks
+out|cash, deposits and customer transactions
+meas|customers served and till balanced
+haz|robbery, forged notes and stress
+qual|identity checks, cash limits and transaction slips
+cost|cash differences and counter hours
+loss|long queues and reversed entries
+env|paper slips and worn notes
+ppl|customers, branch supervisors and cash officers
+=4212|Bookmakers, croupiers and related gaming workers
+out|bets, games and winnings paid
+meas|games run and payouts without error
+haz|robbery, cheating and problem gambling
+qual|game rules, licence terms and cash count
+cost|cash differences and staffing
+loss|idle tables and disputed payouts
+env|printed slips and power
+ppl|players, supervisors and inspectors
+=4213|Pawnbrokers and money-lenders
+out|pledges, loans and member savings records
+meas|loans recorded and items redeemed
+haz|robbery, stolen goods and default
+qual|valuation, identity and written terms
+cost|bad debt, storage and valuation loss
+loss|unclear records and disputes
+env|reuse of pledged goods
+ppl|borrowers, members and authorities
+=4214|Debt-collectors and related workers
+out|agreed payment plans and collected debts
+meas|amounts collected against target
+haz|threats, confrontation and road travel
+qual|debt records, fair collection rules and receipts
+cost|collection cost and written-off debt
+loss|wrong contacts and broken promises
+env|calls in place of trips
+ppl|debtors, credit teams and courts
+=4221|Travel consultants and clerks
+out|bookings, tickets and travel advice
+meas|bookings issued correctly
+haz|payment fraud, crowds and angry customers
+qual|fare rules, travel documents and customer details
+cost|commission, refunds and penalties
+loss|wrong bookings and long queues
+env|electronic tickets and low-impact travel choices
+ppl|travellers, airlines and hotels
+=4222|Contact centre information clerks
+out|answered enquiries and logged cases
+meas|contacts answered in time and solved first time
+haz|voice strain, stress and posture
+qual|script, call quality and correct records
+cost|call time, staffing and repeat contacts
+loss|transfers and repeat contacts
+env|energy and paperless replies
+ppl|callers, back office and team leaders
+=4223|Telephone switchboard operators
+out|connected calls and urgent dispatches
+meas|calls answered within the set seconds
+haz|stress, headset noise and night work
+qual|call procedure, correct extension and call log
+cost|call charges and shift cover
+loss|misdirected calls and long holding
+env|equipment energy
+ppl|callers, staff and emergency crews
+=4224|Hotel receptionists
+out|checked-in guests and correct bills
+meas|guests checked in without delay
+haz|robbery, aggression and night work
+qual|booking details, identity rules and guest rating
+cost|room revenue, unpaid bills and commission
+loss|queues, double bookings and wrong bills
+env|key cards, towels and guest awareness
+ppl|guests, housekeeping and porters
+=4225|Enquiry clerks
+out|clear information and solved requests
+meas|requests answered at first contact
+haz|aggression, stress and posture
+qual|service standard, correct information and records
+cost|counter hours and refunds
+loss|repeat visits and wrong referrals
+env|leaflets and paperless information
+ppl|visitors, customers and back office
+=4226|Receptionists
+out|welcomed visitors, calls and appointments
+meas|visitors attended within minutes
+haz|unauthorized entry, aggression and infection
+qual|visitor rules, correct messages and appearance
+cost|desk hours, supplies and couriers
+loss|missed messages and long waits
+env|visitor passes and paper use
+ppl|visitors, staff and security
+=4227|Survey and market research interviewers
+out|completed interviews and clean answers
+meas|valid interviews against quota
+haz|road travel, dogs and lone work
+qual|questionnaire, sample and consent
+cost|travel, tablets and incentives
+loss|refusals and incomplete forms
+env|shared travel and digital forms
+ppl|respondents, supervisors and analysts
+=4229|Concierges and admissions clerks
+out|registered clients and arranged services
+meas|clients registered without error
+haz|infection, aggression and privacy breach
+qual|identity, cover and complete forms
+cost|unpaid fees and desk hours
+loss|missing details and long queues
+env|paper forms
+ppl|guests or patients, billing and service staff
+=4311|Accounting and bookkeeping clerks
+out|posted invoices, payments and statements
+meas|documents posted without error
+haz|fraud and eye strain
+qual|purchase order, receipt and approval match
+cost|late payment charges and clerk hours
+loss|unmatched invoices and duplicate entry
+env|paper invoices and digital filing
+ppl|suppliers, accountants and buyers
+=4312|Statistical, finance and insurance clerks
+out|policy, trade and statistical records
+meas|records completed by the cut-off time
+haz|data breach and eye strain
+qual|source documents, checks and tolerances
+cost|settlement penalties and clerk hours
+loss|unmatched items and late data
+env|electronic records
+ppl|brokers, auditors and clients
+=4313|Payroll clerks
+out|correct pay, deductions and time records
+meas|payroll run on date without error
+haz|data breach, fraud and deadline stress
+qual|contracts, time sheets and statutory rates
+cost|overpayments, penalties and overtime
+loss|late time sheets and corrections
+env|electronic payslips
+ppl|employees, HR, finance and authorities
+=4321|Stock clerks
+out|received, stored and issued materials
+meas|stock accuracy and orders issued on time
+haz|falling loads, forklifts, lifting and chemicals
+qual|delivery note, item code, batch and expiry
+cost|stock value, damage and storage space
+loss|searching, double handling and stock-outs
+env|packaging, spills and expired stock
+ppl|production, drivers, buyers and stock controllers
+=4322|Production clerks
+out|production plans, material needs and output records
+meas|plan followed and orders finished on date
+haz|site traffic and work stress
+qual|bill of materials, stock figures and capacity
+cost|stock holding, overtime and changeover cost
+loss|shortages, plan changes and idle machines
+env|batch sizes that cut waste and energy
+ppl|production, stores, sales and purchasing
+=4323|Transport clerks
+out|scheduled vehicles, loads and dispatch papers
+meas|departures on time and loads complete
+haz|vehicle movement, driver fatigue and dangerous goods
+qual|load plan, permits and delivery papers
+cost|fuel, detention, overtime and hire
+loss|empty runs, waiting and wrong loads
+env|fuel use, idling and route length
+ppl|drivers, warehouses, customers and port or rail staff
+=4411|Library clerks
+out|shelved, issued and returned books
+meas|items returned to the right place the same day
+haz|lifting, ladders and dust
+qual|catalogue order and loan records
+cost|lost books and repair
+loss|misplaced items and queues
+env|book repair and reuse
+ppl|readers, librarians and schools
+=4412|Mail carriers and sorting clerks
+out|sorted and delivered mail
+meas|items delivered on the first attempt
+haz|dogs, traffic, weather and lifting
+qual|address, signature and tracking
+cost|fuel, missorts and claims
+loss|missorted mail and failed delivery
+env|route fuel and packaging
+ppl|households, businesses and sorting staff
+=4413|Coding, proof-reading and related clerks
+out|checked texts and coded data
+meas|pages checked without missed errors
+haz|eye strain and posture
+qual|style guide, original text and code list
+cost|reprints and checking hours
+loss|late corrections
+env|reprints and paper
+ppl|authors, printers and data teams
+=4414|Scribes and related workers
+out|letters, forms and applications for clients
+meas|forms accepted the first time
+haz|privacy breach and online fraud
+qual|client wishes, form rules and accuracy
+cost|printing and internet cost
+loss|rejected forms
+env|paper and printing
+ppl|clients and public offices
+=4415|Filing and copying clerks
+out|filed, copied and traceable records
+meas|files found within minutes
+haz|lifting, dust and trip hazards
+qual|file index, retention rules and access rights
+cost|storage space and copying
+loss|missing and misfiled records
+env|paper, toner and secure shredding
+ppl|all departments, auditors and visitors
+=4416|Personnel clerks
+out|complete staff files and leave records
+meas|files updated the same week
+haz|data breach and posture
+qual|contracts, policy and required documents
+cost|clerk hours and leave cost
+loss|missing documents and repeat requests
+env|paper files
+ppl|employees, HR officers and payroll
+=4419|Correspondence and advertising support clerks
+out|clerical support, copy and correspondence
+meas|items completed by the deadline
+haz|posture and confidentiality breach
+qual|brief, language and layout
+cost|supplies and support hours
+loss|unclear instructions and rework
+env|paper and printing
+ppl|clients, colleagues and managers
+=5111|Travel attendants and travel stewards
+out|safe and comfortable journeys
+meas|checks completed and services delivered on board
+haz|turbulence, evacuation, burns and unruly passengers
+qual|safety checklists, service standard and passenger rating
+cost|meals, stock and delay cost
+loss|slow boarding and unused stock
+env|cabin waste, plastics and weight carried
+ppl|passengers, pilots and ground staff
+=5112|Transport conductors
+out|checked tickets and informed passengers
+meas|passengers checked and departures on time
+haz|moving vehicles, crowds and assault
+qual|fare rules, door checks and announcements
+cost|lost fares and delays
+loss|boarding delay and disputed fares
+env|litter and electronic tickets
+ppl|passengers, drivers and station staff
+=5113|Travel guides
+out|guided tours and informed visitors
+meas|tours completed with good ratings
+haz|wild animals, terrain, heat and road travel
+qual|site facts, visitor rules and group count
+cost|entrance fees, transport and guide hours
+loss|late groups and poor routing
+env|wildlife disturbance, litter and fragile sites
+ppl|visitors, parks, drivers and local communities
+=5120|Cooks
+out|prepared meals
+meas|meals ready at serving time
+haz|burns, knives, slips and food poisoning
+qual|recipes, cooking temperature and tasting
+cost|ingredients, portions and gas
+loss|overproduction and missing ingredients
+env|food waste, cooking oil and water
+ppl|kitchen team, serving staff and diners
+=5131|Waiters
+out|served tables and correct bills
+meas|tables served and guest rating
+haz|burns, broken glass, slips and allergens
+qual|order accuracy, service steps and presentation
+cost|breakages, waste and unpaid bills
+loss|slow orders and wrong dishes
+env|food waste, straws and napkins
+ppl|guests, chefs and bar staff
+=5132|Bartenders
+out|drinks prepared and served
+meas|drinks served and stock variance
+haz|broken glass, intoxicated guests and hot machines
+qual|recipes, measures and age checks
+cost|spirits, spillage and free drinks
+loss|queues and missing stock
+env|glass, plastic and coffee waste
+ppl|guests, waiters and suppliers
+=5141|Hairdressers
+out|haircuts, styles and hair treatment
+meas|clients served and returning
+haz|scissors, heat, chemicals and skin reaction
+qual|client wishes, patch test and finish
+cost|products, power and chair time
+loss|missed bookings and overruns
+env|chemicals, water and hair waste
+ppl|clients, colleagues and product suppliers
+=5142|Beauticians and related workers
+out|beauty, skin and nail treatments
+meas|clients served and returning
+haz|infection, allergy, solvents and burns
+qual|hygiene, patch test and client wishes
+cost|products, disposables and treatment time
+loss|missed bookings and long set-up
+env|solvents, plastics and water
+ppl|clients, colleagues and suppliers
+=5151|Cleaning and housekeeping supervisors in offices, hotels and other establishments
+out|clean, ready and well-kept premises
+meas|rooms or areas passed on inspection
+haz|chemicals, slips, lifting and lone work
+qual|inspection checklist, linen standard and guest feedback
+cost|linen, chemicals and cleaning hours
+loss|repeat cleaning and missing supplies
+env|water, chemicals and linen washing
+ppl|cleaners, guests and reception
+=5152|Domestic housekeepers
+out|orderly household, meals and guest care
+meas|household tasks completed to routine
+haz|burns, chemicals, lifting and break-in
+qual|household rules, hygiene and guest comfort
+cost|food, supplies and utilities
+loss|unplanned shopping and spoiled food
+env|water, energy and kitchen waste
+ppl|family, guests and suppliers
+=5153|Building caretakers
+out|safe, clean and working buildings
+meas|faults fixed and rounds completed
+haz|ladders, electricity, fire and lone work
+qual|round checklist, repair quality and access rules
+cost|small repairs, bulbs and utilities
+loss|repeat faults and late reporting
+env|lighting, water leaks and waste sorting
+ppl|tenants, visitors and contractors
+=5161|Astrologers, fortune-tellers and related workers
+out|personal readings and guidance
+meas|sessions held as booked
+haz|client dependence, distress and complaints
+qual|honesty, consent and confidentiality
+cost|session time and materials
+loss|missed bookings
+env|printed material and travel
+ppl|clients
+=5162|Companions and valets
+out|company, errands and personal help
+meas|daily routine kept
+haz|falls, lifting and distress
+qual|personal wishes, dignity and trust
+cost|household spending and travel
+loss|forgotten appointments
+env|shared trips and household waste
+ppl|the person supported, family and carers
+=5163|Undertakers and embalmers
+out|respectful burials, cremations and preparation
+meas|services held on time and as agreed
+haz|infection, lifting and embalming chemicals
+qual|legal papers, family wishes and hygiene
+cost|coffins, vehicles and preservation
+loss|missing papers and late transport
+env|embalming fluid, cremation fumes and land
+ppl|bereaved families, clergy and mortuaries
+=5164|Pet groomers and animal care workers
+out|healthy, clean and well-trained animals
+meas|animals fed, cleaned and checked
+haz|bites, scratches, allergy and disease
+qual|care plan, behaviour notes and hygiene
+cost|feed, medicines and grooming products
+loss|missed feeding and spoiled feed
+env|animal waste and water
+ppl|owners, veterinarians and visitors
+=5165|Driving instructors
+out|driving lessons and test-ready learners
+meas|learners passing the driving test
+haz|road crash, learner error and fatigue
+qual|road rules, lesson plan and vehicle checks
+cost|fuel, vehicle repair and lesson hours
+loss|missed lessons and unplanned routes
+env|smooth driving and fuel use
+ppl|learners, examiners and other road users
+=5169|Hosts, matchmakers and social escorts
+out|personal services and hosted guests
+meas|bookings completed and client rating
+haz|harassment, privacy breach and late hours
+qual|agreed service, conduct and discretion
+cost|venue, travel and staffing
+loss|cancelled bookings
+env|event waste and travel
+ppl|clients, guests and venues
+=5211|Stall and market salespersons
+out|displayed goods and daily sales
+meas|stock sold in the day
+haz|weather, lifting, fire and theft
+qual|freshness, correct weight and fair price
+cost|buying price, stall fees and spoilage
+loss|unsold stock and poor change
+env|unsold food and plastic bags
+ppl|customers, farmers and market officials
+=5212|Street food salespersons
+out|freshly prepared street food
+meas|portions sold in the day
+haz|burns, gas, traffic and food poisoning
+qual|hand hygiene, cooked temperature and taste
+cost|ingredients, gas and packaging
+loss|unsold food and long queues
+env|cooking oil, litter and plastics
+ppl|customers, suppliers and health inspectors
+=5221|Shop keepers
+out|a stocked shop and daily sales
+meas|sales, margin and stock turn
+haz|robbery, fire, lifting and expired goods
+qual|prices, expiry dates and customer trust
+cost|stock, rent, credit given and power
+loss|slow stock and empty shelves
+env|packaging and expired goods
+ppl|customers, suppliers and shop helpers
+=5222|Shop supervisors
+out|staffed counters and stocked shelves
+meas|sales per shift and queue time
+haz|theft, aggression, lifting and slips
+qual|display plan, price labels and till checks
+cost|staff hours, shrinkage and markdowns
+loss|queues and empty shelves
+env|expired goods and packaging
+ppl|sales staff, shoppers and store managers
+=5223|Shop sales assistants
+out|advised customers and completed sales
+meas|sales per customer and correct stock
+haz|lifting, ladders, theft and aggression
+qual|product knowledge, price and after-sales care
+cost|discounts, returns and damaged stock
+loss|empty shelves and unattended customers
+env|bags, packaging and returns
+ppl|shoppers, supervisors and suppliers
+=5230|Cashiers and ticket clerks
+out|payments, tickets and a balanced till
+meas|transactions without cash difference
+haz|robbery, posture and forged money
+qual|price, change given and receipts
+cost|cash differences and voids
+loss|queues and wrong scans
+env|paper receipts
+ppl|customers, supervisors and cash office
+=5241|Fashion and other models
+out|poses, fittings and shows
+meas|bookings completed as briefed
+haz|exhaustion, harassment and unsafe sets
+qual|client brief, posture and punctuality
+cost|travel and agency fees
+loss|missed bookings and repeat shots
+env|garment reuse and travel
+ppl|designers, photographers and agencies
+=5242|Sales demonstrators
+out|demonstrations and trial purchases
+meas|samples given and sales gained
+haz|hot appliances, allergens and lifting
+qual|product claims, hygiene and script
+cost|samples, stands and travel
+loss|quiet locations and missing stock
+env|sample cups and packaging
+ppl|shoppers, brand owners and store staff
+=5243|Door to door salespersons
+out|visits, orders and signed contracts
+meas|visits made and orders closed
+haz|dogs, traffic, heat and lone visits
+qual|honest offer, contract terms and records
+cost|samples, travel and cancelled orders
+loss|repeat streets and cold visits
+env|walking routes and samples
+ppl|households, sales supervisors and delivery teams
+=5244|Contact centre salespersons
+out|calls, offers and confirmed sales
+meas|sales per hour and valid contracts
+haz|voice strain, stress and posture
+qual|script, consent and correct order details
+cost|call time and cancelled sales
+loss|wrong numbers and unworked leads
+env|paperless contracts
+ppl|customers, team leaders and fulfilment
+=5245|Service station attendants
+out|fuelled vehicles and correct payment
+meas|vehicles served and pump balance
+haz|fire, vapour, traffic and robbery
+qual|right fuel, meter reading and spill checks
+cost|fuel loss, wrong fuel and cash differences
+loss|queues and closed pumps
+env|fuel spills and oily waste
+ppl|drivers, station managers and tanker crews
+=5246|Food service counter attendants
+out|served counters and hot food
+meas|orders served within minutes
+haz|burns, slips and food poisoning
+qual|serving temperature, portion and order accuracy
+cost|portion loss and unsold food
+loss|queues and wrong orders
+env|disposable packaging and food waste
+ppl|customers, cooks and cashiers
+=5249|Rental service representatives
+out|rentals and services sold
+meas|contracts signed and items returned in good condition
+haz|vehicle or equipment damage, fraud and robbery
+qual|contract terms, condition report and identity
+cost|damage, idle stock and unpaid hire
+loss|idle equipment and late returns
+env|repair, reuse and vehicle washing
+ppl|customers, workshop staff and suppliers
+=5311|Child care workers
+out|safe care, play and meals for children
+meas|routines kept and children accounted for
+haz|choking, falls, burns and abuse
+qual|care plan, safeguarding and parent wishes
+cost|food, nappies and play materials
+loss|unplanned time and missing supplies
+env|nappies, food waste and reused toys
+ppl|children, parents and teachers
+=5312|Teachers' aides
+out|supported lessons and ready classrooms
+meas|learners supported and materials ready
+haz|falls, illness, distress and safeguarding
+qual|teacher's plan, learner notes and class rules
+cost|class materials and support hours
+loss|lost materials and slow transitions
+env|reused materials and paper
+ppl|teachers, learners and parents
+=5321|Health care assistants
+out|washed, fed and comfortable patients
+meas|care rounds completed
+haz|infection, lifting and aggression
+qual|care plan, dignity and hand hygiene
+cost|linen, gloves and care hours
+loss|missed rounds and missing supplies
+env|clinical waste and linen
+ppl|patients, nurses and families
+=5322|Home-based personal care workers
+out|daily care and company at home
+meas|visits completed as planned
+haz|falls, lifting, infection and lone work
+qual|care plan, dignity and visit notes
+cost|travel, supplies and visit hours
+loss|late visits and missed medicines
+env|household waste and water
+ppl|clients, families and nurses
+=5329|Hospital porters, sterilization and first aid workers
+out|moved patients, sterile items and first aid
+meas|tasks completed within the requested time
+haz|needle injury, lifting and infection
+qual|patient identity, sterilization cycle and labels
+cost|consumables and repeat samples
+loss|waiting patients and repeat sterilization
+env|clinical waste, steam and water
+ppl|nurses, patients and laboratories
+=5411|Fire-fighters
+out|rescues, controlled fires and prevention visits
+meas|response time and fires contained
+haz|smoke, heat, collapse and explosion
+qual|operating procedures, drills and equipment checks
+cost|water, foam, equipment and fuel
+loss|slow turnout and blocked hydrants
+env|foam run-off, smoke and polluted water
+ppl|the public, ambulance crews and building owners
+=5412|Police officers
+out|patrols, arrests and safer streets
+meas|response time and offences dealt with
+haz|violence, traffic and weapons
+qual|law, human rights and written statements
+cost|vehicles, fuel and overtime
+loss|false calls and incomplete statements
+env|noise, dumping and vehicle fuel
+ppl|the public, investigators and courts
+=5413|Prison guards
+out|secure custody and orderly days
+meas|counts correct and incidents prevented
+haz|assault, escape, fire and disease
+qual|prison rules, humane treatment and logs
+cost|overtime, meals and damage
+loss|slow movement and missed searches
+env|water, power and waste of the prison
+ppl|prisoners, health staff and visitors
+=5414|Security guards
+out|protected people, property and cash
+meas|patrols completed and incidents prevented
+haz|assault, armed robbery, fire and night work
+qual|post orders, patrol records and access rules
+cost|overtime, equipment and losses prevented
+loss|missed patrols and false alarms
+env|lighting, dogs and vehicle fuel
+ppl|staff, visitors, clients and police
+=5419|Lifeguards, rangers and public safety wardens
+out|watched areas, guided traffic and rescues
+meas|incidents prevented and response time
+haz|traffic, water, wild animals and animal bites
+qual|standing orders, signals and incident records
+cost|equipment, fuel and shift cover
+loss|blind spots and slow response
+env|wildlife, water and habitat protection
+ppl|the public, police and rescue teams
+=6111|Field crop and vegetable growers
+out|field crops and vegetables ready for sale
+meas|tonnes per hectare and saleable share
+haz|pesticides, tractors, heat and snakes
+qual|crop grade, residue limit and harvest maturity
+cost|seed, fertilizer, fuel and labour
+loss|late planting and harvest loss
+env|soil erosion, irrigation water and fertilizer run-off
+ppl|farm workers, buyers and agronomists
+=6112|Tree and shrub crop growers
+out|fruit, leaf, bean and timber tree crops
+meas|picked kilos per tree or bush and grade
+haz|pruning tools, ladders, sprays and heat
+qual|ripeness, grade and certification rules
+cost|seedlings, fertilizer, picking and spraying
+loss|late picking and disease loss
+env|shade trees, soil cover and spray drift
+ppl|pickers, factories and buyers
+=6113|Gardeners, horticultural and nursery growers
+out|healthy plants, flowers and kept grounds
+meas|plants raised and areas kept to standard
+haz|mowers, sprays, lifting and sun
+qual|plant health, stem length and landscape plan
+cost|seed, water, fertilizer and energy
+loss|plant loss and missed watering
+env|irrigation water, peat and pesticide use
+ppl|clients, florists and garden labourers
+=6114|Mixed crop growers
+out|several crops grown in rotation
+meas|yield of each crop against plan
+haz|machinery, sprays and heat
+qual|rotation plan, crop grade and soil tests
+cost|seed, fuel and seasonal labour
+loss|idle land and late field work
+env|soil fertility, water and crop residue
+ppl|farm workers, buyers and input suppliers
+=6121|Livestock and dairy producers
+out|healthy animals, milk and meat
+meas|milk yield, weight gain and births
+haz|kicks, crushing, dust and zoonotic disease
+qual|animal health records, milk hygiene and withdrawal periods
+cost|feed, medicines and breeding stock
+loss|poor feed use and long calving gaps
+env|manure, methane and grazing pressure
+ppl|veterinarians, milk collectors and buyers
+=6122|Poultry producers
+out|eggs, chicks and table birds
+meas|laying rate, feed conversion and mortality
+haz|dust, ammonia, bird disease and electricity
+qual|biosecurity, egg grade and bird weight
+cost|feed, chicks, heating and vaccines
+loss|bird deaths and broken eggs
+env|litter, ammonia and carcasses
+ppl|feed suppliers, veterinarians and egg buyers
+=6123|Apiarists and sericulturists
+out|honey, wax, silk and strong colonies
+meas|kilos per hive or tray
+haz|stings, smoke, heat and night work
+qual|moisture, purity and colony health
+cost|hives, feed and protective clothing
+loss|swarming and lost colonies
+env|pollination, flowering plants and pesticide harm
+ppl|farmers, buyers and extension officers
+=6129|Specialty animal farmers
+out|raised animals and their products
+meas|survival rate and product weight
+haz|bites, claws, allergens and escape
+qual|welfare permits, hygiene and product grade
+cost|feed, housing and permits
+loss|deaths and poor breeding
+env|wild populations, escape and manure
+ppl|wildlife officers, buyers and veterinarians
+=6130|Mixed crop and animal producers
+out|crops and animals raised together
+meas|crop yield and herd growth against plan
+haz|machinery, animals, sprays and heat
+qual|farm records, animal health and crop grade
+cost|feed, seed, fuel and labour
+loss|idle land and feed shortage
+env|manure use, soil and water
+ppl|farm hands, buyers and veterinarians
+=6210|Forestry and related workers
+out|seedlings, timber and protected forest
+meas|trees planted, surviving or cut to plan
+haz|falling trees, chainsaws, fire and slopes
+qual|felling plan, seedling quality and permits
+cost|fuel, saws, seedlings and transport
+loss|wood waste and poor access
+env|replanting, soil cover, streams and wildlife
+ppl|foresters, sawmills and communities
+=6221|Aquaculture workers
+out|fish, shellfish and seaweed raised to size
+meas|survival rate, growth and harvest
+haz|drowning, boats, lifting nets and slips
+qual|water quality, feed rate and fish health
+cost|feed, seed stock, oxygen and energy
+loss|deaths, feed loss and escapes
+env|discharge, escapes and seabed condition
+ppl|site managers, veterinarians and buyers
+=6222|Inland and coastal waters fishery workers
+out|fresh catch landed
+meas|kilos landed per trip
+haz|capsize, storms, hooks and cold
+qual|catch limits, mesh size and freshness
+cost|fuel, nets, ice and repairs
+loss|empty trips and spoiled catch
+env|breeding seasons, by-catch and lost nets
+ppl|crew, fish buyers and fisheries officers
+=6223|Deep-sea fishery workers
+out|sea catch and safe voyages
+meas|tonnes landed per voyage
+haz|storms, winches, fatigue and man overboard
+qual|quota, catch log and cold storage
+cost|fuel, gear, ice and crew share
+loss|gear loss and long searches
+env|by-catch, quotas and discarded gear
+ppl|crew, port agents and fisheries inspectors
+=6224|Hunters and trappers
+out|legal catch and controlled wildlife numbers
+meas|animals taken within the permit
+haz|firearms, wild animals and remote terrain
+qual|permit, season and humane method
+cost|ammunition, traps and travel
+loss|empty trips and lost traps
+env|protected species and balance of wildlife
+ppl|wildlife officers, landowners and buyers
+=6310|Subsistence crop farmers
+out|food crops for the household
+meas|months of food in store
+haz|hand tools, heat and snakes
+qual|good seed, storage and safe food
+cost|seed, tools and family labour
+loss|late planting and storage loss
+env|soil fertility, burning and water
+ppl|household members and neighbours
+=6320|Subsistence livestock farmers
+out|milk, eggs, meat and healthy animals for the household
+meas|animals alive and producing
+haz|kicks, bites, disease and long walks
+qual|animal health and clean milk
+cost|feed, water and simple medicines
+loss|lost animals and drought losses
+env|overgrazing, water points and manure
+ppl|household members and animal health workers
+=6330|Subsistence mixed crop and livestock farmers
+out|crops and animals that feed the household
+meas|harvest and animals kept through the year
+haz|tools, animals and heat
+qual|good seed, animal health and safe storage
+cost|seed, feed and family labour
+loss|storage loss and unused manure
+env|manure use, trees and soil cover
+ppl|household members and neighbours
+=6340|Subsistence fishers, hunters, trappers and gatherers
+out|fish, game and wild foods for the household
+meas|days of food gathered
+haz|drowning, wild animals and poisonous plants
+qual|season rules, fresh catch and safe plants
+cost|nets, tools and time walked
+loss|empty trips and spoiled food
+env|breeding seasons, wild plants and forest cover
+ppl|household members and local leaders
+=7111|House builders
+out|completed houses and repairs
+meas|building stages finished on date
+haz|falls, collapse, tools and lifting
+qual|drawings, level, plumb and building rules
+cost|cement, timber, blocks and labour
+loss|waiting for materials and rework
+env|rubble, timber offcuts and dust
+ppl|owners, labourers and other trades
+=7112|Bricklayers and related workers
+out|brick, block and stone walls
+meas|square metres laid true to line
+haz|falls from scaffold, lifting and cement burns
+qual|line, level, bond and mortar mix
+cost|blocks, mortar and scaffold hire
+loss|broken blocks and waiting for mortar
+env|cement dust and broken blocks
+ppl|labourers, site supervisors and carpenters
+=7113|Stonemasons, stone cutters, splitters and carvers
+out|cut, carved and set stone
+meas|pieces cut and fitted to template
+haz|silica dust, flying chips and lifting
+qual|template, joint width and finish
+cost|stone, blades and carving hours
+loss|broken stone and wrong cuts
+env|dust, slurry and stone offcuts
+ppl|architects, masons and restorers
+=7114|Concrete placers, concrete finishers and related workers
+out|placed, finished and reinforced concrete
+meas|cubic metres placed and finished
+haz|cement burns, pump pressure, bars and collapse of formwork
+qual|slump, level, bar spacing and curing
+cost|concrete, steel, pump hire and formwork
+loss|cold joints and rejected loads
+env|wash-out water and waste concrete
+ppl|engineers, batching plant and carpenters
+=7115|Carpenters and joiners
+out|formwork, frames, doors and stairs
+meas|items made and fixed to dimension
+haz|saws, falls, dust and nail guns
+qual|drawings, square, joints and finish
+cost|timber, fittings and blades
+loss|wrong cuts and waiting for sizes
+env|certified timber, offcuts and dust
+ppl|site supervisors, joiners and owners
+=7119|Scaffolders, demolition and steeplejack workers
+out|scaffolds, frames, fences and cleared sites
+meas|structures erected or removed to plan
+haz|falls, falling objects and collapse
+qual|load class, tie pattern and safety tags
+cost|tubes, boards, posts and hire days
+loss|late handover and missing parts
+env|reuse of materials, dust and asbestos
+ppl|trades, site supervisors and safety officers
+=7121|Roofers
+out|weather-tight roofs
+meas|square metres covered without leaks
+haz|falls, heat, wind and hot bitumen
+qual|slope, overlap, fixings and leak test
+cost|sheets, tiles, fixings and access
+loss|weather delay and leaks
+env|old sheets, insulation and rainwater
+ppl|carpenters, site supervisors and owners
+=7122|Floor layers and tile setters
+out|level floors and tiled surfaces
+meas|square metres laid without defect
+haz|dust, kneeling, cutters and adhesives
+qual|level, joint line and moisture test
+cost|tiles, adhesive, carpet and cutting loss
+loss|breakage and uneven base
+env|offcuts, adhesive fumes and dust
+ppl|site supervisors, owners and plumbers
+=7123|Plasterers
+out|smooth walls and ceilings
+meas|square metres plastered or fixed
+haz|falls, dust, lime and overhead work
+qual|plumb, thickness and surface finish
+cost|plaster, boards and scaffold
+loss|cracks and mixed plaster gone hard
+env|plaster waste, dust and water
+ppl|painters, electricians and site supervisors
+=7124|Insulation workers
+out|insulated pipes, vessels and buildings
+meas|metres insulated without gaps
+haz|fibres, hot pipes, height and tight spaces
+qual|thickness, joints and vapour seal
+cost|insulation, cladding and access
+loss|damaged insulation and gaps
+env|heat loss, fibre waste and foam gases
+ppl|pipefitters, boiler operators and builders
+=7125|Glaziers
+out|fitted windows, glass fronts and windscreens
+meas|panes fitted without break or leak
+haz|broken glass, height and lifting
+qual|size, seal, glass type and alignment
+cost|glass, sealant and lifting gear
+loss|broken panes and wrong sizes
+env|glass recycling and heat gain
+ppl|builders, vehicle owners and architects
+=7126|Plumbers and pipe fitters
+out|leak-free pipes, fittings and pumps
+meas|joints passing the pressure test
+haz|hot water, pressure, trenches and sewer gas
+qual|drawings, slope, joint and pressure test
+cost|pipe, fittings, valves and call-outs
+loss|leaks and missing fittings
+env|water loss, grease and sewage
+ppl|site supervisors, owners, welders and operators
+=7127|Air conditioning and refrigeration mechanics
+out|working cooling, heating and ventilation
+meas|temperature reached and units in service
+haz|refrigerant, electricity, height and pressure
+qual|charge weight, airflow and temperature
+cost|refrigerant, compressors and power
+loss|repeat leaks and dirty coils
+env|refrigerant release and power use
+ppl|building users, electricians and stores
+=7131|Painters and related workers
+out|painted and papered surfaces
+meas|square metres finished without defect
+haz|falls, fumes and sanding dust
+qual|surface preparation, coat count and colour
+cost|paint, masking and access
+loss|repaint and drying time
+env|paint tins, solvents and wash water
+ppl|owners, plasterers and site supervisors
+=7132|Spray painters and varnishers
+out|sprayed and coated parts
+meas|parts coated to thickness
+haz|solvent vapour, fire, spray mist and noise
+qual|film thickness, adhesion and gloss
+cost|paint, filters and booth time
+loss|runs, dust marks and overspray
+env|solvent vapour, filters and paint sludge
+ppl|fabricators, quality inspectors and assemblers
+=7133|Building structure cleaners
+out|clean facades, flues and safe structures
+meas|areas cleaned or cleared to plan
+haz|falls, asbestos, pressure water and soot
+qual|surface test, clearance check and finish
+cost|detergents, access gear and disposal
+loss|repeat cleaning and bad weather
+env|wash water, soot and asbestos waste
+ppl|building owners, safety officers and tenants
+=7211|Metal moulders and coremakers
+out|moulds, cores and sound castings
+meas|good castings per heat
+haz|molten metal, silica dust and heavy boxes
+qual|mould hardness, dimensions and surface
+cost|sand, metal, binder and energy
+loss|porosity, broken moulds and reject castings
+env|spent sand, fume and slag
+ppl|pattern makers, furnace crew and fettlers
+=7212|Welders and flamecutters
+out|sound welds and cut parts
+meas|metres welded passing inspection
+haz|arc light, burns, fume and gas cylinders
+qual|weld procedure, root and cap, and test results
+cost|electrodes, gas, power and grinding
+loss|weld repair and poor fit-up
+env|weld fume, stubs and grinding dust
+ppl|fitters, inspectors and pipefitters
+=7213|Sheet-metal workers
+out|formed, cut and joined sheet parts
+meas|parts made to drawing
+haz|sharp edges, press tools and noise
+qual|bend angle, flatness and drawing
+cost|sheet, rivets and tooling
+loss|wrong bends and sheet offcuts
+env|metal offcuts and coolant
+ppl|welders, fitters and draughtspersons
+=7214|Structural-metal preparers and erectors
+out|prepared and erected steel frames
+meas|tonnes erected and bolted
+haz|falls, swinging loads and hot work
+qual|alignment, bolt torque and drawings
+cost|steel, bolts, crane hours and paint
+loss|crane waiting and misfit holes
+env|scrap steel and paint residues
+ppl|crane crews, welders and engineers
+=7215|Riggers and cable splicers
+out|lifted loads, rigged gear and spliced ropes
+meas|lifts completed without incident
+haz|dropped loads, height, pinch points and wind
+qual|lift plan, load chart and rope inspection
+cost|slings, shackles, crane hours and rope
+loss|waiting cranes and wrong gear
+env|discarded rope and grease
+ppl|crane operators, fitters and site supervisors
+=7221|Blacksmiths, hammersmiths and forging press workers
+out|forged, shod and hammered metal parts
+meas|parts forged to size
+haz|hot metal, hammers, noise and kicks
+qual|shape, grain flow and hardness
+cost|steel, coal, gas and dies
+loss|cold metal and cracked forgings
+env|smoke, scale and fuel use
+ppl|machinists, horse owners and fabricators
+=7222|Toolmakers and related workers
+out|dies, moulds, tools, locks and fixtures
+meas|tools completed and proven at first trial
+haz|grinders, cutters and lifting of dies
+qual|tolerances, hardness and trial parts
+cost|tool steel, cutters and machine hours
+loss|tool breakage and rework
+env|coolant, swarf and tool regrinding
+ppl|production, designers and machinists
+=7223|Metal working machine tool setters and operators
+out|machined parts and proven machine set-ups
+meas|good parts per shift and set-up time
+haz|rotating chucks, swarf, coolant and noise
+qual|drawing, gauges and first-piece check
+cost|cutting tools, bar stock and machine hours
+loss|set-up time, tool wear and scrap
+env|swarf, coolant and compressed air
+ppl|assemblers, toolmakers and quality checkers
+=7224|Metal polishers, wheel grinders and tool sharpeners
+out|polished surfaces and sharp tools
+meas|pieces finished to the surface grade
+haz|flying particles, dust and vibration
+qual|roughness, edge angle and shine
+cost|abrasives, wheels and bench hours
+loss|burn marks and repolishing
+env|metal dust and used abrasives
+ppl|machinists, platers and assemblers
+=7231|Motor vehicle mechanics and repairers
+out|repaired, safe and roadworthy vehicles
+meas|vehicles returned on time without repeat fault
+haz|lifting gear, moving engines, batteries and fuel
+qual|maker data, torque and road test
+cost|parts, oil and workshop hours
+loss|repeat repairs and waiting for parts
+env|used oil, tyres, batteries and coolant
+ppl|drivers, service advisers and parts stores
+=7232|Aircraft engine mechanics and repairers
+out|airworthy engines and aircraft systems
+meas|checks released on schedule
+haz|engine blast, height, fuel vapour and chemicals
+qual|maintenance manual, torque and release records
+cost|parts, engine hours and hangar time
+loss|missing parts and repeat defects
+env|de-icing fluid, fuel and solvent
+ppl|pilots, licensed engineers and planners
+=7233|Agricultural and industrial machinery mechanics and repairers
+out|repaired, aligned and reliable machines
+meas|repairs completed without repeat failure
+haz|stored energy, rotating parts, lifting and hydraulic pressure
+qual|alignment, clearance, torque and test run
+cost|spares, bearings, seals and downtime
+loss|waiting for spares and repeat breakdowns
+env|used oil, grease, seals and air leaks
+ppl|operators, planners, stores and electricians
+=7234|Bicycle and related repairers
+out|safe, working bicycles
+meas|bicycles repaired the same day
+haz|hand tools, solvents and traffic at test rides
+qual|brake, gear and wheel alignment
+cost|tyres, chains and parts
+loss|missing parts and comebacks
+env|old tyres, oil and parts reuse
+ppl|riders and part suppliers
+=7311|Precision-instrument makers and repairers
+out|accurate instruments, watches and scales
+meas|instruments passing calibration
+haz|fine tools, solvents and eye strain
+qual|calibration weights, tolerance and seal
+cost|parts, reference standards and bench time
+loss|repeat adjustment
+env|mercury, batteries and solvents
+ppl|users, inspectors and laboratories
+=7312|Musical instrument makers and tuners
+out|made, repaired and tuned instruments
+meas|instruments delivered in tune
+haz|wood dust, glue, strings under tension
+qual|pitch, tone, joints and finish
+cost|tonewood, metal and bench hours
+loss|cracked wood and retuning
+env|protected wood species and lacquer
+ppl|musicians, dealers and schools
+=7313|Jewellery and precious-metal workers
+out|finished and repaired jewellery
+meas|pieces completed with metal balance correct
+haz|acids, torches, fine dust and robbery
+qual|purity, setting strength and polish
+cost|gold, stones and bench hours
+loss|metal loss and remakes
+env|acid, metal recovery and source of stones
+ppl|clients, assay offices and designers
+=7314|Potters and related workers
+out|shaped, glazed and fired clay products
+meas|good pieces per firing
+haz|silica dust, kiln heat and glaze metals
+qual|dimension, glaze and firing curve
+cost|clay, glaze and kiln fuel
+loss|cracks and underfired loads
+env|kiln smoke, clay reuse and glaze waste
+ppl|buyers, kiln crew and decorators
+=7315|Glass makers, cutters, grinders and finishers
+out|blown, cut and finished glass
+meas|pieces finished without break
+haz|hot glass, sharp edges and dust
+qual|shape, clarity and edge finish
+cost|glass, gas and abrasives
+loss|breakage and annealing cracks
+env|cullet reuse, gas and slurry
+ppl|designers, buyers and packers
+=7316|Sign writers, decorative painters, engravers and etchers
+out|signs, painted and engraved surfaces
+meas|pieces completed to artwork
+haz|solvents, ladders, acids and fine dust
+qual|layout, spelling, colour and depth
+cost|paint, vinyl, plates and access
+loss|misprints and repainting
+env|solvents, vinyl and paint waste
+ppl|clients, designers and printers
+=7317|Handicraft workers in wood, basketry and related materials
+out|woven, carved and fibre goods
+meas|pieces finished and sold
+haz|knives, dust and posture
+qual|pattern, strength and finish
+cost|fibre, wood and working hours
+loss|broken fibre and unsold pieces
+env|sustainable harvest of fibre and wood
+ppl|buyers, cooperatives and tourists
+=7318|Handicraft workers in textile, leather and related materials
+out|woven, knotted and stitched craft goods
+meas|pieces finished to pattern
+haz|needles, posture and dye chemicals
+qual|pattern, tension and colour
+cost|yarn, leather, dye and hours
+loss|unpicked work and unsold pieces
+env|natural dyes, water and offcuts
+ppl|buyers, designers and cooperatives
+=7319|Candle makers and craft repair workers
+out|handmade and repaired articles
+meas|pieces completed to order
+haz|hot wax, blades and adhesives
+qual|shape, burn or play test and finish
+cost|wax, parts and bench time
+loss|spoiled pieces
+env|reused materials and fumes
+ppl|clients, shops and clubs
+=7321|Pre-press technicians
+out|print-ready files, plates and proofs
+meas|jobs released without plate remake
+haz|plate chemicals, ultraviolet light and eye strain
+qual|colour proof, trapping and resolution
+cost|plates, film and set-up hours
+loss|remade plates and wrong files
+env|developer chemicals and aluminium plates
+ppl|designers, printers and clients
+=7322|Printers
+out|printed sheets, labels and fabric
+meas|good impressions per hour
+haz|rollers, solvents, noise and ultraviolet light
+qual|colour register, density and approved proof
+cost|paper, ink, plates and make-ready
+loss|make-ready waste and web breaks
+env|ink, solvent and paper waste
+ppl|pre-press, finishing and customers
+=7323|Print finishing and binding workers
+out|bound, cut and finished printed products
+meas|finished copies per shift
+haz|guillotines, stitching heads and glue heat
+qual|page order, trim size and binding strength
+cost|paper, glue, thread and machine time
+loss|miscounts and re-trimming
+env|paper trimmings and glue
+ppl|printers, publishers and packers
+=7411|Building and related electricians
+out|safe wiring, meters and lighting
+meas|installations passing the test first time
+haz|electric shock, height, drilling and dust
+qual|wiring rules, insulation test and drawings
+cost|cable, fittings and call-outs
+loss|repeat visits and missing materials
+env|cable offcuts, lamps and energy-saving fittings
+ppl|owners, site supervisors and inspectors
+=7412|Electrical mechanics and fitters
+out|working motors, panels and generators
+meas|electrical breakdowns cleared and test passed
+haz|arc flash, stored charge, rotation and acid
+qual|circuit diagram, insulation test and settings
+cost|motors, contactors, wire and downtime
+loss|repeat trips and waiting for spares
+env|batteries, oil and motor efficiency
+ppl|operators, mechanics and planners
+=7413|Electrical line installers and repairers
+out|energized lines, joints and poles
+meas|faults restored and lines commissioned
+haz|high voltage, height, storms and traffic
+qual|clearance, joint test and earthing rules
+cost|conductors, poles, vehicles and outage time
+loss|repeat outages and missing isolation
+env|tree cutting, line losses and oil
+ppl|control room, customers and civil crews
+=7421|Electronics mechanics and servicers
+out|repaired electronics, alarms and control devices
+meas|devices returned to service
+haz|electric shock, solder fumes and height
+qual|circuit test, settings and function check
+cost|boards, sensors and bench hours
+loss|no-fault returns and missing parts
+env|electronic waste and batteries
+ppl|owners, operators and suppliers
+=7422|Information and communications technology installers and servicers
+out|working phones, cabling and network equipment
+meas|repairs or installations closed first visit
+haz|height, batteries, heat guns and live lines
+qual|signal test, function test and data privacy
+cost|screens, cable and modules
+loss|repeat visits and missing parts
+env|batteries, screens and old devices
+ppl|customers, network staff and suppliers
+=7511|Butchers, fishmongers and related food preparers
+out|cut, cleaned and prepared meat and fish
+meas|kilos prepared and yield
+haz|knives, saws, cold and infection
+qual|hygiene, cut specification and cold chain
+cost|carcass yield, ice and packaging
+loss|trimming loss and spoiled stock
+env|blood, bones and wash water
+ppl|customers, inspectors and cold store staff
+=7512|Bakers, pastry-cooks and confectionery makers
+out|bread, cakes and sweets
+meas|batches baked to schedule
+haz|hot ovens, mixers, flour dust and allergens
+qual|recipe, weight, colour and texture
+cost|flour, sugar, butter and oven energy
+loss|burnt or stale products
+env|unsold bread, oven energy and packaging
+ppl|shops, serving staff and customers
+=7513|Dairy-products makers
+out|milk, cheese, butter and yoghurt
+meas|litres received and product yield
+haz|hot milk, acid cleaners and slips
+qual|fat, acidity, temperature and hygiene
+cost|milk, cultures and energy
+loss|sour milk and low yield
+env|whey, wash water and cooling energy
+ppl|farmers, laboratory and shops
+=7514|Fruit, vegetable and related preservers
+out|preserved fruit, vegetables and oils
+meas|kilos processed and oil yield
+haz|hot syrup, presses, blades and allergens
+qual|acidity, sugar, seal and moisture
+cost|raw fruit, jars, sugar and energy
+loss|spoiled fruit and broken seals
+env|peel, press cake and wash water
+ppl|farmers, shops and laboratory
+=7515|Food and beverage tasters and graders
+out|graded lots and tasting reports
+meas|samples graded in agreement with the panel
+haz|hot liquids, caffeine and dust
+qual|sensory scale, defects and reference samples
+cost|samples and panel time
+loss|inconsistent scores and late grading
+env|sample waste
+ppl|buyers, blenders and farmers
+=7516|Tobacco preparers and tobacco products makers
+out|cured, sorted and prepared leaf
+meas|kilos cured to grade
+haz|dust, nicotine, heat and knives
+qual|leaf colour, moisture and grade
+cost|leaf, fuel and labour
+loss|mould and broken leaf
+env|curing fuel and leaf dust
+ppl|growers, buyers and machine crews
+=7521|Wood treaters
+out|dried and treated timber
+meas|cubic metres dried to moisture target
+haz|preservatives, kiln heat and lifting
+qual|moisture, uptake and penetration
+cost|chemical, fuel and kiln time
+loss|cracked boards and re-drying
+env|preservative drips and boiler smoke
+ppl|sawmills, carpenters and pole buyers
+=7522|Cabinet-makers and related workers
+out|furniture and restored pieces
+meas|pieces completed to drawing
+haz|saws, dust, lacquer and lifting
+qual|joints, square and finish
+cost|timber, veneer, fittings and hours
+loss|offcuts and refitting
+env|certified wood, dust and solvents
+ppl|clients, designers and upholsterers
+=7523|Woodworking-machine tool setters and operators
+out|machined wood parts
+meas|parts per hour within tolerance
+haz|cutters, kickback, dust and noise
+qual|gauge, squareness and surface
+cost|timber, blades and machine time
+loss|tool changes and wrong settings
+env|sawdust, offcuts and power
+ppl|cabinet makers, assemblers and planners
+=7531|Tailors, dressmakers, furriers and hatters
+out|made and altered garments
+meas|garments completed at first fitting
+haz|needles, irons and posture
+qual|measurements, seams and fit
+cost|cloth, trims and sewing hours
+loss|refitting and wrong cuts
+env|fabric scraps and dry-cleaning chemicals
+ppl|clients, designers and shops
+=7532|Garment and related pattern-makers and cutters
+out|patterns, markers and cut parts
+meas|layers cut with best fabric use
+haz|band knives, cutters and posture
+qual|size chart, grain line and notch
+cost|fabric, paper and cutting hours
+loss|fabric loss and size mix-up
+env|fabric offcuts
+ppl|designers, sewing lines and buyers
+=7533|Sewing, embroidery and related workers
+out|sewn, embroidered and assembled pieces
+meas|pieces per day passing inspection
+haz|needles, posture and lint
+qual|stitch, pattern and size
+cost|thread, fabric and hours
+loss|unpicking and waiting for cut parts
+env|thread and fabric waste
+ppl|cutters, inspectors and clients
+=7534|Upholsterers and related workers
+out|padded and covered furniture and seats
+meas|pieces covered without defect
+haz|staplers, adhesives, dust and lifting
+qual|tension, seams and fire rating
+cost|foam, fabric and leather
+loss|fabric loss and rework
+env|foam offcuts and solvent glue
+ppl|clients, carpenters and vehicle workshops
+=7535|Pelt dressers, tanners and fellmongers
+out|cured, tanned and sorted hides
+meas|hides processed to grade
+haz|chromium, sulphide, wet floors and lifting
+qual|thickness, softness and grade
+cost|hides, chemicals and water
+loss|grade loss and re-tanning
+env|tannery effluent, hair and trimmings
+ppl|slaughterhouses, dyers and leather goods makers
+=7536|Shoemakers and related workers
+out|made and repaired shoes and leather goods
+meas|pairs or pieces completed to pattern
+haz|knives, solvent glue and posture
+qual|size, stitch, bond and finish
+cost|leather, soles, glue and hours
+loss|cutting loss and rebonding
+env|leather scraps and solvent
+ppl|clients, cutters and shops
+=7541|Underwater divers
+out|underwater works, inspections and rescues
+meas|dive tasks completed within limits
+haz|drowning, pressure sickness, currents and entrapment
+qual|dive plan, gas checks and work specification
+cost|gas, boats and dive teams
+loss|poor visibility and aborted dives
+env|sea bed, coral and hull coatings
+ppl|dive supervisors, boat crews and engineers
+=7542|Shotfirers and blasters
+out|controlled blasts
+meas|tonnes broken per blast to plan
+haz|misfire, flying rock, fumes and theft of explosives
+qual|blast design, charge record and exclusion zone
+cost|explosives, detonators and drilling
+loss|misfires and oversize rock
+env|vibration, dust and noise
+ppl|drillers, mine supervisors and neighbours
+=7543|Product graders and quality testers
+out|inspected, tested and released products
+meas|checks completed on time and defects caught
+haz|moving lines, sharp parts and test voltage
+qual|specification, sampling plan and calibrated gauges
+cost|test pieces, gauges and rejects
+loss|late holds and repeat inspection
+env|rejected material and sorting for rework
+ppl|operators, supervisors and customers
+=7544|Fumigators and other pest and weed controllers
+out|treated premises and pest-free stores
+meas|treatments completed and re-infestation avoided
+haz|toxic gas, sprays, height and confined spaces
+qual|dose, gas reading and clearance certificate
+cost|pesticide, sheets and travel
+loss|repeat treatments and missed entry points
+env|pesticide drift, residues and harmless species
+ppl|clients, store managers and health officers
+=7549|Florists, lens, firework and 3D print makers
+out|handcrafted specialised products
+meas|pieces completed and passed
+haz|hot wax, explosives, dust and sharp tools
+qual|design, function test and finish
+cost|raw materials, blades and hours
+loss|spoiled pieces and late orders
+env|chemical residues, flowers and plastics
+ppl|clients, shops and designers
+=8111|Miners and quarriers
+out|ore, coal and stone extracted
+meas|tonnes per shift
+haz|rock fall, gas, dust, blasting and heavy plant
+qual|cut plan, support pattern and grade
+cost|fuel, picks, explosives and support steel
+loss|machine stops and waste rock mixed in
+env|dust, mine water and waste rock
+ppl|shift supervisors, haulage crews and fitters
+=8112|Mineral and stone processing plant operators
+out|crushed, washed and concentrated minerals
+meas|tonnes processed and recovery
+haz|crushers, conveyors, dust and reagents
+qual|size, grade and reagent dose
+cost|liners, reagents, power and water
+loss|blockages and lost mineral
+env|tailings, dust and process water
+ppl|laboratory, mine crews and maintenance
+=8113|Well drillers and borers and related workers
+out|drilled wells and pumped product
+meas|metres drilled and wells completed
+haz|blowout, dropped pipe, pressure and noise
+qual|drilling programme, mud weight and logs
+cost|bits, casing, mud and rig hours
+loss|stuck pipe and waiting on parts
+env|drilling mud, spills and groundwater
+ppl|rig crew, geologists and well owners
+=8114|Cement, stone and other mineral products machine operators
+out|cement, concrete, blocks and stone products
+meas|cubic metres or units per shift
+haz|mixers, presses, dust and heavy blocks
+qual|mix design, strength and dimension
+cost|cement, aggregate, moulds and power
+loss|broken units and mixer cleaning
+env|dust, wash water and cement carbon
+ppl|drivers, site customers and laboratory
+=8121|Metal processing plant operators
+out|melted, rolled, cast and treated metal
+meas|tonnes in grade per shift
+haz|molten metal, heat, rolls and gas
+qual|temperature, gauge and composition
+cost|energy, rolls, alloys and linings
+loss|scale loss, cobbles and reheats
+env|fume, slag and furnace fuel
+ppl|crane drivers, laboratory and maintenance
+=8122|Metal finishing, plating and coating machine operators
+out|plated, blasted and finished metal
+meas|parts finished to thickness
+haz|acids, cyanide, abrasive dust and noise
+qual|thickness, adhesion and roughness
+cost|chemicals, anodes, abrasive and power
+loss|strip and replate
+env|rinse water, metal sludge and dust
+ppl|machinists, inspectors and assemblers
+=8131|Chemical products plant and machine operators
+out|chemical, medicine and fibre batches
+meas|batches right first time
+haz|corrosive, flammable and dusty materials
+qual|batch record, dose and cleanliness
+cost|raw materials, steam and packing
+loss|batch hold and long cleaning
+env|solvent vapour, effluent and dust
+ppl|laboratory, stores and packing teams
+=8132|Photographic products machine operators
+out|developed films and prints
+meas|rolls or prints without defect
+haz|developer chemicals and darkroom work
+qual|density, colour and temperature
+cost|chemicals, paper and machine time
+loss|remakes and stale chemicals
+env|silver recovery and chemical effluent
+ppl|customers, studios and laboratories
+=8141|Rubber products machine operators
+out|tyres, hoses and rubber parts
+meas|units cured without defect
+haz|nip rolls, hot presses and rubber fume
+qual|cure time, hardness and balance
+cost|rubber, carbon black and steam
+loss|scorched rubber and trimmed waste
+env|rubber scrap, fume and steam use
+ppl|mixing, inspection and dispatch teams
+=8142|Plastic products machine operators
+out|moulded and extruded plastic products
+meas|good parts per hour and scrap rate
+haz|hot plastic, moving moulds and noise
+qual|weight, wall thickness and dimensions
+cost|resin, colour, power and moulds
+loss|purging, short shots and mould changes
+env|regrind, scrap resin and power
+ppl|mould setters, quality checkers and packers
+=8143|Paper products machine operators
+out|cartons, bags and paper goods
+meas|thousand units per shift
+haz|knives, folding rolls and paper dust
+qual|size, glue line and print register
+cost|board, glue and machine time
+loss|jams and set-up waste
+env|trimmings and glue wash water
+ppl|printers, packers and planners
+=8151|Fibre preparing, spinning and winding machine operators
+out|spun, wound and prepared fibre
+meas|kilos of yarn per shift
+haz|moving spindles, dust and noise
+qual|count, twist and breaks
+cost|cotton, spindle power and spares
+loss|end breaks and waste sliver
+env|fibre dust, humidity and power
+ppl|weavers, laboratory and mechanics
+=8152|Weaving and knitting machine operators
+out|woven and knitted cloth
+meas|metres per loom shift
+haz|shuttles, noise and moving beams
+qual|pattern, density and faults per metre
+cost|yarn, needles and loom hours
+loss|warp breaks and seconds
+env|yarn waste and power
+ppl|spinners, dyers and mechanics
+=8153|Sewing machine operators
+out|stitched garments and leather parts
+meas|pieces per hour right first time
+haz|needles, posture and noise
+qual|stitch count, seam and size
+cost|thread, needles and rework minutes
+loss|bottlenecks and unpicking
+env|thread and fabric scraps
+ppl|line leaders, cutters and inspectors
+=8154|Bleaching, dyeing and fabric cleaning machine operators
+out|dyed, bleached and finished fabric
+meas|metres dyed right first time
+haz|hot baths, bleach, steam and wet floors
+qual|shade, fastness and shrinkage
+cost|dye, salt, steam and water
+loss|re-dyeing and long rinses
+env|coloured effluent, water and steam
+ppl|weavers, laboratory and garment makers
+=8155|Fur and leather preparing machine operators
+out|prepared and finished leather and fur
+meas|hides finished per shift
+haz|splitting blades, chemicals and rollers
+qual|thickness, colour and grain
+cost|chemicals, water and hides
+loss|uneven splitting and refinishing
+env|chromium shavings and effluent
+ppl|tanners, sorters and shoe makers
+=8156|Shoemaking and related machine operators
+out|shoe uppers, soles and finished pairs
+meas|pairs per shift
+haz|presses, hot lasts and solvent glue
+qual|size, bond strength and pairing
+cost|leather, soles, glue and moulds
+loss|mispairs and rebonding
+env|solvent, offcuts and power
+ppl|stitchers, inspectors and packers
+=8157|Laundry machine operators
+out|clean, pressed linen and garments
+meas|kilos washed and returned on time
+haz|steam, bleach, solvent and infected linen
+qual|whiteness, stains and count
+cost|detergent, water, steam and linen life
+loss|rewash and lost items
+env|wash water, solvent and heat
+ppl|hotels, hospitals and customers
+=8159|Braiding, mattress and canvas machine operators
+out|braided, stuffed and assembled textile goods
+meas|units per shift
+haz|moving needles, blades and lint
+qual|dimension, seam and strength
+cost|fabric, foam, thread and machine time
+loss|jams and re-stitching
+env|fabric and foam offcuts
+ppl|cutters, packers and inspectors
+=8160|Food and related products machine operators
+out|processed food and drinks
+meas|litres or tonnes per shift and yield
+haz|steam, hot liquids, moving machines and gas
+qual|recipe, temperature, hygiene and critical control points
+cost|raw materials, energy, water and cleaning chemicals
+loss|line stops, start-up loss and long cleaning
+env|effluent, by-products, water and steam
+ppl|laboratory, packaging teams and maintenance
+=8171|Pulp and papermaking plant operators
+out|pulp and paper
+meas|tonnes per day and web breaks
+haz|nip rolls, steam, chlorine and noise
+qual|weight, moisture and brightness
+cost|fibre, chemicals, steam and felts
+loss|web breaks and off-grade reels
+env|effluent, fibre loss and water
+ppl|laboratory, stores and converters
+=8172|Wood processing plant operators
+out|sawn, planed and pressed wood products
+meas|cubic metres sawn and recovery
+haz|saws, kickback, dust and logs rolling
+qual|thickness, moisture and grade
+cost|logs, blades, glue and power
+loss|wrong cuts and blade changes
+env|sawdust, bark and resin fume
+ppl|log yard, kiln crews and buyers
+=8181|Glass and ceramics plant operators
+out|formed and fired glass and ceramics
+meas|good pieces per kiln or line
+haz|furnace heat, hot glass and silica dust
+qual|temperature curve, dimension and cracks
+cost|gas, sand, cullet and moulds
+loss|kiln breaks and seeds or cracks
+env|furnace emissions, cullet reuse and dust
+ppl|batch house, inspectors and packers
+=8182|Steam engine and boiler operators
+out|steam at the right pressure
+meas|steam supplied and boiler availability
+haz|explosion, scalds, fuel fire and gas
+qual|pressure, water level and water treatment
+cost|fuel, treatment chemicals and make-up water
+loss|low condensate return and blowdown loss
+env|stack smoke, ash and condensate
+ppl|production, maintenance and inspectors
+=8183|Packing, bottling and labelling machine operators
+out|filled, labelled and packed products
+meas|packs per hour and line efficiency
+haz|moving chains, glass breakage, noise and hot glue
+qual|fill level, seal, label and code
+cost|bottles, caps, labels and glue
+loss|minor stops, changeovers and rejects
+env|broken glass, film and lubricant water
+ppl|operators up and down the line, mechanics and warehouse
+=8189|General production and utilities machine operators
+out|steady machine output and site services
+meas|good output per hour
+haz|moving parts, pressure, heat and noise
+qual|settings, gauges and first-piece check
+cost|power, consumables and spare parts
+loss|stops, slow cycles and air leaks
+env|power, coolant, compressed air and scrap
+ppl|technicians, supervisors and next process
+=8211|Mechanical machinery assemblers
+out|assembled machines, vehicles and units
+meas|units built per shift right first time
+haz|lifting, pinch points and air tools
+qual|assembly drawing, torque and test run
+cost|parts, fasteners and assembly hours
+loss|missing parts and rework
+env|packaging, oil and parts scrap
+ppl|stores, testers and line leaders
+=8212|Electrical and electronic equipment assemblers
+out|assembled boards, harnesses and devices
+meas|units passing test first time
+haz|solder fume, static and eye strain
+qual|work instruction, solder joint and test
+cost|components, solder and rework minutes
+loss|missing parts and repairs
+env|lead solder, flux and electronic waste
+ppl|testers, stores and line leaders
+=8219|Product assemblers for furniture, metal, plastic and medical goods
+out|assembled products ready to pack
+meas|units per shift
+haz|hand tools, glue, ammunition or sharp parts
+qual|work instruction, fit and function
+cost|parts, fasteners and glue
+loss|missing parts and refits
+env|packaging and rejected parts
+ppl|stores, packers and inspectors
+=8311|Locomotive engine drivers
+out|trains run safely and to timetable
+meas|arrivals on time
+haz|collision, signals passed at danger and fatigue
+qual|signals, speed limits and brake test
+cost|fuel or power, brake wear and delays
+loss|long stops and coupling delay
+env|fuel, power and track noise
+ppl|controllers, guards and passengers
+=8312|Railway brake, signal and switch operators
+out|set routes, signals and joined wagons
+meas|movements completed without delay
+haz|moving wagons, coupling and night work
+qual|signal rules, brake test and train list
+cost|delay minutes and wagon damage
+loss|waiting wagons and wrong order
+env|shunting fuel and noise
+ppl|drivers, controllers and yard crews
+=8321|Motorcycle drivers
+out|delivered passengers and parcels
+meas|trips completed per day
+haz|road crash, rain and robbery
+qual|road rules, helmets and proof of delivery
+cost|fuel, tyres and repairs
+loss|empty trips and wrong addresses
+env|fuel, exhaust and noise
+ppl|passengers, customers and dispatchers
+=8322|Car, taxi and van drivers
+out|safe trips and delivered goods
+meas|trips completed on time
+haz|road crash, fatigue and robbery
+qual|road rules, vehicle check and trip log
+cost|fuel, tyres, fines and repairs
+loss|traffic, waiting and empty trips
+env|fuel use, idling and tyre disposal
+ppl|passengers, dispatchers and customers
+=8331|Bus and tram drivers
+out|passengers carried on schedule
+meas|trips on time and passengers carried
+haz|road crash, assault and fatigue
+qual|route, speed limit and vehicle check
+cost|fuel, tyres, fares and repairs
+loss|bunching and long stops
+env|fuel, exhaust and smooth driving
+ppl|passengers, controllers and conductors
+=8332|Heavy truck and lorry drivers
+out|loads delivered in full and undamaged
+meas|loads delivered on time per trip
+haz|rollover, fatigue, load shift and spills
+qual|axle load, load papers and vehicle check
+cost|fuel, tyres, tolls and detention
+loss|queues, empty returns and detours
+env|fuel, spills and tyre wear
+ppl|dispatchers, warehouses and customers
+=8341|Mobile farm and forestry plant operators
+out|ploughed, planted, harvested and cleared land
+meas|hectares or tonnes completed per day
+haz|rollover, moving shafts, slopes and dust
+qual|depth, row spacing and harvest loss
+cost|fuel, blades, tyres and machine hours
+loss|overlap, idle time and grain loss
+env|soil compaction, fuel and spray drift
+ppl|farmers, foresters and mechanics
+=8342|Earthmoving and related plant operators
+out|moved earth, graded and compacted ground
+meas|cubic metres moved per hour
+haz|rollover, buried services, dust and pedestrians
+qual|levels, slope and compaction test
+cost|fuel, buckets, tyres and machine hours
+loss|double handling and idling
+env|dust, run-off and fuel
+ppl|surveyors, site supervisors and truck drivers
+=8343|Crane, hoist and related plant operators
+out|loads lifted and placed
+meas|lifts per hour without damage
+haz|dropped load, overturning, wind and power lines
+qual|load chart, signals and daily check
+cost|crane hours, ropes and damaged goods
+loss|waiting for loads and blind lifts
+env|power or fuel and worn ropes
+ppl|riggers, signallers and site supervisors
+=8344|Lifting truck operators
+out|pallets moved, stacked and loaded
+meas|pallets moved per hour without damage
+haz|overturning, pedestrians and falling pallets
+qual|load limit, stacking plan and truck check
+cost|fuel, battery, tyres and damaged goods
+loss|empty travel and blocked aisles
+env|battery acid, gas and energy
+ppl|storekeepers, loaders and production lines
+=8350|Ships' deck crews and related workers
+out|safe decks, moorings and cargo
+meas|watches kept and moorings without damage
+haz|mooring lines, falls overboard and hatches
+qual|watch orders, knots and safety drills
+cost|rope, paint and ship time
+loss|slow mooring and poor stowage
+env|paint, garbage and oil at sea
+ppl|deck officers, engine crew and dock workers
+=9111|Domestic cleaners and helpers
+out|clean homes, laundry and meals
+meas|household tasks done each day
+haz|cleaning chemicals, burns and lifting
+qual|household wishes and hygiene
+cost|cleaning products, water and food
+loss|repeated work and missing supplies
+env|water, detergents and kitchen waste
+ppl|the household and other helpers
+=9112|Cleaners and helpers in offices, hotels and other establishments
+out|clean rooms, washrooms and work areas
+meas|areas cleaned to checklist
+haz|wet floors, chemicals and moving machines
+qual|cleaning checklist, dilution and inspection
+cost|chemicals, cloths and water
+loss|repeat cleaning and missing supplies
+env|detergents, water and sorted waste
+ppl|building users, supervisors and visitors
+=9121|Hand launderers and pressers
+out|washed and pressed clothes and linen
+meas|kilos or pieces returned on time
+haz|burns, steam and wet floors
+qual|stains, creases and right owner
+cost|detergent, power and water
+loss|rewash and lost pieces
+env|wash water and power
+ppl|customers, housekeeping and shop staff
+=9122|Vehicle cleaners
+out|clean vehicles inside and outside
+meas|vehicles cleaned per day
+haz|slips, traffic and chemicals
+qual|no marks, clean cabin and dry finish
+cost|shampoo, water and polish
+loss|queues and rewash
+env|wash water and oil traps
+ppl|drivers, owners and depot staff
+=9123|Window cleaners
+out|clear windows and glass fronts
+meas|square metres cleaned
+haz|falls, ladders and rope access
+qual|streak-free finish and dry frames
+cost|detergent, blades and access gear
+loss|bad weather and return visits
+env|water and detergent
+ppl|building managers and occupants
+=9129|Tank, pool, carpet and drain cleaners
+out|clean tanks, pools, carpets and drains
+meas|units cleaned and passed for use
+haz|confined space, toxic gas, chemicals and drowning
+qual|gas test, water test and visual check
+cost|chemicals, water and pump hire
+loss|repeat cleaning and long drying
+env|sludge, chlorine and wash water
+ppl|site supervisors, users and safety officers
+=9211|Crop farm labourers
+out|planted, weeded and picked crops
+meas|kilos picked or rows finished per day
+haz|sun, knives, sprays and snakes
+qual|ripeness, clean cut and no bruising
+cost|labour days, crates and tools
+loss|crop left in the field and bruised crop
+env|soil, water and plastic waste
+ppl|farm supervisors and fellow workers
+=9212|Livestock farm labourers
+out|fed, moved and milked animals
+meas|animals attended each day
+haz|kicks, bites, dust and disease
+qual|clean water, right feed and calm handling
+cost|feed, bedding and labour
+loss|spilled feed and lost animals
+env|manure and water
+ppl|herd managers and veterinarians
+=9213|Mixed crop and livestock farm labourers
+out|field work and animal care
+meas|daily farm tasks completed
+haz|machines, animals and sun
+qual|farm instructions and clean stores
+cost|labour, feed and seed
+loss|idle time and spoiled feed
+env|manure, soil and water
+ppl|farmers and fellow workers
+=9214|Garden and horticultural labourers
+out|potted, watered and planted plants
+meas|plants handled per day
+haz|sprays, lifting and wet floors
+qual|plant spacing, water and label
+cost|plants, pots and water
+loss|broken plants and missed watering
+env|water, pots and peat
+ppl|growers, gardeners and packers
+=9215|Forestry labourers
+out|planted seedlings and cleared undergrowth
+meas|seedlings planted or area cleared
+haz|falling branches, chainsaws and slopes
+qual|spacing, depth and clear firebreak
+cost|seedlings, tools and transport
+loss|dead seedlings and return trips
+env|replanting, soil cover and fire
+ppl|foresters and work crews
+=9216|Fishery and aquaculture labourers
+out|fed fish, repaired nets and harvests
+meas|cages or nets attended per day
+haz|drowning, slips, hooks and cold
+qual|feed rate, clean nets and fresh catch
+cost|feed, nets and ice
+loss|spilled feed and torn nets
+env|lost nets, feed waste and wild fish
+ppl|site supervisors, crew and buyers
+=9311|Mining and quarrying labourers
+out|cleared, loaded and supported mine areas
+meas|areas cleared and materials delivered
+haz|rock fall, dust, noise and plant
+qual|supervisor instruction and safe support
+cost|tools, timber and labour
+loss|blocked access and double handling
+env|dust and mine water
+ppl|miners, supervisors and fitters
+=9312|Civil engineering labourers
+out|dug, laid and cleared road and trench works
+meas|metres completed per day
+haz|traffic, trench collapse and buried cables
+qual|line, level and clean finish
+cost|materials, tools and labour
+loss|waiting for plant and rework
+env|dust, run-off and spoil
+ppl|equipment operators, surveyors and the public
+=9313|Building construction labourers
+out|moved materials and clean building areas
+meas|materials ready for each trade
+haz|falls, falling objects and lifting
+qual|supervisor instruction and tidy site
+cost|materials lost, tools and labour
+loss|double handling and blocked access
+env|rubble, dust and sorted waste
+ppl|bricklayers, carpenters and site supervisors
+=9321|Hand packers
+out|packed, sealed and labelled goods
+meas|packs per hour
+haz|repetitive strain, knives and lifting
+qual|count, label and seal
+cost|cartons, tape and damaged goods
+loss|missing cartons and repacking
+env|packaging and damaged goods
+ppl|line operators, storekeepers and drivers
+=9329|Factory hands and machine feeders
+out|fed machines, moved goods and clean lines
+meas|tasks completed to line speed
+haz|moving machines, noise and lifting
+qual|work instruction and clean area
+cost|material spills and labour
+loss|line waiting and double handling
+env|scrap sorting and floor waste
+ppl|machine operators, tradespeople and supervisors
+=9331|Hand and pedal vehicle drivers
+out|goods and people moved by hand or pedal
+meas|trips per day
+haz|traffic, heat and strain
+qual|undamaged goods and right address
+cost|repairs and time per trip
+loss|empty trips and detours
+env|zero-fuel transport and litter
+ppl|customers, market traders and dispatchers
+=9332|Drivers of animal-drawn vehicles and machinery
+out|loads and people moved by animal
+meas|trips per day
+haz|kicks, traffic and overloading
+qual|animal welfare, harness and load
+cost|feed, harness and cart repair
+loss|empty trips and tired animals
+env|manure and grazing
+ppl|customers, farmers and other road users
+=9333|Freight handlers
+out|loaded, unloaded and picked goods
+meas|tonnes or order lines per shift
+haz|lifting, falling loads and forklifts
+qual|count, stacking and no damage
+cost|damaged goods, overtime and waiting vehicles
+loss|double handling and wrong picks
+env|pallets, film and spills
+ppl|drivers, storekeepers and tally clerks
+=9334|Shelf fillers
+out|full, tidy and priced shelves
+meas|cases filled per hour
+haz|ladders, cages and knives
+qual|shelf plan, date rotation and price
+cost|damaged and expired goods
+loss|empty shelves and wrong place
+env|cartons and expired goods
+ppl|shoppers, sales staff and storekeepers
+=9411|Fast food preparers
+out|quick meals prepared to order
+meas|orders ready within minutes
+haz|burns, slips and hot oil
+qual|recipe card, cook time and hygiene
+cost|portions, oil and packaging
+loss|waiting orders and thrown food
+env|packaging, oil and food waste
+ppl|customers, cashiers and shift leaders
+=9412|Kitchen helpers
+out|clean kitchen, dishes and prepared vegetables
+meas|clean dishes and prepared items on time
+haz|knives, hot water, slips and chemicals
+qual|hygiene checklist and cut size
+cost|breakages, detergent and food trim
+loss|missing clean dishes
+env|water, detergent and food waste
+ppl|cooks, waiters and storekeepers
+=9510|Street and related service workers
+out|simple services given on the street
+meas|customers served per day
+haz|traffic, sun and polish fumes
+qual|clean finish and polite service
+cost|materials and place fees
+loss|quiet locations
+env|litter and polish tins
+ppl|passers-by and shop owners
+=9520|Street vendors of goods
+out|small goods sold on the street
+meas|items sold per day
+haz|traffic, sun, robbery and lifting
+qual|honest price and undamaged goods
+cost|stock price and permit fees
+loss|unsold stock and poor change
+env|packaging and litter
+ppl|passers-by, wholesalers and municipal officers
+=9611|Garbage and recycling collectors
+out|collected household and trade waste
+meas|rounds completed per day
+haz|traffic, lifting, sharp items and infection
+qual|route list and clean kerb
+cost|fuel, bags and crew hours
+loss|missed bins and long trips
+env|separate collection, litter and leaking waste
+ppl|households, drivers and sorting staff
+=9612|Refuse sorters
+out|sorted materials ready for reuse
+meas|kilos sorted per shift and purity
+haz|needles, broken glass, dust and conveyors
+qual|material type and purity of bales
+cost|gloves, bales and sorting hours
+loss|mixed waste and rejected bales
+env|recovered material and landfill avoided
+ppl|collectors, buyers and supervisors
+=9613|Sweepers and related labourers
+out|clean streets, squares and drains
+meas|metres swept per shift
+haz|traffic, dust, sun and sharp waste
+qual|route plan and clean gutters
+cost|brooms, bags and labour
+loss|repeat sweeping and blocked drains
+env|dust, litter in drains and leaf composting
+ppl|residents, traders and waste collectors
+=9621|Messengers, package deliverers and luggage porters
+out|delivered messages, parcels and luggage
+meas|deliveries completed the same day
+haz|traffic, stairs and lifting
+qual|right person, signature and care
+cost|transport fares and lost items
+loss|wrong address and waiting
+env|walking, shared trips and packaging
+ppl|staff, guests and visitors
+=9622|Odd job persons
+out|small repairs and simple jobs
+meas|jobs finished the same day
+haz|ladders, hand tools and electricity
+qual|neat repair and client approval
+cost|materials and trips to the shop
+loss|missing tools and return visits
+env|reuse of materials and paint waste
+ppl|occupants, building managers and tradespeople
+=9623|Meter readers and vending-machine collectors
+out|meter readings, cash and stocked machines
+meas|readings or machines attended per day
+haz|dogs, traffic, robbery and lifting
+qual|right reading, photo and cash count
+cost|fuel, estimates and lost stock
+loss|locked premises and long routes
+env|leak reports and packaging
+ppl|customers, billing staff and technicians
+=9624|Water and firewood collectors
+out|water and firewood for homes and customers
+meas|loads carried per day
+haz|lifting, long walks and wild animals
+qual|clean containers and dry wood
+cost|containers, carts and time walked
+loss|spilled water and long queues
+env|dead wood in place of live trees and care of springs
+ppl|households and local leaders
+=9629|Attendants, ushers and general helpers
+out|simple support services
+meas|daily tasks completed
+haz|lifting, traffic and hot liquids
+qual|clear instructions and polite service
+cost|supplies and time
+loss|waiting for instructions
+env|litter, water and paper
+ppl|visitors, staff and supervisors

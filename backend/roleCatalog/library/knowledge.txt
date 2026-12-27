@@ -1,0 +1,17 @@
+=KNW|Technical expertise
+a|Explains the basics of {know} in own words
+a|Uses the right terms and avoids common misunderstandings
+a|Applies {know} to a real case from the work
+a|Recognizes when this knowledge is not enough and asks an expert
+a|Links {know} to safety, quality and cost of the work
+a|Keeps the knowledge current and shares it
+l|Study of {know}: principles, terms and limits
+l|Examples from the workplace where it made a difference
+l|Short talk to colleagues on one part of the subject
+q|What does somebody in this role have to know about {know}?
+q|Where did you last use it, and what was the effect?
+q|Which mistake do beginners make here?
+q|Where do you look when you are not sure?
+e|Oral or written test on {know}
+e|Work sample in which the knowledge was applied
+e|Certificate, course record or expert talk

@@ -1,776 +1,1756 @@
 =0110-001|SUV|DEFE|0110-003;0110-012|0110-002;0110-011;0110-006|0310-001;0210-003;0310-010
-O|To specialise in flying or ground duties, and supervise a team of air force personnel, leading a safe, skilled and motivated team.
-D|Apply the procedures present in a military air force and on a specific base and being compliant with all the regulations and policies
-D|Train a crew of air force personnel in activities specific to their duties, in air force regulations and operations, and ensure their welfare
-D|Use tools, techniques, and procedures to remotely exploit and establish persistence on a target
-D|Perform military operations
-D|Devise military tactics
-D|Lead military troops
-D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
-S|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety
-S|Ensure public safety and security
-S|Brief the team on weapons, live exercises and hostile action before each shift or job
-S|Apply weapon, vehicle and range safety rules at all times
-Q|Verify the work of the team against doctrine, rules of engagement and readiness inspections
-Q|Reach the training standard and keep it by regular drills
-Q|Coach team members whose results in leading military troops vary from the method
-V|Assign people and work each day to deliver mission plans, orders and ready units
-V|Agree priorities with planning and the next department before training air force crew
-V|Follow missions completed as ordered during the shift and act on gaps the same day
-C|Control fuel, ammunition and unit equipment for the shift or team
-C|Look after issued kit, fuel and ammunition
-C|Plan leading military troops so that overtime and rush orders are the exception
-E|Lead the team in reducing late intelligence and duplicated orders
-E|Review each exercise and use the lessons in the next
-E|Keep standard work for collecting real-time geolocation information current and visible
-P|Supervise and observe the behaviour of employees
-P|Give instructions to subordinates by employing various communication techniques
-P|Lead, coach and motivate the team in work with unit members, allied forces and higher command
-P|Support comrades and keep discipline under strain
-N|Make the team aware of environmental duties, with attention to fuel spills, range damage and base waste
-N|Protect civilians, heritage and nature in training and operations
-N|Check waste sorting, spill kits and resource use while training air force crew
-G|Apply the procedures and regulations present in military aviation operations and missions, ensuring compliance with policies, safety and security
-G|Escalate breaches, fraud or harassment without delay
-G|Obey lawful orders and the law of armed conflict
-L|Turn department goals into daily targets for mission plans, orders and ready units
-L|Spot risks to the plan early and agree a fallback
-L|Stay informed on air force operations, military aviation and camouflage
-K|Missions completed as ordered
-K|Reject, rework or complaint rate of the team
-K|Attendance, turnover and skills cover
+O|To specialize in flying or ground duties, and supervise a team of air force personnel, leading a safe, skilled and motivated team.
+D01|Train air force crew|Train a crew of air force personnel in activities specific to their duties, in air force regulations and operations, and ensure their welfare.
+D02|Apply air force procedures|Apply the procedures present in a military air force and on a specific base and being compliant with all the regulations and policies.
+D03|Supervise crew|Supervise and observe the behaviour of employees.
+D04|Collect real-time geolocation information|Use tools, techniques, and procedures to remotely exploit and establish persistence on a target. Provide real-time, actionable geolocation information utilizing target infrastructures.
+D05|Devise military tactics|Devise the strategic and tactical components of a military operation, taking into account the available equipment and assigning tasks to the different troops, and supervising the use of weapons and other battle equipment.
+D06|Lead military troops|Lead the actions of military troops on the field during a mission, either combat, humanitarian or otherwise defensive, compliant with the strategies devised prior to the operation and ensuring communication with other troops is maintained.
+D07|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
+D08|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
+D09|Coordinate patrols|Coordinate the investigation and inspection of a certain area by assigning patrollers to routes and areas, establishing the area that needs patrolling, and coordinating the activities during the patrol.
+D10|Coordinate humanitarian aid missions|Coordinate the deployment of troops and resources to areas where humanitarian aid is required, and the operation in the area itself to ensure that the area is safe, the people have access to medical aid, shelter, and food, and that any danger and risks are removed.
+D11|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
+X01|Air force operations|The operations, procedures and compliant behaviour of a military air force, and of a specific air force base.
+X02|Military aviation|The rules and regulations concerning military aviation procedures, such as military air space, aviation procedures in civilian air space, and specific military aviation equipment.
+X03|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X04|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X05|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X06|Camouflage|The different kinds of materials and specialized clothing used for concealment of people, vehicles or other equipment.
+X07|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+S01|Ensure public safety and security|Implement the relevant procedures, strategies and use the proper equipment to promote local or national security activities for the protection of data, people, institutions, and property.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Communicate in air traffic services|Ensure the implementation of an efficient communication exchange in air traffic services (ATS) involving airport movement areas. Follow procedures within the network.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|Give instructions to staff|Give instructions to subordinates by employing various communication techniques. Adjust communication style to the target audience in order to convey instructions as intended.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Apply military aviation regulations|Apply the procedures and regulations present in military aviation operations and missions, ensuring compliance with policies, safety and security.
+G02|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Reject, rework or complaint rate of the team
+K03|Attendance, turnover and skills cover
+K04|Results of the team within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders than in the period before
+K06|Feedback from unit members, allied forces and higher command
+K07|Team members with a current assessment and learning plan
 =0110-002|SUV|DEFE|0110-003;0110-005|0110-001;0110-011;0110-010|0310-002;0210-003;0110-020;0110-019
 O|To supervise operations and manoeuvres, assign duties, and command subordinate staff, turning plans into dependable daily results through people.
-D|Perform military operations
-D|Maintain operational communications
-D|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with
-D|Devise military tactics
-D|Lead military troops
-D|Arrange for equipment repairs when necessary
-D|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones
-S|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety
-S|Ensure public safety and security
-S|Brief the team on weapons, live exercises and hostile action before each shift or job
-S|Apply weapon, vehicle and range safety rules at all times
-Q|Verify the work of the team against doctrine, rules of engagement and readiness inspections
-Q|Reach the training standard and keep it by regular drills
-Q|Coach team members whose results in leading military troops vary from the method
-V|Follow missions completed as ordered during the shift and act on gaps the same day
-V|Agree priorities with planning and the next department before performing military operations
-V|Hand over open work, problems and promises clearly at the end of the shift
-C|Control fuel, ammunition and unit equipment for the shift or team
-C|Look after issued kit, fuel and ammunition
-C|Plan leading military troops so that overtime and rush orders are the exception
-E|Lead the team in reducing late intelligence and duplicated orders
-E|Review each exercise and use the lessons in the next
-E|Keep standard work for maintaining operational communications current and visible
-P|Train military troops
-P|Lead, coach and motivate the team in work with unit members, allied forces and higher command
-P|Support comrades and keep discipline under strain
-N|Make the team aware of environmental duties, with attention to fuel spills, range damage and base waste
-N|Protect civilians, heritage and nature in training and operations
-N|Check waste sorting, spill kits and resource use while performing military operations
-G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
-G|Escalate breaches, fraud or harassment without delay
-G|Obey lawful orders and the law of armed conflict
-L|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures
-L|Turn department goals into daily targets for mission plans, orders and ready units
-L|Spot risks to the plan early and agree a fallback
-L|Stay informed on camouflage, military code and military combat techniques
-K|Missions completed as ordered
-K|Overtime and material use against the standard
-K|Injuries and overdue safety actions in the team
+D01|Perform military operations|Perform military operations according to given instructions from superiors, such as battle operations, rescue missions, aid missions, search and intelligence missions or other operations concerning defense.
+D02|Arrange equipment repairs|Arrange for equipment repairs when necessary.
+D03|Defend human rights|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with.
+D04|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
+D05|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
+D06|Operate radio equipment|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones. Understand the basics of radio operator language and, when necessary, provide instruction in handling radio equipment correctly.
+D07|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
+D08|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
+D09|Operate armoured fighting vehicles|Operate armoured fighting vehicles, such as tanks, armoured cars, air defense vehicles and troop carriers, using correct navigation systems and monitoring controls, as well as operating its weapons.
+D10|Coordinate patrols|Coordinate the investigation and inspection of a certain area by assigning patrollers to routes and areas, establishing the area that needs patrolling, and coordinating the activities during the patrol.
+D11|Coordinate humanitarian aid missions|Coordinate the deployment of troops and resources to areas where humanitarian aid is required, and the operation in the area itself to ensure that the area is safe, the people have access to medical aid, shelter, and food, and that any danger and risks are removed.
+X01|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X02|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X03|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X04|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X05|Camouflage|The different kinds of materials and specialized clothing used for concealment of people, vehicles or other equipment.
+X06|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+S01|Ensure public safety and security|Implement the relevant procedures, strategies and use the proper equipment to promote local or national security activities for the protection of data, people, institutions, and property.
+S02|Assess danger in risk areas|Assess the potential dangers involved in performinig military or humanitarian missions in risk areas, such as combat areas, areas affected by natural disasters, or politically tense areas.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Use geographic information systems|Work with computer data systems such as Geographic Information Systems (GIS).
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G02|Write situation reports|Write reports according to specifications and regulations of an organization on the situation which needs to be reported on, such as the status of an investigation, of intelligence gathering, or of missions and operations.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Overtime and material use against the standard
+K03|Injuries and overdue safety actions in the team
+K04|Results of the team within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders than in the period before
+K06|Feedback from unit members, allied forces and higher command
+K07|Team members with a current assessment and learning plan
 =0110-003|MGT|DEFE|0110-008;0110-009|0110-005;0110-012;0110-015|0110-002;0110-010;0210-001;0210-002
 O|To aid in the supervision of large units of soldiers, as well as perform planning and strategic duties in tactical operations, building a capable team and steady improvement.
-D|Coordinate humanitarian aid missions
-D|Advise superiors on military operations
-D|Assist in military logistics
-D|Coordinate patrols
-D|Monitor military equipment use
-D|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with
-D|Devise military tactics
-S|Own the safety plan of the area and its controls for weapons, live exercises and hostile action
-S|Support teams to apply weapon, vehicle and range safety rules at all times
-S|Review incidents and inspections each month and close actions on time
-Q|Set and review standards for the area: doctrine, rules of engagement and readiness inspections
-Q|Require teams to reach the training standard and keep it by regular drills
-Q|Act on complaints, audits and trends, not only on single errors
-V|Review missions completed as ordered with the team and remove obstacles
-V|Balance capacity, workload and stock against real demand
-V|Turn yearly targets into monthly, weekly and daily plans that every team understands
-C|Prepare and control the budget for fuel, ammunition and unit equipment
-C|Support teams to look after issued kit, fuel and ammunition
-C|Approve spending only within the chart of authority
-E|Analyse logistic needs
-E|Set improvement goals to cut late intelligence and duplicated orders
-E|Support teams to review each exercise and use the lessons in the next
-P|Build strong working relations with unit members, allied forces and higher command
-P|Expect teams to support comrades and keep discipline under strain
-P|Watch morale, workload and turnover, and act on the causes
-N|Set and follow environmental targets, with attention to fuel spills, range damage and base waste
-N|Support teams to protect civilians, heritage and nature in training and operations
-N|Prefer suppliers and equipment with a lower life-cycle impact
-G|Keep the area compliant with law, standards and internal policy
-G|Expect teams to obey lawful orders and the law of armed conflict
-G|Close audit findings on time and prevent their return
-L|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures
-L|Set the direction and priorities for mission plans, orders and ready units
-L|Advise senior management on needs, options and consequences of advising superiors on military operations
-L|Stay informed on military logistics, military code and military combat techniques
-K|Missions completed as ordered
-K|Complaints and audit findings closed
-K|Spending against budget and savings confirmed
+D01|Advise superiors on military operations|Advise on the strategic decisions made by superiors on deployment, mission tactics, resource allocation or other military operation specifics, to help superiors reach a better decision and to provide them with any relevant information for a military operation or functioning of the military organizations in general.
+D02|Assist in military logistics|Assist the upper management of a military organization in the supply of goods and resources to military troops on the field and on base, and the disruption of enemy flow of resources, and other logistics activities in the military.
+D03|Analyse logistic needs|Analysing the logistic needs of all the different departments on the organizational level.
+D04|Monitor military equipment use|Monitor the use by military staff of specific military equipment to ensure that no unauthorized personnel gains access to specific types of equipment, that everyone handles the equipment according to regulations, and that it is only used in appropriate circumstances.
+D05|Defend human rights|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with.
+D06|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
+D07|Devise military tactics|Devise the strategic and tactical components of a military operation, taking into account the available equipment and assigning tasks to the different troops, and supervising the use of weapons and other battle equipment.
+D08|Coordinate humanitarian aid missions|Coordinate the deployment of troops and resources to areas where humanitarian aid is required, and the operation in the area itself to ensure that the area is safe, the people have access to medical aid, shelter, and food, and that any danger and risks are removed.
+D09|Coordinate patrols|Coordinate the investigation and inspection of a certain area by assigning patrollers to routes and areas, establishing the area that needs patrolling, and coordinating the activities during the patrol.
+D10|Analyse potential threats against national security|Analyse the possibilities of potential threats and actions taken against national security in order to develop preventive measures and aid with the development of military tactics and operations.
+D11|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
+X01|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X02|Military logistics|The operations of the supply and demand of goods and recources on military bases and during military operations on the field, the disruption of enemy supplies, cost analysis, equipment demands, and other military logistics activities.
+X03|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X04|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X05|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X06|Geographic information systems|The tools involved in geographical mapping and positioning, such as GPS (global positioning systems), GIS (geographical information systems), and RS (remote sensing).
+S01|Test safety strategies|Test policies and strategies related to risk and safety management and procedures, such as testing evacuation plans, safety equipment, and carrying out drills.
+S02|Assess danger in risk areas|Assess the potential dangers involved in performinig military or humanitarian missions in risk areas, such as combat areas, areas affected by natural disasters, or politically tense areas.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Use geographic information systems|Work with computer data systems such as Geographic Information Systems (GIS).
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Write situation reports|Write reports according to specifications and regulations of an organization on the situation which needs to be reported on, such as the status of an investigation, of intelligence gathering, or of missions and operations.
+G02|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Complaints and audit findings closed
+K03|Spending against budget and savings confirmed
+K04|Results of the team within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders than in the period before
+K06|Feedback from unit members, allied forces and higher command
+K07|Team members with a current assessment and learning plan
 =0110-004|EXC|DEFE|0110-013|0110-014|0110-007;0110-008;1219-005
 O|To command large divisions of the army, so that public trust, safety and shared resources are protected.
-D|Analyse potential threats against national security
-D|Manage military logistics
-D|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with
-D|Develop defence policies
-D|Maintain operational communications
-D|Manage administrative systems
-S|Ensure public safety and security
-S|Make sure that systems and money are in place to control weapons, live exercises and hostile action
-S|Make it normal practice to apply weapon, vehicle and range safety rules at all times
-Q|Uphold doctrine, rules of engagement and readiness inspections as the measure of good performance
-Q|Make it normal practice to reach the training standard and keep it by regular drills
-Q|Make sure that promises to customers and the public can be kept
-V|Set targets for mission plans, orders and ready units and review progress with the leadership team
-V|Match capacity and investment to long-term demand
-V|Judge performance on missions completed as ordered, and correct course early
-C|Plan, monitor, report on the budget and prepare set production budgets
-C|Challenge the plan for fuel, ammunition and unit equipment and approve only what can be justified
-C|Make it normal practice to look after issued kit, fuel and ammunition
-E|Remove late intelligence and duplicated orders that single departments cannot solve
-E|Make it normal practice to review each exercise and use the lessons in the next
-E|Compare results with leading organizations and set the next step
-P|Manage employees and subordinates, working in a team or individually, to maximise their performance and contribution
-P|Keep an open dialogue with unit members, allied forces and higher command
-P|Make it normal practice to support comrades and keep discipline under strain
-N|Set the direction for sustainable growth, with attention to fuel spills, range damage and base waste
-N|Make it normal practice to protect civilians, heritage and nature in training and operations
-N|Weigh the needs of future generations and communities in major decisions
-G|Participate in setting organisational policies that cover issues such as participant eligibility, program requirements, and program benefits for the service users
-G|Lead by example in ethics, transparency and the law
-G|Make it normal practice to obey lawful orders and the law of armed conflict
-L|Represent the organization to unit members, allied forces and higher command
-L|Define vision and strategy for mission plans, orders and ready units
-L|Stay informed on military logistics
-K|Missions completed as ordered
-K|Leadership succession and staff engagement
-K|Trust and satisfaction of unit members, allied forces and higher command
+D01|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
+D02|Analyse potential threats against national security|Analyse the possibilities of potential threats and actions taken against national security in order to develop preventive measures and aid with the development of military tactics and operations.
+D03|Manage military logistics|Manage the supply and demand of resources on a military base or during a mission on field to troops in need, analyse equipment needs, interfere with enemy supplies, perform cost analysis, and other logistics activities specific to military operations.
+D04|Defend human rights|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with.
+D05|Manage security clearance|Manage the systems and monitor the functioning of the security clearance system and staff working to ensure security of the facility, to ensure no non-authorized individuals acquire access and to monitor potential risks and threats.
+D06|Ensure information security|Ensure that the information gathered during surveillance or investigations remains in the hands of those authorized to receive and use it, and does not fall into enemy or otherwise non-authorized individuals' hands.
+D07|Monitor military equipment use|Monitor the use by military staff of specific military equipment to ensure that no unauthorized personnel gains access to specific types of equipment, that everyone handles the equipment according to regulations, and that it is only used in appropriate circumstances.
+D08|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
+D09|Conduct public presentations|Speak in public and interact with those present. Prepare notices, plans, charts, and other information to support the presentation.
+D10|Devise military tactics|Devise the strategic and tactical components of a military operation, taking into account the available equipment and assigning tasks to the different troops, and supervising the use of weapons and other battle equipment.
+D11|Undertake inspections|Undertake safety inspections in areas of concern to identify and report potential hazards or security breaches; take measures to maximize safety standards.
+X01|Military logistics|The operations of the supply and demand of goods and recources on military bases and during military operations on the field, the disruption of enemy supplies, cost analysis, equipment demands, and other military logistics activities.
+X02|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X03|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X04|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X05|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+S01|Ensure public safety and security|Implement the relevant procedures, strategies and use the proper equipment to promote local or national security activities for the protection of data, people, institutions, and property.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Manage budgets|Plan, monitor, report on the budget and prepare set production budgets.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|Manage staff|Manage employees and subordinates, working in a team or individually, to maximize their performance and contribution. Schedule their work and activities, give instructions, motivate and direct the workers to meet the company objectives.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Develop defence policies|Develop strategies for the development and implementation of defence policies, for national or international defence organizations and operations, to improve security and to better operate in dangerous situations and against threats.
+G02|Set organizational policies|Participate in setting organizational policies that cover issues such as participant eligibility, program requirements, and program benefits for the service users.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Leadership succession and staff engagement
+K03|Trust and satisfaction of unit members, allied forces and higher command
+K04|Yearly goals reached and reported truthfully
+K05|Lower loss from late intelligence and duplicated orders across the organization
+K06|Trust of unit members, allied forces and higher command, measured by survey or review
+K07|Successors ready for key roles
 =0110-005|MGT|DEFE|0110-008;0110-009|0110-003;0110-012;0110-016|0110-002;0110-010;0210-001;0210-002
 O|To command large units of officers and soldiers, supervise their training, and oversee their wellfare, so that mission plans, orders and ready units meet targets for service, cost and safety.
-D|Coordinate patrols
-D|Monitor military equipment use
-D|Ensure information security
-D|Give battle commands
-D|Advise superiors on military operations
-D|Maintain operational communications
-S|Test policies and strategies related to risk and safety management and procedures, such as testing evacuation plans, safety equipment, and carrying out drills
-S|Own the safety plan of the area and its controls for weapons, live exercises and hostile action
-S|Support teams to apply weapon, vehicle and range safety rules at all times
-Q|Set and review standards for the area: doctrine, rules of engagement and readiness inspections
-Q|Require teams to reach the training standard and keep it by regular drills
-Q|Make quality a condition for every release, hand-over and payment
-V|Deliver mission plans, orders and ready units in full and on time
-V|Review missions completed as ordered with the team and remove obstacles
-V|Balance capacity, workload and stock against real demand
-C|Prepare and control the budget for fuel, ammunition and unit equipment
-C|Support teams to look after issued kit, fuel and ammunition
-C|Build a yearly savings plan and confirm the results with finance
-E|Set improvement goals to cut late intelligence and duplicated orders
-E|Expect teams to review each exercise and use the lessons in the next
-E|Simplify steps, approvals and handovers around coordinating patrols
-P|Train military troops
-P|Build strong working relations with unit members, allied forces and higher command
-P|Expect teams to support comrades and keep discipline under strain
-N|Set and follow environmental targets, with attention to fuel spills, range damage and base waste
-N|Expect teams to protect civilians, heritage and nature in training and operations
-N|Include energy, water, waste and community effects in decisions on purchases, layout and methods
-G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
-G|Separate duties and apply approval limits in buying, payment and release
-G|Support teams to obey lawful orders and the law of armed conflict
-L|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures
-L|Set the direction and priorities for mission plans, orders and ready units
-L|Advise senior management on needs, options and consequences of giving battle commands
-L|Stay informed on military code, military combat techniques and military drill
-K|Missions completed as ordered
-K|Injury rate and actions closed on time
-K|Staff engagement and turnover
+D01|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
+D02|Monitor military equipment use|Monitor the use by military staff of specific military equipment to ensure that no unauthorized personnel gains access to specific types of equipment, that everyone handles the equipment according to regulations, and that it is only used in appropriate circumstances.
+D03|Train military troops|Train military troops or people in training to join the force in drill, combat techniques, weaponry, regulations, operation procedures, camouflage, and other military practices.
+D04|Advise superiors on military operations|Advise on the strategic decisions made by superiors on deployment, mission tactics, resource allocation or other military operation specifics, to help superiors reach a better decision and to provide them with any relevant information for a military operation or functioning of the military organizations in general.
+D05|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
+D06|Coordinate patrols|Coordinate the investigation and inspection of a certain area by assigning patrollers to routes and areas, establishing the area that needs patrolling, and coordinating the activities during the patrol.
+D07|Coordinate humanitarian aid missions|Coordinate the deployment of troops and resources to areas where humanitarian aid is required, and the operation in the area itself to ensure that the area is safe, the people have access to medical aid, shelter, and food, and that any danger and risks are removed.
+D08|Assist in military logistics|Assist the upper management of a military organization in the supply of goods and resources to military troops on the field and on base, and the disruption of enemy flow of resources, and other logistics activities in the military.
+D09|Ensure information security|Ensure that the information gathered during surveillance or investigations remains in the hands of those authorized to receive and use it, and does not fall into enemy or otherwise non-authorized individuals' hands.
+D10|Devise military tactics|Devise the strategic and tactical components of a military operation, taking into account the available equipment and assigning tasks to the different troops, and supervising the use of weapons and other battle equipment.
+D11|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
+X01|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X02|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X03|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X04|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X05|Military logistics|The operations of the supply and demand of goods and recources on military bases and during military operations on the field, the disruption of enemy supplies, cost analysis, equipment demands, and other military logistics activities.
+X06|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+S01|Test safety strategies|Test policies and strategies related to risk and safety management and procedures, such as testing evacuation plans, safety equipment, and carrying out drills.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Use geographic information systems|Work with computer data systems such as Geographic Information Systems (GIS).
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|Manage staff|Manage employees and subordinates, working in a team or individually, to maximize their performance and contribution. Schedule their work and activities, give instructions, motivate and direct the workers to meet the company objectives.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Write situation reports|Write reports according to specifications and regulations of an organization on the situation which needs to be reported on, such as the status of an investigation, of intelligence gathering, or of missions and operations.
+G02|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Injury rate and actions closed on time
+K03|Staff engagement and turnover
+K04|Results of the team within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders than in the period before
+K06|Feedback from unit members, allied forces and higher command
+K07|Team members with a current assessment and learning plan
 =0110-006|SUV|DEFE|0110-003;0110-016|0110-011;0110-002;0110-001|0310-008;0310-003;0210-003;0210-004
 O|To offer support in battle in the fields of target acquisition, coordination of information, surveillance and weaponry, so that each shift or job ends on plan, on cost and without harm.
-D|Operate armoured fighting vehicles
-D|Perform military operations
-D|Devise military tactics
-D|Lead military troops
-D|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones
-D|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety
-D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
-S|Ensure public safety and security
-S|Brief the team on weapons, live exercises and hostile action before each shift or job
-S|Apply weapon, vehicle and range safety rules at all times
-Q|Verify the work of the team against doctrine, rules of engagement and readiness inspections
-Q|Reach the training standard and keep it by regular drills
-Q|Coach team members whose results in operating radio equipment vary from the method
-V|Assign people and work each day to deliver mission plans, orders and ready units
-V|Agree priorities with planning and the next department before operating armoured fighting vehicles
-V|Hand over open work, problems and promises clearly at the end of the shift
-C|Control fuel, ammunition and unit equipment for the shift or team
-C|Look after issued kit, fuel and ammunition
-C|Plan operating radio equipment so that overtime and rush orders are the exception
-E|Lead the team in reducing late intelligence and duplicated orders
-E|Review each exercise and use the lessons in the next
-E|Keep standard work for performing military operations current and visible
-P|Lead, coach and motivate the team in work with unit members, allied forces and higher command
-P|Support comrades and keep discipline under strain
-P|Recognize good work in operating radio equipment and deal with poor performance early
-N|Make the team aware of environmental duties, with attention to fuel spills, range damage and base waste
-N|Protect civilians, heritage and nature in training and operations
-N|Check waste sorting, spill kits and resource use while performing military operations
-G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
-G|Escalate breaches, fraud or harassment without delay
-G|Obey lawful orders and the law of armed conflict
-L|Turn department goals into daily targets for mission plans, orders and ready units
-L|Decide within own limits and escalate the rest with a proposal
-L|Stay informed on camouflage, military combat techniques and military drill
-K|Missions completed as ordered
-K|Reject, rework or complaint rate of the team
-K|Attendance, turnover and skills cover
+D01|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
+D02|Operate armoured fighting vehicles|Operate armoured fighting vehicles, such as tanks, armoured cars, air defense vehicles and troop carriers, using correct navigation systems and monitoring controls, as well as operating its weapons.
+D03|Perform military operations|Perform military operations according to given instructions from superiors, such as battle operations, rescue missions, aid missions, search and intelligence missions or other operations concerning defense.
+D04|Operate radio equipment|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones. Understand the basics of radio operator language and, when necessary, provide instruction in handling radio equipment correctly.
+D05|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
+D06|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
+D07|Perform covert investigations|Perform investigative duties in a manner which ensures the private and covert nature of the operation, and that the investigator is not discovered by any parties which may negatively influence the investigation.
+D08|Coordinate rescue missions|Coordinate rescue missions during the event of a disaster or during an accident, ensure that all possible methods are being used to ensure the safety of the people being rescued, and that the search is as efficient and thorough as possible.
+D09|Patrol areas|Patrol a designated area, watch out for and respond to suspicious and dangerous situations, and communicating with emergency response organizations.
+D10|Practice vigilance|Practice vigilance during patrol or other surveillance activities in order to ensure safety and security, to look out for suspicious behaviour or other alarming changes in patterns or activities, and to respond quickly to these changes.
+D11|Undertake inspections|Undertake safety inspections in areas of concern to identify and report potential hazards or security breaches; take measures to maximize safety standards.
+X01|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+X02|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X03|Camouflage|The different kinds of materials and specialized clothing used for concealment of people, vehicles or other equipment.
+X04|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X05|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X06|Legal use-of-force|The characteristics of the use-of-force, which is a legal doctrine employed by police and army forces, to regulate acts of violence during interventions. Use-of-force is ought to balance security needs with ethical concerns for the rights and well-being of intruders or suspects.
+S01|Ensure public safety and security|Implement the relevant procedures, strategies and use the proper equipment to promote local or national security activities for the protection of data, people, institutions, and property.
+S02|Assess danger in risk areas|Assess the potential dangers involved in performinig military or humanitarian missions in risk areas, such as combat areas, areas affected by natural disasters, or politically tense areas.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Reject, rework or complaint rate of the team
+K03|Attendance, turnover and skills cover
+K04|Results of the team within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders than in the period before
+K06|Feedback from unit members, allied forces and higher command
+K07|Team members with a current assessment and learning plan
 =0110-007|SNR|DEFE|0110-004;0110-013|0110-008;0110-009|0110-003;0110-002;0110-005;0110-010
 O|To command large units of troops called brigades, oversee strategic and tactical planning, and monitor operations of their brigade, so that public trust, safety and shared resources are protected.
-D|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures
-D|Manage military logistics
-D|Analyse potential threats against national security
-D|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with
-D|Devise military tactics
-D|Estimate the expected input in terms of time, human and financial resources necessary to achieve the project objectives
-D|Maintain operational communications
-S|Ensure public safety and security
-S|Make sure that systems and money are in place to control weapons, live exercises and hostile action
-S|Make it normal practice to apply weapon, vehicle and range safety rules at all times
-Q|Uphold doctrine, rules of engagement and readiness inspections as the measure of good performance
-Q|Make it normal practice to reach the training standard and keep it by regular drills
-Q|Ask for independent evidence of quality and act on weak results
-V|Judge performance on missions completed as ordered, and correct course early
-V|Set targets for mission plans, orders and ready units and review progress with the leadership team
-V|Match capacity and investment to long-term demand
-C|Challenge the plan for fuel, ammunition and unit equipment and approve only what can be justified
-C|Make it normal practice to look after issued kit, fuel and ammunition
-C|Allocate money to the activities with the best long-term value
-E|Remove late intelligence and duplicated orders that single departments cannot solve
-E|Make it normal practice to review each exercise and use the lessons in the next
-E|Invest in systems, skills and technology that raise productivity
-P|Manage employees and subordinates, working in a team or individually, to maximise their performance and contribution
-P|Keep an open dialogue with unit members, allied forces and higher command
-P|Make it normal practice to support comrades and keep discipline under strain
-N|Set the direction for sustainable growth, with attention to fuel spills, range damage and base waste
-N|Make it normal practice to protect civilians, heritage and nature in training and operations
-N|Weigh the needs of future generations and communities in major decisions
-G|Manage administrative systems
-G|Make sure that controls, delegation and reporting lines are clear
-G|Make it normal practice to obey lawful orders and the law of armed conflict
-L|Define vision and strategy for mission plans, orders and ready units
-L|Decide on major risks, investments and changes in structure
-L|Stay informed on military logistics and military weaponry
-K|Missions completed as ordered
-K|Trust and satisfaction of unit members, allied forces and higher command
-K|Long-term financial strength and return on investment
+D01|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
+D02|Perform resource planning|Estimate the expected input in terms of time, human and financial resources necessary to achieve the project objectives.
+D03|Manage military logistics|Manage the supply and demand of resources on a military base or during a mission on field to troops in need, analyse equipment needs, interfere with enemy supplies, perform cost analysis, and other logistics activities specific to military operations.
+D04|Analyse potential threats against national security|Analyse the possibilities of potential threats and actions taken against national security in order to develop preventive measures and aid with the development of military tactics and operations.
+D05|Defend human rights|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with.
+D06|Devise military tactics|Devise the strategic and tactical components of a military operation, taking into account the available equipment and assigning tasks to the different troops, and supervising the use of weapons and other battle equipment.
+D07|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
+D08|Monitor military equipment use|Monitor the use by military staff of specific military equipment to ensure that no unauthorized personnel gains access to specific types of equipment, that everyone handles the equipment according to regulations, and that it is only used in appropriate circumstances.
+D09|Advise superiors on military operations|Advise on the strategic decisions made by superiors on deployment, mission tactics, resource allocation or other military operation specifics, to help superiors reach a better decision and to provide them with any relevant information for a military operation or functioning of the military organizations in general.
+D10|Coordinate humanitarian aid missions|Coordinate the deployment of troops and resources to areas where humanitarian aid is required, and the operation in the area itself to ensure that the area is safe, the people have access to medical aid, shelter, and food, and that any danger and risks are removed.
+D11|Instruct in military duties|Give theoretical and practical classes to future soldiers concerning their military duties and activities.
+X01|Military logistics|The operations of the supply and demand of goods and recources on military bases and during military operations on the field, the disruption of enemy supplies, cost analysis, equipment demands, and other military logistics activities.
+X02|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X03|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X04|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+S01|Ensure public safety and security|Implement the relevant procedures, strategies and use the proper equipment to promote local or national security activities for the protection of data, people, institutions, and property.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Manage budgets|Plan, monitor, report on the budget and prepare set production budgets.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|Advise on risk management|Provide advice on risk management policies and prevention strategies and their implementation, being aware of different kinds of risks to a specific organization.
+R02|@R1
+R03|@R2
+R04|@R3
+R05|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|Manage staff|Manage employees and subordinates, working in a team or individually, to maximize their performance and contribution. Schedule their work and activities, give instructions, motivate and direct the workers to meet the company objectives.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Ensure compliance with policies|To ensure compliance with legislation and company procedures in respect of Health and Safety in the workplace and public areas, at all times. To ensure awareness of and compliance with all Company Policies in relation to Health and Safety and Equal Opportunities in the workplace.
+G02|Write situation reports|Write reports according to specifications and regulations of an organization on the situation which needs to be reported on, such as the status of an investigation, of intelligence gathering, or of missions and operations.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Trust and satisfaction of unit members, allied forces and higher command
+K03|Long-term financial strength and return on investment
+K04|Yearly goals reached and reported truthfully
+K05|Lower loss from late intelligence and duplicated orders across the organization
+K06|Trust of unit members, allied forces and higher command, measured by survey or review
+K07|Successors ready for key roles
 =0110-008|SNR|DEFE|0110-004;0110-013|0110-009;0110-007|0110-016;0110-003;0210-002;0210-006
 O|To serve in the staff of a military commander, and function as primary advisers in operational and strategic decision-making to senior officers, in the lasting interest of the people served.
-D|Advise superiors on military operations
-D|Devise military tactics
-D|Maintain operational communications
-D|Ensure information security
-D|Analyse potential threats against national security
-D|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with
-D|Work with computer data systems such as Geographic Information Systems
-S|Make sure that systems and money are in place to control weapons, live exercises and hostile action
-S|Make it normal practice to apply weapon, vehicle and range safety rules at all times
-S|Review serious incidents in person and remove their causes across the organization
-Q|Uphold doctrine, rules of engagement and readiness inspections as the measure of good performance
-Q|Make it normal practice to reach the training standard and keep it by regular drills
-Q|Ask for independent evidence of quality and act on weak results
-V|Judge performance on missions completed as ordered, and correct course early
-V|Match capacity and investment to long-term demand
-V|Set targets for mission plans, orders and ready units and review progress with the leadership team
-C|Challenge the plan for fuel, ammunition and unit equipment and approve only what can be justified
-C|Make it normal practice to look after issued kit, fuel and ammunition
-C|Expect a clear business case and a review after each major investment
-E|Remove late intelligence and duplicated orders that single departments cannot solve
-E|Make it normal practice to review each exercise and use the lessons in the next
-E|Compare results with leading organizations and set the next step
-P|Keep an open dialogue with unit members, allied forces and higher command
-P|Make it normal practice to support comrades and keep discipline under strain
-P|Build a capable leadership team and plan succession
-N|Set the direction for sustainable growth, with attention to fuel spills, range damage and base waste
-N|Make it normal practice to protect civilians, heritage and nature in training and operations
-N|Report honestly on environmental and social results
-G|Write situation reports
-G|Manage administrative systems
-G|Lead by example in ethics, transparency and the law
-G|Make it normal practice to obey lawful orders and the law of armed conflict
-L|Represent the organization to unit members, allied forces and higher command
-L|Test the strategy against changes in markets, technology and society
-L|Stay informed on military code, military weaponry and geographic information systems
-K|Missions completed as ordered
-K|Leadership succession and staff engagement
-K|Trust and satisfaction of unit members, allied forces and higher command
+D01|Advise superiors on military operations|Advise on the strategic decisions made by superiors on deployment, mission tactics, resource allocation or other military operation specifics, to help superiors reach a better decision and to provide them with any relevant information for a military operation or functioning of the military organizations in general.
+D02|Devise military tactics|Devise the strategic and tactical components of a military operation, taking into account the available equipment and assigning tasks to the different troops, and supervising the use of weapons and other battle equipment.
+D03|Ensure information security|Ensure that the information gathered during surveillance or investigations remains in the hands of those authorized to receive and use it, and does not fall into enemy or otherwise non-authorized individuals' hands.
+D04|Defend human rights|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with.
+D05|Monitor military equipment use|Monitor the use by military staff of specific military equipment to ensure that no unauthorized personnel gains access to specific types of equipment, that everyone handles the equipment according to regulations, and that it is only used in appropriate circumstances.
+D06|Train military troops|Train military troops or people in training to join the force in drill, combat techniques, weaponry, regulations, operation procedures, camouflage, and other military practices.
+D07|Analyse potential threats against national security|Analyse the possibilities of potential threats and actions taken against national security in order to develop preventive measures and aid with the development of military tactics and operations.
+D08|Manage security clearance|Manage the systems and monitor the functioning of the security clearance system and staff working to ensure security of the facility, to ensure no non-authorized individuals acquire access and to monitor potential risks and threats.
+D09|Identify terrorism threats|Identify the possibility of terrorism activities posing threats and danger in a specific area by monitoring activities of potentially dangerous groups of people, assessing risks in different areas, and gathering intelligence.
+D10|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
+D11|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
+X01|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X02|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X03|Geographic information systems|The tools involved in geographical mapping and positioning, such as GPS (global positioning systems), GIS (geographical information systems), and RS (remote sensing).
+X04|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X05|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X06|Investigation research methods|The methods and strategies used to conduct police, government intelligence or military investigation research, as well as the research regulations specific to the operation.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Use geographic information systems|Work with computer data systems such as Geographic Information Systems (GIS).
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|Manage staff|Manage employees and subordinates, working in a team or individually, to maximize their performance and contribution. Schedule their work and activities, give instructions, motivate and direct the workers to meet the company objectives.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Ensure compliance with policies|To ensure compliance with legislation and company procedures in respect of Health and Safety in the workplace and public areas, at all times. To ensure awareness of and compliance with all Company Policies in relation to Health and Safety and Equal Opportunities in the workplace.
+G02|Write situation reports|Write reports according to specifications and regulations of an organization on the situation which needs to be reported on, such as the status of an investigation, of intelligence gathering, or of missions and operations.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Leadership succession and staff engagement
+K03|Trust and satisfaction of unit members, allied forces and higher command
+K04|Yearly goals reached and reported truthfully
+K05|Lower loss from late intelligence and duplicated orders across the organization
+K06|Trust of unit members, allied forces and higher command, measured by survey or review
+K07|Successors ready for key roles
 =0110-009|SNR|DEFE|0110-004;0110-013|0110-008;0110-007|0110-015;0110-003
 O|To ensure that naval vessels are ready for inclusion in operations, and are maintained in compliance with rules and regulations, with integrity, openness and respect for the law.
-D|Apply the procedures involved in naval operations on base or during missions on ships, ensuring that operations are compliant with naval regulations
-D|Manage a vessel fleet owned by a company
-D|Provide a snapshot of ship operations and the manner in which systems are operated and maintained
-D|Ensure information security
-D|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with
-D|Devise military tactics
-S|Ensure public safety and security
-S|Make sure that systems and money are in place to control weapons, live exercises and hostile action
-S|Make it normal practice to apply weapon, vehicle and range safety rules at all times
-Q|Uphold doctrine, rules of engagement and readiness inspections as the measure of good performance
-Q|Make it normal practice to reach the training standard and keep it by regular drills
-Q|Ask for independent evidence of quality and act on weak results
-V|Set targets for mission plans, orders and ready units and review progress with the leadership team
-V|Judge performance on missions completed as ordered, and correct course early
-V|Match capacity and investment to long-term demand
-C|Challenge the plan for fuel, ammunition and unit equipment and approve only what can be justified
-C|Make it normal practice to look after issued kit, fuel and ammunition
-C|Allocate money to the activities with the best long-term value
-E|Remove late intelligence and duplicated orders that single departments cannot solve
-E|Make it normal practice to review each exercise and use the lessons in the next
-E|Compare results with leading organizations and set the next step
-P|Supervise and observe the behaviour of employees
-P|Keep an open dialogue with unit members, allied forces and higher command
-P|Make it normal practice to support comrades and keep discipline under strain
-N|Set the direction for sustainable growth, with attention to fuel spills, range damage and base waste
-N|Make it normal practice to protect civilians, heritage and nature in training and operations
-N|Report honestly on environmental and social results
-G|Ensure compliance with policies
-G|Participate in setting organisational policies that cover issues such as participant eligibility, program requirements, and program benefits for the service users
-G|Lead by example in ethics, transparency and the law
-G|Make it normal practice to obey lawful orders and the law of armed conflict
-L|Define vision and strategy for mission plans, orders and ready units
-L|Decide on major risks, investments and changes in structure
-L|Stay informed on navy operations and military code
-K|Missions completed as ordered
-K|Leadership succession and staff engagement
-K|Trust and satisfaction of unit members, allied forces and higher command
+D01|Manage vessel fleet|Manage a vessel fleet owned by a company; know the exact fleet capacity, maintenance requirements and official licenses required/held.
+D02|Apply navy operation procedures|Apply the procedures involved in naval operations on base or during missions on ships, ensuring that operations are compliant with naval regulations.
+D03|Analyse ship operations|Provide a snapshot of ship operations and the manner in which systems are operated and maintained. Provide information for action that could be taken to improve performance, or to correct weaknesses.
+D04|Defend human rights|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with.
+D05|Devise military tactics|Devise the strategic and tactical components of a military operation, taking into account the available equipment and assigning tasks to the different troops, and supervising the use of weapons and other battle equipment.
+D06|Supervise crew|Supervise and observe the behaviour of employees.
+D07|Train naval crew|Train the crew of a navy base and ships in the regulations of navy operations and relevant knowledge and skills to a navy, ensuring the crew's welfare.
+D08|Inspect vessel|Inspect vessels to ensure their effective and safe operation. Keep the vessel and its equipment in conformance to regulations.
+D09|Ensure vessel security|Ensure that security requirements for vessels are met according to legal norms. Check if the security equipment is in place and operational. Communicate with marine engineers to ensure that the technical parts of the vessel functioning effectively and can perform as necessary for the upcoming journey.
+D10|Coordinate the ship crew|Coordinate the daily activities of the crew.
+D11|Ensure information security|Ensure that the information gathered during surveillance or investigations remains in the hands of those authorized to receive and use it, and does not fall into enemy or otherwise non-authorized individuals' hands.
+X01|Navy operations|The operational procedures and regulations of military naval organizations, on base and on ships during missions.
+X02|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X03|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X04|Ship related legislative requirements|Conventions of the International Maritime Organization (IMO) concerning safety of life at sea, security and protection of the marine environment.
+X05|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X06|Maritime law|The collection of domestic and international laws and treaties that govern behaviour on the sea.
+S01|Ensure public safety and security|Implement the relevant procedures, strategies and use the proper equipment to promote local or national security activities for the protection of data, people, institutions, and property.
+S02|Assume responsibility for maintaining a safe ship environment|Ensure a safe on board environment for crew and passengers.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Manage budgets|Plan, monitor, report on the budget and prepare set production budgets.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|Manage staff|Manage employees and subordinates, working in a team or individually, to maximize their performance and contribution. Schedule their work and activities, give instructions, motivate and direct the workers to meet the company objectives.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Ensure compliance with policies|To ensure compliance with legislation and company procedures in respect of Health and Safety in the workplace and public areas, at all times. To ensure awareness of and compliance with all Company Policies in relation to Health and Safety and Equal Opportunities in the workplace.
+G02|Review ship documentation|Review ship documentation related to cargo shipping permits, public health information, crew members and activities, and other compliance regulation.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Leadership succession and staff engagement
+K03|Trust and satisfaction of unit members, allied forces and higher command
+K04|Yearly goals reached and reported truthfully
+K05|Lower loss from late intelligence and duplicated orders across the organization
+K06|Trust of unit members, allied forces and higher command, measured by survey or review
+K07|Successors ready for key roles
 =0110-010|SUV|DEFE|0110-003;0110-016|0110-002;0110-017;0110-001|0110-020;0210-003
 O|To command troops of platoons of soldiers and lead them in training and discipline exercises, turning plans into dependable daily results through people.
-D|Give theoretical and practical classes to future soldiers concerning their military duties and activities
-D|Lead military troops
-D|Ensure information security
-D|Advise superiors on military operations
-D|Train military troops
-D|Maintain operational communications
-S|Brief the team on weapons, live exercises and hostile action before each shift or job
-S|Apply weapon, vehicle and range safety rules at all times
-S|Check that permits, guards and protective equipment are in place before instructing in military duties
-Q|Verify the work of the team against doctrine, rules of engagement and readiness inspections
-Q|Reach the training standard and keep it by regular drills
-Q|Coach team members whose results in advising superiors on military operations vary from the method
-V|Assign people and work each day to deliver mission plans, orders and ready units
-V|Agree priorities with planning and the next department before maintaining operational communications
-V|Follow missions completed as ordered during the shift and act on gaps the same day
-C|Control fuel, ammunition and unit equipment for the shift or team
-C|Look after issued kit, fuel and ammunition
-C|Plan advising superiors on military operations so that overtime and rush orders are the exception
-E|Lead the team in reducing late intelligence and duplicated orders
-E|Review each exercise and use the lessons in the next
-E|Keep standard work for instructing in military duties current and visible
-P|Lead, coach and motivate the team in work with unit members, allied forces and higher command
-P|Support comrades and keep discipline under strain
-P|Recognize good work in advising superiors on military operations and deal with poor performance early
-N|Make the team aware of environmental duties, with attention to fuel spills, range damage and base waste
-N|Protect civilians, heritage and nature in training and operations
-N|Check waste sorting, spill kits and resource use while instructing in military duties
-G|Write situation reports
-G|Manage administrative systems
-G|Escalate breaches, fraud or harassment without delay
-G|Obey lawful orders and the law of armed conflict
-L|Turn department goals into daily targets for mission plans, orders and ready units
-L|Decide within own limits and escalate the rest with a proposal
-L|Stay informed on military code, military combat techniques and military drill
-K|Missions completed as ordered
-K|Attendance, turnover and skills cover
-K|Overtime and material use against the standard
+D01|Lead military troops|Lead the actions of military troops on the field during a mission, either combat, humanitarian or otherwise defensive, compliant with the strategies devised prior to the operation and ensuring communication with other troops is maintained.
+D02|Instruct in military duties|Give theoretical and practical classes to future soldiers concerning their military duties and activities.
+D03|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
+D04|Advise superiors on military operations|Advise on the strategic decisions made by superiors on deployment, mission tactics, resource allocation or other military operation specifics, to help superiors reach a better decision and to provide them with any relevant information for a military operation or functioning of the military organizations in general.
+D05|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
+D06|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
+D07|Ensure information security|Ensure that the information gathered during surveillance or investigations remains in the hands of those authorized to receive and use it, and does not fall into enemy or otherwise non-authorized individuals' hands.
+D08|Patrol areas|Patrol a designated area, watch out for and respond to suspicious and dangerous situations, and communicating with emergency response organizations.
+D09|Monitor equipment condition|Monitor the correct functioning of gauges, dials, or display screens to make sure a machine is working.
+D10|Devise military tactics|Devise the strategic and tactical components of a military operation, taking into account the available equipment and assigning tasks to the different troops, and supervising the use of weapons and other battle equipment.
+D11|Undertake inspections|Undertake safety inspections in areas of concern to identify and report potential hazards or security breaches; take measures to maximize safety standards.
+X01|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X02|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X03|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X04|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X05|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+X06|Camouflage|The different kinds of materials and specialized clothing used for concealment of people, vehicles or other equipment.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Write situation reports|Write reports according to specifications and regulations of an organization on the situation which needs to be reported on, such as the status of an investigation, of intelligence gathering, or of missions and operations.
+G02|Ensure compliance with policies|To ensure compliance with legislation and company procedures in respect of Health and Safety in the workplace and public areas, at all times. To ensure awareness of and compliance with all Company Policies in relation to Health and Safety and Equal Opportunities in the workplace.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Attendance, turnover and skills cover
+K03|Overtime and material use against the standard
+K04|Results of the team within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders than in the period before
+K06|Feedback from unit members, allied forces and higher command
+K07|Team members with a current assessment and learning plan
 =0110-011|SUV|DEFE|0110-003;0110-016|0110-006;0110-002;0110-001|0210-003;0310-003;0110-019
 O|To command missions during conflict and peace times, and supervise training and development of their teams, leading a safe, skilled and motivated team.
-D|Apply the procedures involved in naval operations on base or during missions on ships, ensuring that operations are compliant with naval regulations
-D|Coordinate humanitarian aid missions
-D|Coordinate rescue missions
-D|Perform military operations
-D|Train the crew of a navy base and ships in the regulations of navy operations and relevant knowledge and skills to a navy, ensuring the crew's welfare
-D|Devise military tactics
-D|Lead military troops
-S|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety
-S|Brief the team on weapons, live exercises and hostile action before each shift or job
-S|Apply weapon, vehicle and range safety rules at all times
-Q|Verify the work of the team against doctrine, rules of engagement and readiness inspections
-Q|Reach the training standard and keep it by regular drills
-Q|Coach team members whose results in coordinating rescue missions vary from the method
-V|Assign people and work each day to deliver mission plans, orders and ready units
-V|Agree priorities with planning and the next department before training naval crew
-V|Hand over open work, problems and promises clearly at the end of the shift
-C|Control fuel, ammunition and unit equipment for the shift or team
-C|Look after issued kit, fuel and ammunition
-C|Plan coordinating rescue missions so that overtime and rush orders are the exception
-E|Lead the team in reducing late intelligence and duplicated orders
-E|Review each exercise and use the lessons in the next
-E|Keep standard work for devising military tactics current and visible
-P|Coordinate the daily activities of the crew
-P|Give instructions to subordinates by employing various communication techniques
-P|Lead, coach and motivate the team in work with unit members, allied forces and higher command
-P|Support comrades and keep discipline under strain
-N|Make the team aware of environmental duties, with attention to fuel spills, range damage and base waste
-N|Protect civilians, heritage and nature in training and operations
-N|Check waste sorting, spill kits and resource use while training naval crew
-G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
-G|Apply rules fairly to everyone in the team
-G|Obey lawful orders and the law of armed conflict
-L|Turn department goals into daily targets for mission plans, orders and ready units
-L|Decide within own limits and escalate the rest with a proposal
-L|Stay informed on navy operations, camouflage and military combat techniques
-K|Missions completed as ordered
-K|Overtime and material use against the standard
-K|Injuries and overdue safety actions in the team
+D01|Coordinate humanitarian aid missions|Coordinate the deployment of troops and resources to areas where humanitarian aid is required, and the operation in the area itself to ensure that the area is safe, the people have access to medical aid, shelter, and food, and that any danger and risks are removed.
+D02|Apply navy operation procedures|Apply the procedures involved in naval operations on base or during missions on ships, ensuring that operations are compliant with naval regulations.
+D03|Train naval crew|Train the crew of a navy base and ships in the regulations of navy operations and relevant knowledge and skills to a navy, ensuring the crew's welfare.
+D04|Coordinate the ship crew|Coordinate the daily activities of the crew.
+D05|Perform military operations|Perform military operations according to given instructions from superiors, such as battle operations, rescue missions, aid missions, search and intelligence missions or other operations concerning defense.
+D06|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
+D07|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
+D08|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
+D09|Perform search and rescue missions|Assist in fighting natural and civic disasters, such as forest fires, floods and road accidents. Conduct search-and-rescue missions.
+D10|Coordinate patrols|Coordinate the investigation and inspection of a certain area by assigning patrollers to routes and areas, establishing the area that needs patrolling, and coordinating the activities during the patrol.
+D11|Analyse ship operations|Provide a snapshot of ship operations and the manner in which systems are operated and maintained. Provide information for action that could be taken to improve performance, or to correct weaknesses.
+X01|Navy operations|The operational procedures and regulations of military naval organizations, on base and on ships during missions.
+X02|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X03|Camouflage|The different kinds of materials and specialized clothing used for concealment of people, vehicles or other equipment.
+X04|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X05|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X06|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+S01|Ensure public safety and security|Implement the relevant procedures, strategies and use the proper equipment to promote local or national security activities for the protection of data, people, institutions, and property.
+S02|Assess danger in risk areas|Assess the potential dangers involved in performinig military or humanitarian missions in risk areas, such as combat areas, areas affected by natural disasters, or politically tense areas.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Use geographic information systems|Work with computer data systems such as Geographic Information Systems (GIS).
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|Give instructions to staff|Give instructions to subordinates by employing various communication techniques. Adjust communication style to the target audience in order to convey instructions as intended.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Overtime and material use against the standard
+K03|Injuries and overdue safety actions in the team
+K04|Results of the team within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders than in the period before
+K06|Feedback from unit members, allied forces and higher command
+K07|Team members with a current assessment and learning plan
 =0110-012|MGT|DEFE|0110-008;0110-009|0110-005;0110-015;0110-003|0110-001;0110-002;0110-006;0110-010
-O|To command a squadron specialising in different operations, such as aircraft squadrons, ground operations squadrons, or armoured fighting vehicles squadrons, building a capable team and steady improvement.
-D|Perform military operations
-D|Give battle commands
-D|Lead military troops
-D|Maintain operational communications
-D|Provide humanitarian aid
-D|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones
-S|Own the safety plan of the area and its controls for weapons, live exercises and hostile action
-S|Expect teams to apply weapon, vehicle and range safety rules at all times
-S|Review incidents and inspections each month and close actions on time
-Q|Set and review standards for the area: doctrine, rules of engagement and readiness inspections
-Q|Expect teams to reach the training standard and keep it by regular drills
-Q|Make quality a condition for every release, hand-over and payment
-V|Deliver mission plans, orders and ready units in full and on time
-V|Turn yearly targets into monthly, weekly and daily plans that every team understands
-V|Balance capacity, workload and stock against real demand
-C|Prepare and control the budget for fuel, ammunition and unit equipment
-C|Support teams to look after issued kit, fuel and ammunition
-C|Build a yearly savings plan and confirm the results with finance
-E|Set improvement goals to cut late intelligence and duplicated orders
-E|Support teams to review each exercise and use the lessons in the next
-E|Simplify steps, approvals and handovers around giving battle commands
-P|Train military troops
-P|Build strong working relations with unit members, allied forces and higher command
-P|Require teams to support comrades and keep discipline under strain
-N|Set and follow environmental targets, with attention to fuel spills, range damage and base waste
-N|Require teams to protect civilians, heritage and nature in training and operations
-N|Include energy, water, waste and community effects in decisions on purchases, layout and methods
-G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
-G|Separate duties and apply approval limits in buying, payment and release
-G|Expect teams to obey lawful orders and the law of armed conflict
-L|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures
-L|Set the direction and priorities for mission plans, orders and ready units
-L|Advise senior management on needs, options and consequences of providing humanitarian aid
-L|Stay informed on military combat techniques
-K|Missions completed as ordered
-K|Injury rate and actions closed on time
-K|Staff engagement and turnover
+O|To command a squadron specializing in different operations, such as aircraft squadrons, ground operations squadrons, or armoured fighting vehicles squadrons, building a capable team and steady improvement.
+D01|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
+D02|Perform military operations|Perform military operations according to given instructions from superiors, such as battle operations, rescue missions, aid missions, search and intelligence missions or other operations concerning defense.
+D03|Provide humanitarian aid|Provide first-hand aid in dangerous or critical areas to the civilian population, such as handing out food and water, medical resources, setting up aid facilities, evacuation procedures, and ensuring the area's security.
+D04|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
+D05|Operate radio equipment|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones. Understand the basics of radio operator language and, when necessary, provide instruction in handling radio equipment correctly.
+D06|Operate armoured fighting vehicles|Operate armoured fighting vehicles, such as tanks, armoured cars, air defense vehicles and troop carriers, using correct navigation systems and monitoring controls, as well as operating its weapons.
+D07|Apply air force procedures|Apply the procedures present in a military air force and on a specific base and being compliant with all the regulations and policies.
+D08|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
+D09|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
+D10|Execute working instructions|Understand, interpret and properly apply work instructions regarding different tasks in the workplace.
+X01|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X02|Air force operations|The operations, procedures and compliant behaviour of a military air force, and of a specific air force base.
+X03|Legal use-of-force|The characteristics of the use-of-force, which is a legal doctrine employed by police and army forces, to regulate acts of violence during interventions. Use-of-force is ought to balance security needs with ethical concerns for the rights and well-being of intruders or suspects.
+X04|Military aviation|The rules and regulations concerning military aviation procedures, such as military air space, aviation procedures in civilian air space, and specific military aviation equipment.
+X05|Camouflage|The different kinds of materials and specialized clothing used for concealment of people, vehicles or other equipment.
+X06|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+S01|Assess danger in risk areas|Assess the potential dangers involved in performinig military or humanitarian missions in risk areas, such as combat areas, areas affected by natural disasters, or politically tense areas.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Use geographic information systems|Work with computer data systems such as Geographic Information Systems (GIS).
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Injury rate and actions closed on time
+K03|Staff engagement and turnover
+K04|Results of the team within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders than in the period before
+K06|Feedback from unit members, allied forces and higher command
+K07|Team members with a current assessment and learning plan
 =0110-013|EXC|DEFE|1111-008;~Ministry of defence|0110-014;0110-004|0110-014;0110-004
 O|To hold the highest rank of an armed force, so that public trust, safety and shared resources are protected.
-D|Set the military strategy of the force with the government
-D|Command joint operations at the highest level
-D|Advise the head of state on defence
-D|Set organisational policies
-D|Maintain operational communications
-D|Manage administrative systems
-S|Make sure that systems and money are in place to control weapons, live exercises and hostile action
-S|Make it normal practice to apply weapon, vehicle and range safety rules at all times
-S|Hold leaders to account for the wellbeing of staff, contractors and the public
-Q|Uphold doctrine, rules of engagement and readiness inspections as the measure of good performance
-Q|Make it normal practice to reach the training standard and keep it by regular drills
-Q|Make sure that promises to customers and the public can be kept
-V|Set targets for mission plans, orders and ready units and review progress with the leadership team
-V|Judge performance on missions completed as ordered, and correct course early
-V|Match capacity and investment to long-term demand
-C|Challenge the plan for fuel, ammunition and unit equipment and approve only what can be justified
-C|Make it normal practice to look after issued kit, fuel and ammunition
-C|Protect the organization's assets, cash and reserves
-E|Remove late intelligence and duplicated orders that single departments cannot solve
-E|Make it normal practice to review each exercise and use the lessons in the next
-E|Invest in systems, skills and technology that raise productivity
-P|Keep an open dialogue with unit members, allied forces and higher command
-P|Make it normal practice to support comrades and keep discipline under strain
-P|Build a capable leadership team and plan succession
-N|Set the direction for sustainable growth, with attention to fuel spills, range damage and base waste
-N|Make it normal practice to protect civilians, heritage and nature in training and operations
-N|Report honestly on environmental and social results
-G|Make sure that controls, delegation and reporting lines are clear
-G|Make it normal practice to obey lawful orders and the law of armed conflict
-G|Answer openly to owners, regulators and the public
-L|Represent the organization to unit members, allied forces and higher command
-L|Define vision and strategy for mission plans, orders and ready units
-L|Test the strategy against changes in markets, technology and society
-K|Missions completed as ordered
-K|Serious incidents and breaches: none
-K|Leadership succession and staff engagement
+D01|Set the military strategy of the force with the government
+D02|Command joint operations at the highest level
+D03|Advise the head of state on defence
+D04|Approve war plans and rules of engagement
+D05|Decide the size, equipment and posture of the force
+D06|Appoint and assess senior commanders
+D07|Report readiness and losses truthfully to civil authority
+D08|Work with allied chiefs of defence
+X01|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X02|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X03|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X04|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X05|Military logistics|The operations of the supply and demand of goods and recources on military bases and during military operations on the field, the disruption of enemy supplies, cost analysis, equipment demands, and other military logistics activities.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Serious incidents and breaches: none
+K03|Leadership succession and staff engagement
+K04|Yearly goals reached and reported truthfully
+K05|Lower loss from late intelligence and duplicated orders across the organization
+K06|Trust of unit members, allied forces and higher command, measured by survey or review
+K07|Successors ready for key roles
 =0110-014|EXC|DEFE|0110-013|0110-004|0110-009;0110-015;0110-012;0110-010
 O|To command fleets and naval organizations, with integrity, openness and respect for the law.
-D|Command fleets, bases and naval operations
-D|Set readiness targets for ships and crews
-D|Coordinate naval operations with allied forces
-D|Analyse ship operations
-D|Manage vessel fleet
-D|Supervise crew
-S|Make sure that systems and money are in place to control weapons, live exercises and hostile action
-S|Make it normal practice to apply weapon, vehicle and range safety rules at all times
-S|Hold leaders to account for the wellbeing of staff, contractors and the public
-Q|Uphold doctrine, rules of engagement and readiness inspections as the measure of good performance
-Q|Make it normal practice to reach the training standard and keep it by regular drills
-Q|Ask for independent evidence of quality and act on weak results
-V|Set targets for mission plans, orders and ready units and review progress with the leadership team
-V|Match capacity and investment to long-term demand
-V|Judge performance on missions completed as ordered, and correct course early
-C|Challenge the plan for fuel, ammunition and unit equipment and approve only what can be justified
-C|Make it normal practice to look after issued kit, fuel and ammunition
-C|Protect the organization's assets, cash and reserves
-E|Remove late intelligence and duplicated orders that single departments cannot solve
-E|Make it normal practice to review each exercise and use the lessons in the next
-E|Invest in systems, skills and technology that raise productivity
-P|Keep an open dialogue with unit members, allied forces and higher command
-P|Make it normal practice to support comrades and keep discipline under strain
-P|Shape a culture of respect, inclusion and high standards
-N|Set the direction for sustainable growth, with attention to fuel spills, range damage and base waste
-N|Make it normal practice to protect civilians, heritage and nature in training and operations
-N|Report honestly on environmental and social results
-G|Lead by example in ethics, transparency and the law
-G|Make it normal practice to obey lawful orders and the law of armed conflict
-G|Make sure that controls, delegation and reporting lines are clear
-L|Represent the organization to unit members, allied forces and higher command
-L|Define vision and strategy for mission plans, orders and ready units
-L|Decide on major risks, investments and changes in structure
-K|Missions completed as ordered
-K|Leadership succession and staff engagement
-K|Trust and satisfaction of unit members, allied forces and higher command
+D01|Command fleets, bases and naval operations
+D02|Set readiness targets for ships and crews
+D03|Coordinate naval operations with allied forces
+D04|Direct construction, repair and renewal of the fleet
+D05|Plan patrols, exercises and maritime security
+D06|Appoint commanding officers of ships
+D07|Protect sea lanes with coastguard and ports
+D08|Analyse ship operations
+D09|Manage vessel fleet
+D10|Supervise crew
+X01|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X02|Navy operations|The operational procedures and regulations of military naval organizations, on base and on ships during missions.
+X03|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X04|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X05|Air force operations|The operations, procedures and compliant behaviour of a military air force, and of a specific air force base.
+S01|Review accidents at sea and correct causes
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Leadership succession and staff engagement
+K03|Trust and satisfaction of unit members, allied forces and higher command
+K04|Yearly goals reached and reported truthfully
+K05|Lower loss from late intelligence and duplicated orders across the organization
+K06|Trust of unit members, allied forces and higher command, measured by survey or review
+K07|Successors ready for key roles
 =0110-015|MGT|DEFE|0110-009;0110-008|0110-016;0110-012;0110-005|0110-011;0110-010;0110-017;0110-002
 O|To command a warship or a naval unit, building a capable team and steady improvement.
-D|Command a warship or naval unit at sea and in port
-D|Direct navigation, weapons and damage control teams
-D|Report ship readiness to the fleet
-D|Manage vessel fleet
-D|Analyse ship operations
-D|Supervise crew
-S|Own the safety plan of the area and its controls for weapons, live exercises and hostile action
-S|Support teams to apply weapon, vehicle and range safety rules at all times
-S|Review incidents and inspections each month and close actions on time
-Q|Set and review standards for the area: doctrine, rules of engagement and readiness inspections
-Q|Support teams to reach the training standard and keep it by regular drills
-Q|Make quality a condition for every release, hand-over and payment
-V|Review missions completed as ordered with the team and remove obstacles
-V|Turn yearly targets into monthly, weekly and daily plans that every team understands
-V|Balance capacity, workload and stock against real demand
-C|Prepare and control the budget for fuel, ammunition and unit equipment
-C|Support teams to look after issued kit, fuel and ammunition
-C|Build a yearly savings plan and confirm the results with finance
-E|Set improvement goals to cut late intelligence and duplicated orders
-E|Expect teams to review each exercise and use the lessons in the next
-E|Simplify steps, approvals and handovers around reporting ship readiness to the fleet
-P|Build strong working relations with unit members, allied forces and higher command
-P|Require teams to support comrades and keep discipline under strain
-P|Watch morale, workload and turnover, and act on the causes
-N|Set and follow environmental targets, with attention to fuel spills, range damage and base waste
-N|Support teams to protect civilians, heritage and nature in training and operations
-N|Include energy, water, waste and community effects in decisions on purchases, layout and methods
-G|Separate duties and apply approval limits in buying, payment and release
-G|Expect teams to obey lawful orders and the law of armed conflict
-G|Close audit findings on time and prevent their return
-L|Set the direction and priorities for mission plans, orders and ready units
-L|Advise senior management on needs, options and consequences of directing navigation, weapons and damage control teams
-L|Prepare the area for growth, new technology and disruption
-K|Missions completed as ordered
-K|Staff engagement and turnover
-K|Complaints and audit findings closed
+D01|Command a warship or naval unit at sea and in port
+D02|Direct navigation, weapons and damage control teams
+D03|Report ship readiness to the fleet
+D04|Direct courses and speeds of ships|The work is based on specialized knowledge of local winds, weather, water depths, tides, currents, and hazards.
+D05|Prevent ships under navigational control from engaging
+D06|Serve as a vessel's docking master upon arrival at a port or at a berth
+D07|Consult maps, charts, weather reports, or navigation equipment|The aim is to determine and direct ship movements.
+D08|Steer and operate vessels|Use radios, depth finders, radars, lights, buoys, or lighthouses.
+D09|Operate ship-to-shore radios to exchange information needed
+D10|Dock or undock vessels, sometimes manoeuvreing through narrow spaces|Examples are locks.
+D11|Stand watches on vessels|Stand watches on vessels during specified periods while vessels are under way.
+D12|Read gauges to verify sufficient levels of hydraulic fluid, air pressure, or oxygen
+D13|Provide assistance in maritime rescue operations
+D14|Signal passing vessels|Use whistles, flashing lights, flags, or radios.
+D15|Measure depths of water|Use depth-measuring equipment.
+D16|Signal crew members or deckhands|The aim is to rig tow lines, open or close gates or ramps, or pull guard chains across entries.
+X01|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X02|Navy operations|The operational procedures and regulations of military naval organizations, on base and on ships during missions.
+X03|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X04|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X05|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+S01|Inspect vessels to ensure efficient and safe operation of vessels and equipment and conformance to regulations
+S02|Conduct safety drills|Examples are man overboard or fire drills.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Arrange for ships to be fueled, restocked with supplies, or repaired
+C02|Purchase supplies or equipment
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Learn to operate new technology systems and procedures|Learn to operate new technology systems and procedures through instruction, simulators, or models.
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Direct or coordinate crew members or workers performing activities|Examples are loading or unloading cargo, steering vessels, operating engines, or operating, maintaining, or repairing ship equipment.
+P02|Interview and hire crew members
+P03|@P1
+P04|@P2
+P05|@P3
+P06|@P4
+P07|@DEFE
+N01|Maintain records of daily activities, personnel reports, ship positions and movements, ports of call, weather and sea conditions, pollution control efforts, or cargo or passenger status
+N02|@N1
+N03|@N2
+N04|@N3
+N05|@N4
+N06|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Staff engagement and turnover
+K03|Complaints and audit findings closed
+K04|Results of the team within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders than in the period before
+K06|Feedback from unit members, allied forces and higher command
+K07|Team members with a current assessment and learning plan
 =0110-016|MGT|DEFE|0110-008;0110-009|0110-015;0110-005;0110-012|0110-017;0110-010
 O|To command a battalion or serve as a senior staff officer, in line with strategy, budget and the law.
-D|Command a battalion in training and operations
-D|Turn brigade orders into battalion plans
-D|Prepare officers for command
-D|Maintain operational communications
-D|Use geographic information systems
-D|Ensure compliance with policies
-S|Own the safety plan of the area and its controls for weapons, live exercises and hostile action
-S|Support teams to apply weapon, vehicle and range safety rules at all times
-S|Review incidents and inspections each month and close actions on time
-Q|Set and review standards for the area: doctrine, rules of engagement and readiness inspections
-Q|Expect teams to reach the training standard and keep it by regular drills
-Q|Agree quality expectations with customers and suppliers in writing
-V|Review missions completed as ordered with the team and remove obstacles
-V|Balance capacity, workload and stock against real demand
-V|Turn yearly targets into monthly, weekly and daily plans that every team understands
-C|Prepare and control the budget for fuel, ammunition and unit equipment
-C|Require teams to look after issued kit, fuel and ammunition
-C|Build a yearly savings plan and confirm the results with finance
-E|Set improvement goals to cut late intelligence and duplicated orders
-E|Support teams to review each exercise and use the lessons in the next
-E|Simplify steps, approvals and handovers around preparing officers for command
-P|Build strong working relations with unit members, allied forces and higher command
-P|Require teams to support comrades and keep discipline under strain
-P|Select, develop and keep capable people, with a successor in view for each key post
-N|Set and follow environmental targets, with attention to fuel spills, range damage and base waste
-N|Support teams to protect civilians, heritage and nature in training and operations
-N|Include energy, water, waste and community effects in decisions on purchases, layout and methods
-G|Separate duties and apply approval limits in buying, payment and release
-G|Expect teams to obey lawful orders and the law of armed conflict
-G|Close audit findings on time and prevent their return
-L|Set the direction and priorities for mission plans, orders and ready units
-L|Advise senior management on needs, options and consequences of turning brigade orders into battalion plans
-L|Keep a risk register for the area, with owners and dates
-K|Missions completed as ordered
-K|Spending against budget and savings confirmed
-K|Injury rate and actions closed on time
+D01|Command a battalion in training and operations
+D02|Turn brigade orders into battalion plans
+D03|Prepare officers for command
+D04|Plan the yearly training and exercises of the battalion
+D05|Account for vehicles, weapons and stores of the battalion
+D06|Maintain discipline and hear serious charges
+D07|Prepare the battalion for deployment and return
+D08|Care for soldiers and families in hardship
+X01|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X02|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X03|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X04|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X05|Geographic information systems|The tools involved in geographical mapping and positioning, such as GPS (global positioning systems), GIS (geographical information systems), and RS (remote sensing).
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Spending against budget and savings confirmed
+K03|Injury rate and actions closed on time
+K04|Results of the team within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders than in the period before
+K06|Feedback from unit members, allied forces and higher command
+K07|Team members with a current assessment and learning plan
 =0110-017|SUV|DEFE|0110-016;0110-003|0110-010;0110-011;0110-002|0110-019;0110-020
 O|To lead a platoon as a newly commissioned officer, so that each shift or job ends on plan, on cost and without harm.
-D|Lead a platoon in training and on operations
-D|Inspect soldiers, weapons and vehicles
-D|Learn command tasks from senior officers
-D|Lead military troops
-D|Maintain operational communications
-D|Ensure compliance with policies
-S|Brief the team on weapons, live exercises and hostile action before each shift or job
-S|Apply weapon, vehicle and range safety rules at all times
-S|Check that permits, guards and protective equipment are in place before learning command tasks from senior officers
-Q|Verify the work of the team against doctrine, rules of engagement and readiness inspections
-Q|Reach the training standard and keep it by regular drills
-Q|Coach team members whose results in learning command tasks from senior officers vary from the method
-V|Follow missions completed as ordered during the shift and act on gaps the same day
-V|Agree priorities with planning and the next department before inspecting soldiers, weapons and vehicles
-V|Hand over open work, problems and promises clearly at the end of the shift
-C|Control fuel, ammunition and unit equipment for the shift or team
-C|Look after issued kit, fuel and ammunition
-C|Plan learning command tasks from senior officers so that overtime and rush orders are the exception
-E|Lead the team in reducing late intelligence and duplicated orders
-E|Review each exercise and use the lessons in the next
-E|Keep standard work for learning command tasks from senior officers current and visible
-P|Lead, coach and motivate the team in work with unit members, allied forces and higher command
-P|Support comrades and keep discipline under strain
-P|Recognize good work in learning command tasks from senior officers and deal with poor performance early
-N|Make the team aware of environmental duties, with attention to fuel spills, range damage and base waste
-N|Protect civilians, heritage and nature in training and operations
-N|Check waste sorting, spill kits and resource use while learning command tasks from senior officers
-G|Escalate breaches, fraud or harassment without delay
-G|Obey lawful orders and the law of armed conflict
-G|Make sure that instructions, permits and records of learning command tasks from senior officers are current and signed
-L|Turn department goals into daily targets for mission plans, orders and ready units
-L|Decide within own limits and escalate the rest with a proposal
-L|Spot risks to the plan early and agree a fallback
-K|Missions completed as ordered
-K|Overtime and material use against the standard
-K|Injuries and overdue safety actions in the team
+D01|Lead a platoon in training and on operations
+D02|Inspect soldiers, weapons and vehicles
+D03|Learn command tasks from senior officers
+D04|Prepare and give orders for the platoon
+D05|Plan routes, posts and communication for a task
+D06|Check rest, food, water and health of soldiers
+D07|Report the situation to the company commander
+D08|Review each task with the platoon and correct mistakes
+X01|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X02|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X03|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X04|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X05|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Overtime and material use against the standard
+K03|Injuries and overdue safety actions in the team
+K04|Results of the team within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders than in the period before
+K06|Feedback from unit members, allied forces and higher command
+K07|Team members with a current assessment and learning plan
 =0110-018|MGT|DEFE|0110-008;0110-009|0110-005;0110-012;0110-015|0110-019;0110-020;0110-011;0110-002
 O|To plan transport, stores and supplies for military units, so that mission plans, orders and ready units meet targets for service, cost and safety.
-D|Plan fuel, ammunition, food and transport for units
-D|Set up supply points and convoys
-D|Track stock and consumption during operations
-D|Advise superiors on military operations
-D|Monitor military equipment use
-D|Train military troops
-S|Own the safety plan of the area and its controls for weapons, live exercises and hostile action
-S|Expect teams to apply weapon, vehicle and range safety rules at all times
-S|Provide the people, equipment and time needed to work safely
-Q|Set and review standards for the area: doctrine, rules of engagement and readiness inspections
-Q|Require teams to reach the training standard and keep it by regular drills
-Q|Make quality a condition for every release, hand-over and payment
-V|Review missions completed as ordered with the team and remove obstacles
-V|Balance capacity, workload and stock against real demand
-V|Deliver mission plans, orders and ready units in full and on time
-C|Prepare and control the budget for fuel, ammunition and unit equipment
-C|Support teams to look after issued kit, fuel and ammunition
-C|Build a yearly savings plan and confirm the results with finance
-E|Set improvement goals to cut late intelligence and duplicated orders
-E|Require teams to review each exercise and use the lessons in the next
-E|Simplify steps, approvals and handovers around planning fuel, ammunition, food
-P|Build strong working relations with unit members, allied forces and higher command
-P|Expect teams to support comrades and keep discipline under strain
-P|Watch morale, workload and turnover, and act on the causes
-N|Set and follow environmental targets, with attention to fuel spills, range damage and base waste
-N|Expect teams to protect civilians, heritage and nature in training and operations
-N|Include energy, water, waste and community effects in decisions on purchases, layout and methods
-G|Keep the area compliant with law, standards and internal policy
-G|Expect teams to obey lawful orders and the law of armed conflict
-G|Close audit findings on time and prevent their return
-L|Set the direction and priorities for mission plans, orders and ready units
-L|Advise senior management on needs, options and consequences of tracking stock and consumption during operations
-L|Keep a risk register for the area, with owners and dates
-K|Missions completed as ordered
-K|Staff engagement and turnover
-K|Complaints and audit findings closed
+D01|Plan fuel, ammunition, food and transport for units
+D02|Set up supply points and convoys
+D03|Track stock and consumption during operations
+D04|Manage subcontractor activities, reviewing proposals, developing performance specifications, and serving as liaisons between subcontractors and organizations
+D05|Develop proposals that include documentation for estimates
+D06|Explain proposed solutions|The aim is to customers, management, or other interested parties through written proposals and oral presentations.
+D07|Perform managerial duties|Examples are hiring and training employees and overseeing facility needs or requirements.
+D08|Collaborate with other departments|Collaborate with other departments as necessary to meet customer requirements, to take advantage of sales opportunities or, in the case of shortages, to minimize negative impacts on a business.
+D09|Protect and control proprietary materials
+D10|Develop and implement technical project management tools|Examples are plans, schedules, and responsibility and compliance matrices.
+D11|Manage the logistical aspects of product life cycles|Examples are coordination or provisioning of samples, and the minimization of obsolescence.
+D12|Plan, organize, and execute logistics support activities|Examples are maintenance planning, repair analysis, and test equipment recommendations.
+D13|Participate in the assessment and review of design alternatives and design change proposal impacts
+D14|Direct and support the compilation and analysis of technical source data necessary for product development
+D15|Support the development of training materials and technical manuals
+X01|Military logistics|The operations of the supply and demand of goods and recources on military bases and during military operations on the field, the disruption of enemy supplies, cost analysis, equipment demands, and other military logistics activities.
+X02|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X03|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X04|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X05|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Direct availability and allocation of materials, supplies, and finished products
+C02|Redesign the movement of goods to maximize value and minimize costs
+C03|Perform system lifecycle cost analysis and develop component studies
+C04|@C1
+C05|@C2
+C06|@C3
+C07|@C4
+C08|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Stay informed of logistics technology advances and apply appropriate technology to improve logistics processes
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain and develop positive business relationships|Maintain and develop positive business relationships with a customer's key personnel involved in, or directly relevant to, a logistics activity.
+B02|Develop an understanding of customers' needs and take actions to ensure
+B03|Review logistics performance with customers|Review logistics performance with customers against targets, benchmarks, and service agreements.
+B04|@B1
+B05|@B2
+B06|@B3
+B07|@B4
+P01|Direct team activities, establishing task priorities, scheduling and tracking work assignments, providing guidance, and ensuring the availability of resources
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Report project plans, progress, and results
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Staff engagement and turnover
+K03|Complaints and audit findings closed
+K04|Results of the team within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders than in the period before
+K06|Feedback from unit members, allied forces and higher command
+K07|Team members with a current assessment and learning plan
 =0110-019|PRO|DEFE|0110-003;0110-016|0110-020;0310-012;0310-013|~No direct reports, guides assistants, juniors and project members
 O|To collect and assess information about threats for commanders, so that mission plans, orders and ready units meet professional standards and real needs.
-D|Collect and assess reports on threats
-D|Brief commanders on enemy strength and intent
-D|Protect sources and secret material
-D|Advise superiors on military operations
-D|Use geographic information systems
-D|Ensure information security
-S|Identify and reduce the risks of weapons, live exercises and hostile action in own work and advice
-S|Apply weapon, vehicle and range safety rules at all times
-S|Build safety and wellbeing into collecting and assessing reports on threats
-Q|Apply doctrine, rules of engagement and readiness inspections to every piece of work
-Q|Reach the training standard and keep it by regular drills
-Q|Review assumptions, data and sources before collecting and assessing reports on threats
-V|Track missions completed as ordered and warn early of delay
-V|Agree scope, dates and responsibilities before protecting sources and secret material
-V|Rank requests by value and urgency and keep requesters informed
-C|Manage fuel, ammunition and unit equipment within the approved limits
-C|Look after issued kit, fuel and ammunition
-C|Record hours and expenses accurately against the right work
-E|Remove late intelligence and duplicated orders from own work and from the process
-E|Review each exercise and use the lessons in the next
-E|Build on proven methods and past results when collecting and assessing reports on threats
-P|Build trust with unit members, allied forces and higher command
-P|Support comrades and keep discipline under strain
-P|Explain complex points of collecting and assessing reports on threats in plain words
-N|Consider long-term environmental and social effects, with attention to fuel spills, range damage and base waste
-N|Protect civilians, heritage and nature in training and operations
-N|Prefer digital meetings and records where quality allows
-G|Respect intellectual property, licences and sources used in protecting sources and secret material
-G|Obey lawful orders and the law of armed conflict
-G|Document advice and decisions so that they can be audited
-W|Follow standards and publications on doctrine, rules of engagement and readiness inspections
-W|Share lessons from protecting sources and secret material with the wider team
-K|Missions completed as ordered
-K|Errors or gaps found by reviewers
-K|Knowledge shared through guides, talks or coaching
+D01|Collect and assess reports on threats
+D02|Brief commanders on enemy strength and intent
+D03|Protect sources and secret material
+D04|Validate known intelligence with data from other sources
+D05|Gather, analyse, correlate, or evaluate information|Gather, analyse, correlate, or evaluate information from a variety of resources, such as law enforcement databases.
+D06|Analyse intelligence data to identify patterns and trends
+D07|Prepare comprehensive written reports, presentations, maps, or charts|The work is based on research, collection, and analysis of intelligence data.
+D08|Collaborate with representatives|Collaborate with representatives from other government and intelligence organizations to share information or coordinate intelligence activities.
+D09|Link or chart suspects to criminal organizations or events|The aim is to determine activities and interrelationships.
+D10|Establish criminal profiles to aid in connecting criminal organizations
+D11|Identify gaps in information
+D12|Predict future gang, organized crime, or terrorist activity|Use analyses of intelligence data.
+D13|Study activities relating|The aim is to narcotics, money laundering, gangs, auto theft rings, terrorism, or other national security threats.
+D14|Study the assets of criminal suspects to determine the flow of money
+D15|Conduct presentations of analytic findings
+D16|Develop defense plans or tactics|Use intelligence and other information.
+X01|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X02|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X03|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X04|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X05|Geographic information systems|The tools involved in geographical mapping and positioning, such as GPS (global positioning systems), GIS (geographical information systems), and RS (remote sensing).
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Design, use, or maintain databases and software applications|Examples are geographic information systems (GIS) mapping and artificial intelligence tools.
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Evaluate records of communications|Examples are telephone calls, to plot activity and determine the size and location of criminal groups and members.
+B02|Prepare plans to intercept foreign communications transmissions
+B03|Study communication code languages or foreign languages|The aim is to translate intelligence.
+B04|@B1
+B05|@B2
+B06|@B3
+B07|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Errors or gaps found by reviewers
+K03|Knowledge shared through guides, talks or coaching
+K04|Own results within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders in own work
+K06|Feedback from unit members, allied forces and higher command
+K07|Own assessment and learning plan kept current
 =0110-020|PRO|DEFE|0110-003;0110-016|0110-019;0110-018;0310-012|~No direct reports, guides assistants, juniors and project members
 O|To give religious care to members of the armed forces, giving sound advice and results that can be used by unit members, allied forces and higher command.
-D|Hold services for soldiers of the chaplain's faith and support all others
-D|Counsel soldiers and families in grief or stress
-D|Advise commanders on morale and ethics
-D|Advise superiors on military operations
-D|Monitor military equipment use
-D|Devise military tactics
-S|Identify and reduce the risks of weapons, live exercises and hostile action in own work and advice
-S|Apply weapon, vehicle and range safety rules at all times
-S|Build safety and wellbeing into counselling soldiers and families in grief or stress
-Q|Apply doctrine, rules of engagement and readiness inspections to every piece of work
-Q|Reach the training standard and keep it by regular drills
-Q|Keep evidence that supports each conclusion or decision in advising commanders on morale and ethics
-V|Deliver mission plans, orders and ready units at the agreed time and level of detail
-V|Agree scope, dates and responsibilities before holding services for soldiers of the chaplain's faith
-V|Break large tasks into stages with dates that can be checked
-C|Manage fuel, ammunition and unit equipment within the approved limits
-C|Look after issued kit, fuel and ammunition
-C|Use own and others' time where it adds most value
-E|Remove late intelligence and duplicated orders from own work and from the process
-E|Review each exercise and use the lessons in the next
-E|Build on proven methods and past results when counselling soldiers and families in grief or stress
-P|Build trust with unit members, allied forces and higher command
-P|Support comrades and keep discipline under strain
-P|Explain complex points of counselling soldiers and families in grief or stress in plain words
-N|Consider long-term environmental and social effects, with attention to fuel spills, range damage and base waste
-N|Protect civilians, heritage and nature in training and operations
-N|Raise resource and community effects early, when plans can still change
-G|Follow the ethics of the profession, the law and internal policy, also under pressure
-G|Obey lawful orders and the law of armed conflict
-G|Respect intellectual property, licences and sources used in advising commanders on morale and ethics
-W|Follow standards and publications on doctrine, rules of engagement and readiness inspections
-W|Share lessons from holding services for soldiers of the chaplain's faith with the wider team
-K|Missions completed as ordered
-K|Knowledge shared through guides, talks or coaching
-K|Work accepted at first review
+D01|Hold services for soldiers of the chaplain's faith and support all others
+D02|Counsel soldiers and families in grief or stress
+D03|Advise commanders on morale and ethics
+D04|Pray and promote spirituality
+D05|Prepare and deliver sermons or other talks
+D06|Read from sacred texts|Examples are the Bible, Torah, or Koran.
+D07|Organize and lead regular religious services
+D08|Instruct people who seek conversion to a particular faith
+D09|Share information about religious issues|This is done by writing articles, giving speeches, or teaching.
+D10|Counsel individuals or groups concerning their spiritual, emotional, or personal needs
+D11|Administer religious rites or ordinances
+D12|Prepare people for participation in religious ceremonies
+D13|Visit people in homes, hospitals, or prisons to provide them
+D14|Train leaders of church, community, or youth groups
+D15|Plan or lead religious education programs
+D16|Study and interpret religious laws, doctrines, or traditions
+X01|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X02|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X03|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X04|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X05|Military logistics|The operations of the supply and demand of goods and recources on military bases and during military operations on the field, the disruption of enemy supplies, cost analysis, equipment demands, and other military logistics activities.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Missions completed as ordered
+K02|Knowledge shared through guides, talks or coaching
+K03|Work accepted at first review
+K04|Own results within limits for doctrine, rules of engagement and readiness inspections
+K05|Lower loss from late intelligence and duplicated orders in own work
+K06|Feedback from unit members, allied forces and higher command
+K07|Own assessment and learning plan kept current

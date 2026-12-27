@@ -1,289 +1,623 @@
 =6310-001|EXE|AGRI|~Head of the household|6330-001;6114-002;6310-002|~No direct reports, guides helpers and new staff on the job
 O|To grow crops mainly to feed the household, meeting the needs of customers and colleagues on time.
-D|Plant, weed and harvest food crops
-D|Save seed and store grain
-D|Share labour with neighbours
-D|Harvest crop
-D|Manage crop production
-D|Cultivate crops for biomass
-S|Control the risks of hand tools, heat and snakes before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Stop work and report at once when saving seed cannot be done safely
-Q|Check own work against good seed, storage and safe food
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Follow the approved method when sharing labour with neighbours, and report any deviation
-V|Meet the daily target: months of food in store
-V|Prepare tools and materials early so that sharing labour with neighbours starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use seed, tools and family labour with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before saving seed
-E|Help to prevent late planting and storage loss
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to sharing labour with neighbours and try them with the team
-P|Work well with household members and neighbours
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help new colleagues to learn sharing labour with neighbours
-N|Limit environmental impact, with attention to soil fertility, burning and water
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after saving seed
-G|Carry the licences, permits or certificates required for saving seed
-G|Record treatments, withdrawal periods and sales
-G|Record sharing labour with neighbours truthfully, completely and on the same day
-W|Keep licences and skills for saving seed valid
-W|Train as a backup for a related task
-K|Months of food in store
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+D01|Plant, weed and harvest food crops
+D02|Save seed and store grain
+D03|Share labour with neighbours
+D04|Choose seed that suits soil and rain
+D05|Plant at the start of the rains
+D06|Mix crops to spread risk
+D07|Protect stores against weevils and damp
+D08|Keep soil covered and fertile
+X01|Crop production principles|Principles in growing crops, the natural cycle, nursing of nature, growth conditions and principles of organic and sustainable production. Quality criterias and requirements of seeds, plants and crop.
+X02|Plant harvest methods|The various methods, timing and equipment involved in harvesting different crops and plants.
+X03|Plant disease control|Types and features of diseases in plants and crops. Different kinds control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X04|Soil structure|Diversity of soil elements and types of soil in relation to plant growth.
+X05|Pest control in plants|Types and features of pests in plants and crops. Different kinds of pest control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Months of food in store
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for good seed, storage and safe food
+K05|Lower loss from late planting and storage loss in own work
+K06|Feedback from household members and neighbours
+K07|Own assessment and learning plan kept current
 =6310-002|EXE|AGRI|~Head of the household|6310-001;6114-002;6112-004|~No direct reports, guides helpers and new staff on the job
 O|To grow crops on land that rests between seasons, serving household members and neighbours reliably and with respect.
-D|Clear and plant resting land
-D|Mix crops on small plots
-D|Move plots so soil recovers
-D|Grow plants
-D|Harvest crop
-D|Store crops
-S|Control the risks of hand tools, heat and snakes before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Check tools, workplace and protective equipment before moving plots so soil recovers
-Q|Ask for clear instructions when good seed, storage and safe food are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Follow the approved method when moving plots so soil recovers, and report any deviation
-V|Deliver food crops for the household in the quantity and at the time agreed
-V|Prepare tools and materials early so that mixing crops on small plots starts on time
-V|Meet the daily target: months of food in store
-C|Use seed, tools and family labour with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Avoid damage and rework when moving plots so soil recovers
-E|Help to prevent late planting and storage loss
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for moving plots so soil recovers
-P|Work well with household members and neighbours
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help colleagues with clearing and planting resting land when their load is high
-N|Limit environmental impact, with attention to soil fertility, burning and water
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after moving plots so soil recovers
-G|Carry the licences, permits or certificates required for mixing crops on small plots
-G|Record treatments, withdrawal periods and sales
-G|Record moving plots so soil recovers truthfully, completely and on the same day
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for mixing crops on small plots valid
-K|Months of food in store
-K|Instructions and records followed when checked
-K|Useful improvement ideas put into practice
+D01|Clear and plant resting land
+D02|Mix crops on small plots
+D03|Move plots so soil recovers
+D04|Choose land with rested soil
+D05|Clear without uncontrolled fire
+D06|Plant several crops in one field
+D07|Leave trees and strips against erosion
+D08|Grow plants
+D09|Harvest crop
+D10|Store crops
+X01|Crop production principles|Principles in growing crops, the natural cycle, nursing of nature, growth conditions and principles of organic and sustainable production. Quality criterias and requirements of seeds, plants and crop.
+X02|Soil structure|Diversity of soil elements and types of soil in relation to plant growth.
+X03|Plant disease control|Types and features of diseases in plants and crops. Different kinds control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X04|Plant harvest methods|The various methods, timing and equipment involved in harvesting different crops and plants.
+X05|Pest control in plants|Types and features of pests in plants and crops. Different kinds of pest control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|Record when a plot must rest
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Months of food in store
+K02|Instructions and records followed when checked
+K03|Useful improvement ideas put into practice
+K04|Own results within limits for good seed, storage and safe food
+K05|Lower loss from late planting and storage loss in own work
+K06|Feedback from household members and neighbours
+K07|Own assessment and learning plan kept current
 =6320-001|EXE|AGRI|~Head of the household|6320-002;6340-002;6340-001|~No direct reports, guides helpers and new staff on the job
 O|To keep animals mainly for the needs of the household, right the first time, with little waste and no harm to people.
-D|Herd animals to grass and water
-D|Milk and treat animals
-D|Watch for theft and predators
-D|Milk animals
-D|Assist animal birth
-D|Provide nutrition to animals
-S|Control the risks of kicks, bites, disease and long walks before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Check tools, workplace and protective equipment before watching for theft and predators
-Q|Ask for clear instructions when animal health and clean milk are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Follow the approved method when watching for theft and predators, and report any deviation
-V|Meet the daily target: animals alive and producing
-V|Prepare tools and materials early so that milking and treating animals starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use feed, water and simple medicines with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before herding animals to grass and water
-E|Help to prevent lost animals and drought losses
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to herding animals to grass and water and try them with the team
-P|Work well with household members and animal health workers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help colleagues with herding animals to grass and water when their load is high
-N|Limit environmental impact, with attention to overgrazing, water points and manure
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after watching for theft and predators
-G|Carry the licences, permits or certificates required for milking and treating animals
-G|Record treatments, withdrawal periods and sales
-G|Record watching for theft and predators truthfully, completely and on the same day
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for milking and treating animals valid
-K|Animals alive and producing
-K|Rework, damage or complaints linked to watching for theft and predators
-K|Attendance and support to the team
+D01|Herd animals to grass and water
+D02|Milk and treat animals
+D03|Watch for theft and predators
+D04|Herd livestock to pastures|Herd livestock to pastures for grazing or to scales, trucks, or other enclosures.
+D05|Provide medical treatment|Examples are administering medications and vaccinations, or arrange for veterinarians to provide more extensive treatment.
+D06|Mark livestock to identify ownership and grade|Use brands, tags, paint, or tattoos.
+D07|Drive trucks, tractors, and other equipment to distribute feed to animals
+D08|Segregate animals according to weight, age, colour, and physical condition
+D09|Inspect, maintain, and repair equipment, machinery, buildings, pens, yards, and fences
+D10|Move equipment, poultry, or livestock from one location|The aim is to another, manually or using trucks or carts.
+D11|Clean stalls, pens, and equipment|Use disinfectant solutions, brushes, shovels, water hoses, or pumps.
+D12|Mix feed, additives, and medicines in prescribed portions
+D13|Shift animals between grazing areas to ensure|Shift animals between grazing areas to ensure that they have sufficient access to food.
+D14|Protect herds from predators|Use trained dogs.
+D15|Perform duties related to livestock reproduction|Examples are breeding animals within appropriate timeframes, performing artificial inseminations, and helping with animal births.
+D16|Patrol grazing lands on horseback or using all-terrain vehicles
+X01|Animal welfare|Universally recognized animal welfare needs as applied to species, situation and occupation.
+X02|Livestock species|Livestock species and relevant genetics.
+X03|Dairy animal production|The life cycles of the animal in relation to milk production and the technical and economical aspects of milk production.
+X04|Livestock feeding|Food given to domestic animals in the course of animal husbandry.
+X05|Animal nutrition|Aspects of how different animal species are fed and provided water. Different types of animal food, the quality criteria for animal food and methods to feed and give water to animals.
+S01|Examine animals to detect illness, injury, or disease, and to check physical characteristics|Examples are rate of weight gain.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|Order food for animals, and arrange for its delivery
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|Feed and water livestock and monitor food and water supplies
+C02|Maintain growth, feeding, production, and cost records
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Animals alive and producing
+K02|Rework, damage or complaints linked to watching for theft and predators
+K03|Attendance and support to the team
+K04|Own results within limits for animal health and clean milk
+K05|Lower loss from lost animals and drought losses in own work
+K06|Feedback from household members and animal health workers
+K07|Own assessment and learning plan kept current
 =6320-002|EXE|AGRI|~Head of the household|6320-001;6122-003;6122-002|~No direct reports, guides helpers and new staff on the job
 O|To keep a few birds mainly for home use, to the agreed standard, quantity and time.
-D|Feed and house a few birds
-D|Collect eggs and hatch chicks
-D|Protect birds from disease and predators
-S|Report injuries, near misses and unsafe conditions linked to kicks, bites, disease and long walks
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Stop work and report at once when protecting birds from disease and predators cannot be done safely
-Q|Check own work against animal health and clean milk
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Follow the approved method when protecting birds from disease and predators, and report any deviation
-V|Deliver milk, eggs, meat and healthy animals for the household in the quantity and at the time agreed
-V|Prepare tools and materials early so that collecting eggs starts on time
-V|Meet the daily target: animals alive and producing
-C|Use feed, water and simple medicines with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Avoid damage and rework when protecting birds from disease and predators
-E|Help to prevent lost animals and drought losses
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to feeding and house a few birds and try them with the team
-P|Work well with household members and animal health workers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help new colleagues to learn protecting birds from disease and predators
-N|Limit environmental impact, with attention to overgrazing, water points and manure
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after protecting birds from disease and predators
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for feeding and house a few birds
-W|Keep licences and skills for feeding and house a few birds valid
-W|Learn new tools and methods used in the trade
-K|Animals alive and producing
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+D01|Feed and house a few birds
+D02|Collect eggs and hatch chicks
+D03|Protect birds from disease and predators
+D04|Build safe night shelter
+D05|Feed kitchen scraps and grain
+D06|Vaccinate with help of the animal health worker
+D07|Brood chicks warm and dry
+D08|Sell or exchange birds and eggs
+X01|Animal nutrition|Aspects of how different animal species are fed and provided water. Different types of animal food, the quality criteria for animal food and methods to feed and give water to animals.
+X02|Livestock species|Livestock species and relevant genetics.
+X03|Quality criteria for livestock feed production|Quality assurance approaches, procedures and systems to allow for analysis of feeds and feed ingredients and determine their nutritional value. Evaluation of the functioning of a feed analysis laboratory and of its compliance to international standards.
+X04|Livestock farming systems|The allocation of farming resources in relation to livestock farming and husbandry systems.
+X05|Animal welfare|Universally recognized animal welfare needs as applied to species, situation and occupation.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Animals alive and producing
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for animal health and clean milk
+K05|Lower loss from lost animals and drought losses in own work
+K06|Feedback from household members and animal health workers
+K07|Own assessment and learning plan kept current
 =6330-001|EXE|AGRI|~Head of the household|6310-001;6130-002;6114-002|~No direct reports, guides helpers and new staff on the job
 O|To grow crops and keep animals mainly for home use, serving household members and neighbours reliably and with respect.
-D|Grow crops and keep animals together
-D|Use manure on fields
-D|Store food and feed for dry months
-D|Cultivate crops for biomass
-D|Manage crop production
-D|Harvest crop
-S|Control the risks of tools, animals and heat before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Check tools, workplace and protective equipment before growing crops
-Q|Ask for clear instructions when good seed, animal health and safe storage are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when using manure on fields
-V|Deliver crops and animals that feed the household in the quantity and at the time agreed
-V|Prepare tools and materials early so that storing food starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use seed, feed and family labour with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Avoid damage and rework when growing crops
-E|Help to prevent storage loss and unused manure
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for growing crops
-P|Work well with household members and neighbours
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help new colleagues to learn growing crops
-N|Limit environmental impact, with attention to manure use, trees and soil cover
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after growing crops
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for using manure on fields
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for storing food valid
-K|Harvest and animals kept through the year
-K|Injuries and unsafe acts: none, with near misses reported
-K|Rework, damage or complaints linked to using manure on fields
+D01|Grow crops and keep animals together
+D02|Use manure on fields
+D03|Store food and feed for dry months
+D04|Plan crops and animals for the whole year
+D05|Feed animals with crop residue
+D06|Vaccinate and treat animals in time
+D07|Collect rainwater and protect wells
+D08|Sell small surplus for household needs
+X01|Crop production principles|Principles in growing crops, the natural cycle, nursing of nature, growth conditions and principles of organic and sustainable production. Quality criterias and requirements of seeds, plants and crop.
+X02|Plant disease control|Types and features of diseases in plants and crops. Different kinds control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X03|Technical equipment for crop production|Methods for service, maintaining and adjusting of technical equipment, machines and instatallations used for crop production.
+X04|Pest control in plants|Types and features of pests in plants and crops. Different kinds of pest control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X05|Agroecology|The study and application of ecological and agronomic concepts and principles to agricultural production systems.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Harvest and animals kept through the year
+K02|Injuries and unsafe acts: none, with near misses reported
+K03|Rework, damage or complaints linked to using manure on fields
+K04|Own results within limits for good seed, animal health and safe storage
+K05|Lower loss from storage loss and unused manure in own work
+K06|Feedback from household members and neighbours
+K07|Own assessment and learning plan kept current
 =6340-001|EXE|AGRI|~Head of the household|6222-002;6340-002;6320-001|~No direct reports, guides helpers and new staff on the job
 O|To catch fish mainly to feed the household, serving household members and local leaders reliably and with respect.
-D|Catch fish with simple gear
-D|Clean, dry or smoke fish
-D|Repair nets and canoe
-D|Operate fish capture equipment
-D|Preserve fish products
-D|Handle fish products
-S|Control the risks of drowning, wild animals and poisonous plants before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Check tools, workplace and protective equipment before catching fish with simple gear
-Q|Ask for clear instructions when season rules, fresh catch and safe plants are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when catching fish with simple gear
-V|Meet the daily target: days of food gathered
-V|Prepare tools and materials early so that repairing nets and canoe starts on time
-V|Deliver fish, game and wild foods for the household in the quantity and at the time agreed
-C|Use nets, tools and time walked with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Avoid damage and rework when repairing nets and canoe
-E|Help to prevent empty trips and spoiled food
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for catching fish with simple gear
-P|Work well with household members and local leaders
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help colleagues with catching fish with simple gear when their load is high
-N|Limit environmental impact, with attention to breeding seasons, wild plants and forest cover
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after catching fish with simple gear
-G|Respect private and confidential matters seen at work
-G|Record treatments, withdrawal periods and sales
-G|Record repairing nets and canoe truthfully, completely and on the same day
-W|Keep licences and skills for catching fish with simple gear valid
-W|Train as a backup for a related task
-K|Days of food gathered
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+D01|Catch fish with simple gear
+D02|Clean, dry or smoke fish
+D03|Repair nets and canoe
+D04|Read tides, wind and fish movement
+D05|Repair and dry nets after use
+D06|Carry safety gear and go out in pairs
+D07|Return young fish to the water
+D08|Keep fish clean and in the shade
+X01|Fishing industry|The business model of the fishing industry, including recreational, subsistence and commercial fishing, and the harvesting, processing, and marketing sectors.
+X02|Fish anatomy|The study of the form or morphology of fish species.
+X03|Fishing gear|Identification of the different gear used in capture fisheries and their functional capacity.
+X04|Fish identification and classification|The processes which allow the identification and classification of fish.
+X05|Fish biology|The study of fish, shellfish or crustacean organisms, categorized into many specialized fields that cover their morphology, physiology, anatomy, behaviour, origins and distribution.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Days of food gathered
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for season rules, fresh catch and safe plants
+K05|Lower loss from empty trips and spoiled food in own work
+K06|Feedback from household members and local leaders
+K07|Own assessment and learning plan kept current
 =6340-002|EXE|AGRI|~Head of the household|6340-001;6224-001;6340-003|~No direct reports, guides helpers and new staff on the job
 O|To hunt mainly to feed the household, to the agreed standard, quantity and time.
-D|Track and hunt permitted animals
-D|Prepare and share meat
-D|Respect seasons and protected animals
-D|Hunt animals
-D|Dispose of dead animals
-S|Report injuries, near misses and unsafe conditions linked to drowning, wild animals and poisonous plants
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Check tools, workplace and protective equipment before tracking and hunting permitted animals
-Q|Check own work against season rules, fresh catch and safe plants
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Follow the approved method when tracking and hunting permitted animals, and report any deviation
-V|Meet the daily target: days of food gathered
-V|Prepare tools and materials early so that respecting seasons and protected animals starts on time
-V|Deliver fish, game and wild foods for the household in the quantity and at the time agreed
-C|Use nets, tools and time walked with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Avoid damage and rework when tracking and hunting permitted animals
-E|Help to prevent empty trips and spoiled food
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to preparing and sharing meat and try them with the team
-P|Work well with household members and local leaders
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help colleagues with preparing and sharing meat when their load is high
-N|Limit environmental impact, with attention to breeding seasons, wild plants and forest cover
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after tracking and hunting permitted animals
-G|Record preparing and sharing meat truthfully, completely and on the same day
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for preparing and sharing meat
-W|Learn new tools and methods used in the trade
-W|Keep licences and skills for respecting seasons and protected animals valid
-K|Days of food gathered
-K|Material and time used against the standard
-K|Work area found clean, safe and ready at inspection
+D01|Track and hunt permitted animals
+D02|Prepare and share meat
+D03|Respect seasons and protected animals
+D04|Read tracks, wind and animal behaviour
+D05|Set and check traps every day
+D06|Handle spear, bow or gun safely
+D07|Avoid protected and breeding animals
+D08|Use the whole animal
+X01|Wild game meat food safety requirements|The food safety management procedures and national requirements for wild game meat.
+X02|Animal hunting|The techniques, procedures and legislations concerning the hunting of animals such as wildlife and birds for the purpose of gaining food and animal products, recreation, trade and wildlife management.
+X03|Wildlife projects|Wildlife and animal conservation projects, which aim to protect and preserve ecosystems and habitats of a wide range of animals under threat from urbanisation.
+X04|Types of arrows|Arrows are selected for different purposes such as hunting a specific kind of animal or for target shooting.
+X05|Camouflage|The different kinds of materials and specialized clothing used for concealment of people, vehicles or other equipment.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Days of food gathered
+K02|Material and time used against the standard
+K03|Work area found clean, safe and ready at inspection
+K04|Own results within limits for season rules, fresh catch and safe plants
+K05|Lower loss from empty trips and spoiled food in own work
+K06|Feedback from household members and local leaders
+K07|Own assessment and learning plan kept current
 =6340-003|EXE|AGRI|~Head of the household|6340-002;6123-002;6224-001|~No direct reports, guides helpers and new staff on the job
 O|To collect wild foods, honey and medicines, with care for safety, quality and cost.
-D|Find wild fruit, honey and plants
-D|Tell safe from poisonous plants
-D|Harvest so that plants grow back
-S|Control the risks of drowning, wild animals and poisonous plants before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Check tools, workplace and protective equipment before harvesting so that plants grow back
-Q|Ask for clear instructions when season rules, fresh catch and safe plants are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Follow the approved method when harvesting so that plants grow back, and report any deviation
-V|Deliver fish, game and wild foods for the household in the quantity and at the time agreed
-V|Prepare tools and materials early so that telling safe from poisonous plants starts on time
-V|Meet the daily target: days of food gathered
-C|Use nets, tools and time walked with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before finding wild fruit, honey and plants
-E|Help to prevent empty trips and spoiled food
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for harvesting so that plants grow back
-P|Work well with household members and local leaders
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help new colleagues to learn harvesting so that plants grow back
-N|Limit environmental impact, with attention to breeding seasons, wild plants and forest cover
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after harvesting so that plants grow back
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for finding wild fruit, honey and plants
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for telling safe from poisonous plants valid
-K|Days of food gathered
-K|Rework, damage or complaints linked to harvesting so that plants grow back
-K|Attendance and support to the team
+D01|Find wild fruit, honey and plants
+D02|Tell safe from poisonous plants
+D03|Harvest so that plants grow back
+D04|Know seasons and places of wild foods
+D05|Test unknown plants never by eating
+D06|Leave roots and seed for regrowth
+D07|Clean, dry and store the harvest
+D08|Teach children which plants are poisonous
+X01|Plant harvest methods|The various methods, timing and equipment involved in harvesting different crops and plants.
+X02|Wild game meat food safety requirements|The food safety management procedures and national requirements for wild game meat.
+X03|Fruit and vegetable products|The offered fruit and vegetable products, their functionalities, properties and legal and regulatory requirements.
+X04|Wildlife|Undomesticated animal species, as well as all plants, fungi and other organisms that grow or live wild in an area without being introduced by humans.
+X05|Plant disease control|Types and features of diseases in plants and crops. Different kinds control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Days of food gathered
+K02|Rework, damage or complaints linked to harvesting so that plants grow back
+K03|Attendance and support to the team
+K04|Own results within limits for season rules, fresh catch and safe plants
+K05|Lower loss from empty trips and spoiled food in own work
+K06|Feedback from household members and local leaders
+K07|Own assessment and learning plan kept current

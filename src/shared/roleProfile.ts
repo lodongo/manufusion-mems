@@ -2,13 +2,21 @@
  * The profile of a universal role: its level, its technical classification, its objective, its responsibilities by
  * section, how its success is measured, and where it stands: reports to, works with, oversees.
  *
+ * Every responsibility has a code that never changes: role, section, number. 7233-018.03.02 is the second
+ * responsibility in section 03, Safety and health, of role 7233-018. Its guide goes one step further (roleGuide.ts):
+ * A assessment criteria, L learning, Q guided questions, E evidence, so 7233-018.03.02.A1 is its first criterion.
+ *
  * GitHub keeps profiles as text, one block for each role (backend/roleCatalog/profiles/{category}.txt):
  *
  *   =7233-018|EXE|MAIN|3122-031;1321-024|7233-019;7411-001|7233-019     code, level, classification, up, peers, down
  *   O|To install, align and fit machine parts ...                       objective
- *   D|Overhaul bearings, seals and couplings                            one responsibility, with the letter of its section
+ *   ~qual=alignment, clearance and test run|loss=...                    words of this role for its guides, where the subcategory does not fit
+ *   D02|Overhaul bearings, seals and couplings|Strip, clean ...         section, number, title, explanation
+ *   S01|@S1                                                             a responsibility kept in the library
  *
- * A place in the reporting line is a role code, or ~words where no role of the list fits.
+ * In the database one responsibility is the same text without its section: 02|title|explanation|flag. The flag says
+ * which library entry guides it, or = where a person wrote the explanation. A place in the reporting line is a role
+ * code, or ~words where no role of the list fits.
  */
 export const LEVELS: Record<string, { name: string; rank: number; about: string }> = {
     TRN: { name: 'Training and internship', rank: 0, about: 'Learns under guidance and is assessed' },
@@ -30,20 +38,46 @@ export const CLASSES: Record<string, string> = {
 };
 /** The sections of the responsibilities, in the order in which they are read. */
 export const SECTIONS: Record<string, string> = {
-    D: 'Key duties', S: 'Safety and health', Q: 'Quality', V: 'Delivery and quantity', C: 'Cost control', E: 'Efficiency and improvement', P: 'People and morale', N: 'Environment and sustainability', G: 'Compliance, records and ethics', L: 'Leadership, risk and strategy', W: 'Learning and growth', K: 'Measures of success',
+    D: 'Key duties', X: 'Technical expertise', S: 'Safety and health', Q: 'Quality', V: 'Delivery and quantity', C: 'Cost control', E: 'Efficiency and improvement', T: 'Tools, technology and information', R: 'Problem solving, risk and decisions', B: 'Customers, partners and communication', P: 'People and morale', N: 'Environment and sustainability', G: 'Compliance, records and ethics', L: 'Leadership and strategy', W: 'Learning and growth', K: 'Measures of success',
 };
+/** The number of a section inside a code. Fixed for good: a new section takes the next number. */
+export const SECTION_NO: Record<string, string> = { D: '01', X: '02', S: '03', Q: '04', V: '05', C: '06', E: '07', T: '08', R: '09', B: '10', P: '11', N: '12', G: '13', L: '14', W: '15', K: '16' };
+export const MAX_DUTIES = 30;
+export const two = (n: number) => String(n).padStart(2, '0');
+export const dutyCode = (role: string, k: string, n: number) => `${role}.${SECTION_NO[k]}.${two(n)}`;
 export const MIN_SECTIONS = 5;
 export const TIES = { up: 'Reports to', peer: 'Works with', down: 'Oversees' } as const;
 export type Tie = keyof typeof TIES;
-export interface RoleProfile { level: string; cls: string; objective: string; parts: Record<string, string[]>; up: string[]; peer: string[]; down: string[] }
+/** What proves and builds the ability to carry one responsibility. */
+export interface Guide { a: string[]; l: string[]; q: string[]; e: string[] }
+export const GUIDE: Record<keyof Guide, { name: string; letter: string; least: number }> = { a: { name: 'Assessment criteria', letter: 'A', least: 5 }, l: { name: 'Learning', letter: 'L', least: 2 }, q: { name: 'Guided questions', letter: 'Q', least: 2 }, e: { name: 'Evidence', letter: 'E', least: 2 } };
+export const GUIDE_KEYS = Object.keys(GUIDE) as Array<keyof Guide>;
+/** How well a person meets one criterion. */
+export const SCALE = ['Not yet', 'With guidance', 'Alone', 'Can teach others'];
+export interface RoleProfile {
+    level: string; cls: string; objective: string; parts: Record<string, string[]>; up: string[]; peer: string[]; down: string[];
+    /** Words of this role for its guides. */ words?: Record<string, string>;
+    /** Guides written for one responsibility, by section letter and number. */ guides?: Record<string, Guide>;
+    /** The highest number ever given in a section, where it is above the ones in use. Numbers are not used twice. */ last?: Record<string, number>;
+}
+export interface Duty { n: number; title: string; detail: string; flag: string }
+/** One responsibility as it is shown. `raw` is the stored text, sent back untouched where nobody changed it. */
+export interface DutyView { n: number; code: string; title: string; detail: string; raw: string; own?: Guide }
 /** A place in the reporting line with its name. The code is empty where words were given. */
 export interface TiePlace { code: string; name: string }
-export type ProfileView = Omit<RoleProfile, Tie> & Record<Tie, TiePlace[]>;
+export type ProfileView = Omit<RoleProfile, Tie | 'parts' | 'guides'> & Record<Tie, TiePlace[]> & { parts: Record<string, DutyView[]> };
 
 const own = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
 export const levelName = (k: string | undefined) => (k && own(LEVELS, k) ? LEVELS[k].name : '');
 export const className = (k: string | undefined) => (k && own(CLASSES, k) ? CLASSES[k] : '');
 export const sectionsOf = (p: Pick<RoleProfile, 'parts'>) => Object.keys(SECTIONS).filter((k) => p.parts[k]?.length);
+/** Reads one stored responsibility. Text without a number takes its place in the list. */
+export function readDuty(s: string, at: number): Duty {
+    const m = /^(\d{2,3})\|(.*)$/.exec(s); if (!m) return { n: at + 1, title: s, detail: '', flag: '' };
+    const [title, detail = '', flag = ''] = m[2].split('|'); return title.startsWith('@') ? { n: Number(m[1]), title: '', detail: '', flag: title } : { n: Number(m[1]), title, detail, flag };
+}
+export const writeDuty = (d: Duty) => (!d.title ? `${two(d.n)}|${d.flag}` : `${two(d.n)}|${d.title}${d.flag ? `|${d.detail}|${d.flag}` : d.detail ? `|${d.detail}` : ''}`);
+export const dutiesOf = (p: Pick<RoleProfile, 'parts'>, k: string) => (p.parts[k] ?? []).map(readDuty);
 const ties = (s: string) => s.split(';').filter(Boolean);
 export const isTie = (s: string) => /^\d{4}-(\d{3}|X\d{2,3})$/.test(s) || (s.startsWith('~') && s.length > 3);
 
@@ -54,24 +88,50 @@ export function parseProfiles(text: string): Array<[string, RoleProfile]> {
         if (!l) return;
         const bad = () => new Error(`Role profiles, line ${i + 1} is not readable.`);
         if (l[0] === '=') { const [code, level, cls, up, peer, down] = l.slice(1).split('|'); if (!/^\d{4}-\d{3}$/.test(code) || !own(LEVELS, level) || !own(CLASSES, cls) || down === undefined) throw bad(); p = { level, cls, objective: '', parts: {}, up: ties(up), peer: ties(peer), down: ties(down) }; out.push([code, p]); return; }
-        const k = l[0], t = l.slice(2); if (!p || l[1] !== '|' || !t) throw bad();
-        if (k === 'O') p.objective = t; else if (own(SECTIONS, k)) (p.parts[k] ??= []).push(t); else throw bad();
+        if (!p) throw bad();
+        if (l[0] === '~') { p.words = Object.fromEntries(l.slice(1).split('|').map((x) => x.split('=') as [string, string])); return; }
+        if (l.startsWith('O|')) { p.objective = l.slice(2); return; }
+        if (!own(SECTIONS, l[0]) || !/^.\d{2,3}\|./.test(l)) throw bad(); (p.parts[l[0]] ??= []).push(l.slice(1));
     });
     return out;
 }
 const txt = (v: unknown, n: number) => String(v ?? '').replace(/[\u0000-\u001F\u007F|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+/** A guide that a person wrote, checked: enough criteria, learning, questions and evidence. */
+export function cleanGuide(raw: unknown, about: string): Guide {
+    const o = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+    return Object.fromEntries(GUIDE_KEYS.map((k) => {
+        const l = Array.from(new Set((Array.isArray(o[k]) ? (o[k] as unknown[]) : []).map((x) => txt(x, 300)).filter(Boolean)));
+        if (l.length < GUIDE[k].least) throw new Error(`${about}: give at least ${GUIDE[k].least} lines for ${GUIDE[k].name.toLowerCase()}.`);
+        if (l.length > 15) throw new Error(`${about}: keep ${GUIDE[k].name.toLowerCase()} to 15 lines.`);
+        if (l.some((x) => x.length < 8)) throw new Error(`${about}: each line of ${GUIDE[k].name.toLowerCase()} needs at least 8 characters.`);
+        return [k, l];
+    })) as unknown as Guide;
+}
 /** What a person typed for a profile, checked. `known` gives the level of a role that may be named. */
-export function cleanProfile(raw: unknown, code: string, known: (c: string) => { name: string; level: string } | null): RoleProfile {
+export function cleanProfile(raw: unknown, code: string, known: (c: string) => { name: string; level: string } | null, before: RoleProfile | null = null): RoleProfile {
     const o = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>, level = txt(o.level, 3), cls = txt(o.cls, 4), objective = txt(o.objective, 600), given = (o.parts && typeof o.parts === 'object' ? o.parts : {}) as Record<string, unknown>;
     if (!own(LEVELS, level)) throw new Error('Choose the level.');
     if (!own(CLASSES, cls)) throw new Error('Choose the technical classification.');
     if (objective.length < 20) throw new Error('Describe the objective in at least 20 characters.');
-    const parts: Record<string, string[]> = {};
+    const parts: Record<string, string[]> = {}, guides: Record<string, Guide> = {}, last: Record<string, number> = {};
     for (const k of Object.keys(SECTIONS)) {
-        const l = Array.from(new Set((Array.isArray(given[k]) ? (given[k] as unknown[]) : []).map((x) => txt(x, 260)).filter((x) => x.length > 0)));
-        if (l.length > 15) throw new Error(`${SECTIONS[k]}: keep it to 15 lines.`);
-        if (l.some((x) => x.length < 5)) throw new Error(`${SECTIONS[k]}: each line needs at least 5 characters.`);
-        if (l.length) parts[k] = l;
+        const l = (Array.isArray(given[k]) ? (given[k] as unknown[]) : []).slice(0, MAX_DUTIES + 1), was = before ? dutiesOf(before, k) : [], used = new Set<number>(), out: Duty[] = [], names = new Set<string>(); let top = Math.max(0, before?.last?.[k] ?? 0, ...was.map((x) => x.n));
+        if (l.length > MAX_DUTIES) throw new Error(`${SECTIONS[k]}: keep it to ${MAX_DUTIES} responsibilities.`);
+        for (const x of l) {
+            const v = (x && typeof x === 'object' ? x : { title: x }) as Record<string, unknown>, raw = typeof v.raw === 'string' && v.raw ? readDuty(String(v.raw).slice(0, 1200), 0) : null, title = txt(v.title, 260), detail = txt(v.detail, 700);
+            if (!title && !raw) continue;
+            const flag = raw && /^@[A-Z][A-Z0-9]{1,4}$/.test(raw.flag) ? raw.flag : '';
+            // Untouched text comes back as it was stored, so that it keeps following the library.
+            const d: Duty = raw && !title ? { n: 0, title: txt(raw.title, 260), detail: txt(raw.detail, 700), flag: flag || (raw.flag === '=' ? '=' : '') } : { n: 0, title, detail, flag: flag || (detail ? '=' : '') };
+            if (!d.title && !flag) continue;
+            if (d.title && d.title.length < 5) throw new Error(`${SECTIONS[k]}: each responsibility needs at least 5 characters.`);
+            const id = (d.title || flag).toLowerCase(); if (names.has(id)) throw new Error(`${SECTIONS[k]}: “${d.title || flag}” is there twice.`); names.add(id);
+            const n = Number(v.n) || 0; if (n && was.some((y) => y.n === n) && !used.has(n)) { d.n = n; used.add(n); }
+            if (v.own && typeof v.own === 'object') { const g = cleanGuide(v.own, d.title || SECTIONS[k]); if (!d.n) d.n = ++top; guides[`${k}${two(d.n)}`] = g; } else if (!d.n) d.n = ++top;
+            out.push(d);
+        }
+        if (out.length) parts[k] = out.map(writeDuty);
+        if (top > Math.max(0, ...out.map((d) => d.n))) last[k] = top;
     }
     if (!parts.D) throw new Error('Give the key duties.');
     if (Object.keys(parts).filter((k) => k !== 'K').length < MIN_SECTIONS) throw new Error(`Fill at least ${MIN_SECTIONS} sections of responsibilities.`);
@@ -92,7 +152,10 @@ export function cleanProfile(raw: unknown, code: string, known: (c: string) => {
     const up = line('up', 3), peer = line('peer', 8), down = line('down', 10);
     if (!up.length) throw new Error('Give whom this role reports to.');
     if (up.some((c) => c[0] !== '~' && down.includes(c))) throw new Error('A role cannot both lead and report to the same role.');
-    return { level, cls, objective, parts, up, peer, down };
+    return { level, cls, objective, parts, up, peer, down, ...(before?.words ? { words: before.words } : {}), ...(Object.keys(guides).length ? { guides } : {}), ...(Object.keys(last).length ? { last } : {}) };
 }
-/** The same profile with names in its reporting line. */
-export const viewProfile = (p: RoleProfile, name: (c: string) => string): ProfileView => { const l = (x: string[]) => x.map((c) => (c[0] === '~' ? { code: '', name: c.slice(1) } : { code: c, name: name(c) })); return { level: p.level, cls: p.cls, objective: p.objective, parts: p.parts, up: l(p.up), peer: l(p.peer), down: l(p.down) }; };
+/** The same profile with names in its reporting line and the texts of the library in place. `say` is `dutyText` of roleGuide.ts. */
+export const viewProfile = (code: string, p: RoleProfile, name: (c: string) => string, say: (k: string, d: Duty) => { title: string; detail: string }): ProfileView => {
+    const l = (x: string[]) => x.map((c) => (c[0] === '~' ? { code: '', name: c.slice(1) } : { code: c, name: name(c) }));
+    return { level: p.level, cls: p.cls, objective: p.objective, parts: Object.fromEntries(sectionsOf(p).map((k) => [k, dutiesOf(p, k).map((d) => { const g = p.guides?.[`${k}${two(d.n)}`]; return { n: d.n, code: dutyCode(code, k, d.n), ...say(k, d), raw: writeDuty(d), ...(g ? { own: g } : {}) }; })])), up: l(p.up), peer: l(p.peer), down: l(p.down) };
+};

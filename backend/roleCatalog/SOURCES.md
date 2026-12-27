@@ -8,12 +8,24 @@ Lines: `code|name|work area|education 1-4|L licence, H hazardous|reference|other
 A code is never changed, removed or used again. New roles take the next number of their subcategory.
 Education follows the ISCO skill level. Hazard marks follow the kinds of work in ILO Recommendation 190; national law decides.
 
+Groups that ISCO-08 names only by what is left over carry a name of what they hold, such as 3119 Production, commissioning and automation technicians. The code is the ISCO-08 code.
+
 ## Profiles (`profiles/{category}.txt`)
 
-- Key duties, and part of the other sections: skills that ESCO lists for the role, shortened and sorted into sections by MEMS. The sorting, levels, classifications and reporting lines are not part of ESCO.
-- Duties of roles marked `mems`, and the lines on output, hazards, quality, cost, losses, environment and people of each subcategory, classification and kind of goods: written by MEMS.
+- Responsibilities and technical expertise of roles with a reference id: skills and knowledge that ESCO lists for the role, with their descriptions, sorted into sections, shortened and put into one spelling by MEMS.
+- Responsibilities of roles marked `mems`: key duties written by MEMS, and task statements of the closest occupation in the O*NET 31.1 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET is a trademark of USDOL/ETA. MEMS has modified this information: titles were shortened, spelling changed and tasks bound to one country left out. USDOL/ETA has not approved, endorsed or tested these modifications. Their technical expertise is taken from the closest ESCO roles.
+- Duties about kinds of goods, school subjects and close neighbours of a subcategory: written by MEMS.
 - Levels follow the usual career streams of job architecture: support, professional, supervisory, managerial and executive, placed by the major group of ISCO-08 and the title.
 - Reporting lines: the usual chain of each field, refined by how many duties two roles share. They are a starting point; the real line of an organization is in its job roles.
 
-Blocks: `=code|level|classification|reports to|works with|oversees`, then `O|objective` and one line for each responsibility with the letter of its section (see `src/shared/roleProfile.ts`). `~words` stands where no role of the list fits.
+Blocks: `=code|level|classification|reports to|works with|oversees`, then `O|objective`, `~word=text` where the words of the subcategory do not fit, and one line for each responsibility: section letter and number, title, explanation (see `src/shared/roleProfile.ts`). `~words` stands where no role of the list fits. `S01|@S1` takes its text from the library.
+
+Codes: role, section, number, then the guide. `7233-018.03.02.A1` is the first assessment criterion of the second responsibility in section 03 of role 7233-018. **A number is never changed or used again.** A new responsibility takes the next number of its section, also when an older one is taken out.
+
+## Library (`library/{kind}.txt`)
+
+Written by MEMS: assessment criteria, learning, guided questions and evidence for 32 kinds of duty and 51 responsibilities that every role shares, what each group of levels adds, the guide for technical expertise, one line for each section of the 35 technical classifications, and the hazards, quality, cost, losses, environment and people of each subcategory. `src/shared/roleGuide.ts` puts the guide of a responsibility together from them.
+
+These texts are a sound starting point for assessors, not a certified standard. Where the law or a licensing body sets criteria for an occupation, those come first.
+
 A change here reaches every organization with the next release. What MEMS Admin changed stays, and the new text waits beside it.

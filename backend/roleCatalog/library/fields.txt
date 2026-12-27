@@ -1,0 +1,280 @@
+=GOVN|Leadership and governance
+S|Review safety and wellbeing results at every leadership meeting|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Ask customers directly how the organization performs, and act on the answers|This keeps results in line with {qual}, whoever does the work.
+C|Protect cash flow, margins and return on invested capital|This keeps {cost} under control without harm to safety or quality.
+E|Remove layers, reports and meetings that add no value|This helps to remove {loss} for good.
+P|Set the tone for respect and fair treatment by personal example|This builds trust with {ppl} and keeps the team strong.
+N|Tie part of leadership goals to energy, waste and community results|This keeps the effects of {env} as small as possible.
+G|Keep board papers, delegations and decisions complete and open to review|This keeps the work lawful, traceable and open to review.
+=STRA|Strategy and policy
+S|Check how each policy or plan affects the safety of people|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Support every recommendation with evidence, sources and stated limits|This keeps results in line with {qual}, whoever does the work.
+C|Estimate the full cost and expected benefit of each option|This keeps {cost} under control without harm to safety or quality.
+E|Close or merge initiatives that no longer serve the plan|This helps to remove {loss} for good.
+P|Consult those affected early and show how their views were used|This builds trust with {ppl} and keeps the team strong.
+N|Test plans against climate, resource and social risks|This keeps the effects of {env} as small as possible.
+G|Keep consultations, versions and approvals traceable|This keeps the work lawful, traceable and open to review.
+=PROJ|Projects and programmes
+S|Include safety reviews at each stage and before hand-over|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Agree acceptance criteria before work starts and sign off against them|This keeps results in line with {qual}, whoever does the work.
+C|Compare earned progress with money spent and forecast the final cost|This keeps {cost} under control without harm to safety or quality.
+E|Use lessons from finished projects in new plans|This helps to remove {loss} for good.
+P|Keep sponsors, users and team informed through short, regular reviews|This builds trust with {ppl} and keeps the team strong.
+N|Plan site clearance, reuse and disposal as part of the project|This keeps the effects of {env} as small as possible.
+G|Control scope changes through written approval|This keeps the work lawful, traceable and open to review.
+=AUDI|Audit and assurance
+S|Include safety and business continuity risks in audit and risk work|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Base each finding on sufficient, relevant and verified evidence|This keeps results in line with {qual}, whoever does the work.
+C|Point out losses, leakage and controls that cost more than they protect|This keeps {cost} under control without harm to safety or quality.
+E|Use data analysis to test whole populations in place of small samples|This helps to remove {loss} for good.
+P|Discuss findings openly with owners before the report is issued|This builds trust with {ppl} and keeps the team strong.
+N|Check that sustainability claims and data can be proven|This keeps the effects of {env} as small as possible.
+G|Stay independent, objective and free of conflicts of interest|This keeps the work lawful, traceable and open to review.
+=FINA|Finance and accounting
+S|Protect cash, cheques, passwords and staff who handle them|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Reconcile balances and clear unexplained items promptly|This keeps results in line with {qual}, whoever does the work.
+C|Warn early of overspending, late collections and idle cash|This keeps {cost} under control without harm to safety or quality.
+E|Automate matching, posting and reports where controls allow|This helps to remove {loss} for good.
+P|Help managers without a finance background to understand their numbers|This builds trust with {ppl} and keeps the team strong.
+N|Give decision makers the cost of energy, waste and carbon|This keeps the effects of {env} as small as possible.
+G|Separate the duties of requesting, approving, paying and recording|This keeps the work lawful, traceable and open to review.
+=PEOP|People and training
+S|Support wellbeing, safe working hours and return to work after illness|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Use fair, job-related criteria that can be explained to every candidate|This keeps results in line with {qual}, whoever does the work.
+C|Watch the cost of turnover, absence and overtime|This keeps {cost} under control without harm to safety or quality.
+E|Give employees self-service for simple requests|This helps to remove {loss} for good.
+P|Act as a trusted and neutral contact for employees and managers|This builds trust with {ppl} and keeps the team strong.
+N|Promote responsible commuting, travel and paperless staff files|This keeps the effects of {env} as small as possible.
+G|Protect personal data and apply labour law equally to everyone|This keeps the work lawful, traceable and open to review.
+=LEGA|Legal and compliance
+S|Handle threats, confidential files and difficult parties with care|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Check citations, dates, parties and wording before signature|This keeps results in line with {qual}, whoever does the work.
+C|Weigh legal cost against the value at stake and seek settlement where sensible|This keeps {cost} under control without harm to safety or quality.
+E|Keep clause libraries and precedents ready for use|This helps to remove {loss} for good.
+P|Explain rights and obligations in language that people understand|This builds trust with {ppl} and keeps the team strong.
+N|Watch new environmental and human rights duties|This keeps the effects of {env} as small as possible.
+G|Protect legal privilege and meet every filing date|This keeps the work lawful, traceable and open to review.
+=PROC|Procurement
+S|Require safe products, safe delivery and safe contractors in every purchase|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Buy against clear specifications and check supplier evidence|This keeps results in line with {qual}, whoever does the work.
+C|Compare total cost of ownership, not only the quoted price|This keeps {cost} under control without harm to safety or quality.
+E|Use rate contracts and combined orders for repeated needs|This helps to remove {loss} for good.
+P|Treat suppliers equally and give clear reasons for decisions|This builds trust with {ppl} and keeps the team strong.
+N|Prefer durable, repairable and responsibly sourced goods|This keeps the effects of {env} as small as possible.
+G|Keep competition, evaluation and approval records complete|This keeps the work lawful, traceable and open to review.
+=SUPP|Supply chain and logistics
+S|Keep people and moving equipment apart in yards, docks and aisles|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Protect goods from damage, mix-up and expiry until hand-over|This keeps results in line with {qual}, whoever does the work.
+C|Cut freight, storage and damage cost per unit moved|This keeps {cost} under control without harm to safety or quality.
+E|Combine loads and avoid handling goods twice|This helps to remove {loss} for good.
+P|Agree cut-off times with suppliers, stores and customers and keep to them|This builds trust with {ppl} and keeps the team strong.
+N|Reduce empty distance, packaging and fuel per load|This keeps the effects of {env} as small as possible.
+G|Match every movement of goods with a document on the same day|This keeps the work lawful, traceable and open to review.
+=COMM|Commercial and marketing
+S|Make sure that products and events are safe for customers|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Promise only what the product and the organization can deliver|This keeps results in line with {qual}, whoever does the work.
+C|Protect margin when agreeing discounts and terms|This keeps {cost} under control without harm to safety or quality.
+E|Focus time on the customers and channels with the best return|This helps to remove {loss} for good.
+P|Treat every customer fairly and follow up after the sale|This builds trust with {ppl} and keeps the team strong.
+N|Make only environmental claims that can be proven|This keeps the effects of {env} as small as possible.
+G|Respect consumer law, consent and customer data|This keeps the work lawful, traceable and open to review.
+=CUST|Customer service
+S|Stay calm with upset people and call for help when needed|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Solve the cause of a complaint, not only the case|This keeps results in line with {qual}, whoever does the work.
+C|Offer refunds and goodwill within approved limits|This keeps {cost} under control without harm to safety or quality.
+E|Keep answers to common questions correct and easy to find|This helps to remove {loss} for good.
+P|Show patience and respect in every contact|This builds trust with {ppl} and keeps the team strong.
+N|Guide customers to digital and low-waste options|This keeps the effects of {env} as small as possible.
+G|Check identity before giving personal information|This keeps the work lawful, traceable and open to review.
+=ADMI|Administration and records
+S|Report faulty sockets, blocked exits and poor lighting|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Proofread names, dates and figures before sending|This keeps results in line with {qual}, whoever does the work.
+C|Order supplies against real use and compare prices|This keeps {cost} under control without harm to safety or quality.
+E|Keep shared folders, forms and calendars simple and current|This helps to remove {loss} for good.
+P|Answer requests politely, even when the answer is no|This builds trust with {ppl} and keeps the team strong.
+N|Reduce printing and reuse office supplies|This keeps the effects of {env} as small as possible.
+G|Lock away confidential papers and screens when leaving the desk|This keeps the work lawful, traceable and open to review.
+=TECH|Technology and data
+S|Protect people from harm caused by system failure or unsafe automation|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Test changes in a separate environment before release|This keeps results in line with {qual}, whoever does the work.
+C|Switch off unused licences, servers and storage|This keeps {cost} under control without harm to safety or quality.
+E|Automate repeated steps and watch systems for early warning|This helps to remove {loss} for good.
+P|Explain technical matters without jargon and respect users' time|This builds trust with {ppl} and keeps the team strong.
+N|Extend device life and choose energy-efficient computing|This keeps the effects of {env} as small as possible.
+G|Apply least-privilege access and log every important change|This keeps the work lawful, traceable and open to review.
+=ENGI|Engineering and design
+S|Design hazards out before relying on guards or warnings|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Have calculations and drawings checked by a second competent person|This keeps results in line with {qual}, whoever does the work.
+C|Choose designs with the lowest cost over the full life|This keeps {cost} under control without harm to safety or quality.
+E|Standardize parts and designs to cut variety and lead time|This helps to remove {loss} for good.
+P|Listen to those who will build, run and repair the design|This builds trust with {ppl} and keeps the team strong.
+N|Design for energy efficiency, long life and recovery of materials|This keeps the effects of {env} as small as possible.
+G|Keep revisions, approvals and design reasons traceable|This keeps the work lawful, traceable and open to review.
+=MAIN|Maintenance and reliability
+S|Isolate, lock, tag and prove zero energy before opening equipment|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Test equipment after repair and hand it over with the operator|This keeps results in line with {qual}, whoever does the work.
+C|Weigh repair against replacement and avoid rush purchases of spares|This keeps {cost} under control without harm to safety or quality.
+E|Remove the root cause so that the same failure does not return|This helps to remove {loss} for good.
+P|Teach operators basic care and early signs of failure|This builds trust with {ppl} and keeps the team strong.
+N|Stop leaks of oil, steam, air and water as soon as they are found|This keeps the effects of {env} as small as possible.
+G|Close work orders with cause, time, parts and readings|This keeps the work lawful, traceable and open to review.
+=OPER|Production operations
+S|Never bypass guards, interlocks or emergency stops|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Stop and call for help when product or process leaves its limits|This keeps results in line with {qual}, whoever does the work.
+C|Keep yield high and give away no more material than needed|This keeps {cost} under control without harm to safety or quality.
+E|Reduce changeover time, minor stops and speed loss|This helps to remove {loss} for good.
+P|Hand over openly to the next shift and help colleagues on the line|This builds trust with {ppl} and keeps the team strong.
+N|Cut water, steam, air and power used per unit made|This keeps the effects of {env} as small as possible.
+G|Fill in batch, output and stoppage records during the shift|This keeps the work lawful, traceable and open to review.
+=QUAL|Quality and inspection
+S|Hold unsafe goods at once, whatever the pressure to release|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Use calibrated gauges and agreed samples for each decision|This keeps results in line with {qual}, whoever does the work.
+C|Show the cost of poor quality and where it arises|This keeps {cost} under control without harm to safety or quality.
+E|Move from finding defects to preventing them|This helps to remove {loss} for good.
+P|Report defects with facts and without blame|This builds trust with {ppl} and keeps the team strong.
+N|Favour rework or reuse over scrap where safety allows|This keeps the effects of {env} as small as possible.
+G|Keep inspection and release records traceable to batch and person|This keeps the work lawful, traceable and open to review.
+=SAFE|Safety, health and environment
+S|Prefer removal of a hazard to reliance on protective equipment|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Verify on site that closed actions really work|This keeps results in line with {qual}, whoever does the work.
+C|Show the cost of incidents avoided and of controls proposed|This keeps {cost} under control without harm to safety or quality.
+E|Focus inspections on the highest risks and repeated causes|This helps to remove {loss} for good.
+P|Involve workers in finding hazards and choosing controls|This builds trust with {ppl} and keeps the team strong.
+N|Prevent pollution at the source and be ready for spills|This keeps the effects of {env} as small as possible.
+G|Report notifiable events to the authority on time|This keeps the work lawful, traceable and open to review.
+=SECU|Security and emergency services
+S|Plan routes, backup and communication before entering danger|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Write clear, factual and timely incident reports|This keeps results in line with {qual}, whoever does the work.
+C|Protect vehicles, radios and equipment from loss and damage|This keeps {cost} under control without harm to safety or quality.
+E|Place people where incidents are most likely|This helps to remove {loss} for good.
+P|Use calm words first and treat all people with dignity|This builds trust with {ppl} and keeps the team strong.
+N|Protect public land, water and wildlife while on duty|This keeps the effects of {env} as small as possible.
+G|Use force and search powers only within the law|This keeps the work lawful, traceable and open to review.
+=DEFE|Defence
+S|Apply weapon, vehicle and range safety rules at all times|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Reach the training standard and keep it by regular drills|This keeps results in line with {qual}, whoever does the work.
+C|Look after issued kit, fuel and ammunition|This keeps {cost} under control without harm to safety or quality.
+E|Review each exercise and use the lessons in the next|This helps to remove {loss} for good.
+P|Support comrades and keep discipline under strain|This builds trust with {ppl} and keeps the team strong.
+N|Protect civilians, heritage and nature in training and operations|This keeps the effects of {env} as small as possible.
+G|Obey lawful orders and the law of armed conflict|This keeps the work lawful, traceable and open to review.
+=CONS|Construction
+S|Use scaffolds, trench support and edge protection that have been inspected|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Cover up work only after inspection|This keeps results in line with {qual}, whoever does the work.
+C|Measure material loss on site and protect stored goods from weather|This keeps {cost} under control without harm to safety or quality.
+E|Line up materials, tools and trades before starting|This helps to remove {loss} for good.
+P|Coordinate with other trades and keep neighbours informed|This builds trust with {ppl} and keeps the team strong.
+N|Reuse formwork, soil and offcuts, and control dust and run-off|This keeps the effects of {env} as small as possible.
+G|Keep site diary, test results and permits up to date|This keeps the work lawful, traceable and open to review.
+=UTIL|Energy, water and utilities
+S|Follow switching, pressure and chemical handling rules without exception|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Keep supply within limits for pressure, temperature and purity|This keeps results in line with {qual}, whoever does the work.
+C|Track fuel, power and chemical use per unit supplied|This keeps {cost} under control without harm to safety or quality.
+E|Run the best combination of equipment for the load|This helps to remove {loss} for good.
+P|Warn users in time of planned interruptions|This builds trust with {ppl} and keeps the team strong.
+N|Reduce emissions, losses and untreated discharge|This keeps the effects of {env} as small as possible.
+G|Log readings truthfully and report exceedances|This keeps the work lawful, traceable and open to review.
+=EXTR|Mining, oil and gas
+S|Check ground, gas and escape routes before work starts|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Keep ore, waste and grades apart|This keeps results in line with {qual}, whoever does the work.
+C|Lower fuel, explosive and wear cost per tonne|This keeps {cost} under control without harm to safety or quality.
+E|Match drilling, loading and hauling to avoid queues|This helps to remove {loss} for good.
+P|Look out for each other and keep good relations with nearby communities|This builds trust with {ppl} and keeps the team strong.
+N|Suppress dust, treat mine water and restore disturbed land|This keeps the effects of {env} as small as possible.
+G|Work within licence, blasting and environmental permits|This keeps the work lawful, traceable and open to review.
+=TRAN|Transport operations
+S|Rest enough, stay sober and never use a phone while in control|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Protect passengers and cargo from harm and damage|This keeps results in line with {qual}, whoever does the work.
+C|Save fuel, tyres and brakes through smooth operation|This keeps {cost} under control without harm to safety or quality.
+E|Use the best route and reduce waiting time|This helps to remove {loss} for good.
+P|Be courteous to passengers, crew and other road, rail, sea or air users|This builds trust with {ppl} and keeps the team strong.
+N|Avoid idling and report smoke, leaks and spills|This keeps the effects of {env} as small as possible.
+G|Carry valid licences and complete trip, load and defect records|This keeps the work lawful, traceable and open to review.
+=AGRI|Agriculture, forestry and fishing
+S|Follow label instructions for sprays and keep people out of treated areas|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Keep produce clean, graded and traceable to field or herd|This keeps results in line with {qual}, whoever does the work.
+C|Match inputs to soil, crop and animal needs|This keeps {cost} under control without harm to safety or quality.
+E|Do each task in its season and repair equipment before the peak|This helps to remove {loss} for good.
+P|Share work and knowledge fairly with workers, family and neighbours|This builds trust with {ppl} and keeps the team strong.
+N|Build soil health and protect water, trees and pollinators|This keeps the effects of {env} as small as possible.
+G|Record treatments, withdrawal periods and sales|This keeps the work lawful, traceable and open to review.
+=HEAL|Health care
+S|Clean hands and confirm identity before every contact with a patient|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Follow current clinical guidance and learn from case reviews|This keeps results in line with {qual}, whoever does the work.
+C|Use tests, medicines and supplies only where they help the patient|This keeps {cost} under control without harm to safety or quality.
+E|Prepare the next step of care early to cut waiting time|This helps to remove {loss} for good.
+P|Listen, explain and respect the patient's choices and dignity|This builds trust with {ppl} and keeps the team strong.
+N|Separate clinical, sharp and general waste correctly|This keeps the effects of {env} as small as possible.
+G|Obtain consent and keep notes complete and confidential|This keeps the work lawful, traceable and open to review.
+=SOCI|Community and social care
+S|Act at once on signs of abuse, neglect or danger|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Review with the person whether the support really helps|This keeps results in line with {qual}, whoever does the work.
+C|Direct limited funds to those with the greatest need|This keeps {cost} under control without harm to safety or quality.
+E|Share assessments between agencies, with consent, to avoid repetition|This helps to remove {loss} for good.
+P|Build on people's strengths and respect their culture and beliefs|This builds trust with {ppl} and keeps the team strong.
+N|Encourage clean water, shared resources and care for common places|This keeps the effects of {env} as small as possible.
+G|Record concerns factually and protect the person's privacy|This keeps the work lawful, traceable and open to review.
+=EDUC|Education
+S|Keep learners safe from harm, bullying and unsafe adults|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Use results to adjust teaching to learners who fall behind|This keeps results in line with {qual}, whoever does the work.
+C|Share books, equipment and rooms well|This keeps {cost} under control without harm to safety or quality.
+E|Start on time and use every lesson fully|This helps to remove {loss} for good.
+P|Encourage each learner and stay in touch with families or sponsors|This builds trust with {ppl} and keeps the team strong.
+N|Teach care for nature through everyday examples|This keeps the effects of {env} as small as possible.
+G|Mark fairly and keep learner records confidential|This keeps the work lawful, traceable and open to review.
+=SCIE|Science and research
+S|Follow laboratory, field and biosafety rules and stop unsafe trials|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Make methods and data complete enough for others to repeat|This keeps results in line with {qual}, whoever does the work.
+C|Plan instrument time, samples and grants to avoid waste|This keeps {cost} under control without harm to safety or quality.
+E|Test ideas early on a small scale|This helps to remove {loss} for good.
+P|Share credit openly and support young researchers|This builds trust with {ppl} and keeps the team strong.
+N|Reduce hazardous substances, samples and energy used in research|This keeps the effects of {env} as small as possible.
+G|Report results honestly, including those that do not fit|This keeps the work lawful, traceable and open to review.
+=HOSP|Hospitality and travel
+S|Know allergens, fire exits and first aid steps|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Look at the service through the eyes of the guest|This keeps results in line with {qual}, whoever does the work.
+C|Control portions, breakages and utilities|This keeps {cost} under control without harm to safety or quality.
+E|Set up fully before service to stay ahead of the rush|This helps to remove {loss} for good.
+P|Welcome each guest warmly and help colleagues at peak time|This builds trust with {ppl} and keeps the team strong.
+N|Cut food waste, linen washing and single-use items|This keeps the effects of {env} as small as possible.
+G|Follow licensing, hygiene and guest privacy rules|This keeps the work lawful, traceable and open to review.
+=CREA|Arts, media and sport
+S|Check stage, set, equipment and audience areas before use|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Rehearse, review and refine until the work reaches its artistic aim|This keeps results in line with {qual}, whoever does the work.
+C|Plan materials, hire and crew time to the budget of the production|This keeps {cost} under control without harm to safety or quality.
+E|Organize files, props and cues so that nothing is searched for|This helps to remove {loss} for good.
+P|Respect the ideas, culture and effort of fellow artists|This builds trust with {ppl} and keeps the team strong.
+N|Reuse sets, costumes and materials|This keeps the effects of {env} as small as possible.
+G|Respect copyright, consent and image rights|This keeps the work lawful, traceable and open to review.
+=PUBL|Public service and regulation
+S|Protect the public and colleagues in crowded or hostile situations|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Decide on facts and law, and give reasons in writing|This keeps results in line with {qual}, whoever does the work.
+C|Treat public money as money held in trust|This keeps {cost} under control without harm to safety or quality.
+E|Remove steps that make citizens return for the same matter|This helps to remove {loss} for good.
+P|Serve every citizen equally, without favour|This builds trust with {ppl} and keeps the team strong.
+N|Apply environmental rules firmly and fairly|This keeps the effects of {env} as small as possible.
+G|Refuse bribes and declare every gift and interest|This keeps the work lawful, traceable and open to review.
+=FACI|Facilities and property
+S|Keep exits, lifts, lighting and fire equipment in working order|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Inspect finished rooms and areas before release|This keeps results in line with {qual}, whoever does the work.
+C|Detect water leaks, lights left on and repeated small repairs|This keeps {cost} under control without harm to safety or quality.
+E|Plan rounds so that supplies and tools are at hand|This helps to remove {loss} for good.
+P|Respect the privacy and property of occupants|This builds trust with {ppl} and keeps the team strong.
+N|Use the right dose of cleaning product and separate waste|This keeps the effects of {env} as small as possible.
+G|Keep key, access and inspection registers|This keeps the work lawful, traceable and open to review.
+=CRAF|Crafts
+S|Keep blades sharp, guards on and dust extracted|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Check size, joint and finish at each stage, not only at the end|This keeps results in line with {qual}, whoever does the work.
+C|Lay out patterns to get the most from each piece of material|This keeps {cost} under control without harm to safety or quality.
+E|Use jigs and templates for repeated pieces|This helps to remove {loss} for good.
+P|Pass traditional skills on to younger workers|This builds trust with {ppl} and keeps the team strong.
+N|Use offcuts and responsibly sourced natural materials|This keeps the effects of {env} as small as possible.
+G|State material, origin and care instructions honestly|This keeps the work lawful, traceable and open to review.
+=PERS|Personal services
+S|Keep tools and surfaces hygienic between clients|This protects people from {haz}, and it applies in every task, also when time is short.
+Q|Confirm the client's wishes before starting and check satisfaction at the end|This keeps results in line with {qual}, whoever does the work.
+C|Use products sparingly and keep simple stock records|This keeps {cost} under control without harm to safety or quality.
+E|Keep an accurate booking plan and prepare for each client|This helps to remove {loss} for good.
+P|Be discreet, friendly and patient|This builds trust with {ppl} and keeps the team strong.
+N|Choose gentle products and avoid single-use items|This keeps the effects of {env} as small as possible.
+G|Respect privacy, licence rules and clear pricing|This keeps the work lawful, traceable and open to review.

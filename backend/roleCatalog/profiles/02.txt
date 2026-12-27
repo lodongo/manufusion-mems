@@ -1,274 +1,602 @@
 =0210-001|SUV|DEFE|0110-003;0110-008|0210-002;0110-002;0110-010|0210-003;0210-004;0310-003
 O|To supervise sections of soldiers and perform instruction duties, turning plans into dependable daily results through people.
-D|Monitor military equipment use
-D|Coordinate humanitarian aid missions
-D|Give battle commands
-D|Perform military operations
-D|Lead military troops
-D|Maintain operational communications
-S|Assess danger in risk areas
-S|Brief the team on weapons handling, heat stress and vehicle movement before each shift or job
-S|Apply weapon, vehicle and range safety rules at all times
-Q|Verify the work of the team against drill standards, equipment checklists and orders
-Q|Reach the training standard and keep it by regular drills
-Q|Coach team members whose results in monitoring military equipment use vary from the method
-V|Follow soldiers and equipment ready for duty during the shift and act on gaps the same day
-V|Agree priorities with planning and the next department before giving battle commands
-V|Hand over open work, problems and promises clearly at the end of the shift
-C|Control stores, rations and spare parts for the shift or team
-C|Look after issued kit, fuel and ammunition
-C|Plan monitoring military equipment use so that overtime and rush orders are the exception
-E|Lead the team in reducing idle training time and missing kit
-E|Review each exercise and use the lessons in the next
-E|Keep standard work for performing military operations current and visible
-P|Lead, coach and motivate the team in work with section members and platoon officers
-P|Support comrades and keep discipline under strain
-P|Recognize good work in monitoring military equipment use and deal with poor performance early
-N|Make the team aware of environmental duties, with attention to field waste, noise and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Check waste sorting, spill kits and resource use while performing military operations
-G|Write situation reports
-G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
-G|Apply rules fairly to everyone in the team
-G|Obey lawful orders and the law of armed conflict
-L|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures
-L|Turn department goals into daily targets for trained sections and serviceable equipment
-L|Decide within own limits and escalate the rest with a proposal
-L|Stay informed on military code, military combat techniques and military drill
-K|Soldiers and equipment ready for duty
-K|Injuries and overdue safety actions in the team
-K|Reject, rework or complaint rate of the team
+D01|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
+D02|Monitor military equipment use|Monitor the use by military staff of specific military equipment to ensure that no unauthorized personnel gains access to specific types of equipment, that everyone handles the equipment according to regulations, and that it is only used in appropriate circumstances.
+D03|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
+D04|Lead military troops|Lead the actions of military troops on the field during a mission, either combat, humanitarian or otherwise defensive, compliant with the strategies devised prior to the operation and ensuring communication with other troops is maintained.
+D05|Coordinate humanitarian aid missions|Coordinate the deployment of troops and resources to areas where humanitarian aid is required, and the operation in the area itself to ensure that the area is safe, the people have access to medical aid, shelter, and food, and that any danger and risks are removed.
+D06|Operate armoured fighting vehicles|Operate armoured fighting vehicles, such as tanks, armoured cars, air defense vehicles and troop carriers, using correct navigation systems and monitoring controls, as well as operating its weapons.
+D07|Coordinate patrols|Coordinate the investigation and inspection of a certain area by assigning patrollers to routes and areas, establishing the area that needs patrolling, and coordinating the activities during the patrol.
+D08|Execute working instructions|Understand, interpret and properly apply work instructions regarding different tasks in the workplace.
+D09|Ensure equipment availability|Ensure that the necessary equipment is provided, ready and available for use before start of procedures.
+D10|Identify terrorism threats|Identify the possibility of terrorism activities posing threats and danger in a specific area by monitoring activities of potentially dangerous groups of people, assessing risks in different areas, and gathering intelligence.
+D11|Perform search and rescue missions|Assist in fighting natural and civic disasters, such as forest fires, floods and road accidents. Conduct search-and-rescue missions.
+X01|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X02|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X03|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X04|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X05|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+X06|Geographic information systems|The tools involved in geographical mapping and positioning, such as GPS (global positioning systems), GIS (geographical information systems), and RS (remote sensing).
+S01|Assess danger in risk areas|Assess the potential dangers involved in performinig military or humanitarian missions in risk areas, such as combat areas, areas affected by natural disasters, or politically tense areas.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Use geographic information systems|Work with computer data systems such as Geographic Information Systems (GIS).
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G02|Write situation reports|Write reports according to specifications and regulations of an organization on the situation which needs to be reported on, such as the status of an investigation, of intelligence gathering, or of missions and operations.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Soldiers and equipment ready for duty
+K02|Injuries and overdue safety actions in the team
+K03|Reject, rework or complaint rate of the team
+K04|Results of the team within limits for drill standards, equipment checklists and orders
+K05|Lower loss from idle training time and missing kit than in the period before
+K06|Feedback from section members and platoon officers
+K07|Team members with a current assessment and learning plan
 =0210-002|SUV|DEFE|0110-003;0110-008|0210-001;0210-006;0210-005|0210-003;0210-004
 O|To command squads as a second in command, turning plans into dependable daily results through people.
-D|Give theoretical and practical classes to future soldiers concerning their military duties and activities
-D|Monitor military equipment use
-D|Advise superiors on military operations
-D|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with
-D|Coordinate rescue missions
-D|Lead military troops
-D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
-S|Brief the team on weapons handling, heat stress and vehicle movement before each shift or job
-S|Apply weapon, vehicle and range safety rules at all times
-S|Check that permits, guards and protective equipment are in place before leading military troops
-Q|Verify the work of the team against drill standards, equipment checklists and orders
-Q|Reach the training standard and keep it by regular drills
-Q|Coach team members whose results in advising superiors on military operations vary from the method
-V|Follow soldiers and equipment ready for duty during the shift and act on gaps the same day
-V|Agree priorities with planning and the next department before coordinating rescue missions
-V|Assign people and work each day to deliver trained sections and serviceable equipment
-C|Control stores, rations and spare parts for the shift or team
-C|Look after issued kit, fuel and ammunition
-C|Plan advising superiors on military operations so that overtime and rush orders are the exception
-E|Lead the team in reducing idle training time and missing kit
-E|Review each exercise and use the lessons in the next
-E|Keep standard work for leading military troops current and visible
-P|Train military troops
-P|Lead, coach and motivate the team in work with section members and platoon officers
-P|Support comrades and keep discipline under strain
-N|Make the team aware of environmental duties, with attention to field waste, noise and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Check waste sorting, spill kits and resource use while coordinating rescue missions
-G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
-G|Escalate breaches, fraud or harassment without delay
-G|Obey lawful orders and the law of armed conflict
-L|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures
-L|Turn department goals into daily targets for trained sections and serviceable equipment
-L|Decide within own limits and escalate the rest with a proposal
-L|Stay informed on military code, military combat techniques and military drill
-K|Soldiers and equipment ready for duty
-K|Overtime and material use against the standard
-K|Injuries and overdue safety actions in the team
+D01|Monitor military equipment use|Monitor the use by military staff of specific military equipment to ensure that no unauthorized personnel gains access to specific types of equipment, that everyone handles the equipment according to regulations, and that it is only used in appropriate circumstances.
+D02|Train military troops|Train military troops or people in training to join the force in drill, combat techniques, weaponry, regulations, operation procedures, camouflage, and other military practices.
+D03|Advise superiors on military operations|Advise on the strategic decisions made by superiors on deployment, mission tactics, resource allocation or other military operation specifics, to help superiors reach a better decision and to provide them with any relevant information for a military operation or functioning of the military organizations in general.
+D04|Defend human rights|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with.
+D05|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
+D06|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
+D07|Instruct in military duties|Give theoretical and practical classes to future soldiers concerning their military duties and activities.
+D08|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
+D09|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
+D10|Operate radio equipment|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones. Understand the basics of radio operator language and, when necessary, provide instruction in handling radio equipment correctly.
+D11|Operate armoured fighting vehicles|Operate armoured fighting vehicles, such as tanks, armoured cars, air defense vehicles and troop carriers, using correct navigation systems and monitoring controls, as well as operating its weapons.
+X01|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X02|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X03|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X04|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X05|Camouflage|The different kinds of materials and specialized clothing used for concealment of people, vehicles or other equipment.
+X06|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Use geographic information systems|Work with computer data systems such as Geographic Information Systems (GIS).
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Soldiers and equipment ready for duty
+K02|Overtime and material use against the standard
+K03|Injuries and overdue safety actions in the team
+K04|Results of the team within limits for drill standards, equipment checklists and orders
+K05|Lower loss from idle training time and missing kit than in the period before
+K06|Feedback from section members and platoon officers
+K07|Team members with a current assessment and learning plan
 =0210-003|EXE|DEFE|0210-006;0110-001|0210-004;0310-003;0310-010;0310-013|~No direct reports, guides helpers and new staff on the job
-O|To operate in specialised missions such as counter terrorism missions, meeting the needs of customers and colleagues on time.
-D|Perform covert investigations
-D|Perform military operations
-D|Identify terrorism threats
-D|Devise military tactics
-D|Lead military troops
-D|Maintain operational communications
-D|Work with computer data systems such as Geographic Information Systems
-S|Assess danger in risk areas
-S|Report injuries, near misses and unsafe conditions linked to weapons handling, heat stress and vehicle movement
-S|Apply weapon, vehicle and range safety rules at all times
-Q|Ask for clear instructions when drill standards, equipment checklists and orders are missing or unclear
-Q|Reach the training standard and keep it by regular drills
-Q|Follow the approved method when devising military tactics, and report any deviation
-V|Deliver trained sections and serviceable equipment in the quantity and at the time agreed
-V|Prepare tools and materials early so that maintaining operational communications starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use stores, rations and spare parts with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Ask for the right quantity, not more, before leading military troops
-E|Help to prevent idle training time and missing kit
-E|Review each exercise and use the lessons in the next
-E|Suggest small improvements to performing military operations and try them with the team
-P|Work well with section members and platoon officers
-P|Support comrades and keep discipline under strain
-P|Help new colleagues to learn devising military tactics
-N|Limit environmental impact, with attention to field waste, noise and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after performing covert investigations
-G|Implement policies, methods and regulations for data and information security in order to respect confidentiality, integrity and availability principles
-G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
-G|Carry the licences, permits or certificates required for identifying terrorism threats
-G|Obey lawful orders and the law of armed conflict
-W|Keep licences and skills for devising military tactics valid
-W|Show new skills on the job and have them signed off
-W|Keep knowledge current in camouflage, military code and military combat techniques
-K|Soldiers and equipment ready for duty
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+O|To operate in specialized missions such as counter terrorism missions, meeting the needs of customers and colleagues on time.
+D01|Identify terrorism threats|Identify the possibility of terrorism activities posing threats and danger in a specific area by monitoring activities of potentially dangerous groups of people, assessing risks in different areas, and gathering intelligence.
+D02|Perform covert investigations|Perform investigative duties in a manner which ensures the private and covert nature of the operation, and that the investigator is not discovered by any parties which may negatively influence the investigation.
+D03|Develop investigation strategy|Develop strategies used in an investigation to gather information and intelligence in the most productive way, compliant with legislation, ensuring that the strategy is adapted to each individual case in order to obtain intelligence as efficiently and quickly as possible.
+D04|Perform military operations|Perform military operations according to given instructions from superiors, such as battle operations, rescue missions, aid missions, search and intelligence missions or other operations concerning defense.
+D05|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
+D06|Operate armoured fighting vehicles|Operate armoured fighting vehicles, such as tanks, armoured cars, air defense vehicles and troop carriers, using correct navigation systems and monitoring controls, as well as operating its weapons.
+D07|Operate radio equipment|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones. Understand the basics of radio operator language and, when necessary, provide instruction in handling radio equipment correctly.
+D08|Coordinate patrols|Coordinate the investigation and inspection of a certain area by assigning patrollers to routes and areas, establishing the area that needs patrolling, and coordinating the activities during the patrol.
+D09|Provide humanitarian aid|Provide first-hand aid in dangerous or critical areas to the civilian population, such as handing out food and water, medical resources, setting up aid facilities, evacuation procedures, and ensuring the area's security.
+D10|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
+D11|Patrol areas|Patrol a designated area, watch out for and respond to suspicious and dangerous situations, and communicating with emergency response organizations.
+X01|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X02|Camouflage|The different kinds of materials and specialized clothing used for concealment of people, vehicles or other equipment.
+X03|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X04|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X05|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X06|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+X07|Geographic information systems|The tools involved in geographical mapping and positioning, such as GPS (global positioning systems), GIS (geographical information systems), and RS (remote sensing).
+S01|Assess danger in risk areas|Assess the potential dangers involved in performinig military or humanitarian missions in risk areas, such as combat areas, areas affected by natural disasters, or politically tense areas.
+S02|Ensure public safety and security|Implement the relevant procedures, strategies and use the proper equipment to promote local or national security activities for the protection of data, people, institutions, and property.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Use geographic information systems|Work with computer data systems such as Geographic Information Systems (GIS).
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Apply information security policies|Implement policies, methods and regulations for data and information security in order to respect confidentiality, integrity and availability principles.
+G02|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Soldiers and equipment ready for duty
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for drill standards, equipment checklists and orders
+K05|Lower loss from idle training time and missing kit in own work
+K06|Feedback from section members and platoon officers
+K07|Own assessment and learning plan kept current
 =0210-004|EXE|DEFE|0210-006;0210-005|0210-003;0310-005;0110-018;0310-012|~No direct reports, guides helpers and new staff on the job
 O|To perform strategic duties, such as making tactical decisions, detecting and identifying potential threats, and locating targets and objectives, meeting the needs of customers and colleagues on time.
-D|Ensure information security
-D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
-D|Devise military tactics
-D|Lead military troops
-D|Operate radar screens and other radar equipment
-D|Work with computer data systems such as Geographic Information Systems
-D|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones
-S|Assess danger in risk areas
-S|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety
-S|Control the risks of weapons handling, heat stress and vehicle movement before and during the work
-S|Apply weapon, vehicle and range safety rules at all times
-Q|Check own work against drill standards, equipment checklists and orders
-Q|Reach the training standard and keep it by regular drills
-Q|Take pride in right-first-time results when devising military tactics
-V|Meet the daily target: soldiers and equipment ready for duty
-V|Prepare tools and materials early so that leading military troops starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use stores, rations and spare parts with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Avoid damage and rework when identifying security threats
-E|Help to prevent idle training time and missing kit
-E|Review each exercise and use the lessons in the next
-E|Suggest small improvements to using geographic information systems and try them with the team
-P|Work well with section members and platoon officers
-P|Support comrades and keep discipline under strain
-P|Help new colleagues to learn identifying security threats
-N|Limit environmental impact, with attention to field waste, noise and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after operating radar equipment
-G|Record using geographic information systems truthfully, completely and on the same day
-G|Obey lawful orders and the law of armed conflict
-G|Carry the licences, permits or certificates required for devising military tactics
-W|Train as a backup for a related task
-W|Keep licences and skills for leading military troops valid
-W|Keep knowledge current in operational research, military weaponry and surveillance methods
-K|Soldiers and equipment ready for duty
-K|Instructions and records followed when checked
-K|Useful improvement ideas put into practice
+D01|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
+D02|Ensure information security|Ensure that the information gathered during surveillance or investigations remains in the hands of those authorized to receive and use it, and does not fall into enemy or otherwise non-authorized individuals' hands.
+D03|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
+D04|Devise military tactics|Devise the strategic and tactical components of a military operation, taking into account the available equipment and assigning tasks to the different troops, and supervising the use of weapons and other battle equipment.
+D05|Lead military troops|Lead the actions of military troops on the field during a mission, either combat, humanitarian or otherwise defensive, compliant with the strategies devised prior to the operation and ensuring communication with other troops is maintained.
+D06|Operate radar equipment|Operate radar screens and other radar equipment. Ensure that aircraft fly at a safe distance from one another.
+D07|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
+D08|Create strategic maps|Create maps which outline the positions of friendly and enemy troops and vessels, pinpointing their location as precisely as possible using appropriate systems, in order to ensure the maps can be used for strategic and tactical purposes.
+D09|Perform covert investigations|Perform investigative duties in a manner which ensures the private and covert nature of the operation, and that the investigator is not discovered by any parties which may negatively influence the investigation.
+D10|Operate armoured fighting vehicles|Operate armoured fighting vehicles, such as tanks, armoured cars, air defense vehicles and troop carriers, using correct navigation systems and monitoring controls, as well as operating its weapons.
+D11|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
+X01|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+X02|Operational research|The application of scientific methods to provide solutions to administrative and management issues of organized systems as industrial, commercial, or governmental processes.
+X03|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X04|Geographic information systems|The tools involved in geographical mapping and positioning, such as GPS (global positioning systems), GIS (geographical information systems), and RS (remote sensing).
+X05|Surveillance radars|Types of surveillance radars such as Mode A/C Secondary Surveillance Radar stations, which continuously interrogate all aircraft within their range, and Mode S Secondary Surveillance Radar stations, which carry out individually addressed interrogations of aircraft within their coverage.
+X06|Electronic and telecommunication equipment|The offered electronic and telecommunication equipment and products, their functionalities, properties and legal and regulatory requirements.
+S01|Assess danger in risk areas|Assess the potential dangers involved in performinig military or humanitarian missions in risk areas, such as combat areas, areas affected by natural disasters, or politically tense areas.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Use geographic information systems|Work with computer data systems such as Geographic Information Systems (GIS).
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Interfere with enemy communications|Interfere with the systems of communication used by enemy forces in order to intercept messages and gather intelligence, and to disrupt their communication channels so that their operations are disturbed.
+B02|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Write situation reports|Write reports according to specifications and regulations of an organization on the situation which needs to be reported on, such as the status of an investigation, of intelligence gathering, or of missions and operations.
+G02|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Soldiers and equipment ready for duty
+K02|Instructions and records followed when checked
+K03|Useful improvement ideas put into practice
+K04|Own results within limits for drill standards, equipment checklists and orders
+K05|Lower loss from idle training time and missing kit in own work
+K06|Feedback from section members and platoon officers
+K07|Own assessment and learning plan kept current
 =0210-005|SUV|DEFE|0110-003;0110-008|0210-002;0210-006;0210-007|0310-011;0310-003;0210-004
 O|To keep discipline, training and standards of a military unit, turning plans into dependable daily results through people.
-D|Uphold discipline, dress and drill of the unit
-D|Advise the commanding officer on soldiers' matters
-D|Oversee training of non-commissioned officers
-D|Advise superiors on military operations
-D|Monitor military equipment use
-D|Lead military troops
-S|Brief the team on weapons handling, heat stress and vehicle movement before each shift or job
-S|Apply weapon, vehicle and range safety rules at all times
-S|Check that permits, guards and protective equipment are in place before upholding discipline, dress
-Q|Verify the work of the team against drill standards, equipment checklists and orders
-Q|Reach the training standard and keep it by regular drills
-Q|Coach team members whose results in upholding discipline, dress vary from the method
-V|Assign people and work each day to deliver trained sections and serviceable equipment
-V|Agree priorities with planning and the next department before overseeing training of non-commissioned officers
-V|Hand over open work, problems and promises clearly at the end of the shift
-C|Control stores, rations and spare parts for the shift or team
-C|Look after issued kit, fuel and ammunition
-C|Plan upholding discipline, dress so that overtime and rush orders are the exception
-E|Lead the team in reducing idle training time and missing kit
-E|Review each exercise and use the lessons in the next
-E|Keep standard work for upholding discipline, dress current and visible
-P|Lead, coach and motivate the team in work with section members and platoon officers
-P|Support comrades and keep discipline under strain
-P|Recognize good work in upholding discipline, dress and deal with poor performance early
-N|Make the team aware of environmental duties, with attention to field waste, noise and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Check waste sorting, spill kits and resource use while upholding discipline, dress
-G|Make sure that instructions, permits and records of advising the commanding officer on soldiers' matters are current and signed
-G|Obey lawful orders and the law of armed conflict
-G|Escalate breaches, fraud or harassment without delay
-L|Turn department goals into daily targets for trained sections and serviceable equipment
-L|Spot risks to the plan early and agree a fallback
-L|Decide within own limits and escalate the rest with a proposal
-K|Soldiers and equipment ready for duty
-K|Overtime and material use against the standard
-K|Injuries and overdue safety actions in the team
+D01|Uphold discipline, dress and drill of the unit
+D02|Advise the commanding officer on soldiers' matters
+D03|Oversee training of non-commissioned officers
+D04|Set the standard for parades and ceremonies
+D05|Train and select future sergeants
+D06|Inspect barracks, mess and armoury
+D07|Counsel soldiers with conduct or family problems
+D08|Advise on awards, punishment and welfare
+X01|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X02|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X03|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X04|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X05|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Soldiers and equipment ready for duty
+K02|Overtime and material use against the standard
+K03|Injuries and overdue safety actions in the team
+K04|Results of the team within limits for drill standards, equipment checklists and orders
+K05|Lower loss from idle training time and missing kit than in the period before
+K06|Feedback from section members and platoon officers
+K07|Team members with a current assessment and learning plan
 =0210-006|SUV|DEFE|0110-003;0110-008|0210-002;0210-005;0210-007|0210-003;0210-004;0310-006;0310-015
 O|To lead a section and support the platoon commander, so that each shift or job ends on plan, on cost and without harm.
-D|Lead a section in training and on operations
-D|Check weapons, kit and vehicles of the section
-D|Support the platoon commander with plans and reports
-D|Lead military troops
-D|Ensure compliance with types of weapons
-D|Identify security threats
-S|Brief the team on weapons handling, heat stress and vehicle movement before each shift or job
-S|Apply weapon, vehicle and range safety rules at all times
-S|Check that permits, guards and protective equipment are in place before checking weapons, kit and vehicles of the section
-Q|Verify the work of the team against drill standards, equipment checklists and orders
-Q|Reach the training standard and keep it by regular drills
-Q|Coach team members whose results in checking weapons, kit and vehicles of the section vary from the method
-V|Assign people and work each day to deliver trained sections and serviceable equipment
-V|Agree priorities with planning and the next department before leading a section in training and on operations
-V|Follow soldiers and equipment ready for duty during the shift and act on gaps the same day
-C|Control stores, rations and spare parts for the shift or team
-C|Look after issued kit, fuel and ammunition
-C|Plan checking weapons, kit and vehicles of the section so that overtime and rush orders are the exception
-E|Lead the team in reducing idle training time and missing kit
-E|Review each exercise and use the lessons in the next
-E|Keep standard work for checking weapons, kit and vehicles of the section current and visible
-P|Lead, coach and motivate the team in work with section members and platoon officers
-P|Support comrades and keep discipline under strain
-P|Recognize good work in checking weapons, kit and vehicles of the section and deal with poor performance early
-N|Make the team aware of environmental duties, with attention to field waste, noise and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Check waste sorting, spill kits and resource use while checking weapons, kit and vehicles of the section
-G|Escalate breaches, fraud or harassment without delay
-G|Obey lawful orders and the law of armed conflict
-G|Make sure that instructions, permits and records of checking weapons, kit and vehicles of the section are current and signed
-L|Turn department goals into daily targets for trained sections and serviceable equipment
-L|Spot risks to the plan early and agree a fallback
-L|Decide within own limits and escalate the rest with a proposal
-K|Soldiers and equipment ready for duty
-K|Overtime and material use against the standard
-K|Injuries and overdue safety actions in the team
+D01|Lead a section in training and on operations
+D02|Check weapons, kit and vehicles of the section
+D03|Support the platoon commander with plans and reports
+D04|Give section orders and check that they are understood
+D05|Teach weapon handling and field skills
+D06|Plan guard and rest rotas of the section
+D07|Account for ammunition and radios
+D08|Lead military troops
+D09|Ensure compliance with types of weapons
+D10|Identify security threats
+X01|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X02|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X03|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X04|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X05|Geographic information systems|The tools involved in geographical mapping and positioning, such as GPS (global positioning systems), GIS (geographical information systems), and RS (remote sensing).
+S01|Report injuries, losses and damage at once
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Soldiers and equipment ready for duty
+K02|Overtime and material use against the standard
+K03|Injuries and overdue safety actions in the team
+K04|Results of the team within limits for drill standards, equipment checklists and orders
+K05|Lower loss from idle training time and missing kit than in the period before
+K06|Feedback from section members and platoon officers
+K07|Team members with a current assessment and learning plan
 =0210-007|SUV|DEFE|0110-003;0110-008|0210-002;0210-005;0210-006|0310-009;0210-003
 O|To supervise sailors and technical work aboard naval ships, leading a safe, skilled and motivated team.
-D|Supervise sailors in deck, engine or weapon work
-D|Train sailors for drills and watches
-D|Check maintenance records of assigned equipment
-D|Monitor military equipment use
-D|Train military troops
-D|Ensure compliance with types of weapons
-S|Brief the team on weapons handling, heat stress and vehicle movement before each shift or job
-S|Apply weapon, vehicle and range safety rules at all times
-S|Check that permits, guards and protective equipment are in place before training sailors for drills and watches
-Q|Verify the work of the team against drill standards, equipment checklists and orders
-Q|Reach the training standard and keep it by regular drills
-Q|Coach team members whose results in training sailors for drills and watches vary from the method
-V|Assign people and work each day to deliver trained sections and serviceable equipment
-V|Agree priorities with planning and the next department before supervising sailors in deck, engine or weapon work
-V|Hand over open work, problems and promises clearly at the end of the shift
-C|Control stores, rations and spare parts for the shift or team
-C|Look after issued kit, fuel and ammunition
-C|Plan training sailors for drills and watches so that overtime and rush orders are the exception
-E|Lead the team in reducing idle training time and missing kit
-E|Review each exercise and use the lessons in the next
-E|Keep standard work for training sailors for drills and watches current and visible
-P|Lead, coach and motivate the team in work with section members and platoon officers
-P|Support comrades and keep discipline under strain
-P|Recognize good work in training sailors for drills and watches and deal with poor performance early
-N|Make the team aware of environmental duties, with attention to field waste, noise and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Check waste sorting, spill kits and resource use while training sailors for drills and watches
-G|Escalate breaches, fraud or harassment without delay
-G|Obey lawful orders and the law of armed conflict
-G|Make sure that instructions, permits and records of training sailors for drills and watches are current and signed
-L|Turn department goals into daily targets for trained sections and serviceable equipment
-L|Decide within own limits and escalate the rest with a proposal
-L|Spot risks to the plan early and agree a fallback
-K|Soldiers and equipment ready for duty
-K|Attendance, turnover and skills cover
-K|Overtime and material use against the standard
+D01|Supervise sailors in deck, engine or weapon work
+D02|Train sailors for drills and watches
+D03|Check maintenance records of assigned equipment
+D04|Maintain government-issued certifications
+D05|Handle lines to moor vessels to wharfs|The aim is to tie up vessels to other vessels, or to rig towing lines.
+D06|Stand watch in ships' bows or bridge wings to look for obstructions|Stand watch in ships' bows or bridge wings to look for obstructions in a ship's path or to locate navigational aids, such as buoys or lighthouses.
+D07|Splice and repair ropes, wire cables, or cordage|Use marlinespikes, wire cutters, twine, and hand tools.
+D08|Operate, maintain, or repair ship equipment|Examples are winches, cranes, derricks, or weapons system.
+D09|Sweep, mop, and wash down decks to remove oil, dirt, and debris|Use brooms, mops, brushes, and hoses.
+D10|Lubricate machinery, equipment, or engine parts|Examples are gears, shafts, or bearings.
+D11|Chip and clean rust spots on decks, superstructures, or sides of ships|Use wire brushes and hand or air chipping machines.
+D12|Paint or varnish decks, superstructures, lifeboats, or sides of ships
+D13|Provide engineers with assistance in repairing or adjusting machinery
+D14|Lower and man lifeboats when emergencies occur
+D15|Steer ships under the direction of commanders or navigating officers or direct helmsmen to steer, following designated courses
+D16|Tie barges together into tow units for tugboats|The aim is to handle, inspecting barges periodically during voyages and disconnecting them when destinations are reached.
+X01|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X02|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X03|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X04|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X05|Camouflage|The different kinds of materials and specialized clothing used for concealment of people, vehicles or other equipment.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Read pressure and temperature gauges or displays and record data
+G02|Record data in ships' logs|Examples are weather conditions or distances traveled.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+L01|@L1
+L02|@L2
+L03|@L3
+L04|@L4
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Soldiers and equipment ready for duty
+K02|Attendance, turnover and skills cover
+K03|Overtime and material use against the standard
+K04|Results of the team within limits for drill standards, equipment checklists and orders
+K05|Lower loss from idle training time and missing kit than in the period before
+K06|Feedback from section members and platoon officers
+K07|Team members with a current assessment and learning plan

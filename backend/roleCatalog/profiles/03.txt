@@ -1,599 +1,1338 @@
 =0310-001|EXE|DEFE|0110-001;0210-006|0310-010;0310-011;0310-004;0310-012|0310-016
 O|To operate aircrafts in combat missions, patrol missions, or search and rescue missions, keeping people safe and the next step of the work supplied.
-D|Apply the procedures present in a military air force and on a specific base and being compliant with all the regulations and policies
-D|Undertake procedures to meet aircraft flight requirements
-D|Operate cockpit control panels
-D|Operate radio navigation instruments to determine the position of aircraft in the airspace
-D|Use radios that can receive and transmit sound signals in order to communicate with similar radios on the same frequency such as mobile phones and walkie talkies
-D|Operate radar screens and other radar equipment
-D|Listen to the briefing given by the captain or the crew manager
-S|Apply a series of airfield safety rules and procedures to ensure a safe working environment for airport crew
-S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
-S|Apply weapon, vehicle and range safety rules at all times
-Q|Perform routine flight operations checks
-Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
-Q|Reach the training standard and keep it by regular drills
-V|Meet the daily target: tasks completed to orders
-V|Prepare tools and materials early so that operating cockpit control panels starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Avoid damage and rework when applying air force procedures
-E|Analyse weather forecasts and the information provided on meteorological conditions, such as wind forces, atmospheric structures, clouds, and visibility
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help colleagues with applying air force procedures when their load is high
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after operating cockpit control panels
-G|Apply the procedures and regulations present in military aviation operations and missions, ensuring compliance with policies, safety and security
-G|Carry the licences, permits or certificates required for operating two-way radio systems
-G|Obey lawful orders and the law of armed conflict
-W|Train as a backup for a related task
-W|Keep licences and skills for applying air force procedures valid
-W|Keep knowledge current in air force operations, military aviation and air traffic control operations
-K|Tasks completed to orders
-K|Rework, damage or complaints linked to undertaking procedures to meet aircraft flight requirements
-K|Attendance and support to the team
+D01|Apply air force procedures|Apply the procedures present in a military air force and on a specific base and being compliant with all the regulations and policies.
+D02|Undertake procedures to meet aircraft flight requirements|Ensure that operation certificates are valid, guarantee that take-off mass is a maximum of 3,175 kg, verify that the minimum crew is adequate according to regulations and needs, ensure that the configuration settings are correct, and check if engines are suitable for the flight.
+D03|Operate cockpit control panels|Operates control panels in the cockpit or flight deck according to the needs of the flight. Manage on-board electronic systems to ensure a smooth flight.
+D04|Operate radio navigation instruments|Operate radio navigation instruments to determine the position of aircraft in the airspace.
+D05|Operate two-way radio systems|Use radios that can receive and transmit sound signals in order to communicate with similar radios on the same frequency such as mobile phones and walkie talkies.
+D06|Operate radar equipment|Operate radar screens and other radar equipment. Ensure that aircraft fly at a safe distance from one another.
+D07|Execute flight plans|Listen to the briefing given by the captain or the crew manager; understand service requirements and apply the commissioned tasks in an appropriate manner.
+D08|Collect real-time geolocation information|Use tools, techniques, and procedures to remotely exploit and establish persistence on a target. Provide real-time, actionable geolocation information utilizing target infrastructures.
+D09|Perform flight manoeuvres|Perform flight manoeuvres in critical situations, and associated ‘upset' manoeuvres, in order to avoid collision.
+D10|Perform take off and landing|Perform normal and cross-wind take-off and landing operations.
+D11|Apply signalling control procedures|Control train movements; operate railway signals and block systems to ensure that trains operate safely, on correct routes, and on time.
+D12|Read 3D displays|Read 3D-displays and understand the information they provide on positions, distances, and other parameters.
+D13|Perform routine flight operations checks|Perform checks before and during flight: conduct pre-flight and in-flight inspections of aircraft performance, route and fuel usage, runway availability, airspace restrictions, etc.
+D14|Use meteorological information|Use and interpret meteorological information for operations dependent on climatic conditions. Use this information to provide advise on safe operations in relation to weather conditions.
+D15|Analyse weather forecast|Analyse weather forecasts and the information provided on meteorological conditions, such as wind forces, atmospheric structures, clouds, and visibility. Constantly monitor weather conditions to maintain the validity of the forecast. Provide analyses depending on the requirements of various different industries and service providers.
+D16|Read maps
+X01|Air force operations|The operations, procedures and compliant behaviour of a military air force, and of a specific air force base.
+X02|Military aviation|The rules and regulations concerning military aviation procedures, such as military air space, aviation procedures in civilian air space, and specific military aviation equipment.
+X03|Air traffic control operations|The procedures for organizing air traffic, preventing collisions and ensuring smooth operations during flights, and the tasks performed by air traffic controllers, including Interaction and effective communication between aircraft and air traffic controllers.
+X04|Visual flight rules|Types of flight rules which are a compilation of regulations that allow pilots to fly aircrafts in clear as well as unclear weather conditions whereby it is declared that outside visual reference to the ground and other obstructions are not safe.
+X05|Air transport law|The rules and regulations governing air transport, including international law.
+X06|Aircraft flight control systems|The setting, features and operation of aircraft flight control systems such as flight control surfaces, cockpit controls, connections, and operating mechanisms required to control the flight direction of an aircraft.
+X07|Surveillance radars|Types of surveillance radars such as Mode A/C Secondary Surveillance Radar stations, which continuously interrogate all aircraft within their range, and Mode S Secondary Surveillance Radar stations, which carry out individually addressed interrogations of aircraft within their coverage.
+S01|Implement airside safety procedures|Apply a series of airfield safety rules and procedures to ensure a safe working environment for airport crew.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|Perform risk analysis|Identify and assess factors that may jeopardize the success of a project or threaten the organization's functioning. Implement procedures to avoid or minimize their impact.
+R02|@R1
+R03|@R2
+R04|@R3
+R05|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Comply with air traffic control operations|Act in compliance with instruction provided by air traffic controllers.
+G02|Apply military aviation regulations|Apply the procedures and regulations present in military aviation operations and missions, ensuring compliance with policies, safety and security.
+G03|Ensure compliance with civil aviation regulations|Ensure best practice standards are adopted and all regulatory requirements met.
+G04|@G1
+G05|@G2
+G06|@G3
+G07|@G4
+G08|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Rework, damage or complaints linked to undertaking procedures to meet aircraft flight requirements
+K03|Attendance and support to the team
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-002|EXE|DEFE|0210-006;0110-002|0310-003;0210-003;0310-006;0310-013|0310-016
 O|To search areas using special equipment such as metal detectors, or using trained animals, for the presence of land mines and bombs, and remove the explosive materials according to safety regulations, to the agreed standard, quantity and time.
-D|Disarm land mine
-D|Operate the equipment used in the detection of metal products and elements to identify presence in an area and search for potentially dangerous items
-D|Identify the presence and state of land mines to ensure an area is cleared, to assess the danger of detonation, and to perform demining activities
-D|Perform the activities involved in the creation and fixing of boundaries around a restricted area
-D|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones
-D|Advise superiors on military operations
-D|Maintain operational communications
-S|Assess danger in risk areas
-S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
-S|Apply weapon, vehicle and range safety rules at all times
-Q|Check own work against standing orders, drills and equipment inspections
-Q|Reach the training standard and keep it by regular drills
-Q|Follow the approved method when identifying land mines, and report any deviation
-V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
-V|Prepare tools and materials early so that operating radio equipment starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Ask for the right quantity, not more, before performing demarcation
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-E|Suggest small improvements to disarming land mine and try them with the team
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help colleagues with performing demarcation when their load is high
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after advising superiors on military operations
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Obey lawful orders and the law of armed conflict
-G|Carry the licences, permits or certificates required for performing demarcation
-W|Learn new tools and methods used in the trade
-W|Keep licences and skills for operating radio equipment valid
-W|Keep knowledge current in demining operations, pyrotechnic articles legislation and explosives
-K|Tasks completed to orders
-K|Rework, damage or complaints linked to advising superiors on military operations
-K|Attendance and support to the team
+D01|Disarm land mine|Disarm explosives and ammunition contained within land mines according to regulations to prevent and permanently avoid detonation and to ensure safety.
+D02|Operate metal detection equipment|Operate the equipment used in the detection of metal products and elements to identify presence in an area and search for potentially dangerous items.
+D03|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
+D04|Perform demarcation|Perform the activities involved in the creation and fixing of boundaries around a restricted area.
+D05|Train animals for professional purposes|Train animals for specific activities in order to help humans carry out their professional tasks.
+D06|Provide humanitarian aid|Provide first-hand aid in dangerous or critical areas to the civilian population, such as handing out food and water, medical resources, setting up aid facilities, evacuation procedures, and ensuring the area's security.
+D07|Advise superiors on military operations|Advise on the strategic decisions made by superiors on deployment, mission tactics, resource allocation or other military operation specifics, to help superiors reach a better decision and to provide them with any relevant information for a military operation or functioning of the military organizations in general.
+D08|Read maps
+D09|Execute working instructions|Understand, interpret and properly apply work instructions regarding different tasks in the workplace.
+X01|Demining operations|The regulations and procedures involved in the search for identification of land mines, and the procedures of removing and disarming the land mines.
+X02|Explosives|Behaviour of explosives, pyrotechnics and blasting techniques. Associated risks and legal requirements.
+X03|Pyrotechnic articles legislation|The legal rules surrounding pyrotechnics and pyrotechnic materials.
+X04|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+X05|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X06|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+S01|Assess danger in risk areas|Assess the potential dangers involved in performinig military or humanitarian missions in risk areas, such as combat areas, areas affected by natural disasters, or politically tense areas.
+S02|Manage emergency evacuation plans|Monitor quick and safe emergency evacuation plans.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|Perform risk analysis|Identify and assess factors that may jeopardize the success of a project or threaten the organization's functioning. Implement procedures to avoid or minimize their impact.
+R02|@R1
+R03|@R2
+R04|@R3
+R05|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|Liaise with security authorities|Respond quickly to security incidents and violations by calling the police and keep in touch with other relevant parties involved in the potential prosecution of the offender.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|Give instructions to staff|Give instructions to subordinates by employing various communication techniques. Adjust communication style to the target audience in order to convey instructions as intended.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Rework, damage or complaints linked to advising superiors on military operations
+K03|Attendance and support to the team
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-003|EXE|DEFE|0210-005;0210-006|0310-006;0310-012;0310-005;0310-013|0310-016
 O|To fight in combat missions or provide aid in peacekeeping missions and other humanitarian services, with care for safety, quality and cost.
-D|Provide humanitarian aid
-D|Perform covert investigations
-D|Restrain individuals
-D|Perform military operations
-D|Read maps
-D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
-D|Understand, interpret and properly apply work instructions regarding different tasks in the workplace
-S|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety
-S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
-S|Apply weapon, vehicle and range safety rules at all times
-Q|Check own work against standing orders, drills and equipment inspections
-Q|Reach the training standard and keep it by regular drills
-Q|Follow the approved method when identifying security threats, and report any deviation
-V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
-V|Prepare tools and materials early so that performing covert investigations starts on time
-V|Meet the daily target: tasks completed to orders
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Ask for the right quantity, not more, before providing humanitarian aid
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-E|Suggest small improvements to performing military operations and try them with the team
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help new colleagues to learn identifying security threats
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after restraining individuals
-G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
-G|Carry the licences, permits or certificates required for reading maps
-G|Obey lawful orders and the law of armed conflict
-W|Take short courses that open the way to a senior or lead role
-W|Keep licences and skills for providing humanitarian aid valid
-W|Keep knowledge current in camouflage, military combat techniques and military drill
-K|Tasks completed to orders
-K|Material and time used against the standard
-K|Work area found clean, safe and ready at inspection
+D01|Provide humanitarian aid|Provide first-hand aid in dangerous or critical areas to the civilian population, such as handing out food and water, medical resources, setting up aid facilities, evacuation procedures, and ensuring the area's security.
+D02|Perform military operations|Perform military operations according to given instructions from superiors, such as battle operations, rescue missions, aid missions, search and intelligence missions or other operations concerning defense.
+D03|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
+D04|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
+D05|Execute working instructions|Understand, interpret and properly apply work instructions regarding different tasks in the workplace.
+D06|Perform covert investigations|Perform investigative duties in a manner which ensures the private and covert nature of the operation, and that the investigator is not discovered by any parties which may negatively influence the investigation.
+D07|Operate armoured fighting vehicles|Operate armoured fighting vehicles, such as tanks, armoured cars, air defense vehicles and troop carriers, using correct navigation systems and monitoring controls, as well as operating its weapons.
+D08|Execute vehicle maintenance|Execute vehicle maintenance based on supplier or manufacturer instructions. This might include cleaning vehicle engine, cleaning vehicle interior and exterior, maintaining mileage and fuel records, performing non-mechanical maintenance tasks. Service small engines including hydraulic equipment.
+D09|Assist in ship maintenance|Contribute to shipboard maintenance and repair using painting, lubrication and cleaning materials and equipment. Execute routine maintenance and repair procedures. Dispose safely waste materials.
+D10|Control crowd|Control a crowd or riot, ensuring people do not cross to areas they are not allowed to access, monitoring the crowd's behaviour and responding to suspicious and violent behaviour.
+D11|Restrain individuals|Restrain, or control by force, individuals who violate regulations in terms of acceptable behaviour, who present a threat to others, and who perform acts of violence, to ensure the individual is unable to proceed in this negative behaviour and to protect others.
+X01|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X02|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X03|Camouflage|The different kinds of materials and specialized clothing used for concealment of people, vehicles or other equipment.
+X04|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+X05|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X06|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+S01|Ensure public safety and security|Implement the relevant procedures, strategies and use the proper equipment to promote local or national security activities for the protection of data, people, institutions, and property.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Material and time used against the standard
+K03|Work area found clean, safe and ready at inspection
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-004|EXE|DEFE|0210-006;0210-005|0310-001;0310-013;0310-010;0310-012|0310-016
 O|To work in the air force in the development of intelligence in places like headquarters and command posts, to the agreed standard, quantity and time.
-D|Monitor and analyse data, waveforms, measurements, images or transmitted communications and emissions and identify electrical anomalies
-D|Perform signal identification by analysing collected parameters in different languages and by electromagnetic radiation
-D|Analyse information and develop military intelligence records by putting multiple types of information with other sources of information in perspective
-D|Use tools, techniques, and procedures to remotely exploit and establish persistence on a target
-D|Ensure correct and safe operation of Mode S Secondary Surveillance Radars
-D|Control and monitor the air force radio network and perform scrambling operations or intrusions, which mean to disrupt the functioning of adverse emissions
-D|Operate radio navigation instruments to determine the position of aircraft in the airspace
-S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
-S|Apply weapon, vehicle and range safety rules at all times
-S|Check tools, workplace and protective equipment before identifying electronic signals
-Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
-Q|Reach the training standard and keep it by regular drills
-Q|Take pride in right-first-time results when coordinating the allocation of Mode S radars to Interrogator Codes
-V|Meet the daily target: tasks completed to orders
-V|Prepare tools and materials early so that analysing transmitted communications starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Ask for the right quantity, not more, before coordinating the allocation of Mode S radars to Interrogator Codes
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-E|Keep the workplace sorted, clean and ready for identifying electronic signals
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help new colleagues to learn performing scrambling operations
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after identifying electronic signals
-G|Compose regular reports by writing clear observations on the monitored processes in a respective field
-G|Respect private and confidential matters seen at work
-G|Obey lawful orders and the law of armed conflict
-W|Train as a backup for a related task
-W|Keep licences and skills for coordinating the allocation of Mode S radars to Interrogator Codes valid
-W|Keep knowledge current in electronic signals intelligence, air force operations and surveillance radars
-K|Tasks completed to orders
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Perform scrambling operations|Control and monitor the air force radio network and perform scrambling operations or intrusions, which mean to disrupt the functioning of adverse emissions. Scrambling is mostly performed on voice communication and signals by the use of Digital Signal Processors (DSP).
+D02|Identify electronic signals|Perform signal identification by analysing collected parameters in different languages and by electromagnetic radiation. These signals mostly originate in defense networks and are emitted from electronic parts such as radars and aircraft.
+D03|Coordinate the allocation of Mode S radars to Interrogator Codes|Ensure correct and safe operation of Mode S Secondary Surveillance Radars. Ensure they are configured with an Interrogator Code (IC) allocated specifically to each radar.
+D04|Collect real-time geolocation information|Use tools, techniques, and procedures to remotely exploit and establish persistence on a target. Provide real-time, actionable geolocation information utilizing target infrastructures.
+D05|Operate radio navigation instruments|Operate radio navigation instruments to determine the position of aircraft in the airspace.
+D06|Operate two-way radio systems|Use radios that can receive and transmit sound signals in order to communicate with similar radios on the same frequency such as mobile phones and walkie talkies.
+D07|Operate radar equipment|Operate radar screens and other radar equipment. Ensure that aircraft fly at a safe distance from one another.
+D08|Apply air force procedures|Apply the procedures present in a military air force and on a specific base and being compliant with all the regulations and policies.
+D09|Perform electromagnetic geophysical measurements|Measure the structure and composition of the ground using electromagnetic devices which are either on the ground or airborne.
+D10|Apply frequency management|Develop and manage multiple communication channels to produce extra capacity in the VHF-COM band.
+D11|Translate foreign language
+X01|Electronic signals intelligence|The types of military intelligence-gathering by the use of electronic sensors.
+X02|Air force operations|The operations, procedures and compliant behaviour of a military air force, and of a specific air force base.
+X03|Electromagnetism|The study of electromagnetic forces and the interaction between electric and magnetic fields. The interaction between electrically charged particles can create magnetic fields with a certain range or frequency and electricity can be produced by the changing of these magnetic fields.
+X04|Global navigation satellite system performance parameters|The performance parameters for Global Navigation Satellite Systems (GNSS), and the requirements that any GNSS system should possess in specific conditions.
+X05|Surveillance radars|Types of surveillance radars such as Mode A/C Secondary Surveillance Radar stations, which continuously interrogate all aircraft within their range, and Mode S Secondary Surveillance Radar stations, which carry out individually addressed interrogations of aircraft within their coverage.
+X06|Geographic information systems|The tools involved in geographical mapping and positioning, such as GPS (global positioning systems), GIS (geographical information systems), and RS (remote sensing).
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Use geographic information systems|Work with computer data systems such as Geographic Information Systems (GIS).
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|Perform risk analysis|Identify and assess factors that may jeopardize the success of a project or threaten the organization's functioning. Implement procedures to avoid or minimize their impact.
+R02|@R1
+R03|@R2
+R04|@R3
+R05|@R4
+B01|Analyse transmitted communications|Monitor and analyse data, waveforms, measurements, images or transmitted communications and emissions and identify electrical anomalies.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Develop military intelligence records|Analyse information and develop military intelligence records by putting multiple types of information with other sources of information in perspective.
+G02|Write routine reports|Compose regular reports by writing clear observations on the monitored processes in a respective field.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-005|EXE|DEFE|0210-006;0210-005|0310-013;0310-012;0310-011;0110-018|0310-016
 O|To perform technical and scientific functions in the military, right the first time, with little waste and no harm to people.
-D|Plan and supervise the routine maintenance and repair work of military equipment and weaponry to ensure proper working order
-D|Monitor military equipment use
-D|Advise superiors on military operations
-D|Ensure safety during ground-handling procedures, maintain ground service equipment, and conduct equipment checks
-D|Design engineering parts, assemblies, products, or systems
-D|Monitor and assure the quality of the provided goods or services by overseeing that all the factors of the production meet quality requirements
-D|Maintain operational communications
-S|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety
-S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
-S|Apply weapon, vehicle and range safety rules at all times
-Q|Analyse the principles that need to be considered for engineering designs and projects such as functionality, replicability, costs and other principles
-Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
-Q|Reach the training standard and keep it by regular drills
-V|Meet the daily target: tasks completed to orders
-V|Prepare tools and materials early so that supervising the maintenance of military equipment starts on time
-V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Ask for the right quantity, not more, before overseeing quality control
-E|Monitor technology trends
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help new colleagues to learn performing ground-handling maintenance procedures
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after supervising the maintenance of military equipment
-G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
-G|Record monitoring military equipment use truthfully, completely and on the same day
-G|Obey lawful orders and the law of armed conflict
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for designing engineering components valid
-W|Keep knowledge current in terminology, project commissioning and packaging engineering
-K|Tasks completed to orders
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Supervise the maintenance of military equipment|Plan and supervise the routine maintenance and repair work of military equipment and weaponry to ensure proper working order.
+D02|Perform ground-handling maintenance procedures|Ensure safety during ground-handling procedures, maintain ground service equipment, and conduct equipment checks.
+D03|Advise superiors on military operations|Advise on the strategic decisions made by superiors on deployment, mission tactics, resource allocation or other military operation specifics, to help superiors reach a better decision and to provide them with any relevant information for a military operation or functioning of the military organizations in general.
+D04|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
+D05|Design engineering components|Design engineering parts, assemblies, products, or systems.
+D06|Examine engineering principles|Analyse the principles that need to be considered for engineering designs and projects such as functionality, replicability, costs and other principles.
+D07|Adjust engineering designs|Adjust designs of products or parts of products so that they meet requirements.
+D08|Perform maintenance on installed equipment|Perform the maintenance on installed equipment on-site. Follow procedures to avoid uninstalling equipment from machinery or vehicles.
+D09|Devise military tactics|Devise the strategic and tactical components of a military operation, taking into account the available equipment and assigning tasks to the different troops, and supervising the use of weapons and other battle equipment.
+D10|Maintain electronic equipment|Check and repair electronic equipment. Develop maintenance tasks on electronic equipment. Detect malfunction, locate faults and take measures to prevent damage.
+D11|Perform minor repairs to equipment|Conduct routine maintenance on equipment. Recognize and identify minor defects in equipment and make repairs if appropriate.
+X01|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X02|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X03|Packaging engineering|The processes of packaging or protecting products for distribution, storage and sale.
+X04|Terminology|The study of terms, their etymology, and their use. The study of the meaning of words depending on the context in which they are used, the origin of the word, and its evolution over time.
+X05|Project commissioning|Process of supervising the correct functioning of systems, buildings or plants during the final stages before deployment.
+X06|Logistics|The management of resources such as materials, time, and information to control the flow of products between the point of origin and the point of use. This includes the production, packaging, storing and transportation of goods.
+X07|Patents|The exclusive rights granted by a sovereign state to an inventor's invention for a limited period of time in exchange for the public disclosure of the invention.
+S01|Assess danger in risk areas|Assess the potential dangers involved in performinig military or humanitarian missions in risk areas, such as combat areas, areas affected by natural disasters, or politically tense areas.
+S02|Manage emergency procedures|React quickly in case of emergency and set planned emergency procedures in motion.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@DEFE
+Q01|Oversee quality control|Monitor and assure the quality of the provided goods or services by overseeing that all the factors of the production meet quality requirements. Supervise product inspection and testing.
+Q02|Calibrate electronic instruments|Correct and adjust the reliability of an electronic instrument by measuring output and comparing results with the data of a reference device or a set of standardized results. This is done in regular intervals which are set by the manufacturer and using calibration devices.
+Q03|@Q1
+Q04|@Q2
+Q05|@Q3
+Q06|@Q4
+Q07|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Manage supplies|Monitor and control the flow of supplies that includes the purchase, storage and movement of the required quality of raw materials, and also work-in-progress inventory. Manage supply chain activities and synchronize supply with demand of production and customer.
+C02|Manage budgets|Plan, monitor, report on the budget and prepare set production budgets.
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Monitor technology trends|Survey and investigate recent trends and developments in technology. Observe and anticipate their evolution, according to current or future market and business conditions.
+T02|Define technology strategy|Create an overall plan of objectives, practices, principles and tactics related to the use of technologies within an organization and describe the means to reach the objectives, taking into account analyses and relevant regulations.
+T03|@T1
+T04|@T2
+T05|@T3
+T06|@T4
+R01|Perform risk analysis|Identify and assess factors that may jeopardize the success of a project or threaten the organization's functioning. Implement procedures to avoid or minimize their impact.
+R02|@R1
+R03|@R2
+R04|@R3
+R05|@R4
+B01|Maintain operational communications|Maintain communications between different departments of an organization, between the staff, or during specific operations or missions, to ensure that the operation or mission is successful, or that the organization functions smoothly.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Ensure compliance with types of weapons|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition.
+G02|Write situation reports|Write reports according to specifications and regulations of an organization on the situation which needs to be reported on, such as the status of an investigation, of intelligence gathering, or of missions and operations.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-006|EXE|DEFE|0210-006;0210-005|0310-003;0310-013;0310-012;0110-018|0310-016
 O|To serve in an army unit and carry out military duties, right the first time, with little waste and no harm to people.
-D|Guard posts, patrol and take part in field operations
-D|Maintain personal weapon and kit
-D|Follow drills and orders of the section leader
-D|Perform military operations
-D|Ensure compliance with types of weapons
-D|Identify security threats
-S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
-S|Apply weapon, vehicle and range safety rules at all times
-S|Stop work and report at once when maintaining personal weapon and kit cannot be done safely
-Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
-Q|Reach the training standard and keep it by regular drills
-Q|Take pride in right-first-time results when following drills and orders of the section leader
-V|Meet the daily target: tasks completed to orders
-V|Prepare tools and materials early so that guarding posts, patrol starts on time
-V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Ask for the right quantity, not more, before following drills and orders of the section leader
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-E|Keep the workplace sorted, clean and ready for maintaining personal weapon and kit
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help colleagues with following drills and orders of the section leader when their load is high
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after maintaining personal weapon and kit
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Obey lawful orders and the law of armed conflict
-G|Carry the licences, permits or certificates required for following drills and orders of the section leader
-W|Keep licences and skills for following drills and orders of the section leader valid
-W|Train as a backup for a related task
-K|Tasks completed to orders
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Guard posts, patrol and take part in field operations
+D02|Maintain personal weapon and kit
+D03|Follow drills and orders of the section leader
+D04|Dig in, camouflage and hold a position
+D05|Navigate by map, compass and satellite
+D06|Give first aid to wounded comrades
+D07|Use field radio with correct procedure
+D08|Clean and store weapon and ammunition
+X01|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X02|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X03|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X04|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X05|Military logistics|The operations of the supply and demand of goods and recources on military bases and during military operations on the field, the disruption of enemy supplies, cost analysis, equipment demands, and other military logistics activities.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-007|EXE|DEFE|0210-006;0210-005|0310-008;0310-015;0310-009;0110-018|0310-016
 O|To drive, load or operate the weapons of an armoured vehicle, meeting the needs of customers and colleagues on time.
-D|Drive, load or fire the systems of an armoured vehicle
-D|Check tracks, engine, gun and radios before use
-D|Work as one crew during movement and firing
-D|Operate two-way radio systems
-D|Operate radio navigation instruments
-D|Operate radio equipment
-S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
-S|Apply weapon, vehicle and range safety rules at all times
-S|Stop work and report at once when checking tracks, engine, gun and radios before use cannot be done safely
-Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
-Q|Reach the training standard and keep it by regular drills
-Q|Take pride in right-first-time results when working as one crew during movement and firing
-V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
-V|Prepare tools and materials early so that driving starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Ask for the right quantity, not more, before working as one crew during movement and firing
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-E|Suggest small improvements to working as one crew during movement and firing and try them with the team
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help colleagues with working as one crew during movement and firing when their load is high
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after checking tracks, engine, gun and radios before use
-G|Follow work instructions, site rules and the law that applies to the work
-G|Obey lawful orders and the law of armed conflict
-G|Carry the licences, permits or certificates required for working as one crew during movement and firing
-W|Train as a backup for a related task
-W|Keep licences and skills for driving valid
-K|Tasks completed to orders
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+D01|Drive, load or fire the systems of an armoured vehicle
+D02|Check tracks, engine, gun and radios before use
+D03|Work as one crew during movement and firing
+D04|Carry out daily checks of the vehicle and its systems
+D05|Load, store and count ammunition
+D06|Move the vehicle under cover and fire commands
+D07|Recover a stuck or damaged vehicle
+D08|Practise fast exit in case of fire
+X01|Camouflage|The different kinds of materials and specialized clothing used for concealment of people, vehicles or other equipment.
+X02|Geographic information systems|The tools involved in geographical mapping and positioning, such as GPS (global positioning systems), GIS (geographical information systems), and RS (remote sensing).
+X03|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X04|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X05|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-008|EXE|DEFE|0110-006;0210-006|0310-007;0310-015;0310-009;0310-013|0310-016
 O|To operate guns, rockets or missiles in an artillery unit, right the first time, with little waste and no harm to people.
-D|Load, aim and fire guns, rockets or missiles
-D|Calculate or apply firing data
-D|Handle and store ammunition by the safety distance rules
-D|Handle surveillance equipment
-D|Maintain operational communications
-D|Operate radio navigation instruments
-S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
-S|Apply weapon, vehicle and range safety rules at all times
-S|Check tools, workplace and protective equipment before handling and storing ammunition by the safety distance rules
-Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
-Q|Reach the training standard and keep it by regular drills
-Q|Take pride in right-first-time results when handling and storing ammunition by the safety distance rules
-V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
-V|Prepare tools and materials early so that calculating or apply firing data starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Avoid damage and rework when calculating or apply firing data
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-E|Suggest small improvements to calculating or apply firing data and try them with the team
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help colleagues with handling and storing ammunition by the safety distance rules when their load is high
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after handling and storing ammunition by the safety distance rules
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Obey lawful orders and the law of armed conflict
-G|Record calculating or apply firing data truthfully, completely and on the same day
-W|Keep licences and skills for handling and storing ammunition by the safety distance rules valid
-W|Learn new tools and methods used in the trade
-K|Tasks completed to orders
-K|Rework, damage or complaints linked to handling and storing ammunition by the safety distance rules
-K|Attendance and support to the team
+D01|Load, aim and fire guns, rockets or missiles
+D02|Calculate or apply firing data
+D03|Handle and store ammunition by the safety distance rules
+D04|Set up and level the gun or launcher
+D05|Read maps, targets and weather for firing
+D06|Observe safety zones and cease-fire signals
+D07|Clean, grease and check the weapon
+D08|Move the gun and prepare a new position
+X01|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X02|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X03|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X04|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X05|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Rework, damage or complaints linked to handling and storing ammunition by the safety distance rules
+K03|Attendance and support to the team
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-009|EXE|DEFE|0210-006;0210-005|0310-006;0310-015;0310-008;0110-018|0310-016
 O|To work aboard naval ships in deck, engine or weapon duties, to the agreed standard, quantity and time.
-D|Stand deck, engine or weapon watches
-D|Handle ropes, boats and stores on board
-D|Take part in firefighting and damage control drills
-D|Apply signalling control procedures
-D|Operate cockpit control panels
-D|Perform take off and landing
-S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
-S|Apply weapon, vehicle and range safety rules at all times
-S|Stop work and report at once when taking part in firefighting and damage control drills cannot be done safely
-Q|Check own work against standing orders, drills and equipment inspections
-Q|Reach the training standard and keep it by regular drills
-Q|Take pride in right-first-time results when standing deck, engine or weapon watches
-V|Meet the daily target: tasks completed to orders
-V|Prepare tools and materials early so that handling ropes, boats and stores on board starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Avoid damage and rework when taking part in firefighting and damage control drills
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-E|Keep the workplace sorted, clean and ready for taking part in firefighting and damage control drills
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help colleagues with standing deck, engine or weapon watches when their load is high
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after taking part in firefighting and damage control drills
-G|Carry the licences, permits or certificates required for handling ropes, boats and stores on board
-G|Obey lawful orders and the law of armed conflict
-G|Record taking part in firefighting and damage control drills truthfully, completely and on the same day
-W|Learn new tools and methods used in the trade
-W|Keep licences and skills for handling ropes, boats and stores on board valid
-K|Tasks completed to orders
-K|Material and time used against the standard
-K|Work area found clean, safe and ready at inspection
+D01|Stand deck, engine or weapon watches
+D02|Handle ropes, boats and stores on board
+D03|Take part in firefighting and damage control drills
+D04|Maintain government-issued certifications
+D05|Handle lines to moor vessels to wharfs|The aim is to tie up vessels to other vessels, or to rig towing lines.
+D06|Stand watch in ships' bows or bridge wings to look for obstructions|Stand watch in ships' bows or bridge wings to look for obstructions in a ship's path or to locate navigational aids, such as buoys or lighthouses.
+D07|Splice and repair ropes, wire cables, or cordage|Use marlinespikes, wire cutters, twine, and hand tools.
+D08|Operate, maintain, or repair ship equipment|Examples are winches, cranes, derricks, or weapons system.
+D09|Sweep, mop, and wash down decks to remove oil, dirt, and debris|Use brooms, mops, brushes, and hoses.
+D10|Lubricate machinery, equipment, or engine parts|Examples are gears, shafts, or bearings.
+D11|Chip and clean rust spots on decks, superstructures, or sides of ships|Use wire brushes and hand or air chipping machines.
+D12|Paint or varnish decks, superstructures, lifeboats, or sides of ships
+D13|Provide engineers with assistance in repairing or adjusting machinery
+D14|Lower and man lifeboats when emergencies occur
+D15|Steer ships under the direction of commanders or navigating officers or direct helmsmen to steer, following designated courses
+D16|Tie barges together into tow units for tugboats|The aim is to handle, inspecting barges periodically during voyages and disconnecting them when destinations are reached.
+X01|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X02|Navy operations|The operational procedures and regulations of military naval organizations, on base and on ships during missions.
+X03|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X04|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X05|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Read pressure and temperature gauges or displays and record data
+G02|Record data in ships' logs|Examples are weather conditions or distances traveled.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Material and time used against the standard
+K03|Work area found clean, safe and ready at inspection
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-010|EXE|DEFE|0210-006;0110-001|0310-001;0310-015;0310-011;0310-013|0310-016
 O|To support aircraft, bases and equipment of an air force, keeping people safe and the next step of the work supplied.
-D|Prepare aircraft, runways and ground equipment
-D|Guard air bases and aircraft
-D|Load cargo, fuel or weapons under supervision
-D|Apply air force procedures
-D|Undertake procedures to meet aircraft flight requirements
-D|Operate radar equipment
-S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
-S|Apply weapon, vehicle and range safety rules at all times
-S|Check tools, workplace and protective equipment before loading cargo, fuel or weapons under supervision
-Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
-Q|Reach the training standard and keep it by regular drills
-Q|Take pride in right-first-time results when preparing aircraft, runways and ground equipment
-V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
-V|Prepare tools and materials early so that guarding air bases and aircraft starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Avoid damage and rework when loading cargo, fuel or weapons under supervision
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-E|Keep the workplace sorted, clean and ready for loading cargo, fuel or weapons under supervision
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help new colleagues to learn loading cargo, fuel or weapons under supervision
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after loading cargo, fuel or weapons under supervision
-G|Record preparing aircraft, runways and ground equipment truthfully, completely and on the same day
-G|Obey lawful orders and the law of armed conflict
-G|Carry the licences, permits or certificates required for preparing aircraft, runways and ground equipment
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for guarding air bases and aircraft valid
-K|Tasks completed to orders
-K|Injuries and unsafe acts: none, with near misses reported
-K|Rework, damage or complaints linked to preparing aircraft, runways and ground equipment
+D01|Prepare aircraft, runways and ground equipment
+D02|Guard air bases and aircraft
+D03|Load cargo, fuel or weapons under supervision
+D04|Guide aircraft to designated areas|Use hand signals, batons, or other methods.
+D05|Complete forms describing tasks completed
+D06|Apply de-icing fluid to aircraft from baskets lifted|This is done by truck-mounted cranes.
+D07|Tow aircraft to gates or hangars|Use tugs, tractors, or other vehicles.
+D08|Refuel aircraft using hoses connected to fuel trucks
+D09|Empty aircraft lavatory systems or refill them with sanitizer fluid
+D10|Load baggage or cargo for crew or passengers
+D11|Inspect aircraft components|The aim is to locate cracks, breaks, leaks, or other problems.
+D12|Climb ladders to reach aircraft surfaces to be cleaned
+D13|Refill aircraft potable water tanks
+X01|Air force operations|The operations, procedures and compliant behaviour of a military air force, and of a specific air force base.
+X02|Military aviation|The rules and regulations concerning military aviation procedures, such as military air space, aviation procedures in civilian air space, and specific military aviation equipment.
+X03|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X04|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X05|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Radio to flight dispatchers or other personnel|The aim is to discuss incoming or outgoing aircraft.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Injuries and unsafe acts: none, with near misses reported
+K03|Rework, damage or complaints linked to preparing aircraft, runways and ground equipment
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-011|EXE|DEFE|0210-005;0210-006|0310-015;0310-005;0310-013;0110-018|0310-016
 O|To enforce law and discipline within the armed forces, right the first time, with little waste and no harm to people.
-D|Patrol bases and control military traffic
-D|Investigate offences by service members
-D|Escort convoys, prisoners and important persons
-D|Apply signalling control procedures
-D|Operate cockpit control panels
-D|Operate radio equipment
-S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
-S|Apply weapon, vehicle and range safety rules at all times
-S|Stop work and report at once when investigating offences by service members cannot be done safely
-Q|Check own work against standing orders, drills and equipment inspections
-Q|Reach the training standard and keep it by regular drills
-Q|Follow the approved method when investigating offences by service members, and report any deviation
-V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
-V|Prepare tools and materials early so that patroling bases starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Avoid damage and rework when investigating offences by service members
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-E|Suggest small improvements to escorting convoys, prisoners and important persons and try them with the team
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help new colleagues to learn investigating offences by service members
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after investigating offences by service members
-G|Carry the licences, permits or certificates required for patroling bases
-G|Obey lawful orders and the law of armed conflict
-G|Record investigating offences by service members truthfully, completely and on the same day
-W|Train as a backup for a related task
-W|Keep licences and skills for patroling bases valid
-K|Tasks completed to orders
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Patrol bases and control military traffic
+D02|Investigate offences by service members
+D03|Escort convoys, prisoners and important persons
+D04|Identify, pursue, and arrest suspects and perpetrators of criminal acts
+D05|Verify that the proper legal charges have been made against law offenders
+D06|Record facts to prepare reports that document incidents and activities
+D07|Investigate illegal or suspicious activities
+D08|Drive vehicles or patrol specific areas to detect law violators, issue citations, and make arrests
+D09|Execute arrest warrants, locating and taking persons into custody
+D10|Patrol specific area on foot, horseback, or motorized conveyance, responding promptly to calls for assistance
+D11|Testify in court to present evidence or act as witness
+D12|Patrol and guard courthouses, grand jury rooms, or assigned areas to provide security, enforce laws, maintain order, and arrest violators
+D13|Transport or escort prisoners and defendants en route|The aim is to courtrooms, prisons or jails, attorneys' offices, or medical facilities.
+D14|Notify patrol units to take violators into custody or to provide needed assistance or medical aid
+D15|Direct traffic flow and reroute traffic in case of emergencies
+D16|Question individuals entering secured areas to determine their business, directing and rerouting individuals as necessary
+X01|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X02|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X03|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X04|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X05|Military aviation|The rules and regulations concerning military aviation procedures, such as military air space, aviation procedures in civilian air space, and specific military aviation equipment.
+S01|Provide for public safety|This is done by maintaining order, responding to emergencies, protecting people and property, enforcing motor vehicle and criminal laws, and promoting good community relations.
+S02|Render aid to accident survivors and other persons requiring first aid
+S03|Investigate traffic accidents and other accidents|The aim is to determine causes and to determine if a crime has been committed.
+S04|Relay complaint and emergency-request information|The aim is to appropriate agency dispatchers.
+S05|Monitor traffic to ensure motorists observe traffic regulations and exhibit safe driving procedures
+S06|@S1
+S07|@S2
+S08|@S3
+S09|@S4
+S10|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Supervise law enforcement staff|Examples are jail staff, officers, and deputy sheriffs.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Process prisoners, and prepare and maintain records of prisoner bookings and prisoner status during booking and pre-trial process
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-012|EXE|DEFE|0210-006;0210-005|0310-003;0310-005;0310-013;0110-018|0310-016
 O|To give emergency care to the wounded in military operations, meeting the needs of customers and colleagues on time.
-D|Treat wounds, bleeding and shock in the field
-D|Move casualties to safety and evacuation points
-D|Check medical packs and teach soldiers first aid
-D|Perform military operations
-D|Execute working instructions
-D|Identify security threats
-S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
-S|Apply weapon, vehicle and range safety rules at all times
-S|Check tools, workplace and protective equipment before checking medical packs
-Q|Check own work against standing orders, drills and equipment inspections
-Q|Reach the training standard and keep it by regular drills
-Q|Follow the approved method when checking medical packs, and report any deviation
-V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
-V|Prepare tools and materials early so that moving casualties to safety and evacuation points starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Avoid damage and rework when checking medical packs
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-E|Keep the workplace sorted, clean and ready for checking medical packs
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help new colleagues to learn checking medical packs
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after checking medical packs
-G|Respect private and confidential matters seen at work
-G|Obey lawful orders and the law of armed conflict
-G|Record checking medical packs truthfully, completely and on the same day
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for moving casualties to safety and evacuation points valid
-K|Tasks completed to orders
-K|Rework, damage or complaints linked to checking medical packs
-K|Attendance and support to the team
+D01|Treat wounds, bleeding and shock in the field
+D02|Move casualties to safety and evacuation points
+D03|Check medical packs and teach soldiers first aid
+D04|Attend training classes to maintain certification licensure, keep abreast of new developments in the field, or maintain existing knowledge
+D05|Comfort and reassure patients
+D06|Decontaminate ambulance interior following treatment of patient|Decontaminate ambulance interior following treatment of patient with infectious disease, and report case to proper authorities.
+D07|Drive mobile intensive care unit|The aim is to specified location, following instructions from emergency medical dispatcher.
+D08|Immobilize patient for placement on stretcher and ambulance transport|Use backboard or other spinal immobilization device.
+X01|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X02|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X03|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X04|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X05|First aid|The emergency treatment given to a sick or injured person in the case of circulatory and/or respiratory failure, unconsciousness, wounds, bleeding, shock or poisoning.
+S01|Administer first aid treatment or life support care|The aim is to sick or injured persons in prehospital settings.
+S02|Assess nature and extent of illness or injury|The aim is to establish and prioritize medical procedures.
+S03|Coordinate work with other emergency medical team members or police or fire department personnel
+S04|Maintain vehicles and medical and communication equipment, and replenish first aid equipment and supplies
+S05|Perform emergency diagnostic and treatment procedures|Examples are stomach suction, airway management, or heart monitoring, during ambulance ride.
+S06|@S1
+S07|@S2
+S08|@S3
+S09|@S4
+S10|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Communicate with dispatchers or treatment centre personnel|The aim is to provide information about situation, to arrange reception of survivors, or to receive instructions for further treatment.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Observe, record, and report|The aim is to physician the patient's condition or injury, the treatment provided, and reactions to drugs or treatment.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Rework, damage or complaints linked to checking medical packs
+K03|Attendance and support to the team
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-013|EXE|DEFE|0210-006;0210-005|0310-005;0310-014;0310-011;0110-018|0310-016
 O|To set up and operate military communications, keeping people safe and the next step of the work supplied.
-D|Set up radio, satellite and field cable links
-D|Send, receive and encrypt messages
-D|Find and repair faults in field equipment
-D|Monitor military equipment use
-D|Supervise the maintenance of military equipment
-D|Advise superiors on military operations
-S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
-S|Apply weapon, vehicle and range safety rules at all times
-S|Stop work and report at once when finding and repairing faults in field equipment cannot be done safely
-Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
-Q|Reach the training standard and keep it by regular drills
-Q|Take pride in right-first-time results when finding and repairing faults in field equipment
-V|Meet the daily target: tasks completed to orders
-V|Prepare tools and materials early so that setting up radio, satellite and field cable links starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Avoid damage and rework when setting up radio, satellite and field cable links
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-E|Keep the workplace sorted, clean and ready for finding and repairing faults in field equipment
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help colleagues with finding and repairing faults in field equipment when their load is high
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after finding and repairing faults in field equipment
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Obey lawful orders and the law of armed conflict
-G|Record setting up radio, satellite and field cable links truthfully, completely and on the same day
-W|Train as a backup for a related task
-W|Keep licences and skills for setting up radio, satellite and field cable links valid
-K|Tasks completed to orders
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+D01|Set up radio, satellite and field cable links
+D02|Send, receive and encrypt messages
+D03|Find and repair faults in field equipment
+D04|Inspect completed work to ensure all hardware is tight, antennas are level, hangers are properly fastened, proper support is in place, or adequate weather proofing has been installed
+D05|Run appropriate power, ground, or coaxial cables
+D06|Test operation of tower transmission components|Use sweep testing tools or software.
+D07|Install all necessary transmission equipment components|Examples are antennas or antenna mounts, surge arrestors, transmission lines, connectors, or tower-mounted amplifiers (TMAs).
+D08|Read work orders, blueprints, plans, datasheets or site drawings to determine work to be done
+D09|Replace existing antennas with new antennas as directed
+D10|Bolt equipment into place|Use hand or power tools.
+D11|Install, connect, or test underground or aboveground grounding systems
+D12|Check antenna positioning|The aim is to ensure specified azimuths or mechanical tilts and adjust as necessary.
+D13|Transport equipment to work sites|Use utility trucks and equipment trailers.
+D14|Take site survey photos or photos of work performed|Use digital cameras.
+D15|Climb towers to access components|Use safety equipment, such as full-body harnesses.
+D16|Lift equipment into position|Use cranes and rigging tools or equipment, such as gin poles.
+X01|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X02|Military logistics|The operations of the supply and demand of goods and recources on military bases and during military operations on the field, the disruption of enemy supplies, cost analysis, equipment demands, and other military logistics activities.
+X03|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X04|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X05|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+S01|Test emergency transmitters to ensure their readiness for immediate use
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@DEFE
+Q01|Calibrate and align components|Use scales, gauges, and other measuring instruments.
+Q02|Examine malfunctioning radio equipment to locate defects|Examples are loose connections, broken wires, or burned-out components, using schematic diagrams and test equipment.
+Q03|Remove and replace defective components and parts|Examples are conductors, resistors, semiconductors, and integrated circuits, using soldering irons, wire cutters, and hand tools.
+Q04|@Q1
+Q05|@Q2
+Q06|@Q3
+Q07|@Q4
+Q08|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Install, adjust, and repair stationary and mobile radio transmitting and receiving equipment and two-way radio communication systems
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|Complete reports related to project status, progress, or other work details|Use computer software.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-014|EXE|DEFE|0210-006;0210-005|0310-005;0310-013;0310-011;0310-012|0310-016
 O|To fly unmanned aircraft for observation and defence, keeping people safe and the next step of the work supplied.
-D|Plan and fly unmanned aircraft missions
-D|Watch live images and report what is seen
-D|Check batteries, links and airframe before launch
-D|Monitor military equipment use
-D|Advise superiors on military operations
-D|Define technology strategy
-S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
-S|Apply weapon, vehicle and range safety rules at all times
-S|Stop work and report at once when planning and flying unmanned aircraft missions cannot be done safely
-Q|Check own work against standing orders, drills and equipment inspections
-Q|Reach the training standard and keep it by regular drills
-Q|Take pride in right-first-time results when watching live images
-V|Meet the daily target: tasks completed to orders
-V|Prepare tools and materials early so that checking batteries, links and airframe before launch starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Avoid damage and rework when planning and flying unmanned aircraft missions
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-E|Keep the workplace sorted, clean and ready for planning and flying unmanned aircraft missions
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help new colleagues to learn planning and flying unmanned aircraft missions
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after planning and flying unmanned aircraft missions
-G|Follow work instructions, site rules and the law that applies to the work
-G|Obey lawful orders and the law of armed conflict
-G|Record planning and flying unmanned aircraft missions truthfully, completely and on the same day
-W|Keep licences and skills for watching live images valid
-W|Learn new tools and methods used in the trade
-K|Tasks completed to orders
-K|Instructions and records followed when checked
-K|Useful improvement ideas put into practice
+D01|Plan and fly unmanned aircraft missions
+D02|Watch live images and report what is seen
+D03|Check batteries, links and airframe before launch
+D04|Collect geospatial data|Use technologies such as aerial photography, light and radio wave detection systems, digital satellites, or thermal energy systems.
+D05|Verify integrity and accuracy of data contained|Verify integrity and accuracy of data contained in remote sensing image analysis systems.
+D06|Consult with remote sensing scientists, surveyors, cartographers, or engineers to determine project needs
+D07|Adjust remotely sensed images for optimum presentation by|Use software to select image displays, define image set categories, or choose processing routines.
+D08|Manipulate raw data to enhance interpretation, either on the ground or during remote sensing flights
+D09|Merge scanned images or build photo mosaics of large areas|Use image processing software.
+D10|Participate in the planning or development of mapping projects
+D11|Correct raw data for errors due to factors|Examples are skew or atmospheric variation.
+D12|Evaluate remote sensing project requirements|The aim is to determine the types of equipment or computer software necessary to meet project requirements, such as specific image types or output resolutions.
+X01|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X02|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X03|Military aviation|The rules and regulations concerning military aviation procedures, such as military air space, aviation procedures in civilian air space, and specific military aviation equipment.
+X04|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X05|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|Calibrate data collection equipment
+Q02|@Q1
+Q03|@Q2
+Q04|@Q3
+Q05|@Q4
+Q06|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|Develop or maintain geospatial information databases
+T02|Develop specialized computer software routines|The aim is to customize and integrate image analysis.
+T03|@T1
+T04|@T2
+T05|@T3
+T06|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Collaborate with agricultural workers to apply remote sensing information|The aim is to efforts to reduce negative environmental impacts of farming practices.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@DEFE
+N01|Provide remote sensing data for use in addressing environmental issues|Examples are surface water modeling or dust cloud detection.
+N02|@N1
+N03|@N2
+N04|@N3
+N05|@N4
+N06|@DEFE
+G01|Prepare documentation or presentations|Examples are charts, photos, or graphs.
+G02|Maintain records of survey data
+G03|Document methods used and write technical reports containing information collected
+G04|@G1
+G05|@G2
+G06|@G3
+G07|@G4
+G08|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Instructions and records followed when checked
+K03|Useful improvement ideas put into practice
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-015|EXE|DEFE|0210-006;0210-005|0310-011;0310-001;0310-006;0310-012|0310-016
 O|To serve in an international force that protects civilians and monitor peace, to the agreed standard, quantity and time.
-D|Patrol agreed zones and observation posts
-D|Report ceasefire breaches and threats to civilians
-D|Escort aid convoys and work with local communities
-D|Read maps
-D|Operate radio equipment
-D|Write routine reports
-S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
-S|Apply weapon, vehicle and range safety rules at all times
-S|Check tools, workplace and protective equipment before escorting aid convoys
-Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
-Q|Reach the training standard and keep it by regular drills
-Q|Take pride in right-first-time results when patroling agreed zones and observation posts
-V|Meet the daily target: tasks completed to orders
-V|Prepare tools and materials early so that reporting ceasefire breaches and threats to civilians starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use ammunition, fuel and issued kit with care and account for what is used
-C|Look after issued kit, fuel and ammunition
-C|Avoid damage and rework when escorting aid convoys
-E|Help to prevent repeated drills and equipment not ready
-E|Review each exercise and use the lessons in the next
-E|Keep the workplace sorted, clean and ready for escorting aid convoys
-P|Work well with fellow soldiers, commanders and civilians nearby
-P|Support comrades and keep discipline under strain
-P|Help colleagues with patroling agreed zones and observation posts when their load is high
-N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort, store and dispose of waste as instructed after escorting aid convoys
-G|Follow work instructions, site rules and the law that applies to the work
-G|Obey lawful orders and the law of armed conflict
-G|Record escorting aid convoys truthfully, completely and on the same day
-W|Train as a backup for a related task
-W|Keep licences and skills for reporting ceasefire breaches and threats to civilians valid
-K|Tasks completed to orders
-K|Injuries and unsafe acts: none, with near misses reported
-K|Rework, damage or complaints linked to patroling agreed zones and observation posts
+D01|Patrol agreed zones and observation posts
+D02|Report ceasefire breaches and threats to civilians
+D03|Escort aid convoys and work with local communities
+D04|Man checkpoints and observe armed groups
+D05|Protect civilians, convoys and camps
+D06|Record incidents with time, place and facts
+D07|Search vehicles and persons with respect
+D08|Support talks between local leaders
+X01|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X02|Military aviation|The rules and regulations concerning military aviation procedures, such as military air space, aviation procedures in civilian air space, and specific military aviation equipment.
+X03|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X04|Air force operations|The operations, procedures and compliant behaviour of a military air force, and of a specific air force base.
+X05|Geographic information systems|The tools involved in geographical mapping and positioning, such as GPS (global positioning systems), GIS (geographical information systems), and RS (remote sensing).
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Injuries and unsafe acts: none, with near misses reported
+K03|Rework, damage or complaints linked to patroling agreed zones and observation posts
+K04|Own results within limits for standing orders, drills and equipment inspections
+K05|Lower loss from repeated drills and equipment not ready in own work
+K06|Feedback from fellow soldiers, commanders and civilians nearby
+K07|Own assessment and learning plan kept current
 =0310-016|TRN|DEFE|0210-006;0210-005|~Fellow trainees and interns in the same field|~No direct reports
 O|To learn drill, weapons safety and field skills in basic training, building safe habits, sound skills and good judgement.
-D|Complete drill, fitness and weapons safety training
-D|Learn field skills, first aid and orders
-D|Keep kit, barracks and training records in order
-S|Work only beside a mentor until signed off, and learn the risks of live weapons, blast, fatigue and hostile action
-S|Apply weapon, vehicle and range safety rules at all times
-S|Stop and ask before keeping kit, barracks and training records in order if a step is not clear or not safe
-Q|Learn the required standard: standing orders, drills and equipment inspections
-Q|Compare own results in learning field skills, first aid and orders with those of an experienced colleague
-Q|Have own work checked, note each correction and repeat the task until it is right
-V|Build speed in completing drill, fitness and weapons safety training only after the method is correct
-V|Complete assigned tasks and logbook pages by the agreed date
-V|Tell the mentor early when a task will be late
-C|Learn what drives cost in the work: ammunition, fuel and issued kit
-C|Ask before using costly items when learning field skills, first aid and orders
-C|Avoid waste of training material, tools and time
-E|Learn why repeated drills and equipment not ready happens and how the team prevents it
-E|Review each exercise and use the lessons in the next
-E|Look for a simpler or safer way to do the task and discuss it with the mentor
-P|Learn how the role serves fellow soldiers, commanders and civilians nearby
-P|Give honest feedback on the training and support other learners
-P|Take part in the team, ask questions and respect the experience of others
-N|Learn how the work affects the environment, with attention to spent casings, field waste and fuel leaks
-N|Protect civilians, heritage and nature in training and operations
-N|Sort waste and switch off what is not in use
-G|Protect confidential information seen during the placement
-G|Obey lawful orders and the law of armed conflict
-G|Keep the training record complete, honest and signed
-W|Prepare for the next step: a permanent role in the same field
-W|Learn learning field skills, first aid and orders, keeping kit, barracks and training records in order and completing drill, fitness and weapons safety training step by step
-K|Tasks completed to orders
-K|Training stages passed on schedule
-K|Mentor rating of skill, safety and conduct
+D01|Complete drill, fitness and weapons safety training
+D02|Learn field skills, first aid and orders
+D03|Keep kit, barracks and training records in order
+D04|Help to guard posts, patrol and take part in field operations
+D05|Help to maintain personal weapon and kit
+D06|Help to follow drills and orders of the section leader
+D07|Help to perform military operations
+D08|Help to ensure compliance with types of weapons
+D09|Help to identify security threats
+D10|Help to treat wounds, bleeding and shock in the field
+D11|Help to move casualties to safety and evacuation points
+X01|Military drill|The marching techniques and use of weapons, and other disciplinary methods applied in military operations.
+X02|Military combat techniques|The fighting techniques specific to military operations, using military weapons and equipment, and the regulations concerning military combat actions.
+X03|Military weaponry|The types of arms used by different military organizations, such as army, navy or air force and in different nations worldwide; the weapons' aspects, damage potential and ways to defend against them.
+X04|Military code|The code language used in specific intelligence or military organizations and operations, how to use and decipher them.
+X05|Surveillance methods|Surveillance methods used in the gathering of information and intelligence for investigation purposes.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@DEFE
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@DEFE
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@DEFE
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@DEFE
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@DEFE
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@DEFE
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@DEFE
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Tasks completed to orders
+K02|Training stages passed on schedule
+K03|Mentor rating of skill, safety and conduct
+K04|Learning plan completed and signed off by the mentor
+K05|Own work accepted after a check of standing orders, drills and equipment inspections
+K06|Questions, mistakes and lessons written in the training log
