@@ -34,6 +34,7 @@ export interface RoleOption {
     id: string;
     name: string;
     permissions: number;
+    effectivePermissions?: number;
     admin: boolean;
 }
 
@@ -351,7 +352,9 @@ function PositionForm({
         });
     };
     const universal = useLoad(() => roleCall<{ groups: GroupRow[]; jobRoles: Array<{ code: string; places: Place[] }> }>('home'), []), [places, setPlaces] = useState<Array<{ code: string; name: string }> | null>(null), [placing, setPlacing] = useState(false);
-    const known = universal.data?.jobRoles.find((x) => x.code === existing?.code)?.places ?? [], stands = places ?? known, usual = known.find((x) => x.code === stands[0]?.code)?.edu;
+    const known = universal.data?.jobRoles.find((x) => x.code === existing?.code)?.places ?? [], stands = places ?? known;
+    const selectedUniversal = useLoad(() => stands[0]?.code ? roleCall<{ role: { code: string; edu: string } }>('profile', { code: stands[0].code, localOnly: true }) : Promise.resolve(null), [stands[0]?.code]);
+    const usual = known.find((x) => x.code === stands[0]?.code)?.edu || (selectedUniversal.data?.role.code === stands[0]?.code ? selectedUniversal.data.role.edu : '');
     const [securityRoles, setSecurityRoles] = useState<string[]>(existing?.securityRoles ?? []);
     const [coreSkills,setCoreSkills]=useState<string[]>(existing?.coreSkills??[]);
     const [jobGradeByLegalEntity,setJobGradeByLegalEntity]=useState<Record<string,string>>(existing?.jobGradeByLegalEntity??{});
@@ -361,7 +364,9 @@ function PositionForm({
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const reportsTo = positions.find((p) => p.code === parent);
-    const hasGrade = Object.values(jobGradeByLegalEntity).some(Boolean);
+    const activeEntities = new Set(gradeOptions.data?.entities.map((x) => x.id) ?? []);
+    const hasGrade = gradeOptions.data ? Object.entries(jobGradeByLegalEntity).some(([id, grade]) => activeEntities.has(id) && !!grade) : Object.values(jobGradeByLegalEntity).some(Boolean);
+    const historicalGrades = gradeOptions.data ? Object.entries(jobGradeByLegalEntity).filter(([id, grade]) => !activeEntities.has(id) && !!grade) : [];
 
     const save = async () => {
         setError('');
@@ -369,7 +374,7 @@ function PositionForm({
         if (!stands.length) return setError('Choose the universal role of this job role.');
         if (securityRoles.length > 10) return setError('Map up to 10 security roles.');
         if (rows.some(r => !Number.isSafeInteger(r.required) || r.required < 0 || r.required > 999999)) return setError('Enter a valid non-negative whole-number requirement for every enabled unit.');
-        if (hasGrade && !minEducation) return setError('Choose the minimum level of education for this role. It is required when the role has a job grade.');
+        if (hasGrade && !minEducation) { document.getElementById('pos-min-education')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); document.getElementById('pos-min-education')?.focus(); return setError('Choose the minimum level of education for this role. It is required when the role has a job grade.'); }
         setBusy(true);
         try {
             await withSodAcknowledgement((extra) => callBackend('/api/org/positions/save', { code: existing?.code, title: title.trim(), description, parentCode: parent, operatingLevel, securityRoles, coreSkills,jobGradeByLegalEntity,minEducation, standardRoles: stands.map((x) => x.code), staffingPlan: rows, ...extra }));
@@ -494,10 +499,12 @@ function PositionForm({
                         label={entity.name+' · Job grade'} value={jobGradeByLegalEntity[entity.id]||''}
                         onChange={e=>setJobGradeByLegalEntity(current=>({...current,[entity.id]:e.target.value}))}>
                         <option value=''>Not assigned — leave eligibility blocked</option>
+                        {jobGradeByLegalEntity[entity.id]&&!entity.grades.some(g=>g.code===jobGradeByLegalEntity[entity.id])&&<option value={jobGradeByLegalEntity[entity.id]}>{jobGradeByLegalEntity[entity.id]} — previously assigned, not currently enabled</option>}
                         {entity.grades.map(g=><option key={g.code} value={g.code}>
                             Grade {g.rank} · {g.title} ({g.code})
                         </option>)}
                     </SelectField>)}
+                    {historicalGrades.length>0&&<div className='space-y-2 rounded-xl border border-line p-3'><p className='text-sm font-semibold text-ink'>Previous legal-entity assignments</p><p className='text-xs text-soft'>These entities are inactive or no longer available. Their existing grades are kept for history and do not apply to active entities.</p>{historicalGrades.map(([id,grade])=><div key={id} className='flex items-center justify-between gap-2 text-sm'><span className='min-w-0 break-words text-soft'>{id}: {grade}</span><button type='button' className='min-h-11 shrink-0 px-2 font-semibold text-brand' onClick={()=>setJobGradeByLegalEntity(current=>{const next={...current};delete next[id];return next;})}>Remove</button></div>)}</div>}
                     {!gradeOptions.data?.entities.length&&!gradeOptions.loading&&<p className='text-xs text-soft'>Configure legal entities and job-grade definitions first.</p>}
                 </Card>
                 <Card className='space-y-3 border border-line bg-panel'>
@@ -524,7 +531,7 @@ function PositionForm({
                                 <span className='min-w-0 flex-1'>
                                     {r.name}
                                     <span className='block text-xs text-slate-500'>
-                                        {r.permissions} rights{r.admin ? ' · administration rights are ignored here' : ''}
+                                        {r.effectivePermissions ?? r.permissions} job-role rights{r.admin ? ' · assign administration rights directly to the person' : ''}
                                     </span>
                                 </span>
                             </label>

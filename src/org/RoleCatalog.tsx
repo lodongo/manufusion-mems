@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Check, ChevronRight, History, Plus } from 'lucide-react';
+import { BookOpen, Check, ChevronRight, Download, History, Plus } from 'lucide-react';
 import { Alert, Field, SearchField, SelectField, TextArea } from '../components/ui';
 import { Badge, Button, Spinner, Toggle, useLoad } from '../admin/kit';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
@@ -8,15 +8,17 @@ import Sheet from '../components/Sheet';
 import { callBackend } from '../lib/backend';
 import { AREAS, EDU, catOf, subOf, type StdRole } from '../shared/roleCatalog';
 import { CLASSES, LEVELS, SECTIONS, className, levelName } from '../shared/roleProfile';
-import { ProfileFields, ProfileWalk, StartFrom, EMPTY_DRAFT, draftBody, draftMissing, draftOf, type AssessmentRow, type GuideReader, type ProfileDraft, type ProfileReader, type RoleFinder } from './RoleProfile';
+import { ProfileCard, ProfileFields, ProfileWalk, StartFrom, EMPTY_DRAFT, draftBody, draftMissing, draftOf, type AssessmentRow, type GuideReader, type ProfileDraft, type ProfileReader, type RoleFinder } from './RoleProfile';
 import RolePicker, { marks, roleCall, sayRole, type Best, type GroupRow, type Place, type RoleRow } from './RolePicker';
+import { flush, track } from '../lib/audit';
+import type { DirectoryPage, DirectoryRow } from './RoleDirectoryTypes';
 
 // Universal roles for an organization: what it adopts, where its job roles stand, what each company uses, and all as a table.
 
 interface JobRole { code: string; title: string; places: Place[] }
 interface Company { id: string; name: string; off: string[]; version: number; proposal: { off: string[]; byName: string; at: string; note: string; mine: boolean } | null; returned: string }
 interface Home { groups: GroupRow[]; version: number; count: number; adopted: number; own: number; jobRoles: JobRole[]; waiting: number; companies: Company[]; can: { adopt: boolean; narrow: boolean; decide: boolean } }
-type Tab = 'roles' | 'jobs' | 'companies' | 'table';
+type Tab = 'roles' | 'jobs' | 'companies' | 'table' | 'directory';
 const box = 'rounded-2xl border border-line bg-panel p-3', flip = (l: string[], x: string) => (l.includes(x) ? l.filter((y) => y !== x) : [...l, x]);
 const Row = ({ title, sub, onOpen, right, off }: { title: string; sub?: string; onOpen?: () => void; right?: ReactNode; off?: boolean }) => <li className='flex items-center gap-2'><button type='button' disabled={!onOpen} onClick={onOpen} className='flex min-h-14 min-w-0 flex-1 items-center justify-between gap-3 py-2 text-left'><span className='min-w-0'><span className={`block break-words text-sm font-semibold ${off ? 'text-muted' : 'text-ink'}`}>{title}</span>{sub && <span className='block break-words text-xs text-soft'>{sub}</span>}</span>{!right && onOpen && <ChevronRight className='h-4 w-4 shrink-0 text-muted' />}</button>{right}</li>;
 
@@ -24,7 +26,7 @@ const Row = ({ title, sub, onOpen, right, off }: { title: string; sub?: string; 
 let door = '';
 const read = <T,>(path: string, body: Record<string, unknown> = {}) => callBackend<T>(`/api/org/${door}standard-roles/${path}`, body);
 
-const readGuide: GuideReader = (code, item) => read('guide', { code, item }), readTable = (code: string) => read<{ rows: AssessmentRow[] }>('assessment', { code }), readProfile: ProfileReader = (code) => read('profile', { code }), findRole: RoleFinder = async (q) => (await read<{ rows: RoleRow[] }>('list', { q })).rows;
+const readGuide: GuideReader = (code, item) => read('guide', { code, item, localOnly: true }), readTable = (code: string) => read<{ rows: AssessmentRow[] }>('assessment', { code, localOnly: true }), readProfile: ProfileReader = (code) => read('profile', { code, localOnly: true }), findRole: RoleFinder = async (q) => (await read<{ rows: RoleRow[] }>('list', { q, localOnly: true })).rows;
 
 export default function RoleCatalog({ hr, onBack }: { hr?: boolean; onBack?: () => void }) {
     door = hr ? 'hr/' : '';
@@ -32,8 +34,8 @@ export default function RoleCatalog({ hr, onBack }: { hr?: boolean; onBack?: () 
     if (error) return <Screen title='Universal roles' onBack={onBack}><Alert tone='error'>{error}</Alert></Screen>;
     if (!h) return <Spinner />;
     const at = tab || (h.adopted && h.waiting && h.can.adopt ? 'jobs' : 'roles'), done = (m: string) => { setNotice(m); reload(); }, asks = h.companies.filter((c) => c.proposal).length;
-    const views = <Segmented label='Universal roles' value={at} onChange={(v) => { setNotice(''); setTab(v as Tab); }} options={[{ value: 'roles', label: 'Roles' }, { value: 'jobs', label: 'Our job roles', count: h.waiting || undefined }, ...(h.companies.length ? [{ value: 'companies', label: 'Companies', count: asks || undefined }] : []), { value: 'table', label: 'Table' }]} />, head = { title: 'Universal roles', subtitle: `${h.adopted.toLocaleString()} of ${h.count.toLocaleString()} in use`, onBack, notice, views, onLog: h.can.adopt || h.can.narrow ? () => setLog(true) : undefined };
-    return <>{at === 'roles' && <Roles key={h.version} h={h} head={head} done={done} />}{at === 'jobs' && <Jobs key={`${h.version}.${h.waiting}`} h={h} head={head} done={done} />}{at === 'companies' && <Companies h={h} head={head} done={done} />}{at === 'table' && <Table h={h} head={head} />}{log && <Log onClose={() => setLog(false)} />}</>;
+    const views = <Segmented label='Universal roles' value={at} onChange={(v) => { setNotice(''); setTab(v as Tab); }} options={[{ value: 'roles', label: 'Roles' }, { value: 'jobs', label: 'Our job roles', count: h.waiting || undefined }, { value: 'directory', label: 'Responsibilities' }, ...(h.companies.length ? [{ value: 'companies', label: 'Companies', count: asks || undefined }] : []), { value: 'table', label: 'Table' }]} />, head = { title: 'Universal roles', subtitle: `${h.adopted.toLocaleString()} of ${h.count.toLocaleString()} in use`, onBack, notice, views, onLog: h.can.adopt || h.can.narrow ? () => setLog(true) : undefined };
+    return <>{at === 'roles' && <Roles key={h.version} h={h} head={head} done={done} />}{at === 'jobs' && <Jobs key={`${h.version}.${h.waiting}`} h={h} head={head} done={done} />}{at === 'directory' && <Directory key={h.version} h={h} head={head} done={done} />}{at === 'companies' && <Companies h={h} head={head} done={done} />}{at === 'table' && <Table h={h} head={head} />}{log && <Log onClose={() => setLog(false)} />}</>;
 }
 interface Head { title: string; subtitle: string; onBack?: () => void; notice: string; views: ReactNode; onLog?: () => void }
 type Part = { h: Home; head: Head; done: (m: string) => void };
@@ -133,4 +135,98 @@ function Table({ h, head }: { h: Home; head: Head }) {
 function Log({ onClose }: { onClose: () => void }) {
     const { data, error } = useLoad(() => read<{ rows: Array<{ id: string; action: string; what: string; note: string; at: string; byName: string }> }>('history'), []);
     return <Sheet title='Changes' onClose={onClose}>{error && <Alert tone='error'>{error}</Alert>}{!data && !error && <Spinner />}{data && !data.rows.length && <p className='text-sm text-soft'>No change yet.</p>}<ul className='divide-y divide-line'>{data?.rows.map((x) => <li key={x.id} className='space-y-1 py-3 text-sm'><p className='break-words text-ink'>{x.what}</p>{x.note && <p className='break-words text-soft'>{x.note}</p>}<p className='text-xs text-muted'>{x.byName}, {new Date(x.at).toLocaleString()}</p></li>)}</ul></Sheet>;
+}
+
+// A consolidated directory uses the organization's adoption and job-role assignments as its source of truth.
+function Directory({ h, head, done }: Part) {
+    const [scope, setScope] = useState<'selected' | 'adopted'>('selected');
+    const [group, setGroup] = useState(''), [q, setQ] = useState(''), [retry, setRetry] = useState(0);
+    const [rows, setRows] = useState<DirectoryRow[]>([]), [organization, setOrganization] = useState('Organization');
+    const [total, setTotal] = useState(0), [loading, setLoading] = useState(true), [problem, setProblem] = useState('');
+    const [opened, setOpened] = useState<DirectoryRow | null>(null), [editing, setEditing] = useState<DirectoryRow | null>(null);
+    const [add, setAdd] = useState(false), [newSub, setNewSub] = useState(''), [printing, setPrinting] = useState(false);
+    const confirm = useConfirm();
+    const categories = h.groups.filter((g) => g.code.length === 2), subcategories = h.groups.filter((g) => g.code.length === 4 && g.on);
+    useEffect(() => {
+        let live = true;
+        setRows([]); setTotal(0); setLoading(true); setProblem('');
+        const timer = setTimeout(() => {
+            void (async () => {
+                let offset: number | null = 0, version: number | undefined, masterVersion: number | undefined, positionVersion: string | undefined;
+                const collected: DirectoryRow[] = [];
+                try {
+                    while (offset !== null) {
+                        const page: DirectoryPage = await read('directory', { scope, group, q, offset, limit: 150, ...(version === undefined ? {} : { version, masterVersion, positionVersion }) });
+                        if (!live) return;
+                        version = page.version; masterVersion = page.masterVersion; positionVersion = page.positionVersion;
+                        collected.push(...page.rows); setRows([...collected]); setTotal(page.total); setOrganization(page.organization); offset = page.next;
+                    }
+                    if (live) setLoading(false);
+                } catch (e) { if (live) { setProblem(messageOf(e)); setLoading(false); } }
+            })();
+        }, 200);
+        return () => { live = false; clearTimeout(timer); };
+    }, [scope, group, q, retry]);
+    const pdf = async () => {
+        setPrinting(true); setProblem('');
+        try {
+            const { downloadRoleDirectoryPdf } = await import('./RoleDirectoryPdf');
+            await downloadRoleDirectoryPdf(rows, organization, scope === 'selected' ? 'Selected and adopted roles' : 'All adopted roles');
+            track('export', 'roles.pdf', 'universal roles', 'Roles and responsibilities', `rows=${rows.length} scope=${scope}`); void flush();
+        } catch (e) { setProblem(messageOf(e)); }
+        setPrinting(false);
+    };
+    const remove = (r: DirectoryRow, action: 'delete' | 'reset') => confirm.ask({
+        title: action === 'delete' ? 'Remove our role' : 'Restore the universal version',
+        message: action === 'delete' ? `Remove ${r.name} from this organization? Roles used by job roles or other organization profiles cannot be removed.` : `Remove this organization's changes to ${r.name} and show the universal version again?`,
+        confirmLabel: action === 'delete' ? 'Remove' : 'Restore',
+        ...(action === 'delete' ? { reason: { label: 'Reason', minLength: 10, placeholder: '' } } : {}),
+    }, async (note) => { await roleCall('local', { action, code: r.code, version: h.version, note }); setOpened(null); done(action === 'delete' ? 'Our role was removed.' : 'The universal version is shown again.'); });
+    return <Frame head={head} actions={<Changes head={head} />}>
+        <section className='rounded-2xl border border-line bg-panel p-4'>
+            <div className='flex items-start gap-3'><div className='rounded-xl bg-brand/10 p-2.5 text-brand'><BookOpen className='h-5 w-5' /></div><div className='min-w-0'><h2 className='text-base font-semibold text-ink'>Roles &amp; responsibilities</h2><p className='mt-1 text-sm text-soft'>A consolidated directory for {organization}. Open a role for its full responsibilities and reporting relationships.</p></div></div>
+            <div className='mt-4 flex flex-wrap gap-2'><Badge tone='brand'>{loading ? `${rows.length.toLocaleString()} loaded` : `${total.toLocaleString()} roles`}</Badge><Badge>{scope === 'selected' ? 'Selected in our job roles' : 'All adopted roles'}</Badge></div>
+        </section>
+        <Segmented label='Which roles' value={scope} onChange={setScope} options={[{ value: 'selected', label: 'Selected & adopted' }, { value: 'adopted', label: 'All adopted' }]} />
+        <div className='grid gap-2 sm:grid-cols-2'><SearchField label='Search roles' placeholder='Name, code or description' value={q} onChange={(e) => setQ(e.target.value)} /><SelectField label='Category' value={group} onChange={(e) => setGroup(e.target.value)}><option value=''>All categories</option>{categories.map((g) => <option key={g.code} value={g.code}>{g.code} {g.name}</option>)}</SelectField></div>
+        <div className='flex flex-wrap gap-2'><Button variant='secondary' disabled={loading || !!problem || !rows.length} busy={printing} onClick={() => void pdf()}><Download className='h-4 w-4' /> Download PDF</Button>{h.can.adopt && <Button variant='secondary' onClick={() => setAdd(true)}><Plus className='h-4 w-4' /> Add our role</Button>}</div>
+        <p className='text-xs text-soft'>The PDF contains the displayed roles and all available responsibility sections. Organization changes stay in this organization.</p>
+        {problem && <Alert tone='error'>{problem} <button type='button' className='font-semibold underline' onClick={() => setRetry((v) => v + 1)}>Try again</button></Alert>}
+        {loading && <p className='text-sm text-soft'>Loading {rows.length.toLocaleString()} of {total.toLocaleString()} roles…</p>}
+        {!loading && !problem && <div className='h-[65dvh]'><RichTable id='hr.roles.responsibilities' title='Roles and responsibilities' fileName='MEMS_roles_responsibilities' height='h-full' rows={rows} rowKey={(r) => r.code} onRowClick={setOpened} mobileRecordFields={['name', 'subName', 'jobs']} empty={scope === 'selected' ? 'No adopted roles are linked to job roles yet.' : 'No adopted roles match these filters.'} columns={[
+            { key: 'code', label: 'Code', value: (r) => r.code },
+            { key: 'name', label: 'Role', value: (r) => r.name, render: (r) => <span className='font-semibold text-ink'>{r.name}</span> },
+            { key: 'catName', label: 'Category', value: (r) => r.catName },
+            { key: 'subName', label: 'Subcategory', value: (r) => r.subName },
+            { key: 'level', label: 'Level', value: (r) => levelName(r.level) },
+            { key: 'jobs', label: 'Our job roles', value: (r) => r.jobRoles.join('; ') },
+            { key: 'objective', label: 'Objective', value: (r) => r.profile?.objective ?? '' },
+            { key: 'up', label: 'Reports to', value: (r) => r.profile?.up.map((x) => x.name).join('; ') ?? '' },
+            { key: 'peer', label: 'Works with', value: (r) => r.profile?.peer.map((x) => x.name).join('; ') ?? '' },
+            { key: 'down', label: 'Oversees', value: (r) => r.profile?.down.map((x) => x.name).join('; ') ?? '' },
+            ...Object.entries(SECTIONS).map(([key, label]) => ({ key: `part_${key}`, label, value: (r: DirectoryRow) => r.profile?.parts[key]?.map((d) => [d.code, d.title, d.detail].filter(Boolean).join(' — ')).join('\n') ?? '' })),
+        ]} /></div>}
+        {opened && <Sheet title={opened.name} onClose={() => setOpened(null)} footer={h.can.adopt ? <div className='flex flex-1 flex-wrap gap-2'><Button className='flex-1' onClick={() => { setEditing(opened); setOpened(null); }}>Edit for our organization</Button>{opened.own && <Button variant='secondary' onClick={() => remove(opened, 'delete')}>Remove</Button>}{opened.local && !opened.own && <Button variant='secondary' onClick={() => remove(opened, 'reset')}>Restore universal</Button>}</div> : undefined}>
+            <div className='flex flex-wrap gap-1'><Badge>{opened.code}</Badge><Badge>{opened.own ? 'Our role' : opened.local ? 'Our version' : 'Universal version'}</Badge></div>
+            <p className='text-sm text-soft'>{opened.catName} · {opened.subName}</p><p className='text-sm text-ink'>{opened.description}</p>
+            <div className={box}><p className='text-xs font-semibold text-soft'>Our linked job roles</p><p className='mt-1 text-sm text-ink'>{opened.jobRoles.join(', ') || 'Not linked yet'}</p></div>
+            {opened.profile ? <ProfileCard p={opened.profile} guide={readGuide} /> : <Alert tone='warn'>A responsibility profile has not been provided for this role yet.</Alert>}
+        </Sheet>}
+        {editing && <LocalRoleForm role={editing} version={h.version} onClose={() => setEditing(null)} done={(m) => { setEditing(null); done(m); }} />}
+        {add && <Sheet title='Add our role' onClose={() => { setAdd(false); setNewSub(''); }}><p className='text-sm text-soft'>Create a role in this organization under an adopted subcategory.</p><SelectField label='Adopted subcategory' value={newSub} onChange={(e) => setNewSub(e.target.value)}><option value=''>Choose a subcategory</option>{subcategories.map((g) => <option key={g.code} value={g.code}>{g.code} {g.name}</option>)}</SelectField>{newSub && <Button onClick={() => setAdd(false)}>Continue</Button>}</Sheet>}
+        {!add && newSub && <OwnRole role={{}} sub={newSub} name={subcategories.find((g) => g.code === newSub)?.name ?? ''} version={h.version} onClose={() => setNewSub('')} done={(m) => { setNewSub(''); done(m); }} />}
+        {confirm.sheet}
+    </Frame>;
+}
+
+function LocalRoleForm({ role, version, onClose, done }: { role: DirectoryRow; version: number; onClose: () => void; done: (message: string) => void }) {
+    const [form, setForm] = useState<Partial<StdRole> & { names?: string }>(role), [profile, setProfile] = useState<ProfileDraft>(draftOf(role.profile));
+    const [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), missing = draftMissing(profile);
+    const save = async () => { setBusy(true); setProblem(''); try { await roleCall('local', { action: 'save', code: role.code, version, role: roleBody(form), profile: draftBody(profile) }); done('Saved for this organization.'); } catch (e) { setProblem(messageOf(e)); setBusy(false); } };
+    return <Sheet title={`Edit ${role.name}`} onClose={onClose} footer={<Button className='flex-1' busy={busy} disabled={!roleReady(form) || !!missing} onClick={() => void save()}>Save our version</Button>}>
+        {problem && <Alert tone='error'>{problem}</Alert>}<p className='text-sm text-soft'>Changes apply only to this organization.</p>
+        <RoleFields f={form} put={(p) => setForm({ ...form, ...p })} />
+        <ProfileFields code={role.code} guide={readGuide} d={profile} put={(p) => setProfile({ ...profile, ...p })} find={findRole} />
+        {missing && <p className='text-sm text-warn'>{missing}.</p>}
+    </Sheet>;
 }
