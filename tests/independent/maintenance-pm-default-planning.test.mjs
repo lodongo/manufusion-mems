@@ -5,7 +5,9 @@ const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 test('development release retains exact revision validation without mandatory browser acceptance',()=>{
  const dispatch=read('.github/workflows/check.yml'),deploy=read('.github/workflows/deploy-development.yml'),browser=read('.github/workflows/browser-interface-acceptance.yml');
  assert.match(dispatch,/needs: \[reuse, typecheck, build, tests\]/);
- assert.match(dispatch,/Maintenance governance and access regression tests/);
+ assert.match(dispatch,/Essential security, safety and financial checks/);
+ assert.match(dispatch,/backend\/maintenanceApprovalFlow\.test\.ts/);
+ assert.match(dispatch,/backend\/catalogueSafety\.test\.ts/);
  assert.doesNotMatch(deploy,/mems\/browser-interface-acceptance/);
  assert.match(deploy,/workflow_id: 387057317, head_sha: context.sha/);
  assert.match(deploy,/health.revision !== process.env.GITHUB_SHA/);

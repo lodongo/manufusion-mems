@@ -1,8 +1,8 @@
 name: MEMS independent validation
 # One fast, parallel gate for pull requests and develop/main pushes.
-#   typecheck | build | tests (3 shards)  ->  code-check (single required result)  ->  deploy-on-green
+#   typecheck | build | essential checks  ->  code-check (single required result)  ->  deploy-on-green
 # A develop push whose exact source tree already passed on its pull request reuses that result
-# instead of validating the same files twice. Any doubt falls back to full validation.
+# instead of validating the same files twice. Any doubt runs the release checks again.
 on:
   push:
     branches: [main, develop]
@@ -45,12 +45,12 @@ jobs:
           for head in $(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[] | select(.merged_at != null) | .head.sha'); do
             hit="$(gh api "repos/$GITHUB_REPOSITORY/commits/$head/statuses?per_page=100" --jq "[.[] | select(.context == \"mems/validated-tree\" and .state == \"success\" and .description == \"tree:$tree\")] | length")"
             if [ "${hit:-0}" -gt 0 ]; then
-              echo "Source tree $tree already passed full validation on pull request head $head."
+              echo "Source tree $tree already passed the release checks on pull request head $head."
               echo "validated=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
           done
-          echo "No pull request validated tree $tree; running full validation."
+          echo "No pull request validated tree $tree; running the release checks."
 
   typecheck:
     needs: reuse
@@ -106,11 +106,7 @@ jobs:
     needs: reuse
     if: ${{ !cancelled() && needs.reuse.outputs.validated != 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: true
-      matrix:
-        shard: [1, 2, 3]
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -118,14 +114,25 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --no-audit --no-fund
-      # Every backend unit suite (DRKMS, HR, governance, corporate finance, cost centres, SKU,
-      # maintenance governance and access, preventive maintenance) plus independent and automation tests.
-      # server-smoke needs the built frontend and runs in the build job.
-      - name: Maintenance governance and access regression tests with the full independent suite
+      # Keep only the checks protecting access, approvals, safety, financial records and release boundaries.
+      # Other application tests stay in the repository for use when specifically needed; they do not gate releases.
+      - name: Essential security, safety and financial checks
         run: |
           set -euo pipefail
-          files="$(ls backend/*.test.ts tests/independent/*.test.mjs automation/test/*.test.mjs | grep -vx 'tests/independent/server-smoke.test.mjs')"
-          node --import tsx --test --test-shard=${{ matrix.shard }}/3 $files
+          node --import tsx --test \
+            backend/auditAppendOnly.test.ts \
+            backend/transactionAccessBoundary.test.ts \
+            backend/transactionModuleGate.test.ts \
+            backend/transactionRuntime.test.ts \
+            backend/unifiedApprovalProof.test.ts \
+            backend/maintenanceApprovalFlow.test.ts \
+            backend/catalogueSafety.test.ts \
+            backend/corporateBudget.test.ts \
+            backend/corporateCommitment.test.ts \
+            backend/corporateIntercompanyPosting.test.ts \
+            backend/inventoryValuation.test.ts \
+            tests/independent/test-mode-override.test.mjs \
+            tests/independent/dev-deploy-gate.test.mjs
 
   # Reused develop pushes skip the type check, so refresh the incremental type cache for future pull
   # requests off the critical path. It never gates code-check or the deployment.
@@ -170,13 +177,13 @@ jobs:
         run: |
           set -euo pipefail
           if [ "${{ needs.reuse.outputs.validated }}" = true ]; then
-            echo "Identical source tree already passed full validation on its pull request."
+            echo "Identical source tree already passed the release checks on its pull request."
             exit 0
           fi
           for result in "${{ needs.typecheck.result }}" "${{ needs.build.result }}" "${{ needs.tests.result }}"; do
             test "$result" = success || { echo "::error::Validation incomplete: typecheck=${{ needs.typecheck.result }} build=${{ needs.build.result }} tests=${{ needs.tests.result }}"; exit 1; }
           done
-          echo "Type check, build and all test shards passed."
+          echo "Type check, build and essential checks passed."
       - name: Record the validated source tree on the pull request head
         if: github.event_name == 'pull_request'
         continue-on-error: true

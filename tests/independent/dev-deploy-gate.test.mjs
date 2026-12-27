@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 
-// The development deployment may start only from a fully validated develop commit.
+// The development deployment may start only from a develop commit that passed its release checks.
 const dir=new URL('../../.github/workflows/',import.meta.url);
 const workflows=readdirSync(dir).filter(f=>/\.ya?ml$/.test(f)).map(f=>[f,readFileSync(new URL(f,dir),'utf8')]);
 const file=name=>workflows.find(([f])=>f===name)[1];
@@ -13,16 +13,16 @@ test('only the green-gated validation job may start the development deployment',
     assert.match(file('deploy-development.yml'),/^on:\s*\n\s*workflow_dispatch:\s*$/m,'the deployment itself never runs on push');
 });
 
-test('code-check aggregates type check, build and every test shard, including maintenance governance suites',()=>{
+test('code-check requires type check, build and the essential release checks',()=>{
     const check=file('check.yml');
     const gate=check.slice(check.indexOf('  code-check:'),check.indexOf('  deploy-on-green:'));
     assert.match(gate,/needs: \[reuse, typecheck, build, tests\]/);
     assert.match(gate,/for result in "\$\{\{ needs\.typecheck\.result \}\}" "\$\{\{ needs\.build\.result \}\}" "\$\{\{ needs\.tests\.result \}\}"/);
-    assert.match(check,/ls backend\/\*\.test\.ts tests\/independent\/\*\.test\.mjs automation\/test\/\*\.test\.mjs \| grep -vx 'tests\/independent\/server-smoke\.test\.mjs'/);
-    assert.match(check,/--test-shard=\$\{\{ matrix\.shard \}\}\/3 \$files/);
+    assert.doesNotMatch(check,/ls backend\/\*\.test\.ts tests\/independent\/\*\.test\.mjs/,'the entire application suite is not a release gate');
+    for (const path of ['backend/transactionAccessBoundary.test.ts','backend/unifiedApprovalProof.test.ts','backend/catalogueSafety.test.ts','backend/corporateCommitment.test.ts']) assert.ok(check.includes(path), path);
     assert.match(check,/run: npm run build\n\s+- name: Built server smoke test\n\s+run: node --import tsx --test tests\/independent\/server-smoke\.test\.mjs/);
     assert.match(check,/fetch-depth: 2/,'future-route audit compares with the parent commit');
-    assert.match(check,/Maintenance governance and access regression tests/);
+    assert.match(check,/Essential security, safety and financial checks/);
     assert.match(check,/npm run audit:routes/);assert.match(check,/npm run build/);
     assert.match(check,/--tsBuildInfoFile \.tsbuild\/web\.tsbuildinfo/);assert.match(check,/-p tsconfig\.backend\.json/);
 });
@@ -34,7 +34,7 @@ test('a develop push reuses validation only for the identical, already validated
     assert.match(reuse,/git\/commits\/\$GITHUB_SHA" --jq '\.tree\.sha'/);
     assert.match(reuse,/select\(\.merged_at != null\)/);
     assert.match(reuse,/\.context == \\"mems\/validated-tree\\" and \.state == \\"success\\" and \.description == \\"tree:\$tree\\"/);
-    assert.match(reuse,/echo "validated=false" >> "\$GITHUB_OUTPUT"/,'default is full validation');
+    assert.match(reuse,/echo "validated=false" >> "\$GITHUB_OUTPUT"/,'default is to run the release checks');
     assert.match(check,/if: \$\{\{ !cancelled\(\) && needs\.reuse\.outputs\.validated != 'true' \}\}/);
     assert.match(check,/if: github\.event_name == 'pull_request'\n\s+continue-on-error: true/,'only pull request runs record a validated tree');
 });

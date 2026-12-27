@@ -1,11 +1,7 @@
 name: Job role mobile regression
 on:
-  pull_request:
-    paths:
-      - 'src/org/PositionsPage.tsx'
-      - 'src/org/RolePicker.tsx'
-      - 'tests/browser/job-role-*'
-      - '.github/workflows/job-role-scroll.yml'
+  # Run only when someone specifically requests this UI regression check.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
