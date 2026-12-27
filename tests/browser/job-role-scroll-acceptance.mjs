@@ -44,7 +44,7 @@ try {
         assert.ok(size.page <= size.viewport + 1 && size.scroll > 0, `page did not scroll correctly at ${theme}/${width}: ${JSON.stringify(size)}`);
         if (theme === 'daylight' && width === 390) {
             await page.getByRole('button', { name: /Choose the universal role/ }).click();
-            const dialog = page.getByRole('dialog'); await dialog.getByRole('button', { name: /Fictional executive role/ }).click();
+            const dialog = page.getByRole('dialog'); await dialog.getByRole('checkbox', { name: /Fictional executive role/ }).click();
             await dialog.getByRole('button', { name: 'Use this role' }).click();
             await page.getByText('Usual for this universal role: Degree or higher.').waitFor();
             await page.locator('#pos-job-grade-LE1').selectOption('JG09');
