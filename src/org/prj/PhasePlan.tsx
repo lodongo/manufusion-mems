@@ -11,6 +11,7 @@ import { Gantt } from '../astProjects/Schedule';
 import { ListPick } from './Items';
 import { BUY_STEPS, CHECKS, ITEM_KIND, categoriesOf, entriesOf, entryOf, type Entry, type ItemKind, type Lists } from '../../shared/projectItems';
 import { addDays, controlOf, days, itemMoney, itemQty, milestoneProgress, moveOpen, movePhase, newPhase, nextId, partOf, phaseMoney, phaseProgress, placed, planGaps, planNotes, planTotal, plannedProgress, settleCost, splitByYear, unplaced, usualControls, weightOf, yearsOf, type Activity, type Control, type Cost, type Move, type Must, type Part, type Phase, type Plan, type PlanItem } from '../../shared/projectPlan';
+import { useProjectHistory } from './ProjectHistory';
 
 // The plan of a project on one page: phases, milestones with their money, activities and items. Looking and doing happen
 // on the plan in force; a change is written aside, and goes to whoever must agree.
@@ -35,6 +36,8 @@ const Bin = ({ label, onClick }: { label: string; onClick: () => void }) => <But
 
 export default function PhasePlan({ projectId, named, onChanged }: { projectId: string; /** On its own page the project is named above the plan. */ named?: boolean; onChanged?: () => void }) {
     const { data: d, error, reload } = useLoad(() => call<Data>('get', { id: projectId }), [projectId]), [view, setView] = useState<View>('phases'), [f, setF] = useState<Plan | null>(null), [seen, setSeen] = useState(''), [at, setAt] = useState<At>(null), [notice, setNotice] = useState(''), [problem, setProblem] = useState(''), [busy, setBusy] = useState(false), [note, setNote] = useState(''), [sending, setSending] = useState(false), confirm = useConfirm();
+    const historyDraft = d?.drafts.find((x) => x.id === (seen || d.own)) ?? (named ? d?.drafts[0] : undefined);
+    useProjectHistory(historyDraft ? `${projectId} · ${historyDraft.id}` : '', historyDraft?.history, 2);
     if (error && !d) return <Alert tone='error'>{error}</Alert>;
     if (!d) return <Spinner />;
     const own = d.drafts.find((x) => x.id === d.own) ?? null, phase = d.can.lead ? '' : d.can.phases[0] ?? '', mayWrite = d.can.lead || !!phase, other = d.drafts.find((x) => x.id === seen) ?? null, p = f ?? other?.plan ?? (d.approved ? d.plan : own?.plan ?? d.drafts[0]?.plan ?? d.plan), edit = !!f, gaps = f ? planGaps(f, d) : [], notes = planNotes(p), closed = own && ['lead_review', 'sponsor_review', 'authority'].includes(own.status);

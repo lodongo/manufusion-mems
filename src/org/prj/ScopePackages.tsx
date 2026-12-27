@@ -10,6 +10,7 @@ import { FilePick, Section, money, todayIso } from '../PoExtras';
 import type { Upload } from '../fileTools';
 import { ItemsPlanner, blankLine, lineGaps, lineOf, linesOut, type PlanLine } from '../InvestmentBuying';
 import { GROUPS, PACKAGE_STATUS, lotGaps, readLot, scopeElsewhere, scopeLeft, type Lot, type PackageStatus, type ScopeItem, type SpecRow } from '../../shared/projectIdeas';
+import { useProjectHistory } from './ProjectHistory';
 
 // The complete scope of the project: planned assets, lots with their specification and proposal draft, then technical review,
 // the sponsor, and one requirement in Procurement for each lot.
@@ -83,6 +84,7 @@ function AssetSheet({ a, projectId, write, onClose, onDone }: { a: Asset | null;
 
 function PackPage({ d, k, projectId, notice, onBack, onDone }: { d: Data; k: Pack; projectId: string; notice: string; onBack: () => void; onDone: (m: string) => void }) {
     const [edit, setEdit] = useState(false), confirm = useConfirm(), [problem, setProblem] = useState(''), [lot, setLot] = useState<number | null>(null);
+    useProjectHistory(`${k.id} · ${k.title}`, k.history, 2);
     if (edit) return <Editor d={d} k={k} projectId={projectId} onClose={(id) => { setEdit(false); if (id) onDone('Saved.'); }} />;
     const act = (action: string, body: Record<string, unknown> = {}) => call<{ problems?: string[]; sent?: string[] }>('packages/act', { id: k.id, action, ...body }), over = Math.max(0, Math.round((k.total - d.available) * 100) / 100), missing = [...k.lots.flatMap((l) => (k.gaps[l.no] ?? []).map((g) => `${l.name || `Lot ${l.no}`}: ${g}`)), ...(k.left.length ? [`In a lot, or not needed: ${k.left.map((c) => d.scope.find((s) => s.code === c)?.label).join(', ')}`] : [])];
     const send = async (body: Record<string, unknown>) => { const x = await act('release', body); onDone(x.problems?.length ? `Not everything was sent. ${x.problems.join(' ')}` : `${x.sent?.length ?? 0} requirement(s) are with Procurement.`); };
@@ -114,7 +116,6 @@ function PackPage({ d, k, projectId, notice, onBack, onDone }: { d: Data; k: Pac
             </Section>)}
             {Object.keys(k.notNeeded).length > 0 && <Section title='Not needed'><ul className='divide-y divide-line text-sm'>{Object.entries(k.notNeeded).map(([c, why]) => <li key={c} className='py-1.5'><span className='text-ink'>{d.scope.find((s) => s.code === c)?.label}</span><span className='block text-soft'>{why}</span></li>)}</ul></Section>}
             {k.technical && <Section title={`Technical review, ${k.technical.byName}`}><p className='text-sm text-ink'>{k.technical.note}</p></Section>}
-            <Section title='History'><ul className='divide-y divide-line'>{k.history.map((h, i) => <li key={i} className='py-1.5 text-sm'><p className='text-ink'>{h.action[0].toUpperCase() + h.action.slice(1)}</p><p className='text-xs text-muted'>{h.byName}, {new Date(h.at).toLocaleString()}{h.note ? `. ${h.note}` : ''}</p></li>)}</ul></Section>
             <div className='flex flex-wrap gap-2'><Button variant='secondary' onClick={onBack}>Back to the scope</Button>
                 {['technical_review', 'sponsor_review'].includes(k.status) && d.can.write && <Button variant='secondary' onClick={() => confirm.ask({ title: 'Take it back', message: 'The review starts again after you send it.', confirmLabel: 'Take it back' }, async () => { await act('take_back'); onDone('You can change it again.'); })}>Take it back</Button>}
                 {k.edit && <Button variant='danger' onClick={() => confirm.ask({ title: 'Cancel the package', message: k.title, confirmLabel: 'Cancel it', tone: 'danger', reason: { label: 'Reason', minLength: 10, placeholder: '' } }, async (note) => { await act('cancel', { note }); onDone('Cancelled.'); })}>Cancel the package</Button>}</div>

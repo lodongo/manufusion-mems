@@ -6,6 +6,7 @@ import { Badge, Button, TextArea } from '../../admin/kit';
 import { Decision, Panel, fmtDate, money, type DecisionAction } from '../astPlanning/common';
 import { COA_ACTIONS, REGISTERS, SPEC_BY_TYPE, type FieldSpec, type PrjPerm, type RegisterSpec } from '../../../backend/prjSpec';
 import { labelOf, prjCall, usable, type Detail, type Entry, type Reference } from './types';
+import { useProjectHistory } from './ProjectHistory';
 
 // One screen for every register: a rich table, a form generated from the shared specification, and the entry detail
 // with its approval route, history and the actions this person may take.
@@ -125,7 +126,6 @@ export function EntryDetail({ e, refData, d, reload, onEdit }: { e: Entry; refDa
         </Panel> : null}
         {why && <p className='text-xs text-muted'>{why}</p>}
         <Decision actions={actions} run={async (key, body) => { await prjCall('entry-act', { id: d.project.id, code: e.code, action: key, ...body }); setVals({}); reload(); }} />
-        <Panel title='History'><ul className='space-y-1'>{[...e.history].reverse().map((h, i) => <li key={i} className={`text-xs text-soft ${h.override ? 'rounded p-1 ring-2 ring-blue-500' : ''}`}>{fmtDate(h.at)} · {h.byName} · {h.action}{h.note ? ` · ${h.note}` : ''}</li>)}</ul></Panel>
     </div>;
 }
 
@@ -136,6 +136,8 @@ export function RegisterGroup({ types, refData, d, reload, intro }: { types: str
     const [mode, setMode] = useState<{ kind: 'list' } | { kind: 'new' } | { kind: 'view'; code: string } | { kind: 'edit'; code: string }>({ kind: 'list' });
     const spec = SPEC_BY_TYPE[type];
     const rows = d.entries.filter((e) => e.type === type);
+    const selected = mode.kind === 'view' || mode.kind === 'edit' ? rows.find((e) => e.code === mode.code) : undefined;
+    useProjectHistory(selected ? `${d.project.id} · ${selected.code}` : '', selected?.history.slice().reverse(), 2);
     const columns = useMemo<Array<Column<Entry>>>(() => !spec ? [] : spec.columns.map((k) => {
         const f = spec.fields.find((x) => x.key === k);
         if (k === 'code') return { key: k, label: 'Entry', value: (e) => e.code, className: 'font-mono whitespace-nowrap' };

@@ -17,6 +17,7 @@ import Budget from './Budget';
 import PriceRequests from './PriceRequests';
 import { PRJ_SUBMODULES } from './submodules';
 import { loadProjects, loadReference, phaseName, prjCall, type Reference, type Row } from './types';
+import { ProjectHistoryProvider } from './ProjectHistory';
 
 // Project Management (PRJ): the module's submodules. prj_projects = register and projects; prj_performance = project
 // manager and contractor performance across projects; prj_setup = scorecard weights.
@@ -24,6 +25,9 @@ import { loadProjects, loadReference, phaseName, prjCall, type Reference, type R
 const PROJECT = /^PRJ_\d{4}_\d{6}$/;
 
 export default function ProjectManagement({ submodule, selected }: { submodule: string; selected?: string }) {
+    return <ProjectHistoryProvider><ProjectModule submodule={submodule} selected={selected} /></ProjectHistoryProvider>;
+}
+function ProjectModule({ submodule, selected }: { submodule: string; selected?: string }) {
     // Every employee may raise an idea, so this page asks for no right to projects.
     if (submodule === 'prj_budget') return <Budget id={selected} />;
     if (submodule === 'prj_requests') return <Requests />;

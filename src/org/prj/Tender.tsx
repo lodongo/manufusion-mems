@@ -4,10 +4,11 @@ import { Alert, Field, SelectField } from '../../components/ui';
 import RichTable, { type Column } from '../../components/RichTable';
 import MultiSelectField from '../../components/MultiSelectField';
 import { Badge, Button, TextArea } from '../../admin/kit';
-import { Decision, Panel, fmtDate, money, type DecisionAction } from '../astPlanning/common';
+import { Decision, Panel, money, type DecisionAction } from '../astPlanning/common';
 import { PRICES_OPEN, TENDER_STATUSES } from '../../../backend/prjSpec';
 import { tenderEvaluation } from '../../../backend/prjModel';
 import { labelOf, prjCall, usable, type Detail, type Entry, type Reference } from './types';
+import { useProjectHistory } from './ProjectHistory';
 
 // Tenders: package, criteria and committee; bids recorded with a witness and the price sealed; conflict-of-interest
 // declarations; independent technical scoring by each committee member; financial opening only after every member has
@@ -130,13 +131,14 @@ function TenderDetail({ e, refData, d, reload, onEdit }: { e: Entry; refData: Re
         </Panel>}
         {approvals.length > 0 && <Decision actions={approvals} run={async (k, body) => { await prjCall('entry-act', { id: d.project.id, code: e.code, action: k, ...body }); reload(); }} />}
         {!['awarded', 'cancelled'].includes(e.status) && (d.rights.approve || test) && <Decision actions={[{ key: 'cancel', label: 'Cancel tender', variant: 'danger', reason: 'required', override: !d.rights.approve }]} run={run('cancel')} />}
-        <Panel title='History'><ul className='space-y-1'>{[...e.history].reverse().map((h, i) => <li key={i} className={`text-xs text-soft ${h.override ? 'rounded p-1 ring-2 ring-blue-500' : ''}`}>{fmtDate(h.at)} · {h.byName} · {h.action}{h.note ? ` · ${h.note}` : ''}</li>)}</ul></Panel>
     </div>;
 }
 
 export default function Tenders({ refData, d, reload }: { refData: Reference; d: Detail; reload: () => void }) {
     const [mode, setMode] = useState<{ k: 'list' } | { k: 'new' } | { k: 'view'; code: string } | { k: 'edit'; code: string }>({ k: 'list' });
     const rows = d.entries.filter((e) => e.type === 'tender');
+    const selected = mode.k === 'view' || mode.k === 'edit' ? rows.find((e) => e.code === mode.code) : undefined;
+    useProjectHistory(selected ? `${d.project.id} · ${selected.code}` : '', selected?.history.slice().reverse(), 2);
     const cols = useMemo<Array<Column<Entry>>>(() => [
         { key: 'code', label: 'Tender', value: (e) => e.code, className: 'font-mono whitespace-nowrap' },
         { key: 'title', label: 'Title', value: (e) => String(e.data.title) },

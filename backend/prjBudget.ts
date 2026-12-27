@@ -247,6 +247,8 @@ async function apply(ctx: OrgContext, d: Obj, ref: string, final: boolean, simul
         if (entries.some((y) => !Number.isInteger(y.fy) || y.fy < 1900 || y.fy > 9999 || y.quarters.length !== 4 || y.quarters.some((q) => !Number.isFinite(q) || q < 0))) throw new HttpError(400, 'Choose a valid year and enter four non-negative quarterly amounts.');
         if (new Set(rows.map((y) => y.fy)).size !== rows.length) throw new HttpError(400, 'Enter each year once.');
         if (g.kind === 'idea' && str(g.doc.data.status) !== 'funding') throw new HttpError(409, 'The business case of this project is not approved yet.');
+        // A request prepared against a previous approval must not allocate money after that case is reopened.
+        if (g.kind === 'idea' && str(g.doc.data.lastReopenedAt) && (!str(d.createdAt) || str(d.createdAt) <= str(g.doc.data.lastReopenedAt))) throw new HttpError(409, 'This budget request was made before the project was reopened. Withdraw it and make a new request for the newly approved case.');
         if (g.kind === 'project' && !['active', 'on_hold', 'gate_review'].includes(str(g.doc.data.status))) throw new HttpError(409, 'This project is not open.');
         const had = allocatedTo(books.list, g.ref.key), oldPlan = pendingPlan(g, books);
         if (new Set(clearPlans).size !== clearPlans.length || clearPlans.some((y) => !oldPlan.some((p) => n(p.fy) === y) || rows.some((r) => r.fy === y))) throw new HttpError(400, 'Only an existing unfunded planned year can be removed.');

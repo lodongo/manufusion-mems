@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CheckCircle2, Circle } from 'lucide-react';
 import { Alert, Field, SelectField } from '../../components/ui';
 import { Badge, Button, Spinner, SubTabs, useLoad } from '../../admin/kit';
-import { Decision, History, Panel, fmtDate, money, type DecisionAction } from '../astPlanning/common';
+import { Decision, Panel, fmtDate, money, type DecisionAction } from '../astPlanning/common';
 import { GROUPS, PROJECT_STATUSES, SCORECARD_STATUSES, SCORE_KINDS } from '../../../backend/prjSpec';
 import { GROUP_TYPES, RegisterGroup } from './Registers';
 import Packages from './Packages';
@@ -15,11 +15,12 @@ import { OneDashboard } from './ProjectDashboards';
 import PhasePlan from './PhasePlan';
 import { Charter, PhaseChecklist, SchedulePanel } from './Plan';
 import { loadProject, phaseName, prjCall, type Detail, type Entry, type Reference } from './types';
+import { useProjectHistory } from './ProjectHistory';
 
 // One project: overview and gates, charter and team, WBS, schedule, cost control, tenders, then the registers for
 // contracts, HSE, quality, legal, control and close-out, performance scorecards, versions and history.
 
-type Tab = 'home' | 'plan' | 'funding' | 'money' | 'sprints' | 'overview' | 'actions' | 'charter' | 'schedule' | 'scope' | 'tenders' | 'assetcosts' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions' | 'history';
+type Tab = 'home' | 'plan' | 'funding' | 'money' | 'sprints' | 'overview' | 'actions' | 'charter' | 'schedule' | 'scope' | 'tenders' | 'assetcosts' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions';
 const TONE = { brand: 'brand', warn: 'warn', danger: 'danger', muted: 'muted' } as const;
 export const ProjectStatus = ({ status }: { status: string }) => { const s = PROJECT_STATUSES[status] ?? [status, 'muted']; return <Badge tone={TONE[s[1]]}>{s[0]}</Badge>; };
 
@@ -28,6 +29,7 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
     const [baseline, setBaseline] = useState('');
     const { data, error, loading, reload } = useLoad(() => loadProject(id, baseline), [id, baseline]);
     const [tab, setTab] = useState<Tab>('home');
+    useProjectHistory(data ? `${data.project.id} · ${data.project.name}` : '', data?.project.history.slice().reverse().map((h) => ({ ...h, action: `${h.version ? `v${h.version} · ` : ''}${h.action}` })));
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the project.'}</Alert>;
     const d = data, p = d.project;
@@ -37,7 +39,7 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
         { key: 'actions', label: `Action tracker (${count(['action'])})` },
         { key: 'charter', label: 'Charter & team' }, { key: 'schedule', label: 'Schedule and baselines' }, { key: 'scope', label: 'Scope packages' }, { key: 'tenders', label: 'Buying & tenders' }, { key: 'assetcosts', label: 'Asset costs' },
         ...(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).map((g) => ({ key: g as Tab, label: `${GROUPS[g]} (${count(GROUP_TYPES(g))})` })),
-        { key: 'performance', label: 'Performance & scorecards' }, { key: 'versions', label: `Versions (v${p.version})` }, { key: 'history', label: 'History' },
+        { key: 'performance', label: 'Performance & scorecards' }, { key: 'versions', label: `Versions (v${p.version})` },
     ];
     return <div className='space-y-3'>
         <div className='rounded-xl border border-line bg-panel p-3'>
@@ -61,7 +63,6 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
         {(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).includes(tab as 'hse') && <RegisterGroup key={tab} types={GROUP_TYPES(tab).filter((t) => t !== 'action')} refData={refData} d={d} reload={reload} intro={tab === 'hse' ? <HseStrip d={d} /> : tab === 'quality' ? <QualityStrip d={d} /> : undefined} />}
         {tab === 'performance' && <Performance refData={refData} d={d} reload={reload} />}
         {tab === 'versions' && <Versions refData={refData} d={d} reload={reload} />}
-        {tab === 'history' && <Panel title='History'><History rows={[...p.history].reverse().map((h) => ({ ...h, action: `${h.version ? `v${h.version} · ` : ''}${h.override ? '[override] ' : ''}${h.action}` }))} /></Panel>}
         <Button variant='secondary' onClick={onClose}>Back to projects</Button>
     </div>;
 }

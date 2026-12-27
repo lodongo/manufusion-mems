@@ -57,7 +57,7 @@ export const prjQuoteRoutes = {
         }),
     ],
     'POST /api/org/prj/quotes/get': [
-        orgRoute('org.prj.quotes.get', 'PRJ.idea', async (ctx) => { const doc = await openRequest(ctx, ctx.body.id), { mailerReady } = await import('./purchaseOrders'); return { request: view(doc), collect: str(doc.data.status) === 'open' && ((await mayCollect(ctx, doc.data)) || solo(ctx, doc.data)), use: str(doc.data.managerUid) === ctx.uid || solo(ctx, doc.data), emailReady: await mailerReady() }; }),
+        orgRoute('org.prj.quotes.get', 'PRJ.idea', async (ctx) => { const doc = await openRequest(ctx, ctx.body.id), { mailerReady } = await import('./purchaseOrders'); return { request: { ...view(doc), history: objs(doc.data.history).slice(-200).reverse() }, collect: str(doc.data.status) === 'open' && ((await mayCollect(ctx, doc.data)) || solo(ctx, doc.data)), use: str(doc.data.managerUid) === ctx.uid || solo(ctx, doc.data), emailReady: await mailerReady() }; }),
     ],
     'POST /api/org/prj/quotes/vendors': [
         orgRoute('org.prj.quotes.vendors', 'PRJ.idea', async (ctx) => {

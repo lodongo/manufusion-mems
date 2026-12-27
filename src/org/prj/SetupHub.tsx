@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { useProjectHistory } from './ProjectHistory';
 import { CalendarRange, Check, ChevronRight, ClipboardList, Coins, FileQuestion, Flag, Gauge, ListChecks, ListTree, MessageCircleQuestion, Plus, Ruler, Scale, ShieldCheck, Trash2, UserCog, Users, UsersRound, Wallet } from 'lucide-react';
 import { callBackend } from '../../lib/backend';
 import { navigate } from '../../lib/route';
@@ -31,7 +32,7 @@ const SIZE_NAME: Record<SizeKey, string> = { small: 'Small', medium: 'Medium', l
 const RULES: Part[] = ['size', 'committee', 'scope', 'leads', 'team', 'roles', 'changes', 'lists'];
 
 export default function SetupHub({ part, onBack }: { part?: string; onBack?: () => void }) {
-    const ref = useLoad(() => callBackend<Ref>('/api/org/prj/ideas/reference'), []), fin = useLoad(() => callBackend<FinData>('/api/org/prj/finance/settings/get'), []), own = useLoad(() => callBackend<ListData>('/api/org/prj/lists/get', { setup: true }), []), asks = useLoad(() => callBackend<{ rows: AskRow[] }>('/api/org/prj/plan/ask', { action: 'list' }), []), [notice, setNotice] = useState('');
+    const ref = useLoad(() => callBackend<Ref>('/api/org/prj/ideas/reference', { history: true }), []), fin = useLoad(() => callBackend<FinData>('/api/org/prj/finance/settings/get'), []), own = useLoad(() => callBackend<ListData>('/api/org/prj/lists/get', { setup: true }), []), asks = useLoad(() => callBackend<{ rows: AskRow[] }>('/api/org/prj/plan/ask', { action: 'list' }), []), [notice, setNotice] = useState('');
     const r = ref.data, f = fin.data, l = own.data, error = ref.error || own.error;
     if (error) return <Screen title='Projects setup'><Alert tone='error'>{error}</Alert></Screen>;
     if (!r || !l || (!f && !fin.error)) return <Spinner />;
@@ -71,6 +72,7 @@ const Drop = ({ label, onClick }: { label: string; onClick: () => void }) => <Bu
 
 function Rules({ r, part, title, back, notice, done }: PageProps & { r: Ref; part: Part }) {
     const [f, setF] = useState<IdeaRules>(r.rules), [edit, setEdit] = useState(''), [list, setList] = useState<ListKey>('risks'), [kind, setKind] = useState(Object.keys(r.rules.team.must)[0]), [size, setSize] = useState<SizeKey | null>(null), confirm = useConfirm(), t = f.team, put = (p: Partial<IdeaRules>) => setF({ ...f, ...p }), team = (p: Partial<TeamRules>) => put({ team: { ...t, ...p } }), changed = JSON.stringify(f) !== JSON.stringify(r.rules), cur = r.currency;
+    useProjectHistory(`Project settings · ${title}`, r.settingsHistory, 2);
     let problem = ''; try { readRules(f); } catch (e) { problem = (e as Error).message; }
     const save = () => confirm.ask({ title: `Save: ${title.toLowerCase()}`, message: part === 'committee' ? 'Ideas already with the committee keep the criteria they started with.' : 'It applies from now on.', confirmLabel: 'Save', acknowledge: 'I checked these settings.', reason: { label: 'Reason', minLength: 10, placeholder: '' } }, async (note) => { await callBackend('/api/org/prj/ideas/settings', { version: r.version, rules: f, note }); done('Saved.'); });
     const known = new Set([...r.rules.scope.map((x) => x.code), ...r.rules.team.roles.map((x) => x.code), ...Object.values(r.rules.team.lists).flat().map((x) => x.code)]), sum = f.criteria.reduce((s, c) => s + c.weight, 0), items = t.lists[list], setItems = (next: typeof items) => team({ lists: { ...t.lists, [list]: next } });
