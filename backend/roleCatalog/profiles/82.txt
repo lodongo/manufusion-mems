@@ -1,0 +1,1519 @@
+=8211-001|EXE|OPER|3122-004;3122-012|8211-002;8211-010;8211-005;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To use hand tools, power tools and other equipment such as CNC machines or robots to construct, fit and install prefabricated parts to manufacture fixed or rotary wing aircrafts and aircraft subassemblies such as, keeping people safe and the next step of the work supplied.
+D|Use power tools correctly and keep them in safe condition
+D|Align and arrange steel and metal parts in order to assemble complete products
+D|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation
+D|Ensure that the necessary equipment is provided, ready and available for use before start of procedures
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+D|Operate a semi-automated, semi-manual drill press to drill holes in a work piece, safely and according to regulations
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+S|Control the risks of lifting, pinch points and air tools before and during the work
+S|Never bypass guards, interlocks or emergency stops
+S|Check tools, workplace and protective equipment before aligning components
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Check own work against assembly drawing, torque and test run
+Q|Stop and call for help when product or process leaves its limits
+V|Deliver assembled machines, vehicles and units in the quantity and at the time agreed
+V|Prepare tools and materials early so that applying preliminary treatment to workpieces starts on time
+V|Meet the daily target: units built per shift right first time
+C|Use parts, fasteners and assembly hours with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when using power tools
+E|Help to prevent missing parts and rework
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for ensuring equipment availability
+P|Work well with stores, testers and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help new colleagues to learn using power tools
+N|Limit environmental impact, with attention to packaging, oil and parts scrap
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after ensuring equipment availability
+G|Understand and use technical documentation in the overall technical process
+G|Follow work instructions, site rules and the law that applies to the work
+G|Fill in batch, output and stoppage records during the shift
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for assembling metal parts valid
+W|Keep knowledge current in aircraft mechanics, electromechanics and common aviation safety regulations
+K|Units built per shift right first time
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8211-002|EXE|OPER|3122-012;3122-030|8211-001;8211-008;8211-011;3115-029|~No direct reports, guides helpers and new staff on the job
+O|To build and install prefabricated parts to form aircraft engines such as lightweight piston engines and gas turbines, meeting the needs of customers and colleagues on time.
+D|Bolt engine parts
+D|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation
+D|Ensure that every aircraft complies with applicable regulation and all components and equipment have officially valid components
+D|Use power tools correctly and keep them in safe condition
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+D|Read the technical drawings of a product made by the engineer in order to suggest improvements, make models of the product or operate it
+S|Control the risks of lifting, pinch points and air tools before and during the work
+S|Never bypass guards, interlocks or emergency stops
+S|Check tools, workplace and protective equipment before applying preliminary treatment to workpieces
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Ask for clear instructions when assembly drawing, torque and test run are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units built per shift right first time
+V|Prepare tools and materials early so that fastening components starts on time
+V|Deliver assembled machines, vehicles and units in the quantity and at the time agreed
+C|Use parts, fasteners and assembly hours with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before aligning components
+E|Help to prevent missing parts and rework
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for bolting engine parts
+P|Work well with stores, testers and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with aligning components when their load is high
+N|Limit environmental impact, with attention to packaging, oil and parts scrap
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after bolting engine parts
+G|Understand and use technical documentation in the overall technical process
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Fill in batch, output and stoppage records during the shift
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for aligning components valid
+W|Keep knowledge current in aircraft mechanics, operation of different engines and engine components
+K|Units built per shift right first time
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8211-003|EXE|OPER|3122-012;3122-007|8211-012;7213-002;8211-001;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To manufacture industrial equipment such as industrial robots, assembly line machines, and labeling machines, serving stores, testers and line leaders reliably and with respect.
+D|Build the pre-assembled components of a machine on site, adjust it according to specifications and put it into operation
+D|Perform routine maintenance on industrial machinery and equipment to ensure that it is clean and in safe, working order
+D|Inspect industrial equipment
+D|Put together devices, and components according to drawings
+D|Perform the maintenance on installed equipment on-site
+D|Perform regular maintenance, possibly including corrections and alterations, on a machine or machine tool to ensure it remains in a proper productive state
+D|Set up or adjust machine controls to regulate conditions such as material flow, temperature, or pressure
+S|Use welding equipment to melt and join together pieces of metal or steel, wearing protective eyewear during the working process
+S|Secure the operation site fixing boundaries, restricting access, placing signs and taking other measures in order to guarantee public and staff safety
+S|Control the risks of lifting, pinch points and air tools before and during the work
+S|Never bypass guards, interlocks or emergency stops
+Q|Use equipment to test performance and operation of machinery
+Q|Ask for clear instructions when assembly drawing, torque and test run are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Deliver assembled machines, vehicles and units in the quantity and at the time agreed
+V|Prepare tools and materials early so that performing machine maintenance starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use parts, fasteners and assembly hours with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when assembling machines
+E|Help to prevent missing parts and rework
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to maintaining industrial equipment and try them with the team
+P|Work well with stores, testers and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with performing maintenance on installed equipment when their load is high
+N|Limit environmental impact, with attention to packaging, oil and parts scrap
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after installing machinery
+G|Carry the licences, permits or certificates required for inspecting industrial equipment
+G|Fill in batch, output and stoppage records during the shift
+G|Record assembling machines truthfully, completely and on the same day
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for performing machine maintenance valid
+W|Keep knowledge current in mechanics
+K|Units built per shift right first time
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8211-004|EXE|OPER|3122-012;3122-030|8212-006;8211-005;8211-001;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To assemble and maintain complex mechatronic equipment and machines, such as robots, elevators, and advanced home appliances, right the first time, with little waste and no harm to people.
+D|Diagnose and detect malfunctions in mechatronics components and systems and remove, replace, or repair these components when necessary
+D|Assemble mechatronic units using mechanical, pneumatic, hydraulic, electrical, electronic, and information technology systems and components
+D|Install equipment used for the automation of a specific machine or device
+D|Apply correct and up-to-date assembly methods in the production development process
+D|Clean components before fixing them to other compounds or units of components during the assembly process
+D|Monitor machine operations
+D|Work with metal and iron materials in order to assemble individual pieces or structures
+S|Apply basic safety standards and machine-specific technical standards to prevent risks connected with the use of machines in the workplace
+S|Report injuries, near misses and unsafe conditions linked to lifting, pinch points and air tools
+S|Never bypass guards, interlocks or emergency stops
+Q|Remove defective materials from the production line
+Q|Ask for clear instructions when assembly drawing, torque and test run are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units built per shift right first time
+V|Prepare tools and materials early so that assembling mechatronic units starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use parts, fasteners and assembly hours with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when monitoring machine operations
+E|Help to prevent missing parts and rework
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for installing mechatronic equipment
+P|Work well with stores, testers and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with maintaining mechatronic equipment when their load is high
+N|Limit environmental impact, with attention to packaging, oil and parts scrap
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after installing mechatronic equipment
+G|Respect private and confidential matters seen at work
+G|Fill in batch, output and stoppage records during the shift
+G|Carry the licences, permits or certificates required for maintaining mechatronic equipment
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for assembling mechatronic units valid
+W|Keep knowledge current in mechatronics, computer equipment and safety engineering
+K|Units built per shift right first time
+K|Rework, damage or complaints linked to installing mechatronic equipment
+K|Attendance and support to the team
+=8211-005|EXE|OPER|3122-012;3122-030|8219-002;8211-009;8211-008;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To fasten motorcycle parts and components together such as frames, wheels, engines etc, keeping people safe and the next step of the work supplied.
+D|Identify parts requested by customers
+D|Replace worn out or broken tyres of motor vehicles by using hand and power tools
+D|Use power tools correctly and keep them in safe condition
+D|Carry out repair of vehicles
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+S|Use welding equipment to melt and join together pieces of metal or steel, wearing protective eyewear during the working process
+S|Control the risks of lifting, pinch points and air tools before and during the work
+S|Never bypass guards, interlocks or emergency stops
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Check own work against assembly drawing, torque and test run
+Q|Stop and call for help when product or process leaves its limits
+V|Deliver assembled machines, vehicles and units in the quantity and at the time agreed
+V|Prepare tools and materials early so that identifying parts requested by customers starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use parts, fasteners and assembly hours with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when fastening components
+E|Help to prevent missing parts and rework
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for replacing tyres
+P|Work well with stores, testers and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with aligning components when their load is high
+N|Limit environmental impact, with attention to packaging, oil and parts scrap
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after replacing tyres
+G|Maintain records of the progress of the work including time, defects, malfunctions, etc.
+G|Understand and use technical documentation in the overall technical process
+G|Respect private and confidential matters seen at work
+G|Fill in batch, output and stoppage records during the shift
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for aligning components valid
+W|Keep knowledge current in mechanics of motor vehicles and quality standards
+K|Units built per shift right first time
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8211-006|EXE|OPER|3122-008;3122-012|8211-009;8211-007;8211-008;4322-002|~No direct reports, guides helpers and new staff on the job
+O|To install and put prefabricated motor vehicle parts and components together, to the agreed standard, quantity and time.
+D|Drive experimental or prototypes of motor vehicles to acquire information on performance
+D|Clean components before fixing them to other compounds or units of components during the assembly process
+D|Inspect plants where motor vehicles are manufactured to ensure safety and quality control
+D|Assemble switches, electrical controls, circuit boards and other electrical components by using hand and soldering equipment
+D|Bolt engine parts
+D|Align and arrange steel and metal parts in order to assemble complete products
+D|Connect various electronic and computer parts to form an electronic product or device
+S|Control the risks of lifting, pinch points and air tools before and during the work
+S|Never bypass guards, interlocks or emergency stops
+S|Stop work and report at once when assembling electrical components cannot be done safely
+Q|Monitor quality standards in manufacturing and finishing process
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Check own work against assembly drawing, torque and test run
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units built per shift right first time
+V|Prepare tools and materials early so that cleaning components during assembly starts on time
+V|Deliver assembled machines, vehicles and units in the quantity and at the time agreed
+C|Use parts, fasteners and assembly hours with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when assembling metal parts
+E|Help to prevent missing parts and rework
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to assembling electrical components and try them with the team
+P|Manufacture products on a moving assembly line
+P|Work well with stores, testers and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+N|Limit environmental impact, with attention to packaging, oil and parts scrap
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after cleaning components during assembly
+G|Maintain records of the progress of the work including time, defects, malfunctions, etc.
+G|Carry the licences, permits or certificates required for assembling electrical components
+G|Fill in batch, output and stoppage records during the shift
+W|Train as a backup for a related task
+W|Keep licences and skills for assembling metal parts valid
+W|Keep knowledge current in motor vehicle parts drawings, vehicle manufacturing process and mechanics of motor vehicles
+K|Units built per shift right first time
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8211-007|EXE|OPER|3122-012;3122-030|8211-009;8211-006;8211-005;3115-029|~No direct reports, guides helpers and new staff on the job
+O|To fasten motor vehicle body parts and components together such as frames, doors, chassis and hoods, serving stores, testers and line leaders reliably and with respect.
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+D|Align and arrange steel and metal parts in order to assemble complete products
+D|Inspect and mark parts of the workpiece to indicate how they will fit into the finished product
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+D|Manufacture products on a moving assembly line
+D|Read the technical drawings of a product made by the engineer in order to suggest improvements, make models of the product or operate it
+S|Control the risks of lifting, pinch points and air tools before and during the work
+S|Never bypass guards, interlocks or emergency stops
+S|Stop work and report at once when assembling metal parts cannot be done safely
+Q|Use various techniques to ensure the product quality is respecting the quality standards and specifications
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Check own work against assembly drawing, torque and test run
+Q|Stop and call for help when product or process leaves its limits
+V|Deliver assembled machines, vehicles and units in the quantity and at the time agreed
+V|Prepare tools and materials early so that reading engineering drawings starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use parts, fasteners and assembly hours with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before working in assembly line teams
+E|Help to prevent missing parts and rework
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for fastening components
+P|Work well with stores, testers and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with working in assembly line teams when their load is high
+N|Limit environmental impact, with attention to packaging, oil and parts scrap
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after fastening components
+G|Understand and use technical documentation in the overall technical process
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Fill in batch, output and stoppage records during the shift
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for working in assembly line teams valid
+W|Keep knowledge current in mechanics of motor vehicles, mechanics and quality standards
+K|Units built per shift right first time
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to fastening components
+=8211-008|EXE|OPER|3122-012;3122-030|8211-011;8211-002;8211-009;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To build and install prefabricated parts to form motor vehicle engines such as diesel, gas, petrol and electric engines, meeting the needs of customers and colleagues on time.
+D|Bolt engine parts
+D|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation
+D|Use power tools correctly and keep them in safe condition
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+D|Read the technical drawings of a product made by the engineer in order to suggest improvements, make models of the product or operate it
+D|Ensure that the necessary equipment is provided, ready and available for use before start of procedures
+S|Report injuries, near misses and unsafe conditions linked to lifting, pinch points and air tools
+S|Never bypass guards, interlocks or emergency stops
+S|Check tools, workplace and protective equipment before fastening components
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Ask for clear instructions when assembly drawing, torque and test run are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units built per shift right first time
+V|Prepare tools and materials early so that using power tools starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use parts, fasteners and assembly hours with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when bolting engine parts
+E|Help to prevent missing parts and rework
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to fastening components and try them with the team
+P|Work well with stores, testers and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help new colleagues to learn bolting engine parts
+N|Limit environmental impact, with attention to packaging, oil and parts scrap
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after aligning components
+G|Understand and use technical documentation in the overall technical process
+G|Carry the licences, permits or certificates required for reading engineering drawings
+G|Fill in batch, output and stoppage records during the shift
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for applying preliminary treatment to workpieces valid
+W|Keep knowledge current in mechanics of motor vehicles, operation of different engines and engine components
+K|Units built per shift right first time
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8211-009|EXE|OPER|3122-012;3122-030|8211-006;8211-007;8211-008;4322-002|~No direct reports, guides helpers and new staff on the job
+O|To fasten motor vehicle parts and components together, with care for safety, quality and cost.
+D|Use power tools correctly and keep them in safe condition
+D|Assemble switches, electrical controls, circuit boards and other electrical components by using hand and soldering equipment
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+D|Connect various electronic and computer parts to form an electronic product or device
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+D|Apply soldering techniques
+D|Read the technical drawings of a product made by the engineer in order to suggest improvements, make models of the product or operate it
+S|Report injuries, near misses and unsafe conditions linked to lifting, pinch points and air tools
+S|Never bypass guards, interlocks or emergency stops
+S|Check tools, workplace and protective equipment before applying soldering techniques
+Q|Use equipment to test performance and operation of machinery
+Q|Ask for clear instructions when assembly drawing, torque and test run are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units built per shift right first time
+V|Prepare tools and materials early so that assembling electronic units starts on time
+V|Deliver assembled machines, vehicles and units in the quantity and at the time agreed
+C|Use parts, fasteners and assembly hours with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before fastening components
+E|Help to prevent missing parts and rework
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to applying soldering techniques and try them with the team
+P|Work well with stores, testers and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help new colleagues to learn assembling electrical components
+N|Limit environmental impact, with attention to packaging, oil and parts scrap
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after aligning components
+G|Understand and use technical documentation in the overall technical process
+G|Carry the licences, permits or certificates required for using power tools
+G|Fill in batch, output and stoppage records during the shift
+W|Keep licences and skills for assembling electrical components valid
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep knowledge current in mechanics of motor vehicles, electromechanics and electronics
+K|Units built per shift right first time
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8211-010|EXE|OPER|3122-009;3122-012|8211-001;8211-007;8211-009;4322-002|~No direct reports, guides helpers and new staff on the job
+O|To use hand tools, power tools and other equipment such as lifting equipment or robots to construct, fit and install prefabricated parts to manufacture rolling stock subassemblies and body structures, keeping people safe and the next step of the work supplied.
+D|Use power tools correctly and keep them in safe condition
+D|Align and arrange steel and metal parts in order to assemble complete products
+D|Ensure that the necessary equipment is provided, ready and available for use before start of procedures
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+D|Inspect rolling stock, components and systems to ensure compliance with standards and specifications
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+D|Read the technical drawings of a product made by the engineer in order to suggest improvements, make models of the product or operate it
+S|Control the risks of lifting, pinch points and air tools before and during the work
+S|Never bypass guards, interlocks or emergency stops
+S|Check tools, workplace and protective equipment before fastening components
+Q|Use various techniques to ensure the product quality is respecting the quality standards and specifications
+Q|Ask for clear instructions when assembly drawing, torque and test run are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units built per shift right first time
+V|Prepare tools and materials early so that aligning components starts on time
+V|Deliver assembled machines, vehicles and units in the quantity and at the time agreed
+C|Use parts, fasteners and assembly hours with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when assembling metal parts
+E|Help to prevent missing parts and rework
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for controlling compliance of railway vehicles regulations
+P|Work well with stores, testers and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with ensuring equipment availability when their load is high
+N|Limit environmental impact, with attention to packaging, oil and parts scrap
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after controlling compliance of railway vehicles regulations
+G|Understand and use technical documentation in the overall technical process
+G|Carry the licences, permits or certificates required for using power tools
+G|Fill in batch, output and stoppage records during the shift
+W|Train as a backup for a related task
+W|Keep licences and skills for ensuring equipment availability valid
+W|Keep knowledge current in mechanics of trains, electromechanics and mechanics
+K|Units built per shift right first time
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8211-011|EXE|OPER|3122-012;3122-030|8211-008;8211-002;8211-001;3115-029|~No direct reports, guides helpers and new staff on the job
+O|To build and install prefabricated parts to form engines used for all types of vessels, meeting the needs of customers and colleagues on time.
+D|Bolt engine parts
+D|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation
+D|Use power tools correctly and keep them in safe condition
+D|Inspect vessels, vessel components, and equipment
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+D|Read the technical drawings of a product made by the engineer in order to suggest improvements, make models of the product or operate it
+S|Report injuries, near misses and unsafe conditions linked to lifting, pinch points and air tools
+S|Never bypass guards, interlocks or emergency stops
+S|Check tools, workplace and protective equipment before using power tools
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Ask for clear instructions when assembly drawing, torque and test run are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units built per shift right first time
+V|Prepare tools and materials early so that bolting engine parts starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use parts, fasteners and assembly hours with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before fastening components
+E|Help to prevent missing parts and rework
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to using power tools and try them with the team
+P|Work well with stores, testers and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with fastening components when their load is high
+N|Limit environmental impact, with attention to packaging, oil and parts scrap
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after applying preliminary treatment to workpieces
+G|Understand and use technical documentation in the overall technical process
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Fill in batch, output and stoppage records during the shift
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for fastening components valid
+W|Keep knowledge current in mechanics of vessels, operation of different engines and engine components
+K|Units built per shift right first time
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8211-012|EXE|OPER|3122-012;3122-030|8211-003;8211-006;8219-012;4322-002|~No direct reports, guides helpers and new staff on the job
+O|To put machines and vehicles together, keeping people safe and the next step of the work supplied.
+D|Fit parts to assembly drawings
+D|Tighten to torque and test
+D|Record serial numbers and defects
+D|Assemble machines
+D|Perform machine maintenance
+D|Perform maintenance on installed equipment
+S|Report injuries, near misses and unsafe conditions linked to lifting, pinch points and air tools
+S|Never bypass guards, interlocks or emergency stops
+S|Check tools, workplace and protective equipment before fitting parts to assembly drawings
+Q|Ask for clear instructions when assembly drawing, torque and test run are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+Q|Take pride in right-first-time results when tightening to torque and test
+V|Deliver assembled machines, vehicles and units in the quantity and at the time agreed
+V|Prepare tools and materials early so that recording serial numbers and defects starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use parts, fasteners and assembly hours with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before tightening to torque and test
+E|Help to prevent missing parts and rework
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to tightening to torque and test and try them with the team
+P|Work well with stores, testers and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with tightening to torque and test when their load is high
+N|Limit environmental impact, with attention to packaging, oil and parts scrap
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after fitting parts to assembly drawings
+G|Follow work instructions, site rules and the law that applies to the work
+G|Fill in batch, output and stoppage records during the shift
+G|Carry the licences, permits or certificates required for tightening to torque and test
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for recording serial numbers and defects valid
+K|Units built per shift right first time
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8212-001|EXE|OPER|3122-012;3122-030|8212-002;8212-006;8219-006;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To assemble various dental instruments, such as drills, lasers, probes, mirrors, and dental imaging devices, keeping people safe and the next step of the work supplied.
+D|Manufacture dental instruments, using specified materials, components, hand and power tools
+D|Manipulate materials used in dental procedures such as waxes, plastics, precious and non-precious alloys, stainless steel, porcelains and composites or polymer glass
+D|Clean components before fixing them to other compounds or units of components during the assembly process
+D|Wear garments appropriate for environments that require a high level of cleanliness to control the level of contamination
+D|Use precision tools
+D|Read and interpret drawings listing all the parts and subassemblies of a certain product
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+S|Report injuries, near misses and unsafe conditions linked to solder fume, static and eye strain
+S|Never bypass guards, interlocks or emergency stops
+S|Stop work and report at once when manufacturing dental instruments cannot be done safely
+Q|Remove defective materials from the production line
+Q|Operate measurement instruments to measure parts of manufactured objects
+Q|Check own work against work instruction, solder joint and test
+Q|Stop and call for help when product or process leaves its limits
+V|Deliver assembled boards, harnesses and devices in the quantity and at the time agreed
+V|Prepare tools and materials early so that using precision tools starts on time
+V|Meet the daily target: units passing test first time
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before wearing cleanroom suit
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to manufacturing dental instruments and try them with the team
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with wearing cleanroom suit when their load is high
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after reading assembly drawings
+G|Maintain required company records and forms in order to report any defective materials or questionable conditions of manufacturing machinery and equipment
+G|Carry the licences, permits or certificates required for manipulating dental material
+G|Fill in batch, output and stoppage records during the shift
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for wearing cleanroom suit valid
+W|Keep knowledge current in dental instrument components, dental anatomy and medical device regulations
+K|Units passing test first time
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8212-002|EXE|OPER|3122-016;3122-012|8212-006;8212-004;8212-007;4322-002|~No direct reports, guides helpers and new staff on the job
+O|To take responsibility for the assembly of electrical equipment, meeting the needs of customers and colleagues on time.
+D|Assemble switches, electrical controls, circuit boards and other electrical components by using hand and soldering equipment
+D|Read and comprehend blueprints and electrical diagrams
+D|Connect the coils of wire on the armature to the commutator segments
+D|Attach the power cords to the electric module of electric clocks or watches
+D|Use soldering equipment to melt and join together pieces of metal or steel, such as a soldering gun, soldering torch, gas-powered iron, and others
+D|Read and interpret drawings listing all the parts and subassemblies of a certain product
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+S|Report injuries, near misses and unsafe conditions linked to solder fume, static and eye strain
+S|Never bypass guards, interlocks or emergency stops
+S|Stop work and report at once when interpreting electrical diagrams cannot be done safely
+Q|Remove defective materials from the production line
+Q|Ask for clear instructions when work instruction, solder joint and test are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Deliver assembled boards, harnesses and devices in the quantity and at the time agreed
+V|Prepare tools and materials early so that reading assembly drawings starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when attaching power cords to electric module
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to interpreting electrical diagrams and try them with the team
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with operating soldering equipment when their load is high
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after assembling electrical components
+G|Maintain required company records and forms in order to report any defective materials or questionable conditions of manufacturing machinery and equipment
+G|Record interpreting electrical diagrams truthfully, completely and on the same day
+G|Fill in batch, output and stoppage records during the shift
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for operating soldering equipment valid
+W|Keep knowledge current in electrical equipment regulations, electrical wiring diagrams and electrical discharge
+K|Units passing test first time
+K|Rework, damage or complaints linked to reading assembly drawings
+K|Attendance and support to the team
+=8212-003|EXE|OPER|3122-012;3122-016|8212-004;8212-002;8212-005;4322-002|~No direct reports, guides helpers and new staff on the job
+O|To read schematic drawings to assemble control panel units for electrical equipment, to the agreed standard, quantity and time.
+D|Wire control panel
+D|Connect electrical components, such as circuit breakers, DIN rails, and switches, directly onto the surface of a printed circuit board
+D|Select the appropriate control panel components, such as wires and circuit breakers, to meet the specified requirements
+D|Use tools to manipulate wire which will be used for electrical purposes, such as wire strippers, crimpers, soldering irons, torque wrenches, and heat guns
+D|Prepare and apply coating, such as conformal coating, to electrical equipment and its components to protect the equipment against moisture, high temperature, and dust
+D|Prepare wires for installation in a switch
+D|Read and interpret drawings listing all the parts and subassemblies of a certain product
+S|Report injuries, near misses and unsafe conditions linked to solder fume, static and eye strain
+S|Never bypass guards, interlocks or emergency stops
+S|Stop work and report at once when mounting control panel components cannot be done safely
+Q|Ensure that the assembled products are conform to the specifications given
+Q|Check own work against work instruction, solder joint and test
+Q|Stop and call for help when product or process leaves its limits
+V|Apply wire markers and cable labels to identify and organise the wire
+V|Meet the daily target: units passing test first time
+V|Prepare tools and materials early so that installing electric switches starts on time
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when collecting control panel components
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for installing electric switches
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help new colleagues to learn collecting control panel components
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after installing electric switches
+G|Maintain required company records and forms in order to report any defective materials or questionable conditions of manufacturing machinery and equipment
+G|Follow work instructions, site rules and the law that applies to the work
+G|Fill in batch, output and stoppage records during the shift
+W|Train as a backup for a related task
+W|Keep licences and skills for using electrical wire tools valid
+W|Keep knowledge current in control panel components, wire harnesses and switching devices
+K|Units passing test first time
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to installing electric switches
+=8212-004|EXE|OPER|3122-012;3122-030|8212-005;8212-002;8212-003;3115-029|~No direct reports, guides helpers and new staff on the job
+O|To manipulate cables and wires made of steel, copper, or aluminium so they can be used to conduct electricity in a variety of appliances, right the first time, with little waste and no harm to people.
+D|Use tools to manipulate wire which will be used for electrical purposes, such as wire strippers, crimpers, soldering irons, torque wrenches, and heat guns
+D|Operate machinery or use hand tools to cut wire
+D|Attach the electrical connector to the wire using crimping tools
+D|Strip wire
+D|Fasten and insulate electric or communications wires or cables
+D|Prepare and apply coating, such as conformal coating, to electrical equipment and its components to protect the equipment against moisture, high temperature, and dust
+D|Bind cables or wire together using cable ties, conduit, cable lacing, sleeves, spot ties, cable clamps, or straps
+S|Control the risks of solder fume, static and eye strain before and during the work
+S|Never bypass guards, interlocks or emergency stops
+S|Stop work and report at once when stripping wire cannot be done safely
+Q|Operate measurement instruments to measure parts of manufactured objects
+Q|Ensure that the assembled products are conform to the specifications given
+Q|Check own work against work instruction, solder joint and test
+Q|Stop and call for help when product or process leaves its limits
+V|Apply wire markers and cable labels to identify and organise the wire
+V|Deliver assembled boards, harnesses and devices in the quantity and at the time agreed
+V|Prepare tools and materials early so that cutting wires starts on time
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when sealing wires
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for cutting wires
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with applying coating to electrical equipment when their load is high
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after cutting wires
+G|Carry the licences, permits or certificates required for stripping wire
+G|Fill in batch, output and stoppage records during the shift
+G|Record sealing wires truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for using electrical wire tools valid
+W|Keep knowledge current in manufacture of electrical wire products, electrical wire accessories and electrical wiring diagrams
+K|Units passing test first time
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8212-005|EXE|OPER|3122-012;3122-030|8212-004;8212-002;8212-006;3115-029|~No direct reports, guides helpers and new staff on the job
+O|To bind wires or cables to form wire harnesses used in electronic and electrical systems and equipment, meeting the needs of customers and colleagues on time.
+D|Build wire harness assemblies using wire harness boards
+D|Use tools to manipulate wire which will be used for electrical purposes, such as wire strippers, crimpers, soldering irons, torque wrenches, and heat guns
+D|Bind cables or wire together using cable ties, conduit, cable lacing, sleeves, spot ties, cable clamps, or straps
+D|Prepare and apply coating, such as conformal coating, to electrical equipment and its components to protect the equipment against moisture, high temperature, and dust
+D|Operate machinery or use hand tools to cut wire
+D|Attach the electrical connector to the wire using crimping tools
+D|Fasten and insulate electric or communications wires or cables
+S|Report injuries, near misses and unsafe conditions linked to solder fume, static and eye strain
+S|Never bypass guards, interlocks or emergency stops
+S|Stop work and report at once when assembling wire harnesses cannot be done safely
+Q|Remove defective materials from the production line
+Q|Ask for clear instructions when work instruction, solder joint and test are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Apply wire markers and cable labels to identify and organise the wire
+V|Deliver assembled boards, harnesses and devices in the quantity and at the time agreed
+V|Prepare tools and materials early so that cutting wires starts on time
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when using electrical wire tools
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to crimping wire and try them with the team
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with binding wire when their load is high
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after cutting wires
+G|Maintain required company records and forms in order to report any defective materials or questionable conditions of manufacturing machinery and equipment
+G|Follow work instructions, site rules and the law that applies to the work
+G|Fill in batch, output and stoppage records during the shift
+W|Keep licences and skills for using electrical wire tools valid
+W|Show new skills on the job and have them signed off
+W|Keep knowledge current in manufacture of electrical wire products, wire harnesses and electrical wire accessories
+K|Units passing test first time
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8212-006|EXE|OPER|3122-017;3122-012|8212-002;8212-015;8212-008;4322-002|~No direct reports, guides helpers and new staff on the job
+O|To take responsibility for the assembly of electronic equipment and systems, to the agreed standard, quantity and time.
+D|Connect various electronic and computer parts to form an electronic product or device
+D|Apply correct and up-to-date assembly methods in the production development process
+D|Read and interpret drawings listing all the parts and subassemblies of a certain product
+D|Operate and use soldering tools and soldering iron, which supply high temperatures to melt the solder and to join electronic components
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+D|Apply soldering techniques
+S|Control the risks of solder fume, static and eye strain before and during the work
+S|Never bypass guards, interlocks or emergency stops
+S|Check tools, workplace and protective equipment before soldering electronics
+Q|Remove defective materials from the production line
+Q|Ask for clear instructions when work instruction, solder joint and test are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units passing test first time
+V|Prepare tools and materials early so that applying assembly techniques starts on time
+V|Deliver assembled boards, harnesses and devices in the quantity and at the time agreed
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before assembling electronic units
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for reading assembly drawings
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help new colleagues to learn fastening components
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after reading assembly drawings
+G|Maintain required company records and forms in order to report any defective materials or questionable conditions of manufacturing machinery and equipment
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Fill in batch, output and stoppage records during the shift
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for assembling electronic units valid
+W|Keep knowledge current in types of electronics, electronic equipment standards and electrical equipment regulations
+K|Units passing test first time
+K|Rework, damage or complaints linked to applying assembly techniques
+K|Attendance and support to the team
+=8212-007|EXE|OPER|3122-012;3122-017|8212-002;8212-006;8212-015;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To fasten components and ensure public safety and security, meeting the needs of customers and colleagues on time.
+D|Attach the power cords to the electric module of electric clocks or watches
+D|Plan, deploy, troubleshoot and test low voltage wiring
+D|Manufacture batteries using hand tools, power tools or automated machines
+D|Adjust voltage in electrical equipment
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+D|Monitor machine operations
+S|Ensure public safety and security
+S|Control the risks of solder fume, static and eye strain before and during the work
+S|Never bypass guards, interlocks or emergency stops
+Q|Remove defective materials from the production line
+Q|Ask for clear instructions when work instruction, solder joint and test are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Deliver assembled boards, harnesses and devices in the quantity and at the time agreed
+V|Prepare tools and materials early so that fastening components starts on time
+V|Meet the daily target: units passing test first time
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before aligning components
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for attaching power cords to electric module
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with aligning components when their load is high
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after attaching power cords to electric module
+G|Maintain required company records and forms in order to report any defective materials or questionable conditions of manufacturing machinery and equipment
+G|Follow work instructions, site rules and the law that applies to the work
+G|Fill in batch, output and stoppage records during the shift
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for aligning components valid
+W|Keep knowledge current in battery fluids, battery chemistry and battery components
+K|Units passing test first time
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8212-008|EXE|OPER|3122-012;3122-030|8212-002;8212-006;8212-001;4322-002|~No direct reports, guides helpers and new staff on the job
+O|To read and interpret blueprints, drawings and instructions to assemble or modify electromechanical equipment or devices, to the agreed standard, quantity and time.
+D|Assemble switches, electrical controls, circuit boards and other electrical components by using hand and soldering equipment
+D|Connect various electronic and computer parts to form an electronic product or device
+D|Read and interpret drawings listing all the parts and subassemblies of a certain product
+D|Connect the coils of wire on the armature to the commutator segments
+D|Read the technical drawings of a product made by the engineer in order to suggest improvements, make models of the product or operate it
+D|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields
+D|Operate electronic measuring instruments
+S|Report injuries, near misses and unsafe conditions linked to solder fume, static and eye strain
+S|Never bypass guards, interlocks or emergency stops
+S|Check tools, workplace and protective equipment before assembling electronic units
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Ask for clear instructions when work instruction, solder joint and test are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Deliver assembled boards, harnesses and devices in the quantity and at the time agreed
+V|Prepare tools and materials early so that installing electrical and electronic equipment starts on time
+V|Meet the daily target: units passing test first time
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when connecting armature windings
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to assembling electronic units and try them with the team
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with reading engineering drawings when their load is high
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after assembling electrical components
+G|Understand and use technical documentation in the overall technical process
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Fill in batch, output and stoppage records during the shift
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for reading engineering drawings valid
+W|Keep knowledge current in electrical machines, electrical wiring plans and electromechanics
+K|Units passing test first time
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8212-009|EXE|OPER|3122-012;3122-030|8212-015;8212-006;8212-001;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To create and assemble parts to make electronic instruments according to specified instructions or diagrams, right the first time, with little waste and no harm to people.
+D|Rewire electronic musical instruments
+D|Design and create parts such as keys, reeds, bows, and others for musical instruments
+D|Assemble parts together such as the body, strings, buttons, keys, and others to create the final musical instrument
+D|Buy and sell musical instruments, or serve as an intermediate between potential buyers and sellers
+D|Restore old musical instruments to their original condition and conserve them in that state
+D|Attach new strings, fix frames or replace broken parts of musical instruments
+D|Check and maintain musical instruments
+S|Apply a layer of protective solutions such as permethrine to protect the product from damage such as corrosion, fire or parasites, using a spray gun or paintbrush
+S|Report injuries, near misses and unsafe conditions linked to solder fume, static and eye strain
+S|Never bypass guards, interlocks or emergency stops
+Q|Check own work against work instruction, solder joint and test
+Q|Stop and call for help when product or process leaves its limits
+Q|Follow the approved method when restoring musical instruments, and report any deviation
+V|Deliver assembled boards, harnesses and devices in the quantity and at the time agreed
+V|Prepare tools and materials early so that rewiring electronic musical instruments starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before repairing musical instruments
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for creating musical instrument parts
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with repairing musical instruments when their load is high
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after creating musical instrument parts
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Fill in batch, output and stoppage records during the shift
+G|Record restoring musical instruments truthfully, completely and on the same day
+W|Keep licences and skills for repairing musical instruments valid
+W|Learn new tools and methods used in the trade
+W|Keep knowledge current in musical instruments materials, musical instruments and tuning techniques
+K|Units passing test first time
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to assembling musical instrument parts
+=8212-010|EXE|OPER|3122-012;3122-030|8212-002;8212-006;8212-001;3115-029|~No direct reports, guides helpers and new staff on the job
+O|To build photographic products such as cameras, film cameras, and projectors, serving testers, stores and line leaders reliably and with respect.
+D|Assemble cameras
+D|Adjust lens apertures, shutter speeds and camera focus
+D|Use specific optical machinery in order to cut, polish, adjust and refine optics
+D|Set up and operate optical processing or assembly equipment, such as optical spectrum analysers, power saws, lasers, die bonders, soldering irons, and wire bonders
+D|Join the individual glass lenses together with other lenses using cement
+D|Adjust optical axis and mechanical axis of lenses so that they would coincident
+D|Grind and polish glass or lenses smooth through the application of a range of glass grinding techniques
+S|Report injuries, near misses and unsafe conditions linked to solder fume, static and eye strain
+S|Never bypass guards, interlocks or emergency stops
+S|Stop work and report at once when selecting camera apertures cannot be done safely
+Q|Remove defective materials from the production line
+Q|Use various techniques to ensure the product quality is respecting the quality standards and specifications
+Q|Check own work against work instruction, solder joint and test
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units passing test first time
+V|Prepare tools and materials early so that centring lenses starts on time
+V|Deliver assembled boards, harnesses and devices in the quantity and at the time agreed
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before joining lenses
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to selecting camera apertures and try them with the team
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help new colleagues to learn operating optical assembly equipment
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after assembling cameras
+G|Verify that lenses are according to the specifications
+G|Maintain required company records and forms in order to report any defective materials or questionable conditions of manufacturing machinery and equipment
+G|Record selecting camera apertures truthfully, completely and on the same day
+G|Fill in batch, output and stoppage records during the shift
+W|Keep licences and skills for operating optical assembly equipment valid
+W|Show new skills on the job and have them signed off
+W|Keep knowledge current in photographic lenses, optical equipment standards and cameras
+K|Units passing test first time
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8212-011|EXE|OPER|3122-012;3122-030|8212-013;8212-014;8212-015;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To read blueprints and drawings to assemble printed circuit boards, serving testers, stores and line leaders reliably and with respect.
+D|Attach electronic components to the printed circuit board through applying soldering techniques
+D|Solder electronic components onto bare electronic boards to create loaded electronic boards using hand soldering tools or soldering machinery
+D|Prepare the loaded printed circuit boards for solder operations
+D|Add a protective layer of coating to the finished printed circuit board
+D|Operate the insertion mount machine or inserter to insert the leads of electronic components into holes in the printed circuit boards
+D|Use through-hole technology to attach the leads of larger electronic components through the corresponding holes in printed circuit boards
+D|Read and interpret drawings listing all the parts and subassemblies of a certain product
+S|Ensure public safety and security
+S|Control the risks of solder fume, static and eye strain before and during the work
+S|Never bypass guards, interlocks or emergency stops
+Q|Ensure that the assembled products are conform to the specifications given
+Q|Check own work against work instruction, solder joint and test
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units passing test first time
+V|Prepare tools and materials early so that coating printed circuit board starts on time
+V|Deliver assembled boards, harnesses and devices in the quantity and at the time agreed
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before preparing board for soldering
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for operating insertion mount machine
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with preparing board for soldering when their load is high
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after operating insertion mount machine
+G|Respect private and confidential matters seen at work
+G|Fill in batch, output and stoppage records during the shift
+G|Carry the licences, permits or certificates required for preparing board for soldering
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for coating printed circuit board valid
+W|Keep knowledge current in printed circuit boards, through-hole technology and semiconductors
+K|Units passing test first time
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8212-012|EXE|OPER|3122-012;3122-017|8212-006;8212-015;8212-007;3115-029|~No direct reports, guides helpers and new staff on the job
+O|To manufacture electronic semiconductors as well as semiconductor devices, such as microchips or integrated circuits (IC's), right the first time, with little waste and no harm to people.
+D|Load transistors and other electronic circuit elements onto the finished silicon wafers and slice wafers into individual integrated circuits or microchips
+D|Imprint the electronic circuit design onto the wafers through a process known as photolithography
+D|Load raw semiconductor materials, such as polysilicon, into furnace
+D|Operate wire saw machines to slice the silicon crystals into ultra thin wafers of approximately 2/3 millimeters thick
+D|Operate robotic machines to clean, buff, and polish the wafers using a process called lapping
+D|Clean semiconductor wafers using appropriate cleaning equipment, such as automated wafer cleaners, blow-off wands, and chemical baths
+D|Wear garments appropriate for environments that require a high level of cleanliness to control the level of contamination
+S|Control the risks of solder fume, static and eye strain before and during the work
+S|Never bypass guards, interlocks or emergency stops
+S|Check tools, workplace and protective equipment before cleaning wafers
+Q|Inspect semiconductor components
+Q|Ask for clear instructions when work instruction, solder joint and test are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units passing test first time
+V|Prepare tools and materials early so that slicing crystals into wafers starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when imprinting circuit design onto wafers
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for polishing wafers
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help new colleagues to learn imprinting circuit design onto wafers
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after polishing wafers
+G|Maintain required company records and forms in order to report any defective materials or questionable conditions of manufacturing machinery and equipment
+G|Follow work instructions, site rules and the law that applies to the work
+G|Fill in batch, output and stoppage records during the shift
+W|Train as a backup for a related task
+W|Keep licences and skills for producing semiconductor crystals valid
+W|Keep knowledge current in semiconductors, LED lighting components and microelectronics
+K|Units passing test first time
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8212-013|EXE|OPER|3122-012;3122-017|8212-014;8212-011;8212-015;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To use surface-mount technology (SMT) machines to mount and solder small electronic components onto printed circuit boards to create surface-mounted devices (SMD), keeping people safe and the next step of the work supplied.
+D|Solder electronic components onto bare electronic boards to create loaded electronic boards using hand soldering tools or soldering machinery
+D|Clean the printed circuit boards and components as necessary before, during, and after the assembly process
+D|Attach electronic components to the printed circuit board through applying soldering techniques
+D|Add a protective layer of coating to the finished printed circuit board
+D|Operate surface-mount technology machines and equipment to place and solder surface-mount devices onto the printed circuit board with high precision
+D|Prepare the loaded printed circuit boards for solder operations
+D|Read and comprehend circuit diagrams showing the connections between the devices, such as power and signal connections
+S|Ensure public safety and security
+S|Control the risks of solder fume, static and eye strain before and during the work
+S|Never bypass guards, interlocks or emergency stops
+Q|Ensure that the assembled products are conform to the specifications given
+Q|Ask for clear instructions when work instruction, solder joint and test are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units passing test first time
+V|Prepare tools and materials early so that soldering components onto electronic board starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before preparing board for soldering
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for cleaning printed circuit board
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with preparing board for soldering when their load is high
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after cleaning printed circuit board
+G|Maintain required company records and forms in order to report any defective materials or questionable conditions of manufacturing machinery and equipment
+G|Respect private and confidential matters seen at work
+G|Fill in batch, output and stoppage records during the shift
+W|Train as a backup for a related task
+W|Keep licences and skills for preparing board for soldering valid
+W|Keep knowledge current in surface-mount technology, printed circuit boards and electronics
+K|Units passing test first time
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8212-014|EXE|OPER|3122-012;3122-017|8212-011;8212-013;8212-015;3115-029|~No direct reports, guides helpers and new staff on the job
+O|To set up and operate machines to solder electronic components to the printed circuit board, meeting the needs of customers and colleagues on time.
+D|Operate the wave soldering machine to solder electronic components onto the printed circuit board
+D|Solder electronic components onto bare electronic boards to create loaded electronic boards using hand soldering tools or soldering machinery
+D|Attach electronic components to the printed circuit board through applying soldering techniques
+D|Prepare the loaded printed circuit boards for solder operations
+D|Read and comprehend circuit diagrams showing the connections between the devices, such as power and signal connections
+D|Monitor machine operations
+D|Monitor and govern the pyrometer to control the furnace temperature
+S|Ensure public safety and security
+S|Control the risks of solder fume, static and eye strain before and during the work
+S|Never bypass guards, interlocks or emergency stops
+Q|Monitor the product temperature using the available tools and measuring instruments and adjust furnace temperature if needed
+Q|Ask for clear instructions when work instruction, solder joint and test are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units passing test first time
+V|Prepare tools and materials early so that operating wave soldering machine starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when interpreting circuit diagrams
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for soldering components onto electronic board
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with monitoring machine operations when their load is high
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after soldering components onto electronic board
+G|Respect private and confidential matters seen at work
+G|Fill in batch, output and stoppage records during the shift
+G|Carry the licences, permits or certificates required for monitoring machine operations
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for operating wave soldering machine valid
+W|Keep knowledge current in printed circuit boards, temperature scales and quality standards
+K|Units passing test first time
+K|Rework, damage or complaints linked to soldering components onto electronic board
+K|Attendance and support to the team
+=8212-015|EXE|OPER|3122-012;3122-017|8212-006;8212-011;8219-012;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To put electronic products together, to the agreed standard, quantity and time.
+D|Place and solder components
+D|Assemble boards and cables
+D|Test and label units
+D|Assemble electronic units
+D|Solder electronics
+D|Fasten components
+S|Control the risks of solder fume, static and eye strain before and during the work
+S|Never bypass guards, interlocks or emergency stops
+S|Check tools, workplace and protective equipment before testing and labelling units
+Q|Ask for clear instructions when work instruction, solder joint and test are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+Q|Follow the approved method when testing and labelling units, and report any deviation
+V|Deliver assembled boards, harnesses and devices in the quantity and at the time agreed
+V|Prepare tools and materials early so that assembling boards and cables starts on time
+V|Meet the daily target: units passing test first time
+C|Use components, solder and rework minutes with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before placing and soldering components
+E|Help to prevent missing parts and repairs
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to placing and soldering components and try them with the team
+P|Work well with testers, stores and line leaders
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help new colleagues to learn testing and labelling units
+N|Limit environmental impact, with attention to lead solder, flux and electronic waste
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after testing and labelling units
+G|Respect private and confidential matters seen at work
+G|Fill in batch, output and stoppage records during the shift
+G|Carry the licences, permits or certificates required for placing and soldering components
+W|Train as a backup for a related task
+W|Keep licences and skills for assembling boards and cables valid
+K|Units passing test first time
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8219-001|EXE|OPER|3122-012;3122-030|8219-012;8219-004;8219-003;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To put together explosives and other ammunition components, to the agreed standard, quantity and time.
+D|Operate equipment used for mixing of chemical ingredients having as their end product explosives such as TNT, tetryl or nitroglycerin
+D|Fabricate cartridges by greasing threads on fuses and inserting them in sockets
+D|Finish shells
+D|Assemble bombs
+D|Handle the machinery which presses bullets through a lead core according to a uniform size and weight
+D|Remove finished products from moulds and examine them in detail for anomalies
+D|Recognise signs of corrosion
+S|Control the risks of hand tools, glue, ammunition or sharp parts before and during the work
+S|Never bypass guards, interlocks or emergency stops
+S|Stop work and report at once when assembling bombs cannot be done safely
+Q|Test processed workpieces or products for basic faults
+Q|Check quality of raw materials
+Q|Check own work against work instruction, fit and function
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units per shift
+V|Prepare tools and materials early so that assembling ammunition starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use parts, fasteners and glue with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before operating explosives production equipment
+E|Help to prevent missing parts and refits
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to assembling bombs and try them with the team
+P|Work well with stores, packers and inspectors
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help new colleagues to learn extracting products from moulds
+N|Limit environmental impact, with attention to packaging and rejected parts
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after finishing shells
+G|Keep records of the machine's faults, interventions and irregularities for quality control
+G|Carry the licences, permits or certificates required for operating bullet press
+G|Fill in batch, output and stoppage records during the shift
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for operating explosives production equipment valid
+W|Keep knowledge current in manufacturing of weapons and ammunition, types of ammunition and materials of die
+K|Units per shift
+K|Rework, damage or complaints linked to assembling ammunition
+K|Attendance and support to the team
+=8219-002|EXE|OPER|3122-012;3122-030|8211-005;8211-001;8219-004;4322-002|~No direct reports, guides helpers and new staff on the job
+O|To build, tune and ensure good working order of all types of bicycles such as mountain bikes, road bikes, children's bikes etc, with care for safety, quality and cost.
+D|Install lighting elements in transport equipment according to blueprints and other technical plans
+D|Inspect the rebuffed and fully vulcanized tyres in order to detect if any flaws are still present
+D|Use power tools correctly and keep them in safe condition
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+D|Operate a semi-automated, semi-manual drill press to drill holes in a work piece, safely and according to regulations
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+S|Use welding equipment to melt and join together pieces of metal or steel, wearing protective eyewear during the working process
+S|Report injuries, near misses and unsafe conditions linked to hand tools, glue, ammunition or sharp parts
+S|Never bypass guards, interlocks or emergency stops
+Q|Use various techniques to ensure the product quality is respecting the quality standards and specifications
+Q|Ask for clear instructions when work instruction, fit and function are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units per shift
+V|Prepare tools and materials early so that inspecting repaired tyres starts on time
+V|Deliver assembled products ready to pack in the quantity and at the time agreed
+C|Use parts, fasteners and glue with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before installing transport equipment lighting
+E|Help to prevent missing parts and refits
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for using power tools
+P|Work well with stores, packers and inspectors
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with installing transport equipment lighting when their load is high
+N|Limit environmental impact, with attention to packaging and rejected parts
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after using power tools
+G|Understand and use technical documentation in the overall technical process
+G|Carry the licences, permits or certificates required for operating drill press
+G|Fill in batch, output and stoppage records during the shift
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for installing transport equipment lighting valid
+W|Keep knowledge current in bicycle mechanics, mechanics and quality standards
+K|Units per shift
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8219-003|EXE|OPER|3122-012;3122-030|8219-012;8219-006;8219-004;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To create explosive devices, coloured lights and set pieces for use as fireworks, meeting the needs of customers and colleagues on time.
+D|Build devices needed for the pyrotechnical effects in a performance
+D|Handle explosives in accordance with explosives law, including tracking and control of the magazine
+D|Make sure the pyrotechnic equipment for a performance is set up and ready for operation
+D|Take the necessary steps to operate pyrotechnical effects during a performance
+D|Test pyrotechnical effects before a performance to make sure they work smoothly and safely
+D|Plan the pyrotechnical effects for a performance
+S|Safely store materials used for pyrotechnical stage effects and the produced trays of pyrotechnics sorting them according to the processing date
+S|Report injuries, near misses and unsafe conditions linked to hand tools, glue, ammunition or sharp parts
+S|Never bypass guards, interlocks or emergency stops
+Q|Check own work against work instruction, fit and function
+Q|Stop and call for help when product or process leaves its limits
+Q|Follow the approved method when building pyrotechnical devices, and report any deviation
+V|Deliver assembled products ready to pack in the quantity and at the time agreed
+V|Prepare tools and materials early so that setting up pyrotechnical equipment starts on time
+V|Meet the daily target: units per shift
+C|Use parts, fasteners and glue with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when building pyrotechnical devices
+E|Help to prevent missing parts and refits
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for operating pyrotechnical control
+P|Work well with stores, packers and inspectors
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with handling explosives when their load is high
+N|Limit environmental impact, with attention to packaging and rejected parts
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after operating pyrotechnical control
+G|Obtain the appropriate administrative permits and licences for use and transport of pyrotechnics and weapons
+G|Carry the licences, permits or certificates required for planning pyrotechnical effects
+G|Fill in batch, output and stoppage records during the shift
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for handling explosives valid
+W|Keep knowledge current in pyrotechnic articles legislation and health and safety in the workplace
+K|Units per shift
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8219-004|EXE|OPER|3122-012;3122-030|8219-012;8219-006;8219-002;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To place together all parts of furniture and auxiliary items such as furniture legs and cushions, to the agreed standard, quantity and time.
+D|Assemble parts of prefabricated furniture, in order to bring it to its initial form
+D|Construct a strong frame out of materials such as wood, metal, plastic, laminated boards, or a combination of the materials for furniture
+D|Store instruction information such as the different procedures to assemble the different parts of furniture for later retrieval
+D|Tend a boring machine, monitor and operate it, according to regulations
+D|Operate a range of drilling equipment, pneumatic as well as electrical and mechanical
+D|Use a variety of techniques on a wood surface to ensure it is free of dust, sawdust, grease, stains, and other contaminants
+D|Bind wooden materials together using a variety of techniques and materials
+S|Apply a layer of protective solutions such as permethrine to protect the product from damage such as corrosion, fire or parasites, using a spray gun or paintbrush
+S|Control the risks of hand tools, glue, ammunition or sharp parts before and during the work
+S|Never bypass guards, interlocks or emergency stops
+Q|Ensure that the assembled products are conform to the specifications given
+Q|Check own work against work instruction, fit and function
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units per shift
+V|Prepare tools and materials early so that operating drilling equipment starts on time
+V|Deliver assembled products ready to pack in the quantity and at the time agreed
+C|Use parts, fasteners and glue with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when memorising assembly instructions
+E|Help to prevent missing parts and refits
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to assembling prefabricated furniture and try them with the team
+P|Work well with stores, packers and inspectors
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help new colleagues to learn memorising assembly instructions
+N|Limit environmental impact, with attention to packaging and rejected parts
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after cleaning wood surface
+G|Record assembling prefabricated furniture truthfully, completely and on the same day
+G|Fill in batch, output and stoppage records during the shift
+G|Carry the licences, permits or certificates required for tending boring machine
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for operating drilling equipment valid
+W|Keep knowledge current in technical drawings
+K|Units per shift
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8219-005|EXE|OPER|3122-012;3122-030|8219-012;8219-004;8219-003;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To assemble jewelry parts to form different types of jewellery such as bracelets, necklaces or earrings, serving stores, packers and inspectors reliably and with respect.
+D|Assemble and thread different jewellery parts together such as pearls, locks, wire, and chains by soldering, clamping, welding or lacing the materials
+D|Align and arrange steel and metal parts in order to assemble complete products
+D|Smoothen rough jewel parts
+D|Make jewellery repairs, such as enlarging or reducing ring sizes, soldering pieces of jewellery back together, and replacing broken or worn-out clasps and mountings
+D|Select and purchase gems to use in jewellery pieces and designs
+D|Select and purchase precious metals and alloys to use in jewellery pieces
+D|Adjust jewellery
+S|Report injuries, near misses and unsafe conditions linked to hand tools, glue, ammunition or sharp parts
+S|Never bypass guards, interlocks or emergency stops
+S|Stop work and report at once when assembling jewellery parts cannot be done safely
+Q|Examine finished jewellery products to ensure that they meet quality standards and design specifications
+Q|Check own work against work instruction, fit and function
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units per shift
+V|Prepare tools and materials early so that selecting gems for jewellery starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use parts, fasteners and glue with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before repairing jewellery
+E|Help to prevent missing parts and refits
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to assembling jewellery parts and try them with the team
+P|Work well with stores, packers and inspectors
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with repairing jewellery when their load is high
+N|Limit environmental impact, with attention to packaging and rejected parts
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after selecting metals for jewellery
+G|Respect private and confidential matters seen at work
+G|Fill in batch, output and stoppage records during the shift
+G|Record smoothening rough jewel parts truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for selecting gems for jewellery valid
+W|Keep knowledge current in jewellery processes
+K|Units per shift
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to assembling jewellery parts
+=8219-006|EXE|OPER|3122-012;3122-030|8219-004;8212-001;8219-012;3115-029|~No direct reports, guides helpers and new staff on the job
+O|To manufacture instruments, machines and appliances that can be used to prevent, diagnose or treat medical conditions, meeting the needs of customers and colleagues on time.
+D|Put together medical devices according to company specifications and national and international regulations
+D|Manipulate materials used in the manufacturing of medical devices such as metal alloys, stainless steel, composites or polymer glass
+D|Ensure all medical devices and appliances are properly stored and taken care of so they maintain their functionality and appearance
+D|Repackage medical equipment after sterilisation
+D|Make sure the medical devices fit the patient and test and evaluate them to ensure they work as intended
+D|Install and mechanically adjust all components and subsystems, according to factory regulations and legal standards
+D|Work with technical equipment and machinery such as steam sterilisers to clean and disinfect equipment and devices
+S|Control the risks of hand tools, glue, ammunition or sharp parts before and during the work
+S|Never bypass guards, interlocks or emergency stops
+S|Check tools, workplace and protective equipment before testing medical devices
+Q|Remove defective materials from the production line
+Q|Ask for clear instructions when work instruction, fit and function are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Deliver assembled products ready to pack in the quantity and at the time agreed
+V|Prepare tools and materials early so that maintaining medical devices starts on time
+V|Meet the daily target: units per shift
+C|Use parts, fasteners and glue with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before manipulating medical devices materials
+E|Monitor automated machines
+E|Help to prevent missing parts and refits
+E|Reduce changeover time, minor stops and speed loss
+P|Work well with stores, packers and inspectors
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help new colleagues to learn assembling final product
+N|Limit environmental impact, with attention to packaging and rejected parts
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after maintaining medical devices
+G|Maintain required company records and forms in order to report any defective materials or questionable conditions of manufacturing machinery and equipment
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Fill in batch, output and stoppage records during the shift
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for manufacturing medical devices valid
+W|Keep knowledge current in medical devices materials, medical devices and sterilization techniques
+K|Units per shift
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8219-007|EXE|OPER|3122-012;3122-030|8219-004;8219-008;8219-012;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To use machines and power tools to cut, shape and join metal pieces in order to produce metal furniture ranging from office furnishings to outdoors fittings, right the first time, with little waste and no harm to people.
+D|Operate cutting and measuring instruments in order to cut/shape pieces of metal into given dimensions
+D|Join together pieces of metal using soldering and welding materials
+D|Operate machines and equipment used for making furniture parts and the assembling of furniture
+D|Fabricate metal parts, using equipment such as drill presses and engine lathes
+D|Heat metals
+D|Supply the machine with the necessary tools and items for a particular production purpose
+D|Align and arrange steel and metal parts in order to assemble complete products
+S|Maintain machinery and equipment in order to ensure that it is clean and in safe, working order
+S|Report injuries, near misses and unsafe conditions linked to hand tools, glue, ammunition or sharp parts
+S|Never bypass guards, interlocks or emergency stops
+Q|Ask for clear instructions when work instruction, fit and function are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+Q|Take pride in right-first-time results when operating furniture machinery
+V|Deliver assembled products ready to pack in the quantity and at the time agreed
+V|Prepare tools and materials early so that fabricating metal parts starts on time
+V|Meet the daily target: units per shift
+C|Use parts, fasteners and glue with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before operating furniture machinery
+E|Monitor automated machines
+E|Help to prevent missing parts and refits
+E|Reduce changeover time, minor stops and speed loss
+P|Work well with stores, packers and inspectors
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help new colleagues to learn cutting metal products
+N|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations
+N|Limit environmental impact, with attention to packaging and rejected parts
+N|Cut water, steam, air and power used per unit made
+G|Carry the licences, permits or certificates required for heating metals
+G|Fill in batch, output and stoppage records during the shift
+G|Record supplying machine with appropriate tools truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for joining metals valid
+W|Keep knowledge current in metal smoothing technologies, metalworking and types of metal
+K|Units per shift
+K|Rework, damage or complaints linked to operating furniture machinery
+K|Attendance and support to the team
+=8219-008|EXE|OPER|3122-012;3122-022|8219-012;8219-009;8219-011;4322-002|~No direct reports, guides helpers and new staff on the job
+O|To fit and fasten metal materials according to strictly laid down procedures in order to produce various parts or final products using power tools, hand tools, and other machinery, right the first time, with little waste and no harm to people.
+D|Align and arrange steel and metal parts in order to assemble complete products
+D|Use the appropriate metalworking tools to manipulate metal objects or surfaces
+D|Use fixing techniques such as nailing or injecting cement into the hollow handle and inserting the knife blade before placing the knife in a drying machine
+D|Manipulate the properties, shape and size of metal
+D|Join together pieces of metal using soldering and welding materials
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+D|Ensure that the necessary equipment is provided, ready and available for use before start of procedures
+S|Ensure public safety and security
+S|Control the risks of hand tools, glue, ammunition or sharp parts before and during the work
+S|Never bypass guards, interlocks or emergency stops
+Q|Inspect product parts for faults or damages, using testing equipment if necessary, and check that the received lot is complete before assembling the finished products
+Q|Ask for clear instructions when work instruction, fit and function are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Deliver assembled products ready to pack in the quantity and at the time agreed
+V|Prepare tools and materials early so that fastening components starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use parts, fasteners and glue with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Ask for the right quantity, not more, before joining metals
+E|Help to prevent missing parts and refits
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for assembling metal parts
+P|Work well with stores, packers and inspectors
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help new colleagues to learn manipulating metal
+N|Limit environmental impact, with attention to packaging and rejected parts
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after assembling metal parts
+G|Understand and use technical documentation in the overall technical process
+G|Follow work instructions, site rules and the law that applies to the work
+G|Fill in batch, output and stoppage records during the shift
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for joining metals valid
+W|Keep knowledge current in metal joining technologies and types of metal
+K|Units per shift
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8219-009|EXE|OPER|3122-012;3122-030|8219-012;8219-008;8219-011;7543-029|~No direct reports, guides helpers and new staff on the job
+O|To fit and fasten parts and finished plastic products according to strictly-defined procedures, meeting the needs of customers and colleagues on time.
+D|Align and arrange plastic parts in order to assemble complete products, using the appropriate hand tools
+D|Finish the product by sanding, branding and polishing the plastic surface
+D|Manipulate the properties, shape and size of plastic
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+D|Inspect product parts for faults or damages, using testing equipment if necessary, and check that the received lot is complete before assembling the finished products
+D|Schedule and perform regular maintenance, cleaning, and repairs of all equipment
+D|Set up or adjust machine controls to regulate conditions such as material flow, temperature, or pressure
+S|Work safely with machines
+S|Report injuries, near misses and unsafe conditions linked to hand tools, glue, ammunition or sharp parts
+S|Never bypass guards, interlocks or emergency stops
+Q|Use various techniques to ensure the product quality is respecting the quality standards and specifications
+Q|Check own work against work instruction, fit and function
+Q|Stop and call for help when product or process leaves its limits
+V|Deliver assembled products ready to pack in the quantity and at the time agreed
+V|Prepare tools and materials early so that finishing plastic products starts on time
+V|Meet the daily target: units per shift
+C|Use parts, fasteners and glue with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when scheduling regular machine maintenance
+E|Help to prevent missing parts and refits
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to fastening components and try them with the team
+P|Work well with stores, packers and inspectors
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with assembling plastic parts when their load is high
+N|Limit environmental impact, with attention to packaging and rejected parts
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after manipulating plastic
+G|Understand and use technical documentation in the overall technical process
+G|Record fastening components truthfully, completely and on the same day
+G|Fill in batch, output and stoppage records during the shift
+W|Keep licences and skills for scheduling regular machine maintenance valid
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep knowledge current in types of plastic
+K|Units per shift
+K|Rework, damage or complaints linked to finishing plastic products
+K|Attendance and support to the team
+=8219-010|EXE|OPER|3122-012;3122-030|8219-012;8219-009;8219-008;4322-002|~No direct reports, guides helpers and new staff on the job
+O|To manufacture rubber products such as water bottles, swim fins, and rubber gloves, keeping people safe and the next step of the work supplied.
+D|Fasten ferrules, buckles, straps, to rubber goods
+D|Apply fabric tape around closures and ferrules to wrap rubber goods
+D|Use tools and equipment in order to form rubber parts or rubber end products, by performing operations such as cutting, shaping or cementing
+D|Brush rubber cement on closures and valves or on the sides of the already processed rubber plies
+D|Prepare and place correctly the rubber materials in order to be assembled
+D|Construct and repair castings and equipment using hand tools, machine tools, and measuring instruments
+D|Monitor machine operations
+S|Report injuries, near misses and unsafe conditions linked to hand tools, glue, ammunition or sharp parts
+S|Never bypass guards, interlocks or emergency stops
+S|Stop work and report at once when preparing rubber materials cannot be done safely
+Q|Ask for clear instructions when work instruction, fit and function are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+Q|Take pride in right-first-time results when manipulating rubber products
+V|Deliver assembled products ready to pack in the quantity and at the time agreed
+V|Prepare tools and materials early so that brushing rubber cement starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Check overall product quality prior to shipment
+C|Use parts, fasteners and glue with care and account for what is used
+C|Keep yield high and give away no more material than needed
+E|Help to prevent missing parts and refits
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to preparing rubber materials and try them with the team
+P|Lead and guide employees through a process in which they are taught the necessary skills for the perspective job
+P|Work well with stores, packers and inspectors
+P|Hand over openly to the next shift and help colleagues on the line
+N|Limit environmental impact, with attention to packaging and rejected parts
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after manipulating rubber products
+G|Carry the licences, permits or certificates required for preparing rubber materials
+G|Fill in batch, output and stoppage records during the shift
+G|Record using tools for castings repair truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for applying fabric tape valid
+K|Units per shift
+K|Rework, damage or complaints linked to manipulating rubber products
+K|Attendance and support to the team
+=8219-011|EXE|OPER|3122-012;3122-030|8219-012;8219-009;8219-008;4322-002|~No direct reports, guides helpers and new staff on the job
+O|To put together products from premade pieces of wood, to the agreed standard, quantity and time.
+D|Bind wooden materials together using a variety of techniques and materials
+D|Use a variety of techniques to finish wood
+D|Use sanding machines or hand tools to remove paint or other substances from the surface of the wood, or to smoothen and finish the wood
+D|Manipulate the properties, shape and size of wood
+D|Inspect product parts for faults or damages, using testing equipment if necessary, and check that the received lot is complete before assembling the finished products
+D|Set up and give commands to a machine by dispatching the appropriate data and input into the controller corresponding with the desired processed product
+D|Read the technical drawings of a product made by the engineer in order to suggest improvements, make models of the product or operate it
+S|Work safely with machines
+S|Control the risks of hand tools, glue, ammunition or sharp parts before and during the work
+S|Never bypass guards, interlocks or emergency stops
+Q|Check quality of raw materials
+Q|Ask for clear instructions when work instruction, fit and function are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+V|Meet the daily target: units per shift
+V|Prepare tools and materials early so that sanding wood starts on time
+V|Deliver assembled products ready to pack in the quantity and at the time agreed
+C|Use parts, fasteners and glue with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when joining wood elements
+E|Help to prevent missing parts and refits
+E|Reduce changeover time, minor stops and speed loss
+E|Keep the workplace sorted, clean and ready for manipulating wood
+P|Work well with stores, packers and inspectors
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with applying wood finishes when their load is high
+N|Limit environmental impact, with attention to packaging and rejected parts
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after manipulating wood
+G|Understand and use technical documentation in the overall technical process
+G|Carry the licences, permits or certificates required for setting up the controller of a machine
+G|Fill in batch, output and stoppage records during the shift
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for applying wood finishes valid
+W|Keep knowledge current in wood products, construction products and woodworking tools
+K|Units per shift
+K|Rework, damage or complaints linked to sanding wood
+K|Attendance and support to the team
+=8219-012|EXE|OPER|3122-012;3122-030|8219-004;8219-009;8219-008;4322-002|~No direct reports, guides helpers and new staff on the job
+O|To put products together from parts, meeting the needs of customers and colleagues on time.
+D|Fit parts by hand or simple tools
+D|Check fit and function
+D|Pack finished products
+D|Use power tools correctly and keep them in safe condition
+D|Join wood elements
+D|Create smooth wood surface
+S|Report injuries, near misses and unsafe conditions linked to hand tools, glue, ammunition or sharp parts
+S|Never bypass guards, interlocks or emergency stops
+S|Stop work and report at once when checking fit and function cannot be done safely
+Q|Ask for clear instructions when work instruction, fit and function are missing or unclear
+Q|Stop and call for help when product or process leaves its limits
+Q|Follow the approved method when checking fit and function, and report any deviation
+V|Deliver assembled products ready to pack in the quantity and at the time agreed
+V|Prepare tools and materials early so that fitting parts by hand or simple tools starts on time
+V|Meet the daily target: units per shift
+C|Use parts, fasteners and glue with care and account for what is used
+C|Keep yield high and give away no more material than needed
+C|Avoid damage and rework when checking fit and function
+E|Help to prevent missing parts and refits
+E|Reduce changeover time, minor stops and speed loss
+E|Suggest small improvements to packing finished products and try them with the team
+P|Work well with stores, packers and inspectors
+P|Hand over openly to the next shift and help colleagues on the line
+P|Help colleagues with packing finished products when their load is high
+N|Limit environmental impact, with attention to packaging and rejected parts
+N|Cut water, steam, air and power used per unit made
+N|Sort, store and dispose of waste as instructed after checking fit and function
+G|Follow work instructions, site rules and the law that applies to the work
+G|Fill in batch, output and stoppage records during the shift
+G|Record checking fit and function truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for fitting parts by hand or simple tools valid
+K|Units per shift
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported

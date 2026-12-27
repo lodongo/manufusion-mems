@@ -36,6 +36,7 @@
 2512-013|Prompt engineer|IT|4||mems|AI prompt designer;Large language model engineer|Designs and tests instructions for AI models.
 2512-014|DevOps engineer|IT|4||mems|Site reliability engineer;Platform engineer;MLOps engineer|Automates release and running of software.
 2512-015|Blockchain engineer|IT|4||mems|Smart contract developer;Web3 developer|Builds distributed ledger applications.
+2512-016|Software engineering intern|IT|4||mems|Developer intern;Trainee software developer|Learns programming, testing and release in a software team.
 2513-001|Digital games developer|IT|4||9ebaf3f0-0be0-47b7-b2b1-b3b04130fa81|Digital game developer;Computer games developer;Virtual games developer;Video games developer;Games programmer|Digital games developers program, implement and document digital games. They implement technical standards in gameplay, graphics, sound and functionality.
 2513-002|Search engine optimisation expert|IT|4||092fdeeb-a76f-4ed2-b248-90fd6eaaffef|Search engine optimisation specialist;SEO specialist;Search engine marketing specialist;Search engine optimisation consultant;SEO expert;Growth hacker;Search engine optimization expert;Search engine optimiser;Inbound marketer|Search engine optimisation experts increase the ranking of a company's web pages with regard to target queries in a search engine.
 2513-003|User interface designer|IT|4||96e20037-0a25-4bf6-a25e-808d1605d890|Accessibility designer;UI designer|User interface designers are in charge of designing user interfaces for applications and systems. They perform layout, graphics and dialogues design activities as well as adaptation activities.
@@ -89,3 +90,4 @@
 2529-010|Cybersecurity analyst|IT|4||mems|Information security analyst;SOC analyst|Detects and stops attacks on systems.
 2529-011|Penetration tester|IT|4||mems|Ethical hacker|Tests systems for weaknesses with permission.
 2529-012|Digital forensics analyst|IT|4||mems|Computer forensics examiner|Recovers and studies digital evidence.
+2529-013|Cybersecurity intern|IT|4||mems|Security operations intern|Learns monitoring, access control and incident response.

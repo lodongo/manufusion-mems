@@ -1,0 +1,1959 @@
+=6111-001|SUV|AGRI|6114-001;6130-001|6113-003;6112-002;6112-003|9213-001;6111-005;9214-002;2132-002
+O|To be responsible for leading and working with a team of crop production workers, turning plans into dependable daily results through people.
+D|Store and preserve crops in accordance with standards and regulations to ensure their quality
+D|Prepare equipment for harvest
+D|Harvest crop
+D|Manage and support overall soil nutrition
+D|Manage and support overall plant health
+D|Manage crop rotation
+D|Analyse soil to determine type and quantity of fertiliser required for maximum production
+S|Execute fertilisation
+S|Keep products in a safe place in order to maintain their quality
+S|Brief the team on pesticides, tractors, heat and snakes before each shift or job
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Verify the work of the team against crop grade, residue limit and harvest maturity
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Coach team members whose results in preparing equipment for harvest vary from the method
+V|Follow tonnes per hectare and saleable share during the shift and act on gaps the same day
+V|Agree priorities with planning and the next department before maintaining plant soil nutrition
+V|Hand over open work, problems and promises clearly at the end of the shift
+C|Control seed, fertilizer, fuel and labour for the shift or team
+C|Match inputs to soil, crop and animal needs
+C|Plan preparing equipment for harvest so that overtime and rush orders are the exception
+E|Lead the team in reducing late planting and harvest loss
+E|Do each task in its season and repair equipment before the peak
+E|Keep standard work for maintaining plant health current and visible
+P|Manage agricultural staff
+P|Assign duties, such as the cultivation, irrigation, or harvesting of crops or plants
+P|Lead, coach and motivate the team in work with farm workers, buyers and agronomists
+P|Share work and knowledge fairly with workers, family and neighbours
+N|Make the team aware of environmental duties, with attention to soil erosion, irrigation water and fertilizer run-off
+N|Build soil health and protect water, trees and pollinators
+N|Check waste sorting, spill kits and resource use while maintaining plant soil nutrition
+G|Escalate breaches, fraud or harassment without delay
+G|Record treatments, withdrawal periods and sales
+G|Make sure that instructions, permits and records of storing crops are current and signed
+L|Turn department goals into daily targets for field crops and vegetables ready for sale
+L|Decide within own limits and escalate the rest with a proposal
+L|Stay informed on technical equipment for crop production, crop production principles and agronomical production principles
+K|Tonnes per hectare and saleable share
+K|Overtime and material use against the standard
+K|Injuries and overdue safety actions in the team
+=6111-002|EXE|AGRI|6130-001;6114-001|6111-005;6111-003;6111-004;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To grow cereals for sale, to the agreed standard, quantity and time.
+D|Prepare land and plant maize or other cereals
+D|Weed, feed and protect the crop
+D|Dry, shell and store grain
+D|Cultivate crops for biomass
+D|Manage crop production
+D|Harvest crop
+S|Control the risks of pesticides, tractors, heat and snakes before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before preparing land
+Q|Ask for clear instructions when crop grade, residue limit and harvest maturity are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when preparing land, and report any deviation
+V|Deliver field crops and vegetables ready for sale in the quantity and at the time agreed
+V|Prepare tools and materials early so that preparing land starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use seed, fertilizer, fuel and labour with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before preparing land
+E|Help to prevent late planting and harvest loss
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to preparing land and try them with the team
+P|Work well with farm workers, buyers and agronomists
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn preparing land
+N|Limit environmental impact, with attention to soil erosion, irrigation water and fertilizer run-off
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after preparing land
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for preparing land
+W|Keep licences and skills for preparing land valid
+W|Show new skills on the job and have them signed off
+K|Tonnes per hectare and saleable share
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=6111-003|EXE|AGRI|6130-001;6114-001|6111-005;6111-004;6111-002;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To grow vegetables for sale, keeping people safe and the next step of the work supplied.
+D|Raise seedlings and plant vegetables
+D|Irrigate and scout for pests
+D|Harvest, grade and sell fresh
+D|Harvest crop
+D|Grow plants
+S|Control the risks of pesticides, tractors, heat and snakes before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before irrigating and scouting for pests
+Q|Ask for clear instructions when crop grade, residue limit and harvest maturity are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when irrigating and scouting for pests
+V|Deliver field crops and vegetables ready for sale in the quantity and at the time agreed
+V|Prepare tools and materials early so that raising seedlings starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use seed, fertilizer, fuel and labour with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before irrigating and scouting for pests
+E|Help to prevent late planting and harvest loss
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for irrigating and scouting for pests
+P|Work well with farm workers, buyers and agronomists
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with irrigating and scouting for pests when their load is high
+N|Limit environmental impact, with attention to soil erosion, irrigation water and fertilizer run-off
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after irrigating and scouting for pests
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Record raising seedlings truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for raising seedlings valid
+K|Tonnes per hectare and saleable share
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6111-004|EXE|AGRI|6130-001;6114-001|6111-003;6111-002;6111-005;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To grow sugarcane for sale, to the agreed standard, quantity and time.
+D|Plant and ratoon sugarcane
+D|Control weeds and burning
+D|Time harvest with the mill
+D|Harvest crop
+D|Grow plants
+S|Control the risks of pesticides, tractors, heat and snakes before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before timing harvest with the mill
+Q|Check own work against crop grade, residue limit and harvest maturity
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when timing harvest with the mill, and report any deviation
+V|Deliver field crops and vegetables ready for sale in the quantity and at the time agreed
+V|Prepare tools and materials early so that controlling weeds and burning starts on time
+V|Meet the daily target: tonnes per hectare and saleable share
+C|Use seed, fertilizer, fuel and labour with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when timing harvest with the mill
+E|Help to prevent late planting and harvest loss
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for timing harvest with the mill
+P|Work well with farm workers, buyers and agronomists
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn timing harvest with the mill
+N|Limit environmental impact, with attention to soil erosion, irrigation water and fertilizer run-off
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after timing harvest with the mill
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for planting and ratoon sugarcane
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for controlling weeds and burning valid
+K|Tonnes per hectare and saleable share
+K|Rework, damage or complaints linked to timing harvest with the mill
+K|Attendance and support to the team
+=6111-005|EXE|AGRI|6114-001;6130-001|6111-003;6111-002;6111-004;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To grow fibre and industrial crops for sale, to the agreed standard, quantity and time.
+D|Plant cotton or other fibre crops
+D|Scout and control bollworm
+D|Pick clean and deliver to the ginnery
+D|Harvest crop
+D|Cultivate crops for biomass
+D|Manage crop production
+S|Report injuries, near misses and unsafe conditions linked to pesticides, tractors, heat and snakes
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when planting cotton or other fibre crops cannot be done safely
+Q|Ask for clear instructions when crop grade, residue limit and harvest maturity are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when scouting and controlling bollworm
+V|Deliver field crops and vegetables ready for sale in the quantity and at the time agreed
+V|Prepare tools and materials early so that picking clean starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use seed, fertilizer, fuel and labour with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before scouting and controlling bollworm
+E|Help to prevent late planting and harvest loss
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for planting cotton or other fibre crops
+P|Work well with farm workers, buyers and agronomists
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn planting cotton or other fibre crops
+N|Limit environmental impact, with attention to soil erosion, irrigation water and fertilizer run-off
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after planting cotton or other fibre crops
+G|Record scouting and controlling bollworm truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for scouting and controlling bollworm
+W|Train as a backup for a related task
+W|Keep licences and skills for picking clean valid
+K|Tonnes per hectare and saleable share
+K|Attendance and support to the team
+K|Material and time used against the standard
+=6112-001|EXE|AGRI|6114-001;6130-001|6113-006;6112-012;6112-008;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To carry out specialised tasks related to observation, health and maintenance of trees, right the first time, with little waste and no harm to people.
+D|Monitor trees for pests and diseases, aiming to improve their health
+D|Undertake aerial tree rigging to safely remove lower tree sections using suitable cuts, minimising shock loading in the rigging systems
+D|Identify diseased or undesirable trees
+D|Preserve trees taking into account the health and conditions of the tree and plans for preservation and conservation of the area
+D|Advise organisations or private individuals on planting, caring for, pruning or removing trees
+D|Plant, fertilise and trim trees, shrubs and hedges
+D|Perform tree thinning
+S|Climb trees
+S|De-limb trees
+S|Control the risks of pruning tools, ladders, sprays and heat before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Carry out tree inspections and surveys
+Q|Ask for clear instructions when ripeness, grade and certification rules are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+V|Meet the daily target: picked kilos per tree or bush and grade
+V|Prepare tools and materials early so that nursing trees starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use seedlings, fertilizer, picking and spraying with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when protecting trees
+E|Help to prevent late picking and disease loss
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to carrying out aerial tree rigging and try them with the team
+P|Work well with pickers, factories and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with advising on tree issues when their load is high
+N|Strive to conserve and restore forest structures, biodiversity and ecological functions
+N|Limit environmental impact, with attention to shade trees, soil cover and spray drift
+N|Build soil health and protect water, trees and pollinators
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for protecting trees
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for advising on tree issues valid
+W|Keep knowledge current in forest ecology, tree preservation and conservation and plant species
+K|Picked kilos per tree or bush and grade
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=6112-002|SUV|AGRI|6114-001;6130-001|6113-003;6111-001;6112-003|6112-011;9211-001;9214-002
+O|To be responsible for leading and working with a team, leading a safe, skilled and motivated team.
+D|Supervise the fruit production crews by planning, assigning and evaluating their daily activities
+D|Load picked fruit and vegetables into a container of the appropriate size, taking care to avoid damage
+D|Select fruit and vegetables for picking according to size, colour and ripeness
+D|Provide advice to customers on their request concerning the storage of fruit and vegetables
+D|Process fruits and vegetables refer to all kinds of methods and techniques used to prepare food products using fruits and vegetables as raw materials
+D|Check fruits and vegetables received from suppliers
+D|Harvest crop
+S|Nurse plants
+S|Brief the team on pruning tools, ladders, sprays and heat before each shift or job
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Verify the work of the team against ripeness, grade and certification rules
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Coach team members whose results in checking quality of fruits and vegetables vary from the method
+V|Take care of the heating and cooling of greenhouses
+V|Follow picked kilos per tree or bush and grade during the shift and act on gaps the same day
+V|Agree priorities with planning and the next department before supervising fruit production teams
+C|Control seedlings, fertilizer, picking and spraying for the shift or team
+C|Match inputs to soil, crop and animal needs
+C|Plan processing fruits and vegetables so that overtime and rush orders are the exception
+E|Analyse and identify the strengths and weaknesses of solutions, conclusions or approaches to problems
+E|Lead the team in reducing late picking and disease loss
+E|Do each task in its season and repair equipment before the peak
+P|Ensure that hygiene procedures in agricultural settings are followed, taking into account the regulations of specific areas of action e.q
+P|Lead, coach and motivate the team in work with pickers, factories and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+N|Make the team aware of environmental duties, with attention to shade trees, soil cover and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Check waste sorting, spill kits and resource use while checking quality of fruits and vegetables
+G|Escalate breaches, fraud or harassment without delay
+G|Record treatments, withdrawal periods and sales
+G|Make sure that instructions, permits and records of loading picked fruits and vegetables are current and signed
+L|Decide on issues regarding business management and further advice for the cultivation of crops and plants
+L|Make immediate operating decisions as necessary without reference to others, taking into account the circumstances and any relevant procedures and legislation
+L|Turn department goals into daily targets for fruit, leaf, bean and timber tree crops
+L|Spot risks to the plan early and agree a fallback
+L|Stay informed on fruit and vegetable products, crop production principles and greenhouse types
+K|Picked kilos per tree or bush and grade
+K|Injuries and overdue safety actions in the team
+K|Reject, rework or complaint rate of the team
+=6112-003|SUV|AGRI|6112-007;6114-001|6112-002;6113-003;6111-001|6112-006;9211-002;6112-005;3142-004
+O|To supervise the work done in the vineyards, organise all work related to the vineyard in order to obtain good quality grapes produced in respect of the environment, turning plans into dependable daily results through people.
+D|Help in assessing the vineyard and varietal fruit
+D|Monitor grapes
+D|Maintain vineyard machinery and equipment, identifying problems and performing basic repairs
+D|Develop growing techniques for wine grapes to improve wine quality and returns
+D|Oversee the application of herbicides under vineyard trellis and the mowing of the rows
+D|Discuss the quality and quantity of the grapes with viticulturists throughout the growing season
+D|Harvest grapes
+S|Preserve health, hygiene, safety and security in the workplace in accordance with relevant regulations
+S|Brief the team on pruning tools, ladders, sprays and heat before each shift or job
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Detect and assess vineyard problems
+Q|Verify the work of the team against ripeness, grade and certification rules
+Q|Keep produce clean, graded and traceable to field or herd
+V|Control the whole production process in teræs of quantity and quality
+V|Assign people and work each day to deliver fruit, leaf, bean and timber tree crops
+V|Agree priorities with planning and the next department before controlling grape quality
+C|Control seedlings, fertilizer, picking and spraying for the shift or team
+C|Match inputs to soil, crop and animal needs
+C|Plan maintaining vineyard machinery so that overtime and rush orders are the exception
+E|Lead the team in reducing late picking and disease loss
+E|Do each task in its season and repair equipment before the peak
+E|Keep standard work for controlling grape quality current and visible
+P|Ensure that hygiene procedures in agricultural settings are followed, taking into account the regulations of specific areas of action e.q
+P|Plan the working schedule of a group of people in order to meet all time and quality requirements
+P|Lead, coach and motivate the team in work with pickers, factories and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+N|Make the team aware of environmental duties, with attention to shade trees, soil cover and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Check waste sorting, spill kits and resource use while overseeing vineyard floor activities
+G|Apply rules fairly to everyone in the team
+G|Record treatments, withdrawal periods and sales
+G|Make sure that instructions, permits and records of monitoring grapes are current and signed
+L|Hire and supervise picking crew and ensure safe operation of vineyard harvest equipment
+L|Manage pest and weeds manually or by machine with the use of biological or chemicals
+L|Turn department goals into daily targets for fruit, leaf, bean and timber tree crops
+L|Decide within own limits and escalate the rest with a proposal
+L|Stay informed on variety of grapes, viticulture and sustainable manufacturing
+K|Picked kilos per tree or bush and grade
+K|Reject, rework or complaint rate of the team
+K|Attendance, turnover and skills cover
+=6112-004|EXE|AGRI|6114-001;6130-001|6112-010;6112-008;6112-009;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To plant, cultivate and harvest hops for the production of commodities such as beer, serving pickers, factories and buyers reliably and with respect.
+D|Carry out the cultivation of hops for the production of beer and other purposes
+D|Advise beer companies, small brewers and managers within the beer industry to improve the quality of the product or of the production process
+D|Monitor the growth of the crops to ensure the crops are free from diseases, harmful chemicals and organisms
+D|Advise on how to prevent and limit particular crop disorders with the appropriate methods
+D|Monitor crops for issues with crop protection
+D|Carry out propagation activities by appling appropriate propagation methods such as grafted cutting propagation or generative propagation considering the plant type
+D|Grow plants
+S|Nurse plants
+S|Use gardening equipment such as clippers, sprayers, mowers, chainsaws, complying to health and safety regulations
+S|Control the risks of pruning tools, ladders, sprays and heat before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Assess crop damage
+Q|Check own work against ripeness, grade and certification rules
+Q|Keep produce clean, graded and traceable to field or herd
+V|Perform crop production duties such as planning, tilling, planting, fertilising, cultivating, spraying, and harvesting
+V|Deliver fruit, leaf, bean and timber tree crops in the quantity and at the time agreed
+V|Prepare tools and materials early so that creating crop protection plans starts on time
+C|Use seedlings, fertilizer, picking and spraying with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when advising on beer production
+E|Help to prevent late picking and disease loss
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to propagating plants and try them with the team
+P|Ensure that hygiene procedures in agricultural settings are followed, taking into account the regulations of specific areas of action e.q
+P|Work well with pickers, factories and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+N|Limit environmental impact, with attention to shade trees, soil cover and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after preventing crop disorders
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for advising on beer production
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for monitoring crops valid
+W|Keep knowledge current in hop cultivation, ingredients for beer production and plant propagation
+K|Picked kilos per tree or bush and grade
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to creating crop protection plans
+=6112-005|EXE|AGRI|6112-003;6112-007|6112-006;6112-001;6112-004;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To take responsibility for vineyard cellars from the entry of grapes to on-site bottling and distribution, to the agreed standard, quantity and time.
+D|Crush grapes manually or mechanically and produce wine
+D|Ensure that cellar stocks are audited regularly
+D|Lead and supervise daily cellar operations and direct flow of work orders
+D|Position the full keg or gas cylinder
+D|Remove dirt and disinfect drink dispense lines on a regular basis, in line with operational procedures
+D|Supervise the wine cellar
+D|Monitor winemaking process
+S|Report injuries, near misses and unsafe conditions linked to pruning tools, ladders, sprays and heat
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when supervising the wine cellar cannot be done safely
+Q|Discuss the quality and quantity of the grapes with viticulturists throughout the growing season
+Q|Advise on wine quality improvement especially related to technical aspects of vineyard cultivation
+Q|Check own work against ripeness, grade and certification rules
+Q|Keep produce clean, graded and traceable to field or herd
+V|Manage the wine production and review the production pipeline and volumes
+V|Deliver fruit, leaf, bean and timber tree crops in the quantity and at the time agreed
+V|Prepare tools and materials early so that preparing compressed gas cylinders starts on time
+C|Use seedlings, fertilizer, picking and spraying with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before managing cellar stocks
+E|Help to prevent late picking and disease loss
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to cleaning drink dispense lines and try them with the team
+P|Ensure that hygiene procedures in agricultural settings are followed, taking into account the regulations of specific areas of action e.q
+P|Lead and guide employees through a process in which they are taught the necessary skills for the perspective job
+P|Work well with pickers, factories and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+N|Limit environmental impact, with attention to shade trees, soil cover and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after managing cellar operations
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Record supervising the wine cellar truthfully, completely and on the same day
+W|Keep licences and skills for crushing grapes valid
+W|Train as a backup for a related task
+W|Keep knowledge current in winery production process and health and safety regulations
+K|Picked kilos per tree or bush and grade
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6112-006|EXE|AGRI|6112-003;6112-007|6112-005;6112-001;6112-004;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To carry out practical activities related to cultivation, propagation of grape varieties and production of wine with specialised machinery or equipment, keeping people safe and the next step of the work supplied.
+D|Maintain vineyard machinery and equipment, identifying problems and performing basic repairs
+D|Harvest grapes
+D|Operate hand pruning equipment
+D|Operate motorised agricultural equipment including tractors, balers, sprayers, ploughs, mowers, combines, earthmoving equipment, trucks, and irrigation equipment
+D|Perform repairs on trellis in order to support grapes
+D|Plant vine yards perform planting preparation activites, plant vines and install trellis
+S|Execute disease and pest control activities
+S|Execute fertilisation
+S|Control the risks of pruning tools, ladders, sprays and heat before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Ask for clear instructions when ripeness, grade and certification rules are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when operating agricultural machinery
+V|Deliver fruit, leaf, bean and timber tree crops in the quantity and at the time agreed
+V|Prepare tools and materials early so that performing trellis repairs starts on time
+V|Meet the daily target: picked kilos per tree or bush and grade
+C|Use seedlings, fertilizer, picking and spraying with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when operating hand pruning equipment
+E|Help to prevent late picking and disease loss
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to maintaining vineyard machinery and try them with the team
+P|Work well with pickers, factories and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with operating agricultural machinery when their load is high
+N|Limit environmental impact, with attention to shade trees, soil cover and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after planting vine yards
+G|Carry the licences, permits or certificates required for harvesting grapes
+G|Record treatments, withdrawal periods and sales
+G|Record operating hand pruning equipment truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for performing trellis repairs valid
+W|Keep knowledge current in plant disease control and pest control in plants
+K|Picked kilos per tree or bush and grade
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=6112-007|MGT|AGRI|~Farm owner or cooperative|6114-001;6113-002;6130-001|6112-003;6112-005;9211-002
+O|To orchestrate the conduct of the vineyard and the winery, in some cases also the administration and marketing, and be accountable for people, cost, quality and results of the area.
+D|Oversee the application of herbicides under vineyard trellis and the mowing of the rows
+D|Detect and assess vineyard problems
+D|Control the whole production process in teræs of quantity and quality
+D|Supervise ground operations, such as mulching, weeding, bush-hogging, sweeping all walk areas, removing snow, repairing fences, and picking up trash
+D|Monitor winemaking process
+D|Manage the wine production and review the production pipeline and volumes
+S|Own the safety plan of the area and its controls for pruning tools, ladders, sprays and heat
+S|Support teams to follow label instructions for sprays and keep people out of treated areas
+S|Review incidents and inspections each month and close actions on time
+Q|Taste the wine and strive to improve the quality
+Q|Discuss the quality and quantity of the grapes with viticulturists throughout the growing season
+Q|Set and review standards for the area: ripeness, grade and certification rules
+Q|Require teams to keep produce clean, graded and traceable to field or herd
+V|Organise and instruct staff, plan production strategies and programmes including sales
+V|Deliver fruit, leaf, bean and timber tree crops in full and on time
+V|Turn yearly targets into monthly, weekly and daily plans that every team understands
+C|Plan, monitor, report on the budget and prepare set production budgets
+C|Prepare and control the budget for seedlings, fertilizer, picking and spraying
+C|Support teams to match inputs to soil, crop and animal needs
+E|Set improvement goals to cut late picking and disease loss
+E|Expect teams to do each task in its season and repair equipment before the peak
+E|Simplify steps, approvals and handovers around evaluating vineyard problems
+P|Supervise pest and disease control
+P|Manage agricultural staff
+P|Build strong working relations with pickers, factories and buyers
+P|Support teams to share work and knowledge fairly with workers, family and neighbours
+N|Set and follow environmental targets, with attention to shade trees, soil cover and spray drift
+N|Require teams to build soil health and protect water, trees and pollinators
+N|Prefer suppliers and equipment with a lower life-cycle impact
+G|Keep the area compliant with law, standards and internal policy
+G|Support teams to record treatments, withdrawal periods and sales
+G|Separate duties and apply approval limits in buying, payment and release
+L|Set the direction and priorities for fruit, leaf, bean and timber tree crops
+L|Advise senior management on needs, options and consequences of managing wine production
+L|Stay informed on wine related sciences, viticulture and winery production process
+K|Picked kilos per tree or bush and grade
+K|Injury rate and actions closed on time
+K|Staff engagement and turnover
+=6112-008|EXE|AGRI|6130-001;6114-001|6112-011;6112-010;6112-009;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To grow coffee for sale, right the first time, with little waste and no harm to people.
+D|Prune, mulch and feed coffee trees
+D|Pick ripe cherries only
+D|Pulp, dry and store parchment
+D|Store crops
+D|Grow plants
+D|Supervise hygiene procedures in agricultural settings
+S|Report injuries, near misses and unsafe conditions linked to pruning tools, ladders, sprays and heat
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when picking ripe cherries only cannot be done safely
+Q|Ask for clear instructions when ripeness, grade and certification rules are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when picking ripe cherries only, and report any deviation
+V|Deliver fruit, leaf, bean and timber tree crops in the quantity and at the time agreed
+V|Prepare tools and materials early so that picking ripe cherries only starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use seedlings, fertilizer, picking and spraying with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before picking ripe cherries only
+E|Help to prevent late picking and disease loss
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to picking ripe cherries only and try them with the team
+P|Work well with pickers, factories and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with picking ripe cherries only when their load is high
+N|Limit environmental impact, with attention to shade trees, soil cover and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after picking ripe cherries only
+G|Record picking ripe cherries only truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for picking ripe cherries only
+W|Train as a backup for a related task
+W|Keep licences and skills for picking ripe cherries only valid
+K|Picked kilos per tree or bush and grade
+K|Rework, damage or complaints linked to picking ripe cherries only
+K|Attendance and support to the team
+=6112-009|EXE|AGRI|6130-001;6114-001|6112-008;6112-010;6112-011;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To grow tea for sale, keeping people safe and the next step of the work supplied.
+D|Pluck two leaves and a bud on time
+D|Prune and feed tea bushes
+D|Deliver fresh leaf the same day
+D|Grow plants
+D|Supervise hygiene procedures in agricultural settings
+S|Report injuries, near misses and unsafe conditions linked to pruning tools, ladders, sprays and heat
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when delivering fresh leaf the same day cannot be done safely
+Q|Ask for clear instructions when ripeness, grade and certification rules are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when delivering fresh leaf the same day, and report any deviation
+V|Meet the daily target: picked kilos per tree or bush and grade
+V|Prepare tools and materials early so that pruning and feeding tea bushes starts on time
+V|Deliver fruit, leaf, bean and timber tree crops in the quantity and at the time agreed
+C|Use seedlings, fertilizer, picking and spraying with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when delivering fresh leaf the same day
+E|Help to prevent late picking and disease loss
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for delivering fresh leaf the same day
+P|Work well with pickers, factories and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with plucking two leaves and a bud on time when their load is high
+N|Limit environmental impact, with attention to shade trees, soil cover and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after delivering fresh leaf the same day
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+G|Record delivering fresh leaf the same day truthfully, completely and on the same day
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for pruning and feeding tea bushes valid
+K|Picked kilos per tree or bush and grade
+K|Attendance and support to the team
+K|Material and time used against the standard
+=6112-010|EXE|AGRI|6130-001;6114-001|6112-008;6112-009;6112-011;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To grow cocoa for sale, serving pickers, factories and buyers reliably and with respect.
+D|Shade, prune and harvest cocoa
+D|Ferment and dry beans
+D|Control pod disease
+D|Grow plants
+D|Harvest crop
+D|Supervise hygiene procedures in agricultural settings
+S|Report injuries, near misses and unsafe conditions linked to pruning tools, ladders, sprays and heat
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when fermenting and drying beans cannot be done safely
+Q|Ask for clear instructions when ripeness, grade and certification rules are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when fermenting and drying beans
+V|Deliver fruit, leaf, bean and timber tree crops in the quantity and at the time agreed
+V|Prepare tools and materials early so that controlling pod disease starts on time
+V|Meet the daily target: picked kilos per tree or bush and grade
+C|Use seedlings, fertilizer, picking and spraying with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before fermenting and drying beans
+E|Help to prevent late picking and disease loss
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for fermenting and drying beans
+P|Work well with pickers, factories and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with fermenting and drying beans when their load is high
+N|Limit environmental impact, with attention to shade trees, soil cover and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after fermenting and drying beans
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+G|Record controlling pod disease truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for controlling pod disease valid
+K|Picked kilos per tree or bush and grade
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6112-011|EXE|AGRI|6112-002;6130-001|6112-008;6112-010;6112-009;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To grow fruit for sale, meeting the needs of customers and colleagues on time.
+D|Graft, prune and thin fruit trees
+D|Trap fruit fly and spray safely
+D|Pick, pack and cool fruit
+D|Grow plants
+D|Process fruits and vegetables
+D|Manage contracts
+S|Report injuries, near misses and unsafe conditions linked to pruning tools, ladders, sprays and heat
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before trapping fruit fly
+Q|Check own work against ripeness, grade and certification rules
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when trapping fruit fly
+V|Deliver fruit, leaf, bean and timber tree crops in the quantity and at the time agreed
+V|Prepare tools and materials early so that trapping fruit fly starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use seedlings, fertilizer, picking and spraying with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when trapping fruit fly
+E|Help to prevent late picking and disease loss
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to trapping fruit fly and try them with the team
+P|Work well with pickers, factories and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn trapping fruit fly
+N|Limit environmental impact, with attention to shade trees, soil cover and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after trapping fruit fly
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Record trapping fruit fly truthfully, completely and on the same day
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for trapping fruit fly valid
+K|Picked kilos per tree or bush and grade
+K|Rework, damage or complaints linked to trapping fruit fly
+K|Attendance and support to the team
+=6112-012|EXE|AGRI|6130-001;6114-001|6112-001;6113-006;6112-008;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To tap rubber trees, serving pickers, factories and buyers reliably and with respect.
+D|Tap rubber trees at dawn
+D|Collect and preserve latex
+D|Rest panels and protect bark
+D|Protect trees
+D|Perform tree thinning
+D|Minimize risks in tree operations
+S|Control the risks of pruning tools, ladders, sprays and heat before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when collecting and preserving latex cannot be done safely
+Q|Check own work against ripeness, grade and certification rules
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when collecting and preserving latex, and report any deviation
+V|Deliver fruit, leaf, bean and timber tree crops in the quantity and at the time agreed
+V|Prepare tools and materials early so that tapping rubber trees at dawn starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use seedlings, fertilizer, picking and spraying with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before resting panels
+E|Help to prevent late picking and disease loss
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for collecting and preserving latex
+P|Work well with pickers, factories and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn collecting and preserving latex
+N|Limit environmental impact, with attention to shade trees, soil cover and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after collecting and preserving latex
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for resting panels
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for tapping rubber trees at dawn valid
+K|Picked kilos per tree or bush and grade
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6112-013|EXE|AGRI|6130-001;6114-001|6112-008;6112-010;6112-009;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To grow palms for oil and nuts, to the agreed standard, quantity and time.
+D|Prune palms and clear circles
+D|Harvest ripe bunches
+D|Deliver to the mill within a day
+D|Grow plants
+D|Harvest crop
+D|Supervise hygiene procedures in agricultural settings
+S|Report injuries, near misses and unsafe conditions linked to pruning tools, ladders, sprays and heat
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when harvesting ripe bunches cannot be done safely
+Q|Check own work against ripeness, grade and certification rules
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when harvesting ripe bunches, and report any deviation
+V|Deliver fruit, leaf, bean and timber tree crops in the quantity and at the time agreed
+V|Prepare tools and materials early so that pruning palms starts on time
+V|Meet the daily target: picked kilos per tree or bush and grade
+C|Use seedlings, fertilizer, picking and spraying with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before delivering to the mill within a day
+E|Help to prevent late picking and disease loss
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to delivering to the mill within a day and try them with the team
+P|Work well with pickers, factories and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with delivering to the mill within a day when their load is high
+N|Limit environmental impact, with attention to shade trees, soil cover and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after harvesting ripe bunches
+G|Record delivering to the mill within a day truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for delivering to the mill within a day
+W|Train as a backup for a related task
+W|Keep licences and skills for pruning palms valid
+K|Picked kilos per tree or bush and grade
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6113-001|EXE|AGRI|6114-001;6130-001|6113-005;6113-007;6113-004;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To provide landscape and lawn services and maintain grounds for private households, commercial and public facilities, schools, hotels, botanical gardens, golf courses, parks and athletic fields, serving clients, florists and garden labourers reliably and with respect.
+D|Maintain the site by mowing, applying fertiliser, controlling weed, aerating, trimming and pruning
+D|Construct and reconstruct playing fields and bunkers, tees at greens
+D|Establish and maintain fine turf, grassed fields, and synthetic surfaces for sports events
+D|Inspect and assess irrigation systems according to agreed time schedules
+D|Prepare the ground for laying turf or seeding by clearing the area, choosing the optimal soil, choosing the ground deepness and the appropriate fertilisers
+D|Estimate, measure and register consumption of water required for watering of greens or grounds areas
+D|Prepare lawn areas by spreading top soil and planting grass, and by laying instant turf
+S|Install and service equipment like nets, posts and protective covers for sports and recreation purposes
+S|Use gardening equipment such as clippers, sprayers, mowers, chainsaws, complying to health and safety regulations
+S|Control the risks of mowers, sprays, lifting and sun before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Measure water quality: temperature, oxygen, salinity, pH, N2, NO2,NH4, CO2, turbidity, chlorophyll
+Q|Ask for clear instructions when plant health, stem length and landscape plan are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+V|Carry out an initial survey which identifies the type, function and required dimensions of the sports area
+V|Deliver healthy plants, flowers and kept grounds in the quantity and at the time agreed
+V|Prepare tools and materials early so that preparing the ground starts on time
+C|Transport physical resources such as products, equipment, materials, and liquids
+C|Use seed, water, fertilizer and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+E|Help to prevent plant loss and missed watering
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to preparing the ground and try them with the team
+P|Work well with clients, florists and garden labourers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn maintaining landscape site
+N|Limit environmental impact, with attention to irrigation water, peat and pesticide use
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after maintaining irrigation systems
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for constructing greens and grounds
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for maintaining turf and grass valid
+W|Keep knowledge current in turf management, principles of landscape construction and watering principles
+K|Plants raised and areas kept to standard
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6113-002|MGT|AGRI|~Farm owner or cooperative|6114-001;6112-007;6130-001|6113-003;6112-002;6111-001;6113-005
+O|To plan the production, manage the enterprise and participate in the horticultural production, so that healthy plants, flowers and kept grounds meet targets for service, cost and safety.
+D|Develop plans for planting, calculate crop input requirements for all stages of the growth
+D|Organise and instruct staff, plan production strategies and programmes including sales
+D|Perform crop production duties such as planning, tilling, planting, fertilising, cultivating, spraying, and harvesting
+D|Operate horticultural equipment and assist with servicing
+D|Manage and support overall plant health
+D|Manage and support overall soil nutrition
+D|Analyse soil to determine type and quantity of fertiliser required for maximum production
+S|Keep products in a safe place in order to maintain their quality
+S|Own the safety plan of the area and its controls for mowers, sprays, lifting and sun
+S|Require teams to follow label instructions for sprays and keep people out of treated areas
+Q|Set and review standards for the area: plant health, stem length and landscape plan
+Q|Expect teams to keep produce clean, graded and traceable to field or herd
+Q|Make quality a condition for every release, hand-over and payment
+V|Take care of the heating and cooling of greenhouses
+V|Deliver healthy plants, flowers and kept grounds in full and on time
+V|Balance capacity, workload and stock against real demand
+C|Prepare and control the budget for seed, water, fertilizer and energy
+C|Require teams to match inputs to soil, crop and animal needs
+C|Build a yearly savings plan and confirm the results with finance
+E|Analyse and identify the strengths and weaknesses of solutions, conclusions or approaches to problems
+E|Set improvement goals to cut plant loss and missed watering
+E|Support teams to do each task in its season and repair equipment before the peak
+P|Ensure that hygiene procedures in agricultural settings are followed, taking into account the regulations of specific areas of action e.q
+P|Build strong working relations with clients, florists and garden labourers
+P|Expect teams to share work and knowledge fairly with workers, family and neighbours
+N|Set and follow environmental targets, with attention to irrigation water, peat and pesticide use
+N|Support teams to build soil health and protect water, trees and pollinators
+N|Prefer suppliers and equipment with a lower life-cycle impact
+G|Separate duties and apply approval limits in buying, payment and release
+G|Require teams to record treatments, withdrawal periods and sales
+G|Keep the area compliant with law, standards and internal policy
+L|Make immediate operating decisions as necessary without reference to others, taking into account the circumstances and any relevant procedures and legislation
+L|Set the direction and priorities for healthy plants, flowers and kept grounds
+L|Advise senior management on needs, options and consequences of maintaining plant health
+L|Stay informed on horticulture principles, crop production principles and pruning techniques
+K|Plants raised and areas kept to standard
+K|Staff engagement and turnover
+K|Complaints and audit findings closed
+=6113-003|SUV|AGRI|6113-002;6114-001|6112-002;6111-001;6112-003|9214-002;6113-005;9213-001;6113-001
+O|To be responsible for leading and working with a team, turning plans into dependable daily results through people.
+D|Operate horticultural equipment and assist with servicing
+D|Store and preserve crops in accordance with standards and regulations to ensure their quality
+D|Perform maintenance work on greenhouses
+D|Harvest crop
+D|Analyse and identify the strengths and weaknesses of solutions, conclusions or approaches to problems
+D|Analyse soil to determine type and quantity of fertiliser required for maximum production
+D|Carry out pruning with relevant tools, related to the different purposes like maintenance pruning, pruning for growth, pruning for fruiting, debudding and volume reduction
+S|Nurse plants
+S|Keep products in a safe place in order to maintain their quality
+S|Brief the team on mowers, sprays, lifting and sun before each shift or job
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Verify the work of the team against plant health, stem length and landscape plan
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Coach team members whose results in optimising production vary from the method
+V|Take care of the heating and cooling of greenhouses
+V|Follow plants raised and areas kept to standard during the shift and act on gaps the same day
+V|Agree priorities with planning and the next department before operating horticulture equipment
+C|Control seed, water, fertilizer and energy for the shift or team
+C|Match inputs to soil, crop and animal needs
+C|Plan harvesting crop so that overtime and rush orders are the exception
+E|Develop and advise on implementation of soil health and plant nutrition programs
+E|Lead the team in reducing plant loss and missed watering
+E|Do each task in its season and repair equipment before the peak
+P|Supervise the horticultural crews by planning, assigning and evaluating their daily activities
+P|Ensure that hygiene procedures in agricultural settings are followed, taking into account the regulations of specific areas of action e.q
+P|Lead, coach and motivate the team in work with clients, florists and garden labourers
+P|Share work and knowledge fairly with workers, family and neighbours
+N|Make the team aware of environmental duties, with attention to irrigation water, peat and pesticide use
+N|Build soil health and protect water, trees and pollinators
+N|Check waste sorting, spill kits and resource use while optimising production
+G|Make sure that instructions, permits and records of ensuring soil fertility are current and signed
+G|Record treatments, withdrawal periods and sales
+G|Escalate breaches, fraud or harassment without delay
+L|Make immediate operating decisions as necessary without reference to others, taking into account the circumstances and any relevant procedures and legislation
+L|Negotiate the terms, conditions, costs and other specifications of a contract while making sure they comply with legal requirements and are legally enforceable
+L|Turn department goals into daily targets for healthy plants, flowers and kept grounds
+L|Spot risks to the plan early and agree a fallback
+L|Stay informed on horticulture principles, crop production principles and greenhouse types
+K|Plants raised and areas kept to standard
+K|Reject, rework or complaint rate of the team
+K|Attendance, turnover and skills cover
+=6113-004|EXE|AGRI|6114-001;6130-001|6113-005;6113-007;6113-001;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To design, install, manage and maintain indoor green spaces to customer requirements, meeting the needs of customers and colleagues on time.
+D|Assist in interior plant projects
+D|Create design components and materials which are appropriate to site, purpose and expected usage
+D|Assess the risks of the site, proposed development and the implications of overall site layout for final design, utility, maintenance and safety of use
+D|Prepare the artificial plants and other materials according to requirements
+D|Create plant displays from interior or exterior plants to serve as borders in a formal or informal garden, hanging baskets, planting containers or indoor green walls
+D|Cut and prune trees and hedges in ornemental forms, considering botanical and esthetical aspects
+D|Draft a master plan for building sites and landscape plantings
+S|Report injuries, near misses and unsafe conditions linked to mowers, sprays, lifting and sun
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before preparing artificial plant displays
+Q|Check own work against plant health, stem length and landscape plan
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when specifying landscape design components
+V|Prepare and arrange flower compositions according to design by applying necessary techniques and using necessary materials
+V|Deliver healthy plants, flowers and kept grounds in the quantity and at the time agreed
+V|Prepare tools and materials early so that assessing risks and implications of a design starts on time
+C|Transport physical resources such as products, equipment, materials, and liquids
+C|Use seed, water, fertilizer and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+E|Help to prevent plant loss and missed watering
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to assessing risks and implications of a design and try them with the team
+P|Work well with clients, florists and garden labourers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with pruning hedges and trees when their load is high
+N|Limit environmental impact, with attention to irrigation water, peat and pesticide use
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after specifying landscape design components
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Record creating plant displays truthfully, completely and on the same day
+W|Keep licences and skills for pruning hedges and trees valid
+W|Show new skills on the job and have them signed off
+W|Keep knowledge current in landscaping materials, environmental indoor quality and plant species
+K|Plants raised and areas kept to standard
+K|Rework, damage or complaints linked to specifying landscape design components
+K|Attendance and support to the team
+=6113-005|EXE|AGRI|6114-001;6130-001|6113-007;6113-004;6113-001;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To plan, construct, renovate and maintain parks, gardens and public green spaces, serving clients, florists and garden labourers reliably and with respect.
+D|Maintain the site by mowing, applying fertiliser, controlling weed, aerating, trimming and pruning
+D|Maintain ground
+D|Operate landscaping equipment
+D|Plant seeds manually or by using ground equipment
+D|Put up signs using a posthole digger, shovel, tamper, and other manual tools
+D|Put up fences using a pothole digger, shovel, tamper, and other manual tools
+D|Prepare the ground for laying turf or seeding by clearing the area, choosing the optimal soil, choosing the ground deepness and the appropriate fertilisers
+S|Use gardening equipment such as clippers, sprayers, mowers, chainsaws, complying to health and safety regulations
+S|Report injuries, near misses and unsafe conditions linked to mowers, sprays, lifting and sun
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Check own work against plant health, stem length and landscape plan
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when operating landscaping equipment
+V|Deliver healthy plants, flowers and kept grounds in the quantity and at the time agreed
+V|Prepare tools and materials early so that planting green plants starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Transport physical resources such as products, equipment, materials, and liquids
+C|Use seed, water, fertilizer and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+E|Help to prevent plant loss and missed watering
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for planting green plants
+P|Work well with clients, florists and garden labourers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with maintaining ground when their load is high
+N|Limit environmental impact, with attention to irrigation water, peat and pesticide use
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after planting green plants
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Record maintaining landscape site truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for operating landscaping equipment valid
+W|Keep knowledge current in principles of landscape construction, landscaping materials and pruning types
+K|Plants raised and areas kept to standard
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6113-006|EXE|AGRI|6114-001;6130-001|6112-001;6113-007;6210-004;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To maintain trees, meeting the needs of customers and colleagues on time.
+D|Preserve trees taking into account the health and conditions of the tree and plans for preservation and conservation of the area
+D|Advise organisations or private individuals on planting, caring for, pruning or removing trees
+D|Perform tree thinning
+D|Climb trees
+D|Evaluate risks and hazards, perform efficient actions in order to minimize risks and to restore the trees to their orginal state or to replant new ones
+D|Operate mechanical chainsaw powered by electricity, compressed air or gasoline
+S|Undertake aerial tree rigging to safely remove lower tree sections using suitable cuts, minimising shock loading in the rigging systems
+S|De-limb trees
+S|Control the risks of mowers, sprays, lifting and sun before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Ask for clear instructions when plant health, stem length and landscape plan are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when minimizing risks in tree operations
+V|Deliver healthy plants, flowers and kept grounds in the quantity and at the time agreed
+V|Prepare tools and materials early so that operating chainsaw starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use seed, water, fertilizer and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before minimizing risks in tree operations
+E|Help to prevent plant loss and missed watering
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to advising on tree issues and try them with the team
+P|Work well with clients, florists and garden labourers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with minimizing risks in tree operations when their load is high
+N|Limit environmental impact, with attention to irrigation water, peat and pesticide use
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after protecting trees
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for minimizing risks in tree operations
+W|Train as a backup for a related task
+W|Keep licences and skills for operating chainsaw valid
+W|Keep knowledge current in tree preservation and conservation
+K|Plants raised and areas kept to standard
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6113-007|EXE|AGRI|6130-001;6114-001|6113-005;6113-001;6113-004;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To plant and care for gardens, serving clients, florists and garden labourers reliably and with respect.
+D|Plant, water and prune gardens
+D|Mow lawns and shape hedges
+D|Treat pests and feed soil
+D|Prune hedges and trees
+D|Handling chemical products for soil and plants
+D|Prune plants
+S|Report injuries, near misses and unsafe conditions linked to mowers, sprays, lifting and sun
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when treating pests cannot be done safely
+Q|Check own work against plant health, stem length and landscape plan
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when mowing lawns, and report any deviation
+V|Meet the daily target: plants raised and areas kept to standard
+V|Prepare tools and materials early so that mowing lawns starts on time
+V|Deliver healthy plants, flowers and kept grounds in the quantity and at the time agreed
+C|Use seed, water, fertilizer and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before treating pests
+E|Help to prevent plant loss and missed watering
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for treating pests
+P|Work well with clients, florists and garden labourers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with treating pests when their load is high
+N|Limit environmental impact, with attention to irrigation water, peat and pesticide use
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after treating pests
+G|Carry the licences, permits or certificates required for treating pests
+G|Record treatments, withdrawal periods and sales
+G|Record mowing lawns truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for mowing lawns valid
+K|Plants raised and areas kept to standard
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6113-008|EXE|AGRI|6130-001;6114-001|6113-010;6113-007;6113-009;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To grow flowers for sale, right the first time, with little waste and no harm to people.
+D|Raise roses or other flowers
+D|Cut, grade and cool stems
+D|Control greenhouse climate and pests
+D|Execute disease and pest control activities
+D|Follow safety procedures when working at heights
+D|Perform pest control
+S|Report injuries, near misses and unsafe conditions linked to mowers, sprays, lifting and sun
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before raising roses or other flowers
+Q|Ask for clear instructions when plant health, stem length and landscape plan are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when controlling greenhouse climate and pests, and report any deviation
+V|Deliver healthy plants, flowers and kept grounds in the quantity and at the time agreed
+V|Prepare tools and materials early so that controlling greenhouse climate and pests starts on time
+V|Meet the daily target: plants raised and areas kept to standard
+C|Use seed, water, fertilizer and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when controlling greenhouse climate and pests
+E|Help to prevent plant loss and missed watering
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for raising roses or other flowers
+P|Work well with clients, florists and garden labourers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with raising roses or other flowers when their load is high
+N|Limit environmental impact, with attention to irrigation water, peat and pesticide use
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after raising roses or other flowers
+G|Follow work instructions, site rules and the law that applies to the work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for raising roses or other flowers
+W|Keep licences and skills for raising roses or other flowers valid
+W|Show new skills on the job and have them signed off
+K|Plants raised and areas kept to standard
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6113-009|EXE|AGRI|6130-001;6114-001|6112-011;6111-003;6111-005;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To grow mushrooms for sale, keeping people safe and the next step of the work supplied.
+D|Prepare and sterilize growing beds
+D|Control humidity and fresh air
+D|Pick and cool mushrooms
+D|Grow plants
+D|Prepare planting area
+D|Perform pest control
+S|Control the risks of mowers, sprays, lifting and sun before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before controlling humidity and fresh air
+Q|Check own work against plant health, stem length and landscape plan
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when controlling humidity and fresh air, and report any deviation
+V|Meet the daily target: plants raised and areas kept to standard
+V|Prepare tools and materials early so that preparing and sterilizing growing beds starts on time
+V|Deliver healthy plants, flowers and kept grounds in the quantity and at the time agreed
+C|Use seed, water, fertilizer and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when controlling humidity and fresh air
+E|Help to prevent plant loss and missed watering
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to picking and cooling mushrooms and try them with the team
+P|Work well with clients, florists and garden labourers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with picking and cooling mushrooms when their load is high
+N|Limit environmental impact, with attention to irrigation water, peat and pesticide use
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after controlling humidity and fresh air
+G|Record picking and cooling mushrooms truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for picking and cooling mushrooms
+W|Keep licences and skills for picking and cooling mushrooms valid
+W|Train as a backup for a related task
+K|Plants raised and areas kept to standard
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6113-010|EXE|AGRI|6114-001;6130-001|6113-008;6113-009;6112-010;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To grow crops without soil or indoors, with care for safety, quality and cost.
+D|Mix nutrient solution and check acidity
+D|Watch pumps, light and roots
+D|Harvest clean produce on schedule
+D|Harvest crop
+D|Store crops
+D|Manage crop production
+S|Report injuries, near misses and unsafe conditions linked to mowers, sprays, lifting and sun
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when harvesting clean produce on schedule cannot be done safely
+Q|Ask for clear instructions when plant health, stem length and landscape plan are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when harvesting clean produce on schedule, and report any deviation
+V|Meet the daily target: plants raised and areas kept to standard
+V|Prepare tools and materials early so that watching pumps, light and roots starts on time
+V|Deliver healthy plants, flowers and kept grounds in the quantity and at the time agreed
+C|Use seed, water, fertilizer and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when harvesting clean produce on schedule
+E|Help to prevent plant loss and missed watering
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for harvesting clean produce on schedule
+P|Work well with clients, florists and garden labourers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with mixing nutrient solution when their load is high
+N|Limit environmental impact, with attention to irrigation water, peat and pesticide use
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after harvesting clean produce on schedule
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for mixing nutrient solution
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for watching pumps, light and roots valid
+K|Plants raised and areas kept to standard
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6114-001|MGT|AGRI|~Farm owner or cooperative|6113-002;6130-001;6112-007|6111-001;6112-002;9213-001;6113-003;6114-002
+O|To plan the production, manage the enterprise and participate in the production process of crop production facilities, building a capable team and steady improvement.
+D|Perform crop production duties such as planning, tilling, planting, fertilising, cultivating, spraying, and harvesting
+D|Organise and instruct staff, plan production strategies and programmes including sales
+D|Manage crop rotation
+D|Carry out the cultivation of crops for bio-mass, process of crops for bio-mass
+D|Store and preserve crops in accordance with standards and regulations to ensure their quality
+D|Maintain or ensure the maintenance of cleaning equipment, heating or air conditioning of storage facilities and the temperature of premises
+D|Analyse soil to determine type and quantity of fertiliser required for maximum production
+S|Keep products in a safe place in order to maintain their quality
+S|Execute disease and pest control activities
+S|Own the safety plan of the area and its controls for machinery, sprays and heat
+S|Require teams to follow label instructions for sprays and keep people out of treated areas
+Q|Set and review standards for the area: rotation plan, crop grade and soil tests
+Q|Require teams to keep produce clean, graded and traceable to field or herd
+Q|Act on complaints, audits and trends, not only on single errors
+V|Deliver several crops grown in rotation in full and on time
+V|Review yield of each crop against plan with the team and remove obstacles
+V|Balance capacity, workload and stock against real demand
+C|Prepare and control the budget for seed, fuel and seasonal labour
+C|Require teams to match inputs to soil, crop and animal needs
+C|Approve spending only within the chart of authority
+E|Set improvement goals to cut idle land and late field work
+E|Require teams to do each task in its season and repair equipment before the peak
+E|Simplify steps, approvals and handovers around managing crop rotation
+P|Manage agricultural staff
+P|Assign duties, such as the cultivation, irrigation, or harvesting of crops or plants
+P|Build strong working relations with farm workers, buyers and input suppliers
+P|Require teams to share work and knowledge fairly with workers, family and neighbours
+N|Set and follow environmental targets, with attention to soil fertility, water and crop residue
+N|Require teams to build soil health and protect water, trees and pollinators
+N|Prefer suppliers and equipment with a lower life-cycle impact
+G|Separate duties and apply approval limits in buying, payment and release
+G|Support teams to record treatments, withdrawal periods and sales
+G|Close audit findings on time and prevent their return
+L|Set the direction and priorities for several crops grown in rotation
+L|Advise senior management on needs, options and consequences of managing crop production
+L|Stay informed on technical equipment for crop production, crop production principles and agronomical production principles
+K|Yield of each crop against plan
+K|Spending against budget and savings confirmed
+K|Injury rate and actions closed on time
+=6114-002|EXE|AGRI|6114-001;6130-001|6130-002;6330-001;6310-001;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To grow several crops for sale, serving farm workers, buyers and input suppliers reliably and with respect.
+D|Plan rotation of several crops
+D|Share labour and inputs between fields
+D|Store and sell each harvest
+D|Harvest crop
+D|Cultivate crops for biomass
+D|Manage crop production
+S|Control the risks of machinery, sprays and heat before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when storing and selling each harvest cannot be done safely
+Q|Check own work against rotation plan, crop grade and soil tests
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when planning rotation of several crops
+V|Deliver several crops grown in rotation in the quantity and at the time agreed
+V|Prepare tools and materials early so that sharing labour and inputs between fields starts on time
+V|Meet the daily target: yield of each crop against plan
+C|Use seed, fuel and seasonal labour with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when storing and selling each harvest
+E|Help to prevent idle land and late field work
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to planning rotation of several crops and try them with the team
+P|Work well with farm workers, buyers and input suppliers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn storing and selling each harvest
+N|Limit environmental impact, with attention to soil fertility, water and crop residue
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after storing and selling each harvest
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for planning rotation of several crops
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for sharing labour and inputs between fields valid
+K|Yield of each crop against plan
+K|Attendance and support to the team
+K|Material and time used against the standard
+=6121-001|EXE|AGRI|6130-001;6114-001|6121-004;6121-005;6121-003;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To oversee the production and day-to-day care of cattle, keeping people safe and the next step of the work supplied.
+D|Prepare a suitable environment for cattle breeding
+D|Manage the health and welfare of livestock
+D|Carry out controlling the quality and quantity of the milk following biosecurity regulations
+D|Milk animals
+D|Assess the needs of the offspring and juvenile animals
+D|Make sure animal enclosures such as habitats, terrariums, cages or kennels are in the appropriate and hygienic condition
+D|Monitor and record the production and the welfare of the livestock
+S|Administer emergency treatment to prevent deterioration of the condition, suffering and pain until veterinary assistance can be sought
+S|Control the risks of kicks, crushing, dust and zoonotic disease before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Check own work against animal health records, milk hygiene and withdrawal periods
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when performing milk control, and report any deviation
+V|Meet the daily target: milk yield, weight gain and births
+V|Prepare tools and materials early so that caring for juvenile animals starts on time
+V|Deliver healthy animals, milk and meat in the quantity and at the time agreed
+C|Use feed, medicines and breeding stock with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when performing milk control
+E|Help to prevent poor feed use and long calving gaps
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to breeding cattle and try them with the team
+P|Work well with veterinarians, milk collectors and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn performing milk control
+N|Limit environmental impact, with attention to manure, methane and grazing pressure
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after maintaining animal accommodation hygienic
+G|Produce and maintain records of work performed
+G|Record breeding cattle truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for milking animals valid
+W|Keep knowledge current in livestock reproduction, livestock species and animal nutrition
+K|Milk yield, weight gain and births
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=6121-002|MGT|AGRI|~Farm owner or cooperative|6112-007;6130-001;6114-001|6121-003;6121-006;6121-001;6121-004
+O|To take responsibility for the day to day running of the yard including managing staff, care of the horses, all aspects of health and safety and dealing with clients and owners, and be accountable for people, cost, quality and results of the area.
+D|Control the spread of disease and parasites in herds, by using vaccination and medication, and by separating sick animals
+D|Maintain farm facilities such as fences, water supplies, and outdoor buildings
+D|Manage agricultural staff
+D|Select livestock
+D|Breed and raise livestock such as cattle, poultry, and honeybees
+D|Perform customer adapted presentations of the farm organization and farm processes taking under consideration the farm sustainability and local environment
+S|Attach the horseshoe safely, securely and in the correct position according to plan
+S|Own the safety plan of the area and its controls for kicks, crushing, dust and zoonotic disease
+S|Require teams to follow label instructions for sprays and keep people out of treated areas
+Q|Set and review standards for the area: animal health records, milk hygiene and withdrawal periods
+Q|Require teams to keep produce clean, graded and traceable to field or herd
+Q|Agree quality expectations with customers and suppliers in writing
+V|Deliver healthy animals, milk and meat in full and on time
+V|Balance capacity, workload and stock against real demand
+V|Review milk yield, weight gain and births with the team and remove obstacles
+C|Prepare and control the budget for feed, medicines and breeding stock
+C|Support teams to match inputs to soil, crop and animal needs
+C|Explain differences between plan and actual each month and correct them
+E|Set improvement goals to cut poor feed use and long calving gaps
+E|Support teams to do each task in its season and repair equipment before the peak
+E|Simplify steps, approvals and handovers around presenting the farm facilities
+P|Ensure that hygiene procedures in agricultural settings are followed, taking into account the regulations of specific areas of action e.q
+P|Build strong working relations with veterinarians, milk collectors and buyers
+P|Expect teams to share work and knowledge fairly with workers, family and neighbours
+N|Set and follow environmental targets, with attention to manure, methane and grazing pressure
+N|Expect teams to build soil health and protect water, trees and pollinators
+N|Prefer suppliers and equipment with a lower life-cycle impact
+G|Organise and classify records of prepared reports and correspondence related to the performed work and progress records of tasks
+G|Separate duties and apply approval limits in buying, payment and release
+G|Support teams to record treatments, withdrawal periods and sales
+L|Plan production programmes, birth plans, sales, feed purchase orders, materials, equipment, housing, location and stock management
+L|Set the direction and priorities for healthy animals, milk and meat
+L|Advise senior management on needs, options and consequences of managing agricultural staff
+L|Stay informed on agricultural business management, livestock species and biosecurity
+K|Milk yield, weight gain and births
+K|Spending against budget and savings confirmed
+K|Injury rate and actions closed on time
+=6121-003|EXE|AGRI|6130-001;6114-001|6121-004;6121-001;6121-005;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To oversee the production and day-to-day care of horses, right the first time, with little waste and no harm to people.
+D|Operate a suitable environment for horse breeding
+D|Discuss and agree the farriery and hoof care requirements of the equine with the responsible person
+D|Manage the health and welfare of livestock
+D|Assess the needs of the offspring and juvenile animals
+D|Make sure animal enclosures such as habitats, terrariums, cages or kennels are in the appropriate and hygienic condition
+D|Train horses
+D|Monitor and record the production and the welfare of the livestock
+S|Administer emergency treatment to prevent deterioration of the condition, suffering and pain until veterinary assistance can be sought
+S|Report injuries, near misses and unsafe conditions linked to kicks, crushing, dust and zoonotic disease
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Check own work against animal health records, milk hygiene and withdrawal periods
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when managing the health and welfare of livestock
+V|Deliver healthy animals, milk and meat in the quantity and at the time agreed
+V|Prepare tools and materials early so that caring for juvenile animals starts on time
+V|Meet the daily target: milk yield, weight gain and births
+C|Use feed, medicines and breeding stock with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before managing the health and welfare of livestock
+E|Help to prevent poor feed use and long calving gaps
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to training horses and try them with the team
+P|Work well with veterinarians, milk collectors and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn advising horse owners on farriery requirements
+N|Limit environmental impact, with attention to manure, methane and grazing pressure
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after maintaining animal accommodation hygienic
+G|Produce and maintain records of work performed
+G|Create animal records according to industry relevant information and using appropriate record keeping systems
+G|Record training horses truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+W|Train as a backup for a related task
+W|Keep licences and skills for managing the health and welfare of livestock valid
+W|Keep knowledge current in equine dental diseases, livestock feeding and livestock reproduction
+K|Milk yield, weight gain and births
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=6121-004|EXE|AGRI|6130-001;6114-001|6121-001;6121-003;6121-005;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To oversee the production and day-to-day care of pigs, meeting the needs of customers and colleagues on time.
+D|Prepare a suitable environment for pig breeding
+D|Manage the health and welfare of livestock
+D|Handle pigs
+D|Assess the needs of the offspring and juvenile animals
+D|Make sure animal enclosures such as habitats, terrariums, cages or kennels are in the appropriate and hygienic condition
+D|Monitor and record the production and the welfare of the livestock
+D|Calculate feed rations for all stages of growth and prepare, distribute and control quality of fodder
+S|Administer emergency treatment to prevent deterioration of the condition, suffering and pain until veterinary assistance can be sought
+S|Report injuries, near misses and unsafe conditions linked to kicks, crushing, dust and zoonotic disease
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Check own work against animal health records, milk hygiene and withdrawal periods
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when monitoring livestock
+V|Meet the daily target: milk yield, weight gain and births
+V|Prepare tools and materials early so that breeding pigs starts on time
+V|Deliver healthy animals, milk and meat in the quantity and at the time agreed
+C|Use feed, medicines and breeding stock with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before monitoring livestock
+E|Help to prevent poor feed use and long calving gaps
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to handling pigs and try them with the team
+P|Work well with veterinarians, milk collectors and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with monitoring livestock when their load is high
+N|Limit environmental impact, with attention to manure, methane and grazing pressure
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after managing the health and welfare of livestock
+G|Produce and maintain records of work performed
+G|Create animal records according to industry relevant information and using appropriate record keeping systems
+G|Record handling pigs truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+W|Train as a backup for a related task
+W|Keep licences and skills for monitoring livestock valid
+W|Keep knowledge current in livestock feeding, livestock reproduction and livestock species
+K|Milk yield, weight gain and births
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=6121-005|EXE|AGRI|6130-001;6114-001|6121-001;6121-004;6121-003;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To oversee the production and day-to-day care of sheep, serving veterinarians, milk collectors and buyers reliably and with respect.
+D|Prepare a suitable environment for sheep breeding
+D|Manage the health and welfare of livestock
+D|Carry out on-farm processing of diary products using appropriate methods and equipment, following food hygiene regulations
+D|Carry out sheep or goat wool shearing and initial processing and packaging as appropriate
+D|Assess the needs of the offspring and juvenile animals
+D|Make sure animal enclosures such as habitats, terrariums, cages or kennels are in the appropriate and hygienic condition
+D|Monitor and record the production and the welfare of the livestock
+S|Administer emergency treatment to prevent deterioration of the condition, suffering and pain until veterinary assistance can be sought
+S|Control the risks of kicks, crushing, dust and zoonotic disease before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Check own work against animal health records, milk hygiene and withdrawal periods
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when caring for juvenile animals, and report any deviation
+V|Deliver healthy animals, milk and meat in the quantity and at the time agreed
+V|Prepare tools and materials early so that breeding sheep starts on time
+V|Meet the daily target: milk yield, weight gain and births
+C|Use feed, medicines and breeding stock with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before maintaining animal accommodation hygienic
+E|Help to prevent poor feed use and long calving gaps
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for managing the health and welfare of livestock
+P|Work well with veterinarians, milk collectors and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn caring for juvenile animals
+N|Limit environmental impact, with attention to manure, methane and grazing pressure
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after managing the health and welfare of livestock
+G|Produce and maintain records of work performed
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for maintaining animal accommodation hygienic valid
+W|Keep knowledge current in livestock reproduction, livestock species and animal nutrition
+K|Milk yield, weight gain and births
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6121-006|EXE|AGRI|6130-001;6114-001|6121-005;6121-008;6121-001;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To manage the welfare and movement of livestock, especially sheep, goats and other grazing animals, in a variety of surroundings, right the first time, with little waste and no harm to people.
+D|Move grazing animals between pastures to ensure that they have enough fresh grass to eat
+D|Milk animals
+D|Examine animals in case thay are injured, sick, or having a disease
+D|Treat livestock medically, providing adapted medical treatment and administering medications and vaccinations when required
+D|Carry out sheep or goat wool shearing and initial processing and packaging as appropriate
+D|Assist in animal births, and care for newborn livestock
+D|Provide nutrition to animals
+S|Protect the flock from wolves and other predators
+S|Report injuries, near misses and unsafe conditions linked to kicks, crushing, dust and zoonotic disease
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Ask for clear instructions when animal health records, milk hygiene and withdrawal periods are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when assisting animal birth, and report any deviation
+V|Meet the daily target: milk yield, weight gain and births
+V|Prepare tools and materials early so that milking animals starts on time
+V|Deliver healthy animals, milk and meat in the quantity and at the time agreed
+C|Use feed, medicines and breeding stock with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when assisting animal birth
+E|Help to prevent poor feed use and long calving gaps
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to providing flock medical treatment and try them with the team
+P|Work well with veterinarians, milk collectors and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn assisting animal birth
+N|Limit environmental impact, with attention to manure, methane and grazing pressure
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after examining animals
+G|Record providing flock medical treatment truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for moving animals
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for milking animals valid
+K|Milk yield, weight gain and births
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=6121-007|EXE|AGRI|6130-001;6114-001|6121-008;6121-009;6122-003;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To keep cows for milk, meeting the needs of customers and colleagues on time.
+D|Milk cows cleanly and cool milk
+D|Balance feed and water
+D|Record heat, calving and yield
+D|Feed livestock
+D|Maintain professional records
+D|Provide nutrition to animals
+S|Control the risks of kicks, crushing, dust and zoonotic disease before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when balancing feed and water cannot be done safely
+Q|Check own work against animal health records, milk hygiene and withdrawal periods
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when balancing feed and water, and report any deviation
+V|Meet the daily target: milk yield, weight gain and births
+V|Prepare tools and materials early so that milking cows cleanly starts on time
+V|Deliver healthy animals, milk and meat in the quantity and at the time agreed
+C|Use feed, medicines and breeding stock with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when balancing feed and water
+E|Help to prevent poor feed use and long calving gaps
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for balancing feed and water
+P|Work well with veterinarians, milk collectors and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn balancing feed and water
+N|Limit environmental impact, with attention to manure, methane and grazing pressure
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after balancing feed and water
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+G|Record balancing feed and water truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for milking cows cleanly valid
+K|Milk yield, weight gain and births
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6121-008|EXE|AGRI|6130-001;6114-001|6121-007;6121-004;6121-006;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To keep animals for meat and sale, serving veterinarians, milk collectors and buyers reliably and with respect.
+D|Feed, fatten and breed animals
+D|Vaccinate and dip
+D|Sell at the right weight
+D|Manage livestock
+D|Feed livestock
+D|Assist in transportation of animals
+S|Control the risks of kicks, crushing, dust and zoonotic disease before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when vaccinating and dip cannot be done safely
+Q|Check own work against animal health records, milk hygiene and withdrawal periods
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when selling at the right weight, and report any deviation
+V|Deliver healthy animals, milk and meat in the quantity and at the time agreed
+V|Prepare tools and materials early so that selling at the right weight starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use feed, medicines and breeding stock with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when selling at the right weight
+E|Help to prevent poor feed use and long calving gaps
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to selling at the right weight and try them with the team
+P|Work well with veterinarians, milk collectors and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn selling at the right weight
+N|Limit environmental impact, with attention to manure, methane and grazing pressure
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after vaccinating and dip
+G|Follow work instructions, site rules and the law that applies to the work
+G|Record treatments, withdrawal periods and sales
+G|Record selling at the right weight truthfully, completely and on the same day
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for selling at the right weight valid
+K|Milk yield, weight gain and births
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to selling at the right weight
+=6121-009|EXE|AGRI|6130-001;6114-001|6121-007;6121-008;6121-006;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To keep camels for milk, meat and transport, right the first time, with little waste and no harm to people.
+D|Herd camels to pasture and water
+D|Milk and treat camels
+D|Train animals for transport
+D|Protect health and safety when handling animals
+D|Milk animals
+D|Provide nutrition to animals
+S|Report injuries, near misses and unsafe conditions linked to kicks, crushing, dust and zoonotic disease
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when milking and treating camels cannot be done safely
+Q|Ask for clear instructions when animal health records, milk hygiene and withdrawal periods are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when training animals for transport
+V|Meet the daily target: milk yield, weight gain and births
+V|Prepare tools and materials early so that herding camels to pasture and water starts on time
+V|Deliver healthy animals, milk and meat in the quantity and at the time agreed
+C|Use feed, medicines and breeding stock with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before training animals for transport
+E|Help to prevent poor feed use and long calving gaps
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to training animals for transport and try them with the team
+P|Work well with veterinarians, milk collectors and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn milking and treating camels
+N|Limit environmental impact, with attention to manure, methane and grazing pressure
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after milking and treating camels
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Record milking and treating camels truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for herding camels to pasture and water valid
+K|Milk yield, weight gain and births
+K|Rework, damage or complaints linked to milking and treating camels
+K|Attendance and support to the team
+=6122-001|EXE|AGRI|6130-001;6114-001|6121-001;6121-004;6121-005;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To oversee the production and day-to-day care of poultry, meeting the needs of customers and colleagues on time.
+D|Prepare a suitable environment for poultry breeding
+D|Measure control of temperature and humidity in incubators and keep records of egg production
+D|Clean, sort, dry and package feathers taking into account the company policy and specific orders
+D|Assess the needs of the offspring and juvenile animals
+D|Make sure animal enclosures such as habitats, terrariums, cages or kennels are in the appropriate and hygienic condition
+D|Monitor the welfare of animals
+D|Supervise the smooth running of farm equipment which can include high pressure cleaning equipment, heating or air conditioning and monitor the temperature of premises
+S|Administer emergency treatment to prevent deterioration of the condition, suffering and pain until veterinary assistance can be sought
+S|Control the risks of dust, ammonia, bird disease and electricity before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Ask for clear instructions when biosecurity, egg grade and bird weight are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when monitoring the welfare of animals, and report any deviation
+V|Deliver eggs, chicks and table birds in the quantity and at the time agreed
+V|Prepare tools and materials early so that monitoring the production of eggs starts on time
+V|Meet the daily target: laying rate, feed conversion and mortality
+C|Use feed, chicks, heating and vaccines with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before breeding poultry
+E|Help to prevent bird deaths and broken eggs
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to caring for juvenile animals and try them with the team
+P|Work well with feed suppliers, veterinarians and egg buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn monitoring the welfare of animals
+N|Limit environmental impact, with attention to litter, ammonia and carcasses
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after handling feathers
+G|Produce and maintain records of work performed
+G|Create animal records according to industry relevant information and using appropriate record keeping systems
+G|Record caring for juvenile animals truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+W|Keep licences and skills for monitoring the welfare of animals valid
+W|Learn new tools and methods used in the trade
+W|Keep knowledge current in livestock species, animal nutrition and signs of animal illness
+K|Laying rate, feed conversion and mortality
+K|Rework, damage or complaints linked to monitoring the production of eggs
+K|Attendance and support to the team
+=6122-002|EXE|AGRI|6130-001;6114-001|6122-003;6122-001;6320-002;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To separate male from female chicks quickly and accurately, right the first time, with little waste and no harm to people.
+D|Use sex-determining genes and sex chromosomes to identify the gender of an animal
+D|Handle the male breeding animal for the collection of semen for use in artificial insemination
+D|Handle poultry in compliance with animal welfare
+D|Prepare a suitable environment for duck breeding
+D|Prepare a suitable environment for ostrich breeding
+D|Prepare a suitable environment for turkey breeding
+D|Control the spread of disease and parasites in herds, by using vaccination and medication, and by separating sick animals
+S|Ensure a safe and humane interaction with the animal avoiding factors that will negatively affect their behaviours
+S|Control the risks of dust, ammonia, bird disease and electricity before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Ask for clear instructions when biosecurity, egg grade and bird weight are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when breeding turkeys, and report any deviation
+V|Deliver eggs, chicks and table birds in the quantity and at the time agreed
+V|Prepare tools and materials early so that handling animals for semen collection starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use feed, chicks, heating and vaccines with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when breeding turkeys
+E|Help to prevent bird deaths and broken eggs
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to breeding ducks and try them with the team
+P|Work well with feed suppliers, veterinarians and egg buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn breeding turkeys
+N|Limit environmental impact, with attention to litter, ammonia and carcasses
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after handling poultry
+G|Follow work instructions, site rules and the law that applies to the work
+G|Record treatments, withdrawal periods and sales
+G|Record breeding turkeys truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for handling animals for semen collection valid
+W|Keep knowledge current in livestock selection principles, biosecurity and animal welfare legislation
+K|Laying rate, feed conversion and mortality
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6122-003|EXE|AGRI|6130-001;6114-001|6122-002;6122-001;6320-002;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To keep poultry for eggs and meat, meeting the needs of customers and colleagues on time.
+D|Brood chicks and manage lights and heat
+D|Feed, water and vaccinate birds
+D|Collect and grade eggs or birds
+D|Apply animal hygiene practices
+D|Manage animal biosecurity
+D|Provide nutrition to animals
+S|Control the risks of dust, ammonia, bird disease and electricity before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before brooding chicks
+Q|Check own work against biosecurity, egg grade and bird weight
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when collecting and grading eggs or birds, and report any deviation
+V|Meet the daily target: laying rate, feed conversion and mortality
+V|Prepare tools and materials early so that collecting and grading eggs or birds starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use feed, chicks, heating and vaccines with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when collecting and grading eggs or birds
+E|Help to prevent bird deaths and broken eggs
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to collecting and grading eggs or birds and try them with the team
+P|Work well with feed suppliers, veterinarians and egg buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with brooding chicks when their load is high
+N|Limit environmental impact, with attention to litter, ammonia and carcasses
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after brooding chicks
+G|Record collecting and grading eggs or birds truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for brooding chicks
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for collecting and grading eggs or birds valid
+K|Laying rate, feed conversion and mortality
+K|Attendance and support to the team
+K|Material and time used against the standard
+=6123-001|EXE|AGRI|6130-001;6114-001|6121-001;6121-004;6121-005;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To oversee the production and day-to-day care of bees, meeting the needs of customers and colleagues on time.
+D|Manage the health and welfare of livestock
+D|Prepare a suitable environment for insect breeding
+D|Assess the needs of the offspring and juvenile animals
+D|Make sure animal enclosures such as habitats, terrariums, cages or kennels are in the appropriate and hygienic condition
+D|Monitor and record the production and the welfare of the livestock
+D|Calculate feed rations for all stages of growth and prepare, distribute and control quality of fodder
+D|Monitor the welfare of animals
+S|Harvest and process honey according to health, safety and biosecurity regulations
+S|Report injuries, near misses and unsafe conditions linked to stings, smoke, heat and night work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Check own work against moisture, purity and colony health
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when feeding livestock, and report any deviation
+V|Meet the daily target: kilos per hive or tray
+V|Prepare tools and materials early so that breeding insects starts on time
+V|Deliver honey, wax, silk and strong colonies in the quantity and at the time agreed
+C|Use hives, feed and protective clothing with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when feeding livestock
+E|Help to prevent swarming and lost colonies
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for caring for juvenile animals
+P|Work well with farmers, buyers and extension officers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn feeding livestock
+N|Limit environmental impact, with attention to pollination, flowering plants and pesticide harm
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after caring for juvenile animals
+G|Produce and maintain records of work performed
+G|Create animal records according to industry relevant information and using appropriate record keeping systems
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+W|Train as a backup for a related task
+W|Keep licences and skills for managing the health and welfare of livestock valid
+W|Keep knowledge current in livestock reproduction, livestock species and animal nutrition
+K|Kilos per hive or tray
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=6123-002|EXE|AGRI|6130-001;6114-001|6123-001;6123-003;6340-003;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To keep bees for honey and wax, keeping people safe and the next step of the work supplied.
+D|Inspect hives and prevent swarming
+D|Harvest and strain honey
+D|Place hives near flowers and water
+D|Provide nutrition to animals
+D|Manage animal biosecurity
+D|Apply animal hygiene practices
+S|Report injuries, near misses and unsafe conditions linked to stings, smoke, heat and night work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when inspecting hives cannot be done safely
+Q|Check own work against moisture, purity and colony health
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when harvesting and straining honey
+V|Meet the daily target: kilos per hive or tray
+V|Prepare tools and materials early so that placing hives near flowers and water starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use hives, feed and protective clothing with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before harvesting and straining honey
+E|Help to prevent swarming and lost colonies
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to harvesting and straining honey and try them with the team
+P|Work well with farmers, buyers and extension officers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn inspecting hives
+N|Limit environmental impact, with attention to pollination, flowering plants and pesticide harm
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after inspecting hives
+G|Carry the licences, permits or certificates required for placing hives near flowers and water
+G|Record treatments, withdrawal periods and sales
+G|Record inspecting hives truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for placing hives near flowers and water valid
+K|Kilos per hive or tray
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=6123-003|EXE|AGRI|6130-001;6114-001|6123-002;6129-002;6123-001;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To raise silkworms, meeting the needs of customers and colleagues on time.
+D|Hatch and feed silkworms
+D|Keep trays clean and at the right heat
+D|Harvest and sort cocoons
+D|Feed livestock
+D|Manage animal biosecurity
+D|Provide nutrition to animals
+S|Report injuries, near misses and unsafe conditions linked to stings, smoke, heat and night work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before hatching and feeding silkworms
+Q|Ask for clear instructions when moisture, purity and colony health are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when keeping trays clean and at the right heat
+V|Meet the daily target: kilos per hive or tray
+V|Prepare tools and materials early so that harvesting and sorting cocoons starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use hives, feed and protective clothing with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when hatching and feeding silkworms
+E|Help to prevent swarming and lost colonies
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to keeping trays clean and at the right heat and try them with the team
+P|Work well with farmers, buyers and extension officers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn hatching and feeding silkworms
+N|Limit environmental impact, with attention to pollination, flowering plants and pesticide harm
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after hatching and feeding silkworms
+G|Follow work instructions, site rules and the law that applies to the work
+G|Record treatments, withdrawal periods and sales
+G|Record hatching and feeding silkworms truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for harvesting and sorting cocoons valid
+K|Kilos per hive or tray
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=6129-001|EXE|AGRI|6130-001;6114-001|6121-001;6123-001;6121-004;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To oversee the production and day-to-day care of fur animals, to the agreed standard, quantity and time.
+D|Assess the needs of the offspring and juvenile animals
+D|Make sure animal enclosures such as habitats, terrariums, cages or kennels are in the appropriate and hygienic condition
+D|Manage the health and welfare of livestock
+D|Skin animals
+D|Monitor the welfare of animals
+D|Prepare a suitable environment for rabbit breeding
+D|Dispose of dead animals which are not considered a source of meat
+S|Administer emergency treatment to prevent deterioration of the condition, suffering and pain until veterinary assistance can be sought
+S|Report injuries, near misses and unsafe conditions linked to bites, claws, allergens and escape
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Check own work against welfare permits, hygiene and product grade
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when maintaining animal accommodation hygienic
+V|Deliver raised animals and their products in the quantity and at the time agreed
+V|Prepare tools and materials early so that managing the health and welfare of livestock starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use feed, housing and permits with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before maintaining animal accommodation hygienic
+E|Help to prevent deaths and poor breeding
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for skinning animals
+P|Work well with wildlife officers, buyers and veterinarians
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with maintaining animal accommodation hygienic when their load is high
+N|Limit environmental impact, with attention to wild populations, escape and manure
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after skinning animals
+G|Create animal records according to industry relevant information and using appropriate record keeping systems
+G|Carry the licences, permits or certificates required for breeding rabbits
+G|Record treatments, withdrawal periods and sales
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for maintaining animal accommodation hygienic valid
+W|Keep knowledge current in animal nutrition, livestock reproduction and livestock species
+K|Survival rate and product weight
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6129-002|EXE|AGRI|6130-001;6114-001|6129-003;6121-008;6221-012;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To raise insects or snails for food and feed, keeping people safe and the next step of the work supplied.
+D|Breed insects or snails in trays
+D|Feed on clean by-products
+D|Harvest, dry and pack
+D|Harvest crop
+D|Feed livestock
+D|Maintain professional records
+S|Control the risks of bites, claws, allergens and escape before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before breeding insects or snails in trays
+Q|Ask for clear instructions when welfare permits, hygiene and product grade are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when breeding insects or snails in trays
+V|Deliver raised animals and their products in the quantity and at the time agreed
+V|Prepare tools and materials early so that feeding on clean by-products starts on time
+V|Meet the daily target: survival rate and product weight
+C|Use feed, housing and permits with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when feeding on clean by-products
+E|Help to prevent deaths and poor breeding
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for breeding insects or snails in trays
+P|Work well with wildlife officers, buyers and veterinarians
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with breeding insects or snails in trays when their load is high
+N|Limit environmental impact, with attention to wild populations, escape and manure
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after breeding insects or snails in trays
+G|Record feeding on clean by-products truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for breeding insects or snails in trays
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for feeding on clean by-products valid
+K|Survival rate and product weight
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6129-003|EXE|AGRI|6130-001;6114-001|6129-002;6122-003;6121-008;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To raise less usual animals for products, meeting the needs of customers and colleagues on time.
+D|Keep pens, water and fences safe
+D|Incubate eggs and raise young
+D|Follow wildlife permits and slaughter rules
+D|Dispose of dead animals
+D|Control animal movement
+D|Skin animals
+S|Report injuries, near misses and unsafe conditions linked to bites, claws, allergens and escape
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before incubating eggs
+Q|Check own work against welfare permits, hygiene and product grade
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when following wildlife permits
+V|Deliver raised animals and their products in the quantity and at the time agreed
+V|Prepare tools and materials early so that keeping pens, water and fences safe starts on time
+V|Meet the daily target: survival rate and product weight
+C|Use feed, housing and permits with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before following wildlife permits
+E|Help to prevent deaths and poor breeding
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to following wildlife permits and try them with the team
+P|Work well with wildlife officers, buyers and veterinarians
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn incubating eggs
+N|Limit environmental impact, with attention to wild populations, escape and manure
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after incubating eggs
+G|Follow work instructions, site rules and the law that applies to the work
+G|Record treatments, withdrawal periods and sales
+G|Record incubating eggs truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for keeping pens, water and fences safe valid
+K|Survival rate and product weight
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6130-001|MGT|AGRI|~Farm owner or cooperative|6114-001;6112-007;1311-003|6130-002;9211-003;2132-007;9213-002;6111-001
+O|To plan and organise the daily operations, resourcing and business management of animal and crops producing farms, and be accountable for people, cost, quality and results of the area.
+D|Market farm products
+D|Manage the farm products by making contracts with customers and business partners to ensure the optimal production, taking into account the farms production plans and purpose
+D|Manage farm supplies by taking care of the purchase and storing procedures
+D|Perform customer adapted presentations of the farm organization and farm processes taking under consideration the farm sustainability and local environment
+D|Supervise the smooth running of farm equipment which can include high pressure cleaning equipment, heating or air conditioning and monitor the temperature of premises
+D|Evaluate the development of new farming technologies and ideas in light of their use and appropriateness to a given farming situation
+S|Own the safety plan of the area and its controls for machinery, animals, sprays and heat
+S|Expect teams to follow label instructions for sprays and keep people out of treated areas
+S|Walk the area regularly and act on what staff report about safety
+Q|Set and review standards for the area: farm records, animal health and crop grade
+Q|Require teams to keep produce clean, graded and traceable to field or herd
+Q|Act on complaints, audits and trends, not only on single errors
+V|Organise and instruct staff, plan production strategies and programmes including sales
+V|Review crop yield and herd growth against plan with the team and remove obstacles
+V|Deliver crops and animals raised together in full and on time
+C|Prepare and control the budget for feed, seed, fuel and labour
+C|Support teams to match inputs to soil, crop and animal needs
+C|Approve spending only within the chart of authority
+E|Set improvement goals to cut idle land and feed shortage
+E|Support teams to do each task in its season and repair equipment before the peak
+E|Simplify steps, approvals and handovers around managing farm supplies
+P|Assign duties, such as the cultivation, irrigation, or harvesting of crops or plants
+P|Build strong working relations with farm hands, buyers and veterinarians
+P|Expect teams to share work and knowledge fairly with workers, family and neighbours
+N|Set and follow environmental targets, with attention to manure use, soil and water
+N|Require teams to build soil health and protect water, trees and pollinators
+N|Prefer suppliers and equipment with a lower life-cycle impact
+G|Separate duties and apply approval limits in buying, payment and release
+G|Expect teams to record treatments, withdrawal periods and sales
+G|Close audit findings on time and prevent their return
+L|Manage crop rotation
+L|Negotiate loan agreements
+L|Set the direction and priorities for crops and animals raised together
+L|Advise senior management on needs, options and consequences of marketing farm products
+L|Stay informed on agricultural business management, agronomical production principles and environmental policy
+K|Crop yield and herd growth against plan
+K|Spending against budget and savings confirmed
+K|Injury rate and actions closed on time
+=6130-002|EXE|AGRI|6130-001;6114-001|6114-002;6330-001;6121-008;4321-007|6130-003
+O|To be responsible for managing all aspects of livestock and crop production as a small enterprise or for self-sufficiency, meeting the needs of customers and colleagues on time.
+D|Perform crop production duties such as planning, tilling, planting, fertilising, cultivating, spraying, and harvesting
+D|Carry out the cultivation of crops for bio-mass, process of crops for bio-mass
+D|Harvest crop
+D|Manage farm supplies by taking care of the purchase and storing procedures
+D|Plan production programmes, birth plans, sales, feed purchase orders, materials, equipment, housing, location and stock management
+D|Operate motorised agricultural equipment including tractors, balers, sprayers, ploughs, mowers, combines, earthmoving equipment, trucks, and irrigation equipment
+D|Drive tractors, forklifts and other vehicles to transport crops as well as to deliver high torque at low speeds
+S|Control the risks of machinery, animals, sprays and heat before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when harvesting crop cannot be done safely
+Q|Check own work against farm records, animal health and crop grade
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when operating agricultural machinery, and report any deviation
+V|Deliver crops and animals raised together in the quantity and at the time agreed
+V|Prepare tools and materials early so that cultivating crops for biomass starts on time
+V|Meet the daily target: crop yield and herd growth against plan
+C|Use feed, seed, fuel and labour with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when operating agricultural machinery
+E|Help to prevent idle land and feed shortage
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to managing farm supplies and try them with the team
+P|Assign duties, such as the cultivation, irrigation, or harvesting of crops or plants
+P|Ensure that hygiene procedures in agricultural settings are followed, taking into account the regulations of specific areas of action e.q
+P|Work well with farm hands, buyers and veterinarians
+P|Share work and knowledge fairly with workers, family and neighbours
+N|Limit environmental impact, with attention to manure use, soil and water
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after cultivating crops for biomass
+G|Carry the licences, permits or certificates required for managing farm supplies
+G|Record treatments, withdrawal periods and sales
+G|Record managing livestock truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for managing crop production valid
+W|Keep knowledge current in agricultural business management, sustainable agricultural production principles and livestock farming systems
+K|Crop yield and herd growth against plan
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6130-003|TRN|AGRI|6130-001;6114-001|~Fellow trainees and interns in the same field|~No direct reports
+O|To learn crop, animal and farm business work, under guidance, until the work can be done without help.
+D|Help with planting, feeding and records
+D|Learn safe use of sprays and machines
+D|Complete a field project report
+S|Work only beside a mentor until signed off, and learn the risks of machinery, animals, sprays and heat
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop and ask before completing a field project report if a step is not clear or not safe
+Q|Learn the required standard: farm records, animal health and crop grade
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Compare own results in completing a field project report with those of an experienced colleague
+V|Complete assigned tasks and logbook pages by the agreed date
+V|Build speed in learning safe use of sprays and machines only after the method is correct
+V|Tell the mentor early when a task will be late
+C|Learn what drives cost in the work: feed, seed, fuel and labour
+C|Ask before using costly items when learning safe use of sprays and machines
+C|Avoid waste of training material, tools and time
+E|Learn why idle land and feed shortage happens and how the team prevents it
+E|Keep tools, notes and workplace in order to save time
+E|Look for a simpler or safer way to do the task and discuss it with the mentor
+P|Learn how the role serves farm hands, buyers and veterinarians
+P|Take part in the team, ask questions and respect the experience of others
+P|Give honest feedback on the training and support other learners
+N|Learn how the work affects the environment, with attention to manure use, soil and water
+N|Sort waste and switch off what is not in use
+G|Protect confidential information seen during the placement
+G|Record treatments, withdrawal periods and sales
+G|Follow site rules and the code of conduct
+W|Follow the training plan and pass each stage assessment
+W|Learn helping with planting, feeding and records, learning safe use of sprays and machines and completing a field project report step by step
+K|Crop yield and herd growth against plan
+K|Mentor rating of skill, safety and conduct
+K|Training stages passed on schedule

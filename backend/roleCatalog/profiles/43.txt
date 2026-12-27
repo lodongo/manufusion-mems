@@ -1,0 +1,1937 @@
+=4311-001|CLR|FINA|1211-002;1211-006|4311-003;4312-006;4312-005;2411-015|~No direct reports, guides new clerks and temporary staff
+O|To create credit memos, invoices and monthly customer statements and issue them to customers by all necessary means, so that decisions rest on correct information.
+D|Create and maintain the credit history of clients with relevant transactions, supporting documents, and details of their financial activities
+D|Prepare and issue bills to clients and debtors taken from the accounts receivable of the financial statements
+D|Revise the accounts receivables section in the financial statements in order to breakdown the financial rights that the company has over other entities
+D|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner
+D|Use office systems
+D|Keep and store structured data and records about customers in accordance with customer data protection and privacy regulations
+S|Keep the workplace free of fraud and eye strain, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while maintaining credit history of clients
+Q|Check entries and documents against purchase order, receipt and approval match before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when filling out forms
+V|Provide posted invoices, payments and statements by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in maintaining customer records
+V|Sort work by urgency each day and clear the backlog
+C|Administer currencies, financial exchange activities, deposits as well as company and voucher payments
+C|Keep track of late payment charges and clerk hours
+C|Warn early of overspending, late collections and idle cash
+E|Reduce unmatched invoices and duplicate entry
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when maintaining customer records
+P|Serve suppliers, accountants and buyers politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about following up accounts receivables
+N|Support greener working habits, with attention to paper invoices and digital filing
+N|Give decision makers the cost of energy, waste and carbon
+N|Print, travel and order supplies only when needed
+G|File documents
+G|Follow approval limits and report irregularities in maintaining credit history of clients
+G|Separate the duties of requesting, approving, paying and recording
+W|Keep skills in office systems and following up accounts receivables current
+W|Ask for training when rules or systems change
+W|Keep knowledge current in financial department processes and financial capability
+K|Documents posted without error
+K|Errors found after release
+K|Backlog at the end of the day
+=4311-002|CLR|FINA|1211-002;1211-006|4311-003;4312-006;4311-001;3323-010|~No direct reports, guides new clerks and temporary staff
+O|To perform a variety of general sales support tasks, such as supporting the development of sales plans, managing clerical activities of sales efforts, verifying client invoices and other accounting documents, so that decisions rest on correct information.
+D|Write a a viable plan where the position of a business is described within a specific market and the marketing strategy for the following years is layed down
+D|Perform office routine activities
+D|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence
+D|Examine sales reports to see what goods and services have and have not sold well
+D|Revise the accounting records of the quarter and year and ensure that the accounting information reflects with accuracy the financial transactions of the company
+D|Analyse results from surveys completed by passengers/customer
+S|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail
+S|Keep the workplace free of fraud and eye strain, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+Q|Check entries and documents against purchase order, receipt and approval match before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when analysing customer service surveys
+V|Provide posted invoices, payments and statements by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in performing office routine activities
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of late payment charges and clerk hours
+C|Warn early of overspending, late collections and idle cash
+C|Check amounts, quantities and approvals before analysing customer service surveys
+E|Search and collect information relevant for the development of businesses in different fields ranging from legal, accounting, finance, up to commercial matters
+E|Reduce unmatched invoices and duplicate entry
+E|Automate matching, posting and reports where controls allow
+P|Serve suppliers, accountants and buyers politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about checking accounting records
+N|Support greener working habits, with attention to paper invoices and digital filing
+N|Give decision makers the cost of energy, waste and carbon
+N|Choose digital records where the rules allow it
+G|Keep records on sales
+G|Protect personal and confidential information
+G|Separate the duties of requesting, approving, paying and recording
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and analysing customer service surveys current
+W|Keep knowledge current in bookkeeping regulations and sales activities
+K|Documents posted without error
+K|Errors found after release
+K|Backlog at the end of the day
+=4311-003|CLR|FINA|1211-006;1211-002|4311-001;4312-005;4311-002;3323-010|~No direct reports, guides new clerks and temporary staff
+O|To record invoices, payments and receipts, keeping records complete, secure and easy to trace.
+D|Match invoices with orders and receipts
+D|Post payments and receipts
+D|Prepare supplier and bank reconciliations
+D|Maintain customer records
+D|Handle financial transactions
+D|Use office systems
+S|Keep the workplace free of fraud and eye strain, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while posting payments and receipts
+Q|Check entries and documents against purchase order, receipt and approval match before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when posting payments and receipts
+V|Provide posted invoices, payments and statements by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in matching invoices with orders and receipts
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of late payment charges and clerk hours
+C|Warn early of overspending, late collections and idle cash
+C|Check amounts, quantities and approvals before posting payments and receipts
+E|Reduce unmatched invoices and duplicate entry
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when posting payments and receipts
+P|Serve suppliers, accountants and buyers politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about posting payments and receipts
+N|Support greener working habits, with attention to paper invoices and digital filing
+N|Give decision makers the cost of energy, waste and carbon
+N|Choose digital records where the rules allow it
+G|Protect personal and confidential information
+G|Separate the duties of requesting, approving, paying and recording
+G|Follow approval limits and report irregularities in posting payments and receipts
+W|Keep skills in office systems and preparing supplier and bank reconciliations current
+W|Ask for training when rules or systems change
+K|Documents posted without error
+K|Errors found after release
+K|Backlog at the end of the day
+=4312-001|CLR|AUDI|2411-003;2519-002|4312-005;4312-006;4312-008;2411-001|~No direct reports, guides new clerks and temporary staff
+O|To collect and examine financial data, such as inventory transactions, for organisations and companies and ensure they are accurate, properly maintained, and that they add up, so that brokers, auditors and clients get accurate and timely service.
+D|Follow and ask the questions laid out in questionnaires when interviewing somebody
+D|Prepare an audit plan including both pre-audits and certification audits
+D|Trace accounts, revise the accuracy of the records, and determine the faults in order to solve them
+D|Attend to detail in preparation for audits
+D|Evaluate and monitor the financial health, the operations and financial movements expressed in the financial statements of the company
+D|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner
+D|Process instructions, usually oral ones, provided by managers and directives on actions required to be made
+S|Keep the workplace free of data breach and eye strain, and report what cannot be corrected at once
+S|Include safety and business continuity risks in audit and risk work
+S|Set up desk, screen and seating to prevent strain while filling out forms
+Q|Check entries and documents against source documents, checks and tolerances before release
+Q|Base each finding on sufficient, relevant and verified evidence
+Q|Keep a consistent format and complete information when identifying accounting errors
+V|Provide policy, trade and statistical records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in conducting financial audits
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of settlement penalties and clerk hours
+C|Point out losses, leakage and controls that cost more than they protect
+C|Check amounts, quantities and approvals before identifying accounting errors
+E|Reduce unmatched items and late data
+E|Use data analysis to test whole populations in place of small samples
+E|Use templates, shortcuts and system functions when filling out forms
+P|Communicate and give feedback to senior colleagues in the event of problems or non-conformities
+P|Serve brokers, auditors and clients politely and promptly
+P|Discuss findings openly with owners before the report is issued
+N|Support greener working habits, with attention to electronic records
+N|Check that sustainability claims and data can be proven
+N|Print, travel and order supplies only when needed
+G|Revise and formulate questions in regards to documents in general
+G|Observe the set of rules establishing the nondisclosure of information except to another authorised person
+G|Protect personal and confidential information
+G|Stay independent, objective and free of conflicts of interest
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and identifying accounting errors current
+W|Keep knowledge current in audit techniques
+K|Records completed by the cut-off time
+K|Errors found after release
+K|Backlog at the end of the day
+=4312-002|CLR|FINA|1211-006;1346-005|4312-003;4312-005;4312-006;3323-010|~No direct reports, guides new clerks and temporary staff
+O|To perform operations of administrative and organisational nature in a financial company, in support of the front office, so that decisions rest on correct information.
+D|Manage the company-related legal and financial issues
+D|Use office systems
+D|Handle work-related paperwork ensuring that all relevant requirements are met
+D|Provide a broad range of financial services to clients such as assistance with financial products, financial planning, insurances, money and investment management
+D|Give the customer or client information about financial products, the financial market, insurances, loans or other types of financial data
+D|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence
+S|Keep the workplace free of data breach and eye strain, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while managing financial aspects of a company
+Q|Check entries and documents against source documents, checks and tolerances before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when offering financial services
+V|Coordinate operational activities
+V|Provide policy, trade and statistical records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in performing clerical duties
+C|Accept payments such as cash, credit cards and debit cards
+C|Keep track of settlement penalties and clerk hours
+C|Warn early of overspending, late collections and idle cash
+E|Reduce unmatched items and late data
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when providing financial product information
+P|Serve brokers, auditors and clients politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about using office systems
+N|Support greener working habits, with attention to electronic records
+N|Give decision makers the cost of energy, waste and carbon
+N|Choose digital records where the rules allow it
+G|Monitor the company's policy and propose improvements to the company
+G|Manage administrative systems
+G|Protect personal and confidential information
+G|Separate the duties of requesting, approving, paying and recording
+W|Keep skills in office systems and using office systems current
+W|Ask for training when rules or systems change
+W|Keep knowledge current in office administration, office software and business processes
+K|Records completed by the cut-off time
+K|Response time to brokers, auditors and clients
+K|Records found complete at audit
+=4312-003|CLR|FINA|1211-006;1346-005|4312-002;4312-005;4312-006;2411-015|~No direct reports, guides new clerks and temporary staff
+O|To perform administrative tasks for all the transactions registered in the trading room, so that decisions rest on correct information.
+D|Administer and control the sale and purchase of tradable financial products such as equity and debt securities
+D|Trade foreign currencies
+D|Handle work-related paperwork ensuring that all relevant requirements are met
+D|Administer currencies, financial exchange activities, deposits as well as company and voucher payments
+D|Maintain records of financial transactions
+D|Give the customer or client information about financial products, the financial market, insurances, loans or other types of financial data
+D|Trade securities
+S|Keep the workplace free of data breach and eye strain, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while handling paperwork
+Q|Check entries and documents against source documents, checks and tolerances before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when providing financial product information
+V|Provide policy, trade and statistical records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in trading foreign currencies
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of settlement penalties and clerk hours
+C|Warn early of overspending, late collections and idle cash
+C|Check amounts, quantities and approvals before providing financial product information
+E|Reduce unmatched items and late data
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when handling paperwork
+P|Serve brokers, auditors and clients politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about providing financial product information
+N|Support greener working habits, with attention to electronic records
+N|Give decision makers the cost of energy, waste and carbon
+N|Print, travel and order supplies only when needed
+G|Manage administrative systems
+G|Follow approval limits and report irregularities in handling financial transactions
+G|Separate the duties of requesting, approving, paying and recording
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and managing securities trading current
+W|Keep knowledge current in office administration, office software and financial markets
+K|Records completed by the cut-off time
+K|Response time to brokers, auditors and clients
+K|Records found complete at audit
+=4312-004|CLR|FINA|1211-006;1346-005|4312-006;4312-005;4211-001;2411-015|~No direct reports, guides new clerks and temporary staff
+O|To process cash transactions from clients in national and foreign currencies, keeping records complete, secure and easy to trace.
+D|Trade foreign currencies
+D|Obtain, enter and process customers' names, addresses and billing information
+D|Communicate with banking professionals
+D|Register and handle cash transactions by using point of sale register
+D|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence
+D|Administer currencies, financial exchange activities, deposits as well as company and voucher payments
+S|Keep the workplace free of data breach and eye strain, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while processing order forms with customer's information
+Q|Check entries and documents against source documents, checks and tolerances before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when performing clerical duties
+V|Provide policy, trade and statistical records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in trading foreign currencies
+V|Sort work by urgency each day and clear the backlog
+C|Provide a broad range of financial services to clients such as assistance with financial products, financial planning, insurances, money and investment management
+C|Keep track of settlement penalties and clerk hours
+C|Warn early of overspending, late collections and idle cash
+E|Reduce unmatched items and late data
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when trading foreign currencies
+P|Serve brokers, auditors and clients politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about operating cash register
+N|Support greener working habits, with attention to electronic records
+N|Give decision makers the cost of energy, waste and carbon
+N|Print, travel and order supplies only when needed
+G|Maintain records of financial transactions
+G|Keep track of and finalise all formal documents representing the financial transactions of a business or project
+G|Keep files traceable, complete and within retention rules
+G|Separate the duties of requesting, approving, paying and recording
+W|Keep skills in office systems and operating cash register current
+W|Ask for training when rules or systems change
+W|Keep knowledge current in foreign valuta, electronic communication and banking activities
+K|Records completed by the cut-off time
+K|Records found complete at audit
+K|Errors found after release
+=4312-005|CLR|FINA|1346-005;1211-006|4312-006;4312-007;4312-002;2411-015|~No direct reports, guides new clerks and temporary staff
+O|To perform general clerical and administrative duties in an insurance company, other service institution, for a self-employed insurance agent or broker or for a government institution, so that brokers, auditors and clients get accurate and timely service.
+D|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence
+D|Handle work-related paperwork ensuring that all relevant requirements are met
+D|Provide a broad range of financial services to clients such as assistance with financial products, financial planning, insurances, money and investment management
+D|Perform office routine activities
+D|Use office systems
+D|Give the customer or client information about financial products, the financial market, insurances, loans or other types of financial data
+D|Communicate with customers
+S|Keep the workplace free of data breach and eye strain, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while providing financial product information
+Q|Check entries and documents against source documents, checks and tolerances before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when offering financial services
+V|Provide policy, trade and statistical records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in using office systems
+V|Sort work by urgency each day and clear the backlog
+C|Administer currencies, financial exchange activities, deposits as well as company and voucher payments
+C|Keep track of settlement penalties and clerk hours
+C|Warn early of overspending, late collections and idle cash
+E|Reduce unmatched items and late data
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when using office systems
+P|Serve brokers, auditors and clients politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about handling paperwork
+N|Support greener working habits, with attention to electronic records
+N|Give decision makers the cost of energy, waste and carbon
+N|Print, travel and order supplies only when needed
+G|Maintain records of financial transactions
+G|Compose work-related reports that support effective relationship management and a high standard of documentation and record keeping
+G|Protect personal and confidential information
+G|Separate the duties of requesting, approving, paying and recording
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and offering financial services current
+W|Keep knowledge current in types of insurance, electronic communication and office software
+K|Records completed by the cut-off time
+K|Errors found after release
+K|Backlog at the end of the day
+=4312-006|CLR|FINA|1211-006;2412-010|4312-005;4312-007;4312-003;4313-001|~No direct reports, guides new clerks and temporary staff
+O|To assist with the administration of investments such as stocks, bonds or other securities and perform general clerical duties in the investment sector of a financial company, keeping records complete, secure and easy to trace.
+D|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence
+D|Handle work-related paperwork ensuring that all relevant requirements are met
+D|Provide a broad range of financial services to clients such as assistance with financial products, financial planning, insurances, money and investment management
+D|Receive, process, and pass messages to people coming from phone calls, faxes, postal, and emails
+D|Give the customer or client information about financial products, the financial market, insurances, loans or other types of financial data
+D|Perform office routine activities
+D|Use office systems
+S|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail
+S|Keep the workplace free of data breach and eye strain, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+Q|Check entries and documents against source documents, checks and tolerances before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when performing clerical duties
+V|Provide policy, trade and statistical records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in offering financial services
+V|Sort work by urgency each day and clear the backlog
+C|Administer currencies, financial exchange activities, deposits as well as company and voucher payments
+C|Keep track of settlement penalties and clerk hours
+C|Warn early of overspending, late collections and idle cash
+E|Reduce unmatched items and late data
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when offering financial services
+P|Serve brokers, auditors and clients politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about performing office routine activities
+N|Support greener working habits, with attention to electronic records
+N|Give decision makers the cost of energy, waste and carbon
+N|Choose digital records where the rules allow it
+G|Maintain records of financial transactions
+G|Put together documents coming from the photocopier, the mail, or the daily operations of businesses
+G|Protect personal and confidential information
+G|Separate the duties of requesting, approving, paying and recording
+W|Keep skills in office systems and performing office routine activities current
+W|Ask for training when rules or systems change
+W|Keep knowledge current in electronic communication, office software and banking activities
+K|Records completed by the cut-off time
+K|Response time to brokers, auditors and clients
+K|Records found complete at audit
+=4312-007|CLR|FINA|1211-006;1346-005|4312-006;4312-005;4312-008;4313-001|~No direct reports, guides new clerks and temporary staff
+O|To perform several duties including administrative tasks in the real estate sector, so that decisions rest on correct information.
+D|Prepare inventory of properties
+D|Inform on renting agreements
+D|Collect property financial information
+D|Provide information on the positive and negative aspects of a property and the practicalities concerning any financial transactions or insurance procedures
+D|Process instructions, usually oral ones, provided by managers and directives on actions required to be made
+D|Accept, schedule and cancel appointments
+D|Fix and schedule professional appointments or meetings for clients or superiors
+S|Keep the workplace free of data breach and eye strain, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while informing on renting agreements
+Q|Check entries and documents against source documents, checks and tolerances before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when processing commissioned instructions
+V|Provide policy, trade and statistical records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in preparing inventory of properties
+V|Sort work by urgency each day and clear the backlog
+C|Gather information on securities, market conditions, governmental regulations and the financial situation, goals and needs of clients or companies
+C|Keep track of settlement penalties and clerk hours
+C|Warn early of overspending, late collections and idle cash
+E|Reduce unmatched items and late data
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when preparing inventory of properties
+P|Serve brokers, auditors and clients politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about providing information on properties
+N|Support greener working habits, with attention to electronic records
+N|Give decision makers the cost of energy, waste and carbon
+N|Print, travel and order supplies only when needed
+G|Put together documents coming from the photocopier, the mail, or the daily operations of businesses
+G|Follow approval limits and report irregularities in informing on renting agreements
+G|Separate the duties of requesting, approving, paying and recording
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and processing commissioned instructions current
+W|Keep knowledge current in real estate market, electronic communication and office software
+K|Records completed by the cut-off time
+K|Records found complete at audit
+K|Errors found after release
+=4312-008|CLR|FINA|1211-006;1346-005|4312-006;4312-005;4312-007;2411-015|~No direct reports, guides new clerks and temporary staff
+O|To collect financial information in order to prepare accounting and tax documents, so that decisions rest on correct information.
+D|Prepare tax returns forms
+D|Employ accounting systems for recording and managing the accounts, obligations, and rights that the company possesses
+D|Inform organisations and individuals on their specific fiscal duties and the legislation and regulations involving fiscal processes, such as tax duties
+D|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence
+D|Calculate the taxes which have to be paid by an individual or organisation, or paid back by a governmental institution, compliant with specific legislation
+D|Calculate the amount of money owed by applying basic numeracy principles
+D|Use software tools to create and edit tabular data to carry out mathematical calculations, organise data and information, create diagrams based on data and to retrieve them
+S|Keep the workplace free of data breach and eye strain, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while using accounting systems
+Q|Check entries and documents against source documents, checks and tolerances before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when calculating tax
+V|Provide policy, trade and statistical records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in preparing tax returns forms
+V|Sort work by urgency each day and clear the backlog
+C|Read, understand, and interpret the key lines and indicators in financial statements
+C|Keep track of settlement penalties and clerk hours
+C|Warn early of overspending, late collections and idle cash
+E|Reduce unmatched items and late data
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when preparing tax returns forms
+P|Serve brokers, auditors and clients politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about performing clerical duties
+N|Support greener working habits, with attention to electronic records
+N|Give decision makers the cost of energy, waste and carbon
+N|Print, travel and order supplies only when needed
+G|Inspect files and documentation dealing with taxation cases to ensure no faulty or fraudulous activity is present, and to ensure the procedure is compliant with legislation
+G|Protect personal and confidential information
+G|Separate the duties of requesting, approving, paying and recording
+W|Keep skills in office systems and performing clerical duties current
+W|Ask for training when rules or systems change
+W|Keep knowledge current in debt classification, bookkeeping regulations and fraud detection
+K|Records completed by the cut-off time
+K|Response time to brokers, auditors and clients
+K|Records found complete at audit
+=4313-001|CLR|FINA|1211-002;1211-006|4313-002;4311-003;4311-001;3323-010|~No direct reports, guides new clerks and temporary staff
+O|To manage the time sheets and pay checks of the employees and ensure the accuracy and correctness of the information, so that decisions rest on correct information.
+D|Procure time sheet approval
+D|Control and ensure employees are being paid correctly by their employers
+D|Manage and be responsible for employees receiving their wages, review salaries and benefit plans and advise management on payroll and other employment conditions
+D|Calculate the pay of the employees by checking their attendance, sick leave, holidays and overtime in their time sheets
+D|Draft the statements where employees can see their earnings
+D|Make payments by cheque, electronic transfer or at the bank
+S|Keep the workplace free of data breach, fraud and deadline stress, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while procuring time sheet approval
+Q|Check entries and documents against contracts, time sheets and statutory rates before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when calculating wages
+V|Provide correct pay, deductions and time records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in carrying out financial transactions
+V|Sort work by urgency each day and clear the backlog
+C|Analyse time sheets and work charts in order to be able to calculate wages and to detect payroll discrepancies
+C|Keep track of overpayments, penalties and overtime
+C|Warn early of overspending, late collections and idle cash
+E|Reduce late time sheets and corrections
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when carrying out financial transactions
+P|Calculate employee benefits
+P|Serve employees, HR, finance and authorities politely and promptly
+P|Help managers without a finance background to understand their numbers
+N|Support greener working habits, with attention to electronic payslips
+N|Give decision makers the cost of energy, waste and carbon
+N|Print, travel and order supplies only when needed
+G|Keep files traceable, complete and within retention rules
+G|Separate the duties of requesting, approving, paying and recording
+G|Follow approval limits and report irregularities in checking payrolls
+W|Keep skills in office systems and managing payroll current
+W|Learn the work of a colleague to give cover
+W|Keep knowledge current in mathematics
+K|Payroll run on date without error
+K|Backlog at the end of the day
+K|Response time to employees, HR, finance and authorities
+=4313-002|CLR|FINA|1211-002;1211-006|4313-001;4312-008;4311-003;2411-015|~No direct reports, guides new clerks and temporary staff
+O|To record hours and prepare pay, so that decisions rest on correct information.
+D|Collect and check attendance records
+D|Calculate hours, overtime and leave
+D|Prepare pay sheets for approval
+D|Procure time sheet approval
+D|Check payrolls
+D|Manage payroll
+S|Keep the workplace free of data breach, fraud and deadline stress, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while preparing pay sheets for approval
+Q|Check entries and documents against contracts, time sheets and statutory rates before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when preparing pay sheets for approval
+V|Provide correct pay, deductions and time records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in calculating hours, overtime and leave
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of overpayments, penalties and overtime
+C|Warn early of overspending, late collections and idle cash
+C|Check amounts, quantities and approvals before preparing pay sheets for approval
+E|Reduce late time sheets and corrections
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when preparing pay sheets for approval
+P|Serve employees, HR, finance and authorities politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about preparing pay sheets for approval
+N|Support greener working habits, with attention to electronic payslips
+N|Give decision makers the cost of energy, waste and carbon
+N|Print, travel and order supplies only when needed
+G|Follow approval limits and report irregularities in collecting and checking attendance records
+G|Separate the duties of requesting, approving, paying and recording
+G|Keep files traceable, complete and within retention rules
+W|Keep skills in office systems and collecting and checking attendance records current
+W|Learn the work of a colleague to give cover
+K|Payroll run on date without error
+K|Response time to employees, HR, finance and authorities
+K|Records found complete at audit
+=4321-001|CLR|SUPP|~Warehouse supervisor;1324-080|4321-008;4321-005;4321-007;4311-003|4321-010
+O|To keep track of products stored in warehouses for transport to stores, wholesalers and individual customers, so that decisions rest on correct information.
+D|Manage warehouse inventory and control storage and movement of warehouse goods
+D|Determine the optimal quantities and timings of inventory in order to align it with sales and production capacity
+D|Control product inventory in balance of availability and storage costs
+D|Stack goods and manufactured products into containers
+D|Use software tools to create and edit tabular data to carry out mathematical calculations, organise data and information, create diagrams based on data and to retrieve them
+D|Keep stock control systems up to date and ensure inventory accuracy
+S|Ensure that products are stored appropriately
+S|Keep the workplace free of falling loads, forklifts, lifting and chemicals, and report what cannot be corrected at once
+S|Keep people and moving equipment apart in yards, docks and aisles
+Q|Identify products that have been damaged and report the situation
+Q|Check entries and documents against delivery note, item code, batch and expiry before release
+Q|Protect goods from damage, mix-up and expiry until hand-over
+V|Provide received, stored and issued materials by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in maintaining stock control systems
+V|Sort work by urgency each day and clear the backlog
+C|Implement control procedures and documentation related to inventory transactions
+C|Keep track of stock value, damage and storage space
+C|Cut freight, storage and damage cost per unit moved
+E|Reduce searching, double handling and stock-outs
+E|Combine loads and avoid handling goods twice
+E|Use templates, shortcuts and system functions when maintaining stock control systems
+P|Serve production, drivers, buyers and stock controllers politely and promptly
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Keep colleagues informed so that nobody has to ask twice about managing inventory
+N|Support greener working habits, with attention to packaging, spills and expired stock
+N|Reduce empty distance, packaging and fuel per load
+N|Choose digital records where the rules allow it
+G|Follow approval limits and report irregularities in managing warehouse inventory
+G|Match every movement of goods with a document on the same day
+G|Protect personal and confidential information
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and using spreadsheets software current
+W|Keep knowledge current in inventory management rules, products coding system and mathematics
+K|Stock accuracy and orders issued on time
+K|Backlog at the end of the day
+K|Response time to production, drivers, buyers and stock controllers
+=4321-002|CLR|SUPP|~Warehouse supervisor;1324-080|4321-006;4321-005;4321-003;4311-003|4321-010
+O|To be responsible for storing the raw and subsidiaries materials, the working devices and the components for footwear production, so that production, drivers, buyers and stock controllers get accurate and timely service.
+D|Select the suitable warehouse layouts according to the specific conditions of the footwear company
+D|Operate warehouse materials
+D|Perform packing and expedition of footwear and leather goods
+D|Coordinate the flow of materials and footwear components
+D|Receive information from consignors about the goods, about aspects of the paperwork, and about how the goods should be packed and loaded onto trucks
+D|Produce plans for the frequency, operations, components and materials to be used in the maintenance of footwear
+S|Keep the workplace free of falling loads, forklifts, lifting and chemicals, and report what cannot be corrected at once
+S|Keep people and moving equipment apart in yards, docks and aisles
+S|Set up desk, screen and seating to prevent strain while coordinating assembling room in footwear manufacturing
+Q|Check entries and documents against delivery note, item code, batch and expiry before release
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Keep a consistent format and complete information when determining footwear warehouse layout
+V|Provide received, stored and issued materials by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in performing packing of footwear and leather goods
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of stock value, damage and storage space
+C|Cut freight, storage and damage cost per unit moved
+C|Check amounts, quantities and approvals before determining footwear warehouse layout
+E|Reduce searching, double handling and stock-outs
+E|Combine loads and avoid handling goods twice
+E|Use templates, shortcuts and system functions when coordinating assembling room in footwear manufacturing
+P|Serve production, drivers, buyers and stock controllers politely and promptly
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Keep colleagues informed so that nobody has to ask twice about determining footwear warehouse layout
+N|Assess the environmental impact of footwear manufacture and minimise environmental risks
+N|Support greener working habits, with attention to packaging, spills and expired stock
+N|Reduce empty distance, packaging and fuel per load
+G|Keep files traceable, complete and within retention rules
+G|Match every movement of goods with a document on the same day
+G|Follow approval limits and report irregularities in receiving shipment packaging information
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and operating warehouse materials current
+W|Keep knowledge current in footwear manufacturing technology, footwear components and footwear materials
+K|Stock accuracy and orders issued on time
+K|Backlog at the end of the day
+K|Response time to production, drivers, buyers and stock controllers
+=4321-003|CLR|SUPP|~Warehouse supervisor;1324-080|4321-006;4321-008;4321-002;4311-003|4321-010
+O|To take responsibility for the warehouse of leather, components, other materials and production devises, so that decisions rest on correct information.
+D|Select the suitable warehouse layouts according to the specific conditions of the leather goods company
+D|Operate warehouse materials
+D|Plan the production of footwear or leather goods according to the company's objectives, deadlines and available resources
+D|Use software in order to store materials within a warehouse and perform operations such as shipping, receiving and picking
+D|Manage organisation and design layout of warehouse and warehouse staff
+D|Receive information from consignors about the goods, about aspects of the paperwork, and about how the goods should be packed and loaded onto trucks
+D|Develop and Implement new warehouse layouts in order to maintain facilities in good working order
+S|Keep the workplace free of falling loads, forklifts, lifting and chemicals, and report what cannot be corrected at once
+S|Keep people and moving equipment apart in yards, docks and aisles
+S|Set up desk, screen and seating to prevent strain while operating warehouse materials
+Q|Check entries and documents against delivery note, item code, batch and expiry before release
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Keep a consistent format and complete information when managing warehouse organisation
+V|Provide received, stored and issued materials by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in determining leather goods warehouse layout
+V|Sort work by urgency each day and clear the backlog
+C|Manage warehouse inventory and control storage and movement of warehouse goods
+C|Keep track of stock value, damage and storage space
+C|Cut freight, storage and damage cost per unit moved
+E|Reduce searching, double handling and stock-outs
+E|Combine loads and avoid handling goods twice
+E|Use templates, shortcuts and system functions when determining leather goods warehouse layout
+P|Serve production, drivers, buyers and stock controllers politely and promptly
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Keep colleagues informed so that nobody has to ask twice about using a warehouse management system
+N|Assess the environmental impact of footwear manufacture and minimise environmental risks
+N|Support greener working habits, with attention to packaging, spills and expired stock
+N|Reduce empty distance, packaging and fuel per load
+G|Keep files traceable, complete and within retention rules
+G|Match every movement of goods with a document on the same day
+G|Follow approval limits and report irregularities in managing production of footwear or leather goods
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and managing warehouse organisation current
+W|Keep knowledge current in leather goods quality, leather goods materials and leather goods manufacturing processes
+K|Stock accuracy and orders issued on time
+K|Response time to production, drivers, buyers and stock controllers
+K|Records found complete at audit
+=4321-004|CLR|SUPP|~Warehouse supervisor;9333-007|4321-005;4321-007;4321-006;3323-010|4321-010
+O|To operate and maintain tools and equipment to ensure that qualitative and quantitative requirements in the reception of the raw material are met, so that production, drivers, buyers and stock controllers get accurate and timely service.
+D|Perform weighing procedures to estimate the quantity of the raw materials
+D|Avoid backlogs in the procurement, receiving, production and bulk outloading to maintain a fluent receiving point of raw materials
+D|Transfer dry raw materials using suitable mechanical handling systems like screw feeders, or using gravity or pneumatic means
+D|Oversee the delivery of incoming materials and follow a detailed procedure to evaluate and assess their characteristics accordingly
+D|Keep in reserve raw materials and other food supplies, following stock control procedures
+D|Receive raw materials from the suppliers
+D|Label raw material/product samples for laboratory checks, according to implemented quality system
+S|Keep workspaces and equipment free from dirt, infection, and disease by removing waste, trash and providing for appropriate cleaning
+S|Keep the workplace free of falling loads, forklifts, lifting and chemicals, and report what cannot be corrected at once
+S|Keep people and moving equipment apart in yards, docks and aisles
+Q|Check quality of raw materials
+Q|Inspect silo systems to minimise any harmful emissions during their use
+Q|Check entries and documents against delivery note, item code, batch and expiry before release
+Q|Protect goods from damage, mix-up and expiry until hand-over
+V|Follow production schedule taking into account all requirements, times and needs
+V|Provide received, stored and issued materials by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in handling bulk transfer of raw material
+C|Keep inventory of goods whether they are goods in the front end, intermediate, or back end
+C|Keep track of stock value, damage and storage space
+C|Cut freight, storage and damage cost per unit moved
+E|Analyse characteristics, composition, and other properties of food products at reception
+E|Implement efficiency plans developed by managers in facilities
+E|Reduce searching, double handling and stock-outs
+E|Combine loads and avoid handling goods twice
+P|Serve production, drivers, buyers and stock controllers politely and promptly
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Keep colleagues informed so that nobody has to ask twice about following evaluation procedures of materials at reception
+N|Support greener working habits, with attention to packaging, spills and expired stock
+N|Reduce empty distance, packaging and fuel per load
+N|Choose digital records where the rules allow it
+G|Organise and classify records of prepared reports and correspondence related to the performed work and progress records of tasks
+G|Follow approval limits and report irregularities in avoiding backlogs in receiving raw materials
+G|Match every movement of goods with a document on the same day
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and storing raw food materials current
+W|Keep knowledge current in food storage
+K|Stock accuracy and orders issued on time
+K|Backlog at the end of the day
+K|Response time to production, drivers, buyers and stock controllers
+=4321-005|CLR|SUPP|~Warehouse supervisor;1324-080|4321-004;4321-006;4321-008;4311-003|4321-010
+O|To organise and monitor the reception and storage of raw materials in the warehouse according to the required conditions, keeping records complete, secure and easy to trace.
+D|Manage logistics of purchasing supplies of the raw materials for the tannery to ensure efficient operations of the tannery and meet clients' requirements
+D|Identify relevant software and applications used for warehouse management systems, their characteristics and value added to warehouse management operations
+D|Manage warehouse operations such as delivering orders and maintaining stock
+D|Ensure full compliance within requirements of gambling legislation and regulation
+D|Analyse, identify and evaluate the possible defects present on raw hides/skins
+D|Use software tools to create and edit tabular data to carry out mathematical calculations, organise data and information, create diagrams based on data and to retrieve them
+D|Understand, interpret and properly apply work instructions regarding different tasks in the workplace
+S|Keep the workplace free of falling loads, forklifts, lifting and chemicals, and report what cannot be corrected at once
+S|Keep people and moving equipment apart in yards, docks and aisles
+S|Set up desk, screen and seating to prevent strain while managing warehouse operations
+Q|Check entries and documents against delivery note, item code, batch and expiry before release
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Keep a consistent format and complete information when using spreadsheets software
+V|Provide received, stored and issued materials by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in identifying software for warehouse management
+V|Sort work by urgency each day and clear the backlog
+C|Keep inventory of goods whether they are goods in the front end, intermediate, or back end
+C|Keep track of stock value, damage and storage space
+C|Cut freight, storage and damage cost per unit moved
+E|Reduce searching, double handling and stock-outs
+E|Combine loads and avoid handling goods twice
+E|Use templates, shortcuts and system functions when identifying software for warehouse management
+P|Work harmoniously with colleagues in teams in the textile and clothing manufacturing industries
+P|Serve production, drivers, buyers and stock controllers politely and promptly
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+N|Support greener working habits, with attention to packaging, spills and expired stock
+N|Reduce empty distance, packaging and fuel per load
+N|Print, travel and order supplies only when needed
+G|Follow approval limits and report irregularities in identifying software for warehouse management
+G|Match every movement of goods with a document on the same day
+G|Keep files traceable, complete and within retention rules
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and using spreadsheets software current
+W|Keep knowledge current in physico-chemical properties of hides and skins, physico-chemical properties of crust leather and cost management
+K|Stock accuracy and orders issued on time
+K|Backlog at the end of the day
+K|Response time to production, drivers, buyers and stock controllers
+=4321-006|CLR|SUPP|1324-080;~Warehouse supervisor|4321-002;4321-003;4321-008;3323-010|4321-010
+O|To be responsible for storing textile fabrics, accessories and components for clothing production, so that decisions rest on correct information.
+D|Use software in order to store materials within a warehouse and perform operations such as shipping, receiving and picking
+D|Develop and Implement new warehouse layouts in order to maintain facilities in good working order
+D|Identify relevant software and applications used for warehouse management systems, their characteristics and value added to warehouse management operations
+D|Ensure efficient utilisation of warehouse space
+D|Manage warehouse operations such as delivering orders and maintaining stock
+D|Perform general physical activities in warehouse such as loading, unloading and sorting goods
+D|Perform operations carried out in warehouses such as packing, carrying, stacking goods, sorting, loading and unloading freight from vans, trucks, wagons, ships or aircrafts
+S|Keep the workplace free of falling loads, forklifts, lifting and chemicals, and report what cannot be corrected at once
+S|Keep people and moving equipment apart in yards, docks and aisles
+S|Set up desk, screen and seating to prevent strain while managing warehouse operations
+Q|Check entries and documents against delivery note, item code, batch and expiry before release
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Keep a consistent format and complete information when maintaining physical condition of warehouse
+V|Provide received, stored and issued materials by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in ensuring efficient utilisation of warehouse space
+V|Sort work by urgency each day and clear the backlog
+C|Oversee stock levels, paying attention to expiry dates to diminish stock loss
+C|Control product inventory in balance of availability and storage costs
+C|Keep track of stock value, damage and storage space
+C|Cut freight, storage and damage cost per unit moved
+E|Examine an organisation's planning details of production, their expected output units, quality, quantity, cost, time available and labour requirements
+E|Reduce searching, double handling and stock-outs
+E|Combine loads and avoid handling goods twice
+P|Serve production, drivers, buyers and stock controllers politely and promptly
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Keep colleagues informed so that nobody has to ask twice about operating material handling equipment
+N|Support greener working habits, with attention to packaging, spills and expired stock
+N|Reduce empty distance, packaging and fuel per load
+N|Print, travel and order supplies only when needed
+G|Operate systems for recording product, packaging, and order information in specific formats and types of record
+G|Keep files traceable, complete and within retention rules
+G|Match every movement of goods with a document on the same day
+W|Keep skills in office systems and operating material handling equipment current
+W|Learn the work of a colleague to give cover
+W|Keep knowledge current in standard sizing systems for clothing
+K|Stock accuracy and orders issued on time
+K|Records found complete at audit
+K|Errors found after release
+=4321-007|CLR|SUPP|~Warehouse supervisor;9333-007|4321-009;4321-008;4321-001;3323-010|4321-010
+O|To receive, keep and issue materials, so that decisions rest on correct information.
+D|Receive materials against the delivery note
+D|Store by code, batch and expiry
+D|Issue on approved request only
+D|Use spreadsheets software
+D|Keep inventory of goods in production
+D|Execute working instructions
+S|Keep the workplace free of falling loads, forklifts, lifting and chemicals, and report what cannot be corrected at once
+S|Keep people and moving equipment apart in yards, docks and aisles
+S|Set up desk, screen and seating to prevent strain while receiving materials against the delivery note
+Q|Check entries and documents against delivery note, item code, batch and expiry before release
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Keep a consistent format and complete information when receiving materials against the delivery note
+V|Provide received, stored and issued materials by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in issuing on approved request only
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of stock value, damage and storage space
+C|Cut freight, storage and damage cost per unit moved
+C|Check amounts, quantities and approvals before receiving materials against the delivery note
+E|Reduce searching, double handling and stock-outs
+E|Combine loads and avoid handling goods twice
+E|Use templates, shortcuts and system functions when receiving materials against the delivery note
+P|Serve production, drivers, buyers and stock controllers politely and promptly
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Keep colleagues informed so that nobody has to ask twice about receiving materials against the delivery note
+N|Support greener working habits, with attention to packaging, spills and expired stock
+N|Reduce empty distance, packaging and fuel per load
+N|Print, travel and order supplies only when needed
+G|Protect personal and confidential information
+G|Match every movement of goods with a document on the same day
+G|Follow approval limits and report irregularities in receiving materials against the delivery note
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and issuing on approved request only current
+K|Stock accuracy and orders issued on time
+K|Response time to production, drivers, buyers and stock controllers
+K|Records found complete at audit
+=4321-008|CLR|SUPP|~Warehouse supervisor;1324-080|4321-001;4322-003;4321-006;4322-002|4321-010
+O|To record movement and count of stock, so that decisions rest on correct information.
+D|Enter stock movements the same day
+D|Count bins and report differences
+D|Prepare picking and loading papers
+D|Maintain stock control systems
+D|Ensure stock storage safety
+D|Use spreadsheets software
+S|Keep the workplace free of falling loads, forklifts, lifting and chemicals, and report what cannot be corrected at once
+S|Keep people and moving equipment apart in yards, docks and aisles
+S|Set up desk, screen and seating to prevent strain while counting bins
+Q|Check entries and documents against delivery note, item code, batch and expiry before release
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Keep a consistent format and complete information when counting bins
+V|Provide received, stored and issued materials by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in entering stock movements the same day
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of stock value, damage and storage space
+C|Cut freight, storage and damage cost per unit moved
+C|Check amounts, quantities and approvals before counting bins
+E|Reduce searching, double handling and stock-outs
+E|Combine loads and avoid handling goods twice
+E|Use templates, shortcuts and system functions when counting bins
+P|Serve production, drivers, buyers and stock controllers politely and promptly
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Keep colleagues informed so that nobody has to ask twice about counting bins
+N|Support greener working habits, with attention to packaging, spills and expired stock
+N|Reduce empty distance, packaging and fuel per load
+N|Choose digital records where the rules allow it
+G|Protect personal and confidential information
+G|Match every movement of goods with a document on the same day
+G|Follow approval limits and report irregularities in counting bins
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and entering stock movements the same day current
+K|Stock accuracy and orders issued on time
+K|Backlog at the end of the day
+K|Response time to production, drivers, buyers and stock controllers
+=4321-009|CLR|SUPP|~Warehouse supervisor;9333-007|4321-008;4321-007;4322-003;3323-010|4321-010
+O|To weigh vehicles and loads, so that decisions rest on correct information.
+D|Weigh vehicles in and out
+D|Issue weight tickets
+D|Check seals, plates and scale zero
+D|Carry out checks of production plant equipment
+D|Collect samples for analysis
+D|Follow production schedule
+S|Keep the workplace free of falling loads, forklifts, lifting and chemicals, and report what cannot be corrected at once
+S|Keep people and moving equipment apart in yards, docks and aisles
+S|Set up desk, screen and seating to prevent strain while checking seals, plates
+Q|Check entries and documents against delivery note, item code, batch and expiry before release
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Keep a consistent format and complete information when checking seals, plates
+V|Provide received, stored and issued materials by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in issuing weight tickets
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of stock value, damage and storage space
+C|Cut freight, storage and damage cost per unit moved
+C|Check amounts, quantities and approvals before checking seals, plates
+E|Reduce searching, double handling and stock-outs
+E|Combine loads and avoid handling goods twice
+E|Use templates, shortcuts and system functions when checking seals, plates
+P|Serve production, drivers, buyers and stock controllers politely and promptly
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Keep colleagues informed so that nobody has to ask twice about checking seals, plates
+N|Support greener working habits, with attention to packaging, spills and expired stock
+N|Reduce empty distance, packaging and fuel per load
+N|Print, travel and order supplies only when needed
+G|Keep files traceable, complete and within retention rules
+G|Match every movement of goods with a document on the same day
+G|Follow approval limits and report irregularities in checking seals, plates
+W|Keep skills in office systems and weighing vehicles in and out current
+W|Ask for training when rules or systems change
+K|Stock accuracy and orders issued on time
+K|Backlog at the end of the day
+K|Response time to production, drivers, buyers and stock controllers
+=4321-010|TRN|SUPP|~Warehouse supervisor;1324-092|~Fellow trainees and interns in the same field|~No direct reports
+O|To learn receipt, storage and issue of goods, and prepare for a permanent role in the field.
+D|Help with receipt, counting and labelling
+D|Learn scanning and stock records
+D|Learn safe stacking and rotation of stock
+S|Work only beside a mentor until signed off, and learn the risks of falling loads, forklifts, lifting and chemicals
+S|Keep people and moving equipment apart in yards, docks and aisles
+S|Stop and ask before learning scanning if a step is not clear or not safe
+Q|Learn the required standard: delivery note, item code, batch and expiry
+Q|Compare own results in helping with receipt, counting and labelling with those of an experienced colleague
+Q|Have own work checked, note each correction and repeat the task until it is right
+V|Build speed in learning safe stacking and rotation of stock only after the method is correct
+V|Complete assigned tasks and logbook pages by the agreed date
+V|Tell the mentor early when a task will be late
+C|Learn what drives cost in the work: stock value, damage and storage space
+C|Cut freight, storage and damage cost per unit moved
+C|Ask before using costly items when learning scanning
+E|Learn why searching, double handling and stock-outs happens and how the team prevents it
+E|Look for a simpler or safer way to do the task and discuss it with the mentor
+E|Keep tools, notes and workplace in order to save time
+P|Learn how the role serves production, drivers, buyers and stock controllers
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Give honest feedback on the training and support other learners
+N|Learn how the work affects the environment, with attention to packaging, spills and expired stock
+N|Sort waste and switch off what is not in use
+G|Follow site rules and the code of conduct
+G|Match every movement of goods with a document on the same day
+G|Protect confidential information seen during the placement
+W|Meet the mentor each week to review progress and gaps
+W|Learn learning safe stacking and rotation of stock, helping with receipt, counting and labelling and learning scanning step by step
+K|Stock accuracy and orders issued on time
+K|Training stages passed on schedule
+K|Mentor rating of skill, safety and conduct
+=4322-001|TEC|SUPP|1321-022;1324-087|4322-002;4322-004;3323-010;4311-003|~No direct reports, gives technical direction to operators, assistants and trainees
+O|To prepare and plan the manufacturing of machinery, so that production plans, material needs and output records can be relied on.
+D|Determine and schedule production and assembly steps
+D|Communicate production plan
+D|Manage personnel, machinery and equipment in order to optimise production results, in accordance with the policies and plans of the company
+D|Analyse production processes leading toward improvement
+D|Oversee production processes and prepare all the resources needed to maintain an efficient and continuous flow of production
+D|Report on production results
+S|Assess the risks of site traffic and work stress and apply isolation, permits and protective equipment
+S|Keep people and moving equipment apart in yards, docks and aisles
+S|Take part in risk assessments and share lessons from incidents while managing resources
+Q|Verify results against bill of materials, stock figures and capacity
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Use calibrated tools and current instructions when overseeing production requirements
+V|Coordinate operational activities
+V|Deliver production plans, material needs and output records to the agreed plan
+V|Plan planning manufacturing processes with those who depend on the result
+C|Control stock holding, overtime and changeover cost in every job
+C|Cut freight, storage and damage cost per unit moved
+C|Record time and materials used in analysing production processes for improvement to the right cost centre
+E|Find the causes of shortages, plan changes and idle machines and remove them
+E|Combine loads and avoid handling goods twice
+E|Standardize the best way of planning manufacturing processes
+P|Plan the working schedule of a group of people in order to meet all time and quality requirements
+P|Liaise with managers
+P|Give clear technical guidance to production, stores, sales and purchasing
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+N|Control environmental aspects of the work, with attention to batch sizes that cut waste and energy
+N|Reduce empty distance, packaging and fuel per load
+N|Choose methods and materials for reporting on production results that last longer and waste less
+G|Maintain records of the progress of the work including time, defects, malfunctions, etc.
+G|Work to the codes, permits and procedures that govern planning manufacturing processes
+G|Match every movement of goods with a document on the same day
+W|Keep certificates and technical knowledge of managing resources current
+W|Read new instructions before analysing production processes for improvement with changed equipment or methods
+K|Plan followed and orders finished on date
+K|Safety steps completed and recorded
+K|Work accepted the first time
+=4322-002|TEC|SUPP|1324-087;1321-022|4322-004;2141-011;3122-002;4311-003|~No direct reports, gives technical direction to operators, assistants and trainees
+O|To plan production, materials and capacity, so that production plans, material needs and output records can be relied on.
+D|Schedule orders on lines by capacity
+D|Check material availability before release
+D|Replan after breakdown or urgent order
+D|Communicate production plan
+D|Schedule regular machine maintenance
+D|Support management of raw materials
+S|Assess the risks of site traffic and work stress and apply isolation, permits and protective equipment
+S|Keep people and moving equipment apart in yards, docks and aisles
+S|Take part in risk assessments and share lessons from incidents while checking material availability before release
+Q|Verify results against bill of materials, stock figures and capacity
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Use calibrated tools and current instructions when scheduling orders on lines by capacity
+V|Track plan followed and orders finished on date and explain gaps
+V|Have parts, data and access ready before scheduling orders on lines by capacity starts
+V|Deliver production plans, material needs and output records to the agreed plan
+C|Control stock holding, overtime and changeover cost in every job
+C|Cut freight, storage and damage cost per unit moved
+C|Record time and materials used in scheduling orders on lines by capacity to the right cost centre
+E|Find the causes of shortages, plan changes and idle machines and remove them
+E|Combine loads and avoid handling goods twice
+E|Standardize the best way of scheduling orders on lines by capacity
+P|Give clear technical guidance to production, stores, sales and purchasing
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Coach trainees and assistants in scheduling orders on lines by capacity
+N|Control environmental aspects of the work, with attention to batch sizes that cut waste and energy
+N|Reduce empty distance, packaging and fuel per load
+N|Choose methods and materials for scheduling orders on lines by capacity that last longer and waste less
+G|Keep records that another person can check and repeat
+G|Match every movement of goods with a document on the same day
+G|Work to the codes, permits and procedures that govern scheduling orders on lines by capacity
+W|Learn from manufacturers, standards and past failures
+W|Read new instructions before replaning after breakdown or urgent order with changed equipment or methods
+K|Plan followed and orders finished on date
+K|Cost and time against the job plan
+K|Safety steps completed and recorded
+=4322-003|CLR|SUPP|1321-022;1324-087|4321-008;4321-009;4321-007;4322-002|~No direct reports, guides new clerks and temporary staff
+O|To record output, downtime and waste, so that production, stores, sales and purchasing get accurate and timely service.
+D|Record output, stops and waste
+D|Check counts against machine data
+D|Prepare shift and daily reports
+D|Report on production results
+D|Oversee production requirements
+D|Analyse production processes for improvement
+S|Keep the workplace free of site traffic and work stress, and report what cannot be corrected at once
+S|Keep people and moving equipment apart in yards, docks and aisles
+S|Set up desk, screen and seating to prevent strain while recording output, stops and waste
+Q|Check entries and documents against bill of materials, stock figures and capacity before release
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Keep a consistent format and complete information when recording output, stops and waste
+V|Provide production plans, material needs and output records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in preparing shift and daily reports
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of stock holding, overtime and changeover cost
+C|Cut freight, storage and damage cost per unit moved
+C|Check amounts, quantities and approvals before recording output, stops and waste
+E|Reduce shortages, plan changes and idle machines
+E|Combine loads and avoid handling goods twice
+E|Use templates, shortcuts and system functions when recording output, stops and waste
+P|Serve production, stores, sales and purchasing politely and promptly
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Keep colleagues informed so that nobody has to ask twice about recording output, stops and waste
+N|Support greener working habits, with attention to batch sizes that cut waste and energy
+N|Reduce empty distance, packaging and fuel per load
+N|Print, travel and order supplies only when needed
+G|Protect personal and confidential information
+G|Match every movement of goods with a document on the same day
+G|Follow approval limits and report irregularities in recording output, stops and waste
+W|Keep skills in office systems and checking counts against machine data current
+W|Learn the work of a colleague to give cover
+K|Plan followed and orders finished on date
+K|Backlog at the end of the day
+K|Response time to production, stores, sales and purchasing
+=4322-004|PRO|SUPP|1324-087;1321-022|4322-002;3122-002;2141-011;3323-010|~No direct reports, guides assistants, juniors and project members
+O|To forecast sales for planning, giving sound advice and results that can be used by production, stores, sales and purchasing.
+D|Forecast sales by product and region
+D|Agree the plan with sales and operations
+D|Measure forecast error and correct it
+S|Identify and reduce the risks of site traffic and work stress in own work and advice
+S|Keep people and moving equipment apart in yards, docks and aisles
+S|Build safety and wellbeing into forecasting sales by product and region
+Q|Apply bill of materials, stock figures and capacity to every piece of work
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Review assumptions, data and sources before forecasting sales by product and region
+V|Deliver production plans, material needs and output records at the agreed time and level of detail
+V|Agree scope, dates and responsibilities before measuring forecast error
+V|Rank requests by value and urgency and keep requesters informed
+C|Manage stock holding, overtime and changeover cost within the approved limits
+C|Cut freight, storage and damage cost per unit moved
+C|Show the money value of recommendations, with clear assumptions
+E|Remove shortages, plan changes and idle machines from own work and from the process
+E|Combine loads and avoid handling goods twice
+E|Build on proven methods and past results when forecasting sales by product and region
+P|Give production, stores, sales and purchasing early and honest answers, including bad news
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Explain complex points of forecasting sales by product and region in plain words
+N|Consider long-term environmental and social effects, with attention to batch sizes that cut waste and energy
+N|Reduce empty distance, packaging and fuel per load
+N|Use reliable facts in any claim about sustainability
+G|Work within own competence and refer when limits are reached
+G|Match every movement of goods with a document on the same day
+G|Respect intellectual property, licences and sources used in agreeing the plan with sales and operations
+W|Follow standards and publications on bill of materials, stock figures and capacity
+W|Share lessons from measuring forecast error with the wider team
+K|Plan followed and orders finished on date
+K|Advice or solutions put into use
+K|Satisfaction of production, stores, sales and purchasing
+=4323-001|CLR|TRAN|1324-003;1324-093|4323-019;4323-011;4323-002;4323-022|~No direct reports, guides new clerks and temporary staff
+O|To direct and coordinate air transport terminal cargo and ramp activities, so that decisions rest on correct information.
+D|Plan a series of logistical procedures for cargo operations staff
+D|Conduct quality checks on cargo before loading commences of all aircraft
+D|Supervise and enforce procedures for security purposes in warehouse operations
+D|Manage warehouse operations such as delivering orders and maintaining stock
+D|Manage warehouse inventory and control storage and movement of warehouse goods
+D|Supervise unloading processes for equipment, cargo, goods and other items
+D|Operate devices, machinery, and equipment designed for scientific measurement
+S|Solve mathematical problems to achieve safe navigation
+S|Comply with airport safety procedures, policies and legislation to ensure a safe working environment for all employees, and to ensure the safety of passengers
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+Q|Keep a consistent format and complete information when planning procedures for cargo operations
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in monitoring security procedures in warehouse operations
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before planning procedures for cargo operations
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Use templates, shortcuts and system functions when managing warehouse operations
+P|Supervise the process of loading equipment, cargo, goods and other Items
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Print, travel and order supplies only when needed
+G|Operate systems for recording product, packaging, and order information in specific formats and types of record
+G|Apply airport standards and regulations
+G|Keep files traceable, complete and within retention rules
+G|Carry valid licences and complete trip, load and defect records
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and planning procedures for cargo operations current
+W|Keep knowledge current in aircraft cargo capacity, cargo industry and warehouse operations
+K|Departures on time and loads complete
+K|Records found complete at audit
+K|Errors found after release
+=4323-002|CLR|TRAN|1324-093;1324-003|4323-023;4323-001;4323-015;7231-011|~No direct reports, guides new clerks and temporary staff
+O|To authorise, regulate, and control commercial airline flights according to governmental and company regulations, so that decisions rest on correct information.
+D|Compose and disseminate flight information to others within the company
+D|Calculate total aircraft weight, taking into account luggage, cargo, passengers, crew and fuel
+D|Develop a flight plan which details the flight altitude, route to be followed,and amount of fuel required using different sources of information
+D|Consider weather conditions in flight decisions
+D|Prepare and sign the dispatch release, an official document providing authorisation for the flight to depart
+D|Prepare and file regular NOTAM briefings in the information system used by pilots
+D|Select and use ICT systems for a variety of complex tasks in order to meet a variety of needs
+S|Assist aircraft pilot during emergency situations and emergency landing procedures
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+Q|Ensure accuracy of aeronautical data
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in disseminating flight information
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before preparing flight dispatch release
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Use templates, shortcuts and system functions when calculating aircraft weight
+P|Work in an aviation team
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Print, travel and order supplies only when needed
+G|Apply airport standards and regulations
+G|Keep files traceable, complete and within retention rules
+G|Carry valid licences and complete trip, load and defect records
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and preparing flight dispatch release current
+W|Keep knowledge current in air traffic control operations, airport planning and aviation meteorology
+K|Departures on time and loads complete
+K|Backlog at the end of the day
+K|Response time to drivers, warehouses, customers and port or rail staff
+=4323-003|SUV|TRAN|1324-093;1324-003|4323-004;3122-031;3122-012|4323-011;4323-001;4323-019;4323-009
+O|To monitor the flow of baggage in airports to ensure baggage makes connections and arrives at the destinations in a timely manner, turning plans into dependable daily results through people.
+D|Assess the day-to-day service quality delivered by the different departments of an air transport operator to its customers
+D|Monitor passenger flow through the screening checkpoint and facilitate the orderly and efficient processing of passengers
+D|Ensure efficient baggage handling
+D|Monitor security measures
+D|Supervise transfer of luggage
+D|Compose comprehensive reports on airport security incidents, such as the detaining od unruly travellers, confiscation of luggage items, or damaging of airport property
+S|Transfer cargo and luggage to gates, airlines and to passengers in a timely and safe manner
+S|Comply with airport safety procedures, policies and legislation to ensure a safe working environment for all employees, and to ensure the safety of passengers
+S|Brief the team on vehicle movement, driver fatigue and dangerous goods before each shift or job
+S|Rest enough, stay sober and never use a phone while in control
+Q|Verify the work of the team against load plan, permits and delivery papers
+Q|Protect passengers and cargo from harm and damage
+Q|Coach team members whose results in supervising transfer of luggage vary from the method
+V|Follow departures on time and loads complete during the shift and act on gaps the same day
+V|Agree priorities with planning and the next department before monitoring airport service performance
+V|Hand over open work, problems and promises clearly at the end of the shift
+C|Control fuel, detention, overtime and hire for the shift or team
+C|Save fuel, tyres and brakes through smooth operation
+C|Plan supervising transfer of luggage so that overtime and rush orders are the exception
+E|Lead the team in reducing empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Keep standard work for conducting airport security screening current and visible
+P|Lead, coach and motivate the team in work with drivers, warehouses, customers and port or rail staff
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Recognize good work in supervising transfer of luggage and deal with poor performance early
+N|Make the team aware of environmental duties, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Check waste sorting, spill kits and resource use while conducting airport security screening
+G|Ensure compliance with airport security measures prior to the boarding of planes
+G|Work and complete tasks as scheduled
+G|Apply rules fairly to everyone in the team
+G|Carry valid licences and complete trip, load and defect records
+L|Turn department goals into daily targets for scheduled vehicles, loads and dispatch papers
+L|Spot risks to the plan early and agree a fallback
+L|Stay informed on airport terminal standards and airport safety regulations
+K|Departures on time and loads complete
+K|Attendance, turnover and skills cover
+K|Overtime and material use against the standard
+=4323-004|SUV|TRAN|1324-093;1324-003|4323-003;3122-031;3122-012|4323-006;4323-017;8331-001;4323-002
+O|To coordinate vehicle movements, routes and drivers, and may supervise loading, unloading, and checking of baggage or express shipped by bus, turning plans into dependable daily results through people.
+D|Supervise the work of others and effectively coordinate the completion of regularly assigned bus routes via various check-in systems
+D|Match types of vehicles to transport routes, taking into consideration service frequency, peak transport times, service area covered, and road conditions
+D|Monitor drivers
+D|Monitor condition of local roads
+D|Prepare routes through the addition or subtraction of routes, making changes to route frequency, and changing the service span of routes
+D|Schedule and dispatch drivers, working equipment and service vehicles to desired locations as requested by customers
+D|Communicate transparent instructions
+S|Investigate road vehicle accidents and conduct post-accident debriefing conferences
+S|Brief the team on vehicle movement, driver fatigue and dangerous goods before each shift or job
+S|Rest enough, stay sober and never use a phone while in control
+Q|Verify the work of the team against load plan, permits and delivery papers
+Q|Protect passengers and cargo from harm and damage
+Q|Coach team members whose results in monitoring drivers vary from the method
+V|Develop the schedule including procedures, appointments and working hours
+V|Assign people and work each day to deliver scheduled vehicles, loads and dispatch papers
+V|Agree priorities with planning and the next department before preparing transportation routes
+C|Control fuel, detention, overtime and hire for the shift or team
+C|Save fuel, tyres and brakes through smooth operation
+C|Plan matching vehicles with routes so that overtime and rush orders are the exception
+E|Lead the team in reducing empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Keep standard work for preparing transportation routes current and visible
+P|Oversee embarking and disembarking of travellers
+P|Lead, coach and motivate the team in work with drivers, warehouses, customers and port or rail staff
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Make the team aware of environmental duties, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Check waste sorting, spill kits and resource use while monitoring condition of local roads
+G|Comply with all official city policies and procedures in the operation of trolley buses in urban areas
+G|Read and comprehend job-related reports, analyse the content of reports and apply findings to daily work operations
+G|Make sure that instructions, permits and records of preparing transportation routes are current and signed
+G|Carry valid licences and complete trip, load and defect records
+L|Turn department goals into daily targets for scheduled vehicles, loads and dispatch papers
+L|Decide within own limits and escalate the rest with a proposal
+L|Stay informed on geographical routes, national road network and road transport legislation
+K|Departures on time and loads complete
+K|Reject, rework or complaint rate of the team
+K|Attendance, turnover and skills cover
+=4323-005|CLR|SAFE|1324-003;1324-093|4323-022;4323-009;4323-014;2423-003|~No direct reports, guides new clerks and temporary staff
+O|To inspect and make transport recommendations in line with the European regulations regarding the transport of dangerous goods, keeping records complete, secure and easy to trace.
+D|Ensure that a vehicle about to transport dangerous materials complies with safety and legal regulations
+D|Review and complete all required documentation relating to the transportation of dangerous materials
+D|Ensure appropriate packaging of dangerous goods
+D|Adapt communication style to that of the recipient of the message in order to create a rapport
+D|Recognise the hazards of dangerous goods
+D|Provide advice to individuals, groups or organisation on safety measures applicable for a specific activity or in a specific location
+S|Provide instruction on the possible causes of accidents or sources of danger and explain the protective measures that should be taken to guarantee health and safety
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Prefer removal of a hazard to reliance on protective equipment
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Verify on site that closed actions really work
+Q|Keep a consistent format and complete information when adapting communication style according to recipient
+V|Oversee import transportation operations
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in advising on safety measures
+C|Keep track of fuel, detention, overtime and hire
+C|Show the cost of incidents avoided and of controls proposed
+C|Check amounts, quantities and approvals before ensuring appropriate packaging of dangerous goods
+E|Reduce empty runs, waiting and wrong loads
+E|Focus inspections on the highest risks and repeated causes
+E|Use templates, shortcuts and system functions when advising on safety measures
+P|Liaise with fellow colleagues to ensure common understanding on work related affairs and agree on the necessary compromises the parties might need to face
+P|Cooperate with colleagues in order to ensure that operations run effectively
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Involve workers in finding hazards and choosing controls
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Prevent pollution at the source and be ready for spills
+N|Print, travel and order supplies only when needed
+G|Carry out transport services according to accepted principles of right and wrong
+G|Display results, statistics and conclusions to an audience in a transparent and straightforward way
+G|Follow approval limits and report irregularities in advising on safety measures
+G|Report notifiable events to the authority on time
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and ensuring appropriate packaging of dangerous goods current
+W|Keep knowledge current in laws on the transportation of dangerous goods, handling of dangerous goods and transportation methods
+K|Departures on time and loads complete
+K|Response time to drivers, warehouses, customers and port or rail staff
+K|Records found complete at audit
+=4323-006|CLR|TRAN|1324-093;1324-003|4323-002;4323-023;4323-017;3257-011|~No direct reports, guides new clerks and temporary staff
+O|To receive and transmit reliable messages, track vehicles and equipment, and record other important information, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+D|Monitor the operations of the vehicle fleet
+D|Manage the existing fleet, its availability and carrying capacity in order to schedule itineraries
+D|Manage the operational performance of truck drivers
+D|Work in a water transport team
+D|Prepare routes through the addition or subtraction of routes, making changes to route frequency, and changing the service span of routes
+D|Schedule and dispatch drivers, working equipment and service vehicles to desired locations as requested by customers
+D|Communicate transparent instructions
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+S|Set up desk, screen and seating to prevent strain while managing fleet capacity
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+Q|Keep a consistent format and complete information when preparing transportation routes
+V|Manage dispatch software systems to execute tasks such as work order generation, route planning, and other activities
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in monitoring vehicle fleet operations
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before working in a water transport team
+E|Collect information from a vessel's management software and cross reference it to analyse the data from different points of view and inform decision-making
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+P|Supervise and observe the behaviour of employees
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Apply transport industry management concepts in order to improve transportation processes, reduce waste, increase efficiency, and improve schedule preparation
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+G|Organise and classify records of prepared reports and correspondence related to the performed work and progress records of tasks
+G|Keep files traceable, complete and within retention rules
+G|Carry valid licences and complete trip, load and defect records
+W|Keep skills in office systems and monitoring vehicle fleet operations current
+W|Learn the work of a colleague to give cover
+W|Keep knowledge current in road transport legislation, freight transport methods and geographic areas
+K|Departures on time and loads complete
+K|Response time to drivers, warehouses, customers and port or rail staff
+K|Records found complete at audit
+=4323-007|CLR|TRAN|1324-093;1324-003|4323-008;4323-016;4323-019;3257-011|~No direct reports, guides new clerks and temporary staff
+O|To track and control the flow of natural gas between pipelines and the distribution system, compliant with schedules and demands, so that decisions rest on correct information.
+D|Develop gas distribution schedule
+D|Monitor the operations of a gas distribution facility and gas distribution systems in order to ensure that the distribution goals are met, and the gas supply demands are met
+D|Adapt energy distribution schedules
+D|Supervise gas distribution operations
+D|Perform follow-up activities related to the plan, the distribution schedule, and the service yielded by the pipeline infrastructure
+D|Implement regular maintenance and safety programmes relating to all aspects of fuel distribution facility operations
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+S|Set up desk, screen and seating to prevent strain while ensuring maintenance of fuel distribution facilities
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+Q|Keep a consistent format and complete information when adapting energy distribution schedules
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in performing follow-up on pipeline route services
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before adapting energy distribution schedules
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Use templates, shortcuts and system functions when ensuring maintenance of fuel distribution facilities
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Keep colleagues informed so that nobody has to ask twice about adapting energy distribution schedules
+N|Strive to mitigate the potential impact that pipelines and the goods transported in them can have on the environment
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+G|Compose forms on the findings of pumping system temperature and water level checks etc.
+G|Comply with pipeline transport regulations
+G|Keep files traceable, complete and within retention rules
+G|Carry valid licences and complete trip, load and defect records
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and adapting energy distribution schedules current
+W|Keep knowledge current in gas consumption, fuel distribution systems and fuel gas
+K|Departures on time and loads complete
+K|Errors found after release
+K|Backlog at the end of the day
+=4323-008|CLR|TRAN|1324-093;1324-003|4323-007;4323-021;4323-022;7231-011|~No direct reports, guides new clerks and temporary staff
+O|To transport energy in the form of natural gas, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+D|Manage gas transmission system
+D|Perform follow-up activities related to the plan, the distribution schedule, and the service yielded by the pipeline infrastructure
+D|Analyse sufficient route possibilities for developing pipeline projects
+D|Detect flaws in pipeline infrastructure during construction or over the passage of time
+D|Comply with pipeline transport regulations
+D|Test pipeline infrastructure operations
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+S|Set up desk, screen and seating to prevent strain while analysing route possibilities in pipeline projects
+Q|Inspect pipelines
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in managing gas transmission system
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before complying with pipeline transport regulations
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Use templates, shortcuts and system functions when performing follow-up on pipeline route services
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Keep colleagues informed so that nobody has to ask twice about complying with pipeline transport regulations
+N|Ensure compliance with environmental legislation
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+G|Control of the flow of substances such as gases, chemicals, oils, and other materials transported via pipelines and pump stations
+G|Ensure that the regulations for pipeline operations are met
+G|Protect personal and confidential information
+G|Carry valid licences and complete trip, load and defect records
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and complying with pipeline transport regulations current
+W|Keep knowledge current in gas market, fuel gas and types of pipelines
+K|Departures on time and loads complete
+K|Backlog at the end of the day
+K|Response time to drivers, warehouses, customers and port or rail staff
+=4323-009|CLR|TRAN|1324-003;1324-093|4323-016;4323-019;4323-011;4323-022|~No direct reports, guides new clerks and temporary staff
+O|To envision all the activities required for a successful moving, so that decisions rest on correct information.
+D|Select the appropriate tools and equipment required to successfully move objects
+D|Assess the number of workers and types of equipment needed to load or unload freight
+D|Determine freight loading sequence aiming to increase the efficiency of operations
+D|Design procedures for the relocation of specific goods
+D|Analyse goods to be relocated and their moving requirements
+D|Operate communication devices in order to interact with customers, colleagues, and others
+D|Ensure that goods are labeled with all necessary labeling information regarding the product
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+S|Set up desk, screen and seating to prevent strain while determining cargo loading sequence
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+Q|Keep a consistent format and complete information when designing procedures for the relocation of specific goods
+V|Handle the delivery and assemble the furniture and other goods, according to customer's needs and preferences
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in preparing resources for loading activities
+C|Keep an inventory of tools utilised in the provision of services
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Use templates, shortcuts and system functions when selecting equipment required for moving activities
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Keep colleagues informed so that nobody has to ask twice about analysing requirements for moving goods
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Print, travel and order supplies only when needed
+G|Keep files traceable, complete and within retention rules
+G|Carry valid licences and complete trip, load and defect records
+G|Follow approval limits and report irregularities in analysing requirements for moving goods
+W|Keep skills in office systems and using communication devices current
+W|Learn the work of a colleague to give cover
+W|Keep knowledge current in hazards associated with loading dangerous goods, types of packaging materials and transportation methods
+K|Departures on time and loads complete
+K|Errors found after release
+K|Backlog at the end of the day
+=4323-010|MGT|TRAN|1219-017;1120-004|1211-006;1212-002|4323-004;4323-007;4323-008;4323-011
+O|To oversee the day-to-day operational aspects of transporting goods via pipeline infrastructures, and be accountable for people, cost, quality and results of the area.
+D|Perform follow-up activities related to the plan, the distribution schedule, and the service yielded by the pipeline infrastructure
+D|Analyse sufficient route possibilities for developing pipeline projects
+D|Perform surveys of different kinds of sites, such as inland or maritime site, for the planning and construction of pipeline infrastructure
+D|Consult geological maps and data and analyse aerial photographs
+D|Test pipeline infrastructure operations
+D|Set the priorities for the performance of activities in pipeline networks
+S|Adhere to OHSAS 18001
+S|Develop contingency plans for emergencies
+S|Own the safety plan of the area and its controls for vehicle movement, driver fatigue and dangerous goods
+S|Expect teams to rest enough, stay sober and never use a phone while in control
+Q|Set and review standards for the area: load plan, permits and delivery papers
+Q|Expect teams to protect passengers and cargo from harm and damage
+Q|Make quality a condition for every release, hand-over and payment
+V|Deliver scheduled vehicles, loads and dispatch papers in full and on time
+V|Review departures on time and loads complete with the team and remove obstacles
+V|Turn yearly targets into monthly, weekly and daily plans that every team understands
+C|Prepare and control the budget for fuel, detention, overtime and hire
+C|Expect teams to save fuel, tyres and brakes through smooth operation
+C|Explain differences between plan and actual each month and correct them
+E|Collect and analyse samples of surface water and groundwater to analyse them
+E|Set improvement goals to cut empty runs, waiting and wrong loads
+E|Support teams to use the best route and reduce waiting time
+P|Manage employees and subordinates, working in a team or individually, to maximise their performance and contribution
+P|Build strong working relations with drivers, warehouses, customers and port or rail staff
+P|Expect teams to be courteous to passengers, crew and other road, rail, sea or air users
+N|Strive to mitigate the potential impact that pipelines and the goods transported in them can have on the environment
+N|Set and follow environmental targets, with attention to fuel use, idling and route length
+N|Expect teams to avoid idling and report smoke, leaks and spills
+G|Ensure that the regulations for pipeline operations are met
+G|Keep the area compliant with law, standards and internal policy
+G|Expect teams to carry valid licences and complete trip, load and defect records
+L|Set the direction and priorities for scheduled vehicles, loads and dispatch papers
+L|Advise senior management on needs, options and consequences of advising on archaeological sites
+L|Stay informed on types of pipelines
+K|Departures on time and loads complete
+K|Staff engagement and turnover
+K|Complaints and audit findings closed
+=4323-011|CLR|TRAN|1324-003;1324-093|4323-020;4323-019;4323-001;4323-022|~No direct reports, guides new clerks and temporary staff
+O|To manage operations of traffic division for port authorities, keeping records complete, secure and easy to trace.
+D|Execute port strategy in order to gain sufficient revenue and provide optimal customer service
+D|Manage all improvement procedures in port operations, including their development and implementation
+D|Load cargo onto ships
+D|Anticipate port logistics according to vessel departure and arrival
+D|Operate telephone and radio systems, and more complex communication systems used in inland waterway ports, in the coordination of port operations
+D|Manage and oversee the safe and punctual loading and unloading of cargo from vessels in port
+D|Prepare resources and activities to execute installation maintenance, according to budget needs
+S|Conduct full-scale emergency plan exercises
+S|Apply and supervise measures and regulations concerning security and safety in order to maintain a safe environment in the workplace
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+Q|Keep a consistent format and complete information when managing port operations improvement procedures
+V|Coordinate cargo shipments in and out of dock
+V|Develop, manage, and coordinate the itinerary of vessels worldwide together with other stakeholders
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in anticipating logistics requirements for port operations
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before managing port operations
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Use templates, shortcuts and system functions when anticipating logistics requirements for port operations
+P|Communicate and cooperate with port users such as shipping agents, freight customers and port managers
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Print, travel and order supplies only when needed
+G|Enforce compliance with regulations in harbours and sea ports
+G|Apply procedures to ensure cargo complies with customs regulations
+G|Protect personal and confidential information
+G|Carry valid licences and complete trip, load and defect records
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and managing port operations current
+W|Keep knowledge current in port regulation, commodities in maritime transportation and customs regulations for passengers
+K|Departures on time and loads complete
+K|Response time to drivers, warehouses, customers and port or rail staff
+K|Records found complete at audit
+=4323-012|CLR|SUPP|1324-003;1324-007|4323-013;4323-009;4323-019;3323-010|~No direct reports, guides new clerks and temporary staff
+O|To manage shipments by rail including or excluding other transport modes, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+D|Provide solutions and settlements for all issues related to product shipment
+D|Manage shipment risks
+D|Prepare product for shipment as scheduled
+D|Monitor the progress of payments made for shipping products
+D|Negotiate logistics services
+D|Check bills, purchase orders and other documentation in order to verify the correct shipment of goods
+D|Operate railway communication systems
+S|Comply with railway safety standards
+S|Enforce railway safety regulations
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Keep people and moving equipment apart in yards, docks and aisles
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Keep a consistent format and complete information when handling shipment documentation
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in managing shipment risks
+V|Sort work by urgency each day and clear the backlog
+C|Identify and analyse transportation costs, service levels and availability of equipment
+C|Keep track of fuel, detention, overtime and hire
+C|Cut freight, storage and damage cost per unit moved
+E|Reduce empty runs, waiting and wrong loads
+E|Combine loads and avoid handling goods twice
+E|Use templates, shortcuts and system functions when managing shipment risks
+P|Work in a logistics team
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+N|Apply transport industry management concepts in order to improve transportation processes, reduce waste, increase efficiency, and improve schedule preparation
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Reduce empty distance, packaging and fuel per load
+G|Ensure compliance with shipment laws, regulations and policies
+G|Follow approval limits and report irregularities in resolving shipment issues
+G|Match every movement of goods with a document on the same day
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and keeping track of shipment payments current
+W|Keep knowledge current in multimodal transport logistics, markets for modes of transport and health and safety measures in transportation
+K|Departures on time and loads complete
+K|Response time to drivers, warehouses, customers and port or rail staff
+K|Records found complete at audit
+=4323-013|CLR|TRAN|1324-093;1324-003|4323-018;8312-002;4323-023;7231-011|~No direct reports, guides new clerks and temporary staff
+O|To operate signals and points that help make sure trains run safely and on time, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+D|Operate train integrated electronic control centre
+D|Work with high tech LED-based signal boxes
+D|Test, operate, and maintain railway signalling equipment such as power switches and grade crossing warning devices
+D|Interpret data generated in control rooms in railway stations
+D|Oversee all operations in a defined area, as part of a team that manages operational safety and train services for a specific geographical location
+D|Operate train signals to indicate whether or not train drivers may proceed
+D|Operate railway communication systems
+S|React quickly, calmly, and safely to unexpected situations
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+Q|Test railway signalling equipment
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in operating train integrated electronic control centre
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before overseeing operational safety on trains
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Use templates, shortcuts and system functions when operating LED-based panel signal boxes
+P|Check the daily train plan and oversee operations according to the trains running in a specific area
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Print, travel and order supplies only when needed
+G|Keep digital records of railway activities, such as the coordination and direction of railway traffic, issuing of permits and authorisations, and general traffic monitoring
+G|Follow approval limits and report irregularities in operating LED-based panel signal boxes
+G|Carry valid licences and complete trip, load and defect records
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and overseeing operational safety on trains current
+W|Keep knowledge current in modern power signalling systems, signal boxes and signal box parts
+K|Departures on time and loads complete
+K|Backlog at the end of the day
+K|Response time to drivers, warehouses, customers and port or rail staff
+=4323-014|CLR|MAIN|3122-031;7231-009|4323-019;7231-010;4323-009;3122-012|~No direct reports, guides new clerks and temporary staff
+O|To take responsibility for the effective execution of all maintenance work control processes of vehicles for urban transport, and for the efficient and effective use of planning and scheduling of all resources to conduct maintenance activities, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+D|Establish communication between maintenance and operations planning departments
+D|Maintain the availability of spare parts for vehicles available in order to reduce the amount of time vehicles spend under repair
+D|Distribute information resources such as drawings, diagrams, and sketches that describe in detail the technical characteristics of vehicles
+D|Gather and process technical information documents such as vendor manuals
+D|Interpret customers' descriptions of vehicle problems
+D|Schedule tasks based on incoming work
+D|Identify problems with servers, desktops, printers, networks, and remote access, and perform actions which solve the problems
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Set up desk, screen and seating to prevent strain while maintaining vehicle spare parts
+Q|Assess the necessary work hours, equipment, and skills required to successfully complete a task
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Test equipment after repair and hand it over with the operator
+V|Develop the schedule including procedures, appointments and working hours
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in programming work according to incoming orders
+C|Keep track of fuel, detention, overtime and hire
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Check amounts, quantities and approvals before distributing technical information on operation of vehicles
+E|Reduce empty runs, waiting and wrong loads
+E|Remove the root cause so that the same failure does not return
+E|Use templates, shortcuts and system functions when programming work according to incoming orders
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Teach operators basic care and early signs of failure
+P|Keep colleagues informed so that nobody has to ask twice about distributing technical information on operation of vehicles
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Print, travel and order supplies only when needed
+G|Work and complete tasks as scheduled
+G|Protect personal and confidential information
+G|Close work orders with cause, time, parts and readings
+W|Keep skills in office systems and distributing technical information on operation of vehicles current
+W|Learn the work of a colleague to give cover
+W|Keep knowledge current in electrical systems used in transportation, electronics principles and mechanical components of vehicles
+K|Departures on time and loads complete
+K|Response time to drivers, warehouses, customers and port or rail staff
+K|Records found complete at audit
+=4323-015|CLR|TRAN|1324-093;1324-003|4323-011;4323-016;4323-023;7231-011|~No direct reports, guides new clerks and temporary staff
+O|To coordinate ships entering or leaving port, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+D|Control and monitor validity of the ship's certificate and other official documents to be carried on board
+D|Measure ships to identify cargo hold and storage capacities
+D|Write and manage dock records in which all information about ships entering and leaving docks is registered
+D|Provide skippers or captains with accurate and timely information on all vessel movements and relevant river or sea information accordingly
+D|Review ship documentation related to cargo shipping permits, public health information, crew members and activities, and other compliance regulation
+D|Gather information about the current trends in maritime transportation technology and stay up-to-date with the latest findings in the field
+D|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones
+S|Safely guide a ship into a dock and anchor it
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+Q|Keep a consistent format and complete information when measuring ship tonnage
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in providing accurate information on water routes
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before measuring ship tonnage
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Use templates, shortcuts and system functions when reviewing ship documentation
+P|Communicate and cooperate with port users such as shipping agents, freight customers and port managers
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Choose digital records where the rules allow it
+G|Prepare and process official documents for international shipping
+G|Protect personal and confidential information
+G|Carry valid licences and complete trip, load and defect records
+W|Keep skills in office systems and monitoring the validity of ship certificates current
+W|Learn the work of a colleague to give cover
+W|Keep knowledge current in dock operations, international tariffs and vessel traffic services
+K|Departures on time and loads complete
+K|Errors found after release
+K|Backlog at the end of the day
+=4323-016|CLR|TRAN|1324-093;1324-003|4323-019;4323-020;4323-001;4323-022|~No direct reports, guides new clerks and temporary staff
+O|To manage the performance of a vessel, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+D|Determine the weight of cargo on tanker ships and cargo vessels
+D|Handle requests of port users and customers in the field of containers, shipping arrangements or cargo
+D|Implement cost-effective cargo handling strategies on ships
+D|Develop cargo discharge plan and monitor the performance of the cranes that offload cargo from the vessel
+D|Maintain a written records of events during a ship or aeroplane voyage
+D|Minimise crane operations, additional crane movements, or 're-stows' by effectively planning the organisations of containers in vessels
+D|Develop a total journey scenario using equipment and specialised software
+S|Manage and maintain safety standards and procedures in the field of inland water transport
+S|Monitor and ensure the safe and secure loading of materials and goods, as specified in the stowage plan
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+Q|Measure ships to identify cargo hold and storage capacities
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+V|Take action on the goals and procedures defined at a strategic level in order to mobilise resources and pursue the established strategies
+V|Plan mobility and transport for different departments, in order to obtain the best possible movement of equipment and materials
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in calculating the amount of cargo on a vessel
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before monitoring the discharge of cargo
+E|Provide a snapshot of ship operations and the manner in which systems are operated and maintained
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+P|Supervise unloading processes for equipment, cargo, goods and other items
+P|Supervise the process of loading equipment, cargo, goods and other Items
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Print, travel and order supplies only when needed
+G|Apply regulations on cargo transport operations
+G|Prepare and process official documents for international shipping
+G|Keep files traceable, complete and within retention rules
+G|Carry valid licences and complete trip, load and defect records
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and implementing cost-effective cargo handling strategies on ships current
+W|Keep knowledge current in cargo industry, maritime telecommunications and international Maritime Organisation conventions
+K|Departures on time and loads complete
+K|Errors found after release
+K|Backlog at the end of the day
+=4323-017|CLR|TRAN|1324-093;1324-003|4323-023;8322-007;4323-018;7231-011|~No direct reports, guides new clerks and temporary staff
+O|To take bookings, dispatch vehicles, and are responsible for coordinating drivers while maintaining customer liaison, so that decisions rest on correct information.
+D|Use codes whenever possible to limit the use of conversational language in order to increase productivity
+D|Assign taxi fares according to the request order
+D|Log the time and number of each cab as they check in onto the dispatch sheet
+D|Operate radio dispatching systems for taxi driving activities
+D|Monitor drivers
+D|Control the plans and schedules for organising taxi operations in urban areas
+D|Match types of vehicles to transport routes, taking into consideration service frequency, peak transport times, service area covered, and road conditions
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+S|Set up desk, screen and seating to prevent strain while using codes to communicate with taxi drivers
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+Q|Keep a consistent format and complete information when operating radio dispatch systems for taxis
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in controlling taxi schedules
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before operating radio dispatch systems for taxis
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Use templates, shortcuts and system functions when using codes to communicate with taxi drivers
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Keep colleagues informed so that nobody has to ask twice about operating radio dispatch systems for taxis
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Print, travel and order supplies only when needed
+G|Follow up complaints or accident reports in order to take adequate measures to solve problems
+G|Protect personal and confidential information
+G|Carry valid licences and complete trip, load and defect records
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and monitoring drivers current
+W|Keep knowledge current in passenger transport regulations and road traffic laws
+K|Departures on time and loads complete
+K|Errors found after release
+K|Backlog at the end of the day
+=4323-018|CLR|TRAN|1324-093;1324-003|8331-003;4323-023;4323-017;7231-011|~No direct reports, guides new clerks and temporary staff
+O|To assign and manage tram vehicles and drivers for the transport of passengers, including records of distances covered and of repairs made, keeping records complete, secure and easy to trace.
+D|Ensure that a sufficient number of trams and lines are operational and schedules are executed as planned
+D|Ensure that the power supply to the overhead electric wires is maintained
+D|Operate tram controls and power switches with different operating systems
+D|Match types of vehicles to transport routes, taking into consideration service frequency, peak transport times, service area covered, and road conditions
+D|Cooperate with tram maintenance department to ensure that tram operations and inspections take place as scheduled
+D|Monitor tram services, ensuring that trams are running safely and at the scheduled frequency
+D|Deal with changing operational demands
+S|Ensure public safety and security
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+Q|Keep a consistent format and complete information when operating tram system monitoring equipment
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in ensuring tram system power supply
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before operating tram system monitoring equipment
+E|Analyse prospective improvements in journey efficiency through reduction of travel time by modifying itineraries and outlining alternatives
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Keep colleagues informed so that nobody has to ask twice about coordinating with tram maintenance department
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Print, travel and order supplies only when needed
+G|Apply tramway regulations
+G|Protect personal and confidential information
+G|Carry valid licences and complete trip, load and defect records
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and operating tram system monitoring equipment current
+W|Keep knowledge current in tram network, types of trams and mechanical composition of trams
+K|Departures on time and loads complete
+K|Backlog at the end of the day
+K|Response time to drivers, warehouses, customers and port or rail staff
+=4323-019|CLR|TRAN|1324-093;1324-003|4323-020;4323-011;4323-016;4323-022|~No direct reports, guides new clerks and temporary staff
+O|To manage chartered vessels' transit and performance optimizing the schedulers but also assessing the capabilities and the risks for vessels according to the different types of cargo, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+D|Manage vessel deck operations
+D|Determine the weight of cargo on tanker ships and cargo vessels
+D|Advise on tanker operations
+D|Plan a series of logistical procedures for cargo operations staff
+D|Manage a vessel fleet owned by a company
+D|Establish draft annual schedules and maintain the schedules of vessels as requirements change
+D|Work considering multiple time zones and plan activities depending on the voyage times and respective operating times of ports around the world
+S|Conduct on board safety inspections
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+Q|Inspect maritime activities and ensure that operations are performed correctly and in a timely fashion
+Q|Assess vessel capability utilising different methods and drawing on information from the deck crew
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+V|Develop, manage, and coordinate the itinerary of vessels worldwide together with other stakeholders
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in calculating the amount of cargo on a vessel
+C|Negotiate prices for cargo transport
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+E|Arrange the most efficient use of cargo space and vessel movement
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+P|Supervise unloading processes for equipment, cargo, goods and other items
+P|Supervise the process of loading equipment, cargo, goods and other Items
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Choose digital records where the rules allow it
+G|Apply regulations on cargo transport operations
+G|Provide information and advice on maritime laws, vessel registration, and safety regulations
+G|Follow approval limits and report irregularities in managing vessel fleet
+G|Carry valid licences and complete trip, load and defect records
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and managing vessel deck operations current
+W|Keep knowledge current in vessel traffic services, physical parts of the vessel and international Maritime Organisation conventions
+K|Departures on time and loads complete
+K|Records found complete at audit
+K|Errors found after release
+=4323-020|CLR|TRAN|1324-003;1324-093|4323-011;4323-019;4323-016;3257-011|~No direct reports, guides new clerks and temporary staff
+O|To manage the movements of a vessel in ports and waterways, so that decisions rest on correct information.
+D|Understand how particular types of ships are transport different kinds of cargo and operate on different shipping routes
+D|Manage all improvement procedures in port operations, including their development and implementation
+D|Operate telephone and radio systems, and more complex communication systems used in inland waterway ports, in the coordination of port operations
+D|Ensure correct handling of shipment cargo
+D|Arrange the most efficient use of cargo space and vessel movement
+D|Develop, manage, and coordinate the itinerary of vessels worldwide together with other stakeholders
+D|Load cargo onto ships
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+S|Set up desk, screen and seating to prevent strain while managing port operations improvement procedures
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+Q|Keep a consistent format and complete information when developing efficiency plans for maritime shipping
+V|Manage dispatch software systems to execute tasks such as work order generation, route planning, and other activities
+V|Coordinate cargo shipments in and out of dock
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in matching vessels to shipping routes
+C|Implement cost-effective cargo handling strategies on ships
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+E|Implement efficiency plans developed by managers in facilities
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+P|Verify the qualifications of a ship's crew and officers, in accordance with the regulatory requirements
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Print, travel and order supplies only when needed
+G|Enforce compliance with regulations in harbours and sea ports
+G|Protect personal and confidential information
+G|Carry valid licences and complete trip, load and defect records
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and managing port operations improvement procedures current
+W|Keep knowledge current in vessel traffic services, commodities in maritime transportation and maritime telecommunications
+K|Departures on time and loads complete
+K|Records found complete at audit
+K|Errors found after release
+=4323-021|CLR|TRAN|1324-093;1324-003|4323-013;4323-020;4323-019;7231-011|~No direct reports, guides new clerks and temporary staff
+O|To take responsibility for the operations of a bridge, so that decisions rest on correct information.
+D|Restrict bridge traffic
+D|Operate gates and barriers at level crossings according to messages and indications provided by signal boxes
+D|Inspect the area of the bridge to identify any possible external risk to its integrity
+D|Regulate the flow of traffic by using assigned hand signals, assisting travellers on the road, and aiding people to cross the street
+D|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety
+D|Write records of the repairs and maintenance interventions undertaken, of parts and materials used, and other repair facts
+S|Handle incidents, such as accidents, emergencies or theft in a appropriate manner according to the organisation's policies and regulations
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+Q|Keep a consistent format and complete information when operating barriers at level crossings
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in regulating traffic
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before operating barriers at level crossings
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Use templates, shortcuts and system functions when interpreting traffic signals
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Keep colleagues informed so that nobody has to ask twice about operating barriers at level crossings
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Print, travel and order supplies only when needed
+G|Keep files traceable, complete and within retention rules
+G|Carry valid licences and complete trip, load and defect records
+G|Follow approval limits and report irregularities in operating barriers at level crossings
+W|Keep skills in office systems and identifying external risks to bridge integrity current
+W|Ask for training when rules or systems change
+K|Departures on time and loads complete
+K|Records found complete at audit
+K|Errors found after release
+=4323-022|CLR|TRAN|1324-093;1324-003|4323-017;4321-009;4323-006;3257-011|~No direct reports, guides new clerks and temporary staff
+O|To organize loading and delivery of goods, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+D|Plan loads and dock times
+D|Check loading against orders
+D|Issue delivery papers and seals
+D|Read maps
+D|Communicate by telephone
+D|Communicate verbal instructions
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+S|Set up desk, screen and seating to prevent strain while issuing delivery papers and seals
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+Q|Keep a consistent format and complete information when issuing delivery papers and seals
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in checking loading against orders
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before issuing delivery papers and seals
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Use templates, shortcuts and system functions when issuing delivery papers and seals
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Keep colleagues informed so that nobody has to ask twice about issuing delivery papers and seals
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Choose digital records where the rules allow it
+G|Protect personal and confidential information
+G|Carry valid licences and complete trip, load and defect records
+G|Follow approval limits and report irregularities in issuing delivery papers and seals
+W|Keep skills in office systems and planning loads current
+W|Learn the work of a colleague to give cover
+K|Departures on time and loads complete
+K|Records found complete at audit
+K|Errors found after release
+=4323-023|CLR|TRAN|1324-093;1324-003|4323-017;4323-018;4323-002;4323-022|~No direct reports, guides new clerks and temporary staff
+O|To assign vehicles and drivers, so that decisions rest on correct information.
+D|Assign vehicles and drivers
+D|Track trips, fuel and servicing
+D|Act on breakdowns and delays
+D|Match vehicles with routes
+D|Consider economic criteria in decision making
+D|Read maps
+S|Keep the workplace free of vehicle movement, driver fatigue and dangerous goods, and report what cannot be corrected at once
+S|Rest enough, stay sober and never use a phone while in control
+S|Set up desk, screen and seating to prevent strain while tracking trips, fuel and servicing
+Q|Check entries and documents against load plan, permits and delivery papers before release
+Q|Protect passengers and cargo from harm and damage
+Q|Keep a consistent format and complete information when tracking trips, fuel and servicing
+V|Provide scheduled vehicles, loads and dispatch papers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in assigning vehicles and drivers
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of fuel, detention, overtime and hire
+C|Save fuel, tyres and brakes through smooth operation
+C|Check amounts, quantities and approvals before tracking trips, fuel and servicing
+E|Reduce empty runs, waiting and wrong loads
+E|Use the best route and reduce waiting time
+E|Use templates, shortcuts and system functions when tracking trips, fuel and servicing
+P|Serve drivers, warehouses, customers and port or rail staff politely and promptly
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Keep colleagues informed so that nobody has to ask twice about tracking trips, fuel and servicing
+N|Support greener working habits, with attention to fuel use, idling and route length
+N|Avoid idling and report smoke, leaks and spills
+N|Choose digital records where the rules allow it
+G|Follow approval limits and report irregularities in acting on breakdowns and delays
+G|Carry valid licences and complete trip, load and defect records
+G|Protect personal and confidential information
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and assigning vehicles and drivers current
+K|Departures on time and loads complete
+K|Records found complete at audit
+K|Errors found after release

@@ -6,6 +6,7 @@
 8111-006|Miner|MINE|2|H|mems|Underground miner;Artisanal miner;Gold miner;Coal miner|Extracts minerals from mines.
 8111-007|Quarry worker, skilled|MINE|2|H|mems|Quarry machine operator;Stone crusher operator|Runs quarry machines.
 8111-008|Continuous miner operator|MINE|2|H|mems|Roof bolter;Longwall operator|Runs underground mining machines.
+8111-009|Trainee miner|MINE|2|H|mems|Learner miner|Learns safe mining work underground or in pits.
 8112-001|Mineral crushing operator|MINE|2|H|bcb7efae-2374-4ea7-a8e7-a77e4c6ecfc8|Mineral crushing plant operative;Mineral crushing process operator;Stone crushing operator;Stone crushing plant operative;Stone crushing machine operative;Stone crushing process operator;Mineral crushing machine operator;Mineral crushing process operative;Stone crushing plant operator;Stone crushing machine operator;Mineral crushing machine operative;Stone crushing process operative;Mineral crushing plant operator|Mineral crushing operators operate and monitor crushers and other machines to crush materials and minerals.
 8112-002|Mineral processing operator|MINE|2|H|66d22b81-1b5e-42a1-b904-ac67b4a896c6|Ore crusher operator;Gold processing operator;Coal preparation plant operator;Sand processing operator;Mineral and stone processing dryer operator;Brine maker;Process plant operator;Gravel processing operator;Process technician;Blender tender;Furnace charger;Battery carbonation operator;Process operator;Calciner operator|Mineral processing operators operate a variety of plants and equipment to convert raw materials into marketable products.
 8112-003|Stone driller|MINE|2|H|610bee9f-d7f0-4b18-918e-f2a4a91f8912|Stone drilling machine operator;Sandstone driller;Stone drilling worker;Slate driller;Slate cutter;Radial drill operator;Granite driller;Pneumatic drill operator;Stone drilling machine operative;Marble driller|Stone drillers operate the drilling machine that bores holes into stone blocks. They manipulate granit, sandstone, marble and slate according to specifications.
@@ -290,3 +291,4 @@
 8189-004|Utilities operator|PROD|2|H|mems|Compressor operator;Ammonia plant operator;Chiller operator|Runs air, cooling, water and power equipment of a site.
 8189-005|Additive manufacturing operator|PROD|2|H|mems|3D printing operator|Runs industrial 3D printers.
 8189-006|Battery production operator|PROD|2|H|mems|Battery cell operator|Makes battery cells and packs.
+8189-007|Trainee machine operator|PROD|2|H|mems|Operator trainee;Production trainee|Learns to run and check production machines.

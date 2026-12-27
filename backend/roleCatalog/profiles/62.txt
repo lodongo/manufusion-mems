@@ -1,0 +1,903 @@
+=6210-001|EXE|AGRI|1311-002|6210-004;8341-001;6210-002;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To take responsibility for the protection and conservation of natural resources, particularly in regards to forests and woodlands, keeping people safe and the next step of the work supplied.
+D|Answer questions from campers, hikers and tourists
+D|Monitor forest health to make sure all necessary actions are taken by the forestry workers team
+D|Enforce environmental laws and rules related to forest management
+D|Supervise the development of the land, such as camping sites or places of interest
+D|Build up forestry policies in order to enhance their sustainable management and to improve communication linked to forestry operations
+D|Decide on issues regarding various aspects concerning the management of natural resources such as forests and woodland areas
+S|Inspect the park or part of the park
+S|Assist in fighting natural and civic disasters, such as forest fires, floods and road accidents
+S|Control the risks of falling trees, chainsaws, fire and slopes before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Check own work against felling plan, seedling quality and permits
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when monitoring forest health, and report any deviation
+V|Meet the daily target: trees planted, surviving or cut to plan
+V|Prepare tools and materials early so that overseeing park land use starts on time
+V|Deliver seedlings, timber and protected forest in the quantity and at the time agreed
+C|Use fuel, saws, seedlings and transport with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when monitoring forest health
+E|Help to prevent wood waste and poor access
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to making decisions regarding forestry management and try them with the team
+P|Work well with foresters, sawmills and communities
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with enforcing park rules when their load is high
+N|Promote environmental awareness
+N|Limit environmental impact, with attention to replanting, soil cover, streams and wildlife
+N|Build soil health and protect water, trees and pollinators
+G|Compose work-related reports that support effective relationship management and a high standard of documentation and record keeping
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for monitoring forest health valid
+W|Keep knowledge current in forest conservation, sustainable forest management and tree preservation and conservation
+K|Trees planted, surviving or cut to plan
+K|Rework, damage or complaints linked to enforcing park rules
+K|Attendance and support to the team
+=6210-002|EXE|AGRI|1311-002|6210-004;6210-001;6210-003;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To make charcoal from wood, with care for safety, quality and cost.
+D|Stack and cover the kiln
+D|Control burning for good charcoal
+D|Use only permitted wood and replant
+D|Promote environmental awareness
+S|Control the risks of falling trees, chainsaws, fire and slopes before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when using only permitted wood and replant cannot be done safely
+Q|Check own work against felling plan, seedling quality and permits
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when using only permitted wood and replant, and report any deviation
+V|Meet the daily target: trees planted, surviving or cut to plan
+V|Prepare tools and materials early so that controlling burning for good charcoal starts on time
+V|Deliver seedlings, timber and protected forest in the quantity and at the time agreed
+C|Use fuel, saws, seedlings and transport with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when using only permitted wood and replant
+E|Help to prevent wood waste and poor access
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to stacking and covering the kiln and try them with the team
+P|Work well with foresters, sawmills and communities
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn using only permitted wood and replant
+N|Limit environmental impact, with attention to replanting, soil cover, streams and wildlife
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after using only permitted wood and replant
+G|Carry the licences, permits or certificates required for controlling burning for good charcoal
+G|Record treatments, withdrawal periods and sales
+G|Record using only permitted wood and replant truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for controlling burning for good charcoal valid
+K|Trees planted, surviving or cut to plan
+K|Rework, damage or complaints linked to using only permitted wood and replant
+K|Attendance and support to the team
+=6210-003|EXE|AGRI|1311-002|6210-004;6113-006;6210-002;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To raise tree seedlings, to the agreed standard, quantity and time.
+D|Collect and sow tree seed
+D|Water, shade and harden seedlings
+D|Record species and losses
+D|Minimize risks in tree operations
+D|Perform tree thinning
+D|De-limb trees
+S|Report injuries, near misses and unsafe conditions linked to falling trees, chainsaws, fire and slopes
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when collecting and sow tree seed cannot be done safely
+Q|Ask for clear instructions when felling plan, seedling quality and permits are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when recording species and losses, and report any deviation
+V|Deliver seedlings, timber and protected forest in the quantity and at the time agreed
+V|Prepare tools and materials early so that recording species and losses starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, saws, seedlings and transport with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when recording species and losses
+E|Help to prevent wood waste and poor access
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for collecting and sow tree seed
+P|Work well with foresters, sawmills and communities
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn recording species and losses
+N|Limit environmental impact, with attention to replanting, soil cover, streams and wildlife
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after collecting and sow tree seed
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for collecting and sow tree seed
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for recording species and losses valid
+K|Trees planted, surviving or cut to plan
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=6210-004|EXE|AGRI|1311-002|6210-003;6113-006;6210-002;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To cut and prepare trees, right the first time, with little waste and no harm to people.
+D|Fell and trim marked trees
+D|Cut logs to length
+D|Load and stack timber
+D|Minimize risks in tree operations
+D|Perform tree thinning
+D|De-limb trees
+S|Control the risks of falling trees, chainsaws, fire and slopes before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before loading and stacking timber
+Q|Ask for clear instructions when felling plan, seedling quality and permits are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when felling and trimming marked trees
+V|Meet the daily target: trees planted, surviving or cut to plan
+V|Prepare tools and materials early so that cutting logs to length starts on time
+V|Deliver seedlings, timber and protected forest in the quantity and at the time agreed
+C|Use fuel, saws, seedlings and transport with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when loading and stacking timber
+E|Help to prevent wood waste and poor access
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for loading and stacking timber
+P|Work well with foresters, sawmills and communities
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn loading and stacking timber
+N|Limit environmental impact, with attention to replanting, soil cover, streams and wildlife
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after loading and stacking timber
+G|Record felling and trimming marked trees truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for felling and trimming marked trees
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for cutting logs to length valid
+K|Trees planted, surviving or cut to plan
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=6221-001|EXE|AGRI|3142-003;1312-003|6221-011;6221-006;6221-009;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To operate in the production of aquatic organisms in water-based (freshwater, brackish water, salt water) on-growing processes in cages, right the first time, with little waste and no harm to people.
+D|Ensure maintenance of aquaculture cage equipment, by carrying out tasks such as cleaning floats and arranging ropes in cages
+D|Identify common aquatic species diseases
+D|Carry out maintenance on cage equipment and machinery, such as containment systems, lifting gear, transportation gear, disinfection equipment
+D|Analyse the quality of water by monitoring the state of temperature and oxygen, among other parameters
+D|Perform water treatments
+D|Operate small craft used for transport and feeding
+D|Monitor aquaculture feeding behaviour of farm animals
+S|Report injuries, near misses and unsafe conditions linked to drowning, boats, lifting nets and slips
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when maintaining aquaculture cage equipment cannot be done safely
+Q|Measure water flow, water intakes and catchments
+Q|Ask for clear instructions when water quality, feed rate and fish health are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+V|Assess the impact of biological conditions such as algae and fouling organisms by managing water intakes, catchments and oxygen use
+V|Deliver fish, shellfish and seaweed raised to size in the quantity and at the time agreed
+V|Prepare tools and materials early so that operating small craft starts on time
+C|Use feed, seed stock, oxygen and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before assessing cage water quality
+E|Perform water chemistry analysis to identify and quantify the chemical components and properties of water samples
+E|Help to prevent deaths, feed loss and escapes
+E|Do each task in its season and repair equipment before the peak
+P|Supervise cage net changing and net repairs
+P|Work well with site managers, veterinarians and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+N|Manage waste
+N|Limit environmental impact, with attention to discharge, escapes and seabed condition
+N|Build soil health and protect water, trees and pollinators
+G|Carry the licences, permits or certificates required for performing water treatments
+G|Record treatments, withdrawal periods and sales
+G|Record operating small craft truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for maintaining aquaculture cage equipment valid
+W|Keep knowledge current in pests and diseases, operation of lifting gears and effect of water currents
+K|Survival rate, growth and harvest
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=6221-002|EXE|AGRI|3142-003;1312-001|6221-001;6221-011;6221-006;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To operate the harvesting process of aquatic organisms' production, managing the complex equipment and machinery used in the harvesting of specific cultured species, meeting the needs of customers and colleagues on time.
+D|Clean and store fish harvesting equipment after use
+D|Set up fish harvesting equipment for the efficient slaughter of the fish and subsequent storage
+D|Operate fish capture equipment, for grading, sampling or harvesting purposes
+D|Set up equipment and areas to effectively grade fish according to requirements
+D|Monitor aquaculture feeding behaviour of farm animals
+D|Operate small craft used for transport and feeding
+D|Prepare health certificates for the dispatch of fishery products such as molluscs or crustaceans, among others
+S|Control the risks of drowning, boats, lifting nets and slips before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when setting up fish harvesting equipment cannot be done safely
+Q|Carry out disease prevention measures for fish, molluscs, and crustaceans for land-based and water-based aquaculture facilities
+Q|Ask for clear instructions when water quality, feed rate and fish health are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+V|Assess the impact of biological conditions such as algae and fouling organisms by managing water intakes, catchments and oxygen use
+V|Deliver fish, shellfish and seaweed raised to size in the quantity and at the time agreed
+V|Prepare tools and materials early so that operating small craft starts on time
+C|Grade fish, molluscs, crustaceans manually and using equipment in preparation for harvesting
+C|Use feed, seed stock, oxygen and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+E|Help to prevent deaths, feed loss and escapes
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to operating small craft and try them with the team
+P|Work well with site managers, veterinarians and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with operating fish capture equipment when their load is high
+N|Dispose of waste, blood and inferior quality fish according to site waste management procedures
+N|Limit environmental impact, with attention to discharge, escapes and seabed condition
+N|Build soil health and protect water, trees and pollinators
+G|Observe and report fish harvest and variations from expected harvest quota
+G|Ensure that operations comply with standards for sustainable aquaculture
+G|Record monitoring aquaculture feeding behaviour truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for setting up fish harvesting equipment valid
+W|Keep knowledge current in fighting fires at aquaculture facilities, fish harvesting methods and fish welfare regulations
+K|Survival rate, growth and harvest
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=6221-003|MGT|AGRI|1219-017;1120-007|1312-003;1312-001;2132-003|6221-004;6221-005
+O|To plan, direct, and coordinate the production in large-scale aquaculture operations to breed fish and shellfish, developing aquaculture breeding strategies using various types of spawning techniques, in line with strategy, budget and the law.
+D|Develop and implement an aquaculture hatchery business plan
+D|Induce spawning and fertilisation on aquaculture species
+D|Develop a management plan to reduce the risks from pests, predators and diseases
+D|Schedule hatchery supplies according to priorities
+D|Measure the environmental impact of a company's aquaculture operations
+D|Provide on-site training in aquaculture facilities, through instruction and demonstration of skills
+D|Identify the symptoms of fish diseases
+S|Make sure that health and safety procedures have been established and followed across all aquaculture facilities including cages
+S|Own the safety plan of the area and its controls for drowning, boats, lifting nets and slips
+S|Expect teams to follow label instructions for sprays and keep people out of treated areas
+Q|Inspect aquaculture harvesting tools and machinery to ensure that they work properly
+Q|Deliver aquatic products to customer specifications, with full understanding of customer requirements
+Q|Set and review standards for the area: water quality, feed rate and fish health
+Q|Support teams to keep produce clean, graded and traceable to field or herd
+V|Maintain the production of juveniles at the nursery stage using advanced high density production techniques
+V|Assess the impact of biological conditions such as algae and fouling organisms by managing water intakes, catchments and oxygen use
+V|Review survival rate, growth and harvest with the team and remove obstacles
+V|Deliver fish, shellfish and seaweed raised to size in full and on time
+C|Plan aquatic resources feeding regimes
+C|Prepare and control the budget for feed, seed stock, oxygen and energy
+C|Support teams to match inputs to soil, crop and animal needs
+E|Set improvement goals to cut deaths, feed loss and escapes
+E|Require teams to do each task in its season and repair equipment before the peak
+E|Simplify steps, approvals and handovers around scheduling hatchery supplies
+P|Supervise aquaculture facilities and identify equipment needs
+P|Build strong working relations with site managers, veterinarians and buyers
+P|Require teams to share work and knowledge fairly with workers, family and neighbours
+N|Set and follow environmental targets, with attention to discharge, escapes and seabed condition
+N|Support teams to build soil health and protect water, trees and pollinators
+N|Prefer suppliers and equipment with a lower life-cycle impact
+G|Compose work-related reports that support effective relationship management and a high standard of documentation and record keeping
+G|Separate duties and apply approval limits in buying, payment and release
+G|Expect teams to record treatments, withdrawal periods and sales
+L|Plan and conduct wild broodstock capture and quarantine wild broodstock if necessary
+L|Make time-critical decisions
+L|Set the direction and priorities for fish, shellfish and seaweed raised to size
+L|Advise senior management on needs, options and consequences of developing management plans to reduce risks in aquaculture
+L|Stay informed on aquaculture reproduction, genetic selection programme and plankton production
+K|Survival rate, growth and harvest
+K|Staff engagement and turnover
+K|Complaints and audit findings closed
+=6221-004|EXE|AGRI|6221-003;3142-003|6221-005;6221-009;6221-010;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To operate and control all aspects of the hatchery production processes, from broodstock management to pregrowing juveniles, keeping people safe and the next step of the work supplied.
+D|Carry out hatchery production processes
+D|Operate hatchery recirculation system
+D|Fill hatchery trays with fertilised eggs and place trays in incubation troughs
+D|Use appropriate implements to collect shellfish spat
+D|Monitor and maintain hatchery production, monitoring stocks and movements
+D|Maintain the production of juveniles at the nursery stage using advanced high density production techniques
+D|Condition broodstock
+S|Make sure that health and safety procedures have been established and followed across all aquaculture facilities including cages
+S|Report injuries, near misses and unsafe conditions linked to drowning, boats, lifting nets and slips
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Analyse and interpret data like biological properties to know the quality of water
+Q|Measure water quality: temperature, oxygen, salinity, pH, N2, NO2,NH4, CO2, turbidity, chlorophyll
+Q|Check own work against water quality, feed rate and fish health
+Q|Keep produce clean, graded and traceable to field or herd
+V|Deliver fish, shellfish and seaweed raised to size in the quantity and at the time agreed
+V|Prepare tools and materials early so that culturing aquaculture hatchery stocks starts on time
+V|Meet the daily target: survival rate, growth and harvest
+C|Use feed, seed stock, oxygen and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when operating hatchery recirculation system
+E|Help to prevent deaths, feed loss and escapes
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for monitoring hatchery production
+P|Work well with site managers, veterinarians and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with operating hatchery trays when their load is high
+N|Perform waste water treatment according to regulations checking for biological waste and chemical waste
+N|Limit environmental impact, with attention to discharge, escapes and seabed condition
+N|Build soil health and protect water, trees and pollinators
+G|Maintain hatchery production records and inventory accurately, including the preparation of health documents for the transport of juveniles
+G|Carry the licences, permits or certificates required for maintaining the production of juveniles at the nursery stage
+G|Record treatments, withdrawal periods and sales
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for operating hatchery recirculation system valid
+W|Keep knowledge current in hatchery design, aquaculture reproduction and green water incubation technology
+K|Survival rate, growth and harvest
+K|Attendance and support to the team
+K|Material and time used against the standard
+=6221-005|EXE|AGRI|3142-003;6221-003|6221-004;6221-007;6221-009;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To follow hygienic practices in fishery operations and maintain hatchery equipment, right the first time, with little waste and no harm to people.
+D|Carry out hatchery production processes
+D|Use appropriate implements to collect shellfish spat
+D|Make minor repairs to hatchery equipment as required
+D|Make minor repairs to hatchery facilities as required
+D|Fill hatchery trays with fertilised eggs and place trays in incubation troughs
+D|Clean off fouling in aquaculture facilities
+D|Operate photoreactors under supervision
+S|Comply with policies and institutional regulations to guarantee a safe workplace for employees in fishery and aquaculture operations
+S|Report injuries, near misses and unsafe conditions linked to drowning, boats, lifting nets and slips
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Measure flow of water in tanks and natural freshwater bodies
+Q|Inspect fish eggs
+Q|Check own work against water quality, feed rate and fish health
+Q|Keep produce clean, graded and traceable to field or herd
+V|Deliver fish, shellfish and seaweed raised to size in the quantity and at the time agreed
+V|Prepare tools and materials early so that culturing aquaculture hatchery stocks starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use feed, seed stock, oxygen and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before carrying out hatchery production processes
+E|Help to prevent deaths, feed loss and escapes
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for maintaining hatchery equipment
+P|Work well with site managers, veterinarians and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn cleaning off fouling
+N|Limit environmental impact, with attention to discharge, escapes and seabed condition
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after maintaining hatchery equipment
+G|Carry the licences, permits or certificates required for operating hatchery trays
+G|Record treatments, withdrawal periods and sales
+G|Record cleaning off fouling truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for culturing aquaculture hatchery stocks valid
+W|Keep knowledge current in biosecurity
+K|Survival rate, growth and harvest
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=6221-006|EXE|AGRI|3142-003;1312-002|6221-007;6221-011;6221-001;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To operate in aquatic organisms' production, specialising in the husbandry of ongrowing culture processes, especially in feeding and stock management, keeping people safe and the next step of the work supplied.
+D|Monitor aquaculture feeding behaviour of farm animals
+D|Perform activities that ensure monitoring and implementation of aquaculture health standards and health analysis of the fish population
+D|Perform manual operations such as manually lift, transfer position and set down a load
+D|Make sure that feeders, feeding system and monitoring instruments are working
+D|Maintain aquaculture equipment and identify equipment needs
+D|Rear food fish
+D|Implement daily fin fish feeding regimes to take account of environmental variations
+S|Make sure that health and safety procedures have been established and followed across all aquaculture facilities including cages
+S|Ensure that personnel comply with cage safety requirements
+S|Control the risks of drowning, boats, lifting nets and slips before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Identify and measure the biological, physico-chemical impacts of specific aquaculture farm activity on the environment
+Q|Ask for clear instructions when water quality, feed rate and fish health are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+V|Assess the impact of biological conditions such as algae and fouling organisms by managing water intakes, catchments and oxygen use
+V|Meet the daily target: survival rate, growth and harvest
+V|Prepare tools and materials early so that using aquaculture heavy equipment starts on time
+C|Calculate and forecast growth rates
+C|Use feed, seed stock, oxygen and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+E|Help to prevent deaths, feed loss and escapes
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for monitoring aquaculture stock health standards
+P|Work well with site managers, veterinarians and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn carrying out maintenance of aquaculture equipment
+N|Limit environmental impact, with attention to discharge, escapes and seabed condition
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after monitoring aquaculture stock health standards
+G|Ensure that operations comply with standards for sustainable aquaculture
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for rearing food fish valid
+W|Keep knowledge current in aquaculture cultivation equipment, aquaculture production planning software and computerised feeding systems
+K|Survival rate, growth and harvest
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=6221-007|EXE|AGRI|3142-003;1312-003|6221-006;6221-005;6221-009;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To measure the impact of specific aquaculture activity and maintain aquaculture ponds, meeting the needs of customers and colleagues on time.
+D|Clean equipment and treatment tools
+D|Manure aquaculture ponds
+D|Clean and disinfect equipment and treatment systems
+D|Perform manual operations such as manually lift, transfer position and set down a load
+D|Clean and disinfect equipment and treatment systems, as well as holding units such as tanks
+D|Maintain aquaculture equipment and identify equipment needs
+D|Operate biological filtration in aquaculture facilities
+S|Handle safe loading of equipment in given restrictive conditions
+S|Report injuries, near misses and unsafe conditions linked to drowning, boats, lifting nets and slips
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Maintain water quality in ponds, lagoons and sluices
+Q|Measure flow of water in tanks and natural freshwater bodies
+Q|Check own work against water quality, feed rate and fish health
+Q|Keep produce clean, graded and traceable to field or herd
+V|Deliver fish, shellfish and seaweed raised to size in the quantity and at the time agreed
+V|Prepare tools and materials early so that carrying out maintenance of aquaculture equipment starts on time
+V|Meet the daily target: survival rate, growth and harvest
+C|Stock fish
+C|Use feed, seed stock, oxygen and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+E|Help to prevent deaths, feed loss and escapes
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for carrying out maintenance of aquaculture equipment
+P|Work well with site managers, veterinarians and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with using aquaculture heavy equipment when their load is high
+N|Collect biological specimens, record and summarise biological data for use in technical studies, developing environmental management plans and biological products
+N|Limit environmental impact, with attention to discharge, escapes and seabed condition
+N|Build soil health and protect water, trees and pollinators
+G|Carry the licences, permits or certificates required for maintaining aquaculture ponds
+G|Record treatments, withdrawal periods and sales
+G|Record manuring aquaculture ponds truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for using aquaculture heavy equipment valid
+W|Keep knowledge current in rope manipulation and biosecurity
+K|Survival rate, growth and harvest
+K|Rework, damage or complaints linked to cleaning aquaculture stock units
+K|Attendance and support to the team
+=6221-008|SUV|AGRI|1312-003;6130-001|3142-003|9216-001;6221-012;6221-001;6221-010
+O|To carry out and supervise the mooring of cages in stable stations, drifting cages or even self-propelled and semi-submerged cages, so that each shift or job ends on plan, on cost and without harm.
+D|Set up aquaculture cage mooring system in accordance with plans
+D|Plan aquaculture cage mooring system for designated aquatic species
+D|Prepare crew briefings on mooring plans and division of labour
+D|Maintain an effective internal communication system among employees and department managers
+D|Ensure that personnel comply with cage safety requirements
+D|Operate communication devices in order to interact with customers, colleagues, and others
+S|Make sure that health and safety procedures have been established and followed across all aquaculture facilities including cages
+S|Participate in preparing and executing emergency drills
+S|Brief the team on drowning, boats, lifting nets and slips before each shift or job
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Assess risks, propose improvements and describe measures to be taken at the organisational level
+Q|Verify the work of the team against water quality, feed rate and fish health
+Q|Keep produce clean, graded and traceable to field or herd
+V|Assign people and work each day to deliver fish, shellfish and seaweed raised to size
+V|Agree priorities with planning and the next department before ensuring cage safety requirements are followed
+V|Follow survival rate, growth and harvest during the shift and act on gaps the same day
+C|Control feed, seed stock, oxygen and energy for the shift or team
+C|Match inputs to soil, crop and animal needs
+C|Plan communicating mooring plans so that overtime and rush orders are the exception
+E|Identify possible improvements to operational and financial performance, in order to increase productivity, efficiency, quality, and streamline procedures
+E|Lead the team in reducing deaths, feed loss and escapes
+E|Do each task in its season and repair equipment before the peak
+P|Plan the working schedule of a group of people in order to meet all time and quality requirements
+P|Lead, coach and motivate the team in work with site managers, veterinarians and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+N|Make the team aware of environmental duties, with attention to discharge, escapes and seabed condition
+N|Build soil health and protect water, trees and pollinators
+N|Check waste sorting, spill kits and resource use while maintaining internal communication systems
+G|Compose technical customer reports understandable for people without technical background
+G|Compose work-related reports that support effective relationship management and a high standard of documentation and record keeping
+G|Apply rules fairly to everyone in the team
+G|Record treatments, withdrawal periods and sales
+L|Make time-critical decisions
+L|Turn department goals into daily targets for fish, shellfish and seaweed raised to size
+L|Decide within own limits and escalate the rest with a proposal
+L|Stay informed on aquaculture industry, design principles of containment systems and effect of water currents
+K|Survival rate, growth and harvest
+K|Overtime and material use against the standard
+K|Injuries and overdue safety actions in the team
+=6221-009|EXE|AGRI|3142-003;1312-003|6221-004;6221-005;6221-001;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To operate in aquatic organisms' production, serving site managers, veterinarians and buyers reliably and with respect.
+D|Carry out actions to raise species, such as gradually shift the nutrition of babies from live prey to dry substances
+D|Maintain the production of juveniles at the nursery stage using advanced high density production techniques
+D|Induce spawning and fertilisation on aquaculture species
+D|Operate water heating and pump equipment as appropriate such as electrical heaters, heat exchangers, heat pumps, and solar pumps
+D|Assess the impact of biological conditions such as algae and fouling organisms by managing water intakes, catchments and oxygen use
+D|Monitor and maintain hatchery production, monitoring stocks and movements
+D|Cultivate phytoplankton and microalgae
+S|Make sure that health and safety procedures have been established and followed across all aquaculture facilities including cages
+S|Report injuries, near misses and unsafe conditions linked to drowning, boats, lifting nets and slips
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Measure flow of water in tanks and natural freshwater bodies
+Q|Monitor feeding behaviour in order to decide on suitability of feed composition, weaning larvae from live prey to dry feed or pellets
+Q|Check own work against water quality, feed rate and fish health
+Q|Keep produce clean, graded and traceable to field or herd
+V|Carry out hatchery production processes
+V|Meet the daily target: survival rate, growth and harvest
+V|Prepare tools and materials early so that controlling aquatic production environment starts on time
+C|Use appropriate implements to collect shellfish spat
+C|Use feed, seed stock, oxygen and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+E|Help to prevent deaths, feed loss and escapes
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to controlling aquatic production environment and try them with the team
+P|Work well with site managers, veterinarians and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn maintaining the production of juveniles at the nursery stage
+N|Limit environmental impact, with attention to discharge, escapes and seabed condition
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after using aquacultural heating equipment
+G|Ensure that operations comply with standards for sustainable aquaculture
+G|Maintain hatchery production records and inventory accurately, including the preparation of health documents for the transport of juveniles
+G|Record controlling aquatic production environment truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+W|Train as a backup for a related task
+W|Keep licences and skills for handling larval weaning process valid
+W|Keep knowledge current in aquaculture reproduction, plankton production and fish identification and classification
+K|Survival rate, growth and harvest
+K|Rework, damage or complaints linked to inducing spawning and fertilisation on aquaculture species
+K|Attendance and support to the team
+=6221-010|EXE|AGRI|3142-003;2132-003|6221-011;6221-009;6221-001;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To operate and control the production processes of aquatic organisms in land-based recirculation systems, which utilise water re-use processes and the operation of pumping, aerating, heating, right the first time, with little waste and no harm to people.
+D|Operate hatchery recirculation system
+D|Configure and operate electrical, electronic and control equipment
+D|Monitor and maintain water circulation within holding units
+D|Maintain specified water characteristics
+D|Monitor aquaculture feeding behaviour of farm animals
+D|Identify the hazards and evaluate the risks to health and safety in aquaculture facilities
+D|Monitor and assess growth rates and biomass of cultivated fish species, taking mortalities into account
+S|Make sure that health and safety procedures have been established and followed across all aquaculture facilities including cages
+S|Participate in preparing and executing emergency drills
+S|Control the risks of drowning, boats, lifting nets and slips before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Analyse and interpret data like biological properties to know the quality of water
+Q|Ask for clear instructions when water quality, feed rate and fish health are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+V|Deliver fish, shellfish and seaweed raised to size in the quantity and at the time agreed
+V|Prepare tools and materials early so that maintaining recirculation systems starts on time
+V|Meet the daily target: survival rate, growth and harvest
+C|Use feed, seed stock, oxygen and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when operating hatchery recirculation system
+E|Perform water chemistry analysis to identify and quantify the chemical components and properties of water samples
+E|Help to prevent deaths, feed loss and escapes
+E|Do each task in its season and repair equipment before the peak
+P|Cooperate with colleagues in order to ensure that operations run effectively
+P|Work well with site managers, veterinarians and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+N|Collect biological specimens, record and summarise biological data for use in technical studies, developing environmental management plans and biological products
+N|Limit environmental impact, with attention to discharge, escapes and seabed condition
+N|Build soil health and protect water, trees and pollinators
+G|Compose work-related reports that support effective relationship management and a high standard of documentation and record keeping
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for monitoring aquaculture feeding behaviour valid
+W|Keep knowledge current in recirculation systems, aquatic resources biosecurity and water reuse
+K|Survival rate, growth and harvest
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=6221-011|EXE|AGRI|3142-003;1312-003|6221-001;6221-006;6221-002;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To coordinate and supervise activities on fattening aquaculture organisms in suspended systems (floating or submerged structures), to the agreed standard, quantity and time.
+D|Maintain aquaculture equipment and identify equipment needs
+D|Observe and describe fish disease symptoms such as lesions
+D|Monitor aquaculture feeding behaviour of farm animals
+D|Plan and monitor cleaning of shellfish from impurities
+D|Analyse the quality of water by monitoring the state of temperature and oxygen, among other parameters
+D|Observe, describe and monitor abnormal fish behaviour in respect of feeding, swimming, surfacing
+D|Monitor and assess growth rates and biomass of cultivated fish species, taking mortalities into account
+S|Report injuries, near misses and unsafe conditions linked to drowning, boats, lifting nets and slips
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when monitoring aquaculture feeding behaviour cannot be done safely
+Q|Ask for clear instructions when water quality, feed rate and fish health are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when carrying out maintenance of aquaculture equipment
+V|Assess the impact of biological conditions such as algae and fouling organisms by managing water intakes, catchments and oxygen use
+V|Deliver fish, shellfish and seaweed raised to size in the quantity and at the time agreed
+V|Prepare tools and materials early so that observing fish disease symptoms starts on time
+C|Calculate and forecast growth rates
+C|Use feed, seed stock, oxygen and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+E|Help to prevent deaths, feed loss and escapes
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for carrying out maintenance of aquaculture equipment
+P|Work well with site managers, veterinarians and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with assessing cage water quality when their load is high
+N|Limit environmental impact, with attention to discharge, escapes and seabed condition
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after carrying out maintenance of aquaculture equipment
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Record organising shellfish depuration truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for observing abnormal fish behaviour valid
+W|Keep knowledge current in aquaculture production planning software, computerised feeding systems and rates of growth assessment
+K|Survival rate, growth and harvest
+K|Attendance and support to the team
+K|Material and time used against the standard
+=6221-012|EXE|AGRI|3142-003;1312-003|6221-013;6221-001;6221-009;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To raise fish and other water life, serving site managers, veterinarians and buyers reliably and with respect.
+D|Stock ponds, tanks or cages
+D|Feed and test water
+D|Harvest, grade and ice fish
+D|Assess cage water quality
+D|Screen live fish deformities
+D|Monitor fish health status
+S|Control the risks of drowning, boats, lifting nets and slips before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before feeding and testing water
+Q|Check own work against water quality, feed rate and fish health
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when feeding and testing water
+V|Deliver fish, shellfish and seaweed raised to size in the quantity and at the time agreed
+V|Prepare tools and materials early so that stocking ponds, tanks or cages starts on time
+V|Meet the daily target: survival rate, growth and harvest
+C|Use feed, seed stock, oxygen and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before feeding and testing water
+E|Help to prevent deaths, feed loss and escapes
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for feeding and testing water
+P|Work well with site managers, veterinarians and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn stocking ponds, tanks or cages
+N|Limit environmental impact, with attention to discharge, escapes and seabed condition
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after feeding and testing water
+G|Record stocking ponds, tanks or cages truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for feeding and testing water
+W|Train as a backup for a related task
+W|Keep licences and skills for stocking ponds, tanks or cages valid
+K|Survival rate, growth and harvest
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=6221-013|EXE|AGRI|3142-003;1312-003|6221-012;6111-003;6111-004;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To grow seaweed, to the agreed standard, quantity and time.
+D|Tie and place seaweed lines
+D|Remove weeds and grazing fish
+D|Harvest, dry and bale
+D|Treat fish diseases
+D|Monitor fish health status
+D|Preserve fish samples for diagnosis
+S|Control the risks of drowning, boats, lifting nets and slips before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before tying and placing seaweed lines
+Q|Ask for clear instructions when water quality, feed rate and fish health are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when tying and placing seaweed lines
+V|Deliver fish, shellfish and seaweed raised to size in the quantity and at the time agreed
+V|Prepare tools and materials early so that removing weeds and grazing fish starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use feed, seed stock, oxygen and energy with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when removing weeds and grazing fish
+E|Help to prevent deaths, feed loss and escapes
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to removing weeds and grazing fish and try them with the team
+P|Work well with site managers, veterinarians and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn removing weeds and grazing fish
+N|Limit environmental impact, with attention to discharge, escapes and seabed condition
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after tying and placing seaweed lines
+G|Record removing weeds and grazing fish truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for tying and placing seaweed lines
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for removing weeds and grazing fish valid
+K|Survival rate, growth and harvest
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to removing weeds and grazing fish
+=6222-001|EXE|AGRI|6223-003;6223-002|6222-002;6223-001;6224-001;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To operate small boats inshore and near the coast only, meeting the needs of customers and colleagues on time.
+D|Perform start-up and subsequent observation of the working parameters of the ship's propulsion system
+D|Manage safely the mechanical elements in the loading and unloading of cargo and stores
+D|Run shooting and hauling gear operations for its optimal performance, complying with the regulations for a responsible fish and with the security measures
+D|Handle fish with care and hygiene required to maintain quality
+D|Secure cargo stowage with basic knowledge of stowing methods
+D|Identify anomalies and abnormalities on board, evaluate them, and take appropriate actions to restore normal operation of ship
+D|Participate in manoeuvres at port: berthing, anchoring and other mooring operations
+S|Manage ship emergency plans
+S|Develop and implement on-board safety training programmes
+S|Control the risks of capsize, storms, hooks and cold before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Interpret the information provided by electronic equipment and other aid about fisheries to evaluate the characteristics of a school of fish
+Q|Ask for clear instructions when catch limits, mesh size and freshness are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+V|Design and implement more effective fishing manoeuvres
+V|Coordinate fire fighting
+V|Meet the daily target: kilos landed per trip
+V|Prepare tools and materials early so that recognising abnormalities on board starts on time
+C|Use fuel, nets, ice and repairs with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before handling fish products
+E|Help to prevent empty trips and spoiled catch
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to operating ship propulsion system and try them with the team
+P|Lead and guide employees through a process in which they are taught the necessary skills for the perspective job
+P|Work well with crew, fish buyers and fisheries officers
+P|Share work and knowledge fairly with workers, family and neighbours
+N|Prevent sea pollution
+N|Limit environmental impact, with attention to breeding seasons, by-catch and lost nets
+N|Build soil health and protect water, trees and pollinators
+G|Inspect vessels, vessel components, and equipment
+G|Record securing cargo in stowage truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for managing cargo handling valid
+W|Keep knowledge current in code of Conduct for Responsible Fisheries, fisheries legislation and maritime meteorology
+K|Kilos landed per trip
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=6222-002|EXE|AGRI|6223-003;6223-002|6340-001;6222-001;6221-012;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To catch fish in lakes, rivers and near the coast, meeting the needs of customers and colleagues on time.
+D|Set nets, lines and traps
+D|Land and ice the catch
+D|Repair boat and gear
+D|Handle fish products
+D|Preserve fish products
+D|Evaluate schools of fish
+S|Control the risks of capsize, storms, hooks and cold before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before setting nets, lines and traps
+Q|Ask for clear instructions when catch limits, mesh size and freshness are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when landing and ice the catch
+V|Deliver fresh catch landed in the quantity and at the time agreed
+V|Prepare tools and materials early so that repairing boat and gear starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, nets, ice and repairs with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before landing and ice the catch
+E|Help to prevent empty trips and spoiled catch
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for setting nets, lines and traps
+P|Work well with crew, fish buyers and fisheries officers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn setting nets, lines and traps
+N|Limit environmental impact, with attention to breeding seasons, by-catch and lost nets
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after setting nets, lines and traps
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for landing and ice the catch
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for repairing boat and gear valid
+K|Kilos landed per trip
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=6223-001|EXE|AGRI|6223-003;6223-002|6222-001;6222-002;6221-012;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To operate on board fishing vessels to catch deep-sea fish for sale or delivery, with care for safety, quality and cost.
+D|Set up and operate machinery to form fishing equipment or accesories such as rods, hooks and lines
+D|Dispose fishing gear and ship's deck for successful extraction activities as directed by the superior
+D|Operate fish capture equipment, for grading, sampling or harvesting purposes
+D|Operate ship equipment such as engines and generators, winches, and HVAC systems
+D|Comply with the right regulations and practices for hygienically handling fishery related tasks and responsibilities in fishery operations
+D|Handle fish with care and hygiene required to maintain quality
+D|Participate in manoeuvres at port: berthing, anchoring and other mooring operations
+S|Assist and cooperate with the police and emergency services when needed
+S|Report injuries, near misses and unsafe conditions linked to storms, winches, fatigue and man overboard
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Ask for clear instructions when quota, catch log and cold storage are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when operating fish capture equipment
+V|Deliver sea catch and safe voyages in the quantity and at the time agreed
+V|Prepare tools and materials early so that operating ship equipment starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, gear, ice and crew share with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when using fishing vessel equipment
+E|Help to prevent gear loss and long searches
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to handling fish products and try them with the team
+P|Work well with crew, port agents and fisheries inspectors
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn using fishing vessel equipment
+N|Limit environmental impact, with attention to by-catch, quotas and discarded gear
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after following hygienic practices in fishery operations
+G|Follow work instructions, site rules and the law that applies to the work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for operating fish capture equipment
+W|Keep licences and skills for operating fish capture equipment valid
+W|Train as a backup for a related task
+W|Keep knowledge current in functions of vessel deck equipment, deterioration of fish products and code of Conduct for Responsible Fisheries
+K|Tonnes landed per voyage
+K|Attendance and support to the team
+K|Material and time used against the standard
+=6223-002|MGT|AGRI|1219-017;1120-007|1211-006;1212-002|6223-003;6222-001;6223-001;6222-002
+O|To plan, manage and execute the activities of fishing vessels inshore, coastal and offshore waters, building a capable team and steady improvement.
+D|Run shooting and hauling gear operations for its optimal performance, complying with the regulations for a responsible fish and with the security measures
+D|Participate in manoeuvres at port: berthing, anchoring and other mooring operations
+D|Ensure that a vessel carries up to date and adequate charts and appropriate nautical documents
+D|Use water navigation devices
+D|Design and implement more effective fishing manoeuvres
+D|Operate rescue boats and survival craft
+D|Secure cargo stowage with basic knowledge of stowing methods
+S|Communicate using the global maritime distress and safety system
+S|Plan and perform regular safety exercises on passenger and commercial ships
+S|Own the safety plan of the area and its controls for storms, winches, fatigue and man overboard
+S|Expect teams to follow label instructions for sprays and keep people out of treated areas
+Q|Assess the two kinds of stability of vessels, namely transversal and longitudinal
+Q|Set and review standards for the area: quota, catch log and cold storage
+Q|Expect teams to keep produce clean, graded and traceable to field or herd
+V|Coordinate cargo handling
+V|Organise fish handling operations to avoid fish products deterioration
+V|Review tonnes landed per voyage with the team and remove obstacles
+V|Deliver sea catch and safe voyages in full and on time
+C|Prepare and control the budget for fuel, gear, ice and crew share
+C|Require teams to match inputs to soil, crop and animal needs
+C|Build a yearly savings plan and confirm the results with finance
+E|Set improvement goals to cut gear loss and long searches
+E|Require teams to do each task in its season and repair equipment before the peak
+E|Simplify steps, approvals and handovers around using water navigation devices
+P|Lead and guide employees through a process in which they are taught the necessary skills for the perspective job
+P|Build strong working relations with crew, port agents and fisheries inspectors
+P|Require teams to share work and knowledge fairly with workers, family and neighbours
+N|Prevent sea pollution
+N|Set and follow environmental targets, with attention to by-catch, quotas and discarded gear
+N|Expect teams to build soil health and protect water, trees and pollinators
+G|Inspect vessels, vessel components, and equipment
+G|Keep the area compliant with law, standards and internal policy
+G|Expect teams to record treatments, withdrawal periods and sales
+L|Set the direction and priorities for sea catch and safe voyages
+L|Advise senior management on needs, options and consequences of operating ship rescue machinery
+L|Stay informed on fisheries management, code of Conduct for Responsible Fisheries and fisheries legislation
+K|Tonnes landed per voyage
+K|Spending against budget and savings confirmed
+K|Injury rate and actions closed on time
+=6223-003|SUV|AGRI|6223-002;1219-017|3122-033;3122-031|6222-001;6223-001;6222-002
+O|To operate fishing vessels in coastal waters performing operations at the deck and engine, leading a safe, skilled and motivated team.
+D|Operate rescue boats and survival craft
+D|Perform start-up and subsequent observation of the working parameters of the ship's propulsion system
+D|Run shooting and hauling gear operations for its optimal performance, complying with the regulations for a responsible fish and with the security measures
+D|Participate in manoeuvres at port: berthing, anchoring and other mooring operations
+D|Ensure that a vessel carries up to date and adequate charts and appropriate nautical documents
+D|Use water navigation devices
+D|Estimate fishery status
+S|Manage ship emergency plans
+S|Brief the team on storms, winches, fatigue and man overboard before each shift or job
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Assess the trim stability of vessels, referring to the stability of a vessel while it is in a static condition
+Q|Assess the two kinds of stability of vessels, namely transversal and longitudinal
+Q|Verify the work of the team against quota, catch log and cold storage
+Q|Keep produce clean, graded and traceable to field or herd
+V|Design and implement more effective fishing manoeuvres
+V|Organise fish handling operations to avoid fish products deterioration
+V|Assign people and work each day to deliver sea catch and safe voyages
+V|Agree priorities with planning and the next department before supporting vessel manoeuvres
+C|Control fuel, gear, ice and crew share for the shift or team
+C|Match inputs to soil, crop and animal needs
+C|Plan operating ship rescue machinery so that overtime and rush orders are the exception
+E|Lead the team in reducing gear loss and long searches
+E|Do each task in its season and repair equipment before the peak
+E|Keep standard work for supporting vessel manoeuvres current and visible
+P|Lead and guide employees through a process in which they are taught the necessary skills for the perspective job
+P|Lead, coach and motivate the team in work with crew, port agents and fisheries inspectors
+P|Share work and knowledge fairly with workers, family and neighbours
+N|Prevent sea pollution
+N|Make the team aware of environmental duties, with attention to by-catch, quotas and discarded gear
+N|Build soil health and protect water, trees and pollinators
+G|Inspect vessels, vessel components, and equipment
+G|Apply rules fairly to everyone in the team
+G|Record treatments, withdrawal periods and sales
+L|Manage safely the mechanical elements in the loading and unloading of cargo and stores
+L|Turn department goals into daily targets for sea catch and safe voyages
+L|Decide within own limits and escalate the rest with a proposal
+L|Stay informed on fisheries management, code of Conduct for Responsible Fisheries and fisheries legislation
+K|Tonnes landed per voyage
+K|Overtime and material use against the standard
+K|Injuries and overdue safety actions in the team
+=6224-001|EXE|AGRI|~Wildlife authority that issues the licence;6130-001|6340-002;6129-001;6340-003;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To track and pursue animals with the intention of trapping or killing them, meeting the needs of customers and colleagues on time.
+D|Hunt animals
+D|Use devices such as animal traps to catch or kill wildlife
+D|Conduct fieldwork to observe wildlife
+D|Ensure that animal hazard management programs are carried out appropriately
+D|Develop, manage and monitor a game management plan to ensure that there is enough game such as deer, pheasant, partridge and grouse
+D|Dispose of dead animals which are not considered a source of meat
+S|Use firearms
+S|Control the risks of firearms, wild animals and remote terrain before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Check own work against permit, season and humane method
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when hunting animals, and report any deviation
+V|Meet the daily target: animals taken within the permit
+V|Prepare tools and materials early so that monitoring wildlife starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use ammunition, traps and travel with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when hunting animals
+E|Help to prevent empty trips and lost traps
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to managing game management plans and try them with the team
+P|Work well with wildlife officers, landowners and buyers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn hunting animals
+N|Ensure compliance with environmental legislation
+N|Limit environmental impact, with attention to protected species and balance of wildlife
+N|Build soil health and protect water, trees and pollinators
+G|Coordinate with technical staff on legal aspects such as licenses, authorisations and assurances related to weapons and munition
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+W|Keep licences and skills for disposing of dead animals valid
+W|Train as a backup for a related task
+W|Keep knowledge current in animal hunting, european firearms-control legislation and wildlife
+K|Animals taken within the permit
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported

@@ -13,3 +13,4 @@
 0310-013|Military signaller|SECUR|1|H|mems|Signals operator;Army communicator|Sets up and operates military communications.
 0310-014|Military drone operator|SECUR|1|H|mems|Unmanned aircraft system operator|Flies unmanned aircraft for observation and defence.
 0310-015|Peacekeeper|SECUR|1|H|mems|Blue helmet|Serves in an international force that protects civilians and monitors peace.
+0310-016|Military recruit|SECUR|2|H|mems|Cadet soldier;Trainee soldier|Learns drill, weapons safety and field skills in basic training.

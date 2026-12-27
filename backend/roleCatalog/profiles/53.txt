@@ -1,0 +1,819 @@
+=5311-001|EXE|EDUC|1341-002;1341-001|5311-002;5311-005;5311-003;2622-002|~No direct reports, guides helpers and new staff on the job
+O|To provide care for children when the parents or family members are unavailable, to the agreed standard, quantity and time.
+D|Tend to children by feeding them, dressing them, and, if necessary, regularly changing their diapers in a sanitary manner
+D|Engage in activities for enjoyment, tailored to children of a certain age
+D|Inform children's parents of the activities planned, program's expectations and children's individual progress
+D|Assist children with homework
+D|Evaluate whether the child needs to be taken out of his home situation and assess child's placement in foster care
+D|Assist children in developing personal skills
+D|Use verbal and non-verbal communication and communicate through writing, electronic means, or drawing
+S|Control the risks of choking, falls, burns and abuse before and during the work
+S|Keep learners safe from harm, bullying and unsafe adults
+S|Check tools, workplace and protective equipment before assisting children in developing personal skills
+Q|Check own work against care plan, safeguarding and parent wishes
+Q|Use results to adjust teaching to learners who fall behind
+Q|Follow the approved method when maintaining relations with children's parents, and report any deviation
+V|Deliver safe care, play and meals for children in the quantity and at the time agreed
+V|Prepare tools and materials early so that determining child welfare starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use food, nappies and play materials with care and account for what is used
+C|Share books, equipment and rooms well
+C|Avoid damage and rework when maintaining relations with children's parents
+E|Help to prevent unplanned time and missing supplies
+E|Start on time and use every lesson fully
+E|Suggest small improvements to attending to children's basic physical needs and try them with the team
+P|Keep the children under supervision for a certain period of time, ensuring their safety at all times
+P|Work well with children, parents and teachers
+P|Encourage each learner and stay in touch with families or sponsors
+N|Limit environmental impact, with attention to nappies, food waste and reused toys
+N|Teach care for nature through everyday examples
+N|Sort, store and dispose of waste as instructed after determining child welfare
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Mark fairly and keep learner records confidential
+G|Carry the licences, permits or certificates required for maintaining relations with children's parents
+W|Train as a backup for a related task
+W|Keep licences and skills for assisting children with homework valid
+W|Keep knowledge current in workplace sanitation and social development
+K|Routines kept and children accounted for
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=5311-002|EXE|EDUC|1341-001;1341-002|5311-005;5311-001;5311-003;2622-002|~No direct reports, guides helpers and new staff on the job
+O|To live and work for a host family in another country and are usually in charge of taking care of the family's children, keeping people safe and the next step of the work supplied.
+D|Assist children with homework
+D|Engage in activities for enjoyment, tailored to children of a certain age
+D|Tend to children by feeding them, dressing them, and, if necessary, regularly changing their diapers in a sanitary manner
+D|Assist children in developing personal skills
+D|Inform children's parents of the activities planned, program's expectations and children's individual progress
+D|Provide people with amusement by doing or offering a performance, like a show, a play or an artistic performance
+D|Make filled and open sandwiches, paninis and kebabs
+S|Report injuries, near misses and unsafe conditions linked to choking, falls, burns and abuse
+S|Keep learners safe from harm, bullying and unsafe adults
+S|Check tools, workplace and protective equipment before assisting children in developing personal skills
+Q|Ask for clear instructions when care plan, safeguarding and parent wishes are missing or unclear
+Q|Use results to adjust teaching to learners who fall behind
+Q|Take pride in right-first-time results when playing with children
+V|Meet the daily target: routines kept and children accounted for
+V|Prepare tools and materials early so that attending to children's basic physical needs starts on time
+V|Deliver safe care, play and meals for children in the quantity and at the time agreed
+C|Use food, nappies and play materials with care and account for what is used
+C|Share books, equipment and rooms well
+C|Avoid damage and rework when assisting children with homework
+E|Help to prevent unplanned time and missing supplies
+E|Start on time and use every lesson fully
+E|Suggest small improvements to maintaining relations with children's parents and try them with the team
+P|Keep the children under supervision for a certain period of time, ensuring their safety at all times
+P|Work well with children, parents and teachers
+P|Encourage each learner and stay in touch with families or sponsors
+N|Limit environmental impact, with attention to nappies, food waste and reused toys
+N|Teach care for nature through everyday examples
+N|Sort, store and dispose of waste as instructed after attending to children's basic physical needs
+G|Follow work instructions, site rules and the law that applies to the work
+G|Mark fairly and keep learner records confidential
+G|Record entertaining people truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for playing with children valid
+W|Keep knowledge current in workplace sanitation
+K|Routines kept and children accounted for
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=5311-003|EXE|EDUC|1341-002;1341-001|5311-005;5311-002;5311-001;2622-002|~No direct reports, guides helpers and new staff on the job
+O|To provide short-term care services to children on the premises of the employer, depending on the employer's needs, keeping people safe and the next step of the work supplied.
+D|Tend to children by feeding them, dressing them, and, if necessary, regularly changing their diapers in a sanitary manner
+D|Assist children with homework
+D|Engage in activities for enjoyment, tailored to children of a certain age
+D|Inform children's parents of the activities planned, program's expectations and children's individual progress
+D|Make filled and open sandwiches, paninis and kebabs
+D|Prepare snacks and sandwiches or heat up ready-made bar products if requested
+D|Apply cooking techniques including grilling, frying, boiling, braising, poaching, baking or roasting
+S|Administer cardiopulmonary resuscitation or first aid in order to provide help to a sick or injured person until they receive more complete medical treatment
+S|Report injuries, near misses and unsafe conditions linked to choking, falls, burns and abuse
+S|Keep learners safe from harm, bullying and unsafe adults
+Q|Check own work against care plan, safeguarding and parent wishes
+Q|Use results to adjust teaching to learners who fall behind
+Q|Take pride in right-first-time results when assisting children with homework
+V|Meet the daily target: routines kept and children accounted for
+V|Prepare tools and materials early so that playing with children starts on time
+V|Deliver safe care, play and meals for children in the quantity and at the time agreed
+C|Use food, nappies and play materials with care and account for what is used
+C|Share books, equipment and rooms well
+C|Ask for the right quantity, not more, before assisting children with homework
+E|Help to prevent unplanned time and missing supplies
+E|Start on time and use every lesson fully
+E|Suggest small improvements to preparing sandwiches and try them with the team
+P|Keep the children under supervision for a certain period of time, ensuring their safety at all times
+P|Work well with children, parents and teachers
+P|Encourage each learner and stay in touch with families or sponsors
+N|Limit environmental impact, with attention to nappies, food waste and reused toys
+N|Teach care for nature through everyday examples
+N|Sort, store and dispose of waste as instructed after playing with children
+G|Follow work instructions, site rules and the law that applies to the work
+G|Mark fairly and keep learner records confidential
+G|Carry the licences, permits or certificates required for attending to children's basic physical needs
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for assisting children with homework valid
+W|Keep knowledge current in babysitting and workplace sanitation
+K|Routines kept and children accounted for
+K|Attendance and support to the team
+K|Material and time used against the standard
+=5311-004|EXE|EDUC|1341-002;1341-001|5311-001;5311-005;5311-002;2622-002|~No direct reports, guides helpers and new staff on the job
+O|To provide social services to children and their families in order to improve their social and psychological functioning, meeting the needs of customers and colleagues on time.
+D|Take action where there are concerns that individuals are at risk of harm or abuse and support those who make a disclosure
+D|Support social service users with specific communication needs
+D|Support social service users' positiveness
+D|Provide support to individuals in determining the skills they need in they everyday lives and help them in their skills development
+D|Help social services users and caregivers file complaints, taking the complaints seriously and responding to them or passing them to the appropriate person
+D|Encourage social service users to preserve their independence in their daily activities
+D|Help service users with mobility problems and other physical disabilities such as incontinence, assisting in the use and care of aids and personal equipment
+S|Intervene to provide physical, moral and psychological support to people in dangerous or difficult situations and to remove to a place of safety where appropriate
+S|Report injuries, near misses and unsafe conditions linked to choking, falls, burns and abuse
+S|Keep learners safe from harm, bullying and unsafe adults
+Q|Undertake risk assessment of social service users
+Q|Practice social care and social work in a lawful, safe and effective way according to standards
+Q|Check own work against care plan, safeguarding and parent wishes
+Q|Use results to adjust teaching to learners who fall behind
+V|Evaluate the needs of individuals in relation to their care, involve families or carers in supporting the development and implementation of support plans
+V|Deliver social services in diverse cultural communities
+V|Deliver safe care, play and meals for children in the quantity and at the time agreed
+V|Prepare tools and materials early so that supporting social service users with specific communication needs starts on time
+C|Refer service users to community resources
+C|Use food, nappies and play materials with care and account for what is used
+C|Share books, equipment and rooms well
+E|Help to prevent unplanned time and missing supplies
+E|Start on time and use every lesson fully
+E|Keep the workplace sorted, clean and ready for supporting social service users with specific communication needs
+P|Keep the children under supervision for a certain period of time, ensuring their safety at all times
+P|Work well with children, parents and teachers
+P|Encourage each learner and stay in touch with families or sponsors
+N|Limit environmental impact, with attention to nappies, food waste and reused toys
+N|Teach care for nature through everyday examples
+N|Sort, store and dispose of waste as instructed after supporting social service users with specific communication needs
+G|Act according to policy and legal requirements in providing social services
+G|Follow work instructions, site rules and the law that applies to the work
+G|Mark fairly and keep learner records confidential
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for assisting social service users in formulating complaints valid
+W|Keep knowledge current in child protection, adolescent psychological development and social sciences
+K|Routines kept and children accounted for
+K|Rework, damage or complaints linked to supporting social service users with specific communication needs
+K|Attendance and support to the team
+=5311-005|EXE|EDUC|1341-001;1341-002|5311-002;5311-003;5311-001;2359-008|~No direct reports, guides helpers and new staff on the job
+O|To provide qualified care services to children on the premises of the employer, with care for safety, quality and cost.
+D|Assist children with homework
+D|Engage in activities for enjoyment, tailored to children of a certain age
+D|Tend to children by feeding them, dressing them, and, if necessary, regularly changing their diapers in a sanitary manner
+D|Assist children in developing personal skills
+D|Inform children's parents of the activities planned, program's expectations and children's individual progress
+D|Handle children's problems
+D|Provide an environment that supports and values children and helps them to manage their own feelings and relationships with others
+S|Control the risks of choking, falls, burns and abuse before and during the work
+S|Keep learners safe from harm, bullying and unsafe adults
+S|Check tools, workplace and protective equipment before playing with children
+Q|Evaluate the different aspects of development needs of children and young people
+Q|Check own work against care plan, safeguarding and parent wishes
+Q|Use results to adjust teaching to learners who fall behind
+V|Deliver safe care, play and meals for children in the quantity and at the time agreed
+V|Prepare tools and materials early so that handling children's problems starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use food, nappies and play materials with care and account for what is used
+C|Share books, equipment and rooms well
+C|Avoid damage and rework when assisting children in developing personal skills
+E|Help to prevent unplanned time and missing supplies
+E|Start on time and use every lesson fully
+E|Suggest small improvements to playing with children and try them with the team
+P|Keep the children under supervision for a certain period of time, ensuring their safety at all times
+P|Work well with children, parents and teachers
+P|Encourage each learner and stay in touch with families or sponsors
+N|Limit environmental impact, with attention to nappies, food waste and reused toys
+N|Teach care for nature through everyday examples
+N|Sort, store and dispose of waste as instructed after handling children's problems
+G|Record assisting children with homework truthfully, completely and on the same day
+G|Mark fairly and keep learner records confidential
+G|Carry the licences, permits or certificates required for assisting children in developing personal skills
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for maintaining relations with children's parents valid
+W|Keep knowledge current in common children's diseases and workplace sanitation
+K|Routines kept and children accounted for
+K|Rework, damage or complaints linked to handling children's problems
+K|Attendance and support to the team
+=5311-006|EXE|EDUC|1341-002;1341-001|5311-003;5311-002;5311-005;2622-002|~No direct reports, guides helpers and new staff on the job
+O|To monitor the activities on schoolbuses to ensure and supervise the students' safety and good behaviour, with care for safety, quality and cost.
+D|Supervise the student's social behaviour to discover anything unusual
+D|Take students' personal backgrounds into consideration when teaching, showing empathy and respect
+D|Operate communication devices in order to interact with customers, colleagues, and others
+D|Keep the children under supervision for a certain period of time, ensuring their safety at all times
+D|Help service users with mobility problems and other physical disabilities such as incontinence, assisting in the use and care of aids and personal equipment
+D|Help to control passenger behaviour during emergency situations
+D|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings
+S|Report injuries, near misses and unsafe conditions linked to choking, falls, burns and abuse
+S|Keep learners safe from harm, bullying and unsafe adults
+S|Check tools, workplace and protective equipment before showing consideration for student's situation
+Q|Ask for clear instructions when care plan, safeguarding and parent wishes are missing or unclear
+Q|Use results to adjust teaching to learners who fall behind
+Q|Take pride in right-first-time results when helping to control passenger behaviour during emergency situations
+V|Deliver safe care, play and meals for children in the quantity and at the time agreed
+V|Prepare tools and materials early so that monitoring student's behaviour starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use food, nappies and play materials with care and account for what is used
+C|Share books, equipment and rooms well
+C|Avoid damage and rework when assisting social service users with physical disabilities
+E|Help to prevent unplanned time and missing supplies
+E|Start on time and use every lesson fully
+E|Suggest small improvements to using communication devices and try them with the team
+P|Cooperate with colleagues in order to ensure that operations run effectively
+P|Work well with children, parents and teachers
+P|Encourage each learner and stay in touch with families or sponsors
+N|Limit environmental impact, with attention to nappies, food waste and reused toys
+N|Teach care for nature through everyday examples
+N|Sort, store and dispose of waste as instructed after monitoring student's behaviour
+G|Respect private and confidential matters seen at work
+G|Mark fairly and keep learner records confidential
+G|Record supervising children truthfully, completely and on the same day
+W|Keep licences and skills for assisting social service users with physical disabilities valid
+W|Take short courses that open the way to a senior or lead role
+W|Keep knowledge current in passenger transport regulations and health and safety measures in transportation
+K|Routines kept and children accounted for
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=5311-007|EXE|EDUC|1341-002;1341-001|5311-001;5311-004;5311-005;2359-008|~No direct reports, guides helpers and new staff on the job
+O|To care for young children in a centre, right the first time, with little waste and no harm to people.
+D|Feed, wash and watch young children
+D|Lead play and rest time
+D|Record meals, sleep and illness
+D|Implement care programmes for children
+D|Support traumatised children
+D|Maintain relations with children's parents
+S|Report injuries, near misses and unsafe conditions linked to choking, falls, burns and abuse
+S|Keep learners safe from harm, bullying and unsafe adults
+S|Stop work and report at once when recording meals, sleep and illness cannot be done safely
+Q|Ask for clear instructions when care plan, safeguarding and parent wishes are missing or unclear
+Q|Use results to adjust teaching to learners who fall behind
+Q|Follow the approved method when leading play, and report any deviation
+V|Deliver safe care, play and meals for children in the quantity and at the time agreed
+V|Prepare tools and materials early so that leading play starts on time
+V|Meet the daily target: routines kept and children accounted for
+C|Use food, nappies and play materials with care and account for what is used
+C|Share books, equipment and rooms well
+C|Avoid damage and rework when leading play
+E|Help to prevent unplanned time and missing supplies
+E|Start on time and use every lesson fully
+E|Keep the workplace sorted, clean and ready for recording meals, sleep and illness
+P|Work well with children, parents and teachers
+P|Encourage each learner and stay in touch with families or sponsors
+P|Help colleagues with recording meals, sleep and illness when their load is high
+N|Limit environmental impact, with attention to nappies, food waste and reused toys
+N|Teach care for nature through everyday examples
+N|Sort, store and dispose of waste as instructed after recording meals, sleep and illness
+G|Respect private and confidential matters seen at work
+G|Mark fairly and keep learner records confidential
+G|Record leading play truthfully, completely and on the same day
+W|Keep licences and skills for recording meals, sleep and illness valid
+W|Show new skills on the job and have them signed off
+K|Routines kept and children accounted for
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to leading play
+=5312-001|EXE|EDUC|1345-003|5312-002;5312-003;5312-004;2622-002|~No direct reports, guides helpers and new staff on the job
+O|To support the early years teacher in an early years or nursery school, with care for safety, quality and cost.
+D|Provide teacher support
+D|Provide an environment that supports and values children and helps them to manage their own feelings and relationships with others
+D|Support the positiveness of youths
+D|Tend to children by feeding them, dressing them, and, if necessary, regularly changing their diapers in a sanitary manner
+D|Assist children in developing personal skills
+D|Implement care programmes for children
+D|Handle children's problems
+S|Observe students' recreational activities to ensure student safety and well-being and intervene when necessary
+S|Report injuries, near misses and unsafe conditions linked to falls, illness, distress and safeguarding
+S|Keep learners safe from harm, bullying and unsafe adults
+Q|Evaluate the different aspects of development needs of children and young people
+Q|Check own work against teacher's plan, learner notes and class rules
+Q|Use results to adjust teaching to learners who fall behind
+V|Meet the daily target: learners supported and materials ready
+V|Prepare tools and materials early so that supporting the positiveness of youths starts on time
+V|Deliver supported lessons and ready classrooms in the quantity and at the time agreed
+C|Use class materials and support hours with care and account for what is used
+C|Share books, equipment and rooms well
+C|Ask for the right quantity, not more, before supporting children's wellbeing
+E|Help to prevent lost materials and slow transitions
+E|Start on time and use every lesson fully
+E|Keep the workplace sorted, clean and ready for attending to children's basic physical needs
+P|Provide founded feedback through both criticism and praise in a respectful, clear, and consistent manner
+P|Work well with teachers, learners and parents
+P|Encourage each learner and stay in touch with families or sponsors
+N|Limit environmental impact, with attention to reused materials and paper
+N|Teach care for nature through everyday examples
+N|Sort, store and dispose of waste as instructed after supporting the positiveness of youths
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Mark fairly and keep learner records confidential
+G|Carry the licences, permits or certificates required for providing teacher support
+W|Keep licences and skills for providing teacher support valid
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep knowledge current in kindergarten school procedures and workplace sanitation
+K|Learners supported and materials ready
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=5312-002|EXE|EDUC|1345-003|5312-003;5312-001;5312-004;2622-002|~No direct reports, guides helpers and new staff on the job
+O|To provide instructional and practical support to primary school teachers, right the first time, with little waste and no harm to people.
+D|Provide teacher support
+D|Ensure that the necessary materials for teaching a class, such as visual aids, are prepared, up-to-date, and present in the instruction space
+D|Tend to children by feeding them, dressing them, and, if necessary, regularly changing their diapers in a sanitary manner
+D|Work with children and young people to identify the skills and abilities they will need for their transition to become independent and self-sufficient adults
+D|Provide an environment that supports and values children and helps them to manage their own feelings and relationships with others
+D|Support the positiveness of youths
+D|Stimulate students to appreciate their own achievements and actions to nurture confidence and educational growth
+S|Observe students' recreational activities to ensure student safety and well-being and intervene when necessary
+S|Ensure all students falling under an instructor or other person's supervision are safe and accounted for
+S|Control the risks of falls, illness, distress and safeguarding before and during the work
+S|Keep learners safe from harm, bullying and unsafe adults
+Q|Ask for clear instructions when teacher's plan, learner notes and class rules are missing or unclear
+Q|Use results to adjust teaching to learners who fall behind
+Q|Follow the approved method when supporting children's wellbeing, and report any deviation
+V|Meet the daily target: learners supported and materials ready
+V|Prepare tools and materials early so that providing teacher support starts on time
+V|Deliver supported lessons and ready classrooms in the quantity and at the time agreed
+C|Use class materials and support hours with care and account for what is used
+C|Share books, equipment and rooms well
+C|Ask for the right quantity, not more, before supporting the positiveness of youths
+E|Help to prevent lost materials and slow transitions
+E|Start on time and use every lesson fully
+E|Suggest small improvements to attending to children's basic physical needs and try them with the team
+P|Manage the relations between students and between student and teacher
+P|Provide founded feedback through both criticism and praise in a respectful, clear, and consistent manner
+P|Work well with teachers, learners and parents
+P|Encourage each learner and stay in touch with families or sponsors
+N|Limit environmental impact, with attention to reused materials and paper
+N|Teach care for nature through everyday examples
+N|Sort, store and dispose of waste as instructed after providing teacher support
+G|Record providing lesson materials truthfully, completely and on the same day
+G|Mark fairly and keep learner records confidential
+G|Carry the licences, permits or certificates required for supporting children's wellbeing
+W|Keep licences and skills for supporting children's wellbeing valid
+W|Show new skills on the job and have them signed off
+W|Keep knowledge current in primary school procedures
+K|Learners supported and materials ready
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=5312-003|EXE|EDUC|1345-003;1345-008|5312-002;5312-001;5312-004;2359-008|~No direct reports, guides helpers and new staff on the job
+O|To provide various support services to secondary school teachers such as instructional and practical support, meeting the needs of customers and colleagues on time.
+D|Provide teacher support
+D|Teach secondary education class content
+D|Provide an environment that supports and values children and helps them to manage their own feelings and relationships with others
+D|Ensure that the necessary materials for teaching a class, such as visual aids, are prepared, up-to-date, and present in the instruction space
+D|Support the positiveness of youths
+D|Handle children's problems
+D|Identify the learning struggles and successes of students
+S|Observe students' recreational activities to ensure student safety and well-being and intervene when necessary
+S|Report injuries, near misses and unsafe conditions linked to falls, illness, distress and safeguarding
+S|Keep learners safe from harm, bullying and unsafe adults
+Q|Evaluate the different aspects of development needs of children and young people
+Q|Check own work against teacher's plan, learner notes and class rules
+Q|Use results to adjust teaching to learners who fall behind
+V|Meet the daily target: learners supported and materials ready
+V|Prepare tools and materials early so that handling children's problems starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use class materials and support hours with care and account for what is used
+C|Share books, equipment and rooms well
+C|Ask for the right quantity, not more, before supporting the positiveness of youths
+E|Help to prevent lost materials and slow transitions
+E|Start on time and use every lesson fully
+E|Keep the workplace sorted, clean and ready for providing teacher support
+P|Manage the relations between students and between student and teacher
+P|Work well with teachers, learners and parents
+P|Encourage each learner and stay in touch with families or sponsors
+N|Limit environmental impact, with attention to reused materials and paper
+N|Teach care for nature through everyday examples
+N|Sort, store and dispose of waste as instructed after handling children's problems
+G|Carry the licences, permits or certificates required for teaching secondary education class content
+G|Mark fairly and keep learner records confidential
+G|Record supporting children's wellbeing truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for supporting the positiveness of youths valid
+W|Keep knowledge current in secondary school procedures
+K|Learners supported and materials ready
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to providing teacher support
+=5312-004|EXE|EDUC|1345-003|5312-002;5312-001;5312-003;2622-002|~No direct reports, guides helpers and new staff on the job
+O|To assist special education teachers in their classroom duties, to the agreed standard, quantity and time.
+D|Organise activities that stimulate children's motor skills, especially the more challenged children in a special education context
+D|Provide teacher support
+D|Tend to children by feeding them, dressing them, and, if necessary, regularly changing their diapers in a sanitary manner
+D|Assist children in developing personal skills
+D|Provide assistance to students when working with equipment used in practice-based lessons and solve operational problems when necessary
+D|Handle children's problems
+D|Implement care programmes for children
+S|Observe students' recreational activities to ensure student safety and well-being and intervene when necessary
+S|Monitor children's physical development
+S|Control the risks of falls, illness, distress and safeguarding before and during the work
+S|Keep learners safe from harm, bullying and unsafe adults
+Q|Evaluate the different aspects of development needs of children and young people
+Q|Check own work against teacher's plan, learner notes and class rules
+Q|Use results to adjust teaching to learners who fall behind
+V|Deliver supported lessons and ready classrooms in the quantity and at the time agreed
+V|Prepare tools and materials early so that attending to children's basic physical needs starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use class materials and support hours with care and account for what is used
+C|Share books, equipment and rooms well
+C|Ask for the right quantity, not more, before providing teacher support
+E|Help to prevent lost materials and slow transitions
+E|Start on time and use every lesson fully
+E|Keep the workplace sorted, clean and ready for assisting children in developing personal skills
+P|Manage the relations between students and between student and teacher
+P|Provide founded feedback through both criticism and praise in a respectful, clear, and consistent manner
+P|Work well with teachers, learners and parents
+P|Encourage each learner and stay in touch with families or sponsors
+N|Limit environmental impact, with attention to reused materials and paper
+N|Teach care for nature through everyday examples
+N|Sort, store and dispose of waste as instructed after attending to children's basic physical needs
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Mark fairly and keep learner records confidential
+G|Carry the licences, permits or certificates required for facilitating motor skill activities
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for providing teacher support valid
+W|Keep knowledge current in special needs education, learning needs analysis and social development
+K|Learners supported and materials ready
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=5312-005|EXE|EDUC|1345-003|5312-004;5312-002;5312-003;2359-008|~No direct reports, guides helpers and new staff on the job
+O|To help teachers in class, meeting the needs of customers and colleagues on time.
+D|Prepare materials and the classroom
+D|Help small groups with exercises
+D|Watch breaks and report concerns
+D|Provide teacher support
+D|Provide lesson materials
+D|Assist students with equipment
+S|Report injuries, near misses and unsafe conditions linked to falls, illness, distress and safeguarding
+S|Keep learners safe from harm, bullying and unsafe adults
+S|Check tools, workplace and protective equipment before watching breaks
+Q|Check own work against teacher's plan, learner notes and class rules
+Q|Use results to adjust teaching to learners who fall behind
+Q|Take pride in right-first-time results when preparing materials and the classroom
+V|Meet the daily target: learners supported and materials ready
+V|Prepare tools and materials early so that helping small groups with exercises starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use class materials and support hours with care and account for what is used
+C|Share books, equipment and rooms well
+C|Avoid damage and rework when watching breaks
+E|Help to prevent lost materials and slow transitions
+E|Start on time and use every lesson fully
+E|Suggest small improvements to preparing materials and the classroom and try them with the team
+P|Work well with teachers, learners and parents
+P|Encourage each learner and stay in touch with families or sponsors
+P|Help new colleagues to learn watching breaks
+N|Limit environmental impact, with attention to reused materials and paper
+N|Teach care for nature through everyday examples
+N|Sort, store and dispose of waste as instructed after watching breaks
+G|Record preparing materials and the classroom truthfully, completely and on the same day
+G|Mark fairly and keep learner records confidential
+G|Carry the licences, permits or certificates required for preparing materials and the classroom
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for helping small groups with exercises valid
+K|Learners supported and materials ready
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=5321-001|EXE|HEAL|2221-013;1342-005|5321-002;5321-003;5329-002;2221-004|~No direct reports, guides helpers and new staff on the job
+O|To work in teams of nurses within the occupational fields of nursing, social care, clinical care and care of people of all age-groups, to the agreed standard, quantity and time.
+D|Support nurses with the preparation and delivery of diagnostic and treatment interventions
+D|Convey medical routine information
+D|Identify what is normal and abnormal concerning the well-being of patients, through experience and instruction, reporting to the nurses what is abnormal
+D|Support patients and citizens with activities of daily living, such as hygiene, comfort, mobilisation and feeding needs
+D|Work under delegation and supervision of nurses to support nursing care and administration
+D|Advise on healthcare users' informed consent
+D|Monitor and analyse basic patient vital signs as vital signs of heart, respiration, and blood pressure
+S|Assess the signs and be well-prepared for a situation that poses an immediate threat to a person's health, security, property or environment
+S|Ensure safety of healthcare users
+S|Control the risks of infection, lifting and aggression before and during the work
+S|Clean hands and confirm identity before every contact with a patient
+Q|Check own work against care plan, dignity and hand hygiene
+Q|Follow current clinical guidance and learn from case reviews
+Q|Follow the approved method when providing basic support to patients, and report any deviation
+V|Meet the daily target: care rounds completed
+V|Prepare tools and materials early so that advising on healthcare users' informed consent starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use linen, gloves and care hours with care and account for what is used
+C|Use tests, medicines and supplies only where they help the patient
+C|Ask for the right quantity, not more, before working under supervision in care
+E|Help to prevent missed rounds and missing supplies
+E|Prepare the next step of care early to cut waiting time
+E|Suggest small improvements to conveying medical routine information and try them with the team
+P|Communicate with nurses and other health professionals ensuring the delivery of quality and safe patient care
+P|Work together with nurses and other health professionals in supporting the delivery of basic patient care
+P|Work well with patients, nurses and families
+P|Listen, explain and respect the patient's choices and dignity
+N|Limit environmental impact, with attention to clinical waste and linen
+N|Separate clinical, sharp and general waste correctly
+N|Sort, store and dispose of waste as instructed after advising on healthcare users' informed consent
+G|Comply with quality standards related to healthcare practice
+G|Carry the licences, permits or certificates required for conveying medical routine information
+G|Obtain consent and keep notes complete and confidential
+W|Keep licences and skills for identifying abnormalities valid
+W|Train as a backup for a related task
+K|Care rounds completed
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to advising on healthcare users' informed consent
+=5321-002|EXE|HEAL|2221-013;1342-005|5321-001;5321-003;5329-002;2262-007|~No direct reports, guides helpers and new staff on the job
+O|To provide basic patient care under direction of nursing staff, serving patients, nurses and families reliably and with respect.
+D|Support patients and citizens with activities of daily living, such as hygiene, comfort, mobilisation and feeding needs
+D|Apply nursing care in long-term care
+D|Implement nursing care when treating patients in order to improve their health situation
+D|Monitor and analyse basic patient vital signs as vital signs of heart, respiration, and blood pressure
+D|Provide professional care in nursing
+D|Plan nursing care
+D|Support nurses with the preparation and delivery of diagnostic and treatment interventions
+S|Ensure safety of healthcare users
+S|Control the risks of infection, lifting and aggression before and during the work
+S|Clean hands and confirm identity before every contact with a patient
+Q|Ask for clear instructions when care plan, dignity and hand hygiene are missing or unclear
+Q|Follow current clinical guidance and learn from case reviews
+Q|Follow the approved method when providing professional care in nursing, and report any deviation
+V|Deliver washed, fed and comfortable patients in the quantity and at the time agreed
+V|Prepare tools and materials early so that providing basic support to patients starts on time
+V|Meet the daily target: care rounds completed
+C|Use linen, gloves and care hours with care and account for what is used
+C|Use tests, medicines and supplies only where they help the patient
+C|Ask for the right quantity, not more, before planning nursing care
+E|Help to prevent missed rounds and missing supplies
+E|Prepare the next step of care early to cut waiting time
+E|Keep the workplace sorted, clean and ready for applying nursing care in long-term care
+P|Work together with nurses and other health professionals in supporting the delivery of basic patient care
+P|Work well with patients, nurses and families
+P|Listen, explain and respect the patient's choices and dignity
+N|Take into account the sustainability principles in healthcare and strive for the rational use of resources
+N|Limit environmental impact, with attention to clinical waste and linen
+N|Separate clinical, sharp and general waste correctly
+G|Comply with legislation related to health care
+G|Comply with quality standards related to healthcare practice
+G|Follow work instructions, site rules and the law that applies to the work
+G|Obtain consent and keep notes complete and confidential
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for monitoring basic patients signs valid
+W|Keep knowledge current in person centred care, nursing principles and nursing science
+K|Care rounds completed
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=5321-003|EXE|HEAL|2221-013;1342-005|5321-002;5321-001;5322-001;2262-007|~No direct reports, guides helpers and new staff on the job
+O|To help patients with daily needs, with care for safety, quality and cost.
+D|Wash, feed and turn patients
+D|Change beds and empty drains
+D|Report pain, falls and skin changes
+D|Implement fundamentals of nursing
+D|Apply nursing care in long-term care
+D|Plan nursing care
+S|Control the risks of infection, lifting and aggression before and during the work
+S|Clean hands and confirm identity before every contact with a patient
+S|Check tools, workplace and protective equipment before reporting pain, falls
+Q|Check own work against care plan, dignity and hand hygiene
+Q|Follow current clinical guidance and learn from case reviews
+Q|Follow the approved method when changing beds, and report any deviation
+V|Deliver washed, fed and comfortable patients in the quantity and at the time agreed
+V|Prepare tools and materials early so that changing beds starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use linen, gloves and care hours with care and account for what is used
+C|Use tests, medicines and supplies only where they help the patient
+C|Avoid damage and rework when changing beds
+E|Help to prevent missed rounds and missing supplies
+E|Prepare the next step of care early to cut waiting time
+E|Keep the workplace sorted, clean and ready for reporting pain, falls
+P|Work well with patients, nurses and families
+P|Listen, explain and respect the patient's choices and dignity
+P|Help colleagues with reporting pain, falls when their load is high
+N|Limit environmental impact, with attention to clinical waste and linen
+N|Separate clinical, sharp and general waste correctly
+N|Sort, store and dispose of waste as instructed after reporting pain, falls
+G|Follow work instructions, site rules and the law that applies to the work
+G|Obtain consent and keep notes complete and confidential
+G|Record changing beds truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for changing beds valid
+K|Care rounds completed
+K|Attendance and support to the team
+K|Material and time used against the standard
+=5322-001|EXE|HEAL|1343-001;~Home care manager|5322-002;5321-003;5321-001;2262-007|~No direct reports, guides helpers and new staff on the job
+O|To provide personal assistance and promote autonomy, on a daily basis to individuals who are unable to take care of themselves due to illness, ageing or disability, to the agreed standard, quantity and time.
+D|Assist individuals with disabilities in their own homes and with daily living tasks such as washing, dressing, eating and transport, helping them to achieve independence
+D|Assist individuals to adjust to the implications of physical disability and to understand the new responsibilities and level of dependency
+D|Evaluate older adults' ability to take care of themselves
+D|Support social service users to develop their own personal resources and work with them to access additional resources, services and facilities
+D|Help elderly people in their physical, mental, and social needs
+D|Monitor patient's health condition
+D|Wash plates, glasses, silverware and cooking gear used for a meal, by hand or by use of a dish washer
+S|Apply first response
+S|Report injuries, near misses and unsafe conditions linked to falls, lifting, infection and lone work
+S|Clean hands and confirm identity before every contact with a patient
+Q|Check own work against care plan, dignity and visit notes
+Q|Follow current clinical guidance and learn from case reviews
+Q|Follow the approved method when monitoring patient's health condition, and report any deviation
+V|Deliver daily care and company at home in the quantity and at the time agreed
+V|Prepare tools and materials early so that supporting social service users to live at home starts on time
+V|Meet the daily target: visits completed as planned
+C|Use travel, supplies and visit hours with care and account for what is used
+C|Use tests, medicines and supplies only where they help the patient
+C|Ask for the right quantity, not more, before evaluating older adults' ability to take care of themselves
+E|Help to prevent late visits and missed medicines
+E|Prepare the next step of care early to cut waiting time
+E|Suggest small improvements to supporting individuals to adjust to physical disability and try them with the team
+P|Work well with clients, families and nurses
+P|Listen, explain and respect the patient's choices and dignity
+P|Help new colleagues to learn monitoring patient's health condition
+N|Limit environmental impact, with attention to household waste and water
+N|Separate clinical, sharp and general waste correctly
+N|Sort, store and dispose of waste as instructed after providing in-home support for disabled individuals
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Obtain consent and keep notes complete and confidential
+G|Carry the licences, permits or certificates required for evaluating older adults' ability to take care of themselves
+W|Train as a backup for a related task
+W|Keep licences and skills for supporting social service users to live at home valid
+W|Keep knowledge current in first response, disability care and disability types
+K|Visits completed as planned
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=5322-002|EXE|HEAL|1343-001;~Home care manager|5322-001;5321-003;5321-001;2262-007|~No direct reports, guides helpers and new staff on the job
+O|To care for people at home, meeting the needs of customers and colleagues on time.
+D|Help with washing, dressing and meals
+D|Remind clients of medicines
+D|Give company and report changes
+D|Accompany people
+D|Evaluate older adults' ability to take care of themselves
+D|Support social service users to live at home
+S|Report injuries, near misses and unsafe conditions linked to falls, lifting, infection and lone work
+S|Clean hands and confirm identity before every contact with a patient
+S|Stop work and report at once when helping with washing, dressing and meals cannot be done safely
+Q|Ask for clear instructions when care plan, dignity and visit notes are missing or unclear
+Q|Follow current clinical guidance and learn from case reviews
+Q|Take pride in right-first-time results when reminding clients of medicines
+V|Meet the daily target: visits completed as planned
+V|Prepare tools and materials early so that giving company starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use travel, supplies and visit hours with care and account for what is used
+C|Use tests, medicines and supplies only where they help the patient
+C|Ask for the right quantity, not more, before reminding clients of medicines
+E|Help to prevent late visits and missed medicines
+E|Prepare the next step of care early to cut waiting time
+E|Suggest small improvements to reminding clients of medicines and try them with the team
+P|Work well with clients, families and nurses
+P|Listen, explain and respect the patient's choices and dignity
+P|Help new colleagues to learn helping with washing, dressing and meals
+N|Limit environmental impact, with attention to household waste and water
+N|Separate clinical, sharp and general waste correctly
+N|Sort, store and dispose of waste as instructed after helping with washing, dressing and meals
+G|Respect private and confidential matters seen at work
+G|Obtain consent and keep notes complete and confidential
+G|Carry the licences, permits or certificates required for reminding clients of medicines
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for giving company valid
+K|Visits completed as planned
+K|Attendance and support to the team
+K|Material and time used against the standard
+=5329-001|EXE|HEAL|2221-013;1342-005|5329-002;5321-001;5329-003;3212-002|~No direct reports, guides helpers and new staff on the job
+O|To move patients and items safely around the hospital, keeping people safe and the next step of the work supplied.
+D|Use appropriate techniques in paramedical practice such as IV therapy, drug administration, cardioversion, and emergency surgical techniques
+D|Work with technical equipment and machinery such as steam sterilisers to clean and disinfect equipment and devices
+D|Use the most appropriate techniques to handle and move patients in and out of an ambulance, hospital bed, wheelchair, etc.
+D|Apply good clinical practices
+D|Monitor and analyse basic patient vital signs as vital signs of heart, respiration, and blood pressure
+D|Communicate effectively with patients, families and other caregivers, health care professionals, and community partners
+D|Apply context specific clinical competences
+S|Immobilise patients for emergency intervention
+S|Conduct physical examination in emergency
+S|Control the risks of needle injury, lifting and infection before and during the work
+S|Clean hands and confirm identity before every contact with a patient
+Q|Check own work against patient identity, sterilization cycle and labels
+Q|Follow current clinical guidance and learn from case reviews
+Q|Follow the approved method when using technical equipment for sterilisation, and report any deviation
+V|Meet the daily target: tasks completed within the requested time
+V|Prepare tools and materials early so that applying good clinical practices starts on time
+V|Deliver moved patients, sterile items and first aid in the quantity and at the time agreed
+C|Use consumables and repeat samples with care and account for what is used
+C|Use tests, medicines and supplies only where they help the patient
+C|Ask for the right quantity, not more, before transferring patients
+E|Help to prevent waiting patients and repeat sterilization
+E|Prepare the next step of care early to cut waiting time
+E|Keep the workplace sorted, clean and ready for monitoring basic patients signs
+P|Communicate with clients and their carer's, with the patient's permission, to keep them informed about the clients' and patients' progress and safeguarding confidentiality
+P|Work well with nurses, patients and laboratories
+P|Listen, explain and respect the patient's choices and dignity
+N|Limit environmental impact, with attention to clinical waste, steam and water
+N|Separate clinical, sharp and general waste correctly
+N|Sort, store and dispose of waste as instructed after applying good clinical practices
+G|Comply with quality standards related to healthcare practice
+G|Record monitoring basic patients signs truthfully, completely and on the same day
+G|Obtain consent and keep notes complete and confidential
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for using technical equipment for sterilisation valid
+W|Keep knowledge current in disorders of vital functions, principles of paramedic practice and emergency cases
+K|Tasks completed within the requested time
+K|Rework, damage or complaints linked to transferring patients
+K|Attendance and support to the team
+=5329-002|EXE|HEAL|2221-013;1342-005|5329-003;5329-001;5321-002;2262-007|~No direct reports, guides helpers and new staff on the job
+O|To take blood samples from patients for laboratory analysis, ensuring patient safety during the blood collection process, to the agreed standard, quantity and time.
+D|Label blood samples taken from patients in compliance with regulations and the identity of the patient
+D|Follow recommended processes to collect bodily fluids or samples from patients for further laboratory testing, assisting the patient as required
+D|Label medical laboratory samples
+D|Ensure that the blood samples collected are transported safely and correctly, following strict procedures to avoid contamination
+D|Perform venepuncture procedures
+D|Monitor and analyse basic patient vital signs as vital signs of heart, respiration, and blood pressure
+D|Work with technical equipment and machinery such as steam sterilisers to clean and disinfect equipment and devices
+S|Use venepuncture procedure equipment
+S|Report injuries, near misses and unsafe conditions linked to needle injury, lifting and infection
+S|Clean hands and confirm identity before every contact with a patient
+Q|Ask for clear instructions when patient identity, sterilization cycle and labels are missing or unclear
+Q|Follow current clinical guidance and learn from case reviews
+Q|Follow the approved method when labelling medical laboratory samples, and report any deviation
+V|Deliver moved patients, sterile items and first aid in the quantity and at the time agreed
+V|Prepare tools and materials early so that performing venepuncture procedures starts on time
+V|Meet the daily target: tasks completed within the requested time
+C|Use consumables and repeat samples with care and account for what is used
+C|Use tests, medicines and supplies only where they help the patient
+C|Ask for the right quantity, not more, before transporting blood samples
+E|Help to prevent waiting patients and repeat sterilization
+E|Prepare the next step of care early to cut waiting time
+E|Suggest small improvements to labelling blood samples and try them with the team
+P|Understand the background of clients' and patients' symptoms, difficulties and behaviour
+P|Communicate with clients and their carer's, with the patient's permission, to keep them informed about the clients' and patients' progress and safeguarding confidentiality
+P|Work well with nurses, patients and laboratories
+P|Listen, explain and respect the patient's choices and dignity
+N|Limit environmental impact, with attention to clinical waste, steam and water
+N|Separate clinical, sharp and general waste correctly
+N|Sort, store and dispose of waste as instructed after performing venepuncture procedures
+G|Produce and maintain records of work performed
+G|Record monitoring basic patients signs truthfully, completely and on the same day
+G|Obtain consent and keep notes complete and confidential
+W|Train as a backup for a related task
+W|Keep licences and skills for labelling medical laboratory samples valid
+W|Keep knowledge current in blood donation, techniques of blood-sampling and infection control
+K|Tasks completed within the requested time
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=5329-003|EXE|HEAL|2221-013;1342-005|5329-002;5329-001;5321-002;2262-007|~No direct reports, guides helpers and new staff on the job
+O|To ensure decontamination of medical devices in compliance with strict hygienic procedures, keeping people safe and the next step of the work supplied.
+D|Sterilise medical equipment
+D|Repackage medical equipment after sterilisation
+D|Monitor the condition of a medical inventory
+D|Work with technical equipment and machinery such as steam sterilisers to clean and disinfect equipment and devices
+D|Operate a microscope, an instrument used to see objects that are too small for the naked eye to see
+D|Communicate effectively with patients, families and other caregivers, health care professionals, and community partners
+D|Follow clinical guidelines
+S|Implement a set of measures to prevent and control infections, formulating and establishing health and safety procedures and policies
+S|Control the risks of needle injury, lifting and infection before and during the work
+S|Clean hands and confirm identity before every contact with a patient
+Q|Preserve impeccable personal hygiene standards and have a tidy appearance
+Q|Check own work against patient identity, sterilization cycle and labels
+Q|Follow current clinical guidance and learn from case reviews
+V|Deliver moved patients, sterile items and first aid in the quantity and at the time agreed
+V|Prepare tools and materials early so that operating microscope starts on time
+V|Meet the daily target: tasks completed within the requested time
+C|Use consumables and repeat samples with care and account for what is used
+C|Use tests, medicines and supplies only where they help the patient
+C|Avoid damage and rework when participating in medical inventory control
+E|Help to prevent waiting patients and repeat sterilization
+E|Prepare the next step of care early to cut waiting time
+E|Suggest small improvements to sterilising medical equipment and try them with the team
+P|Participate in the delivery of multidisciplinary health care, and understand the rules and competences of other healthcare related professions
+P|Work well with nurses, patients and laboratories
+P|Listen, explain and respect the patient's choices and dignity
+N|Limit environmental impact, with attention to clinical waste, steam and water
+N|Separate clinical, sharp and general waste correctly
+N|Sort, store and dispose of waste as instructed after operating microscope
+G|Comply with quality standards related to healthcare practice
+G|Carry the licences, permits or certificates required for sterilising medical equipment
+G|Obtain consent and keep notes complete and confidential
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for participating in medical inventory control valid
+W|Keep knowledge current in surgical asepsis, microscopic techniques and infection control
+K|Tasks completed within the requested time
+K|Rework, damage or complaints linked to using technical equipment for sterilisation
+K|Attendance and support to the team
+=5329-004|EXE|HEAL|2221-013;1342-005|5329-002;5329-001;5329-003;3212-002|~No direct reports, guides helpers and new staff on the job
+O|To give first help to injured people, keeping people safe and the next step of the work supplied.
+D|Assess the scene and give first aid
+D|Use a defibrillator and stop bleeding
+D|Refill first aid boxes and record cases
+D|Provide first aid
+D|Assess nature of injury in emergency
+D|Communicate in healthcare
+S|Report injuries, near misses and unsafe conditions linked to needle injury, lifting and infection
+S|Clean hands and confirm identity before every contact with a patient
+S|Stop work and report at once when assessing the scene cannot be done safely
+Q|Ask for clear instructions when patient identity, sterilization cycle and labels are missing or unclear
+Q|Follow current clinical guidance and learn from case reviews
+Q|Take pride in right-first-time results when using a defibrillator
+V|Deliver moved patients, sterile items and first aid in the quantity and at the time agreed
+V|Prepare tools and materials early so that refilling first aid boxes starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use consumables and repeat samples with care and account for what is used
+C|Use tests, medicines and supplies only where they help the patient
+C|Ask for the right quantity, not more, before using a defibrillator
+E|Help to prevent waiting patients and repeat sterilization
+E|Prepare the next step of care early to cut waiting time
+E|Keep the workplace sorted, clean and ready for assessing the scene
+P|Work well with nurses, patients and laboratories
+P|Listen, explain and respect the patient's choices and dignity
+P|Help new colleagues to learn assessing the scene
+N|Limit environmental impact, with attention to clinical waste, steam and water
+N|Separate clinical, sharp and general waste correctly
+N|Sort, store and dispose of waste as instructed after assessing the scene
+G|Follow work instructions, site rules and the law that applies to the work
+G|Obtain consent and keep notes complete and confidential
+G|Carry the licences, permits or certificates required for using a defibrillator
+W|Train as a backup for a related task
+W|Keep licences and skills for refilling first aid boxes valid
+K|Tasks completed within the requested time
+K|Attendance and support to the team
+K|Material and time used against the standard

@@ -1,0 +1,113 @@
+=9510-001|SUP|PERS|~Own business, answers to customers and the local authority|9510-002|~No direct reports
+O|To hand out flyers, leaflet and advertisements in order to inform people or sell products and services, to the agreed standard, quantity and time.
+D|Give flyers and leaflets to passers-by on the street
+D|Put leaflets, flyers and advertising materials into mailboxes
+D|Collect advertising posters and hang them on the respective advertising space
+D|Hand out leaflets, maps and tour brochures to visitors with information and tips about local sites, attractions and events
+D|Demonstrate responsibility and professional duty of care to clients which will include communication skills and a focus of customer care orientation
+D|Prepare the urban furniture and fix the advertising material to it, following all safety precautions and working standards
+D|Work in outdoor conditions
+S|Demonstrate products' features
+S|Report injuries, near misses and unsafe conditions linked to traffic, sun and polish fumes
+S|Keep tools and surfaces hygienic between clients
+Q|Check own work against clean finish and polite service
+Q|Confirm the client's wishes before starting and check satisfaction at the end
+Q|Follow the approved method when demonstrating professional attitude to clients, and report any deviation
+V|Meet the daily target: customers served per day
+V|Prepare tools and materials early so that handing out flyers starts on time
+V|Deliver simple services given on the street in the quantity and at the time agreed
+C|Use materials and place fees with care and account for what is used
+C|Use products sparingly and keep simple stock records
+C|Ask for the right quantity, not more, before setting up advertising material
+E|Help to prevent quiet locations
+E|Keep an accurate booking plan and prepare for each client
+E|Keep the workplace sorted, clean and ready for delivering leaflets
+P|Communicate and cooperate with advertising agencies in transmitting the goals and specifications of the marketing plan
+P|Work well with passers-by and shop owners
+P|Be discreet, friendly and patient
+N|Limit environmental impact, with attention to litter and polish tins
+N|Choose gentle products and avoid single-use items
+N|Sort, store and dispose of waste as instructed after handing out flyers
+G|Follow work instructions, site rules and the law that applies to the work
+G|Respect privacy, licence rules and clear pricing
+G|Record distributing local information materials truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for setting up advertising material valid
+W|Keep knowledge current in geographic areas
+K|Customers served per day
+K|Attendance and support to the team
+K|Material and time used against the standard
+=9510-002|SUP|PERS|~Own business, answers to customers and the local authority|9510-001|~No direct reports
+O|To give simple services on the street, serving passers-by and shop owners reliably and with respect.
+D|Clean and polish shoes
+D|Do simple repairs and errands
+D|Keep a tidy place on the street
+S|Control the risks of traffic, sun and polish fumes before and during the work
+S|Keep tools and surfaces hygienic between clients
+S|Check tools, workplace and protective equipment before cleaning and polishing shoes
+Q|Check own work against clean finish and polite service
+Q|Confirm the client's wishes before starting and check satisfaction at the end
+Q|Follow the approved method when cleaning and polishing shoes, and report any deviation
+V|Meet the daily target: customers served per day
+V|Prepare tools and materials early so that keeping a tidy place on the street starts on time
+V|Deliver simple services given on the street in the quantity and at the time agreed
+C|Use materials and place fees with care and account for what is used
+C|Use products sparingly and keep simple stock records
+C|Avoid damage and rework when cleaning and polishing shoes
+E|Help to prevent quiet locations
+E|Keep an accurate booking plan and prepare for each client
+E|Keep the workplace sorted, clean and ready for cleaning and polishing shoes
+P|Work well with passers-by and shop owners
+P|Be discreet, friendly and patient
+P|Help colleagues with doing simple repairs and errands when their load is high
+N|Limit environmental impact, with attention to litter and polish tins
+N|Choose gentle products and avoid single-use items
+N|Sort, store and dispose of waste as instructed after cleaning and polishing shoes
+G|Respect private and confidential matters seen at work
+G|Respect privacy, licence rules and clear pricing
+G|Carry the licences, permits or certificates required for doing simple repairs and errands
+W|Train as a backup for a related task
+W|Keep licences and skills for keeping a tidy place on the street valid
+K|Customers served per day
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to doing simple repairs and errands
+=9520-001|SUP|COMM|~Own business, answers to customers and the local authority|~Others who hold the same office or do the same work nearby|~No direct reports
+O|To sell goods and services on established routes, street and market locations, keeping people safe and the next step of the work supplied.
+D|Ensure that products such as food items are correctly prepared and made ready for consumption
+D|Remove deliveries from a truck and move new supplies to workplace or storage area
+D|Perform manual work autonomously
+D|Upsell products
+D|Arrange an agreement on price of products or services provided or offered
+D|Keep the working area and equipment clean and orderly
+D|Assist customers
+S|Cope with regular exposure to extreme weather conditions and hazardous environments
+S|Demonstrate products' features
+S|Control the risks of traffic, sun, robbery and lifting before and during the work
+S|Make sure that products and events are safe for customers
+Q|Ask for clear instructions when honest price and undamaged goods are missing or unclear
+Q|Promise only what the product and the organization can deliver
+Q|Follow the approved method when unloading supplies, and report any deviation
+V|Arrange goods in attractive and safe way
+V|Deliver small goods sold on the street in the quantity and at the time agreed
+V|Prepare tools and materials early so that upselling products starts on time
+C|Accept payments such as cash, credit cards and debit cards
+C|Use stock price and permit fees with care and account for what is used
+C|Protect margin when agreeing discounts and terms
+E|Help to prevent unsold stock and poor change
+E|Focus time on the customers and channels with the best return
+E|Suggest small improvements to upselling products and try them with the team
+P|Work well with passers-by, wholesalers and municipal officers
+P|Treat every customer fairly and follow up after the sale
+P|Help colleagues with ensuring product preparation when their load is high
+N|Limit environmental impact, with attention to packaging and litter
+N|Make only environmental claims that can be proven
+N|Sort, store and dispose of waste as instructed after performing manual work autonomously
+G|Record upselling products truthfully, completely and on the same day
+G|Respect consumer law, consent and customer data
+G|Carry the licences, permits or certificates required for ensuring product preparation
+W|Train as a backup for a related task
+W|Keep licences and skills for unloading supplies valid
+W|Keep knowledge current in consumer protection, sales argumentation and product comprehension
+K|Items sold per day
+K|Rework, damage or complaints linked to performing manual work autonomously
+K|Attendance and support to the team

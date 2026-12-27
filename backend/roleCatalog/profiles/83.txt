@@ -1,0 +1,2598 @@
+=8311-001|EXE|TRAN|1324-007|8312-004;8312-003;8331-003;7231-011|~No direct reports, guides helpers and new staff on the job
+O|To operate trains providing passenger or cargo transport services, with care for safety, quality and cost.
+D|Oversee train equipment maintenance and rail security
+D|Ensure the timely arrival of trains at their destinations in compliance with railway schedules
+D|Adapt weight of cargo to capacity of freight transport vehicles
+D|Provide on-site trainings to trainees on how to operate and drive trains
+D|Ensure that train engines comply with regulations before commencing a journey
+D|Follow signalling instructions throughout the journey
+D|Shunt outbound freight loads to and from inbound and outbound trains
+S|Transport passengers to their destination in a safe and timely fashion
+S|Ensure high levels of safety awareness
+S|Control the risks of collision, signals passed at danger and fatigue before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Ask for clear instructions when signals, speed limits and brake test are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when teaching train driving principles
+V|Deliver trains run safely and to timetable in the quantity and at the time agreed
+V|Prepare tools and materials early so that checking train engines starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Shunt rolling stock to form trains in marshalling yards
+C|Use fuel or power, brake wear and delays with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+E|Help to prevent long stops and coupling delay
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for checking train engines
+P|Ensure train schedules are followed by monitoring and regulating train dispatch and arrival, in order to avoid schedule mismatches
+P|Control acceleration, braking, and overall operation of train in motion
+P|Work well with controllers, guards and passengers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Limit environmental impact, with attention to fuel, power and track noise
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after teaching train driving principles
+G|Compose and submit freight shipment reports
+G|Record checking train engines truthfully, completely and on the same day
+G|Carry valid licences and complete trip, load and defect records
+W|Keep licences and skills for adjusting weight of cargo to capacity of freight transport vehicles valid
+W|Take short courses that open the way to a senior or lead role
+W|Keep knowledge current in train operating procedures, track geometry and locomotive brake applications
+K|Arrivals on time
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8312-001|EXE|TRAN|1324-007|8312-003;8312-002;8312-006;4323-022|~No direct reports, guides helpers and new staff on the job
+O|To operate equipment in the safeguarding of level crossings, according to safety regulations, meeting the needs of customers and colleagues on time.
+D|Operate gates and barriers at level crossings according to messages and indications provided by signal boxes
+D|Follow strict procedures for the operation of level crossings such as operating the lights, alarms, and signal devices to prevent accidents
+D|Work with high tech LED-based signal boxes
+D|Operate railroad switches to control the direction of trains in order to route them to their destinations
+D|Operate various types of railway control panels such as Individual Function Switch, One Control Switch or Entrance Exit
+D|Operate and maintain grade crossing warning systems, signals and railroad signal equipment such as hot box detectors and interlocks
+D|Operate mechanical lever frames housed in signal boxes
+S|Enforce railway safety regulations
+S|Report injuries, near misses and unsafe conditions linked to moving wagons, coupling and night work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Test railway signalling equipment
+Q|Ask for clear instructions when signal rules, brake test and train list are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+V|Deliver set routes, signals and joined wagons in the quantity and at the time agreed
+V|Prepare tools and materials early so that following strict level crossing operating procedures starts on time
+V|Meet the daily target: movements completed without delay
+C|Use delay minutes and wagon damage with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when operating railway warning systems
+E|Help to prevent waiting wagons and wrong order
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for operating LED-based panel signal boxes
+P|Operate train signals to indicate whether or not train drivers may proceed
+P|Work well with drivers, controllers and yard crews
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Limit environmental impact, with attention to shunting fuel and noise
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after following strict level crossing operating procedures
+G|Ensure compliance with all railway rules, procedures, and legal regulations relating to safety, operations, and EU frameworks
+G|Compile reports in the field of railway signalling
+G|Record operating LED-based panel signal boxes truthfully, completely and on the same day
+G|Carry valid licences and complete trip, load and defect records
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for operating railway warning systems valid
+W|Keep knowledge current in level crossing regulations, signal boxes and signal box parts
+K|Movements completed without delay
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8312-002|EXE|TRAN|1324-007|8312-003;8312-006;8312-004;7231-011|~No direct reports, guides helpers and new staff on the job
+O|To assist in the tasks of the traffic controller, meeting the needs of customers and colleagues on time.
+D|Operate various systems of waterway traffic control
+D|Read and comprehend the instructions on switching rail cars and wagons, and perform switching operations accordingly
+D|Operate railroad switches to control the direction of trains in order to route them to their destinations
+D|Operate locomotives for switching, coupling and uncoupling rail cars for loading and unloading freight
+D|Operate mechanical lever frames housed in signal boxes
+D|Use the handbrake as the most effective method to correct high-speed understeering
+D|Apply signalling control procedures
+S|Employ rigging tools such as cables, ropes, pulleys and winches to safely secure high structures
+S|Report injuries, near misses and unsafe conditions linked to moving wagons, coupling and night work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check own work against signal rules, brake test and train list
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when operating railway switches
+V|Meet the daily target: movements completed without delay
+V|Prepare tools and materials early so that operating switching locomotives starts on time
+V|Deliver set routes, signals and joined wagons in the quantity and at the time agreed
+C|Manage rail yard resources in order to ensure maximum efficiency
+C|Use delay minutes and wagon damage with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+E|Help to prevent waiting wagons and wrong order
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to operating railway lever frames and try them with the team
+P|Cooperate with colleagues in order to ensure that operations run effectively
+P|Work well with drivers, controllers and yard crews
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Limit environmental impact, with attention to shunting fuel and noise
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after operating railway switches
+G|Ensure compliance with all railway rules, procedures, and legal regulations relating to safety, operations, and EU frameworks
+G|Organise and classify records of prepared reports and correspondence related to the performed work and progress records of tasks
+G|Respect private and confidential matters seen at work
+G|Carry valid licences and complete trip, load and defect records
+W|Train as a backup for a related task
+W|Keep licences and skills for using waterway traffic control systems valid
+W|Keep knowledge current in signal box parts
+K|Movements completed without delay
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8312-003|EXE|TRAN|1324-007|8312-002;8312-006;8311-001;4323-022|~No direct reports, guides helpers and new staff on the job
+O|To move shunting units with or without wagons or groups of wagons in order to build trains, with care for safety, quality and cost.
+D|Perform wagon coupling
+D|Test that the breaking force of trains functions as required after coupling
+D|Perform routine tasks to maintain railway engines, such as replacing oil and lubricating engines
+D|Use hand signals for transport procedures such as shunting loads and trains in long curves
+D|Perform general maintenance of locomotive parts such as wheels, springs and brake rigging traction motors
+D|Read and comprehend the instructions on switching rail cars and wagons, and perform switching operations accordingly
+D|Operate locomotives for switching, coupling and uncoupling rail cars for loading and unloading freight
+S|Oversee all operations in a defined area, as part of a team that manages operational safety and train services for a specific geographical location
+S|Comply with railway safety standards
+S|Control the risks of moving wagons, coupling and night work before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Plan and implement regular inspections and investigations of the rail track system in order to provide optimal coverage of the railway network in a given area
+Q|Ask for clear instructions when signal rules, brake test and train list are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+V|Meet the daily target: movements completed without delay
+V|Prepare tools and materials early so that testing the braking force of trains starts on time
+V|Deliver set routes, signals and joined wagons in the quantity and at the time agreed
+C|Shunt rolling stock to form trains in marshalling yards
+C|Use delay minutes and wagon damage with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+E|Help to prevent waiting wagons and wrong order
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to performing routine maintenance on railway engines and try them with the team
+P|Ensure that train engines comply with regulations before commencing a journey
+P|Work well with drivers, controllers and yard crews
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Limit environmental impact, with attention to shunting fuel and noise
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after performing wagon coupling
+G|Respect private and confidential matters seen at work
+G|Carry valid licences and complete trip, load and defect records
+G|Record using hand signal for transport procedures truthfully, completely and on the same day
+W|Keep licences and skills for performing maintenance on locomotives valid
+W|Show new skills on the job and have them signed off
+W|Keep knowledge current in train operating procedures, dangers of marshalling activity and physical characteristics of railways
+K|Movements completed without delay
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8312-004|EXE|TRAN|1324-007|8312-002;8311-001;8312-003;7231-011|~No direct reports, guides helpers and new staff on the job
+O|To ensure the safe and efficient dispatch of the train services, keeping people safe and the next step of the work supplied.
+D|Monitor conditions affecting train movement
+D|Monitor and control departure of trains
+D|Monitor and control arrival of trains into train stations
+D|Ensure train schedules are followed by monitoring and regulating train dispatch and arrival, in order to avoid schedule mismatches
+D|Shunt outbound freight loads to and from inbound and outbound trains
+D|Manage rail yard resources in order to ensure maximum efficiency
+D|Shunt inbound freight loads to and from railcars for inbound and outbound trains
+S|Report injuries, near misses and unsafe conditions linked to moving wagons, coupling and night work
+S|Rest enough, stay sober and never use a phone while in control
+S|Stop work and report at once when shunting outbound loads cannot be done safely
+Q|Ask for clear instructions when signal rules, brake test and train list are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when controlling train arrivals
+V|Deliver set routes, signals and joined wagons in the quantity and at the time agreed
+V|Prepare tools and materials early so that monitoring train schedules starts on time
+V|Meet the daily target: movements completed without delay
+C|Use delay minutes and wagon damage with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when controlling train departures
+E|Help to prevent waiting wagons and wrong order
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for shunting outbound loads
+P|Work well with drivers, controllers and yard crews
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn controlling train departures
+N|Limit environmental impact, with attention to shunting fuel and noise
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after shunting outbound loads
+G|Keep digital records of railway activities, such as the coordination and direction of railway traffic, issuing of permits and authorisations, and general traffic monitoring
+G|Follow work instructions, site rules and the law that applies to the work
+G|Carry valid licences and complete trip, load and defect records
+W|Keep licences and skills for controlling train departures valid
+W|Learn new tools and methods used in the trade
+K|Movements completed without delay
+K|Rework, damage or complaints linked to monitoring train schedules
+K|Attendance and support to the team
+=8312-005|EXE|TRAN|1324-007|8312-003;8312-002;8312-006;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To be responsible for checking and testing of equipment and systems on rail vehicles before vehicles are moved, to the agreed standard, quantity and time.
+D|Ensure that the correct flag or signal system is in place during emergencies, maintenance activities, or whenever there is a need to re-route trains or other railroad vehicles
+D|Identify and analyse damage or malfunctions in the mechanical, pneumatic, or hydraulic equipment of rail track
+D|Ensure there is sufficient spare track parts in order to execute scheduled track maintenance services
+D|Plan and implement regular inspections and investigations of the rail track system in order to provide optimal coverage of the railway network in a given area
+D|Ensure removal of all obstacles, snow and any other debris from railway tracks, rail switches, etc., to ensure maximum rail safety and functionality
+D|Operate hydraulic jack lift or truck to move goods before or after bundling
+D|Operate devices, machinery, and equipment designed for scientific measurement
+S|Comply with railway safety standards
+S|Control the risks of moving wagons, coupling and night work before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Ask for clear instructions when signal rules, brake test and train list are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when performing rail track inspections
+V|Meet the daily target: movements completed without delay
+V|Prepare tools and materials early so that ensuring rail tracks remain clear starts on time
+V|Deliver set routes, signals and joined wagons in the quantity and at the time agreed
+C|Use delay minutes and wagon damage with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before performing rail track inspections
+E|Help to prevent waiting wagons and wrong order
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for operating hydraulic jack lift
+P|Work well with drivers, controllers and yard crews
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with performing rail track inspections when their load is high
+N|Limit environmental impact, with attention to shunting fuel and noise
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after operating hydraulic jack lift
+G|Compose documents and reports on the nature of rail defects investigated, position of defect in rail, location, etc.
+G|Carry the licences, permits or certificates required for detecting rail track malfunctions
+G|Carry valid licences and complete trip, load and defect records
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for performing rail track inspections valid
+W|Keep knowledge current in standards of track geometry, characteristics of wheel rail interface and rail infrastructure
+K|Movements completed without delay
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8312-006|EXE|TRAN|1324-007|8312-003;8312-002;8312-005;7231-011|~No direct reports, guides helpers and new staff on the job
+O|To control signals and join wagons, to the agreed standard, quantity and time.
+D|Set signals and points
+D|Join and separate wagons
+D|Confirm safe route with drivers
+D|Operate railway control panels
+D|Operate railway communication systems
+D|Assess railway operations
+S|Report injuries, near misses and unsafe conditions linked to moving wagons, coupling and night work
+S|Rest enough, stay sober and never use a phone while in control
+S|Stop work and report at once when setting signals and points cannot be done safely
+Q|Check own work against signal rules, brake test and train list
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when setting signals and points, and report any deviation
+V|Deliver set routes, signals and joined wagons in the quantity and at the time agreed
+V|Prepare tools and materials early so that confirming safe route with drivers starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use delay minutes and wagon damage with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when setting signals and points
+E|Help to prevent waiting wagons and wrong order
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to joining and separating wagons and try them with the team
+P|Work well with drivers, controllers and yard crews
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with joining and separating wagons when their load is high
+N|Limit environmental impact, with attention to shunting fuel and noise
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after setting signals and points
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Carry valid licences and complete trip, load and defect records
+G|Record setting signals and points truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for confirming safe route with drivers valid
+K|Movements completed without delay
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8321-001|EXE|TRAN|~Transport supervisor;1324-093|8322-002;8321-003;8321-002;4323-022|~No direct reports, guides helpers and new staff on the job
+O|To perform the transportation of all kinds of packets containing objects, loose pieces, prepared meals, medications and documents that require special treatment in terms of urgency, value or fragility, with care for safety, quality and cost.
+D|Drive two-wheeled vehicles such as bicycles and motorcycles for the performance of different tasks relating to the transportation of goods and passengers
+D|Ensure the integrity of letters and packages to avoid damage
+D|Identify and differentiate different kinds of mail items and packages to be delivered
+D|Drive in urban areas
+D|Organise mail and small package deliveries in an efficient, confidential, and safe manner
+D|Analyse prospective improvements in journey efficiency through reduction of travel time by modifying itineraries and outlining alternatives
+D|Work with computer data systems such as Geographic Information Systems
+S|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety
+S|Report injuries, near misses and unsafe conditions linked to road crash, rain and robbery
+S|Rest enough, stay sober and never use a phone while in control
+Q|Ask for clear instructions when road rules, helmets and proof of delivery are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when analysing travel alternatives
+V|Deliver delivered passengers and parcels in the quantity and at the time agreed
+V|Prepare tools and materials early so that driving two-wheeled vehicles starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, tyres and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before analysing travel alternatives
+E|Help to prevent empty trips and wrong addresses
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to differentiating types of packages and try them with the team
+P|Work well with passengers, customers and dispatchers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn organising mail deliveries
+N|Limit environmental impact, with attention to fuel, exhaust and noise
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after ensuring the integrity of mail
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for analysing travel alternatives
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for driving two-wheeled vehicles valid
+W|Keep knowledge current in geographic areas and road traffic laws
+K|Trips completed per day
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8321-002|EXE|TRAN|~Transport supervisor;1324-093|8321-003;8322-007;8321-001;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To carry people by motorcycle, with care for safety, quality and cost.
+D|Carry passengers with helmets
+D|Know routes and agree fares
+D|Service the motorcycle
+D|Establish daily priorities
+D|Use geographic information systems
+D|Interpret traffic signals
+S|Control the risks of road crash, rain and robbery before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+S|Stop work and report at once when servicing the motorcycle cannot be done safely
+Q|Ask for clear instructions when road rules, helmets and proof of delivery are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when servicing the motorcycle, and report any deviation
+V|Deliver delivered passengers and parcels in the quantity and at the time agreed
+V|Prepare tools and materials early so that knowing routes starts on time
+V|Meet the daily target: trips completed per day
+C|Use fuel, tyres and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when servicing the motorcycle
+E|Help to prevent empty trips and wrong addresses
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to carrying passengers with helmets and try them with the team
+P|Work well with passengers, customers and dispatchers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with carrying passengers with helmets when their load is high
+N|Limit environmental impact, with attention to fuel, exhaust and noise
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after servicing the motorcycle
+G|Carry the licences, permits or certificates required for knowing routes
+G|Carry valid licences and complete trip, load and defect records
+G|Record servicing the motorcycle truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for knowing routes valid
+K|Trips completed per day
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8321-003|EXE|TRAN|~Transport supervisor;1324-093|8321-002;8321-001;8322-008;7231-011|~No direct reports, guides helpers and new staff on the job
+O|To deliver goods by motorcycle, serving passengers, customers and dispatchers reliably and with respect.
+D|Collect and deliver parcels fast
+D|Secure loads and get signatures
+D|Plan the shortest safe route
+D|Use geographic information systems
+D|Establish daily priorities
+D|Interpret traffic signals
+S|Report injuries, near misses and unsafe conditions linked to road crash, rain and robbery
+S|Rest enough, stay sober and never use a phone while in control
+S|Stop work and report at once when planning the shortest safe route cannot be done safely
+Q|Ask for clear instructions when road rules, helmets and proof of delivery are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when planning the shortest safe route, and report any deviation
+V|Deliver delivered passengers and parcels in the quantity and at the time agreed
+V|Prepare tools and materials early so that securing loads starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, tyres and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when planning the shortest safe route
+E|Help to prevent empty trips and wrong addresses
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for planning the shortest safe route
+P|Work well with passengers, customers and dispatchers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with collecting and delivering parcels fast when their load is high
+N|Limit environmental impact, with attention to fuel, exhaust and noise
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after planning the shortest safe route
+G|Follow work instructions, site rules and the law that applies to the work
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for collecting and delivering parcels fast
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for securing loads valid
+K|Trips completed per day
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8321-004|EXE|TRAN|~Transport supervisor;1324-093|8322-008;8322-009;8322-003;4323-022|~No direct reports, guides helpers and new staff on the job
+O|To carry people or goods by three-wheeler, with care for safety, quality and cost.
+D|Carry people or goods in town
+D|Load within limits
+D|Keep cabin, tyres and brakes in order
+D|Establish daily priorities
+D|Use geographic information systems
+D|Interpret traffic signals
+S|Report injuries, near misses and unsafe conditions linked to road crash, rain and robbery
+S|Rest enough, stay sober and never use a phone while in control
+S|Check tools, workplace and protective equipment before carrying people or goods in town
+Q|Check own work against road rules, helmets and proof of delivery
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when loading within limits
+V|Meet the daily target: trips completed per day
+V|Prepare tools and materials early so that keeping cabin, tyres and brakes in order starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, tyres and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when carrying people or goods in town
+E|Help to prevent empty trips and wrong addresses
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for carrying people or goods in town
+P|Work well with passengers, customers and dispatchers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn carrying people or goods in town
+N|Limit environmental impact, with attention to fuel, exhaust and noise
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after carrying people or goods in town
+G|Record loading within limits truthfully, completely and on the same day
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for loading within limits
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for keeping cabin, tyres and brakes in order valid
+K|Trips completed per day
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8322-001|EXE|TRAN|~Transport supervisor;1324-093|8322-003;8322-009;8322-010;7231-011|~No direct reports, guides helpers and new staff on the job
+O|To drive the armoured car to transfer valuable items, such as money, to different locations, serving passengers, dispatchers and customers reliably and with respect.
+D|Manage secured transportation of cash or other valuable cargo, like securities, jewellery or important individuals
+D|Drive vehicles safely and with a valid licence
+D|Use modern navigational aids such as GPS and radar systems
+D|Gather goods to be transported and place them in a transportation vehicle
+D|Manage the appropriate and safe transportation of cash
+D|Administer delivered packages and ensure that they reach their destination on time
+D|Understand and anticipate the performance and behaviour of a vehicle
+S|Practice vigilance
+S|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety
+S|Control the risks of road crash, fatigue and robbery before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Measure the passage of time, often with the assistance of a clock or stopwatch
+Q|Ask for clear instructions when road rules, vehicle check and trip log are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+V|Adhere to assigned work schedule as prepared by the transportation company
+V|Meet the daily target: trips completed on time
+V|Prepare tools and materials early so that managing cash transportation starts on time
+C|Use fuel, tyres, fines and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before using modern electronic navigational aids
+E|Help to prevent traffic, waiting and empty trips
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to handling delivered packages and try them with the team
+P|Work well with passengers, dispatchers and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with using modern electronic navigational aids when their load is high
+N|Limit environmental impact, with attention to fuel use, idling and tyre disposal
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after managing cash transportation
+G|Ensure that vehicle delivery documents are made up accurately and on time
+G|Meet the rules, policies and laws that govern transportation and distribution activities
+G|Record handling delivered packages truthfully, completely and on the same day
+G|Carry valid licences and complete trip, load and defect records
+W|Keep licences and skills for driving vehicles valid
+W|Take short courses that open the way to a senior or lead role
+W|Keep knowledge current in transport topography, security threats and road traffic laws
+K|Trips completed on time
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8322-002|EXE|TRAN|~Transport supervisor;1324-093|8322-008;8321-001;8322-003;7231-011|~No direct reports, guides helpers and new staff on the job
+O|To transport goods and packages to specified locations by car or van, serving passengers, dispatchers and customers reliably and with respect.
+D|Use applications and devices which provide users with accurate assessment of their location using system of satellites, such as navigation systems
+D|Identify and differentiate different kinds of mail items and packages to be delivered
+D|Drive in urban areas
+D|Analyse prospective improvements in journey efficiency through reduction of travel time by modifying itineraries and outlining alternatives
+D|Work with computer data systems such as Geographic Information Systems
+D|Drive vehicles safely and with a valid licence
+D|Establish daily priorities for staff personnel
+S|Follow traffic signs, lights, signals and rules to ensure safe transportation
+S|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety
+S|Control the risks of road crash, fatigue and robbery before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check own work against road rules, vehicle check and trip log
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when solving location and navigation problems by using GPS tools, and report any deviation
+V|Deliver safe trips and delivered goods in the quantity and at the time agreed
+V|Prepare tools and materials early so that driving in urban areas starts on time
+V|Meet the daily target: trips completed on time
+C|Use fuel, tyres, fines and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when solving location and navigation problems by using GPS tools
+E|Help to prevent traffic, waiting and empty trips
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to using geographic information systems and try them with the team
+P|Work well with passengers, dispatchers and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with differentiating types of packages when their load is high
+N|Limit environmental impact, with attention to fuel use, idling and tyre disposal
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after analysing travel alternatives
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Carry valid licences and complete trip, load and defect records
+G|Record solving location and navigation problems by using GPS tools truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for driving in urban areas valid
+W|Keep knowledge current in geographic areas, road traffic laws and health and safety measures in transportation
+K|Trips completed on time
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8322-003|EXE|TRAN|~Transport supervisor;1324-093|8322-006;8322-001;8322-007;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To operate and maintain specialised vehicles to transport deceased persons from their homes, hospital or funeral home to their final resting place, meeting the needs of customers and colleagues on time.
+D|Maintain vehicle appearance by washing, cleaning and performing minor adjustments and repairs
+D|Drive cars, hearses or other vehicles at a steady pace in processions
+D|Decorate rooms or other locations for ceremonies, such as funerals, cremations, weddings or baptism
+D|Understand and anticipate the performance and behaviour of a vehicle
+D|Provide directions to guests
+D|Drive vehicles safely and with a valid licence
+S|Park motorised vehicles without compromising the integrity of vehicles and safety of people
+S|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety
+S|Control the risks of road crash, fatigue and robbery before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Preserve impeccable personal hygiene standards and have a tidy appearance
+Q|Ask for clear instructions when road rules, vehicle check and trip log are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+V|Meet the daily target: trips completed on time
+V|Prepare tools and materials early so that preparing ceremonial locations starts on time
+V|Deliver safe trips and delivered goods in the quantity and at the time agreed
+C|Use fuel, tyres, fines and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before driving vehicles in processions
+E|Help to prevent traffic, waiting and empty trips
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to providing directions to guests and try them with the team
+P|Work well with passengers, dispatchers and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn maintaining vehicle appearance
+N|Limit environmental impact, with attention to fuel use, idling and tyre disposal
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after controlling the performance of the vehicle
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for driving vehicles in processions
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for preparing ceremonial locations valid
+W|Keep knowledge current in road traffic laws
+K|Trips completed on time
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8322-004|EXE|TRAN|~Transport supervisor;1324-093|8322-006;8322-003;8322-001;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To provide assistance to clients by moving their vehicles to a specific parking location, to the agreed standard, quantity and time.
+D|Drive a vehicle operated under an automatic, or self-shifting, transmission system safely and according to regulations
+D|Park guest's vehicle
+D|Drive vehicles safely and with a valid licence
+D|Work in rotating shifts, where the goal is to keep a service or production line running around the clock and each day of the week
+D|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings
+D|Preserve impeccable personal hygiene standards and have a tidy appearance
+D|Communicate with customers
+S|Drive defensively to maximise road safety and save time, money, and lives
+S|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety
+S|Control the risks of road crash, fatigue and robbery before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Ask for clear instructions when road rules, vehicle check and trip log are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when driving automatic car
+V|Meet the daily target: trips completed on time
+V|Prepare tools and materials early so that parking guest's vehicle starts on time
+V|Deliver safe trips and delivered goods in the quantity and at the time agreed
+C|Use fuel, tyres, fines and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when maintaining personal hygiene standards
+E|Help to prevent traffic, waiting and empty trips
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to working in shifts and try them with the team
+P|Work well with passengers, dispatchers and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn maintaining personal hygiene standards
+N|Limit environmental impact, with attention to fuel use, idling and tyre disposal
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after driving vehicles
+G|Carry the licences, permits or certificates required for assisting passengers
+G|Carry valid licences and complete trip, load and defect records
+G|Record maintaining personal hygiene standards truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for parking guest's vehicle valid
+W|Keep knowledge current in road traffic laws and company policies
+K|Trips completed on time
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8322-005|EXE|TRAN|~Transport supervisor;1324-093|8322-010;8322-007;8322-003;4323-022|~No direct reports, guides helpers and new staff on the job
+O|To transfer disabled, vulnerable and elderly patients to and from health care facilities such as hospitals or social care settings, meeting the needs of customers and colleagues on time.
+D|Drive and convey the allocated patient to and from their home, hospital and any other treatment center in a caring and professional manner
+D|Use the most appropriate techniques to handle and move patients in and out of an ambulance, hospital bed, wheelchair, etc.
+D|Monitor the health of vehicles and take measures to optimise service and execute repairs
+D|Record and report on the patients details related to the transportation of the patients within a given time framework
+D|Maintain vehicle appearance by washing, cleaning and performing minor adjustments and repairs
+D|Drive and operate ambulance in non-emergency situations, usually to transport patients to various locations, as required by their health condition and the medical indications
+D|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings
+S|Operate an emergency communication system
+S|Control the risks of road crash, fatigue and robbery before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check own work against road rules, vehicle check and trip log
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when transferring patients, and report any deviation
+V|Meet the daily target: trips completed on time
+V|Prepare tools and materials early so that completing patient journey records starts on time
+V|Deliver safe trips and delivered goods in the quantity and at the time agreed
+C|Use fuel, tyres, fines and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before maintaining vehicle service
+E|Help to prevent traffic, waiting and empty trips
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to driving ambulance under non-emergency conditions and try them with the team
+P|Work well with passengers, dispatchers and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with maintaining vehicle service when their load is high
+N|Limit environmental impact, with attention to fuel use, idling and tyre disposal
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after maintaining vehicle appearance
+G|Comply with legislation related to health care
+G|Carry the licences, permits or certificates required for transporting allocated patients
+G|Carry valid licences and complete trip, load and defect records
+W|Train as a backup for a related task
+W|Keep licences and skills for maintaining vehicle service valid
+W|Keep knowledge current in licences regulation, local geography and mechanical components of vehicles
+K|Trips completed on time
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8322-006|EXE|TRAN|~Transport supervisor;1324-093|8322-007;8322-003;8322-004;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To transport their employers to a particular destination safely and on time, serving passengers, dispatchers and customers reliably and with respect.
+D|Perform private transport services ensuring compliance with all applicable requirements
+D|Maintain vehicle appearance by washing, cleaning and performing minor adjustments and repairs
+D|Have the patience to remain seated for long periods of time
+D|Drive in urban areas
+D|Work in rotating shifts, where the goal is to keep a service or production line running around the clock and each day of the week
+D|Keep the vehicle clean and in roadworthy condition
+D|Understand and anticipate the performance and behaviour of a vehicle
+S|Transport passengers to their destination in a safe and timely fashion
+S|Report injuries, near misses and unsafe conditions linked to road crash, fatigue and robbery
+S|Rest enough, stay sober and never use a phone while in control
+Q|Preserve impeccable personal hygiene standards and have a tidy appearance
+Q|Ask for clear instructions when road rules, vehicle check and trip log are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+V|Deliver safe trips and delivered goods in the quantity and at the time agreed
+V|Prepare tools and materials early so that providing private transport services starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, tyres, fines and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before ensuring vehicle operability
+E|Help to prevent traffic, waiting and empty trips
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for maintaining vehicle appearance
+P|Work well with passengers, dispatchers and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn working in shifts
+N|Limit environmental impact, with attention to fuel use, idling and tyre disposal
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after maintaining vehicle appearance
+G|Carry the licences, permits or certificates required for driving in urban areas
+G|Carry valid licences and complete trip, load and defect records
+G|Record working in shifts truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for providing private transport services valid
+W|Keep knowledge current in transport topography, passenger transport regulations and mechanical components of vehicles
+K|Trips completed on time
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8322-007|EXE|TRAN|~Transport supervisor;1324-093|8322-006;8322-003;8331-001;4323-022|~No direct reports, guides helpers and new staff on the job
+O|To operate a licensed private passenger transportation vehicle, looking after customers, taking fares and managing vehicle servicing, right the first time, with little waste and no harm to people.
+D|Operate radio dispatching systems for taxi driving activities
+D|Maintain vehicle appearance by washing, cleaning and performing minor adjustments and repairs
+D|Take all the measures necessary to provide technical support and assistance in case of vehicle breakdown
+D|Keep the vehicle clean and in roadworthy condition
+D|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings
+D|Operate GPS systems
+D|Handle petty cash for minor expenses and transactions required for the daily running of a business
+S|Park motorised vehicles without compromising the integrity of vehicles and safety of people
+S|Lift heavy weights and apply ergonomic lifting techniques to avoid damaging the body
+S|Control the risks of road crash, fatigue and robbery before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check own work against road rules, vehicle check and trip log
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when operating radio dispatch systems for taxis, and report any deviation
+V|Deliver safe trips and delivered goods in the quantity and at the time agreed
+V|Prepare tools and materials early so that organising vehicle breakdown support starts on time
+V|Meet the daily target: trips completed on time
+C|Provide customers with accurate and up-to-date information about charges and price rates
+C|Use fuel, tyres, fines and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+E|Help to prevent traffic, waiting and empty trips
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for organising vehicle breakdown support
+P|Work well with passengers, dispatchers and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with operating radio dispatch systems for taxis when their load is high
+N|Limit environmental impact, with attention to fuel use, idling and tyre disposal
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after organising vehicle breakdown support
+G|Follow work instructions, site rules and the law that applies to the work
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for operating radio dispatch systems for taxis
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for maintaining vehicle appearance valid
+W|Keep knowledge current in transport topography, mechanical components of vehicles and geographic areas
+K|Trips completed on time
+K|Rework, damage or complaints linked to organising vehicle breakdown support
+K|Attendance and support to the team
+=8322-008|EXE|TRAN|~Transport supervisor;1324-093|8322-002;8322-009;8322-010;4323-022|~No direct reports, guides helpers and new staff on the job
+O|To drive light goods vehicles, with care for safety, quality and cost.
+D|Deliver goods with a light van
+D|Load, secure and unload
+D|Record trips and proof of delivery
+D|Drive vehicles safely and with a valid licence
+D|Drive in urban areas
+D|Use geographic information systems
+S|Control the risks of road crash, fatigue and robbery before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+S|Check tools, workplace and protective equipment before recording trips and proof of delivery
+Q|Check own work against road rules, vehicle check and trip log
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when delivering goods with a light van, and report any deviation
+V|Meet the daily target: trips completed on time
+V|Prepare tools and materials early so that delivering goods with a light van starts on time
+V|Deliver safe trips and delivered goods in the quantity and at the time agreed
+C|Use fuel, tyres, fines and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before recording trips and proof of delivery
+E|Help to prevent traffic, waiting and empty trips
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for recording trips and proof of delivery
+P|Work well with passengers, dispatchers and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn delivering goods with a light van
+N|Limit environmental impact, with attention to fuel use, idling and tyre disposal
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after recording trips and proof of delivery
+G|Follow work instructions, site rules and the law that applies to the work
+G|Carry valid licences and complete trip, load and defect records
+G|Record delivering goods with a light van truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for delivering goods with a light van valid
+K|Trips completed on time
+K|Rework, damage or complaints linked to recording trips and proof of delivery
+K|Attendance and support to the team
+=8322-009|EXE|TRAN|~Transport supervisor;1324-093|8322-010;8322-008;8322-007;7231-011|~No direct reports, guides helpers and new staff on the job
+O|To drive staff and document, with care for safety, quality and cost.
+D|Drive staff, visitors and documents
+D|Keep the vehicle clean and serviced
+D|Protect passenger privacy
+D|Drive vehicles safely and with a valid licence
+D|Keep time accurately
+D|Control the performance of the vehicle
+S|Report injuries, near misses and unsafe conditions linked to road crash, fatigue and robbery
+S|Rest enough, stay sober and never use a phone while in control
+S|Check tools, workplace and protective equipment before keeping the vehicle clean and serviced
+Q|Check own work against road rules, vehicle check and trip log
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when protecting passenger privacy
+V|Meet the daily target: trips completed on time
+V|Prepare tools and materials early so that driving staff, visitors and documents starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, tyres, fines and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before protecting passenger privacy
+E|Help to prevent traffic, waiting and empty trips
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to protecting passenger privacy and try them with the team
+P|Work well with passengers, dispatchers and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with protecting passenger privacy when their load is high
+N|Limit environmental impact, with attention to fuel use, idling and tyre disposal
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after keeping the vehicle clean and serviced
+G|Carry the licences, permits or certificates required for driving staff, visitors and documents
+G|Carry valid licences and complete trip, load and defect records
+G|Record keeping the vehicle clean and serviced truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for driving staff, visitors and documents valid
+K|Trips completed on time
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8322-010|EXE|TRAN|~Transport supervisor;1324-093|8322-009;8322-005;8322-008;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To drive ambulances, serving passengers, dispatchers and customers reliably and with respect.
+D|Drive fast and safely to emergencies
+D|Help the crew lift patients
+D|Check siren, oxygen and fuel
+D|Drive ambulance under non-emergency conditions
+D|Transfer patients
+D|Assist passengers
+S|Report injuries, near misses and unsafe conditions linked to road crash, fatigue and robbery
+S|Rest enough, stay sober and never use a phone while in control
+S|Stop work and report at once when driving fast cannot be done safely
+Q|Ask for clear instructions when road rules, vehicle check and trip log are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when driving fast, and report any deviation
+V|Meet the daily target: trips completed on time
+V|Prepare tools and materials early so that checking siren, oxygen and fuel starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, tyres, fines and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when driving fast
+E|Help to prevent traffic, waiting and empty trips
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to helping the crew lift patients and try them with the team
+P|Work well with passengers, dispatchers and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with helping the crew lift patients when their load is high
+N|Limit environmental impact, with attention to fuel use, idling and tyre disposal
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after driving fast
+G|Record helping the crew lift patients truthfully, completely and on the same day
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for helping the crew lift patients
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for checking siren, oxygen and fuel valid
+K|Trips completed on time
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8331-001|EXE|TRAN|~Transport supervisor;1324-093|8331-002;8331-003;8322-007;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To operate buses or coaches, take fares, and look after passengers, to the agreed standard, quantity and time.
+D|Drive a bus in reverse and make turns
+D|Speak clearly in addressing travellers
+D|Provide passengers with correct information in a polite and efficient manner
+D|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings
+D|Operate GPS systems
+D|Have the patience to remain seated for long periods of time
+D|Ensure that the vehicle is equipped with accessibility equipment such as passenger lift, seat belts, restraining harnesses, and wheelchair clamps or webbing straps
+S|Use appropriate safety procedures to operate lifts and secure wheelchairs and other assistive devices while assisting physically disabled travellers
+S|Report injuries, near misses and unsafe conditions linked to road crash, assault and fatigue
+S|Rest enough, stay sober and never use a phone while in control
+Q|Measure the passage of time, often with the assistance of a clock or stopwatch
+Q|Ask for clear instructions when route, speed limit and vehicle check are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+V|Take all the measures necessary to provide technical support and assistance in case of vehicle breakdown
+V|Adhere to assigned work schedule as prepared by the transportation company
+V|Meet the daily target: trips on time and passengers carried
+V|Prepare tools and materials early so that communicating clearly with passengers starts on time
+C|Use fuel, tyres, fares and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when operating GPS systems
+E|Help to prevent bunching and long stops
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to providing information to passengers and try them with the team
+P|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution
+P|Work well with passengers, controllers and conductors
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Limit environmental impact, with attention to fuel, exhaust and smooth driving
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after manoeuvring bus
+G|Follow work instructions, site rules and the law that applies to the work
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for operating GPS systems
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for tolerating sitting for long periods valid
+W|Keep knowledge current in transport topography, passenger transport regulations and mechanical components of vehicles
+K|Trips on time and passengers carried
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8331-002|EXE|TRAN|~Transport supervisor;1324-093|8331-001;8331-003;8322-007;7231-011|~No direct reports, guides helpers and new staff on the job
+O|To operate trolley buses or guided buses, take fares, and look after passengers, with care for safety, quality and cost.
+D|Comply with all official city policies and procedures in the operation of trolley buses in urban areas
+D|Speak clearly in addressing travellers
+D|Provide passengers with correct information in a polite and efficient manner
+D|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings
+D|Operate GPS systems
+D|Have the patience to remain seated for long periods of time
+D|Ensure that the vehicle is equipped with accessibility equipment such as passenger lift, seat belts, restraining harnesses, and wheelchair clamps or webbing straps
+S|Use appropriate safety procedures to operate lifts and secure wheelchairs and other assistive devices while assisting physically disabled travellers
+S|Transport passengers to their destination in a safe and timely fashion
+S|Control the risks of road crash, assault and fatigue before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Measure the passage of time, often with the assistance of a clock or stopwatch
+Q|Check own work against route, speed limit and vehicle check
+Q|Protect passengers and cargo from harm and damage
+V|Adhere to assigned work schedule as prepared by the transportation company
+V|Deliver passengers carried on schedule in the quantity and at the time agreed
+V|Prepare tools and materials early so that communicating clearly with passengers starts on time
+C|Use fuel, tyres, fares and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when operating GPS systems
+E|Help to prevent bunching and long stops
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to providing information to passengers and try them with the team
+P|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution
+P|Work well with passengers, controllers and conductors
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Limit environmental impact, with attention to fuel, exhaust and smooth driving
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after complying with policies for trolley bus driving
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for operating GPS systems
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for tolerating sitting for long periods valid
+W|Keep knowledge current in mechanics of trolley buses, electrical operation of trolley buses and transport topography
+K|Trips on time and passengers carried
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to communicating clearly with passengers
+=8331-003|EXE|TRAN|~Transport supervisor;1324-093|8331-001;8331-002;4323-018;4323-022|~No direct reports, guides helpers and new staff on the job
+O|To operate trams, take fares, and look after passengers, right the first time, with little waste and no harm to people.
+D|Operate tram controls and power switches with different operating systems
+D|Drive trams
+D|Conduct equipment checks at the start of a shift to ensure that the tram is operating as required
+D|Observe traffic signs, understand their meaning, and act accordingly in the tramway infrastructure
+D|Speak clearly in addressing travellers
+D|Provide passengers with correct information in a polite and efficient manner
+D|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings
+S|Observe traffic lights in tramway infrastructure, examine track conditions, area traffic, and prescribed speeds to ensure safety
+S|Report injuries, near misses and unsafe conditions linked to road crash, assault and fatigue
+S|Rest enough, stay sober and never use a phone while in control
+Q|Measure the passage of time, often with the assistance of a clock or stopwatch
+Q|Check own work against route, speed limit and vehicle check
+Q|Protect passengers and cargo from harm and damage
+V|Adhere to assigned work schedule as prepared by the transportation company
+V|Deliver passengers carried on schedule in the quantity and at the time agreed
+V|Prepare tools and materials early so that interpreting tramway traffic signs starts on time
+C|Use fuel, tyres, fares and repairs with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before driving trams
+E|Help to prevent bunching and long stops
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for interpreting tramway traffic signs
+P|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution
+P|Work well with passengers, controllers and conductors
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Limit environmental impact, with attention to fuel, exhaust and smooth driving
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after performing tram equipment checks
+G|Apply tramway regulations
+G|Carry the licences, permits or certificates required for communicating clearly with passengers
+G|Carry valid licences and complete trip, load and defect records
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for operating tram controls valid
+W|Keep knowledge current in types of trams, mechanical composition of trams and transport topography
+K|Trips on time and passengers carried
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to performing tram equipment checks
+=8332-001|EXE|TRAN|~Transport supervisor;1324-093|8332-011;8332-005;8332-003;3257-011|8332-013
+O|To maintain fuel distribution systems and ensure the refuelling of planes, right the first time, with little waste and no harm to people.
+D|Conduct aviation fuel servicing operations
+D|Implement regular maintenance and safety programmes relating to all aspects of fuel distribution facility operations
+D|Compose forms on the findings of pumping system temperature and water level checks etc.
+D|Obtain and visually inspect fuel samples, examine fuel tank water, temperature, and fuel levels to ensure the highest quality in operations
+D|Handle and store fuels and assess their potential risks and dangers
+D|Perform manual work autonomously
+S|Spot threats related to security at the airport and apply procedures to counteract them in a quick, safe, and efficient way
+S|Report injuries, near misses and unsafe conditions linked to rollover, fatigue, load shift and spills
+S|Rest enough, stay sober and never use a phone while in control
+Q|Ask for clear instructions when axle load, load papers and vehicle check are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when ensuring maintenance of fuel distribution facilities
+V|Deliver loads delivered in full and undamaged in the quantity and at the time agreed
+V|Prepare tools and materials early so that reporting on fuel distribution incidents starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, tyres, tolls and detention with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before ensuring maintenance of fuel distribution facilities
+E|Help to prevent queues, empty returns and detours
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to handling fuels and try them with the team
+P|Work well with dispatchers, warehouses and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with ensuring maintenance of fuel distribution facilities when their load is high
+N|Limit environmental impact, with attention to fuel, spills and tyre wear
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after conducting quality assurance inspections on fuel operations
+G|Carry the licences, permits or certificates required for performing manual work autonomously
+G|Carry valid licences and complete trip, load and defect records
+G|Record conducting aviation fuel servicing operations truthfully, completely and on the same day
+W|Keep licences and skills for ensuring maintenance of fuel distribution facilities valid
+W|Show new skills on the job and have them signed off
+W|Keep knowledge current in fuel distribution systems and fuel inventory methods
+K|Loads delivered on time per trip
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8332-002|EXE|TRAN|~Transport supervisor;1324-093|8332-004;8332-010;8332-007;7231-011|8332-013
+O|To operate vehicles such as trucks and vans, right the first time, with little waste and no harm to people.
+D|Parallel park vehicles
+D|Anticipate problems on the road such as punctures, pursuit driving, understeering or, oversteering
+D|Understand and anticipate the performance and behaviour of a vehicle
+D|Supervise unloading processes for equipment, cargo, goods and other items
+D|Operate GPS systems
+D|Supervise the process of loading equipment, cargo, goods and other Items
+D|Operate communication devices in order to interact with customers, colleagues, and others
+S|Practice emergency stops
+S|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety
+S|Control the risks of rollover, fatigue, load shift and spills before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check own work against axle load, load papers and vehicle check
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when paralleling park vehicles
+V|Deliver loads delivered in full and undamaged in the quantity and at the time agreed
+V|Prepare tools and materials early so that anticipating foreseeable problems on the road starts on time
+V|Meet the daily target: loads delivered on time per trip
+C|Use fuel, tyres, tolls and detention with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before paralleling park vehicles
+E|Help to prevent queues, empty returns and detours
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to supervising unloading of cargo and try them with the team
+P|Work well with dispatchers, warehouses and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with paralleling park vehicles when their load is high
+N|Limit environmental impact, with attention to fuel, spills and tyre wear
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after controlling the performance of the vehicle
+G|Carry the licences, permits or certificates required for operating GPS systems
+G|Carry valid licences and complete trip, load and defect records
+G|Record supervising loading of cargo truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for anticipating foreseeable problems on the road valid
+W|Keep knowledge current in vehicle cargo capacity, types of cargo and road transport legislation
+K|Loads delivered on time per trip
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8332-003|EXE|TRAN|~Transport supervisor;1324-093|8332-010;8332-007;8332-009;7231-011|8332-013
+O|To drive and operate trucks to haul concrete from the plant to project sites, and operate pumps to disperse concrete at the site, right the first time, with little waste and no harm to people.
+D|Operate the remote control of the robotic arm of a concrete pump while monitoring the pouring process
+D|Dismantle all the assemblies of concrete pumps such as the pipe and the robotic arm, and prepare the mobile concrete pump for road traffic
+D|Remove residual concrete from the pipes and pumps after use and clean the equipment with water
+D|Install concrete pumps
+D|Haul cement
+D|Guide the concrete hose while the pump is operating
+D|Maintain the cement mixing truck by greasing the rollers and checking the oil and antifreeze levels
+S|Use safety equipment in construction
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Control the risks of rollover, fatigue, load shift and spills before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Test the capacity of the ground to support the load applied to it before installing heavy structures, such as tower cranes, or before driving on it with heavy vehicles
+Q|Ask for clear instructions when axle load, load papers and vehicle check are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+V|Meet the daily target: loads delivered on time per trip
+V|Prepare tools and materials early so that guiding concrete hose starts on time
+V|Deliver loads delivered in full and undamaged in the quantity and at the time agreed
+C|Use fuel, tyres, tolls and detention with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when installing concrete pumps
+E|Help to prevent queues, empty returns and detours
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to dismantling concrete pumps and try them with the team
+P|Work well with dispatchers, warehouses and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn installing concrete pumps
+N|Limit environmental impact, with attention to fuel, spills and tyre wear
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after operating concrete pumps
+G|Record dismantling concrete pumps truthfully, completely and on the same day
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for hauling cement
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for guiding concrete hose valid
+W|Keep knowledge current in types of concrete pumps, mechanical systems and mechanics
+K|Loads delivered on time per trip
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8332-004|EXE|TRAN|~Transport supervisor;1324-093|8332-011;8332-002;8332-010;4323-022|8332-013
+O|To transport fuel and bulk liquid, hazardous products and chemicals by road, to the agreed standard, quantity and time.
+D|Ensure that a vehicle about to transport dangerous materials complies with safety and legal regulations
+D|Classify, pack, mark, label and document dangerous goods, such as explosive materials, gases and flammable liquids
+D|Anticipate problems on the road such as punctures, pursuit driving, understeering or, oversteering
+D|Check if the goods to be transported and their certifications meet regulations, ensure that certifications correspond to the goods
+D|Parallel park vehicles
+D|Maintain the required logbooks according to practice and in established formats
+D|Drive, manoeuvre and park tractors, trailers and lorries on roads, around tight corners, and in parking spaces
+S|Practice emergency stops
+S|Utilise emergency equipment and tools such as fire extinguishers, wheel chocks, pocket lamps, and warning signs
+S|Control the risks of rollover, fatigue, load shift and spills before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check own work against axle load, load papers and vehicle check
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when maintaining logbooks, and report any deviation
+V|Meet the daily target: loads delivered on time per trip
+V|Prepare tools and materials early so that transporting dangerous goods starts on time
+V|Deliver loads delivered in full and undamaged in the quantity and at the time agreed
+C|Use fuel, tyres, tolls and detention with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when maintaining logbooks
+E|Help to prevent queues, empty returns and detours
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for anticipating foreseeable problems on the road
+P|Work well with dispatchers, warehouses and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn maintaining logbooks
+N|Limit environmental impact, with attention to fuel, spills and tyre wear
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after anticipating foreseeable problems on the road
+G|Carry the licences, permits or certificates required for paralleling park vehicles
+G|Carry valid licences and complete trip, load and defect records
+G|Record maintaining logbooks truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for transporting dangerous goods valid
+W|Keep knowledge current in hazards associated with loading dangerous goods, vehicle cargo capacity and transport topography
+K|Loads delivered on time per trip
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8332-005|EXE|TRAN|~Transport supervisor;1324-093|8332-010;8332-008;8332-009;3257-011|8332-013
+O|To drive and operate emergency fire service vehicles such as firetrucks, meeting the needs of customers and colleagues on time.
+D|Drive and operate firetruck in response to emergency situations, at a safe and controlled speed, complying with laws, regulations and standards for this type of activity
+D|Apply advanced driving techniques
+D|Drive vehicles safely and with a valid licence
+D|Utilise emergency equipment and tools such as fire extinguishers, wheel chocks, pocket lamps, and warning signs
+D|Operate specialised equipment in emergency
+D|Understand and apply various methods of firefighting and various types and classes of fire extinguishing equipment
+D|Extinguish fires
+S|Manage situations in which decision making under time pressure is essential to save lives
+S|Report injuries, near misses and unsafe conditions linked to rollover, fatigue, load shift and spills
+S|Rest enough, stay sober and never use a phone while in control
+Q|Ask for clear instructions when axle load, load papers and vehicle check are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when applying advanced driving techniques
+V|Deliver loads delivered in full and undamaged in the quantity and at the time agreed
+V|Prepare tools and materials early so that driving vehicles starts on time
+V|Meet the daily target: loads delivered on time per trip
+C|Use fuel, tyres, tolls and detention with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before applying advanced driving techniques
+E|Identify and assess factors that may jeopardise the success of a project or threaten the organisation's functioning
+E|Help to prevent queues, empty returns and detours
+E|Use the best route and reduce waiting time
+P|Work well with dispatchers, warehouses and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn using different types of fire extinguishers
+N|Limit environmental impact, with attention to fuel, spills and tyre wear
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after driving vehicles
+G|Follow work instructions, site rules and the law that applies to the work
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for driving firetruck under emergency conditions
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for applying advanced driving techniques valid
+W|Keep knowledge current in fire prevention procedures, fire-fighting systems and fire safety regulations
+K|Loads delivered on time per trip
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8332-006|EXE|TRAN|~Transport supervisor;1324-093|8332-010;8332-011;8332-009;4323-022|8332-013
+O|To provide transport and transfer for live animals, with care for safety, quality and cost.
+D|Keep the health and welfare of animals during transportation, including frequent monitoring for signs of stress and symptoms of ill health
+D|Plan and operate processes involved in the transportation of animals
+D|Provide nutrition to animals
+D|Monitor the welfare of animals
+D|Plan, manage and evaluate the application of the five universally recognised animal welfare needs as appropriate to species, situation and own occupation
+D|Monitor the health of vehicles and take measures to optimise service and execute repairs
+D|Direct, control or restrain some or part of an animal's, or a group of animals', movement
+S|Load and unload animals safely into containers or cages for transportation
+S|Administer emergency treatment to prevent deterioration of the condition, suffering and pain until veterinary assistance can be sought
+S|Control the risks of rollover, fatigue, load shift and spills before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Observe and evaluate the behaviour of animals in order to work with them safely and recognise deviations from normal behaviour that signal compromised health and welfare.'
+Q|Check own work against axle load, load papers and vehicle check
+Q|Protect passengers and cargo from harm and damage
+V|Meet the daily target: loads delivered on time per trip
+V|Prepare tools and materials early so that maintaining vehicle service starts on time
+V|Deliver loads delivered in full and undamaged in the quantity and at the time agreed
+C|Use fuel, tyres, tolls and detention with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before managing animal welfare
+E|Help to prevent queues, empty returns and detours
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for maintaining welfare of animals during transportation
+P|Work well with dispatchers, warehouses and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn monitoring the welfare of animals
+N|Limit environmental impact, with attention to fuel, spills and tyre wear
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after maintaining welfare of animals during transportation
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for managing animal welfare
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for maintaining vehicle service valid
+W|Keep knowledge current in animal transportation vehicles, biosecurity related to animals and safe work practices in a veterinary setting
+K|Loads delivered on time per trip
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8332-007|EXE|TRAN|~Transport supervisor;1324-093|8332-010;8332-009;8332-002;7231-011|8332-013
+O|To operate lorries or trucks intended for relocating and transporting goods, belongings, machinery, and others, serving dispatchers, warehouses and customers reliably and with respect.
+D|Conduct activities associated with determining the itineraries and loading of bulk trucks
+D|Transport goods in the warehouse and place them in the designated locations with precision in order maximise use of space
+D|Drive, manoeuvre and park tractors, trailers and lorries on roads, around tight corners, and in parking spaces
+D|Interpret pictograms that indicate characteristics and required measures for handling objects through visual representations
+D|Handle the delivery and assemble the furniture and other goods, according to customer's needs and preferences
+D|Operate GPS systems
+D|Drive in urban areas
+S|Carry and relocate objects from one place to another adhering to health and safety regulations
+S|Report injuries, near misses and unsafe conditions linked to rollover, fatigue, load shift and spills
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check own work against axle load, load papers and vehicle check
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when storing warehouse goods
+V|Meet the daily target: loads delivered on time per trip
+V|Prepare tools and materials early so that manoeuvring heavy trucks starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, tyres, tolls and detention with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when loading bulk trucks
+E|Help to prevent queues, empty returns and detours
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for reading pictograms
+P|Work well with dispatchers, warehouses and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with storing warehouse goods when their load is high
+N|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area
+N|Limit environmental impact, with attention to fuel, spills and tyre wear
+N|Avoid idling and report smoke, leaks and spills
+G|Respect private and confidential matters seen at work
+G|Carry valid licences and complete trip, load and defect records
+G|Record operating GPS systems truthfully, completely and on the same day
+W|Keep licences and skills for loading bulk trucks valid
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep knowledge current in vehicle cargo capacity, road transport legislation and mechanical components of vehicles
+K|Loads delivered on time per trip
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8332-008|EXE|TRAN|~Transport supervisor;1324-093|8332-010;8332-009;8332-002;4323-022|8332-013
+O|To drive the large vehicles used for refuse collection, right the first time, with little waste and no harm to people.
+D|Drive cars, hearses or other vehicles at a steady pace in processions
+D|Drive a heavy truck which is equipped for waste collection services in a safe manner, compliant with road legislation and waste management legislation
+D|Drive vehicles safely and with a valid licence
+D|Park the vehicles used for professional activities in the designated area of vehicle storage after use, in a safe manner compliant with regulations
+D|Maintain records on waste collection routes, scheduling, and types and volume of waste collected
+D|Drive, manoeuvre and park tractors, trailers and lorries on roads, around tight corners, and in parking spaces
+D|Operate GPS systems
+S|Control the risks of rollover, fatigue, load shift and spills before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+S|Check tools, workplace and protective equipment before maintaining waste collection records
+Q|Check own work against axle load, load papers and vehicle check
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when driving vehicles
+V|Adhere to assigned work schedule as prepared by the transportation company
+V|Deliver loads delivered in full and undamaged in the quantity and at the time agreed
+V|Prepare tools and materials early so that parking vehicles in depot starts on time
+C|Use fuel, tyres, tolls and detention with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when driving vehicles in processions
+E|Help to prevent queues, empty returns and detours
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for parking vehicles in depot
+P|Work well with dispatchers, warehouses and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn driving vehicles in processions
+N|Move the collected debris and waste to the designated collection point and dispose it according to legal and organisational requirements
+N|Identify waste materials during collection and sorting operations in order to assess whether they need to be recycled, disposed of, or otherwise be treated
+N|Limit environmental impact, with attention to fuel, spills and tyre wear
+N|Avoid idling and report smoke, leaks and spills
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for driving vehicles in processions
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for driving waste collection vehicle valid
+W|Keep knowledge current in types of waste collection vehicles, waste transport legislation and waste and scrap products
+K|Loads delivered on time per trip
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to parking vehicles in depot
+=8332-009|EXE|TRAN|~Transport supervisor;1324-093|8332-010;8332-007;8332-008;4323-022|8332-013
+O|To transport vehicles that are damaged, broken down, brand-new or immobilized by public authorities by operating a tow truck, serving dispatchers, warehouses and customers reliably and with respect.
+D|Accommodate cargo in freight transport vehicle
+D|Provide loading and transportation itineraries for bulk trucks along given orders
+D|Conduct activities associated with determining the itineraries and loading of bulk trucks
+D|Place vehicles in the right position for repair and maintenance tasks
+D|Operate towtruck
+D|Check for vehicle damage including exterior body damage, tire and wheel damage, interior damage, fuel level and mileage at time of rental and return
+D|Drive, manoeuvre and park tractors, trailers and lorries on roads, around tight corners, and in parking spaces
+S|Drive and maneuver an emergency vehicle and operate its fixed equipment following standard procedures
+S|Report injuries, near misses and unsafe conditions linked to rollover, fatigue, load shift and spills
+S|Rest enough, stay sober and never use a phone while in control
+Q|Ask for clear instructions when axle load, load papers and vehicle check are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when positioning vehicles for maintenance and repair
+V|Take all the measures necessary to provide technical support and assistance in case of vehicle breakdown
+V|Deliver loads delivered in full and undamaged in the quantity and at the time agreed
+V|Prepare tools and materials early so that operating towtruck starts on time
+C|Use fuel, tyres, tolls and detention with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before loading bulk trucks
+E|Help to prevent queues, empty returns and detours
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to checking vehicle damage and try them with the team
+P|Work well with dispatchers, warehouses and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn determining itineraries of bulk trucks
+N|Limit environmental impact, with attention to fuel, spills and tyre wear
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after operating towtruck
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for loading bulk trucks
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for positioning vehicles for maintenance and repair valid
+W|Keep knowledge current in operation of transport equipment, parking regulations and health and safety measures in transportation
+K|Loads delivered on time per trip
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8332-010|EXE|TRAN|~Transport supervisor;1324-093|8332-002;8332-009;8332-007;4323-022|8332-013
+O|To drive heavy goods vehicles, right the first time, with little waste and no harm to people.
+D|Drive heavy goods vehicles over long routes
+D|Secure loads and keep axle limits
+D|Complete border and delivery papers
+D|Control the performance of the vehicle
+D|Operate GPS systems
+D|Read maps
+S|Report injuries, near misses and unsafe conditions linked to rollover, fatigue, load shift and spills
+S|Rest enough, stay sober and never use a phone while in control
+S|Stop work and report at once when completing border and delivery papers cannot be done safely
+Q|Ask for clear instructions when axle load, load papers and vehicle check are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when completing border and delivery papers, and report any deviation
+V|Meet the daily target: loads delivered on time per trip
+V|Prepare tools and materials early so that securing loads starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, tyres, tolls and detention with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when completing border and delivery papers
+E|Help to prevent queues, empty returns and detours
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to driving heavy goods vehicles over long routes and try them with the team
+P|Work well with dispatchers, warehouses and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn completing border and delivery papers
+N|Limit environmental impact, with attention to fuel, spills and tyre wear
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after completing border and delivery papers
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Carry valid licences and complete trip, load and defect records
+G|Record completing border and delivery papers truthfully, completely and on the same day
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for securing loads valid
+K|Loads delivered on time per trip
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to driving heavy goods vehicles over long routes
+=8332-011|EXE|TRAN|~Transport supervisor;1324-093|8332-004;8332-010;8332-002;3257-011|8332-013
+O|To carry liquids and dangerous goods, serving dispatchers, warehouses and customers reliably and with respect.
+D|Load and unload liquids safely
+D|Earth the tanker and check valves
+D|Carry dangerous goods papers and spill kit
+D|Check dangerous goods transport unit
+D|Revise certifications for dangerous good transportation
+D|Transport dangerous goods
+S|Report injuries, near misses and unsafe conditions linked to rollover, fatigue, load shift and spills
+S|Rest enough, stay sober and never use a phone while in control
+S|Check tools, workplace and protective equipment before loading and unloading liquids safely
+Q|Check own work against axle load, load papers and vehicle check
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when loading and unloading liquids safely, and report any deviation
+V|Deliver loads delivered in full and undamaged in the quantity and at the time agreed
+V|Prepare tools and materials early so that carrying dangerous goods papers and spill kit starts on time
+V|Meet the daily target: loads delivered on time per trip
+C|Use fuel, tyres, tolls and detention with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when loading and unloading liquids safely
+E|Help to prevent queues, empty returns and detours
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for loading and unloading liquids safely
+P|Work well with dispatchers, warehouses and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn loading and unloading liquids safely
+N|Limit environmental impact, with attention to fuel, spills and tyre wear
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after loading and unloading liquids safely
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Carry valid licences and complete trip, load and defect records
+G|Record loading and unloading liquids safely truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for carrying dangerous goods papers and spill kit valid
+K|Loads delivered on time per trip
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8332-012|EXE|SAFE|~Transport supervisor;1324-093|8332-002;8332-005;8332-008;2423-003|8332-013
+O|To watch and take over self-driving vehicles, to the agreed standard, quantity and time.
+D|Watch the self-driving system and take over
+D|Record every intervention
+D|Check sensors before trips
+S|Report injuries, near misses and unsafe conditions linked to rollover, fatigue, load shift and spills
+S|Prefer removal of a hazard to reliance on protective equipment
+S|Stop work and report at once when checking sensors before trips cannot be done safely
+Q|Ask for clear instructions when axle load, load papers and vehicle check are missing or unclear
+Q|Verify on site that closed actions really work
+Q|Follow the approved method when checking sensors before trips, and report any deviation
+V|Deliver loads delivered in full and undamaged in the quantity and at the time agreed
+V|Prepare tools and materials early so that recording every intervention starts on time
+V|Meet the daily target: loads delivered on time per trip
+C|Use fuel, tyres, tolls and detention with care and account for what is used
+C|Show the cost of incidents avoided and of controls proposed
+C|Avoid damage and rework when checking sensors before trips
+E|Help to prevent queues, empty returns and detours
+E|Focus inspections on the highest risks and repeated causes
+E|Keep the workplace sorted, clean and ready for checking sensors before trips
+P|Work well with dispatchers, warehouses and customers
+P|Involve workers in finding hazards and choosing controls
+P|Help new colleagues to learn checking sensors before trips
+N|Limit environmental impact, with attention to fuel, spills and tyre wear
+N|Prevent pollution at the source and be ready for spills
+N|Sort, store and dispose of waste as instructed after checking sensors before trips
+G|Follow work instructions, site rules and the law that applies to the work
+G|Report notifiable events to the authority on time
+G|Record checking sensors before trips truthfully, completely and on the same day
+W|Keep licences and skills for watching the self-driving system valid
+W|Show new skills on the job and have them signed off
+K|Loads delivered on time per trip
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to watching the self-driving system
+=8332-013|TRN|TRAN|~Transport supervisor;1324-093|~Fellow trainees and interns in the same field|~No direct reports
+O|To learn to drive and load heavy vehicles, and prepare for a permanent role in the field.
+D|Practise driving with an instructor
+D|Help with loading, securing and papers
+D|Learn daily vehicle checks and rest rules
+S|Work only beside a mentor until signed off, and learn the risks of rollover, fatigue, load shift and spills
+S|Stop and ask before practising driving with an instructor if a step is not clear or not safe
+S|Wear the protective equipment shown at induction and report every near miss
+Q|Learn the required standard: axle load, load papers and vehicle check
+Q|Protect passengers and cargo from harm and damage
+Q|Compare own results in helping with loading, securing and papers with those of an experienced colleague
+V|Complete assigned tasks and logbook pages by the agreed date
+V|Build speed in practising driving with an instructor only after the method is correct
+V|Tell the mentor early when a task will be late
+C|Learn what drives cost in the work: fuel, tyres, tolls and detention
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask before using costly items when helping with loading, securing and papers
+E|Learn why queues, empty returns and detours happens and how the team prevents it
+E|Keep tools, notes and workplace in order to save time
+E|Look for a simpler or safer way to do the task and discuss it with the mentor
+P|Learn how the role serves dispatchers, warehouses and customers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Take part in the team, ask questions and respect the experience of others
+N|Learn how the work affects the environment, with attention to fuel, spills and tyre wear
+N|Avoid idling and report smoke, leaks and spills
+N|Sort waste and switch off what is not in use
+G|Protect confidential information seen during the placement
+G|Carry valid licences and complete trip, load and defect records
+G|Keep the training record complete, honest and signed
+W|Prepare for the next step: a permanent role in the same field
+W|Learn practising driving with an instructor, helping with loading, securing and papers and learning daily vehicle checks step by step
+K|Loads delivered on time per trip
+K|Mentor rating of skill, safety and conduct
+K|Training stages passed on schedule
+=8341-001|EXE|AGRI|1311-002;6130-001|6210-001;8341-002;8341-004;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To carry out operations with specialised equipment in the forest to maintain, harvest, extract and forward wood for the manufacturing of consumer goods and industrial products, serving farmers, foresters and mechanics reliably and with respect.
+D|Inspect, clean, service and maintain the power unit in accordance with manufacturer requirements and industry guidelines
+D|Prepare arisings in accordance with the specification, the site, relevant legislation and industry guidelines
+D|Maintain the security of site machinery and equipment
+D|Cut coppice to promote healthy re-growth of the coppice stool
+D|Operate machinery on and off road for harvesting, forwarding and transportation of wood
+D|Use hand-fed machinery for timber processing
+D|Load timber onto a skidder
+S|Prepare and perform emergency tree work operations, typically as a result of car accidents involving the tree, damage due to storms, tree disease or infestation
+S|Report injuries, near misses and unsafe conditions linked to rollover, moving shafts, slopes and dust
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Measure the amount of timber felled using appropriate equipment
+Q|Evaluate felled timbers by measuring and assessing volume and quality using appropriate methods and tools
+Q|Check own work against depth, row spacing and harvest loss
+Q|Keep produce clean, graded and traceable to field or herd
+V|Deliver ploughed, planted, harvested and cleared land in the quantity and at the time agreed
+V|Prepare tools and materials early so that extracting coppice starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, blades, tyres and machine hours with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when processing arisings from treework operations
+E|Help to prevent overlap, idle time and grain loss
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to processing timber using hand-fed machinery and try them with the team
+P|Work well with farmers, foresters and mechanics
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with maintaining the security of machinery when their load is high
+N|Minimise the waste of materials and dispose of debris correctly
+N|Limit environmental impact, with attention to soil compaction, fuel and spray drift
+N|Build soil health and protect water, trees and pollinators
+G|Record operating forestry machinery truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for processing arisings from treework operations
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for maintaining the security of machinery valid
+W|Keep knowledge current in reforestation
+K|Hectares or tonnes completed per day
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8341-002|EXE|AGRI|8341-003;6130-001|8341-004;8341-001;6112-006;2250-012|~No direct reports, guides helpers and new staff on the job
+O|To operate specialised equipment and machinery for agricultural production and maintenance of landscape, keeping people safe and the next step of the work supplied.
+D|Operate motorised agricultural equipment including tractors, balers, sprayers, ploughs, mowers, combines, earthmoving equipment, trucks, and irrigation equipment
+D|Collaborate with others in a team for land-based machinery activities regarding services for agricultural production and landscaping
+D|Spread fertiliser
+D|Tow a tractor implement using the power take-off
+D|Apply precision farming
+D|Drive tractors, forklifts and other vehicles to transport crops as well as to deliver high torque at low speeds
+D|Handle chemical products for soil and plants
+S|Control the risks of rollover, moving shafts, slopes and dust before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before operating agricultural machinery
+Q|Ask for clear instructions when depth, row spacing and harvest loss are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when driving agricultural machines
+V|Deliver ploughed, planted, harvested and cleared land in the quantity and at the time agreed
+V|Prepare tools and materials early so that towing a tractor implement using the power take-off starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, blades, tyres and machine hours with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before driving agricultural machines
+E|Help to prevent overlap, idle time and grain loss
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to working in a land-based team and try them with the team
+P|Work well with farmers, foresters and mechanics
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn applying precision farming
+N|Limit environmental impact, with attention to soil compaction, fuel and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after operating agricultural machinery
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+G|Record applying precision farming truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for towing a tractor implement using the power take-off valid
+W|Keep knowledge current in herbicides, pesticides and plant disease control
+K|Hectares or tonnes completed per day
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8341-003|SUV|AGRI|6130-001;6114-001|6112-002;6113-003|8341-002;8341-004
+O|To plan and organise land-based machinery services for agricultural production and landscaping in close cooperation with their clients, so that each shift or job ends on plan, on cost and without harm.
+D|Recommend technical solutions, including systems, to the client within the framework of a project
+D|Operate machinery on and off road for harvesting, forwarding and transportation of wood
+D|Organise, allocate and coordinate members of the team
+D|Schedule tasks based on incoming work
+D|Maintain an inventory of cultivation equipment and supplies
+D|Operate GPS systems
+S|Monitor work site
+S|Brief the team on rollover, moving shafts, slopes and dust before each shift or job
+S|Follow label instructions for sprays and keep people out of treated areas
+Q|Verify the work of the team against depth, row spacing and harvest loss
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Coach team members whose results in advising client on technical possibilities vary from the method
+V|Follow hectares or tonnes completed per day during the shift and act on gaps the same day
+V|Agree priorities with planning and the next department before organising labour
+V|Hand over open work, problems and promises clearly at the end of the shift
+C|Control fuel, blades, tyres and machine hours for the shift or team
+C|Match inputs to soil, crop and animal needs
+C|Plan advising client on technical possibilities so that overtime and rush orders are the exception
+E|Lead the team in reducing overlap, idle time and grain loss
+E|Do each task in its season and repair equipment before the peak
+E|Keep standard work for programming work according to incoming orders current and visible
+P|Supervise equipment
+P|Evaluate the need for labour for the work ahead
+P|Lead, coach and motivate the team in work with farmers, foresters and mechanics
+P|Share work and knowledge fairly with workers, family and neighbours
+N|Make the team aware of environmental duties, with attention to soil compaction, fuel and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Check waste sorting, spill kits and resource use while organising labour
+G|Make sure that instructions, permits and records of programming work according to incoming orders are current and signed
+G|Record treatments, withdrawal periods and sales
+G|Escalate breaches, fraud or harassment without delay
+L|Turn department goals into daily targets for ploughed, planted, harvested and cleared land
+L|Spot risks to the plan early and agree a fallback
+L|Stay informed on variety of botanicals, agronomy and crop production principles
+K|Hectares or tonnes completed per day
+K|Reject, rework or complaint rate of the team
+K|Attendance, turnover and skills cover
+=8341-004|EXE|AGRI|6130-001;6114-001|8341-002;8341-001;8342-001;2132-007|~No direct reports, guides helpers and new staff on the job
+O|To drive farm machines, with care for safety, quality and cost.
+D|Plough, plant and haul with tractors
+D|Attach and set implements
+D|Service and grease the tractor
+D|Tow a tractor implement using the power take-off
+D|Drive agricultural machines
+D|Evaluate employees work
+S|Control the risks of rollover, moving shafts, slopes and dust before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when attaching and setting implements cannot be done safely
+Q|Ask for clear instructions when depth, row spacing and harvest loss are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when servicing and greasing the tractor, and report any deviation
+V|Meet the daily target: hectares or tonnes completed per day
+V|Prepare tools and materials early so that servicing and greasing the tractor starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, blades, tyres and machine hours with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before attaching and setting implements
+E|Help to prevent overlap, idle time and grain loss
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to servicing and greasing the tractor and try them with the team
+P|Work well with farmers, foresters and mechanics
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn servicing and greasing the tractor
+N|Limit environmental impact, with attention to soil compaction, fuel and spray drift
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after attaching and setting implements
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+G|Record servicing and greasing the tractor truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for servicing and greasing the tractor valid
+K|Hectares or tonnes completed per day
+K|Rework, damage or complaints linked to attaching and setting implements
+K|Attendance and support to the team
+=8342-001|EXE|CONS|3123-029;3123-001|8342-008;8342-003;8342-004;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To operate a heavy vehicle to move earth, rubble or other material over the ground, keeping people safe and the next step of the work supplied.
+D|Operate a tracked or wheeled bulldozer, a powerful piece of machinery equipped with a shovel-like blade used to move earth, rubble or other material over the ground
+D|Use machinery to load and unload soil
+D|Drive movable heavy equipment used in construction
+D|Inspect heavy equipment for construction projects before each use
+D|Operate GPS systems
+D|Use mechanical equipment to dig up and move soil
+D|Drive tractors, forklifts and other vehicles to transport crops as well as to deliver high torque at low speeds
+S|Recognise the hazards of dangerous goods
+S|Use safety equipment in construction
+S|Control the risks of rollover, buried services, dust and pedestrians before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Ensure health and safety during the construction project by inspecting the construction site regularly
+Q|Ask for clear instructions when levels, slope and compaction test are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver moved earth, graded and compacted ground in the quantity and at the time agreed
+V|Prepare tools and materials early so that keeping heavy construction equipment in good condition starts on time
+V|Meet the daily target: cubic metres moved per hour
+C|Use fuel, buckets, tyres and machine hours with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when moving soil
+E|Help to prevent double handling and idling
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for operating GPS systems
+P|Work well with surveyors, site supervisors and truck drivers
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with driving mobile heavy construction equipment when their load is high
+N|Limit environmental impact, with attention to dust, run-off and fuel
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after operating GPS systems
+G|Respect private and confidential matters seen at work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for driving mobile heavy construction equipment
+W|Train as a backup for a related task
+W|Keep licences and skills for keeping heavy construction equipment in good condition valid
+W|Keep knowledge current in excavation techniques, mechanical systems and mechanical tools
+K|Cubic metres moved per hour
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8342-002|EXE|CONS|3123-029;1323-004|8342-001;8342-008;8342-003;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To work with industrial equipment to remove underwater material in order to make the area accessible to ships, to establish ports, to lay cables or for other purposes, and move the material to the desired location, to the agreed standard, quantity and time.
+D|Keep the dredging equipment in good condition
+D|Communicate with the captain or mate to move the dredge into the right position to commence the dredging operation
+D|Assist the responsible person in the positioning of box anchors and shore anchors
+D|Operate bucket wheel excavator
+D|Measure the depths of a body of water by using depth measuring equipment such as a depth gauge
+D|Set up and operate equipment to collect water, gas, oil or soil samples for testing
+D|Consult utility companies or plans on the location of any utility infrastructure that may interfere with a project or be damaged by it
+S|Employ rigging tools such as cables, ropes, pulleys and winches to safely secure high structures
+S|Report injuries, near misses and unsafe conditions linked to rollover, buried services, dust and pedestrians
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Check own work against levels, slope and compaction test
+Q|Cover up work only after inspection
+Q|Follow the approved method when positioning dredger, and report any deviation
+V|Deliver moved earth, graded and compacted ground in the quantity and at the time agreed
+V|Prepare tools and materials early so that operating bucket wheel excavator starts on time
+V|Meet the daily target: cubic metres moved per hour
+C|Use fuel, buckets, tyres and machine hours with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before guiding placement of anchors
+E|Help to prevent double handling and idling
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for measuring water depth
+P|Work well with surveyors, site supervisors and truck drivers
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with guiding placement of anchors when their load is high
+N|Limit environmental impact, with attention to dust, run-off and fuel
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after measuring water depth
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Record positioning dredger truthfully, completely and on the same day
+W|Keep licences and skills for guiding placement of anchors valid
+W|Learn new tools and methods used in the trade
+W|Keep knowledge current in dredging consoles and mechanical systems
+K|Cubic metres moved per hour
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to collecting samples
+=8342-003|EXE|CONS|3123-009;3123-029|8342-001;8342-004;8342-007;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To use excavators to dig into earth or other materials to remove it, right the first time, with little waste and no harm to people.
+D|Dig sewer trenches
+D|Operate excavators used to dig materials from the surface and load them onto dump trucks
+D|Change the profile of the earth surface, turning it flat or shaping it to match a certain slope
+D|Use mechanical equipment to dig up and move soil
+D|Drive movable heavy equipment used in construction
+D|Inspect heavy equipment for construction projects before each use
+D|Operate GPS systems
+S|Recognise the hazards of dangerous goods
+S|Use safety equipment in construction
+S|Control the risks of rollover, buried services, dust and pedestrians before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Ensure health and safety during the construction project by inspecting the construction site regularly
+Q|Ask for clear instructions when levels, slope and compaction test are missing or unclear
+Q|Cover up work only after inspection
+V|Meet the daily target: cubic metres moved per hour
+V|Prepare tools and materials early so that operating excavator starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use fuel, buckets, tyres and machine hours with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before digging sewer trenches
+E|Help to prevent double handling and idling
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to digging soil mechanically and try them with the team
+P|Work well with surveyors, site supervisors and truck drivers
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with digging sewer trenches when their load is high
+N|Limit environmental impact, with attention to dust, run-off and fuel
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after levelling earth surface
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for digging sewer trenches
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for operating excavator valid
+W|Keep knowledge current in excavation techniques, mechanical systems and mechanical tools
+K|Cubic metres moved per hour
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8342-004|EXE|CONS|3123-029;1323-004|8342-008;8342-001;8342-007;2149-037|~No direct reports, guides helpers and new staff on the job
+O|To work with a heavy piece of mobile equipment that creates a flat surface by slicing off the top soil with a large blade, serving surveyors, site supervisors and truck drivers reliably and with respect.
+D|Drive movable heavy equipment used in construction
+D|Operate a grader, a piece of heavy equipment used in construction to create a flat surface
+D|Inspect heavy equipment for construction projects before each use
+D|Operate GPS systems
+D|React to events in time-critical environments
+D|Ensure health and safety during the construction project by inspecting the construction site regularly
+S|Recognise the hazards of dangerous goods
+S|Use safety equipment in construction
+S|Control the risks of rollover, buried services, dust and pedestrians before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Check own work against levels, slope and compaction test
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when inspecting construction sites
+V|Meet the daily target: cubic metres moved per hour
+V|Prepare tools and materials early so that driving mobile heavy construction equipment starts on time
+V|Deliver moved earth, graded and compacted ground in the quantity and at the time agreed
+C|Use fuel, buckets, tyres and machine hours with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when reacting to events in time-critical environments
+E|Help to prevent double handling and idling
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to keeping heavy construction equipment in good condition and try them with the team
+P|Work well with surveyors, site supervisors and truck drivers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn reacting to events in time-critical environments
+N|Limit environmental impact, with attention to dust, run-off and fuel
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after operating grader
+G|Carry the licences, permits or certificates required for operating GPS systems
+G|Keep site diary, test results and permits up to date
+G|Record reacting to events in time-critical environments truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for driving mobile heavy construction equipment valid
+W|Keep knowledge current in mechanical tools
+K|Cubic metres moved per hour
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8342-005|EXE|CONS|3123-029;1323-004|8342-008;8342-001;8342-004;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To work with a piece of heavy equipment that positions piles and hammers them into the ground using a rigging mechanism, serving surveyors, site supervisors and truck drivers reliably and with respect.
+D|Operate a pile driver that drives piles into the ground using a hammering motion
+D|Set up pile helmets or sleeves
+D|Use any of various types of pile drivers to drive piles made of concrete into the ground for structure stabilisation purposes
+D|Secure heavy equipment such as tower cranes or concrete pumps before, during, and after use to prevent damage to the machines, workforce or construction site
+D|Inspect heavy equipment for construction projects before each use
+D|Consult utility companies or plans on the location of any utility infrastructure that may interfere with a project or be damaged by it
+S|Use safety equipment in construction
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Control the risks of rollover, buried services, dust and pedestrians before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Ensure health and safety during the construction project by inspecting the construction site regularly
+Q|Check own work against levels, slope and compaction test
+Q|Cover up work only after inspection
+V|Meet the daily target: cubic metres moved per hour
+V|Prepare tools and materials early so that driving steel piles starts on time
+V|Deliver moved earth, graded and compacted ground in the quantity and at the time agreed
+C|Use fuel, buckets, tyres and machine hours with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when setting up pile helmets or sleeves
+E|Help to prevent double handling and idling
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for securing heavy construction equipment
+P|Work well with surveyors, site supervisors and truck drivers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn setting up pile helmets or sleeves
+N|Limit environmental impact, with attention to dust, run-off and fuel
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after securing heavy construction equipment
+G|Respect private and confidential matters seen at work
+G|Keep site diary, test results and permits up to date
+G|Record setting up pile helmets or sleeves truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for driving steel piles valid
+W|Keep knowledge current in crane load charts, mechanical systems and mechanical tools
+K|Cubic metres moved per hour
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8342-006|EXE|CONS|3123-021;3123-029|8342-007;8342-003;8342-001;4321-007|~No direct reports, guides helpers and new staff on the job
+O|To perform road construction on earthworks, substructure works and the pavement section of the road, serving surveyors, site supervisors and truck drivers reliably and with respect.
+D|Make sure the surface underneath the road is ready to be paved
+D|Install insulation materials such as sand, gravel, crushed stone, foam glass or extruded polystyrene to reduce frost penetration and any resulting road damage
+D|Lay the stabilising courses that support a road
+D|Use different grades of asphalt to lay the asphalt layers of a road
+D|Change the profile of the earth surface, turning it flat or shaping it to match a certain slope
+D|Make sure the planned surface has the necessary slope to prevent puddling of water or fluids
+D|Consult utility companies or plans on the location of any utility infrastructure that may interfere with a project or be damaged by it
+S|Take care when handling hot materials
+S|Dig draining ditches and lay the pipe or gutter installation to allow evacuation of surplus liquid and avoid subsidence or other damage
+S|Control the risks of rollover, buried services, dust and pedestrians before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Ask for clear instructions when levels, slope and compaction test are missing or unclear
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when laying base courses
+V|Deliver moved earth, graded and compacted ground in the quantity and at the time agreed
+V|Prepare tools and materials early so that paving asphalt layers starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Transport construction supplies
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use fuel, buckets, tyres and machine hours with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent double handling and idling
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to levelling earth surface and try them with the team
+P|Work well with surveyors, site supervisors and truck drivers
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with installing frost protection materials when their load is high
+N|Limit environmental impact, with attention to dust, run-off and fuel
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after paving asphalt layers
+G|Respect private and confidential matters seen at work
+G|Keep site diary, test results and permits up to date
+G|Record preparing subgrade for road pavement truthfully, completely and on the same day
+W|Keep licences and skills for installing frost protection materials valid
+W|Learn to read the drawings, orders or signs used in the work
+K|Cubic metres moved per hour
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8342-007|EXE|CONS|3123-021;3123-029|8342-004;8342-008;8342-001;2149-037|~No direct reports, guides helpers and new staff on the job
+O|To work with equipment to compact a variety of materials, such as soil, gravel, concrete or asphalt, in the construction of roads and foundations, keeping people safe and the next step of the work supplied.
+D|Operate various types of mechanic and manual road rollers, pieces of equipment used to compact surfaces
+D|Drive movable heavy equipment used in construction
+D|Inspect heavy equipment for construction projects before each use
+D|Ensure health and safety during the construction project by inspecting the construction site regularly
+D|Operate GPS systems
+D|Consult utility companies or plans on the location of any utility infrastructure that may interfere with a project or be damaged by it
+D|React to events in time-critical environments
+S|Use safety equipment in construction
+S|Recognise the hazards of dangerous goods
+S|Control the risks of rollover, buried services, dust and pedestrians before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Check own work against levels, slope and compaction test
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when driving mobile heavy construction equipment
+V|Deliver moved earth, graded and compacted ground in the quantity and at the time agreed
+V|Prepare tools and materials early so that keeping heavy construction equipment in good condition starts on time
+V|Meet the daily target: cubic metres moved per hour
+C|Use fuel, buckets, tyres and machine hours with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before driving mobile heavy construction equipment
+E|Help to prevent double handling and idling
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to operating GPS systems and try them with the team
+P|Work well with surveyors, site supervisors and truck drivers
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with driving mobile heavy construction equipment when their load is high
+N|Limit environmental impact, with attention to dust, run-off and fuel
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after inspecting construction sites
+G|Carry the licences, permits or certificates required for preventing damage to utility infrastructure
+G|Keep site diary, test results and permits up to date
+G|Record operating road roller truthfully, completely and on the same day
+W|Keep licences and skills for driving mobile heavy construction equipment valid
+W|Learn new tools and methods used in the trade
+W|Keep knowledge current in compaction techniques, mechanical systems and mechanical tools
+K|Cubic metres moved per hour
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8342-008|EXE|CONS|3123-029;1323-004|8342-001;8342-004;8342-003;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To work with a mobile piece of heavy equipment that scrapes the top layer of the ground and deposits it in a hopper to be hauled off, right the first time, with little waste and no harm to people.
+D|Drive movable heavy equipment used in construction
+D|Operate a scraper, a piece of heavy equipment that scrapes a layer of soil from the surface and transports it in a hopper
+D|Inspect heavy equipment for construction projects before each use
+D|Use machinery to load and unload soil
+D|Use mechanical equipment to dig up and move soil
+D|Operate GPS systems
+D|Consult utility companies or plans on the location of any utility infrastructure that may interfere with a project or be damaged by it
+S|Recognise the hazards of dangerous goods
+S|Report injuries, near misses and unsafe conditions linked to rollover, buried services, dust and pedestrians
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Ensure health and safety during the construction project by inspecting the construction site regularly
+Q|Check own work against levels, slope and compaction test
+Q|Cover up work only after inspection
+V|Deliver moved earth, graded and compacted ground in the quantity and at the time agreed
+V|Prepare tools and materials early so that driving mobile heavy construction equipment starts on time
+V|Meet the daily target: cubic metres moved per hour
+C|Use fuel, buckets, tyres and machine hours with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when digging soil mechanically
+E|Help to prevent double handling and idling
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for operating construction scraper
+P|Work well with surveyors, site supervisors and truck drivers
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with operating GPS systems when their load is high
+N|Limit environmental impact, with attention to dust, run-off and fuel
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after operating construction scraper
+G|Carry the licences, permits or certificates required for moving soil
+G|Keep site diary, test results and permits up to date
+G|Record digging soil mechanically truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for driving mobile heavy construction equipment valid
+W|Keep knowledge current in mechanical systems and mechanical tools
+K|Cubic metres moved per hour
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8342-009|EXE|CONS|3123-029;1323-004|8342-002;8342-003;8342-001;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To operate trucks and plows to remove snow and ice from public sidewalks, streets and other locations, serving surveyors, site supervisors and truck drivers reliably and with respect.
+D|Drive specialised trucks required to remove snow from various building structures and other public spaces
+D|Perform snow ploughing and snow removal from roads, driveways, and sidewalks
+D|Use snow-removal equipment
+D|Apply measures to prevent snow removal safety hazards
+D|Perform outdoor cleaning activities
+D|Follow organisational guidelines in the cleaning industry
+S|Carry out de-icing activities
+S|Cope with regular exposure to extreme weather conditions and hazardous environments
+S|Control the risks of rollover, buried services, dust and pedestrians before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Check own work against levels, slope and compaction test
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when removing snow
+V|Meet the daily target: cubic metres moved per hour
+V|Prepare tools and materials early so that using snow-removal equipment starts on time
+V|Deliver moved earth, graded and compacted ground in the quantity and at the time agreed
+C|Use fuel, buckets, tyres and machine hours with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before removing snow
+E|Help to prevent double handling and idling
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for performing outdoor cleaning activities
+P|Work well with surveyors, site supervisors and truck drivers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn driving heavy duty trucks for snow removal
+N|Limit environmental impact, with attention to dust, run-off and fuel
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after performing outdoor cleaning activities
+G|Keep written records of the service provided on a regular or punctual basis, with explicit hours of work performed and signature
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for removing snow valid
+W|Keep knowledge current in snow removal safety hazards
+K|Cubic metres moved per hour
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8342-010|EXE|CONS|3123-029;1323-004|8342-003;8342-001;8342-004;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To control heavy-duty equipment, keeping people safe and the next step of the work supplied.
+D|Inspect heavy-duty surface mining machinery and equipment
+D|Communicate transparently and efficiently with mine production management and machine operators
+D|Operate front loader
+D|Conduct routine maintenance on equipment
+D|Operate and maintain a wide range of hand-held and powered mining tools and equipment
+D|Drive tractors, forklifts and other vehicles to transport crops as well as to deliver high torque at low speeds
+D|Communicate relevant information about the conditions in the workplace, progress, events, and potential problems to the workers in the next shift
+S|Control the risks of rollover, buried services, dust and pedestrians before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Stop work and report at once when operating mining tools cannot be done safely
+Q|Check own work against levels, slope and compaction test
+Q|Cover up work only after inspection
+Q|Follow the approved method when communicating mine equipment information, and report any deviation
+V|Meet the daily target: cubic metres moved per hour
+V|Prepare tools and materials early so that performing minor repairs to equipment starts on time
+V|Deliver moved earth, graded and compacted ground in the quantity and at the time agreed
+C|Use fuel, buckets, tyres and machine hours with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when communicating mine equipment information
+E|Help to prevent double handling and idling
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for operating mining tools
+P|Work well with surveyors, site supervisors and truck drivers
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with operating front loader when their load is high
+N|Limit environmental impact, with attention to dust, run-off and fuel
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after operating mining tools
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for operating front loader
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for performing minor repairs to equipment valid
+W|Keep knowledge current in excavation techniques and mechanics
+K|Cubic metres moved per hour
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to driving agricultural machines
+=8343-001|EXE|SUPP|~Warehouse supervisor;3123-008|8343-002;8343-006;8343-004;4311-003|~No direct reports, guides helpers and new staff on the job
+O|To operate systems and control boards keeping under control the operations of a varied array of modes of transport operated by cable, serving riggers, signallers and site supervisors reliably and with respect.
+D|Operate bottom supported cable propelled vehicles such as funiculars, cable liners and mini metros
+D|Operate top supported cable propelled vehicles such as monocables, gondolas, aerial trams, funitels, and pulsed gondolas
+D|Monitor the health of vehicles and take measures to optimise service and execute repairs
+D|Drive railroad vehicles or other railway equipment in a competent and safe manner
+D|Examine cables and lines to detect possible breakage or damage
+D|Follow signalling instructions throughout the journey
+D|Communicate transparent instructions
+S|Prevent on board hazards and effectively deal with them should they occur
+S|Control the risks of dropped load, overturning, wind and power lines before and during the work
+S|Keep people and moving equipment apart in yards, docks and aisles
+Q|Inspect the suitability of cables, pulleys, and grappling devices that form parts of cranes
+Q|Check own work against load chart, signals and daily check
+Q|Protect goods from damage, mix-up and expiry until hand-over
+V|Adhere to assigned work schedule as prepared by the transportation company
+V|Meet the daily target: lifts per hour without damage
+V|Prepare tools and materials early so that following signalling instructions starts on time
+C|Use crane hours, ropes and damaged goods with care and account for what is used
+C|Cut freight, storage and damage cost per unit moved
+C|Ask for the right quantity, not more, before operating railway vehicles
+E|Help to prevent waiting for loads and blind lifts
+E|Combine loads and avoid handling goods twice
+E|Keep the workplace sorted, clean and ready for following signalling instructions
+P|Work well with riggers, signallers and site supervisors
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Help new colleagues to learn maintaining vehicle service
+N|Limit environmental impact, with attention to power or fuel and worn ropes
+N|Reduce empty distance, packaging and fuel per load
+N|Sort, store and dispose of waste as instructed after following signalling instructions
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Match every movement of goods with a document on the same day
+G|Record maintaining vehicle service truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for inspecting cables valid
+W|Keep knowledge current in cable-propelled transit and health and safety measures in transportation
+K|Lifts per hour without damage
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8343-002|EXE|SUPP|3123-008;~Warehouse supervisor|8343-004;8343-006;8343-003;4311-003|~No direct reports, guides helpers and new staff on the job
+O|To operate electrically powered cranes equipped with cantilevers on which hoisting gear is supported to load or unload container cargo, with care for safety, quality and cost.
+D|Operate cranes to move, position, lift or place machinery, equipment or other large objects at various locations
+D|Load cargo onto ships
+D|Provide assistance in the relocation of heavy loads
+D|Ensure appropriate maintenance of crane equipment
+D|Operate mechanical lever frames housed in signal boxes
+D|Organise the weight of loads to prevent overloading and imbalances in lifting equipment
+S|Set up cranes taking all safety measures into account
+S|Employ rigging tools such as cables, ropes, pulleys and winches to safely secure high structures
+S|Control the risks of dropped load, overturning, wind and power lines before and during the work
+S|Keep people and moving equipment apart in yards, docks and aisles
+Q|Inspect the suitability of cables, pulleys, and grappling devices that form parts of cranes
+Q|Ask for clear instructions when load chart, signals and daily check are missing or unclear
+Q|Protect goods from damage, mix-up and expiry until hand-over
+V|Deliver loads lifted and placed in the quantity and at the time agreed
+V|Prepare tools and materials early so that maintaining crane equipment starts on time
+V|Meet the daily target: lifts per hour without damage
+C|Use crane hours, ropes and damaged goods with care and account for what is used
+C|Cut freight, storage and damage cost per unit moved
+C|Avoid damage and rework when loading cargo onto ships
+E|Help to prevent waiting for loads and blind lifts
+E|Combine loads and avoid handling goods twice
+E|Keep the workplace sorted, clean and ready for operating railway lever frames
+P|Work well with riggers, signallers and site supervisors
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Help new colleagues to learn loading cargo onto ships
+N|Limit environmental impact, with attention to power or fuel and worn ropes
+N|Reduce empty distance, packaging and fuel per load
+N|Sort, store and dispose of waste as instructed after operating railway lever frames
+G|Respect private and confidential matters seen at work
+G|Match every movement of goods with a document on the same day
+G|Carry the licences, permits or certificates required for assisting in the movement of heavy loads
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for maintaining crane equipment valid
+W|Keep knowledge current in loading charts for transportation of goods
+K|Lifts per hour without damage
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=8343-003|EXE|SUPP|3123-008;~Warehouse supervisor|8343-005;8343-006;8343-004;4311-003|~No direct reports, guides helpers and new staff on the job
+O|To work with a variety of crane types that can be moved easily around the road, rail and water, to the agreed standard, quantity and time.
+D|Operate mobile crane
+D|Drive movable heavy equipment used in construction
+D|Set up cranes taking all safety measures into account
+D|Secure heavy equipment such as tower cranes or concrete pumps before, during, and after use to prevent damage to the machines, workforce or construction site
+D|Inspect heavy equipment for construction projects before each use
+D|Rig loads
+D|Operate GPS systems
+S|Use safety equipment in construction
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Control the risks of dropped load, overturning, wind and power lines before and during the work
+S|Keep people and moving equipment apart in yards, docks and aisles
+Q|Ensure health and safety during the construction project by inspecting the construction site regularly
+Q|Check own work against load chart, signals and daily check
+Q|Protect goods from damage, mix-up and expiry until hand-over
+V|Deliver loads lifted and placed in the quantity and at the time agreed
+V|Prepare tools and materials early so that setting up crane starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use crane hours, ropes and damaged goods with care and account for what is used
+C|Cut freight, storage and damage cost per unit moved
+C|Avoid damage and rework when operating mobile crane
+E|Help to prevent waiting for loads and blind lifts
+E|Combine loads and avoid handling goods twice
+E|Keep the workplace sorted, clean and ready for securing heavy construction equipment
+P|Work well with riggers, signallers and site supervisors
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Help colleagues with driving mobile heavy construction equipment when their load is high
+N|Limit environmental impact, with attention to power or fuel and worn ropes
+N|Reduce empty distance, packaging and fuel per load
+N|Sort, store and dispose of waste as instructed after securing heavy construction equipment
+G|Carry the licences, permits or certificates required for rigging loads
+G|Match every movement of goods with a document on the same day
+G|Record operating mobile crane truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for setting up crane valid
+W|Keep knowledge current in crane load charts, mechanical systems and mechanics
+K|Lifts per hour without damage
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8343-004|EXE|SUPP|3123-008;~Warehouse supervisor|8343-002;8343-006;8343-005;4311-003|~No direct reports, guides helpers and new staff on the job
+O|To operate the basic technologic cranes during the production process at the given unit by lifting and moving loads (bales, containers, buckets and other facilities) with raw and other materials, right the first time, with little waste and no harm to people.
+D|Determine crane load
+D|Transport heavy objects using lifting equipment such as cranes, forklifts etc.
+D|Operate cranes to move, position, lift or place machinery, equipment or other large objects at various locations
+D|Use different methods for lifting heavy objects using a crane
+D|Operate mechanical lever frames housed in signal boxes
+D|Establish the centre of gravity of the load moved by a crane or other machinery or equipment in order to ensure optimal and safe movement
+S|Manage safely the mechanical elements in the loading and unloading of cargo and stores
+S|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground
+S|Control the risks of dropped load, overturning, wind and power lines before and during the work
+S|Keep people and moving equipment apart in yards, docks and aisles
+Q|Ask for clear instructions when load chart, signals and daily check are missing or unclear
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Follow the approved method when operating lifting equipment, and report any deviation
+V|Deliver loads lifted and placed in the quantity and at the time agreed
+V|Prepare tools and materials early so that applying various lifting techniques starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use crane hours, ropes and damaged goods with care and account for what is used
+C|Cut freight, storage and damage cost per unit moved
+C|Ask for the right quantity, not more, before operating cranes
+E|Help to prevent waiting for loads and blind lifts
+E|Combine loads and avoid handling goods twice
+E|Suggest small improvements to determining the load's centre of gravity and try them with the team
+P|Communicate and work with the relevant parties involved regarding the transportation of goods
+P|Work well with riggers, signallers and site supervisors
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+N|Limit environmental impact, with attention to power or fuel and worn ropes
+N|Reduce empty distance, packaging and fuel per load
+N|Sort, store and dispose of waste as instructed after applying various lifting techniques
+G|Carry the licences, permits or certificates required for determining the load's centre of gravity
+G|Match every movement of goods with a document on the same day
+G|Record determining crane load truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for operating cranes valid
+K|Lifts per hour without damage
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8343-005|EXE|SUPP|3123-008;~Warehouse supervisor|8343-003;8343-006;8343-004;4311-003|~No direct reports, guides helpers and new staff on the job
+O|To work with tower cranes, tall balance cranes consisting of a horizontal jib mounted on a vertical mast, along with the necessary motors and lifting hook attached to the jib, with care for safety, quality and cost.
+D|Operate a tower crane, a tall crane used to lift heavy weights
+D|Secure heavy equipment such as tower cranes or concrete pumps before, during, and after use to prevent damage to the machines, workforce or construction site
+D|Inspect heavy equipment for construction projects before each use
+D|React to events in time-critical environments
+D|Interpret and understand plans and drawings in manufacturing processes which include representations in two dimensions
+S|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground
+S|Report injuries, near misses and unsafe conditions linked to dropped load, overturning, wind and power lines
+S|Keep people and moving equipment apart in yards, docks and aisles
+Q|Ensure health and safety during the construction project by inspecting the construction site regularly
+Q|Check own work against load chart, signals and daily check
+Q|Protect goods from damage, mix-up and expiry until hand-over
+V|Deliver loads lifted and placed in the quantity and at the time agreed
+V|Prepare tools and materials early so that interpreting 2D plans starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use crane hours, ropes and damaged goods with care and account for what is used
+C|Cut freight, storage and damage cost per unit moved
+C|Ask for the right quantity, not more, before reacting to events in time-critical environments
+E|Help to prevent waiting for loads and blind lifts
+E|Combine loads and avoid handling goods twice
+E|Keep the workplace sorted, clean and ready for interpreting 3D plans
+P|Work well with riggers, signallers and site supervisors
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Help new colleagues to learn keeping heavy construction equipment in good condition
+N|Limit environmental impact, with attention to power or fuel and worn ropes
+N|Reduce empty distance, packaging and fuel per load
+N|Sort, store and dispose of waste as instructed after interpreting 3D plans
+G|Follow work instructions, site rules and the law that applies to the work
+G|Match every movement of goods with a document on the same day
+G|Carry the licences, permits or certificates required for reacting to events in time-critical environments
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for interpreting 2D plans valid
+W|Keep knowledge current in crane load charts, mechanical systems and mechanical tools
+K|Lifts per hour without damage
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8343-006|EXE|SUPP|3123-008;~Warehouse supervisor|8343-005;8343-004;8343-003;4311-003|~No direct reports, guides helpers and new staff on the job
+O|To lift loads by crane, to the agreed standard, quantity and time.
+D|Lift loads to signals and load chart
+D|Inspect ropes, hooks and limits
+D|Refuse unsafe lifts
+D|Inspect construction sites
+D|Keep heavy construction equipment in good condition
+D|Interpret 2D plans
+S|Report injuries, near misses and unsafe conditions linked to dropped load, overturning, wind and power lines
+S|Keep people and moving equipment apart in yards, docks and aisles
+S|Stop work and report at once when lifting loads to signals cannot be done safely
+Q|Ask for clear instructions when load chart, signals and daily check are missing or unclear
+Q|Protect goods from damage, mix-up and expiry until hand-over
+Q|Take pride in right-first-time results when inspecting ropes, hooks and limits
+V|Deliver loads lifted and placed in the quantity and at the time agreed
+V|Prepare tools and materials early so that refusing unsafe lifts starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use crane hours, ropes and damaged goods with care and account for what is used
+C|Cut freight, storage and damage cost per unit moved
+C|Ask for the right quantity, not more, before inspecting ropes, hooks and limits
+E|Help to prevent waiting for loads and blind lifts
+E|Combine loads and avoid handling goods twice
+E|Keep the workplace sorted, clean and ready for lifting loads to signals
+P|Work well with riggers, signallers and site supervisors
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+P|Help new colleagues to learn lifting loads to signals
+N|Limit environmental impact, with attention to power or fuel and worn ropes
+N|Reduce empty distance, packaging and fuel per load
+N|Sort, store and dispose of waste as instructed after lifting loads to signals
+G|Respect private and confidential matters seen at work
+G|Match every movement of goods with a document on the same day
+G|Carry the licences, permits or certificates required for inspecting ropes, hooks and limits
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for refusing unsafe lifts valid
+K|Lifts per hour without damage
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=8344-001|EXE|SUPP|~Warehouse supervisor;1324-080|4321-008;4321-006;8343-006;3323-010|~No direct reports, guides helpers and new staff on the job
+O|To be responsible for operating forklifts to move, locate, relocate, stack, and count merchandise, right the first time, with little waste and no harm to people.
+D|Stack empty pallets
+D|Conduct regular check-ups of the machine before using it to permit safe working conditions
+D|Ensure that all shipments are accurate and free of damage
+D|Prepare product for shipment as scheduled
+D|Match goods with appropriate packaging according to security procedures
+D|Operate a forklift, a vehicle with a pronged device in front for lifting and carrying heavy loads
+D|Stack goods and manufactured products into containers
+S|Estimate distances
+S|Report injuries, near misses and unsafe conditions linked to overturning, pedestrians and falling pallets
+S|Keep people and moving equipment apart in yards, docks and aisles
+Q|Perform picking activities in a way that meets quality standards
+Q|Ask for clear instructions when load limit, stacking plan and truck check are missing or unclear
+Q|Protect goods from damage, mix-up and expiry until hand-over
+V|Pick orders in warehouses destined for dispatching, ensuring that correct numbers and types of goods are loaded and dispatched
+V|Meet the daily target: pallets moved per hour without damage
+V|Prepare tools and materials early so that operating forklift starts on time
+C|Remove material from one storage location to another
+C|Use fuel, battery, tyres and damaged goods with care and account for what is used
+C|Cut freight, storage and damage cost per unit moved
+E|Help to prevent empty travel and blocked aisles
+E|Combine loads and avoid handling goods twice
+E|Suggest small improvements to stacking empty pallets and try them with the team
+P|Work in a logistics team
+P|Work well with storekeepers, loaders and production lines
+P|Agree cut-off times with suppliers, stores and customers and keep to them
+N|Ensure compliance with environmental legislation
+N|Limit environmental impact, with attention to battery acid, gas and energy
+N|Reduce empty distance, packaging and fuel per load
+G|Follow work instructions, site rules and the law that applies to the work
+G|Match every movement of goods with a document on the same day
+G|Record conducting forklift inspections truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for preparing shipments in time valid
+W|Keep knowledge current in types of packaging used in industrial shipments
+K|Pallets moved per hour without damage
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8350-001|EXE|TRAN|3152-004|8350-004;8350-008;8350-005;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To organise the crew on deck and at the fishing hold to execute the orders received from a superior, right the first time, with little waste and no harm to people.
+D|Dispose fishing gear and ship's deck for successful extraction activities
+D|Run shooting and hauling gear operations for its optimal performance, complying with the regulations for a responsible fish and with the security measures
+D|Stand watch in ships' bows, sterns, or bridge wings
+D|Contribute to shipboard maintenance and repair using painting, lubrication and cleaning materials and equipment
+D|Operate ship equipment such as engines and generators, winches, and HVAC systems
+D|Handle fish with care and hygiene required to maintain quality
+S|Operate of critical systems such as electronic navigation aids, steering, de-watering, safety apparatus
+S|Manage safely the mechanical elements in the loading and unloading of cargo and stores
+S|Control the risks of mooring lines, falls overboard and hatches before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Ask for clear instructions when watch orders, knots and safety drills are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when applying fishing maneuvres, and report any deviation
+V|Organise fish handling operations to avoid fish products deterioration
+V|Meet the daily target: watches kept and moorings without damage
+V|Prepare tools and materials early so that assisting in ship maintenance starts on time
+C|Use rope, paint and ship time with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before applying fishing maneuvres
+E|Help to prevent slow mooring and poor stowage
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for assisting in ship maintenance
+P|Coordinate the daily activities of the crew
+P|Work well with deck officers, engine crew and dock workers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+N|Limit environmental impact, with attention to paint, garbage and oil at sea
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after standing watch on vessel
+G|Record assisting in ship maintenance truthfully, completely and on the same day
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for using fishing vessel equipment
+W|Train as a backup for a related task
+W|Keep licences and skills for applying fishing maneuvres valid
+W|Keep knowledge current in code of Conduct for Responsible Fisheries, fishing gear and fishing vessels
+K|Watches kept and moorings without damage
+K|Rework, damage or complaints linked to standing watch on vessel
+K|Attendance and support to the team
+=8350-002|EXE|TRAN|3152-004|8350-005;8350-006;8350-007;7231-011|~No direct reports, guides helpers and new staff on the job
+O|To help with mooring, cargo and deck upkeep of an inland vessel, right the first time, with little waste and no harm to people.
+D|Follow the First Mate's instructions in assisting with equipment maintenance such as painting or varnishing, splicing lines, and wash-down chores
+D|Operate and maintain technical equipment and devices according to technical instructions
+D|Detect and remove rust using primers and sealants
+D|Clean engine rooms and vessel components using appropriate cleaning materials
+D|Maintain the engines and engine room equipment of a vessel
+D|Perform daily maintenance tasks on machinery in ships, such as pumps, piping systems and ballast systems
+D|Use ballasts
+S|Prevent on board hazards and effectively deal with them should they occur
+S|Report injuries, near misses and unsafe conditions linked to mooring lines, falls overboard and hatches
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check own work against watch orders, knots and safety drills
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when maintaining vessel engine room, and report any deviation
+V|Meet the daily target: watches kept and moorings without damage
+V|Prepare tools and materials early so that performing vessel maintenance and cleaning starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use rope, paint and ship time with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before performing daily maintenance on ship machinery
+E|Help to prevent slow mooring and poor stowage
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to painting ship decks and try them with the team
+P|Work well with deck officers, engine crew and dock workers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn maintaining vessel engine room
+N|Limit environmental impact, with attention to paint, garbage and oil at sea
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after maintaining vessel technical equipment according to instructions
+G|Understand and apply traffic rules in inland waterway navigation in order to ensure safety and avoid collisions
+G|Follow work instructions, site rules and the law that applies to the work
+G|Carry valid licences and complete trip, load and defect records
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for performing daily maintenance on ship machinery valid
+W|Keep knowledge current in types of cargo, national regulations on handling cargo and international regulations for cargo handling
+K|Watches kept and moorings without damage
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8350-003|EXE|TRAN|3152-004|8350-002;8350-009;8350-005;4323-022|~No direct reports, guides helpers and new staff on the job
+O|To perform work related to the deck department of an inland water transport vessel, serving deck officers, engine crew and dock workers reliably and with respect.
+D|Operate and maintain the engine room of vessels
+D|Maintain the engines and engine room equipment of a vessel
+D|Prepare and operate main engines for navigation operations
+D|Detect and effectively respond to machinery malfunctions
+D|Monitor pump works, ballast, and loading pump systems, alongside tracking the required actions of the pumping crew
+D|Prepare and start main engine and auxiliary engines
+D|Clean engine rooms and vessel components using appropriate cleaning materials
+S|Organise and execute safety exercises
+S|Report injuries, near misses and unsafe conditions linked to mooring lines, falls overboard and hatches
+S|Rest enough, stay sober and never use a phone while in control
+Q|Read and comprehend engineering manuals and publications
+Q|Ask for clear instructions when watch orders, knots and safety drills are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+V|Meet the daily target: watches kept and moorings without damage
+V|Prepare tools and materials early so that detecting malfunctions in engines starts on time
+V|Deliver safe decks, moorings and cargo in the quantity and at the time agreed
+C|Use rope, paint and ship time with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before preparing main engines for navigation operations
+E|Help to prevent slow mooring and poor stowage
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to preparing engine room for operation and try them with the team
+P|Work well with deck officers, engine crew and dock workers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn maintaining vessel engine room
+N|Limit environmental impact, with attention to paint, garbage and oil at sea
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after monitoring pumping system operations
+G|Understand the regulations regarding the vessel engines and apply those regulations in engine maintenance and operation
+G|Respect private and confidential matters seen at work
+G|Carry valid licences and complete trip, load and defect records
+W|Train as a backup for a related task
+W|Keep licences and skills for preparing main engines for navigation operations valid
+W|Keep knowledge current in principles of combustion engines, vessel fuels and inland waterway ship building
+K|Watches kept and moorings without damage
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8350-004|EXE|TRAN|3152-004|8350-001;8350-007;8350-008;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To work on fishing vessels where they carry out fishing related activities, serving deck officers, engine crew and dock workers reliably and with respect.
+D|Dispose fishing gear and ship's deck for successful extraction activities as directed by the superior
+D|Participate in manoeuvres at port: berthing, anchoring and other mooring operations
+D|Prepare deck equipment
+D|Operate technological equipment to measure the ocean's depth
+D|Follow standard procedures to unmoor vessels
+D|Follow standard procedures to moor vessels
+D|Operate ship equipment such as engines and generators, winches, and HVAC systems
+S|Take immediate action when an accident or medical emergency happens on-board
+S|Prepare lifeboats in ships before departure, ensure full functionality in case of emergency, follow regulatory instructions for lifesaving boats
+S|Control the risks of mooring lines, falls overboard and hatches before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Ask for clear instructions when watch orders, knots and safety drills are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when supporting vessel manoeuvres, and report any deviation
+V|Meet the daily target: watches kept and moorings without damage
+V|Prepare tools and materials early so that operating echo sounding equipment starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use rope, paint and ship time with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before preparing deck equipment
+E|Help to prevent slow mooring and poor stowage
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for unmooring vessels
+P|Work well with deck officers, engine crew and dock workers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with preparing deck equipment when their load is high
+N|Limit environmental impact, with attention to paint, garbage and oil at sea
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after unmooring vessels
+G|Record mooring vessels truthfully, completely and on the same day
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for preparing deck equipment
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for operating echo sounding equipment valid
+W|Keep knowledge current in code of Conduct for Responsible Fisheries, fisheries legislation and deterioration of fish products
+K|Watches kept and moorings without damage
+K|Attendance and support to the team
+K|Material and time used against the standard
+=8350-005|EXE|TRAN|3152-004|8350-002;8350-008;8350-006;7231-011|~No direct reports, guides helpers and new staff on the job
+O|To read stowage plans and facilitate safe disembarkation of passengers, meeting the needs of customers and colleagues on time.
+D|Prepare and start main engine and auxiliary engines
+D|Maintain the engines and engine room equipment of a vessel
+D|Navigate European inland waterways
+D|Detect and remove rust using primers and sealants
+D|Use Riverspeak to communicate in technical and nautical terms
+D|Secure cargo stowage with basic knowledge of stowing methods
+D|Load cargo onto ships
+S|Prevent on board hazards and effectively deal with them should they occur
+S|Assist passengers when they leave the vessel, aircraft, train, or other mode of transport
+S|Control the risks of mooring lines, falls overboard and hatches before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Assess the two kinds of stability of vessels, namely transversal and longitudinal
+Q|Ask for clear instructions when watch orders, knots and safety drills are missing or unclear
+Q|Protect passengers and cargo from harm and damage
+V|Adapt weight of cargo to capacity of freight transport vehicles
+V|Deliver safe decks, moorings and cargo in the quantity and at the time agreed
+V|Prepare tools and materials early so that securing cargo in stowage starts on time
+C|Use rope, paint and ship time with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before painting ship decks
+E|Help to prevent slow mooring and poor stowage
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for securing cargo in stowage
+P|Work well with deck officers, engine crew and dock workers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with painting ship decks when their load is high
+N|Limit environmental impact, with attention to paint, garbage and oil at sea
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after securing cargo in stowage
+G|Steer a ship using various propulsion and steering systems, while under supervision and complying with helm orders
+G|Carry the licences, permits or certificates required for maintaining vessel engine room
+G|Carry valid licences and complete trip, load and defect records
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for painting ship decks valid
+W|Keep knowledge current in anchors used in inland water transport, inland waterway police regulations and principles of combustion engines
+K|Watches kept and moorings without damage
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to securing cargo in stowage
+=8350-006|EXE|TRAN|3152-004|8350-002;8350-005;8350-007;7231-011|~No direct reports, guides helpers and new staff on the job
+O|To occupy the lowest rank of a maritime ship's deck crew, keeping people safe and the next step of the work supplied.
+D|Secure or tie cargo to ship using ropes or other pieces of equipment
+D|Maintain the brightwork of ships and boats by cleaning, polishing and painting
+D|Operate survival craft and their launching appliances and arrangements
+D|Remove dirt from the ship by sweeping, scrubbing and washing the deck and other areas
+D|Use rope to secure and untie the ship before departure or upon arrival
+D|Load cargo onto ships
+D|Communicate in English employing language used in actual situations on board ships, in ports and elsewhere in the shipping chain
+S|Maintain a watch during maritime operations, in order to anticipate events and potential hazards
+S|Report injuries, near misses and unsafe conditions linked to mooring lines, falls overboard and hatches
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check own work against watch orders, knots and safety drills
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when securing ships using rope, and report any deviation
+V|Meet the daily target: watches kept and moorings without damage
+V|Prepare tools and materials early so that securing cargo on ships starts on time
+V|Deliver safe decks, moorings and cargo in the quantity and at the time agreed
+C|Use rope, paint and ship time with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when securing ships using rope
+E|Help to prevent slow mooring and poor stowage
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for maintaining ship brightwork
+P|Work well with deck officers, engine crew and dock workers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with loading cargo onto ships when their load is high
+N|Sort waste
+N|Limit environmental impact, with attention to paint, garbage and oil at sea
+N|Avoid idling and report smoke, leaks and spills
+G|Respect private and confidential matters seen at work
+G|Carry valid licences and complete trip, load and defect records
+G|Record cleaning ships truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for loading cargo onto ships valid
+W|Keep knowledge current in physical parts of the vessel, vessel safety equipment and principles of cargo stowage
+K|Watches kept and moorings without damage
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=8350-007|EXE|TRAN|3152-004|8350-002;8350-008;8350-004;7231-011|~No direct reports, guides helpers and new staff on the job
+O|To assist the ship captain and any crew higher in hierarchy to operate ships, keeping people safe and the next step of the work supplied.
+D|Detect and remove rust using primers and sealants
+D|Operate technological equipment to measure the ocean's depth
+D|Prepare deck equipment
+D|Anchor ships to the port according to the type of vessel
+D|Operate traditional water depth measurement equipment
+D|Remove dirt from the ship by sweeping, scrubbing and washing the deck and other areas
+D|Use rope to secure and untie the ship before departure or upon arrival
+S|Safely guide a ship into a dock and anchor it
+S|Steer vessels in ports
+S|Control the risks of mooring lines, falls overboard and hatches before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+Q|Check own work against watch orders, knots and safety drills
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when operating echo sounding equipment
+V|Deliver safe decks, moorings and cargo in the quantity and at the time agreed
+V|Prepare tools and materials early so that preparing deck equipment starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use rope, paint and ship time with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when painting ship decks
+E|Help to prevent slow mooring and poor stowage
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for anchoring ships to the port
+P|Work well with deck officers, engine crew and dock workers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help new colleagues to learn painting ship decks
+N|Limit environmental impact, with attention to paint, garbage and oil at sea
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after anchoring ships to the port
+G|Communicate reports provided by passengers
+G|Respect private and confidential matters seen at work
+G|Carry valid licences and complete trip, load and defect records
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for operating echo sounding equipment valid
+W|Keep knowledge current in anchors used in maritime water transport and global Maritime Distress and Safety System
+K|Watches kept and moorings without damage
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=8350-008|EXE|TRAN|3152-004|8350-005;8350-007;8350-006;4323-022|~No direct reports, guides helpers and new staff on the job
+O|To work on deck of ships and boats, with care for safety, quality and cost.
+D|Stand watch and steer to orders
+D|Handle moorings, anchors and cargo gear
+D|Paint and maintain the deck
+D|Paint ship decks
+D|Steer ship in compliance with helm orders
+D|Load cargo onto ships
+S|Control the risks of mooring lines, falls overboard and hatches before and during the work
+S|Rest enough, stay sober and never use a phone while in control
+S|Check tools, workplace and protective equipment before handling moorings, anchors and cargo gear
+Q|Check own work against watch orders, knots and safety drills
+Q|Protect passengers and cargo from harm and damage
+Q|Follow the approved method when handling moorings, anchors and cargo gear, and report any deviation
+V|Meet the daily target: watches kept and moorings without damage
+V|Prepare tools and materials early so that standing watch starts on time
+V|Deliver safe decks, moorings and cargo in the quantity and at the time agreed
+C|Use rope, paint and ship time with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Ask for the right quantity, not more, before painting and maintaining the deck
+E|Help to prevent slow mooring and poor stowage
+E|Use the best route and reduce waiting time
+E|Suggest small improvements to painting and maintaining the deck and try them with the team
+P|Work well with deck officers, engine crew and dock workers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with painting and maintaining the deck when their load is high
+N|Limit environmental impact, with attention to paint, garbage and oil at sea
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after handling moorings, anchors and cargo gear
+G|Follow work instructions, site rules and the law that applies to the work
+G|Carry valid licences and complete trip, load and defect records
+G|Record handling moorings, anchors and cargo gear truthfully, completely and on the same day
+W|Keep licences and skills for painting and maintaining the deck valid
+W|Learn new tools and methods used in the trade
+K|Watches kept and moorings without damage
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to painting and maintaining the deck
+=8350-009|EXE|TRAN|3152-004|8350-003;8350-008;8350-002;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To run small boats and ferries, with care for safety, quality and cost.
+D|Run small boats or ferries
+D|Check life jackets, load and weather
+D|Service engine and hull
+D|Prepare engine room for operation
+D|Evaluate engine performance
+D|Operate vessel engine room
+S|Report injuries, near misses and unsafe conditions linked to mooring lines, falls overboard and hatches
+S|Rest enough, stay sober and never use a phone while in control
+S|Stop work and report at once when running small boats or ferries cannot be done safely
+Q|Check own work against watch orders, knots and safety drills
+Q|Protect passengers and cargo from harm and damage
+Q|Take pride in right-first-time results when checking life jackets, load and weather
+V|Deliver safe decks, moorings and cargo in the quantity and at the time agreed
+V|Prepare tools and materials early so that servicing engine and hull starts on time
+V|Meet the daily target: watches kept and moorings without damage
+C|Use rope, paint and ship time with care and account for what is used
+C|Save fuel, tyres and brakes through smooth operation
+C|Avoid damage and rework when running small boats or ferries
+E|Help to prevent slow mooring and poor stowage
+E|Use the best route and reduce waiting time
+E|Keep the workplace sorted, clean and ready for running small boats or ferries
+P|Work well with deck officers, engine crew and dock workers
+P|Be courteous to passengers, crew and other road, rail, sea or air users
+P|Help colleagues with checking life jackets, load and weather when their load is high
+N|Limit environmental impact, with attention to paint, garbage and oil at sea
+N|Avoid idling and report smoke, leaks and spills
+N|Sort, store and dispose of waste as instructed after running small boats or ferries
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Carry valid licences and complete trip, load and defect records
+G|Carry the licences, permits or certificates required for checking life jackets, load and weather
+W|Train as a backup for a related task
+W|Keep licences and skills for servicing engine and hull valid
+K|Watches kept and moorings without damage
+K|Rework, damage or complaints linked to running small boats or ferries
+K|Attendance and support to the team
