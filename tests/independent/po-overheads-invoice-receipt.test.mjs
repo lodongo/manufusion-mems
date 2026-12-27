@@ -36,7 +36,7 @@ test('chart of authority on the discounted amount plus overheads; one category p
     assert.match(po, /baseTotal[^\n]*grandTotal/);
     assert.match(po, /'type\.category'/);
     assert.match(po, /An order holds one category/);
-    assert.match(po, /caseLines\.map\(\(l\) => `\$\{str\(l\.type\)\}\|\$\{str\(l\.categoryCode\)\}`\)/);
+  assert.match(po, /caseLines\.map\(\(l\) => `\$\{str\(l\.type\)\}\|\$\{str\(l\.categoryCode\)\}\|\$\{itemOf\(l\)\}`\)/);
 });
 
 test('receipt: delivery note required, posting aligned with permission and reason; invoices moved to accounts payable', () => {

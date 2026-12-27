@@ -1340,7 +1340,7 @@ export const purchaseOrderRoutes = {
                     .filter((c) => str(c.data.status) === 'recommended' && !waiverBlock(c.data) && covers(scope, objs(c.data.lines)))
                     .map((c) => {
                         const kinds = Array.from(new Set(objs(c.data.lines).map((l) => str(l.type))));
-                        const open = kinds.filter((k) => !docs.some((r) => str(r.data.quotationId) === c.id && str(r.data.poType) === k && str(r.data.status) !== 'cancelled') && !(taken.has(c.id) && !docs.some((r) => str(r.data.quotationId) === c.id && str(r.data.poType))));
+                        const open = kinds.filter((k) => Array.from(new Set(objs(c.data.lines).filter((l) => str(l.type) === k).map((l) => (str(o(l.investment).package) ? Number(o(l.investment).lot) || 0 : 0)))).some((item) => !docs.some((r) => str(r.data.quotationId) === c.id && str(r.data.poType) === k && str(r.data.status) !== 'cancelled' && (!item || Number(r.data.itemNo) === item))) && !(taken.has(c.id) && !docs.some((r) => str(r.data.quotationId) === c.id && str(r.data.poType))));
                         return { c, open };
                     })
                     .filter((x) => x.open.length)
@@ -1437,10 +1437,12 @@ export const purchaseOrderRoutes = {
             const kinds = Array.from(new Set(caseLines.map((l) => str(l.type)))).filter((k) => TYPE_LABEL[k]);
             if (!kinds.length || kinds.length !== Array.from(new Set(caseLines.map((l) => str(l.type)))).length) throw new HttpError(409, 'Every item must be a material, a service or an asset.');
             // One requisition for each kind of purchase and category: an order is one kind and one category.
-            const groupsOf = Array.from(new Set(caseLines.map((l) => `${str(l.type)}|${str(l.categoryCode)}`)));
+            // Each item of a project request for proposal has its own order, so also its own requisition.
+            const itemOf = (l: Obj) => (str(o(l.investment).package) ? Number(o(l.investment).lot) || 0 : 0);
+            const groupsOf = Array.from(new Set(caseLines.map((l) => `${str(l.type)}|${str(l.categoryCode)}|${itemOf(l)}`)));
             const todoGroups = groupsOf.filter((g) => {
-                const [k, c] = g.split('|');
-                return !existing.some((r) => str(r.data.quotationId) === qid && str(r.data.status) !== 'cancelled' && (!str(r.data.poType) || (str(r.data.poType) === k && (!str(r.data.categoryCode) || str(r.data.categoryCode) === c))));
+                const [k, c, item] = g.split('|');
+                return !existing.some((r) => str(r.data.quotationId) === qid && str(r.data.status) !== 'cancelled' && (!str(r.data.poType) || (str(r.data.poType) === k && (!str(r.data.categoryCode) || str(r.data.categoryCode) === c) && (!Number(item) || Number(r.data.itemNo) === Number(item)))));
             });
             if (!todoGroups.length) throw new HttpError(409, 'This quotation already has its requisitions.');
             const orgCurrency = str(ctx.org.data.currencyCode);
@@ -1453,8 +1455,8 @@ export const purchaseOrderRoutes = {
             }, 0);
             const allGoods = goodsOf(caseLines) || 1;
             for (const group of todoGroups) {
-                const [kind, categoryCode] = group.split('|');
-                const mine = caseLines.filter((l) => str(l.type) === kind && str(l.categoryCode) === categoryCode);
+                const [kind, categoryCode, item] = group.split('|');
+                const mine = caseLines.filter((l) => str(l.type) === kind && str(l.categoryCode) === categoryCode && itemOf(l) === Number(item));
                 const lines = mine.map((cl) => {
                     const ql = objs(quote.lines).find((x) => Number(x.no) === Number(cl.no) && x.bid !== false);
                     const net = netPrice(ql, quote);
@@ -1494,6 +1496,7 @@ export const purchaseOrderRoutes = {
                     poType: kind,
                     categoryCode,
                     categoryName: str(mine[0]?.categoryName),
+                    ...(Number(item) ? { itemNo: Number(item), itemName: str(o(mine[0]?.investment).name) } : {}),
                     charges,
                     chargesTotal: chargesTotal(charges),
                     grandTotal: round(goods + chargesTotal(charges)),
@@ -1915,7 +1918,7 @@ export const purchaseOrderRoutes = {
                 const all = await listDocs(ordersPath(ctx.orgId));
                 const newestV = new Map<string, number>();
                 for (const p of all) newestV.set(baseOf(p.id), Math.max(newestV.get(baseOf(p.id)) ?? 0, verOf(p.id)));
-                const open = all.filter((p) => editable(p.data) && ownerOf(p.data) === ctx.uid && verOf(p.id) === newestV.get(baseOf(p.id)) && !str(p.data.amendOf) && covers(scopeNow, scopeLinesOf(p.data)) && matches(p.data, rqDoc.data, keys));
+                const open = rqDoc.data.itemNo ? [] : all.filter((p) => editable(p.data) && ownerOf(p.data) === ctx.uid && verOf(p.id) === newestV.get(baseOf(p.id)) && !str(p.data.amendOf) && covers(scopeNow, scopeLinesOf(p.data)) && matches(p.data, rqDoc.data, keys));
                 const separate = cleanText(ctx.body.separateReason).slice(0, 400);
                 if (open.length && separate.length < 20) throw new HttpError(409, `${open.map((p) => str(p.data.number) || p.id).join(', ')} already fit${open.length === 1 ? 's' : ''} this requisition. Add it there, or give the reason for a separate order (at least 20 characters).`);
                 if (open.length) bypassNote = `Separate order although ${open.map((p) => p.id).join(', ')} fit: ${separate}`;
@@ -1975,6 +1978,7 @@ export const purchaseOrderRoutes = {
                 if (!target || !covers(scope, scopeLinesOf(target.data))) throw new HttpError(404, 'Purchase order not found.');
                 needOwner(ctx, target.data);
                 if (str(target.data.amendOf)) throw new HttpError(409, 'An amendment cannot take lines from other requisitions.');
+                if (rqDoc.data.itemNo || objs(target.data.lines).some((l) => str(o(l.investment).package))) throw new HttpError(409, 'Each item of a project request for proposal has its own order. Create a new order.');
                 if (!editable(target.data)) throw new HttpError(409, 'Only a draft or validated order can take more lines.');
                 if (!matches(target.data, rqDoc.data, scopeKeysOf(objs(rqDoc.data.lines)))) throw new HttpError(409, 'This requisition does not match that order: it needs the same kind of purchase, vendor, currency, payment terms, buyer group and the one category the order holds (materials, services or assets of a single category).');
                 const cur = objs(target.data.lines);

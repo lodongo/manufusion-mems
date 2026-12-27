@@ -727,6 +727,7 @@ export const quotationRoutes = {
             for (const c of cases) if (str(c.data.status) !== 'cancelled' && str(c.data.requirementId) === reqId) for (const l of objs(c.data.lines)) taken.add(String(Number(l.no)));
             const lines = inScope(scope, objs(req.data.lines)).filter((l) => want.has(Number(l.no)));
             if (lines.length !== want.size) throw new HttpError(403, 'Some of those items are outside your buyer groups or no longer exist.');
+            if (str(req.data.packageLot).endsWith('#all') && want.size !== objs(req.data.lines).length) throw new HttpError(409, 'This project has one request for proposal. Choose every item of the requirement, with a buyer who covers them all.');
             if (lines.some((l) => taken.has(String(Number(l.no))))) throw new HttpError(409, 'Some of those items are already in another quotation.');
             const owners = await ownersOf(ctx.orgId);
             const groupNames = Array.from(new Set(lines.map((l) => owners.get(lineKeyOf(l))?.name).filter((x): x is string => !!x))).join(', ');
