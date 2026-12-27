@@ -1,5 +1,6 @@
 =9411-001|SUP|HOSP|3434-002;5131-003|9412-001;9411-003;9412-002;4226-001|~No direct reports
 O|To be responsible for preparing and cooking pizzas, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N115:4,6,8,14,18
 D01|Prepare pizza|Make pizza dough and topping ingredients like cheese, tomato sauce, vegetables and meat and decorate, bake and serve pizzas.
 D02|Use cooking techniques|Apply cooking techniques including grilling, frying, boiling, braising, poaching, baking or roasting.
 D03|Operate brick oven|Use a brick oven used for baking, drying or heating at the right temperature.
@@ -84,6 +85,7 @@ K06|Feedback from customers, cashiers and shift leaders
 K07|Own assessment and learning plan kept current
 =9411-002|SUP|HOSP|5246-002;5131-003|9411-003;9411-001;9412-001;4226-001|~No direct reports
 O|To prepare, cook and serve food and beverages in a quick service operation, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N115:4,6,8,14,18
 D01|Prepare orders|Make food and drinks orders ready in order to be served to the customers.
 D02|Prepare ready-made dishes|Prepare snacks and sandwiches or heat up ready-made bar products if requested.
 D03|Present menus
@@ -170,6 +172,7 @@ K06|Feedback from customers, cashiers and shift leaders
 K07|Own assessment and learning plan kept current
 =9411-003|SUP|HOSP|5131-003;1412-001|9411-002;9411-001;4321-007;4226-001|~No direct reports
 O|To prepare simple fast food, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N115:4,6,8,14
 D01|Fry, grill and assemble quick meals
 D02|Take orders and pack food
 D03|Clean the counter and equipment
@@ -259,6 +262,7 @@ K06|Feedback from customers, cashiers and shift leaders
 K07|Own assessment and learning plan kept current
 =9412-001|SUP|HOSP|3434-002;3434-004|9412-002;9411-001;9411-003;4226-001|~No direct reports
 O|To assist in the preparation of food and cleaning of the kitchen area, serving cooks, waiters and storekeepers reliably and with respect.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:4,6,14,20;N079:2,18;N115:4,6,8,14,16,18
 D01|Ensure cleanliness of food preparation area|Guarantee the continuous cleanliness of kitchen preparation, production and storage areas according to hygiene, safety and health regulations.
 D02|Clean kitchen equipment|Disinfect kitchen equipment, utensils and other facilities such as trolleys and hot cupboards.
 D03|Use food cutting tools|Trim, peel and slice products with knives, paring or food cutting tools or equipment according to guidelines.
@@ -346,6 +350,7 @@ K06|Feedback from cooks, waiters and storekeepers
 K07|Own assessment and learning plan kept current
 =9412-002|SUP|HOSP|3434-002;3434-004|9412-001;9411-001;4226-001;3257-003|~No direct reports
 O|To wash and clean kitchen areas, including pots, pans, utensils, cutlery and dishes, to the agreed standard, quantity and time.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:4,6,14,20;N079:2;N115:4,6,8,14,18
 D01|Clean kitchen equipment|Disinfect kitchen equipment, utensils and other facilities such as trolleys and hot cupboards.
 D02|Ensure cleanliness of food preparation area|Guarantee the continuous cleanliness of kitchen preparation, production and storage areas according to hygiene, safety and health regulations.
 D03|Clean surfaces|Disinfect surfaces in accordance with sanitary standards.

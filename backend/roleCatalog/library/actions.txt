@@ -39,6 +39,7 @@ e|Operating log with readings and stops
 e|Authorization or licence where required
 =MON|Monitor and follow
 v|monitor, watch, observe, track, follow, oversee, patrol, spot, trace, detect, follow-up
+w|quality, performance
 d|Know what normal looks like, look at the right signs at the right time and act on the first change.
 a|Explains what is watched and why it matters
 a|Knows the normal range and the limit for action
@@ -214,7 +215,7 @@ e|Delivery, stock or load record without error
 e|Licence or authorization where required
 =PLN|Plan and schedule
 v|plan, schedule, organise, organize, arrange, coordinate, assign, allocate, book, prepare, time, pre-assemble, harmonise, synchronise, route, specify, synchronize
-w|plan, plans, schedule, schedules, planning, preparation
+w|plan, plans, schedule, schedules, planning, preparation, strategy, strategies, goals, goal, objectives, targets, direction, forecast, forecasts
 d|Know the goal, put the steps in order, match people and means, and keep the plan alive when facts change.
 a|States the goal, scope and date clearly
 a|Breaks the work into steps in a sensible order
@@ -253,7 +254,7 @@ e|Plan, budget or review report by the person
 e|Feedback from staff, customers and superiors
 =LEA|Supervise and lead people
 v|supervise, lead, motivate, empower, mentor, coach, delegate, appoint, inspire, nominate
-w|team, staff, leadership
+w|team, staff, leadership, culture, morale, teams, managers, leaders
 d|Give clear instructions, be present, support people and correct early and fairly.
 a|Gives clear tasks, limits and priorities
 a|Matches tasks to the skill and condition of each person
@@ -313,7 +314,7 @@ e|Observed conversation with consent
 e|Feedback from the person or client
 =COM|Communicate and cooperate
 v|communicate, liaise, collaborate, cooperate, confer, discuss, meet, contact, interact, participate, attend, interview, speak, listen, greet, report, relay, call, describe, tell, network, engage, involve, exchange, accompany, talk, signal, introduce, share, visit, welcome, announce, ask, express, articulate
-w|relationship, relationships, contact, communication, meetings, meeting, liaison
+w|relationship, relationships, contact, communication, meetings, meeting, liaison, trust, relation, relations, partnership, partnerships, network, networks, working relationships, stakeholder, stakeholders
 d|Exchange the right information with the right people at the right time, and make sure it is understood.
 a|Knows whom to involve and what they need
 a|Prepares the facts and the aim of the contact
@@ -333,7 +334,7 @@ e|Observed contact or meeting
 e|Feedback from two partners
 =NEG|Negotiate, buy and agree terms
 v|negotiate, buy, purchase, procure, order, requisition, contract, agree, bargain, acquire, obtain, source, request
-w|negotiation, negotiations, purchase, purchasing, contract, contracts, procurement
+w|negotiation, negotiations, purchase, purchasing, contract, contracts, procurement, agreement, agreements
 d|Know the need and the market, compare offers fairly and agree terms that hold.
 a|Defines the need, quantity, quality and date
 a|Knows the market, price range and other sources
@@ -453,7 +454,7 @@ e|Check against the source without errors
 e|Feedback from a reader or user
 =RUL|Apply rules, comply and enforce
 v|comply, adhere, ensure, enforce, guarantee, abide, respect, approve, grant, authorize, authorise, accept, keep, obey, impose, certify, license, rule, testify, witness, sanction, conform, uphold, advocate, defend, represent
-w|compliance, legislation, law, laws, policies, standards, regulations, rules, ethics
+w|compliance, legislation, law, laws, policies, standards, regulations, rules, ethics, standard, policy, permits, licences
 d|Know the rule and its reason, apply it equally to everyone and keep proof that it was followed.
 a|Knows the rule, its reason and its limits
 a|Finds the current version and applies it correctly
@@ -533,7 +534,7 @@ e|Plan, concept or improvement report
 e|Feedback from users or team
 =FIN|Handle money, value and accounts
 v|invoice, pay, charge, price, fundraise, invest, insure, settle, tax, finance
-w|payment, payments, invoice, invoices, accounts, financial, cash, tax, budget
+w|payment, payments, invoice, invoices, accounts, financial, cash, tax, budget, cost, costs, money, funds, expenditure, budgets, expenses, spending
 d|Handle every amount correctly, with proof, within limits and open to checking.
 a|Knows the steps, limits and documents for each amount
 a|Calculates and records without error

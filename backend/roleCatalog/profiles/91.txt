@@ -1,5 +1,6 @@
 =9111-001|SUP|FACI|~Head of the household|9111-002;9112-002;9112-006|~No direct reports
 O|To perform all necessary cleaning activities in order to clean their clients' houses, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:2,10,14,16;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N110:2,4,18
 D01|Clean toilet facilities|Clean the toilets and wipe the sinks, mirrors and cubicle furniture according to the required standards, providing special attention to details.
 D02|Clean household linens|Wash linens such as sheets, towels and table cloths with water and soap or detergent. Clean linens by hand or by the use of a washing machine.
 D03|Clean rooms|Clean rooms by cleaning glasswork and windows, polishing furniture, vacuuming carpets, scrubing hard floors, and removing garbage.
@@ -85,6 +86,7 @@ K06|Feedback from the household and other helpers
 K07|Own assessment and learning plan kept current
 =9111-002|SUP|FACI|~Head of the household|9111-001;9112-008;9112-007|~No direct reports
 O|To clean, cook and wash in homes, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10,14,16,20;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N110:2,18
 D01|Clean, cook and wash in homes
 D02|Shop and care for clothes
 D03|Follow household rules and privacy
@@ -175,6 +177,7 @@ K06|Feedback from the household and other helpers
 K07|Own assessment and learning plan kept current
 =9112-001|SUP|FACI|5151-002;1219-002|9112-007;9112-008;9112-002;4321-007|~No direct reports
 O|To clean aircraft cabins and airplanes after usage, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N110:4,18;N114:12,20
 D01|Inspect aircraft cleanliness|Conduct inspections to ensure the aircraft is clean; inspect whether refuse has been removed, whether the seats are arranged properly, and the cleanliness of galleys and lavatories.
 D02|Vacuum surfaces|Use a vacuum cleaner to remove dust and small particles from floors, drapes, carpets or furniture.
 D03|Sort waste|Manually or automatically sort waste by separating it into its different elements.
@@ -258,6 +261,7 @@ K06|Feedback from building users, supervisors and visitors
 K07|Own assessment and learning plan kept current
 =9112-002|SUP|FACI|5151-002;1219-002|9112-006;9112-007;9112-005;3257-011|~No direct reports
 O|To maintain the cleanliness and overall functionality of various types of buildings such as offices, hospitals and public institutions, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,14;N110:2,4,18;N114:2,12,20
 D01|Perform minor repairs to buildings' systems|Make minor repairs and adjustment to the heating, cooling or plumbing system or other electrical systems.
 D02|Clean building facade|Perform cleaning activities of the main face of a building, using appropriate equipment, as required by the complexity and height of the building.
 D03|Maintain facility security systems|Ensure that proper and functional security systems are in place, including alarm systems, fire alarms, sprinklers and emergency exits.
@@ -351,6 +355,7 @@ K06|Feedback from building users, supervisors and visitors
 K07|Own assessment and learning plan kept current
 =9112-003|SUP|FACI|5151-002;1219-002|9112-007;9112-008;9112-002;4321-007|~No direct reports
 O|To maintain furniture items by removing dust, applying furniture polish, cleaning stains and maintaining colouring, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4;N110:2,4,18;N114:12,16,20
 D01|Use furniture dust removing tools|Use tools such as feather duster or treated cloths to remove dust from furniture surfaces.
 D02|Polish furniture|Apply polish to the furniture in order to maintain its wooden quality and natural beauty.
 D03|Provide advice on furniture maintenance|Provide information to clients on the products or methods to use in order to maintain the appearance and quality of their furniture, according to its type of fabric or material.
@@ -430,6 +435,7 @@ K06|Feedback from building users, supervisors and visitors
 K07|Own assessment and learning plan kept current
 =9112-004|SUP|FACI|5151-002;1219-002|9112-005;9112-007;9121-001;5414-001|~No direct reports
 O|To clean, tidy and restock guest rooms as well as other public areas as directed, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N110:2,4,18;N114:4,6,20
 D01|Clean rooms|Clean rooms by cleaning glasswork and windows, polishing furniture, vacuuming carpets, scrubing hard floors, and removing garbage.
 D02|Maintain linen operation|Keep daily operations of a linen stock, including its distribution, maintenance, rotation and storage.
 D03|Perform cleaning duties|Perform cleaning duties such as waste removal, vacuuming, emptying bins, and general cleaning of the working area. Cleaning activities should follow health and safety regulations if required.
@@ -515,6 +521,7 @@ K06|Feedback from building users, supervisors and visitors
 K07|Own assessment and learning plan kept current
 =9112-005|SUP|FACI|5151-002;1219-002|9112-007;9112-002;9112-006;4321-007|~No direct reports
 O|To clean and maintain toilet facilities in accordance with company standards and policies, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N110:2,4,18;N114:4,6,20
 D01|Clean toilet facilities|Clean the toilets and wipe the sinks, mirrors and cubicle furniture according to the required standards, providing special attention to details.
 D02|Maintain cleaning equipment|Clean and preserve the equipment and material used for cleaning purposes in a proper state.
 D03|Clean glass surfaces|Use cleaning products to clean any surface covered by glass.
@@ -598,6 +605,7 @@ K06|Feedback from building users, supervisors and visitors
 K07|Own assessment and learning plan kept current
 =9112-006|SUP|FACI|5151-002;1219-002|9112-007;9112-002;9112-008;3257-011|~No direct reports
 O|To keep the interiors of trains tidy and clean, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N110:2,4,18;N114:20
 D01|Clean train interiors|Use cleaning techniques such as sweeping, dusting and vacuuming to clean railway cars. Undertake more extensive cleaning by washing and shampooing the upholstery and carpets or floor of the train.
 D02|Carry out pressure washing activities|Use high pressure equipment in order to clean areas, surfaces and materials.
 D03|Clean public areas|Disinfect the areas to which the public has access.
@@ -682,6 +690,7 @@ K06|Feedback from building users, supervisors and visitors
 K07|Own assessment and learning plan kept current
 =9112-007|SUP|FACI|5151-002;1219-002|9112-008;9112-005;9112-002;5414-001|~No direct reports
 O|To clean buildings, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N110:4,18;N114:2,6,12,20
 D01|Clean rooms, floors and washrooms
 D02|Refill supplies and empty bins
 D03|Report damage and lost items
@@ -772,6 +781,7 @@ K06|Feedback from building users, supervisors and visitors
 K07|Own assessment and learning plan kept current
 =9112-008|SUP|FACI|5151-002;1219-002|9112-007;9112-006;9112-003;4321-007|~No direct reports
 O|To clean machines and production areas, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14;N110:4,18;N114:6,12,20
 D01|Clean machines, floors and drains in production
 D02|Dilute chemicals correctly
 D03|Follow isolation and hygiene rules
@@ -859,6 +869,8 @@ K06|Feedback from building users, supervisors and visitors
 K07|Own assessment and learning plan kept current
 =9121-001|SUP|FACI|5151-002;1219-002|9112-004;9112-005;9121-003;3257-011|~No direct reports
 O|To retrieve linen or uniforms for cleaning, with care for safety, quality and cost.
+^D11
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N110:2,4,18;N114:6,12,20
 D01|Maintain linen operation|Keep daily operations of a linen stock, including its distribution, maintenance, rotation and storage.
 D02|Collect items for laundry service|Collect the dirty pieces of clothing or other linen within the facility and send them to the laundry service.
 D03|Handle linen in stock|Manage laundered items and store them in safe and hygienic conditions.
@@ -869,7 +881,6 @@ D07|Conduct cleaning in place|Conduct cleaning-in-place and sterilization on all
 D08|Meet commitments in hospitality|Fulfill tasks in hospitality such as the cleaning of uniforms and linen in a self-disciplined, reliable and goal-oriented manner.
 D09|Clean public furniture|Perform cleaning activities of objects or equipment in the public domain, on streets or other public places, used for various purposes.
 D10|Wash the laundry|Wash or clean clothes by hand or by use of a washing machine.
-D11|Sew textile-based articles|Sew different products based on textiles and wearing apparel articles. Combine good hand-eye coordination, manual dexterity, and physical and mental stamina.
 X01|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
 X02|Cleaning products|The ingredients used in the development of cleaning products, their properties and risks.
 X03|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
@@ -943,6 +954,7 @@ K06|Feedback from customers, housekeeping and shop staff
 K07|Own assessment and learning plan kept current
 =9121-002|SUP|FACI|5151-002;1219-002|9121-003;9121-001;4321-007;5414-001|~No direct reports
 O|To use steam irons, vacuum pressers, or hand pressers to shape wearing apparel, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N110:2,4;N114:2,6,16
 D01|Perform process control in the wearing apparel industry|Performs process control to wearing apparel products in order to assure mass production in an uninterrupted production manner. Control processes to ensure that processes are predictable, stable and consistent.
 D02|Manufacture wearing apparel products|Manufacture either mass-product or bespoke wearing apparels of various types, assembling and joining together wearing apparel components using processes such as sewing, gluing, bonding. Assemble wearing apparel components using stitches, seams such as collars, sleeves, top fronts, top backs, pockets.
 D03|Iron textiles|Pressing and ironing in order to shape or flatten textiles giving them their final finishing appearance. Iron by hand or with steam pressers.
@@ -1019,6 +1031,7 @@ K06|Feedback from customers, housekeeping and shop staff
 K07|Own assessment and learning plan kept current
 =9121-003|SUP|FACI|5151-002;1219-002|9121-002;9111-002;9121-001;3257-011|~No direct reports
 O|To wash and iron by hand, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N110:2,18;N114:2,6
 D01|Wash, dry and iron by hand
 D02|Sort by colour and fabric
 D03|Return clothes to the right owner
@@ -1107,6 +1120,7 @@ K06|Feedback from customers, housekeeping and shop staff
 K07|Own assessment and learning plan kept current
 =9122-001|SUP|FACI|5151-002;1219-002|9122-002;9112-007;9112-008;4321-007|~No direct reports
 O|To clean and polish surfaces of external parts and interiors of vehicles, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N110:2,4,18
 D01|Clean vehicle interiors|Remove dirt, rubbish or impurities of the interior of vehicles, including consoles and dashboards; vacuum car seats and carpets; clean hinges and door trims.
 D02|Ensure vehicle preparation for pick-up|Ensure that vehicle is fully operational and ready to use; prepare vehicle for customer pick-up.
 D03|Wash vehicles|Wash and dry vehicle and ensure that paint is kept intact by waxing and polishing vehicle using the appropriate tools.
@@ -1191,6 +1205,7 @@ K06|Feedback from drivers, owners and depot staff
 K07|Own assessment and learning plan kept current
 =9122-002|SUP|FACI|5151-002;1219-002|9122-001;9112-007;9123-001;4321-007|~No direct reports
 O|To clean vehicles, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,6,12;N110:2,4,18
 D01|Wash, vacuum and polish vehicles
 D02|Clean engine bays with care
 D03|Report scratches and lost items
@@ -1278,6 +1293,7 @@ K06|Feedback from drivers, owners and depot staff
 K07|Own assessment and learning plan kept current
 =9123-001|SUP|FACI|5151-002;1219-002|9112-002;9112-006;9112-005;3257-011|~No direct reports
 O|To use cleaning tools such as sponges and detergents to clean windows, mirrors and other glass surfaces of buildings, both on the interior and exterior, serving building managers and occupants reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,18;N110:4,18
 D01|Clean glass surfaces|Use cleaning products to clean any surface covered by glass.
 D02|Prepare cleaning materials for window cleaning|Ensure the appropriate preparation of the cleaning products and equipment such as ladders, cradles and rope access equipment required to clean windows at heights.
 D03|Protect window frames|Apply a protection sheet on the frames or borders of the windows in order to protect them against scratches or dirt.
@@ -1364,6 +1380,8 @@ K06|Feedback from building managers and occupants
 K07|Own assessment and learning plan kept current
 =9129-001|SUP|FACI|5151-002;1219-002|9129-005;9129-002;9111-001;5414-001|~No direct reports
 O|To clean draperies and carpets for their clients by removing stains, dust or odors, right the first time, with little waste and no harm to people.
+^X05
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N080:8,10,12;N110:2,18
 D01|Operate carpet centrifugal machine|Set up and operate a machine which unwinds, spins and dries the rug, extracting the majority of the water out of it. Hang it up to dry afterwards.
 D02|Groom carpets|Inspect the rug and use a groom to set the nap in the direction in which the knots are tied. Use detergents and non-chlorine bleaches to regroom, clean and brighten the fringes of the carpet, treating spots and odors.
 D03|Eliminate stains|Use stain removal equipment to remove stains without damaging the fabric. Carry out garment and stain detection to identify the specific staining type such as wet or dry side staining in a safe and appropriate manner.
@@ -1379,7 +1397,6 @@ X01|Types of carpet|Different types of carpet based on materials, production met
 X02|Types of brushes|Tools with bristles used for a wide variety of purposes such as cleaning, painting, putting on make up and grooming hair. Materials used for bristles include animal hair, synthetic fibers and plastic.
 X03|Types of staining|The different kinds of stains on fabrics such as invisible, perspirative, and oxidation stains. The nature of the stain, the type of fabric (absorbed, built up and compound staining) and the colour fastness of the dye.
 X04|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
-X05|Properties of textile materials|The characteristics and properties of different textile and fabric materials. These include strength, flexibility, elasticity, softness, durability, heat insulation, low weight, water absorbency/repellence, dyeability and resistance to chemicals.
 S01|Maintain a safe, hygienic and secure working environment|Preserve health, hygiene, safety and security in the workplace in accordance with relevant regulations.
 S02|@S1
 S03|@S2
@@ -1448,6 +1465,7 @@ K06|Feedback from site supervisors, users and safety officers
 K07|Own assessment and learning plan kept current
 =9129-002|SUP|FACI|5151-002;1219-002|9129-005;9112-008;9112-007;4321-007|~No direct reports
 O|To maintain and clean sewerage systems and their pipes within communities, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N080:6,8,18;N110:4,18
 D01|Clean sewerage systems|Clear out and clean items that block the flow of sewerage in the sewerage system by hand or with a machine.
 D02|Perform cleaning activities in an environmentally friendly way|Undertake all cleaning duties in a manner which minimizes environmental damage, follow methods that lessen pollution and wastage of resources.
 D03|Operate pumps|Operate industrial pumps used to remove excess liquid.
@@ -1530,6 +1548,7 @@ K06|Feedback from site supervisors, users and safety officers
 K07|Own assessment and learning plan kept current
 =9129-003|SUP|FACI|5151-002;1219-002|9129-005;9129-004;9129-002;5414-001|~No direct reports
 O|To handle the daily activities of a swimming facility such as a swimming pool, beach and lake, serving site supervisors, users and safety officers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,20;N080:2,6,12;N110:2,4,18
 D01|Monitor swimming-pool infrastructure|Monitor and inspect on a regular basis the condition of the swimming pool and it's surrounding infrastructure, such as diving boards, ladders and floors.
 D02|Supervise pool activities|Ensure pool bathers' activities comply with the bathing regulations: Inform bathers of pool regulations, perform rescue activities, supervise diving activities and waterslides, take action in case of harassment or trespassing, and deal with misconduct appropriately.
 D03|Clean public areas|Disinfect the areas to which the public has access.
@@ -1615,6 +1634,7 @@ K06|Feedback from site supervisors, users and safety officers
 K07|Own assessment and learning plan kept current
 =9129-004|SUP|FACI|5151-002;1219-002|9129-005;9129-002;9112-006;4321-007|~No direct reports
 O|To work to keep the amusement park clean and take on small repairs, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N080:8,10,12;N110:2,4,18
 D01|Clean amusement park facilities|Eliminate dirt, rubbish or impurities in amusement park facilities such as booths, sporting equipment, vehicles and ride units.
 D02|Maintain amusement park attractions|Maintain, control and repair rides and attractions, both mechanically and electronically. Keep an exhaustive inventory of equipment in amusement parks and venues.
 D03|Conduct cleaning in place|Conduct cleaning-in-place and sterilization on all process equipment, tanks, and lines. These systems support automatic cleaning and disinfecting without the need for major disassembly and assembly.
@@ -1697,6 +1717,7 @@ K06|Feedback from site supervisors, users and safety officers
 K07|Own assessment and learning plan kept current
 =9129-005|SUP|FACI|5151-002;1219-002|9129-001;9129-003;9129-002;5414-001|~No direct reports
 O|To clean tanks, pools and carpets, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N080:4,10,12;N110:2,4,18
 D01|Clean tanks and pools inside
 D02|Test air and follow entry permit
 D03|Remove sludge and rinse

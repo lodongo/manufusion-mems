@@ -1,5 +1,6 @@
 =3211-001|TEC|HEAL|1342-005;~Head of clinical department|3259-006;3211-002;3211-004;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To operate heart-lung equipment during surgical operations to ensure breathing and blood circulation, with proven methods and clear records.
+*|M131:5,6;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,11,12,13,14,15,16,17,18,19,20
 D01|Operate heart-lung machines|Utilize heart-lung machines to pump blood and oxygen through the patient's body. Ensure patients are safe and correctly connected to the machine before surgery. Operate the heart-lung machine during surgery and monitor the patients vital functions.
 D02|Operate breathing equipment|Operate breathing equipment and machines to ensure the patient is administred oxygen during surgery.
 D03|Conduct routine blood testing|Perform routine tests on blood gases, electrolytes and metabolites.
@@ -88,6 +89,7 @@ K06|Feedback from patients, radiologists and doctors
 K07|Own assessment and learning plan kept current
 =3211-002|TEC|HEAL|1342-005;~Head of clinical department|2269-008;2269-009;2269-010;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To take responsibility for the accurate delivery of radiotherapy to cancer patients and, as part of the multidisciplinary team, for elements of treatment preparation and patient care, so that clear images, treatments and working equipment can be relied on.
+*|M131:5,6;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,9,10,13,14,15,16
 D01|Perform radiation treatments|Apply radiation treatments to the affected area of the patient. Use a wide range of equipment and techniques.
 D02|Provide anti-cancer medical treatment|Determine the cancer treatment appropriate for the patient, considering chemotherapy, hormonal therapy and targeted therapy such as immunotherapy.
 D03|Select immobilisation device for radiation therapy|Select and construct the most appropriate immobilisation device for the individual patient.
@@ -182,6 +184,7 @@ K06|Feedback from patients, radiologists and doctors
 K07|Own assessment and learning plan kept current
 =3211-003|TEC|HEAL|1342-005;~Head of clinical department|2269-009;3211-004;3211-002;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To take medical images, so that clear images, treatments and working equipment can be relied on.
+*|M131:5,6;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,9,10,11,12,15,16
 D01|Position patients and take X-ray or scan images
 D02|Choose the lowest useful dose
 D03|Check image quality and patient identity
@@ -278,6 +281,7 @@ K06|Feedback from patients, radiologists and doctors
 K07|Own assessment and learning plan kept current
 =3211-004|TEC|HEAL|1342-005;~Head of clinical department|2212-029;3211-005;3211-003;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To take ultrasound images, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,11,12,15,16
 D01|Scan organs, vessels and pregnancy by ultrasound
 D02|Measure and save key images
 D03|Alert the doctor to urgent findings
@@ -368,6 +372,7 @@ K06|Feedback from patients, radiologists and doctors
 K07|Own assessment and learning plan kept current
 =3211-005|TEC|HEAL|1342-005;~Head of clinical department|3211-004;2212-014;3211-002;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To operate dialysis machines, with proven methods and clear records.
+*|M131:1,2,3,4,7,8;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,7,8,15,16
 D01|Set up and test dialysis machines
 D02|Connect patients and watch pressure
 D03|Disinfect machines and water system
@@ -455,6 +460,7 @@ K06|Feedback from patients, radiologists and doctors
 K07|Own assessment and learning plan kept current
 =3212-001|TEC|HEAL|1342-006;1349-017|3212-002;2269-019;3211-001;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To work under supervision of the biomedical scientist and carry out basic laboratory procedures, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N096:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Maintain medical laboratory equipment|Regularly check the condition of medical laboratory equipment used, clean, and perform maintenance operations, as necessary.
 D02|Send samples to laboratory|Forward collected samples to the concerned laboratory, following strict procedures related to the labeling and tracking of the information on the samples.
 D03|Perform laboratory tests|Carry out tests in a laboratory to produce reliable and precise data to support scientific research and product testing.
@@ -545,6 +551,7 @@ K06|Feedback from doctors, nurses and patients
 K07|Own assessment and learning plan kept current
 =3212-002|TEC|HEAL|1342-006;1349-017|3212-001;2212-011;3214-003;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To test blood and other samples, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N096:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Test blood, urine and tissue samples
 D02|Run control samples and calibrate analysers
 D03|Report critical results at once
@@ -631,6 +638,7 @@ K06|Feedback from doctors, nurses and patients
 K07|Own assessment and learning plan kept current
 =3213-001|TEC|HEAL|~Chief pharmacist;1342-005|2262-006;2262-001;3213-003;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To perform general duties, such as stock management, serving at the cash desk, or performing administrative duties, keeping performance, safety and cost under control.
+*|M113:11,12;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N084:1,2,9,10,15,16,17,18;N097:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Ensure the appropriate supply in pharmacy|Guarantee the correct distribution of the pharamacy products.
 D02|Handle petty cash|Handle petty cash for minor expenses and transactions required for the daily running of a business.
 D03|Check for medication expiry terms|Regularly check medication in pharmacy, wards and units, for expiry dates, replacing the expired drugs according to standard procedures.
@@ -729,6 +737,7 @@ K06|Feedback from pharmacists, patients and suppliers
 K07|Own assessment and learning plan kept current
 =3213-002|TEC|HEAL|~Chief pharmacist;1342-005|3256-002;2240-001;3213-001;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To support clinical drug research, so that problems are found early and solved for good.
+*|M113:5,6;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N084:1,2,5,6;N097:1,2,3,4,5,6,7,8,9,10
 D01|Apply good clinical practices|Ensure compliance with and application of the ethical and scientific quality standards used to conduct, record and report clinical trials that involve human participation, at an international level.
 D02|Perform clinical coding procedures|Match and record correctly the specific illnesses and treatments of a patient by using a clinical codes classification system.
 D03|Conduct health related research|Conduct research in health related topics and communicate findings orally, through public presentations or by writing reports and other publications.
@@ -806,6 +815,7 @@ K06|Feedback from pharmacists, patients and suppliers
 K07|Own assessment and learning plan kept current
 =3213-003|TEC|HEAL|~Chief pharmacist;1342-005|2262-006;3213-001;2262-005;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To prepare and give out medicines under supervision, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N084:1,2,3,4,9,10,15,16,17,18;N097:1,2,3,4,5,6,9,10,13,14,15,16,19,20
 D01|Prepare, label and hand out medicines
 D02|Mix creams and solutions
 D03|Keep controlled medicine registers
@@ -898,6 +908,7 @@ K06|Feedback from pharmacists, patients and suppliers
 K07|Own assessment and learning plan kept current
 =3214-001|TEC|HEAL|~Dental practice owner;1342-005|3214-002;2266-001;3214-003;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To create and service hearing aids and hearing protection products, so that fitted prostheses, dentures and hearing aids can be relied on.
+*|M101:5,6;M122:11,12,13,14;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,9,10,13,14,15,16
 D01|Repair hearing aids|Perform basic repairs, replacements and adjustments to hearing aids at the customers' specific request.
 D02|Produce impressions for ear moulds|Produce an impression of the ear for an ear mould, also adjusting the mould accordingly.
 D03|Use of specialized instruments in otorhinolaryngology|Correctly and efficiently use the appropriate instruments for otorhinolaryngologic procedures, such as laryngeal mirrors, the flexible laryngoscope, the nasal speculum, the otoscope with pneumotoscopy, the tongue depressor, the head light and the microscope.
@@ -982,6 +993,7 @@ K06|Feedback from patients, dentists and doctors
 K07|Own assessment and learning plan kept current
 =3214-002|TEC|HEAL|~Dental practice owner;1342-005|3214-001;3214-003;2261-004;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To design and custom fit prostheses and orthoses for individuals who are missing a limb from accident, disease or congenital conditions or for individuals who have impairments, deficiences or weaknesses due to injury, pathology or congenital malformation, so that problems are found early and solved for good.
+*|M101:5,6;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,11,12,13,14,15,16
 D01|Design medical supportive devices|Compose, create and evaluate orthopaedic and prosthetic devices after consulting with physicians, examining and measuring the patient in order to determine the size of the artificial limb.
 D02|Instruct patients on supportive devices|Inform patients on the utilization and care of orthoses and protheses.
 D03|Modify lifecasts|Fix and appropriately modify lifecasts to ensure their accuracy.
@@ -1069,6 +1081,7 @@ K06|Feedback from patients, dentists and doctors
 K07|Own assessment and learning plan kept current
 =3214-003|TEC|HEAL|~Dental practice owner;1342-005|2261-004;3214-001;3240-005;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To make crowns, dentures and braces, keeping performance, safety and cost under control.
+*|M101:13,14;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,7,8,15,16
 D01|Make crowns, bridges, dentures and braces
 D02|Cast, mill and polish dental materials
 D03|Check fit and shade on models
@@ -1154,6 +1167,7 @@ K06|Feedback from patients, dentists and doctors
 K07|Own assessment and learning plan kept current
 =3221-001|TEC|HEAL|2221-013;1342-005|2221-004;3221-002;3240-006;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To give nursing care under supervision of registered nurses, so that nursing care, observations and treatments can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Give basic nursing care and medicines
 D02|Measure and chart vital signs
 D03|Report changes to the registered nurse
@@ -1245,6 +1259,7 @@ K06|Feedback from registered nurses, patients and families
 K07|Own assessment and learning plan kept current
 =3221-002|TEC|HEAL|2221-013;1342-005|3221-001;2221-009;2221-002;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To give basic nursing care in communities, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,9,10,11,12,15,16;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Vaccinate, weigh and screen in the community
 D02|Treat minor illness and wounds
 D03|Trace patients who miss visits
@@ -1335,6 +1350,7 @@ K06|Feedback from registered nurses, patients and families
 K07|Own assessment and learning plan kept current
 =3222-001|TEC|HEAL|2221-013;~Head of maternity services|2222-001;3222-002;3222-003;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To work together in a team with midwives and health professionals within the occupational fields of nursing and midwifery, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N098:9,10,11,12,13,14,15,16
 D01|Support nurses|Support nurses with the preparation and delivery of diagnostic and treatment interventions.
 D02|Provide basic support to patients|Support patients and citizens with activities of daily living, such as hygiene, comfort, mobilization and feeding needs.
 D03|Contribute to continuity of health care|Contribute to the delivery of coordinated and continuous healthcare.
@@ -1426,6 +1442,7 @@ K06|Feedback from mothers, midwives and families
 K07|Own assessment and learning plan kept current
 =3222-002|TEC|HEAL|2221-013;~Head of maternity services|3222-001;2222-001;2222-002;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To support midwives in care of mothers and babies, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N095:1,2,9,10,11,12,13,14,15,16;N098:11,12,13,14,15,16
 D01|Prepare delivery rooms and mothers
 D02|Watch newborns and help first feeding
 D03|Clean instruments and update records
@@ -1505,6 +1522,7 @@ K06|Feedback from mothers, midwives and families
 K07|Own assessment and learning plan kept current
 =3222-003|TEC|HEAL|2221-013;~Head of maternity services|3222-002;3222-001;2222-002;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To support women in birth with traditional knowledge, so that support for mothers and newborn babies can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N095:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18;N098:9,10,11,12,13,14,15,16,19,20
 D01|Support mothers before, during and after birth
 D02|Recognize danger signs and send for help
 D03|Encourage clinic birth and clean care
@@ -1593,6 +1611,7 @@ K06|Feedback from mothers, midwives and families
 K07|Own assessment and learning plan kept current
 =3230-001|TEC|HEAL|~Own practice, answers to clients and the licensing body|3230-002;2230-001;3255-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To use herbal medicine to relief pain and treat illnesses such as allergies, chronic physical conditions or stress-related conditions, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,11,12,13,14,15,16,17,18
 D01|Apply a holistic approach in care|Use bio-psycho-social models for care and take into account cultural and existential dimensions of the healthcare user, transforming a holistic understanding into practical measures.
 D02|Apply aromatherapy|Use the therapeutic benefits of essential oils to produce massage blends, cream or lotions and help improve the physical and emotional health and well-being.
 D03|Observe healthcare users|Observe healthcare users and record significant conditions and reactions to drugs, treatments, and significant incidents, notifying a supervisor or physician when required.
@@ -1676,6 +1695,7 @@ K06|Feedback from clients, healers and health workers
 K07|Own assessment and learning plan kept current
 =3230-002|TEC|HEAL|~Own practice, answers to clients and the licensing body|3230-001;2211-001;3230-003|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To prepare and give herbal remedies, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,7,8,15,16
 D01|Identify, dry and mix medicinal plants
 D02|Advise on dose and use
 D03|Refer serious illness to health workers
@@ -1752,6 +1772,7 @@ K06|Feedback from clients, healers and health workers
 K07|Own assessment and learning plan kept current
 =3230-003|TEC|HEAL|~Own practice, answers to clients and the licensing body|3230-002;2212-020;3230-001|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To treat fractures and sprains by traditional methods, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,13,14,15,16,17,18
 D01|Examine sprains and simple fractures
 D02|Splint and massage by tradition
 D03|Send open or severe injuries to hospital
@@ -1831,6 +1852,7 @@ K06|Feedback from clients, healers and health workers
 K07|Own assessment and learning plan kept current
 =3240-001|TEC|HEAL|~Veterinary practice owner;1120-001|2250-004;2250-006;2250-002;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To investigate sick or injured small and large animals and provide an alternative healing treatment, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N089:1,2,3,4,11,12,13,14,15,16
 D01|Prepare animal therapy equipment|Ensure that animal therapy equipment is assembled and prepared for use, including personal protective equipment.
 D02|Plan physical rehabilitation of animals|Develop a plan for the handling of animals undergoing physical rehabilitation treatment, considering relevant characteristics, such as age, species, surroundings, prior experiences, owner's influence, current health status, clinical history. Follow referral from a veterinary surgeon.
 D03|Assess the animal's rehabilitation requirements|Assess the animal's rehabilitation requirements in accordance with its current condition and according to referral from a veterinary surgeon, taking into account pre-existing health conditions such as diabetes, epilepsy and medication.
@@ -1918,6 +1940,7 @@ K06|Feedback from animal owners, veterinarians and farmers
 K07|Own assessment and learning plan kept current
 =3240-002|TEC|HEAL|~Veterinary practice owner;1120-001|3240-006;2250-008;3240-004;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide the technical and administrative support to the veterinarian in accordance with national legislation, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N089:1,2,3,4,11,12,13,14,15,16
 D01|Support veterinary diagnostic imaging procedures|Prepare the equipment and animal for diagnostic imaging. Conduct or support diagnostic imaging procedures. Provide care for the animal undergoing diagnostic imaging.'.
 D02|Maintain work environments in a veterinary practice|Prepare and maintain work environments for use, including equipment and materials, ensuring that equipment and materials are available.
 D03|Prepare environment for veterinary surgery|Prepare the surgical environment, including preparation rooms, operating theatres, equipment and materials.
@@ -2012,6 +2035,7 @@ K06|Feedback from animal owners, veterinarians and farmers
 K07|Own assessment and learning plan kept current
 =3240-003|TEC|HEAL|~Veterinary practice owner;1120-001|3240-004;3240-002;3240-001;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To take responsibility for the impregnation of an animal using collected semen, in accordance with national legislation, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N089:1,2,5,6,11,12,13,14,15,16,19,20
 D01|Select semen for artificial insemination of animals|Select semen for animal artificial insemination according to the breeding program. Prepare sample and use the appropriate equipment and safe working practices.
 D02|Carry out artificial insemination of livestock|Carry out insemination ensuring excellent hygiene, prevention of injury, minimal discomfort, and welfare.
 D03|Store semen|Keep animal semen in reserve at the correct temperature and in accordance with production specifications.
@@ -2100,6 +2124,7 @@ K06|Feedback from animal owners, veterinarians and farmers
 K07|Own assessment and learning plan kept current
 =3240-004|TEC|HEAL|~Veterinary practice owner;1120-001|3240-003;3240-002;3240-006;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To aid and support the carrying out of embryo transfer under veterinary supervision in accordance with national legislation, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N089:1,2,5,6,11,12,13,14,15,16
 D01|Transfer animal embryos|Implant embryos, under veterinary instruction, ensuring that the health status of both the embryo and the recipient is maintained at all times.
 D02|Assess animal behaviour|Observe and evaluate the behaviour of animals in order to work with them safely and recognize deviations from normal behaviour that signal compromised health and welfare.'.
 D03|Handle veterinary emergencies|Handle unforeseen incidents concerning animals and circumstances which call for urgent action in an appropriate professional manner.
@@ -2184,6 +2209,7 @@ K06|Feedback from animal owners, veterinarians and farmers
 K07|Own assessment and learning plan kept current
 =3240-005|TEC|HEAL|~Veterinary practice owner;1120-001|3240-002;3240-001;3240-003;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide routine equine dental care, using appropriate equipment in accordance with national legislation, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N089:1,2,3,4,11,12,13,14,15,16
 D01|Use equine dental equipment|Ensure that equine dental equipment is maintained to high standards, prepared and assembled ready for use, including personal protective equipment with the aim of minimizing risk of transmission of animal diseases.
 D02|Handle horses during dental procedures|Handle, position and immobilise horses safely for dental procedures.
 D03|Conduct veterinary consultation|Conduct structured and empathetic communication with clients in order to ascertain or provide relevant clinical information concerning health status, treatment options or other ongoing care of the veterinary patient.
@@ -2269,6 +2295,7 @@ K06|Feedback from animal owners, veterinarians and farmers
 K07|Own assessment and learning plan kept current
 =3240-006|TEC|HEAL|~Veterinary practice owner;1120-001|3240-002;3240-007;3240-001;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To support animals undergoing veterinary treatment and give advice to veterinary clients in the promotion of animal health and disease prevention in accordance with national legislation, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N089:1,2,3,4,7,8,11,12,15,16
 D01|Assist the veterinary surgeon as a scrub nurse|Provide assistance in the handling of equipment and materials in a sterile manner during surgical procedures in operating theatre.'.
 D02|Support veterinary diagnostic imaging procedures|Prepare the equipment and animal for diagnostic imaging. Conduct or support diagnostic imaging procedures. Provide care for the animal undergoing diagnostic imaging.'.
 D03|Prepare animals for veterinary surgery|Prepare animals for minor and major surgical procedures and carry out the correct positioning and use of aseptic skin preparation.'.
@@ -2365,6 +2392,7 @@ K06|Feedback from animal owners, veterinarians and farmers
 K07|Own assessment and learning plan kept current
 =3240-007|TEC|HEAL|~Veterinary practice owner;1120-001|3240-006;3240-002;3240-001;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To give basic animal treatment and vaccination, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N089:1,2,3,4,5,6,11,12,15,16,19,20
 D01|Vaccinate, deworm and dress wounds
 D02|Keep cold chain and treatment records
 D03|Report disease signs to the veterinarian
@@ -2455,6 +2483,7 @@ K06|Feedback from animal owners, veterinarians and farmers
 K07|Own assessment and learning plan kept current
 =3251-001|TEC|HEAL|~Dental practice owner;1342-005|2261-004;2261-001;3255-002;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To support dental practitioners in clinical treatments, as preparation and helping in practical execution and follow-up, and administrative tasks under supervision and following the orders of the dental practitioner, so that prepared surgeries, sterile instruments and patient support can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,11,12,13,14,15,16,17,18;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20
 D01|Provide dental administrative post-treatment patient services|Provide patient services post-treatment such as cleaning the patient's face and mouth, checking the patient's general condition, assisting patient as needed, relaying instructions on medication and other post-treatment care from the dentist.
 D02|Assist the dentist during the dental treatment procedure|Actively participate in the treatment procedure to retract tissue, tongue and cheek.
 D03|Observe patient throughout dental treatment|Monitor patient's behavior during the provided dental treatment, so as to react rapidly in cases of negative reactions, under the supervision of the dental practitioner.
@@ -2549,6 +2578,7 @@ K06|Feedback from dentists, patients and suppliers
 K07|Own assessment and learning plan kept current
 =3251-002|TEC|HEAL|~Dental practice owner;1342-005|3253-001;3251-001;3253-003;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To give basic dental care, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,11,12,13,14,15,16;N095:1,2,9,10,13,14
 D01|Teach brushing and diet in schools
 D02|Give simple fillings and extractions within scope
 D03|Refer complex dental cases
@@ -2633,6 +2663,7 @@ K06|Feedback from dentists, patients and suppliers
 K07|Own assessment and learning plan kept current
 =3252-001|CLR|HEAL|3252-003;3344-002|3344-003;3344-001;3252-005;3212-002|~No direct reports, guides new clerks and temporary staff
 O|To organize, keep up-to-date and archive patients' records for medical staff availability, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N059:4;N094:2,6,12,14,16,18,20;N104:2,6,10
 D01|Type on electronic devices|Type fast and flawless on electronic devices such as computers in order to ensure a quick and accurate data entry.
 D02|Perform clinical coding procedures|Match and record correctly the specific illnesses and treatments of a patient by using a clinical codes classification system.
 D03|Perform backups|Implement backup procedures to backup data and systems to ensure permanent and reliable system operation. Execute data backups in order to secure information by copying and archiving to ensure integrity during system integration and after data loss occurrence.
@@ -2726,6 +2757,7 @@ K06|Feedback from clinicians, insurers and patients
 K07|Own assessment and learning plan kept current
 =3252-002|TEC|HEAL|3252-003;3344-002|3256-002;3259-005;2240-001;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To read patients' medical records, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N059:3,4;N079:1,2;N094:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N104:1,2,5,6,9,10
 D01|Review patient's medical data|Assess and review relevant medical data of patients such as X-rays, medical history and laboratory reports.
 D02|Perform clinical coding procedures|Match and record correctly the specific illnesses and treatments of a patient by using a clinical codes classification system.
 D03|Follow clinical guidelines|Follow agreed protocols and guidelines in support of healthcare practice which are provided by healthcare institutions, professional associations, or authorities and also scientific organizations.
@@ -2803,6 +2835,7 @@ K06|Feedback from clinicians, insurers and patients
 K07|Own assessment and learning plan kept current
 =3252-003|MGT|HEAL|1342-003;1342-002|3344-002;1342-006;1342-001|3252-001;3252-002
 O|To be responsible for managing activities of medical records units which maintain and secure patient data, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N059:3,4;N094:1,2,3,4,5,6,11,12,13,14,15,16,17,18,19,20;N104:1,2,5,6,9,10
 D01|Manage healthcare users' data|Keep accurate client records which also satisfy legal and professional standards and ethical obligations in order to facilitate client management, ensuring that all clients' data (including verbal, written and electronic) are treated confidentially.
 D02|Undertake clinical audit|Undertake internal clinical audit through the collection of statistical, financial and other data related to service delivery.
 D03|Manage information in health care|Retrieve, apply and share information among patients and healthcare professionals and across healthcare facilities and community.
@@ -2900,6 +2933,7 @@ K06|Feedback from clinicians, insurers and patients
 K07|Team members with a current assessment and learning plan
 =3252-004|TEC|HEAL|3344-002;1342-005|3252-002;3259-004;3254-001;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To manage picture archiving and communication systems (PACS), so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N059:3,4;N079:1,2;N094:1,2,5,6,7,8,15,16,19,20;N104:5,6,9,10,13,14
 D01|Manage cloud data and storage|Create and manage cloud data retention. Identify and implement data protection, encryption, and capacity planning needs.
 D02|Perform clerical duties|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence.
 D03|Identify suppliers|Determine potential suppliers for further negotiation. Take into consideration aspects such as product quality, sustainability, local sourcing, seasonality and coverage of the area. Evaluate the likelihood of obtaining beneficial contracts and agreements with them.
@@ -2981,6 +3015,7 @@ K06|Feedback from clinicians, insurers and patients
 K07|Own assessment and learning plan kept current
 =3252-005|CLR|HEAL|1342-005;3344-002|3252-001;3344-003;3344-001;2262-007|~No direct reports, guides new clerks and temporary staff
 O|To guarantee the day to day management of waiting list time, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N059:4;N094:2,6,8,16,20;N104:10,14,16
 D01|Monitor waiting list|Monitor the list of patients waiting for an operation or consultation. Make sure it is accurate and complete.
 D02|Answer patients' questions|Respond in a friendly and professional manner to all inquiries from current or potential patients, and their families, of a healthcare establishment.
 D03|Administer appointments|Accept, schedule and cancel appointments.
@@ -3064,7 +3099,8 @@ K06|Feedback from clinicians, insurers and patients
 K07|Own assessment and learning plan kept current
 =3253-001|TEC|HEAL|~Community health programme manager;1342-005|3253-003;3251-002;3253-002;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide advice and information about various health subjects to the community, keeping performance, safety and cost under control.
-D01|Build community relations|Establish affectionate and long-lasting relationships with local communities, e.g. By organizing special programmes for kindergarten, schools and for disabled and older people, raising awareness and receiving community appreciation in return.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N098:9,10,11,12,13,14,15,16,18;N105:1,2,5,6,7,8,9,10,13,14,15,16,19,20
+D01|Build community relations|Keep regular and honest contact with neighbours and local groups, support useful projects and answer concerns early.
 D02|Provide social counselling|Assist and guide social service users to resolve personal, social or psychological problems and difficulties.
 D03|Apply knowledge of human behaviour|Practice principles related to group behaviour, trends in society, and influence of societal dynamics.
 D04|Review social service plan
@@ -3151,6 +3187,7 @@ K06|Feedback from families, clinics and community leaders
 K07|Own assessment and learning plan kept current
 =3253-002|TEC|HEAL|~Community health programme manager;1342-005|3253-001;3258-001;2212-005;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To teach students immediate lifesaving emergency measures, such as cardiopulmonary resuscitation, the recovery position, and injury care, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N098:1,2,3,4,5,6,7,8,9,10;N105:5,6,13,14,15,16
 D01|Assist students with equipment|Provide assistance to students when working with (technical) equipment used in practice-based lessons and solve operational problems when necessary.
 D02|Assess students|Evaluate the students' (academic) progress, achievements, course knowledge and skills through assignments, tests, and examinations. Diagnose their needs and track their progress, strengths, and weaknesses. Formulate a summative statement of the goals the student achieved.
 D03|Adapt teaching to target group|Instruct students in the most fitting manner in regards to the teaching context or the age group, such as a formal versus an informal teaching context, and teaching peers as opposed to children.
@@ -3236,6 +3273,7 @@ K06|Feedback from families, clinics and community leaders
 K07|Own assessment and learning plan kept current
 =3253-003|TEC|HEAL|~Community health programme manager;1342-005|3253-001;3251-002;3221-002;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To visit homes to promote health and refer the sick, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N098:3,4,7,8,9,10,11,12,13,14,15,16,18;N105:1,2,5,6,9,10,13,14,15,16,19,20
 D01|Visit homes and record family health
 D02|Teach hygiene, nutrition and vaccination
 D03|Refer the sick and follow up
@@ -3327,6 +3365,7 @@ K06|Feedback from families, clinics and community leaders
 K07|Own assessment and learning plan kept current
 =3254-001|TEC|HEAL|1342-005;~Head of clinical department|3254-002;2267-001;2267-002;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To help to improve and correct an individual's vision, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,7,8,15,16;N095:1,2,7,8,9,10,13,14,15,16
 D01|Fit low vision aids|Assure the proper specialized visual appliance is fitted for the partially sighted person.
 D02|Advise on contact lense maintenance|Advise patients on how to clean and wear contact lenses to maximize lifespan and minimize risk of complications.
 D03|Repair lenses|Repair or replace damaged lenses for customers' spectacles.
@@ -3423,6 +3462,7 @@ K06|Feedback from patients, optometrists and lens suppliers
 K07|Own assessment and learning plan kept current
 =3254-002|TEC|HEAL|1342-005;~Head of clinical department|3254-001;2267-001;3214-001;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To assemble, repair and design various parts of eyewear such as lenses, frames, patterns and eyewear, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,7,8,15,16;N095:1,2,9,10,11,12
 D01|Perform frames' repairs|Repair/replace damaged frames or glasses for customers.
 D02|Perform maintenance on eyewear|Conduct repair activities on eyewear, such as calibration, alignment and adjustments or replacement of frames, lenses and other parts.
 D03|Cut lenses for eyeglasses|Shape and cut lenses to fit into frames for eyeglasses, according to prescriptions or specifications.
@@ -3511,6 +3551,7 @@ K06|Feedback from patients, optometrists and lens suppliers
 K07|Own assessment and learning plan kept current
 =3255-001|TEC|HEAL|1342-005;~Head of clinical department|3255-003;3255-004;2230-001;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide therapeutic massage treatments to improve the well-being of their clients, so that therapy sessions, exercises and massage can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,11,12,13,14,15,16
 D01|Give massages|Provide clients with head, hand, neck, facial or full body massages.
 D02|Develop personalized massage plan|Determine the massage treatment to be applied based on the medical diagnosis, the prescription plan, and according to the condition of the patient.
 D03|Apply massage therapy|Apply massage therapy to relieve patient's pain by using various specialized techniques.
@@ -3598,6 +3639,7 @@ K06|Feedback from patients, physiotherapists and doctors
 K07|Own assessment and learning plan kept current
 =3255-002|TEC|HEAL|1342-005;~Head of clinical department|2264-001;2264-002;3251-001;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To work under supervision, within defined contexts using agreed treatment protocols and procedures such as collecting client data and maintaining the equipment required in physiotherapy interventions, so that therapy sessions, exercises and massage can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,13,14,15,16,19,20
 D01|Collect healthcare user data under supervision
 D02|Maintain physiotherapy equipment|Maintain the physiotherapy equipment and supplies, ensuring that equipment is safe and fit for purpose.
 D03|Support discharge from physiotherapy|Support discharge from physiotherapy by assisting in the transition across the health care continuum, whilst ensuring that the agreed needs of the client are met appropriately and as directed by the physiotherapist.
@@ -3695,6 +3737,7 @@ K06|Feedback from patients, physiotherapists and doctors
 K07|Own assessment and learning plan kept current
 =3255-003|TEC|HEAL|1342-005;~Head of clinical department|3255-001;3255-004;2230-003;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide health maintenance, health education, whole health evaluation and recommendations for wellbeing, and treatment of certain illness through energetic evaluation of the body's life energy system (Ki), keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,11,12,13,14,15,16,17,18
 D01|Provide health education|Provide evidence based strategies to promote healthy living, disease prevention and management.
 D02|Give shiatsu massages|Perform massages on clients to reduce their stress and pain according to the shiatsu principles, based on the theoretical framework of traditional Chinese medicine.
 D03|Identify energetic meridians|Identify and locate energy meridians, the paths in the body through which, according to Traditional Chinese medicine, the life-energy “Qi” flows.
@@ -3779,6 +3822,7 @@ K06|Feedback from patients, physiotherapists and doctors
 K07|Own assessment and learning plan kept current
 =3255-004|TEC|HEAL|1342-005;~Head of clinical department|3255-003;2230-001;3230-001;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To reduce their clients' stress and produce optimal health and well-being by applying a dynamic relaxation method which consists of a specific set of physical and mental exercises on a doctor's order, so that therapy sessions, exercises and massage can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,11,12,13,14,15,16
 D01|Prepare exercise session|Prepare equipment and facilities for the session ensuring compliance with industry and national guidelines for normal operating procedures and plan timings and sequences for the session.
 D02|Prescribe exercises|Provide a range of exercise programmes in accordance with the needs of the clients by applying principles of exercise programming.
 D03|Provide health education|Provide evidence based strategies to promote healthy living, disease prevention and management.
@@ -3867,6 +3911,7 @@ K06|Feedback from patients, physiotherapists and doctors
 K07|Own assessment and learning plan kept current
 =3256-001|TEC|HEAL|3344-002;1342-005|3256-002;3255-002;3259-003;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To support doctors of medicine in medical measures, in performing simple support activities during medical procedures, standardized diagnostic programmes and standardized point-of-care tests, ensuring, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,9,10,11,12,13,14,15,16,17,18;N095:1,2,3,4,7,8,9,10,11,12,13,14,15,16
 D01|Assist in epilepsy surgery|Assist the surgeon in setting up and performing intra-operative electrocorticographic recordings while supervising the technician. Assist in identifying and correcting common artefacts and faults. Help administer carotid amytal tests, and functional brain mapping.
 D02|Perform reconstructive plastic surgery|Surgically correct problems caused by traumatic injuries, infection and disease, congenital abnormalities, developmental abnormalities and cancer or tumours. Perform tumour removal, laceration repair, scar repair, hand surgery, breast reduction or mastectomy, etc.
 D03|Process medical insurance claims|Contact the patient's health insurance company and submit the appropriate forms with information on the patient and treatment.
@@ -3964,6 +4009,7 @@ K06|Feedback from doctors, nurses and patients
 K07|Own assessment and learning plan kept current
 =3256-002|TEC|HEAL|1342-005;3344-002|3256-001;2240-001;3213-002;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To support doctors with patients and procedures, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,11,12,13,14,15,16,17,18;N095:1,2,3,4,5,6,7,8,9,10,13,14,15,16
 D01|Prepare patients and take vital signs
 D02|Assist in minor procedures
 D03|Update charts and book tests
@@ -4052,14 +4098,15 @@ K06|Feedback from doctors, nurses and patients
 K07|Own assessment and learning plan kept current
 =3257-001|TEC|QUAL|3122-033;1213-010|3257-012;3257-010;3257-007;3257-011|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To carry out investigations to ensure that areas, organizations and companies comply with environmental and public health legislation, so that inspections, reports and closed actions can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,17,18;N079:1,2,3,4,13,14,15,16,17,18;N080:3,4,13,14,15,16,17,18;N098:5,6,7,8,9,10,11,12,13,14,15,16,18
 D01|Address public health issues|Promote healthy practices and behaviours to ensure that populations stay healthy.
 D02|Perform environmental investigations|Perform environmental investigations as required, checking regulatory proceedings, possible legal actions or other types of complaint.
 D03|Contribute to public health campaigns|Contribute to local or national public health campaigns by evaluating health priorities, the government changes in regulations and advertising the new trends in relation to health care and prevention.
 D04|Conduct environmental surveys|Conduct surveys in order to collect information for analysis and management of environmental risks within an organization or in a wider context.
 D05|Use consulting techniques|Advise clients in different personal or professional matters.
 D06|Enforce sanitation procedures|Ensure standards of sanitation and cleanliness essential to effective control of fungi and other parasites under intensive culture conditions. Obtain uncontaminated fish and eggs by strict sanitary procedures and avoidance of carrier fish. Supervise the isolation and identification of the agent with specific immune antiserum.
-D07|Provide testimony in court hearings|Provide testimony in court hearings regarding a variety of social matters and other events.
 D08|Conduct educational activities|Plan, perform and supervise educational activities for a variety of audiences, such as for school children, university students, specialist groups, or members of the public.
+D09|Conduct workplace audits|Conduct work site audits and inspections in order to ensure compliance with rules and regulations.
 X01|Environmental legislation|The environmental policies and legislation applicable in a certain domain.
 X02|Public health|The principles of health and sickness affecting the population, including the means for health promotion and prevention and community and primary care.
 X03|Environmental policy|Local, national and international policies dealing with the promotion of environmental sustainability and the development of projects which reduce negative environmental impact and improve the state of the environment.
@@ -4139,6 +4186,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3257-002|TEC|SAFE|1213-010|3257-003;2263-002;3257-011;2423-003|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To ensure food industry practices comply with the regulatory norms, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:3,4,7,8,17,18,19,20;N079:1,2,3,4,7,8,13,14,17,18;N080:13,14;N098:11,12,13,14,15,16
 D01|Perform strategic planning in the food industry|Develop and coordinate plans of action in the food industry to assure that quality and deadlines are met in time.
 D02|Participate as observer in different types of audits in the food sector|Participate as an observer in audits for efficiency, safety, environmental, quality, and food safety on a regular basis.
 D03|Work independently in service of a food production process|Work individually as an important element in service of a food production process. This function is executed individually with little or no supervision or collaboration with colleagues.
@@ -4233,6 +4281,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3257-003|TEC|QUAL|3122-033;1213-010|3257-012;3257-002;3257-010;3257-011|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To carry out inspections in food processing environments from a food safety standpoint, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:3,4,5,6,13,14,17,18;N079:1,2,3,4,7,8,13,14,17,18;N080:13,14;N098:11,12,13,14,15,16
 D01|Manage the use of additives in food manufacturing|Managing the use of additives or preservatives for food.
 D02|Work in cold environments|Work in cold storage and deep freeze facilities. Cooling rooms are around 0°C. Resist temperatures of-18°C in meat processing freezer facilities as required by law, except for the slaughterhouse, where room working temperatures are below 12°C by law.
 D03|Perform inspection analysis|Investigate and report on inspection procedures, techniques, equipment and materials.
@@ -4328,6 +4377,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3257-004|TEC|SAFE|3122-029;1321-020|3257-006;3257-005;3257-001;3122-012|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To conduct controls in companies to ensure they comply with waste and environmental regulations, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,7,8,17,18,19,20;N079:1,2,3,4,7,8,9,10,13,14,17,18;N080:3,4,5,6,7,8,11,12,13,14;N098:9,10,11,12,13,14,15,16
 D01|Issue penalties to violators of the sanitation code|Distribute penalties to facilities that violate the sanitation code or water quality regulations.
 D02|Label samples|Label raw material/product samples for laboratory checks, according to implemented quality system.
 D03|Collect samples for analysis|Collect samples of materials or products for laboratory analysis.
@@ -4395,7 +4445,6 @@ N04|@N2
 N05|@N3
 N06|@N4
 N07|@SAFE
-G01|Ensure compliance with waste legislative regulations|Implement and monitor company procedures for the collection, transport and disposal of waste, in compliance with all regulations and legal requirements.
 G02|Write inspection reports|Write the results and conclusions of the inspection in a clear and intelligible way. Log the inspection's processes such as contact, outcome, and steps taken.
 G03|@G1
 G04|@G2
@@ -4414,6 +4463,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3257-005|TEC|QUAL|3122-033;1213-010|3257-006;3257-004;3257-001;2145-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To inspect facilities which handle hazardous materials to ensure compliance to health and safety regulations, and hazardous materials handling legislation, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:17,18;N079:1,2,3,4,7,8,13,14,17,18,19,20;N080:3,4,5,6,7,8,9,10,13,14;N098:9,10,11,12,13,14,15,16
 D01|Advise on chemical use reduction|Provide advice to reduce the use of chemicals such as pesticides, the emissions of various chemical substances to limit their impact on the environment, as well as shorten their risk for people. Keep up to date with regulations and policies in the field.
 D02|Carry out environmental audits|Use equipment to measure various environmental parameters in order to identify environmental problems and investigate manners in which they can be resolved. Perform inspections in order to ensure compliance with environmental legislation.
 D03|Perform risk analysis|Identify and assess factors that may jeopardize the success of a project or threaten the organization's functioning. Implement procedures to avoid or minimize their impact.
@@ -4421,7 +4471,7 @@ D04|Develop contingency plans for emergencies|Compose procedures outlining speci
 D05|Ensure material compliance|Ensure that the materials provided by suppliers comply with the specified requirements.
 D06|Monitor legislation developments|Monitor changes in rules, policies and legislation, and identify how they may influence the organization, existing operations, or a specific case or situation.
 D07|Set a personal example to colleagues by following HSE rules and implementing them in daily activities
-D08|Assess, manage, and report cases of occupational illness, disease, or injury, establishing if this is a single case or if there is wider incidence
+D09|Conduct workplace audits|Conduct work site audits and inspections in order to ensure compliance with rules and regulations.
 X01|Hazardous waste storage|The regulations and procedures surrounding the safekeeping of materials and substances which pose health and safety risks.
 X02|Hazardous waste treatment|The methods applied in the treatment and disposal of hazardous waste such as asbestos, dangerous chemicals, and various contaminants, as well as the surrounding environmental regulations and legislation. They exclude treatments of waste through incineration.
 X03|Hazardous materials transportation|Regulations and safety procedures which are involved in the transportation of hazardous materials and products, such as hazardous waste, chemicals, explosives, and flammable materials.
@@ -4498,6 +4548,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3257-006|TEC|SAFE|3122-029;1321-020|3257-005;3257-004;3116-005;3122-012|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To inspect industrial sites to ensure they adhere to waste disposal legislation, and inspect their equipment to see if it is operational and functions according to regulations, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,17,18,19,20;N079:1,2,3,4,7,8,9,10,13,14,17,18;N080:3,4,5,6,7,8,11,12,13,14;N098:11,12,13,14,15,16
 D01|Inspect industrial equipment|Inspect equipment used during industrial activities such as manufacturing or construction equipment in order to ensure that the equipment complies with health, safety, and environmental legislation.
 D02|Carry out environmental audits|Use equipment to measure various environmental parameters in order to identify environmental problems and investigate manners in which they can be resolved. Perform inspections in order to ensure compliance with environmental legislation.
 D03|Inspect freight|Inspect, document, and manage freight shipments; verify that all content complies with national, international and local regulations.
@@ -4580,6 +4631,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3257-007|TEC|QUAL|3122-033;1213-010|3257-010;3257-001;3257-009;3257-011|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To perform workplace audits to ensure compliance with government and environment legislation, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,17,18;N079:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N080:3,4,13,14;N098:9,10,11,12,13,14,15,16,18
 D01|Conduct workplace audits|Conduct work site audits and inspections in order to ensure compliance with rules and regulations.
 D02|Prepare audit activities|Prepare an audit plan including both pre-audits and certification audits. Communicate with the different processes in order to implement the improvement actions that lead to certification.
 D03|Adhere to OHSAS 18001|Know and follow the standards of Occupational Health and Safety Management Systems. Strive to implement practices that reduce the risk of accidents in the workplace.
@@ -4595,7 +4647,6 @@ X04|Health and safety regulations|Necessary health, safety, hygiene and environm
 X05|Audit techniques|The techniques and methods that support a systematic and independent examination of data, policies, operations and performances using computer-assisted audit tools and techniques (CAATs) such as spreadsheets, databases, statistical analysis and business intelligence software.
 X06|Interview techniques|The techniques for getting information out of people by asking the right questions in the right way and to make them feel comfortable.
 X07|Risk management|The process of identifying, assessing, and prioritising of all types of risks and where they could come from, such as natural causes, legal changes, or uncertainty in any given context, and the methods for dealing with risks effectively.
-S01|Foster compliance with health and safety rules by setting an example|Set a personal example to colleagues by following HSE rules and implementing them in daily activities.
 S02|Make health, safety and environment assessments|Execute health, safety and environmental assessments to ensure proper working environment and conditions.
 S03|Inform on workplace safety standards|Inform managers and staff regarding workplace health and safety standards, especially in the case of dangerous environments, such as in the construction or mining industry.
 S04|Prevent health and safety problems|Identify safety and health issues and come up with solutions to prevent accidents.
@@ -4668,6 +4719,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3257-008|TEC|QUAL|3122-033;1213-010|3257-007;3257-012;3257-010;3122-012|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To visit healthcare facilities to ensure proper care is given to all patients in accordance with legal requirements, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:17,18;N079:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N080:13,14;N098:3,4,9,10,11,12,13,14,15,16,18
 D01|Examine healthcare facility|Ensure compliance of healthcare institutions with related regulations. Inspect the physical site and the legal paperwork such as certificates, permits and licenses.
 D02|Conduct workplace audits|Conduct work site audits and inspections in order to ensure compliance with rules and regulations.
 D03|Provide guidance on infectious disease|Advise people who have come into contact with potentially infected persons on where to get tested and what are the recommended safety measures required to prevent the spread of diseases. It includes communication via phone or face-to-face.
@@ -4752,6 +4804,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3257-009|TEC|QUAL|3122-033;1213-010|3257-007;3257-010;3257-001;3122-012|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To be responsible for maintaining safety standards, reducing risk to company, staff and customers and achieving industry standards, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:13,14,17,18;N079:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N080:3,4,13,14,19,20;N098:3,4,9,10,11,12,13,14,15,16,18
 D01|Manage vehicle cleaning plan|Manage a vehicle cleaning plan; implement quality assurance and set cleaning standards; look after materials and equipment; comply with the fleet health and safety principles.
 D02|Adhere to OHSAS 18001|Know and follow the standards of Occupational Health and Safety Management Systems. Strive to implement practices that reduce the risk of accidents in the workplace.
 D03|Prepare audit activities|Prepare an audit plan including both pre-audits and certification audits. Communicate with the different processes in order to implement the improvement actions that lead to certification.
@@ -4839,6 +4892,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3257-010|TEC|QUAL|3122-033;1213-010|3257-007;3257-009;3257-001;3257-011|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To investigate the implementation and application of labour standards and policies in a workplace, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6;N079:1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N080:13,14;N098:3,4,9,10,11,12,13,14,15,16,18
 D01|Conduct workplace audits|Conduct work site audits and inspections in order to ensure compliance with rules and regulations.
 D02|Monitor organization climate|Monitor the work environment and the behaviour of employees in an organization to assess how the organization culture is perceived by the employees and identify the factors which influence behaviour and which may facilitate a positive work environment.
 D03|Advise on organizational culture|Advise organizations on their internal culture and work environment as experienced by employees, and the factors which may influence the behaviour of employees.
@@ -4849,7 +4903,6 @@ D07|Promote inclusion|Promote and respect diversity, and advocate for equal trea
 D08|Set a personal example to colleagues by following HSE rules and implementing them in daily activities
 X01|Health and safety in the workplace|The body of rules, procedures and regulations related to safety, health and welfare of people in their workplace.
 X02|Employment law|The law which mediates the relationship between employees and employers. It concerns employees' rights at work which are binding by the work contract.
-X03|Government policy implementation|The procedures related to the application of government policies at all levels of public administration.
 X04|Personnel management|The methodologies and procedures involved in the hiring and development of employees in order to ensure value for the organization, as well as personnel needs, benefits, conflict resolution and ensuring a positive corporate climate.
 X05|Audit techniques|The techniques and methods that support a systematic and independent examination of data, policies, operations and performances using computer-assisted audit tools and techniques (CAATs) such as spreadsheets, databases, statistical analysis and business intelligence software.
 X06|Occupational health|The subfield of study of public health that focus on improving the wellbeing of individuals in the workplace for all the occupational profiles. It is concerned with health and safety in the workplace and prevention of hazards.
@@ -4904,7 +4957,6 @@ N02|@N2
 N03|@N3
 N04|@N4
 N05|@QUAL
-G01|Inspect government policy compliance|Inspect public and private organizations to ensure proper implementation and compliance to government policies which apply to the organization.
 G02|Write inspection reports|Write the results and conclusions of the inspection in a clear and intelligible way. Log the inspection's processes such as contact, outcome, and steps taken.
 G03|Present reports|Display results, statistics and conclusions to an audience in a transparent and straightforward way.
 G04|@G1
@@ -4924,6 +4976,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3257-011|TEC|SAFE|1213-010|3257-014;3257-010;2263-003;2423-003|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To check safety, investigate incidents and train workers, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,17,18;N079:1,2,3,4,13,14,15,16,17,18,19,20;N080:7,8;N098:3,4,9,10,11,12,13,14,15,16,18
 D01|Inspect work areas and equipment
 D02|Investigate incidents and near misses
 D03|Give safety training and toolbox talks
@@ -5010,6 +5063,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3257-012|TEC|QUAL|3122-033;1213-010|3257-001;3257-003;3257-010;3122-012|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To inspect hygiene of premises, food and water, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,15,16,19,20;N079:1,2,3,4,7,8,13,14,15,16,17,18;N080:3,4,7,8;N098:5,6,9,10,11,12,13,14,15,16,18
 D01|Inspect food premises, water and markets
 D02|Take samples and close unsafe premises
 D03|Investigate food poisoning
@@ -5108,6 +5162,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3257-013|TEC|SAFE|1213-010|3257-006;3257-011;3257-005;3115-029|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To control permits for hazardous work, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:15,16,17,18,19,20;N079:1,2,3,4,13,14,17,18,19,20;N080:3,4,7,8;N098:3,4,9,10,11,12,13,14,15,16,18
 D01|Issue and close permits for hazardous work
 D02|Check isolation and gas tests
 D03|Prevent conflicts between jobs
@@ -5202,6 +5257,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3257-014|TEC|SAFE|1213-010|3257-011;3112-010;3112-009;2423-003|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To check fire prevention and lead drills, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N078:5,6,15,16,17,18;N079:1,2,3,4,7,8,13,14,15,16,17,18;N080:3,4,7,8;N098:5,6,13,14,15,16
 D01|Inspect extinguishers, alarms and exits
 D02|Lead fire drills and wardens
 D03|Control hot work and fire load
@@ -5298,6 +5354,7 @@ K06|Feedback from managers, workers, contractors and authorities
 K07|Own assessment and learning plan kept current
 =3258-001|TEC|HEAL|~Ambulance station manager;1349-029|3258-003;3258-002;2240-002;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To use emergency vehicles to respond to medical emergencies and support the work of paramedics, move patients safely, take note of changes in the patient's vital signs and report to the paramedics in, so that emergency care and safe patient transport can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,7,8,9,10,15,16;N095:1,2,5,6,9,10,13,14,15,16,17,18,19,20;N128:1,2,3,4,7,8,11,12,15,16
 D01|Transfer patients to and from ambulance vehicles|Transfer patients safely to and from ambulance vehicles by making use of appropriate equipment and manual handling skills that prevent harming the patient during transportation.
 D02|Assist ambulance paramedics|Help ambulance paramedics by carrying out basic diagnostic procedures under their direct supervision, handling urgent hospital admissions and any other type of support needed by paramedics in order to manage emergency patients such as providing oxygen, stopping blood loss, treating minor fractures and wounds.
 D03|Ensure ambulance roadworthiness|Check, prior to service, that the ambulance is working properly and that no technical defaults are risking the continuation of the ambulance service.
@@ -5386,6 +5443,7 @@ K06|Feedback from patients, dispatchers and emergency departments
 K07|Own assessment and learning plan kept current
 =3258-002|TEC|HEAL|~Ambulance station manager;1349-029|3258-001;3258-003;2240-002;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide emergency care to sick, injured, and vulnerable persons in emergency medical situations, before and during transport to a medical facility, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,11,12,13,14,15,16,17,18;N095:1,2,3,4,7,8,9,10,11,12,13,14,15,16;N128:1,2,3,4,7,8,15,16,17,18
 D01|Employ specific paramedic techniques in out-of-hospital care|Use appropriate techniques in paramedical practice such as IV therapy, drug administration, cardioversion, and emergency surgical techniques.
 D02|Apply first response|Respond to medical or trauma emergencies and care for the patient in a manner compliant with health and safety regulations, assessing the legal and ethical issues of the situation, and provide proper pre-hospital care.
 D03|Manage patients with acute illnesses|Manage patients of all age groups with acute and urgent illnesses or injuries such as episodic undifferentiated physical and behavioural symptoms or disorders.
@@ -5487,6 +5545,7 @@ K06|Feedback from patients, dispatchers and emergency departments
 K07|Own assessment and learning plan kept current
 =3258-003|TEC|HEAL|~Ambulance station manager;1349-029|3258-001;3258-002;2240-002;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To give emergency care and move patients, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,7,8,9,10,15,16;N095:1,2,5,6,7,8,9,10,11,12,13,14,15,16;N128:1,2,3,4,7,8,11,12,15,16
 D01|Assess and stabilize patients at the scene
 D02|Move and lift patients safely
 D03|Restock and check the ambulance
@@ -5570,6 +5629,7 @@ K06|Feedback from patients, dispatchers and emergency departments
 K07|Own assessment and learning plan kept current
 =3259-001|TEC|HEAL|1342-005;~Head of clinical department|3259-005;3259-009;3259-006;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To assist specialized doctors in anaesthetics, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,11,12,15,16;N095:1,2,3,4,7,8,9,10,13,14,15,16,19,20
 D01|Administer anaesthetics to patients|Give anaesthetics to patients for intensive care and surgery using local anaesthetic for a minor operation on a small area of the body, regional anaesthetic and general anaesthetic.
 D02|Maintain anaesthetic machinery|Check and maintain anaesthetic and life support machines to ensure full functionality in the operating room during the procedures.
 D03|Ensure the positioning of the patient for surgery|Create conditions for the most advantageous positioning of the patient in preparation for surgery, working from the surgeon's indications, making sure the patient is safe and comfortable.
@@ -5658,6 +5718,7 @@ K06|Feedback from clinicians, patients and families
 K07|Own assessment and learning plan kept current
 =3259-002|TEC|HEAL|1342-005;~Head of clinical department|3256-002;3259-003;3259-005;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To aid psychologists in the work, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N095:1,2,3,4,5,6,7,8,9,10,13,14,15,16
 D01|Assist psychologist|Assist psychologists in their work. Provide assistance in their treatment of patients such as conducting tests, analysing the correct treatment and providing therapy. Assist in maintaining administrative records of patients.
 D02|Assess the patient's therapeutic needs|Observe and assess the patient's behaviour, attitudes and emotions in order to understand if and how their therapeutic needs can be met with a specific kind of therapy, collecting and analysing information on how the client makes, responds to, and relates to artistic stimulae.
 D03|Apply context specific clinical competences|Apply professional and evidence based assessment, goal setting, delivery of intervention and evaluation of clients, taking into account the developmental and contextual history of the clients, within own own scope of practice.
@@ -5745,6 +5806,7 @@ K06|Feedback from clinicians, patients and families
 K07|Own assessment and learning plan kept current
 =3259-003|TEC|HEAL|1342-005;~Head of clinical department|2269-001;2269-016;3259-004;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To perform routine and administrative tasks to support patient care and work under the sole direction and supervision of a Chiropractor or Specialized Chiropractor, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,7,8,15,16;N095:1,2,5,6,7,8,9,10,11,12,13,14,15,16
 D01|Collect healthcare user data under supervision
 D02|Maintain chiropractic equipment|Maintain the chiropractic professional equipment, supplied and professional spaces in the unit/office, making sure that it is kept in good working condition to support chiropractic services and maintained regularly as required by national legislative regulations.
 D03|Answer patients' questions|Respond in a friendly and professional manner to all inquiries from current or potential patients, and their families, of a healthcare establishment.
@@ -5831,6 +5893,7 @@ K06|Feedback from clinicians, patients and families
 K07|Own assessment and learning plan kept current
 =3259-004|TEC|HEAL|1342-005;~Head of clinical department|3259-007;3259-003;3259-005;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To perform Covid tests through nasal or throat swabs, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,13,14,15,16,17,18;N095:1,2,7,8,9,10,13,14,15,16,17,18,19,20
 D01|Perform PCR covid test|Collect respiratory components to detect COVID-19 virus in a patient using the Reverse Transcription-Polymerase Chain Reaction (RT-PCR) technique. Proper use of the utensils necessary for performing the PCR covid test such as personal protective equipment, swabs, chemical tubes, and samples.
 D02|Collect biological samples from patients|Follow recommended processes to collect bodily fluids or samples from patients for further laboratory testing, assisting the patient as required.
 D03|Label samples|Label raw material/product samples for laboratory checks, according to implemented quality system.
@@ -5916,6 +5979,7 @@ K06|Feedback from clinicians, patients and families
 K07|Own assessment and learning plan kept current
 =3259-005|TEC|HEAL|1342-005;~Head of clinical department|2265-001;3259-001;3259-002;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To assist dietitians in planning nutritional programmes and in planning menus for patients as part of an overall treatment plan under supervision of a dietitian, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,13,14,15,16,17,18,19,20;N095:1,2,5,6,7,8,9,10,11,12,13,14,15,16
 D01|Plan patient menus|Plan menus for patients according to the specified treatment plan.
 D02|Identify nutritional properties of food|Identify the nutritional value of food, including proportion of fats, carbohydrates, sugars, vitamins. Label products appropriately if required.
 D03|Prepare infant formulae|Mix infant formula with water following specified proportions.
@@ -6003,6 +6067,7 @@ K06|Feedback from clinicians, patients and families
 K07|Own assessment and learning plan kept current
 =3259-006|TEC|HEAL|1342-005;~Head of clinical department|3259-005;3259-001;3211-001;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To assist doctors and surgeons to treat respiratory problems, so that prepared equipment, tests and patient support can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,11,12,13,14,15,16,17,18;N095:1,2,3,4,7,8,9,10,11,12,13,14,15,16
 D01|Operate breathing equipment|Operate breathing equipment and machines to ensure the patient is administred oxygen during surgery.
 D02|Operate heart-lung machines|Utilize heart-lung machines to pump blood and oxygen through the patient's body. Ensure patients are safe and correctly connected to the machine before surgery. Operate the heart-lung machine during surgery and monitor the patients vital functions.
 D03|Carry out invasive cardiovascular procedures|Carry out invasive procedures on the thoracic area, such as cardiac catheterisations, defibrillator implants, and pacemaker insertion.
@@ -6088,6 +6153,7 @@ K06|Feedback from clinicians, patients and families
 K07|Own assessment and learning plan kept current
 =3259-007|TEC|HEAL|1342-005;~Head of clinical department|3259-004;2269-020;3259-001;2262-007|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To be responsible for checking the temperature of guests, staff or visitors entering the premises of an organization or public spaces, as a measure to prevent the spread of infectious diseases in private and public spaces, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,3,4,5,6,7,8,15,16;N095:7,8,9,10,13,14
 D01|Measure temperature|Use a temperature measuring device to measure the temperature of people.
 D02|Greet guests|Welcome guests in a friendly manner in a certain place.
 D03|Apply social distancing protocols|Ensure everyone is keeping a certain physical distance in indoor or outdoor spaces to prevent the spread of contagious diseases.
@@ -6167,6 +6233,7 @@ K06|Feedback from clinicians, patients and families
 K07|Own assessment and learning plan kept current
 =3259-008|TEC|HEAL|1342-005;~Head of clinical department|3259-004;3259-009;3259-005;2221-004|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To test and counsel for HIV, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,13,14,15,16,17,18;N095:9,10,13,14,15,16
 D01|Counsel clients before and after testing
 D02|Run rapid tests and confirm results
 D03|Link clients to treatment with privacy
@@ -6264,6 +6331,7 @@ K06|Feedback from clinicians, patients and families
 K07|Own assessment and learning plan kept current
 =3259-009|TEC|HEAL|1342-005;~Head of clinical department|3259-001;2212-002;3259-005;3212-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To prepare equipment and assist in theatre, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N094:1,2,5,6,9,10,11,12,13,14,15,16,17,18;N095:3,4,9,10,13,14,15,16
 D01|Prepare and test anaesthesia machines
 D02|Set out airway equipment and drugs
 D03|Assist the anaesthetist in theatre

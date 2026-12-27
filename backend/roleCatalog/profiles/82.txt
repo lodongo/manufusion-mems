@@ -1,5 +1,6 @@
 =8211-001|EXE|OPER|3122-004;3122-012|8211-002;8211-010;8211-005;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To use hand tools, power tools and other equipment such as CNC machines or robots to construct, fit and install prefabricated parts to manufacture fixed or rotary wing aircrafts and aircraft subassemblies such as, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,12,16;N075:2,4,6,8,10,12,14,16;N078:14,18,20;N079:2,10
 D01|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
 D02|Assemble metal parts|Align and arrange steel and metal parts in order to assemble complete products; use the appropriate hand tools and gauges.
 D03|Ensure equipment availability|Ensure that the necessary equipment is provided, ready and available for use before start of procedures.
@@ -88,6 +89,7 @@ K06|Feedback from stores, testers and line leaders
 K07|Own assessment and learning plan kept current
 =8211-002|EXE|OPER|3122-012;3122-030|8211-001;8211-008;8211-011;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To build and install prefabricated parts to form aircraft engines such as lightweight piston engines and gas turbines, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12,14,16;N075:2,4,12,16,20;N078:18,20;N079:2,14
 D01|Bolt engine parts|Securely bolt together engine components manually or using power tools.
 D02|Apply preliminary treatment to workpieces|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation.
 D03|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
@@ -174,6 +176,7 @@ K06|Feedback from stores, testers and line leaders
 K07|Own assessment and learning plan kept current
 =8211-003|EXE|OPER|3122-012;3122-007|8211-012;7213-002;8211-001;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To manufacture industrial equipment such as industrial robots, assembly line machines, and labeling machines, serving stores, testers and line leaders reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,12;N075:4,8,10,12,16;N078:4,14,18,20;N079:2,12
 D01|Maintain industrial equipment|Perform routine maintenance on industrial machinery and equipment to ensure that it is clean and in safe, working order.
 D02|Inspect industrial equipment|Inspect equipment used during industrial activities such as manufacturing or construction equipment in order to ensure that the equipment complies with health, safety, and environmental legislation.
 D03|Install machinery|Build the pre-assembled components of a machine on site, adjust it according to specifications and put it into operation.
@@ -259,6 +262,7 @@ K06|Feedback from stores, testers and line leaders
 K07|Own assessment and learning plan kept current
 =8211-004|EXE|OPER|3122-012;3122-030|8212-006;8211-005;8211-001;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To assemble and maintain complex mechatronic equipment and machines, such as robots, elevators, and advanced home appliances, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,12,14;N075:2,4,6,8,10,12,14,16;N078:18;N079:2,12,14,18
 D01|Maintain mechatronic equipment|Diagnose and detect malfunctions in mechatronics components and systems and remove, replace, or repair these components when necessary. Execute preventative equipment maintenance tasks, such as storing mechatronics components in clean, dust-free, and non-humid spaces.
 D02|Assemble mechatronic units|Assemble mechatronic units using mechanical, pneumatic, hydraulic, electrical, electronic, and information technology systems and components. Manipulate and attach metals through using welding and soldering techniques, glue, screws, and rivets.
 D03|Monitor machine operations|Observing machine operations and evaluating product quality thereby ensuring conformity to standards.
@@ -346,6 +350,7 @@ K06|Feedback from stores, testers and line leaders
 K07|Own assessment and learning plan kept current
 =8211-005|EXE|OPER|3122-012;3122-030|8219-002;8211-009;8211-008;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To fasten motorcycle parts and components together such as frames, wheels, engines etc, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,12,14;N075:2,4,8,10,12;N078:14,18,20;N079:2,14
 D01|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
 D02|Fasten components|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products.
 D03|Align components|Align and lay out components in order to put them together correctly according to blueprints and technical plans.
@@ -431,6 +436,7 @@ K06|Feedback from stores, testers and line leaders
 K07|Own assessment and learning plan kept current
 =8211-006|EXE|OPER|3122-008;3122-012|8211-009;8211-007;8211-008;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To install and put prefabricated motor vehicle parts and components together, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12;N075:4,8,10,12,16;N078:18,20;N079:2,14
 D01|Drive motor vehicle prototypes|Drive experimental or prototypes of motor vehicles to acquire information on performance.
 D02|Supervise motor vehicles manufacture|Inspect plants where motor vehicles are manufactured to ensure safety and quality control. Ensure that components are manufactured in compliance with safety and design specifications.
 D03|Clean components during assembly|Clean components before fixing them to other compounds or units of components during the assembly process.
@@ -518,6 +524,7 @@ K06|Feedback from stores, testers and line leaders
 K07|Own assessment and learning plan kept current
 =8211-007|EXE|OPER|3122-012;3122-030|8211-009;8211-006;8211-005;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To fasten motor vehicle body parts and components together such as frames, doors, chassis and hoods, serving stores, testers and line leaders reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:4,6,12;N075:2,4,6,8,10,12,14,16;N078:18,20;N079:2,12
 D01|Fasten components|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products.
 D02|Assemble metal parts|Align and arrange steel and metal parts in order to assemble complete products; use the appropriate hand tools and gauges.
 D03|Align components|Align and lay out components in order to put them together correctly according to blueprints and technical plans.
@@ -604,6 +611,7 @@ K06|Feedback from stores, testers and line leaders
 K07|Own assessment and learning plan kept current
 =8211-008|EXE|OPER|3122-012;3122-030|8211-011;8211-002;8211-009;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To build and install prefabricated parts to form motor vehicle engines such as diesel, gas, petrol and electric engines, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12,14,16;N075:2,4,12,16,20;N078:18,20;N079:2,14
 D01|Bolt engine parts|Securely bolt together engine components manually or using power tools.
 D02|Apply preliminary treatment to workpieces|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation.
 D03|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
@@ -690,6 +698,7 @@ K06|Feedback from stores, testers and line leaders
 K07|Own assessment and learning plan kept current
 =8211-009|EXE|OPER|3122-012;3122-030|8211-006;8211-007;8211-008;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To fasten motor vehicle parts and components together, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,12;N075:2,4,10,12,20;N078:10,14,18,20;N079:2,14
 D01|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
 D02|Fasten components|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products.
 D03|Assemble electrical components|Assemble switches, electrical controls, circuit boards and other electrical components by using hand and soldering equipment.
@@ -774,6 +783,7 @@ K06|Feedback from stores, testers and line leaders
 K07|Own assessment and learning plan kept current
 =8211-010|EXE|OPER|3122-009;3122-012|8211-001;8211-007;8211-009;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To use hand tools, power tools and other equipment such as lifting equipment or robots to construct, fit and install prefabricated parts to manufacture rolling stock subassemblies and body structures, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,12;N075:2,4,8,10,12;N078:14,18,20;N079:2,14
 D01|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
 D02|Assemble metal parts|Align and arrange steel and metal parts in order to assemble complete products; use the appropriate hand tools and gauges.
 D03|Ensure equipment availability|Ensure that the necessary equipment is provided, ready and available for use before start of procedures.
@@ -860,6 +870,7 @@ K06|Feedback from stores, testers and line leaders
 K07|Own assessment and learning plan kept current
 =8211-011|EXE|OPER|3122-012;3122-030|8211-008;8211-002;8211-001;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To build and install prefabricated parts to form engines used for all types of vessels, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,12,14;N075:2,4,12,16,20;N078:18,20;N079:2,14
 D01|Bolt engine parts|Securely bolt together engine components manually or using power tools.
 D02|Apply preliminary treatment to workpieces|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation.
 D03|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
@@ -948,6 +959,8 @@ K06|Feedback from stores, testers and line leaders
 K07|Own assessment and learning plan kept current
 =8211-012|EXE|OPER|3122-012;3122-030|8211-003;8211-006;8219-012;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To put machines and vehicles together, keeping people safe and the next step of the work supplied.
+^X05
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12;N075:4,6,8,10,12;N078:20;N079:2,14
 D01|Fit parts to assembly drawings
 D02|Tighten to torque and test
 D03|Record serial numbers and defects
@@ -967,7 +980,6 @@ X01|Mechanics|Theoretical and practical applications of the science studying the
 X02|Technical drawings|Drawing software and the various symbols, perspectives, units of measurement, notation systems, visual styles and page layouts used in technical drawings.
 X03|Quality standards|The national and international requirements, specifications and guidelines to ensure that products, services and processes are of good quality and fit for purpose.
 X04|Vehicle type-approval|The process for certifying that a vehicle or its systems and components meet the requirements set by the applicable environmental, administrative and technical standards and regulations.
-X05|Motor vehicle parts drawings|The various types of technical drawings used in relation to motor vehicles parts.
 S01|@S1
 S02|@S2
 S03|@S3
@@ -1031,6 +1043,7 @@ K06|Feedback from stores, testers and line leaders
 K07|Own assessment and learning plan kept current
 =8212-001|EXE|OPER|3122-012;3122-030|8212-002;8212-006;8219-006;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To assemble various dental instruments, such as drills, lasers, probes, mirrors, and dental imaging devices, keeping people safe and the next step of the work supplied.
+*|M126:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:10;N072:2,4,6,12,18;N078:14,18,20;N079:2,4
 D01|Manufacture dental instruments|Manufacture dental instruments, using specified materials, components, hand and power tools.
 D02|Manipulate dental material|Manipulate materials used in dental procedures such as waxes, plastics, precious and non-precious alloys, stainless steel, porcelains and composites or polymer glass.
 D03|Clean components during assembly|Clean components before fixing them to other compounds or units of components during the assembly process.
@@ -1119,6 +1132,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-002|EXE|OPER|3122-016;3122-012|8212-006;8212-004;8212-007;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To take responsibility for the assembly of electrical equipment, meeting the needs of customers and colleagues on time.
+*|M002:6;M115:2;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,10,16;N072:4,6,10,12,18;N078:14,18,20;N079:2,14
 D01|Assemble electrical components|Assemble switches, electrical controls, circuit boards and other electrical components by using hand and soldering equipment.
 D02|Interpret electrical diagrams|Read and comprehend blueprints and electrical diagrams; understand technical instructions and engineering manuals for assembling electrical equipment; understand electricity theory and electronic components.
 D03|Measure parts of manufactured products|Operate measurement instruments to measure parts of manufactured objects. Take into consideration specifications of manufacturers to perform the measuring.
@@ -1208,6 +1222,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-003|EXE|OPER|3122-012;3122-016|8212-004;8212-002;8212-005;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To read schematic drawings to assemble control panel units for electrical equipment, to the agreed standard, quantity and time.
+*|M002:6;M103:18;M115:2,8;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:16;N072:6,10,12,14,18;N078:8,18,20;N079:2,14
 D01|Wire control panel|Strip the wire ends to ensure proper connections and attach wires to the components on the control panel. Pay attention to the wire label, colour, and size. Organize the wire by using a wire duct or cable tie.
 D02|Use electrical wire tools|Use tools to manipulate wire which will be used for electrical purposes, such as wire strippers, crimpers, soldering irons, torque wrenches, and heat guns.
 D03|Apply coating to electrical equipment|Prepare and apply coating, such as conformal coating, to electrical equipment and its components to protect the equipment against moisture, high temperature, and dust.
@@ -1295,6 +1310,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-004|EXE|OPER|3122-012;3122-030|8212-005;8212-002;8212-003;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To manipulate cables and wires made of steel, copper, or aluminium so they can be used to conduct electricity in a variety of appliances, right the first time, with little waste and no harm to people.
+*|M002:6;M115:2;M126:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,16;N072:2,4,6,8,14;N078:2,18,20;N079:2,14
 D01|Use electrical wire tools|Use tools to manipulate wire which will be used for electrical purposes, such as wire strippers, crimpers, soldering irons, torque wrenches, and heat guns.
 D02|Cut wires|Operate machinery or use hand tools to cut wire.
 D03|Crimp wire|Attach the electrical connector to the wire using crimping tools. Here the connector and the wire are joined together by deforming one or both so they fit into each other. The electrical connector may connect the wire to an electrical terminal or may join two lengths of wire together.
@@ -1385,6 +1401,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-005|EXE|OPER|3122-012;3122-030|8212-004;8212-002;8212-006;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To bind wires or cables to form wire harnesses used in electronic and electrical systems and equipment, meeting the needs of customers and colleagues on time.
+*|M002:6;M103:16;M115:2;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,16;N072:2,4,6,12,14;N078:2,18,20;N079:2,14
 D01|Assemble wire harnesses|Build wire harness assemblies using wire harness boards.
 D02|Use electrical wire tools|Use tools to manipulate wire which will be used for electrical purposes, such as wire strippers, crimpers, soldering irons, torque wrenches, and heat guns.
 D03|Bind wire|Bind cables or wire together using cable ties, conduit, cable lacing, sleeves, spot ties, cable clamps, or straps.
@@ -1476,6 +1493,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-006|EXE|OPER|3122-017;3122-012|8212-002;8212-015;8212-008;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To take responsibility for the assembly of electronic equipment and systems, to the agreed standard, quantity and time.
+*|M002:6;M103:12;M115:2;M126:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:10;N072:4,6,12,14,18;N078:14,18,20;N079:2,14
 D01|Assemble electronic units|Connect various electronic and computer parts to form an electronic product or device.
 D02|Read assembly drawings|Read and interpret drawings listing all the parts and subassemblies of a certain product. The drawing identifies the different components and materials and provides instructions on how to assemble a product.
 D03|Apply assembly techniques|Apply correct and up-to-date assembly methods in the production development process.
@@ -1566,6 +1584,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-007|EXE|OPER|3122-012;3122-017|8212-002;8212-006;8212-015;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To fasten components and ensure public safety and security, meeting the needs of customers and colleagues on time.
+*|M103:22;M115:2;M126:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:10,16;N072:4,6,12,14,18;N078:14,18,20;N079:2,14,18
 D01|Attach power cords to electric module|Attach the power cords to the electric module of electric clocks or watches.
 D02|Install low voltage wiring|Plan, deploy, troubleshoot and test low voltage wiring.
 D03|Align components|Align and lay out components in order to put them together correctly according to blueprints and technical plans.
@@ -1654,6 +1673,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-008|EXE|OPER|3122-012;3122-030|8212-002;8212-006;8212-001;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To read and interpret blueprints, drawings and instructions to assemble or modify electromechanical equipment or devices, to the agreed standard, quantity and time.
+*|M103:26;M115:2;M126:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:6,10;N072:6,12,14,16,18;N078:14,18,20;N079:2,14
 D01|Read assembly drawings|Read and interpret drawings listing all the parts and subassemblies of a certain product. The drawing identifies the different components and materials and provides instructions on how to assemble a product.
 D02|Assemble electrical components|Assemble switches, electrical controls, circuit boards and other electrical components by using hand and soldering equipment.
 D03|Assemble electronic units|Connect various electronic and computer parts to form an electronic product or device.
@@ -1741,6 +1761,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-009|EXE|OPER|3122-012;3122-030|8212-015;8212-006;8212-001;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To create and assemble parts to make electronic instruments according to specified instructions or diagrams, right the first time, with little waste and no harm to people.
+*|M103:20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,8,10,14;N078:16,18,20;N079:2,10
 D01|Create musical instrument parts|Design and create parts such as keys, reeds, bows, and others for musical instruments.
 D02|Rewire electronic musical instruments|Rewire any lose wiring or solder any loose ends of electronic musical instruments.
 D03|Solder electronics|Operate and use soldering tools and soldering iron, which supply high temperatures to melt the solder and to join electronic components.
@@ -1822,6 +1843,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-010|EXE|OPER|3122-012;3122-030|8212-002;8212-006;8212-001;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To build photographic products such as cameras, film cameras, and projectors, serving testers, stores and line leaders reliably and with respect.
+*|M126:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12,14;N078:4,18,20;N079:2,12
 D01|Assemble cameras|Mount the components present in the body of the camera, such as the shutter, mirror, flash bulb, image processor, display screen, battery, pentaprism, viewfinder, and image sensor, as well as the lens of the camera.
 D02|Select camera apertures|Adjust lens apertures, shutter speeds and camera focus.
 D03|Operate optical equipment|Use specific optical machinery in order to cut, polish, adjust and refine optics.
@@ -1915,6 +1937,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-011|EXE|OPER|3122-012;3122-030|8212-013;8212-014;8212-015;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To read blueprints and drawings to assemble printed circuit boards, serving testers, stores and line leaders reliably and with respect.
+*|M002:6;M103:6,12;M126:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,12,14;N078:2,6,20;N079:2,12
 D01|Assemble printed circuit boards|Attach electronic components to the printed circuit board through applying soldering techniques. Electronic components are placed in holes in through-hole assembly (THT), or are placed on the surface of PCB in surface-mount assembly (SMT).
 D02|Solder components onto electronic board|Solder electronic components onto bare electronic boards to create loaded electronic boards using hand soldering tools or soldering machinery.
 D03|Prepare board for soldering|Prepare the loaded printed circuit boards for solder operations. Clean the board and mark designated areas.
@@ -2002,6 +2025,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-012|EXE|OPER|3122-012;3122-017|8212-006;8212-015;8212-007;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To manufacture electronic semiconductors as well as semiconductor devices, such as microchips or integrated circuits (IC's), right the first time, with little waste and no harm to people.
+*|M103:12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12,14;N078:4,14,20;N079:2,18
 D01|Load electronic circuits onto wafers|Load transistors and other electronic circuit elements onto the finished silicon wafers and slice wafers into individual integrated circuits (IC's) or microchips.
 D02|Imprint circuit design onto wafers|Imprint the electronic circuit design onto the wafers through a process known as photolithography. First, wafers are coated with photosensitive chemicals that harden when exposed to UV light. In sealed dark rooms light is shone through the image of the design through a miniaturising lens and on to the coated wafer.
 D03|Produce semiconductor crystals|Load raw semiconductor materials, such as polysilicon, into furnace. The resulting lake of melted silicon is then spun in a crucible and a silicon seed crystal is put into it while spinning in the opposite direction. When the melted polysilicon is allowed to cool, the seed crystal is slowly withdrawn.
@@ -2090,6 +2114,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-013|EXE|OPER|3122-012;3122-017|8212-014;8212-011;8212-015;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To use surface-mount technology (SMT) machines to mount and solder small electronic components onto printed circuit boards to create surface-mounted devices (SMD), keeping people safe and the next step of the work supplied.
+*|M002:6;M103:6,12;M126:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:10;N072:6,8,12,14;N078:6,14,20;N079:2,12,18
 D01|Solder components onto electronic board|Solder electronic components onto bare electronic boards to create loaded electronic boards using hand soldering tools or soldering machinery.
 D02|Clean printed circuit board|Clean the printed circuit boards and components as necessary before, during, and after the assembly process.
 D03|Operate SMT placement equipment|Operate surface-mount technology (SMT) machines and equipment to place and solder surface-mount devices (SMD) onto the printed circuit board with high precision.
@@ -2179,6 +2204,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-014|EXE|OPER|3122-012;3122-017|8212-011;8212-013;8212-015;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To set up and operate machines to solder electronic components to the printed circuit board, meeting the needs of customers and colleagues on time.
+*|M002:6;M103:12;M126:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:10;N072:6,8,12,14,18;N078:4,14,20;N079:2,12,18
 D01|Operate wave soldering machine|Operate the wave soldering machine to solder electronic components onto the printed circuit board. Here, the board is moved over a wave of liquid solder and the connections inserted through the board are bonded firmly to the circuit board.
 D02|Solder components onto electronic board|Solder electronic components onto bare electronic boards to create loaded electronic boards using hand soldering tools or soldering machinery.
 D03|Assemble printed circuit boards|Attach electronic components to the printed circuit board through applying soldering techniques. Electronic components are placed in holes in through-hole assembly (THT), or are placed on the surface of PCB in surface-mount assembly (SMT).
@@ -2267,6 +2293,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8212-015|EXE|OPER|3122-012;3122-017|8212-006;8212-011;8219-012;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To put electronic products together, to the agreed standard, quantity and time.
+*|M103:12;M115:2,8;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:2,16;N072:6,8,12,14,18;N078:8,18,20;N079:2,14
 D01|Place and solder components
 D02|Assemble boards and cables
 D03|Test and label units
@@ -2355,6 +2382,7 @@ K06|Feedback from testers, stores and line leaders
 K07|Own assessment and learning plan kept current
 =8219-001|EXE|OPER|3122-012;3122-030|8219-012;8219-004;8219-003;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To put together explosives and other ammunition components, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12,18;N078:6,18,20;N079:2
 D01|Assemble ammunition|Fabricate cartridges by greasing threads on fuses and inserting them in sockets. Place primers in cartridge cases and fill these with gunpowder propellants. Seal the cartridges by the use of adhesives.
 D02|Finish shells|Gauge finished shells by using acceptance jigs. Use a stamping press to record the shell data on the cartridge as well as on the projectile. Finalize the tubes by dipping them in molted parrafin and packing the tubes in crates.
 D03|Assemble bombs|Tighten pierced and threaded plugs into the base of aerial bombs. Slip metal sleeves around the projectile, and pack the product in metal containers together with additional identification data.
@@ -2438,6 +2466,7 @@ K06|Feedback from stores, packers and inspectors
 K07|Own assessment and learning plan kept current
 =8219-002|EXE|OPER|3122-012;3122-030|8211-005;8211-001;8219-004;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To build, tune and ensure good working order of all types of bicycles such as mountain bikes, road bikes, children's bikes etc, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N078:14,18,20;N079:2,18
 D01|Install transport equipment lighting|Install lighting elements in transport equipment according to blueprints and other technical plans.
 D02|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
 D03|Align components|Align and lay out components in order to put them together correctly according to blueprints and technical plans.
@@ -2522,6 +2551,7 @@ K06|Feedback from stores, packers and inspectors
 K07|Own assessment and learning plan kept current
 =8219-003|EXE|OPER|3122-012;3122-030|8219-012;8219-006;8219-004;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To create explosive devices, coloured lights and set pieces for use as fireworks, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14;N078:8,18,20;N079:2,12
 D01|Build pyrotechnical devices|Build devices needed for the pyrotechnical effects in a performance.
 D02|Handle explosives|Handle explosives in accordance with explosives law, including tracking and control of the magazine.
 D03|Set up pyrotechnical equipment|Make sure the pyrotechnic equipment for a performance is set up and ready for operation.
@@ -2603,6 +2633,7 @@ K06|Feedback from stores, packers and inspectors
 K07|Own assessment and learning plan kept current
 =8219-004|EXE|OPER|3122-012;3122-030|8219-012;8219-006;8219-002;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To place together all parts of furniture and auxiliary items such as furniture legs and cushions, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,8,12,14;N078:2,18,20;N079:2,14
 D01|Assemble prefabricated furniture|Assemble parts of prefabricated furniture, in order to bring it to its initial form.
 D02|Create furniture frames|Construct a strong frame out of materials such as wood, metal, plastic, laminated boards, or a combination of the materials for furniture.
 D03|Memorize assembly instructions|Store instruction information such as the different procedures to assemble the different parts of furniture for later retrieval.
@@ -2686,6 +2717,7 @@ K06|Feedback from stores, packers and inspectors
 K07|Own assessment and learning plan kept current
 =8219-005|EXE|OPER|3122-012;3122-030|8219-012;8219-004;8219-003;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To assemble jewelry parts to form different types of jewellery such as bracelets, necklaces or earrings, serving stores, packers and inspectors reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,8,12,14;N078:6,14,20;N079:2
 D01|Assemble jewellery parts|Assemble and thread different jewellery parts together such as pearls, locks, wire, and chains by soldering, clamping, welding or lacing the materials.
 D02|Smoothen rough jewel parts|Smoothen rough parts of pieces of jewellery using hand files and emery paper.
 D03|Repair jewellery|Make jewellery repairs, such as enlarging or reducing ring sizes, soldering pieces of jewellery back together, and replacing broken or worn-out clasps and mountings.
@@ -2770,6 +2802,7 @@ K06|Feedback from stores, packers and inspectors
 K07|Own assessment and learning plan kept current
 =8219-006|EXE|OPER|3122-012;3122-030|8219-004;8212-001;8219-012;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To manufacture instruments, machines and appliances that can be used to prevent, diagnose or treat medical conditions, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12,18;N078:8,18,20;N079:2,12
 D01|Manufacture medical devices|Put together medical devices according to company specifications and national and international regulations. Use specialized materials, tools, and machinery to assemble the medical devices. Apply molding, welding, or bonding techniques according to the type of medical device.
 D02|Repackage medical equipment after sterilization|Re-assemble and package the newly sterilized medical equipment and devices, sealing and labelling them properly for further use.
 D03|Assemble final product|Install and mechanically adjust all components and subsystems, according to factory regulations and legal standards.
@@ -2853,6 +2886,7 @@ K06|Feedback from stores, packers and inspectors
 K07|Own assessment and learning plan kept current
 =8219-007|EXE|OPER|3122-012;3122-030|8219-004;8219-008;8219-012;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To use machines and power tools to cut, shape and join metal pieces in order to produce metal furniture ranging from office furnishings to outdoors fittings, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N078:14,18,20;N079:2,12
 D01|Cut metal products|Operate cutting and measuring instruments in order to cut/shape pieces of metal into given dimensions.
 D02|Join metals|Join together pieces of metal using soldering and welding materials.
 D03|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
@@ -2937,6 +2971,7 @@ K06|Feedback from stores, packers and inspectors
 K07|Own assessment and learning plan kept current
 =8219-008|EXE|OPER|3122-012;3122-022|8219-012;8219-009;8219-011;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To fit and fasten metal materials according to strictly laid down procedures in order to produce various parts or final products using power tools, hand tools, and other machinery, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N078:14,18,20;N079:2,12
 D01|Assemble metal parts|Align and arrange steel and metal parts in order to assemble complete products; use the appropriate hand tools and gauges.
 D02|Use metalworking tools|Use the appropriate metalworking tools to manipulate metal objects or surfaces. Use adequate instruments to grind, smoothen or sharpen metals.
 D03|Manipulate metal|Manipulate the properties, shape and size of metal.
@@ -3022,6 +3057,7 @@ K06|Feedback from stores, packers and inspectors
 K07|Own assessment and learning plan kept current
 =8219-009|EXE|OPER|3122-012;3122-030|8219-012;8219-008;8219-011;7543-029|~No direct reports, guides helpers and new staff on the job
 O|To fit and fasten parts and finished plastic products according to strictly-defined procedures, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N078:4,14,18,20;N079:2,18
 D01|Assemble plastic parts|Align and arrange plastic parts in order to assemble complete products, using the appropriate hand tools.
 D02|Finish plastic products|Finish the product by sanding, branding and polishing the plastic surface.
 D03|Manipulate plastic|Manipulate the properties, shape and size of plastic.
@@ -3110,6 +3146,7 @@ K06|Feedback from stores, packers and inspectors
 K07|Own assessment and learning plan kept current
 =8219-010|EXE|OPER|3122-012;3122-030|8219-012;8219-009;8219-008;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To manufacture rubber products such as water bottles, swim fins, and rubber gloves, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N078:14,18,20;N079:2,12
 D01|Fasten rubber goods|Fasten ferrules, buckles, straps, to rubber goods.
 D02|Apply fabric tape|Apply fabric tape around closures and ferrules to wrap rubber goods.
 D03|Manipulate rubber products|Use tools and equipment in order to form rubber parts or rubber end products, by performing operations such as cutting, shaping or cementing.
@@ -3191,6 +3228,7 @@ K06|Feedback from stores, packers and inspectors
 K07|Own assessment and learning plan kept current
 =8219-011|EXE|OPER|3122-012;3122-030|8219-012;8219-009;8219-008;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To put together products from premade pieces of wood, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N078:4,14,20;N079:2,12
 D01|Join wood elements|Bind wooden materials together using a variety of techniques and materials. Determine the optimal technique to join the elements, like stapling, nail, gluing or screwing. Determine the correct work order and make the joint.
 D02|Manipulate wood|Manipulate the properties, shape and size of wood.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -3276,6 +3314,7 @@ K06|Feedback from stores, packers and inspectors
 K07|Own assessment and learning plan kept current
 =8219-012|EXE|OPER|3122-012;3122-030|8219-004;8219-009;8219-008;4322-002|~No direct reports, guides helpers and new staff on the job
 O|To put products together from parts, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12,14;N078:2,18,20;N079:2,14
 D01|Fit parts by hand or simple tools
 D02|Check fit and function
 D03|Pack finished products

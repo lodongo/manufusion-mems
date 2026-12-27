@@ -1,5 +1,6 @@
 =4311-001|CLR|FINA|1211-002;1211-006|4311-003;4312-006;4312-005;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To create credit memos, invoices and monthly customer statements and issue them to customers by all necessary means, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N038:2,4,10,12,14,16,20;N039:4,16,18;N040:2,6,8,12,16
 D01|Allocate bills|Prepare and issue bills to clients and debtors taken from the accounts receivable of the financial statements. Disclose the amount to pay, the due date, taxing information, and additional details as necessary.
 D02|Follow up accounts receivables|Revise the accounts receivables section in the financial statements in order to breakdown the financial rights that the company has over other entities. Take actions in order to close the accounts and collect the money.
 D03|Fill out forms|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner.
@@ -84,6 +85,7 @@ K06|Feedback from suppliers, accountants and buyers
 K07|Own assessment and learning plan kept current
 =4311-002|CLR|FINA|1211-002;1211-006|4311-003;4312-006;4311-001;3323-010|~No direct reports, guides new clerks and temporary staff
 O|To perform a variety of general sales support tasks, such as supporting the development of sales plans, managing clerical activities of sales efforts, verifying client invoices and other accounting documents, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N038:2,4,6,10,16;N039:4,10,16,18,20;N040:2
 D01|Perform office routine activities|Program, prepare, and perform activities required to be performed everyday in offices such as mailing, receiving supplies, updating managers and employees, and keeping operations running smoothly.
 D02|Perform clerical duties|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence.
 D03|Handle mail|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail.
@@ -168,6 +170,7 @@ K06|Feedback from suppliers, accountants and buyers
 K07|Own assessment and learning plan kept current
 =4311-003|CLR|FINA|1211-006;1211-002|4311-001;4312-005;4311-002;3323-010|~No direct reports, guides new clerks and temporary staff
 O|To record invoices, payments and receipts, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N038:2,4,6,8,10,12,14,20;N039:4,6,14,18,20;N040:2,6,8,12,16
 D01|Match invoices with orders and receipts
 D02|Post payments and receipts
 D03|Prepare supplier and bank reconciliations
@@ -263,6 +266,7 @@ K06|Feedback from suppliers, accountants and buyers
 K07|Own assessment and learning plan kept current
 =4312-001|CLR|AUDI|2411-003;2519-002|4312-005;4312-006;4312-008;2411-001|~No direct reports, guides new clerks and temporary staff
 O|To collect and examine financial data, such as inventory transactions, for organizations and companies and ensure they are accurate, properly maintained, and that they add up, so that brokers, auditors and clients get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:2,6,14;N060:8,10,12,16,18
 D01|Conduct financial audits|Evaluate and monitor the financial health, the operations and financial movements expressed in the financial statements of the company. Revise the financial records to ensure stewardship and governability.
 D02|Adhere to questionnaires|Follow and ask the questions laid out in questionnaires when interviewing somebody.
 D03|Prepare audit activities|Prepare an audit plan including both pre-audits and certification audits. Communicate with the different processes in order to implement the improvement actions that lead to certification.
@@ -351,6 +355,7 @@ K06|Feedback from brokers, auditors and clients
 K07|Own assessment and learning plan kept current
 =4312-002|CLR|FINA|1211-006;1346-005|4312-003;4312-005;4312-006;3323-010|~No direct reports, guides new clerks and temporary staff
 O|To perform operations of administrative and organizational nature in a financial company, in support of the front office, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:4,6,10;N060:2,4,8,12,16
 D01|Manage financial aspects of a company|Manage the company-related legal and financial issues. Calculate and analyse numbers and figures. Look how to save costs and how to maximize income and productivity.
 D02|Offer financial services|Provide a broad range of financial services to clients such as assistance with financial products, financial planning, insurances, money and investment management.
 D03|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
@@ -436,6 +441,7 @@ K06|Feedback from brokers, auditors and clients
 K07|Own assessment and learning plan kept current
 =4312-003|CLR|FINA|1211-006;1346-005|4312-002;4312-005;4312-006;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To perform administrative tasks for all the transactions registered in the trading room, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:2,6,10;N060:2,4,8,12,16
 D01|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
 D02|Handle paperwork|Handle work-related paperwork ensuring that all relevant requirements are met.
 D03|Perform clerical duties|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence.
@@ -516,6 +522,7 @@ K06|Feedback from brokers, auditors and clients
 K07|Own assessment and learning plan kept current
 =4312-004|CLR|FINA|1211-006;1346-005|4312-006;4312-005;4211-001;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To process cash transactions from clients in national and foreign currencies, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:2,6,10;N060:2,4,8,12,16
 D01|Trade foreign currencies
 D02|Operate cash register|Register and handle cash transactions by using point of sale register.
 D03|Provide financial product information|Give the customer or client information about financial products, the financial market, insurances, loans or other types of financial data.
@@ -594,6 +601,7 @@ K06|Feedback from brokers, auditors and clients
 K07|Own assessment and learning plan kept current
 =4312-005|CLR|FINA|1346-005;1211-006|4312-006;4312-007;4312-002;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To perform general clerical and administrative duties in an insurance company, other service institution, for a self-employed insurance agent or broker or for a government institution, so that brokers, auditors and clients get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:6,10,12,16,18;N060:2,4,8,12,16
 D01|Perform clerical duties|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence.
 D02|Offer financial services|Provide a broad range of financial services to clients such as assistance with financial products, financial planning, insurances, money and investment management.
 D03|Handle paperwork|Handle work-related paperwork ensuring that all relevant requirements are met.
@@ -677,6 +685,7 @@ K06|Feedback from brokers, auditors and clients
 K07|Own assessment and learning plan kept current
 =4312-006|CLR|FINA|1211-006;2412-010|4312-005;4312-007;4312-003;4313-001|~No direct reports, guides new clerks and temporary staff
 O|To assist with the administration of investments such as stocks, bonds or other securities and perform general clerical duties in the investment sector of a financial company, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:6,10,18;N060:2,4,8,12,16
 D01|Perform clerical duties|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence.
 D02|Offer financial services|Provide a broad range of financial services to clients such as assistance with financial products, financial planning, insurances, money and investment management.
 D03|Provide financial product information|Give the customer or client information about financial products, the financial market, insurances, loans or other types of financial data.
@@ -762,6 +771,7 @@ K06|Feedback from brokers, auditors and clients
 K07|Own assessment and learning plan kept current
 =4312-007|CLR|FINA|1211-006;1346-005|4312-006;4312-005;4312-008;4313-001|~No direct reports, guides new clerks and temporary staff
 O|To perform several duties including administrative tasks in the real estate sector, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:6,16,18;N060:2,4,6,8,10
 D01|Collect property financial information|Collect information concerning the previous transactions involving the property, such as the prices at which the property had been previously sold and the costs that went into renovations and repairs, in order to obtain a clear image of the property's value.
 D02|Inform on renting agreements|Inform landlords or tenants of a property on the duties and rights of the landlord and tenant, such as the landlord's responsibility for the upkeep of the property and the eviction rights in the event of a breach of contract, and the tenant's responsibility to pay rent in a timely manner and avoid negligence.
 D03|Provide information on properties|Provide information on the positive and negative aspects of a property and the practicalities concerning any financial transactions or insurance procedures; such as location, composition of the property, renovation or repair needs, the cost of the property and the costs related to insurance.
@@ -849,6 +859,7 @@ K06|Feedback from brokers, auditors and clients
 K07|Own assessment and learning plan kept current
 =4312-008|CLR|FINA|1211-006;1346-005|4312-006;4312-005;4312-007;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To collect financial information in order to prepare accounting and tax documents, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N044:4,6,12;N060:2,4,8,12,16
 D01|Prepare tax returns forms|Totalise all the deductible tax collected during the quarter or fiscal year in order to fill tax return forms and claim it back to the governmental authorities for declaring taxation liability. Keep the documents and records supporting the transaction.
 D02|Perform clerical duties|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence.
 D03|Inform on fiscal duties|Inform organizations and individuals on their specific fiscal duties and the legislation and regulations involving fiscal processes, such as tax duties.
@@ -933,6 +944,7 @@ K06|Feedback from brokers, auditors and clients
 K07|Own assessment and learning plan kept current
 =4313-001|CLR|FINA|1211-002;1211-006|4313-002;4311-003;4311-001;3323-010|~No direct reports, guides new clerks and temporary staff
 O|To manage the time sheets and pay checks of the employees and ensure the accuracy and correctness of the information, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N041:4,10,12,14,20;N046:2,4,6,12,14;N048:2,6,12,14,16
 D01|Procure time sheet approval|Get the time sheet approval of employees from the relevant supervisor or manager.
 D02|Check payrolls|Control and ensure employees are being paid correctly by their employers.
 D03|Manage payroll|Manage and be responsible for employees receiving their wages, review salaries and benefit plans and advise management on payroll and other employment conditions.
@@ -1016,6 +1028,7 @@ K06|Feedback from employees, HR, finance and authorities
 K07|Own assessment and learning plan kept current
 =4313-002|CLR|FINA|1211-002;1211-006|4313-001;4312-008;4311-003;2411-015|~No direct reports, guides new clerks and temporary staff
 O|To record hours and prepare pay, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N041:4,10,12,14,20;N046:2,4,6,12,14;N048:2,8,12,14,16
 D01|Collect and check attendance records
 D02|Calculate hours, overtime and leave
 D03|Prepare pay sheets for approval
@@ -1105,6 +1118,7 @@ K06|Feedback from employees, HR, finance and authorities
 K07|Own assessment and learning plan kept current
 =4321-001|CLR|SUPP|~Warehouse supervisor;1324-080|4321-008;4321-005;4321-007;4311-003|4321-010
 O|To keep track of products stored in warehouses for transport to stores, wholesalers and individual customers, so that decisions rest on correct information.
+*|M113:12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,4,10,14,16,18,20;N085:2,10,12,14,20;N087:2,4,10,14,16
 D01|Maintain stock control systems|Keep stock control systems up to date and ensure inventory accuracy.
 D02|Check for damaged items|Identify products that have been damaged and report the situation.
 D03|Monitor stock level|Evaluate how much stock is used and determine what should be ordered.
@@ -1189,12 +1203,13 @@ K06|Feedback from production, drivers, buyers and stock controllers
 K07|Own assessment and learning plan kept current
 =4321-002|CLR|SUPP|~Warehouse supervisor;1324-080|4321-006;4321-005;4321-003;4311-003|4321-010
 O|To be responsible for storing the raw and subsidiaries materials, the working devices and the components for footwear production, so that production, drivers, buyers and stock controllers get accurate and timely service.
+*|M113:2,8,12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:10,20;N085:2,8,10,12,14;N087:4,10,12
 D01|Determine footwear warehouse layout|Select the suitable warehouse layouts according to the specific conditions of the footwear company. Plan the warehouse layout. Implement the warehouse management system.
 D02|Operate warehouse materials|Be able to operate pallet jack and similar motorized warehouse equipment, for loading and storage purposes.
 D03|Perform packing of footwear and leather goods|Perform packing and expedition of footwear and leather goods. Perform a final inspection, pack, label, store the orders in the warehouse.
 D04|Manage warehouse operations|Manage warehouse operations such as delivering orders and maintaining stock. Control safety and risk prevention in the warehouse. Follow plans to maximize efficiency of the supply chain.
 D05|Maintain footwear assembling equipment|Produce plans for the frequency, operations, components and materials to be used in the maintenance of footwear. Install, program, tune and provide preventive and corrective maintenance for different machines and equipment involved in the footwear manufacturing.
-D06|Perform warehousing operations|Perform operations carried out in warehouses such as packing, carrying, stacking goods, sorting, loading and unloading freight from vans, trucks, wagons, ships or aircrafts.
+D06|Perform warehousing operations|Receive, label, store, pick and prepare goods so that they stay in good condition and are found at once.
 D07|Coordinate assembling room in footwear manufacturing|Coordinate the flow of materials and footwear components. Manage orders and organize the activity of the assembling room. Distribute machinery, operations and workers.
 D08|Receive shipment packaging information|Receive information from consignors about the goods, about aspects of the paperwork, and about how the goods should be packed and loaded onto trucks. Understand information and rigorously apply instructions.
 X01|Footwear materials|The characteristics, components, advantages and limitations of a wide range of materials used in footwear production: leather, leather substitutes (synthetics or artificial materials), textile, plastic, rubber etc.
@@ -1267,13 +1282,14 @@ K06|Feedback from production, drivers, buyers and stock controllers
 K07|Own assessment and learning plan kept current
 =4321-003|CLR|SUPP|~Warehouse supervisor;1324-080|4321-006;4321-008;4321-002;4311-003|4321-010
 O|To take responsibility for the warehouse of leather, components, other materials and production devises, so that decisions rest on correct information.
+*|M113:12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,10,16,18;N085:2,4,8,10,14;N087:10,16
 D01|Determine leather goods warehouse layout|Select the suitable warehouse layouts according to the specific conditions of the leather goods company. Plan the warehouse layout. Implement the warehouse management system.
 D02|Manage production of footwear or leather goods|Plan the production of footwear or leather goods according to the company's objectives, deadlines and available resources. Distribute, coordinate and control all activities and the various production phases using information from technical sheets and organization and methods. Strive to optimize quality, productivity and safety.
 D03|Use a warehouse management system|Use software in order to store materials within a warehouse and perform operations such as shipping, receiving and picking.
 D04|Operate warehouse materials|Be able to operate pallet jack and similar motorized warehouse equipment, for loading and storage purposes.
 D05|Maintain physical condition of warehouse|Develop and Implement new warehouse layouts in order to maintain facilities in good working order; issue work orders for repair and replacement operations.
 D06|Receive shipment packaging information|Receive information from consignors about the goods, about aspects of the paperwork, and about how the goods should be packed and loaded onto trucks. Understand information and rigorously apply instructions.
-D07|Perform warehousing operations|Perform operations carried out in warehouses such as packing, carrying, stacking goods, sorting, loading and unloading freight from vans, trucks, wagons, ships or aircrafts.
+D07|Perform warehousing operations|Receive, label, store, pick and prepare goods so that they stay in good condition and are found at once.
 D08|Monitor operations in the leather industry
 X01|Leather goods components|The various procedures and methods in the processing of leather materials and leather goods components like manufacturability and properties.
 X02|Leather goods manufacturing processes|The processes, technology and machinery involved in the leather goods manufacturing.
@@ -1345,6 +1361,7 @@ K06|Feedback from production, drivers, buyers and stock controllers
 K07|Own assessment and learning plan kept current
 =4321-004|CLR|SUPP|~Warehouse supervisor;9333-007|4321-005;4321-007;4321-006;3323-010|4321-010
 O|To operate and maintain tools and equipment to ensure that qualitative and quantitative requirements in the reception of the raw material are met, so that production, drivers, buyers and stock controllers get accurate and timely service.
+*|M113:12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,10,16,18;N085:2,16,20;N087:4,10
 D01|Weigh raw materials at reception|Perform weighing procedures to estimate the quantity of the raw materials. Record the weight accurately and care for minimizing any losses of raw materials.
 D02|Avoid backlogs in receiving raw materials|Avoid backlogs in the procurement, receiving, production and bulk outloading to maintain a fluent receiving point of raw materials.
 D03|Handle bulk transfer of raw material|Transfer dry raw materials using suitable mechanical handling systems like screw feeders, or using gravity or pneumatic means.
@@ -1439,20 +1456,19 @@ K06|Feedback from production, drivers, buyers and stock controllers
 K07|Own assessment and learning plan kept current
 =4321-005|CLR|SUPP|~Warehouse supervisor;1324-080|4321-004;4321-006;4321-008;4311-003|4321-010
 O|To organize and monitor the reception and storage of raw materials in the warehouse according to the required conditions, keeping records complete, secure and easy to trace.
+*|M113:12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,10,16,18,20;N085:2,10,12,14,20;N087:2,4,10,12,20
 D01|Manage warehouse operations|Manage warehouse operations such as delivering orders and maintaining stock. Control safety and risk prevention in the warehouse. Follow plans to maximize efficiency of the supply chain.
 D02|Identify with the company's goals|Act for the benefit of the company and for the achievement of its targets.
 D03|Execute working instructions|Understand, interpret and properly apply work instructions regarding different tasks in the workplace.
-D04|Monitor operations in the leather industry|Collect key system performance of leather production at periodic intervals or at the end of some specific phases of the leather process, in order to detect and record the operation of machines and systems and monitor that the process follows the product and production requirements.
 D05|Stack goods|Stack goods and manufactured products into containers. This may include anticipating the need for and utilizing additional protective materials in stacking the products.
-D06|Identify defects on raw hides|Analyse, identify and evaluate the possible defects present on raw hides/skins. Defects may be of natural origin, caused by bad practices at the farm, in transport, at the abattoir or generated during the manufacturing process.
-D07|Ensure gambling operational standards|Ensure full compliance within requirements of gambling legislation and regulation. Examples are the implementation of security control procedures and the compilation of performance reports.
 D08|Supervise and enforce procedures for security purposes in warehouse operations
+D09|Weigh raw materials at reception|Perform weighing procedures to estimate the quantity of the raw materials. Record the weight accurately and care for minimizing any losses of raw materials.
+D10|Handle bulk transfer of raw material|Transfer dry raw materials using suitable mechanical handling systems like screw feeders, or using gravity or pneumatic means.
+D11|Store raw food materials|Keep in reserve raw materials and other food supplies, following stock control procedures.
 X01|Supply chain management|The flow of goods in the supply chain, movement and storage of raw materials, work-in-process inventory, and finished goods from point of origin to point of consumption.
-X02|Physico-chemical properties of hides and skins|The quality of hides and skins is defined by organoleptic, microbiological, histological and chemical characteristics (i.e. Moisture, structure of the dermis, percentage of fat and collagen).
-X03|Physico-chemical properties of crust leather|The properties, physical and chemical, of intermediate leather products that have already undergone tanning operations. These properties vary depending on the animal of origin and previous manufacturing processes.
 X04|Cost management|The process of planning, monitoring and adjusting the expenses and revenues of a business in order to achieve cost efficiency and capability.
-X05|Leather physical testing|Set of tests that describe physical features of leather. They include the analysis of the performance characteristics of leather, such as resistance to bending, to friction, to tearing, etc.
-X06|Leather chemistry|Chemical composition and chemical properties of hide/skin and chemicals used and their modification during the different tanning processes.
+X07|Food storage|The proper conditions and methods to store food to keep it from spoiling, taking into account humidity, light, temperature and other environmental factors.
+X08|Malting process|The malting process consists of soaking cereal grains, usually barley, and then halting further germination by kilning.
 S01|@S1
 S02|@S2
 S03|@S3
@@ -1467,7 +1483,7 @@ V01|@V1
 V02|@V2
 V03|@V3
 V04|@V4
-C01|Purchase raw material supplies|Manage logistics of purchasing supplies of the raw materials for the tannery to ensure efficient operations of the tannery and meet clients' requirements.
+C01|Purchase raw material supplies|Order raw materials of the agreed grade in time, compare offers and check what arrives before it is used.
 C02|Keep inventory of goods in production
 C03|Manage inventory|Control product inventory in balance of availability and storage costs.
 C04|@C1
@@ -1495,7 +1511,6 @@ B02|@B1
 B03|@B2
 B04|@B3
 B05|@B4
-P01|Work in textile manufacturing teams|Work harmoniously with colleagues in teams in the textile and clothing manufacturing industries.
 P02|@P1
 P03|@P2
 P04|@P3
@@ -1524,11 +1539,12 @@ K06|Feedback from production, drivers, buyers and stock controllers
 K07|Own assessment and learning plan kept current
 =4321-006|CLR|SUPP|1324-080;~Warehouse supervisor|4321-002;4321-003;4321-008;3323-010|4321-010
 O|To be responsible for storing textile fabrics, accessories and components for clothing production, so that decisions rest on correct information.
+*|M113:12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,10,16,18,20;N085:2,8,10,14,18;N087:2,4,10,12,16
 D01|Use a warehouse management system|Use software in order to store materials within a warehouse and perform operations such as shipping, receiving and picking.
 D02|Manage warehouse operations|Manage warehouse operations such as delivering orders and maintaining stock. Control safety and risk prevention in the warehouse. Follow plans to maximize efficiency of the supply chain.
 D03|Maintain physical condition of warehouse|Develop and Implement new warehouse layouts in order to maintain facilities in good working order; issue work orders for repair and replacement operations.
 D04|Operate material handling equipment|Perform general physical activities in warehouse such as loading, unloading and sorting goods; operate handling equipment.
-D05|Perform warehousing operations|Perform operations carried out in warehouses such as packing, carrying, stacking goods, sorting, loading and unloading freight from vans, trucks, wagons, ships or aircrafts.
+D05|Perform warehousing operations|Receive, label, store, pick and prepare goods so that they stay in good condition and are found at once.
 D06|Manage stock rotation|Oversee stock levels, paying attention to expiry dates to diminish stock loss.
 D07|Pack goods|Pack different kinds of goods such as finished manufactured products or goods in use. Pack goods by hand in boxes, bags and other types of containers.
 D08|Analyse supply chain strategies|Examine an organization's planning details of production, their expected output units, quality, quantity, cost, time available and labour requirements. Provide suggestions in order to improve products, service quality and reduce costs.
@@ -1606,6 +1622,7 @@ K06|Feedback from production, drivers, buyers and stock controllers
 K07|Own assessment and learning plan kept current
 =4321-007|CLR|SUPP|~Warehouse supervisor;9333-007|4321-009;4321-008;4321-001;3323-010|4321-010
 O|To receive, keep and issue materials, so that decisions rest on correct information.
+*|M113:2,6,8,12;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:10,16;N085:2,10,18;N087:4,12
 D01|Receive materials against the delivery note
 D02|Store by code, batch and expiry
 D03|Issue on approved request only
@@ -1685,6 +1702,7 @@ K06|Feedback from production, drivers, buyers and stock controllers
 K07|Own assessment and learning plan kept current
 =4321-008|CLR|SUPP|~Warehouse supervisor;1324-080|4321-001;4322-003;4321-006;4322-002|4321-010
 O|To record movement and count of stock, so that decisions rest on correct information.
+*|M113:2;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,4,10,16,18,20;N085:6,8,10,14,20;N087:12
 D01|Enter stock movements the same day
 D02|Count bins and report differences
 D03|Prepare picking and loading papers
@@ -1704,8 +1722,7 @@ D16|Stamp, attach, or change price tags on merchandise, referring|The aim is to 
 X01|Warehouse operations|The basic principles and practices of warehouse operations such as goods storage and the organization of warehouse facilities.
 X02|Inventory management rules|The specific principles and techniques used in order to determine the appropriate level of inventory required.
 X03|Health and safety in the workplace|The body of rules, procedures and regulations related to safety, health and welfare of people in their workplace.
-X04|Leather physical testing|Set of tests that describe physical features of leather. They include the analysis of the performance characteristics of leather, such as resistance to bending, to friction, to tearing, etc.
-X05|Physico-chemical properties of hides and skins|The quality of hides and skins is defined by organoleptic, microbiological, histological and chemical characteristics (i.e. Moisture, structure of the dermis, percentage of fat and collagen).
+X06|Cable-propelled transit|The underlying principles of cable-propelled transit (CPT). These are systems of engine-less vehicles propelled by a steel cable.
 S01|Clean and maintain supplies, tools, equipment, and storage areas to ensure compliance with safety regulations
 S02|@S1
 S03|@S2
@@ -1783,6 +1800,7 @@ K06|Feedback from production, drivers, buyers and stock controllers
 K07|Own assessment and learning plan kept current
 =4321-009|CLR|SUPP|~Warehouse supervisor;9333-007|4321-008;4321-007;4322-003;3323-010|4321-010
 O|To weigh vehicles and loads, so that decisions rest on correct information.
+*|M113:2;N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N084:2,4,10,16;N085:2,10,18;N087:4
 D01|Weigh vehicles in and out
 D02|Issue weight tickets
 D03|Check seals, plates and scale zero
@@ -1876,6 +1894,7 @@ K06|Feedback from production, drivers, buyers and stock controllers
 K07|Own assessment and learning plan kept current
 =4321-010|TRN|SUPP|~Warehouse supervisor;1324-092|~Fellow trainees and interns in the same field|~No direct reports
 O|To learn receipt, storage and issue of goods, and prepare for a permanent role in the field.
+*|M113:12;N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2;N084:2,4,10,16,18,20;N085:2,10,12,14,20;N087:2,14,16
 D01|Help with receipt, counting and labelling
 D02|Learn scanning and stock records
 D03|Learn safe stacking and rotation of stock
@@ -1954,6 +1973,7 @@ K05|Own work accepted after a check of delivery note, item code, batch and expir
 K06|Questions, mistakes and lessons written in the training log
 =4322-001|TEC|SUPP|1321-022;1324-087|4322-002;4322-004;3323-010;4311-003|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To prepare and plan the manufacturing of machinery, so that production plans, material needs and output records can be relied on.
+*|M113:1,2;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N072:1,2,3,4,5,6,11,12,13,14;N079:1,2;N087:1,2,3,4,9,10,17,18,19,20
 D01|Plan manufacturing processes|Determine and schedule production and assembly steps. Plan manpower and equipment needs taking ergonomic considerations into account.
 D02|Manage resources|Manage personnel, machinery and equipment in order to optimize production results, in accordance with the policies and plans of the company.
 D03|Oversee production requirements|Oversee production processes and prepare all the resources needed to maintain an efficient and continuous flow of production.
@@ -2045,6 +2065,7 @@ K06|Feedback from production, stores, sales and purchasing
 K07|Own assessment and learning plan kept current
 =4322-002|TEC|SUPP|1324-087;1321-022|4322-004;2141-011;3122-002;4311-003|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To plan production, materials and capacity, so that production plans, material needs and output records can be relied on.
+*|M113:1,2;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N072:5,6,11,12,19,20;N079:1,2;N084:1,2,15,16,17,18,19,20;N087:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Schedule orders on lines by capacity
 D02|Check material availability before release
 D03|Replan after breakdown or urgent order
@@ -2131,6 +2152,7 @@ K06|Feedback from production, stores, sales and purchasing
 K07|Own assessment and learning plan kept current
 =4322-003|CLR|SUPP|1321-022;1324-087|4321-008;4321-009;4321-007;4322-002|~No direct reports, guides new clerks and temporary staff
 O|To record output, downtime and waste, so that production, stores, sales and purchasing get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N072:6,12,18;N084:2,4,16,18,20;N087:2,4,6,8,10,12,16,20
 D01|Record output, stops and waste
 D02|Check counts against machine data
 D03|Prepare shift and daily reports
@@ -2216,6 +2238,7 @@ K06|Feedback from production, stores, sales and purchasing
 K07|Own assessment and learning plan kept current
 =4322-004|PRO|SUPP|1324-087;1321-022|4322-002;3122-002;2141-011;3323-010|~No direct reports, guides assistants, juniors and project members
 O|To forecast sales for planning, giving sound advice and results that can be used by production, stores, sales and purchasing.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N072:5,6,11,12,19,20;N084:1,2,15,16,17,18,19,20;N087:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Forecast sales by product and region
 D02|Agree the plan with sales and operations
 D03|Measure forecast error and correct it
@@ -2327,6 +2350,7 @@ K06|Feedback from production, stores, sales and purchasing
 K07|Own assessment and learning plan kept current
 =4323-001|CLR|TRAN|1324-003;1324-093|4323-019;4323-011;4323-002;4323-022|~No direct reports, guides new clerks and temporary staff
 O|To direct and coordinate air transport terminal cargo and ramp activities, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:4,6,8,14,18;N113:8,14,20
 D01|Plan procedures for cargo operations|Plan a series of logistical procedures for cargo operations staff. Ensure the implementation of plans to the original specification.
 D02|Monitor security procedures in warehouse operations|Supervise and enforce procedures for security purposes in warehouse operations.
 D03|Manage warehouse operations|Manage warehouse operations such as delivering orders and maintaining stock. Control safety and risk prevention in the warehouse. Follow plans to maximize efficiency of the supply chain.
@@ -2412,6 +2436,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-002|CLR|TRAN|1324-093;1324-003|4323-023;4323-001;4323-015;7231-011|~No direct reports, guides new clerks and temporary staff
 O|To authorize, regulate, and control commercial airline flights according to governmental and company regulations, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,6,8,10;N113:8,14,20
 D01|Disseminate flight information|Compose and disseminate flight information to others within the company. This is the source of information provided to the travelling public.
 D02|Calculate aircraft weight|Calculate total aircraft weight, taking into account luggage, cargo, passengers, crew and fuel. Compose weight and balance documentation.
 D03|Prepare flight dispatch release|Prepare and sign the dispatch release, an official document providing authorization for the flight to depart.
@@ -2495,6 +2520,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-003|SUV|TRAN|1324-093;1324-003|4323-004;3122-031;3122-012|4323-011;4323-001;4323-019;4323-009
 O|To monitor the flow of baggage in airports to ensure baggage makes connections and arrives at the destinations in a timely manner, turning plans into dependable daily results through people.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N086:3,4,7,8,11,12,13,14,15,16;N113:13,14,15,16,19,20
 D01|Monitor airport service performance|Assess the day-to-day service quality delivered by the different departments of an air transport operator to its customers. Short- and long-term summaries of this information provide a vital input to the company.
 D02|Monitor security measures|Oversee and control the implementation of prevention, security, and surveillance measures in order to assess their effectiveness and to make adjustments in case of unsatisfactory results.
 D03|Conduct airport security screening|Monitor passenger flow through the screening checkpoint and facilitate the orderly and efficient processing of passengers; inspect luggage and cargo following screening procedures.
@@ -2586,6 +2612,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Team members with a current assessment and learning plan
 =4323-004|SUV|TRAN|1324-093;1324-003|4323-003;3122-031;3122-012|4323-006;4323-017;8331-001;4323-002
 O|To coordinate vehicle movements, routes and drivers, and may supervise loading, unloading, and checking of baggage or express shipped by bus, turning plans into dependable daily results through people.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N086:1,2,3,4,7,8,11,12,13,14;N113:5,6,9,10,13,14,15,16,17,18,19,20
 D01|Manage assignment of bus routes|Supervise the work of others and effectively coordinate the completion of regularly assigned bus routes via various check-in systems.
 D02|Match vehicles with routes|Match types of vehicles to transport routes, taking into consideration service frequency, peak transport times, service area covered, and road conditions.
 D03|Supervise movement of passengers|Oversee embarking and disembarking of travellers; ensure that safety regulations are followed according to specifications.
@@ -2675,6 +2702,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Team members with a current assessment and learning plan
 =4323-005|CLR|SAFE|1324-003;1324-093|4323-022;4323-009;4323-014;2423-003|~No direct reports, guides new clerks and temporary staff
 O|To inspect and make transport recommendations in line with the European regulations regarding the transport of dangerous goods, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,8,10,12,14;N113:10,18,20
 D01|Coordinate import transportation activities|Oversee import transportation operations; optimize import processes and service strategies.
 D02|Inspect cargo|Conduct quality checks on cargo before loading and after unloading commences. Ensure total on-board cargo load is secure.
 D03|Follow ethical code of conduct in transport services|Carry out transport services according to accepted principles of right and wrong. This includes principles of fairness, transparency, and impartiality.
@@ -2759,6 +2787,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-006|CLR|TRAN|1324-093;1324-003|4323-002;4323-023;4323-017;3257-011|~No direct reports, guides new clerks and temporary staff
 O|To receive and transmit reliable messages, track vehicles and equipment, and record other important information, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,6,8,10,12,14,20;N113:10,16,20
 D01|Monitor vehicle fleet operations|Monitor the operations of the vehicle fleet; track delays and identify repair needs; analyse fleet information to develop and implement improvement actions.
 D02|Manage truck drivers|Manage the operational performance of truck drivers.
 D03|Conduct analysis of ship data|Collect information from a vessel's management software and cross reference it to analyse the data from different points of view and inform decision-making.
@@ -2843,6 +2872,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-007|CLR|TRAN|1324-093;1324-003|4323-008;4323-016;4323-019;3257-011|~No direct reports, guides new clerks and temporary staff
 O|To track and control the flow of natural gas between pipelines and the distribution system, compliant with schedules and demands, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,8,10,14;N113:6,16,20
 D01|Perform follow-up on pipeline route services|Perform follow-up activities related to the plan, the distribution schedule, and the service yielded by the pipeline infrastructure. Ensure that pipeline route assignments are accomplished and meet customer agreements.
 D02|Read gas meter|Read gas measuring meter, recording the relevant information such as the amounts of gas dispensed and received.
 D03|Perform pipeline routing studies|Perform routing studies designed to collect information on and analyse the characteristics of the site, the challenges of construction, and other environmental factors that should be taken into consideration in planning project development and installation of pipelines.
@@ -2926,6 +2956,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-008|CLR|TRAN|1324-093;1324-003|4323-007;4323-021;4323-022;7231-011|~No direct reports, guides new clerks and temporary staff
 O|To transport energy in the form of natural gas, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,8,14,16;N113:6,10,16,20
 D01|Manage gas transmission system|Manage the systems which ensure the transmission of natural gas and gaseous fuels from gas production facilities to gas distribution facilities, through pipelines, ensuring safety of operations and compliance with scheduling and regulations.
 D02|Perform follow-up on pipeline route services|Perform follow-up activities related to the plan, the distribution schedule, and the service yielded by the pipeline infrastructure. Ensure that pipeline route assignments are accomplished and meet customer agreements.
 D03|Test pipeline infrastructure operations|Perform tests on pipelines, such checking whether there is continuous flow of materials through them, examining for leakages, and assessing the suitability of the location of the pipeline is.
@@ -3011,6 +3042,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-009|CLR|TRAN|1324-003;1324-093|4323-016;4323-019;4323-011;4323-022|~No direct reports, guides new clerks and temporary staff
 O|To envision all the activities required for a successful moving, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,6,8,10,12,14,16,20;N113:6,14,20
 D01|Select equipment required for moving activities|Select the appropriate tools and equipment required to successfully move objects. Select a range of equipment from basic tools such as screws, hammers, and pliers, to more complex apparatus such as forklifts, cranes, and movable docks.
 D02|Prepare resources for loading activities|Assess the number of workers and types of equipment needed to load or unload freight.
 D03|Analyse requirements for moving goods|Analyse goods to be relocated and their moving requirements. Check requirements and prepare actions to ensure appropriate transport of goods.
@@ -3095,10 +3127,10 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-010|MGT|TRAN|1219-017;1120-004|1211-006;1212-002|4323-004;4323-007;4323-008;4323-011
 O|To oversee the day-to-day operational aspects of transporting goods via pipeline infrastructures, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N086:1,2,3,4,7,8,11,12,13,14;N113:5,6,13,14,19,20
 D01|Analyse route possibilities in pipeline projects|Analyse sufficient route possibilities for developing pipeline projects. Ensure that crucial elements such as environment, the features of a location, purpose, and other elements are considered. Analyse the best route possibilities while attempting to maintain a balance between budget and quality.
 D02|Test pipeline infrastructure operations|Perform tests on pipelines, such checking whether there is continuous flow of materials through them, examining for leakages, and assessing the suitability of the location of the pipeline is.
 D03|Survey sites for pipeline installation|Perform surveys of different kinds of sites, such as inland or maritime site, for the planning and construction of pipeline infrastructure.
-D04|Advise on archaeological sites|Consult geological maps and data and analyse aerial photographs; provide advice on site selection and archaeological issues.
 D05|Adhere to OHSAS 18001|Know and follow the standards of Occupational Health and Safety Management Systems. Strive to implement practices that reduce the risk of accidents in the workplace.
 D06|Perform water analysis|Collect and analyse samples of surface water and groundwater to analyse them.
 D07|Monitor work site|Regularly ensure that working conditions on site meet health and safety requirements; ensure that the proposed work will not pose a threat to the physical integrity of others.
@@ -3183,6 +3215,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Team members with a current assessment and learning plan
 =4323-011|CLR|TRAN|1324-003;1324-093|4323-020;4323-019;4323-001;4323-022|~No direct reports, guides new clerks and temporary staff
 O|To manage operations of traffic division for port authorities, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,6,8,10,12,14,20;N113:8,14,20
 D01|Manage port operations|Execute port strategy in order to gain sufficient revenue and provide optimal customer service.
 D02|Anticipate logistics requirements for port operations|Anticipate port logistics according to vessel departure and arrival. Manage workforce to carry out port activities.
 D03|Manage vessel cargo activities|Manage and oversee the safe and punctual loading and unloading of cargo from vessels in port.
@@ -3201,7 +3234,7 @@ X04|Types of maritime vessels|Various types of maritime vessels such as containe
 X05|Commodities in maritime transportation|Knowledge of the most important commodities in maritime transportation, i.e. Oil, grain, ore, coal and fertilizers, and their characteristics and subdivisions.
 X06|Physical parts of the vessel|The different physical components of the vessel and their maintenance and care effort.
 X07|Geographic areas|The detailed knowledge of a geographical area where different organizations carry out operations.
-S01|Conduct full-scale emergency plan exercises|Conduct and mobilize all efforts, support organizations, resources, and communications within the airport, to carry out prevention plan exercises in order to prepare and train airport personnel for real-life emergency situations.
+S01|Conduct full-scale emergency plan exercises|Practise the emergency plan with all teams and outside services, time each step and correct what did not work.
 S02|Apply safety management|Apply and supervise measures and regulations concerning security and safety in order to maintain a safe environment in the workplace.
 S03|Ensure public safety and security|Implement the relevant procedures, strategies and use the proper equipment to promote local or national security activities for the protection of data, people, institutions, and property.
 S04|@S1
@@ -3273,6 +3306,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-012|CLR|SUPP|1324-003;1324-007|4323-013;4323-009;4323-019;3323-010|~No direct reports, guides new clerks and temporary staff
 O|To manage shipments by rail including or excluding other transport modes, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,6,8,10,12,14,16;N113:2,10,16,20
 D01|Keep track of shipment payments|Monitor the progress of payments made for shipping products.
 D02|Resolve shipment issues|Provide solutions and settlements for all issues related to product shipment.
 D03|Negotiate logistics services
@@ -3357,6 +3391,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-013|CLR|TRAN|1324-093;1324-003|4323-018;8312-002;4323-023;7231-011|~No direct reports, guides new clerks and temporary staff
 O|To operate signals and points that help make sure trains run safely and on time, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,6,10,16;N113:2,10,14,16,20
 D01|Operate train integrated electronic control centre|Operate integrated electronic control centres where signallers apply modern-day technological operating systems and equipment to control train progression over long stretches of railway track.
 D02|Operate LED-based panel signal boxes|Work with high tech LED-based signal boxes; a signaller flips switches and pushes buttons to manipulate train movements on stretches of track up to 50 miles long.
 D03|Operate train signalling equipment|Operate train signals to indicate whether or not train drivers may proceed. Manipulate light signals or barriers. Control direction of trains by moving points.
@@ -3443,6 +3478,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-014|CLR|MAIN|3122-031;7231-009|4323-019;7231-010;4323-009;3122-012|~No direct reports, guides new clerks and temporary staff
 O|To take responsibility for the effective execution of all maintenance work control processes of vehicles for urban transport, and for the efficient and effective use of planning and scheduling of all resources to conduct maintenance activities, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,8,12,14;N113:4,10,16,18,20
 D01|Connect vehicle maintenance and operations departments|Establish communication between maintenance and operations planning departments. Ensure professional operations that meet designated schedules; ensure equipment performance and availability.
 D02|Maintain vehicle spare parts|Maintain the availability of spare parts for vehicles available in order to reduce the amount of time vehicles spend under repair.
 D03|Organize technical operating information for vehicles|Gather and process technical information documents such as vendor manuals.
@@ -3526,6 +3562,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-015|CLR|TRAN|1324-093;1324-003|4323-011;4323-016;4323-023;7231-011|~No direct reports, guides new clerks and temporary staff
 O|To coordinate ships entering or leaving port, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,6,8,10,12,14,20;N113:2,10,16,20
 D01|Measure ship tonnage|Measure ships to identify cargo hold and storage capacities.
 D02|Monitor the validity of ship certificates|Control and monitor validity of the ship's certificate and other official documents to be carried on board.
 D03|Guide ships into docks|Safely guide a ship into a dock and anchor it.
@@ -3607,6 +3644,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-016|CLR|TRAN|1324-093;1324-003|4323-019;4323-020;4323-001;4323-022|~No direct reports, guides new clerks and temporary staff
 O|To manage the performance of a vessel, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,8,10,12,14;N113:10,16,20
 D01|Calculate the amount of cargo on a vessel|Determine the weight of cargo on tanker ships and cargo vessels. Calculate the exact amount of loaded cargo or cargo to be discharged.
 D02|Manage ocean-going oil tankers|Manage lightering operations of ocean-going oil tankers and ensure that procedures throughout the operations are safe and environmentally sound.
 D03|Measure ship tonnage|Measure ships to identify cargo hold and storage capacities.
@@ -3710,6 +3748,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-017|CLR|TRAN|1324-093;1324-003|4323-023;8322-007;4323-018;7231-011|~No direct reports, guides new clerks and temporary staff
 O|To take bookings, dispatch vehicles, and are responsible for coordinating drivers while maintaining customer liaison, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,8,12,14;N113:8,10,14,18,20
 D01|Operate radio dispatch systems for taxis|Operate radio dispatching systems for taxi driving activities.
 D02|Assign taxi fares|Assign taxi fares according to the request order.
 D03|Log times of taxis|Log the time and number of each cab as they check in onto the dispatch sheet. Use mathematical and organizational skills to correctly monitor the time of cabs.
@@ -3794,6 +3833,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-018|CLR|TRAN|1324-093;1324-003|8331-003;4323-023;4323-017;7231-011|~No direct reports, guides new clerks and temporary staff
 O|To assign and manage tram vehicles and drivers for the transport of passengers, including records of distances covered and of repairs made, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,8,12,14;N113:8,10,14,18,20
 D01|Ensure steady circulation of trams|Ensure that a sufficient number of trams and lines are operational and schedules are executed as planned.
 D02|Ensure tram system power supply|Ensure that the power supply to the overhead electric wires is maintained. Report faults or malfunctions.
 D03|Operate tram system monitoring equipment|Monitor tram services, ensuring that trams are running safely and at the scheduled frequency.
@@ -3875,6 +3915,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-019|CLR|TRAN|1324-093;1324-003|4323-020;4323-011;4323-016;4323-022|~No direct reports, guides new clerks and temporary staff
 O|To manage chartered vessels' transit and performance optimizing the schedulers but also assessing the capabilities and the risks for vessels according to the different types of cargo, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,6,8,10,12,14,20;N113:10,14,16,20
 D01|Manage vessel deck operations|Know general activities carried out on a ship's deck. Understand the hierarchy of a ship's crew and the tasks performed by different roles on the deck. Plan and coordinate vessel operation and communication between vessels.
 D02|Plan procedures for cargo operations|Plan a series of logistical procedures for cargo operations staff. Ensure the implementation of plans to the original specification.
 D03|Calculate the amount of cargo on a vessel|Determine the weight of cargo on tanker ships and cargo vessels. Calculate the exact amount of loaded cargo or cargo to be discharged.
@@ -3968,6 +4009,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-020|CLR|TRAN|1324-003;1324-093|4323-011;4323-019;4323-016;3257-011|~No direct reports, guides new clerks and temporary staff
 O|To manage the movements of a vessel in ports and waterways, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,6,8,10,12,14,20;N113:8,14,20
 D01|Match vessels to shipping routes|Understand how particular types of ships are transport different kinds of cargo and operate on different shipping routes. Know the current maritime routes to plan and schedule the arrival and departure of ships from ports.
 D02|Verify qualifications of water transport crew|Verify the qualifications of a ship's crew and officers, in accordance with the regulatory requirements. Define whether passengers or cargo are being transported.
 D03|Coordinate the itineraries of vessels|Develop, manage, and coordinate the itinerary of vessels worldwide together with other stakeholders.
@@ -4055,6 +4097,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-021|CLR|TRAN|1324-093;1324-003|4323-013;4323-020;4323-019;7231-011|~No direct reports, guides new clerks and temporary staff
 O|To take responsibility for the operations of a bridge, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,6,10,20;N113:2,6,8,14,18
 D01|Restrict bridge traffic|Following investigations, restrict the operation of traffic over a bridge depending on its present condition or state of repair.
 D02|Interpret traffic signals|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety. Interpret traffic signals and act accordingly.
 D03|Handle incidents|Handle incidents, such as accidents, emergencies or theft in a appropriate manner according to the organization's policies and regulations.
@@ -4131,6 +4174,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-022|CLR|TRAN|1324-093;1324-003|4323-017;4321-009;4323-006;3257-011|~No direct reports, guides new clerks and temporary staff
 O|To organize loading and delivery of goods, so that drivers, warehouses, customers and port or rail staff get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:4,8,14,16,20;N113:8,14,16,18,20
 D01|Plan loads and dock times
 D02|Check loading against orders
 D03|Issue delivery papers and seals
@@ -4141,7 +4185,6 @@ D07|Arrange for necessary repairs to restore service and schedules
 D08|Read maps
 D09|Communicate by telephone
 D10|Communicate verbal instructions
-X01|Road traffic laws|The rule governing the circulation of vehicles, such as national traffic codes and the rules of the road.
 X02|Data protection|The principles, ethical issues, regulations and protocols of data protection.
 X03|Geographic areas|The detailed knowledge of a geographical area where different organizations carry out operations.
 X04|Vehicle cargo capacity|The capacity and the limits of the commissioned vehicle in terms of weight, type of cargo it can handle, and other cargo loading specifications.
@@ -4217,6 +4260,7 @@ K06|Feedback from drivers, warehouses, customers and port or rail staff
 K07|Own assessment and learning plan kept current
 =4323-023|CLR|TRAN|1324-093;1324-003|4323-017;4323-018;4323-002;4323-022|~No direct reports, guides new clerks and temporary staff
 O|To assign vehicles and drivers, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N086:2,4,6,8,10;N113:8,10,12,14,18
 D01|Assign vehicles and drivers
 D02|Track trips, fuel and servicing
 D03|Act on breakdowns and delays

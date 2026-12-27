@@ -10,7 +10,7 @@ import { parseProfiles, type RoleProfile } from '../src/shared/roleProfile';
 //   backend/roleCatalog/profiles/{category}.txt                where they start, in GitHub
 //   hr_role_profiles/{subcategory}                             what everybody uses, one document for each subcategory
 //   hr_role_catalog/{category}.levels                          level and classification of each role, for lists and filters
-//   organizations/{org}/hr_role_profiles/{own role}            profile of a role that an organization added itself
+//   organizations/{org}/hr_role_profiles/{role}                profile of an organization's own role, or its own copy of a standard role or industry version
 //
 // The same rule as for the roles: a GitHub release adds what is new and never overwrites a change of MEMS Admin.
 // ---------------------------------------------------------------------------
@@ -20,7 +20,7 @@ export interface StoredProfile extends RoleProfile { base: string; edited: boole
 export type Levels = Record<string, [string, string]>;
 export const profilePath = (sub: string) => `hr_role_profiles/${sub}`;
 export const ownProfilePath = (orgId: string, code: string) => `organizations/${orgId}/hr_role_profiles/${code}`;
-export const bare = (p: RoleProfile): RoleProfile => ({ level: p.level, cls: p.cls, objective: p.objective, parts: Object.fromEntries(Object.keys(p.parts).sort().map((k) => [k, p.parts[k]])), up: p.up, peer: p.peer, down: p.down, ...(p.words ? { words: p.words } : {}), ...(p.guides ? { guides: p.guides } : {}), ...(p.last ? { last: p.last } : {}) });
+export const bare = (p: RoleProfile): RoleProfile => ({ level: p.level, cls: p.cls, objective: p.objective, parts: Object.fromEntries(Object.keys(p.parts).sort().map((k) => [k, p.parts[k]])), up: p.up, peer: p.peer, down: p.down, ...(p.skills ? { skills: p.skills } : {}), ...(p.words ? { words: p.words } : {}), ...(p.guides ? { guides: p.guides } : {}), ...(p.last ? { last: p.last } : {}) });
 export const stamp = (p: RoleProfile) => createHash('sha256').update(JSON.stringify(bare(p))).digest('hex').slice(0, 12);
 
 export const profileText = (cat: string) => readFileSync(new URL(`./roleCatalog/profiles/${cat}.txt`, import.meta.url), 'utf8');

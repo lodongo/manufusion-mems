@@ -1,5 +1,6 @@
 =6210-001|EXE|AGRI|1311-002|6210-004;8341-001;6210-002;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To take responsibility for the protection and conservation of natural resources, particularly in regards to forests and woodlands, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,16,20;N091:2,4,6,10,12,14,18,20
 D01|Monitor forest health|Monitor forest health to make sure all necessary actions are taken by the forestry workers team.
 D02|Enforce park rules|Enforce environmental laws and rules related to forest management. Forest rangers enforce local, state and national regulations as applied to forest usage and wildlife conservation. They perform safety inspections on campsites and investigate complaints.
 D03|Oversee park land use|Supervise the development of the land, such as camping sites or places of interest. Oversee the management of natural lands of different types.
@@ -89,6 +90,7 @@ K06|Feedback from foresters, sawmills and communities
 K07|Own assessment and learning plan kept current
 =6210-002|EXE|AGRI|1311-002|6210-004;6210-001;6210-003;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To make charcoal from wood, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N091:2,4,6,8,10
 D01|Stack and cover the kiln
 D02|Control burning for good charcoal
 D03|Use only permitted wood and replant
@@ -166,6 +168,7 @@ K06|Feedback from foresters, sawmills and communities
 K07|Own assessment and learning plan kept current
 =6210-003|EXE|AGRI|1311-002|6210-004;6113-006;6210-002;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To raise tree seedlings, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N091:2,4,6,8,12
 D01|Collect and sow tree seed
 D02|Water, shade and harden seedlings
 D03|Record species and losses
@@ -254,6 +257,7 @@ K06|Feedback from foresters, sawmills and communities
 K07|Own assessment and learning plan kept current
 =6210-004|EXE|AGRI|1311-002|6210-003;6113-006;6210-002;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To cut and prepare trees, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,18;N091:2,4,6,8,12
 D01|Fell and trim marked trees
 D02|Cut logs to length
 D03|Load and stack timber
@@ -341,6 +345,7 @@ K06|Feedback from foresters, sawmills and communities
 K07|Own assessment and learning plan kept current
 =6221-001|EXE|AGRI|3142-003;1312-003|6221-011;6221-006;6221-009;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To operate in the production of aquatic organisms in water-based (freshwater, brackish water, salt water) on-growing processes in cages, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,18,20;N090:2,4,6,8,12,14,18,20
 D01|Maintain aquaculture cage equipment|Ensure maintenance of aquaculture cage equipment, by carrying out tasks such as cleaning floats and arranging ropes in cages.
 D02|Control aquatic production environment|Assess the impact of biological conditions such as algae and fouling organisms by managing water intakes, catchments and oxygen use.
 D03|Supervise cage net systems|Supervise cage net changing and net repairs. Maintain and clean floats and mooring ropes.
@@ -432,6 +437,7 @@ K06|Feedback from site managers, veterinarians and buyers
 K07|Own assessment and learning plan kept current
 =6221-002|EXE|AGRI|3142-003;1312-001|6221-001;6221-011;6221-006;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To operate the harvesting process of aquatic organisms' production, managing the complex equipment and machinery used in the harvesting of specific cultured species, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N090:2,4,6,8,10,12,14,18
 D01|Maintain fish harvesting equipment|Clean and store fish harvesting equipment after use.
 D02|Operate fish capture equipment|Operate fish capture equipment, for grading, sampling or harvesting purposes.
 D03|Control aquatic production environment|Assess the impact of biological conditions such as algae and fouling organisms by managing water intakes, catchments and oxygen use.
@@ -526,6 +532,7 @@ K06|Feedback from site managers, veterinarians and buyers
 K07|Own assessment and learning plan kept current
 =6221-003|MGT|AGRI|1219-017;1120-007|1312-003;1312-001;2132-003|6221-004;6221-005
 O|To plan, direct, and coordinate the production in large-scale aquaculture operations to breed fish and shellfish, developing aquaculture breeding strategies using various types of spawning techniques, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N079:1,2,13,14,17,18;N090:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Develop aquaculture hatchery business plan|Develop and implement an aquaculture hatchery business plan.
 D02|Induce spawning and fertilization on aquaculture species|Induce spawning using appropriate techniques for specific cultured species of fish, molluscs, crustaceans or others. Determine sexual maturity of broodstock, using appropriate techniques as indicated for cultured species of fish, molluscs and crustaceans. Control broodstock sexual cycle.
 D03|Plan aquatic resources feeding regimes|Make the appropriate operations to ensure aquatic resources for feeding regimes, taking into consideration farming constraints:set up fish feeding regimes, check animal feeding behaviour and operate computerized feed systems.
@@ -623,6 +630,7 @@ K06|Feedback from site managers, veterinarians and buyers
 K07|Team members with a current assessment and learning plan
 =6221-004|EXE|AGRI|6221-003;3142-003|6221-005;6221-009;6221-010;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To operate and control all aspects of the hatchery production processes, from broodstock management to pregrowing juveniles, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N090:2,4,6,8,12,14,18,20
 D01|Carry out hatchery production processes|Collect naturally spawned fish eggs, eliminate egg adhesiveness, incubate eggs until hatching, hatch and maintain newly born larvae, monitor larvae status, carry out early feeding and rearing techniques of the cultured species.
 D02|Operate hatchery recirculation system|Efficiently operate a hatchery recirculation system for specified aquatic organisms.
 D03|Culture aquaculture hatchery stocks|Use appropriate implements to collect shellfish spat.
@@ -712,6 +720,7 @@ K06|Feedback from site managers, veterinarians and buyers
 K07|Own assessment and learning plan kept current
 =6221-005|EXE|AGRI|3142-003;6221-003|6221-004;6221-007;6221-009;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To follow hygienic practices in fishery operations and maintain hatchery equipment, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N090:2,4,6,8,12,14,18,20
 D01|Carry out hatchery production processes|Collect naturally spawned fish eggs, eliminate egg adhesiveness, incubate eggs until hatching, hatch and maintain newly born larvae, monitor larvae status, carry out early feeding and rearing techniques of the cultured species.
 D02|Culture aquaculture hatchery stocks|Use appropriate implements to collect shellfish spat.
 D03|Maintain hatchery equipment|Make minor repairs to hatchery equipment as required.
@@ -803,6 +812,7 @@ K06|Feedback from site managers, veterinarians and buyers
 K07|Own assessment and learning plan kept current
 =6221-006|EXE|AGRI|3142-003;1312-002|6221-007;6221-011;6221-001;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To operate in aquatic organisms' production, specializing in the husbandry of ongrowing culture processes, especially in feeding and stock management, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,18;N090:2,4,6,8,12,14,18,20
 D01|Monitor aquaculture feeding behaviour|Monitor aquaculture feeding behaviour of farm animals. Collect information on the growth of the animals, and forecast future growth. Assess biomass taking mortality into account.
 D02|Control aquatic production environment|Assess the impact of biological conditions such as algae and fouling organisms by managing water intakes, catchments and oxygen use.
 D03|Use aquaculture heavy equipment|Perform manual operations such as manually lift, transfer position and set down a load. Operate lifting gear such as winch, sea crane, telescopic loader, and forklift.
@@ -898,6 +908,7 @@ K06|Feedback from site managers, veterinarians and buyers
 K07|Own assessment and learning plan kept current
 =6221-007|EXE|AGRI|3142-003;1312-003|6221-006;6221-005;6221-009;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To measure the impact of specific aquaculture activity and maintain aquaculture ponds, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,16,18;N090:2,4,6,8,12,14,18,20
 D01|Maintain aquaculture ponds|Clean equipment and treatment tools. Drain and clean aquaculture ponds using brushes, chemicals, and water. Prepare holding containers for fish and change the nets.
 D02|Clean aquaculture stock units|Clean and disinfect equipment and treatment systems, as well as holding units such as tanks.
 D03|Use aquaculture heavy equipment|Perform manual operations such as manually lift, transfer position and set down a load. Operate lifting gear such as winch, sea crane, telescopic loader, and forklift.
@@ -989,6 +1000,7 @@ K06|Feedback from site managers, veterinarians and buyers
 K07|Own assessment and learning plan kept current
 =6221-008|SUV|AGRI|1312-003;6130-001|3142-003|9216-001;6221-012;6221-001;6221-010
 O|To carry out and supervise the mooring of cages in stable stations, drifting cages or even self-propelled and semi-submerged cages, so that each shift or job ends on plan, on cost and without harm.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,3,4,15,16,17,18,19,20;N090:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Set up aquaculture cage mooring system|Set up aquaculture cage mooring system in accordance with plans.
 D02|Perform small vessel navigation|Perform navigation of the vessel. Keep up to date nautical publications for safe navigation. Determine the vessel's position and trace the tracks properly to ensure safety.
 D03|Work in inclement conditions|Work outdoors in hot or cold circumstances.
@@ -1084,6 +1096,7 @@ K06|Feedback from site managers, veterinarians and buyers
 K07|Team members with a current assessment and learning plan
 =6221-009|EXE|AGRI|3142-003;1312-003|6221-004;6221-005;6221-001;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To operate in aquatic organisms' production, serving site managers, veterinarians and buyers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N090:2,4,6,8,12,14,18,20
 D01|Maintain the production of juveniles at the nursery stage|Maintain the production of juveniles at the nursery stage using advanced high density production techniques.
 D02|Control aquatic production environment|Assess the impact of biological conditions such as algae and fouling organisms by managing water intakes, catchments and oxygen use.
 D03|Handle larval weaning process|Carry out actions to raise species, such as gradually shift the nutrition of babies from live prey to dry substances.
@@ -1179,6 +1192,7 @@ K06|Feedback from site managers, veterinarians and buyers
 K07|Own assessment and learning plan kept current
 =6221-010|EXE|AGRI|3142-003;2132-003|6221-011;6221-009;6221-001;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To operate and control the production processes of aquatic organisms in land-based recirculation systems, which utilize water re-use processes and the operation of pumping, aerating, heating, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,20;N090:2,4,6,8,12,14,18,20
 D01|Operate hatchery recirculation system|Efficiently operate a hatchery recirculation system for specified aquatic organisms.
 D02|Maintain specified water characteristics|Turn valves and place baffles in troughs to adjust the volume, depth, discharge, and temperature of water as specified.
 D03|Perform water chemistry analysis|Perform water chemistry analysis to identify and quantify the chemical components and properties of water samples.
@@ -1273,6 +1287,7 @@ K06|Feedback from site managers, veterinarians and buyers
 K07|Own assessment and learning plan kept current
 =6221-011|EXE|AGRI|3142-003;1312-003|6221-001;6221-006;6221-002;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To coordinate and supervise activities on fattening aquaculture organisms in suspended systems (floating or submerged structures), to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,16,18;N090:2,4,6,8,12,14,18,20
 D01|Carry out maintenance of aquaculture equipment|Maintain aquaculture equipment and identify equipment needs. Carry out routine maintenance and minor repairs as needed.
 D02|Monitor aquaculture feeding behaviour|Monitor aquaculture feeding behaviour of farm animals. Collect information on the growth of the animals, and forecast future growth. Assess biomass taking mortality into account.
 D03|Organize shellfish depuration|Plan and monitor cleaning of shellfish from impurities.
@@ -1363,6 +1378,7 @@ K06|Feedback from site managers, veterinarians and buyers
 K07|Own assessment and learning plan kept current
 =6221-012|EXE|AGRI|3142-003;1312-003|6221-013;6221-001;6221-009;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To raise fish and other water life, serving site managers, veterinarians and buyers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N090:2,4,6,8,12,14,16,20
 D01|Stock ponds, tanks or cages
 D02|Feed and test water
 D03|Harvest, grade and ice fish
@@ -1450,6 +1466,7 @@ K06|Feedback from site managers, veterinarians and buyers
 K07|Own assessment and learning plan kept current
 =6221-013|EXE|AGRI|3142-003;1312-003|6221-012;6111-003;6111-004;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To grow seaweed, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N090:2,6,8,12,14,20
 D01|Tie and place seaweed lines
 D02|Remove weeds and grazing fish
 D03|Harvest, dry and bale
@@ -1526,6 +1543,7 @@ K06|Feedback from site managers, veterinarians and buyers
 K07|Own assessment and learning plan kept current
 =6222-001|EXE|AGRI|6223-003;6223-002|6222-002;6223-001;6224-001;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To operate small boats inshore and near the coast only, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,18,20;N090:2,4,6,8,12,14,18,20;N112:2,8,10,14,20
 D01|Operate ship propulsion system|Perform start-up and subsequent observation of the working parameters of the ship's propulsion system. Check the operating parameters of electric generators in the switchboard, power sources and electrical and electronic equipment and navigation lights.
 D02|Manage cargo handling|Manage safely the mechanical elements in the loading and unloading of cargo and stores. Organize stowing and unstowing of products to guarantee the stability of the vessel.
 D03|Evaluate schools of fish|Interpret the information provided by electronic equipment and other aid about fisheries to evaluate the characteristics of a school of fish.
@@ -1623,6 +1641,7 @@ K06|Feedback from crew, fish buyers and fisheries officers
 K07|Own assessment and learning plan kept current
 =6222-002|EXE|AGRI|6223-003;6223-002|6340-001;6222-001;6221-012;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To catch fish in lakes, rivers and near the coast, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,20;N090:2,6,8,10,12,14,20;N112:6,12,20
 D01|Set nets, lines and traps
 D02|Land and ice the catch
 D03|Repair boat and gear
@@ -1709,6 +1728,7 @@ K06|Feedback from crew, fish buyers and fisheries officers
 K07|Own assessment and learning plan kept current
 =6223-001|EXE|AGRI|6223-003;6223-002|6222-001;6222-002;6221-012;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To operate on board fishing vessels to catch deep-sea fish for sale or delivery, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18,20;N090:2,4,6,8,10,12,14,20;N112:2,8,14,18,20
 D01|Operate fishing equipment machinery|Set up and operate machinery to form fishing equipment or accesories such as rods, hooks and lines.
 D02|Operate fish capture equipment|Operate fish capture equipment, for grading, sampling or harvesting purposes.
 D03|Follow hygienic practices in fishery operations|Comply with the right regulations and practices for hygienically handling fishery related tasks and responsibilities in fishery operations.
@@ -1793,6 +1813,7 @@ K06|Feedback from crew, port agents and fisheries inspectors
 K07|Own assessment and learning plan kept current
 =6223-002|MGT|AGRI|1219-017;1120-007|1211-006;1212-002|6223-003;6222-001;6223-001;6222-002
 O|To plan, manage and execute the activities of fishing vessels inshore, coastal and offshore waters, building a capable team and steady improvement.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N079:17,18;N090:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20;N112:1,2,7,8,9,10,11,12,13,14,15,16,19,20
 D01|Apply fishing maneuvres|Run shooting and hauling gear operations for its optimal performance, complying with the regulations for a responsible fish and with the security measures.
 D02|Support vessel manoeuvres|Participate in manoeuvres at port: berthing, anchoring and other mooring operations. Contribute to a safe navigational watch.
 D03|Assess stability of vessels|Assess the two kinds of stability of vessels, namely transversal and longitudinal.
@@ -1895,6 +1916,7 @@ K06|Feedback from crew, port agents and fisheries inspectors
 K07|Team members with a current assessment and learning plan
 =6223-003|SUV|AGRI|6223-002;1219-017|3122-033;3122-031|6222-001;6223-001;6222-002
 O|To operate fishing vessels in coastal waters performing operations at the deck and engine, leading a safe, skilled and motivated team.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,13,14,17,18,19,20;N090:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N112:1,2,7,8,9,10,13,14,15,16,17,18,19,20
 D01|Operate ship rescue machinery|Operate rescue boats and survival craft. Launch the boats as required and operate their equipment. Take care of survivors and survival craft after abandoning ship.
 D02|Coordinate fish handling operations|Organize fish handling operations to avoid fish products deterioration. Check the cleanliness of the deck and fishing hole before loading and manipulation. Control that the headless, gutted, washed and sorted, if applicable, is performed taking into account health hygiene regulations.
 D03|Operate ship propulsion system|Perform start-up and subsequent observation of the working parameters of the ship's propulsion system. Check the operating parameters of electric generators in the switchboard, power sources and electrical and electronic equipment and navigation lights.
@@ -1997,6 +2019,7 @@ K06|Feedback from crew, port agents and fisheries inspectors
 K07|Team members with a current assessment and learning plan
 =6224-001|EXE|AGRI|~Wildlife authority that issues the licence;6130-001|6340-002;6129-001;6340-003;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To track and pursue animals with the intention of trapping or killing them, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18,20;N091:2,4,6,8,10
 D01|Hunt animals|Hunt animal wildlife and birds. Track, pursue and kill the animal in a humane way, according to animal and environmental legislations. Use weapons such as hunting rifles, crossbows or trapping devices to kill or trap the hunted animal.
 D02|Trap animals|Use devices such as animal traps to catch or kill wildlife. Trap the animals for the purpose of gaining food or animal products, pest control or wildlife management.
 D03|Manage game management plans|Develop, manage and monitor a game management plan to ensure that there is enough game such as deer, pheasant, partridge and grouse.

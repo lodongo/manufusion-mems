@@ -1,5 +1,6 @@
 =0210-001|SUV|DEFE|0110-003;0110-008|0210-002;0110-002;0110-010|0210-003;0210-004;0310-003
 O|To supervise sections of soldiers and perform instruction duties, turning plans into dependable daily results through people.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:1,2,5,6,7,8,11,12,17,18;N025:7,8,15,16;N027:1,2,3,4,5,6,7,8,9,10,11,12,17,18;N028:11,12;N079:1,2,17,18;N127:1,2,3,4,9,10,11,12,19,20;N128:1,2,7,8,9,10,11,12,17,18,19,20
 D01|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
 D02|Monitor military equipment use|Monitor the use by military staff of specific military equipment to ensure that no unauthorized personnel gains access to specific types of equipment, that everyone handles the equipment according to regulations, and that it is only used in appropriate circumstances.
 D03|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
@@ -89,6 +90,7 @@ K06|Feedback from section members and platoon officers
 K07|Team members with a current assessment and learning plan
 =0210-002|SUV|DEFE|0110-003;0110-008|0210-001;0210-006;0210-005|0210-003;0210-004
 O|To command squads as a second in command, turning plans into dependable daily results through people.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:1,2,5,6,7,8,11,12,17,18;N025:7,8,15,16;N027:1,2,3,4,5,6,7,8,9,10,11,12,17,18;N028:11,12;N079:1,2,17,18;N127:1,2,3,4,11,12,15,16,19,20;N128:11,12,15,16,17,18
 D01|Monitor military equipment use|Monitor the use by military staff of specific military equipment to ensure that no unauthorized personnel gains access to specific types of equipment, that everyone handles the equipment according to regulations, and that it is only used in appropriate circumstances.
 D02|Train military troops|Train military troops or people in training to join the force in drill, combat techniques, weaponry, regulations, operation procedures, camouflage, and other military practices.
 D03|Advise superiors on military operations|Advise on the strategic decisions made by superiors on deployment, mission tactics, resource allocation or other military operation specifics, to help superiors reach a better decision and to provide them with any relevant information for a military operation or functioning of the military organizations in general.
@@ -176,6 +178,7 @@ K06|Feedback from section members and platoon officers
 K07|Team members with a current assessment and learning plan
 =0210-003|EXE|DEFE|0210-006;0110-001|0210-004;0310-003;0310-010;0310-013|~No direct reports, guides helpers and new staff on the job
 O|To operate in specialized missions such as counter terrorism missions, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N024:4;N025:6;N027:4,18;N079:2;N127:2,4,12,14,20;N128:8,10,14,18,20
 D01|Identify terrorism threats|Identify the possibility of terrorism activities posing threats and danger in a specific area by monitoring activities of potentially dangerous groups of people, assessing risks in different areas, and gathering intelligence.
 D02|Perform covert investigations|Perform investigative duties in a manner which ensures the private and covert nature of the operation, and that the investigator is not discovered by any parties which may negatively influence the investigation.
 D03|Develop investigation strategy|Develop strategies used in an investigation to gather information and intelligence in the most productive way, compliant with legislation, ensuring that the strategy is adapted to each individual case in order to obtain intelligence as efficiently and quickly as possible.
@@ -263,6 +266,7 @@ K06|Feedback from section members and platoon officers
 K07|Own assessment and learning plan kept current
 =0210-004|EXE|DEFE|0210-006;0210-005|0210-003;0310-005;0110-018;0310-012|~No direct reports, guides helpers and new staff on the job
 O|To perform strategic duties, such as making tactical decisions, detecting and identifying potential threats, and locating targets and objectives, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N024:4;N025:16;N027:4,18;N079:2;N127:2,4,10,12,20;N128:10,12,18
 D01|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
 D02|Ensure information security|Ensure that the information gathered during surveillance or investigations remains in the hands of those authorized to receive and use it, and does not fall into enemy or otherwise non-authorized individuals' hands.
 D03|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
@@ -349,6 +353,7 @@ K06|Feedback from section members and platoon officers
 K07|Own assessment and learning plan kept current
 =0210-005|SUV|DEFE|0110-003;0110-008|0210-002;0210-006;0210-007|0310-011;0310-003;0210-004
 O|To keep discipline, training and standards of a military unit, turning plans into dependable daily results through people.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:1,2,5,6,7,8,11,12,17,18;N025:1,2,7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N127:1,2,3,4,5,6,7,8,9,10;N128:5,6,15,16,17,18
 D01|Uphold discipline, dress and drill of the unit
 D02|Advise the commanding officer on soldiers' matters
 D03|Oversee training of non-commissioned officers
@@ -429,6 +434,7 @@ K06|Feedback from section members and platoon officers
 K07|Team members with a current assessment and learning plan
 =0210-006|SUV|DEFE|0110-003;0110-008|0210-002;0210-005;0210-007|0210-003;0210-004;0310-006;0310-015
 O|To lead a section and support the platoon commander, so that each shift or job ends on plan, on cost and without harm.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,15,16,17,18;N025:1,2,7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N127:3,4,9,10,11,12,15,16,19,20;N128:3,4,5,6,17,18
 D01|Lead a section in training and on operations
 D02|Check weapons, kit and vehicles of the section
 D03|Support the platoon commander with plans and reports
@@ -512,6 +518,7 @@ K06|Feedback from section members and platoon officers
 K07|Team members with a current assessment and learning plan
 =0210-007|SUV|DEFE|0110-003;0110-008|0210-002;0210-005;0210-006|0310-009;0210-003
 O|To supervise sailors and technical work aboard naval ships, leading a safe, skilled and motivated team.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8,13,14;N027:1,2,3,4,5,6,7,8,9,10,11,12,15,16;N028:11,12;N079:1,2,17,18;N127:1,2,3,4,5,6,7,8,9,10;N128:7,8,15,16,17,18
 D01|Supervise sailors in deck, engine or weapon work
 D02|Train sailors for drills and watches
 D03|Check maintenance records of assigned equipment

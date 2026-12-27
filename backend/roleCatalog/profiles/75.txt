@@ -1,5 +1,6 @@
 =7511-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7511-002;7511-003;7511-006;3322-004|9329-005
 O|To order, inspect and buy meat to prepare it and sell it as consumable meat products, to the agreed standard, quantity and time.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,12,14,18,20;N079:2,4,6,12
 D01|Prepare specialized meat products|Prepare specialized meat products, minced meat, salt-cured meat, smoked meat, and other meat preparations such as pickled meat, sausages, crumbed meat, veal olive, and chipolata.
 D02|Handle knives for cutting activities|Use various types of knives and cutters used in the cutting, deboning and slaughtering process. Use techniques for the usage of the knives. Selects the right knives for the job at hand.
 D03|Operate meat processing equipment|Operate meat processing equipment for meat preparations and prepared meat products.
@@ -98,6 +99,7 @@ K06|Feedback from customers, inspectors and cold store staff
 K07|Own assessment and learning plan kept current
 =7511-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7511-001;7511-003;7511-009;3322-004|9329-005
 O|To order, inspect and buy meat to prepare it and sell it as consumable meat products in accordance with Islamic practices, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,6,8,12,14,18,20;N079:2,4,12,18
 D01|Prepare specialized meat products|Prepare specialized meat products, minced meat, salt-cured meat, smoked meat, and other meat preparations such as pickled meat, sausages, crumbed meat, veal olive, and chipolata.
 D02|Grind meat|Use various types of machinery to grind animal parts into minced meat. Avoid the inclusion of bone splinters in the product. Maintain the meat grinding machine.
 D03|Tend meat packaging machine|Use machinery to package meat products under modified atmosphere, extending its shelf life.
@@ -191,6 +193,7 @@ K06|Feedback from customers, inspectors and cold store staff
 K07|Own assessment and learning plan kept current
 =7511-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7511-001;7511-002;7511-006;3322-004|9329-005
 O|To order, inspect and buy meat to prepare it and sell it as consumable meat products in accordance with Jewish practices, to the agreed standard, quantity and time.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,12,14,18,20;N079:2,4,12
 D01|Prepare specialized meat products|Prepare specialized meat products, minced meat, salt-cured meat, smoked meat, and other meat preparations such as pickled meat, sausages, crumbed meat, veal olive, and chipolata.
 D02|Operate meat processing equipment|Operate meat processing equipment for meat preparations and prepared meat products.
 D03|Tend meat packaging machine|Use machinery to package meat products under modified atmosphere, extending its shelf life.
@@ -283,6 +286,7 @@ K06|Feedback from customers, inspectors and cold store staff
 K07|Own assessment and learning plan kept current
 =7511-004|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7511-005;7511-007;7511-011;7543-029|9329-005
 O|To realize the preparation of fish and shellfish according to hygiene, food safety and trade regulations, serving customers, inspectors and cold store staff reliably and with respect.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,12,14,20;N079:2,4,8,18
 D01|Operate fish processing equipment|Operate equipment for canning, drying, freezing, smoking, high pressure processing of fish, or other types of processing of fish following established procedures.
 D02|Package fish|Package fish in specified containers and compartments after preparing and trimming the fish. Prepare the fish to be shipped, and further treated in the supply chain.
 D03|Slice fish|Cut fish or fish parts into fillets and smaller pieces.
@@ -374,6 +378,7 @@ K06|Feedback from customers, inspectors and cold store staff
 K07|Own assessment and learning plan kept current
 =7511-005|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7511-004;7511-011;7511-006;7543-029|9329-005
 O|To cut off fish heads and remove organs from the body for fish and seafood production, meeting the needs of customers and colleagues on time.
+*|M004:2;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,6,8,14,18,20;N079:2,4,18
 D01|Remove parts of fish|Remove guts, heads and tails for fish and seafood production.
 D02|Slice fish|Cut fish or fish parts into fillets and smaller pieces.
 D03|Package fish|Package fish in specified containers and compartments after preparing and trimming the fish. Prepare the fish to be shipped, and further treated in the supply chain.
@@ -461,6 +466,7 @@ K06|Feedback from customers, inspectors and cold store staff
 K07|Own assessment and learning plan kept current
 =7511-006|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7511-001;7511-008;7511-007;3322-004|9329-005
 O|To cut carcasses of animals into large and smaller parts for further processing, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,12,14,16,18,20;N079:2,4,8,12
 D01|Sort cut parts of carcasses inside cooling compartments|Place the different parts of the carcass resulting from deboning and cutting in cooling rooms. Sort the body parts and follow classifications codes according to the type of meat, part of the carcass, and other considerations in specified containers.
 D02|Weigh parts of animal carcasses|Weigh the prepared parts of meat after cutting and deboning them for the next process in the manufacturing of meat products or for direct selling. Tag containers for weight and contents.
 D03|Tend meat processing production machines|Operate production equipment and tools to process meat and meat products.
@@ -551,6 +557,7 @@ K06|Feedback from customers, inspectors and cold store staff
 K07|Own assessment and learning plan kept current
 =7511-007|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7511-006;7511-001;7511-003;3322-004|9329-005
 O|To prepare fresh meat with ingredients such as spices, herbs or additives in order to make ready-for-sale meat preparations, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:4,8,12,14,16,20;N079:2,12,14,18
 D01|Prepare meat for sale|Prepare meat for sale or cooking which comprise the seasoning, larding, or marinating of the meat, but not the actual cooking.
 D02|Operate meat processing equipment|Operate meat processing equipment for meat preparations and prepared meat products.
 D03|Grind meat|Use various types of machinery to grind animal parts into minced meat. Avoid the inclusion of bone splinters in the product. Maintain the meat grinding machine.
@@ -642,6 +649,7 @@ K06|Feedback from customers, inspectors and cold store staff
 K07|Own assessment and learning plan kept current
 =7511-008|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7511-010;7511-009;7511-001;7543-029|9329-005
 O|To slaughter animals and process carcasses for further processing and distribution, to the agreed standard, quantity and time.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,12,14,16,18,20;N079:2,6,12
 D01|Slaughter animals|Kill animals, usually domestic livestock, for food. Protect animal welfare at slaughter by minimizing the pain, distress or suffering of animals at the time of killing. Follow relevant regulations and comply with religious and cultural practices.
 D02|Inspect animal carcasses|Inspect the animal carcasses for non conformities such abscesses or contamination, and correct them if possible. Takes samples for laboratory inspection. Makes registrations of non-conformities and/or findings.
 D03|Stun animals|Stun animals for slaughter according to the type of animals, and following regulations regarding animal welfare. Strive to minimize the incidence of consciousness recovery within time limits.
@@ -734,6 +742,7 @@ K06|Feedback from customers, inspectors and cold store staff
 K07|Own assessment and learning plan kept current
 =7511-009|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7511-008;7511-010;7511-002;4321-007|9329-005
 O|To slaughter animals and process carcasses of halal meat from cows and chickens for further processing and distribution, meeting the needs of customers and colleagues on time.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,12,14,16,18,20;N079:2,4,6
 D01|Slaughter animals by Islamic law|Say the blessing, cut with one stroke of a sharp knife and let the blood drain fully.
 D02|Inspect animal carcasses|Inspect the animal carcasses for non conformities such abscesses or contamination, and correct them if possible. Takes samples for laboratory inspection. Makes registrations of non-conformities and/or findings.
 D03|Handle meat processing equipment in cooling rooms|Push and put carcasses in and out the cooling room as specified. Use equipment specific to this room to handle meat and meat products.
@@ -825,6 +834,7 @@ K06|Feedback from customers, inspectors and cold store staff
 K07|Own assessment and learning plan kept current
 =7511-010|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7511-008;7511-009;7511-006;3322-004|9329-005
 O|To slaughter animals and process carcasses of kosher meat for further processing and distribution, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,12,14,16,18,20;N079:2,4,6
 D01|Slaughter and inspect animals by Jewish law|Check the knife for the smallest notch, cut without pause and examine the lungs.
 D02|Handle meat processing equipment in cooling rooms|Push and put carcasses in and out the cooling room as specified. Use equipment specific to this room to handle meat and meat products.
 D03|Split animal carcasses|Separate animal carcasses and organs into larger subsections such as head and limbs, debone and cut them.
@@ -917,6 +927,7 @@ K06|Feedback from customers, inspectors and cold store staff
 K07|Own assessment and learning plan kept current
 =7511-011|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7511-005;7511-004;7511-001;7543-029|9329-005
 O|To clean and prepare fish, right the first time, with little waste and no harm to people.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:4,12,14,20;N079:2,4,6
 D01|Scale, gut and fillet fish
 D02|Ice, smoke or freeze
 D03|Keep hygiene and waste rules
@@ -1000,6 +1011,7 @@ K06|Feedback from customers, inspectors and cold store staff
 K07|Own assessment and learning plan kept current
 =7512-001|EXE|CRAF|3434-002;3434-004|7512-005;7512-003;7512-004;7543-029|9329-005
 O|To make a wide range of breads, pastries, and other baked goods, to the agreed standard, quantity and time.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,12,14,18,20;N079:2,4;N115:4,8,14,18
 D01|Bake goods|Perform all tasks for baking such as oven preparation and product loading, until the baked goods are discharged from it.
 D02|Administer lactic ferment cultures to manufacturing products|Add specified quantity of lactic ferment cultures to food preparations such as pasteurized milk to obtain starter for sour dairy products, such as buttermilk, cheese, and sour cream. Also, to dough making in bakery.
 D03|Mould doughs|Operate moulding by crafting or using different equipment to have a certain shape of doughs.
@@ -1098,6 +1110,7 @@ K06|Feedback from shops, serving staff and customers
 K07|Own assessment and learning plan kept current
 =7512-002|EXE|CRAF|3434-002;3434-004|7512-003;7512-005;7512-001;3322-004|9329-005
 O|To make confectionery products with chocolate, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,6,8,12,14,18,20;N079:2,4;N115:4,8,14
 D01|Produce confectionery from chocolate|Produce different kinds of confectionery from chocolate mass.
 D02|Sculpt chocolate|Use moulds and pieces of chocolate to create three-dimensional artwork and decorate the piece with designs in chocolate.
 D03|Manufacturing of confectionery|Managing the development and production of bakers' confectionery, also called flour confections, including pastries, cakes, and similar baked goods.
@@ -1191,6 +1204,7 @@ K06|Feedback from shops, serving staff and customers
 K07|Own assessment and learning plan kept current
 =7512-003|EXE|CRAF|3434-002;3434-004|7512-001;7512-005;7512-002;7543-029|9329-005
 O|To make a varied range of cakes, candies and other confectionery items for industrial purposes or for direct selling, right the first time, with little waste and no harm to people.
+*|M004:2;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,12,14,18,20;N079:2,12;N115:4,8,14
 D01|Tend confectionery manufacturing equipment|Operate confectionery manufacturing and processing machinery such as boilers, baling presses, compressors, conveyor driven machinery, and storage silos, tanks and bins. They may also operate jar filling systems or wrapping machines.
 D02|Produce confectionery from chocolate|Produce different kinds of confectionery from chocolate mass.
 D03|Coat food products|Cover the surface of the food product with a coating: a preparation based on sugar, chocolate, or any other product.
@@ -1286,6 +1300,7 @@ K06|Feedback from shops, serving staff and customers
 K07|Own assessment and learning plan kept current
 =7512-004|EXE|CRAF|3434-002;3434-004|7512-005;7512-001;7512-003;3322-004|9329-005
 O|To prepare fresh pasta, fillings, and other types of pasta following specific recipes and processes, with care for safety, quality and cost.
+*|M004:2;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,12,14,18,20;N079:2,12;N115:4,6,8,14,18
 D01|Prepare pasta|Prepare pasta with the adequate ingredients and the adequate equipment as to conform with the recipe, taste, shape, and aspect according to regulations and customers preferences.
 D02|Monitor temperature in farinaceous processes|Monitor and control the temperature in the different phases of farinaceous processes such as fermentation, proofing, and baking. Adhere to specifications or recipes.
 D03|Work according to recipe|Perform tasks in food preparation according to recipe or specification in order to preserve the quality of ingredients and to ensure replication accuracy of the recipe. Select the appropriate materials to follow the recipe, taking into account the current situation.
@@ -1375,6 +1390,7 @@ K06|Feedback from shops, serving staff and customers
 K07|Own assessment and learning plan kept current
 =7512-005|EXE|CRAF|3434-004;3434-002|7512-001;7512-004;7512-003;3322-004|9329-005
 O|To prepare and bake cakes, cookies, croissants, pies and alike products according to recipes, meeting the needs of customers and colleagues on time.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,12,14,18,20;N079:2,16;N115:4,8,14,18
 D01|Work according to recipe|Perform tasks in food preparation according to recipe or specification in order to preserve the quality of ingredients and to ensure replication accuracy of the recipe. Select the appropriate materials to follow the recipe, taking into account the current situation.
 D02|Bake confections|Bake cakes, tarts and confectioneries using ingredients such as flour, sugar, eggs, and butter or oil, with some varieties also requiring liquid such as milk or water and leavening agents such as yeast or baking powder.
 D03|Bake goods|Perform all tasks for baking such as oven preparation and product loading, until the baked goods are discharged from it.
@@ -1469,6 +1485,7 @@ K06|Feedback from shops, serving staff and customers
 K07|Own assessment and learning plan kept current
 =7513-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7513-003;7513-002;7512-002;7543-029|9329-005
 O|To artisanally process raw milk to make dairy products such as butter, cheese, cream and milk, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,6,8,12,14,18,20;N079:2,8,12,18
 D01|Select adequate packaging for food products|Choose the appropriate packages for food products taking into account attractiveness and suitability of the package. Use proper packaging for sending it safely and at a reasonable cost. Have awareness that packaging can also influence the product characteristics such as shape, weight or solidity.
 D02|Tend dairy processing machines|Operate machines to process milk and other dairy products.
 D03|Perform sensory evaluation of food products|Evaluate the quality of a given type of food or beverage based on its appearance, smell, taste, aroma, and others. Suggest possible improvements and comparisons with other products.
@@ -1550,6 +1567,7 @@ K06|Feedback from farmers, laboratory and shops
 K07|Own assessment and learning plan kept current
 =7513-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7513-003;7513-001;7512-001;7543-029|9329-005
 O|To use devices that ensure the correct qualitative and quantitative reception of the raw milk, meeting the needs of customers and colleagues on time.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,12,14,18,20;N079:2,4,8
 D01|Store raw milk|Receive and store raw milk under adequate conditions in a silo at a milk reception point in the plant.
 D02|Weigh raw materials at reception|Perform weighing procedures to estimate the quantity of the raw materials. Record the weight accurately and care for minimizing any losses of raw materials.
 D03|Follow evaluation procedures of materials at reception|Oversee the delivery of incoming materials and follow a detailed procedure to evaluate and assess their characteristics accordingly.
@@ -1637,6 +1655,7 @@ K06|Feedback from farmers, laboratory and shops
 K07|Own assessment and learning plan kept current
 =7513-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7513-001;7513-002;7512-005;4321-007|9329-005
 O|To make cheese and dairy products, keeping people safe and the next step of the work supplied.
+*|M004:2;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:4,14,18,20;N079:2,6,12,18
 D01|Heat and set milk with cultures
 D02|Press, salt and ripen cheese
 D03|Check acidity and texture
@@ -1723,6 +1742,7 @@ K06|Feedback from farmers, laboratory and shops
 K07|Own assessment and learning plan kept current
 =7514-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7514-002;7514-003;7513-002;4321-007|9329-005
 O|To tend mills to extract oil from oilseed following artisanal techniques, keeping people safe and the next step of the work supplied.
+*|M004:2,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,14,18,20;N079:2,4,12
 D01|Tend equipment for oil extraction|Tend equipment that strains stearin from vegetable oils, such as soybean oil, corn oil, and cottonseed oil to produce salad oil. Chill the oil in a chilling tank for the specified time to solidify stearin. Use air pressure to force oil through filters and trap suspended stearin.
 D02|Tend mixing oil machine|Use machines to weigh and mix vegetable oils for products, such as salad oils, shortening and margarine, according to formula.
 D03|Tend grinding mill machine|Operate a grinding mill that grinds grains such as cereals, cocoa beans or coffee beans to obtain powders or pastes with different consistencies and grain sizes.
@@ -1805,6 +1825,7 @@ K06|Feedback from farmers, shops and laboratory
 K07|Own assessment and learning plan kept current
 =7514-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7514-001;7514-003;7512-002;3322-004|9329-005
 O|To operate hydraulic presses that extracts oil from oilseed, keeping people safe and the next step of the work supplied.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,12,14,18,20;N079:2,4,8,12
 D01|Maintain hydraulic press|Tend hydraulic press to extract oil from seeds.
 D02|Perform preliminary operations for oil extraction|Perform preliminary operations to raw materials such as cracking, shelling and dehulling before the oil extraction.
 D03|Refine edible oils|Refine edible oils to make them suitable for human consumption. Remove impurities and toxic substances performing processes such as bleaching, deodorisation and cooling.
@@ -1892,6 +1913,7 @@ K06|Feedback from farmers, shops and laboratory
 K07|Own assessment and learning plan kept current
 =7514-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7514-002;7512-005;7513-003;7543-029|9329-005
 O|To preserve fruit, vegetables and other food, with care for safety, quality and cost.
+*|M004:2;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:4,12,14,18,20;N079:2,12,14,18
 D01|Wash, cut and cook fruit or vegetables
 D02|Fill, seal and heat jars
 D03|Check sugar, acid and shelf life
@@ -1978,6 +2000,7 @@ K06|Feedback from farmers, shops and laboratory
 K07|Own assessment and learning plan kept current
 =7515-001|EXE|QUAL|3122-033;1321-026|7515-006;7515-005;7515-004;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To taste coffee samples in order to evaluate the features of the product or to prepare blending formulas, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,6,8,12,14,18,20;N078:6,18,20;N079:2,4
 D01|Prepare specialized coffee|Prepare coffee using specialized methods and equipment. Ensure a high quality preparation process.
 D02|Evaluate coffee characteristics|Analyse and evaluate coffee taste sensations including the coffee's body, aroma, acidity, bitterness, sweetness, and finish.
 D03|Create coffee flavour profiles|Creates coffee flavour profiles based on the characteristics perceived from the coffee such as coffee's body, fragrance/aroma, acidity, bitterness, sweetness, and aftertaste/finish.
@@ -2063,6 +2086,7 @@ K06|Feedback from buyers, blenders and farmers
 K07|Own assessment and learning plan kept current
 =7515-002|EXE|AGRI|6130-001;6114-001|6121-007;7513-003;7513-002;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for measuring and analysing the production and quality of the milk and providing advise accordingly, keeping people safe and the next step of the work supplied.
+*|M004:2;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,6,8,14,18,20;N078:4,6,14,18,20;N079:2,4
 D01|Prepare milk samples|Label and store samples clearly to ensure smooth operation of the quality control system.
 D02|Analyse milk control test results|Analyse and document milk control test results in relation to professional standards and business requirements. Efficiently use milk testing software and interpret the results.
 D03|Provide advice to farmers|Provide technical and economical advice in order to optimize the quality and production of agricultural products.
@@ -2146,6 +2170,7 @@ K06|Feedback from buyers, blenders and farmers
 K07|Own assessment and learning plan kept current
 =7515-003|EXE|QUAL|3122-033;1321-026|7543-015;7515-004;7515-006;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To inspect, sort and grade food products, right the first time, with little waste and no harm to people.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,12,14,18,20;N078:4,14,20;N079:2,4
 D01|Perform sensory evaluation of food products|Evaluate the quality of a given type of food or beverage based on its appearance, smell, taste, aroma, and others. Suggest possible improvements and comparisons with other products.
 D02|Grade foods|Sort and grade food products according to sensory criteria such as size, weight or appearance by hand or with the help of machines. Grade the foods into appropriate classes to be further processed.
 D03|Manage time in food processing operations|Assure a correct management of time and resources using appropriate planning methods.
@@ -2236,6 +2261,7 @@ K06|Feedback from buyers, blenders and farmers
 K07|Own assessment and learning plan kept current
 =7515-004|EXE|QUAL|3122-033;1321-026|7515-005;7515-006;7515-003;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To evaluate and grade different malts on a sensory basis for brewing purposes, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,6,8,12,14,18,20;N078:14,18,20;N079:2,4
 D01|Consult on malt beverages|Provide consultancy services to companies producing single malt beverages, supporting them in blending new creations.
 D02|Roast malt|Roast malt following the adequate procedures, paying attention to the time of roasting to obtain specified colour or hardness. Follow specifications of drying and roasting.
 D03|Maintain updated professional knowledge|Regularly attend educational workshops, read professional publications, actively participate in professional societies.
@@ -2331,6 +2357,7 @@ K06|Feedback from buyers, blenders and farmers
 K07|Own assessment and learning plan kept current
 =7515-005|EXE|QUAL|3122-033;1321-026|7515-001;7515-004;7515-006;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To design new coffee styles and ensure the quality of blends and recipes pragmatically, to the agreed standard, quantity and time.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,6,8,14,18,20;N078:14,18,20;N079:2,4
 D01|Create new recipes|Combine innovative and creative ideas to come up with new recipes and preparations to extend the product of range of a company. Make modifications to recipes in order to enhance taste, reach productivity goals, develop and improve products.
 D02|Match coffee grind to coffee type|Using different coffee grinding procedures and preparation methods.
 D03|Examine green coffee beans|Examine green coffee beans ensuring that they are all approximately the same colour, shape and size.
@@ -2420,6 +2447,7 @@ K06|Feedback from buyers, blenders and farmers
 K07|Own assessment and learning plan kept current
 =7515-006|EXE|QUAL|3122-033;1321-026|7515-001;7515-004;7515-005;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To grade drinks by taste and smell, serving buyers, blenders and farmers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,10,18,20;N078:4,6,14;N079:2
 D01|Taste and grade tea or other drinks
 D02|Compare samples with standards
 D03|Advise on blend and price
@@ -2496,6 +2524,7 @@ K06|Feedback from buyers, blenders and farmers
 K07|Own assessment and learning plan kept current
 =7516-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7516-003;7516-002;7512-002;4321-007|9329-005
 O|To assist in the blending, aging, and fermenting of tobacco strips and stems for the production of cigars, chewing tobacco and snuff, to the agreed standard, quantity and time.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,12,14,18,20;N079:2,4,12
 D01|Assess the colour curing of tobacco leaves|Assess colour curing of tobacco leaves to determine the stage of curing and aging of the leaf.
 D02|Air-cure tobacco|Air-cure tobacco by hanging the tobacco in a well-ventilated barn and allow it to dry over a period of four to eight weeks. Air-cured tobacco is generally low in sugar content, which gives the tobacco smoke a smooth, semi-sweet flavour. Air-cured tobacco leaves usually have a high nicotine content.
 D03|Assess fermentation levels of tobacco leaves|Assess fermentation stage of tobacco leaves.
@@ -2581,6 +2610,7 @@ K06|Feedback from growers, buyers and machine crews
 K07|Own assessment and learning plan kept current
 =7516-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7516-003;7516-001;7512-002;7543-029|9329-005
 O|To analyse colour and condition of tobacco leaves in order to determine whether they should be used as cigar wrappers or binders, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,6,8,12,14,18,20;N079:2,4,18
 D01|Assess the colour curing of tobacco leaves|Assess colour curing of tobacco leaves to determine the stage of curing and aging of the leaf.
 D02|Assess sugar levels in tobacco leaves|Assess levels of sugar in tobacco leaves by referring to the curing and fermentation methods of the tobacco, by using different tools and equipment for testing.
 D03|Mark differences in colours|Identify differences between colours, such as shades of colour.
@@ -2664,6 +2694,7 @@ K06|Feedback from growers, buyers and machine crews
 K07|Own assessment and learning plan kept current
 =7516-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7516-002;7516-001;7512-002;7543-029|9329-005
 O|To tie tobacco leaves manually into bundles for processing, keeping people safe and the next step of the work supplied.
+*|M004:6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N073:2,4,8,12,14,18,20;N079:2,4,18
 D01|Tie tobacco leaves in hands|Tie tobacco leaves in a bundle called a hand taking care that each hand contain an equal quantity, calculate weight of the hand and safe tie procedure, and prepare hands before curing or inspection processes.
 D02|Assess nicotine levels in tobacco leaves
 D03|Pre-blend tobacco leaves|Pre-blend tobacco leaves to ensure a balanced mix of different types of tobacco in one hand.
@@ -2748,6 +2779,7 @@ K06|Feedback from growers, buyers and machine crews
 K07|Own assessment and learning plan kept current
 =7521-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7521-002;7521-003;7522-003;7543-029|9329-005
 O|To control the process of applying heat to moist or 'green' wood in order to obtain usable dry wood, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N079:2,12,18
 D01|Dry wood|Adjust machine settings to adapt drying processes, drying times, and special treatments to the requirements of the requested wood to be dried.
 D02|Control kiln firing|Control and monitor the kiln so that it fires ware (greenware or deorations) according to specified thickness and hardness.
 D03|Heat materials|Put the materials in an oven and heat them for a certain amount of time and to a specific temperature to shape or cure the material.
@@ -2836,6 +2868,7 @@ K06|Feedback from sawmills, carpenters and pole buyers
 K07|Own assessment and learning plan kept current
 =7521-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7521-003;7521-001;7522-003;4321-007|9329-005
 O|To apply treatments to wood to make it resistant to environmental factors like mould, cold, moisture, or staining, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N079:2,12,14,18
 D01|Treat wood|Apply different chemicals to wood in order to increase its natural resistance and prevent deterioration.
 D02|Move treated wood|Unload, prepare and move freshly treated wood to an appropriate post-treatment drying area.
 D03|Clean wood surface|Use a variety of techniques on a wood surface to ensure it is free of dust, sawdust, grease, stains, and other contaminants.
@@ -2921,6 +2954,7 @@ K06|Feedback from sawmills, carpenters and pole buyers
 K07|Own assessment and learning plan kept current
 =7521-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7521-002;7521-001;7523-006;4321-007|9329-005
 O|To protect and dry timber, serving sawmills, carpenters and pole buyers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N079:2,6,18
 D01|Stack and dry timber
 D02|Treat wood under pressure
 D03|Measure moisture and uptake
@@ -3007,6 +3041,7 @@ K06|Feedback from sawmills, carpenters and pole buyers
 K07|Own assessment and learning plan kept current
 =7522-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7522-005;7522-002;7522-004;3322-004|9329-005
 O|To duplicate and recreate antique furniture, with care for safety, quality and cost.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12,14,18
 D01|Create furniture frames|Construct a strong frame out of materials such as wood, metal, plastic, laminated boards, or a combination of the materials for furniture.
 D02|Age furniture artificially|Use various techniques such as sanding, denting, painting and others to make new furniture look distressed and aged.
 D03|Decorate furniture|Use techniques such as gilding, silver-plating, framing or engraving to add specific decorations in the material of the furniture.
@@ -3090,6 +3125,7 @@ K06|Feedback from clients, designers and upholsterers
 K07|Own assessment and learning plan kept current
 =7522-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7522-001;7522-004;7522-005;3322-004|9329-005
 O|To build cabinets or other pieces of furniture by cutting, shaping and fitting pieces of wood, keeping people safe and the next step of the work supplied.
+*|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6,12
 D01|Repair furniture frames|Repair dents, cracks or holes and replace broken parts of furniture frames.
 D02|Design original furniture|Master and develop industrial aesthetics through ongoing research of new shapes, adapted to the function of the objects the research deals with (domestic objects, urban furnitures, etc.).
 D03|Apply wood finishes|Use a variety of techniques to finish wood. Paint, varnish and stain wood to improve its function, durability, or appearance.
@@ -3174,6 +3210,7 @@ K06|Feedback from clients, designers and upholsterers
 K07|Own assessment and learning plan kept current
 =7522-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7522-002;7523-005;7521-002;3322-004|9329-005
 O|To build barrels and related products made of segments of wood, like wooden buckets, right the first time, with little waste and no harm to people.
+*|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,12
 D01|Finish barrels|Pour water into the barrel to let it cool, replace working hoops with permanent iron hoops using manual techniques and machines, drill a hole on the side and plug it. Fix fittings such as taps and valves if required.
 D02|Char barrels|Place the barrels in the gas burner where a flame is blasted inside each of them to scorch the interior.
 D03|Assemble barrels|Select the shaped wooden planks, place them inside the working iron hoop and put a loose hoop at the top to hold the planks together.
@@ -3257,6 +3294,7 @@ K06|Feedback from clients, designers and upholsterers
 K07|Own assessment and learning plan kept current
 =7522-004|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7522-002;7522-003;7522-005;4321-007|9329-005
 O|To treat the surface of wood furniture using hand and power tools to sand, clean and polish, keeping people safe and the next step of the work supplied.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,12,18
 D01|Clean wood surface|Use a variety of techniques on a wood surface to ensure it is free of dust, sawdust, grease, stains, and other contaminants.
 D02|Apply wood finishes|Use a variety of techniques to finish wood. Paint, varnish and stain wood to improve its function, durability, or appearance.
 D03|Sand wood|Use sanding machines or hand tools to remove paint or other substances from the surface of the wood, or to smoothen and finish the wood.
@@ -3342,6 +3380,7 @@ K06|Feedback from clients, designers and upholsterers
 K07|Own assessment and learning plan kept current
 =7522-005|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7522-001;7522-004;7522-002;4321-007|9329-005
 O|To analyse materials and techniques in order to assess the state of an old piece of furniture and to identify and classify it according to art and cultural history, keeping people safe and the next step of the work supplied.
+*|M120:2,4,6,8,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,6,12
 D01|Apply restoration techniques|Select and apply appropriate restoration techniques in order to achieve the required restoration goals. This encompasses preventive measures, remedial measures, restoration processes and management processes.
 D02|Assess conservation needs|Assess and list the needs for conservation/restoration, in relation to current use and planned future use.
 D03|Evaluate restoration procedures|Evaluate the outcome of conservation and restoration procedures. Evaluate the degree of risk, success of treatment or activity and communicate the results.
@@ -3428,6 +3467,7 @@ K06|Feedback from clients, designers and upholsterers
 K07|Own assessment and learning plan kept current
 =7522-006|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7533-001;7522-002;7317-004;4321-007|9329-005
 O|To design and construct recreation scale models from various materials such as plastic, wood, wax and metals, mostly by hand, meeting the needs of customers and colleagues on time.
+*|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6
 D01|Design scale models|Design imitations of products such as vehicles or buildings which accurately represent the dimensions of the product in a smaller format.
 D02|Perform toys finishing|Put the finishing touches to toys such as painting details, adding embroideries or markings, mounting hair, eyes and teeth.
 D03|Assemble toys|Fit body parts and accessories together using different tools and techniques depending on the toy materials such as gluing, welding, screwing or nailing.
@@ -3509,6 +3549,7 @@ K06|Feedback from clients, designers and upholsterers
 K07|Own assessment and learning plan kept current
 =7523-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7523-004;7523-003;7523-002;7543-029|9329-005
 O|To work with machines that nail wooden elements together, usually hydraulically, serving cabinet makers, assemblers and planners reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N075:4,10,20;N079:2,12
 D01|Operate nailing machinery|Set up and operate machinery and equipment that uses nails to fasten wooden parts together to create goods, such as boxes, crates or pallets.
 D02|Monitor automated machines|Continuously check up on the automated machine's set-up and execution or make regular control rounds. If necessary, record and interpret data on the operating conditions of installations and equipment in order to identify abnormalities.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -3592,6 +3633,7 @@ K06|Feedback from cabinet makers, assemblers and planners
 K07|Own assessment and learning plan kept current
 =7523-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7523-001;7523-004;7523-003;4321-007|9329-005
 O|To use milling machines or specialize boring jigs to cut holes in wood workpieces, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N075:4,6,12;N079:2,12
 D01|Tend boring machine|Tend a boring machine, monitor and operate it, according to regulations.
 D02|Manipulate wood|Manipulate the properties, shape and size of wood.
 D03|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
@@ -3677,6 +3719,7 @@ K06|Feedback from cabinet makers, assemblers and planners
 K07|Own assessment and learning plan kept current
 =7523-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7523-002;7523-001;7523-004;4321-007|9329-005
 O|To run machines that manufacture wooden furniture parts, according to the established operating procedure, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N075:2,4,12;N079:2,12
 D01|Maintain furniture machinery|Maintain machinery and equipment in order to ensure that it is clean and in safe, working order. Perform routine maintenance on equipment and adjust when necessary, using hand and power tools.
 D02|Supply machine with appropriate tools|Supply the machine with the necessary tools and items for a particular production purpose. Monitor the stock and replenish when needed.
 D03|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
@@ -3759,6 +3802,7 @@ K06|Feedback from cabinet makers, assemblers and planners
 K07|Own assessment and learning plan kept current
 =7523-004|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7523-001;7523-002;7523-003;3322-004|9329-005
 O|To create wood pallets for use in storage, shipping and manipulation of goods, serving cabinet makers, assemblers and planners reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N075:12,16,20;N079:2,12
 D01|Operate forklift|Operate a forklift, a vehicle with a pronged device in front for lifting and carrying heavy loads.
 D02|Set up the controller of a machine|Set up and give commands to a machine by dispatching the appropriate data and input into the (computer) controller corresponding with the desired processed product.
 D03|Monitor automated machines|Continuously check up on the automated machine's set-up and execution or make regular control rounds. If necessary, record and interpret data on the operating conditions of installations and equipment in order to identify abnormalities.
@@ -3843,6 +3887,7 @@ K06|Feedback from cabinet makers, assemblers and planners
 K07|Own assessment and learning plan kept current
 =7523-005|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7523-006;7523-002;7523-003;7543-029|9329-005
 O|To smoothen the surface of a wooden object using various sanding instruments, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N075:4,12,20;N079:2,12
 D01|Clean wood surface|Use a variety of techniques on a wood surface to ensure it is free of dust, sawdust, grease, stains, and other contaminants.
 D02|Identify sanding grits|Distinguish different grits of sandpaper in order to obtain a rougher or finer finish of the wood.
 D03|Maintain sanding machines|Clean and oil the machines used for smoothing surfaces, check for signs of corrosion, replace defective parts, and perform minor repairs to ensure good functioning.
@@ -3929,6 +3974,7 @@ K06|Feedback from cabinet makers, assemblers and planners
 K07|Own assessment and learning plan kept current
 =7523-006|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7523-005;7523-002;7317-006;3322-004|9329-005
 O|To use a lathe to remove superfluous material from wood, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N075:2,4,12;N079:2,12
 D01|Turn wood|Turn wood in chiefly two methods, spindle and faceplate turning. The key difference between these two is the orientation of the wood grain relative to the axis of the lathe.
 D02|Inspect wood materials|Carry out a thorough inspection of wood material using appropriate methods, instruments, tools, and other apparatus.
 D03|Use turning tools|Use turning tools such as gouges and chisels to skin off rounded areas or cut new shapes in the wood.
@@ -4016,6 +4062,7 @@ K06|Feedback from cabinet makers, assemblers and planners
 K07|Own assessment and learning plan kept current
 =7531-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7531-006;7531-004;7531-002;7543-029|7531-007;9329-005
 O|To construct, sew, stitch, dye, adapt and maintain costumes to be used in events, live performances and in movies or television programs, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,8,10,16,20;N079:2,8,12,18
 D01|Dye fabrics|Dye costume fabrics for live onstage purposes.
 D02|Maintain rigging equipment|Check rigging equipment before fitting up, and make small repairs if necessary.
 D03|Maintain workshop space
@@ -4105,6 +4152,7 @@ K06|Feedback from clients, designers and shops
 K07|Own assessment and learning plan kept current
 =7531-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7531-005;7531-004;7533-005;7543-029|7531-007;9329-005
 O|To design, make or fit, alter, repair tailored, bespoke or hand-made garments from textile fabrics, light leather, fur and other material for women and children, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,8,10,16,20;N079:2,6,12
 D01|Use textile technique for hand-made products|Using textile technique to produce hand-made products, such as carpets, tapestry, embroidery, lace, silk screen printing, wearing apparel, etc.
 D02|Make made-to-measure garments|Make garments and other wearing apparel according to specific measures and tailored patterns.
 D03|Cut fabrics|Cut fabrics and other wearing apparel materials considering measures, placement of the fabrics in the cutting table in multiple layers, and making the most efficient usage of the fabric avoiding waste. Cut fabrics by hand, or using electric knives, or other cutting tools depending on the fabric.
@@ -4187,11 +4235,12 @@ K06|Feedback from clients, designers and shops
 K07|Own assessment and learning plan kept current
 =7531-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7535-001;7535-002;7531-004;7543-029|7531-007;9329-005
 O|To sort hides, skins, wet blue, and crust depending on the natural characteristics, category, weight and also magnitude, location, number and type of defects, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,8,16,20;N079:2,4,6
 D01|Identify with the company's goals|Act for the benefit of the company and for the achievement of its targets.
 D02|Execute working instructions|Understand, interpret and properly apply work instructions regarding different tasks in the workplace.
 D03|Identify defects on raw hides|Analyse, identify and evaluate the possible defects present on raw hides/skins. Defects may be of natural origin, caused by bad practices at the farm, in transport, at the abattoir or generated during the manufacturing process.
 D04|Manage quality of leather throughout the production process|Manage systems for the customer-focused organization of leather production processes. It uses strategy, data, and effective communications to integrate the quality approach into the culture and activities of the company and also to achieve the organization's mission and goals.
-D05|Purchase raw material supplies|Manage logistics of purchasing supplies of the raw materials for the tannery to ensure efficient operations of the tannery and meet clients' requirements.
+D05|Purchase raw material supplies|Order raw materials of the agreed grade in time, compare offers and check what arrives before it is used.
 D06|Manage supplies|Monitor and control the flow of supplies that includes the purchase, storage and movement of the required quality of raw materials, and also work-in-progress inventory. Manage supply chain activities and synchronize supply with demand of production and customer.
 D07|Manage systems for the customer-focused organization of leather production processes
 D08|Monitor operations in the leather industry
@@ -4266,6 +4315,7 @@ K06|Feedback from clients, designers and shops
 K07|Own assessment and learning plan kept current
 =7531-004|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7533-003;7531-005;7531-002;7543-029|7531-007;9329-005
 O|To design and manufacture hats and other headwear, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,6,8,10,12,16,20;N079:2,6,12
 D01|Design wearing apparel|Use analytical skills, creativity, and recognize future trends in order to design wearing apparel.
 D02|Use manual sewing techniques|Use manuel sewing and stitching techniques to manufacture or repair fabrics or textile-based articles.
 D03|Sew pieces of fabric|Operate basic or specialized sewing machines whether domestic or industrial ones, sewing pieces of fabric, vinyl or leather in order to manufacture or repair wearing apparels, making sure the threads are selected according to specifications.
@@ -4342,6 +4392,7 @@ K06|Feedback from clients, designers and shops
 K07|Own assessment and learning plan kept current
 =7531-005|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7531-002;7531-004;7533-002;4321-007|7531-007;9329-005
 O|To design, make or fit, alter, repair tailored, bespoke or hand-made garments from textile fabrics, light leather, fur and other material, or make hats or wigs for men, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,8,10,16,20;N079:2,6,12
 D01|Make made-to-measure garments|Make garments and other wearing apparel according to specific measures and tailored patterns.
 D02|Design wearing apparel|Use analytical skills, creativity, and recognize future trends in order to design wearing apparel.
 D03|Cut fabrics|Cut fabrics and other wearing apparel materials considering measures, placement of the fabrics in the cutting table in multiple layers, and making the most efficient usage of the fabric avoiding waste. Cut fabrics by hand, or using electric knives, or other cutting tools depending on the fabric.
@@ -4428,6 +4479,7 @@ K06|Feedback from clients, designers and shops
 K07|Own assessment and learning plan kept current
 =7531-006|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7531-001;7531-005;7531-004;4321-007|7531-007;9329-005
 O|To create adapt and maintain hair prostheses for use in live performance, serving clients, designers and shops reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,10;N079:2,8,14,18
 D01|Create wigs|Design and maintain wigs and hairpieces.
 D02|Maintain wigs|Organize, maintain and repair wigs and hairpieces. Use special shampoos, conditioners and combs. Store wigs in a safe environment.
 D03|Dye wigs|Apply dyes to wigs to obtain the desired colour.
@@ -4510,6 +4562,7 @@ K06|Feedback from clients, designers and shops
 K07|Own assessment and learning plan kept current
 =7531-007|TRN|CRAF|~Workshop owner or master craftsperson;1321-022|~Fellow trainees and interns in the same field|~No direct reports
 O|To learn cutting and sewing of garments, and prepare for a permanent role in the field.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N076:2,4,6,8,10,16,20;N079:2,6,12
 D01|Sew seams, hems and buttonholes
 D02|Take measurements beside a tailor
 D03|Learn cutting, pressing and fitting
@@ -4588,6 +4641,7 @@ K05|Own work accepted after a check of measurements, seams and fit
 K06|Questions, mistakes and lessons written in the training log
 =7532-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7532-007;7532-004;7532-003;7543-029|9329-005
 O|To design, evaluate, adjust and modify patterns, cutting plans and technical files for all kinds of wearing apparel using CAD systems, acting as interfaces with digital printing, cutting and assembly, serving designers, sewing lines and buyers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,8,10,16,20;N079:2,6,12
 D01|Grade patterns for wearing apparel|Grading patterns by performing processes of resizing initial patterns in order to create nest of patterns to fit various body types and sizes.
 D02|Inspect wearing apparel products|Inspect and test products, parts and materials for conformity with specifications and standards. Discard or reject the ones not meeting the specifications.
 D03|Repair patterns|Repair and rework various kinds of templates and patterns in manufacturing processes.
@@ -4677,6 +4731,7 @@ K06|Feedback from designers, sewing lines and buyers
 K07|Own assessment and learning plan kept current
 =7532-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7532-007;7532-003;7532-001;3322-004|9329-005
 O|To mark, cut, shape, and trim textile or related materials according to blueprints or specifications in the manufacture of wearing apparel, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,8,10,12,16,20;N079:2,6,12
 D01|Cut fabrics|Cut fabrics and other wearing apparel materials considering measures, placement of the fabrics in the cutting table in multiple layers, and making the most efficient usage of the fabric avoiding waste. Cut fabrics by hand, or using electric knives, or other cutting tools depending on the fabric.
 D02|Bundle fabrics|Bundle fabrics and place several cut components together in a single package. Join related products and items together. Sort the cut fabrics and add them with the accessories required for assembling.
 D03|Create patterns for garments|Create patterns for garments using pattern making softwares or by hand from sketches provided by fashion designers or product requirements. Create patterns for different sizes, styles, and components of the garments.
@@ -4755,6 +4810,7 @@ K06|Feedback from designers, sewing lines and buyers
 K07|Own assessment and learning plan kept current
 =7532-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7532-007;7532-002;7532-001;3322-004|9329-005
 O|To produce patterns in different sizes that is scaled-up and scaled-down) to reproduce the same wearing apparel in different sizes, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,8,10,12,16,20;N079:2,6,12
 D01|Grade patterns for wearing apparel|Grading patterns by performing processes of resizing initial patterns in order to create nest of patterns to fit various body types and sizes.
 D02|Inspect wearing apparel products|Inspect and test products, parts and materials for conformity with specifications and standards. Discard or reject the ones not meeting the specifications.
 D03|Perform process control in the wearing apparel industry|Performs process control to wearing apparel products in order to assure mass production in an uninterrupted production manner. Control processes to ensure that processes are predictable, stable and consistent.
@@ -4838,6 +4894,7 @@ K06|Feedback from designers, sewing lines and buyers
 K07|Own assessment and learning plan kept current
 =7532-004|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7532-001;7532-003;7532-007;4321-007|9329-005
 O|To transform paper pattern into digital form using special computer software, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,8,10,12,16,20;N079:2,6,12
 D01|Operate garment manufacturing machines|Operate and monitor machines which make miscellaneous wearing apparel articles. Operate and monitor machines that fold cloth into measured length, and measure size of pieces.
 D02|Use 3D scanners for clothing|Use different 3D body scanners and softwares to capture the shape and size of the human body in order to produce 3D body model for the creation of avatars and mannequins.
 D03|Grade patterns for wearing apparel|Grading patterns by performing processes of resizing initial patterns in order to create nest of patterns to fit various body types and sizes.
@@ -4919,6 +4976,7 @@ K06|Feedback from designers, sewing lines and buyers
 K07|Own assessment and learning plan kept current
 =7532-005|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7532-006;7536-001;7536-008;4321-007|9329-005
 O|To design, adjust and modify 2D patterns using CAD systems, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,6,8,10,12,16,20;N079:2,12,14,18
 D01|Make technical drawings of fashion pieces|Make technical drawings of wearing apparel, leather goods and footwear including both technical and engineering drawings. Use them to communicate or to convey design ideas and manufacturing details to pattern makers, technologists, toolmakers, and equipment producers or to other machine operators for sampling and production.
 D02|Sketch leather goods|Be able to use various sketching and drawing techniques, including artistic representation, by hand or by computer, being aware of proportion and perspective, to sketch and draw leather goods in an accurate manner, both as 2D flat designs or as 3D volumes.
 D03|Apply development process to footwear design|Understand the needs of the consumer and analyse the fashion trends.
@@ -4997,6 +5055,7 @@ K06|Feedback from designers, sewing lines and buyers
 K07|Own assessment and learning plan kept current
 =7532-006|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7532-005;7536-001;7536-010;4321-007|9329-005
 O|To design and cut patterns for various kinds of leather goods using a variety of hand and simple machine tools, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,8,10,12,16,20;N079:2,6,12
 D01|Apply machine cutting techniques for footwear and leather goods|Adjust and establish the machine technical operating parameters for cutting footwear and leather goods. Check and select the cutting dies, classification of the cut pieces against cutting restrictions, specifications and quality requirements. Check and complete the cutting orders.
 D02|Operate automatic cutting systems for footwear and leather goods|Work with the equipment's software. Digitise and mark the leather areas with faults in order to avoid them. Establish nesting and cutting restrictions for each pattern.
 D03|Operate patternmaking machinery|Operate various kinds of machinery and equipment involved in the production of patterns, such as drilling machines, milling machines, lathe machines, cutting machines, grinding machines, hand drills, and others.
@@ -5077,6 +5136,7 @@ K06|Feedback from designers, sewing lines and buyers
 K07|Own assessment and learning plan kept current
 =7532-007|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7532-003;7532-002;7532-001;4321-007|9329-005
 O|To interpret design sketches and cut patterns for all kinds of wearing apparel using various handtools or industrial machines complying with customer requirements, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,8,10,16,20;N079:2,6,12
 D01|Grade patterns for wearing apparel|Grading patterns by performing processes of resizing initial patterns in order to create nest of patterns to fit various body types and sizes.
 D02|Perform process control in the wearing apparel industry|Performs process control to wearing apparel products in order to assure mass production in an uninterrupted production manner. Control processes to ensure that processes are predictable, stable and consistent.
 D03|Inspect wearing apparel products|Inspect and test products, parts and materials for conformity with specifications and standards. Discard or reject the ones not meeting the specifications.
@@ -5160,6 +5220,7 @@ K06|Feedback from designers, sewing lines and buyers
 K07|Own assessment and learning plan kept current
 =7533-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7522-006;7317-004;7533-003;7543-029|9329-005
 O|To design, create and repair dolls using various materials such as porcelain, wood or plastic, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,10,20;N079:2,6,12
 D01|Design dolls|Create a model of the doll using creativity and computer skills.
 D02|Construct moulds|Construct moulds for the casting of objects in plaster, clay, glass, plastic or metal. Use casting machines and materials such as rubber, plaster or fibreglass.
 D03|Fill moulds|Fill up moulds with appropriate materials and ingredient mixes.
@@ -5241,6 +5302,7 @@ K06|Feedback from cutters, inspectors and clients
 K07|Own assessment and learning plan kept current
 =7533-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7533-005;7531-005;7533-003;7543-029|9329-005
 O|To punch designs and decorate textile surfaces by hand or by using an embroidery machine, serving cutters, inspectors and clients reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,8,10,16,20;N079:2,6,12
 D01|Decorate textile articles|Decorate wearing apparels and made up textile articles by hand or using machines. Decorate textile articles with ornaments, braided cords, golden yarns, soutaches, jewellery, and cristals.
 D02|Operate garment manufacturing machines|Operate and monitor machines which make miscellaneous wearing apparel articles. Operate and monitor machines that fold cloth into measured length, and measure size of pieces.
 D03|Embroider fabrics|Embroider fabrics of different proveniences or finished articles by using embroidery machines or by hand.
@@ -5317,6 +5379,7 @@ K06|Feedback from cutters, inspectors and clients
 K07|Own assessment and learning plan kept current
 =7533-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7531-004;7533-005;7533-002;7543-029|9329-005
 O|To design and manufacture technical, sport or fashion gloves, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,8,10,14,16,20;N079:2,6,12
 D01|Manufacture wearing apparel products|Manufacture either mass-product or bespoke wearing apparels of various types, assembling and joining together wearing apparel components using processes such as sewing, gluing, bonding. Assemble wearing apparel components using stitches, seams such as collars, sleeves, top fronts, top backs, pockets.
 D02|Sew pieces of fabric|Operate basic or specialized sewing machines whether domestic or industrial ones, sewing pieces of fabric, vinyl or leather in order to manufacture or repair wearing apparels, making sure the threads are selected according to specifications.
 D03|Distinguish fabrics|Distinguish fabrics in order to determine differences among them. Evaluate fabrics based on their characteristics and their application in wearing apparel manufacturing.
@@ -5399,6 +5462,7 @@ K06|Feedback from cutters, inspectors and clients
 K07|Own assessment and learning plan kept current
 =7533-004|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7533-005;7533-003;7532-002;4321-007|9329-005
 O|To create made-up articles of any textile materials except apparel, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,8,10,16,20;N079:2,6,12
 D01|Decorate textile articles|Decorate wearing apparels and made up textile articles by hand or using machines. Decorate textile articles with ornaments, braided cords, golden yarns, soutaches, jewellery, and cristals.
 D02|Manufacture made-up fabrics for indoor usage|Produce made up fabrics for indoor usage by mainly sewing. Manufacture home textiles like pillows, blankets, curtains, bedsheets, table cloths, towels, and bean bags.
 D03|Assemble large dimension fabrics for outdoor usage|Assemble fabrics of large dimensions by sewing, gluing, or bonding, and high frequency welding. Assemble fabrics in order to manufacture products such as awnings, sails, tents, camping goods, textile billboards, tarpaulins, flags, banners, parachutes, etc.
@@ -5478,6 +5542,7 @@ K06|Feedback from cutters, inspectors and clients
 K07|Own assessment and learning plan kept current
 =7533-005|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7533-002;7532-007;7533-003;4321-007|9329-005
 O|To sew components of wearing apparel together, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,8,10,16,20;N079:2,6,12
 D01|Alter wearing apparel|Alter wearing apparel repairing or adjusting it to the clients/manufacturing specifications. Perform altering by hand or using equipment.
 D02|Sew textile-based articles|Sew different products based on textiles and wearing apparel articles. Combine good hand-eye coordination, manual dexterity, and physical and mental stamina.
 D03|Operate garment manufacturing machines|Operate and monitor machines which make miscellaneous wearing apparel articles. Operate and monitor machines that fold cloth into measured length, and measure size of pieces.
@@ -5555,6 +5620,7 @@ K06|Feedback from cutters, inspectors and clients
 K07|Own assessment and learning plan kept current
 =7534-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7534-005;7534-007;7534-006;4321-007|9329-005
 O|To manufacture, assemble and repair interior components for aircrafts such as seats, carpeting, door panels, ceiling, lighting, etc, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,10,16,20;N079:2,12,14,18
 D01|Fit and repair seats, panels and galleys of aircraft|Use fire-safe materials, check belts and exits and sign the cabin release.
 D02|Align components|Align and lay out components in order to put them together correctly according to blueprints and technical plans.
 D03|Fasten components|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products.
@@ -5639,6 +5705,7 @@ K06|Feedback from clients, carpenters and vehicle workshops
 K07|Own assessment and learning plan kept current
 =7534-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7534-003;7534-004;7534-005;4321-007|9329-005
 O|To form mattresses by creating pads and coverings, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,6,8,10,12,16,20;N079:2,6,12
 D01|Cut textiles|Cut textiles fitting to customers' desires and needs.
 D02|Install spring suspension|Nail down the springs to the wooden frame of a chair or other piece of furniture to be upholstered. In the case of mattresses, check the structure holding the springs for defects and fix the layers of protective fabrics to cover the spring suspension.
 D03|Use manual sewing techniques|Use manuel sewing and stitching techniques to manufacture or repair fabrics or textile-based articles.
@@ -5719,6 +5786,7 @@ K06|Feedback from clients, carpenters and vehicle workshops
 K07|Own assessment and learning plan kept current
 =7534-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7534-004;7534-002;7534-005;7543-029|9329-005
 O|To provide objects such as furniture, panels, orthopaedic devices, fixtures or vehicle parts with padding or soft covering, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,6,8,10,12,16,20;N079:2,6,12
 D01|Provide customized upholstery|Install custom upholstery, according to the customer's individual requests and preferences.
 D02|Create patterns for textile products|Create a two-dimensional model used to cut the material for textile products such as tents and bags, or for individual pieces needed for upholstery work.
 D03|Perform upholstery repair|Repair/restore damaged upholstery for a wide range of vehicles; use materials such as fabric, leather, plastic or vinyl.
@@ -5803,6 +5871,7 @@ K06|Feedback from clients, carpenters and vehicle workshops
 K07|Own assessment and learning plan kept current
 =7534-004|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7534-003;7534-002;7534-005;7543-029|9329-005
 O|To provide furniture with padding, springs, webbing and covers, serving clients, carpenters and vehicle workshops reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,6,8,10,12,16,20;N079:2,6,12
 D01|Decorate furniture|Use techniques such as gilding, silver-plating, framing or engraving to add specific decorations in the material of the furniture.
 D02|Clean furniture|Remove dirt, marks and other unwanted material from furniture.
 D03|Provide customized upholstery|Install custom upholstery, according to the customer's individual requests and preferences.
@@ -5886,6 +5955,7 @@ K06|Feedback from clients, carpenters and vehicle workshops
 K07|Own assessment and learning plan kept current
 =7534-005|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7534-007;7534-006;7534-001;3322-004|9329-005
 O|To manufacture, assemble and repair interior components for all types of boats, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,10,20;N079:2,12,14,18
 D01|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
 D02|Fasten components|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products.
 D03|Apply preliminary treatment to workpieces|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation.
@@ -5970,6 +6040,7 @@ K06|Feedback from clients, carpenters and vehicle workshops
 K07|Own assessment and learning plan kept current
 =7534-006|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7534-007;7534-005;7534-001;7543-029|9329-005
 O|To create manufacturing templates, manufacture and assemble interior components for cars, buses, trucks etc, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:4,6,10,16,20;N079:2,12,14,18
 D01|Align components|Align and lay out components in order to put them together correctly according to blueprints and technical plans.
 D02|Fasten components|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products.
 D03|Apply preliminary treatment to workpieces|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation.
@@ -6054,6 +6125,7 @@ K06|Feedback from clients, carpenters and vehicle workshops
 K07|Own assessment and learning plan kept current
 =7534-007|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7534-005;7534-006;7534-001;3322-004|9329-005
 O|To create manufacturing templates, manufacture and assemble interior components for train carriages, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:4,6,10,16,20;N079:2,12,14,18
 D01|Fit and repair seats and trim of railway cars|Use fire-safe foam and cloth that stand heavy use, and replace damaged covers between trips.
 D02|Align components|Align and lay out components in order to put them together correctly according to blueprints and technical plans.
 D03|Fasten components|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products.
@@ -6137,6 +6209,7 @@ K06|Feedback from clients, carpenters and vehicle workshops
 K07|Own assessment and learning plan kept current
 =7535-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7531-003;7535-002;7516-002;7543-029|9329-005
 O|To inspect and classify leather during and at the end of the production process according to the qualitative features, destinations of use and customer requirements, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:8,10,16,20;N079:2,6,12
 D01|Differentiate nuance of colours|The talent to analyse, mix and match colours. Be able to pass a colour acuity test.
 D02|Identify with the company's goals|Act for the benefit of the company and for the achievement of its targets.
 D03|Execute working instructions|Understand, interpret and properly apply work instructions regarding different tasks in the workplace.
@@ -6217,6 +6290,7 @@ K06|Feedback from slaughterhouses, dyers and leather goods makers
 K07|Own assessment and learning plan kept current
 =7535-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7535-001;7531-003;7536-002;3322-004|9329-005
 O|To program and use tannery drums, serving slaughterhouses, dyers and leather goods makers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,8,16,20;N079:2,6,12
 D01|Apply colouring recipes|Prepare colour and other chemical mixtures in accordance with the recipes and/or the characteristics of the article to be achieved. Interpret and apply the instructions, including technical and operational details for the execution of processes.
 D02|Prepare colour mixtures|Prepare colour mixtures in accordance with the recipes and/or the characteristics of the article to be achieved.
 D03|Identify with the company's goals|Act for the benefit of the company and for the achievement of its targets.
@@ -6298,6 +6372,7 @@ K06|Feedback from slaughterhouses, dyers and leather goods makers
 K07|Own assessment and learning plan kept current
 =7536-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7536-003;7536-002;7536-004;3322-004|9329-005
 O|To handle tools to prepare the joint of the pieces in order to ready the pieces to be stitched or to close the already existing pieces stitched together in order to give shape to the leather good products, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:4,6,10,16;N079:2,6,12
 D01|Apply pre-stitching techniques|Apply pre-stitching techniques to footwear and leather goods in order to reduce thickness, to reinforce, to mark the pieces, to decorate or to reinforce their edges or surfaces.
 D02|Apply footwear and leather goods quality control techniques|Apply quality control in footwear and leather goods. Analyse the material, component or model using relevant quality criteria. Compare the material and other components received from the suppliers, or the final product, to standards.
 D03|Follow production schedule|Follow production schedule taking into account all requirements, times and needs. This schedule outlines what individual commodities must be produced in each time period and encapsulates various concerns like production, staffing, inventory, etc.
@@ -6375,6 +6450,7 @@ K06|Feedback from clients, cutters and shops
 K07|Own assessment and learning plan kept current
 =7536-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7536-001;7536-003;7536-004;4321-007|9329-005
 O|To organize leather goods products to be finished applying different types of finishing, e.g, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,10,20;N079:2,6,12
 D01|Conduct leather finishing operations|Conduct finishing operations to produce leather. These operations give the product necessary solidity or flexibility, lubricate the fibers by replacing the natural oils lost in tanning, dye or colour the stock and give the surface one of the various finishes associated with leather.
 D02|Apply basic rules of maintenance to leather goods and footwear machinery
 D03|Apply footwear finishing techniques
@@ -6453,6 +6529,7 @@ K06|Feedback from clients, cutters and shops
 K07|Own assessment and learning plan kept current
 =7536-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7536-001;7536-002;7536-004;3322-004|9329-005
 O|To check leather and their materials and cutting dies, select areas to be cut, position pieces on the leather and other materials, match the leather goods components (pieces) and check cut pieces against specifications and quality requirements, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,10,16;N079:2,6,12
 D01|Operate automatic cutting systems for footwear and leather goods|Work with the equipment's software. Digitise and mark the leather areas with faults in order to avoid them. Establish nesting and cutting restrictions for each pattern.
 D02|Apply machine cutting techniques for footwear and leather goods|Adjust and establish the machine technical operating parameters for cutting footwear and leather goods. Check and select the cutting dies, classification of the cut pieces against cutting restrictions, specifications and quality requirements. Check and complete the cutting orders.
 D03|Apply basic rules of maintenance to leather goods and footwear machinery
@@ -6531,6 +6608,7 @@ K06|Feedback from clients, cutters and shops
 K07|Own assessment and learning plan kept current
 =7536-004|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7536-009;7536-001;7536-003;4321-007|9329-005
 O|To join the cut pieces of leather and other materials using simple tools such as needles, pliers and scissors to close the product, serving clients, cutters and shops reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,8,10,16,20;N079:2,6,12
 D01|Repair leather goods|Adjust, treat, repair and replace broken or deteriorated parts of leather goods such as shoes, bags and gloves.
 D02|Sew pieces of fabric|Operate basic or specialized sewing machines whether domestic or industrial ones, sewing pieces of fabric, vinyl or leather in order to manufacture or repair wearing apparels, making sure the threads are selected according to specifications.
 D03|Use manual sewing techniques|Use manuel sewing and stitching techniques to manufacture or repair fabrics or textile-based articles.
@@ -6608,6 +6686,7 @@ K06|Feedback from clients, cutters and shops
 K07|Own assessment and learning plan kept current
 =7536-005|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7536-012;7536-006;7536-013;7543-029|9329-005
 O|To use hand or machine operations for traditional manufacturing of a various range of footwear, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,8,16;N079:2,6,12
 D01|Apply footwear uppers pre-assembling techniques|Prepare lasts and uppers, attach insole, insert stiffener and toe puffs, mould the upper on back part, and condition the uppers before lasting. Perform the above-mentioned operations both manually or by using machines. In case of using machines, adjust working parameters.
 D02|Create patterns for footwear|Produce the mean form or shell, a two-dimensional representation of the three-dimensional shape of the last. Create scaled patterns for uppers and bottom components by manual methods from the designs.
 D03|Apply basic rules of maintenance to leather goods and footwear machinery
@@ -6687,6 +6766,7 @@ K06|Feedback from clients, cutters and shops
 K07|Own assessment and learning plan kept current
 =7536-006|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7536-005;7536-012;7536-013;4321-007|9329-005
 O|To perform activities in small production environments, e.g, serving clients, cutters and shops reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,8,20;N079:2,6,12
 D01|Apply footwear uppers pre-assembling techniques|Prepare lasts and uppers, attach insole, insert stiffener and toe puffs, mould the upper on back part, and condition the uppers before lasting. Perform the above-mentioned operations both manually or by using machines. In case of using machines, adjust working parameters.
 D02|Create technical sketches for footwear|Be able to use various sketching and drawing techniques, including artistic representation, by hand or by computer, being aware of proportion and perspective, to sketch and draw footwear, lasts, soles, heels etc., both as 2D flat designs or as 3D volumes.
 D03|Prepare footwear samples|Create, test and verify prototypes or samples of footwear against a predefined set of criteria throughout all stages of the manufacturing process. Revise the initial design concepts and implement technical improvements.
@@ -6768,6 +6848,7 @@ K06|Feedback from clients, cutters and shops
 K07|Own assessment and learning plan kept current
 =7536-007|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7536-010;7536-008;7536-012;4321-007|9329-005
 O|To design footwear models, make, adjust and modify patterns using computer aided design systems, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,10;N079:2,10,14,18
 D01|Design 2D pattern for footwear 3D visualization|Prepare the 2D pattern, identify the positioning of elements and possibility of type and properties of footwear choice, for visualization on the 3D avatar as well as the rendering technologies to obtain a realistic garment.
 D02|Create lasts for footwear|Perform various operations in order to create a new last starting from a previous given geometry. This may include adapting the body or the toe of the last and modifying the last.
 D03|Operate 2D CAD for footwear|Be able to read and interpret design specification to transfer 3D virtual models, computer made drawings and handmade sketches into the 2D environment of the CAD software. Flatten and work with digitised shells.
@@ -6850,6 +6931,7 @@ K06|Feedback from clients, cutters and shops
 K07|Own assessment and learning plan kept current
 =7536-008|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7536-010;7536-007;7536-005;7543-029|9329-005
 O|To design, adjust and modify patterns for all kinds of footwear using CAD systems, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,8,10,12,16,20;N079:2,12,14,18
 D01|Operate 2D CAD for footwear|Be able to read and interpret design specification to transfer 3D virtual models, computer made drawings and handmade sketches into the 2D environment of the CAD software. Flatten and work with digitised shells.
 D02|Create patterns for footwear|Produce the mean form or shell, a two-dimensional representation of the three-dimensional shape of the last. Create scaled patterns for uppers and bottom components by manual methods from the designs.
 D03|Analyse types of footwear|Identify different footwear types: shoe, boot, sandals, casual, sportive, high-end, comfort, occupational, etc. Characterize different footwear parts considering their function. Convert sizes from one sizing system to another.
@@ -6932,6 +7014,7 @@ K06|Feedback from clients, cutters and shops
 K07|Own assessment and learning plan kept current
 =7536-009|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7536-004;7536-005;7536-010;3322-004|9329-005
 O|To join the cut pieces of leather and other materials using simple tools, such as needles, pliers and scissors to produce the uppers, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:4,6,8,10,20;N079:2,6,12
 D01|Apply pre-stitching techniques|Apply pre-stitching techniques to footwear and leather goods in order to reduce thickness, to reinforce, to mark the pieces, to decorate or to reinforce their edges or surfaces.
 D02|Use tools for shoe repair|Utilize hand and power tools, such as awls, hammers, automatic sole stitchers, heel-nailing machines and sewing machines, for the repair and maintenance of footwear, belts and bags.
 D03|Adjust and establish the machine technical operating parameters for cutting footwear and leather goods
@@ -7011,6 +7094,7 @@ K06|Feedback from clients, cutters and shops
 K07|Own assessment and learning plan kept current
 =7536-010|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7536-008;7536-007;7536-009;3322-004|9329-005
 O|To design and cut patterns for all kinds of footwear using a variety of hand and simple machine tools, serving clients, cutters and shops reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,8,10,12,16,20;N079:2,12,14,18
 D01|Create patterns for footwear|Produce the mean form or shell, a two-dimensional representation of the three-dimensional shape of the last. Create scaled patterns for uppers and bottom components by manual methods from the designs.
 D02|Operate 2D CAD for footwear|Be able to read and interpret design specification to transfer 3D virtual models, computer made drawings and handmade sketches into the 2D environment of the CAD software. Flatten and work with digitised shells.
 D03|Analyse types of footwear|Identify different footwear types: shoe, boot, sandals, casual, sportive, high-end, comfort, occupational, etc. Characterize different footwear parts considering their function. Convert sizes from one sizing system to another.
@@ -7091,6 +7175,7 @@ K06|Feedback from clients, cutters and shops
 K07|Own assessment and learning plan kept current
 =7536-011|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7536-005;7536-009;7536-012;7543-029|9329-005
 O|To shape and secure linings and uppers over the last by hand, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,16,20;N079:2,6,12
 D01|Cut footwear uppers|Check and complete cutting orders, select leather surfaces and classify cut pieces. Identify faults and defects on the leather surface. Recognize colours, shades and type of finishes.
 D02|Use tools for shoe repair|Utilize hand and power tools, such as awls, hammers, automatic sole stitchers, heel-nailing machines and sewing machines, for the repair and maintenance of footwear, belts and bags.
 D03|Operate automatic cutting systems for footwear and leather goods|Work with the equipment's software. Digitise and mark the leather areas with faults in order to avoid them. Establish nesting and cutting restrictions for each pattern.
@@ -7170,6 +7255,7 @@ K06|Feedback from clients, cutters and shops
 K07|Own assessment and learning plan kept current
 =7536-012|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7536-005;7536-006;7536-013;4321-007|9329-005
 O|To design footwear and make patterns, using manufacturing technology, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,10,20;N079:2,6,12
 D01|Create patterns for footwear|Produce the mean form or shell, a two-dimensional representation of the three-dimensional shape of the last. Create scaled patterns for uppers and bottom components by manual methods from the designs.
 D02|Apply footwear bottoms pre-assembling techniques|Split, scour surfaces, reduce sole edges, rough, brush, apply primings, halogenate the soles, degrease etc. Use both manual dexterity and machinery. When using machines, adjust their working parameters.
 D03|Cut footwear uppers|Check and complete cutting orders, select leather surfaces and classify cut pieces. Identify faults and defects on the leather surface. Recognize colours, shades and type of finishes.
@@ -7249,6 +7335,7 @@ K06|Feedback from clients, cutters and shops
 K07|Own assessment and learning plan kept current
 =7536-013|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7536-005;7536-012;7536-006;7543-029|9329-005
 O|To repair and renew deteriorated footwear and other items like belts or bags, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N076:2,4,6,10,20;N079:2,4,6,12
 D01|Use tools for shoe repair|Utilize hand and power tools, such as awls, hammers, automatic sole stitchers, heel-nailing machines and sewing machines, for the repair and maintenance of footwear, belts and bags.
 D02|Cut footwear uppers|Check and complete cutting orders, select leather surfaces and classify cut pieces. Identify faults and defects on the leather surface. Recognize colours, shades and type of finishes.
 D03|Apply assembling techniques for cemented footwear construction|Be able to pull the uppers over the last and fix the lasting allowance on insole, manually or by special machines for forepart lasting, waist lasting, and seat lasting.
@@ -7335,6 +7422,7 @@ K06|Feedback from clients, cutters and shops
 K07|Own assessment and learning plan kept current
 =7541-001|EXE|CONS|3123-028;~Dive supervisor|7541-004;7541-003;7541-002;2149-037|9329-005
 O|To work below the surface of the water to install equipment, such as hydraulic structures, waterways and marine facilities, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N112:6,8,12,14,20
 D01|Maintain diving equipment|Perform maintenance actions, including small repairs, on diving equipment.
 D02|Use rigging equipment|Set up rolling and lifting equipment required to lift and move objects e.g. With a crane or block and tackle system.
 D03|Cope with decompression|Ascend from a dive in stages or slowly according to a decompression plan in order to give the body time to adapt to the lowered pressure. Prevent the buildup of dissolved gases in living tissue, as well as other symptoms linked to rapid ascent, collectively known as decompression sickness or "the bends".
@@ -7423,6 +7511,7 @@ K06|Feedback from dive supervisors, boat crews and engineers
 K07|Own assessment and learning plan kept current
 =7541-002|EXE|CONS|~Dive supervisor;~Marine operations manager|7541-004;7541-003;7541-001;2149-037|9329-005
 O|To perform extraction and collection of marine resources, such as algae, coral, razor shells, sea urchins and sponges, in a safe, competent and responsible manner to a depth of 12 metres, using apnoea diving, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N112:2,6,8,12,14
 D01|Manage aquatic resources|Collect and select fish or other organisms from the culture environment. Handle, clean and classify the specimen. Prepare for harvesting and transport to the point of sale.
 D02|Perform diving interventions|Perform hyperbaric interventions at a maximum pressure of 4 atmospheres. Prepare and review the personal equipment and the auxiliary material. Perform and supervise the dive.
 D03|Maintain diving equipment|Perform maintenance actions, including small repairs, on diving equipment.
@@ -7499,6 +7588,7 @@ K06|Feedback from dive supervisors, boat crews and engineers
 K07|Own assessment and learning plan kept current
 =7541-003|EXE|CONS|~Dive supervisor;~Marine operations manager|7541-001;7541-004;7541-002;3257-011|9329-005
 O|To prevent and manage problems underwater, handle dive emergencies and operate rescue equipment, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,18,20;N112:2,6,8,12,14,16,18,20
 D01|Dive with scuba equipment|Use scuba equipment to dive without air supply from the surface.
 D02|Display warnings around dive site|Ensure that warning devices are displayed in the area around a dive site, so as to keep it clear of any equipment other than that associated with the diving operation.
 D03|Implement dive plans|Implement dive plans, working with the client, vessel teams and marine superintendents.
@@ -7585,6 +7675,7 @@ K06|Feedback from dive supervisors, boat crews and engineers
 K07|Own assessment and learning plan kept current
 =7541-004|EXE|CONS|~Dive supervisor;~Marine operations manager|7541-001;7541-003;7541-002;2149-037|9329-005
 O|To work under water, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N112:6,8,12,14,20
 D01|Weld, inspect or salvage under water
 D02|Follow dive tables and gas checks
 D03|Clean hulls and intakes
@@ -7673,6 +7764,7 @@ K06|Feedback from dive supervisors, boat crews and engineers
 K07|Own assessment and learning plan kept current
 =7542-001|EXE|EXTR|3121-001;1322-004|7542-002;8111-002;3257-011;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To set up and safely detonate explosives at a site in order to blast and break up in situ material, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N092:8,10,18,20
 D01|Examine area after blast|Control blast area to check whether all explosives were safely detonated; declare blast area safe.
 D02|Handle explosives|Handle explosives in accordance with explosives law, including tracking and control of the magazine.
 D03|Connect blasting circuit|Connect, inspect and test the blasting circuit.
@@ -7753,6 +7845,7 @@ K06|Feedback from drillers, mine supervisors and neighbours
 K07|Own assessment and learning plan kept current
 =7542-002|EXE|EXTR|3121-001;1322-004|7542-001;3257-011;3115-029|~No direct reports, guides helpers and new staff on the job
 O|To prepare and fire explosives, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12,14,18;N092:2,4,6,8,10
 D01|Charge and fire blast holes
 D02|Clear and guard the danger zone
 D03|Check misfires and record explosives
@@ -7841,6 +7934,7 @@ K06|Feedback from drillers, mine supervisors and neighbours
 K07|Own assessment and learning plan kept current
 =7543-001|EXE|QUAL|3122-033;1321-026|7543-006;7543-011;7543-026;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To operate automated optical inspection machines to inspect assembled printed circuit boards, right the first time, with little waste and no harm to people.
+*|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,12;N078:4,6,14,18,20;N079:2,12
 D01|Operate automated optical inspection machine|Inspect the quality of assembled printed circuit boards (PCB) or surface-mount devices (SMD) through operating the automated optical inspection machine. During each test, dozens of images are captured with a special camera and compared to previous assembled boards.
 D02|Interpret circuit diagrams|Read and comprehend circuit diagrams showing the connections between the devices, such as power and signal connections.
 D03|Monitor machine operations|Observing machine operations and evaluating product quality thereby ensuring conformity to standards.
@@ -7927,6 +8021,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-002|EXE|QUAL|3122-033;1321-026|7543-012;7543-003;7543-029;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To drive prototype and pre-production vehicles and assess their performance, safety and comfort, with care for safety, quality and cost.
+*|M003:4;M105:16;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:12;N072:6,12;N078:4,8,14,18,20;N079:2,18
 D01|Control the performance of the vehicle|Understand and anticipate the performance and behaviour of a vehicle. Comprehend concepts such as lateral stability, acceleration, and braking distance.
 D02|Drive vehicles|Be able to drive vehicles; have the appropriate type of driving license according to the type of motor vehicle used.
 D03|Test motor vehicles under demanding conditions|Test the steering, braking and handling abilities of motor vehicles to see how they operate under demanding and extreme conditions such as on sloops, in winding bends and on ice.
@@ -8007,6 +8102,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-003|EXE|QUAL|3122-033;1349-028|7543-010;7543-004;7543-011;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To use positive and negative wired plugs to test battery's resistance capacity, with care for safety, quality and cost.
+*|M003:4;M105:10,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12;N078:4,6,14,18,20;N079:2,14
 D01|Operate battery test equipment|Operate equipment used for battery testing, such as a soldering iron, a battery tester, or a multimeter. Detect flaws affecting the battery's performance, test the battery's capacity for accumulating charge, or test its voltage output.
 D02|Analyse test data|Interpret and analyse data collected during testing in order to formulate conclusions, new insights or solutions.
 D03|Measure electrical characteristics|Measure voltage, current, resistance or other electrical characteristics by using electrical measuring equipment such as multimeters, voltmeters, and ammeters.
@@ -8095,6 +8191,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-004|EXE|QUAL|3122-033;1321-026|7543-010;7543-003;7543-011;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To test the electrical control panels, serving operators, supervisors and customers reliably and with respect.
+*|M003:4;M105:14,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:8;N072:6,12;N078:6,8,14,18,20;N079:2,14
 D01|Test electrical equipment|Test electrical systems, machines, and components and check electrical properties, such as voltage, current, resistance, capacitance, and inductance, using electrical testing and measuring equipment, such as a multimeter.
 D02|Interpret electrical diagrams|Read and comprehend blueprints and electrical diagrams; understand technical instructions and engineering manuals for assembling electrical equipment; understand electricity theory and electronic components.
 D03|Measure electrical characteristics|Measure voltage, current, resistance or other electrical characteristics by using electrical measuring equipment such as multimeters, voltmeters, and ammeters.
@@ -8183,6 +8280,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-005|EXE|QUAL|3122-033;1349-028|7543-028;7543-017;7543-014;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To carry out testing of vehicles, vessels, other manufactured objects, and construction structures without having to damage them, with care for safety, quality and cost.
+*|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:14;N072:14;N078:6,10,14,18,20;N079:2,4
 D01|Use non-destructive testing equipment|Use specific non-destructive testing methods and equipment that do not cause any damage to the product, such as X-rays, ultrasonic testing, magnetic particle inspection, industrial CT scanning and others, in order to find defects in and assure quality of a manufactured and a repaired product.
 D02|Examine civil structures|Perform non-destructive testing on civil structures such as bridges and pipelines in order to find abnormalities or damage.
 D03|Develop material testing procedures|Develop testing protocols in collaboration with engineers and scientists to enable a variety of analyses such as environmental, chemical, physical, thermal, structural, resistance or surface analyses on a wide range of materials such as metals, ceramics or plastics.
@@ -8266,6 +8364,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-006|EXE|QUAL|3122-033;1321-026|7543-001;7543-003;7543-004;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To inspect and test printed circuit boards, keeping people safe and the next step of the work supplied.
+*|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,12;N078:4,6,14,16,20;N079:2,14
 D01|Test printed circuit boards|Test the printed circuit board with special testing adapters to ensure optimal efficiency, functionality, and that everything works according to design. Adapt the testing devices to the type of circuit board.
 D02|Interpret circuit diagrams|Read and comprehend circuit diagrams showing the connections between the devices, such as power and signal connections.
 D03|Send faulty equipment back to assembly line|Send equipment that didn't pass inspection back to the assembly line for re-assembly.
@@ -8356,6 +8455,8 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-007|EXE|QUAL|3122-033;1321-026|7543-009;7543-014;7543-008;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To evaluate products for compliance with specifications and defects in-line with clients' requirements and organizational policies, keeping people safe and the next step of the work supplied.
+^X06
+*|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12;N078:4,6,8,14,18,20;N079:2,16,18
 D01|Notify supervisor|Report problems or incidents to the supervisor in order to find solutions to problems.
 D02|Check for damaged items|Identify products that have been damaged and report the situation.
 D03|Undertake inspections|Undertake safety inspections in areas of concern to identify and report potential hazards or security breaches; take measures to maximize safety standards.
@@ -8365,14 +8466,11 @@ D06|Operate precision measuring equipment|Measure the size of a processed part w
 D07|Send faulty equipment back to assembly line|Send equipment that didn't pass inspection back to the assembly line for re-assembly.
 D08|Act as contact person during equipment incident|Act as the person to be contacted when an equipment incident occurs. Participate in the investigation by providing insights.
 D09|Monitor packaging operations|Observe and supervise the packaging operations undertaken by the workers for compliance to production requirements. Check products for proper packaging such as labelling and date coding in order to ensure appropriate and safe transportation.
-D10|Inspect aircraft manufacturing|Conduct inspections in the aviation industry; inspect plants where aircraft parts are manufactured to ensure safety and quality control. Ensure that aircraft components are manufactured in compliance with safety and design specifications.
 D11|Inspect manufacture of rolling stock|Inspect manufacturing plants where rolling stock parts are produced to ensure safety and quality control. Ensure that components are manufactured in compliance with safety and design specifications.
 X01|Quality assurance procedures|The procedures to inspect a product or system to ensure that it is according to specifications and requirements.
 X02|Quality standards|The national and international requirements, specifications and guidelines to ensure that products, services and processes are of good quality and fit for purpose.
 X03|Clothing industry|Major suppliers, brands and products involved in the clothing industry.
-X04|Footwear industry|Major brands, manufacturers and products available on the footwear market including the different types of shoes, components and materials used.
 X05|Cosmetics industry|Suppliers, products and brands in the cosmetic industry.
-X06|Textile industry|Major textile manufacturers on the market of various brands and materials.
 S01|Manage health and safety standards|Oversee all personnel and processes to comply with health, safety and hygiene standards. Communicate and support alignment of these requirements with the company's health and safety programmes.
 S02|@S1
 S03|@S2
@@ -8445,6 +8543,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-008|EXE|QUAL|3122-033;1321-026|7543-014;7543-013;7543-007;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To use measuring and testing equipment to inspect and monitor aircraft assemblies to ensure conformity to engineering specifications and to safety standards and regulations, with care for safety, quality and cost.
+*|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12;N078:4,6,14,18,20;N079:2,16
 D01|Inspect aircraft manufacturing|Conduct inspections in the aviation industry; inspect plants where aircraft parts are manufactured to ensure safety and quality control. Ensure that aircraft components are manufactured in compliance with safety and design specifications.
 D02|Use testing equipment|Use equipment to test performance and operation of machinery.
 D03|Operate precision measuring equipment|Measure the size of a processed part when checking and marking it to check if it is up to standard by use of two and three dimensional precision measuring equipment such as a caliper, a micrometer, and a measuring gauge.
@@ -8532,6 +8631,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-009|EXE|QUAL|3122-033;1321-026|7543-007;7543-013;7543-014;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To evaluate assembled parts of consumer goods and products for compliance with specifications and defects in-line with clients' requirements and organizational policies, with care for safety, quality and cost.
+*|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:4,6,12;N078:4,6,14,18,20;N079:2,16,18
 D01|Check for damaged items|Identify products that have been damaged and report the situation.
 D02|Undertake inspections|Undertake safety inspections in areas of concern to identify and report potential hazards or security breaches; take measures to maximize safety standards.
 D03|Conduct performance tests|Conduct experimental, environmental and operational tests on models, prototypes or on the systems and equipment itself in order to test their strength and capabilities under normal and extreme conditions.
@@ -8621,6 +8721,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-010|EXE|QUAL|3122-033;1349-028|7543-011;7543-004;7543-029;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To check finished electrical products for physical defects and faulty electrical connections, keeping people safe and the next step of the work supplied.
+*|M003:4;M105:14,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:18;N072:6,12;N078:4,6,14,18,20;N079:2,14
 D01|Test electrical equipment|Test electrical systems, machines, and components and check electrical properties, such as voltage, current, resistance, capacitance, and inductance, using electrical testing and measuring equipment, such as a multimeter.
 D02|Interpret electrical diagrams|Read and comprehend blueprints and electrical diagrams; understand technical instructions and engineering manuals for assembling electrical equipment; understand electricity theory and electronic components.
 D03|Measure electrical characteristics|Measure voltage, current, resistance or other electrical characteristics by using electrical measuring equipment such as multimeters, voltmeters, and ammeters.
@@ -8708,6 +8809,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-011|EXE|QUAL|3122-033;1349-028|7543-010;7543-004;7543-029;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To check electronic equipment for any defects and malfunctions, keeping people safe and the next step of the work supplied.
+*|M003:4;M105:14,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:8;N072:6,12;N078:4,6,14,18,20;N079:2,14
 D01|Test electronic units|Test electronic units using appropriate equipment.
 D02|Use testing equipment|Use equipment to test performance and operation of machinery.
 D03|Measure electrical characteristics|Measure voltage, current, resistance or other electrical characteristics by using electrical measuring equipment such as multimeters, voltmeters, and ammeters.
@@ -8796,6 +8898,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-012|EXE|QUAL|3122-033;1321-026|7543-014;7543-008;7543-007;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To use measuring and testing equipment to inspect and monitor motor vehicle assemblies to ensure conformity to engineering and manufacturing specifications, quality, and safety standards and regulations, with care for safety, quality and cost.
+*|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,12;N078:4,6,14,18,20;N079:2,16
 D01|Supervise motor vehicles manufacture|Inspect plants where motor vehicles are manufactured to ensure safety and quality control. Ensure that components are manufactured in compliance with safety and design specifications.
 D02|Notify supervisor|Report problems or incidents to the supervisor in order to find solutions to problems.
 D03|Read engineering drawings|Read the technical drawings of a product made by the engineer in order to suggest improvements, make models of the product or operate it.
@@ -8886,6 +8989,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-013|EXE|QUAL|3122-033;1321-026|7543-014;7543-008;7543-012;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To use measuring and testing equipment to inspect and monitor rolling stock assemblies to ensure conformity to engineering specifications and to safety standards and regulations, serving operators, supervisors and customers reliably and with respect.
+*|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12;N078:4,6,14,18,20;N079:2,16
 D01|Inspect manufacture of rolling stock|Inspect manufacturing plants where rolling stock parts are produced to ensure safety and quality control. Ensure that components are manufactured in compliance with safety and design specifications.
 D02|Use testing equipment|Use equipment to test performance and operation of machinery.
 D03|Operate precision measuring equipment|Measure the size of a processed part when checking and marking it to check if it is up to standard by use of two and three dimensional precision measuring equipment such as a caliper, a micrometer, and a measuring gauge.
@@ -8973,6 +9077,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-014|EXE|QUAL|3122-033;1321-026|7543-008;7543-013;7543-007;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To use measuring and testing equipment to inspect and monitor boat and ship assemblies to ensure conformity to engineering specifications and to safety standards and regulations, serving operators, supervisors and customers reliably and with respect.
+*|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12;N078:4,6,8,14,18,20;N079:2,14,16
 D01|Inspect vessel manufacturing|Inspect plants where ships and boats are manufactured to ensure safety and quality control. Ensure that components are manufactured in compliance with safety and design specifications.
 D02|Use testing equipment|Use equipment to test performance and operation of machinery.
 D03|Operate precision measuring equipment|Measure the size of a processed part when checking and marking it to check if it is up to standard by use of two and three dimensional precision measuring equipment such as a caliper, a micrometer, and a measuring gauge.
@@ -9061,6 +9166,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-015|EXE|QUAL|3122-033;1321-026|7543-018;7543-017;7543-022;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To perform preventive and operational quality control on products and rescources, to the agreed standard, quantity and time.
+*|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:8,12;N078:4,6,14,18,20;N079:2,18
 D01|Maintain test equipment|Maintain equipment used for testing the quality of systems and products.
 D02|Lead inspections|Lead inspections and the protocol involved, such as introducing the inspection team, explaining the purpose of the inspection, performing the inspection, requesting documents and asking appropriate questions.
 D03|Prepare samples for testing|Take and prepare samples for testing, verify their representability; avoid bias and any possibility of accidental or deliberate contamination. Provide clear numbering, labelling and recording of the sample details, in order to make sure that the results can be accurately matched to the original material.
@@ -9151,6 +9257,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-016|EXE|QUAL|3122-033;1321-026|7543-015;7543-017;7543-018;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To inspect finished engineered wood products for quality issues such as inclomplete gluing, warping or blemishing, right the first time, with little waste and no harm to people.
+*|M003:4;M105:14,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:6,8;N072:12;N078:4,6,14,18,20;N079:2,18
 D01|Grade engineered wood|Assess the quality of engineered wood looking for flaws, incomplete gluing, and irregularities.
 D02|Use non-destructive testing equipment|Use specific non-destructive testing methods and equipment that do not cause any damage to the product, such as X-rays, ultrasonic testing, magnetic particle inspection, industrial CT scanning and others, in order to find defects in and assure quality of a manufactured and a repaired product.
 D03|Maintain test equipment|Maintain equipment used for testing the quality of systems and products.
@@ -9240,6 +9347,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-017|EXE|QUAL|3122-033;1321-026|7543-015;7543-018;7543-016;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To inspect lumber, or wood cut into planks, right the first time, with little waste and no harm to people.
+*|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12;N078:4,6,14,18,20;N079:2,18
 D01|Grade lumber|Grade the quality of milled or rough-sawed lumber for irregularities, to ensure specified dimensions.
 D02|Mark lumber|The process of marking lumber to indicate grade and processing instructions. For this purpose lumber graders use markers to indicate several grade marks, such as the moisture content, lumber species or grade, and the trademark or logo.
 D03|Examine lumber|The process of examining lumber on tables, moving belts, and chain conveyors to visually check for knots, holes, splits, and other possible defects.
@@ -9334,6 +9442,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-018|EXE|QUAL|3122-033;1321-026|7543-015;7543-017;7543-016;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To grade paper pulp based on a number of possible criteria, such as pulping process, raw materials, bleaching methods, yield, and fibre length, meeting the needs of customers and colleagues on time.
+*|M105:12,14,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:6,8;N072:8,12;N078:4,6,14,18,20;N079:2,4
 D01|Grade pulp|Oversee pulp quality based on their pulping process, raw materials, yield, fibre length and other categories such as dirt, moisture content, porosity, density, and brightness.
 D02|Test paper production samples|Acquire test samples at various stages of the paper deinking and paper recycling process.
 D03|Maintain test equipment|Maintain equipment used for testing the quality of systems and products.
@@ -9427,6 +9536,8 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-019|EXE|QUAL|3122-033;1321-026|7543-023;7543-029;7543-007;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To check the quality of manufactured products, right the first time, with little waste and no harm to people.
+^X05
+*|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,10,12;N078:4,6,8,14,18,20;N079:2,18
 D01|Monitor the production line|Monitor the production line for problems such as pile-ups and jams.
 D02|Track key performance indicators|Identify the quantifiable measures that a company or industry uses to gauge or compare performance in terms of meeting their operational and strategic goals, using preset performance indicators.
 D03|Maintain test equipment|Maintain equipment used for testing the quality of systems and products.
@@ -9439,7 +9550,6 @@ X01|Quality control systems|Understanding of and experience with product develop
 X02|Quality assurance procedures|The procedures to inspect a product or system to ensure that it is according to specifications and requirements.
 X03|Quality standards|The national and international requirements, specifications and guidelines to ensure that products, services and processes are of good quality and fit for purpose.
 X04|Quality assurance methodologies|Quality assurance principles, standard requirements, and the set of processes and activities used for measuring, controlling and ensuring the quality of products and processes.
-X05|Apparel manufacturing technology|Traditional and advanced apparel manufacturing technologies. Technologies including processes, machinery, etc.
 S01|Manage health and safety standards|Oversee all personnel and processes to comply with health, safety and hygiene standards. Communicate and support alignment of these requirements with the company's health and safety programmes.
 S02|@S1
 S03|@S2
@@ -9512,6 +9622,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-020|EXE|QUAL|3122-033;1321-015|7543-021;7543-029;7543-019;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To perform visual analysis of the aspects of footwear, raw material and components applying criteria previously defined and decide on rejections or acceptances, right the first time, with little waste and no harm to people.
+*|M003:4;M105:20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:14;N072:12,14;N078:4,6,8,14,18,20;N079:2,4
 D01|Determine footwear warehouse layout|Select the suitable warehouse layouts according to the specific conditions of the footwear company. Plan the warehouse layout. Implement the warehouse management system.
 D02|Perform laboratory tests on footwear or leather goods|Perform laboratory quality control tests on footwear, leather goods or its materials or components following national and international standards. Prepare samples and procedures. Analyse and interpret tests results and produced reports.
 D03|Make technical drawings of fashion pieces|Make technical drawings of wearing apparel, leather goods and footwear including both technical and engineering drawings. Use them to communicate or to convey design ideas and manufacturing details to pattern makers, technologists, toolmakers, and equipment producers or to other machine operators for sampling and production.
@@ -9591,6 +9702,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-021|EXE|QUAL|3122-033;1321-016|7543-020;7543-029;7543-019;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To analyse visual aspects of the leather goods related to appearance, robustness, absence of wrinkles, straightness of seams, cleanliness and colour uniformity, compared to the specifications, serving operators, supervisors and customers reliably and with respect.
+*|M003:4;M105:20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:12;N072:12;N078:4,6,8,14,18,20;N079:2
 D01|Determine leather goods warehouse layout|Select the suitable warehouse layouts according to the specific conditions of the leather goods company. Plan the warehouse layout. Implement the warehouse management system.
 D02|Perform laboratory tests on footwear or leather goods|Perform laboratory quality control tests on footwear, leather goods or its materials or components following national and international standards. Prepare samples and procedures. Analyse and interpret tests results and produced reports.
 D03|Conduct leather finishing operations|Conduct finishing operations to produce leather. These operations give the product necessary solidity or flexibility, lubricate the fibers by replacing the natural oils lost in tanning, dye or colour the stock and give the surface one of the various finishes associated with leather.
@@ -9668,6 +9780,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-022|EXE|QUAL|3122-033;1321-026|7543-015;7543-017;7543-023;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To perform preventive and operational quality control on the metal products, right the first time, with little waste and no harm to people.
+*|M003:4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:12;N078:4,6,8,14,18,20;N079:2,18
 D01|Spot metal imperfections|Observe and identify various kinds of imperfections in metal workpieces or finished products. Recognize the best fitted manner of fixing the problem, which could be caused by corrosion, rust, fractures, leaks, and other signs of wear.
 D02|Use non-destructive testing equipment|Use specific non-destructive testing methods and equipment that do not cause any damage to the product, such as X-rays, ultrasonic testing, magnetic particle inspection, industrial CT scanning and others, in order to find defects in and assure quality of a manufactured and a repaired product.
 D03|Maintain test equipment|Maintain equipment used for testing the quality of systems and products.
@@ -9763,6 +9876,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-023|EXE|QUAL|3122-033;1321-026|7543-019;7543-029;7543-007;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To check products in order to assess their compliance in reference to a standard or reference guideline, keeping people safe and the next step of the work supplied.
+*|M003:2,4;M105:18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:14;N072:10,12;N078:4,6,8,10,14,16,18,20;N079:2,4
 D01|Develop methodologies for supplier evaluation|Help define and update a methodology for assessing key suppliers according to potential incidents, delivery times, and reliability.
 D02|Identify preventive actions|Anticipate situations that could be damaging to the workplace and the processes undergone there by drawing attention to possible undesired outcomes and suggesting preventive actions.
 D03|Manage corrective actions|Implementing corrective action and continuous improvement plans from internal and third party audits to meet food safety and quality performance indicators with adherance to agreed timescales.
@@ -9855,6 +9969,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-024|EXE|QUAL|3122-033;1321-026|7543-029;7543-030;7543-023;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To test, sort, sample and weigh cigars in order to find defects and deviations from the product's specifications, serving operators, supervisors and customers reliably and with respect.
+*|M003:4;M105:8;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:8;N072:12;N078:4,6,14,18,20;N079:2,4
 D01|Test cigars|Test the suitability of a cigar in all aspects. This consists of: grabbing the cigar, lightening it, moisturising its end before lighting it up and labelling it.
 D02|Control levels of nicotine per cigar|Control the levels of nicotine present in the leaves of tobacco to maintain required levels of nicotine in each cigar and comply with relevant regulations, if any.
 D03|Perform test in cigarette-making machine|Test a sample from cigarette-making machine for the weight of each cigarette.
@@ -9941,6 +10056,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-025|EXE|QUAL|3122-033;1321-026|7543-029;7543-027;7543-019;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To inspect manufactured components and ready-made garments in order to classify them according to their quality by ensuring compliance with quality standards and identifying defects or deviations from specifications, keeping people safe and the next step of the work supplied.
+*|M003:4;M105:18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:14;N072:6,12;N078:4,6,8,14,18,20;N079:2,12
 D01|Inspect wearing apparel products|Inspect and test products, parts and materials for conformity with specifications and standards. Discard or reject the ones not meeting the specifications.
 D02|Create patterns for garments|Create patterns for garments using pattern making softwares or by hand from sketches provided by fashion designers or product requirements. Create patterns for different sizes, styles, and components of the garments.
 D03|Operate garment manufacturing machines|Operate and monitor machines which make miscellaneous wearing apparel articles. Operate and monitor machines that fold cloth into measured length, and measure size of pieces.
@@ -10023,6 +10139,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-026|EXE|QUAL|3122-033;1321-026|7543-029;7543-023;7543-011;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To make sure precision devices, such as micrometers and gauges, operate according to design specifications, with care for safety, quality and cost.
+*|M105:16,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:10,18;N072:12;N078:4,6,8,14,18,20;N079:2,14,18
 D01|Monitor machine operations|Observing machine operations and evaluating product quality thereby ensuring conformity to standards.
 D02|Read assembly drawings|Read and interpret drawings listing all the parts and subassemblies of a certain product. The drawing identifies the different components and materials and provides instructions on how to assemble a product.
 D03|Operate precision machinery|Operate machinery used for the making of small systems or components with a high level of precision.
@@ -10109,6 +10226,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-027|EXE|QUAL|3122-033;1321-017|7543-029;7543-023;7543-025;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To ensure that the manufacture of textile products is compliant with predetermined specifications, serving operators, supervisors and customers reliably and with respect.
+*|M003:4;M105:16,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:4,6,12;N078:4,6,14,18,20;N079:2
 D01|Test physical properties of textiles|Evaluate the physical properties of textiles by using testing methods, normally in accordance with a standard. It includes fibre identification and trouble shooting.
 D02|Conduct textile testing operations|Prepare for textile testing and evaluation, gathering the test samples, conducting and recording tests, validating data and presenting results.
 D03|Evaluate textile characteristics|Evaluate textiles and their properties in order to manufacture products in conformity with specifications.
@@ -10196,6 +10314,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-028|EXE|QUAL|3122-033;1321-026|7543-017;7543-018;7543-015;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To inspect slices of veneer for quality, serving operators, supervisors and customers reliably and with respect.
+*|M003:4;M105:20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:12;N072:12;N078:4,6,14,18,20;N079:2,12
 D01|Grade veneer|Assess the quality of veneer looking for flaws, tears, and irregularities and evaluating its aesthetic value based on criteria such as colours and patterns.
 D02|Use non-destructive testing equipment|Use specific non-destructive testing methods and equipment that do not cause any damage to the product, such as X-rays, ultrasonic testing, magnetic particle inspection, industrial CT scanning and others, in order to find defects in and assure quality of a manufactured and a repaired product.
 D03|Prepare samples for testing|Take and prepare samples for testing, verify their representability; avoid bias and any possibility of accidental or deliberate contamination. Provide clear numbering, labelling and recording of the sample details, in order to make sure that the results can be accurately matched to the original material.
@@ -10276,6 +10395,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-029|EXE|QUAL|3122-033;1321-026|7543-023;7543-019;7543-027;2145-014|~No direct reports, guides helpers and new staff on the job
 O|To check products and records against standards, with care for safety, quality and cost.
+*|M003:4;M105:2,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:10;N072:6,12;N078:4,6,14,16,20;N079:2,10
 D01|Check products, materials and records against standards
 D02|Hold and label nonconforming goods
 D03|Report defects with evidence
@@ -10368,6 +10488,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7543-030|EXE|QUAL|3122-033;1321-026|7543-029;7543-019;7543-023;3122-012|~No direct reports, guides helpers and new staff on the job
 O|To check product on the line, meeting the needs of customers and colleagues on time.
+*|M003:4;M105:2,18,20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N066:10;N072:2,4,6;N078:4,6,14,16,20;N079:2,10
 D01|Check product on the line at set intervals
 D02|Record weight, seal and appearance
 D03|Stop the line on critical defects
@@ -10460,6 +10581,7 @@ K06|Feedback from operators, supervisors and customers
 K07|Own assessment and learning plan kept current
 =7544-001|EXE|FACI|5151-002;1219-002|7544-003;7544-002;5414-001;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To identify, eliminate and repel pests by applying specific chemical solutions, setting traps and other equipment to control pests such as rats, mice and cockroaches, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6,8,10;N080:8,10,20
 D01|Perform mathematical calculations in pest management|Make calculations to prepare the appropriate dose of pest control substance, in accordance to the surface affected and the type of rodent or insect in question.
 D02|Identify infestation source|Inspect buildings and surroundings to identify the source and extent of damage done to property by pests.
 D03|Decide on infestation treatment type|Based on the evaluation of the infestation type and source, plan the treatment type to be applied such as fumigation, poison paste or bait, traps, spraying insecticides.
@@ -10545,6 +10667,7 @@ K06|Feedback from clients, store managers and health officers
 K07|Own assessment and learning plan kept current
 =7544-002|EXE|FACI|5151-002;1219-002|7544-001;7544-003;3257-011;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To mix pesticides, insecticides, fungicides, and other chemical solutions, and apply them via technical equipment such as sprayers on trees, plants and lawns, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,8,12,14,18;N080:2,6,10
 D01|Handling chemical products for soil and plants|Handling chemical products for soil and plants includes cleaning the equipment used for spreading and spraying, mixing of chemicals, preparing pesticides and herbicides for spraying, preparing fertilizers for spreading.
 D02|Mix chemicals|Mix chemical substances safely according to recipe, using the proper dosages.
 D03|Spray pesticides|Spray pesticide solutions to keep insects, fungus, weed growth, and diseases under control.
@@ -10632,6 +10755,7 @@ K06|Feedback from clients, store managers and health officers
 K07|Own assessment and learning plan kept current
 =7544-003|EXE|FACI|5151-002;1219-002|7544-001;7544-002;3257-011;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To destroy insects, rodents and weeds, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6,8,10;N080:2,6,20
 D01|Seal and fumigate stores and buildings
 D02|Measure gas and air out safely
 D03|Bait and spray for pests and weeds
@@ -10717,6 +10841,7 @@ K06|Feedback from clients, store managers and health officers
 K07|Own assessment and learning plan kept current
 =7549-001|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7319-001;7549-003;7549-005;4321-007|9329-005
 O|To make candles and soap by hand, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,8,12,14;N078:2,6,20;N079:2
 D01|Mix, colour and pour wax or soap
 D02|Test burn time or skin feel
 D03|Trim, wrap and label
@@ -10794,6 +10919,7 @@ K06|Feedback from clients, shops and designers
 K07|Own assessment and learning plan kept current
 =7549-002|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7549-003;7549-001;7549-005;7543-029|9329-005
 O|To shape and polish lenses, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:6,8,12,14,18;N078:2,6,14;N079:2,12
 D01|Grind and polish lenses to curve
 D02|Check power and surface
 D03|Edge and coat lenses
@@ -10878,6 +11004,7 @@ K06|Feedback from clients, shops and designers
 K07|Own assessment and learning plan kept current
 =7549-003|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7549-001;7549-005;7549-004;3322-004|9329-005
 O|To make fireworks, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,8,12,14;N078:4,6,20;N079:2
 D01|Mix and fill compositions in small amounts
 D02|Dry, fuse and label fireworks
 D03|Follow explosives distance rules
@@ -10955,6 +11082,7 @@ K06|Feedback from clients, shops and designers
 K07|Own assessment and learning plan kept current
 =7549-004|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7549-005;7549-003;7549-002;4321-007|9329-005
 O|To arrange flowers, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,8,12,14;N078:2,6,18;N079:2
 D01|Design and tie bouquets and wreaths
 D02|Condition and store flowers
 D03|Decorate events
@@ -10963,14 +11091,12 @@ D05|Perform office and retail service duties|Examples are keeping financial reco
 D06|Wrap and price completed arrangements
 D07|Select flora and foliage|Select flora and foliage for arrangements, working with numerous combinations to synthesize and develop new creations.
 D08|Perform general cleaning duties in the store|The aim is to ensure the shop is clean and tidy.
-D09|Decorate, or supervise the decoration of, buildings, halls, churches, or other facilities for parties, weddings and other occasions
 D10|Unpack stock as it comes into the shop
 D11|Create and change in-store and window displays, designs, and looks|The aim is to enhance a shop's image.
-X01|Apparel manufacturing technology|Traditional and advanced apparel manufacturing technologies. Technologies including processes, machinery, etc.
-X02|Properties of textile materials|The characteristics and properties of different textile and fabric materials. These include strength, flexibility, elasticity, softness, durability, heat insulation, low weight, water absorbency/repellence, dyeability and resistance to chemicals.
 X03|Labour legislation|Legislation, on a national or international level, that governs labour conditions in various fields between labour parties such as the government, employees, employers, and trade unions.
 X04|Variety of tobacco leaves|Types of tobacco cultivars and varieties and their characteristics. Connection of attributes with cigar or cigarettes product requirements.
 X05|Intellectual property law|The regulations that govern the set of rights protecting products of the intellect from unlawful infringement.
+X06|Toys and games safety recommendations|Safety instructions of games and toys, according to the materials they are composed of.
 S01|@S1
 S02|@S2
 S03|@S3
@@ -11040,6 +11166,8 @@ K06|Feedback from clients, shops and designers
 K07|Own assessment and learning plan kept current
 =7549-005|EXE|CRAF|~Workshop owner or master craftsperson;1321-022|7549-004;7549-003;7534-003;3322-004|9329-005
 O|To make objects with 3D printers, right the first time, with little waste and no harm to people.
+^X05
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N072:2,4,6,8,14;N078:2,4,6;N079:2
 D01|Prepare models and print objects
 D02|Choose material and settings
 D03|Clean, sand and finish prints
@@ -11052,7 +11180,6 @@ X01|Types of wood|Types of wood, such as birch, pine, poplar, mahogany, maple an
 X02|Types of plastic|Types of plastic materials and their chemical composition, physical properties, possible issues and usage cases.
 X03|Toys and games safety recommendations|Safety instructions of games and toys, according to the materials they are composed of.
 X04|Metal smoothing technologies|The various technologies used for the smoothening, polishing and buffing of fabricated metal workpieces.
-X05|Properties of textile materials|The characteristics and properties of different textile and fabric materials. These include strength, flexibility, elasticity, softness, durability, heat insulation, low weight, water absorbency/repellence, dyeability and resistance to chemicals.
 S01|@S1
 S02|@S2
 S03|@S3

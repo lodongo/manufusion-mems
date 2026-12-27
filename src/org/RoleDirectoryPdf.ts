@@ -56,6 +56,7 @@ export async function downloadRoleDirectoryPdf(rows: DirectoryRow[], organizatio
             for (const [key, label] of Object.entries(SECTIONS)) {
                 const items = r.profile.parts[key] ?? []; if (!items.length) continue; any = true; heading(label); for (const item of items) bullet([item.code, item.title, item.detail].filter(Boolean).join(' - ')); y += 1;
             }
+            if (r.skillNames) { heading('Core skills'); for (const line of r.skillNames.split('\n')) bullet(line); y += 1; }
             if (!any) { heading('Responsibilities'); paragraph('No responsibilities have been provided.'); }
         } else { heading('Responsibilities'); paragraph('A responsibility profile has not been provided for this role yet.'); }
         if (i % 10 === 9) await new Promise<void>((resolve) => setTimeout(resolve, 0));

@@ -1,5 +1,6 @@
 =8311-001|EXE|TRAN|1324-007|8312-004;8312-003;8331-003;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To operate trains providing passenger or cargo transport services, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,16,18;N113:2,4,10,12,14,16,18,20
 D01|Teach train driving principles|Provide on-site trainings to trainees on how to operate and drive trains. Instruct them in theories and techniques on matters such as control panels, security signs, security measures, and procedures in train stations.
 D02|Check train engines|Ensure that train engines comply with regulations before commencing a journey.
 D03|Control train movement|Control acceleration, braking, and overall operation of train in motion.
@@ -88,6 +89,7 @@ K06|Feedback from controllers, guards and passengers
 K07|Own assessment and learning plan kept current
 =8312-001|EXE|TRAN|1324-007|8312-003;8312-002;8312-006;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To operate equipment in the safeguarding of level crossings, according to safety regulations, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,16,18,20;N113:2,4,8,10,14,16,20
 D01|Operate barriers at level crossings|Operate gates and barriers at level crossings according to messages and indications provided by signal boxes. Follow procedures to lift or descend bars and gates in order to alert traffic and pedestrians, ensuring that there are no dangers on site.
 D02|Follow strict level crossing operating procedures|Follow strict procedures for the operation of level crossings such as operating the lights, alarms, and signal devices to prevent accidents. Operate equipment that lift and descend barriers. Stay vigilant during headways.
 D03|Operate train signalling equipment|Operate train signals to indicate whether or not train drivers may proceed. Manipulate light signals or barriers. Control direction of trains by moving points.
@@ -171,6 +173,7 @@ K06|Feedback from drivers, controllers and yard crews
 K07|Own assessment and learning plan kept current
 =8312-002|EXE|TRAN|1324-007|8312-003;8312-006;8312-004;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To assist in the tasks of the traffic controller, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N113:2,4,6,8,10,14,16,20
 D01|Use waterway traffic control systems|Operate various systems of waterway traffic control. Cooperate with traffic control operators, lockkeepers and bridge, keepers.
 D02|Follow switching instructions in rail operations|Read and comprehend the instructions on switching rail cars and wagons, and perform switching operations accordingly.
 D03|Operate railway switches|Operate railroad switches to control the direction of trains in order to route them to their destinations.
@@ -254,6 +257,7 @@ K06|Feedback from drivers, controllers and yard crews
 K07|Own assessment and learning plan kept current
 =8312-003|EXE|TRAN|1324-007|8312-002;8312-006;8311-001;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To move shunting units with or without wagons or groups of wagons in order to build trains, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,16,18;N113:2,4,6,10,12,14,16,20
 D01|Test the braking force of trains|Test that the breaking force of trains functions as required after coupling.
 D02|Perform wagon coupling|Performs wagon coupling in marshalling yards. Use coupler mechanisms to connect rolling stock in trains.
 D03|Check train engines|Ensure that train engines comply with regulations before commencing a journey.
@@ -344,6 +348,7 @@ K06|Feedback from drivers, controllers and yard crews
 K07|Own assessment and learning plan kept current
 =8312-004|EXE|TRAN|1324-007|8312-002;8311-001;8312-003;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To ensure the safe and efficient dispatch of the train services, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,16,18,20;N113:2,4,8,10,14,16,18,20
 D01|Monitor conditions affecting train movement|Monitor conditions that may influence train movements, e.g. Crew availability, weather conditions, equipment operability, speed or track limitations, etc. Undertake actions to ensure and optimize train performance and safety; anticipate emergencies and unexpected situations.
 D02|Control train departures|Monitor and control departure of trains; prepare outbound trains with the required number of carriages and provide safety assurance.
 D03|Manage rail yard resources|Manage rail yard resources in order to ensure maximum efficiency. Prepare resource usage in advance in order to limit the time trains spend in yards.
@@ -425,6 +430,7 @@ K06|Feedback from drivers, controllers and yard crews
 K07|Own assessment and learning plan kept current
 =8312-005|EXE|TRAN|1324-007|8312-003;8312-002;8312-006;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for checking and testing of equipment and systems on rail vehicles before vehicles are moved, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,16,20;N113:2,4,8,10,14,16,18,20
 D01|Ensure rail tracks remain clear|Ensure removal of all obstacles, snow and any other debris from railway tracks, rail switches, etc., to ensure maximum rail safety and functionality.
 D02|Ensure correct signalling during rail maintenance|Ensure that the correct flag or signal system is in place during emergencies, maintenance activities, or whenever there is a need to re-route trains or other railroad vehicles.
 D03|Detect rail track malfunctions|Identify and analyse damage or malfunctions in the mechanical, pneumatic, or hydraulic equipment of rail track; determine necessary maintenance and repair work.
@@ -509,6 +515,7 @@ K06|Feedback from drivers, controllers and yard crews
 K07|Own assessment and learning plan kept current
 =8312-006|EXE|TRAN|1324-007|8312-003;8312-002;8312-005;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To control signals and join wagons, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18,20;N113:2,4,6,8,10
 D01|Set signals and points
 D02|Join and separate wagons
 D03|Confirm safe route with drivers
@@ -596,6 +603,7 @@ K06|Feedback from drivers, controllers and yard crews
 K07|Own assessment and learning plan kept current
 =8321-001|EXE|TRAN|~Transport supervisor;1324-093|8322-002;8321-003;8321-002;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To perform the transportation of all kinds of packets containing objects, loose pieces, prepared meals, medications and documents that require special treatment in terms of urgency, value or fragility, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:8,14,16;N113:2,6,8,10,14,18,20
 D01|Drive two-wheeled vehicles|Drive two-wheeled vehicles such as bicycles and motorcycles for the performance of different tasks relating to the transportation of goods and passengers.
 D02|Ensure the integrity of mail|Ensure the integrity of letters and packages to avoid damage. Ensure that packages are delivered to clients in the same condition they were collected in.
 D03|Analyse travel alternatives|Analyse prospective improvements in journey efficiency through reduction of travel time by modifying itineraries and outlining alternatives.
@@ -681,6 +689,7 @@ K06|Feedback from passengers, customers and dispatchers
 K07|Own assessment and learning plan kept current
 =8321-002|EXE|TRAN|~Transport supervisor;1324-093|8321-003;8322-007;8321-001;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To carry people by motorcycle, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:2,4,14;N113:8,10,14,18,20
 D01|Carry passengers with helmets
 D02|Know routes and agree fares
 D03|Service the motorcycle
@@ -768,6 +777,7 @@ K06|Feedback from passengers, customers and dispatchers
 K07|Own assessment and learning plan kept current
 =8321-003|EXE|TRAN|~Transport supervisor;1324-093|8321-002;8321-001;8322-008;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To deliver goods by motorcycle, serving passengers, customers and dispatchers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N086:2,8,16;N113:4,8,10,12,18
 D01|Collect and deliver parcels fast
 D02|Secure loads and get signatures
 D03|Plan the shortest safe route
@@ -851,6 +861,7 @@ K06|Feedback from passengers, customers and dispatchers
 K07|Own assessment and learning plan kept current
 =8321-004|EXE|TRAN|~Transport supervisor;1324-093|8322-008;8322-009;8322-003;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To carry people or goods by three-wheeler, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:4,8,14;N113:8,10,14,18,20
 D01|Carry people or goods in town
 D02|Load within limits
 D03|Keep cabin, tyres and brakes in order
@@ -938,6 +949,7 @@ K06|Feedback from passengers, customers and dispatchers
 K07|Own assessment and learning plan kept current
 =8322-001|EXE|TRAN|~Transport supervisor;1324-093|8322-003;8322-009;8322-010;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To drive the armoured car to transfer valuable items, such as money, to different locations, serving passengers, dispatchers and customers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,16,18;N086:8,14,16;N113:2,6,8,10,14,16,18,20
 D01|Drive vehicles|Be able to drive vehicles; have the appropriate type of driving license according to the type of motor vehicle used.
 D02|Provide secured transportation|Manage secured transportation of cash or other valuable cargo, like securities, jewellery or important individuals.
 D03|Manage cash transportation|Manage the appropriate and safe transportation of cash.
@@ -1024,6 +1036,7 @@ K06|Feedback from passengers, dispatchers and customers
 K07|Own assessment and learning plan kept current
 =8322-002|EXE|TRAN|~Transport supervisor;1324-093|8322-008;8321-001;8322-003;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To transport goods and packages to specified locations by car or van, serving passengers, dispatchers and customers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:8,14,16;N113:2,6,8,10,14,18,20
 D01|Differentiate types of packages|Identify and differentiate different kinds of mail items and packages to be delivered. Consider their differences to foresee the necessary tools required for delivery.
 D02|Obey traffic rules|Follow traffic signs, lights, signals and rules to ensure safe transportation.
 D03|Analyse travel alternatives|Analyse prospective improvements in journey efficiency through reduction of travel time by modifying itineraries and outlining alternatives.
@@ -1108,6 +1121,7 @@ K06|Feedback from passengers, dispatchers and customers
 K07|Own assessment and learning plan kept current
 =8322-003|EXE|TRAN|~Transport supervisor;1324-093|8322-006;8322-001;8322-007;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To operate and maintain specialized vehicles to transport deceased persons from their homes, hospital or funeral home to their final resting place, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:8,12,14;N113:2,4,6,8,10,14,18,20
 D01|Maintain vehicle appearance|Maintain vehicle appearance by washing, cleaning and performing minor adjustments and repairs.
 D02|Drive vehicles in processions|Drive cars, hearses or other vehicles at a steady pace in processions.
 D03|Park vehicles|Park motorized vehicles without compromising the integrity of vehicles and safety of people.
@@ -1188,6 +1202,7 @@ K06|Feedback from passengers, dispatchers and customers
 K07|Own assessment and learning plan kept current
 =8322-004|EXE|TRAN|~Transport supervisor;1324-093|8322-006;8322-003;8322-001;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To provide assistance to clients by moving their vehicles to a specific parking location, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:8,12,14;N113:2,4,6,8,10,14,18,20
 D01|Park guest's vehicle|Line up guests' vehicles safely and efficiently and retrieve the vehicle at the end of their stay.
 D02|Drive vehicles|Be able to drive vehicles; have the appropriate type of driving license according to the type of motor vehicle used.
 D03|Drive automatic car|Drive a vehicle operated under an automatic, or self-shifting, transmission system safely and according to regulations.
@@ -1270,6 +1285,7 @@ K06|Feedback from passengers, dispatchers and customers
 K07|Own assessment and learning plan kept current
 =8322-005|EXE|TRAN|~Transport supervisor;1324-093|8322-010;8322-007;8322-003;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To transfer disabled, vulnerable and elderly patients to and from health care facilities such as hospitals or social care settings, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,20;N086:8,12,14;N113:2,8,10,18,20
 D01|Transport allocated patients|Drive and convey the allocated patient to and from their home, hospital and any other treatment center in a caring and professional manner.
 D02|Transfer patients|Use the most appropriate techniques to handle and move patients in and out of an ambulance, hospital bed, wheelchair, etc.
 D03|Maintain vehicle service|Monitor the health of vehicles and take measures to optimize service and execute repairs. Communicate with service workshop and dealers.
@@ -1352,6 +1368,7 @@ K06|Feedback from passengers, dispatchers and customers
 K07|Own assessment and learning plan kept current
 =8322-006|EXE|TRAN|~Transport supervisor;1324-093|8322-007;8322-003;8322-004;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To transport their employers to a particular destination safely and on time, serving passengers, dispatchers and customers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:8,14,16;N113:2,6,8,10,14,18,20
 D01|Provide private transport services|Perform private transport services ensuring compliance with all applicable requirements. Ensure that consideration is given to the performance of this work with the aim of providing the best possible service to clients.
 D02|Maintain vehicle appearance|Maintain vehicle appearance by washing, cleaning and performing minor adjustments and repairs.
 D03|Tolerate sitting for long periods|Have the patience to remain seated for long periods of time; maintain an appropriate and ergonomic posture while sitting.
@@ -1441,6 +1458,7 @@ K06|Feedback from passengers, dispatchers and customers
 K07|Own assessment and learning plan kept current
 =8322-007|EXE|TRAN|~Transport supervisor;1324-093|8322-006;8322-003;8331-001;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To operate a licensed private passenger transportation vehicle, looking after customers, taking fares and managing vehicle servicing, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:8,12,14;N113:8,10,14,18,20
 D01|Operate radio dispatch systems for taxis|Operate radio dispatching systems for taxi driving activities.
 D02|Maintain vehicle appearance|Maintain vehicle appearance by washing, cleaning and performing minor adjustments and repairs.
 D03|Organize vehicle breakdown support|Take all the measures necessary to provide technical support and assistance in case of vehicle breakdown.
@@ -1526,6 +1544,7 @@ K06|Feedback from passengers, dispatchers and customers
 K07|Own assessment and learning plan kept current
 =8322-008|EXE|TRAN|~Transport supervisor;1324-093|8322-002;8322-009;8322-010;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To drive light goods vehicles, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,20;N086:14,16,18;N113:8,10,14,18,20
 D01|Deliver goods with a light van
 D02|Load, secure and unload
 D03|Record trips and proof of delivery
@@ -1609,6 +1628,7 @@ K06|Feedback from passengers, dispatchers and customers
 K07|Own assessment and learning plan kept current
 =8322-009|EXE|TRAN|~Transport supervisor;1324-093|8322-010;8322-008;8322-007;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To drive staff and document, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:2,8,14;N113:8,10,14,18,20
 D01|Drive staff, visitors and documents
 D02|Keep the vehicle clean and serviced
 D03|Protect passenger privacy
@@ -1702,6 +1722,7 @@ K06|Feedback from passengers, dispatchers and customers
 K07|Own assessment and learning plan kept current
 =8322-010|EXE|TRAN|~Transport supervisor;1324-093|8322-009;8322-005;8322-008;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To drive ambulances, serving passengers, dispatchers and customers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,20;N086:8,12,14;N113:4,10,12,18,20
 D01|Drive fast and safely to emergencies
 D02|Help the crew lift patients
 D03|Check siren, oxygen and fuel
@@ -1784,6 +1805,7 @@ K06|Feedback from passengers, dispatchers and customers
 K07|Own assessment and learning plan kept current
 =8331-001|EXE|TRAN|~Transport supervisor;1324-093|8331-002;8331-003;8322-007;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To operate buses or coaches, take fares, and look after passengers, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2,18;N113:2,6,8,10,14,16,18,20
 D01|Manoeuvre bus|Drive a bus in reverse and make turns.
 D02|Assist disable passengers|Use appropriate safety procedures to operate lifts and secure wheelchairs and other assistive devices while assisting physically disabled travellers.
 D03|Provide information to passengers|Provide passengers with correct information in a polite and efficient manner; use proper etiquette to assist physically challenged travellers.
@@ -1876,6 +1898,7 @@ K06|Feedback from passengers, controllers and conductors
 K07|Own assessment and learning plan kept current
 =8331-002|EXE|TRAN|~Transport supervisor;1324-093|8331-001;8331-003;8322-007;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To operate trolley buses or guided buses, take fares, and look after passengers, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2,18;N113:2,6,8,10,14,16,18,20
 D01|Assist disable passengers|Use appropriate safety procedures to operate lifts and secure wheelchairs and other assistive devices while assisting physically disabled travellers.
 D02|Provide information to passengers|Provide passengers with correct information in a polite and efficient manner; use proper etiquette to assist physically challenged travellers.
 D03|Focus on passengers|Transport passengers to their destination in a safe and timely fashion. Provide appropriate customer service; inform passengers in the event of unexpected situations or other incidents.
@@ -1887,7 +1910,7 @@ D08|Drive in urban areas|Drive vehicles in urban areas. Interpret and understand
 D09|Ensure vehicle operability|Keep the vehicle clean and in roadworthy condition. Ensure regular maintenance of the vehicle and provide valid official documents such as licenses and permits where appropriate.
 D10|Perform defensive driving|Drive defensively to maximize road safety and save time, money, and lives; anticipate the actions of other road users.
 D11|Interpret traffic signals|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety. Interpret traffic signals and act accordingly.
-D12|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D12|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 X01|Electrical operation of trolley buses|The electrical operation of a trolley bus, including the use of two wires and poles to complete the electrical circuit of the bus.
 X02|Mechanics of trolley buses|The mechanics of trolley buses. Trolley buses, having electric motors, are more effective than diesel engines in providing torque at start-up, an advantage for climbing steep hills.
 X03|Passenger transport regulations|The applicable conventions and regulations governing the provision of passenger transport services.
@@ -1965,6 +1988,7 @@ K06|Feedback from passengers, controllers and conductors
 K07|Own assessment and learning plan kept current
 =8331-003|EXE|TRAN|~Transport supervisor;1324-093|8331-001;8331-002;4323-018;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To operate trams, take fares, and look after passengers, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N035:4,8,20;N079:2,18;N113:2,4,8,10,14,16,18,20
 D01|Operate tram controls|Operate tram controls and power switches with different operating systems. Manipulate forward and reverse motion by smooth application of power and braking.
 D02|Perform tram equipment checks|Conduct equipment checks at the start of a shift to ensure that the tram is operating as required.
 D03|Drive trams|Drive trams through urban areas; pick up and drop off passengers and freight.
@@ -1978,7 +2002,7 @@ D10|Drive in urban areas|Drive vehicles in urban areas. Interpret and understand
 D11|Ensure vehicles are equipped with accessibility equipment|Ensure that the vehicle is equipped with accessibility equipment such as passenger lift, seat belts, restraining harnesses, and wheelchair clamps or webbing straps.
 D12|Ensure vehicle operability|Keep the vehicle clean and in roadworthy condition. Ensure regular maintenance of the vehicle and provide valid official documents such as licenses and permits where appropriate.
 D13|Perform defensive driving|Drive defensively to maximize road safety and save time, money, and lives; anticipate the actions of other road users.
-D14|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D14|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 X01|Mechanical composition of trams|The mechanical properties and composition of trams.
 X02|Types of trams|Different types of trams and their technical operating requirements. There are various forms of tram, such as cable-hauled, hybrid funicular electric, electric (trolley cars), gas trams, and trams powered by other means.
 X03|Passenger transport regulations|The applicable conventions and regulations governing the provision of passenger transport services.
@@ -2056,6 +2080,7 @@ K06|Feedback from passengers, controllers and conductors
 K07|Own assessment and learning plan kept current
 =8332-001|EXE|TRAN|~Transport supervisor;1324-093|8332-011;8332-005;8332-003;3257-011|8332-013
 O|To maintain fuel distribution systems and ensure the refuelling of planes, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N086:2,4,6;N113:2,4,10,12,14,16,20
 D01|Ensure maintenance of fuel distribution facilities|Implement regular maintenance and safety programmes relating to all aspects of fuel distribution facility operations; demonstrate expertise in spill clean-up procedures, prevention and control measures, repair of fuel terminal systems, and implementation of preventive maintenance on these systems.
 D02|Conduct aviation fuel servicing operations|Perform refuelling and defueling activities, such as receiving fuel by tank truck or rail car, and preparing and checking documentation, in support of aviation refuelling objectives.
 D03|Handle fuels|Handle and store fuels and assess their potential risks and dangers.
@@ -2133,6 +2158,7 @@ K06|Feedback from dispatchers, warehouses and customers
 K07|Own assessment and learning plan kept current
 =8332-002|EXE|TRAN|~Transport supervisor;1324-093|8332-004;8332-010;8332-007;7231-011|8332-013
 O|To operate vehicles such as trucks and vans, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:6,8,16;N113:2,6,8,10,14,16,18,20
 D01|Supervise unloading of cargo|Supervise unloading processes for equipment, cargo, goods and other items. Ensure that everything is handled and stored correctly in accordance with regulations and standards.
 D02|Parallel park vehicles|Parallel park motorized vehicles in a variety of spaces.
 D03|Control the performance of the vehicle|Understand and anticipate the performance and behaviour of a vehicle. Comprehend concepts such as lateral stability, acceleration, and braking distance.
@@ -2212,6 +2238,7 @@ K06|Feedback from dispatchers, warehouses and customers
 K07|Own assessment and learning plan kept current
 =8332-003|EXE|TRAN|~Transport supervisor;1324-093|8332-010;8332-007;8332-009;7231-011|8332-013
 O|To drive and operate trucks to haul concrete from the plant to project sites, and operate pumps to disperse concrete at the site, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:2,4,6;N113:6,10,14,18,20
 D01|Operate concrete pumps|Operate the remote control of the robotic arm of a concrete pump while monitoring the pouring process.
 D02|Haul cement|Haul the cement from storage, making sure they are cleaned and bundled accordingly in bulk or bags.
 D03|Guide concrete hose|Guide the concrete hose while the pump is operating. Make sure to distribute the concrete efficiently and securely.
@@ -2297,6 +2324,7 @@ K06|Feedback from dispatchers, warehouses and customers
 K07|Own assessment and learning plan kept current
 =8332-004|EXE|TRAN|~Transport supervisor;1324-093|8332-011;8332-002;8332-010;4323-022|8332-013
 O|To transport fuel and bulk liquid, hazardous products and chemicals by road, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18,20;N086:8,12,14;N113:2,6,8,10,14,16,18,20
 D01|Parallel park vehicles|Parallel park motorized vehicles in a variety of spaces.
 D02|Maintain logbooks|Maintain the required logbooks according to practice and in established formats.
 D03|Manoeuvre heavy trucks|Drive, manoeuvre and park tractors, trailers and lorries on roads, around tight corners, and in parking spaces.
@@ -2380,6 +2408,7 @@ K06|Feedback from dispatchers, warehouses and customers
 K07|Own assessment and learning plan kept current
 =8332-005|EXE|TRAN|~Transport supervisor;1324-093|8332-010;8332-008;8332-009;3257-011|8332-013
 O|To drive and operate emergency fire service vehicles such as firetrucks, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,16,20;N086:2,4,8;N113:6,10,14,18,20
 D01|Drive vehicles|Be able to drive vehicles; have the appropriate type of driving license according to the type of motor vehicle used.
 D02|Apply advanced driving techniques|Being capable to effectively steer a vehicle in extreme situations using defensive, evasive or offensive driving.
 D03|Use different types of fire extinguishers|Understand and apply various methods of firefighting and various types and classes of fire extinguishing equipment.
@@ -2467,6 +2496,7 @@ K06|Feedback from dispatchers, warehouses and customers
 K07|Own assessment and learning plan kept current
 =8332-006|EXE|TRAN|~Transport supervisor;1324-093|8332-010;8332-011;8332-009;4323-022|8332-013
 O|To provide transport and transfer for live animals, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,16,18;N086:2,4,8,14;N113:2,10,16,18,20
 D01|Maintain welfare of animals during transportation|Keep the health and welfare of animals during transportation, including frequent monitoring for signs of stress and symptoms of ill health.
 D02|Provide nutrition to animals|Provide food and water to animals. This includes preparing food and water for animals and reporting any changes in the animal feeding or drinking habits.'.
 D03|Assess animal behaviour|Observe and evaluate the behaviour of animals in order to work with them safely and recognize deviations from normal behaviour that signal compromised health and welfare.'.
@@ -2555,6 +2585,7 @@ K06|Feedback from dispatchers, warehouses and customers
 K07|Own assessment and learning plan kept current
 =8332-007|EXE|TRAN|~Transport supervisor;1324-093|8332-010;8332-009;8332-002;7231-011|8332-013
 O|To operate lorries or trucks intended for relocating and transporting goods, belongings, machinery, and others, serving dispatchers, warehouses and customers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:8,14,16;N113:2,4,6,8,10,14,18,20
 D01|Load bulk trucks|Conduct activities associated with determining the itineraries and loading of bulk trucks.
 D02|Store warehouse goods|Transport goods in the warehouse and place them in the designated locations with precision in order maximize use of space. Operate forklifts or other instruments to facilitate this activity.
 D03|Manoeuvre heavy trucks|Drive, manoeuvre and park tractors, trailers and lorries on roads, around tight corners, and in parking spaces.
@@ -2643,6 +2674,7 @@ K06|Feedback from dispatchers, warehouses and customers
 K07|Own assessment and learning plan kept current
 =8332-008|EXE|TRAN|~Transport supervisor;1324-093|8332-010;8332-009;8332-002;4323-022|8332-013
 O|To drive the large vehicles used for refuse collection, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8;N086:2,4,14;N113:4,6,8,10,14,16,18,20
 D01|Drive waste collection vehicle|Drive a heavy truck which is equipped for waste collection services in a safe manner, compliant with road legislation and waste management legislation.
 D02|Park vehicles in depot|Park the vehicles used for professional activities in the designated area of vehicle storage after use, in a safe manner compliant with regulations.
 D03|Manage waste rock|Move the collected debris and waste to the designated collection point and dispose it according to legal and organizational requirements.
@@ -2726,6 +2758,7 @@ K06|Feedback from dispatchers, warehouses and customers
 K07|Own assessment and learning plan kept current
 =8332-009|EXE|TRAN|~Transport supervisor;1324-093|8332-010;8332-007;8332-008;4323-022|8332-013
 O|To transport vehicles that are damaged, broken down, brand-new or immobilized by public authorities by operating a tow truck, serving dispatchers, warehouses and customers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,20;N086:6,8,14;N113:4,10,12,18,20
 D01|Accommodate cargo in freight transport vehicle|Properly position, cushion, restrain and balance cargo.
 D02|Check vehicle damage|Check for vehicle damage including exterior body damage, tire and wheel damage, interior damage, fuel level and mileage at time of rental and return.
 D03|Park vehicles in depot|Park the vehicles used for professional activities in the designated area of vehicle storage after use, in a safe manner compliant with regulations.
@@ -2806,6 +2839,7 @@ K06|Feedback from dispatchers, warehouses and customers
 K07|Own assessment and learning plan kept current
 =8332-010|EXE|TRAN|~Transport supervisor;1324-093|8332-002;8332-009;8332-007;4323-022|8332-013
 O|To drive heavy goods vehicles, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,20;N086:2,14,16;N113:8,10,14,18,20
 D01|Drive heavy goods vehicles over long routes
 D02|Secure loads and keep axle limits
 D03|Complete border and delivery papers
@@ -2897,6 +2931,7 @@ K06|Feedback from dispatchers, warehouses and customers
 K07|Own assessment and learning plan kept current
 =8332-011|EXE|TRAN|~Transport supervisor;1324-093|8332-004;8332-010;8332-002;3257-011|8332-013
 O|To carry liquids and dangerous goods, serving dispatchers, warehouses and customers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,20;N086:2,14,18;N113:8,10,14,18,20
 D01|Load and unload liquids safely
 D02|Earth the tanker and check valves
 D03|Carry dangerous goods papers and spill kit
@@ -2988,6 +3023,7 @@ K06|Feedback from dispatchers, warehouses and customers
 K07|Own assessment and learning plan kept current
 =8332-012|EXE|SAFE|~Transport supervisor;1324-093|8332-002;8332-005;8332-008;2423-003|8332-013
 O|To watch and take over self-driving vehicles, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N086:2,4,6;N113:6,10,14,18,20
 D01|Watch the self-driving system and take over
 D02|Record every intervention
 D03|Check sensors before trips
@@ -3064,6 +3100,7 @@ K06|Feedback from dispatchers, warehouses and customers
 K07|Own assessment and learning plan kept current
 =8332-013|TRN|TRAN|~Transport supervisor;1324-093|~Fellow trainees and interns in the same field|~No direct reports
 O|To learn to drive and load heavy vehicles, and prepare for a permanent role in the field.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2;N086:2,6,16;N113:4,8,10,12,18
 D01|Practise driving with an instructor
 D02|Help with loading, securing and papers
 D03|Learn daily vehicle checks and rest rules
@@ -3142,6 +3179,7 @@ K05|Own work accepted after a check of axle load, load papers and vehicle check
 K06|Questions, mistakes and lessons written in the training log
 =8341-001|EXE|AGRI|1311-002;6130-001|6210-001;8341-002;8341-004;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To carry out operations with specialized equipment in the forest to maintain, harvest, extract and forward wood for the manufacturing of consumer goods and industrial products, serving farmers, foresters and mechanics reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14;N088:2,6,12,16,20;N113:10,14,20
 D01|Carry out routine maintenance of wood cutting machinery|Inspect, clean, service and maintain the power unit in accordance with manufacturer requirements and industry guidelines. Inspect components within the power unit and maintain cutting systems in accordance with manufacturer recommendations by using appropriate tools to replace damaged, missing or worn components.
 D02|Process arisings from treework operations|Prepare arisings in accordance with the specification, the site, relevant legislation and industry guidelines . Process arisings appropriate to their condition, the specification and the site requirement.
 D03|Maintain the security of machinery|Maintain the security of site machinery and equipment.
@@ -3233,6 +3271,7 @@ K06|Feedback from farmers, foresters and mechanics
 K07|Own assessment and learning plan kept current
 =8341-002|EXE|AGRI|8341-003;6130-001|8341-004;8341-001;6112-006;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To operate specialized equipment and machinery for agricultural production and maintenance of landscape, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N088:2,4,6,8,12,14,16,20;N113:4,10,18
 D01|Operate agricultural machinery|Operate motorized agricultural equipment including tractors, balers, sprayers, ploughs, mowers, combines, earthmoving equipment, trucks, and irrigation equipment.
 D02|Drive agricultural machines|Drive tractors, forklifts and other vehicles to transport crops as well as to deliver high torque at low speeds. Move equipment in fields and around buildings, making the appropriate adjustments and maneuvers.
 D03|Spread fertilizer|Spread fertilizer solutions to enhance plant growth.
@@ -3316,6 +3355,7 @@ K06|Feedback from farmers, foresters and mechanics
 K07|Own assessment and learning plan kept current
 =8341-003|SUV|AGRI|6130-001;6114-001|6112-002;6113-003|8341-002;8341-004
 O|To plan and organize land-based machinery services for agricultural production and landscaping in close cooperation with their clients, so that each shift or job ends on plan, on cost and without harm.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,3,4,17,18;N088:1,2,3,4,5,6,7,8,11,12,13,14,15,16,19,20;N113:9,10,15,16,19,20
 D01|Organize labour|Organize, allocate and coordinate members of the team. Organize production programmes and plan the production and sales. Purchase materials and equipment.
 D02|Programme work according to incoming orders|Schedule tasks based on incoming work. Anticipate the total amount of resources required to complete the work and assign them accordingly. Assess the required working hours, pieces of equipment, and workforce needed taking into account the available resources.
 D03|Supervise equipment|Start up and shut down equipment; identify and troubleshoot technical problems and conduct minor repairs. Monitor control equipment in order to identify safety and environmental hazards.
@@ -3407,6 +3447,7 @@ K06|Feedback from farmers, foresters and mechanics
 K07|Team members with a current assessment and learning plan
 =8341-004|EXE|AGRI|6130-001;6114-001|8341-002;8341-001;8342-001;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To drive farm machines, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N088:2,4,6,8,12,14,16,20;N113:10,14,20
 D01|Plough, plant and haul with tractors
 D02|Attach and set implements
 D03|Service and grease the tractor
@@ -3494,13 +3535,13 @@ K06|Feedback from farmers, foresters and mechanics
 K07|Own assessment and learning plan kept current
 =8342-001|EXE|CONS|3123-029;3123-001|8342-008;8342-003;8342-004;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To operate a heavy vehicle to move earth, rubble or other material over the ground, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N109:2,4,6,10,12,14,18;N113:6,10,18,20
 D01|Operate bulldozer|Operate a tracked or wheeled bulldozer, a powerful piece of machinery equipped with a shovel-like blade used to move earth, rubble or other material over the ground.
 D02|Move soil|Use machinery to load and unload soil. Take care not to overload the machine. Dump the soil judiciously in the assigned place.
 D03|Drive mobile heavy construction equipment|Drive movable heavy equipment used in construction. Load the equipment onto low loaders, or unload it. Judiciously drive equipment on public roads when required.
 D04|Keep heavy construction equipment in good condition|Inspect heavy equipment for construction projects before each use. Maintain the machine in good working order, taking care of small repairs and alerting the responsible person in case of serious defects.
 D05|Operate GPS systems
 D06|Dig soil mechanically|Use mechanical equipment to dig up and move soil. Form pits according to excavation plans.
-D07|Drive agricultural machines|Drive tractors, forklifts and other vehicles to transport crops as well as to deliver high torque at low speeds. Move equipment in fields and around buildings, making the appropriate adjustments and maneuvers.
 D08|Inspect construction sites|Ensure health and safety during the construction project by inspecting the construction site regularly. Identify risks of putting people in danger or of damaging construction equipment.
 D09|Prevent damage to utility infrastructure|Consult utility companies or plans on the location of any utility infrastructure that may interfere with a project or be damaged by it. Take the necessary steps to avoid damage.
 D10|Operate heavy construction machinery without supervision|Work with heavy construction machinery independently without the intervention of a supervisor.
@@ -3578,6 +3619,7 @@ K06|Feedback from surveyors, site supervisors and truck drivers
 K07|Own assessment and learning plan kept current
 =8342-002|EXE|CONS|3123-029;1323-004|8342-001;8342-008;8342-003;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To work with industrial equipment to remove underwater material in order to make the area accessible to ships, to establish ports, to lay cables or for other purposes, and move the material to the desired location, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N109:4,6,10,12,18;N113:6,10,20
 D01|Maintain dredging equipment|Keep the dredging equipment in good condition. Regularly inspect suction elements, pumps, cables, cutterheads and other elements and take the necessary steps to repair any damage or wear.
 D02|Position dredger|Communicate with the captain or mate to move the dredge into the right position to commence the dredging operation.
 D03|Measure water depth|Measure the depths of a body of water by using depth measuring equipment such as a depth gauge.
@@ -3659,6 +3701,7 @@ K06|Feedback from surveyors, site supervisors and truck drivers
 K07|Own assessment and learning plan kept current
 =8342-003|EXE|CONS|3123-009;3123-029|8342-001;8342-004;8342-007;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To use excavators to dig into earth or other materials to remove it, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N109:2,4,6,10,12,14,18;N113:6,10,20
 D01|Dig sewer trenches|Prepare trenches for sewer pipes. Dig judiciously according to plans, avoiding underground utility infrastructure. Brace the trench to prevent compaction of the sewer pipe.
 D02|Operate excavator|Operate excavators used to dig materials from the surface and load them onto dump trucks.
 D03|Level earth surface|Change the profile of the earth surface, turning it flat or shaping it to match a certain slope. Remove irregularities such as knolls, pits and ditches.
@@ -3744,6 +3787,7 @@ K06|Feedback from surveyors, site supervisors and truck drivers
 K07|Own assessment and learning plan kept current
 =8342-004|EXE|CONS|3123-029;1323-004|8342-008;8342-001;8342-007;2149-037|~No direct reports, guides helpers and new staff on the job
 O|To work with a heavy piece of mobile equipment that creates a flat surface by slicing off the top soil with a large blade, serving surveyors, site supervisors and truck drivers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N109:2,4,6,10,12,14,18,20;N113:4,6,10,18,20
 D01|Drive mobile heavy construction equipment|Drive movable heavy equipment used in construction. Load the equipment onto low loaders, or unload it. Judiciously drive equipment on public roads when required.
 D02|Keep heavy construction equipment in good condition|Inspect heavy equipment for construction projects before each use. Maintain the machine in good working order, taking care of small repairs and alerting the responsible person in case of serious defects.
 D03|Operate grader|Operate a grader, a piece of heavy equipment used in construction to create a flat surface.
@@ -3829,6 +3873,7 @@ K06|Feedback from surveyors, site supervisors and truck drivers
 K07|Own assessment and learning plan kept current
 =8342-005|EXE|CONS|3123-029;1323-004|8342-008;8342-001;8342-004;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To work with a piece of heavy equipment that positions piles and hammers them into the ground using a rigging mechanism, serving surveyors, site supervisors and truck drivers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N109:2,4,6,10,12,14,16,18;N113:6,10,20
 D01|Operate pile driver hammer|Operate a pile driver that drives piles into the ground using a hammering motion. Work with diesel pile driver hammers and hydraulic pile drivers, which are quieter and more appropriate to areas sensitive to loud noise or vibrations.
 D02|Secure heavy construction equipment|Secure heavy equipment such as tower cranes or concrete pumps before, during, and after use to prevent damage to the machines, workforce or construction site. Take precautionary steps such as retracting the robotic arm of concrete pumps or bringing the hook block back to the jib.
 D03|Set up pile helmets or sleeves|Attach a helmet or sleeve to a pile, in order to protect the head of the pile from stresses and impact damage and to efficiently transfer the impact energy of the pile driver to the pile. Take care to not attach the helmet or sleeve too tightly, as this may cause damage.
@@ -3914,6 +3959,7 @@ K06|Feedback from surveyors, site supervisors and truck drivers
 K07|Own assessment and learning plan kept current
 =8342-006|EXE|CONS|3123-021;3123-029|8342-007;8342-003;8342-001;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To perform road construction on earthworks, substructure works and the pavement section of the road, serving surveyors, site supervisors and truck drivers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N109:2,4,6,10,12,14,18;N113:6,8,10,14,20
 D01|Prepare subgrade for road pavement|Make sure the surface underneath the road is ready to be paved. Ensure that it is flat, stable and able to resist the mechanical stresses of road traffic.
 D02|Install frost protection materials|Install insulation materials such as sand, gravel, crushed stone, foam glass or extruded polystyrene to reduce frost penetration and any resulting road damage.
 D03|Lay base courses|Lay the stabilizing courses that support a road. Lay the road base, which enhances the drainage properties of the road, and a sub-base if called for. Use the correct material for this, usually a mix of aggregates or local secondary materials, sometimes with some binding agents added.
@@ -3998,6 +4044,7 @@ K06|Feedback from surveyors, site supervisors and truck drivers
 K07|Own assessment and learning plan kept current
 =8342-007|EXE|CONS|3123-021;3123-029|8342-004;8342-008;8342-001;2149-037|~No direct reports, guides helpers and new staff on the job
 O|To work with equipment to compact a variety of materials, such as soil, gravel, concrete or asphalt, in the construction of roads and foundations, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N109:2,4,6,10,12,14,18,20;N113:4,6,10,18,20
 D01|Operate road roller|Operate various types of mechanic and manual road rollers, pieces of equipment used to compact surfaces.
 D02|Drive mobile heavy construction equipment|Drive movable heavy equipment used in construction. Load the equipment onto low loaders, or unload it. Judiciously drive equipment on public roads when required.
 D03|Keep heavy construction equipment in good condition|Inspect heavy equipment for construction projects before each use. Maintain the machine in good working order, taking care of small repairs and alerting the responsible person in case of serious defects.
@@ -4082,6 +4129,7 @@ K06|Feedback from surveyors, site supervisors and truck drivers
 K07|Own assessment and learning plan kept current
 =8342-008|EXE|CONS|3123-029;1323-004|8342-001;8342-004;8342-003;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To work with a mobile piece of heavy equipment that scrapes the top layer of the ground and deposits it in a hopper to be hauled off, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N109:2,4,6,10,12,14,18,20;N113:6,10,20
 D01|Drive mobile heavy construction equipment|Drive movable heavy equipment used in construction. Load the equipment onto low loaders, or unload it. Judiciously drive equipment on public roads when required.
 D02|Keep heavy construction equipment in good condition|Inspect heavy equipment for construction projects before each use. Maintain the machine in good working order, taking care of small repairs and alerting the responsible person in case of serious defects.
 D03|Operate construction scraper|Operate a scraper, a piece of heavy equipment that scrapes a layer of soil from the surface and transports it in a hopper.
@@ -4166,6 +4214,7 @@ K06|Feedback from surveyors, site supervisors and truck drivers
 K07|Own assessment and learning plan kept current
 =8342-009|EXE|CONS|3123-029;1323-004|8342-002;8342-003;8342-001;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To operate trucks and plows to remove snow and ice from public sidewalks, streets and other locations, serving surveyors, site supervisors and truck drivers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,20;N109:2,4,8,10,14;N113:6,8,10,14,20
 D01|Drive heavy duty trucks for snow removal|Drive specialized trucks required to remove snow from various building structures and other public spaces. Follow appropriate traffic regulations in such circumstances.
 D02|Remove snow|Perform snow ploughing and snow removal from roads, driveways, and sidewalks.
 D03|Carry out de-icing activities|Spread salt or other chemical products on the ice-covered surface in public spaces to ensure de-icing and safe usage of such spaces.
@@ -4175,10 +4224,9 @@ D06|Follow organizational guidelines in the cleaning industry
 D07|Operate aerial work platforms|Tend mechanical devices that allow momentary access to high, usually inaccessible areas.
 D08|Maintain snow removal equipment|Perform maintenance of snow and ice removal devices and de-icing equipment to ensure they are ready for use at any time.
 X01|Snow removal safety hazards|Range of dangerous situations faced when conducting snow-removing activities such as falling from heights and roofs, frostbite, eye injuries, and other injuries associated with the use of snowblowers and other mechanical equipment.
-X02|Road traffic laws|The rule governing the circulation of vehicles, such as national traffic codes and the rules of the road.
 X03|Mechanics|Theoretical and practical applications of the science studying the action of displacements and forces on physical bodies to the development of machinery and mechanical devices.
-X04|Types of pipelines|The various types of pipelines and their different usages including the differences between pipelines used to transport goods over short and long distances, and their respective feeding systems.
 X05|Laboratory techniques|Techniques applied in the different fields of natural science in order to obtain experimental data such as gravimetric analysis, gas chromatography, electronic or thermic methods.
+X06|Machinery load capacity|The maximum load capacity of the operated piece of machinery, under different circumstances and in different positions and movements. Passive load capacity and active load capacity, which is measure while in motion.
 S01|Apply measures to prevent snow removal safety hazards|Use snow removal practices and methods that prevent major hazards such as not working on roofs when possible, assessing the weight of the equipment on a given icy structure, wearing protection equipment and ladders in a safe manner, protect the surrounding areas and people and avoid electrical wirings.
 S02|Perform emergency street clean ups|Respond appropriately to emergency cases for cleaning streets after accidents, manifestations or heavy snow fall.
 S03|@S1
@@ -4247,6 +4295,7 @@ K06|Feedback from surveyors, site supervisors and truck drivers
 K07|Own assessment and learning plan kept current
 =8342-010|EXE|CONS|3123-029;1323-004|8342-003;8342-001;8342-004;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To control heavy-duty equipment, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N109:2,4,8,10,12;N113:10,18,20
 D01|Inspect heavy surface mining equipment|Inspect heavy-duty surface mining machinery and equipment. Identify and report defects and abnormalities.
 D02|Perform minor repairs to equipment|Conduct routine maintenance on equipment. Recognize and identify minor defects in equipment and make repairs if appropriate.
 D03|Operate mining tools|Operate and maintain a wide range of hand-held and powered mining tools and equipment.
@@ -4331,6 +4380,7 @@ K06|Feedback from surveyors, site supervisors and truck drivers
 K07|Own assessment and learning plan kept current
 =8343-001|EXE|SUPP|~Warehouse supervisor;3123-008|8343-002;8343-006;8343-004;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To operate systems and control boards keeping under control the operations of a varied array of modes of transport operated by cable, serving riggers, signallers and site supervisors reliably and with respect.
+*|M110:20;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14;N085:14,16,18;N109:2,4,6,8,10
 D01|Operate bottom supported cable-propelled vehicles|Operate bottom supported cable propelled vehicles such as funiculars, cable liners and mini metros. Oversee the traffic in the system in order to ensure fluent movement of vehicles throughout the infrastructure.
 D02|Inspect cables|Examine cables and lines to detect possible breakage or damage.
 D03|Inspect crane equipment|Inspect the suitability of cables, pulleys, and grappling devices that form parts of cranes. Ensure the ongoing maintenance of this equipment.
@@ -4413,6 +4463,7 @@ K06|Feedback from riggers, signallers and site supervisors
 K07|Own assessment and learning plan kept current
 =8343-002|EXE|SUPP|3123-008;~Warehouse supervisor|8343-004;8343-006;8343-003;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To operate electrically powered cranes equipped with cantilevers on which hoisting gear is supported to load or unload container cargo, with care for safety, quality and cost.
+*|M110:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N085:2,14,16;N109:2,8,10,12,18
 D01|Operate cranes|Operate cranes to move, position, lift or place machinery, equipment or other large objects at various locations.
 D02|Load cargo onto ships|Load and unload cargo onto ships. Oversee cargo loading and discharging operations.
 D03|Assist in the movement of heavy loads|Provide assistance in the relocation of heavy loads; set up and operate a rigging system of ropes and cables in order to move heavy cargo.
@@ -4495,6 +4546,7 @@ K06|Feedback from riggers, signallers and site supervisors
 K07|Own assessment and learning plan kept current
 =8343-003|EXE|SUPP|3123-008;~Warehouse supervisor|8343-005;8343-006;8343-004;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To work with a variety of crane types that can be moved easily around the road, rail and water, to the agreed standard, quantity and time.
+*|M110:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N085:2,14,18;N109:2,4,6,10,12,14,16,18
 D01|Operate mobile crane|Operate a mobile crane safely. Take into account the condition of the terrain, weather conditions, load mass, and expected manoeuvres.
 D02|Set up crane|Set up cranes taking all safety measures into account.
 D03|Drive mobile heavy construction equipment|Drive movable heavy equipment used in construction. Load the equipment onto low loaders, or unload it. Judiciously drive equipment on public roads when required.
@@ -4581,6 +4633,7 @@ K06|Feedback from riggers, signallers and site supervisors
 K07|Own assessment and learning plan kept current
 =8343-004|EXE|SUPP|3123-008;~Warehouse supervisor|8343-002;8343-006;8343-005;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To operate the basic technologic cranes during the production process at the given unit by lifting and moving loads (bales, containers, buckets and other facilities) with raw and other materials, right the first time, with little waste and no harm to people.
+*|M110:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N085:2,14,20;N109:2,6,10,12,14
 D01|Determine crane load|Calculate weight of crane loads; compare weighing results to lifting capacities in order to prevent overload and ensure safety.
 D02|Operate lifting equipment|Transport heavy objects using lifting equipment such as cranes, forklifts etc.
 D03|Operate cranes|Operate cranes to move, position, lift or place machinery, equipment or other large objects at various locations.
@@ -4667,6 +4720,7 @@ K06|Feedback from riggers, signallers and site supervisors
 K07|Own assessment and learning plan kept current
 =8343-005|EXE|SUPP|3123-008;~Warehouse supervisor|8343-003;8343-006;8343-004;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To work with tower cranes, tall balance cranes consisting of a horizontal jib mounted on a vertical mast, along with the necessary motors and lifting hook attached to the jib, with care for safety, quality and cost.
+*|M110:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N085:2,6,14;N109:2,4,6,10,12,14,16,18
 D01|Operate tower crane|Operate a tower crane, a tall crane used to lift heavy weights. Communicate with the rigger over radio and using gestures to coordinate the movement. Make sure the crane is not overloaded, and take into account weather conditions.
 D02|Secure heavy construction equipment|Secure heavy equipment such as tower cranes or concrete pumps before, during, and after use to prevent damage to the machines, workforce or construction site. Take precautionary steps such as retracting the robotic arm of concrete pumps or bringing the hook block back to the jib.
 D03|Inspect construction sites|Ensure health and safety during the construction project by inspecting the construction site regularly. Identify risks of putting people in danger or of damaging construction equipment.
@@ -4750,9 +4804,9 @@ K06|Feedback from riggers, signallers and site supervisors
 K07|Own assessment and learning plan kept current
 =8343-006|EXE|SUPP|3123-008;~Warehouse supervisor|8343-005;8343-004;8343-003;4311-003|~No direct reports, guides helpers and new staff on the job
 O|To lift loads by crane, to the agreed standard, quantity and time.
+*|M110:14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N085:4,6,8;N109:2,6,8,10,12
 D01|Lift loads to signals and load chart
 D02|Inspect ropes, hooks and limits
-D03|Refuse unsafe lifts
 D04|Move levers, depress foot pedals, or turn dials|The aim is to operate cranes, cherry pickers, electromagnets, or other moving equipment for lifting, moving, or placing loads.
 D05|Inspect crane site conditions to determine ground stability
 D06|Inspect and adjust crane mechanisms or lifting accessories|The aim is to prevent malfunctions or damage.
@@ -4832,6 +4886,7 @@ K06|Feedback from riggers, signallers and site supervisors
 K07|Own assessment and learning plan kept current
 =8344-001|EXE|SUPP|~Warehouse supervisor;1324-080|4321-008;4321-006;8343-006;3323-010|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for operating forklifts to move, locate, relocate, stack, and count merchandise, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,8,12;N085:2,6,8,10,12,14,18,20
 D01|Conduct forklift inspections|Conduct regular check-ups of the machine before using it to permit safe working conditions.
 D02|Stack empty pallets|Deposit empty pallets in the designed location.
 D03|Operate forklift|Operate a forklift, a vehicle with a pronged device in front for lifting and carrying heavy loads.
@@ -4922,6 +4977,7 @@ K06|Feedback from storekeepers, loaders and production lines
 K07|Own assessment and learning plan kept current
 =8350-001|EXE|TRAN|3152-004|8350-004;8350-008;8350-005;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To organize the crew on deck and at the fishing hold to execute the orders received from a superior, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,18,20;N112:2,8,10,14,18,20
 D01|Prepare fishing equipment|Dispose fishing gear and ship's deck for successful extraction activities. Coordinate the crew in this operation.
 D02|Coordinate the ship crew|Coordinate the daily activities of the crew.
 D03|Apply fishing maneuvres|Run shooting and hauling gear operations for its optimal performance, complying with the regulations for a responsible fish and with the security measures.
@@ -5011,6 +5067,7 @@ K06|Feedback from deck officers, engine crew and dock workers
 K07|Own assessment and learning plan kept current
 =8350-002|EXE|TRAN|3152-004|8350-005;8350-006;8350-007;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To help with mooring, cargo and deck upkeep of an inland vessel, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,18;N112:2,10,12,14,16,20
 D01|Perform vessel maintenance and cleaning|Follow the First Mate's instructions in assisting with equipment maintenance such as painting or varnishing, splicing lines, and wash-down chores.
 D02|Maintain vessel technical equipment according to instructions|Operate and maintain technical equipment and devices according to technical instructions.
 D03|Paint ship decks|Detect and remove rust using primers and sealants; paint vessel decks to fend off oxidation process.
@@ -5108,6 +5165,7 @@ K06|Feedback from deck officers, engine crew and dock workers
 K07|Own assessment and learning plan kept current
 =8350-003|EXE|TRAN|3152-004|8350-002;8350-009;8350-005;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To perform work related to the deck department of an inland water transport vessel, serving deck officers, engine crew and dock workers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N112:2,6,8,10,12,14,16,20
 D01|Operate vessel engine room|Operate and maintain the engine room of vessels. Operate the main engine room where the engine and propulsion machinery are located.
 D02|Prepare main engines for navigation operations|Prepare and operate main engines for navigation operations. Set up and monitor checklists and follow procedure implementation.
 D03|Detect malfunctions in engines|Detect and effectively respond to machinery malfunctions. Take actions in order to prevent material damage.
@@ -5193,6 +5251,7 @@ K06|Feedback from deck officers, engine crew and dock workers
 K07|Own assessment and learning plan kept current
 =8350-004|EXE|TRAN|3152-004|8350-001;8350-007;8350-008;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To work on fishing vessels where they carry out fishing related activities, serving deck officers, engine crew and dock workers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,18,20;N112:2,8,10,12,14,18,20
 D01|Use fishing vessel equipment|Dispose fishing gear and ship's deck for successful extraction activities as directed by the superior. Run shooting and hauling gear operations for its optimal performance.
 D02|Support vessel manoeuvres|Participate in manoeuvres at port: berthing, anchoring and other mooring operations. Contribute to a safe navigational watch.
 D03|Unmoor vessels|Follow standard procedures to unmoor vessels. Manage communication between the ship and the shore.
@@ -5282,6 +5341,7 @@ K06|Feedback from deck officers, engine crew and dock workers
 K07|Own assessment and learning plan kept current
 =8350-005|EXE|TRAN|3152-004|8350-002;8350-008;8350-006;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To read stowage plans and facilitate safe disembarkation of passengers, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,18;N112:2,6,10,12,14,20
 D01|Prepare engine room for operation|Prepare and start main engine and auxiliary engines; prepare machinery in engine room prior to departure; know and follow starting procedures according to checklist.
 D02|Navigate European inland waterways
 D03|Paint ship decks|Detect and remove rust using primers and sealants; paint vessel decks to fend off oxidation process.
@@ -5383,6 +5443,7 @@ K06|Feedback from deck officers, engine crew and dock workers
 K07|Own assessment and learning plan kept current
 =8350-006|EXE|TRAN|3152-004|8350-002;8350-005;8350-007;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To occupy the lowest rank of a maritime ship's deck crew, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18,20;N112:2,4,8,10,12,14,16,20
 D01|Secure cargo on ships|Secure or tie cargo to ship using ropes or other pieces of equipment.
 D02|Maintain ship brightwork|Maintain the brightwork of ships and boats by cleaning, polishing and painting; remove garbage and repair damaged equipment.
 D03|Perform lookout duties during maritime operations|Maintain a watch during maritime operations, in order to anticipate events and potential hazards.
@@ -5469,6 +5530,7 @@ K06|Feedback from deck officers, engine crew and dock workers
 K07|Own assessment and learning plan kept current
 =8350-007|EXE|TRAN|3152-004|8350-002;8350-008;8350-004;7231-011|~No direct reports, guides helpers and new staff on the job
 O|To assist the ship captain and any crew higher in hierarchy to operate ships, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18,20;N112:2,6,8,12,14,16,20
 D01|Paint ship decks|Detect and remove rust using primers and sealants; paint vessel decks to fend off oxidation process.
 D02|Operate traditional water depth measurement equipment|Operate traditional water depth measuring equipment e.g. Weights on a line, and traditional techniques for measuring the depth of water, particularly along coastlines and near harbours.
 D03|Operate echo sounding equipment|Operate technological equipment to measure the ocean's depth. Calculate and interpret results, and communicate them to management.
@@ -5556,6 +5618,7 @@ K06|Feedback from deck officers, engine crew and dock workers
 K07|Own assessment and learning plan kept current
 =8350-008|EXE|TRAN|3152-004|8350-005;8350-007;8350-006;4323-022|~No direct reports, guides helpers and new staff on the job
 O|To work on deck of ships and boats, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12,18,20;N112:10,12,14,18,20
 D01|Stand watch and steer to orders
 D02|Handle moorings, anchors and cargo gear
 D03|Paint and maintain the deck
@@ -5642,6 +5705,7 @@ K06|Feedback from deck officers, engine crew and dock workers
 K07|Own assessment and learning plan kept current
 =8350-009|EXE|TRAN|3152-004|8350-003;8350-008;8350-002;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To run small boats and ferries, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18,20;N112:8,10,12,18,20
 D01|Run small boats or ferries
 D02|Check life jackets, load and weather
 D03|Service engine and hull

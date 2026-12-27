@@ -1,5 +1,6 @@
 =0110-001|SUV|DEFE|0110-003;0110-012|0110-002;0110-011;0110-006|0310-001;0210-003;0310-010
 O|To specialize in flying or ground duties, and supervise a team of air force personnel, leading a safe, skilled and motivated team.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N026:19,20;N027:1,2,3,4,5,6,7,8,9,10,11,12,17,18;N028:11,12;N030:19,20;N079:1,2,17,18;N127:1,2,3,4,11,12,15,16,19,20;N128:7,8,11,12,17,18
 D01|Train air force crew|Train a crew of air force personnel in activities specific to their duties, in air force regulations and operations, and ensure their welfare.
 D02|Apply air force procedures|Apply the procedures present in a military air force and on a specific base and being compliant with all the regulations and policies.
 D03|Supervise crew|Supervise and observe the behaviour of employees.
@@ -90,6 +91,7 @@ K06|Feedback from unit members, allied forces and higher command
 K07|Team members with a current assessment and learning plan
 =0110-002|SUV|DEFE|0110-003;0110-005|0110-001;0110-011;0110-010|0310-002;0210-003;0110-020;0110-019
 O|To supervise operations and manoeuvres, assign duties, and command subordinate staff, turning plans into dependable daily results through people.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:1,2,5,6,7,8,11,12,17,18;N025:7,8;N026:19,20;N027:1,2,3,4,5,6,7,8,9,10,11,12,17,18;N028:11,12;N030:19,20;N079:1,2,17,18;N127:1,2,3,4,9,10,11,12,19,20;N128:7,8,9,10,17,18,19,20
 D01|Perform military operations|Perform military operations according to given instructions from superiors, such as battle operations, rescue missions, aid missions, search and intelligence missions or other operations concerning defense.
 D02|Arrange equipment repairs|Arrange for equipment repairs when necessary.
 D03|Defend human rights|Protect human rights towards and between colleagues and also towards the civil populations one is in contact with.
@@ -180,6 +182,7 @@ K06|Feedback from unit members, allied forces and higher command
 K07|Team members with a current assessment and learning plan
 =0110-003|MGT|DEFE|0110-008;0110-009|0110-005;0110-012;0110-015|0110-002;0110-010;0210-001;0210-002
 O|To aid in the supervision of large units of soldiers, as well as perform planning and strategic duties in tactical operations, building a capable team and steady improvement.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2,11,12;N024:1,2,5,6,7,8,17,18;N026:13,14,17,18,19,20;N027:11,12,17,18;N028:1,2,5,6;N029:3,4,7,8;N030:1,2,13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N127:1,2,3,4,9,10,11,12,19,20;N128:7,8,9,10,13,14,17,18
 D01|Advise superiors on military operations|Advise on the strategic decisions made by superiors on deployment, mission tactics, resource allocation or other military operation specifics, to help superiors reach a better decision and to provide them with any relevant information for a military operation or functioning of the military organizations in general.
 D02|Assist in military logistics|Assist the upper management of a military organization in the supply of goods and resources to military troops on the field and on base, and the disruption of enemy flow of resources, and other logistics activities in the military.
 D03|Analyse logistic needs|Analysing the logistic needs of all the different departments on the organizational level.
@@ -270,6 +273,7 @@ K06|Feedback from unit members, allied forces and higher command
 K07|Team members with a current assessment and learning plan
 =0110-004|EXC|DEFE|0110-013|0110-014|0110-007;0110-008;1219-005
 O|To command large divisions of the army, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:3,4,15,16,19,20;N026:1,2,5,6,9,10,13,14,17,18,19,20;N027:5,6,7,8,17,18;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N082:1,3,13,19;N127:1,3,9,11,15,19;N128:7,13,17
 D01|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
 D02|Analyse potential threats against national security|Analyse the possibilities of potential threats and actions taken against national security in order to develop preventive measures and aid with the development of military tactics and operations.
 D03|Manage military logistics|Manage the supply and demand of resources on a military base or during a mission on field to troops in need, analyse equipment needs, interfere with enemy supplies, perform cost analysis, and other logistics activities specific to military operations.
@@ -359,6 +363,7 @@ K06|Trust of unit members, allied forces and higher command, measured by survey 
 K07|Successors ready for key roles
 =0110-005|MGT|DEFE|0110-008;0110-009|0110-003;0110-012;0110-016|0110-002;0110-010;0210-001;0210-002
 O|To command large units of officers and soldiers, supervise their training, and oversee their wellfare, so that mission plans, orders and ready units meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2,11,12;N024:1,2,3,4,5,6,7,8;N026:17,18,19,20;N027:5,6,7,8,11,12,17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18,19,20;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N127:1,2,3,4,9,10,11,12,19,20;N128:7,8,15,16,17,18
 D01|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
 D02|Monitor military equipment use|Monitor the use by military staff of specific military equipment to ensure that no unauthorized personnel gains access to specific types of equipment, that everyone handles the equipment according to regulations, and that it is only used in appropriate circumstances.
 D03|Train military troops|Train military troops or people in training to join the force in drill, combat techniques, weaponry, regulations, operation procedures, camouflage, and other military practices.
@@ -449,6 +454,7 @@ K06|Feedback from unit members, allied forces and higher command
 K07|Team members with a current assessment and learning plan
 =0110-006|SUV|DEFE|0110-003;0110-016|0110-011;0110-002;0110-001|0310-008;0310-003;0210-003;0210-004
 O|To offer support in battle in the fields of target acquisition, coordination of information, surveillance and weaponry, so that each shift or job ends on plan, on cost and without harm.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,15,16,17,18;N025:7,8;N026:19,20;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N030:13,14;N079:1,2,17,18;N127:1,2,3,4,11,12,13,14,15,16;N128:5,6,7,8,9,10,15,16,17,18,19,20
 D01|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
 D02|Operate armoured fighting vehicles|Operate armoured fighting vehicles, such as tanks, armoured cars, air defense vehicles and troop carriers, using correct navigation systems and monitoring controls, as well as operating its weapons.
 D03|Perform military operations|Perform military operations according to given instructions from superiors, such as battle operations, rescue missions, aid missions, search and intelligence missions or other operations concerning defense.
@@ -536,6 +542,7 @@ K06|Feedback from unit members, allied forces and higher command
 K07|Team members with a current assessment and learning plan
 =0110-007|SNR|DEFE|0110-004;0110-013|0110-008;0110-009|0110-003;0110-002;0110-005;0110-010
 O|To command large units of troops called brigades, oversee strategic and tactical planning, and monitor operations of their brigade, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:7,8,9,10,11,12,15,16,19,20;N024:3,4,19,20;N026:1,2,5,6,9,10,13,14,17,18,19,20;N027:5,6,7,8,11,12,17,18;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N082:1,3,13,19;N127:1,3,9,11,17;N128:7,13,17
 D01|Manage troop deployment|Manage the deployment of troops to areas in conflict, or in need of aid, and oversee the deployment procedures. Manage the deployment of the troops within an area for specific missions, and ensure the troops and resources are allocated to the missions in compliance with tactical considerations and safety of the troops.
 D02|Perform resource planning|Estimate the expected input in terms of time, human and financial resources necessary to achieve the project objectives.
 D03|Manage military logistics|Manage the supply and demand of resources on a military base or during a mission on field to troops in need, analyse equipment needs, interfere with enemy supplies, perform cost analysis, and other logistics activities specific to military operations.
@@ -625,6 +632,7 @@ K06|Trust of unit members, allied forces and higher command, measured by survey 
 K07|Successors ready for key roles
 =0110-008|SNR|DEFE|0110-004;0110-013|0110-009;0110-007|0110-016;0110-003;0210-002;0210-006
 O|To serve in the staff of a military commander, and function as primary advisers in operational and strategic decision-making to senior officers, in the lasting interest of the people served.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:7,8,9,10,11,12,15,16,19,20;N024:3,4,19,20;N026:1,2,5,6,9,10,13,14,17,18,19,20;N027:5,6,7,8,11,12,17,18;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N082:1,3,13,19;N127:1,3,9,11,19;N128:7,15,17
 D01|Advise superiors on military operations|Advise on the strategic decisions made by superiors on deployment, mission tactics, resource allocation or other military operation specifics, to help superiors reach a better decision and to provide them with any relevant information for a military operation or functioning of the military organizations in general.
 D02|Devise military tactics|Devise the strategic and tactical components of a military operation, taking into account the available equipment and assigning tasks to the different troops, and supervising the use of weapons and other battle equipment.
 D03|Ensure information security|Ensure that the information gathered during surveillance or investigations remains in the hands of those authorized to receive and use it, and does not fall into enemy or otherwise non-authorized individuals' hands.
@@ -714,6 +722,7 @@ K06|Trust of unit members, allied forces and higher command, measured by survey 
 K07|Successors ready for key roles
 =0110-009|SNR|DEFE|0110-004;0110-013|0110-008;0110-007|0110-015;0110-003
 O|To ensure that naval vessels are ready for inclusion in operations, and are maintained in compliance with rules and regulations, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:5,6,7,8,9,10,15,16,19,20;N024:3,4,19,20;N026:1,2,5,6,9,10,13,14,19,20;N027:1,2,5,6,7,8,17,18,19,20;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N082:1,3,13,19;N127:1,3,9,11,15;N128:5,11,17
 D01|Manage vessel fleet|Manage a vessel fleet owned by a company; know the exact fleet capacity, maintenance requirements and official licenses required/held.
 D02|Apply navy operation procedures|Apply the procedures involved in naval operations on base or during missions on ships, ensuring that operations are compliant with naval regulations.
 D03|Analyse ship operations|Provide a snapshot of ship operations and the manner in which systems are operated and maintained. Provide information for action that could be taken to improve performance, or to correct weaknesses.
@@ -805,6 +814,7 @@ K06|Trust of unit members, allied forces and higher command, measured by survey 
 K07|Successors ready for key roles
 =0110-010|SUV|DEFE|0110-003;0110-016|0110-002;0110-017;0110-001|0110-020;0210-003
 O|To command troops of platoons of soldiers and lead them in training and discipline exercises, turning plans into dependable daily results through people.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:1,2,5,6,7,8,11,12,17,18;N025:7,8;N026:13,14,17,18,19,20;N027:1,2,3,4,5,6,7,8,9,10,11,12,17,18;N028:11,12;N030:19,20;N079:1,2,17,18;N127:3,4,9,10,11,12,13,14,19,20;N128:7,8,11,12,17,18
 D01|Lead military troops|Lead the actions of military troops on the field during a mission, either combat, humanitarian or otherwise defensive, compliant with the strategies devised prior to the operation and ensuring communication with other troops is maintained.
 D02|Instruct in military duties|Give theoretical and practical classes to future soldiers concerning their military duties and activities.
 D03|Manage administrative systems|Ensure administrative systems, processes and databases are efficient and well managed and give the sound basis to work together with the administrative officer/staff/professional.
@@ -892,6 +902,7 @@ K06|Feedback from unit members, allied forces and higher command
 K07|Team members with a current assessment and learning plan
 =0110-011|SUV|DEFE|0110-003;0110-016|0110-006;0110-002;0110-001|0210-003;0310-003;0110-019
 O|To command missions during conflict and peace times, and supervise training and development of their teams, leading a safe, skilled and motivated team.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N026:19,20;N027:1,2,3,4,5,6,7,8,9,10,11,12,17,18;N028:11,12;N030:19,20;N079:1,2,17,18;N127:1,2,3,4,9,10,11,12,15,16;N128:1,2,5,6,7,8,9,10,11,12,17,18,19,20
 D01|Coordinate humanitarian aid missions|Coordinate the deployment of troops and resources to areas where humanitarian aid is required, and the operation in the area itself to ensure that the area is safe, the people have access to medical aid, shelter, and food, and that any danger and risks are removed.
 D02|Apply navy operation procedures|Apply the procedures involved in naval operations on base or during missions on ships, ensuring that operations are compliant with naval regulations.
 D03|Train naval crew|Train the crew of a navy base and ships in the regulations of navy operations and relevant knowledge and skills to a navy, ensuring the crew's welfare.
@@ -982,6 +993,7 @@ K06|Feedback from unit members, allied forces and higher command
 K07|Team members with a current assessment and learning plan
 =0110-012|MGT|DEFE|0110-008;0110-009|0110-005;0110-015;0110-003|0110-001;0110-002;0110-006;0110-010
 O|To command a squadron specializing in different operations, such as aircraft squadrons, ground operations squadrons, or armoured fighting vehicles squadrons, building a capable team and steady improvement.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8,17,18;N026:17,18,19,20;N027:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18,19,20;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N127:1,2,3,4,11,12,15,16,19,20;N128:7,8,9,10,13,14,17,18,19,20
 D01|Give battle commands|Give commands during a battle or similar confrontation with enemy units to guide the activities of the troops, ensuring the safety of the troops and success of the operation, and give these commands in a comprehensible manner compliant with guidelines, and in dangerous and stress situations.
 D02|Perform military operations|Perform military operations according to given instructions from superiors, such as battle operations, rescue missions, aid missions, search and intelligence missions or other operations concerning defense.
 D03|Provide humanitarian aid|Provide first-hand aid in dangerous or critical areas to the civilian population, such as handing out food and water, medical resources, setting up aid facilities, evacuation procedures, and ensuring the area's security.
@@ -1069,6 +1081,7 @@ K06|Feedback from unit members, allied forces and higher command
 K07|Team members with a current assessment and learning plan
 =0110-013|EXC|DEFE|1111-008;~Ministry of defence|0110-014;0110-004|0110-014;0110-004
 O|To hold the highest rank of an armed force, so that public trust, safety and shared resources are protected.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:1,2,19,20;N026:1,2,5,6,9,10,13,14,19,20;N027:11,12;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N082:1,3,13,19;N127:1,5,7,9,19;N128:3,5,17
 D01|Set the military strategy of the force with the government
 D02|Command joint operations at the highest level
 D03|Advise the head of state on defence
@@ -1149,6 +1162,7 @@ K06|Trust of unit members, allied forces and higher command, measured by survey 
 K07|Successors ready for key roles
 =0110-014|EXC|DEFE|0110-013|0110-004|0110-009;0110-015;0110-012;0110-010
 O|To command fleets and naval organizations, with integrity, openness and respect for the law.
+*|N007:3,4,13,14;N008:5,6,11,12;N012:7,8;N016:15,16;N017:5,6;N019:19,20;N023:1,2,7,8,9,10,15,16,19,20;N024:13,14,19,20;N026:1,2,5,6,9,10,13,14,19,20;N027:1,2;N028:5,6,9,10;N029:15,16;N030:1,2,3,4,15,16,17,18,19,20;N082:1,3,13,19;N127:1,3,11,15,19;N128:3,5,17
 D01|Command fleets, bases and naval operations
 D02|Set readiness targets for ships and crews
 D03|Coordinate naval operations with allied forces
@@ -1232,6 +1246,7 @@ K06|Trust of unit members, allied forces and higher command, measured by survey 
 K07|Successors ready for key roles
 =0110-015|MGT|DEFE|0110-009;0110-008|0110-016;0110-012;0110-005|0110-011;0110-010;0110-017;0110-002
 O|To command a warship or a naval unit, building a capable team and steady improvement.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8,17,18;N026:7,8,17,18;N027:1,2;N028:1,2,5,6;N029:3,4,7,8;N030:11,12,13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N127:1,2,5,6,7,8,9,10,19,20;N128:15,16,17,18,19,20
 D01|Command a warship or naval unit at sea and in port
 D02|Direct navigation, weapons and damage control teams
 D03|Report ship readiness to the fleet
@@ -1328,6 +1343,7 @@ K06|Feedback from unit members, allied forces and higher command
 K07|Team members with a current assessment and learning plan
 =0110-016|MGT|DEFE|0110-008;0110-009|0110-015;0110-005;0110-012|0110-017;0110-010
 O|To command a battalion or serve as a senior staff officer, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18,19,20;N027:1,2;N028:1,2,5,6;N029:3,4,7,8;N030:1,2,13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N127:1,2,3,4,5,6,7,8,9,10;N128:3,4,5,6,17,18
 D01|Command a battalion in training and operations
 D02|Turn brigade orders into battalion plans
 D03|Prepare officers for command
@@ -1408,6 +1424,7 @@ K06|Feedback from unit members, allied forces and higher command
 K07|Team members with a current assessment and learning plan
 =0110-017|SUV|DEFE|0110-016;0110-003|0110-010;0110-011;0110-002|0110-019;0110-020
 O|To lead a platoon as a newly commissioned officer, so that each shift or job ends on plan, on cost and without harm.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:1,2,5,6,7,8,11,12,17,18;N025:7,8;N026:19,20;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N030:19,20;N079:1,2,17,18;N127:1,2,3,4,5,6,7,8,9,10;N128:5,6,11,12,17,18
 D01|Lead a platoon in training and on operations
 D02|Inspect soldiers, weapons and vehicles
 D03|Learn command tasks from senior officers
@@ -1488,6 +1505,7 @@ K06|Feedback from unit members, allied forces and higher command
 K07|Team members with a current assessment and learning plan
 =0110-018|MGT|DEFE|0110-008;0110-009|0110-005;0110-012;0110-015|0110-019;0110-020;0110-011;0110-002
 O|To plan transport, stores and supplies for military units, so that mission plans, orders and ready units meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,3,4,5,6,7,8,15,16;N026:15,16,17,18;N027:5,6,7,8,11,12,15,16;N028:1,2,5,6;N029:3,4,7,8;N030:7,8,13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N127:1,2,3,4,7,8,9,10,11,12;N128:3,4,5,6,13,14
 D01|Plan fuel, ammunition, food and transport for units
 D02|Set up supply points and convoys
 D03|Track stock and consumption during operations
@@ -1584,6 +1602,7 @@ K06|Feedback from unit members, allied forces and higher command
 K07|Team members with a current assessment and learning plan
 =0110-019|PRO|DEFE|0110-003;0110-016|0110-020;0310-012;0310-013|~No direct reports, guides assistants, juniors and project members
 O|To collect and assess information about threats for commanders, so that mission plans, orders and ready units meet professional standards and real needs.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N023:1,2;N024:3,4;N026:19,20;N027:7,8;N030:9,10,19,20;N127:1,2,3,4,9,10,11,12,15,16;N128:7,8,11,12,17,18
 D01|Collect and assess reports on threats
 D02|Brief commanders on enemy strength and intent
 D03|Protect sources and secret material
@@ -1672,6 +1691,7 @@ K06|Feedback from unit members, allied forces and higher command
 K07|Own assessment and learning plan kept current
 =0110-020|PRO|DEFE|0110-003;0110-016|0110-019;0110-018;0310-012|~No direct reports, guides assistants, juniors and project members
 O|To give religious care to members of the armed forces, giving sound advice and results that can be used by unit members, allied forces and higher command.
+*|N004:7,8;N006:7,8;N007:5,6,7,8,19,20;N008:1,2,3,4,9,10,20;N012:17,18;N013:5,6,7,8;N016:15,16;N018:7,8;N021:9,10;N023:1,2,7,8;N024:17,18;N026:1,2;N027:15,16;N030:1,2;N127:1,2,3,4,5,6,9,10,19,20;N128:1,2,5,6,17,18
 D01|Hold services for soldiers of the chaplain's faith and support all others
 D02|Counsel soldiers and families in grief or stress
 D03|Advise commanders on morale and ethics

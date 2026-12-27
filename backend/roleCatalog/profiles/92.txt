@@ -1,5 +1,6 @@
 =9211-001|SUP|AGRI|6112-002;6114-001|9211-003;9214-002;9213-001;2250-012|~No direct reports
 O|To select and harvest fruits, vegetables and nuts according to the method appropriate for the type of fruit, vegetable or nut, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,12,18;N088:2,4,6,8,12,14,16,20
 D01|Select fruits and vegetables|Select fruit and vegetables for picking according to size, colour and ripeness.
 D02|Harvest crop|Mow, pick or cut agricultural crop products manually or using appropriate tools and machinery. Taking into account the relevant quality criteria of products, hygiene prescriptions and using the appropriate methods.
 D03|Carry picking work aids|Carry work equipment, such as ladders, small containers or canvas drop cloths.
@@ -79,6 +80,7 @@ K06|Feedback from farm supervisors and fellow workers
 K07|Own assessment and learning plan kept current
 =9211-002|SUP|AGRI|6112-003;6112-007|9211-003;9211-001;9214-002;2132-007|~No direct reports
 O|To carry out manual activities related to cultivation, propagation of grape varieties and the production and/or packaging of wines, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12,14,18;N088:2,6,8,12,16,18,20
 D01|Harvest grapes
 D02|Participate in vine maintenance|Participate in the maintenance of vines, trellising, pruning, weeding and watering.
 D03|Tend vines|Plant, thin, weed, sucker and tie vines.
@@ -162,6 +164,7 @@ K06|Feedback from farm supervisors and fellow workers
 K07|Own assessment and learning plan kept current
 =9211-003|SUP|AGRI|6130-001;6114-001|9213-001;9211-001;9214-002;2250-012|~No direct reports
 O|To plant, weed and harvest crops, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N088:2,4,6,8,12,14,16,20
 D01|Plant, weed and harvest crops
 D02|Spray and irrigate under instruction
 D03|Carry and stack produce
@@ -250,6 +253,7 @@ K06|Feedback from farm supervisors and fellow workers
 K07|Own assessment and learning plan kept current
 =9211-004|SUP|AGRI|6130-001;6114-001|9211-002;9211-003;9213-002;2132-007|~No direct reports
 O|To cut sugarcane by hand, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,6,12;N088:2,4,6,8,10
 D01|Cut cane low and clean
 D02|Top, stack and load cane
 D03|Sharpen knives and drink water often
@@ -326,6 +330,7 @@ K06|Feedback from farm supervisors and fellow workers
 K07|Own assessment and learning plan kept current
 =9212-001|SUP|AGRI|6130-001;6114-001|9212-005;9212-002;9212-003;4321-007|~No direct reports
 O|To catch and crate poultry calmly and without injury, serving herd managers and veterinarians reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N089:2,4,6,10,16
 D01|Handle poultry|Handle poultry in compliance with animal welfare. Catch the poultry for examination or movement. Ensure safety of animals during loading for transport.
 D02|Load animals for transportation|Load and unload animals safely into containers or cages for transportation. Make sure they are secure and safely established in the transport vehicle.
 D03|Control animal movement|Direct, control or restrain some or part of an animal's, or a group of animals', movement.
@@ -402,6 +407,7 @@ K06|Feedback from herd managers and veterinarians
 K07|Own assessment and learning plan kept current
 =9212-002|SUP|AGRI|6130-001;6114-001|9212-003;9212-004;9212-001;4321-007|~No direct reports
 O|To provide caring activities for horses and ponies, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N089:2,12,16,18,20
 D01|Provide care for horses|Provide care for horses includes cleaning, housing, preparing horses and ponies for riding, fixating and leading horses, taking into account the safety regulations for horses and people and the specific requirements of horse at hand, using proper methods and equine tools and equipment.
 D02|Clean horse's legs|Wash and brush the legs of a horse. Keep an antifungal treatment cream or spray on hand to take care of infections as soon as they arise.
 D03|Teach young horses|Socialize young horses (cleaning, collaring, bridling, raising feet, etc.), taking into account the safety and welfare of the horse and teacher.
@@ -484,6 +490,7 @@ K06|Feedback from herd managers and veterinarians
 K07|Own assessment and learning plan kept current
 =9212-003|SUP|AGRI|6130-001;6114-001|9212-002;9212-004;9212-001;2250-012|~No direct reports
 O|To provide practical daily horse care to ensure the horses health, welfare and safety, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N089:2,4,6,10,12,16,18,20
 D01|Transport horses|Transport horses using safely special vehicles for horse transportation; lead horses to vehicles taking into account the safety of people and horses.
 D02|Teach young horses|Socialize young horses (cleaning, collaring, bridling, raising feet, etc.), taking into account the safety and welfare of the horse and teacher.
 D03|Train horses|Harness, dress and train horses as per the instructions provided. Take into account the age and breed of the horse and the preparation purposes.
@@ -570,6 +577,7 @@ K06|Feedback from herd managers and veterinarians
 K07|Own assessment and learning plan kept current
 =9212-004|SUP|AGRI|6130-001;6114-001|9212-005;9212-003;9212-002;2250-012|~No direct reports
 O|To maintain the health and welfare of animals, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,6,10,12,16,18,20
 D01|Manage the health and welfare of livestock
 D02|Maintain farm equipment|Use oil, grease guns, and hand tools to lubricate, adjust, and make minor repairs to farm equipment.
 D03|Control livestock disease|Control the spread of disease and parasites in herds, by using vaccination and medication, and by separating sick animals.
@@ -653,6 +661,7 @@ K06|Feedback from herd managers and veterinarians
 K07|Own assessment and learning plan kept current
 =9212-005|SUP|AGRI|6130-001;6114-001|9212-004;9213-002;9212-001;2132-007|~No direct reports
 O|To feed, herd and milk animals, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,6,10,12,16,18,20
 D01|Feed, herd and milk animals
 D02|Clean pens and water points
 D03|Report sick or lost animals
@@ -741,6 +750,7 @@ K06|Feedback from herd managers and veterinarians
 K07|Own assessment and learning plan kept current
 =9213-001|SUP|AGRI|6114-001;6130-001|9214-002;9213-002;9211-003;4321-007|~No direct reports
 O|To carry out practical activities and assist in the production of agronomical crops, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N088:2,4,6,8,12,14,16,20;N089:4,10,12
 D01|Cultivate crops for biomass|Carry out the cultivation of crops for bio-mass, process of crops for bio-mass.
 D02|Manage crop rotation|Plan and perform crop rotation and other crop management techniques such us rotation by plant family or by nutrients requirements, to optimize soil nutrients, improve its fertility, prevent erosion as well as to combat weed and pest pressure.
 D03|Store crops|Store and preserve crops in accordance with standards and regulations to ensure their quality. Ensure that storage facilities are kept according to hyginic standards, regulating temperature, heating and air conditioning of storage facilities.
@@ -828,6 +838,7 @@ K06|Feedback from farmers and fellow workers
 K07|Own assessment and learning plan kept current
 =9213-002|SUP|AGRI|6130-001;6114-001|9213-001;9212-005;9216-005;2132-007|~No direct reports
 O|To do simple work on mixed farms, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N088:2,4,6,14,20;N089:4,6,10,16,18
 D01|Work in fields and animal pens
 D02|Repair fences and carry feed
 D03|Clean tools and stores
@@ -916,6 +927,7 @@ K06|Feedback from farmers and fellow workers
 K07|Own assessment and learning plan kept current
 =9214-001|SUP|AGRI|6130-001;6114-001|9214-002;9214-003;9211-002;2250-012|~No direct reports
 O|To perform simple tasks in cultivating and maintaining flowers, trees and shrubs, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N088:2,4,6,8,14
 D01|Prune hedges and trees|Cut and prune trees and hedges in ornemental forms, considering botanical and esthetical aspects.
 D02|Maintain plants' growth|Support growth, appearance and intended purpose of the plants.
 D03|Plant according to guidelines|Plant according to guidelines including instructions on digging, staking and maintenance.
@@ -1001,6 +1013,7 @@ K06|Feedback from growers, gardeners and packers
 K07|Own assessment and learning plan kept current
 =9214-002|SUP|AGRI|6113-003;6112-002|9213-001;9214-003;9211-001;2132-007|~No direct reports
 O|To carry out practical activities and assist in nurseries or greenhouses for the production of horticultural crops, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12,14,18;N088:2,4,6,8,12,14,16,20
 D01|Maintain the greenhouse|Perform maintenance work on greenhouses. Clean greenhouse windows, drains and gutters.
 D02|Store crops|Store and preserve crops in accordance with standards and regulations to ensure their quality. Ensure that storage facilities are kept according to hyginic standards, regulating temperature, heating and air conditioning of storage facilities.
 D03|Harvest crop|Mow, pick or cut agricultural crop products manually or using appropriate tools and machinery. Taking into account the relevant quality criteria of products, hygiene prescriptions and using the appropriate methods.
@@ -1089,6 +1102,7 @@ K06|Feedback from growers, gardeners and packers
 K07|Own assessment and learning plan kept current
 =9214-003|SUP|AGRI|1311-003;6130-001|9214-002;9213-002;9211-003;2132-007|~No direct reports
 O|To do simple work with plants, serving growers, gardeners and packers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N088:2,4,6,8,12,14,16,20
 D01|Pot, water and move plants
 D02|Weed beds and pick flowers
 D03|Keep greenhouse paths clean
@@ -1177,6 +1191,7 @@ K06|Feedback from growers, gardeners and packers
 K07|Own assessment and learning plan kept current
 =9215-001|SUP|AGRI|1311-002|9215-002;9213-001;9214-002;2132-007|~No direct reports
 O|To carry out a variety of jobs to care for and manage trees, woodland areas and forests, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,16;N091:2,4,6,10,12,14,18,20
 D01|Carry out aerial tree rigging|Undertake aerial tree rigging to safely remove lower tree sections using suitable cuts, minimizing shock loading in the rigging systems. Take into account the expected load and the positions of the ground crew, other anchor points, equipment, planned drop zone, and processing area.
 D02|Execute disease and pest control activities|Execute disease and pest control activities using conventional or biological methods taking into account the climate, plant or crop type, health and safety and environmental regulations. Store and handle pesticides in accordance with recomandation and legislation.
 D03|Manage forest fires|Protect life, property and resources by preventing forest fires. Detect, control, restrict and suppress fires when they occur. Integrate knowledge of fire regimes, the effects of fire and the values at risk, the required level of forest protection, and costs of fire-related activities.
@@ -1266,6 +1281,7 @@ K06|Feedback from foresters and work crews
 K07|Own assessment and learning plan kept current
 =9215-002|SUP|AGRI|1311-002|9215-001;9213-002;9214-003;2132-007|~No direct reports
 O|To plant and clear in forests, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,14,18;N091:2,4,6,10,12,14,18,20
 D01|Plant seedlings and clear undergrowth
 D02|Cut firebreaks
 D03|Carry tools and thin young trees
@@ -1352,6 +1368,7 @@ K06|Feedback from foresters and work crews
 K07|Own assessment and learning plan kept current
 =9216-001|SUP|AGRI|6221-008;3142-003|9216-004;9216-002;9216-005;4321-007|~No direct reports
 O|To operate highly-specialized equipment in order to moor cages in stable stations, drifting cages or even self-propelled and semi-submerged cages, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18,20;N090:2,4,6,8,12,14,18,20
 D01|Maintain aquaculture cage equipment|Ensure maintenance of aquaculture cage equipment, by carrying out tasks such as cleaning floats and arranging ropes in cages.
 D02|Assist cage net changing|Assist in cage net changing and bird net repairing.
 D03|Clean fish cage|Efficiently clean the cage and perform dead fish removal from surface.
@@ -1446,6 +1463,7 @@ K06|Feedback from site supervisors, crew and buyers
 K07|Own assessment and learning plan kept current
 =9216-002|SUP|AGRI|3142-003;1312-001|9216-004;9216-001;9216-005;4321-007|~No direct reports
 O|To work in the harvesting of those aquatic organisms cultured in land-based on-growing processes, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N090:2,4,6,8,12,14,18,20
 D01|Maintain fish harvesting equipment|Clean and store fish harvesting equipment after use.
 D02|Handle fish harvesting waste|Dispose of waste, blood and inferior quality fish according to site waste management procedures.
 D03|Harvest aquatic resources|Grade fish, molluscs, crustaceans manually and using equipment in preparation for harvesting. Harvest shellfish for human consumption. Harvest live fish for live transport.
@@ -1533,6 +1551,7 @@ K06|Feedback from site supervisors, crew and buyers
 K07|Own assessment and learning plan kept current
 =9216-003|SUP|AGRI|3142-003;1312-003|9216-002;9216-004;9216-001;2132-007|~No direct reports
 O|To collect spat and seaweed, as well as shellfish or any other aquatic animal, such as crustacean and echinoderms, or vegetable resources, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N090:2,4,6,8,12,14,18,20
 D01|Collect aquatic resources
 D02|Manage spat collection equipment|Assemble spat collection equipment to be deployed at sea. Deploy the spat collection equipment to maximize the yield and maintain it in working order.
 D03|Collect live fish|Gather fish using techniques which minimize the stress caused to fish and avoid fish escapes occurring.
@@ -1609,6 +1628,7 @@ K06|Feedback from site supervisors, crew and buyers
 K07|Own assessment and learning plan kept current
 =9216-004|SUP|AGRI|3142-003;1312-003|9216-002;9216-001;9216-005;2250-012|~No direct reports
 O|To carry out manual activities in the ongrowing processes of cultured aquatic organisms in water-based suspended systems (floating or submerged structures), to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6,18;N090:2,4,6,8,12,14,18,20
 D01|Carry out fish transportation|Can manually lift, transfer, position and set down a load, using lifting gears such as forklifts, winches, sea cranes and others. Can operate equipment used in the transportation of fish, shellfish, crustaceans and others, such as trucks, tractors, trailers, conveyers, etc.
 D02|Maintain waterbased aquaculture facilities|Clean off fouling and maintain floating and submerged aquaculture structures. Repair floating and submerged aquaculture structures.
 D03|Harvest aquatic resources|Grade fish, molluscs, crustaceans manually and using equipment in preparation for harvesting. Harvest shellfish for human consumption. Harvest live fish for live transport.
@@ -1699,6 +1719,7 @@ K06|Feedback from site supervisors, crew and buyers
 K07|Own assessment and learning plan kept current
 =9216-005|SUP|AGRI|3142-003;1312-003|9213-002;9216-001;9216-002;2250-012|~No direct reports
 O|To help to catch and raise fish, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,18,20;N090:2,6,8,10,12,14,20
 D01|Haul nets and sort fish
 D02|Feed fish and clean cages
 D03|Unload and ice the catch

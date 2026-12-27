@@ -1,5 +1,6 @@
 =6111-001|SUV|AGRI|6114-001;6130-001|6113-003;6112-002;6112-003|9213-001;6111-005;9214-002;2132-002
 O|To be responsible for leading and working with a team of crop production workers, turning plans into dependable daily results through people.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,3,4,13,14,17,18;N088:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Manage crop rotation|Plan and perform crop rotation and other crop management techniques such us rotation by plant family or by nutrients requirements, to optimize soil nutrients, improve its fertility, prevent erosion as well as to combat weed and pest pressure.
 D02|Store crops|Store and preserve crops in accordance with standards and regulations to ensure their quality. Ensure that storage facilities are kept according to hyginic standards, regulating temperature, heating and air conditioning of storage facilities.
 D03|Harvest crop|Mow, pick or cut agricultural crop products manually or using appropriate tools and machinery. Taking into account the relevant quality criteria of products, hygiene prescriptions and using the appropriate methods.
@@ -95,6 +96,7 @@ K06|Feedback from farm workers, buyers and agronomists
 K07|Team members with a current assessment and learning plan
 =6111-002|EXE|AGRI|6130-001;6114-001|6111-005;6111-003;6111-004;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To grow cereals for sale, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N088:2,4,6,8,12,14,16,20
 D01|Prepare land and plant maize or other cereals
 D02|Weed, feed and protect the crop
 D03|Dry, shell and store grain
@@ -183,6 +185,7 @@ K06|Feedback from farm workers, buyers and agronomists
 K07|Own assessment and learning plan kept current
 =6111-003|EXE|AGRI|6130-001;6114-001|6111-005;6111-004;6111-002;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To grow vegetables for sale, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N088:2,4,6,8,12,14,16,20
 D01|Raise seedlings and plant vegetables
 D02|Irrigate and scout for pests
 D03|Harvest, grade and sell fresh
@@ -271,6 +274,7 @@ K06|Feedback from farm workers, buyers and agronomists
 K07|Own assessment and learning plan kept current
 =6111-004|EXE|AGRI|6130-001;6114-001|6111-003;6111-002;6111-005;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To grow sugarcane for sale, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N088:2,4,6,10,20
 D01|Plant and ratoon sugarcane
 D02|Control weeds and burning
 D03|Time harvest with the mill
@@ -347,6 +351,7 @@ K06|Feedback from farm workers, buyers and agronomists
 K07|Own assessment and learning plan kept current
 =6111-005|EXE|AGRI|6114-001;6130-001|6111-003;6111-002;6111-004;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To grow fibre and industrial crops for sale, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,8;N088:2,4,6,8,12,14,16,20
 D01|Plant cotton or other fibre crops
 D02|Scout and control bollworm
 D03|Pick clean and deliver to the ginnery
@@ -423,6 +428,7 @@ K06|Feedback from farm workers, buyers and agronomists
 K07|Own assessment and learning plan kept current
 =6112-001|EXE|AGRI|6114-001;6130-001|6113-006;6112-012;6112-008;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To carry out specialized tasks related to observation, health and maintenance of trees, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,18;N088:2,4,6,14,20;N091:6,14,18,20
 D01|Carry out aerial tree rigging|Undertake aerial tree rigging to safely remove lower tree sections using suitable cuts, minimizing shock loading in the rigging systems. Take into account the expected load and the positions of the ground crew, other anchor points, equipment, planned drop zone, and processing area.
 D02|Monitor tree health|Monitor trees for pests and diseases, aiming to improve their health.
 D03|Control tree diseases|Identify diseased or undesirable trees. Remove them using power saws or hand saws.
@@ -513,6 +519,7 @@ K06|Feedback from pickers, factories and buyers
 K07|Own assessment and learning plan kept current
 =6112-002|SUV|AGRI|6114-001;6130-001|6113-003;6111-001;6112-003|6112-011;9211-001;9214-002
 O|To be responsible for leading and working with a team, leading a safe, skilled and motivated team.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N088:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N091:1,2,5,6,11,12
 D01|Load picked fruits and vegetables|Load picked fruit and vegetables into a container of the appropriate size, taking care to avoid damage.
 D02|Harvest crop|Mow, pick or cut agricultural crop products manually or using appropriate tools and machinery. Taking into account the relevant quality criteria of products, hygiene prescriptions and using the appropriate methods.
 D03|Coordinate greenhouse environment|Take care of the heating and cooling of greenhouses. Work together with the Grounds and Buildings Manager in keeping the irrigation systems and the horticultural equipment in good condition.
@@ -611,6 +618,7 @@ K06|Feedback from pickers, factories and buyers
 K07|Team members with a current assessment and learning plan
 =6112-003|SUV|AGRI|6112-007;6114-001|6112-002;6113-003;6111-001|6112-006;9211-002;6112-005;3142-004
 O|To supervise the work done in the vineyards, organize all work related to the vineyard in order to obtain good quality grapes produced in respect of the environment, turning plans into dependable daily results through people.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,3,4,17,18;N088:1,2,5,6,11,12,13,14,15,16,19,20;N091:1,2,5,6,11,12
 D01|Monitor grapes|Monitoring the growth of grapes to ensure their quality. Determine the correct time for harvest. Test the grapes as necessary to ensure fruit quality.
 D02|Manage grape harvest|Hire and supervise picking crew and ensure safe operation of vineyard harvest equipment.
 D03|Manage technical aspects of vineyard production|Control the whole production process in teræs of quantity and quality. Decide about new pratices in vineyard and winery by using internal information and consultation processus.
@@ -707,6 +715,7 @@ K06|Feedback from pickers, factories and buyers
 K07|Team members with a current assessment and learning plan
 =6112-004|EXE|AGRI|6114-001;6130-001|6112-010;6112-008;6112-009;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To plant, cultivate and harvest hops for the production of commodities such as beer, serving pickers, factories and buyers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N088:2,4,6,8,12,14,16,20;N091:2,6,12
 D01|Cultivate hops|Carry out the cultivation of hops for the production of beer and other purposes.
 D02|Advise on beer production|Advise beer companies, small brewers and managers within the beer industry to improve the quality of the product or of the production process.
 D03|Manage crop production|Perform crop production duties such as planning, tilling, planting, fertilizing, cultivating, spraying, and harvesting. Supervise all steps of the crop production and ranging process, including planting, fertilizing, harvesting, herding as well as controlling pests or weeds.
@@ -794,6 +803,7 @@ K06|Feedback from pickers, factories and buyers
 K07|Own assessment and learning plan kept current
 =6112-005|EXE|AGRI|6112-003;6112-007|6112-006;6112-001;6112-004;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To take responsibility for vineyard cellars from the entry of grapes to on-site bottling and distribution, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4;N088:2,4,6,14,20;N091:2,4,6
 D01|Manage cellar stocks|Ensure that cellar stocks are audited regularly. Deal with any issues in line with organizational procedures.
 D02|Supervise the wine cellar
 D03|Crush grapes|Crush grapes manually or mechanically and produce wine.
@@ -879,6 +889,7 @@ K06|Feedback from pickers, factories and buyers
 K07|Own assessment and learning plan kept current
 =6112-006|EXE|AGRI|6112-003;6112-007|6112-005;6112-001;6112-004;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To carry out practical activities related to cultivation, propagation of grape varieties and production of wine with specialized machinery or equipment, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N088:2,6,8,12,14,16,18,20;N091:2,6,12
 D01|Maintain vineyard machinery|Maintain vineyard machinery and equipment, identifying problems and performing basic repairs.
 D02|Harvest grapes
 D03|Operate hand pruning equipment|Efficiently perform hand pruning by using specific pruning tools like shears, lopping shears, saw, a small pocket scale to weigh the pruned material, and twine.
@@ -959,6 +970,7 @@ K06|Feedback from pickers, factories and buyers
 K07|Own assessment and learning plan kept current
 =6112-007|MGT|AGRI|~Farm owner or cooperative|6114-001;6113-002;6130-001|6112-003;6112-005;9211-002
 O|To orchestrate the conduct of the vineyard and the winery, in some cases also the administration and marketing, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N079:1,2;N088:5,6,11,12,13,14,15,16,19,20;N091:1,2,3,4,5,6
 D01|Oversee vineyard floor activities|Oversee the application of herbicides under vineyard trellis and the mowing of the rows.
 D02|Manage technical aspects of vineyard production|Control the whole production process in teræs of quantity and quality. Decide about new pratices in vineyard and winery by using internal information and consultation processus.
 D03|Monitor grounds maintenance|Supervise ground operations, such as mulching, weeding, bush-hogging, sweeping all walk areas, removing snow, repairing fences, and picking up trash.
@@ -1051,6 +1063,7 @@ K06|Feedback from pickers, factories and buyers
 K07|Team members with a current assessment and learning plan
 =6112-008|EXE|AGRI|6130-001;6114-001|6112-011;6112-010;6112-009;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To grow coffee for sale, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N088:2,4,6,8,12,14,16,20;N091:2,6,12
 D01|Prune, mulch and feed coffee trees
 D02|Pick ripe cherries only
 D03|Pulp, dry and store parchment
@@ -1139,6 +1152,7 @@ K06|Feedback from pickers, factories and buyers
 K07|Own assessment and learning plan kept current
 =6112-009|EXE|AGRI|6130-001;6114-001|6112-008;6112-010;6112-011;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To grow tea for sale, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N088:2,4,6,8,10;N091:2,4,6
 D01|Pluck two leaves and a bud on time
 D02|Prune and feed tea bushes
 D03|Deliver fresh leaf the same day
@@ -1217,6 +1231,7 @@ K06|Feedback from pickers, factories and buyers
 K07|Own assessment and learning plan kept current
 =6112-010|EXE|AGRI|6130-001;6114-001|6112-008;6112-009;6112-011;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To grow cocoa for sale, serving pickers, factories and buyers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N088:2,4,6,12,14,16,20;N091:2,6,12
 D01|Shade, prune and harvest cocoa
 D02|Ferment and dry beans
 D03|Control pod disease
@@ -1296,6 +1311,7 @@ K06|Feedback from pickers, factories and buyers
 K07|Own assessment and learning plan kept current
 =6112-011|EXE|AGRI|6112-002;6130-001|6112-008;6112-010;6112-009;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To grow fruit for sale, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N088:2,4,6,8,12,14,16,20;N091:2,6,12
 D01|Graft, prune and thin fruit trees
 D02|Trap fruit fly and spray safely
 D03|Pick, pack and cool fruit
@@ -1384,6 +1400,7 @@ K06|Feedback from pickers, factories and buyers
 K07|Own assessment and learning plan kept current
 =6112-012|EXE|AGRI|6130-001;6114-001|6112-001;6113-006;6112-008;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To tap rubber trees, serving pickers, factories and buyers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N088:2,4,6,8,10;N091:2,4,6
 D01|Tap rubber trees at dawn
 D02|Collect and preserve latex
 D03|Rest panels and protect bark
@@ -1463,6 +1480,7 @@ K06|Feedback from pickers, factories and buyers
 K07|Own assessment and learning plan kept current
 =6112-013|EXE|AGRI|6130-001;6114-001|6112-008;6112-010;6112-009;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To grow palms for oil and nuts, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N088:2,6,12,14,16,20;N091:2,6,12
 D01|Prune palms and clear circles
 D02|Harvest ripe bunches
 D03|Deliver to the mill within a day
@@ -1542,6 +1560,7 @@ K06|Feedback from pickers, factories and buyers
 K07|Own assessment and learning plan kept current
 =6113-001|EXE|AGRI|6114-001;6130-001|6113-005;6113-007;6113-004;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To provide landscape and lawn services and maintain grounds for private households, commercial and public facilities, schools, hotels, botanical gardens, golf courses, parks and athletic fields, serving clients, florists and garden labourers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,16,18;N088:2,6,8,12,14
 D01|Maintain landscape site|Maintain the site by mowing, applying fertilizer, controlling weed, aerating, trimming and pruning. Perform clean-ups according to needs and requirements.
 D02|Maintain turf management equipment|Install and service equipment like nets, posts and protective covers for sports and recreation purposes.
 D03|Construct greens and grounds|Construct and reconstruct playing fields and bunkers, tees at greens.
@@ -1632,6 +1651,7 @@ K06|Feedback from clients, florists and garden labourers
 K07|Own assessment and learning plan kept current
 =6113-002|MGT|AGRI|~Farm owner or cooperative|6114-001;6112-007;6130-001|6113-003;6112-002;6111-001;6113-005
 O|To plan the production, manage the enterprise and participate in the horticultural production, so that healthy plants, flowers and kept grounds meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N079:3,4,13,14,17,18;N088:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Manage production enterprise|Organize and instruct staff, plan production strategies and programmes including sales. Carry out input purchase orders, materials, equipment and manage stocks etc. Awareness of demands of the businesses customers and adjustments accordingly to plans and strategies.
 D02|Develop agricultural production plans|Develop plans for planting, calculate crop input requirements for all stages of the growth.
 D03|Manage crop production|Perform crop production duties such as planning, tilling, planting, fertilizing, cultivating, spraying, and harvesting. Supervise all steps of the crop production and ranging process, including planting, fertilizing, harvesting, herding as well as controlling pests or weeds.
@@ -1732,6 +1752,7 @@ K06|Feedback from clients, florists and garden labourers
 K07|Team members with a current assessment and learning plan
 =6113-003|SUV|AGRI|6113-002;6114-001|6112-002;6111-001;6112-003|9214-002;6113-005;9213-001;6113-001
 O|To be responsible for leading and working with a team, turning plans into dependable daily results through people.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,3,4,13,14,17,18;N088:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Operate horticulture equipment|Operate horticultural equipment and assist with servicing. Ensure that vehicles are roadworthy before starting the work.
 D02|Store crops|Store and preserve crops in accordance with standards and regulations to ensure their quality. Ensure that storage facilities are kept according to hyginic standards, regulating temperature, heating and air conditioning of storage facilities.
 D03|Harvest crop|Mow, pick or cut agricultural crop products manually or using appropriate tools and machinery. Taking into account the relevant quality criteria of products, hygiene prescriptions and using the appropriate methods.
@@ -1832,6 +1853,7 @@ K06|Feedback from clients, florists and garden labourers
 K07|Team members with a current assessment and learning plan
 =6113-004|EXE|AGRI|6114-001;6130-001|6113-005;6113-007;6113-001;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To design, install, manage and maintain indoor green spaces to customer requirements, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8,14,18;N088:2,4,6,12,14,16
 D01|Assist in interior plant projects|Assist in or carry out the planting, maintaining, watering and spraying of flowers, hanging baskets, plants, shrubs and trees in interior decorations according to the work description or project.
 D02|Specify landscape design components|Create design components and materials which are appropriate to site, purpose and expected usage. Recommend plants and materials suitable to the scheme and within budget.
 D03|Prepare flower arrangements|Prepare and arrange flower compositions according to design by applying necessary techniques and using necessary materials.
@@ -1915,6 +1937,7 @@ K06|Feedback from clients, florists and garden labourers
 K07|Own assessment and learning plan kept current
 =6113-005|EXE|AGRI|6114-001;6130-001|6113-007;6113-004;6113-001;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To plan, construct, renovate and maintain parks, gardens and public green spaces, serving clients, florists and garden labourers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8,14,18;N088:2,6,12,14,16
 D01|Maintain landscape site|Maintain the site by mowing, applying fertilizer, controlling weed, aerating, trimming and pruning. Perform clean-ups according to needs and requirements.
 D02|Maintain ground|Mow grass, rake leaves, and remove fallen limbs and trash. Remove weeds from landscapes in parks, greenways and other properties. Maintain the grounds and landscapes of private clients and businesses.
 D03|Plant green plants|Plant seeds manually or by using ground equipment.
@@ -2003,6 +2026,7 @@ K06|Feedback from clients, florists and garden labourers
 K07|Own assessment and learning plan kept current
 =6113-006|EXE|AGRI|6114-001;6130-001|6112-001;6113-007;6210-004;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To maintain trees, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,14;N088:6,12,14,16,20
 D01|Climb trees|Ascend and descend from trees in a safely manner.
 D02|Protect trees|Preserve trees taking into account the health and conditions of the tree(s) and plans for preservation and conservation of the area. This includes the cutting of trees or branches on trees applying knowlege of the biology of the tree.
 D03|Advise on tree issues|Advise organizations or private individuals on planting, caring for, pruning or removing trees.
@@ -2084,6 +2108,7 @@ K06|Feedback from clients, florists and garden labourers
 K07|Own assessment and learning plan kept current
 =6113-007|EXE|AGRI|6130-001;6114-001|6113-005;6113-001;6113-004;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To plant and care for gardens, serving clients, florists and garden labourers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N088:2,6,8,14,20
 D01|Plant, water and prune gardens
 D02|Mow lawns and shape hedges
 D03|Treat pests and feed soil
@@ -2168,6 +2193,7 @@ K06|Feedback from clients, florists and garden labourers
 K07|Own assessment and learning plan kept current
 =6113-008|EXE|AGRI|6130-001;6114-001|6113-010;6113-007;6113-009;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To grow flowers for sale, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N088:2,4,6,8,12,14,16,20
 D01|Raise roses or other flowers
 D02|Cut, grade and cool stems
 D03|Control greenhouse climate and pests
@@ -2261,6 +2287,7 @@ K06|Feedback from clients, florists and garden labourers
 K07|Own assessment and learning plan kept current
 =6113-009|EXE|AGRI|6130-001;6114-001|6112-011;6111-003;6111-005;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To grow mushrooms for sale, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N088:2,4,6,8,10
 D01|Prepare and sterilize growing beds
 D02|Control humidity and fresh air
 D03|Pick and cool mushrooms
@@ -2337,6 +2364,7 @@ K06|Feedback from clients, florists and garden labourers
 K07|Own assessment and learning plan kept current
 =6113-010|EXE|AGRI|6114-001;6130-001|6113-008;6113-009;6112-010;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To grow crops without soil or indoors, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N088:2,4,6,8,12,14,16,20
 D01|Mix nutrient solution and check acidity
 D02|Watch pumps, light and roots
 D03|Harvest clean produce on schedule
@@ -2413,6 +2441,7 @@ K06|Feedback from clients, florists and garden labourers
 K07|Own assessment and learning plan kept current
 =6114-001|MGT|AGRI|~Farm owner or cooperative|6113-002;6130-001;6112-007|6111-001;6112-002;9213-001;6113-003;6114-002
 O|To plan the production, manage the enterprise and participate in the production process of crop production facilities, building a capable team and steady improvement.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N079:17,18;N088:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N089:3,4,9,10,19,20
 D01|Manage crop production|Perform crop production duties such as planning, tilling, planting, fertilizing, cultivating, spraying, and harvesting. Supervise all steps of the crop production and ranging process, including planting, fertilizing, harvesting, herding as well as controlling pests or weeds.
 D02|Manage production enterprise|Organize and instruct staff, plan production strategies and programmes including sales. Carry out input purchase orders, materials, equipment and manage stocks etc. Awareness of demands of the businesses customers and adjustments accordingly to plans and strategies.
 D03|Cultivate crops for biomass|Carry out the cultivation of crops for bio-mass, process of crops for bio-mass.
@@ -2504,6 +2533,7 @@ K06|Feedback from farm workers, buyers and input suppliers
 K07|Team members with a current assessment and learning plan
 =6114-002|EXE|AGRI|6114-001;6130-001|6130-002;6330-001;6310-001;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To grow several crops for sale, serving farm workers, buyers and input suppliers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N088:2,4,6,8,12,14,16,20;N089:6,10,20
 D01|Plan rotation of several crops
 D02|Share labour and inputs between fields
 D03|Store and sell each harvest
@@ -2597,6 +2627,7 @@ K06|Feedback from farm workers, buyers and input suppliers
 K07|Own assessment and learning plan kept current
 =6121-001|EXE|AGRI|6130-001;6114-001|6121-004;6121-005;6121-003;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To oversee the production and day-to-day care of cattle, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,6,10,12,14,16,20
 D01|Manage the health and welfare of livestock
 D02|Breed cattle|Prepare a suitable environment for cattle breeding. Select and prepare the appropriate habitats for specific kinds of cattle. Monitor the cattle's growth and health and ensure correct feeding.
 D03|Care for juvenile animals|Assess the needs of the offspring and juvenile animals. Take appropriate action without delay in case of problems with the health of the offspring or juvenile.
@@ -2686,6 +2717,7 @@ K06|Feedback from veterinarians, milk collectors and buyers
 K07|Own assessment and learning plan kept current
 =6121-002|MGT|AGRI|~Farm owner or cooperative|6112-007;6130-001;6114-001|6121-003;6121-006;6121-001;6121-004
 O|To take responsibility for the day to day running of the yard including managing staff, care of the horses, all aspects of health and safety and dealing with clients and owners, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N079:3,4,13,14,17,18;N089:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Breed stock|Breed and raise livestock such as cattle, poultry, and honeybees. Use recognized breeding practices to strive for continuous improvement in the livestock.
 D02|Control livestock disease|Control the spread of disease and parasites in herds, by using vaccination and medication, and by separating sick animals.
 D03|Maintain the farm|Maintain farm facilities such as fences, water supplies, and outdoor buildings.
@@ -2775,6 +2807,7 @@ K06|Feedback from veterinarians, milk collectors and buyers
 K07|Team members with a current assessment and learning plan
 =6121-003|EXE|AGRI|6130-001;6114-001|6121-004;6121-001;6121-005;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To oversee the production and day-to-day care of horses, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,6,10,12,14,16,20
 D01|Manage the health and welfare of livestock
 D02|Breed horses|Operate a suitable environment for horse breeding. Select and prepare the appropriate habitats for specific kinds of horses. Monitor the horse's growth and health and ensure correct feeding.
 D03|Advise horse owners on farriery requirements|Discuss and agree the farriery and hoof care requirements of the equine with the responsible person.
@@ -2864,6 +2897,7 @@ K06|Feedback from veterinarians, milk collectors and buyers
 K07|Own assessment and learning plan kept current
 =6121-004|EXE|AGRI|6130-001;6114-001|6121-001;6121-003;6121-005;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To oversee the production and day-to-day care of pigs, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N089:2,4,6,10,12,14,16,20
 D01|Manage the health and welfare of livestock
 D02|Handle pigs|Carry out specialized procedures such as branding, tagging, castration, tail-docking and tooth cutting in humane manner taking into account the hygiene, welfare and safety regulations.
 D03|Breed pigs|Prepare a suitable environment for pig breeding. Select and prepare the appropriate habitats for specific kinds of pigs. Monitor the pig's growth and health and ensure correct feeding.
@@ -2952,6 +2986,7 @@ K06|Feedback from veterinarians, milk collectors and buyers
 K07|Own assessment and learning plan kept current
 =6121-005|EXE|AGRI|6130-001;6114-001|6121-001;6121-004;6121-003;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To oversee the production and day-to-day care of sheep, serving veterinarians, milk collectors and buyers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,6,8,10,12,16,20
 D01|Manage the health and welfare of livestock
 D02|Breed sheep|Prepare a suitable environment for sheep breeding. Select and prepare the appropriate habitats for specific kinds of sheep. Monitor the sheep's growth and health and ensure correct feeding.
 D03|Care for juvenile animals|Assess the needs of the offspring and juvenile animals. Take appropriate action without delay in case of problems with the health of the offspring or juvenile.
@@ -3040,6 +3075,7 @@ K06|Feedback from veterinarians, milk collectors and buyers
 K07|Own assessment and learning plan kept current
 =6121-006|EXE|AGRI|6130-001;6114-001|6121-005;6121-008;6121-001;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To manage the welfare and movement of livestock, especially sheep, goats and other grazing animals, in a variety of surroundings, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N089:2,4,6,10,12,16,18,20
 D01|Examine animals|Examine animals in case thay are injured, sick, or having a disease. Check up on physical characteristics, such as rate of weight gain.
 D02|Move animals|Move grazing animals between pastures to ensure that they have enough fresh grass to eat. Manage their journey and accommodation needs.
 D03|Milk animals|Milk cows and other farm animals, manually or using mechanical means.
@@ -3120,6 +3156,7 @@ K06|Feedback from veterinarians, milk collectors and buyers
 K07|Own assessment and learning plan kept current
 =6121-007|EXE|AGRI|6130-001;6114-001|6121-008;6121-009;6122-003;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To keep cows for milk, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N089:2,6,8,10,16,20
 D01|Milk cows cleanly and cool milk
 D02|Balance feed and water
 D03|Record heat, calving and yield
@@ -3216,6 +3253,7 @@ K06|Feedback from veterinarians, milk collectors and buyers
 K07|Own assessment and learning plan kept current
 =6121-008|EXE|AGRI|6130-001;6114-001|6121-007;6121-004;6121-006;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To keep animals for meat and sale, serving veterinarians, milk collectors and buyers reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N089:2,6,8,10,12,14,16,20
 D01|Feed, fatten and breed animals
 D02|Vaccinate and dip
 D03|Sell at the right weight
@@ -3313,6 +3351,7 @@ K06|Feedback from veterinarians, milk collectors and buyers
 K07|Own assessment and learning plan kept current
 =6121-009|EXE|AGRI|6130-001;6114-001|6121-007;6121-008;6121-006;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To keep camels for milk, meat and transport, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,8,16,18
 D01|Herd camels to pasture and water
 D02|Milk and treat camels
 D03|Train animals for transport
@@ -3389,6 +3428,7 @@ K06|Feedback from veterinarians, milk collectors and buyers
 K07|Own assessment and learning plan kept current
 =6122-001|EXE|AGRI|6130-001;6114-001|6121-001;6121-004;6121-005;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To oversee the production and day-to-day care of poultry, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,6,10,12,14,16
 D01|Monitor the production of eggs|Measure control of temperature and humidity in incubators and keep records of egg production.
 D02|Breed poultry|Prepare a suitable environment for poultry breeding. Select and prepare the appropriate habitats for specific kinds of poultry. Monitor the poultry's growth and health and ensure correct feeding.
 D03|Care for juvenile animals|Assess the needs of the offspring and juvenile animals. Take appropriate action without delay in case of problems with the health of the offspring or juvenile.
@@ -3476,6 +3516,7 @@ K06|Feedback from feed suppliers, veterinarians and egg buyers
 K07|Own assessment and learning plan kept current
 =6122-002|EXE|AGRI|6130-001;6114-001|6122-003;6122-001;6320-002;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To separate male from female chicks quickly and accurately, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14,18;N089:2,4,6,10,16,20
 D01|Determine the sex of the animal|Use sex-determining genes and sex chromosomes to identify the gender of an animal. Use different methods based on the type of animal.
 D02|Handle poultry|Handle poultry in compliance with animal welfare. Catch the poultry for examination or movement. Ensure safety of animals during loading for transport.
 D03|Apply animal hygiene practices|Plan and use appropriate hygiene measures to prevent transmission of diseases and ensure an effective overall hygiene. Maintain and follow hygiene procedures and regulations when working with animals, communicate site hygiene controls and protocols to others.
@@ -3557,6 +3598,7 @@ K06|Feedback from feed suppliers, veterinarians and egg buyers
 K07|Own assessment and learning plan kept current
 =6122-003|EXE|AGRI|6130-001;6114-001|6122-002;6122-001;6320-002;2250-012|~No direct reports, guides helpers and new staff on the job
 O|To keep poultry for eggs and meat, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,6,10,12,16,18,20
 D01|Brood chicks and manage lights and heat
 D02|Feed, water and vaccinate birds
 D03|Collect and grade eggs or birds
@@ -3645,6 +3687,7 @@ K06|Feedback from feed suppliers, veterinarians and egg buyers
 K07|Own assessment and learning plan kept current
 =6123-001|EXE|AGRI|6130-001;6114-001|6121-001;6121-004;6121-005;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To oversee the production and day-to-day care of bees, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18;N089:2,4,6,10,12,14,16,20
 D01|Manage the health and welfare of livestock
 D02|Care for juvenile animals|Assess the needs of the offspring and juvenile animals. Take appropriate action without delay in case of problems with the health of the offspring or juvenile.
 D03|Maintain animal accommodation hygienic|Make sure animal enclosures such as habitats, terrariums, cages or kennels are in the appropriate and hygienic condition. Clean the enclosure and provide new bedding material if called for.
@@ -3733,6 +3776,7 @@ K06|Feedback from farmers, buyers and extension officers
 K07|Own assessment and learning plan kept current
 =6123-002|EXE|AGRI|6130-001;6114-001|6123-001;6123-003;6340-003;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To keep bees for honey and wax, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,6,8,10
 D01|Inspect hives and prevent swarming
 D02|Harvest and strain honey
 D03|Place hives near flowers and water
@@ -3809,6 +3853,7 @@ K06|Feedback from farmers, buyers and extension officers
 K07|Own assessment and learning plan kept current
 =6123-003|EXE|AGRI|6130-001;6114-001|6123-002;6129-002;6123-001;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To raise silkworms, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,6,8,10
 D01|Hatch and feed silkworms
 D02|Keep trays clean and at the right heat
 D03|Harvest and sort cocoons
@@ -3885,6 +3930,7 @@ K06|Feedback from farmers, buyers and extension officers
 K07|Own assessment and learning plan kept current
 =6129-001|EXE|AGRI|6130-001;6114-001|6121-001;6123-001;6121-004;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To oversee the production and day-to-day care of fur animals, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,6,10,12,14,16,20
 D01|Manage the health and welfare of livestock
 D02|Care for juvenile animals|Assess the needs of the offspring and juvenile animals. Take appropriate action without delay in case of problems with the health of the offspring or juvenile.
 D03|Maintain animal accommodation hygienic|Make sure animal enclosures such as habitats, terrariums, cages or kennels are in the appropriate and hygienic condition. Clean the enclosure and provide new bedding material if called for.
@@ -3973,6 +4019,7 @@ K06|Feedback from wildlife officers, buyers and veterinarians
 K07|Own assessment and learning plan kept current
 =6129-002|EXE|AGRI|6130-001;6114-001|6129-003;6121-008;6221-012;4321-007|~No direct reports, guides helpers and new staff on the job
 O|To raise insects or snails for food and feed, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,6,8,10
 D01|Breed insects or snails in trays
 D02|Feed on clean by-products
 D03|Harvest, dry and pack
@@ -4049,6 +4096,7 @@ K06|Feedback from wildlife officers, buyers and veterinarians
 K07|Own assessment and learning plan kept current
 =6129-003|EXE|AGRI|6130-001;6114-001|6129-002;6122-003;6121-008;2132-007|~No direct reports, guides helpers and new staff on the job
 O|To raise less usual animals for products, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6;N089:2,4,6,8,16
 D01|Keep pens, water and fences safe
 D02|Incubate eggs and raise young
 D03|Follow wildlife permits and slaughter rules
@@ -4125,6 +4173,7 @@ K06|Feedback from wildlife officers, buyers and veterinarians
 K07|Own assessment and learning plan kept current
 =6130-001|MGT|AGRI|~Farm owner or cooperative|6114-001;6112-007;1311-003|6130-002;9211-003;2132-007;9213-002;6111-001
 O|To plan and organize the daily operations, resourcing and business management of animal and crops producing farms, and be accountable for people, cost, quality and results of the area.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N079:15,16;N088:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N089:1,2,3,4,5,6,9,10,11,12,15,16,19,20
 D01|Market farm products|Market the products of the farm. Make sure that the product is ready for marketing and introduce the products to customers by using appropriate marketing methods.
 D02|Present the farm facilities|Perform customer adapted presentations of the farm organization and farm processes taking under consideration the farm sustainability and local environment.
 D03|Manage crop rotation|Plan and perform crop rotation and other crop management techniques such us rotation by plant family or by nutrients requirements, to optimize soil nutrients, improve its fertility, prevent erosion as well as to combat weed and pest pressure.
@@ -4217,6 +4266,7 @@ K06|Feedback from farm hands, buyers and veterinarians
 K07|Team members with a current assessment and learning plan
 =6130-002|EXE|AGRI|6130-001;6114-001|6114-002;6330-001;6121-008;4321-007|6130-003
 O|To be responsible for managing all aspects of livestock and crop production as a small enterprise or for self-sufficiency, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N088:2,4,6,8,12,14,16,20;N089:2,4,16,18,20
 D01|Manage crop production|Perform crop production duties such as planning, tilling, planting, fertilizing, cultivating, spraying, and harvesting. Supervise all steps of the crop production and ranging process, including planting, fertilizing, harvesting, herding as well as controlling pests or weeds.
 D02|Cultivate crops for biomass|Carry out the cultivation of crops for bio-mass, process of crops for bio-mass.
 D03|Manage livestock|Plan production programmes, birth plans, sales, feed purchase orders, materials, equipment, housing, location and stock management. Plan the destruction of relevant animals in humane manner and in accordance with national legislation. Follow businesses requirements and integration into qualitative research and knowledge transfer.
@@ -4305,6 +4355,7 @@ K06|Feedback from farm hands, buyers and veterinarians
 K07|Own assessment and learning plan kept current
 =6130-003|TRN|AGRI|6130-001;6114-001|~Fellow trainees and interns in the same field|~No direct reports
 O|To learn crop, animal and farm business work, under guidance, until the work can be done without help.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2,12;N088:2,4,6,8,12,14,16,20;N089:2,10,16
 D01|Help with planting, feeding and records
 D02|Learn safe use of sprays and machines
 D03|Complete a field project report

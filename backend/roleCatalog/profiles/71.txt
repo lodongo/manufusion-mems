@@ -1,5 +1,6 @@
 =7111-001|EXE|CONS|3123-001;3123-029|7111-002;7121-001;7115-001;2149-037|9329-005
 O|To construct, maintain and repair houses or similar small buildings using a range of techniques and materials of several construction building workers, meeting the needs of customers and colleagues on time.
+*|M109:4,6,12,14;M120:4,6,8,10,12;M128:12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N109:2,4,6,10,18
 D01|Maintain construction structures|Repair and maintain existing construction structures in order to keep these structures in a safe and sanitary condition, and compliant to safety standards and regulations.
 D02|Plan construction of houses|Draw up blueprints for the construction of houses and other types of buildings. Calculate and estimate the required materials and coordinate and supervise activities of workers executing the several construction techniques needed for the building process.
 D03|Prepare site for construction|Prepare ground or site for construction of wooden and brick terraces, fences and ground surfaces. This includes measure and plan out the site, lay stone and tiles.
@@ -88,6 +89,7 @@ K06|Feedback from owners, labourers and other trades
 K07|Own assessment and learning plan kept current
 =7111-002|EXE|CONS|3123-029;3123-001|7111-001;7121-001;7112-002;4321-007|9329-005
 O|To build and repair houses, right the first time, with little waste and no harm to people.
+*|M109:4,6,14,20;M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8;N109:2,4,6,10,14
 D01|Set out, build and repair small houses
 D02|Coordinate masons, carpenters and roofers
 D03|Estimate materials and stages
@@ -182,6 +184,7 @@ K06|Feedback from owners, labourers and other trades
 K07|Own assessment and learning plan kept current
 =7112-001|EXE|CONS|3123-029;3123-001|7112-002;7115-001;7121-001;3257-011|9329-005
 O|To assemble brick walls and structures by skilfully laying the bricks in an established pattern, using a binding agent like cement to bond the bricks together, with care for safety, quality and cost.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N109:2,4,6,10,18
 D01|Lay bricks|Lay bricks in the specified pattern and apply a layer of mortar to create walls. Make sure every course of bricks is level and flush.
 D02|Split bricks|Use the appropriate tools to trim, split and shape bricks for use in walls. Use a mason's hammer for occasional shaping, and a hammer and chisel for larger quantities or when the split has to be especially straight.
 D03|Check straightness of brick|Use tools such as the level or the mason's line to check if the wall is straight and flush, and take action it isn't.
@@ -268,6 +271,7 @@ K06|Feedback from labourers, site supervisors and carpenters
 K07|Own assessment and learning plan kept current
 =7112-002|EXE|CONS|3123-029;3123-001|7112-001;7113-001;7123-002;4321-007|9329-005
 O|To lay bricks, blocks and stone, with care for safety, quality and cost.
+*|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N109:12,14,18
 D01|Lay bricks, blocks and stone to line
 D02|Mix mortar and cut blocks
 D03|Point, plaster and repair walls
@@ -352,6 +356,7 @@ K06|Feedback from labourers, site supervisors and carpenters
 K07|Own assessment and learning plan kept current
 =7113-001|EXE|CONS|3123-029;3123-001|7113-002;7112-002;7112-001;3257-011|9329-005
 O|To manually carve and assemble stone for construction purposes, with care for safety, quality and cost.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N109:2,4,6,10,18
 D01|Polish stone by hand|Polish by hand the stone parts which cannot be polished by a machine, rubbing it with abrasive blocks.
 D02|Use stonemason's chisel|Use a stonemason's chisel with a mallet to chisel away stone and create a straight edge on the workpiece.
 D03|Mark stone workpieces|Mark planes, lines and points onto a stone workpiece to show where material will be removed.
@@ -437,6 +442,7 @@ K06|Feedback from architects, masons and restorers
 K07|Own assessment and learning plan kept current
 =7113-002|EXE|CONS|3123-029;3123-001|7113-001;7112-002;7112-001;2149-037|9329-005
 O|To use hand tools, machines and chemical products to etch and carve patterns and inscriptions on stone surfaces, right the first time, with little waste and no harm to people.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N109:6,12,18
 D01|Inspect stone surface|Inspect the surface of the stone to identify any uneven areas.
 D02|Wash stone|Wash the stone chips obtained while drilling, by using water hose.
 D03|Engrave patterns|Engrave and print designs and patterns onto a variety of surfaces.
@@ -521,6 +527,7 @@ K06|Feedback from architects, masons and restorers
 K07|Own assessment and learning plan kept current
 =7114-001|EXE|CONS|3123-005;3123-029|7114-002;7112-001;7112-002;3257-011|9329-005
 O|To work with binding agents like cement and concrete, keeping people safe and the next step of the work supplied.
+*|M120:2,4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N067:4,18;N079:2,10;N109:2,4,6,8,10,12,14,18
 D01|Remove concrete forms|Remove concrete forms after the concrete has cured fully. Recuperate materials if possible, cleaning it and taking the right steps to store it for later reuse.
 D02|Pour concrete|Pour concrete into a form from a mixer truck chute, hopper or hose. Pour the correct amount to balance efficiency with the risk of the concrete not setting completely.
 D03|Screed concrete|Smooth the surface of freshly poured concrete using a screed.
@@ -606,6 +613,7 @@ K06|Feedback from engineers, batching plant and carpenters
 K07|Own assessment and learning plan kept current
 =7114-002|EXE|CONS|3123-025;3123-029|7114-001;7123-002;7112-001;4321-007|9329-005
 O|To create terrazzo surfaces, to the agreed standard, quantity and time.
+*|M120:2,6,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N067:4,18;N079:2,18;N109:2,4,6,10,12,18
 D01|Pour terrazzo|Pour the prepared terrazzo mixture on the planned floor section. Pour the right amount of terrazzo and use a screed to make sure the surface is even.
 D02|Prepare floor for terrazzo|Make sure the floor is ready to receive a terrazzo layer. Remove any previous floor coverings, dirt, grease, other impurities and moisture. Rough the surface with a shot blaster if required.
 D03|Mix terrazzo material|Create a mix of stone fragments and cement in consistent proportions. Add colouring if called for.
@@ -689,6 +697,7 @@ K06|Feedback from engineers, batching plant and carpenters
 K07|Own assessment and learning plan kept current
 =7114-003|EXE|CONS|3123-029;3123-001|7114-001;7114-002;7119-006;2149-037|9329-005
 O|To place steel bars for concrete, keeping people safe and the next step of the work supplied.
+*|M120:2,4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N067:4,6,18;N079:2,8;N109:4,6,8,12,18
 D01|Cut, bend and tie steel bars
 D02|Place spacers and check cover
 D03|Read bar schedules
@@ -769,6 +778,7 @@ K06|Feedback from engineers, batching plant and carpenters
 K07|Own assessment and learning plan kept current
 =7115-001|EXE|CONS|3123-004;3123-029|7115-005;7115-007;7112-001;4321-007|7115-008;9329-005
 O|To cut, shape and assemble wooden elements for the construction of buildings and other structures, meeting the needs of customers and colleagues on time.
+*|M120:2,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N109:2,4,6,10,18
 D01|Keep track of wooden elements|Order wooden elements to be used for a workpiece in a logical way. Clearly identify the elements and how they will be joined together, using symbols drawn onto the wood or another system.
 D02|Install wood elements in structures|Install elements made of wood and wood-based composite materials, such as doors, stairs, plinths, and ceiling frames. Assemble and affix the elements, taking care to prevent gaps.
 D03|Install construction profiles|Install a variety of metal or plastic profiles used to attach materials to each other or to structural elements. Cut them to size if called for.
@@ -856,6 +866,7 @@ K06|Feedback from site supervisors, joiners and owners
 K07|Own assessment and learning plan kept current
 =7115-002|EXE|CONS|3123-029;3123-001|7115-006;7115-001;7115-004;3257-011|7115-008;9329-005
 O|To set doors in place, serving site supervisors, joiners and owners reliably and with respect.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8;N109:2,4,6,10,18
 D01|Fit doors|Fit a door into a prepared space and attach the hinges to the door and door frame. Make sure the door is straight and flush.
 D02|Install locks|Fit a lock into a compatible door. Install the lock for optimal security.
 D03|Apply spray foam insulation|Spray foam insulation, usually polyurethane, to fill a space.
@@ -939,6 +950,7 @@ K06|Feedback from site supervisors, joiners and owners
 K07|Own assessment and learning plan kept current
 =7115-003|EXE|CONS|3123-029;3123-001|7115-004;7115-005;7115-006;2149-037|7115-008;9329-005
 O|To install wood, gas and electric fireplaces in homes, according to the instructions from the manufacturer and in compliance with health and safety requirements, meeting the needs of customers and colleagues on time.
+*|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N109:2,4,6,10,18
 D01|Install firestops|Attach fire resistant collars or material to pipes and ducts to prevent the spread of fire and smoke through wall or ceiling openings.
 D02|Install construction profiles|Install a variety of metal or plastic profiles used to attach materials to each other or to structural elements. Cut them to size if called for.
 D03|Unload equipment|Handle safe unloading of equipment in given restrictive conditions.
@@ -1025,6 +1037,7 @@ K06|Feedback from site supervisors, joiners and owners
 K07|Own assessment and learning plan kept current
 =7115-004|EXE|CONS|3123-029;3123-001|7126-001;7115-001;7115-002;2149-037|7115-008;9329-005
 O|To install kitchen elements in homes, right the first time, with little waste and no harm to people.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8;N109:4,6,10,12,18
 D01|Install cooktops|Install various types of cooktops onto prepared surfaces. Attach gas or electricity supply.
 D02|Install oven|Install gas or electric ovens. Prepare the surface or oven compartment and test whether the oven fits. Attach the relevant pipes or cables.
 D03|Install PVC piping|Lay different types and sizes of PVC piping in prepared spaces. Cut the piping to size and attach it by using glue or other systems. Make sure the piping has a clean edge, is free of strains and has the right tilt for fluids to run through.
@@ -1111,6 +1124,7 @@ K06|Feedback from site supervisors, joiners and owners
 K07|Own assessment and learning plan kept current
 =7115-005|EXE|CONS|3123-001;3123-029|7115-001;7115-006;7115-004;3257-011|7115-008;9329-005
 O|To put in place standard or custom designed staircases between the various levels in buildings, with care for safety, quality and cost.
+*|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N109:2,4,6,10,18
 D01|Position stair carriage|Set stair carriages to their final position. Fix them to the top terminal, usually with a headboard. Fix the carriage to the bottom terminal and block it from sliding over the floor with a brace.
 D02|Install handrail|Install handrails on stairs or balustrades. Firmly anchor the handrail onto newel posts or directly to the floor.
 D03|Fasten treads and risers|Securely fasten the treads of a staircase and their vertical counterparts, the risers, to the structural support element or elements of the stair. Screw or nail the risers and treads onto the structure, like stringers, carriages or I-beam. Use adhesives to prevent creaking if called for.
@@ -1195,6 +1209,7 @@ K06|Feedback from site supervisors, joiners and owners
 K07|Own assessment and learning plan kept current
 =7115-006|EXE|CONS|3123-029;3123-001|7115-002;7115-005;7115-003;4321-007|7115-008;9329-005
 O|To place windows into structures and service them, right the first time, with little waste and no harm to people.
+*|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N109:2,4,6,10,18
 D01|Set window|Place a window in a prepared position such as a wall or floor, in case of full height glass. Use measurement tools to ascertain that the window is straight and plumb.
 D02|Install sill pan|Install different types of sill pans, systems that sit underneath the window sill to collect any excess moisture or fluids and convey it outside as to prevent moisture damage to the window or adjacent structures.
 D03|Cut house wrap|Make incisions in house wrap to insert windows, doors or other objects. Plan the incision first and mark the lines on the wrap.
@@ -1279,6 +1294,7 @@ K06|Feedback from site supervisors, joiners and owners
 K07|Own assessment and learning plan kept current
 =7115-007|EXE|CONS|3123-029;3123-001|7115-001;7111-002;7115-002;4321-007|7115-008;9329-005
 O|To build frames, mostly out of wood, for pictures and mirrors, right the first time, with little waste and no harm to people.
+*|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12;N109:4,12,14
 D01|Build picture frames|Build the rigid structure, most working with wood, that encloses pictures and mirrors or holds canvasses for painting.
 D02|Create wood joints|Use the proper tools and processes to create the joints where multiple pieces of wood fit together.
 D03|Apply wood finishes|Use a variety of techniques to finish wood. Paint, varnish and stain wood to improve its function, durability, or appearance.
@@ -1361,6 +1377,7 @@ K06|Feedback from site supervisors, joiners and owners
 K07|Own assessment and learning plan kept current
 =7115-008|TRN|CONS|3123-004;3123-029|7126-017|~No direct reports
 O|To learn carpentry and joinery under a tradesperson, and prepare for a permanent role in the field.
+*|M120:2,4,6,8,10;N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2;N109:2,6,12
 D01|Mark, cut and join timber under guidance
 D02|Help to fix formwork, doors and roofs
 D03|Learn safe use of saws and nail guns
@@ -1439,6 +1456,7 @@ K05|Own work accepted after a check of drawings, square, joints and finish
 K06|Questions, mistakes and lessons written in the training log
 =7119-001|EXE|CONS|3123-007;3123-029|7119-006;7119-004;7119-007;4321-007|9329-005
 O|To put up scaffolds and platforms in order to make safe construction work at heights possible, with care for safety, quality and cost.
+*|M120:4,6,8,10,12;M128:4,14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,12;N109:2,6,10,12,18
 D01|Construct working platform|Attach working platforms which approach or touch the structure to be worked on when the structural elements of the scaffolding structure have been completed. Place decks on the platform and remove the guard rail that separates it from the main scaffolding deck.
 D02|Position base plates|Position the base plates, the metal footing components that support the scaffolding structure. Set them accurately and level as even small errors may cause instability. Compensate for fluctuations in the terrain using the screwjack of each base plate.
 D03|Build scaffolding|Assemble temporary scaffolding structures for construction, maintenance or event-related purposes. Set vertical standards on the base plate of the scaffolding structure. Ensure the scaffolding structure is secured from lateral forces and supported sufficiently.
@@ -1522,6 +1540,7 @@ K06|Feedback from trades, site supervisors and safety officers
 K07|Own assessment and learning plan kept current
 =7119-002|EXE|CONS|3123-009;3123-029|7119-004;8342-004;7119-001;2149-037|9329-005
 O|To operate equipment to demolish structures, right the first time, with little waste and no harm to people.
+*|M120:4,6,8,10,12;M128:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N109:2,4,6,10,18
 D01|Demolish structures|Remove a structure in a safe and efficient manner and dispose of the debris in a correct and environmentally responsible manner. Use a variety of tools and methods to demolish the structure.
 D02|Operate heavy construction machinery without supervision|Work with heavy construction machinery independently without the intervention of a supervisor.
 D03|Operate jackhammer|Use a jackhammer, either manually or attached to a mobile piece of heavy equipment, to break up material.
@@ -1608,6 +1627,7 @@ K06|Feedback from trades, site supervisors and safety officers
 K07|Own assessment and learning plan kept current
 =7119-003|EXE|CONS|3123-029;3123-001|7115-001;7111-001;7111-002;3257-011|9329-005
 O|To put together wooden elements for use in construction, meeting the needs of customers and colleagues on time.
+*|M109:6,8,14,16;M120:4,6,8,10,12;M128:10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N109:4,6,12,14,18
 D01|Install wood elements in structures|Install elements made of wood and wood-based composite materials, such as doors, stairs, plinths, and ceiling frames. Assemble and affix the elements, taking care to prevent gaps.
 D02|Install insulation material|Place insulation material, often shaped into rolls, in order to insulate a structure from thermical or acoustic influences and to prevent fire. Attach the material using face staples, inset staples, or rely on friction to keep the material in place.
 D03|Clean wood surface|Use a variety of techniques on a wood surface to ensure it is free of dust, sawdust, grease, stains, and other contaminants.
@@ -1693,6 +1713,7 @@ K06|Feedback from trades, site supervisors and safety officers
 K07|Own assessment and learning plan kept current
 =7119-004|EXE|CONS|3123-001;3123-029|7119-001;7119-002;7119-006;2149-037|9329-005
 O|To follow safety procedures when working at heights and work from suspended access cradle, right the first time, with little waste and no harm to people.
+*|M109:4;M120:4,6,8,10,12;M128:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,12;N109:2,6,10,14,18
 D01|Work from suspended access cradle|Work safely from a suspended access cradle, also known as a swing stage, a cradle suspended from four ropes. Move the cradle around or coordinate with others who move it. Take care to keep the cradle balanced and to prevent any objects falling out.
 D02|Handle equipment while suspended|Safely operate hand equipment while suspended on a rope. Take on a secure and stable position before starting the operation. After finishing, store the equipment safely, usually by attaching it to a belt buckle.
 D03|Inspect climbing equipment|Check climbing equipment, keeping track of the usage history of the product, making sure the product is certified, verifying the presence of all parts and detecting signs of corrosion or chemical damage.
@@ -1776,6 +1797,7 @@ K06|Feedback from trades, site supervisors and safety officers
 K07|Own assessment and learning plan kept current
 =7119-005|EXE|CONS|3123-029;3123-001|7411-006;7119-004;7119-002;3257-011|9329-005
 O|To set up and dismantle temporary shelters, tents and circus tents with the associated accommodation for events and performances, serving trades, site supervisors and safety officers reliably and with respect.
+*|M109:16;M120:4,6,8,10,12;M128:6,8;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,14;N109:2,6,10,16,18
 D01|Assemble tent constructions|Safely and efficiently construct small and large temporary tent structures for live events or other purposes.
 D02|Assemble performance equipment|Set up sound, light and video equipment on stage before performance event according to specifications.
 D03|Prevent fire in a performance environment|Take steps to prevent fire in a performance environment. Make sure the space complies with fire safety rules, with sprinklers and fire extinguishers installed where necessary. Make sure staff are aware of fire prevention measures.
@@ -1860,6 +1882,7 @@ K06|Feedback from trades, site supervisors and safety officers
 K07|Own assessment and learning plan kept current
 =7119-006|EXE|CONS|3123-029;3123-001|7119-001;7119-007;7119-004;4321-007|9329-005
 O|To erect and remove scaffolding, right the first time, with little waste and no harm to people.
+*|M109:2,4,20;M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8;N109:2,6,10,12,18
 D01|Erect, alter and strike scaffolds
 D02|Tie, brace and tag platforms
 D03|Inspect after wind or change
@@ -1946,6 +1969,7 @@ K06|Feedback from trades, site supervisors and safety officers
 K07|Own assessment and learning plan kept current
 =7119-007|EXE|CONS|3123-029;3123-001|7119-006;7119-001;7119-005;4321-007|9329-005
 O|To build fences, with care for safety, quality and cost.
+*|M109:4;M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18;N109:4,14,18
 D01|Set posts, wire and gates
 D02|Build boundary and security fences
 D03|Repair breaks and earthing
@@ -2031,6 +2055,7 @@ K06|Feedback from trades, site supervisors and safety officers
 K07|Own assessment and learning plan kept current
 =7121-001|EXE|CONS|3123-022;3123-029|7115-001;7112-001;7124-001;2149-037|9329-005
 O|To cover structures with roofs, with care for safety, quality and cost.
+*|M109:6;M120:4,6,8,10,12;M128:10,14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10
 D01|Install roof flashing|Form and fix the pieces, usually made of metal, that make the joint between the roof and the masonry or brick work, and prevent water infiltration into the structure.
 D02|Construct wood roofs|Build the structural elements of wood flat or pitched roofs. Lay rafters to provide strength and battens at regular intervals to account for lateral forces and attach any covering. Back the weight-bearing elements with panels, such as plywood, and insulation material.
 D03|Install gutters|Take measurements, cut the desired length of gutter, assemble gutter pieces to form the corners using adhesive substances and screws, drill a hole for the connection with the vertical gutter, establish the height of the gutter, fix the horizontal and the vertical gutters to the walls using brackets and screws.
@@ -2118,6 +2143,7 @@ K06|Feedback from carpenters, site supervisors and owners
 K07|Own assessment and learning plan kept current
 =7122-001|EXE|CONS|3123-029;3123-001|7122-003;7122-002;7122-004;2149-037|9329-005
 O|To lay rolls of carpet as a floor covering, meeting the needs of customers and colleagues on time.
+*|M109:12,18;M120:2,4,6,8,10;M128:8;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8
 D01|Place carpet|Lay the carpet in the right location and remove wrinkles. Cut surplus carpet at the corners to facilitate handling.
 D02|Cut carpet|Cut the carpet with a sharp knife according to the cutting plan. Make straight cuts and avoid causing damage to the carpet or surroundings.
 D03|Prepare floor for underlayment|Make sure the floor is free of dust, protrusions, moisture and mould. Remove any traces of previous floor coverings.
@@ -2200,6 +2226,7 @@ K06|Feedback from site supervisors, owners and plumbers
 K07|Own assessment and learning plan kept current
 =7122-002|EXE|CONS|3123-029;3123-001|7122-003;7122-001;7122-005;4321-007|9329-005
 O|To install floors made of solid wood, with care for safety, quality and cost.
+*|M109:8,12,16;M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18
 D01|Prepare surface for hardwood floor laying|Make sure the base is properly prepared. Flatten out any uneven surface by applying thin strips of wood called firrings, sanding and refixing any loose or creaky boards.
 D02|Install wood elements in structures|Install elements made of wood and wood-based composite materials, such as doors, stairs, plinths, and ceiling frames. Assemble and affix the elements, taking care to prevent gaps.
 D03|Wax wood surfaces|Treat wood surfaces with an appropriate wax, such as solid paste wax or liquid wax. Apply the wax to a wood surface and rub it in. Buff the surface to a shine using manual or electric equipment.
@@ -2283,6 +2310,7 @@ K06|Feedback from site supervisors, owners and plumbers
 K07|Own assessment and learning plan kept current
 =7122-003|EXE|CONS|3123-029;3123-001|7122-001;7122-002;7122-004;4321-007|9329-005
 O|To place prefabricated tiles or rolls of flooring materials such as linoleum, vinyl, rubber or cork to serve as floor covering, to the agreed standard, quantity and time.
+*|M109:12,18;M120:2,4,6,8,10;M128:12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18
 D01|Cut resilient flooring materials|Cut materials used for resilient floor covering such as vinyl, linoleum or cork with a sharp knife according to the cutting plan. Make straight cuts and avoid causing damage to the materials or surroundings.
 D02|Lay resilient flooring tiles|Lay resilient flooring tiles on a prepared surface. Align the tiles along straight lines. Remove any protective backing and paste the tiles onto the surface.
 D03|Install laminate floor|Lay laminate floor planks, usually with tongue-and-groove edges, on a prepared underlayment. Paste the planks in place if called for.
@@ -2366,6 +2394,7 @@ K06|Feedback from site supervisors, owners and plumbers
 K07|Own assessment and learning plan kept current
 =7122-004|EXE|CONS|3123-026;3123-029|7122-005;7122-001;7122-003;4321-007|9329-005
 O|To install tiles onto walls and floors, to the agreed standard, quantity and time.
+*|M109:12,18;M120:2,4,6,8,10;M128:12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8
 D01|Cut tiles|Cut tiles to the right size and shape using a wet tile saw. Set up the wet saw and attach it to a water source if called for. Mark the desired shape and size on the tile.
 D02|Lay tiles|Firmly place the tiles on a surface prepared with adhesive. Adjust their position to so they are flush and evenly spaced. Take care not to disturb the surface.
 D03|Fill tile joints|Use grout, silicone paste, mastic or other appropriate material to fill the joints between tiles. Spread the mixture onto the tiles using a padded trowel or float. Make sure the mixture is worked into the joints before removing excess material.
@@ -2448,6 +2477,7 @@ K06|Feedback from site supervisors, owners and plumbers
 K07|Own assessment and learning plan kept current
 =7122-005|EXE|CONS|3123-029;3123-001|7122-004;7122-002;7122-003;2149-037|9329-005
 O|To lay tiles and floors, keeping people safe and the next step of the work supplied.
+*|M109:4,12,18;M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2
 D01|Set out and lay floor and wall tiles
 D02|Cut around pipes and corners
 D03|Grout, seal and clean
@@ -2534,6 +2564,7 @@ K06|Feedback from site supervisors, owners and plumbers
 K07|Own assessment and learning plan kept current
 =7123-001|EXE|CONS|3123-029;3123-001|7123-002;7122-004;7124-001;2149-037|9329-005
 O|To install ceilings in buildings, meeting the needs of customers and colleagues on time.
+*|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8,14,18
 D01|Install drop ceiling|Lay standard size ceiling tiles on prepared profiles separated from the original ceiling to leave space between the two.
 D02|Fit ceiling tiles|Attach ceiling tiles to an existing ceiling to mask imperfections, provide visual interest, or change the physical characteristics of the room.
 D03|Install construction profiles|Install a variety of metal or plastic profiles used to attach materials to each other or to structural elements. Cut them to size if called for.
@@ -2616,6 +2647,7 @@ K06|Feedback from painters, electricians and site supervisors
 K07|Own assessment and learning plan kept current
 =7123-002|EXE|CONS|3123-029;3123-001|7123-001;7124-001;7112-002;4321-007|9329-005
 O|To apply plaster made from gypsum, cement or other solutions to walls as a smooth finish, meeting the needs of customers and colleagues on time.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,14,18
 D01|Apply adhesive wall coating|Apply an adhesive coating, usually based on PVA, to a wall to ensure a good bond between the wall and a covering layer, such as plaster.
 D02|Plaster surfaces|Apply plaster to a prepared surface manually or using a mechanical plaster spreader. Finish the plaster layer with a plastering trowel or screed. Polish the surface to a matte finish to make sure any other coverings adhere to the surface.
 D03|Cut wall chases|Cut a narrow channel in a wall or other partition in order to run cables through it. Cut the channel straight and without causing unnecessary damage. Be sure to avoid existent wires.
@@ -2701,6 +2733,7 @@ K06|Feedback from painters, electricians and site supervisors
 K07|Own assessment and learning plan kept current
 =7124-001|EXE|CONS|3123-014;3123-029|7124-002;7123-002;7115-006;2149-037|9329-005
 O|To install a variety of insulation materials to shield a structure or materials from heat, cold, and noise from the environment, serving pipefitters, boiler operators and builders reliably and with respect.
+*|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N081:10,16,20
 D01|Install insulation material|Place insulation material, often shaped into rolls, in order to insulate a structure from thermical or acoustic influences and to prevent fire. Attach the material using face staples, inset staples, or rely on friction to keep the material in place.
 D02|Apply insulation strips|Apply insulation strips, which prevent air exchange between outdoors and indoors areas.
 D03|Install construction profiles|Install a variety of metal or plastic profiles used to attach materials to each other or to structural elements. Cut them to size if called for.
@@ -2785,6 +2818,7 @@ K06|Feedback from pipefitters, boiler operators and builders
 K07|Own assessment and learning plan kept current
 =7124-002|EXE|CONS|3123-029;3123-014|7124-001;7126-015;7122-005;4321-007|9329-005
 O|To insulate pipes, vessels and buildings, to the agreed standard, quantity and time.
+*|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4;N081:2,4,6
 D01|Insulate pipes, vessels and ducts
 D02|Fit cladding and vapour seal
 D03|Remove old insulation safely
@@ -2865,6 +2899,7 @@ K06|Feedback from pipefitters, boiler operators and builders
 K07|Own assessment and learning plan kept current
 =7125-001|EXE|CONS|3123-029;3123-001|7115-006;7115-002;7125-002;2149-037|9329-005
 O|To fit panes of glass into windows and other structural elements like glass doors, walls, façades and other structures, right the first time, with little waste and no harm to people.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18
 D01|Remove glass from windows|Remove glass from windows without causing damage. Inspect the windows and take the necessary steps, like removing putty and prying out glazer's points. Recover the pane in one piece and clean it if called for.
 D02|Install glass frames|Securely set frames in place to be fitted with glass panes. Set storefront frames, balustrades, and curtain wall framing for a variety of usage cases.
 D03|Handle broken glass sheets|Handle the damaged glass sheets so that they do not collapse into the kiln by closing the roll of the drawing kiln.
@@ -2948,6 +2983,7 @@ K06|Feedback from builders, vehicle owners and architects
 K07|Own assessment and learning plan kept current
 =7125-002|EXE|CONS|3123-029;3123-001|7125-001;7126-002;7126-001;3257-011|9329-005
 O|To install glass in motor vehicles taking into account the automobile manufacturer specifications such as glass type, thickness, size and shape, meeting the needs of customers and colleagues on time.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,6
 D01|Install windshields|Install replacement glass in motor vehicles by using hand and power tools.
 D02|Clean vehicle exterior|Wash, clean, polish and wax vehicle's exterior glass and chrome parts.
 D03|Examine damaged windshields|Examine chips and cracks on windshields and window glass of motor vehicle to assess the damage. Choose the right type of repair.
@@ -3031,6 +3067,7 @@ K06|Feedback from builders, vehicle owners and architects
 K07|Own assessment and learning plan kept current
 =7126-001|EXE|CONS|3123-029;3123-001|7126-008;7126-012;7115-004;4321-007|7126-017;9329-005
 O|To install bathroom elements, meeting the needs of customers and colleagues on time.
+*|M106:12,22,32;M109:18;M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18
 D01|Install construction profiles|Install a variety of metal or plastic profiles used to attach materials to each other or to structural elements. Cut them to size if called for.
 D02|Place sanitary equipment|Place sanitary equipment, such as toilets and sinks. Attach the equipment securely to walls and floors. Install taps and water disposal pipes.
 D03|Attach PEX pipe|Make attachments between PEX pipes and between PEX and other materials. Put a copper crimp ring around both ends. Insert a connector piece between the cable ends and use the appropriate size crimp tool to crimp the rings.
@@ -3119,6 +3156,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-002|EXE|CONS|3123-029;3123-001|7126-011;7126-014;7126-008;4321-007|7126-017;9329-005
 O|To install and maintain drainage equipment used in sewer systems, such as pipes and valves, with care for safety, quality and cost.
+*|M106:22,24,32;M109:10,18;M120:4,6,8,10,12;M124:12,18;M128:4,12,14;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18
 D01|Install drainage well systems|Install systems which are found in residential properties as well as in public properties such as on streets and public building rooftops, and which function to drain excess water from these areas.
 D02|Adjust cylinder valves|Adjust the tension on the cylinder valves or change the valves with torque wrench.
 D03|Lay pipe installation|Install the system of pipes used to transport a fluid, be it a liquid or a gas, from one point to another and connect it to the fuel and water supply lines, air ducts, and other components.
@@ -3203,6 +3241,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-003|EXE|CONS|3123-029;3123-001|7126-008;7126-010;7126-004;2149-037|7126-017;9329-005
 O|To install and maintain gas service appliances and systems in facilities or buildings, with care for safety, quality and cost.
+*|M106:4,10,12,14;M109:14,16,18;M120:4,6,8,10,12;M124:2;M128:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,12
 D01|Repair heating equipment|Repair, by use of welding techniques applied to cut and formed metal sheets, boilers, heat exchangers, fired heaters, tanks, reactors and other pressure vessels, and others.
 D02|Install metal gas piping|Safely install gas pipes and tubes made of steel or copper. Install all necessary connectors and modern ball valves. Test the pipe to make sure there are no leaks.
 D03|Prepare copper gas-lines pipes|Use the appropriate copper pipes to serve as gas lines. Cut the pipes to size and remove any sharp ridges after cutting. Flare the ends with the right size flare to facilitate the attachment of connectors.
@@ -3282,6 +3321,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-004|EXE|CONS|3123-029;3123-001|7127-001;7126-003;7126-008;2149-037|7126-017;9329-005
 O|To install and maintain gas, electric, oil, solid-fuel and multiple fuel heating and ventilation equipment as stand-alone heating and ventilation systems or build into machinery and transport equipment, right the first time, with little waste and no harm to people.
+*|M106:14,34;M109:16,20;M120:4,6,8,10,12;M124:8,12,18;M128:6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14
 D01|Install heating, ventilation, air conditioning and refrigeration ducts|Install ducts to deliver and remove air. Determine whether the duct should be flexible or not, and select the appropriate material based on projected usage. Waterproof and airproof the duct and insulate it against temperature influence to ensure maximum efficiency and prevent contamination with mould.
 D02|Design an electric heating system|Design the details of electric heating systems. Calculate the needed capacity for space heating under given conditions complying with available electrical power supply.
 D03|Perform a feasibility study on electric heating|Perform the evaluation and assessment of the potential of electric heating. Realize a standardized study to determine whether the application of electric heating is appropriate under the given condition and conduct research to support the process of decision making.
@@ -3376,6 +3416,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-005|EXE|CONS|3123-029;3123-001|7126-012;7126-006;7126-008;4321-007|7126-017;9329-005
 O|To build the necessary infrastructure for irrigation of soil, usually for agricultural purposes, to the agreed standard, quantity and time.
+*|M106:28,30,34;M109:18;M120:4,6,8,10,12;M128:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18
 D01|Set up drip irrigation system|Connect all necessary parts of a drip irrigation system, including any filtration devices, sensors and valves. Lay out the irrigation pipes along the covered surface according to a specified design.
 D02|Set up water filtration system|Place the appropriate filtration units for water filtration and connect them to the source and destination pipes.
 D03|Install water purity mechanism|Install different types of mechanisms that prevent impurities from getting into the recovered water. Install micron filters and membranes to filter out debris and prevent mosquitoes from entering the water supply. Place ball mechanisms to filter out the first flush from rooftop rainwater.
@@ -3458,6 +3499,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-006|EXE|CONS|3123-029;3123-001|7126-012;7126-005;7126-002;4321-007|7126-017;9329-005
 O|To specialize in the installation, maintenance and repair of sprinklers, pipes and other irrigation systems, right the first time, with little waste and no harm to people.
+*|M106:22,24,28,32;M109:16,18;M120:2,4,8,10,12;M124:18;M128:4,6,8;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2
 D01|Maintain sprinkler systems|Repair and replace sprinkler system components: pumps, main feeder and lateral lines, sprinkler heads, valves, PVC pipes, controls, and electronically controlled water sensors. Replace low voltage wiring. Oversee sprinkler system maintenance.
 D02|Lay pipe installation|Install the system of pipes used to transport a fluid, be it a liquid or a gas, from one point to another and connect it to the fuel and water supply lines, air ducts, and other components.
 D03|Maintain irrigation controllers|Maintain and program different types of irrigation controllers including mechanical, solar battery, digital and computer controlled systems. Maintain procedures for safe re-use of water, render efficient the irrigation systems and keep water bodies in good status.
@@ -3540,6 +3582,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-007|EXE|MAIN|3122-031;1321-024|7126-014;7126-003;7126-010;3122-012|7126-017;9329-005
 O|To operate different equipment to keep the suitability of the pipelines, keeping people safe and the next step of the work supplied.
+*|M106:12,22,32;M109:4,18;M120:2,4,6,8,12;M124:12,16;M128:4,6,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2
 D01|Operate welding equipment|Use welding equipment to melt and join together pieces of metal or steel, wearing protective eyewear during the working process.
 D02|Maintain pipeline coating properties|Perform maintenance to pipelines and their coating properties by applying chemicals and techniques. Maintain external anti-corrosion, internal coating, concrete weight coating, thermal insulation, and other coating properties.
 D03|Use rigging equipment|Set up rolling and lifting equipment required to lift and move objects e.g. With a crane or block and tackle system.
@@ -3622,6 +3665,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-008|EXE|CONS|3123-029;3123-001|7126-001;7126-012;7126-003;4321-007|7126-017;9329-005
 O|To maintain and install water, gas and sewage systems, keeping people safe and the next step of the work supplied.
+*|M106:10,22,32;M109:18;M120:2,4,6,8,10;M128:12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18
 D01|Install plumbing systems|Install systems of pipes, drains, fittings, valves, and fixtures designed for the distribution of potable water for drinking, heating, washing and waste removal.
 D02|Prepare copper gas-lines pipes|Use the appropriate copper pipes to serve as gas lines. Cut the pipes to size and remove any sharp ridges after cutting. Flare the ends with the right size flare to facilitate the attachment of connectors.
 D03|Install metal gas piping|Safely install gas pipes and tubes made of steel or copper. Install all necessary connectors and modern ball valves. Test the pipe to make sure there are no leaks.
@@ -3705,6 +3749,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-009|EXE|CONS|3123-029;3123-001|7126-010;7126-014;7126-008;2149-037|7126-017;9329-005
 O|To clean and maintain septic systems, meeting the needs of customers and colleagues on time.
+*|M106:32;M109:20;M120:4,6,8,10,12;M124:2,12;M128:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,16
 D01|Maintain septic tanks|Maintain effluent sewer systems which use septic tanks to collect sewage, and separate solid waste from it, from residential buildings or organizations. Perform routine maintenance tasks and cleaning duties, identify and repair faults.
 D02|Maintain cleaning equipment|Clean and preserve the equipment and material used for cleaning purposes in a proper state.
 D03|Perform cleaning activities in an environmentally friendly way|Undertake all cleaning duties in a manner which minimizes environmental damage, follow methods that lessen pollution and wastage of resources.
@@ -3788,6 +3833,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-010|EXE|CONS|3123-029;3123-001|7126-014;7126-002;7126-007;3257-011|7126-017;9329-005
 O|To maintain sewerage systems which remove and transport wastewater and sewerage, to the agreed standard, quantity and time.
+*|M106:20,32;M109:14,18,20;M120:4,6,8,10,12;M124:12,16,18;M128:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2
 D01|Repair pipelines|Conduct maintenance and repair work on pipelines to prevent or remedy damages using, if necessary, remote-controlled robots.
 D02|Inspect pipelines|Walk flow lines to identify damage or leaks; use electronic detection equipment and conduct visual inspections.
 D03|Perform pipeline routing studies|Perform routing studies designed to collect information on and analyse the characteristics of the site, the challenges of construction, and other environmental factors that should be taken into consideration in planning project development and installation of pipelines.
@@ -3871,6 +3917,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-011|EXE|CONS|3123-023;3123-001|7126-002;7126-008;7126-005;3257-011|7126-017;9329-005
 O|To install sewer pipes to transport wastewater out of structures and to a body of water or treatment facility, to the agreed standard, quantity and time.
+*|M106:20,22,30,32;M109:18;M120:2,4,8,10,12;M124:2;M128:4,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18
 D01|Lay sewer pipe|Use the appropriate equipment, such as a hydraulic grappler, to lay sewer pipes into a prepared trench. Coordinate with a co-worker to manoeuvre the pipe so as to fit securely on the previously installed pipe. Push and wiggle the pipe if necessary to create a seal.
 D02|Transport pipes|Transport pipes manually or by operating equipment such as mechanical lifts and truck winches.
 D03|Dig sewer trenches|Prepare trenches for sewer pipes. Dig judiciously according to plans, avoiding underground utility infrastructure. Brace the trench to prevent compaction of the sewer pipe.
@@ -3956,6 +4003,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-012|EXE|CONS|3123-029;3123-001|7126-005;7126-006;7126-001;2149-037|7126-017;9329-005
 O|To take responsibility for the installation of fire protection systems that sprinkle water, serving site supervisors, owners, welders and operators reliably and with respect.
+*|M106:22,32;M109:16,18,20;M120:2,4,6,8,10;M124:2,18;M128:6,8;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18
 D01|Install fire sprinklers|Install individual fire sprinklers on a prepared pipe system. Point the sprinklers to a specified direction if required.
 D02|Lay pipe installation|Install the system of pipes used to transport a fluid, be it a liquid or a gas, from one point to another and connect it to the fuel and water supply lines, air ducts, and other components.
 D03|Set up water pump|Install a device that pumps water from a lower location to a higher location. Set the pump in the right position, taking care not to expose any sensitive parts to water. Connect the pump to water pipes and a power source.
@@ -4039,6 +4087,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-013|EXE|CONS|3123-027;3123-029|7126-008;7126-005;7126-014;2149-037|7126-017;9329-005
 O|To install systems to recover, filter, store and distribute water from different sources such as rainwater and domestic greywater, meeting the needs of customers and colleagues on time.
+*|M106:22,28,30,32,34;M109:6,18;M120:2,4,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8
 D01|Install water reservoir|Set up different types of water reservoirs either above ground or in a prepared hole. Connect it to the relevant pipes and pumps and protect it from the environment if necessary.
 D02|Set up water filtration system|Place the appropriate filtration units for water filtration and connect them to the source and destination pipes.
 D03|Conserve water resource|Strive to conserve ground irrigation water. Meet with water conservation agencies and liaise with management on developments in conservation policy.
@@ -4122,6 +4171,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-014|EXE|CONS|3123-029;3123-001|7126-010;7126-002;7126-003;4321-007|7126-017;9329-005
 O|To maintain pipes and pumping stations used for water supply, waste water removal and sewerage, to the agreed standard, quantity and time.
+*|M106:22,30,32;M109:14,18,20;M120:4,6,8,10,12;M124:12,18;M128:4,6;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,14
 D01|Maintain water treatment equipment|Perform repairs and routine maintenance tasks on equipment used in the purification and treatment processes of water and waste water.
 D02|Lay pipe installation|Install the system of pipes used to transport a fluid, be it a liquid or a gas, from one point to another and connect it to the fuel and water supply lines, air ducts, and other components.
 D03|Repair pipelines|Conduct maintenance and repair work on pipelines to prevent or remedy damages using, if necessary, remote-controlled robots.
@@ -4208,6 +4258,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-015|EXE|CONS|3123-029;3123-001|7126-012;7126-008;7126-001;2149-037|7126-017;9329-005
 O|To fit industrial pipes for steam, air and process, right the first time, with little waste and no harm to people.
+*|M106:2,24,28;M109:18;M120:4,6,8,10,12;M124:12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,18
 D01|Cut, thread and fit industrial pipe
 D02|Prepare spools for welding
 D03|Test lines for steam, air and process
@@ -4296,6 +4347,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-016|EXE|CONS|3123-029;3123-001|7126-003;7126-008;7126-002;4321-007|7126-017;9329-005
 O|To install and repair borehole pumps, to the agreed standard, quantity and time.
+*|M106:22,30,32;M109:18,20;M120:2,4,6,8,10;M128:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2
 D01|Install pumps, risers and cables
 D02|Test yield and water level
 D03|Pull and repair failed pumps
@@ -4372,6 +4424,7 @@ K06|Feedback from site supervisors, owners, welders and operators
 K07|Own assessment and learning plan kept current
 =7126-017|TRN|CONS|3123-029;3123-001|7115-008|~No direct reports
 O|To learn pipework and fittings under a tradesperson, and prepare for a permanent role in the field.
+*|M106:10,20;M109:18;M120:2,4,6,8,10;M124:12;N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2,8
 D01|Cut and join pipe under guidance
 D02|Help to test and trace leaks
 D03|Learn drawings, slopes and fittings
@@ -4450,6 +4503,7 @@ K05|Own work accepted after a check of drawings, slope, joint and pressure test
 K06|Questions, mistakes and lessons written in the training log
 =7127-001|EXE|MAIN|3122-031;1321-024|7127-002;7126-004;7233-007;3122-012|9329-005
 O|To maintain and place industrial heating and refrigeration systems, to the agreed standard, quantity and time.
+*|M103:18;M106:30,34;M115:2;M120:2,4,8,10,12;M124:8,12,18;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10
 D01|Install heating, ventilation, air conditioning and refrigeration ducts|Install ducts to deliver and remove air. Determine whether the duct should be flexible or not, and select the appropriate material based on projected usage. Waterproof and airproof the duct and insulate it against temperature influence to ensure maximum efficiency and prevent contamination with mould.
 D02|Maintain electronic equipment|Check and repair electronic equipment. Develop maintenance tasks on electronic equipment. Detect malfunction, locate faults and take measures to prevent damage.
 D03|Operate hot glue gun|Operate the electric machine used to apply hot melt adhesive to join two pieces of material.
@@ -4544,6 +4598,7 @@ K06|Feedback from building users, electricians and stores
 K07|Own assessment and learning plan kept current
 =7127-002|EXE|MAIN|3122-031;1321-024|7127-001;7233-019;7126-003;4321-007|9329-005
 O|To install and repair cooling systems, right the first time, with little waste and no harm to people.
+*|M002:6;M103:12;M106:18,20,28,34;M115:2;M120:2,4,8,10,12;M124:4;M126:4;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N064:16;N079:2,14
 D01|Install and charge cooling systems
 D02|Find leaks and electrical faults
 D03|Service cold rooms and compressors
@@ -4637,6 +4692,7 @@ K06|Feedback from building users, electricians and stores
 K07|Own assessment and learning plan kept current
 =7131-001|EXE|CONS|3123-029;3123-001|7131-004;7131-003;7131-002;2149-037|9329-005
 O|To paint the interior and exterior of buildings and other structures, right the first time, with little waste and no harm to people.
+*|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10,14,18
 D01|Remove paint|Remove paint by using chemical strippers, a heat gun, sanding or scraping the surface.
 D02|Protect surfaces during construction work|Cover floors, ceiling, skirting boards and any other surfaces with various materials such as plastic or textile to keep them from being damaged or stained when performing construction or renovation work like painting or plastering.
 D03|Paint surfaces|Use brushes and rollers to apply a coat of paint to a prepared surface evenly and without leaving drops.
@@ -4722,6 +4778,7 @@ K06|Feedback from owners, plasterers and site supervisors
 K07|Own assessment and learning plan kept current
 =7131-002|EXE|CONS|3123-029;3123-001|7131-004;7132-003;7131-001;4321-007|9329-005
 O|To work in the shipbuilding industry and are responsible for completing the blasting, painting, hull washing and cleaning, scraping and protection jobs of all varieties as assigned by supervisors, meeting the needs of customers and colleagues on time.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,14,18
 D01|Use painting equipment|Use brushes, rollers, spray guns and other painting equipment in accordance with the work.
 D02|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
 D03|Operate maritime lifting equipment|Operate motorized winches and hoists used by marine riggers; assist in the operation of sail-powered systems.
@@ -4811,6 +4868,7 @@ K06|Feedback from owners, plasterers and site supervisors
 K07|Own assessment and learning plan kept current
 =7131-003|EXE|CONS|3123-016;3123-029|7131-001;7131-004;7112-001;2149-037|9329-005
 O|To do specialized work in hanging up wallpaper, serving owners, plasterers and site supervisors reliably and with respect.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,8,10,18
 D01|Apply wallpaper paste|Apply wallpaper paste evenly, usually onto the wallpaper. Lay out the wallpaper and paste it. Fold the wallpaper over itself without creasing to facilitate the hanging.
 D02|Prepare wall for wallpaper|Make sure the wall is prepared for papering. Remove any dirt, grease, or debris. Make sure the wall is smooth and dry.
 D03|Cut wallpaper to size|Use large scissors or other cutting implements to cut wallpaper to size. Mark the paper where it is to be cut, leaving extra space where appropriate. Mark or crease the paper and cut it straight and without fraying.
@@ -4894,6 +4952,7 @@ K06|Feedback from owners, plasterers and site supervisors
 K07|Own assessment and learning plan kept current
 =7131-004|EXE|CONS|3123-029;3123-001|7131-001;7131-002;7132-004;4321-007|9329-005
 O|To paint buildings, serving owners, plasterers and site supervisors reliably and with respect.
+*|M120:4,6,8,10,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,6,12
 D01|Prepare, prime and paint walls
 D02|Mix colours and cut edges
 D03|Protect floors and clean up
@@ -4979,6 +5038,7 @@ K06|Feedback from owners, plasterers and site supervisors
 K07|Own assessment and learning plan kept current
 =7132-001|EXE|CONS|3123-029;3123-001|7132-002;7132-004;7132-003;2149-037|9329-005
 O|To operate lacquer spray guns designed to provide otherwise finished metal, wooden or plastic workpieces with a hard, durable finishing coat, through lacquer coating or paint that is either matte, sheen or highly glossy, but is always meant for hard surfaces, right the first time, with little waste and no harm to people.
+*|M120:2,4,6,8,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,8,10,12,16;N079:2,18
 D01|Operate lacquer spray gun|Operate a semi-automatic or handheld spray gun designed to provide the surface of a workpiece with a hard, durable finishing coat, safely and according to regulations.
 D02|Sand between coats|Smoothen the surface of a workpiece by sanding it in between applying coats in order to obtain a clear, stronger coat.
 D03|Remove inadequate workpieces|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations.
@@ -5062,6 +5122,7 @@ K06|Feedback from fabricators, quality inspectors and assemblers
 K07|Own assessment and learning plan kept current
 =7132-002|EXE|CONS|3123-029;3123-001|7132-004;7132-001;7131-004;2149-037|9329-005
 O|To apply chemicals and paint to the material surface in order to protect against corrosion, to the agreed standard, quantity and time.
+*|M120:2,4,6,8,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,10,12,16;N079:2,18
 D01|Apply preliminary treatment to workpieces|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation.
 D02|Prepare surface for painting|Make sure the surface to be painted is free of scratches and dents. Assess the porosity of the wall and the need for coating. Remove any grease, dirt, moisture and traces of previous coverings.
 D03|Apply spraying techniques|Apply the most optimal spraying techniques, such as a perpendicular spraying angle, maintenance at a consistent distance, trigger the spray gun gradually, overlap surface spots, and others.
@@ -5149,6 +5210,7 @@ K06|Feedback from fabricators, quality inspectors and assemblers
 K07|Own assessment and learning plan kept current
 =7132-003|EXE|CONS|3123-029;3123-001|7131-002;7132-004;7131-004;2149-037|9329-005
 O|To use painting machines and hand tools to coat individual parts and to paint the surface of all types of transport equipment such as cars, buses, boats, aircraft, motorcycles and railway cars, to the agreed standard, quantity and time.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,12,16;N079:2,4
 D01|Use painting equipment|Use brushes, rollers, spray guns and other painting equipment in accordance with the work.
 D02|Prepare vehicles for painting|Set up vehicles for standard or custom paint job. Prepare painting equipment and cover vehicle parts that should be protected from paint.
 D03|Use drying equipment for vehicles|Employ air compressors and other specialist equipment to dry inside as well as outside surfaces of a vehicle.
@@ -5242,6 +5304,7 @@ K06|Feedback from fabricators, quality inspectors and assemblers
 K07|Own assessment and learning plan kept current
 =7132-004|EXE|CONS|3123-029;3123-001|7132-003;7131-004;7131-001;2149-037|9329-005
 O|To coat steel and equipment, meeting the needs of customers and colleagues on time.
+*|M120:2,4,6,8,10;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N075:4,12,20;N079:2,18
 D01|Blast and coat steel
 D02|Measure film thickness and humidity
 D03|Repair damaged coating
@@ -5331,6 +5394,7 @@ K06|Feedback from fabricators, quality inspectors and assemblers
 K07|Own assessment and learning plan kept current
 =7133-001|EXE|CONS|3123-029;3123-001|7133-005;7133-002;7133-003;3257-011|9329-005
 O|To remove asbestos from buildings and other constructions, compliant with health and safety regulations concerning the handling of hazardous materials, keeping people safe and the next step of the work supplied.
+*|M109:14;M128:2,12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N110:4,18
 D01|Remove contaminated materials|Remove materials and equipment which are contaminated with hazardous substances in order to protect the surroundings from further contamination and to treat or dispose of the contaminated materials.
 D02|Tend asbestos blower|Tend the blower used to dry asbestos and eliminate fumes from asbestos.
 D03|Remove contaminants|Use chemicals and solvents to remove contaminants from products or surfaces.
@@ -5415,6 +5479,7 @@ K06|Feedback from building owners, safety officers and tenants
 K07|Own assessment and learning plan kept current
 =7133-002|EXE|CONS|3123-029;3123-001|7133-005;7133-001;7133-003;4321-007|9329-005
 O|To remove dirt and litter from a building's exterior, as well as perform restoration tasks, keeping people safe and the next step of the work supplied.
+*|M109:12,14;M128:2;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N110:4,18
 D01|Identify damage to buildings|Monitor the state of building exteriors in order to identify any possible damage and to assess the nature of the damage and treatment methods.
 D02|Clean building facade|Perform cleaning activities of the main face of a building, using appropriate equipment, as required by the complexity and height of the building.
 D03|Remove contaminants|Use chemicals and solvents to remove contaminants from products or surfaces.
@@ -5494,6 +5559,7 @@ K06|Feedback from building owners, safety officers and tenants
 K07|Own assessment and learning plan kept current
 =7133-003|EXE|CONS|7133-004;3123-029|7133-002;7133-005;7133-001;3257-011|9329-005
 O|To undertake cleaning activities of chimneys for all types of buildings, serving building owners, safety officers and tenants reliably and with respect.
+*|M109:12,14;M128:8;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,10;N110:4,18
 D01|Use chimney sweeping equipment|Operate tools and equipment meant to clean debris from chimneys such as dust sheets, torches, mirrors, floor sheets, bags for debris and various rods and brushes.
 D02|Clean chimney|Use tools to extract debris from chimneys by using a vacuum cleaner or brush suitable to remove the products of combustion within the flue.
 D03|Carry out chimney pressure testing|Perform tests to ensure there are no leaks allowing smoke to enter interior surfaces.
@@ -5580,6 +5646,7 @@ K06|Feedback from building owners, safety officers and tenants
 K07|Own assessment and learning plan kept current
 =7133-004|SUV|CONS|1323-004;1323-001|3123-029;3122-012;3122-033|7133-003;7133-005
 O|To oversee and coordinate the activities of chimney sweeps, so that each shift or job ends on plan, on cost and without harm.
+*|M109:11,12,13,14,15,16;M128:5,6,7,8;N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,3,4,9,10,17,18;N110:3,4,7,8,13,14,17,18,19,20
 D01|Coordinate the activities of chimney sweeps
 D02|Check chimney's conditions|Monitor and check the faults and current conditions of chimneys and fire places by using specialized smoke-detecting machinery and video surveillance equipment.
 D03|Protect surrounding area during chimney sweeping process|Use protection methods and materials to keep the surrounding area of the fire place entrance and floor clean before and during the sweeping process.
@@ -5671,6 +5738,7 @@ K06|Feedback from building owners, safety officers and tenants
 K07|Team members with a current assessment and learning plan
 =7133-005|EXE|CONS|3123-029;3123-001|7133-001;7133-002;7133-003;2149-037|9329-005
 O|To remove and dispose of hazardous materials, such as radioactive materials or contaminated soil, with care for safety, quality and cost.
+*|M109:14,18;M128:12;N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4;N110:4,18
 D01|Remove contaminated materials|Remove materials and equipment which are contaminated with hazardous substances in order to protect the surroundings from further contamination and to treat or dispose of the contaminated materials.
 D02|Remove contaminants|Use chemicals and solvents to remove contaminants from products or surfaces.
 D03|Investigate contamination|Perform tests to investigate the properties of contamination in an area, or on surfaces and materials, in order to identify the cause, its nature, and the extent of the risk and damage.

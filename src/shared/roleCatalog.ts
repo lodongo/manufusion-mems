@@ -5,6 +5,7 @@
  *   72          category
  *   7233        subcategory
  *   7233-018    standard role
+ *   1120-002-H21  industry version of a senior role (roleIndustry.ts)
  *   7233-X01    role that an organization added itself
  *
  * An organization adopts subcategories, switches single roles off, and places each of its job roles (ROL_) under one main
@@ -23,8 +24,10 @@ export const AREAS: Record<string, string> = {
 export const EDU: Record<string, string> = { '1': 'Primary school', '2': 'Secondary school or trade', '3': 'Certificate or diploma', '4': 'Degree or higher' };
 
 export interface Group { code: string; name: string; description: string }
-export interface StdRole { code: string; name: string; description: string; alt: string[]; area: string; edu: string; licence: boolean; hazard: boolean; /** ESCO reference, or `mems`. */ ref: string; active: boolean; own?: boolean; /** This organization has its own copy of a standard role. */ local?: boolean; /** Level and technical classification, from the profile of the role (roleProfile.ts). */ level?: string; cls?: string }
-export const ROLE_CODE = /^\d{4}-(\d{3}|X\d{2,3})$/;
+export interface StdRole { code: string; name: string; description: string; alt: string[]; area: string; edu: string; licence: boolean; hazard: boolean; /** ESCO reference, or `mems`. */ ref: string; active: boolean; own?: boolean; /** This organization has its own copy of a standard role. */ local?: boolean; /** Level and technical classification, from the profile of the role (roleProfile.ts). */ level?: string; cls?: string; /** This general role has industry versions. */ versions?: boolean }
+export const ROLE_CODE = /^\d{4}-(\d{3}(-[A-V]\d{2})?|X\d{2,3})$/;
+/** The general role behind an industry version (roleIndustry.ts). Every other code stands for itself. */
+export const generalOf = (code: string) => (/^\d{4}-\d{3}-/.test(code) ? code.slice(0, 8) : code);
 export const subOf = (code: string) => code.slice(0, 4);
 export const catOf = (code: string) => code.slice(0, 2);
 export const MAX_PLACES = 5;
@@ -40,12 +43,12 @@ export function parseRoles(text: string): StdRole[] {
 }
 /** What a person typed for a role, checked. */
 export function cleanRole(raw: unknown): Omit<StdRole, 'code' | 'ref' | 'active'> {
-    const o = (raw && typeof raw === 'object' ? raw : {}) as Obj, name = txt(o.name, 90), description = txt(o.description, 300), area = txt(o.area, 10), edu = txt(o.edu, 1);
+    const o = (raw && typeof raw === 'object' ? raw : {}) as Obj, name = txt(o.name, 160), description = txt(o.description, 300), area = txt(o.area, 10), edu = txt(o.edu, 1);
     if (name.length < 3) throw new Error('Enter a name of at least 3 characters.');
     if (description.length < 5) throw new Error('Describe the work in at least 5 characters.');
     if (!Object.prototype.hasOwnProperty.call(AREAS, area)) throw new Error('Choose the work area.');
     if (!Object.prototype.hasOwnProperty.call(EDU, edu)) throw new Error('Choose the usual education.');
-    const alt = Array.from(new Map((Array.isArray(o.alt) ? o.alt : String(o.alt ?? '').split(/[;,\n]/)).map((x) => txt(x, 60)).filter((x) => x && plain(x) !== plain(name)).map((x) => [plain(x), x])).values()).slice(0, 14);
+    const alt = Array.from(new Map((Array.isArray(o.alt) ? o.alt : String(o.alt ?? '').split(/[;,\n]/)).map((x) => txt(x, 120)).filter((x) => x && plain(x) !== plain(name)).map((x) => [plain(x), x])).values()).slice(0, 14);
     return { name, description, area, edu, alt, licence: o.licence === true, hazard: o.hazard === true };
 }
 
@@ -55,8 +58,8 @@ export interface OrgRoleList { /** Adopted subcategories. */ on: string[]; /** S
 export const NO_LIST: OrgRoleList = { on: [], off: [], own: [], version: 0 };
 /** What one company does not use: subcategories and roles. */
 export interface Narrow { off: string[]; version: number }
-export const isAdopted = (code: string, l: OrgRoleList) => l.on.includes(subOf(code)) && !l.off.includes(code);
-export const fitsCompany = (code: string, off: string[]) => !off.includes(code) && !off.includes(subOf(code));
+export const isAdopted = (code: string, l: OrgRoleList) => l.on.includes(subOf(code)) && !l.off.includes(code) && !l.off.includes(generalOf(code));
+export const fitsCompany = (code: string, off: string[]) => !off.includes(code) && !off.includes(generalOf(code)) && !off.includes(subOf(code));
 
 export interface Placed { code: string; title: string; places: string[] }
 export const placesOf = (v: unknown): string[] => Array.from(new Set(strs(v).filter((x) => ROLE_CODE.test(x)))).slice(0, MAX_PLACES);

@@ -1,5 +1,6 @@
 =5411-001|EXE|SAFE|~Station officer;1349-007|5411-002;5411-003;5411-005;3115-029|5411-006
 O|To take responsibility for emergency response in case of a fire outbreak or other hazardous situations, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,16,20;N128:2,4,6,8,10,16,18,20
 D01|Apply first response|Respond to medical or trauma emergencies and care for the patient in a manner compliant with health and safety regulations, assessing the legal and ethical issues of the situation, and provide proper pre-hospital care.
 D02|Use different types of fire extinguishers|Understand and apply various methods of firefighting and various types and classes of fire extinguishing equipment.
 D03|Extinguish fires|Choose the adequate substances and methods to extinguish fires depending on their size, such as water and various chemical agents. Use a breathing apparatus.
@@ -90,6 +91,7 @@ K06|Feedback from the public, ambulance crews and building owners
 K07|Own assessment and learning plan kept current
 =5411-002|EXE|SAFE|~Station officer;1349-007|5411-001;5411-003;5411-005;2423-003|5411-006
 O|To take responsibility for emergency response in case of a fire outbreak or other hazardous situations in industrial areas or facilities, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,16,20;N128:2,4,6,10,14,16,18,20
 D01|Assist people in contaminated areas|Assist workers in remediation activities as well as people at risk of exposure in safety operations, such as instructing on wearing protective gear, entering and leaving restricted areas, and usage of remediation equipment.
 D02|Contain fires|Take the appropriate measures to prevent fires from spreading.
 D03|Organize fire drills|Organize emergency procedures, practices and actions that should be performed to safely leave a building in case of fire.
@@ -178,6 +180,7 @@ K06|Feedback from the public, ambulance crews and building owners
 K07|Own assessment and learning plan kept current
 =5411-003|EXE|SAFE|~Station officer;1349-007|5411-001;5411-002;5411-005;2423-003|5411-006
 O|To take responsibility for emergency response in case of a fire outbreak or other hazardous situations in marine environments, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,16,20;N128:2,4,6,10,12,16,18,20
 D01|Operate marine machinery systems|Operate principles of marine machinery, including marine diesel engine, steam turbine, boiler, shafting installations, propeller, various auxiliaries, steering gear, automatic control systems, and deck machinery. Follow safety and emergency procedures for operation of propulsion plant machinery, including control systems.
 D02|Use different types of fire extinguishers|Understand and apply various methods of firefighting and various types and classes of fire extinguishing equipment.
 D03|Extinguish fires|Choose the adequate substances and methods to extinguish fires depending on their size, such as water and various chemical agents. Use a breathing apparatus.
@@ -264,6 +267,7 @@ K06|Feedback from the public, ambulance crews and building owners
 K07|Own assessment and learning plan kept current
 =5411-004|EXE|SAFE|~Station officer;1349-027|5411-002;5411-001;5411-003;3115-029|5411-006
 O|To coordinate mine rescue operations and need to be trained to work underground, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,16,18,20;N128:2,4,6,8,14,16,18,20
 D01|Maintain ambulance room stock|Check and maintain stocks of ambulance room supplies to ensure the effective provision of emergency services.
 D02|React to mining emergencies|Quickly respond to emergency calls. Provide appropriate assistance and direct first response team to incident scene.
 D03|Deal with pressure from unexpected circumstances
@@ -345,6 +349,7 @@ K06|Feedback from the public, ambulance crews and building owners
 K07|Own assessment and learning plan kept current
 =5411-005|EXE|SAFE|~Station officer;1349-007|5411-001;5411-002;5411-003;3122-012|5411-006
 O|To assist firefighting operations by controlling the pumps which supply water and other substances for extinguishing fires, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2,4,16,20;N128:2,6,12,16,18
 D01|Operate pumps for fire extinguishing|Control and operate the pumps of a firetruck or water supply to ensure the firehose is supplied with the right substances under the appropriate hydraulic pressure.
 D02|Perform preventive maintenance on fire fighting vehicles|Keep firefighting vehicles ready for use at any time. Maintain all aspects of firefighting vehicles and ensure that vehicles function correctly.
 D03|Use different types of fire extinguishers|Understand and apply various methods of firefighting and various types and classes of fire extinguishing equipment.
@@ -427,6 +432,7 @@ K06|Feedback from the public, ambulance crews and building owners
 K07|Own assessment and learning plan kept current
 =5411-006|TRN|SECU|~Station officer;1349-027|5412-004|~No direct reports
 O|To learn fire-fighting and rescue, and prepare for a permanent role in the field.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2,12,16;N128:2,6,8,16,18,20
 D01|Complete hose, ladder and breathing drills
 D02|Learn building risks and hydrants
 D03|Pass fitness and first aid tests
@@ -505,6 +511,7 @@ K05|Own work accepted after a check of operating procedures, drills and equipmen
 K06|Questions, mistakes and lessons written in the training log
 =5412-001|EXE|SECU|~Station sergeant;1349-025|5412-002;5412-003;5413-002;3258-003|5412-004
 O|To use investigation methods to prevent crime, to pursue and apprehend criminals, and protect the public from violent and criminal activities, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:4,12,14,16,20;N128:8,16,20
 D01|Instruct public|Give instructions to the public during situations where they behave in a manner which is not compliant with laws and regulations, or to guide them during abnormal situations.
 D02|Apply first response|Respond to medical or trauma emergencies and care for the patient in a manner compliant with health and safety regulations, assessing the legal and ethical issues of the situation, and provide proper pre-hospital care.
 D03|Patrol areas|Patrol a designated area, watch out for and respond to suspicious and dangerous situations, and communicating with emergency response organizations.
@@ -590,6 +597,7 @@ K06|Feedback from the public, investigators and courts
 K07|Own assessment and learning plan kept current
 =5412-002|EXE|SECU|~Station sergeant;1349-025|5412-001;5412-003;5419-008;3257-011|5412-004
 O|To keep public order and prevent crime, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:4,10,12,16,20;N128:8,16,18
 D01|Patrol the beat and answer calls
 D02|Record statements and complaints
 D03|Arrest suspects within the law
@@ -681,6 +689,7 @@ K06|Feedback from the public, investigators and courts
 K07|Own assessment and learning plan kept current
 =5412-003|EXE|SECU|~Station sergeant;1349-025|5412-001;5412-002;5419-013;3257-011|5412-004
 O|To control traffic and road offences, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:2,4,10,12,20;N128:8,16,18
 D01|Direct traffic at junctions
 D02|Check licences, speed and alcohol
 D03|Record and measure crashes
@@ -772,6 +781,7 @@ K06|Feedback from the public, investigators and courts
 K07|Own assessment and learning plan kept current
 =5412-004|TRN|SECU|~Station sergeant;1349-025|5411-006|~No direct reports
 O|To learn policing, law and use of force rules, and prepare for a permanent role in the field.
+*|N003:2,20;N004:4;N006:6,8,16;N007:2;N008:2;N011:2,8;N018:12;N019:4;N079:2;N127:4,10,12,16,20;N128:6,16,18
 D01|Study law, evidence and human rights
 D02|Practise patrol and arrest with a tutor
 D03|Complete drill, firearms and fitness tests
@@ -850,6 +860,7 @@ K05|Own work accepted after a check of law, human rights and written statements
 K06|Questions, mistakes and lessons written in the training log
 =5413-001|EXE|SECU|5414-010;1349-009|5413-002;5412-001;5414-001;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To monitor and provide security to juvenile offenders, serving prisoners, health staff and visitors reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:4,6,12,14,20;N128:4,10,16
 D01|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
 D02|Oversee rehabilitation process|Oversee the rehabilitation process of offenders during their stay in a correctional facility, to ensure that they follow the instructions, show good behaviour, and work towards full re-integration when they are released.
 D03|Escort defendants|Escort suspects and known offenders from one area to another, such as in a prison or from a cell to a courtoom, to ensure they do not escape, that they are not violent, or otherwise exceed the limits of acceptable behaviour, as well as to be able to respond to any emergencies.
@@ -933,6 +944,7 @@ K06|Feedback from prisoners, health staff and visitors
 K07|Own assessment and learning plan kept current
 =5413-002|EXE|SECU|5414-010;1349-026|5413-001;5414-001;5412-001;3258-003|~No direct reports, guides helpers and new staff on the job
 O|To supervise inmates in a correctional facility and ensure the security and peace-keeping in the facility, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:2,4,12,14,20;N128:4,12,16
 D01|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
 D02|See to the detainees' well-being|See to the welfare of the prisoners providing primary commodities and services such as distributing food and clothes, calling the doctor and others.
 D03|Escort defendants|Escort suspects and known offenders from one area to another, such as in a prison or from a cell to a courtoom, to ensure they do not escape, that they are not violent, or otherwise exceed the limits of acceptable behaviour, as well as to be able to respond to any emergencies.
@@ -1016,6 +1028,7 @@ K06|Feedback from prisoners, health staff and visitors
 K07|Own assessment and learning plan kept current
 =5414-001|EXE|SECU|5414-010;1219-003|5414-002;5414-004;5414-006;3258-003|~No direct reports, guides helpers and new staff on the job
 O|To observe, detect irregularities and protect people, buildings and assets, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:2,4,6,10,12,14,16,20;N128:8,18,20
 D01|Maintain facility security systems|Ensure that proper and functional security systems are in place, including alarm systems, fire alarms, sprinklers and emergency exits.
 D02|Perform security checks|Monitor and check individuals' bags or personal items in order to make sure the individuals present no threats and that their behaviour is legally compliant.
 D03|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
@@ -1103,6 +1116,7 @@ K06|Feedback from staff, visitors, clients and police
 K07|Own assessment and learning plan kept current
 =5414-002|EXE|SECU|5414-010;1219-003|5414-001;5414-006;5414-004;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To interact with passengers to ensure smooth transition between areas of the airport, compliant with safety regulations, serving staff, visitors, clients and police reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:2,4,6,10,12,16,20;N128:12,18,20
 D01|Conduct airport security screening|Monitor passenger flow through the screening checkpoint and facilitate the orderly and efficient processing of passengers; inspect luggage and cargo following screening procedures.
 D02|Perform security checks|Monitor and check individuals' bags or personal items in order to make sure the individuals present no threats and that their behaviour is legally compliant.
 D03|Identify security threats|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimize or neutralize the threat.
@@ -1193,6 +1207,7 @@ K06|Feedback from staff, visitors, clients and police
 K07|Own assessment and learning plan kept current
 =5414-003|EXE|SECU|5414-010;1219-003|5414-001;5414-011;5414-006;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To ensure the safe transportation of valuable items such as money between locations like stores and banks, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:4,10,12,14,18,20;N128:2,8,18
 D01|Provide secured transportation|Manage secured transportation of cash or other valuable cargo, like securities, jewellery or important individuals.
 D02|Manage cash transportation|Manage the appropriate and safe transportation of cash.
 D03|Monitor security measures|Oversee and control the implementation of prevention, security, and surveillance measures in order to assess their effectiveness and to make adjustments in case of unsatisfactory results.
@@ -1279,6 +1294,7 @@ K06|Feedback from staff, visitors, clients and police
 K07|Own assessment and learning plan kept current
 =5414-004|EXE|SECU|5414-010;1219-003|5414-001;5414-002;5414-006;3258-003|~No direct reports, guides helpers and new staff on the job
 O|To offer protection to their clients against injury, attacks and harassment, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:2,4,6,10,12,14,20;N128:8,18,20
 D01|Restrain individuals|Restrain, or control by force, individuals who violate regulations in terms of acceptable behaviour, who present a threat to others, and who perform acts of violence, to ensure the individual is unable to proceed in this negative behaviour and to protect others.
 D02|Secure premises|Search premises for potential insecurities or risks. If insecurities are detected, remove them in order to assure the client's safety.
 D03|Check subjects|Gather and check all relevant information on a person, company or other subject in the context of an investigation.
@@ -1368,6 +1384,7 @@ K06|Feedback from staff, visitors, clients and police
 K07|Own assessment and learning plan kept current
 =5414-005|SUV|SECU|1219-003;1349-007|5414-010|5414-004;5414-001;5414-006;5419-005
 O|To ensure that the people entering public places such as bars, restaurants and concert venues are suitable and that they do not represent potential problems, leading a safe, skilled and motivated team.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N127:1,2,3,4,9,10,11,12,13,14,19,20;N128:3,4,15,16,17,18
 D01|Check tickets at venue entry|Ensure that all guests have valid tickets for the specific venue or show and report on irregularities.
 D02|Deal with aggressive behaviour|Respond promptly to adverse behaviour in a professional manner by taking appropriate and legal action to prevent further aggressiveness, such as verbal warning, lawful removal from the premises or apprehension of the person involved. Report details of adverse behaviour in line with the organization's procedures.
 D03|Control crowd|Control a crowd or riot, ensuring people do not cross to areas they are not allowed to access, monitoring the crowd's behaviour and responding to suspicious and violent behaviour.
@@ -1455,6 +1472,7 @@ K06|Feedback from staff, visitors, clients and police
 K07|Team members with a current assessment and learning plan
 =5414-006|EXE|SECU|5414-010;1219-003|5414-001;5414-002;5414-004;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To control the access and exit to buildings, warehouses or other type of property to prevent unauthorized presence and unwanted incidents, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:2,4,6,10,12,14,18,20;N128:2,8,18
 D01|Operate control panels|Use control panels to steer mechanisms, like automatic gates or machines.
 D02|Monitor guest access|Oversee guests access, ensuring that guest needs are addressed and security is maintained at all times.
 D03|Manage major incidents|Take immediate action to respond to major incidents that affect the safety and security of individuals in private or public places such as road accidents.
@@ -1540,6 +1558,7 @@ K06|Feedback from staff, visitors, clients and police
 K07|Own assessment and learning plan kept current
 =5414-007|EXE|SECU|5414-010;1219-003|5414-001;5414-004;5414-006;3258-003|~No direct reports, guides helpers and new staff on the job
 O|To be responsible for managing the overall process and implementation of hospitality facility security in terms of both safety of belongings, personal safety and building security, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:2,4,10,12,16,20;N128:14,16,18
 D01|Deal with unforeseen incidents in hospitality|Handle unexpected incidents following the appropriate protocol by solving, organizing, reporting and documenting them.
 D02|Manage outsourced security|Oversee and regularly review external security provision.
 D03|Ensure hotel security|Guarantee the security of guests and the premises by monitoring the different hotel zones.
@@ -1630,6 +1649,7 @@ K06|Feedback from staff, visitors, clients and police
 K07|Own assessment and learning plan kept current
 =5414-008|EXE|SECU|5414-010;1219-003|5414-009;5414-001;5414-004;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To respond to burglar alarm signals and investigate disturbances identified by the alarm system on the clients' premises, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:4,10,12,14,16;N128:2,6,18
 D01|Respond to burglar alarm systems|Monitor the received signals from a burglar alarm system and react promptly to investigate the issues.
 D02|Read technical datasheet|Read and understand the technical specifications describing the characteristics and functionality mode of a product, component or machine, usually provided by the manufacturer.
 D03|Monitor surveillance equipment|Monitor the operation of equipment used in surveillance and gathering of intelligence to ensure it functions properly and to gather the surveillance information detected by it.
@@ -1714,6 +1734,7 @@ K06|Feedback from staff, visitors, clients and police
 K07|Own assessment and learning plan kept current
 =5414-009|EXE|SECU|5414-010;1219-003|5414-001;5414-004;5414-002;3258-003|~No direct reports, guides helpers and new staff on the job
 O|To provide security services to clients and individuals that help them preventing, planning and mitigating threats, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:2,4,6,10,12,14,16,18;N128:2,8,16,18,20
 D01|Identify terrorism threats|Identify the possibility of terrorism activities posing threats and danger in a specific area by monitoring activities of potentially dangerous groups of people, assessing risks in different areas, and gathering intelligence.
 D02|Advise on strengthening security|Provide information and guidance to clients on how to prevent security threats and incidents.
 D03|Ensure law application|Ensure the laws are followed, and where they are broken, that the correct measures are taken to ensure compliance to the law and law enforcement.
@@ -1723,7 +1744,7 @@ D06|Train security officers|Instruct, train and further educate security officer
 D07|Maintain facility security systems|Ensure that proper and functional security systems are in place, including alarm systems, fire alarms, sprinklers and emergency exits.
 D08|Handle surveillance equipment|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety.
 D09|Undertake inspections|Undertake safety inspections in areas of concern to identify and report potential hazards or security breaches; take measures to maximize safety standards.
-D10|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D10|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 X01|Security threats|Types of cyber or physical security threats to public and private security such as unauthorized entry, aggressive behaviour, molestation, robbery, theft, hacking, malware, phishing, identity theft, assault, kidnapping, murder and public demonstration.
 X02|Assessment of risks and threats|The security documentation and any security-related communications and information.
 X03|International security studies|The field of study that examine the origin, the actions and the termination of conflicts.
@@ -1802,6 +1823,7 @@ K06|Feedback from staff, visitors, clients and police
 K07|Own assessment and learning plan kept current
 =5414-010|SUV|SECU|1219-003;1349-007|5414-005|5414-001;5414-009;5419-007;5413-002;5419-004
 O|To monitor and oversee the activities of guards who protect properties from vandalism acts and theft, so that each shift or job ends on plan, on cost and without harm.
+*|N017:1,2,9,10;N019:1,2;N023:1,2,11,12;N024:5,6,7,8,11,12,17,18;N025:7,8;N027:1,2,3,4,5,6,7,8,9,10,11,12;N028:11,12;N079:1,2,17,18;N127:1,2,3,4,5,6,9,10,11,12,13,14,15,16,19,20;N128:1,2,7,8,17,18
 D01|Coordinate security|Organize the personal, technical and organizational security requirements.
 D02|Supervise security at manned access gates|Ensure that surveillance operations undertaken at manned access gates are carried out as effectively as possible.
 D03|Maintain facility security systems|Ensure that proper and functional security systems are in place, including alarm systems, fire alarms, sprinklers and emergency exits.
@@ -1894,6 +1916,7 @@ K06|Feedback from staff, visitors, clients and police
 K07|Team members with a current assessment and learning plan
 =5414-011|EXE|SECU|5414-010;1219-003|5414-003;5414-001;5414-006;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To protect cash during transport, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:4,6,12,14,20;N128:2,8,16
 D01|Collect and deliver cash under escort
 D02|Check seals, routes and vehicles
 D03|Follow robbery procedures
@@ -1979,6 +2002,7 @@ K06|Feedback from staff, visitors, clients and police
 K07|Own assessment and learning plan kept current
 =5414-012|EXE|SECU|5414-010;1219-003|5414-008;5414-001;5414-002;3258-003|~No direct reports, guides helpers and new staff on the job
 O|To watch cameras and alarms, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N127:2,4,6,8,10,12,14,20;N128:2,8,16,18
 D01|Watch cameras and alarm panels
 D02|Direct guards by radio
 D03|Save footage and write incident logs
@@ -2064,6 +2088,7 @@ K06|Feedback from staff, visitors, clients and police
 K07|Own assessment and learning plan kept current
 =5419-001|EXE|SECU|5414-010;1219-003|5419-014;5419-012;5419-007;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To signal pilots to assist them in operations such as turning, slowing down, stopping, and shutting down engines, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:2;N127:2,4,10,12,16;N128:4,6,10
 D01|Perform necessary checks before moving aircraft onto stand|Perform a series of standard checks before bringing aircraft into a stand. Check service equipment and check for oil/fuel spills. Check activities on adjacent stands, etc.
 D02|Execute necessary procedures prior to take off|Perform a series of actions prior to aircraft take-off; this includes starting the main and auxiliary engines, correctly positioning the chocks, FOD check, unplugging GPU, etc.
 D03|Operate follow-me vehicles|Drive the 'follow me'-vehicle in a safe and efficient manner in order to marshal the aircraft through a designated area.
@@ -2142,6 +2167,7 @@ K06|Feedback from the public, police and rescue teams
 K07|Own assessment and learning plan kept current
 =5419-002|EXE|SECU|5414-010;1219-003|5419-008;5419-004;5412-001;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To patrol the streets to enforce parking restrictions, ensure a free flow of traffic is maintained, ensure the safety of pedestrians, and ensure traffic and parking laws are complied with, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:2;N127:4,8,10,12,14;N128:8,12,16
 D01|Escort pedestrians across streets|Help pedestrians who have difficulties crossing streets across the street, stopping traffic if necessary.
 D02|Monitor traffic flow|Monitor the traffic that passes by a certain point, like for instance a pedestrian crossing. Monitor the amount of vehicles, the speed at which they go by and the interval between the passing by of two successive cars.
 D03|Patrol areas|Patrol a designated area, watch out for and respond to suspicious and dangerous situations, and communicating with emergency response organizations.
@@ -2228,6 +2254,7 @@ K06|Feedback from the public, police and rescue teams
 K07|Own assessment and learning plan kept current
 =5419-003|EXE|SECU|5414-010;1219-003|5419-012;5419-006;5412-001;3258-003|~No direct reports, guides helpers and new staff on the job
 O|To patrol and survey coast and sea regions to prevent accidents, as well as perform search and rescue missions in the event of an emergency, serving the public, police and rescue teams reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:6;N127:4,10,12,14,18;N128:2,8,16,18,20
 D01|Coordinate rescue missions|Coordinate rescue missions during the event of a disaster or during an accident, ensure that all possible methods are being used to ensure the safety of the people being rescued, and that the search is as efficient and thorough as possible.
 D02|Assist in maritime rescue operations|Provide assistance during maritime rescue operations.
 D03|Apply first response|Respond to medical or trauma emergencies and care for the patient in a manner compliant with health and safety regulations, assessing the legal and ethical issues of the situation, and provide proper pre-hospital care.
@@ -2316,6 +2343,7 @@ K06|Feedback from the public, police and rescue teams
 K07|Own assessment and learning plan kept current
 =5419-004|EXE|SECU|5414-010;1219-003|5419-002;5419-013;5419-007;3258-003|~No direct reports, guides helpers and new staff on the job
 O|To direct pedestrians in public places like streets nearby schools or railways to cross public roads and intersections by observing traffic and holding a stop sign towards the vehicles to allow the crossing of pedestrians in a safe and orderly manner, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:2;N127:4,8,10,12,20;N128:8,16,18
 D01|Escort pedestrians across streets|Help pedestrians who have difficulties crossing streets across the street, stopping traffic if necessary.
 D02|Monitor traffic flow|Monitor the traffic that passes by a certain point, like for instance a pedestrian crossing. Monitor the amount of vehicles, the speed at which they go by and the interval between the passing by of two successive cars.
 D03|Interpret traffic signals|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety. Interpret traffic signals and act accordingly.
@@ -2399,6 +2427,7 @@ K06|Feedback from the public, police and rescue teams
 K07|Own assessment and learning plan kept current
 =5419-005|EXE|SECU|5414-010;1219-003|5414-001;5414-004;5419-003;3258-003|~No direct reports, guides helpers and new staff on the job
 O|To keep constant watch of the crowd during a specific event such as public speeches, sporting events or concerts, in order to prevent and react quickly to incidents, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:6;N127:2,4,6,10,12,14,18,20;N128:2,8,14,16,18
 D01|Control crowd|Control a crowd or riot, ensuring people do not cross to areas they are not allowed to access, monitoring the crowd's behaviour and responding to suspicious and violent behaviour.
 D02|Deal with aggressive behaviour|Respond promptly to adverse behaviour in a professional manner by taking appropriate and legal action to prevent further aggressiveness, such as verbal warning, lawful removal from the premises or apprehension of the person involved. Report details of adverse behaviour in line with the organization's procedures.
 D03|Identify terrorism threats|Identify the possibility of terrorism activities posing threats and danger in a specific area by monitoring activities of potentially dangerous groups of people, assessing risks in different areas, and gathering intelligence.
@@ -2484,6 +2513,7 @@ K06|Feedback from the public, police and rescue teams
 K07|Own assessment and learning plan kept current
 =5419-006|EXE|SECU|5414-010;1219-003|5419-003;5419-012;5411-002;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To work in missions to aid in emergency and disaster situations, such as natural disasters or oil spills, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:6;N127:2,4,10,12,14;N128:6,8,10,18,20
 D01|Clean up spilled oil|Safely clean up and dispose of spilled oil.
 D02|Treat flood damage|Treat damage caused by floods by using the necessary tools and equipment, and ensuring the safety of the public during remediation activities.
 D03|Remove debris|Remove the waste from a construction or demolition site, or debris caused as consequence of a natural disaster, in order to secure the area and facilitate further working operations.
@@ -2570,6 +2600,7 @@ K06|Feedback from the public, police and rescue teams
 K07|Own assessment and learning plan kept current
 =5419-007|EXE|SECU|5414-010;1219-003|5419-012;5419-004;5419-005;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To monitor and ensure safety in the aquatic facility by preventing and responding to any emergencies, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:2;N127:2,4,10,12,14,20;N128:8,16,18,20
 D01|Rescue bathers|Help swimmers or water sport participants out of the water when they get into difficulties at a beach or a swimming pool.
 D02|Assist pool users|Offer guidance to pool users within the facility and help them with any requirements such as towel provision or restroom direction.
 D03|Handle veterinary emergencies|Handle unforeseen incidents concerning animals and circumstances which call for urgent action in an appropriate professional manner.
@@ -2654,6 +2685,7 @@ K06|Feedback from the public, police and rescue teams
 K07|Own assessment and learning plan kept current
 =5419-008|EXE|SECU|5414-010;1219-003|5419-002;5412-001;5419-011;3258-003|~No direct reports, guides helpers and new staff on the job
 O|To patrol designated areas to ensure a sense of security with the public, and provide general support, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:20;N127:4,12,14,16,20;N128:4,8,16
 D01|Patrol areas|Patrol a designated area, watch out for and respond to suspicious and dangerous situations, and communicating with emergency response organizations.
 D02|Instruct public|Give instructions to the public during situations where they behave in a manner which is not compliant with laws and regulations, or to guide them during abnormal situations.
 D03|Respond to enquiries|Respond to enquiries and requests for information from other organizations and members of the public.
@@ -2737,6 +2769,7 @@ K06|Feedback from the public, police and rescue teams
 K07|Own assessment and learning plan kept current
 =5419-009|EXE|SECU|5414-010;1219-003|5419-012;5419-003;5419-011;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To investigate alleged reports of animal cruelty or neglect, rescue or collect animals in immediate or potential risk, liaise with internal and external agencies and other animal welfare establishments, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:2;N127:2,4,8,10,12;N128:16,18,20
 D01|Rescue animals|Rescue animals found in situations which present an immediate or potential threat to their welfare.'.
 D02|Instruct animal owners|Instruct and provide advice to animal owners and carers to enable them to improve and maintain the welfare of the animal(s).'.
 D03|Assess animal's condition|Inspect the animal for any external signs of parasites, disease or injury.
@@ -2824,6 +2857,7 @@ K06|Feedback from the public, police and rescue teams
 K07|Own assessment and learning plan kept current
 =5419-010|EXE|SECU|5414-010;1219-003|5419-008;5419-012;5419-011;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To manage the habitat and wild game population in a defined area, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:18;N127:2,4,6,8,10;N128:2,4,6
 D01|Manage habitats to benefit game|Develop and apply a habitat management plan.
 D02|Manage game management plans|Develop, manage and monitor a game management plan to ensure that there is enough game such as deer, pheasant, partridge and grouse.
 D03|Organize game shoots|Plan shoots of game, such as grouse, pheasant or partridge.
@@ -2904,6 +2938,7 @@ K06|Feedback from the public, police and rescue teams
 K07|Own assessment and learning plan kept current
 =5419-011|EXE|SECU|5414-010;1219-003|5419-010;5419-008;5419-012;3258-003|~No direct reports, guides helpers and new staff on the job
 O|To protect wildlife and park, serving the public, police and rescue teams reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:10,18;N127:2,4,6,10,18;N128:4,6,20
 D01|Patrol parks against poaching
 D02|Track animals and remove snares
 D03|Work with communities on wildlife conflict
@@ -2997,6 +3032,7 @@ K06|Feedback from the public, police and rescue teams
 K07|Own assessment and learning plan kept current
 =5419-012|EXE|SECU|5414-010;1219-003|5419-007;5419-003;5419-004;3258-003|~No direct reports, guides helpers and new staff on the job
 O|To prevent drowning and rescue swimmers, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:2;N127:4,6,8,10,20;N128:8,16,18,20
 D01|Watch swimmers and water conditions
 D02|Rescue and resuscitate
 D03|Enforce pool or beach rules
@@ -3081,6 +3117,7 @@ K06|Feedback from the public, police and rescue teams
 K07|Own assessment and learning plan kept current
 =5419-013|EXE|SECU|5414-010;1219-003|5419-004;5419-007;5412-003;3257-011|~No direct reports, guides helpers and new staff on the job
 O|To guide vehicles and people safely, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:2;N127:2,6,8,10,20;N128:2,4,6
 D01|Guide vehicles and people around works
 D02|Place signs, cones and barriers
 D03|Stop traffic for reversing plant
@@ -3163,6 +3200,7 @@ K06|Feedback from the public, police and rescue teams
 K07|Own assessment and learning plan kept current
 =5419-014|EXE|SECU|5414-010;1219-003|5419-001;5419-012;5419-008;4226-001|~No direct reports, guides helpers and new staff on the job
 O|To work with trained dogs for security, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N091:2;N127:2,4,6,10,12,16;N128:8,18,20
 D01|Handle dogs on patrol and searches
 D02|Train and exercise dogs daily
 D03|Record finds and dog health

@@ -1,5 +1,6 @@
 =3511-001|TEC|TECH|1330-014;1330-007|3511-002;2521-001;3511-003;2529-010|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To maintain computer operations within the data centre, so that running systems, backups and data jobs can be relied on.
+*|M132:1,2,3,4;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N055:13,14;N056:1,2,5,6,11,12,13,14,17,18;N058:1,2,5,6,9,10,11,12,17,18;N079:1,2
 D01|Monitor system performance|Measure system reliability and performance before, during and after component integration and during system operation and maintenance. Select and use performance monitoring tools and techniques, such as special software.
 D02|Migrate existing data|Apply migration and conversion methods for existing data, in order to transfer or convert data between formats, storage or computer systems.
 D03|Integrate system components|Select and use integration techniques and tools to plan and implement integration of hardware and software modules and components in a system.
@@ -84,6 +85,7 @@ K06|Feedback from system administrators, users and vendors
 K07|Own assessment and learning plan kept current
 =3511-002|TEC|TECH|1330-014;1330-007|3511-001;3511-003;3512-004;3512-005|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To run and watch computer systems, with proven methods and clear records.
+*|M132:1,2,3,4,5,6,13,14;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N055:3,4,13,14;N056:1,2,5,6,7,8,9,10,17,18;N058:1,2,3,4,5,6,7,8,9,10,11,12,17,18;N079:1,2
 D01|Watch servers, jobs and alerts
 D02|Run backups and restart services
 D03|Log incidents and call engineers
@@ -170,6 +172,7 @@ K06|Feedback from system administrators, users and vendors
 K07|Own assessment and learning plan kept current
 =3511-003|TEC|TECH|1330-014;1330-007|3511-002;3511-001;3514-002;2529-010|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To keep factory data systems running, keeping performance, safety and cost under control.
+*|M132:5,6,11,12,13,14,15,16;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N055:19,20;N056:1,2,3,4,5,6,7,8,9,10;N058:1,2,9,10,13,14;N079:1,2
 D01|Keep machine data collection running
 D02|Check counters, tags and gateways
 D03|Correct wrong or missing production data
@@ -253,6 +256,7 @@ K06|Feedback from system administrators, users and vendors
 K07|Own assessment and learning plan kept current
 =3512-001|TEC|TECH|3512-002;1330-014|3512-005;3512-004;3512-003;2511-022|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To provide technical assistance to computer users, answer questions or solve computer problems for clients via telephone or electronically, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N056:1,2,7,8,9,10,13,14,17,18;N058:1,2,5,6,17,18;N062:11,12;N079:1,2
 D01|Answer incoming calls|Respond to customers' inquiries and provide customers with appropriate information.
 D02|Perform escalation procedure|Assess situations in which a solution cannot be provided right away, and ensure that it is brought to the next levels of support.
 D03|Implement a virtual private network|Create an encrypted connection between private networks, such as different local networks of a company, over the internet to ensure that only authorized users can access it and that the data cannot be intercepted.
@@ -342,6 +346,7 @@ K06|Feedback from staff users, network teams and vendors
 K07|Own assessment and learning plan kept current
 =3512-002|MGT|TECH|1330-004;1330-005|1330-007;1330-008;1330-018;1211-006|3512-001;3512-005;3512-004;3512-003
 O|To monitor the delivery of technical support services to clients according to the predefined deadlines, so that solved user problems and ready devices meet targets for service, cost and safety.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N056:3,4,7,8,9,10,13,14,17,18;N058:5,6,13,14,17,18;N062:11,12
 D01|Supervise data entry|Supervise the entry of information such as addresses or names in a data storage and retrieval system via manual keying, electronic data transfer or by scanning.
 D02|Forecast workload|Predict and define workload needed to be done in a certain amount of time, and the time it would take to perform these tasks.
 D03|Perform project management|Manage and plan various resources, such as human resources, budget, deadline, results, and quality necessary for a specific project, and monitor the project's progress in order to achieve a specific goal within a set time and budget.
@@ -430,6 +435,7 @@ K06|Feedback from staff users, network teams and vendors
 K07|Team members with a current assessment and learning plan
 =3512-003|TEC|TECH|1330-014;1330-007|3512-004;3512-005;2529-004;2511-022|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To propose and implement necessary security updates and measures whenever is required, keeping performance, safety and cost under control.
+*|M132:1,2,3,4,5,6,13,14;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N056:1,2,9,10,11,12,13,14,15,16;N058:3,4,9,10,11,12,17,18;N062:11,12,17,18;N079:1,2
 D01|Set up cybersecurity training programmes|Design, develop and deliver educational activities (such as lectures and cyber ranges) to cover needs and/or raise awareness on cybersecurity.
 D02|Manage system security|Analyse the critical assets of a company and identify weaknesses and vulnerabilities that lead to intrusion or attack. Apply security detection techniques. Understand cyber attack techniques and implement effective countermeasures.
 D03|Integrate system components|Select and use integration techniques and tools to plan and implement integration of hardware and software modules and components in a system.
@@ -520,6 +526,7 @@ K06|Feedback from staff users, network teams and vendors
 K07|Own assessment and learning plan kept current
 =3512-004|TEC|TECH|1330-014;1330-007|3512-005;3513-002;3512-003;2529-010|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To install, maintain, repair and operate information systems and any ICT related equipment (laptops, desktops, servers, tablets, smart phones, communications equipment, printers and any piece of computer related, so that problems are found early and solved for good.
+*|M132:1,2,5,6,9,10,11,12,13,14;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N056:1,2,3,4,5,6,9,10,17,18;N058:1,2,3,4,7,8,11,12,17,18;N062:11,12;N079:1,2
 D01|Operate private branch exchange|Handle Private Branch Exchange (PBX), a telecommunication system within an organization that switches calls between users on local lines. At the same time the system allows all users to share external phone lines.
 D02|Use repair manuals|Apply the information, such as periodic maintenance charts, step by step repair instructions, troubleshooting information and overhaul procedures to perform routine maintenance and repairs.
 D03|Define firewall rules|Specify rules to govern a set of components aiming to limit access between groups of networks or a particular network and the internet.
@@ -605,6 +612,7 @@ K06|Feedback from staff users, network teams and vendors
 K07|Own assessment and learning plan kept current
 =3512-005|TEC|TECH|1330-014;1330-007|3512-001;3512-004;3511-002;2511-022|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To solve computer problems of users, keeping performance, safety and cost under control.
+*|M132:5,6,11,12,13,14,15,16;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N056:1,2,3,4,5,6,7,8,9,10;N058:1,2,9,10,13,14;N062:9,10,11,12;N079:1,2
 D01|Solve computer, printer and login problems
 D02|Install devices and software
 D03|Record tickets and repeat faults
@@ -688,6 +696,7 @@ K06|Feedback from staff users, network teams and vendors
 K07|Own assessment and learning plan kept current
 =3513-001|MGT|TECH|1330-004;1330-005|1330-007;1212-002;1324-091|3513-003;3513-002;2519-001
 O|To perform the planning, implementation and maintenance of data transmission networks, in line with strategy, budget and the law.
+*|N008:9,10;N013:7,8;N017:9,10;N018:7,8;N019:13,14;N021:1,2,11,12;N023:1,2;N024:1,2,5,6,7,8;N026:17,18;N028:1,2,5,6;N029:3,4,7,8;N030:13,14,17,18;N032:1,2,5,6,19,20;N036:5,6;N039:13,14;N057:1,2,5,6,11,12;N058:1,2,5,6,7,8,17,18,19,20
 D01|Perform risk analysis|Identify and assess factors that may jeopardize the success of a project or threaten the organization's functioning. Implement procedures to avoid or minimize their impact.
 D02|Present reports|Display results, statistics and conclusions to an audience in a transparent and straightforward way.
 D03|Write work-related reports|Compose work-related reports that support effective relationship management and a high standard of documentation and record keeping. Write and present results and conclusions in a clear and intelligible way so they are comprehensible to a non-expert audience.
@@ -770,6 +779,7 @@ K06|Feedback from users, network engineers and contractors
 K07|Team members with a current assessment and learning plan
 =3513-002|TEC|TECH|1330-007;1330-014|2522-002;3513-003;2523-002;2529-010|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To install, maintain and troubleshoot networks, data communications equipment and network installed devices such as printers and storage area networks, so that problems are found early and solved for good.
+*|M132:1,2,3,4,5,6,11,12,15,16;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N057:3,4,11,12,13,14;N058:1,2,3,4,5,6,7,8,9,10,11,12,17,18,19,20;N079:1,2
 D01|Analyse network configuration and performance|Analyse essential network data (e.g., router configuration files, routing protocols), network traffic capacity and performance characteristics of ICT networks, such as wide area network and local area network, that connect computers using cable or wireless connections and allow them to exchange data.
 D02|Install signal repeaters|Set up and configure devices which enhance strength of signal of a communication channel to enable proper reception and reproduction in further places.
 D03|Maintain internet protocol configuration|Apply Internet Protocol Configuration (ipconfig) to gather data on Transmission Control Protocol/Internet Protocol (TCP/IP) configuration values in order to identify devices and their IP addresses.
@@ -855,6 +865,7 @@ K06|Feedback from users, network engineers and contractors
 K07|Own assessment and learning plan kept current
 =3513-003|TEC|TECH|1330-007;1330-014|3513-002;2523-004;3512-005;2529-010|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To install and repair networks, so that installed and repaired networks can be relied on.
+*|M132:1,2,3,4,5,6,13,14,15,16;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N057:3,4,11,12,17,18;N058:1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18;N079:1,2
 D01|Install cables, switches and access points
 D02|Test and trace network faults
 D03|Label and document connections
@@ -948,6 +959,7 @@ K06|Feedback from users, network engineers and contractors
 K07|Own assessment and learning plan kept current
 =3514-001|TEC|TECH|1330-014;1330-007|3514-002;2513-005;3511-002;2511-022|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To deploy, maintain, monitor and support a web server to meet service requirements, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N053:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N079:1,2;N118:7,8,11,12,13,14;N126:1,2,5,6,15,16,19,20
 D01|Maintain responsive design|Ensure that the website runs on the latest technology and is multi-platform compatible and mobile-friendly.
 D02|Study website behaviour patterns|Research, analyse and optimize business results and user experience online through the use of tracking website metric tools.
 D03|Implement front-end website design|Develop website layout and enhance user experience based on provided design concepts.
@@ -1034,6 +1046,7 @@ K06|Feedback from content owners, developers and visitors
 K07|Own assessment and learning plan kept current
 =3514-002|TEC|TECH|1330-014;1330-007|3514-001;3511-002;3511-003;2511-022|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To keep websites running, so that available and up-to-date websites can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N053:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20;N079:1,2;N118:1,2,5,6,13,14;N126:1,2
 D01|Update pages, links and plug-ins
 D02|Watch uptime and backups
 D03|Correct broken forms and slow pages
@@ -1133,6 +1146,7 @@ K06|Feedback from content owners, developers and visitors
 K07|Own assessment and learning plan kept current
 =3521-001|TEC|CREA|1431-001;1431-003|3521-012;3521-013;3521-014;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To set up, operate and maintain equipment to record and edit images and sound for radio and television broadcasts, at live events and for telecommunication signals, with proven methods and clear records.
+*|M132:5,6,11,12,17,18;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Operate broadcast equipment|Operate broadcast equipment to produce, switch, receive, record, edit, and reproduce television and radio signals.
 D02|Maintain audiovisual equipment|Perform routine maintenance tasks on audiovisual equipment as well as minor repairs, such as replacing parts and calibrating the instruments, on equipment used in processing sound and images.
 D03|Support audio system installation|Support the on-site installation efforts of the team. Troubleshoot and debug audio systems.
@@ -1219,6 +1233,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3521-002|TEC|CREA|1431-001;1431-003|3521-011;3521-014;3521-003;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To set up and operate the boom microphone, either by hand, on an arm or on a moving platform, keeping performance, safety and cost under control.
+*|M132:9,10;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Set up sound equipment|Set up equipment to record sound. Test acoustics and make adjustments.
 D02|Consult with sound editor|Consult on the sounds required with the sound editor.
 D03|Program sound cues|Program sound cues and rehearse sound states before or during rehearsals.
@@ -1303,6 +1318,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3521-003|TEC|CREA|1431-001;1431-003|2654-009;3521-002;3521-012;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To set up and operate digital film cameras to shoot domestic motion pictures or television programs, so that problems are found early and solved for good.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Operate a camera|Capture moving images with a camera. Operate the camera skilfully and safely to obtain high quality material.
 D02|Select camera apertures|Adjust lens apertures, shutter speeds and camera focus.
 D03|Set up cameras|Put cameras in place and prepare them for use.
@@ -1394,6 +1410,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3521-004|TEC|CREA|1431-003;1431-001|3521-012;3521-014;3521-011;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To prepare, maintain, issue, transport, set‐up, program, operate, take in, check, clean and store audiovisual, performance and event equipment, keeping performance, safety and cost under control.
+*|M132:5,6,13,14,17,18;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,5,6,7,8,9,10,11,12,13,14,17,18,19,20
 D01|Store performance equipment|Dismantle sound, light and video equipment after a performance event and store in a safe place.
 D02|Set up multimedia equipment|Set up and test the multimedia and related systems and technology, according to their specifications.
 D03|Load equipment|Handle safe loading of equipment in given restrictive conditions.
@@ -1488,6 +1505,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3521-005|TEC|CREA|1431-003;1431-001|3521-012;3521-011;2166-013;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To control the (projected) images of a performance based on the artistic or creative concept, in interaction with the performers, keeping performance, safety and cost under control.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Translate artistic concepts to technical designs|Cooperate with the artistic team in order to facilitate the transition from the creative vision and its artistic concepts to a technical design.
 D02|Draw up artistic production|File and document a production in all its phases right after the performance period so that it can be reproduced and all relevant information remains accessible.
 D03|Interpret artistic intentions|Interpret the artistic intentions of the author.
@@ -1587,6 +1605,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3521-006|TEC|CREA|1431-001;1431-003|3521-012;3521-005;3521-003;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To operate and maintain projection equipment in cinema theatres, so that problems are found early and solved for good.
+*|M132:9,10;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:5,6,7,8,9,10,11,12,17,18
 D01|Operate projector|Operate projection equipment manually or with a control panel.
 D02|Check film reels|Check the condition of film reels upon arrival and register them according company guidelines.
 D03|Adjust projector|Adjust the controls of projection equipment to obtain a clear and well-positioned image.
@@ -1663,6 +1682,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3521-007|TEC|CREA|2654-010;1431-001|3521-014;3521-010;3521-011;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To operate and maintain microphones and headsets in recording booths in recording studios, so that problems are found early and solved for good.
+*|M132:9,10,11,12,17,18;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Operate audio equipment|Apply technologies for re-creation or recording of sounds, such as speaking, sound of instruments in electrical or mechanical form.
 D02|Prevent undesired changes to sound design
 D03|Set up sound equipment|Set up equipment to record sound. Test acoustics and make adjustments.
@@ -1754,6 +1774,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3521-008|TEC|CREA|1431-001;1431-003|3521-011;3521-014;3432-007;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To develop a sound design concept for a performance and supervise the execution of it, with proven methods and clear records.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Analyse the artistic concept based on stage actions|Analyse the artistic concept, form and structure of a live performance based on observation during rehearsals or improvisation. Create a structured base for the design process of a specific production.
 D02|Develop design concept|Research information to develop new ideas and concepts for the design of a specific production. Read scripts and consult directors and other production staff members, in order to develop design concepts and plan productions.
 D03|Present artistic design proposals|Prepare and present detailed design suggestions for a specific production to a mixed group of people, including technical, artistic and management staff.
@@ -1861,6 +1882,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3521-009|TEC|CREA|1431-001;1431-003|3521-008;2654-015;3521-014;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To create the soundtrack and sound effects for motion pictures, television series or other multimedia productions, keeping performance, safety and cost under control.
+*|M132:1,2;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Structure soundtrack|Structure the music and sound a film to make sure that all components work together.
 D02|Synchronize sound with images|Synchronize recorded sound with footage.
 D03|Consult with production director|Consult with the director, producer and clients throughout the production and post-production process.
@@ -1946,6 +1968,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3521-010|TEC|CREA|1431-001;1431-003|3521-014;3521-007;3521-011;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To convert finished recordings to the desired format such as CD, vinyl and digital, so that recorded, mixed and broadcast sound and pictures can be relied on.
+*|M132:1,2,5,6,17,18;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Convert different audiovisual formats|Use specialized software to convert data from one audio and/or video format to another.
 D02|Operate audio-signal processors|Operate audio-signal processors to alter auditory signals.
 D03|Coordinate audio system programmes|Coordinate the requirements, integration, and installation of audio control system programs.
@@ -2024,6 +2047,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3521-011|TEC|CREA|1431-001;1431-003|3521-008;3521-005;3435-029;3521-014|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To control the sound of a performance based on the artistic or creative concept, in interaction with the performers, so that recorded, mixed and broadcast sound and pictures can be relied on.
+*|N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Translate artistic concepts to technical designs|Cooperate with the artistic team in order to facilitate the transition from the creative vision and its artistic concepts to a technical design.
 D02|Set up sound reinforcement system|Set up an analogue sound reinforcement system in a live situation.
 D03|Operate sound live|Operate sound system and audio devices during rehearsals or in a live situation.
@@ -2130,6 +2154,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3521-012|TEC|CREA|1431-001;1431-003|3521-005;3521-001;3435-003;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To set up, prepare, check and maintain equipment in order to provide optimal projected image quality for a live performance, with proven methods and clear records.
+*|M132:11,12,15,16,17,18;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Install image equipment|Install and connect projection and image equipment.
 D02|Set up projection equipment|Install and connect equipment for projection in an artistic context.
 D03|Maintain audiovisual equipment|Perform routine maintenance tasks on audiovisual equipment as well as minor repairs, such as replacing parts and calibrating the instruments, on equipment used in processing sound and images.
@@ -2222,6 +2247,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3521-013|TEC|CREA|1431-001;1431-003|3521-001;3521-002;3521-012;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To install, start up, maintain, monitor and repair equipment used for the transmission and reception of television and radio broadcast signals, keeping performance, safety and cost under control.
+*|M132:1,2,5,6,7,8,9,10,11,12,13,14,17,18;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Set up broadcast equipment|Set up and calibrate broadcast equipment to produce, switch, receive, record, edit, and reproduce television and radio signals.
 D02|Maintain audiovisual equipment|Perform routine maintenance tasks on audiovisual equipment as well as minor repairs, such as replacing parts and calibrating the instruments, on equipment used in processing sound and images.
 D03|Install low voltage wiring|Plan, deploy, troubleshoot and test low voltage wiring.
@@ -2309,6 +2335,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3521-014|TEC|CREA|1431-001;1431-003|3521-007;3521-010;3521-011;3332-002|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To record and mix sound, keeping performance, safety and cost under control.
+*|M132:9,10,11,12,17,18;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N079:1,2;N119:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 D01|Place microphones and set levels
 D02|Mix live or recorded sound
 D03|Clean and master recordings
@@ -2394,6 +2421,7 @@ K06|Feedback from producers, presenters and performers
 K07|Own assessment and learning plan kept current
 =3522-001|TEC|TECH|1330-012|2522-001;3522-002;3511-002;2511-022|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To deploy, maintain and monitor a telecommunication system that provides interactions between data and voice communications, such as telephone, video conferencing, computer, and voicemail systems, with proven methods and clear records.
+*|M132:3,4,5,6,7,8,9,10,11,12,13,14,17,18;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N058:1,2,7,8,17,18;N079:1,2
 D01|Install monitors for process control|Plan and deploy a system of monitors for controlling specific processes in an organization or a system.
 D02|Manage system testing|Select, perform and track testings on software or hardware to detect system defects both within the integrated system units, the inter-assemblages and the system as a whole. Organize testings such as installation testing, security testing and graphical user interface testing.
 D03|Integrate system components|Select and use integration techniques and tools to plan and implement integration of hardware and software modules and components in a system.
@@ -2480,6 +2508,7 @@ K06|Feedback from network operators, customers and civil crews
 K07|Own assessment and learning plan kept current
 =3522-002|TEC|TECH|1330-012|3522-001;3513-003;3513-002;3512-005|~No direct reports, gives technical direction to operators, assistants and trainees
 O|To install and maintain telecom networks, so that problems are found early and solved for good.
+*|M132:5,6,7,8,9,10,11,12,15,16;N004:3,4;N006:7,8;N007:19,20;N008:3,4,9,10,20;N012:1,2,17,18;N013:13,14;N018:5,6,19,20;N058:1,2,5,6,17,18;N079:1,2
 D01|Splice and test fibre
 D02|Install masts, ducts and cabinets
 D03|Locate cuts and restore links

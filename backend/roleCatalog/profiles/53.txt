@@ -1,5 +1,6 @@
 =5311-001|EXE|EDUC|1341-002;1341-001|5311-002;5311-005;5311-003;2622-002|~No direct reports, guides helpers and new staff on the job
 O|To provide care for children when the parents or family members are unavailable, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N100:2,14,20;N130:2,4,6,8,10,12,16,20
 D01|Attend to children's basic physical needs|Tend to children by feeding them, dressing them, and, if necessary, regularly changing their diapers in a sanitary manner.
 D02|Play with children|Engage in activities for enjoyment, tailored to children of a certain age. Be creative and improvise to amuse children with activities such as tinkering, sports or board games.
 D03|Supervise children|Keep the children under supervision for a certain period of time, ensuring their safety at all times.
@@ -83,6 +84,7 @@ K06|Feedback from children, parents and teachers
 K07|Own assessment and learning plan kept current
 =5311-002|EXE|EDUC|1341-001;1341-002|5311-005;5311-001;5311-003;2622-002|~No direct reports, guides helpers and new staff on the job
 O|To live with a host family in another country and take care of its children, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N100:2,8,10;N130:2,6,8,12,16,20
 D01|Assist children with homework|Help children with school tasks. Assist the child with the interpretation of the assignment and the solutions. Make sure the child studies for tests and exams.
 D02|Play with children|Engage in activities for enjoyment, tailored to children of a certain age. Be creative and improvise to amuse children with activities such as tinkering, sports or board games.
 D03|Supervise children|Keep the children under supervision for a certain period of time, ensuring their safety at all times.
@@ -164,6 +166,7 @@ K06|Feedback from children, parents and teachers
 K07|Own assessment and learning plan kept current
 =5311-003|EXE|EDUC|1341-002;1341-001|5311-005;5311-002;5311-001;2622-002|~No direct reports, guides helpers and new staff on the job
 O|To provide short-term care services to children on the premises of the employer, depending on the employer's needs, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N100:2,4,6;N130:2,6,8,12,16,20
 D01|Attend to children's basic physical needs|Tend to children by feeding them, dressing them, and, if necessary, regularly changing their diapers in a sanitary manner.
 D02|Assist children with homework|Help children with school tasks. Assist the child with the interpretation of the assignment and the solutions. Make sure the child studies for tests and exams.
 D03|Play with children|Engage in activities for enjoyment, tailored to children of a certain age. Be creative and improvise to amuse children with activities such as tinkering, sports or board games.
@@ -248,6 +251,7 @@ K06|Feedback from children, parents and teachers
 K07|Own assessment and learning plan kept current
 =5311-004|EXE|EDUC|1341-002;1341-001|5311-001;5311-005;5311-002;2622-002|~No direct reports, guides helpers and new staff on the job
 O|To provide social services to children and their families in order to improve their social and psychological functioning, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N100:4,8,12;N130:2,6,10,12,14,16,18,20
 D01|Support harmed social service users|Take action where there are concerns that individuals are at risk of harm or abuse and support those who make a disclosure.
 D02|Encourage social service users to preserve their independence in their daily activities
 D03|Assist social service users with physical disabilities|Help service users with mobility problems and other physical disabilities such as incontinence, assisting in the use and care of aids and personal equipment.
@@ -349,6 +353,7 @@ K06|Feedback from children, parents and teachers
 K07|Own assessment and learning plan kept current
 =5311-005|EXE|EDUC|1341-001;1341-002|5311-002;5311-003;5311-001;2359-008|~No direct reports, guides helpers and new staff on the job
 O|To provide qualified care services to children on the premises of the employer, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N100:2,4,6;N130:2,6,8,12,16,20
 D01|Assist children with homework|Help children with school tasks. Assist the child with the interpretation of the assignment and the solutions. Make sure the child studies for tests and exams.
 D02|Play with children|Engage in activities for enjoyment, tailored to children of a certain age. Be creative and improvise to amuse children with activities such as tinkering, sports or board games.
 D03|Attend to children's basic physical needs|Tend to children by feeding them, dressing them, and, if necessary, regularly changing their diapers in a sanitary manner.
@@ -430,10 +435,11 @@ K06|Feedback from children, parents and teachers
 K07|Own assessment and learning plan kept current
 =5311-006|EXE|EDUC|1341-002;1341-001|5311-003;5311-002;5311-005;2622-002|~No direct reports, guides helpers and new staff on the job
 O|To monitor the activities on schoolbuses to ensure and supervise the students' safety and good behaviour, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N100:10,14,20;N130:6,8,12,16,18,20
 D01|Monitor student's behaviour|Supervise the student's social behaviour to discover anything unusual. Help solve any issues if necessary.
 D02|Supervise children|Keep the children under supervision for a certain period of time, ensuring their safety at all times.
 D03|Assist passengers|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings. Keep safety measures and procedures in mind.
-D04|Apply conflict management|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution. Be fully aware of all Social Responsibility protocols and procedures, and be able to deal with a problematic gambling situation in a professional manner with maturity and empathy.
+D04|Apply conflict management|Listen to every side, stay calm and fair, and settle complaints and disputes before they grow.
 D05|Escort students on a field trip|Accompany students on an educational trip outside the school environment and ensure their safety and cooperation.
 D06|Show consideration for student's situation|Take students' personal backgrounds into consideration when teaching, showing empathy and respect.
 D07|Ensure vehicles are equipped with accessibility equipment|Ensure that the vehicle is equipped with accessibility equipment such as passenger lift, seat belts, restraining harnesses, and wheelchair clamps or webbing straps.
@@ -512,6 +518,7 @@ K06|Feedback from children, parents and teachers
 K07|Own assessment and learning plan kept current
 =5311-007|EXE|EDUC|1341-002;1341-001|5311-001;5311-004;5311-005;2359-008|~No direct reports, guides helpers and new staff on the job
 O|To care for young children in a centre, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N100:2,14,20;N130:6,8,12,16,20
 D01|Feed, wash and watch young children
 D02|Lead play and rest time
 D03|Record meals, sleep and illness
@@ -602,6 +609,7 @@ K06|Feedback from children, parents and teachers
 K07|Own assessment and learning plan kept current
 =5312-001|EXE|EDUC|1345-003|5312-002;5312-003;5312-004;2622-002|~No direct reports, guides helpers and new staff on the job
 O|To support the early years teacher in an early years or nursery school, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N100:2,4,8,10,12,14,18,20
 D01|Help young children with play, meals and hygiene|Set out materials, comfort children and note progress for the teacher.
 D02|Provide teacher support|Assist teachers in classroom instruction by providing and preparing lesson materials, monitoring the students during their work and helping them in their learning where necessary.
 D03|Support children's wellbeing|Provide an environment that supports and values children and helps them to manage their own feelings and relationships with others.
@@ -691,6 +699,7 @@ K06|Feedback from teachers, learners and parents
 K07|Own assessment and learning plan kept current
 =5312-002|EXE|EDUC|1345-003|5312-003;5312-001;5312-004;2622-002|~No direct reports, guides helpers and new staff on the job
 O|To provide instructional and practical support to primary school teachers, right the first time, with little waste and no harm to people.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N100:2,4,8,10,12,14,18,20
 D01|Help small groups with reading and arithmetic|Repeat the lesson in small steps and tell the teacher who needs more help.
 D02|Provide teacher support|Assist teachers in classroom instruction by providing and preparing lesson materials, monitoring the students during their work and helping them in their learning where necessary.
 D03|Provide lesson materials|Ensure that the necessary materials for teaching a class, such as visual aids, are prepared, up-to-date, and present in the instruction space.
@@ -780,6 +789,7 @@ K06|Feedback from teachers, learners and parents
 K07|Own assessment and learning plan kept current
 =5312-003|EXE|EDUC|1345-003;1345-008|5312-002;5312-001;5312-004;2359-008|~No direct reports, guides helpers and new staff on the job
 O|To provide various support services to secondary school teachers such as instructional and practical support, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N100:2,4,8,10,12,14,18,20
 D01|Provide teacher support|Assist teachers in classroom instruction by providing and preparing lesson materials, monitoring the students during their work and helping them in their learning where necessary.
 D02|Teach secondary education class content
 D03|Support children's wellbeing|Provide an environment that supports and values children and helps them to manage their own feelings and relationships with others.
@@ -870,6 +880,7 @@ K06|Feedback from teachers, learners and parents
 K07|Own assessment and learning plan kept current
 =5312-004|EXE|EDUC|1345-003|5312-002;5312-001;5312-003;2622-002|~No direct reports, guides helpers and new staff on the job
 O|To assist special education teachers in their classroom duties, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N100:2,4,8,10,12,14,18,20
 D01|Support pupils with special needs in class|Use aids, signs, breaks and personal care as the plan of the pupil says.
 D02|Provide teacher support|Assist teachers in classroom instruction by providing and preparing lesson materials, monitoring the students during their work and helping them in their learning where necessary.
 D03|Attend to children's basic physical needs|Tend to children by feeding them, dressing them, and, if necessary, regularly changing their diapers in a sanitary manner.
@@ -959,6 +970,7 @@ K06|Feedback from teachers, learners and parents
 K07|Own assessment and learning plan kept current
 =5312-005|EXE|EDUC|1345-003|5312-004;5312-002;5312-003;2359-008|~No direct reports, guides helpers and new staff on the job
 O|To help teachers in class, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N100:2,4,8,10,12,14,18,20
 D01|Prepare materials and the classroom
 D02|Help small groups with exercises
 D03|Watch breaks and report concerns
@@ -1050,6 +1062,7 @@ K06|Feedback from teachers, learners and parents
 K07|Own assessment and learning plan kept current
 =5321-001|EXE|HEAL|2221-013;1342-005|5321-002;5321-003;5329-002;2221-004|~No direct reports, guides helpers and new staff on the job
 O|To work in teams of nurses within the occupational fields of nursing, social care, clinical care and care of people of all age-groups, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N094:2,4,6,14,16;N095:2,4,8,10,14,16,18,20;N130:6,8,12,16,20
 D01|Work under supervision in care|Work under delegation and supervision of nurses to support nursing care and administration.
 D02|Support nurses|Support nurses with the preparation and delivery of diagnostic and treatment interventions.
 D03|Convey medical routine information|Convey routine information to patients, relatives, and members of the public.
@@ -1143,6 +1156,7 @@ K06|Feedback from patients, nurses and families
 K07|Own assessment and learning plan kept current
 =5321-002|EXE|HEAL|2221-013;1342-005|5321-001;5321-003;5329-002;2262-007|~No direct reports, guides helpers and new staff on the job
 O|To provide basic patient care under direction of nursing staff, serving patients, nurses and families reliably and with respect.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N094:2,4,6,14,16;N095:2,6,8,10,14,16,18,20;N130:6,8,12,16,18
 D01|Provide basic support to patients|Support patients and citizens with activities of daily living, such as hygiene, comfort, mobilization and feeding needs.
 D02|Provide professional care in nursing|Provide professional care, adequate to the health and nursing care needs of the individuals, families and groups, taking into account the scientific developments, as well as the quality and safety requirements established in accordance with the legal/professional conduct regulations.
 D03|Apply nursing care in long-term care|Enable the promotion and the development of nursing care in long term care, co-morbidity and in situations of dependency in order to maintain individuals' personal autonomy and relationships with the environment in each moment of the health/illness process.
@@ -1234,6 +1248,7 @@ K06|Feedback from patients, nurses and families
 K07|Own assessment and learning plan kept current
 =5321-003|EXE|HEAL|2221-013;1342-005|5321-002;5321-001;5322-001;2262-007|~No direct reports, guides helpers and new staff on the job
 O|To help patients with daily needs, with care for safety, quality and cost.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N094:2,4,12,16;N095:2,4,6,10,14,16,18,20;N130:6,16,20
 D01|Wash, feed and turn patients
 D02|Change beds and empty drains
 D03|Report pain, falls and skin changes
@@ -1325,6 +1340,7 @@ K06|Feedback from patients, nurses and families
 K07|Own assessment and learning plan kept current
 =5322-001|EXE|HEAL|1343-001;~Home care manager|5322-002;5321-003;5321-001;2262-007|~No direct reports, guides helpers and new staff on the job
 O|To provide personal assistance and promote autonomy, on a daily basis to individuals who are unable to take care of themselves due to illness, ageing or disability, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N094:2,16;N095:2,8,10,12,14,16;N130:6,8,12,16,20
 D01|Provide in-home support for disabled individuals|Assist individuals with disabilities in their own homes and with daily living tasks such as washing, dressing, eating and transport, helping them to achieve independence.
 D02|Evaluate older adults' ability to take care of themselves
 D03|Support individuals to adjust to physical disability|Assist individuals to adjust to the implications of physical disability and to understand the new responsibilities and level of dependency.
@@ -1415,6 +1431,7 @@ K06|Feedback from clients, families and nurses
 K07|Own assessment and learning plan kept current
 =5322-002|EXE|HEAL|1343-001;~Home care manager|5322-001;5321-003;5321-001;2262-007|~No direct reports, guides helpers and new staff on the job
 O|To care for people at home, meeting the needs of customers and colleagues on time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N094:2,12,16;N095:2,4,6,8,10,12,14,16;N130:6,14,16,20
 D01|Help with washing, dressing and meals
 D02|Remind clients of medicines
 D03|Give company and report changes
@@ -1505,6 +1522,7 @@ K06|Feedback from clients, families and nurses
 K07|Own assessment and learning plan kept current
 =5329-001|EXE|HEAL|2221-013;1342-005|5329-002;5321-001;5329-003;3212-002|~No direct reports, guides helpers and new staff on the job
 O|To move patients and items safely around the hospital, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N094:2,4,6,14,16;N095:2,4,6,8,10,12,14,16;N130:6,10,12,18
 D01|Employ specific paramedic techniques in out-of-hospital care|Use appropriate techniques in paramedical practice such as IV therapy, drug administration, cardioversion, and emergency surgical techniques.
 D02|Interact with healthcare users|Communicate with clients and their carer's, with the patient's permission, to keep them informed about the clients' and patients' progress and safeguarding confidentiality.
 D03|Position patients undergoing interventions|Position or immobilise patients correctly for safe and effective interventions.
@@ -1596,6 +1614,7 @@ K06|Feedback from nurses, patients and laboratories
 K07|Own assessment and learning plan kept current
 =5329-002|EXE|HEAL|2221-013;1342-005|5329-003;5329-001;5321-002;2262-007|~No direct reports, guides helpers and new staff on the job
 O|To take blood samples from patients for laboratory analysis, ensuring patient safety during the blood collection process, to the agreed standard, quantity and time.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N094:2,4,6,14,16;N095:2,4,6,8,10,12,14,16;N130:6,8,20
 D01|Transport blood samples|Ensure that the blood samples collected are transported safely and correctly, following strict procedures to avoid contamination.
 D02|Collect biological samples from patients|Follow recommended processes to collect bodily fluids or samples from patients for further laboratory testing, assisting the patient as required.
 D03|Label medical laboratory samples|Correctly label samples of the medical laboratory with the accurate information, according to the implemented quality system in place.
@@ -1683,6 +1702,7 @@ K06|Feedback from nurses, patients and laboratories
 K07|Own assessment and learning plan kept current
 =5329-003|EXE|HEAL|2221-013;1342-005|5329-002;5329-001;5321-002;2262-007|~No direct reports, guides helpers and new staff on the job
 O|To ensure decontamination of medical devices in compliance with strict hygienic procedures, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N094:2,6,14,16,18;N095:2,6,8,10,14,16,18,20;N130:6,8,16
 D01|Sterilize medical equipment|Disinfect and clean all medical devices and equipment gathered from operating rooms, wards and other departments of a hospital or clinic and check for bacteria after disinfection using a microscope.
 D02|Use technical equipment for sterilization|Work with technical equipment and machinery such as steam sterilizers to clean and disinfect equipment and devices.
 D03|Operate microscope|Operate a microscope, an instrument used to see objects that are too small for the naked eye to see.
@@ -1768,6 +1788,7 @@ K06|Feedback from nurses, patients and laboratories
 K07|Own assessment and learning plan kept current
 =5329-004|EXE|HEAL|2221-013;1342-005|5329-002;5329-001;5329-003;3212-002|~No direct reports, guides helpers and new staff on the job
 O|To give first help to injured people, keeping people safe and the next step of the work supplied.
+*|N003:2,16,20;N004:4;N007:2;N009:18;N010:10;N011:2,8;N012:2;N018:4,12;N020:14;N027:4;N079:2;N094:2,4,12,16;N095:2,4,6,10,14,16,18,20;N130:6,8,20
 D01|Assess the scene and give first aid
 D02|Use a defibrillator and stop bleeding
 D03|Refill first aid boxes and record cases

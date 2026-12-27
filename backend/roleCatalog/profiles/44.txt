@@ -1,5 +1,6 @@
 =4411-001|CLR|ADMI|1349-016|4415-002;4419-001;4413-001;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To assist the librarian in the day-to-day activities of the library, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,12;N022:10,12;N104:2,4,6,8,10
 D01|Display library material|Assemble, sort and arrange library materials for display.
 D02|Maintain library equipment|Maintaining, cleaning and repairing of library resources, equipment and facilities, such as dusting or fixing printer paper jams.
 D03|Manage library users queries|Search library databases and standard reference materials, including online sources, to help users should they have questions.
@@ -82,6 +83,7 @@ K06|Feedback from readers, librarians and schools
 K07|Own assessment and learning plan kept current
 =4412-001|CLR|ADMI|~Post office supervisor;~Post office manager|4412-002;4412-003;4110-001;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To perform mail handling, sorting, recording and other duties in connection with mail services from post offices or related organizations, so that households, businesses and sorting staff get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N085:2,14,20;N086:2,8,10,12,14,16
 D01|Ensure the integrity of mail|Ensure the integrity of letters and packages to avoid damage. Ensure that packages are delivered to clients in the same condition they were collected in.
 D02|Handle mail|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail.
 D03|Differentiate types of packages|Identify and differentiate different kinds of mail items and packages to be delivered. Consider their differences to foresee the necessary tools required for delivery.
@@ -129,7 +131,7 @@ R01|@R1
 R02|@R2
 R03|@R3
 R04|@R4
-B01|Liaise with transportation companies|Establish relationships with transportation companies in order to negotiate advantageous agreements for the transport of goods and livestock.
+B01|Liaise with transportation companies|Agree routes, rates, service and claims with carriers, and review their performance together.
 B02|Keep records of customer interaction|Recording details of inquiries, comments and complaints received from customers, as well as actions to be taken.
 B03|Record customers' personal data|Gather and record customers' personal data into the system; obtain all signatures and documents required for rental.
 B04|@B1
@@ -167,6 +169,7 @@ K06|Feedback from households, businesses and sorting staff
 K07|Own assessment and learning plan kept current
 =4412-002|CLR|ADMI|~Post office supervisor;~Post office manager|4412-003;4412-001;4413-001;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To deliver mails and parcel posts to residences and businesses, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N085:2,14,20;N086:2,8,12,14,16
 D01|Ensure the integrity of mail|Ensure the integrity of letters and packages to avoid damage. Ensure that packages are delivered to clients in the same condition they were collected in.
 D02|Handle mail|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail.
 D03|Differentiate types of packages|Identify and differentiate different kinds of mail items and packages to be delivered. Consider their differences to foresee the necessary tools required for delivery.
@@ -251,6 +254,7 @@ K06|Feedback from households, businesses and sorting staff
 K07|Own assessment and learning plan kept current
 =4412-003|CLR|ADMI|~Post office supervisor;~Post office manager|4412-002;4412-001;4414-001;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To deliver letters and parcels, so that households, businesses and sorting staff get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N085:4,8,20;N086:2,8,12,14,16
 D01|Sort mail in walking order
 D02|Deliver letters and parcels
 D03|Collect signatures and return failed items
@@ -341,6 +345,7 @@ K06|Feedback from households, businesses and sorting staff
 K07|Own assessment and learning plan kept current
 =4413-001|CLR|ADMI|1219-015;3341-007|3343-012;4415-002;4419-002;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To examine facsimiles of the finished products such as books, newspaper and magazines, so that authors, printers and data teams get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,10,12,16;N022:10,12;N059:4,18,20
 D01|Follow newspaper house style|Produce concise and accurate copy according to newspaper's house style and to strict deadlines-daily newspapers may have several each day.
 D02|Rewrite manuscripts|Rewrite unpublished manuscripts to correct errors and to make them more appealing to the target audience.
 D03|Apply grammar and spelling rules|Apply the rules of spelling and grammar and ensure consistency throughout texts.
@@ -423,6 +428,7 @@ K06|Feedback from authors, printers and data teams
 K07|Own assessment and learning plan kept current
 =4414-001|CLR|ADMI|3341-005;3341-007|4414-002;4412-003;4413-001;4416-002|~No direct reports, guides new clerks and temporary staff
 O|To write letters and fill forms for people, so that clients and public offices get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,8,12,14,16,20;N022:10,12
 D01|Listen and write letters for clients
 D02|Explain official letters
 D03|Check spelling before signing
@@ -499,6 +505,7 @@ K06|Feedback from clients and public offices
 K07|Own assessment and learning plan kept current
 =4414-002|CLR|ADMI|3341-005;3341-007|4414-001;4413-001;4412-003;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To help people complete online forms, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,8,10,12;N022:10,12
 D01|Fill online forms with the client present
 D02|Scan and upload documents
 D03|Give the client proof of submission
@@ -575,6 +582,7 @@ K06|Feedback from clients and public offices
 K07|Own assessment and learning plan kept current
 =4415-001|CLR|ADMI|3341-005;3341-007|4415-002;4110-001;3343-001;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To be responsible for maintaining records of a company and managing forms and information, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,12,14;N022:10,12;N104:6,10,12,14,18
 D01|Facilitate access to information|Prepare documents for archiving; ensure that the information can easily be accessed at all times.
 D02|Fill out forms|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner.
 D03|Ensure information transparency|Ensure that required or requested information is provided clearly and completely, in a manner which does not explicitly withhold information, to the public or requesting parties.
@@ -658,6 +666,7 @@ K06|Feedback from all departments, auditors and visitors
 K07|Own assessment and learning plan kept current
 =4415-002|CLR|ADMI|3341-005;1219-015|4415-001;4412-001;4416-002;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To file and find records, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,12;N022:10,12;N104:2,4,6,8,10
 D01|Index, file and retrieve records
 D02|Track files lent out
 D03|Prepare records for archive or destruction
@@ -748,6 +757,7 @@ K06|Feedback from all departments, auditors and visitors
 K07|Own assessment and learning plan kept current
 =4416-001|CLR|PEOP|1212-002|4416-002;4419-001;2422-033;4313-001|~No direct reports, guides new clerks and temporary staff
 O|To provide support in all the processes and efforts carried by human resources managers, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N046:2,4,12,14,18;N059:2,4,6
 D01|Support managers|Provide support and solutions to managers and directors in regards with their business needs and requests for the running of a business or the daily operations of a business unit.
 D02|Profile people|Create a profile of someone, by outlining this person's characteristics, personality, skills and motives, often by the use of information obtained from an interview or questionnaire.
 D03|Assess character|Assess how a certain person will react, verbally or physically, in a specific situation or to a specific happening.
@@ -835,6 +845,7 @@ K06|Feedback from employees, HR officers and payroll
 K07|Own assessment and learning plan kept current
 =4416-002|CLR|PEOP|1212-002|4416-001;4415-002;4415-001;4313-001|~No direct reports, guides new clerks and temporary staff
 O|To keep staff records, keeping records complete, secure and easy to trace.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,12;N022:10,12;N046:2,4,6,12,14;N059:4,8,20
 D01|Open and update staff files
 D02|Record leave, contracts and warnings
 D03|Prepare letters and staff lists
@@ -918,6 +929,7 @@ K06|Feedback from employees, HR officers and payroll
 K07|Own assessment and learning plan kept current
 =4419-001|CLR|ADMI|3341-005;3341-007|3343-004;4415-001;4415-002;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To provide support in all the operations carried out in advertising departments or advertising agencies, so that decisions rest on correct information.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,8,10,12,16;N022:10,12;N104:2,4,6
 D01|Support managers|Provide support and solutions to managers and directors in regards with their business needs and requests for the running of a business or the daily operations of a business unit.
 D02|Perform business research|Search and collect information relevant for the development of businesses in different fields ranging from legal, accounting, finance, up to commercial matters.
 D03|Develop creative ideas|Developing new artistic concepts and creative ideas.
@@ -1004,6 +1016,7 @@ K06|Feedback from clients, colleagues and managers
 K07|Own assessment and learning plan kept current
 =4419-002|CLR|ADMI|3341-005;3341-007|4413-001;4419-001;4110-001;4416-002|~No direct reports, guides new clerks and temporary staff
 O|To read and reply to a company's correspondence in foreign languages, so that clients, colleagues and managers get accurate and timely service.
+*|N003:20;N004:4,6,8,10;N007:2,6;N011:2;N013:2,4,6,10,12,14,16;N022:10,12;N104:6,8,10
 D01|Translate foreign language
 D02|Master language rules|Master the techniques and practices of the languages to be translated.
 D03|Apply grammar and spelling rules|Apply the rules of spelling and grammar and ensure consistency throughout texts.

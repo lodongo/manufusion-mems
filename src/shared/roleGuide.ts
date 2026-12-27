@@ -12,17 +12,21 @@ import { GUIDE, GUIDE_KEYS, two, type Duty, type Guide, type RoleProfile } from 
  *   knowledge   the guide for technical expertise
  *   fields      responsibilities of a technical classification
  *   work        the words of each subcategory: its hazards, quality, costs, losses, environment, people
+ *   industries  the same words for each industry, with its core skills, and
+ *   functions   the duties of senior functions, for the industry versions of senior roles (roleIndustry.ts)
  *
  * GitHub keeps it in backend/roleCatalog/library, one file for each kind. `=KEY|title`, then `letter|line`.
  */
-export const KINDS: Record<string, string> = { actions: 'Kinds of duty', themes: 'Shared responsibilities', levels: 'Levels', knowledge: 'Technical expertise', fields: 'Technical classifications', work: 'Words of each subcategory' };
+export const KINDS: Record<string, string> = { actions: 'Kinds of duty', themes: 'Shared responsibilities', levels: 'Levels', knowledge: 'Technical expertise', fields: 'Technical classifications', work: 'Words of each subcategory', industries: 'Industries', functions: 'Duties of senior functions in an industry' };
 export interface Entry { key: string; title: string; f: Record<string, string[]> }
 export type Library = Record<string, Record<string, Entry>>;
 /** The words that a library text may take from a role. */
 export const SLOTS: Record<string, string> = { job: 'the duty itself', know: 'the subject of the expertise', out: 'What the work delivers', meas: 'How the result is measured', haz: 'Hazards', qual: 'Quality', cost: 'Cost', loss: 'Losses', env: 'Environment', ppl: 'People served and worked with' };
-export const TEXTS: Record<string, string> = { do: 'For trainees, support, clerical and skilled work', kn: 'For technical and professional roles', le: 'For supervisors and managers', he: 'For senior management and governance', d: 'Explanation', v: 'First words of a title', w: 'Subjects that lead here after a general first word' };
+export const TEXTS: Record<string, string> = { roles: 'Codes of the general roles', in: 'Only in these industry sections', sk: 'Core skills, short form', do: 'For trainees, support, clerical and skilled work', kn: 'For technical and professional roles', le: 'For supervisors and managers', he: 'For senior management and governance', d: 'Explanation', v: 'First words of a title', w: 'Subjects that lead here after a general first word' };
 /** What an entry of a kind has to hold: the letters and the least number of lines. */
-export const SHAPE: Record<string, Record<string, number>> = { actions: { v: 1, d: 1, a: 5, l: 2, q: 2, e: 2 }, themes: { do: 1, kn: 1, le: 1, he: 1, a: 5, l: 2, q: 2, e: 2 }, levels: { v: 1, a: 1, l: 1, q: 1, e: 1 }, knowledge: { a: 5, l: 2, q: 2, e: 2 }, fields: { S: 1, Q: 1, C: 1, E: 1, P: 1, N: 1, G: 1 }, work: { out: 1, meas: 1, haz: 1, qual: 1, cost: 1, loss: 1, env: 1, ppl: 1 } };
+export const SHAPE: Record<string, Record<string, number>> = { actions: { v: 1, d: 1, a: 5, l: 2, q: 2, e: 2 }, themes: { do: 1, kn: 1, le: 1, he: 1, a: 5, l: 2, q: 2, e: 2 }, levels: { v: 1, a: 1, l: 1, q: 1, e: 1 }, knowledge: { a: 5, l: 2, q: 2, e: 2 }, fields: { S: 1, Q: 1, C: 1, E: 1, P: 1, N: 1, G: 1 }, work: { out: 1, meas: 1, haz: 1, qual: 1, cost: 1, loss: 1, env: 1, ppl: 1 }, industries: { ops: 1, cust: 1, haz: 1, qual: 1, loss: 1, rule: 1, risk: 1, cost: 1, env: 1, tech: 1, sk: 1 }, functions: { D: 0, X: 0, S: 0, Q: 0, V: 0, C: 0, E: 0, T: 0, R: 0, B: 0, P: 0, N: 0, G: 0, L: 0, K: 0 } };
+/** The words of an industry that a duty of a function may take. */
+export const FUNCTION_SLOTS: Record<string, string> = { ind: 'The industry', ops: 'What it runs', cust: 'Whom it serves', haz: 'Hazards', qual: 'Quality', loss: 'Losses', rule: 'Laws and approvals', risk: 'Large risks', cost: 'Costs', env: 'Environment', tech: 'Systems' };
 
 export function parseLibrary(text: string): Record<string, Entry> {
     const out: Record<string, Entry> = {}; let e: Entry | null = null;
@@ -39,11 +43,11 @@ const clean = (v: unknown, n: number) => String(v ?? '').replace(/[\u0000-\u001F
 export function cleanEntry(kind: string, was: Entry, raw: unknown): Entry {
     const o = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>, given = (o.f && typeof o.f === 'object' ? o.f : {}) as Record<string, unknown>, title = clean(o.title, 120).replace(/\|/g, ' '), f: Record<string, string[]> = {}; if (title.length < 3) throw new Error('Give a title.');
     for (const k of Array.from(new Set([...Object.keys(SHAPE[kind]), ...Object.keys(was.f)]))) {
-        const name = TEXTS[k] ?? SLOTS[k] ?? GUIDE[k as keyof Guide]?.name ?? k, l = Array.from(new Set((Array.isArray(given[k]) ? (given[k] as unknown[]) : []).map((x) => clean(x, 700)).filter(Boolean))), least = SHAPE[kind][k] ?? 0;
+        const name = (kind === 'industries' ? FUNCTION_SLOTS[k] : undefined) ?? TEXTS[k] ?? SLOTS[k] ?? GUIDE[k as keyof Guide]?.name ?? k, l = Array.from(new Set((Array.isArray(given[k]) ? (given[k] as unknown[]) : []).map((x) => clean(x, 700)).filter(Boolean))), least = SHAPE[kind][k] ?? 0;
         if (l.length < least) throw new Error(`${name}: give at least ${least} ${least === 1 ? 'line' : 'lines'}.`);
         if (l.length > 20) throw new Error(`${name}: keep it to 20 lines.`);
-        for (const x of l) for (const m of x.matchAll(/\{([^}]*)\}/g)) if (!SLOTS[m[1]] || kind === 'work') throw new Error(`${name}: {${m[1]}} is not known. Use ${Object.keys(SLOTS).map((s) => `{${s}}`).join(', ')}.`);
-        if (kind !== 'fields' && !['w', 'v'].includes(k) && l.some((x) => x.includes('|'))) throw new Error(`${name}: leave out the sign |.`);
+        for (const x of l) for (const m of x.matchAll(/\{([^}]*)\}/g)) if (kind === 'functions' ? !Object.prototype.hasOwnProperty.call(FUNCTION_SLOTS, m[1]) : !SLOTS[m[1]] || kind === 'work' || kind === 'industries') throw new Error(`${name}: {${m[1]}} is not known. Use ${Object.keys(kind === 'functions' ? FUNCTION_SLOTS : SLOTS).map((s) => `{${s}}`).join(', ')}.`);
+        if (!['fields', 'functions'].includes(kind) && !['w', 'v'].includes(k) && l.some((x) => x.includes('|'))) throw new Error(`${name}: leave out the sign |.`);
         if (l.length) f[k] = l;
     }
     return { key: was.key, title, f };
@@ -55,7 +59,7 @@ const bandOf: Record<string, string> = { TRN: 'do', SUP: 'do', CLR: 'do', EXE: '
 const plainVerb = (w: string) => w.toLowerCase().replace(/is(e|ing)$/, 'iz$1').replace(/yz(e|ing)$/, 'ys$1');
 const words = (s: string | undefined) => (s ?? '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
 /** First words that say little by themselves. The subject of the title decides then. */
-const GENERAL = new Set(['perform', 'conduct', 'carry', 'provide', 'apply', 'use', 'make', 'ensure', 'do', 'execute', 'undertake', 'handle', 'give', 'keep', 'implement', 'support', 'assist', 'take', 'work', 'set', 'maintain', 'follow', 'have', 'offer', 'participate', 'help', 'develop', 'obtain', 'complete', 'attend', 'address', 'utilize', 'establish', 'deal', 'employ', 'run']);
+const GENERAL = new Set(['perform', 'conduct', 'carry', 'provide', 'apply', 'use', 'make', 'ensure', 'do', 'execute', 'undertake', 'handle', 'give', 'keep', 'implement', 'support', 'assist', 'take', 'work', 'set', 'maintain', 'follow', 'have', 'offer', 'participate', 'help', 'develop', 'obtain', 'complete', 'attend', 'address', 'build', 'control', 'deliver', 'raise', 'hold', 'create', 'shape', 'integrate', 'conclude', 'utilize', 'establish', 'deal', 'employ', 'run']);
 /** Subjects are looked up in this order, so that safety comes before a report about safety. */
 const ORDER = ['SAF', 'CLN', 'REP', 'CAR', 'INS', 'TCH', 'RES', 'NEG', 'FIN', 'REC', 'ANL', 'ADV', 'SEL', 'PLN', 'RUL', 'COM', 'SFT', 'LEA', 'SRV', 'ANI', 'IMP'];
 interface Index { verb: Map<string, string>; subject: Array<[RegExp, string]> }
@@ -73,6 +77,10 @@ export function actionOf(lib: Library, title: string): string {
     if (!k || k === 'PRF' || GENERAL.has(first)) for (const [r, s] of x.subject) if (r.test(t)) return s;
     return k ?? 'PRF';
 }
+/** At these levels hands-on work is directed, not done. */
+const DIRECTS = new Set(['MGT', 'SNR', 'EXC', 'GOV']), HANDS = new Set(['BLD', 'MAK', 'MOV', 'OPR', 'CLN', 'REP', 'PRF', 'CAR', 'ANI']), CRAFT: Record<string, string[]> = { SFT: ['TECH'], DSG: ['TECH', 'ENGI', 'CREA', 'SCIE'] };
+/** The guide of a duty: the one it names, `=SAF`, or the one its title asks for at this level. */
+const actionFor = (r: Reader, title: string, flag = '') => { const named = /^=([A-Z]{3})$/.exec(flag)?.[1]; if (named && r.lib.actions?.[named]) return named; const k = actionOf(r.lib, title); return DIRECTS.has(r.p.level) && (HANDS.has(k) || (CRAFT[k] && !CRAFT[k].includes(r.p.cls))) && r.lib.actions?.MNG ? 'MNG' : k; };
 export interface Reader { lib: Library; role: string; p: RoleProfile }
 const lower = (s: string) => (/^[A-Z][a-z]/.test(s) || /^[A-Z] /.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
 const MOST = 80;
@@ -91,7 +99,7 @@ export function dutyText(r: Reader, k: string, d: Duty): { title: string; detail
     if (d.title && (d.flag || k === 'K')) return { title: d.title, detail: d.detail };
     if (d.title) {
         if (k === 'X') return { title: d.title, detail: d.detail };
-        const help = d.title.startsWith('Help to '), a = r.lib.actions?.[actionOf(r.lib, d.title)]?.f.d?.[0] ?? ''; return { title: d.title, detail: [help ? 'Learn this under the guidance of a mentor.' : '', d.detail, a, k === 'D' && !d.detail ? fill(r, 'Meet the standard for {qual}, and control {haz}.', '', '') : ''].filter(Boolean).join(' ') };
+        const help = d.title.startsWith('Help to '), a = r.lib.actions?.[actionFor(r, d.title)]?.f.d?.[0] ?? ''; return { title: d.title, detail: [help ? 'Learn this under the guidance of a mentor.' : '', d.detail, a, k === 'D' && !d.detail ? fill(r, 'Meet the standard for {qual}, and control {haz}.', '', '') : ''].filter(Boolean).join(' ') };
     }
     const t = themeOf(r, d.flag), seed = `${k}${d.n}`;
     if (t) return { title: t.title, detail: (r.p.level === 'TRN' ? 'Learn this under the guidance of a mentor. ' : '') + fill(r, t.f[bandOf[r.p.level] ?? 'do']?.[0] ?? '', dutyFor(r, seed), t.title.toLowerCase()) };
@@ -100,7 +108,7 @@ export function dutyText(r: Reader, k: string, d: Duty): { title: string; detail
 /** The guide of a responsibility: the one written for it, or the one put together from the library. */
 export function guideOf(r: Reader, k: string, d: Duty): Guide {
     const mine = r.p.guides?.[`${k}${two(d.n)}`]; if (mine) return mine;
-    const { title } = dutyText(r, k, d), theme = themeOf(r, d.flag), e = k === 'X' ? r.lib.knowledge?.KNW : theme ?? r.lib.actions?.[actionOf(r.lib, title)], lv = Object.values(r.lib.levels ?? {}).find((x) => words(x.f.v?.join(',')).includes(r.p.level.toLowerCase()));
+    const { title } = dutyText(r, k, d), theme = themeOf(r, d.flag), e = k === 'X' ? r.lib.knowledge?.KNW : theme ?? r.lib.actions?.[actionFor(r, title, d.flag)], lv = Object.values(r.lib.levels ?? {}).find((x) => words(x.f.v?.join(',')).includes(r.p.level.toLowerCase()));
     const own = title.replace(/^Help to /, ''), job = theme ? dutyFor(r, `${k}${d.n}`) : own.length <= MOST ? lower(own) : 'do this work', know = lower(title);
     return Object.fromEntries(GUIDE_KEYS.map((g) => [g, Array.from(new Set([...(e?.f[g] ?? []), ...(lv?.f[g] ?? [])].map((s) => fill(r, s, job, know))))])) as unknown as Guide;
 }
