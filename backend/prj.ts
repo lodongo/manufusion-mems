@@ -353,7 +353,7 @@ export async function projectToBuyFor(ctx: OrgContext, id: string, exceptRequire
     const v = budgetView(p, await entriesOf(ctx.orgId, doc.id)), c = o(p.charter), available = (await projectRoom(ctx.orgId, doc.id, exceptRequirement)) ?? 0;
     return { id: doc.id, name: str(p.name), phase: str(p.phase), manager: str(o(p.manager).name), sponsor: str(o(p.sponsor).name), location: [str(p.nodeCode), str(p.nodeName)].filter(Boolean).join(' '), nodeId: str(p.nodeId), currency: str(p.currency), start: str(c.start), finish: str(c.finish), source: str(o(p.source).id),
         // With a phase plan a purchase names its phase and cost milestone together.
-        wbs: (() => { const plan = written(p); return plan ? plan.phases.filter((f) => f.status !== 'closed').flatMap((f) => plan.costs.filter((x) => partOf(x, f.id)).map((x) => ({ code: `${x.wbs}@${f.id}`, name: `${x.name}, ${f.name}`, budget: partOf(x, f.id)!.amount }))) : objs(p.wbs).map((w) => ({ code: str(w.code), name: str(w.name), budget: n(w.budget) })); })(), working: r2v(v.working), available };
+        wbs: (() => { const plan = written(p); return plan ? plan.phases.filter((f) => f.status !== 'closed').flatMap((f) => plan.costs.filter((x) => (partOf(x, f.id)?.amount ?? 0) > 0).map((x) => ({ code: `${x.wbs}@${f.id}`, name: `${x.name}, ${f.name}`, budget: partOf(x, f.id)!.amount }))) : objs(p.wbs).map((w) => ({ code: str(w.code), name: str(w.name), budget: n(w.budget) })); })(), working: r2v(v.working), available };
 }
 
 /** The same amount for a requirement already raised, whoever asks. Null when the project is not active. */

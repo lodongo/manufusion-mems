@@ -22,8 +22,8 @@ export const LISTS: Record<ListName, { label: string; prefix: string; hint: stri
     needs: { label: 'Needs', prefix: 'N', hint: 'Problems and needs that start a project' },
     proposals: { label: 'Proposals', prefix: 'P', hint: 'Ways to meet a need' },
     scope: { label: 'Scope lines', prefix: 'S', hint: 'What a proposal costs, once or every year' },
-    costs: { label: 'Cost milestones', prefix: 'C', hint: 'Work that carries money and purchase lines' },
-    controls: { label: 'Control milestones', prefix: 'K', hint: 'Steps to reach, never with money' },
+    costs: { label: 'Cost activities', prefix: 'C', hint: 'Activities that carry purchase lines' },
+    controls: { label: 'Milestones', prefix: 'K', hint: 'Steps to reach, never with money' },
     activities: { label: 'Activities', prefix: 'A', hint: 'The work under a milestone' },
 };
 export const LIST_NAMES = Object.keys(LISTS) as ListName[];
