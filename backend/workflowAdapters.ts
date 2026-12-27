@@ -885,14 +885,14 @@ const prjPhases: Adapter = {
     },
 };
 const prjGroups: Adapter = {
-    key: 'prj.group', module: 'Projects', label: 'Missing group for a project item', link: 'prj_setup', linkLabel: 'Projects › Setup',
+    key: 'prj.group', module: 'Projects', label: 'Missing category for a purchase line', link: 'prj_setup', linkLabel: 'Projects › Setup',
     collection: (org) => `${root(org)}/prj_list_requests`, statuses: ['open', 'answered'],
     routes: /^org\.prj\.(plan|lists)/,
     ref: (id) => id.split('__')[0], title: (id, d) => `${str(d.name)} for ${str(d.projectName)}`,
     by: lastBy,
     async stage(env, id, d) {
         if (str(d.status) === 'answered') return stage(`answered|${str(d.updatedAt)}`, `Place ${str(d.name)} in its group: ${str(d.answer).slice(0, 120)}`, only(env, str(d.by)), PRJ_LINK);
-        return stage(`ask|${str(d.createdAt)}`, 'Add the missing group, or say which one to use', rule(env, (p) => env.holds(p, 'PRJ.setup')), { details: [{ label: 'Asked', value: str(d.what) }, { label: 'By', value: str(d.byName) }] });
+        return stage(`ask|${str(d.createdAt)}`, 'Add the missing category, or say which one to use', rule(env, (p) => env.holds(p, 'PRJ.setup')), { details: [{ label: 'Asked', value: str(d.what) }, { label: 'By', value: str(d.byName) }] });
     },
 };
 const prjAssetRequests: Adapter = {

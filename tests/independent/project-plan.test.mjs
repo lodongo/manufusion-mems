@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readPlan, sharePct, settleCost, unplaced, movePhase, moveOpen, planGaps, suggestYears, days, addDays, changeOf, milestoneProgress, phaseMoney, planTotal } from '../../src/shared/projectPlan.ts';
+import { readPlan, sharePct, settleCost, unplaced, movePhase, moveOpen, planGaps, suggestYears, days, addDays, changeOf, milestoneProgress, phaseMoney, planTotal, starterPlan, settlePlan } from '../../src/shared/projectPlan.ts';
+import { fromGithub } from '../../backend/projectLists.ts';
 
 const owner = { uid: 'A', name: 'A', status: 'accepted', manager: { uids: [], title: '', status: 'accepted', byName: '', at: '' } };
-const phase = (id, start, end) => ({ id, reason: 'R01-01', name: 'Phase ' + id, start, end, owner, status: 'open' });
+const phase = (id, start, end) => ({ id, name: 'Phase ' + id, start, end, owner, status: 'open' });
 const part = (ph, pct, amount, start, end, progress = 0) => ({ phase: ph, pct, amount, start, end, weight: null, progress });
 const make = () => readPlan({
     phases: [phase('F1', '2027-01-01', '2027-06-30'), phase('F2', '2027-07-01', '2027-12-31')],
     costs: [
-        { id: 'M1', wbs: '1', category: 'C05', code: 'C05-01', name: 'Site work', total: 100, how: 'pct', parts: [part('F1', 33.33, 0, '2027-01-01', '2027-06-30'), part('F2', 66.67, 0, '2027-07-01', '2027-12-31')] },
+        { id: 'M1', wbs: '1', category: 'C05', code: 'C05-01', name: 'Site work', total: 100, how: 'pct', parts: [part('F1', 100, 0, '2027-01-01', '2027-06-30')] },
         { id: 'M2', wbs: '2', category: 'C06', code: 'C06-01', name: 'Machines', total: 900, how: 'amount', parts: [part('F1', 0, 900, '2027-02-01', '2027-03-31')] },
         { id: 'M3', wbs: '3', category: 'C07', code: 'C07-01', name: 'Finished', total: 50, how: 'amount', parts: [part('F1', 0, 50, '2027-01-05', '2027-01-20', 100)] },
     ], controls: [], activities: [], items: [],
@@ -25,11 +26,17 @@ test('moving a phase moves its open work by the same days and leaves finished wo
     const p = make(), m = movePhase(p, 'F1', addDays('2027-01-01', 10), addDays('2027-06-30', 10)); assert.equal(m.delta, 10);
     assert.equal(m.plan.costs[1].parts[0].start, '2027-02-11'); assert.equal(m.plan.costs[2].parts[0].start, '2027-01-05'); assert.equal(m.plan.phases[1].start, '2027-07-01');
 });
-test('open work moves to another phase with the money not used yet', () => {
-    const p = make(), n = moveOpen(p, 'F1', 'F2', (id) => (id === 'M2' ? 300 : 0)), at = (id, ph) => n.costs.find((c) => c.id === id).parts.find((x) => x.phase === ph);
-    assert.equal(planTotal(n), planTotal(p)); assert.equal(at('M2', 'F1').amount, 300); assert.equal(at('M2', 'F2').amount, 600); assert.equal(at('M1', 'F1'), undefined); assert.equal(at('M1', 'F2').amount, 100); assert.equal(at('M3', 'F1').amount, 50); assert.equal(at('M3', 'F2'), undefined);
-    for (const c of n.costs) { assert.equal(unplaced(c), 0); for (const q of c.parts) { const f = n.phases.find((x) => x.id === q.phase); if (q.phase === 'F2') assert.ok(q.start >= f.start && q.end <= f.end); } }
+test('open work moves to another phase with the money not used yet, and each milestone stays in one phase', () => {
+    const p = make(), n = moveOpen(p, 'F1', 'F2', (id) => (id === 'M2' ? 300 : 0)), one = (id) => { const c = n.costs.find((x) => x.id === id); assert.equal(c.parts.length, 1); return [c.parts[0].phase, c.total]; };
+    assert.equal(planTotal(n), planTotal(p)); assert.deepEqual([one('M1'), one('M2'), one('M3'), one('M4')], [['F2', 100], ['F1', 300], ['F1', 50], ['F2', 600]]); assert.equal(n.costs.find((c) => c.id === 'M4').name, 'Machines');
+    for (const c of n.costs) { assert.equal(unplaced(c), 0); const q = c.parts[0], f = n.phases.find((x) => x.id === q.phase); if (q.phase === 'F2') assert.ok(q.start >= f.start && q.end <= f.end); }
     assert.equal(milestoneProgress(n, n.costs[2], 'F1'), 100);
+});
+test('the first plan has a milestone in each phase, and names and money add up', () => {
+    const { lists } = fromGithub(), rough = [{ name: 'Phase 1', start: '2027-01-01', finish: '2027-06-30', pct: 33.33 }, { name: 'Phase 2', start: '2027-07-01', finish: '2027-12-31', pct: 66.67 }];
+    const n = starterPlan({ lists, lines: [{ code: 'S', label: 'Machines', part: 'SL1', amount: 1000.01, note: '' }], rough, start: '2027-01-01', finish: '2027-12-31', name: 'Line', checks: [], must: [] });
+    assert.deepEqual([n.phases.map((f) => f.name), n.costs.map((c) => c.parts.map((q) => q.phase)), planTotal(n), n.items.map((i) => i.parts.length)], [['Phase 1', 'Phase 2'], [['F1'], ['F2']], 1000.01, [1, 1]]);
+    assert.ok(!('reasons' in lists)); assert.throws(() => settlePlan(lists, { ...n, costs: [{ ...n.costs[0], parts: [n.costs[0].parts[0], n.costs[1].parts[0]] }] }, n), /belongs to one phase/);
 });
 test('a phase over two budget years shares its money by days', () => {
     const p = make(); p.phases[0].end = '2028-06-30'; p.costs[1].parts[0].end = '2028-06-30'; const y = suggestYears(p, p.phases[0], 1); assert.deepEqual(Object.keys(y), ['2027', '2028']); assert.equal(Math.round(Object.values(y).reduce((a, b) => a + b, 0) * 100) / 100, phaseMoney(p, 'F1')); assert.equal(days('2027-01-01', '2027-12-31'), 365);

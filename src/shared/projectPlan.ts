@@ -1,12 +1,12 @@
 /**
- * The plan of a project: phases, cost milestones, control milestones, activities and items. No database access: shared by
+ * The plan of a project: phases, the milestones of each phase, the activities of each milestone and the purchase lines. No database access: shared by
  * the server and the screens, so both work out the same money and dates.
  *
- *   phase               has a reason, dates and a person responsible; phases may overlap
- *   cost milestone      carries money, shared over the phases by percentage or amount, always adding up
+ *   phase               has a name, dates and a person responsible; phases may overlap
+ *   cost milestone      belongs to one phase and carries money
  *   control milestone   a step to reach (RFP, PO approval, handover), never with money
- *   activity            under a milestone, in one or more phases, with money only where it is needed
- *   item                an asset, material or service in a procurement category, under one cost milestone
+ *   activity            under a milestone, with money only where it is needed
+ *   purchase line       an asset, material or service in a procurement category, under one cost milestone
  *
  * The steps of a purchase are never typed here. They are read from the purchase itself.
  */
@@ -30,7 +30,7 @@ export const same = (a: number, b: number) => Math.abs(a - b) < 0.005;
 
 export type Answer = 'none' | 'asked' | 'accepted' | 'declined';
 export interface Owner { uid: string; name: string; status: Answer; askedAt: string; at: string; manager: { uids: string[]; title: string; status: Answer; byName: string; at: string }; note: string }
-export interface Phase { id: string; reason: string; name: string; note: string; start: string; end: string; owner: Owner | null; /** Money by budget year. Empty follows the dates. */ years: Record<string, number>; yearsTyped: boolean; status: 'open' | 'closing' | 'closed'; closing: { by: string; byName: string; at: string; note: string } | null; closedAt: string; closedByName: string }
+export interface Phase { id: string; name: string; note: string; start: string; end: string; owner: Owner | null; /** Money by budget year. Empty follows the dates. */ years: Record<string, number>; yearsTyped: boolean; status: 'open' | 'closing' | 'closed'; closing: { by: string; byName: string; at: string; note: string } | null; closedAt: string; closedByName: string }
 export interface Part { phase: string; pct: number; amount: number; start: string; end: string; /** Share of the phase progress, when the lead sets it. */ weight: number | null; /** Typed only when the milestone has no activities. */ progress: number }
 export interface Cost { id: string; /** The number the purchases and registers know it by. */ wbs: string; category: string; code: string; name: string; note: string; total: number; how: 'pct' | 'amount'; parts: Part[]; must: boolean }
 export interface Control { id: string; phase: string; category: string; code: string; name: string; step: BuyStep | ''; check: CheckKey | ''; date: string; must: boolean; done: { at: string; byName: string; note: string } | null }
@@ -40,7 +40,7 @@ export interface ItemPart { phase: string; qty: number }
 export interface PlanItem { id: string; kind: ItemKind; category: string; categoryName: string; subcategory: string; subcategoryName: string; milestone: string; name: string; note: string; uom: string; unit: string; price: number; parts: ItemPart[]; /** The scope line it came from. */ line: string; /** No group of the lists fits: what is asked for. */ ask: string }
 export interface Plan { rev: number; phases: Phase[]; costs: Cost[]; controls: Control[]; activities: Activity[]; items: PlanItem[] }
 export const EMPTY: Plan = { rev: 0, phases: [], costs: [], controls: [], activities: [], items: [] };
-export const MAX = { phases: 12, costs: 60, controls: 200, activities: 300, items: 300 };
+export const MAX = { phases: 12, costs: 144, controls: 200, activities: 300, items: 600 };
 
 // ----- Money -----
 
@@ -84,7 +84,7 @@ export const yearsOf = (p: Plan, ph: Phase, startMonth: number) => (ph.yearsType
 const who = (v: unknown): Owner | null => { const o = obj(v), uid = txt(o.uid, 128), m = obj(o.manager), st = (x: unknown): Answer => (['asked', 'accepted', 'declined'].includes(String(x)) ? (x as Answer) : 'none'); return uid ? { uid, name: txt(o.name, 120), status: st(o.status), askedAt: txt(o.askedAt, 30), at: txt(o.at, 30), note: txt(o.note, 500), manager: { uids: (Array.isArray(m.uids) ? m.uids : []).map((x) => txt(x, 128)).filter(Boolean).slice(0, 20), title: txt(m.title, 160), status: st(m.status), byName: txt(m.byName, 120), at: txt(m.at, 30) } } : null; };
 export function readPlan(raw: unknown): Plan {
     const o = obj(raw), once = <T extends { id: string }>(l: T[]) => { const s = new Set<string>(); return l.filter((x) => x.id && !s.has(x.id) && !!s.add(x.id)); };
-    const phases = once(arr(o.phases).slice(0, MAX.phases).map((x): Phase => { const c = obj(x.closing), y = obj(x.years); return { id: /^F\d{1,3}$/.test(txt(x.id)) ? txt(x.id) : '', reason: txt(x.reason, 12), name: txt(x.name, 90), note: txt(x.note, 600), start: date(x.start), end: date(x.end), owner: who(x.owner), years: Object.fromEntries(Object.entries(y).filter(([k]) => /^\d{4}$/.test(k)).map(([k, v]) => [k, pos(v)])), yearsTyped: x.yearsTyped === true, status: x.status === 'closing' || x.status === 'closed' ? x.status : 'open', closing: txt(c.by, 128) ? { by: txt(c.by, 128), byName: txt(c.byName, 120), at: txt(c.at, 30), note: txt(c.note, 600) } : null, closedAt: txt(x.closedAt, 30), closedByName: txt(x.closedByName, 120) }; })), known = new Set(phases.map((x) => x.id));
+    const phases = once(arr(o.phases).slice(0, MAX.phases).map((x): Phase => { const c = obj(x.closing), y = obj(x.years); return { id: /^F\d{1,3}$/.test(txt(x.id)) ? txt(x.id) : '', name: txt(x.name, 90), note: txt(x.note, 600), start: date(x.start), end: date(x.end), owner: who(x.owner), years: Object.fromEntries(Object.entries(y).filter(([k]) => /^\d{4}$/.test(k)).map(([k, v]) => [k, pos(v)])), yearsTyped: x.yearsTyped === true, status: x.status === 'closing' || x.status === 'closed' ? x.status : 'open', closing: txt(c.by, 128) ? { by: txt(c.by, 128), byName: txt(c.byName, 120), at: txt(c.at, 30), note: txt(c.note, 600) } : null, closedAt: txt(x.closedAt, 30), closedByName: txt(x.closedByName, 120) }; })), known = new Set(phases.map((x) => x.id));
     const inPhase = <T extends { phase: string }>(l: T[]) => { const s = new Set<string>(); return l.filter((x) => known.has(x.phase) && !s.has(x.phase) && !!s.add(x.phase)); };
     const costs = once(arr(o.costs).slice(0, MAX.costs).map((x): Cost => settleCost({ id: /^M\d{1,3}$/.test(txt(x.id)) ? txt(x.id) : '', wbs: /^\d{1,3}(\.\d{1,3}){0,3}$/.test(txt(x.wbs, 12)) ? txt(x.wbs, 12) : txt(x.id).slice(1), category: txt(x.category, 12), code: txt(x.code, 12), name: txt(x.name, 120), note: txt(x.note, 1000), total: pos(x.total), how: x.how === 'amount' ? 'amount' : 'pct', must: x.must === true, parts: inPhase(arr(x.parts).map((q): Part => ({ phase: txt(q.phase, 6), pct: pctOf(q.pct), amount: pos(q.amount), start: date(q.start), end: date(q.end), weight: q.weight === null || q.weight === undefined || q.weight === '' ? null : pctOf(q.weight), progress: Math.round(pctOf(q.progress)) }))) })));
     const controls = once(arr(o.controls).slice(0, MAX.controls).map((x): Control => { const d = obj(x.done); return { id: /^K\d{1,3}$/.test(txt(x.id)) ? txt(x.id) : '', phase: known.has(txt(x.phase, 6)) ? txt(x.phase, 6) : '', category: txt(x.category, 12), code: txt(x.code, 12), name: txt(x.name, 120), step: txt(x.step, 12) as Control['step'], check: txt(x.check, 16) as Control['check'], date: date(x.date), must: x.must === true, done: txt(d.at, 30) ? { at: txt(d.at, 30), byName: txt(d.byName, 120), note: txt(d.note, 600) } : null }; })).filter((x) => x.phase);
@@ -95,11 +95,11 @@ export function readPlan(raw: unknown): Plan {
     return { rev: Math.max(0, Math.round(Number(o.rev) || 0)), phases: [...phases].sort((a, b) => (a.start || '9').localeCompare(b.start || '9') || a.id.localeCompare(b.id, undefined, { numeric: true })), costs, controls, activities, items };
 }
 export const nextId = (l: Array<{ id: string }>, p: string, pad = 1) => { const n = Math.max(0, ...l.map((x) => Number(x.id.replace(/\D/g, '')) || 0)) + 1; return `${p}${String(n).padStart(pad, '0')}`; };
-export const newPhase = (p: Plan, x: Partial<Phase>): Phase => ({ id: nextId(p.phases, 'F'), reason: '', name: '', note: '', start: '', end: '', owner: null, years: {}, yearsTyped: false, status: 'open', closing: null, closedAt: '', closedByName: '', ...x });
+export const newPhase = (p: Plan, x: Partial<Phase>): Phase => ({ id: nextId(p.phases, 'F'), name: '', note: '', start: '', end: '', owner: null, years: {}, yearsTyped: false, status: 'open', closing: null, closedAt: '', closedByName: '', ...x });
 /** Names and settings always come from the lists, whatever the browser sent. An entry in use before may stay. */
 export function settlePlan(lists: Lists, p: Plan, had: Plan): void {
     const fail = (m: string): never => { throw new Error(m); }, ok = (l: Lists['costs'], code: string, was: boolean, what: string) => { const e = entryOf(l, code); if (!e || (!was && (!e.active || (e.category && !entryOf(l, e.category)?.active)))) fail(`${what}: choose it from the list.`); return e!; };
-    for (const f of p.phases) ok(lists.reasons, f.reason, had.phases.some((x) => x.reason === f.reason), f.name || 'Phase');
+    for (const c of p.costs) if (c.parts.length > 1) fail(`${c.name || 'A milestone'}: it belongs to one phase.`);
     for (const c of p.costs) { if (!c.code && had.costs.some((x) => x.id === c.id && !x.code)) continue; const e = ok(lists.costs, c.code, had.costs.some((x) => x.code === c.code), c.name || 'Cost milestone'); c.category = e.category || e.code; c.name ||= e.name; }
     for (const k of p.controls) { const was = had.controls.find((x) => x.id === k.id), e = ok(lists.controls, k.code, had.controls.some((x) => x.code === k.code), k.name || 'Control milestone'), a = attrsOf(lists.controls, k.code); if (!e.category) fail(`${e.name}: choose the milestone, not only its group.`); k.category = e.category; k.name = e.name; k.step = was?.code === k.code ? was.step : ((a.step ?? '') as Control['step']); k.check = was?.code === k.code ? was.check : ((a.check ?? '') as Control['check']); }
     for (const a of p.activities) { if (!a.code) continue; const e = ok(lists.activities, a.code, had.activities.some((x) => x.code === a.code), a.name || 'Activity'); a.name ||= e.name; }
@@ -114,7 +114,7 @@ export function planGaps(p: Plan, x: { startMonth: number }): string[] {
     if (!p.costs.length) out.push('Add at least one cost milestone');
     for (const f of p.phases) {
         const at = f.name || 'A phase';
-        if (!f.reason) out.push(`${at}: the reason for the phase`); if (f.name.length < 3) out.push(`${at}: a name`);
+        if (f.name.length < 3) out.push(`${at}: a name`);
         if (!f.start || !f.end || f.end < f.start) out.push(`${at}: a start and a later end`);
         if (!f.owner) out.push(`${at}: the person responsible`);
         const money = phaseMoney(p, f.id), typed = f.yearsTyped ? sum(Object.values(f.years)) : money;
@@ -129,7 +129,7 @@ export function planGaps(p: Plan, x: { startMonth: number }): string[] {
         if (!(c.total > 0)) out.push(`${c.name}: its total cost`);
         if (!c.parts.length) out.push(`${c.name}: the phase it belongs to`);
         const left = unplaced(c); if (c.parts.length && !same(left, 0)) out.push(`${c.name}: ${c.how === 'pct' ? `its phases add up to ${fmt(c.parts.reduce((s, q) => s + q.pct, 0))}%` : `${fmt(Math.abs(left))} ${left > 0 ? 'is not in a phase yet' : 'too much in its phases'}`}`);
-        for (const q of c.parts) { const f = p.phases.find((y) => y.id === q.phase)!; if (!(q.start && q.end && inside(q.start, q.end, f))) out.push(`${c.name}: dates inside ${name(q.phase)}`); const acts = sum(p.activities.filter((a) => a.milestone === c.id).flatMap((a) => a.parts.filter((y) => y.phase === q.phase).map((y) => y.amount))), its = itemsMoney(p, c.id, q.phase); if (acts > q.amount + 0.005) out.push(`${c.name}: activities of ${fmt(acts)} in ${name(q.phase)}, which has ${fmt(q.amount)}`); if (its > q.amount + 0.005) out.push(`${c.name}: items of ${fmt(its)} in ${name(q.phase)}, which has ${fmt(q.amount)}`); }
+        for (const q of c.parts) { const f = p.phases.find((y) => y.id === q.phase)!; if (!(q.start && q.end && inside(q.start, q.end, f))) out.push(`${c.name}: dates inside ${name(q.phase)}`); const acts = sum(p.activities.filter((a) => a.milestone === c.id).flatMap((a) => a.parts.filter((y) => y.phase === q.phase).map((y) => y.amount))), its = itemsMoney(p, c.id, q.phase); if (acts > q.amount + 0.005) out.push(`${c.name}: activities of ${fmt(acts)} in ${name(q.phase)}, which has ${fmt(q.amount)}`); if (its > q.amount + 0.005) out.push(`${c.name}: purchase lines of ${fmt(its)} in ${name(q.phase)}, which has ${fmt(q.amount)}`); }
     }
     for (const a of p.activities) {
         if (a.name.length < 3) out.push('A name for every activity'); if (!a.parts.length) out.push(`${a.name}: at least one phase`);
@@ -138,7 +138,7 @@ export function planGaps(p: Plan, x: { startMonth: number }): string[] {
         if (!c && !k) out.push(`${a.name}: its milestone`);
         for (const b of a.after) { const y = p.activities.find((z) => z.id === b), end = y?.parts.map((q) => q.end).sort().pop() ?? '', start = a.parts.map((q) => q.start).sort()[0] ?? ''; if (end && start && start <= end) out.push(`${a.name} starts before ${y!.name} ends`); }
     }
-    for (const i of p.items) { if (i.name.length < 3) out.push('A name for every item'); for (const q of i.parts) { const c = p.costs.find((y) => y.id === i.milestone); if (c && q.qty > 0 && !partOf(c, q.phase)) out.push(`${i.name}: ${c.name} is not in ${name(q.phase)}`); } }
+    for (const i of p.items) { if (i.name.length < 3) out.push('A name for every purchase line'); for (const q of i.parts) { const c = p.costs.find((y) => y.id === i.milestone); if (c && q.qty > 0 && !partOf(c, q.phase)) out.push(`${i.name}: ${c.name} is not in ${name(q.phase)}`); } }
     void x; return Array.from(new Set(out));
 }
 /** Allowed, but worth knowing. */
@@ -146,7 +146,7 @@ export function planNotes(p: Plan): string[] {
     const out: string[] = [], l = p.phases.filter((f) => f.start && f.end);
     l.forEach((a, i) => l.slice(i + 1).forEach((b) => { if (b.start <= a.end && a.start <= b.end) out.push(`${a.name} and ${b.name} overlap by ${days(b.start > a.start ? b.start : a.start, a.end < b.end ? a.end : b.end)} days`); }));
     for (const a of p.activities) { const c = p.costs.find((y) => y.id === a.milestone); for (const q of a.parts) { const m = partOf(c, q.phase); if (m?.start && m.end && q.start && q.end && (q.start < m.start || q.end > m.end)) { out.push(`${a.name} runs outside the dates of ${c!.name}`); break; } } }
-    const open = p.items.filter((i) => !placed(i)).length; if (open) out.push(open === 1 ? 'One item has no category yet, so it cannot be bought' : `${open} items have no category yet, so they cannot be bought`);
+    const open = p.items.filter((i) => !placed(i)).length; if (open) out.push(open === 1 ? 'One purchase line has no category yet, so it cannot be bought' : `${open} purchase lines have no category yet, so they cannot be bought`);
     return out;
 }
 
@@ -224,7 +224,7 @@ export function closedTouched(now: Plan, next: Plan): string {
 }
 /** The person responsible for one phase changes only that phase. */
 export function outsidePhase(now: Plan, next: Plan, phase: string): string {
-    const cut = (p: Plan) => JSON.stringify([p.phases.map((f) => [f.id, f.reason, f.name, f.start, f.end, f.owner?.uid ?? '', f.yearsTyped, f.years]), p.costs.flatMap((c) => c.parts.filter((q) => q.phase !== phase).map((q) => [c.id, c.name, q.phase, q.amount, q.start, q.end, q.weight])), p.controls.filter((k) => k.phase !== phase), p.activities.flatMap((a) => a.parts.filter((q) => q.phase !== phase).map((q) => [a.id, q.phase, q.start, q.end, q.amount])), p.items.flatMap((i) => i.parts.filter((q) => q.phase !== phase && q.qty > 0).map((q) => [i.id, q.phase, q.qty, i.price]))]);
+    const cut = (p: Plan) => JSON.stringify([p.phases.map((f) => [f.id, f.name, f.start, f.end, f.owner?.uid ?? '', f.yearsTyped, f.years]), p.costs.flatMap((c) => c.parts.filter((q) => q.phase !== phase).map((q) => [c.id, c.name, q.phase, q.amount, q.start, q.end, q.weight])), p.controls.filter((k) => k.phase !== phase), p.activities.flatMap((a) => a.parts.filter((q) => q.phase !== phase).map((q) => [a.id, q.phase, q.start, q.end, q.amount])), p.items.flatMap((i) => i.parts.filter((q) => q.phase !== phase && q.qty > 0).map((q) => [i.id, q.phase, q.qty, i.price]))]);
     return cut(now) === cut(next) ? '' : 'You are responsible for one phase, so you can change only that phase.';
 }
 
@@ -284,42 +284,39 @@ export function usualControls(p: Plan, lists: Lists, phase: string, checks: stri
     }
     return out;
 }
-export interface RoughPhase { reason: string; name: string; start: string; finish: string; pct: number }
-export const readRough = (raw: unknown): RoughPhase[] => arr(raw).slice(0, MAX.phases).map((x) => ({ reason: txt(x.reason, 12), name: txt(x.name, 90), start: date(x.start), finish: date(x.finish), pct: pctOf(x.pct) }));
+export interface RoughPhase { name: string; start: string; finish: string; pct: number }
+export const readRough = (raw: unknown): RoughPhase[] => arr(raw).slice(0, MAX.phases).map((x) => ({ name: txt(x.name, 90), start: date(x.start), finish: date(x.finish), pct: pctOf(x.pct) }));
 export function roughGaps(l: RoughPhase[], start: string, finish: string): string[] {
     if (!l.length) return []; const out: string[] = [], all = l.reduce((s, x) => s + x.pct, 0);
-    if (l.some((x) => !x.reason || x.name.length < 3)) out.push('A reason and a name for every phase');
+    if (l.some((x) => x.name.length < 3)) out.push('A name for every phase');
     if (l.some((x) => !x.start || !x.finish || x.finish < x.start || (start && x.start < start) || (finish && x.finish > finish))) out.push('Dates for every phase, inside the start and finish of the project');
     if (Math.abs(all - 100) >= 0.005) out.push(`Phase money that adds up to 100% (now ${fmt(all)}%)`);
     return out;
 }
-/** One phase for each budget year between two dates, with money by days. */
-export function phasesByYear(start: string, finish: string, startMonth: number, reason: string, label: (fy: number) => string): RoughPhase[] {
-    const out: RoughPhase[] = []; if (!start || !finish || finish < start) return out; const all = days(start, finish); let from = start;
-    for (let i = 0; i < MAX.phases && from <= finish; i++) { const fy = yearOf(from, startMonth), end = i === MAX.phases - 1 || yearEnd(fy, startMonth) > finish ? finish : yearEnd(fy, startMonth); out.push({ reason, name: `Year ${label(fy)}`, start: from, finish: end, pct: pctOf((days(from, end) / all) * 100) }); from = addDays(end, 1); }
-    if (out.length) out[out.length - 1].pct = pctOf(100 - out.slice(0, -1).reduce((s, x) => s + x.pct, 0)); return out;
-}
 export interface StartLine { code: string; label: string; part: string; amount: number; note: string }
-/** The first plan of an approved project, ready to complete: the rough phases, its scope lines under their milestones, the usual steps. */
+/** The first plan of an approved project, ready to complete: the rough phases, the milestones of each, its scope lines and the usual steps. */
 export function starterPlan(x: { lists: Lists; lines: StartLine[]; rough: RoughPhase[]; start: string; finish: string; name: string; checks: string[]; must: Must[] }): Plan {
-    const rough = x.rough.length ? x.rough : [{ reason: x.lists.reasons.find((e) => e.category && e.active)?.code ?? '', name: x.name.slice(0, 80) || 'Phase 1', start: x.start, finish: x.finish, pct: 100 }], p: Plan = { ...EMPTY, phases: [], costs: [], controls: [], activities: [], items: [] };
-    for (const f of rough) p.phases.push(newPhase(p, { reason: f.reason, name: f.name, start: f.start, end: f.finish }));
+    const rough = x.rough.length ? x.rough : [{ name: x.name.slice(0, 80) || 'Phase 1', start: x.start, finish: x.finish, pct: 100 }], p: Plan = { ...EMPTY, phases: [], costs: [], controls: [], activities: [], items: [] };
+    for (const f of rough) p.phases.push(newPhase(p, { name: f.name, start: f.start, end: f.finish }));
     const cats = x.lists.costs.filter((e) => !e.category), catOf = (part: string) => cats.find((c) => (c.attrs.takes ?? '').split(',').includes(part)) ?? cats.find((c) => c.active)!, by = new Map<string, StartLine[]>();
     for (const l of x.lines.filter((y) => y.amount > 0)) { const c = catOf(l.part).code; by.set(c, [...(by.get(c) ?? []), l]); }
+    const pcts = rough.map((f) => f.pct);
     for (const c of cats.filter((y) => by.has(y.code))) {
-        const own = by.get(c.code)!, id = nextId(p.costs, 'M'), kind = ((c.attrs.item as ItemKind) || 'service');
-        p.costs.push(settleCost({ id, wbs: id.slice(1), category: c.code, code: c.code, name: c.name, note: '', total: sum(own.map((l) => l.amount)), how: 'pct', must: false, parts: rough.map((f, i) => ({ phase: p.phases[i].id, pct: f.pct, amount: 0, start: f.start, end: f.finish, weight: null, progress: 0 })).filter((q) => q.pct > 0) }));
-        for (const l of own) p.items.push({ id: nextId(p.items, 'I'), kind, category: '', categoryName: '', subcategory: '', subcategoryName: '', milestone: id, name: l.label.slice(0, 160), note: l.note.slice(0, 2000), uom: '', unit: '', price: l.amount, parts: share(rough.map((f) => f.pct)).map((qty, i) => ({ phase: p.phases[i].id, qty })).filter((q) => q.qty > 0), line: l.code, ask: '' });
+        const own = by.get(c.code)!, kind = ((c.attrs.item as ItemKind) || 'service'), shares = own.map((l) => sharePct(l.amount, pcts));
+        rough.forEach((f, i) => {
+            const total = sum(shares.map((s) => s[i])); if (!(total > 0)) return;
+            const id = nextId(p.costs, 'M'), phase = p.phases[i].id;
+            p.costs.push(settleCost({ id, wbs: id.slice(1), category: c.code, code: c.code, name: c.name, note: '', total, how: 'pct', must: false, parts: [{ phase, pct: 100, amount: total, start: f.start, end: f.finish, weight: null, progress: 0 }] }));
+            own.forEach((l, k) => { if (shares[k][i] > 0) p.items.push({ id: nextId(p.items, 'I'), kind, category: '', categoryName: '', subcategory: '', subcategoryName: '', milestone: id, name: l.label.slice(0, 160), note: l.note.slice(0, 2000), uom: '', unit: '', price: shares[k][i], parts: [{ phase, qty: 1 }], line: l.code, ask: '' }); });
+        });
     }
     for (const f of p.phases) p.controls.push(...usualControls(p, x.lists, f.id, x.checks));
     return withMust(p, x.lists, x.must);
 }
-/** Parts of one, in thousandths, that add up to one. Rounded down so that no phase gets more than its money. */
-const share = (pcts: number[]) => { const out = pcts.map((x) => Math.floor(x * 10 + 1e-9) / 1000); return pcts.filter((x) => x > 0).length === 1 ? pcts.map((x) => (x > 0 ? 1 : 0)) : out; };
 /** A project that runs already, as a plan with one phase: its budget lines, its schedule and the steps it has passed. */
 export function planOf(p: Obj, lists: Lists, checks: string[]): Plan {
     const ch = obj(p.charter), tasks = arr(obj(p.schedule).tasks), dates = tasks.flatMap((t) => [date(t.start), date(t.end)]).filter(Boolean).sort(), start = date(ch.start) || dates[0] || date(txt(p.createdAt, 10)), end = [date(ch.finish), dates[dates.length - 1] ?? '', start].sort().pop()!, from = dates[0] && dates[0] < start ? dates[0] : start;
-    const plan: Plan = { ...EMPTY, phases: [], costs: [], controls: [], activities: [], items: [] }, w = obj(p.manager); plan.phases.push(newPhase(plan, { reason: lists.reasons.find((e) => e.category && e.active)?.code ?? '', name: txt(p.name, 80) || 'Phase 1', start: from, end, owner: txt(w.uid, 128) ? { uid: txt(w.uid, 128), name: txt(w.name, 120), status: 'accepted', askedAt: '', at: '', note: '', manager: { uids: [], title: '', status: 'accepted', byName: '', at: '' } } : null }));
+    const plan: Plan = { ...EMPTY, phases: [], costs: [], controls: [], activities: [], items: [] }, w = obj(p.manager); plan.phases.push(newPhase(plan, { name: txt(p.name, 80) || 'Phase 1', start: from, end, owner: txt(w.uid, 128) ? { uid: txt(w.uid, 128), name: txt(w.name, 120), status: 'accepted', askedAt: '', at: '', note: '', manager: { uids: [], title: '', status: 'accepted', byName: '', at: '' } } : null }));
     const top = arr(p.wbs).filter((x) => !txt(x.parent, 12) && !txt(x.code, 12).includes('.')), cat = (name: string) => lists.costs.find((e) => !e.category && name.toLowerCase().split(/\W+/).some((s) => s.length > 4 && e.name.toLowerCase().includes(s.slice(0, 6)))) ?? null;
     for (const x of top) { const c = cat(txt(x.name, 120)); plan.costs.push({ id: `M${txt(x.code, 4)}`, wbs: txt(x.code, 12), category: c?.code ?? '', code: c?.code ?? '', name: txt(x.name, 120), note: '', total: pos(x.budget), how: 'pct', must: false, parts: [{ phase: 'F1', pct: 100, amount: pos(x.budget), start: from, end, weight: null, progress: 0 }] }); }
     for (const t of tasks.filter((x) => x.milestone !== true && date(x.start) && date(x.end))) { const c = plan.costs.find((y) => y.wbs === txt(t.wbs, 12).split('.')[0]) ?? plan.costs[0]; if (c && plan.activities.length < MAX.activities) plan.activities.push({ id: /^T-\d{3}$/.test(txt(t.id)) ? txt(t.id) : nextId(plan.activities, 'T-', 3), milestone: c.id, code: '', name: txt(t.name, 120), note: '', owner: null, after: arr(t.predecessors).map((y) => txt(y.id, 6)), parts: [{ phase: 'F1', start: date(t.start), end: date(t.end), amount: 0, progress: Math.round(pctOf(t.progress)) }] }); }
@@ -327,25 +324,20 @@ export function planOf(p: Obj, lists: Lists, checks: string[]): Plan {
     for (const k of plan.controls) if (k.check && checks.indexOf(k.check) < at) k.done = { at: txt(obj(dt[k.check]).end, 30) || from, byName: '', note: '' };
     return readPlan(plan);
 }
-/** Cuts one phase into a phase for each budget year. Milestones and activities follow their own days, and money still adds up. */
-export function splitByYear(p: Plan, id: string, startMonth: number, reason: string, label: (fy: number) => string, lists: Lists, checks: string[]): Plan {
-    const f = p.phases.find((x) => x.id === id), years = f ? phasesByYear(f.start, f.end, startMonth, reason, label) : []; if (!f || years.length < 2) return p;
-    const made: Phase[] = []; let n = Math.max(0, ...p.phases.map((x) => Number(x.id.slice(1)) || 0)); years.forEach((y, i) => made.push({ ...f, id: i ? `F${++n}` : f.id, reason, name: p.phases.length > 1 ? `${f.name}, ${label(yearOf(y.start, startMonth))}`.slice(0, 90) : y.name, start: y.start, end: y.finish, years: {}, yearsTyped: false }));
-    const cut = (a: string, b: string) => made.map((m) => ({ phase: m.id, start: a > m.start ? a : m.start, end: b < m.end ? b : m.end })).filter((x) => x.start <= x.end), next: Plan = { ...p, phases: [...p.phases.filter((x) => x.id !== id), ...made].sort((a, b) => a.start.localeCompare(b.start)) };
-    next.costs = p.costs.map((c) => { const q = partOf(c, id); if (!q) return c; const l = cut(q.start || f.start, q.end || f.end), all = l.reduce((s, x) => s + days(x.start, x.end), 0) || 1, w = l.map((x) => Math.round((days(x.start, x.end) / all) * 10000) / 100); if (w.length) w[w.length - 1] = Math.round((100 - w.slice(0, -1).reduce((s, x) => s + x, 0)) * 100) / 100; const money = sharePct(q.amount, w), one = c.parts.length === 1 && c.how === 'pct', got = l.map((x, i): Part => ({ ...x, pct: one ? w[i] : 0, amount: money[i], weight: null, progress: q.progress })); return settleCost({ ...c, how: one ? 'pct' : 'amount', parts: c.parts.flatMap((x) => (x === q ? got : [x])) }); });
-    next.activities = p.activities.map((a) => ({ ...a, parts: a.parts.flatMap((q) => { if (q.phase !== id) return [q]; const l = cut(q.start || f.start, q.end || f.end), all = l.reduce((s, x) => s + days(x.start, x.end), 0) || 1, m = sharePct(q.amount, l.map((x) => (days(x.start, x.end) / all) * 100)); return l.map((x, i): ActPart => ({ ...x, amount: m[i] ?? 0, progress: q.progress })); }) }));
-    // Items stay whole in the first year with enough money; the project manager shares them where needed.
-    next.items = p.items.map((i) => { const q = i.parts.find((x) => x.phase === id), c = next.costs.find((x) => x.id === i.milestone); if (!q || !c) return i; const parts = c.parts.filter((x) => made.some((m) => m.id === x.phase)), all = sum(parts.map((x) => x.amount)); if (parts.length < 2 || !(all > 0)) return parts[0] ? { ...i, parts: [...i.parts.filter((x) => x !== q), { phase: parts[0].phase, qty: q.qty }] } : i; let left = q.qty; const got = parts.map((x, k) => { const v = k === parts.length - 1 ? qtyOf(left) : Math.floor(((q.qty * x.amount) / all) * 1000) / 1000; left -= v; return { phase: x.phase, qty: v }; }); return { ...i, parts: [...i.parts.filter((x) => x !== q), ...got.filter((x) => x.qty > 0)] }; });
-    const lastId = made[made.length - 1].id; next.controls = p.controls.map((k) => (k.phase !== id || k.done ? k : { ...k, phase: k.check === 'closeout' || (k.must && !k.check && !k.step) ? lastId : k.date ? made.find((m) => k.date >= m.start && k.date <= m.end)?.id ?? k.phase : k.phase }));
-    for (const m of made) next.controls = [...next.controls, ...usualControls(next, lists, m.id, checks)];
-    return next;
-}
-/** Moves the open work of a phase to another one: what is not done, with the money that is not used yet. */
+/** Moves the open work of a phase to another one. A milestone with money already used keeps that money, and what is left opens the same milestone in the other phase. */
 export function moveOpen(p: Plan, from: string, to: string, used: (milestone: string) => number): Plan {
     const t = p.phases.find((x) => x.id === to), a = p.phases.find((x) => x.id === from); if (!t || !a || from === to) return p; const inTo = (d: string, end: boolean) => (d >= t.start && d <= t.end ? d : end ? t.end : t.start);
-    const next: Plan = { ...p, costs: p.costs.map((c) => { const q = partOf(c, from); if (!q || milestoneProgress(p, c, from) >= 100) return c; const spent = Math.min(q.amount, used(c.id)), move = r2(q.amount - spent), had = partOf(c, to), rest = c.parts.filter((x) => x !== q && x !== had); return settleCost({ ...c, how: 'amount', parts: [...rest, ...(spent > 0 ? [{ ...q, amount: spent, weight: null, progress: 100 }] : []), had ? { ...had, amount: r2(had.amount + move), weight: null } : { phase: to, pct: 0, amount: move, start: inTo(q.start, false), end: inTo(q.end, true), weight: null, progress: spent > 0 ? 0 : q.progress }] }); }),
-        controls: p.controls.filter((k) => !(k.phase === from && !k.done && !k.step && p.controls.some((y) => y !== k && y.phase === to && y.code === k.code))).map((k) => (k.phase === from && !k.done && !k.step ? { ...k, phase: to, date: k.date ? inTo(k.date, true) : '' } : k)) };
-    next.activities = p.activities.map((x) => { const q = x.parts.find((y) => y.phase === from); if (!q || q.progress >= 100) return x; const had = x.parts.find((y) => y.phase === to), rest = x.parts.filter((y) => y !== q && y !== had); return { ...x, parts: [...rest, had ? { ...had, amount: r2(had.amount + q.amount) } : { ...q, phase: to, start: inTo(q.start, false), end: inTo(q.end, true) }] }; });
-    next.items = p.items.map((i) => { const c = p.costs.find((x) => x.id === i.milestone), q = i.parts.find((y) => y.phase === from); if (!c || !q || milestoneProgress(p, c, from) >= 100 || used(c.id) > 0) return i; const had = i.parts.find((y) => y.phase === to); return { ...i, parts: [...i.parts.filter((y) => y !== q && y !== had), { phase: to, qty: qtyOf(q.qty + (had?.qty ?? 0)) }] }; });
+    let next: Plan = { ...p, controls: p.controls.filter((k) => !(k.phase === from && !k.done && !k.step && p.controls.some((y) => y !== k && y.phase === to && y.code === k.code))).map((k) => (k.phase === from && !k.done && !k.step ? { ...k, phase: to, date: k.date ? inTo(k.date, true) : '' } : k)) };
+    const shift = <T extends ActPart>(q: T): T => ({ ...q, phase: to, start: inTo(q.start, false), end: inTo(q.end, true) });
+    for (const c of p.costs) {
+        const q = partOf(c, from); if (!q || milestoneProgress(p, c, from) >= 100) continue;
+        const spent = Math.min(q.amount, used(c.id)), move = r2(q.amount - spent); if (spent > 0 && !(move > 0)) continue;
+        const id = spent > 0 ? nextId(next.costs, 'M') : c.id, part: Part = { ...q, phase: to, pct: 100, amount: move, start: inTo(q.start, false), end: inTo(q.end, true), weight: null, progress: spent > 0 ? 0 : q.progress };
+        const moved = settleCost({ ...c, id, wbs: spent > 0 ? id.slice(1) : c.wbs, total: move, how: 'pct', must: spent > 0 ? false : c.must, parts: [part] });
+        next = { ...next,
+            costs: spent > 0 ? [...next.costs.map((x) => (x.id === c.id ? settleCost({ ...c, total: spent, how: 'pct', parts: [{ ...q, pct: 100, amount: spent, weight: null, progress: 100 }] }) : x)), moved] : next.costs.map((x) => (x.id === c.id ? moved : x)),
+            activities: next.activities.map((x) => (x.milestone === c.id && x.parts.some((y) => y.phase === from && y.progress < 100) ? { ...x, milestone: id, parts: x.parts.map((y) => (y.phase === from ? shift(y) : y)) } : x)),
+            items: spent > 0 ? next.items : next.items.map((i) => (i.milestone === c.id ? { ...i, parts: i.parts.map((y) => (y.phase === from ? { ...y, phase: to } : y)) } : i)) };
+    }
     return next;
 }

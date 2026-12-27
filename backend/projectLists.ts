@@ -12,7 +12,7 @@ import { LISTS, LIST_NAMES, cleanAttrs, parseList, readQuoteRule, type Entry, ty
 import { readMust, type Must } from '../src/shared/projectPlan';
 
 // ---------------------------------------------------------------------------
-// The master lists of Projects: needs, proposals, scope lines, phase reasons, cost and control milestones, activities.
+// The master lists of Projects: needs, proposals, scope lines, cost and control milestones, activities.
 //
 //   backend/projectLists/{list}.txt                       where they start, in GitHub
 //   project_lists/{list}                                  what everybody uses; MEMS Admin changes it
