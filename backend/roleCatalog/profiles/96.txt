@@ -1,973 +1,2155 @@
 =9611-001|SUP|FACI|3122-029;1321-020|9612-001;9612-002;9612-003;4321-007|~No direct reports
 O|To remove waste from homes and other facilities and put it in the bin lorry so it can be transported to a treatment and disposal facility, meeting the needs of customers and colleagues on time.
-D|Identify and repair minor damage to refuse collection equipment as well as perform routine maintenance tasks
-D|Empty community waste collection bins
-D|Collect non-hazardous or hazardous waste which is produced by industrial activities, such as paints, chemicals, industrial byproducts, and radioactive waste
-D|Collect non-hazardous waste from residential areas and homes in order to remove it from the area and transport it to a waste treatment and disposal facility
-D|Maintain records on waste collection routes, scheduling, and types and volume of waste collected
-D|Identify waste materials during collection and sorting operations in order to assess whether they need to be recycled, disposed of, or otherwise be treated
-D|Ensure proper handling, storage, management and disposal of cleaning chemicals in accordance with regulations
-S|Dispose of dangerous materials such as chemical or radioactive substances according to environmental and to health and safety regulations
-S|Report injuries, near misses and unsafe conditions linked to traffic, lifting, sharp items and infection
-S|Keep exits, lifts, lighting and fire equipment in working order
-Q|Check own work against route list and clean kerb
-Q|Inspect finished rooms and areas before release
-Q|Follow the approved method when maintaining waste collection records, and report any deviation
-V|Meet the daily target: rounds completed per day
-V|Prepare tools and materials early so that maintaining refuse collection equipment starts on time
-V|Deliver collected household and trade waste in the quantity and at the time agreed
-C|Use fuel, bags and crew hours with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Ask for the right quantity, not more, before assessing waste type
-E|Help to prevent missed bins and long trips
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for emptying community waste collection bins
-P|Work well with households, drivers and sorting staff
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn maintaining waste collection records
-N|Report pollution incidents
-N|Limit environmental impact, with attention to separate collection, litter and leaking waste
-N|Use the right dose of cleaning product and separate waste
-G|Carry the licences, permits or certificates required for collecting industrial waste
-G|Keep key, access and inspection registers
-G|Record collecting domestic waste truthfully, completely and on the same day
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for assessing waste type valid
-W|Keep knowledge current in waste and scrap products, waste management and health, safety and hygiene legislation
-K|Rounds completed per day
-K|Material and time used against the standard
-K|Work area found clean, safe and ready at inspection
+D01|Collect industrial waste|Collect non-hazardous or hazardous waste which is produced by industrial activities, such as paints, chemicals, industrial byproducts, and radioactive waste.
+D02|Maintain refuse collection equipment|Identify and repair minor damage to refuse collection equipment as well as perform routine maintenance tasks.
+D03|Assess waste type|Identify waste materials during collection and sorting operations in order to assess whether they need to be recycled, disposed of, or otherwise be treated.
+D04|Manage waste|Manage or dispose of significant amounts of waste materials and/or hazardous materials, in accordance with legislation, thereby respecting environmental and company responsibilities.
+D05|Empty community waste collection bins|Empty containers placed on public sites used for the disposal of non-hazardous waste and to transport the waste to waste treatment and disposal facilities.
+D06|Sort waste|Manually or automatically sort waste by separating it into its different elements.
+D07|Identify damage to public space|Monitor the state of public spaces and properties, such as parks, roads, public buildings, and public squares, during work activities in order to identify recent damage and assess the gravity of the damage.
+D08|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+X01|Waste management|The methods, materials and regulations used to collect, transport, treat and dispose of waste. This includes recycling and monitoring of waste disposal.
+X02|Waste and scrap products|The offered waste and scrap products, their functionalities, properties and legal and regulatory requirements.
+X03|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+X04|Waste transport legislation|Regulations and legislation concerning the safe transportation of hazardous and non-hazardous waste materials, products, and appliances.
+X05|Hazardous waste storage|The regulations and procedures surrounding the safekeeping of materials and substances which pose health and safety risks.
+X06|Pollution prevention|The processes used to prevent pollution: precautions to pollution of the environment, procedures to counter pollution and associated equipment, and possible measures to protect the environment.
+S01|Dispose of non-hazardous waste|Dispose of waste materials which pose no risk to health and safety in a manner which complies with recycling and waste management procedures except for waste incineration.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|Install recycling containers|Take care of the installation of containers for recyclable waste, such as cardboard paper, glass bottles and clothing, in the appropriate places.
+N02|Monitor civic recycling sites|Monitor sites and facilities which contain recycling points and in which individuals can dispose of domestic waste, in order to ensure safety, compliance with legislation, and that the public uses the facilities in compliance with waste regulations.
+N03|@N1
+N04|@N2
+N05|@N3
+N06|@N4
+N07|@FACI
+G01|Maintain waste collection records|Maintain records on waste collection routes, scheduling, and types and volume of waste collected.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Rounds completed per day
+K02|Material and time used against the standard
+K03|Work area found clean, safe and ready at inspection
+K04|Own results within limits for route list and clean kerb
+K05|Lower loss from missed bins and long trips in own work
+K06|Feedback from households, drivers and sorting staff
+K07|Own assessment and learning plan kept current
 =9612-001|SUP|FACI|3122-029;1321-020|9612-002;9611-001;9612-003;3257-011|~No direct reports
 O|To clean materials and remove waste, and ensure the waste and collected materials are sorted in the appropriate recycling containers, right the first time, with little waste and no harm to people.
-D|Follow and apply waste collection schedules, handed out by the organisations who collect and process the materials for recycling, in order to optimise efficiency and service
-D|Operate recycling processing equipment such as granulators, crushers and balers
-D|Maintain records and process facts and figures about type and volume of different recycling operations
-D|Avoid the mixing or contamination of materials
-D|Collect broken appliances
-D|Identify waste materials during collection and sorting operations in order to assess whether they need to be recycled, disposed of, or otherwise be treated
-D|Ensure proper handling, storage, management and disposal of cleaning chemicals in accordance with regulations
-S|Report injuries, near misses and unsafe conditions linked to needles, broken glass, dust and conveyors
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Stop work and report at once when assessing waste type cannot be done safely
-Q|Ask for clear instructions when material type and purity of bales are missing or unclear
-Q|Inspect finished rooms and areas before release
-Q|Take pride in right-first-time results when avoiding contamination
-V|Deliver sorted materials ready for reuse in the quantity and at the time agreed
-V|Prepare tools and materials early so that collecting broken appliances starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use gloves, bales and sorting hours with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Avoid damage and rework when maintaining recycling records
-E|Help to prevent mixed waste and rejected bales
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for assessing waste type
-P|Work well with collectors, buyers and supervisors
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn maintaining recycling records
-N|Dismantle broken appliances
-N|Limit environmental impact, with attention to recovered material and landfill avoided
-N|Use the right dose of cleaning product and separate waste
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Keep key, access and inspection registers
-G|Carry the licences, permits or certificates required for maintaining recycling records
-W|Keep licences and skills for maintaining recycling records valid
-W|Show new skills on the job and have them signed off
-W|Keep knowledge current in waste and scrap products, waste management and health, safety and hygiene legislation
-K|Kilos sorted per shift and purity
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Assess waste type|Identify waste materials during collection and sorting operations in order to assess whether they need to be recycled, disposed of, or otherwise be treated.
+D02|Manage waste|Manage or dispose of significant amounts of waste materials and/or hazardous materials, in accordance with legislation, thereby respecting environmental and company responsibilities.
+D03|Collect broken appliances|Collect or receive products which are no longer functional and cannot be repaired from households, organizations or collection facilities so that they can be sorted for disposal or recycling.
+D04|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+D05|Remove contaminants|Use chemicals and solvents to remove contaminants from products or surfaces.
+D06|Sort waste|Manually or automatically sort waste by separating it into its different elements.
+D07|Maintain sorting equipment|Perform routine maintenance as well as minor repairs on the equipment used for sorting waste and recyclable materials.
+D08|Monitor composting|Mix the biodegradable materials respecting the appropriate proportion and monitor the degradation process of organic waste.
+D09|Assess contamination|Analyse evidence of contamination. Advise on how to decontaminate.
+D10|Avoid contamination|Avoid the mixing or contamination of materials.
+D11|Operate forklift|Operate a forklift, a vehicle with a pronged device in front for lifting and carrying heavy loads.
+X01|Waste management|The methods, materials and regulations used to collect, transport, treat and dispose of waste. This includes recycling and monitoring of waste disposal.
+X02|Waste and scrap products|The offered waste and scrap products, their functionalities, properties and legal and regulatory requirements.
+X03|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+X04|Hazardous waste storage|The regulations and procedures surrounding the safekeeping of materials and substances which pose health and safety risks.
+X05|Electronics principles|The study of electric energy, more specifically electron, control and its prominent principles regarding integrated circuits and electrical systems.
+X06|Pollution prevention|The processes used to prevent pollution: precautions to pollution of the environment, procedures to counter pollution and associated equipment, and possible measures to protect the environment.
+S01|Dispose of non-hazardous waste|Dispose of waste materials which pose no risk to health and safety in a manner which complies with recycling and waste management procedures except for waste incineration.
+S02|Drain hazardous liquids|Drain substances which pose health and safety risks from equipment, appliances or installations in order to store the liquids according to safety guidelines and dispose or treat them as required.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|Control delivered waste|Carry out receiving controls identifying, inspecting and declaring the delivered waste.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|Operate recycling processing equipment|Operate recycling processing equipment such as granulators, crushers and balers; process and sort materials to be recycled.
+N02|Install recycling containers|Take care of the installation of containers for recyclable waste, such as cardboard paper, glass bottles and clothing, in the appropriate places.
+N03|@N1
+N04|@N2
+N05|@N3
+N06|@N4
+N07|@FACI
+G01|Ensure compliance with waste legislative regulations|Implement and monitor company procedures for the collection, transport and disposal of waste, in compliance with all regulations and legal requirements.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Kilos sorted per shift and purity
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for material type and purity of bales
+K05|Lower loss from mixed waste and rejected bales in own work
+K06|Feedback from collectors, buyers and supervisors
+K07|Own assessment and learning plan kept current
 =9612-002|SUP|FACI|3122-029;1321-020|9612-001;9612-003;9611-001;5414-001|~No direct reports
 O|To sort recyclable materials and waste from a recycling stream, and ensure no unsuitable materials wind up among the recyclable materials, right the first time, with little waste and no harm to people.
-D|Store sorted waste
-D|Sort waste
-D|Use chemicals and solvents to remove contaminants from products or surfaces
-D|Operate recycling processing equipment such as granulators, crushers and balers
-D|Communicate with waste collectors
-D|Identify waste materials during collection and sorting operations in order to assess whether they need to be recycled, disposed of, or otherwise be treated
-D|Ensure proper handling, storage, management and disposal of cleaning chemicals in accordance with regulations
-S|Dispose of dangerous materials such as chemical or radioactive substances according to environmental and to health and safety regulations
-S|Control the risks of needles, broken glass, dust and conveyors before and during the work
-S|Keep exits, lifts, lighting and fire equipment in working order
-Q|Assess contamination
-Q|Check own work against material type and purity of bales
-Q|Inspect finished rooms and areas before release
-V|Meet the daily target: kilos sorted per shift and purity
-V|Prepare tools and materials early so that storing sorted waste starts on time
-V|Deliver sorted materials ready for reuse in the quantity and at the time agreed
-C|Use gloves, bales and sorting hours with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Ask for the right quantity, not more, before assessing waste type
-E|Help to prevent mixed waste and rejected bales
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for sorting waste
-P|Work well with collectors, buyers and supervisors
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn communicating with waste collectors
-N|Manage waste
-N|Limit environmental impact, with attention to recovered material and landfill avoided
-N|Use the right dose of cleaning product and separate waste
-G|Respect private and confidential matters seen at work
-G|Keep key, access and inspection registers
-G|Record operating recycling processing equipment truthfully, completely and on the same day
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for assessing waste type valid
-W|Keep knowledge current in waste and scrap products, waste management and health, safety and hygiene legislation
-K|Kilos sorted per shift and purity
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+D01|Sort waste|Manually or automatically sort waste by separating it into its different elements.
+D02|Store sorted waste|Store waste materials, products, and appliances which have been sorted into separate categories for recycling or disposal into the appropriate containers and storage equipment or facilities.
+D03|Assess waste type|Identify waste materials during collection and sorting operations in order to assess whether they need to be recycled, disposed of, or otherwise be treated.
+D04|Manage waste|Manage or dispose of significant amounts of waste materials and/or hazardous materials, in accordance with legislation, thereby respecting environmental and company responsibilities.
+D05|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+D06|Maintain sorting equipment|Perform routine maintenance as well as minor repairs on the equipment used for sorting waste and recyclable materials.
+D07|Remove contaminants|Use chemicals and solvents to remove contaminants from products or surfaces.
+D08|Assess contamination|Analyse evidence of contamination. Advise on how to decontaminate.
+D09|Avoid contamination|Avoid the mixing or contamination of materials.
+D10|Operate forklift|Operate a forklift, a vehicle with a pronged device in front for lifting and carrying heavy loads.
+D11|Stack goods|Stack goods and manufactured products into containers. This may include anticipating the need for and utilizing additional protective materials in stacking the products.
+X01|Waste management|The methods, materials and regulations used to collect, transport, treat and dispose of waste. This includes recycling and monitoring of waste disposal.
+X02|Waste and scrap products|The offered waste and scrap products, their functionalities, properties and legal and regulatory requirements.
+X03|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+X04|Hazardous waste storage|The regulations and procedures surrounding the safekeeping of materials and substances which pose health and safety risks.
+X05|Electronics principles|The study of electric energy, more specifically electron, control and its prominent principles regarding integrated circuits and electrical systems.
+X06|Pollution prevention|The processes used to prevent pollution: precautions to pollution of the environment, procedures to counter pollution and associated equipment, and possible measures to protect the environment.
+S01|Dispose of non-hazardous waste|Dispose of waste materials which pose no risk to health and safety in a manner which complies with recycling and waste management procedures except for waste incineration.
+S02|Drain hazardous liquids|Drain substances which pose health and safety risks from equipment, appliances or installations in order to store the liquids according to safety guidelines and dispose or treat them as required.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Communicate with waste collectors|Communicate with workers who collect waste from various places and transport it to the waste treatment facilities in order to ensure optimal cooperation and efficient operation of waste treatment and disposal procedures.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|Operate recycling processing equipment|Operate recycling processing equipment such as granulators, crushers and balers; process and sort materials to be recycled.
+N02|Maintain recycling records|Maintain records and process facts and figures about type and volume of different recycling operations.
+N03|@N1
+N04|@N2
+N05|@N3
+N06|@N4
+N07|@FACI
+G01|Ensure compliance with waste legislative regulations|Implement and monitor company procedures for the collection, transport and disposal of waste, in compliance with all regulations and legal requirements.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Kilos sorted per shift and purity
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for material type and purity of bales
+K05|Lower loss from mixed waste and rejected bales in own work
+K06|Feedback from collectors, buyers and supervisors
+K07|Own assessment and learning plan kept current
 =9612-003|SUP|FACI|3122-029;1321-020|9612-002;9612-001;9611-001;5414-001|~No direct reports
 O|To sort material for reuse, right the first time, with little waste and no harm to people.
-D|Collect and sort reusable material
-D|Clean, bale and weigh
-D|Sell to recyclers
-D|Sort waste
-D|Assess waste type
-D|Communicate with waste collectors
-S|Control the risks of needles, broken glass, dust and conveyors before and during the work
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Stop work and report at once when collecting and sorting reusable material cannot be done safely
-Q|Ask for clear instructions when material type and purity of bales are missing or unclear
-Q|Inspect finished rooms and areas before release
-Q|Follow the approved method when selling to recyclers, and report any deviation
-V|Deliver sorted materials ready for reuse in the quantity and at the time agreed
-V|Prepare tools and materials early so that selling to recyclers starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use gloves, bales and sorting hours with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Ask for the right quantity, not more, before collecting and sorting reusable material
-E|Help to prevent mixed waste and rejected bales
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for collecting and sorting reusable material
-P|Work well with collectors, buyers and supervisors
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn selling to recyclers
-N|Limit environmental impact, with attention to recovered material and landfill avoided
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after collecting and sorting reusable material
-G|Carry the licences, permits or certificates required for collecting and sorting reusable material
-G|Keep key, access and inspection registers
-G|Record selling to recyclers truthfully, completely and on the same day
-W|Take short courses that open the way to a senior or lead role
-W|Keep licences and skills for selling to recyclers valid
-K|Kilos sorted per shift and purity
-K|Rework, damage or complaints linked to collecting and sorting reusable material
-K|Attendance and support to the team
+D01|Collect and sort reusable material
+D02|Clean, bale and weigh
+D03|Sell to recyclers
+D04|Operate forklifts, pallet jacks, power lifts, or front-end loaders|The aim is to load bales, bundles, or other heavy items onto trucks for shipping to smelters or other recycled materials processing facilities.
+D05|Sort metals to separate high-grade metals|Examples are copper, brass, and aluminium, for recycling.
+D06|Extract chemicals from discarded appliances|Examples are air conditioners or refrigerators, using specialized machinery, such as refrigerant recovery equipment.
+D07|Deposit recoverable materials into chutes or place materials
+D08|Operate processing equipment|Examples are fiber-sorters and grinders, to sort, crush, or grind recyclable materials.
+X01|Waste and scrap products|The offered waste and scrap products, their functionalities, properties and legal and regulatory requirements.
+X02|Waste management|The methods, materials and regulations used to collect, transport, treat and dispose of waste. This includes recycling and monitoring of waste disposal.
+X03|Hazardous waste storage|The regulations and procedures surrounding the safekeeping of materials and substances which pose health and safety risks.
+X04|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+X05|Pollution prevention|The processes used to prevent pollution: precautions to pollution of the environment, procedures to counter pollution and associated equipment, and possible measures to protect the environment.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|Sort materials, such as metals, glass, wood, paper or plastics, into appropriate containers for recycling
+N02|Clean recycling yard by sweeping, raking, picking up broken glass and loose paper debris, or moving barrels and bins
+N03|Clean, inspect, or lubricate recyclable collection equipment or perform routine maintenance or minor repairs on recycling equipment|Examples are star gears, finger sorters, destoners, belts, and grinders.
+N04|Operate balers to compress recyclable materials into bundles or bales
+N05|Clean materials, such as metals, according to recycling requirements
+N06|@N1
+N07|@N2
+N08|@N3
+N09|@N4
+N10|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Kilos sorted per shift and purity
+K02|Rework, damage or complaints linked to collecting and sorting reusable material
+K03|Attendance and support to the team
+K04|Own results within limits for material type and purity of bales
+K05|Lower loss from mixed waste and rejected bales in own work
+K06|Feedback from collectors, buyers and supervisors
+K07|Own assessment and learning plan kept current
 =9613-001|SUP|FACI|3122-029;1321-020|9612-001;9611-001;9112-006;5414-001|~No direct reports
 O|To operate sweeping equipment and machinery to remove waste, leaves or debris from streets, keeping people safe and the next step of the work supplied.
-D|Use and adjust accordingly mechanical equipment such as vacuums, guards, sprayer or water hoses used to eliminate street debris
-D|Monitor sweeper to ensure a good operating condition by checking fuel levels, air pressure, and hydraulic systems
-D|Perform cleaning activities of objects or equipment in the public domain, on streets or other public places, used for various purposes
-D|Perform cleaning routines after equipment use
-D|Use vacuum machinery to collect and remove waste or leaves in urban areas
-D|Clean and preserve the equipment and material used for cleaning purposes in a proper state
-D|Clean public areas
-S|Disinfect surfaces
-S|Control the risks of traffic, dust, sun and sharp waste before and during the work
-S|Keep exits, lifts, lighting and fire equipment in working order
-Q|Maintain personal hygiene standards when cleaning
-Q|Check own work against route plan and clean gutters
-Q|Inspect finished rooms and areas before release
-V|Deliver clean streets, squares and drains in the quantity and at the time agreed
-V|Prepare tools and materials early so that vacuuming street debris starts on time
-V|Meet the daily target: metres swept per shift
-C|Use brooms, bags and labour with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Avoid damage and rework when cleaning public furniture
-E|Help to prevent repeat sweeping and blocked drains
-E|Plan rounds so that supplies and tools are at hand
-E|Keep the workplace sorted, clean and ready for maintaining cleaning equipment
-P|Supervise the clean-up and maintenance of a specific site in order to ensure it is fit for purpose
-P|Work well with residents, traders and waste collectors
-P|Respect the privacy and property of occupants
-N|Empty community waste collection bins
-N|Establish and outline the routes which would ensure efficient and fast waste collection in the designated area
-N|Limit environmental impact, with attention to dust, litter in drains and leaf composting
-N|Use the right dose of cleaning product and separate waste
-G|Carry the licences, permits or certificates required for maintaining cleaning equipment
-G|Keep key, access and inspection registers
-G|Record operating mechanical street sweeping equipment truthfully, completely and on the same day
-W|Learn new tools and methods used in the trade
-W|Keep licences and skills for cleaning public furniture valid
-W|Keep knowledge current in safe street sweeping procedures in traffic, discharge of collected waste and cleaning industry health and safety measures
-K|Metres swept per shift
-K|Rework, damage or complaints linked to cleaning equipment
-K|Attendance and support to the team
+D01|Operate mechanical street sweeping equipment|Use and adjust accordingly mechanical equipment such as vacuums, guards, sprayer or water hoses used to eliminate street debris.
+D02|Maintain street sweeping machine|Monitor sweeper to ensure a good operating condition by checking fuel levels, air pressure, and hydraulic systems.
+D03|Vacuum street debris|Use vacuum machinery to collect and remove waste or leaves in urban areas.
+D04|Clean equipment|Perform cleaning routines after equipment use.
+D05|Maintain cleaning equipment|Clean and preserve the equipment and material used for cleaning purposes in a proper state.
+D06|Empty community waste collection bins|Empty containers placed on public sites used for the disposal of non-hazardous waste and to transport the waste to waste treatment and disposal facilities.
+D07|Clean public furniture|Perform cleaning activities of objects or equipment in the public domain, on streets or other public places, used for various purposes.
+D08|Establish waste collection routes|Establish and outline the routes which would ensure efficient and fast waste collection in the designated area.
+D09|Manage waste rock|Move the collected debris and waste to the designated collection point and dispose it according to legal and organizational requirements.
+D10|Perform ground maintenance activities|Clean building grounds of rubbish, glass or any other trash, mow grass or trim bushes.
+D11|Carry out pressure washing activities|Use high pressure equipment in order to clean areas, surfaces and materials.
+D12|Clear out drains|Remove organic materials and other debris from pipes, usually using a snake, a long device that is pushed down the pipes.
+D13|Disinfect surfaces|Apply the correct cleaning procedures, taking into account safe handling of disinfectants, to remove contaminants, pollutants, and bacterial risks, from various surfaces, such as buildings exteriors, vehicles, and roads.
+D14|Supervise site maintenance|Supervise the clean-up and maintenance of a specific site in order to ensure it is fit for purpose.
+D15|Perform outdoor cleaning activities|Adapt the cleaning working methods and procedures to the environmental conditions and adapt to weather conditions such as rain, strong wind or snow, when this affects the performance of the equipment or machinery that is being used.
+D16|Work in outdoor conditions|Can cope with the different climate conditions such as heat, rain, cold or in strong wind.
+X01|Safe street sweeping procedures in traffic|Practices related to sweeping streets in traffic in a safely manner, respecting traffic rules and stationary places.
+X02|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X03|Local geography|The range of physical and geographical properties and descriptions of a local area, by street names and not only.
+X04|Discharge of collected waste|The procedures to be followed to discharge the collected waste safely and in the designated place for doing this. Waste incineration treatments are excluded.
+X05|Waste management|The methods, materials and regulations used to collect, transport, treat and dispose of waste. This includes recycling and monitoring of waste disposal.
+X06|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X07|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+S01|Perform emergency street clean ups|Respond appropriately to emergency cases for cleaning streets after accidents, manifestations or heavy snow fall.
+S02|Maintain a safe, hygienic and secure working environment|Preserve health, hygiene, safety and security in the workplace in accordance with relevant regulations.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|Follow work schedule|Manage the sequence of activities in order to deliver completed work on agreed deadlines by following a work schedule.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Communicate with waste treatment facilities|Communicate with facilities dealing with the treatment of hazardous or non-hazardous waste in order to ensure efficient cooperation in the organization of waste treatment procedures.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|Ensure compliance with waste legislative regulations|Implement and monitor company procedures for the collection, transport and disposal of waste, in compliance with all regulations and legal requirements.
+G02|Maintain waste collection records|Maintain records on waste collection routes, scheduling, and types and volume of waste collected.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Metres swept per shift
+K02|Rework, damage or complaints linked to cleaning equipment
+K03|Attendance and support to the team
+K04|Own results within limits for route plan and clean gutters
+K05|Lower loss from repeat sweeping and blocked drains in own work
+K06|Feedback from residents, traders and waste collectors
+K07|Own assessment and learning plan kept current
 =9621-001|SUP|ADMI|~Building or office supervisor;3341-007|9621-002;9621-004;9621-003;4311-003|~No direct reports
 O|To welcome guests to a hospitality establishment and provide additional services related to assistance with luggage, guests' safety whilst ensuring security, right the first time, with little waste and no harm to people.
-D|Guarantee the security of guests and the premises by monitoring the different hotel zones
-D|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner
-D|Take orders and follow requests on behalf of a client, such as go shopping or pick up dry cleaning
-D|Park guest's vehicle
-D|Check the personal information of clients and make sure they are not on any blacklist or registered for any severe offences
-D|Welcome guests in a friendly manner in a certain place
-D|Assist clients with special needs
-S|Detect drug abuse
-S|Report injuries, near misses and unsafe conditions linked to traffic, stairs and lifting
-S|Report faulty sockets, blocked exits and poor lighting
-Q|Ask for clear instructions when right person, signature and care are missing or unclear
-Q|Proofread names, dates and figures before sending
-Q|Follow the approved method when ensuring hotel security, and report any deviation
-V|Deliver delivered messages, parcels and luggage in the quantity and at the time agreed
-V|Prepare tools and materials early so that running errands on behalf of customers starts on time
-V|Meet the daily target: deliveries completed the same day
-C|Use transport fares and lost items with care and account for what is used
-C|Order supplies against real use and compare prices
-C|Ask for the right quantity, not more, before providing tourism related information
-E|Help to prevent wrong address and waiting
-E|Keep shared folders, forms and calendars simple and current
-E|Keep the workplace sorted, clean and ready for parking guest's vehicle
-P|Work well with staff, guests and visitors
-P|Answer requests politely, even when the answer is no
-P|Help colleagues with providing tourism related information when their load is high
-N|Limit environmental impact, with attention to walking, shared trips and packaging
-N|Reduce printing and reuse office supplies
-N|Sort, store and dispose of waste as instructed after parking guest's vehicle
-G|Carry the licences, permits or certificates required for greeting guests
-G|Lock away confidential papers and screens when leaving the desk
-G|Record ensuring hotel security truthfully, completely and on the same day
-W|Take short courses that open the way to a senior or lead role
-W|Keep licences and skills for running errands on behalf of customers valid
-K|Deliveries completed the same day
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Park guest's vehicle|Line up guests' vehicles safely and efficiently and retrieve the vehicle at the end of their stay.
+D02|Greet guests|Welcome guests in a friendly manner in a certain place.
+D03|Detect drug abuse|Identify people under excessive use of alcohol and drugs inside a facility, effectively deal with these people and supervise customers own safety while applying relevant regulations.
+D04|Provide door security|Spot and monitor individuals or groups of people at the door who intend to enter the premises unlawfully or have potential for causing threats.
+D05|Handle guest luggage|Manage, pack, unpack and store guest luggage on request.
+D06|Provide tourism related information|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner.
+D07|Ensure hotel security|Guarantee the security of guests and the premises by monitoring the different hotel zones.
+D08|Clarify guests' accommodation facilities and demonstrate and show how to use them
+X01|Contract law|The field of legal principles that govern written agreements between parties concerning the exchange of goods or services, including contractual obligations and termination.
+X02|Tourism market|The study of the tourism market on a international, regional and local level and considering worldwide tourist destinations.
+X03|Unstructured data|The information that is not arranged in a pre-defined manner or does not have a pre-defined data model and is difficult to understand and find patterns in without using techniques such as data mining.
+X04|Data quality assessment|The process of revealing data issues using ​quality indicators, measures and metrics in order to plan data cleansing and data enrichment strategies according to data quality criteria.
+X05|Animal transport regulations|The legal requirements relating to safe and efficient transport of animals.
+S01|Comply with food safety and hygiene|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Handle delivered packages|Administer delivered packages and ensure that they reach their destination on time.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain customer service|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way. Help customers or participants feel at ease and support special requirements.
+B02|Screen clients|Check the personal information of clients and make sure they are not on any blacklist or registered for any severe offences.
+B03|Assist clients with special needs|Aid clients with special needs following relevant guidelines and special standards. Recognize their needs and accurately respond to them if needed.
+B04|@B1
+B05|@B2
+B06|@B3
+B07|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Deliveries completed the same day
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for right person, signature and care
+K05|Lower loss from wrong address and waiting in own work
+K06|Feedback from staff, guests and visitors
+K07|Own assessment and learning plan kept current
 =9621-002|SUP|ADMI|~Building or office supervisor;1219-002|9621-004;9621-001;9621-003;3512-005|~No direct reports
 O|To welcome guests to accommodation facilities, help them carry their luggage and provide services such as occasional cleaning, keeping people safe and the next step of the work supplied.
-D|Manage, pack, unpack and store guest luggage on request
-D|Clarify guests' accommodation facilities and demonstrate and show how to use them
-D|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner
-D|Ensure proper handling, storage, management and disposal of cleaning chemicals in accordance with regulations
-D|Welcome guests in a friendly manner in a certain place
-D|Administer delivered packages and ensure that they reach their destination on time
-D|Assist clients with special needs
-S|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products
-S|Report injuries, near misses and unsafe conditions linked to traffic, stairs and lifting
-S|Report faulty sockets, blocked exits and poor lighting
-Q|Help guests and visitors with their check-in and show them their accommodation
-Q|Check own work against right person, signature and care
-Q|Proofread names, dates and figures before sending
-V|Deliver delivered messages, parcels and luggage in the quantity and at the time agreed
-V|Prepare tools and materials early so that explaining features in accommodation venue starts on time
-V|Meet the daily target: deliveries completed the same day
-C|Use transport fares and lost items with care and account for what is used
-C|Order supplies against real use and compare prices
-C|Avoid damage and rework when handling delivered packages
-E|Help to prevent wrong address and waiting
-E|Keep shared folders, forms and calendars simple and current
-E|Keep the workplace sorted, clean and ready for providing tourism related information
-P|Work well with staff, guests and visitors
-P|Answer requests politely, even when the answer is no
-P|Help colleagues with handling guest luggage when their load is high
-N|Limit environmental impact, with attention to walking, shared trips and packaging
-N|Reduce printing and reuse office supplies
-N|Sort, store and dispose of waste as instructed after providing tourism related information
-G|Record handling chemical cleaning agents truthfully, completely and on the same day
-G|Lock away confidential papers and screens when leaving the desk
-G|Carry the licences, permits or certificates required for handling guest luggage
-W|Keep licences and skills for handling guest luggage valid
-W|Show new skills on the job and have them signed off
-K|Deliveries completed the same day
-K|Rework, damage or complaints linked to providing tourism related information
-K|Attendance and support to the team
+D01|Handle guest luggage|Manage, pack, unpack and store guest luggage on request.
+D02|Greet guests|Welcome guests in a friendly manner in a certain place.
+D03|Take room service orders|Accept room service orders and redirect them to the responsible employees.
+D04|Provide door security|Spot and monitor individuals or groups of people at the door who intend to enter the premises unlawfully or have potential for causing threats.
+D05|Park guest's vehicle|Line up guests' vehicles safely and efficiently and retrieve the vehicle at the end of their stay.
+D06|Explain features in accommodation venue|Clarify guests' accommodation facilities and demonstrate and show how to use them.
+D07|Provide tourism related information|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner.
+D08|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+D09|Detect drug abuse|Identify people under excessive use of alcohol and drugs inside a facility, effectively deal with these people and supervise customers own safety while applying relevant regulations.
+D10|Clean public areas|Disinfect the areas to which the public has access.
+D11|Assist at check-in|Help guests and visitors with their check-in and show them their accommodation.
+X01|Geographic areas|The detailed knowledge of a geographical area where different organizations carry out operations.
+X02|Data protection|The principles, ethical issues, regulations and protocols of data protection.
+X03|Road traffic laws|The rule governing the circulation of vehicles, such as national traffic codes and the rules of the road.
+X04|Contract law|The field of legal principles that govern written agreements between parties concerning the exchange of goods or services, including contractual obligations and termination.
+X05|Tourism market|The study of the tourism market on a international, regional and local level and considering worldwide tourist destinations.
+S01|Comply with food safety and hygiene|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Handle delivered packages|Administer delivered packages and ensure that they reach their destination on time.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain customer service|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way. Help customers or participants feel at ease and support special requirements.
+B02|Assist clients with special needs|Aid clients with special needs following relevant guidelines and special standards. Recognize their needs and accurately respond to them if needed.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Deliveries completed the same day
+K02|Rework, damage or complaints linked to providing tourism related information
+K03|Attendance and support to the team
+K04|Own results within limits for right person, signature and care
+K05|Lower loss from wrong address and waiting in own work
+K06|Feedback from staff, guests and visitors
+K07|Own assessment and learning plan kept current
 =9621-003|SUP|ADMI|~Building or office supervisor;3341-007|9621-004;9629-009;9621-002;4311-003|~No direct reports
 O|To carry documents and small goods, right the first time, with little waste and no harm to people.
-D|Carry documents and small goods
-D|Get signatures and receipts
-D|Do bank and post errands
-D|Assist clients with special needs
-D|Greet guests
-D|Comply with food safety and hygiene
-S|Report injuries, near misses and unsafe conditions linked to traffic, stairs and lifting
-S|Report faulty sockets, blocked exits and poor lighting
-S|Check tools, workplace and protective equipment before getting signatures and receipts
-Q|Ask for clear instructions when right person, signature and care are missing or unclear
-Q|Proofread names, dates and figures before sending
-Q|Follow the approved method when getting signatures and receipts, and report any deviation
-V|Deliver delivered messages, parcels and luggage in the quantity and at the time agreed
-V|Prepare tools and materials early so that carrying documents and small goods starts on time
-V|Meet the daily target: deliveries completed the same day
-C|Use transport fares and lost items with care and account for what is used
-C|Order supplies against real use and compare prices
-C|Ask for the right quantity, not more, before doing bank
-E|Help to prevent wrong address and waiting
-E|Keep shared folders, forms and calendars simple and current
-E|Suggest small improvements to doing bank and try them with the team
-P|Work well with staff, guests and visitors
-P|Answer requests politely, even when the answer is no
-P|Help colleagues with doing bank when their load is high
-N|Limit environmental impact, with attention to walking, shared trips and packaging
-N|Reduce printing and reuse office supplies
-N|Sort, store and dispose of waste as instructed after getting signatures and receipts
-G|Record doing bank truthfully, completely and on the same day
-G|Lock away confidential papers and screens when leaving the desk
-G|Carry the licences, permits or certificates required for doing bank
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for carrying documents and small goods valid
-K|Deliveries completed the same day
-K|Instructions and records followed when checked
-K|Useful improvement ideas put into practice
+D01|Carry documents and small goods
+D02|Get signatures and receipts
+D03|Do bank and post errands
+D04|Deliver and pick up medical records, lab specimens, and medications|The aim is to and from hospitals and other medical facilities.
+D05|Walk, ride bicycles, drive vehicles, or use public conveyances|The aim is to reach destinations to deliver messages or materials.
+D06|Load vehicles with listed goods|Ensure goods are loaded correctly and taking precautions with hazardous goods.
+D07|Receive messages or materials|The aim is to be delivered, and information on recipients, such as names, addresses, telephone numbers, and delivery instructions, communicated via telephone, two-way radio, or in person.
+D08|Deliver messages and items|Examples are newspapers, documents, and packages, between establishment departments and to other establishments and private homes.
+D09|Obtain signatures and payments, or arrange for recipients to make payments
+D10|Open, sort, and distribute incoming mail
+D11|Perform general office or clerical work|Examples are filing materials, operating duplicating machines, or running errands.
+X01|Data protection|The principles, ethical issues, regulations and protocols of data protection.
+X02|Geographic areas|The detailed knowledge of a geographical area where different organizations carry out operations.
+X03|Road traffic laws|The rule governing the circulation of vehicles, such as national traffic codes and the rules of the road.
+X04|Document sharing procedures|The internal procedures concerning the circulation of documents in large organizations.
+X05|Access to documents regulations|The principles on public access to documents and the applicable regulatory framework, such as Regulation (EC) no 1049/2001 or the different provision applicable at national level.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Unload and sort items collected along delivery routes
+V02|Perform routine maintenance on delivery vehicles|Examples are monitoring fluid levels and replenishing fuel.
+V03|Check with home offices after completed deliveries|The aim is to confirm deliveries and collections and to receive instructions for other deliveries.
+V04|@V1
+V05|@V2
+V06|@V3
+V07|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|Plan and follow the most efficient routes for delivering goods
+E02|@E1
+E03|@E2
+E04|@E3
+E05|@E4
+E06|@ADMI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Deliveries completed the same day
+K02|Instructions and records followed when checked
+K03|Useful improvement ideas put into practice
+K04|Own results within limits for right person, signature and care
+K05|Lower loss from wrong address and waiting in own work
+K06|Feedback from staff, guests and visitors
+K07|Own assessment and learning plan kept current
 =9621-004|SUP|ADMI|~Building or office supervisor;3341-007|9621-002;9621-003;9621-001;4311-003|~No direct reports
 O|To carry luggage and loads, to the agreed standard, quantity and time.
-D|Carry luggage and loads
-D|Guide guests to rooms or vehicles
-D|Take care of trolleys
-D|Handle guest luggage
-D|Greet guests
-D|Assist clients with special needs
-S|Control the risks of traffic, stairs and lifting before and during the work
-S|Report faulty sockets, blocked exits and poor lighting
-S|Check tools, workplace and protective equipment before guiding guests to rooms or vehicles
-Q|Check own work against right person, signature and care
-Q|Proofread names, dates and figures before sending
-Q|Take pride in right-first-time results when taking care of trolleys
-V|Deliver delivered messages, parcels and luggage in the quantity and at the time agreed
-V|Prepare tools and materials early so that carrying luggage and loads starts on time
-V|Meet the daily target: deliveries completed the same day
-C|Use transport fares and lost items with care and account for what is used
-C|Order supplies against real use and compare prices
-C|Avoid damage and rework when guiding guests to rooms or vehicles
-E|Help to prevent wrong address and waiting
-E|Keep shared folders, forms and calendars simple and current
-E|Suggest small improvements to taking care of trolleys and try them with the team
-P|Work well with staff, guests and visitors
-P|Answer requests politely, even when the answer is no
-P|Help colleagues with taking care of trolleys when their load is high
-N|Limit environmental impact, with attention to walking, shared trips and packaging
-N|Reduce printing and reuse office supplies
-N|Sort, store and dispose of waste as instructed after guiding guests to rooms or vehicles
-G|Respect private and confidential matters seen at work
-G|Lock away confidential papers and screens when leaving the desk
-G|Record guiding guests to rooms or vehicles truthfully, completely and on the same day
-W|Take short courses that open the way to a senior or lead role
-W|Keep licences and skills for carrying luggage and loads valid
-K|Deliveries completed the same day
-K|Injuries and unsafe acts: none, with near misses reported
-K|Rework, damage or complaints linked to taking care of trolleys
+D01|Carry luggage and loads
+D02|Guide guests to rooms or vehicles
+D03|Take care of trolleys
+D04|Receive and mark baggage by completing and attaching claim checks
+D05|Greet incoming guests and escort them to their rooms
+D06|Transport guests about premises and local areas, or arrange for transportation
+D07|Maintain clean lobbies or entrance areas for travellers or guests
+D08|Transfer luggage, trunks, and packages|The aim is to and from rooms, loading areas, vehicles, or transportation terminals, by hand or using baggage carts.
+D09|Explain the operation of room features|Examples are locks, ventilation systems, and televisions.
+D10|Assist travellers and guests with disabilities
+D11|Pick up and return items for laundry and valet service
+D12|Compute and complete charge slips|Compute and complete charge slips for services rendered and maintain records.
+D13|Page guests in hotel lobbies, dining rooms, or other areas
+D14|Complete baggage insurance forms
+D15|Arrange for shipments of baggage, express mail, and parcels|This is done by providing weighing and billing services.
+X01|Legal department processes|The different processes, duties, jargon, role in an organization, and other specificities of the legal department within an organization such as patents, legal cases, and legal compliance.
+X02|Company policies|The set of rules that govern the activity of a company.
+X03|Accounting department processes|The different processes, duties, jargon, role in an organization, and other specificities of the accounting department within an organization such as bookkeeping, invoices, recording, and taxing.
+X04|Financial department processes|The different processes, duties, jargon, role in an organization, and other specificities of the financial department within an organization. Understanding of financial statements, investments, disclosing policies, etc.
+X05|Management department processes|The different processes, duties, jargon, role in an organization, and other specificities of the management and strategy department within an organization such as strategic processes and general management of the organization.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Deliver messages and room service orders, and run errands for guests
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Act as part of the security team at transportation terminals, hotels, or similar establishments
+P02|Set up conference rooms, display tables, racks, or shelves, and arrange merchandise displays for sales personnel
+P03|@P1
+P04|@P2
+P05|@P3
+P06|@P4
+P07|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Deliveries completed the same day
+K02|Injuries and unsafe acts: none, with near misses reported
+K03|Rework, damage or complaints linked to taking care of trolleys
+K04|Own results within limits for right person, signature and care
+K05|Lower loss from wrong address and waiting in own work
+K06|Feedback from staff, guests and visitors
+K07|Own assessment and learning plan kept current
 =9622-001|SUP|FACI|~Building or office supervisor;1219-002|9622-002;9112-002;3257-011;4321-007|~No direct reports
 O|To perform various maintenance and repair activities for buildings, grounds and other facilities, to the agreed standard, quantity and time.
-D|Use damp proofing treatment and repairs to eliminate such problems which can damage the structure of walls or furniture, wallpaper, plaster and paintwork
-D|Calculate material and labour costs of repair operations
-D|Read and understand the technical specifications describing the characteristics and functionality mode of a product, component or machine, usually provided by the manufacturer
-D|Use tools found in a traditional toolbox, such as hammer, plier, screwdriver, and wrench
-D|Use power tools correctly and keep them in safe condition
-D|Keep the working area and equipment clean and orderly
-D|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way
-S|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground
-S|Control the risks of ladders, hand tools and electricity before and during the work
-S|Keep exits, lifts, lighting and fire equipment in working order
-Q|Use different measurement instruments depending on the property to be measured
-Q|Check own work against neat repair and client approval
-Q|Inspect finished rooms and areas before release
-V|Meet the daily target: jobs finished the same day
-V|Prepare tools and materials early so that using power tools starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use materials and trips to the shop with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Ask for the right quantity, not more, before using traditional toolbox tools
-E|Help to prevent missing tools and return visits
-E|Plan rounds so that supplies and tools are at hand
-E|Suggest small improvements to managing buildings' damp problems and try them with the team
-P|Work well with occupants, building managers and tradespeople
-P|Respect the privacy and property of occupants
-P|Help new colleagues to learn reading technical datasheet
-N|Limit environmental impact, with attention to reuse of materials and paint waste
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after maintaining work area cleanliness
-G|Keep written records of all repairs and maintenance interventions undertaken, including information on the parts and materials used, etc.
-G|Respect private and confidential matters seen at work
-G|Keep key, access and inspection registers
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for using traditional toolbox tools valid
-W|Keep knowledge current in carpentry, ventilation systems and building construction principles
-K|Jobs finished the same day
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Read technical datasheet|Read and understand the technical specifications describing the characteristics and functionality mode of a product, component or machine, usually provided by the manufacturer.
+D02|Use traditional toolbox tools|Use tools found in a traditional toolbox, such as hammer, plier, screwdriver, and wrench. Observe safety precautions while operating these instruments.
+D03|Use power tools|Operate power driven pumps. Use hand tools or power tools. Use vehicle repair tools or safety equipment.
+D04|Maintain work area cleanliness|Keep the working area and equipment clean and orderly.
+D05|Use measurement instruments|Use different measurement instruments depending on the property to be measured. Utilize various instruments to measure length, area, volume, speed, energy, force, and others.
+D06|Perform ground maintenance activities|Clean building grounds of rubbish, glass or any other trash, mow grass or trim bushes.
+D07|Repair furniture parts|Repair locks, pegs, braces, frames or other parts of furniture.
+D08|Repair ventilation equipment|Inspect the ventilation system to detect damage, clean out the air vents, replace heating filters and schedule further maintenance or repairs.
+D09|Perform maintenance on fire alarm systems|Monitor the fire alarm system in the building and maintain emergency lights and smoke detectors by performing regular testing.
+D10|Repair plumbing systems|Perform maintenance and repairs of pipes and drains designed for the distribution of water in public and private buildings.
+D11|Repair household appliances|Following the manufacturer's blueprints, perform parts replacement or repair of household devices such as stoves, boilers, washing machines, refrigerators and dish washers.
+X01|Building construction principles|The component elements and principles of building construction such as types of wall construction and foundations, defects in walls and roofs and ways to address such defects.
+X02|Carpentry|Construction methods related to timber items, such as construction of roofs, floors and timber framed buildings and other related products such as doors or skirting boards.
+X03|Ventilation systems|The types of mechanical ventilation systems that permits the exchange and circulation of air.
+X04|Domestic heating systems|The modern and traditional heating systems alimented by gas, wood, oil, biomass, solar power and other renewable energy sources and their energy saving principles.
+X05|Electrical wiring plans|Pictorial representation of an electrical circuit. It shows the components of the circuit as simplified shapes, and the power and signal connections between the devices.
+X06|Fire safety regulations|The legal rules to be applied for fire safety and fire prevention in a facility.
+X07|Energy conservation|The practice of reducing energy consumption and using fewer energy services. As a sustainable process, energy conservation is done by replacing used energy with alternative sources, using more efficient energy products, or refraining from particular energy products or services to conserve it.
+S01|Select hazard control|Perform appropriate selection of hazard control measures and risk management.
+S02|Follow safety procedures when working at heights|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground. Prevent endangering people working under these structures and avoid falls from ladders, mobile scaffolding, fixed working bridges, single person lifts etc.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Calculate costs of repair operations|Calculate material and labour costs of repair operations. Understand appropriate computer programmes.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@FACI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|Manage buildings' damp problems|Use damp proofing treatment and repairs to eliminate such problems which can damage the structure of walls or furniture, wallpaper, plaster and paintwork.
+R02|Identify condensation problems|Assess the building's situation and look for signs of condensation, damp or mould and inform landlords or residents on methods to tackle and prevent their escalation.
+R03|@R1
+R04|@R2
+R05|@R3
+R06|@R4
+B01|Maintain customer service|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way. Help customers or participants feel at ease and support special requirements.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|Maintain records of maintenance interventions|Keep written records of all repairs and maintenance interventions undertaken, including information on the parts and materials used, etc.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Jobs finished the same day
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for neat repair and client approval
+K05|Lower loss from missing tools and return visits in own work
+K06|Feedback from occupants, building managers and tradespeople
+K07|Own assessment and learning plan kept current
 =9622-002|SUP|FACI|~Building or office supervisor;1219-002|9622-001;4321-007;5414-001|~No direct reports
 O|To do small repairs and simple jobs, to the agreed standard, quantity and time.
-D|Repair doors, taps and furniture
-D|Paint and clean small areas
-D|Fetch materials and tidy up
-D|Maintain work area cleanliness
-D|Use measurement instruments
-D|Use power tools correctly and keep them in safe condition
-S|Report injuries, near misses and unsafe conditions linked to ladders, hand tools and electricity
-S|Keep exits, lifts, lighting and fire equipment in working order
-S|Stop work and report at once when repairing doors, taps and furniture cannot be done safely
-Q|Ask for clear instructions when neat repair and client approval are missing or unclear
-Q|Inspect finished rooms and areas before release
-Q|Follow the approved method when repairing doors, taps and furniture, and report any deviation
-V|Meet the daily target: jobs finished the same day
-V|Prepare tools and materials early so that fetching materials and tidy up starts on time
-V|Deliver small repairs and simple jobs in the quantity and at the time agreed
-C|Use materials and trips to the shop with care and account for what is used
-C|Detect water leaks, lights left on and repeated small repairs
-C|Ask for the right quantity, not more, before painting and cleaning small areas
-E|Help to prevent missing tools and return visits
-E|Plan rounds so that supplies and tools are at hand
-E|Suggest small improvements to painting and cleaning small areas and try them with the team
-P|Work well with occupants, building managers and tradespeople
-P|Respect the privacy and property of occupants
-P|Help colleagues with painting and cleaning small areas when their load is high
-N|Limit environmental impact, with attention to reuse of materials and paint waste
-N|Use the right dose of cleaning product and separate waste
-N|Sort, store and dispose of waste as instructed after repairing doors, taps and furniture
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Keep key, access and inspection registers
-G|Record repairing doors, taps and furniture truthfully, completely and on the same day
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for fetching materials and tidy up valid
-K|Jobs finished the same day
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Repair doors, taps and furniture
+D02|Paint and clean small areas
+D03|Fetch materials and tidy up
+D04|Perform routine maintenance|Examples are inspecting drives, motors, or belts, checking fluid levels, replacing filters, or doing other preventive maintenance actions.
+D05|Inspect, operate, or test machinery or equipment|The aim is to diagnose machine malfunctions.
+D06|Adjust functional parts of devices or control instruments|Use hand tools, levels, plumb bobs, or straightedges.
+D07|Repair machines, equipment, or structures|Use tools such as hammers, hoists, saws, drills, wrenches, or equipment such as precision measuring instruments or electrical or electronic testing devices.
+D08|Diagnose mechanical problems and determine how|The aim is to correct them, checking blueprints, repair manuals, or parts catalogs, as necessary.
+D09|Design new equipment to aid|Design new equipment to aid in the repair or maintenance of machines, mechanical equipment, or building structures.
+D10|Assemble, install, or repair wiring, electrical or electronic components, pipe systems, plumbing, machinery, or equipment
+D11|Clean or lubricate shafts, bearings, gears, or other parts of machinery
+D12|Align and balance new equipment after installation
+D13|Maintain or repair specialized equipment or machinery located|Maintain or repair specialized equipment or machinery located in cafeterias, laundries, hospitals, stores, offices, or factories.
+D14|Dismantle machines, equipment, or devices|The aim is to access and remove defective parts, using hoists, cranes, hand tools, or power tools.
+D15|Plan and lay out repair work|Use diagrams, drawings, blueprints, maintenance manuals, or schematic diagrams.
+D16|Set up and operate machine tools|The aim is to repair or fabricate machine parts, jigs, fixtures, or tools.
+X01|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X02|Carpentry|Construction methods related to timber items, such as construction of roofs, floors and timber framed buildings and other related products such as doors or skirting boards.
+X03|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X04|Furniture care products|The products used to clean and maintain the quality of furniture in the cleaning process such as furniture cleaners, wax, polish or oil.
+X05|Cleaning products|The ingredients used in the development of cleaning products, their properties and risks.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@FACI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@FACI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Order parts, supplies, or equipment from catalogs or suppliers
+C02|Record type and cost of maintenance or repair work
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@FACI
+E01|Install equipment to improve the energy or operational efficiency of residential or commercial buildings
+E02|@E1
+E03|@E2
+E04|@E3
+E05|@E4
+E06|@FACI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Train or manage maintenance personnel or subcontractors
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@FACI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@FACI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@FACI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Jobs finished the same day
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for neat repair and client approval
+K05|Lower loss from missing tools and return visits in own work
+K06|Feedback from occupants, building managers and tradespeople
+K07|Own assessment and learning plan kept current
 =9623-001|SUP|UTIL|~Route supervisor;1321-029|9624-001;9623-002;3111-015;3122-012|~No direct reports
 O|To visit residential and business or industrial buildings and facilities in order to note down the readings of the meters which measure gas, water, electricity and other utility uses, serving customers, billing staff and technicians reliably and with respect.
-D|Interpret the measuring instruments which measure the consumption and reception of electricity in a facility or residence, record the results in a correct manner
-D|Read gas measuring meter, recording the relevant information such as the amounts of gas dispensed and received
-D|Monitor utility measuring instruments, in order to assess whether the readings are accurate, and to identify damage and need for repairs and maintenance
-D|Report utility meter readings
-D|Examine connections to detect if meters of connections are unauthorised or illegally tampered
-D|Recognise signs of corrosion
-S|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety
-S|Control the risks of dogs, traffic, robbery and lifting before and during the work
-S|Follow switching, pressure and chemical handling rules without exception
-Q|Ask for clear instructions when right reading, photo and cash count are missing or unclear
-Q|Keep supply within limits for pressure, temperature and purity
-Q|Take pride in right-first-time results when examining meters in connections
-V|Deliver meter readings, cash and stocked machines in the quantity and at the time agreed
-V|Prepare tools and materials early so that reading electricity meter starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use fuel, estimates and lost stock with care and account for what is used
-C|Track fuel, power and chemical use per unit supplied
-C|Avoid damage and rework when reporting utility meter readings
-E|Help to prevent locked premises and long routes
-E|Run the best combination of equipment for the load
-E|Keep the workplace sorted, clean and ready for reading gas meter
-P|Work well with customers, billing staff and technicians
-P|Warn users in time of planned interruptions
-P|Help new colleagues to learn reporting utility meter readings
-N|Limit environmental impact, with attention to leak reports and packaging
-N|Reduce emissions, losses and untreated discharge
-N|Sort, store and dispose of waste as instructed after reading gas meter
-G|Follow work instructions, site rules and the law that applies to the work
-G|Log readings truthfully and report exceedances
-G|Carry the licences, permits or certificates required for examining meters in connections
-W|Keep licences and skills for examining meters in connections valid
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep knowledge current in road traffic laws and mathematics
-K|Readings or machines attended per day
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Read electricity meter|Interpret the measuring instruments which measure the consumption and reception of electricity in a facility or residence, record the results in a correct manner.
+D02|Identify faults in utility meters|Monitor utility measuring instruments, in order to assess whether the readings are accurate, and to identify damage and need for repairs and maintenance.
+D03|Examine meters in connections|Examine connections to detect if meters of connections are unauthorized or illegally tampered.
+D04|Recognize signs of corrosion|Recognize the symptoms of metal showing oxidation reactions with the environment resulting in rusting, copper pitting, stress cracking, and others, and estimate the rate of corrosion.
+D05|Operate GPS systems
+D06|Interpret traffic signals|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety. Interpret traffic signals and act accordingly.
+D07|Calculate utility payments|Calculate the payments owed by organizations or individuals to corporations providing utility services, based on the readings of their utility meters.
+D08|Advise on utility consumption|Advise individuals or organizations on methods in which they can reduce their consumption of utilities, such as heat, water, gas, and electricity, in order for them to save money and incorporate sustainable practices.
+D09|Monitor utility equipment|Monitor equipment which provides utility services such as power, heat, refrigeration, and steam, in order to ensure they are functional, operate according to regulations, and to check for faults.
+D10|Operate electronic measuring instruments|Tend a wide variety of devices for measuring electronic characteristics of system components, such as optical power meter, fibre power meter, digital power meter and multimeter.
+D11|Respond to enquiries|Respond to enquiries and requests for information from other organizations and members of the public.
+X01|Road traffic laws|The rule governing the circulation of vehicles, such as national traffic codes and the rules of the road.
+X02|Mathematics|Mathematics is the study of topics such as quantity, structure, space, and change. It involves the identification of patterns and formulating new conjectures based on them.
+X03|Automatic meter reading|Mobile, network and handheld technologies used to automatically acquire data on energy and water consumption, and forward them to the central database for sending invoices or performing analysis.
+X04|Electricity consumption|The different factors which are involved in the calculation and estimation of electricity consumption in a residence or facility, and methods in which electricity consumption can be lowered or made more efficient.
+X05|Gas consumption|The factors which are involved in the calculation and estimation of gas consumption in a residence or facility, and methods which can reduce the consumption of gas, or make it more efficient.
+X06|Water consumption|The factors which are involved in the calculation and estimation of water consumption in a residence or facility, and methods in which water consumption can be lowered or made more efficient.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@UTIL
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@UTIL
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@UTIL
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@UTIL
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Handle customer complaints|Administer complaints and negative feedback from customers in order to address concerns and where applicable provide a quick service recovery.
+B02|Communicate with customers|Respond to and communicate with customers in the most efficient and appropriate manner to enable them to access the desired products or services, or any other help they may require.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@UTIL
+N01|Advise on heating systems energy efficiency|Provide information and advice to clients on how to preserve an energy efficient heating system in their home or office and possible alternatives.
+N02|@N1
+N03|@N2
+N04|@N3
+N05|@N4
+N06|@UTIL
+G01|Report utility meter readings|Report the results from the interpretation of utility reading instruments to the corporations which supply the utilities, and to the customers from which the results were taken.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@UTIL
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Readings or machines attended per day
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for right reading, photo and cash count
+K05|Lower loss from locked premises and long routes in own work
+K06|Feedback from customers, billing staff and technicians
+K07|Own assessment and learning plan kept current
 =9623-002|SUP|UTIL|~Route supervisor;1321-029|9623-001;3122-012;3115-029|~No direct reports
 O|To remove cash, conduct visual inspections of the machine, provide basic maintenance and refill goods sold for vending and other coin-operated machines, right the first time, with little waste and no harm to people.
-D|Clean and maintain vending machines in order to keep them in a proper state
-D|Use cleaning equipment to maintain regular cleanliness of the vending machines
-D|Change labels on shelves, according to the location of products displayed on vending machines
-D|Operate temperature gauges to maintain food and drink items at appropriate temperatures
-D|Execute repositioning of packaged and perishable products with an earlier sell-by date to the front of a shelf
-D|Drive vehicles safely and with a valid licence
-S|Ensure public safety and security
-S|Report injuries, near misses and unsafe conditions linked to dogs, traffic, robbery and lifting
-S|Follow switching, pressure and chemical handling rules without exception
-Q|Ask for clear instructions when right reading, photo and cash count are missing or unclear
-Q|Keep supply within limits for pressure, temperature and purity
-Q|Follow the approved method when adjusting temperature gauges, and report any deviation
-V|Meet the daily target: readings or machines attended per day
-V|Prepare tools and materials early so that driving vehicles starts on time
-V|Deliver meter readings, cash and stocked machines in the quantity and at the time agreed
-C|Use fuel, estimates and lost stock with care and account for what is used
-C|Track fuel, power and chemical use per unit supplied
-C|Avoid damage and rework when adjusting temperature gauges
-E|Help to prevent locked premises and long routes
-E|Run the best combination of equipment for the load
-E|Keep the workplace sorted, clean and ready for maintaining operations of vending machines
-P|Work well with customers, billing staff and technicians
-P|Warn users in time of planned interruptions
-P|Help colleagues with carrying out stock rotation when their load is high
-N|Limit environmental impact, with attention to leak reports and packaging
-N|Reduce emissions, losses and untreated discharge
-N|Sort, store and dispose of waste as instructed after maintaining operations of vending machines
-G|Organise and classify records of prepared reports and correspondence related to the performed work and progress records of tasks
-G|Carry the licences, permits or certificates required for changing shelf labels
-G|Log readings truthfully and report exceedances
-W|Take short courses that open the way to a senior or lead role
-W|Keep licences and skills for carrying out stock rotation valid
-W|Keep knowledge current in geographical routes, food hygiene rules and company policies
-K|Readings or machines attended per day
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Refill machines and collect cash|Load goods by plan, count and seal the cash and note sales of each machine.
+D02|Clean and inspect vending machines|Wipe contact surfaces, test coins, cards and lights and take away expired goods.
+D03|Change shelf labels|Change labels on shelves, according to the location of products displayed on vending machines.
+D04|Adjust temperature gauges|Operate temperature gauges to maintain food and drink items at appropriate temperatures.
+D05|Carry out stock rotation|Execute repositioning of packaged and perishable products with an earlier sell-by date to the front of a shelf.
+D06|Drive vehicles|Be able to drive vehicles; have the appropriate type of driving license according to the type of motor vehicle used.
+D07|Keep task records|Organize and classify records of prepared reports and correspondence related to the performed work and progress records of tasks.
+X01|Geographical routes|The interpretation of geographical information such as locations and distances between them.
+X02|Food hygiene rules|The set of national and international regulations for hygiene of foodstuffs and food safety.
+X03|Company policies|The set of rules that govern the activity of a company.
+X04|Bakery products|The varieties of bread, pastry and other bakery products, their ingredients and manufacturing techniques.
+X05|Tobacco brands|Different brands of tobacco products on the market.
+X06|Cold chain|The temperature at which certain products are to be kept for consumption.
+S01|Ensure public safety and security|Implement the relevant procedures, strategies and use the proper equipment to promote local or national security activities for the protection of data, people, institutions, and property.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@UTIL
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@UTIL
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@UTIL
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@UTIL
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@UTIL
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@UTIL
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@UTIL
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Readings or machines attended per day
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for right reading, photo and cash count
+K05|Lower loss from locked premises and long routes in own work
+K06|Feedback from customers, billing staff and technicians
+K07|Own assessment and learning plan kept current
 =9624-001|SUP|UTIL|~Route supervisor;1321-029|9624-002;3115-029;3111-015|~No direct reports
 O|To fetch or deliver water, meeting the needs of customers and colleagues on time.
-D|Fetch and deliver clean water
-D|Wash and cover containers
-D|Keep the water point clean
-S|Control the risks of lifting, long walks and wild animals before and during the work
-S|Follow switching, pressure and chemical handling rules without exception
-S|Check tools, workplace and protective equipment before washing and covering containers
-Q|Ask for clear instructions when clean containers and dry wood are missing or unclear
-Q|Keep supply within limits for pressure, temperature and purity
-Q|Follow the approved method when washing and covering containers, and report any deviation
-V|Meet the daily target: loads carried per day
-V|Prepare tools and materials early so that fetching and delivering clean water starts on time
-V|Deliver water and firewood for homes and customers in the quantity and at the time agreed
-C|Use containers, carts and time walked with care and account for what is used
-C|Track fuel, power and chemical use per unit supplied
-C|Ask for the right quantity, not more, before keeping the water point clean
-E|Help to prevent spilled water and long queues
-E|Run the best combination of equipment for the load
-E|Suggest small improvements to keeping the water point clean and try them with the team
-P|Work well with households and local leaders
-P|Warn users in time of planned interruptions
-P|Help colleagues with keeping the water point clean when their load is high
-N|Limit environmental impact, with attention to dead wood in place of live trees and care of springs
-N|Reduce emissions, losses and untreated discharge
-N|Sort, store and dispose of waste as instructed after washing and covering containers
-G|Carry the licences, permits or certificates required for fetching and delivering clean water
-G|Log readings truthfully and report exceedances
-G|Record washing and covering containers truthfully, completely and on the same day
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for fetching and delivering clean water valid
-K|Loads carried per day
-K|Injuries and unsafe acts: none, with near misses reported
-K|Rework, damage or complaints linked to keeping the water point clean
+D01|Fetch and deliver clean water
+D02|Wash and cover containers
+D03|Keep the water point clean
+D04|Wash containers before filling
+D05|Keep animals and dirt away from the water point
+D06|Carry loads without strain
+D07|Tell people when water is not safe
+D08|Perform routine maintenance tasks, identify flaws, and perform repairs on the equipment used in the supply and distribution of clean water
+X01|Water policies|The framework of policies, strategies, institutions, and regulations concerning water.
+X02|Water chemistry analysis|Principles of complex water chemistry.
+X03|Water reuse|Principles of water re-use processes in complex circulation systems.
+X04|Percolation|The process of the slow movement of water in a porous medium. The movement of liquids filtering through porous materials or substance containing small holes in it.
+X05|Water pressure|Physical laws, qualities and applications of liquid or water pressure.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@UTIL
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@UTIL
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@UTIL
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@UTIL
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@UTIL
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@UTIL
+G01|Record paid deliveries
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@UTIL
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Loads carried per day
+K02|Injuries and unsafe acts: none, with near misses reported
+K03|Rework, damage or complaints linked to keeping the water point clean
+K04|Own results within limits for clean containers and dry wood
+K05|Lower loss from spilled water and long queues in own work
+K06|Feedback from households and local leaders
+K07|Own assessment and learning plan kept current
 =9624-002|SUP|UTIL|~Route supervisor;1321-029|9624-001;3111-015;3122-012|~No direct reports
 O|To collect firewood, with care for safety, quality and cost.
-D|Collect dead wood and stack it
-D|Carry or cart wood to buyers
-D|Protect living trees
-S|Report injuries, near misses and unsafe conditions linked to lifting, long walks and wild animals
-S|Follow switching, pressure and chemical handling rules without exception
-S|Check tools, workplace and protective equipment before carrying or cart wood to buyers
-Q|Ask for clear instructions when clean containers and dry wood are missing or unclear
-Q|Keep supply within limits for pressure, temperature and purity
-Q|Take pride in right-first-time results when protecting living trees
-V|Meet the daily target: loads carried per day
-V|Prepare tools and materials early so that collecting dead wood starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use containers, carts and time walked with care and account for what is used
-C|Track fuel, power and chemical use per unit supplied
-C|Avoid damage and rework when carrying or cart wood to buyers
-E|Help to prevent spilled water and long queues
-E|Run the best combination of equipment for the load
-E|Keep the workplace sorted, clean and ready for carrying or cart wood to buyers
-P|Work well with households and local leaders
-P|Warn users in time of planned interruptions
-P|Help colleagues with protecting living trees when their load is high
-N|Limit environmental impact, with attention to dead wood in place of live trees and care of springs
-N|Reduce emissions, losses and untreated discharge
-N|Sort, store and dispose of waste as instructed after carrying or cart wood to buyers
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Log readings truthfully and report exceedances
-G|Carry the licences, permits or certificates required for protecting living trees
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for collecting dead wood valid
-K|Loads carried per day
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+D01|Collect dead wood and stack it
+D02|Carry or cart wood to buyers
+D03|Protect living trees
+D04|Choose dead and dry wood
+D05|Tie bundles firmly and lift safely
+D06|Avoid protected forest and snakes
+D07|Stack wood dry and off the ground
+D08|Agree price and deliver on time
+X01|Electricity|The principles of electricity and electrical power circuits, as well as the associated risks.
+X02|Transmission towers|Types of tall structures which are used in the transmission and distribution of electrical energy, and which support overhead power lines, such as high voltage AC and high voltage DC transmission towers. The different types of tower designs and materials used for its construction, and the types of currents.
+X03|Electrical power safety regulations|The compliance with safety measures which need to be taken during the installation, operation, and maintenance of constructions and equipment which function in the generation, transmission, and distribution of electrical power, such as the appropriate safety gear, equipment handling procedures, and preventive actions.
+X04|Electric current|Flow of electric charge, carried by electrons or ions in a medium such as an electrolyte or a plasma.
+X05|Electrical discharge|The qualities and applications of electrical discharge, including voltage and electrodes.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@UTIL
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@UTIL
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@UTIL
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@UTIL
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@UTIL
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@UTIL
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@UTIL
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Loads carried per day
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for clean containers and dry wood
+K05|Lower loss from spilled water and long queues in own work
+K06|Feedback from households and local leaders
+K07|Own assessment and learning plan kept current
 =9629-001|SUP|PERS|~Building or office supervisor;1219-002|9629-007;9629-003;9629-008;3322-004|~No direct reports
 O|To attach posters and other advertisement materials on buildings, buses and underground transport and in other public places such as shopping malls, in order to attract the attention of passersby, serving visitors, staff and supervisors reliably and with respect.
-D|Collect advertising posters and hang them on the respective advertising space
-D|Remove worn, overdue or unwanted posters and dispose of them properly
-D|Place new devices and equipment to be used as advertising furniture in urban areas such as free-standing panels or public benches
-D|Perform cleaning activities of objects or equipment in the public domain, on streets or other public places, used for various purposes
-D|Prepare the urban furniture and fix the advertising material to it, following all safety precautions and working standards
-D|Ensure maintenance of the advertising furniture
-D|Use cleaning products to clean any surface covered by glass
-S|Perform appropriate selection of hazard control measures and risk management
-S|Report injuries, near misses and unsafe conditions linked to lifting, traffic and hot liquids
-S|Keep tools and surfaces hygienic between clients
-Q|Ask for clear instructions when clear instructions and polite service are missing or unclear
-Q|Confirm the client's wishes before starting and check satisfaction at the end
-Q|Take pride in right-first-time results when cleaning public furniture
-V|Deliver simple support services in the quantity and at the time agreed
-V|Prepare tools and materials early so that setting up advertising material starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use supplies and time with care and account for what is used
-C|Use products sparingly and keep simple stock records
-C|Avoid damage and rework when setting up advertising street furniture
-E|Help to prevent waiting for instructions
-E|Keep an accurate booking plan and prepare for each client
-E|Keep the workplace sorted, clean and ready for ensuring maintenance of the advertising furniture
-P|Work well with visitors, staff and supervisors
-P|Be discreet, friendly and patient
-P|Help new colleagues to learn setting up advertising street furniture
-N|Limit environmental impact, with attention to litter, water and paper
-N|Choose gentle products and avoid single-use items
-N|Sort, store and dispose of waste as instructed after ensuring maintenance of the advertising furniture
-G|Record hanging advertising posters truthfully, completely and on the same day
-G|Respect privacy, licence rules and clear pricing
-G|Carry the licences, permits or certificates required for cleaning public furniture
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for setting up advertising material valid
-W|Keep knowledge current in outdoor advertising and risks of elevated advertising structures
-K|Daily tasks completed
-K|Instructions and records followed when checked
-K|Useful improvement ideas put into practice
+D01|Hang advertising posters|Collect advertising posters and hang them on the respective advertising space. Affix posters in a professional manner, without folds, moulds, or overlaps.
+D02|Set up advertising material|Prepare the urban furniture and fix the advertising material to it, following all safety precautions and working standards. Check the lighting and overall appearance and identify possible defects during the application procedure.
+D03|Remove posters|Remove worn, overdue or unwanted posters and dispose of them properly.
+D04|Ensure maintenance of the advertising furniture|Regularly inspect, clean and maintain the advertising panels and related furniture such as public benches, streetlights, recycling bins for glass or batteries and bus stations panels.
+D05|Clean glass surfaces|Use cleaning products to clean any surface covered by glass.
+D06|Clean public furniture|Perform cleaning activities of objects or equipment in the public domain, on streets or other public places, used for various purposes.
+D07|Operate aerial work platforms|Tend mechanical devices that allow momentary access to high, usually inaccessible areas.
+D08|Manage routine waste|Treat routine waste carefully when performing cleaning activities and ensure that the waste collection and surrounding areas are maintained clean at all times.
+D09|Work in outdoor conditions|Can cope with the different climate conditions such as heat, rain, cold or in strong wind.
+D10|Drive vehicles|Be able to drive vehicles; have the appropriate type of driving license according to the type of motor vehicle used.
+D11|Handle chemical cleaning agents|Ensure proper handling, storage, management and disposal of cleaning chemicals (CIP) in accordance with regulations.
+X01|Risks of elevated advertising structures|The hazards and risks to which the advertising installer is exposed to in the process of installing and removing posters such as falling from heights, having platforms with no guardrail or accidents from manual handling of materials and tools.
+X02|Outdoor advertising|Types and characteristics of advertising performed in the public domain such as on street furniture, public transportation vehicles, stations and airports and on billboards.
+X03|Advertising techniques|The communication strategies intended to persuade or encourage an audience, and the different media which are used to achieve this goal.
+X04|Graffiti removal techniques|Methods, materials and procedures to remove graffiti posts from public surfaces: identifying the surface type and material to be removed, selecting a removal method and chemical substances and applying a protective coating layer.
+X05|Electronics principles|The study of electric energy, more specifically electron, control and its prominent principles regarding integrated circuits and electrical systems.
+X06|Waste management|The methods, materials and regulations used to collect, transport, treat and dispose of waste. This includes recycling and monitoring of waste disposal.
+S01|Select hazard control|Perform appropriate selection of hazard control measures and risk management.
+S02|Follow safety procedures when working at heights|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground. Prevent endangering people working under these structures and avoid falls from ladders, mobile scaffolding, fixed working bridges, single person lifts etc.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@PERS
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@PERS
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@PERS
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PERS
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@PERS
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PERS
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@PERS
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Daily tasks completed
+K02|Instructions and records followed when checked
+K03|Useful improvement ideas put into practice
+K04|Own results within limits for clear instructions and polite service
+K05|Lower loss from waiting for instructions in own work
+K06|Feedback from visitors, staff and supervisors
+K07|Own assessment and learning plan kept current
 =9629-002|SUP|PERS|~Building or office supervisor;1219-002|9629-003;9629-009;9629-008;3322-004|~No direct reports
 O|To perform a variety of attending duties at amusement or recreation facility, serving visitors, staff and supervisors reliably and with respect.
-D|Assist visitors entering or exiting rides, boats, or ski lifts
-D|Operate mechanical devices or automated equipment in amusement parks, carnivals, or recreational areas
-D|Tend amusement park booths
-D|Guide visitors to rides, seats, and attractions
-D|Inform park visitors about entertainment facilities, rules and regulations
-D|Announce and promote amusement park attractions, games and entertainment to potential visitors
-D|Sell tickets and collect fees from customers/visitors
-S|Follow up activities to ensure permanent safety and decent behaviour of park visitors
-S|Report injuries, near misses and unsafe conditions linked to lifting, traffic and hot liquids
-S|Keep tools and surfaces hygienic between clients
-Q|Check own work against clear instructions and polite service
-Q|Confirm the client's wishes before starting and check satisfaction at the end
-Q|Follow the approved method when directing amusement park clients, and report any deviation
-V|Schedule the use of recreational facilities
-V|Meet the daily target: daily tasks completed
-V|Prepare tools and materials early so that announcing amusement park attractions starts on time
-C|Use supplies and time with care and account for what is used
-C|Use products sparingly and keep simple stock records
-C|Avoid damage and rework when tending amusement park booths
-E|Help to prevent waiting for instructions
-E|Keep an accurate booking plan and prepare for each client
-E|Suggest small improvements to assisting amusement park visitors and try them with the team
-P|Work well with visitors, staff and supervisors
-P|Be discreet, friendly and patient
-P|Help new colleagues to learn tending amusement park booths
-N|Limit environmental impact, with attention to litter, water and paper
-N|Choose gentle products and avoid single-use items
-N|Sort, store and dispose of waste as instructed after announcing amusement park attractions
-G|Respect private and confidential matters seen at work
-G|Respect privacy, licence rules and clear pricing
-G|Record tending amusement park booths truthfully, completely and on the same day
-W|Keep licences and skills for directing amusement park clients valid
-W|Learn new tools and methods used in the trade
-W|Keep knowledge current in amusement park emergency procedures
-K|Daily tasks completed
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Operate amusement rides|Operate mechanical devices or automated equipment in amusement parks, carnivals, or recreational areas.
+D02|Tend amusement park booths|Occupy booths in amusement parks or carnivals; perform duties such as conducting games; take pictures of visitors, award trophies and prizes.
+D03|Provide amusement park information|Inform park visitors about entertainment facilities, rules and regulations.
+D04|Announce amusement park attractions|Announce and promote amusement park attractions, games and entertainment to potential visitors.
+D05|Clean amusement park facilities|Eliminate dirt, rubbish or impurities in amusement park facilities such as booths, sporting equipment, vehicles and ride units.
+D06|Sell amusement park tickets|Sell tickets and collect fees from customers/visitors.
+D07|Issue sport equipment|Rent or sell sporting equipment, supplies and accessories.
+D08|Serve beverages|Provide a variety of alcoholic and non-alcoholic beverages such as soft drinks, mineral waters, wine and bottled beer over a counter or using a tray.
+D09|Check tickets at venue entry|Ensure that all guests have valid tickets for the specific venue or show and report on irregularities.
+X01|Amusement park emergency procedures|Shutdown and emergency evacuation procedures for amusement parks.
+X02|Fire safety regulations|The legal rules to be applied for fire safety and fire prevention in a facility.
+X03|Personal protective equipment|Types of protective materials and equipment foreseen for various types of tasks such as general or specialized cleaning activities.
+X04|Cost management|The process of planning, monitoring and adjusting the expenses and revenues of a business in order to achieve cost efficiency and capability.
+X05|Types of spa|Field of information which distinguishes different kinds of spa such as thermal, hammam, medical, ayurvedic, relaxation, destination and traditional spas. These practices differ in treatments, therapies, services, programmes and provisions.
+S01|Monitor amusement park safety|Follow up activities to ensure permanent safety and decent behaviour of park visitors; remove unruly visitors if needed.
+S02|Fasten safety devices|Fasten safety mechanisms for visitors; provide safety directions.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@PERS
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@PERS
+V01|Schedule recreation facilities|Schedule the use of recreational facilities.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@PERS
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PERS
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Assist amusement park visitors|Assist visitors entering or exiting rides, boats, or ski lifts.
+B02|Direct amusement park clients|Guide visitors to rides, seats, and attractions.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@PERS
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PERS
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@PERS
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Daily tasks completed
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for clear instructions and polite service
+K05|Lower loss from waiting for instructions in own work
+K06|Feedback from visitors, staff and supervisors
+K07|Own assessment and learning plan kept current
 =9629-003|SUP|PERS|~Building or office supervisor;1219-002|9629-002;9629-008;9629-009;4226-001|~No direct reports
 O|To control rides and monitor the attraction, keeping people safe and the next step of the work supplied.
-D|Run the ride operating the mechanic control panel
-D|Announce and promote amusement park attractions, games and entertainment to potential visitors
-D|Communicate with amusement park visitors whilst their ride is inoperative
-D|Assist visitors entering or exiting rides, boats, or ski lifts
-D|Check and make sure that all the communication functions of an assigned ride operate properly
-D|Clean amusement park facilities
-S|Control the ride safety restraints to see if everything works in a normal, safe manner
-S|Follow up activities to ensure permanent safety and decent behaviour of park visitors
-S|Control the risks of lifting, traffic and hot liquids before and during the work
-S|Keep tools and surfaces hygienic between clients
-Q|Check own work against clear instructions and polite service
-Q|Confirm the client's wishes before starting and check satisfaction at the end
-Q|Take pride in right-first-time results when communicating with park visitors
-V|Meet the daily target: daily tasks completed
-V|Prepare tools and materials early so that assisting amusement park visitors starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use supplies and time with care and account for what is used
-C|Use products sparingly and keep simple stock records
-C|Avoid damage and rework when announcing amusement park attractions
-E|Help to prevent waiting for instructions
-E|Keep an accurate booking plan and prepare for each client
-E|Suggest small improvements to cleaning amusement park facilities and try them with the team
-P|Work well with visitors, staff and supervisors
-P|Be discreet, friendly and patient
-P|Help colleagues with communicating with park visitors when their load is high
-N|Limit environmental impact, with attention to litter, water and paper
-N|Choose gentle products and avoid single-use items
-N|Sort, store and dispose of waste as instructed after checking ride communications
-G|Respect private and confidential matters seen at work
-G|Respect privacy, licence rules and clear pricing
-G|Record announcing amusement park attractions truthfully, completely and on the same day
-W|Learn new tools and methods used in the trade
-W|Keep licences and skills for assisting amusement park visitors valid
-W|Keep knowledge current in amusement park emergency procedures
-K|Daily tasks completed
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Operate ride panel|Run the ride operating the mechanic control panel.
+D02|Announce amusement park attractions|Announce and promote amusement park attractions, games and entertainment to potential visitors.
+D03|Clean amusement park facilities|Eliminate dirt, rubbish or impurities in amusement park facilities such as booths, sporting equipment, vehicles and ride units.
+D04|Communicate with park visitors|Communicate with amusement park visitors whilst their ride is inoperative.
+D05|Direct amusement park clients|Guide visitors to rides, seats, and attractions.
+D06|Assist visitors entering or exiting rides, boats, or ski lifts
+D07|Operate mechanical devices or automated equipment in amusement parks, carnivals, or recreational areas
+D08|Tend amusement park booths
+X01|Amusement park emergency procedures|Shutdown and emergency evacuation procedures for amusement parks.
+X02|Types of bleach|The range of bleach and others chemicals used to remove the colour from materials in a steam cooking process, adjusting the brightness and colour of the materials.
+X03|Dyeing technology|Processes involved in textile dyeing using different dyeing technologies. Also, addition of colours to textile materials using dye stuffs.
+X04|Types of brushes|Tools with bristles used for a wide variety of purposes such as cleaning, painting, putting on make up and grooming hair. Materials used for bristles include animal hair, synthetic fibers and plastic.
+X05|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+S01|Check ride safety restraints|Control the ride safety restraints to see if everything works in a normal, safe manner.
+S02|Monitor amusement park safety|Follow up activities to ensure permanent safety and decent behaviour of park visitors; remove unruly visitors if needed.
+S03|Ensure health and safety of staff|Promote and maintain a culture of health, safety and security among the staff by maintaining policies and procedures for the protection of vulnerable participants and when necessary, dealing with suspicions of possible abuse.
+S04|@S1
+S05|@S2
+S06|@S3
+S07|@S4
+S08|@PERS
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@PERS
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@PERS
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PERS
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@PERS
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PERS
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@PERS
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Daily tasks completed
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for clear instructions and polite service
+K05|Lower loss from waiting for instructions in own work
+K06|Feedback from visitors, staff and supervisors
+K07|Own assessment and learning plan kept current
 =9629-004|SUP|PERS|~Building or office supervisor;1219-002|9629-006;9629-009;9629-007;5230-001|~No direct reports
 O|To ensure that clients' coats and bags are safely deposited within the cloak room, to the agreed standard, quantity and time.
-D|Keep the cloak room area clean and tidy at all times, in line with company standards
-D|Tend to clients' personal items
-D|Guarantee the security of guests and the premises by monitoring the different hotel zones
-D|Allocate numbers to clients' belongings
-D|Make sure that all articles or objects lost are identified and that the owners gets them back in their possession
-D|Ensure that all guests have valid tickets for the specific venue or show and report on irregularities
-D|Welcome guests in a friendly manner in a certain place
-S|Report injuries, near misses and unsafe conditions linked to lifting, traffic and hot liquids
-S|Keep tools and surfaces hygienic between clients
-S|Check tools, workplace and protective equipment before checking tickets at venue entry
-Q|Ask for clear instructions when clear instructions and polite service are missing or unclear
-Q|Confirm the client's wishes before starting and check satisfaction at the end
-Q|Follow the approved method when ensuring hotel security, and report any deviation
-V|Deliver simple support services in the quantity and at the time agreed
-V|Prepare tools and materials early so that managing lost and found articles starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use supplies and time with care and account for what is used
-C|Use products sparingly and keep simple stock records
-C|Avoid damage and rework when ensuring hotel security
-E|Help to prevent waiting for instructions
-E|Keep an accurate booking plan and prepare for each client
-E|Keep the workplace sorted, clean and ready for checking tickets at venue entry
-P|Work well with visitors, staff and supervisors
-P|Be discreet, friendly and patient
-P|Help new colleagues to learn ensuring hotel security
-N|Limit environmental impact, with attention to litter, water and paper
-N|Choose gentle products and avoid single-use items
-N|Sort, store and dispose of waste as instructed after checking tickets at venue entry
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Respect privacy, licence rules and clear pricing
-G|Record ensuring hotel security truthfully, completely and on the same day
-W|Train as a backup for a related task
-W|Keep licences and skills for managing lost and found articles valid
-K|Daily tasks completed
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+D01|Maintain cleanliness in the cloak room|Keep the cloak room area clean and tidy at all times, in line with company standards.
+D02|Manage lost and found articles|Make sure that all articles or objects lost are identified and that the owners gets them back in their possession.
+D03|Greet guests|Welcome guests in a friendly manner in a certain place.
+D04|Collect fees for cloak room service|In cases where it is required, handle money received from clients for safeguarding their belongings in the cloak room.
+D05|Ensure hotel security|Guarantee the security of guests and the premises by monitoring the different hotel zones.
+D06|Restock towels|Renew the stock of towels and spa products in both men and locker rooms as in the pool area. Remove these to the designated areas and launder towels, robes and sandals if needed.
+D07|Sell snacks|Sell snacks and drinks, such as potato chips, popcorn, ice cream and soft drinks or beer, in cinemas or other entertainment venues.
+D08|Provide information on facility's services|Provide clients with information about the services and equipment available in the facility, their prices and other policies and regulations.
+D09|Assist guest departure|Aid guests during their departure, receive feedback on satisfaction and invite guests to come back once more.
+D10|Clean toilet facilities|Clean the toilets and wipe the sinks, mirrors and cubicle furniture according to the required standards, providing special attention to details.
+D11|Handle linen in stock|Manage laundered items and store them in safe and hygienic conditions.
+X01|Fire safety regulations|The legal rules to be applied for fire safety and fire prevention in a facility.
+X02|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X03|Types of spa|Field of information which distinguishes different kinds of spa such as thermal, hammam, medical, ayurvedic, relaxation, destination and traditional spas. These practices differ in treatments, therapies, services, programmes and provisions.
+X04|Quality standards|The national and international requirements, specifications and guidelines to ensure that products, services and processes are of good quality and fit for purpose.
+X05|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+S01|Manage emergency evacuation plans|Monitor quick and safe emergency evacuation plans.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@PERS
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@PERS
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@PERS
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PERS
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Allocate numbers to clients' belongings|Receive clients' coats, bags and other personal belongings, deposit them safely and allocate the clients with the corresponding number of their belongings for proper identification at return.
+B02|Tend to clients' personal items|Make sure that clients' personal belongings, such as jewellery, personal documents, CDs and shoes, are properly stored, maintained and returned, according to its value and in line with organizational procedures.
+B03|Communicate with customers|Respond to and communicate with customers in the most efficient and appropriate manner to enable them to access the desired products or services, or any other help they may require.
+B04|Maintain customer service|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way. Help customers or participants feel at ease and support special requirements.
+B05|@B1
+B06|@B2
+B07|@B3
+B08|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@PERS
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PERS
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@PERS
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Daily tasks completed
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for clear instructions and polite service
+K05|Lower loss from waiting for instructions in own work
+K06|Feedback from visitors, staff and supervisors
+K07|Own assessment and learning plan kept current
 =9629-005|SUP|PERS|~Building or office supervisor;1219-002|9629-008;9629-004;9629-009;5230-001|~No direct reports
 O|To assist the customers of self-servicing laundries with issues related to coin-machines, dryers or vending machines, right the first time, with little waste and no harm to people.
-D|Operate machine to remove stains and achieve clean clothes
-D|Assist customers
-D|Rinse cloth articles
-D|Sort clothing items according to their colour or fabric by inspecting and reading care tags or labels
-D|Ensure that guest laundry is collected, cleaned and returned to a high standard and in a timely fashion
-D|Set up, maintain and operate roto, extractor and walk behind scrubbers and other floor care equipment to clean carpets and scrub hard floors
-D|Wash or clean clothes by hand or by use of a washing machine
-S|Preserve health, hygiene, safety and security in the workplace in accordance with relevant regulations
-S|Report injuries, near misses and unsafe conditions linked to lifting, traffic and hot liquids
-S|Keep tools and surfaces hygienic between clients
-Q|Maintain personal hygiene standards when cleaning
-Q|Check own work against clear instructions and polite service
-Q|Confirm the client's wishes before starting and check satisfaction at the end
-V|Deliver simple support services in the quantity and at the time agreed
-V|Prepare tools and materials early so that reading care labels starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply
-C|Use supplies and time with care and account for what is used
-C|Use products sparingly and keep simple stock records
-E|Help to prevent waiting for instructions
-E|Keep an accurate booking plan and prepare for each client
-E|Suggest small improvements to overseeing guest laundry service and try them with the team
-P|Supervise the procedures of opening and closing hours such as cleaning, stock shelfing, securing valuable items, etc.
-P|Work well with visitors, staff and supervisors
-P|Be discreet, friendly and patient
-N|Limit environmental impact, with attention to litter, water and paper
-N|Choose gentle products and avoid single-use items
-N|Sort, store and dispose of waste as instructed after rinsing cloth articles
-G|Follow work instructions, site rules and the law that applies to the work
-G|Respect privacy, licence rules and clear pricing
-G|Carry the licences, permits or certificates required for operating tumble dryer
-W|Keep licences and skills for operating tumble dryer valid
-W|Learn new tools and methods used in the trade
-W|Keep knowledge current in cleaning techniques
-K|Daily tasks completed
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+D01|Operate tumble dryer|Operate machine to remove stains and achieve clean clothes. Measure the minimum and maximum load to insert in the machine and select the appropriate drying process for eventual moisture and leaking problems.
+D02|Set up machine controls|Set up or adjust machine controls to regulate conditions such as material flow, temperature, or pressure.
+D03|Rinse cloth articles|Flush out detergents, soil and odors from cloth materials and articles using a water hose.
+D04|Supervise store opening and closing procedures|Supervise the procedures of opening and closing hours such as cleaning, stock shelfing, securing valuable items, etc.
+D05|Read care labels|Sort clothing items according to their colour or fabric by inspecting and reading care tags or labels. They indicate agitations, how a particular fabric should best be washed, bleached, dryed, ironed and cleaned.
+D06|Oversee guest laundry service|Ensure that guest laundry is collected, cleaned and returned to a high standard and in a timely fashion.
+D07|Operate floor cleaning equipment|Set up, maintain and operate roto, extractor and walk behind scrubbers and other floor care equipment to clean carpets and scrub hard floors.
+D08|Wash the laundry|Wash or clean clothes by hand or by use of a washing machine.
+D09|Control temperature|Measure and adjust temperature of a given space or object.
+D10|Greet guests|Welcome guests in a friendly manner in a certain place.
+D11|Operate tunnel finisher machine|Handle wide or narrow body tunnel finishers which remove wrinkles from garments. Insert the material in a steam chamber, making the fabric moldable.
+X01|Cleaning techniques|Various techniques and tools used to clean different types of surfaces to achieve a certain degree of cleanliness such as sweeping, vacuuming, degreasing and wet cleaning.
+X02|Types of bleach|The range of bleach and others chemicals used to remove the colour from materials in a steam cooking process, adjusting the brightness and colour of the materials.
+X03|Types of staining|The different kinds of stains on fabrics such as invisible, perspirative, and oxidation stains. The nature of the stain, the type of fabric (absorbed, built up and compound staining) and the colour fastness of the dye.
+X04|Types of brushes|Tools with bristles used for a wide variety of purposes such as cleaning, painting, putting on make up and grooming hair. Materials used for bristles include animal hair, synthetic fibers and plastic.
+X05|Dyeing technology|Processes involved in textile dyeing using different dyeing technologies. Also, addition of colours to textile materials using dye stuffs.
+S01|Maintain a safe, hygienic and secure working environment|Preserve health, hygiene, safety and security in the workplace in accordance with relevant regulations.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@PERS
+Q01|Maintain personal hygiene standards when cleaning
+Q02|Evaluate garment quality|Evaluating stitching, construction, attachments, fasteners, embellishments, shading within the garment; evaluating pattern continuity-, matching; evaluating tapes and linings.
+Q03|@Q1
+Q04|@Q2
+Q05|@Q3
+Q06|@Q4
+Q07|@PERS
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Maintain inventory of cleaning supplies|Follow the stock of cleaning materials, order new material when the stock is empty and follow their usage to maintain a constant supply.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@PERS
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PERS
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Assist customers|Provide support and advice to customers in making purchasing decisions by finding out their needs, selecting suitable service and products for them and politely answering questions about products and services.
+B02|Guarantee customer satisfaction|Handle customer expectations in a professional manner, anticipating and addressing their needs and desires. Provide flexible customer service to ensure customer satisfaction and loyalty.
+B03|Maintain customer service|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way. Help customers or participants feel at ease and support special requirements.
+B04|@B1
+B05|@B2
+B06|@B3
+B07|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@PERS
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PERS
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@PERS
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Daily tasks completed
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for clear instructions and polite service
+K05|Lower loss from waiting for instructions in own work
+K06|Feedback from visitors, staff and supervisors
+K07|Own assessment and learning plan kept current
 =9629-006|SUP|PERS|~Building or office supervisor;1219-002|9629-004;9629-009;9629-008;3322-004|~No direct reports
 O|To assist customers in handling personal items and articles in changing rooms, usually in sports or theatre areas, to the agreed standard, quantity and time.
-D|Provide clients with locker rooms and locker keys to secure their belongings in the facility, keeping track of the available space left
-D|Collect the dirty pieces of clothing or other linen within the facility and send them to the laundry service
-D|Make sure that all articles or objects lost are identified and that the owners gets them back in their possession
-D|Follow organisational guidelines in the cleaning industry
-D|Clean the floors and stairways of buildings by sweeping, vacuuming, and mopping them, according to hygienic and organisational standards
-D|Administer complaints and negative feedback from customers in order to address concerns and where applicable provide a quick service recovery
-D|Clean and preserve the equipment and material used for cleaning purposes in a proper state
-S|Monitor quick and safe emergency evacuation plans
-S|Report injuries, near misses and unsafe conditions linked to lifting, traffic and hot liquids
-S|Keep tools and surfaces hygienic between clients
-Q|Check own work against clear instructions and polite service
-Q|Confirm the client's wishes before starting and check satisfaction at the end
-Q|Follow the approved method when following organisational guidelines in the cleaning industry, and report any deviation
-V|Deliver simple support services in the quantity and at the time agreed
-V|Prepare tools and materials early so that handling customer complaints starts on time
-V|Meet the daily target: daily tasks completed
-C|Use supplies and time with care and account for what is used
-C|Use products sparingly and keep simple stock records
-C|Avoid damage and rework when following organisational guidelines in the cleaning industry
-E|Help to prevent waiting for instructions
-E|Keep an accurate booking plan and prepare for each client
-E|Suggest small improvements to collecting items for laundry service and try them with the team
-P|Work well with visitors, staff and supervisors
-P|Be discreet, friendly and patient
-P|Help new colleagues to learn following organisational guidelines in the cleaning industry
-N|Limit environmental impact, with attention to litter, water and paper
-N|Choose gentle products and avoid single-use items
-N|Sort, store and dispose of waste as instructed after allocating locker space
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Respect privacy, licence rules and clear pricing
-G|Carry the licences, permits or certificates required for cleaning building floors
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for handling customer complaints valid
-K|Daily tasks completed
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Manage lost and found articles|Make sure that all articles or objects lost are identified and that the owners gets them back in their possession.
+D02|Allocate locker space|Provide clients with locker rooms and locker keys to secure their belongings in the facility, keeping track of the available space left.
+D03|Follow organizational guidelines in the cleaning industry
+D04|Clean building floors|Clean the floors and stairways of buildings by sweeping, vacuuming, and mopping them, according to hygienic and organizational standards.
+D05|Maintain cleaning equipment|Clean and preserve the equipment and material used for cleaning purposes in a proper state.
+D06|Collect items for laundry service|Collect the dirty pieces of clothing or other linen within the facility and send them to the laundry service.
+D07|Provide information on facility's services|Provide clients with information about the services and equipment available in the facility, their prices and other policies and regulations.
+D08|Restock towels|Renew the stock of towels and spa products in both men and locker rooms as in the pool area. Remove these to the designated areas and launder towels, robes and sandals if needed.
+D09|Clean toilet facilities|Clean the toilets and wipe the sinks, mirrors and cubicle furniture according to the required standards, providing special attention to details.
+D10|Handle linen in stock|Manage laundered items and store them in safe and hygienic conditions.
+D11|Check tickets at venue entry|Ensure that all guests have valid tickets for the specific venue or show and report on irregularities.
+X01|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X02|Fire safety regulations|The legal rules to be applied for fire safety and fire prevention in a facility.
+X03|Types of spa|Field of information which distinguishes different kinds of spa such as thermal, hammam, medical, ayurvedic, relaxation, destination and traditional spas. These practices differ in treatments, therapies, services, programmes and provisions.
+X04|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+X05|Personal protective equipment|Types of protective materials and equipment foreseen for various types of tasks such as general or specialized cleaning activities.
+S01|Manage emergency evacuation plans|Monitor quick and safe emergency evacuation plans.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@PERS
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@PERS
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@PERS
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PERS
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Communicate with customers|Respond to and communicate with customers in the most efficient and appropriate manner to enable them to access the desired products or services, or any other help they may require.
+B02|Maintain customer service|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way. Help customers or participants feel at ease and support special requirements.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@PERS
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PERS
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@PERS
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Daily tasks completed
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for clear instructions and polite service
+K05|Lower loss from waiting for instructions in own work
+K06|Feedback from visitors, staff and supervisors
+K07|Own assessment and learning plan kept current
 =9629-007|SUP|PERS|~Building or office supervisor;1219-002|9629-008;9629-004;9629-005;3322-004|~No direct reports
 O|To assist visitors by showing their way in a big building such as a theatre, stadium or concert hall, keeping people safe and the next step of the work supplied.
-D|Ensure that all guests have valid tickets for the specific venue or show and report on irregularities
-D|Sell tickets
-D|Provide directions to guests
-D|Provide guests with leaflets and programmes related to the event taking place
-D|Oversee guests access, ensuring that guest needs are addressed and security is maintained at all times
-D|Clarify guests' accommodation facilities and demonstrate and show how to use them
-D|Welcome guests in a friendly manner in a certain place
-S|Report injuries, near misses and unsafe conditions linked to lifting, traffic and hot liquids
-S|Keep tools and surfaces hygienic between clients
-S|Stop work and report at once when selling tickets cannot be done safely
-Q|Ask for clear instructions when clear instructions and polite service are missing or unclear
-Q|Confirm the client's wishes before starting and check satisfaction at the end
-Q|Take pride in right-first-time results when explaining features in accommodation venue
-V|Deliver simple support services in the quantity and at the time agreed
-V|Prepare tools and materials early so that checking tickets at venue entry starts on time
-V|Meet the daily target: daily tasks completed
-C|Use supplies and time with care and account for what is used
-C|Use products sparingly and keep simple stock records
-C|Avoid damage and rework when monitoring guest access
-E|Help to prevent waiting for instructions
-E|Keep an accurate booking plan and prepare for each client
-E|Suggest small improvements to providing directions to guests and try them with the team
-P|Work well with visitors, staff and supervisors
-P|Be discreet, friendly and patient
-P|Help new colleagues to learn monitoring guest access
-N|Limit environmental impact, with attention to litter, water and paper
-N|Choose gentle products and avoid single-use items
-N|Sort, store and dispose of waste as instructed after selling tickets
-G|Follow work instructions, site rules and the law that applies to the work
-G|Respect privacy, licence rules and clear pricing
-G|Record monitoring guest access truthfully, completely and on the same day
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep licences and skills for checking tickets at venue entry valid
-K|Daily tasks completed
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Check tickets at venue entry|Ensure that all guests have valid tickets for the specific venue or show and report on irregularities.
+D02|Sell tickets|Exchange tickets for money in order to finalize the selling process by issuing the tickets as a proof of payment.
+D03|Provide directions to guests|Show guests the way through buildings or on domains, to their seats or performance setting, helping them with any additional information so that they can reach the foreseen event destination.
+D04|Monitor guest access|Oversee guests access, ensuring that guest needs are addressed and security is maintained at all times.
+D05|Distribute programmes at the venue|Provide guests with leaflets and programmes related to the event taking place.
+D06|Explain features in accommodation venue|Clarify guests' accommodation facilities and demonstrate and show how to use them.
+D07|Greet guests|Welcome guests in a friendly manner in a certain place.
+D08|Check list of participants|Verify whether people who are attending an event are on the participant list in order to make sure that nobody enters without authorization.
+D09|Hang advertising posters|Collect advertising posters and hang them on the respective advertising space. Affix posters in a professional manner, without folds, moulds, or overlaps.
+D10|Clean up after an event|Make the premises neat and orderly during event-free periods.
+D11|Prepare premises|Make rooms ready before the start of the event by taking care of different aspects such as decoration, seating and drinks or buffets.
+X01|Fire safety regulations|The legal rules to be applied for fire safety and fire prevention in a facility.
+X02|Safe work practices in a veterinary setting|Safe work practices in a veterinary setting in order to identify hazards and associated risks so as to prevent accidents or incidents. This includes injury from animals, zoonotic diseases, chemicals, equipment and working environment.
+X03|Animal behaviour|The natural behavioural patterns of animals, i.e. How normal and abnormal behaviour might be expressed according to species, environment, human-animal interaction and occupation.
+X04|Animal welfare|Universally recognized animal welfare needs as applied to species, situation and occupation.
+X05|Signs of animal illness|Physical, behavioural and environmental signs of health and ill health in various animals.
+S01|Manage emergency evacuation plans|Monitor quick and safe emergency evacuation plans.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@PERS
+Q01|Replace defective devices|Replace or repair defective equipment.
+Q02|@Q1
+Q03|@Q2
+Q04|@Q3
+Q05|@Q4
+Q06|@PERS
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@PERS
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PERS
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Communicate with customers|Respond to and communicate with customers in the most efficient and appropriate manner to enable them to access the desired products or services, or any other help they may require.
+B02|Maintain customer service|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way. Help customers or participants feel at ease and support special requirements.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@PERS
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PERS
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@PERS
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Daily tasks completed
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for clear instructions and polite service
+K05|Lower loss from waiting for instructions in own work
+K06|Feedback from visitors, staff and supervisors
+K07|Own assessment and learning plan kept current
 =9629-008|SUP|PERS|~Building or office supervisor;1219-002|9629-007;9629-009;9629-005;4226-001|~No direct reports
 O|To guide parking and check tickets, to the agreed standard, quantity and time.
-D|Guide parking and issue tickets
-D|Watch vehicles and report damage
-D|Keep exits clear
-D|Greet guests
-D|Check tickets at venue entry
-S|Report injuries, near misses and unsafe conditions linked to lifting, traffic and hot liquids
-S|Keep tools and surfaces hygienic between clients
-S|Stop work and report at once when keeping exits clear cannot be done safely
-Q|Ask for clear instructions when clear instructions and polite service are missing or unclear
-Q|Confirm the client's wishes before starting and check satisfaction at the end
-Q|Follow the approved method when keeping exits clear, and report any deviation
-V|Meet the daily target: daily tasks completed
-V|Prepare tools and materials early so that watching vehicles starts on time
-V|Deliver simple support services in the quantity and at the time agreed
-C|Use supplies and time with care and account for what is used
-C|Use products sparingly and keep simple stock records
-C|Avoid damage and rework when keeping exits clear
-E|Help to prevent waiting for instructions
-E|Keep an accurate booking plan and prepare for each client
-E|Keep the workplace sorted, clean and ready for keeping exits clear
-P|Work well with visitors, staff and supervisors
-P|Be discreet, friendly and patient
-P|Help new colleagues to learn keeping exits clear
-N|Limit environmental impact, with attention to litter, water and paper
-N|Choose gentle products and avoid single-use items
-N|Sort, store and dispose of waste as instructed after keeping exits clear
-G|Record guiding parking truthfully, completely and on the same day
-G|Respect privacy, licence rules and clear pricing
-G|Carry the licences, permits or certificates required for guiding parking
-W|Keep licences and skills for guiding parking valid
-W|Train as a backup for a related task
-K|Daily tasks completed
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Guide parking and issue tickets
+D02|Watch vehicles and report damage
+D03|Keep exits clear
+D04|Inspect vehicles to detect any damage
+D05|Issue ticket stubs or place numbered tags|Issue ticket stubs or place numbered tags on windshields, log tags or attach tag to customers' keys, and give customers matching tags for locating parked vehicles.
+D06|Perform cash handling tasks|Examples are making change, balancing and recording cash drawer, or distributing tips.
+D07|Keep parking areas clean and orderly to ensure
+D08|Patrol parking areas to prevent vehicle damage and vehicle or property thefts
+D09|Direct motorists to parking areas or parking spaces|Use hand signals or flashlights as necessary.
+D10|Perform maintenance on cars in storage|The aim is to protect tyres, batteries, or exteriors from deterioration.
+D11|Lift, position, and remove barricades to open or close parking areas
+X01|Fire safety regulations|The legal rules to be applied for fire safety and fire prevention in a facility.
+X02|Amusement park emergency procedures|Shutdown and emergency evacuation procedures for amusement parks.
+X03|Types of spa|Field of information which distinguishes different kinds of spa such as thermal, hammam, medical, ayurvedic, relaxation, destination and traditional spas. These practices differ in treatments, therapies, services, programmes and provisions.
+X04|Quality standards|The national and international requirements, specifications and guidelines to ensure that products, services and processes are of good quality and fit for purpose.
+X05|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+S01|Call emergency responders or the proper authorities and provide motorist assistance|Examples are giving directions or helping jump start a stalled vehicle.
+S02|Escort customers to their vehicles to ensure their safety
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@PERS
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@PERS
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@PERS
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PERS
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Take numbered tags from customers, locate vehicles, and deliver vehicles, or provide customers with instructions for locating vehicles
+B02|Greet customers and open their car doors
+B03|Explain and calculate parking charges, collect fees from customers, and respond to customer complaints
+B04|Park and retrieve automobiles for customers|Park and retrieve automobiles for customers in parking lots, storage garages, or new car lots.
+B05|Provide customer assistance and information|Examples are giving directions or handling wheelchairs.
+B06|@B1
+B07|@B2
+B08|@B3
+B09|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@PERS
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PERS
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@PERS
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Daily tasks completed
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for clear instructions and polite service
+K05|Lower loss from waiting for instructions in own work
+K06|Feedback from visitors, staff and supervisors
+K07|Own assessment and learning plan kept current
 =9629-009|SUP|PERS|~Building or office supervisor;3341-007|9629-004;9629-008;9629-005;3322-004|~No direct reports
 O|To make tea and help in an office, to the agreed standard, quantity and time.
-D|Prepare tea and meeting rooms
-D|Carry files and supplies
-D|Keep the kitchen and office tidy
-D|Greet guests
-S|Report injuries, near misses and unsafe conditions linked to lifting, traffic and hot liquids
-S|Keep tools and surfaces hygienic between clients
-S|Stop work and report at once when preparing tea and meeting rooms cannot be done safely
-Q|Check own work against clear instructions and polite service
-Q|Confirm the client's wishes before starting and check satisfaction at the end
-Q|Follow the approved method when preparing tea and meeting rooms, and report any deviation
-V|Deliver simple support services in the quantity and at the time agreed
-V|Prepare tools and materials early so that keeping the kitchen and office tidy starts on time
-V|Meet the daily target: daily tasks completed
-C|Use supplies and time with care and account for what is used
-C|Use products sparingly and keep simple stock records
-C|Ask for the right quantity, not more, before carrying files and supplies
-E|Help to prevent waiting for instructions
-E|Keep an accurate booking plan and prepare for each client
-E|Keep the workplace sorted, clean and ready for preparing tea and meeting rooms
-P|Work well with visitors, staff and supervisors
-P|Be discreet, friendly and patient
-P|Help new colleagues to learn preparing tea and meeting rooms
-N|Limit environmental impact, with attention to litter, water and paper
-N|Choose gentle products and avoid single-use items
-N|Sort, store and dispose of waste as instructed after preparing tea and meeting rooms
-G|Respect private and confidential matters seen at work
-G|Respect privacy, licence rules and clear pricing
-G|Carry the licences, permits or certificates required for carrying files and supplies
-W|Train as a backup for a related task
-W|Keep licences and skills for keeping the kitchen and office tidy valid
-K|Daily tasks completed
-K|Material and time used against the standard
-K|Work area found clean, safe and ready at inspection
+D01|Prepare tea and meeting rooms
+D02|Carry files and supplies
+D03|Keep the kitchen and office tidy
+D04|Operate office machines|Examples are photocopiers and scanners, facsimile machines, voice mail systems, and personal computers.
+D05|Answer telephones, direct calls, and take messages
+D06|Compile, copy, sort, and file records of office activities, business transactions, and other activities
+D07|Review files, records, and other documents to obtain information|The aim is to respond to requests.
+D08|Open, sort, and route incoming mail, answer correspondence, and prepare outgoing mail
+D09|Collect, count, and disburse money, do basic bookkeeping, and complete banking transactions
+D10|Monitor and direct the work of lower-level clerks
+D11|Count, weigh, measure, or organize materials
+X01|Fire safety regulations|The legal rules to be applied for fire safety and fire prevention in a facility.
+X02|Cleaning industry health and safety measures|Preventive and interventional methods used in the cleaning industry to maintain health and safety for all workers and tertiary persons.
+X03|Types of spa|Field of information which distinguishes different kinds of spa such as thermal, hammam, medical, ayurvedic, relaxation, destination and traditional spas. These practices differ in treatments, therapies, services, programmes and provisions.
+X04|Quality standards|The national and international requirements, specifications and guidelines to ensure that products, services and processes are of good quality and fit for purpose.
+X05|Health, safety and hygiene legislation|The set of health, safety and hygiene standards and items of legislation applicable in a specific sector.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@PERS
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@PERS
+V01|Complete work schedules, manage calendars, and arrange appointments
+V02|Deliver messages and run errands
+V03|@V1
+V04|@V2
+V05|@V3
+V06|@V4
+C01|Inventory and order materials, supplies, and services
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@PERS
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PERS
+T01|Maintain and update filing, inventory, mailing, and database systems, either manually or using a computer
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|Troubleshoot problems involving office equipment|Examples are computer hardware and software.
+R02|@R1
+R03|@R2
+R04|@R3
+R05|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Communicate with customers, employees, and other individuals|The aim is to answer questions, disseminate or explain information, take orders, and address complaints.
+P02|Train other staff members to perform work activities|Examples are using computer applications.
+P03|@P1
+P04|@P2
+P05|@P3
+P06|@P4
+P07|@PERS
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PERS
+G01|Compute, record, and proofread data and other information|Examples are records or reports.
+G02|Type, format, proofread, and edit correspondence and other documents|Type, format, proofread, and edit correspondence and other documents, from notes or dictating machines, using computers or typewriters.
+G03|Complete and mail bills, contracts, policies, invoices, or checks
+G04|Process and prepare documents|Examples are business or government forms and expense reports.
+G05|Prepare meeting agendas, attend meetings, and record and transcribe minutes
+G06|@G1
+G07|@G2
+G08|@G3
+G09|@G4
+G10|@PERS
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Daily tasks completed
+K02|Material and time used against the standard
+K03|Work area found clean, safe and ready at inspection
+K04|Own results within limits for clear instructions and polite service
+K05|Lower loss from waiting for instructions in own work
+K06|Feedback from visitors, staff and supervisors
+K07|Own assessment and learning plan kept current
 =9629-010|TRN|PERS|~Building or office supervisor;1219-002|5141-007|~No direct reports
 O|To learn a job under supervision, when the trade is not decided yet, and prepare for a permanent role in the field.
-D|Learn safe work with a mentor
-D|Rotate through departments and practise tasks
-D|Keep a training logbook for assessment
-S|Work only beside a mentor until signed off, and learn the risks of lifting, traffic and hot liquids
-S|Stop and ask before keeping a training logbook for assessment if a step is not clear or not safe
-S|Wear the protective equipment shown at induction and report every near miss
-Q|Learn the required standard: clear instructions and polite service
-Q|Compare own results in keeping a training logbook for assessment with those of an experienced colleague
-Q|Have own work checked, note each correction and repeat the task until it is right
-V|Tell the mentor early when a task will be late
-V|Build speed in keeping a training logbook for assessment only after the method is correct
-V|Complete assigned tasks and logbook pages by the agreed date
-C|Learn what drives cost in the work: supplies and time
-C|Ask before using costly items when keeping a training logbook for assessment
-C|Avoid waste of training material, tools and time
-E|Learn why waiting for instructions happens and how the team prevents it
-E|Keep tools, notes and workplace in order to save time
-E|Look for a simpler or safer way to do the task and discuss it with the mentor
-P|Learn how the role serves visitors, staff and supervisors
-P|Be discreet, friendly and patient
-P|Give honest feedback on the training and support other learners
-N|Learn how the work affects the environment, with attention to litter, water and paper
-N|Choose gentle products and avoid single-use items
-N|Sort waste and switch off what is not in use
-G|Protect confidential information seen during the placement
-G|Keep the training record complete, honest and signed
-G|Follow site rules and the code of conduct
-W|Prepare for the next step: a permanent role in the same field
-W|Learn keeping a training logbook for assessment, learning safe work with a mentor and rotating through departments step by step
-K|Daily tasks completed
-K|Training stages passed on schedule
-K|Mentor rating of skill, safety and conduct
+D01|Follow the training plan and keep the log up to date|Know what has to be learned this month, write down what was done and have it signed.
+D02|Practise each task under guidance until it is safe and right|Watch first, try slowly, ask for correction and repeat.
+D03|Learn names and use of tools, materials and forms|Ask what each item is for, how it is checked and where it belongs.
+D04|Get to know several work areas before choosing a trade|Spend time in different teams and note what fits own strengths.
+D05|Prepare for tests and assessments|Review the log with the mentor, close gaps and show the task from start to end.
+D06|Learn safe work with a mentor
+D07|Rotate through departments and practise tasks
+D08|Keep a training logbook for assessment
+X01|Adult education|Instruction targeted at adult students, both in a recreational and in an academic context, for self-improvement purposes, or to better equip the students for the labour market.
+X02|Learning difficulties|The learning disorders some students face in an academic context, especially Specific Learning Difficulties such as dyslexia, dyscalculia, and concentration deficit disorders.
+X03|Types of vehicle engines|Types of car engines in road and racing cars, including those with emerging technologies like hybrids and electric motors, and how they work.
+X04|Health and safety measures in transportation|The body of rules, procedures and regulations related to health and safety measures intended to prevent accidents or incidents in transportation.
+X05|Road traffic laws|The rule governing the circulation of vehicles, such as national traffic codes and the rules of the road.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@PERS
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@PERS
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@PERS
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PERS
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@PERS
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PERS
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@PERS
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Daily tasks completed
+K02|Training stages passed on schedule
+K03|Mentor rating of skill, safety and conduct
+K04|Learning plan completed and signed off by the mentor
+K05|Own work accepted after a check of clear instructions and polite service
+K06|Questions, mistakes and lessons written in the training log
 =9629-011|SUP|SOCI|~Building or office supervisor;1219-002|9629-007;5412-002;3253-001|~No direct reports
 O|To give unpaid service to an organization, meeting the needs of customers and colleagues on time.
-D|Help with agreed tasks without pay
-D|Follow the code of conduct
-D|Share feedback with the volunteer coordinator
-S|Report injuries, near misses and unsafe conditions linked to lifting, traffic and hot liquids
-S|Act at once on signs of abuse, neglect or danger
-S|Check tools, workplace and protective equipment before following the code of conduct
-Q|Check own work against clear instructions and polite service
-Q|Review with the person whether the support really helps
-Q|Take pride in right-first-time results when sharing feedback with the volunteer coordinator
-V|Meet the daily target: daily tasks completed
-V|Prepare tools and materials early so that helping with agreed tasks without pay starts on time
-V|Deliver simple support services in the quantity and at the time agreed
-C|Use supplies and time with care and account for what is used
-C|Direct limited funds to those with the greatest need
-C|Ask for the right quantity, not more, before sharing feedback with the volunteer coordinator
-E|Help to prevent waiting for instructions
-E|Share assessments between agencies, with consent, to avoid repetition
-E|Keep the workplace sorted, clean and ready for following the code of conduct
-P|Work well with visitors, staff and supervisors
-P|Build on people's strengths and respect their culture and beliefs
-P|Help colleagues with sharing feedback with the volunteer coordinator when their load is high
-N|Limit environmental impact, with attention to litter, water and paper
-N|Encourage clean water, shared resources and care for common places
-N|Sort, store and dispose of waste as instructed after following the code of conduct
-G|Record sharing feedback with the volunteer coordinator truthfully, completely and on the same day
-G|Record concerns factually and protect the person's privacy
-G|Carry the licences, permits or certificates required for sharing feedback with the volunteer coordinator
-W|Train as a backup for a related task
-W|Keep licences and skills for helping with agreed tasks without pay valid
-K|Daily tasks completed
-K|Instructions and records followed when checked
-K|Useful improvement ideas put into practice
+D01|Help with agreed tasks without pay
+D02|Follow the code of conduct
+D03|Share feedback with the volunteer coordinator
+D04|Learn the aim and rules of the organization
+D05|Keep agreed times
+D06|Respect privacy and dignity of people served
+D07|Report problems to the coordinator
+D08|Share ideas for better service
+X01|Communication|The exchange and conveying of information, ideas, concepts, thoughts, and feelings through the use of a shared system of words, signs, and semiotic rules via a medium.
+X02|Personal reflection techniques based on feedback|Self-evaluation and reflection processes based on 360-degree feedback from subordinates, colleagues, and supervisors that support personal and professional growth.
+X03|Sustainable development goals|The list of 17 global goals set by the United Nations General Assembly and designed as a strategy to achieve a better and more sustainable future for all.
+X04|Social sciences|The development and characteristics of sociological, anthropological, psychological, political, and social policy theories.
+X05|Social justice|The development and principles of human rights and social justice and the way they should be applied on a case by case basis.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@SOCI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@SOCI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@SOCI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@SOCI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@SOCI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@SOCI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@SOCI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Daily tasks completed
+K02|Instructions and records followed when checked
+K03|Useful improvement ideas put into practice
+K04|Own results within limits for clear instructions and polite service
+K05|Lower loss from waiting for instructions in own work
+K06|Feedback from visitors, staff and supervisors
+K07|Own assessment and learning plan kept current

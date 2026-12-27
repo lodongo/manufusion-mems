@@ -1,113 +1,241 @@
 =9510-001|SUP|PERS|~Own business, answers to customers and the local authority|9510-002|~No direct reports
 O|To hand out flyers, leaflet and advertisements in order to inform people or sell products and services, to the agreed standard, quantity and time.
-D|Give flyers and leaflets to passers-by on the street
-D|Put leaflets, flyers and advertising materials into mailboxes
-D|Collect advertising posters and hang them on the respective advertising space
-D|Hand out leaflets, maps and tour brochures to visitors with information and tips about local sites, attractions and events
-D|Demonstrate responsibility and professional duty of care to clients which will include communication skills and a focus of customer care orientation
-D|Prepare the urban furniture and fix the advertising material to it, following all safety precautions and working standards
-D|Work in outdoor conditions
-S|Demonstrate products' features
-S|Report injuries, near misses and unsafe conditions linked to traffic, sun and polish fumes
-S|Keep tools and surfaces hygienic between clients
-Q|Check own work against clean finish and polite service
-Q|Confirm the client's wishes before starting and check satisfaction at the end
-Q|Follow the approved method when demonstrating professional attitude to clients, and report any deviation
-V|Meet the daily target: customers served per day
-V|Prepare tools and materials early so that handing out flyers starts on time
-V|Deliver simple services given on the street in the quantity and at the time agreed
-C|Use materials and place fees with care and account for what is used
-C|Use products sparingly and keep simple stock records
-C|Ask for the right quantity, not more, before setting up advertising material
-E|Help to prevent quiet locations
-E|Keep an accurate booking plan and prepare for each client
-E|Keep the workplace sorted, clean and ready for delivering leaflets
-P|Communicate and cooperate with advertising agencies in transmitting the goals and specifications of the marketing plan
-P|Work well with passers-by and shop owners
-P|Be discreet, friendly and patient
-N|Limit environmental impact, with attention to litter and polish tins
-N|Choose gentle products and avoid single-use items
-N|Sort, store and dispose of waste as instructed after handing out flyers
-G|Follow work instructions, site rules and the law that applies to the work
-G|Respect privacy, licence rules and clear pricing
-G|Record distributing local information materials truthfully, completely and on the same day
-W|Take short courses that open the way to a senior or lead role
-W|Keep licences and skills for setting up advertising material valid
-W|Keep knowledge current in geographic areas
-K|Customers served per day
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Hand out flyers|Give flyers and leaflets to passers-by on the street.
+D02|Distribute local information materials|Hand out leaflets, maps and tour brochures to visitors with information and tips about local sites, attractions and events.
+D03|Work in outdoor conditions|Can cope with the different climate conditions such as heat, rain, cold or in strong wind.
+D04|Write leaflets|Create flyers such as recruitment flyers in order to recruit people or publicity flyers in order to contribute to the development of publicity campaigns.
+D05|Hang advertising posters|Collect advertising posters and hang them on the respective advertising space. Affix posters in a professional manner, without folds, moulds, or overlaps.
+D06|Set up advertising material|Prepare the urban furniture and fix the advertising material to it, following all safety precautions and working standards. Check the lighting and overall appearance and identify possible defects during the application procedure.
+D07|Demonstrate products' features|Demonstrate how to use a product in a correct and safe manner, provide customers with information on the product's main features and benefits, explain operation, correct use and maintenance. Persuade potential customers to purchase items.
+D08|Develop tourist information materials|Create documents such as leaflets, brochures or city guides to inform tourists about local, cultural, social and historical activities and places of interest.
+D09|Manage distribution of destination promotional materials|Oversee the distribution of touristic catalogues and brochures.
+D10|Operate GPS systems
+X01|Geographic areas|The detailed knowledge of a geographical area where different organizations carry out operations.
+X02|Characteristics of products|The tangible characteristics of a product such as its materials, properties and functions, as well as its different applications, features, use and support requirements.
+X03|Outdoor advertising|Types and characteristics of advertising performed in the public domain such as on street furniture, public transportation vehicles, stations and airports and on billboards.
+X04|Risks of elevated advertising structures|The hazards and risks to which the advertising installer is exposed to in the process of installing and removing posters such as falling from heights, having platforms with no guardrail or accidents from manual handling of materials and tools.
+X05|Advertising techniques|The communication strategies intended to persuade or encourage an audience, and the different media which are used to achieve this goal.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@PERS
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@PERS
+V01|Deliver leaflets|Put leaflets, flyers and advertising materials into mailboxes.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@PERS
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PERS
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Demonstrate professional attitude to clients|Demonstrate responsibility and professional duty of care to clients which will include communication skills and a focus of customer care orientation.
+B02|Liaise with advertising agencies|Communicate and cooperate with advertising agencies in transmitting the goals and specifications of the marketing plan. Liaise to develop an advertising and promotional campaign that represent the aim of the marketing plan.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@PERS
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PERS
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@PERS
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Customers served per day
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for clean finish and polite service
+K05|Lower loss from quiet locations in own work
+K06|Feedback from passers-by and shop owners
+K07|Own assessment and learning plan kept current
 =9510-002|SUP|PERS|~Own business, answers to customers and the local authority|9510-001|~No direct reports
 O|To give simple services on the street, serving passers-by and shop owners reliably and with respect.
-D|Clean and polish shoes
-D|Do simple repairs and errands
-D|Keep a tidy place on the street
-S|Control the risks of traffic, sun and polish fumes before and during the work
-S|Keep tools and surfaces hygienic between clients
-S|Check tools, workplace and protective equipment before cleaning and polishing shoes
-Q|Check own work against clean finish and polite service
-Q|Confirm the client's wishes before starting and check satisfaction at the end
-Q|Follow the approved method when cleaning and polishing shoes, and report any deviation
-V|Meet the daily target: customers served per day
-V|Prepare tools and materials early so that keeping a tidy place on the street starts on time
-V|Deliver simple services given on the street in the quantity and at the time agreed
-C|Use materials and place fees with care and account for what is used
-C|Use products sparingly and keep simple stock records
-C|Avoid damage and rework when cleaning and polishing shoes
-E|Help to prevent quiet locations
-E|Keep an accurate booking plan and prepare for each client
-E|Keep the workplace sorted, clean and ready for cleaning and polishing shoes
-P|Work well with passers-by and shop owners
-P|Be discreet, friendly and patient
-P|Help colleagues with doing simple repairs and errands when their load is high
-N|Limit environmental impact, with attention to litter and polish tins
-N|Choose gentle products and avoid single-use items
-N|Sort, store and dispose of waste as instructed after cleaning and polishing shoes
-G|Respect private and confidential matters seen at work
-G|Respect privacy, licence rules and clear pricing
-G|Carry the licences, permits or certificates required for doing simple repairs and errands
-W|Train as a backup for a related task
-W|Keep licences and skills for keeping a tidy place on the street valid
-K|Customers served per day
-K|Injuries and unsafe acts: none, with near misses reported
-K|Rework, damage or complaints linked to doing simple repairs and errands
+D01|Clean and polish shoes
+D02|Do simple repairs and errands
+D03|Keep a tidy place on the street
+D04|Clean dirt before applying polish
+D05|Match colour and material
+D06|Protect socks and clothes of the customer
+D07|Buff to an even shine
+D08|Repair laces, heels and small tears
+X01|Cosmetics|The various types of substances used to enhance the appearance of the human body.
+X02|Skin types|The different skin types, such as dry, normal, oily, and sensitive.
+X03|Foot problems|Conditions and disorders affecting the health and well being of feet such as fungal infections, ingrown nails, verrucas, smelly feet, flat feet and bunions.
+X04|Biology|Tissues, cells, and functions of plant and animal organisms and their interdependencies and interactions with each other and the environment.
+X05|Dermasurgery techniques|Techniques used to reshape or reconstruct disfigured skin or body parts.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@PERS
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@PERS
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@PERS
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@PERS
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@PERS
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@PERS
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@PERS
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Customers served per day
+K02|Injuries and unsafe acts: none, with near misses reported
+K03|Rework, damage or complaints linked to doing simple repairs and errands
+K04|Own results within limits for clean finish and polite service
+K05|Lower loss from quiet locations in own work
+K06|Feedback from passers-by and shop owners
+K07|Own assessment and learning plan kept current
 =9520-001|SUP|COMM|~Own business, answers to customers and the local authority|~Others who hold the same office or do the same work nearby|~No direct reports
 O|To sell goods and services on established routes, street and market locations, keeping people safe and the next step of the work supplied.
-D|Ensure that products such as food items are correctly prepared and made ready for consumption
-D|Remove deliveries from a truck and move new supplies to workplace or storage area
-D|Perform manual work autonomously
-D|Upsell products
-D|Arrange an agreement on price of products or services provided or offered
-D|Keep the working area and equipment clean and orderly
-D|Assist customers
-S|Cope with regular exposure to extreme weather conditions and hazardous environments
-S|Demonstrate products' features
-S|Control the risks of traffic, sun, robbery and lifting before and during the work
-S|Make sure that products and events are safe for customers
-Q|Ask for clear instructions when honest price and undamaged goods are missing or unclear
-Q|Promise only what the product and the organization can deliver
-Q|Follow the approved method when unloading supplies, and report any deviation
-V|Arrange goods in attractive and safe way
-V|Deliver small goods sold on the street in the quantity and at the time agreed
-V|Prepare tools and materials early so that upselling products starts on time
-C|Accept payments such as cash, credit cards and debit cards
-C|Use stock price and permit fees with care and account for what is used
-C|Protect margin when agreeing discounts and terms
-E|Help to prevent unsold stock and poor change
-E|Focus time on the customers and channels with the best return
-E|Suggest small improvements to upselling products and try them with the team
-P|Work well with passers-by, wholesalers and municipal officers
-P|Treat every customer fairly and follow up after the sale
-P|Help colleagues with ensuring product preparation when their load is high
-N|Limit environmental impact, with attention to packaging and litter
-N|Make only environmental claims that can be proven
-N|Sort, store and dispose of waste as instructed after performing manual work autonomously
-G|Record upselling products truthfully, completely and on the same day
-G|Respect consumer law, consent and customer data
-G|Carry the licences, permits or certificates required for ensuring product preparation
-W|Train as a backup for a related task
-W|Keep licences and skills for unloading supplies valid
-W|Keep knowledge current in consumer protection, sales argumentation and product comprehension
-K|Items sold per day
-K|Rework, damage or complaints linked to performing manual work autonomously
-K|Attendance and support to the team
+D01|Ensure product preparation|Ensure that products such as food items are correctly prepared and made ready for consumption; combine different parts until they form one sellable unit.
+D02|Adapt to different weather conditions|Cope with regular exposure to extreme weather conditions and hazardous environments.
+D03|Perform manual work autonomously
+D04|Negotiate price|Arrange an agreement on price of products or services provided or offered.
+D05|Upsell products|Persuade customers to buy additional or more expensive products.
+D06|Maintain work area cleanliness|Keep the working area and equipment clean and orderly.
+D07|Organize product display|Arrange goods in attractive and safe way. Set up a counter or other display area where demonstrations take place in order to attract the attention of prospective customers. Organize and maintain stands for merchandise display.
+D08|Carry out active selling|Deliver thoughts and ideas in impactful and influencing manner to persuade customers to become interested in new products and promotions. Persuade clients that a product or service will satisfy their needs.
+D09|Process payments|Accept payments such as cash, credit cards and debit cards. Handle reimbursement in case of returns or administer vouchers and marketing instruments such as bonus cards or membership cards. Pay attention to safety and the protection of personal data.
+D10|Demonstrate products' features|Demonstrate how to use a product in a correct and safe manner, provide customers with information on the product's main features and benefits, explain operation, correct use and maintenance. Persuade potential customers to purchase items.
+D11|Prevent theft|Anticipate on theft and robbery. Prevent goods, cash or individuals from being stolen or damaged.
+X01|Consumer protection|The current legislation applicable in relation to the rights of consumers in the marketplace.
+X02|Sales argumentation|Techniques and sales methods used in order to present a product or service to customers in a persuasive manner and to meet their expectations and needs.
+X03|Product comprehension|The offered products, their functionalities, properties and legal and regulatory requirements.
+X04|Market participants|The businesses, relations and opportunities of different participants in the market.
+X05|Textile industry|Major textile manufacturers on the market of various brands and materials.
+X06|Fish varieties|The different types and varieties of fish on the market.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@COMM
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@COMM
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Unload supplies|Remove deliveries from a truck and move new supplies to workplace or storage area.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@COMM
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@COMM
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Assist customers|Provide support and advice to customers in making purchasing decisions by finding out their needs, selecting suitable service and products for them and politely answering questions about products and services.
+B02|Ensure client orientation|Take actions which support business activities by considering client needs and satisfaction. This involves understanding what customers want, providing advices, selling products and services or processing complaints, while adopting a positive attitude.
+B03|Guarantee customer satisfaction|Handle customer expectations in a professional manner, anticipating and addressing their needs and desires. Provide flexible customer service to ensure customer satisfaction and loyalty.
+B04|@B1
+B05|@B2
+B06|@B3
+B07|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@COMM
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@COMM
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@COMM
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Items sold per day
+K02|Rework, damage or complaints linked to performing manual work autonomously
+K03|Attendance and support to the team
+K04|Own results within limits for honest price and undamaged goods
+K05|Lower loss from unsold stock and poor change in own work
+K06|Feedback from passers-by, wholesalers and municipal officers
+K07|Own assessment and learning plan kept current

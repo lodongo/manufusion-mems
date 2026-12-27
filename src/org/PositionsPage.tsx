@@ -248,7 +248,7 @@ export default function PositionsPage({ canEdit, code }: { canEdit: boolean; cod
 function StandsUnder({ code, up, down }: { code: string; up: string[]; down: string[] }) {
     const [open, setOpen] = useState<Place | null>(null);
     const { data } = useLoad(() => roleCall<{ jobRoles: Array<{ code: string; places: Place[] }> }>('home'), [code]), l = data?.jobRoles.find((x) => x.code === code)?.places ?? [];
-    return data ? <>{l.length ? l.map((x, i) => <Detail key={x.code} label={i ? 'Also' : 'Universal role'} value={`${x.name}, ${x.subName}`} />) : <Detail label='Universal role' value='Not placed yet' />}{l.map((x) => <Button key={x.code} variant='secondary' className='w-full' onClick={() => setOpen(x)}>Objective and responsibilities{l.length > 1 ? `, ${x.name}` : ''}</Button>)}{open && <ProfileSheet code={open.code} title={open.name} ours={{ up, down }} read={(c) => roleCall('profile', { code: c })} onClose={() => setOpen(null)} />}</> : null;
+    return data ? <>{l.length ? l.map((x, i) => <Detail key={x.code} label={i ? 'Also' : 'Universal role'} value={`${x.name}, ${x.subName}`} />) : <Detail label='Universal role' value='Not placed yet' />}{l.map((x) => <Button key={x.code} variant='secondary' className='w-full' onClick={() => setOpen(x)}>Objective and responsibilities{l.length > 1 ? `, ${x.name}` : ''}</Button>)}{open && <ProfileSheet code={open.code} title={open.name} ours={{ up, down }} read={(c) => roleCall('profile', { code: c })} guide={(c, item) => roleCall('guide', { code: c, item })} table={(c) => roleCall('assessment', { code: c })} onClose={() => setOpen(null)} />}</> : null;
 }
 
 function Detail({ label, value }: { label: string; value: string }) {

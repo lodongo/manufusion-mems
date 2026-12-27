@@ -1,306 +1,683 @@
 =4110-001|CLR|ADMI|3341-005;3341-007|3343-001;4120-001;4415-001;4416-002|4110-003
 O|To be responsible for performing clerical and administrative duties in an office setting and support of business operations within a department, keeping records complete, secure and easy to trace.
-D|Classify incoming correspondence, select priority mails and packages, and distribute them in the different departments of the company
-D|Prepare correspondence for customers
-D|Perform office routine activities
-D|Facilitate access to information
-D|Use office systems
-D|Manage the booking schedule for conferences and meetings of internal or external nature
-D|Align form and content to make sure they fit together
-S|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail
-S|Keep the workplace free of posture, fire and trip hazards, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-Q|Check entries and documents against accuracy, office procedure and completeness before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when performing office routine activities
-V|Administer delivered packages and ensure that they reach their destination on time
-V|Distribute mail correspondence, newspapers, packages and private messages to customers
-V|Provide processed documents, records and enquiries by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in using office systems
-C|Keep track of stationery, postage and clerk hours
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before preparing correspondence for customers
-E|Reduce missing papers and repeated entry
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when using office systems
-P|Serve staff, visitors and suppliers politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about preparing correspondence for customers
-N|Support greener working habits, with attention to paper, toner and office power
-N|Reduce printing and reuse office supplies
-N|Choose digital records where the rules allow it
-G|Sort correspondence and attach previous records or files of correspondence with incoming mails
-G|Put together documents coming from the photocopier, the mail, or the daily operations of businesses
-G|Follow approval limits and report irregularities in organising facilities for office personnel
-G|Lock away confidential papers and screens when leaving the desk
-W|Learn the work of a colleague to give cover
-W|Keep skills in office systems and performing office routine activities current
-W|Keep knowledge current in information confidentiality and company policies
-K|Items processed the same day
-K|Backlog at the end of the day
-K|Response time to staff, visitors and suppliers
+D01|Route correspondence to business departments|Classify incoming correspondence, select priority mails and packages, and distribute them in the different departments of the company.
+D02|Perform office routine activities|Program, prepare, and perform activities required to be performed everyday in offices such as mailing, receiving supplies, updating managers and employees, and keeping operations running smoothly.
+D03|Use office systems|Make appropriate and timely use of office systems used in business facilities depending on the aim, whether for the collection of messages, client information storage, or agenda scheduling. It includes administration of systems such as customer relationship management, vendor management, storage, and voicemail systems.
+D04|Facilitate access to information|Prepare documents for archiving; ensure that the information can easily be accessed at all times.
+D05|Align content with form|Align form and content to make sure they fit together.
+D06|Fill out forms|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner.
+D07|Disseminate messages to people|Receive, process, and pass messages to people coming from phone calls, faxes, postal, and emails.
+D08|Process commissioned instructions|Process instructions, usually oral ones, provided by managers and directives on actions required to be made. Take note, inquire, and take action on the commissioned requests.
+D09|Handle mail|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail.
+D10|Apply grammar and spelling rules|Apply the rules of spelling and grammar and ensure consistency throughout texts.
+D11|Process data|Enter information into a data storage and data retrieval system via processes such as scanning, manual keying or electronic data transfer in order to process large amounts of data.
+X01|Information confidentiality|The mechanisms and regulations which allow for selective access control and guarantee that only authorized parties (people, processes, systems and devices) have access to data, the way to comply with confidential information and the risks of non-compliance.
+X02|Company policies|The set of rules that govern the activity of a company.
+X03|Document sharing procedures|The internal procedures concerning the circulation of documents in large organizations.
+X04|Transcription methods|The methods to quickly transcribe spoken language into text, such as stenography.
+X05|Accounting techniques|The techniques of recording and summarizing business and financial transactions and analysing, verifying, and reporting the results.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Handle delivered packages|Administer delivered packages and ensure that they reach their destination on time.
+V02|Deliver correspondence|Distribute mail correspondence, newspapers, packages and private messages to customers.
+V03|@V1
+V04|@V2
+V05|@V3
+V06|@V4
+C01|Maintain inventory of office supplies|Keep inventory of office supplies such as equipment and stationery items to avoid out of stock or misuse of the supplies.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|Manage digital documents|Manage various data formats and files by naming, publishing, transforming and sharing files and documents and transforming file formats.
+T02|Use spreadsheets software|Use software tools to create and edit tabular data to carry out mathematical calculations, organize data and information, create diagrams based on data and to retrieve them.
+T03|@T1
+T04|@T2
+T05|@T3
+T06|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Prepare correspondence for customers|Draught, prepare and issue correspondence to customers informing about pending bills, merchandising communication, apology letters, or greeting mails.
+B02|Disseminate internal communications|Disseminate internal communications using the different communication channels that a company has at its disposal.
+B03|Communicate by telephone|Liaise via telephone by making and answering calls in a timely, professional and polite manner.
+B04|Communicate with customers|Respond to and communicate with customers in the most efficient and appropriate manner to enable them to access the desired products or services, or any other help they may require.
+B05|@B1
+B06|@B2
+B07|@B3
+B08|@B4
+P01|Organize facilities for office personnel|Manage the booking schedule for conferences and meetings of internal or external nature. Shop around and book reservations for travelling or hosting for office personnel.
+P02|Monitor staff absences|Keep an overview of the employees's vacations, sick leaves and absences, register these in the agenda and file the necessary documents and certificates.
+P03|@P1
+P04|@P2
+P05|@P3
+P06|@P4
+P07|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|Organize business documents|Put together documents coming from the photocopier, the mail, or the daily operations of businesses.
+G02|Maintain correspondence records|Sort correspondence and attach previous records or files of correspondence with incoming mails.
+G03|File documents
+G04|@G1
+G05|@G2
+G06|@G3
+G07|@G4
+G08|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Items processed the same day
+K02|Backlog at the end of the day
+K03|Response time to staff, visitors and suppliers
+K04|Own results within limits for accuracy, office procedure and completeness
+K05|Lower loss from missing papers and repeated entry in own work
+K06|Feedback from staff, visitors and suppliers
+K07|Own assessment and learning plan kept current
 =4110-002|CLR|ADMI|3341-005;3341-007|4110-001;3343-003;3343-001;4311-003|4110-003
 O|To ensure an effective membership administration, documentation and communication, so that decisions rest on correct information.
-D|Complete membership administration
-D|Ensure good service for all members by monitoring the mail box on a regular basis, by resolving membership issues that arise and by advising members on benefits and renewals
-D|Manage problems, protestations and disputes on the job
-D|Create flyers such as recruitment flyers in order to recruit people or publicity flyers in order to contribute to the development of publicity campaigns
-D|Add and update membership information and analyze and report on statistical membership information
-D|Oversee that members pay their fees and that they get information about union or organisation activities
-D|Perform office routine activities
-S|Keep the workplace free of posture, fire and trip hazards, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while managing members
-Q|Check entries and documents against accuracy, office procedure and completeness before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when handling complaints
-V|Provide processed documents, records and enquiries by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in managing membership database
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of stationery, postage and clerk hours
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before handling complaints
-E|Reduce missing papers and repeated entry
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when managing members
-P|Carry out assessment and recruitment of members
-P|Develop professional network
-P|Serve staff, visitors and suppliers politely and promptly
-P|Answer requests politely, even when the answer is no
-N|Support greener working habits, with attention to paper, toner and office power
-N|Reduce printing and reuse office supplies
-N|Choose digital records where the rules allow it
-G|Keep files traceable, complete and within retention rules
-G|Lock away confidential papers and screens when leaving the desk
-G|Follow approval limits and report irregularities in providing membership service
-W|Ask for training when rules or systems change
-W|Keep skills in office systems and writing leaflets current
-W|Keep knowledge current in sales strategies and customer service
-K|Items processed the same day
-K|Backlog at the end of the day
-K|Response time to staff, visitors and suppliers
+D01|Complete membership administration|Oversee and carry out several tasks in the membership administration process such as reporting membership numbers, ensure that the website is reviewed and maintained and writing newsletters.
+D02|Provide membership service|Ensure good service for all members by monitoring the mail box on a regular basis, by resolving membership issues that arise and by advising members on benefits and renewals.
+D03|Manage members|Oversee that members pay their fees and that they get information about union or organization activities.
+D04|Perform office routine activities|Program, prepare, and perform activities required to be performed everyday in offices such as mailing, receiving supplies, updating managers and employees, and keeping operations running smoothly.
+D05|Perform clerical duties|Perform administrative tasks such as filing, typing up reports and maintaining mail correspondence.
+D06|Develop professional network|Reach out to and meet up with people in a professional context.
+D07|Stimulate creative processes|Encourage and foster creative processes from setting up brainstorming sessions, incubating ideas, up to contrasting them with other ideas and undergoing feasibility tests of the prospects.
+D08|Write leaflets|Create flyers such as recruitment flyers in order to recruit people or publicity flyers in order to contribute to the development of publicity campaigns.
+D09|Develop campaigns|Create and lead campaigns according to the mission of the agency or organization.
+D10|Process payments|Accept payments such as cash, credit cards and debit cards. Handle reimbursement in case of returns or administer vouchers and marketing instruments such as bonus cards or membership cards. Pay attention to safety and the protection of personal data.
+D11|Deal with pressure from unexpected circumstances
+X01|Sales strategies|The principles concerning customer behaviour and target markets with the aim of promotion and sales of a product or a service.
+X02|Customer service|Processes and principles related to the customer, client, service user and to personal services; these may include procedures to evaluate customer's or service user's satisfaction.
+X03|Office software|The characteristics and functioning of software programs for office tasks such as word processing, spreadsheets, presentation, email and database.
+X04|Accounting techniques|The techniques of recording and summarizing business and financial transactions and analysing, verifying, and reporting the results.
+X05|Education administration|The processes related to the administrative areas of an education institution, its director, employees, and students.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|Manage membership database|Add and update membership information and analyze and report on statistical membership information.
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|Make independent operating decisions|Make immediate operating decisions as necessary without reference to others, taking into account the circumstances and any relevant procedures and legislation. Determine alone which option is the best for a particular situation.
+R02|@R1
+R03|@R2
+R04|@R3
+R05|@R4
+B01|Handle complaints|Manage problems, protestations and disputes on the job.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|Recruit members|Carry out assessment and recruitment of members.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|Write work-related reports|Compose work-related reports that support effective relationship management and a high standard of documentation and record keeping. Write and present results and conclusions in a clear and intelligible way so they are comprehensible to a non-expert audience.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Items processed the same day
+K02|Backlog at the end of the day
+K03|Response time to staff, visitors and suppliers
+K04|Own results within limits for accuracy, office procedure and completeness
+K05|Lower loss from missing papers and repeated entry in own work
+K06|Feedback from staff, visitors and suppliers
+K07|Own assessment and learning plan kept current
 =4110-003|TRN|ADMI|3341-005;3341-007|~Fellow trainees and interns in the same field|~No direct reports
 O|To learn office routines and customer service, under guidance, until the work can be done without help.
-D|Help at reception, filing and data entry
-D|Learn office systems and confidentiality
-D|Prepare simple letters and lists
-S|Work only beside a mentor until signed off, and learn the risks of posture, fire and trip hazards
-S|Report faulty sockets, blocked exits and poor lighting
-S|Stop and ask before preparing simple letters and lists if a step is not clear or not safe
-Q|Learn the required standard: accuracy, office procedure and completeness
-Q|Compare own results in learning office systems and confidentiality with those of an experienced colleague
-Q|Have own work checked, note each correction and repeat the task until it is right
-V|Build speed in helping at reception, filing and data entry only after the method is correct
-V|Complete assigned tasks and logbook pages by the agreed date
-V|Tell the mentor early when a task will be late
-C|Learn what drives cost in the work: stationery, postage and clerk hours
-C|Order supplies against real use and compare prices
-C|Ask before using costly items when preparing simple letters and lists
-E|Learn why missing papers and repeated entry happens and how the team prevents it
-E|Look for a simpler or safer way to do the task and discuss it with the mentor
-E|Keep tools, notes and workplace in order to save time
-P|Learn how the role serves staff, visitors and suppliers
-P|Answer requests politely, even when the answer is no
-P|Give honest feedback on the training and support other learners
-N|Learn how the work affects the environment, with attention to paper, toner and office power
-N|Sort waste and switch off what is not in use
-G|Protect confidential information seen during the placement
-G|Keep the training record complete, honest and signed
-G|Follow site rules and the code of conduct
-W|Learn preparing simple letters and lists, helping at reception, filing and data entry and learning office systems and confidentiality step by step
-W|Meet the mentor each week to review progress and gaps
-K|Items processed the same day
-K|Training stages passed on schedule
-K|Mentor rating of skill, safety and conduct
+D01|Help at reception, filing and data entry
+D02|Learn office systems and confidentiality
+D03|Prepare simple letters and lists
+D04|Help to maintain data entry requirements
+D05|Help to reduce data to their accurate core form in order to achieve such results as minimization of dependency, elimination of redundancy, increase of consistency
+D06|Help to detect and correct corrupt records from data sets, ensure that the data become and remain structured according to guidelines
+D07|Help to apply quality analysis, validation and verification techniques on data to check data quality integrity
+D08|Help to enter, check and process data with the right system
+D09|Help to use computer software applications for composition, editing, formatting, and printing of any sort of written material
+D10|Help to use databases
+D11|Help to classify incoming correspondence, select priority mails and packages, and distribute them in the different departments of the company
+X01|Information confidentiality|The mechanisms and regulations which allow for selective access control and guarantee that only authorized parties (people, processes, systems and devices) have access to data, the way to comply with confidential information and the risks of non-compliance.
+X02|Data models|The techniques and existing systems used for structuring data elements and showing relationships between them, as well as methods for interpreting the data structures and relationships.
+X03|Data storage|The physical and technical concepts of how digital data storage is organized in specific schemes both locally, such as hard-drives and random-access memories (RAM) and remotely, via network, internet or cloud.
+X04|Resource description framework query language|The query languages such as SPARQL which are used to retrieve and manipulate data stored in Resource Description Framework format (RDF).
+X05|Database|The classification of databases, that includes their purpose, characteristics, terminology, models and use such as XML databases, document-oriented databases and full text databases.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Items processed the same day
+K02|Training stages passed on schedule
+K03|Mentor rating of skill, safety and conduct
+K04|Learning plan completed and signed off by the mentor
+K05|Own work accepted after a check of accuracy, office procedure and completeness
+K06|Questions, mistakes and lessons written in the training log
 =4120-001|CLR|ADMI|3341-005;3341-007|3343-001;4110-001;3343-010;3512-005|~No direct reports, guides new clerks and temporary staff
-O|To perform a variety of administrative tasks to help keep an organisation run smoothly, so that managers, visitors and colleagues get accurate and timely service.
-D|Maintain an effective internal communication system among employees and department managers
-D|Prepare, compile, and write mails with the adequate information and an appropriate language to make internal or external communications
-D|Use the standard programs contained in Microsoft Office
-D|Disseminate internal communications using the different communication channels that a company has at its disposal
-D|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner
-D|Use computer software applications for composition, editing, formatting, and printing of any sort of written material
-D|Process instructions, usually oral ones, provided by managers and directives on actions required to be made
-S|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail
-S|Keep the workplace free of posture, eye strain and confidential papers, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-Q|Check entries and documents against format, spelling and correct distribution before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when maintaining internal communication systems
-V|Communicate schedules to the people concerned
-V|Provide letters, minutes, diaries and files by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in using microsoft office
-C|Keep track of stationery, courier and overtime
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before using word processing software
-E|Reduce retyping and double bookings
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when using microsoft office
-P|Keep an overview of the employees's vacations, sick leaves and absences, register these in the agenda and file the necessary documents and certificates
-P|Serve managers, visitors and colleagues politely and promptly
-P|Answer requests politely, even when the answer is no
-N|Support greener working habits, with attention to paper and printing
-N|Reduce printing and reuse office supplies
-N|Print, travel and order supplies only when needed
-G|Organise and classify records of prepared reports and correspondence related to the performed work and progress records of tasks
-G|Manage various data formats and files by naming, publishing, transforming and sharing files and documents and transforming file formats
-G|Protect personal and confidential information
-G|Lock away confidential papers and screens when leaving the desk
-W|Learn the work of a colleague to give cover
-W|Keep skills in office systems and using word processing software current
-W|Keep knowledge current in company policies
-K|Letters and minutes issued on time
-K|Records found complete at audit
-K|Errors found after release
+O|To perform a variety of administrative tasks to help keep an organization run smoothly, so that managers, visitors and colleagues get accurate and timely service.
+D01|Draft corporate emails|Prepare, compile, and write mails with the adequate information and an appropriate language to make internal or external communications.
+D02|Use microsoft office|Use the standard programs contained in Microsoft Office. Create a document and do basic formatting, insert page breaks, create headers or footers, and insert graphics, create automatically generated tables of contents and merge form letters from a database of addresses.
+D03|Fill out forms|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner.
+D04|Handle mail|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail.
+D05|Process commissioned instructions|Process instructions, usually oral ones, provided by managers and directives on actions required to be made. Take note, inquire, and take action on the commissioned requests.
+D06|Disseminate messages to people|Receive, process, and pass messages to people coming from phone calls, faxes, postal, and emails.
+D07|Administer appointments|Accept, schedule and cancel appointments.
+D08|Perform office routine activities|Program, prepare, and perform activities required to be performed everyday in offices such as mailing, receiving supplies, updating managers and employees, and keeping operations running smoothly.
+D09|Place orders for printed paper goods|Communicate with suppliers and place orders for printed paper goods such as newspapers, magazines, books and stationery products for the store.
+D10|Manage needs for stationery items|Watch, analyse, and provide sufficient and required stationery items for business facilities to run operations smoothly.
+D11|Handle petty cash|Handle petty cash for minor expenses and transactions required for the daily running of a business.
+X01|Company policies|The set of rules that govern the activity of a company.
+X02|Education administration|The processes related to the administrative areas of an education institution, its director, employees, and students.
+X03|Labour law|The field of law that is concerned with the regulation of the relationship between employers, employees, trade unions, and the government.
+X04|Education law|The area of law and legislation that concerns education policies and the people working in the sector in an (inter)national context, such as teachers, students, and administrators.
+X05|Accounting techniques|The techniques of recording and summarizing business and financial transactions and analysing, verifying, and reporting the results.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Deliver correspondence|Distribute mail correspondence, newspapers, packages and private messages to customers.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|Manage budgets|Plan, monitor, report on the budget and prepare set production budgets.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|Manage digital documents|Manage various data formats and files by naming, publishing, transforming and sharing files and documents and transforming file formats.
+T02|Use word processing software|Use computer software applications for composition, editing, formatting, and printing of any sort of written material.
+T03|Use spreadsheets software|Use software tools to create and edit tabular data to carry out mathematical calculations, organize data and information, create diagrams based on data and to retrieve them.
+T04|@T1
+T05|@T2
+T06|@T3
+T07|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Communicate schedules to the people concerned|Convey relevant scheduling information. Present the schedule to the persons concerned, and inform them of any schedule changes. Approve the schedules and verify that everyone has understood the information sent to them.
+B02|Maintain internal communication systems|Maintain an effective internal communication system among employees and department managers.
+B03|Communicate by telephone|Liaise via telephone by making and answering calls in a timely, professional and polite manner.
+B04|@B1
+B05|@B2
+B06|@B3
+B07|@B4
+P01|Monitor staff absences|Keep an overview of the employees's vacations, sick leaves and absences, register these in the agenda and file the necessary documents and certificates.
+P02|Organize facilities for office personnel|Manage the booking schedule for conferences and meetings of internal or external nature. Shop around and book reservations for travelling or hosting for office personnel.
+P03|Manage personnel agenda|Schedule and confirm appointments for the personnel of the office, mostly managers and directive employees, with external parties.
+P04|@P1
+P05|@P2
+P06|@P3
+P07|@P4
+P08|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|Keep task records|Organize and classify records of prepared reports and correspondence related to the performed work and progress records of tasks.
+G02|File documents
+G03|Organize business documents|Put together documents coming from the photocopier, the mail, or the daily operations of businesses.
+G04|@G1
+G05|@G2
+G06|@G3
+G07|@G4
+G08|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Letters and minutes issued on time
+K02|Records found complete at audit
+K03|Errors found after release
+K04|Own results within limits for format, spelling and correct distribution
+K05|Lower loss from retyping and double bookings in own work
+K06|Feedback from managers, visitors and colleagues
+K07|Own assessment and learning plan kept current
 =4131-001|CLR|ADMI|3341-005;3341-007|4131-002;3343-012;4132-001;4416-002|~No direct reports, guides new clerks and temporary staff
 O|To operate computers to type and revise documents and compile material to be typed, such as correspondence, reports, statistical tables, forms, and audios, so that authors, secretaries and managers get accurate and timely service.
-D|Analyse, understand, and read handwritten texts with different writing styles
-D|Type documents and written content in general avoiding any grammatical or spelling errors
-D|Align form and content to make sure they fit together
-D|Give instructions to typists about the addressees, the appropriate format, the number of copies required, etc. for them to type the final documents
-D|Use free typing techniques
-D|Use glossaries and dictionaries to search for the meaning, the spelling, and synonyms of words
-D|Prepare, compile, and write mails with the adequate information and an appropriate language to make internal or external communications
-S|Keep the workplace free of repetitive strain and eye strain, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while typing error-free documents
-Q|Check entries and documents against source document, layout and spelling before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when using free typing techniques
-V|Provide typed letters, reports and transcripts by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in decoding handwritten texts
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of paper, ink and typing hours
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before using free typing techniques
-E|Reduce unclear drafts and retyping
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when typing error-free documents
-P|Serve authors, secretaries and managers politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about using free typing techniques
-N|Support greener working habits, with attention to paper and energy
-N|Reduce printing and reuse office supplies
-N|Choose digital records where the rules allow it
-G|Revise and formulate questions in regards to documents in general
-G|Keep files traceable, complete and within retention rules
-G|Lock away confidential papers and screens when leaving the desk
-W|Ask for training when rules or systems change
-W|Keep skills in office systems and using dictionaries current
-W|Keep knowledge current in transcription methods and company policies
-K|Pages typed without error
-K|Records found complete at audit
-K|Errors found after release
+D01|Align content with form|Align form and content to make sure they fit together.
+D02|Decode handwritten texts|Analyse, understand, and read handwritten texts with different writing styles. Analyse the overall message of texts to ensure coherence in the understanding.
+D03|Use free typing techniques|Know, use and write documents, texts and content in general without looking at the keyboard. Use techniques to write documents in such fashion.
+D04|Use dictionaries|Use glossaries and dictionaries to search for the meaning, the spelling, and synonyms of words.
+D05|Draft corporate emails|Prepare, compile, and write mails with the adequate information and an appropriate language to make internal or external communications.
+D06|Use microsoft office|Use the standard programs contained in Microsoft Office. Create a document and do basic formatting, insert page breaks, create headers or footers, and insert graphics, create automatically generated tables of contents and merge form letters from a database of addresses.
+D07|Provide written content|Communicate information in written form via digital or print media according to the needs of the target group. Structure the content according to specifications and standards. Apply grammar and spelling rules.
+D08|Apply grammar and spelling rules|Apply the rules of spelling and grammar and ensure consistency throughout texts.
+D09|Type texts from audio sources|Listen, understand, and type content from audio sources into written format. Keep the overall idea and understanding of the message together with relevant details. Type and listen to audios simultaneously.
+D10|Operate audio equipment|Apply technologies for re-creation or recording of sounds, such as speaking, sound of instruments in electrical or mechanical form.
+D11|Compile content|Retrieve, select and organize content from specific sources, according to the requirements of the output media such as printed materials, online applications, platforms, websites and video.
+X01|Transcription methods|The methods to quickly transcribe spoken language into text, such as stenography.
+X02|Company policies|The set of rules that govern the activity of a company.
+X03|Audio technology|The various technologies for producing, recording, and reproducing sound.
+X04|Stenography|Capture of spoken words in its entirety, especially meanings and relevant details into written form.
+X05|Content development processes|The specialized techniques used to design, write, compile, edit and organize digital content, such as text, graphics and videos for publishing purposes.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Integrate content into output media|Compile and integrate media and text content into online and offline systems, such as websites, platforms, applications and social media, for publishing and distribution.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|Use shorthand computer program|Employ shorthand computer softwares in order to write and translate shorthands and put them into traditional legible transcripts.
+T02|Manage digital documents|Manage various data formats and files by naming, publishing, transforming and sharing files and documents and transforming file formats.
+T03|@T1
+T04|@T2
+T05|@T3
+T06|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Liaise with typists|Give instructions to typists about the addressees, the appropriate format, the number of copies required, etc. For them to type the final documents.
+B02|Maintain customer records|Keep and store structured data and records about customers in accordance with customer data protection and privacy regulations.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|Type error-free documents|Type documents and written content in general avoiding any grammatical or spelling errors. Type documents in a fast pace without compromising the quality of the outcome.
+G02|Pose questions referring to documents|Revise and formulate questions in regards to documents in general. Investigate about the completeness, confidentiality measures, style of the document, and specific instructions to handle documents.
+G03|@G1
+G04|@G2
+G05|@G3
+G06|@G4
+G07|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Pages typed without error
+K02|Records found complete at audit
+K03|Errors found after release
+K04|Own results within limits for source document, layout and spelling
+K05|Lower loss from unclear drafts and retyping in own work
+K06|Feedback from authors, secretaries and managers
+K07|Own assessment and learning plan kept current
 =4131-002|CLR|ADMI|3341-005;3341-007|4131-001;4120-001;4416-002;3512-005|~No direct reports, guides new clerks and temporary staff
 O|To type documents from recordings or draft, keeping records complete, secure and easy to trace.
-D|Type recordings and drafts
-D|Check names, numbers and layout
-D|Keep recordings confidential
-D|Type error-free documents
-D|Draft corporate emails
-D|Apply grammar and spelling rules
-S|Keep the workplace free of repetitive strain and eye strain, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while keeping recordings confidential
-Q|Check entries and documents against source document, layout and spelling before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when keeping recordings confidential
-V|Provide typed letters, reports and transcripts by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in checking names, numbers and layout
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of paper, ink and typing hours
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before keeping recordings confidential
-E|Reduce unclear drafts and retyping
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when keeping recordings confidential
-P|Serve authors, secretaries and managers politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about keeping recordings confidential
-N|Support greener working habits, with attention to paper and energy
-N|Reduce printing and reuse office supplies
-N|Print, travel and order supplies only when needed
-G|Keep files traceable, complete and within retention rules
-G|Lock away confidential papers and screens when leaving the desk
-G|Follow approval limits and report irregularities in keeping recordings confidential
-W|Learn the work of a colleague to give cover
-W|Keep skills in office systems and checking names, numbers and layout current
-K|Pages typed without error
-K|Backlog at the end of the day
-K|Response time to authors, secretaries and managers
+D01|Type recordings and drafts
+D02|Check names, numbers and layout
+D03|Keep recordings confidential
+D04|File and store completed documents|File and store completed documents on computer hard drive or disk, or maintain a computer filing system to store, retrieve, update, and delete documents.
+D05|Transmit work electronically to other locations
+D06|Perform other clerical duties|Examples are answering telephone, sorting and distributing mail, running errands or sending faxes.
+D07|Electronically sort and compile text and numerical data, retrieving, updating, and merging documents as required
+D08|Check completed work for spelling, grammar, punctuation, and format
+D09|Print and make copies of work
+D10|Search for specific sets of stored, typed characters to make changes
+D11|Address envelopes or prepare envelope labels|Use typewriter or computer.
+D12|Adjust settings for format, page layout, line spacing, and other style requirements
+D13|Use data entry devices|Examples are optical scanners, to input data into computers for revision or editing.
+D14|Gather, register, and arrange the material|The aim is to be typed, following instructions.
+D15|Work with technical material|Work with technical material, preparing statistical reports, planning and typing statistical tables, and combining and rearranging material from different sources.
+X01|Audio technology|The various technologies for producing, recording, and reproducing sound.
+X02|Company policies|The set of rules that govern the activity of a company.
+X03|Transcription methods|The methods to quickly transcribe spoken language into text, such as stenography.
+X04|Stenography|Capture of spoken words in its entirety, especially meanings and relevant details into written form.
+X05|Content development processes|The specialized techniques used to design, write, compile, edit and organize digital content, such as text, graphics and videos for publishing purposes.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Manage schedules and set dates, times, and locations
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|Compute and verify totals on report forms, requisitions, or bills|Use adding machine or calculator.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|Operate and resupply printers and computers, changing print wheels or fluid cartridges, adding paper, and loading blank tapes, cards, or disks into equipment
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|Collate pages of reports and other documents
+G02|Reformat documents, moving paragraphs or columns
+G03|Keep records of work performed
+G04|@G1
+G05|@G2
+G06|@G3
+G07|@G4
+G08|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Pages typed without error
+K02|Backlog at the end of the day
+K03|Response time to authors, secretaries and managers
+K04|Own results within limits for source document, layout and spelling
+K05|Lower loss from unclear drafts and retyping in own work
+K06|Feedback from authors, secretaries and managers
+K07|Own assessment and learning plan kept current
 =4132-001|CLR|ADMI|3341-005;3341-007|4132-002;4131-001;4415-002;4311-003|~No direct reports, guides new clerks and temporary staff
 O|To update, maintain and retrieve information held on computer systems, so that decisions rest on correct information.
-D|Maintain data entry requirements
-D|Reduce data to their accurate core form in order to achieve such results as minimisation of dependency, elimination of redundancy, increase of consistency
-D|Detect and correct corrupt records from data sets, ensure that the data become and remain structured according to guidelines
-D|Apply quality analysis, validation and verification techniques on data to check data quality integrity
-D|Enter, check and process data with the right system
-D|Use computer software applications for composition, editing, formatting, and printing of any sort of written material
-D|Use databases
-S|Keep the workplace free of repetitive strain and exposure to disturbing content, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while processing data
-Q|Check entries and documents against source documents, coding rules and sample checks before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when normalising data
-V|Provide complete and accurate data records by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in implementing data quality processes
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of entry hours and correction work
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before normalising data
-E|Use models and techniques for statistical analysis and ICT tools to analyse data, uncover correlations and forecast trends
-E|Reduce missing fields and duplicate entry
-E|Keep shared folders, forms and calendars simple and current
-P|Serve data owners, analysts and supervisors politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about maintaining data entry requirements
-N|Support greener working habits, with attention to paper forms and digital capture
-N|Reduce printing and reuse office supplies
-N|Print, travel and order supplies only when needed
-G|Implement policies, methods and regulations for data and information security in order to respect confidentiality, integrity and availability principles
-G|Protect personal and confidential information
-G|Lock away confidential papers and screens when leaving the desk
-W|Keep skills in office systems and maintaining data entry requirements current
-W|Ask for training when rules or systems change
-W|Keep knowledge current in documentation types, database and query languages
-K|Records entered per hour with few errors
-K|Errors found after release
-K|Backlog at the end of the day
+D01|Maintain data entry requirements|Uphold conditions for data entry. Follow procedures and apply data program techniques.
+D02|Perform data cleansing|Detect and correct corrupt records from data sets, ensure that the data become and remain structured according to guidelines.
+D03|Process data|Enter information into a data storage and data retrieval system via processes such as scanning, manual keying or electronic data transfer in order to process large amounts of data.
+D04|Apply statistical analysis techniques|Use models (descriptive or inferential statistics) and techniques (data mining or machine learning) for statistical analysis and ICT tools to analyse data, uncover correlations and forecast trends.
+D05|Manage data collection systems|Develop and manage methods and strategies used to maximize data quality and statistical efficiency in the collection of data, in order to ensure the gathered data are optimized for further processing.
+D06|Implement data warehousing techniques|Apply models and tools such as online analytical processing (OLAP) and Online transaction processing (OLTP), to integrate structured or unstructured data from sources, in order to create a central depository of historical and current data.
+D07|Normalize data|Reduce data to their accurate core form (normal forms) in order to achieve such results as minimization of dependency, elimination of redundancy, increase of consistency.
+D08|Establish data processes|Use ICT tools to apply mathematical, algorithmic or other data manipulation processes in order to create information.
+D09|Use an application-specific interface|Understand and use interfaces particular to an application or use case.
+X01|Resource description framework query language|The query languages such as SPARQL which are used to retrieve and manipulate data stored in Resource Description Framework format (RDF).
+X02|Query languages|The field of standardized computer languages for retrieval of information from a database and of documents containing the needed information.
+X03|Documentation types|The characteristics of internal and external documentation types aligned with the product life cycle and their specific content types.
+X04|Database|The classification of databases, that includes their purpose, characteristics, terminology, models and use such as XML databases, document-oriented databases and full text databases.
+X05|Data models|The techniques and existing systems used for structuring data elements and showing relationships between them, as well as methods for interpreting the data structures and relationships.
+X06|Data storage|The physical and technical concepts of how digital data storage is organized in specific schemes both locally, such as hard-drives and random-access memories (RAM) and remotely, via network, internet or cloud.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|Use word processing software|Use computer software applications for composition, editing, formatting, and printing of any sort of written material.
+T02|Manage ICT data classification|Oversee the classification system an organization uses to organize its data. Assign an owner to each data concept or bulk of concepts and determine the value of each item of data.
+T03|@T1
+T04|@T2
+T05|@T3
+T06|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|Apply information security policies|Implement policies, methods and regulations for data and information security in order to respect confidentiality, integrity and availability principles.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Records entered per hour with few errors
+K02|Errors found after release
+K03|Backlog at the end of the day
+K04|Own results within limits for source documents, coding rules and sample checks
+K05|Lower loss from missing fields and duplicate entry in own work
+K06|Feedback from data owners, analysts and supervisors
+K07|Own assessment and learning plan kept current
 =4132-002|CLR|ADMI|3341-005;3341-007|4132-001;4131-001;4311-003;4416-002|~No direct reports, guides new clerks and temporary staff
 O|To label or check data and content by set rules, keeping records complete, secure and easy to trace.
-D|Label images, text or sound by set rules
-D|Check samples of other annotators
-D|Report unclear cases and rule gaps
-D|Enter, check and process data with the right system
-D|Perform data cleansing
-D|Apply statistical analysis techniques
-S|Keep the workplace free of repetitive strain and exposure to disturbing content, and report what cannot be corrected at once
-S|Report faulty sockets, blocked exits and poor lighting
-S|Set up desk, screen and seating to prevent strain while checking samples of other annotators
-Q|Check entries and documents against source documents, coding rules and sample checks before release
-Q|Proofread names, dates and figures before sending
-Q|Keep a consistent format and complete information when checking samples of other annotators
-V|Provide complete and accurate data records by the agreed cut-off time
-V|Warn the supervisor early when volumes exceed what can be processed in labelling images, text or sound by set rules
-V|Sort work by urgency each day and clear the backlog
-C|Keep track of entry hours and correction work
-C|Order supplies against real use and compare prices
-C|Check amounts, quantities and approvals before checking samples of other annotators
-E|Reduce missing fields and duplicate entry
-E|Keep shared folders, forms and calendars simple and current
-E|Use templates, shortcuts and system functions when checking samples of other annotators
-P|Serve data owners, analysts and supervisors politely and promptly
-P|Answer requests politely, even when the answer is no
-P|Keep colleagues informed so that nobody has to ask twice about checking samples of other annotators
-N|Support greener working habits, with attention to paper forms and digital capture
-N|Reduce printing and reuse office supplies
-N|Choose digital records where the rules allow it
-G|Protect personal and confidential information
-G|Lock away confidential papers and screens when leaving the desk
-G|Follow approval limits and report irregularities in checking samples of other annotators
-W|Ask for training when rules or systems change
-W|Keep skills in office systems and labelling images, text or sound by set rules current
-K|Records entered per hour with few errors
-K|Records found complete at audit
-K|Errors found after release
+D01|Label images, text or sound by set rules
+D02|Check samples of other annotators
+D03|Report unclear cases and rule gaps
+D04|Locate and correct data entry errors, or report them to supervisors
+D05|Compile, sort, and verify the accuracy of data before it is entered
+D06|Compare data with source documents, or re-enter data in verification format to detect errors
+D07|Store completed documents in appropriate locations
+D08|Select materials needed to complete work assignments
+D09|Maintain logs of activities and completed work
+D10|Resolve garbled or indecipherable messages|Use cryptographic procedures and equipment.
+X01|Information confidentiality|The mechanisms and regulations which allow for selective access control and guarantee that only authorized parties (people, processes, systems and devices) have access to data, the way to comply with confidential information and the risks of non-compliance.
+X02|Data models|The techniques and existing systems used for structuring data elements and showing relationships between them, as well as methods for interpreting the data structures and relationships.
+X03|ABBYY FineReader|The computer program ABBYY FineReader is software that electronically converts printed and typed images into machine-encoded text so that documents can be electronically stored, edited and digitally displayed.
+X04|OmniPage|The computer program OmniPage is software that electronically converts printed and typed images into machine-encoded text so that documents can be electronically stored, edited and digitally displayed.
+X05|Data storage|The physical and technical concepts of how digital data storage is organized in specific schemes both locally, such as hard-drives and random-access memories (RAM) and remotely, via network, internet or cloud.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@ADMI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@ADMI
+V01|Load machines with required input or output media|Examples are paper, cards, disks, tape, or Braille media.
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@ADMI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@ADMI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@ADMI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@ADMI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@ADMI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Records entered per hour with few errors
+K02|Records found complete at audit
+K03|Errors found after release
+K04|Own results within limits for source documents, coding rules and sample checks
+K05|Lower loss from missing fields and duplicate entry in own work
+K06|Feedback from data owners, analysts and supervisors
+K07|Own assessment and learning plan kept current

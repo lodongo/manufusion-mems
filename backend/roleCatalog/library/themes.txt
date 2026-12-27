@@ -1,0 +1,1071 @@
+=S1|Find hazards and control risks before work starts
+do|Look for {haz} before starting to {job}. Remove or control each risk, and start only when the area, tools and people are safe.
+kn|Assess the risks of {haz} for each job or project, including the work to {job}. Choose controls that remove the hazard first, and write down what remains.
+le|Make sure that every job in the area has a risk assessment that covers {haz}. Check on the spot that controls are in place, and stop work that is not under control.
+he|Set the level of risk that the organization accepts for {haz}, and provide the money, people and rules that keep work below it.
+a|Names the main hazards of the work, including {haz}
+a|Explains how each hazard could hurt a person and how likely this is
+a|Puts controls in the right order: remove, replace, separate, instruct, protect
+a|Checks the area and the people nearby before starting to {job}
+a|Changes the plan when conditions change during the work
+a|Records the risk and tells those who could be affected
+l|Risk assessment: hazard, likelihood, severity and the order of controls
+l|Known accidents and near misses linked to {haz}
+l|Walk through the work area with a safety officer and list hazards
+q|Which hazards did you find the last time you had to {job}, and what did you do about each one?
+q|Which control would you choose first against {haz}, and why?
+q|What would make you stop the work?
+q|Who else could be hurt, and how do you warn them?
+e|Risk assessment or pre-start check completed by the person
+e|Observation of the area check before a real job
+e|Record of a hazard that the person reported and followed to closure
+=S2|Work safely and use protection correctly
+do|Follow the safe method each time you {job}. Wear the right protective equipment, keep guards in place and never take shortcuts to save time.
+kn|Apply safe methods, permits and isolation in own work and advice. Check that protective equipment suits {haz}, and correct unsafe practice when you see it.
+le|Brief the team on the safe method, the protective equipment and the permits needed to {job}. Watch the work, correct unsafe acts at once and praise safe ones.
+he|Show visible commitment to safe work. Visit work areas, ask about {haz} and remove pressure that pushes people into shortcuts.
+a|Describes the safe method step by step
+a|Chooses, checks and wears the right protective equipment
+a|Keeps guards, barriers, permits and isolations in place
+a|Keeps the work area tidy during and after the work
+a|Refuses unsafe requests politely and firmly
+a|Corrects or reports unsafe acts of others
+l|Safe work instructions and permits that apply to the role
+l|Selection, fit, care and limits of protective equipment
+l|Practice under supervision until the safe method is a habit
+q|Show me how you check your protective equipment. When do you replace it?
+q|What would you say to a colleague who wants to skip a step?
+q|Which permits or isolations apply when you {job}?
+q|When did you last refuse or stop unsafe work, and what happened next?
+e|Observed work with a safety checklist
+e|Valid safety training and permit authorizations
+e|Protective equipment inspection or issue record
+=S3|Report incidents and learn from them
+do|Report every injury, near miss and unsafe condition on the same day. Say what happened truthfully, and help to find the cause without blaming others.
+kn|Investigate incidents and near misses in own field, find the real cause and propose actions that prevent them. Share the lesson with others who face {haz}.
+le|Lead the first response, protect the scene and find the causes with the team. Agree actions, owners and dates, and confirm that they work.
+he|Review serious incidents in person and ask what the system allowed to happen. Make sure that lessons reach every part of the organization.
+a|Knows what must be reported, to whom and how fast
+a|Gives a clear and truthful account of what happened
+a|Tells the difference between the direct cause and the root cause
+a|Proposes actions that change conditions, not only behaviour
+a|Follows actions until they are closed and checked
+a|Speaks about mistakes openly and without blame
+l|Incident and near-miss reporting steps of the workplace
+l|Simple cause finding: five whys, timeline and cause tree
+l|Discussion of a past incident linked to {haz}
+q|Tell me about a near miss. How did you report it?
+q|What was the root cause, and how do you know?
+q|What changed afterwards, and does it still work?
+q|What stops people from reporting, and how would you help?
+e|Incident or near-miss report written by the person
+e|Action list with closed items
+e|Talk or notice used to share the lesson
+=S4|Respond to emergencies and protect health
+do|Know the alarm, exits, first aid point and own duty in an emergency. Come to work fit, rest enough and speak up early when tired or unwell.
+kn|Know the emergency plan for own work and the worst events that {haz} can cause. Watch workload, posture and exposure, and act before health suffers.
+le|Practise drills, name trained first aiders and keep emergency equipment ready. Plan work and rosters so that fatigue and exposure stay within limits.
+he|Make sure that the organization can respond to a major emergency and protect the health of its people. Test plans and act on the gaps.
+a|Shows the exits, alarm points, meeting point and first aid point
+a|Explains own first actions in case of fire, injury or release
+a|Uses emergency equipment correctly within own training
+a|Recognizes signs of fatigue, stress and exposure in self and others
+a|Takes part in drills and acts on the findings
+a|Protects the privacy of people who are hurt or ill
+l|Emergency plan, alarm signals and own duty
+l|Basic first aid and use of fire extinguishers
+l|Health effects of {haz} and how to limit exposure
+q|What do you do first when somebody is badly hurt?
+q|Show me the nearest exit and extinguisher. Which fires is it for?
+q|How do you notice that you are too tired to {job} safely?
+q|What did the last drill show, and what changed?
+e|Drill attendance and drill report
+e|First aid or fire training certificate
+e|Demonstration of the first actions in a drill
+=Q1|Know the standard and work to it
+do|Know what good work looks like before starting to {job}. Compare the work with {qual}, and ask when the standard is not clear.
+kn|Turn needs into clear standards, using {qual}. Agree what will be accepted before work starts, and keep the standard up to date.
+le|Make sure that everybody in the team knows the standard: {qual}. Show examples of good and bad results, and keep instructions at the place of work.
+he|Set clear expectations for quality, and make {qual} part of how performance is judged at every level.
+a|Explains the standard in own words, including {qual}
+a|Shows where the current instruction or specification is kept
+a|Tells acceptable from unacceptable results with real examples
+a|Asks before starting when the standard is missing or unclear
+a|Uses the latest version and removes old ones
+a|Explains what a poor result costs the customer
+l|Standards, specifications and instructions of the role
+l|Comparison of good, borderline and rejected examples
+l|Visit to the next user of the work to see how it is used
+q|What does good look like when you {job}?
+q|Which limits matter most, and what happens outside them?
+q|How do you know that you use the latest instruction?
+q|What would the customer notice first if the standard was missed?
+e|Sample of work compared with the standard
+e|Signed instruction, specification or acceptance criteria
+e|Short test on limits and tolerances
+=Q2|Check the work and prove the result
+do|Check own work at each important step, not only at the end. Use the right tool or checklist, and record the result as it is.
+kn|Plan checks where errors matter most. Verify results against {qual} with reliable tools, and keep evidence that others can follow.
+le|Set the checks for the team and sample finished work against {qual}. Compare results between people and shifts, and settle differences.
+he|Ask for independent evidence that work meets {qual}. Challenge reports that show no problems at all.
+a|Checks at the right steps and at the right frequency
+a|Uses calibrated tools, valid samples or approved checklists
+a|Reads and interprets the result correctly
+a|Records real values, including those that are out of limits
+a|Repeats or widens the check when a result looks wrong
+a|Explains how the check proves that the work is fit for use
+l|Inspection, sampling and measurement methods used in the role
+l|Calibration status and measurement error
+l|Practice with known good and bad samples
+q|At which steps do you check, and why there?
+q|How do you know that the tool or method is reliable?
+q|What do you do when two checks give different results?
+q|Show me the record of your last check. What does it tell us?
+e|Completed check sheet, test report or review note
+e|Comparison of the person's results with those of an expert
+e|Observation of a check on real work
+=Q3|Act on defects and complaints
+do|Set faulty work aside, mark it and tell the supervisor at once. Never pass on or hide a defect.
+kn|Contain the problem, protect the customer and find the cause. Correct the method so that the defect does not come back.
+le|Hold what does not meet the standard and decide on rework, repair or rejection within own limits. Close complaints with cause, action and proof.
+he|Read the pattern in complaints and failures, and remove causes that single departments cannot solve.
+a|Recognizes a defect and its seriousness
+a|Separates and marks faulty work so that it cannot be used by mistake
+a|Tells the right people quickly and with facts
+a|Finds the cause and not only the symptom
+a|Confirms that the correction works
+a|Uses defects as lessons, without blame
+l|Handling of nonconforming work and complaints
+l|Cause analysis with data: Pareto, cause and effect, five whys
+l|Study of three past defects and their cost
+q|Tell me about a defect you found. What did you do in the first ten minutes?
+q|How far back did you check, and why?
+q|What was the cause, and how did you prove it?
+q|How do you know that it has not returned?
+e|Defect, hold or complaint record handled by the person
+e|Corrective action with before and after results
+e|Feedback from the customer or next user
+=Q4|Keep the method steady and improve it
+do|Follow the approved method every time you {job}, so that results stay the same whoever does the work. Suggest a better way through the right channel.
+kn|Keep methods, data and tools under control, so that results can be repeated. Introduce changes only after they have been tested and approved.
+le|Keep standard work current and coach people whose results vary. Approve changes only with a trial, a record and training.
+he|Build a system in which good quality does not depend on single persons. Support audits and act on what they find.
+a|Follows the same method each time and explains the reason for each step
+a|Notices when results start to drift
+a|Tests a change on a small scale before using it
+a|Updates the instruction and trains others after a change
+a|Keeps a record of what changed, when and why
+a|Accepts audits and reviews as help
+l|Standard work, variation and control charts
+l|Change control: request, trial, approval, training
+l|Audit methods and how to answer findings
+q|Why is the step done this way and not another?
+q|How would you notice that results are slowly getting worse?
+q|Which change did you propose, and how was it tested?
+q|What did the last audit find in your area?
+e|Results over time that show steady performance
+e|Improved instruction or change request
+e|Audit report with answers
+=V1|Plan and prepare the work
+do|Know the plan for the day and prepare tools, materials and information early, so that {out} can start on time.
+kn|Plan own work backwards from the date when {out} are needed. Agree scope, steps, needs and dates with those who depend on the result.
+le|Turn targets into a daily and weekly plan for {out}. Match people, equipment and materials to the workload before the work starts.
+he|Set realistic goals for {out}, and match capacity and money to them before promises are made.
+a|Explains what must be delivered, how much and by when
+a|Puts tasks in the right order and sees what depends on what
+a|Prepares people, tools, materials and information in time
+a|Leaves room for likely problems
+a|Agrees the plan with those who are affected
+a|Updates the plan when facts change
+l|Work planning: scope, sequence, duration and resources
+l|Reading of schedules, orders and capacity figures
+l|Planning of a real job with an experienced colleague
+q|How do you decide what to do first?
+q|What do you prepare before you {job}?
+q|Where does the plan usually fail, and what do you do about it?
+q|Who must agree with your plan, and why?
+e|Plan, schedule or preparation list made by the person
+e|Comparison of plan and actual for a recent job
+e|Feedback from those who depend on the plan
+=V2|Deliver the quantity on time
+do|Reach the agreed quantity and time without cutting safety or quality. Follow progress during the day against {meas}.
+kn|Deliver {out} at the agreed date and depth. Break large work into stages, and show progress openly.
+le|Follow {meas} during the shift or week, and act on gaps while there is still time to recover.
+he|Review {meas} with the leadership team, and correct course early instead of explaining late.
+a|Knows the target and the current result
+a|Works at a steady pace that can be kept
+a|Keeps safety and quality when under time pressure
+a|Acts on a gap on the same day
+a|Gives an honest forecast of the finish
+a|Meets agreed dates in most cases and explains exceptions
+l|Targets, units and reports used for {meas}
+l|Pace, rhythm and bottlenecks in the work
+l|Review of a week of results with the supervisor
+q|What was your target last week, and what did you reach?
+q|What do you do when you see at midday that you are behind?
+q|Which step limits how much can be delivered?
+q|When did you have to choose between speed and quality?
+e|Output, delivery or progress records over a month
+e|Example of a gap that was recovered
+e|Statement from the customer or next department
+=V3|Warn early and keep others informed
+do|Tell the supervisor and the next person at once when materials are missing or time will be exceeded. Give facts, not excuses.
+kn|Warn those who wait for {out} as soon as a date is at risk, and offer options. Never let them find out by themselves.
+le|Give planning, customers and management a true picture of progress. Escalate early and bring a proposal with the problem.
+he|Give owners, customers and partners honest messages about delays, and lead the recovery.
+a|Recognizes early signs of delay or shortage
+a|Informs the right person in time to act
+a|States the facts, the effect and the options
+a|Suggests a realistic recovery
+a|Confirms that the message was understood
+a|Keeps promises made during recovery
+l|Who depends on the work and what they need to know
+l|Short status messages: situation, effect, proposal
+l|Practice of a difficult message with a mentor
+q|Who suffers first when your work is late?
+q|How early did you warn about the last delay?
+q|Which options did you offer?
+q|How do you make sure that bad news travels fast?
+e|Message, report or call record of an early warning
+e|Recovery plan and its result
+e|Feedback from planning or customers
+=V4|Hand over completely and cleanly
+do|Leave work, tools and records in good order for the next person. Say what is finished, what is open and what to watch.
+kn|Hand over results that others can use without asking again: complete, checked, explained and filed.
+le|Run a short and structured handover between shifts or projects. Pass on safety, quality, output, open jobs and promises.
+he|Keep knowledge and commitments safe when people, projects or units change hands.
+a|Gives a handover that covers status, risks and open actions
+a|Leaves the place, tools and files ready for use
+a|Checks that the receiver has understood
+a|Writes down what cannot be left to memory
+a|Takes responsibility until the handover is accepted
+a|Learns from questions that come back later
+l|Handover checklist of the area
+l|Clear speaking and short written notes
+l|Attendance at good and weak handovers and comparison
+q|What must the next person know when you leave?
+q|How do you check that they have understood?
+q|What went wrong after a poor handover?
+q|Which records prove that the work was accepted?
+e|Handover note, log or acceptance record
+e|Observation of a real handover
+e|Feedback from the person who took over
+=C1|Know the cost of the work
+do|Know which items cost the most in the work, above all {cost}. Treat them as if they were your own.
+kn|Know the cost drivers, above all {cost}. Show the money value of choices before recommending one.
+le|Make {cost} visible to the team and explain how daily choices change them.
+he|Understand how {cost} shape results, and direct attention to the few that matter most.
+a|Names the largest cost items of the work
+a|Estimates what an hour of delay, a defect or a lost item costs
+a|Explains how own choices change the cost
+a|Finds the right figures and their source
+a|Separates price from total cost over time
+a|Uses cost facts in daily decisions
+l|Cost items of the role: {cost}
+l|Unit cost, total cost of ownership and simple payback
+l|Talk with finance or the supervisor about a real cost report
+q|Which three things cost the most in your work?
+q|What does one hour of stoppage or rework cost?
+q|Which choice of yours saved or lost money lately?
+q|Where do you find the figures?
+e|Simple cost estimate made by the person
+e|Cost report explained in own words
+e|Example of a decision based on cost
+=C2|Use materials, time and equipment with care
+do|Take only what is needed to {job}, return what is left and look after tools and equipment.
+kn|Specify the right amount and grade. Avoid over-design, waste and unplanned work.
+le|Plan and follow the use of {cost}, and question unusual use on the same day.
+he|Expect every unit to use people, equipment and materials fully before asking for more.
+a|Takes the right quantity and grade
+a|Prevents loss, damage and spoilage
+a|Returns, stores and labels unused items
+a|Cares for tools and equipment as instructed
+a|Records what was used, for which job
+a|Finds ways to use less without losing quality
+l|Standard quantities, yields and waste factors
+l|Care, storage and return of materials and tools
+l|Measurement of use before and after a change
+q|How do you decide how much to take?
+q|What happens to leftovers?
+q|What was the largest loss in your area last month, and why?
+q|How would you use ten percent less?
+e|Material or time record compared with the standard
+e|Inspection of tools and storage place
+e|Example of a loss that was avoided
+=C3|Respect budgets, approvals and limits
+do|Use or order only what has been approved, and ask before spending more.
+kn|Work within the approved budget and prepare complete requests for anything extra. Never split a purchase to avoid an approval.
+le|Prepare and follow the budget, approve only within the chart of authority and explain differences each month.
+he|Allocate money to the activities with the best long-term value, and demand a clear business case for major spending.
+a|Knows own spending limit and the next approver
+a|Gives a complete reason, amount and cost centre with each request
+a|Follows spending against the budget
+a|Explains differences between plan and actual
+a|Refuses to split, hide or backdate spending
+a|Keeps quotations, approvals and receipts together
+l|Chart of authority, budget rules and purchase steps
+l|Reading of a budget report
+l|Preparation of a request or business case with a mentor
+q|What are you allowed to approve or order yourself?
+q|What do you do when the budget is used up but the need is urgent?
+q|Why is it wrong to split a purchase?
+q|Explain the largest difference in your last report.
+e|Approved request or business case prepared by the person
+e|Budget report with explanations
+e|Audit trail of a purchase or expense
+=C4|Find savings and prevent losses
+do|Report leaks, theft, damage and idle running. Suggest savings that do not harm safety or quality.
+kn|Look for lower-cost ways to reach the same result, and confirm the saving with real figures.
+le|Agree a small number of savings each quarter with the team, with owners and dates, and confirm them with finance.
+he|Protect the assets of the organization and set a yearly savings goal that does not weaken the future.
+a|Sees losses that others have become used to
+a|Measures the loss before proposing a change
+a|Chooses savings that do not move the cost elsewhere
+a|Confirms the saving after the change
+a|Protects property against theft, fraud and damage
+a|Shares the idea with others who have the same cost
+l|Common losses in the field, such as {loss}
+l|Simple savings calculation and proof
+l|Loss walk through the area with a colleague
+q|Which loss do you see every day?
+q|How much is it worth in a year?
+q|Which saving did you make, and who confirmed it?
+q|Which saving would be a mistake, and why?
+e|Savings idea with figures before and after
+e|Report of a loss, leak or irregularity
+e|Confirmation by finance or the supervisor
+=E1|Remove waste and delays
+do|Help to remove {loss}. Point out waiting, searching, double handling and rework.
+kn|Study the process, find the causes of {loss} and remove them with those who do the work.
+le|Lead the team in removing {loss}. Choose one problem at a time and finish it.
+he|Remove {loss} that cross department lines, and cut rules and reports that add no value.
+a|Describes the steps of the process from start to finish
+a|Tells useful work from waste
+a|Measures delays or losses with simple data
+a|Finds the cause of the largest loss
+a|Removes a step, wait or error for good
+a|Shows the result with figures
+l|Types of waste: waiting, transport, stock, motion, defects, overproduction
+l|Process map and time study
+l|Improvement of one small process with a mentor
+q|Where does work wait, and for how long?
+q|Which step would the customer not miss?
+q|What did you remove, and what was gained?
+q|Who had to agree with the change?
+e|Process map with marked losses
+e|Before and after figures of an improvement
+e|Observation of the improved work
+=E2|Organize the workplace and the day
+do|Keep a place for everything and everything in its place, so that nobody has to search before starting to {job}.
+kn|Organize files, tools and time so that important work gets quiet hours and nothing is lost.
+le|Set and keep a clear layout, visible targets and short daily meetings.
+he|Keep leadership time for decisions, people and customers, and shorten meetings and approvals.
+a|Finds tools, files and information within a minute
+a|Keeps the area sorted, clean and marked
+a|Uses the day for the most important tasks first
+a|Handles interruptions without losing the main task
+a|Keeps shared places in good order
+a|Improves the layout or routine when it causes delay
+l|Workplace order: sort, set, shine, standardize, sustain
+l|Priorities: urgent, important, can wait
+l|One week of own time, recorded and reviewed
+q|Show me how your workplace is organized.
+q|How do you plan your day?
+q|What interrupts you most, and what do you do about it?
+q|What have you changed to save time?
+e|Workplace inspection or photo before and after
+e|Work plan or diary for a week
+e|Feedback from colleagues who share the area
+=E3|Improve skills, methods and productivity
+do|Try better ways to {job} with the team, and keep those that work.
+kn|Compare own practice with good examples elsewhere, test ideas on a small scale and spread what works.
+le|Set improvement goals from {meas}, give people time to solve problems and celebrate results.
+he|Invest in people, systems and equipment that raise productivity, and compare results with leading organizations.
+a|Knows current performance and the best result reached so far
+a|Proposes ideas that fit the goal
+a|Tests an idea fairly and records the result
+a|Involves the people who do the work
+a|Makes the better way the new standard
+a|Keeps the gain over time
+l|Improvement cycle: plan, do, check, act
+l|Good practice from other teams, sites or fields
+l|Small improvement project from start to finish
+q|What is the best result ever reached here, and why?
+q|Which idea did you test last, and what did you learn?
+q|How did you win others for it?
+q|How do you keep the gain?
+e|Improvement record or project summary
+e|Trend of {meas} over several months
+e|Instruction changed after the improvement
+=E4|Welcome change and new ways of working
+do|Learn new methods, machines and systems willingly, and say early what does not work.
+kn|Help to choose and introduce new methods and technology, and support users until they are confident.
+le|Prepare the team for change: explain the reason, train in time and listen to worries.
+he|Lead change with a clear reason, honest messages and steady support.
+a|Explains the reason for a change in own words
+a|Learns the new way within the agreed time
+a|Reports problems with facts and suggestions
+a|Helps others who find the change hard
+a|Keeps results steady during the change
+a|Reviews whether the change brought the benefit
+l|Reason and plan of current changes in the area
+l|How people react to change and how to support them
+l|Training on the new method, system or machine
+q|Which change was hardest for you, and how did you manage it?
+q|How did you help somebody else?
+q|What would you do differently next time?
+q|How do you know that the change was worth it?
+e|Training record for a new method or system
+e|Feedback from users after a change
+e|Review of benefits against the plan
+=T1|Use tools, machines and systems correctly
+do|Choose the right tool, machine or system to {job}. Check it before use and use it within its limits.
+kn|Master the tools, instruments and software of the field, and know their limits. Keep settings, versions and calibration under control.
+le|Make sure that the team has suitable, safe and maintained tools and systems, and is trained to use them.
+he|Choose technology that serves the strategy, and make sure that it is used well after it is bought.
+a|Chooses the right tool or system for the task
+a|Checks condition, settings and calibration before use
+a|Uses it within its limits and as instructed
+a|Cleans, stores or closes it correctly after use
+a|Recognizes faults and stops using faulty equipment
+a|Finds help in the manual before guessing
+l|Manuals and limits of the main tools, machines and systems
+l|Hands-on practice until use is safe and fluent
+l|Typical faults and first checks
+q|Which tools do you use to {job}, and how do you check them?
+q|What are the limits of this tool or system?
+q|How do you notice that it is no longer reliable?
+q|What do you do when it fails in the middle of the work?
+e|Observed use of the main tools or systems
+e|Operator, user or equipment authorization
+e|Inspection, calibration or maintenance record
+=T2|Record and use data
+do|Write down figures at the moment they arise, completely and truthfully. Look at them to see how the work is going.
+kn|Collect, check and analyse data, and turn it into conclusions that others can use.
+le|Follow the key figures of the area each day, question odd values and decide on facts.
+he|Base major decisions on reliable information, and ask how figures were made.
+a|Records correct data at the right time
+a|Recognizes missing, wrong or unlikely values
+a|Calculates totals, averages and rates correctly
+a|Reads tables and charts and explains what they show
+a|Draws a fair conclusion and names its limits
+a|Uses the data to decide the next step
+l|Figures of the role and how they are calculated
+l|Tables, charts and simple statistics
+l|Analysis of one month of own data
+q|What do these figures tell you?
+q|Which value looks wrong, and why?
+q|How would the result change if one entry was false?
+q|Which decision did you make from data?
+e|Records or data sheets filled by the person
+e|Short report with a chart and a conclusion
+e|Check of entries against the source
+=T3|Protect information and systems
+do|Keep passwords, phones, keys and papers safe. Never share access, and report a strange message or a lost device at once.
+kn|Protect personal, confidential and technical information in all systems and papers. Give access only to those who need it.
+le|Check who has access in the area, remove it when people leave and act at once on security incidents.
+he|Treat information security as a business risk, with clear owners, tested recovery and honest reporting.
+a|Uses strong, private sign-in and locks screens and papers
+a|Recognizes false messages, calls and links
+a|Shares information only with those who are entitled to it
+a|Reports loss, leaks and suspicion at once
+a|Stores and deletes files as the rules require
+a|Explains what harm a leak could cause
+l|Information security and privacy rules of the workplace
+l|Examples of fraud by message, call and link
+l|Practice test with real-looking false messages
+q|How do you recognize a false message?
+q|Which information in your work must stay confidential?
+q|What do you do in the first minutes after losing a device?
+q|Who may see these records, and who may not?
+e|Completed security training or test
+e|Check of access rights or clean desk
+e|Report of a suspicious event
+=T4|Use digital ways of working
+do|Use the digital forms, scanners, apps and screens provided for the work, and enter information once and correctly.
+kn|Use digital tools, automation and artificial intelligence with judgement. Check results before relying on them.
+le|Replace paper and repeated entry with simple digital steps, and help everybody in the team to use them.
+he|Lead digital progress with a clear purpose, and protect people, data and fair decisions.
+a|Uses the digital tools of the role without help
+a|Enters complete information in the right place
+a|Checks automatic results for errors
+a|Keeps working safely when a system is down
+a|Suggests where a digital step would save time
+a|Follows the rules for artificial intelligence and shared data
+l|Main digital tools and forms of the role
+l|Strengths and limits of automation and artificial intelligence
+l|Peer coaching on one function each week
+q|Which digital tool helps you most, and how?
+q|How do you check a result that a system gives you?
+q|What do you do when the system is down?
+q|Which paper step could disappear?
+e|Demonstration in the real system
+e|Sample of digital records without errors
+e|Example of an automated or simplified step
+=R1|Solve problems at the root
+do|When something goes wrong while you {job}, stop, look and think before acting. Solve what you can and call for help with clear facts.
+kn|Define the problem with facts, test possible causes one by one and choose the solution that removes the cause.
+le|Lead problem solving with the people who know the work. Go to the place, look at the facts and follow through.
+he|Ask the questions that bring the real problem to light, and give the owner the power to solve it.
+a|Describes the problem with facts: what, where, when, how much
+a|Separates symptom, cause and effect
+a|Checks possible causes in a sensible order
+a|Chooses a solution and explains why
+a|Confirms that the problem is solved
+a|Writes down what others can learn
+l|Problem solving steps and simple cause tools
+l|Typical problems in the work and their causes
+l|Guided solving of a real problem
+q|Describe a difficult problem you solved. How did you start?
+q|Which causes did you rule out, and how?
+q|What other solutions did you consider?
+q|How do you know that it will not return?
+e|Problem solving record or fault report
+e|Explanation of a solved problem by the person
+e|Result data after the solution
+=R2|Make sound decisions within own limits
+do|Decide quickly on matters within own duty, and pass on the rest. Never guess where safety, quality or money is at stake.
+kn|Weigh options with facts, risk and cost, state assumptions openly and recommend one.
+le|Decide in time with the facts available, explain the reason and stand by the result. Escalate what lies above own limits.
+he|Decide on direction, risk and major investment after hearing different views. Record the reason.
+a|Knows which decisions belong to the role and which do not
+a|Collects the facts that matter in the time available
+a|Compares options with their risk and cost
+a|Decides in time and explains the reason
+a|Escalates early with a proposal
+a|Reviews the result and learns from it
+l|Decision limits and escalation path of the role
+l|Comparison of options: benefit, cost, risk, time
+l|Case discussion of a good and a poor decision
+q|Which decisions can you make alone?
+q|Tell me about a decision made with incomplete facts.
+q|Who did you ask, and what did you do with the advice?
+q|Which decision would you make differently today?
+e|Decision note, log or recommendation
+e|Case exercise with explanation
+e|Feedback from the manager
+=R3|See risks early and prepare for them
+do|Notice small signs that something may go wrong with {out}, and tell the supervisor before it does.
+kn|Name the main risks to {out}, rate them and agree actions with those who own them.
+le|Keep a short list of risks to {out} with owners and dates, and review it regularly.
+he|Decide which risks the organization takes, avoids or insures, and check that warning signs reach the top.
+a|Names the main risks to the work and their early signs
+a|Rates likelihood and effect in a sensible way
+a|Chooses actions that lower the risk
+a|Prepares a fallback for the most serious risk
+a|Tells the owner of the risk in time
+a|Reviews risks when conditions change
+l|Risk register: cause, event, effect, action, owner
+l|Past failures in the field and their early signs
+l|Risk review of own work with a mentor
+q|What could stop {out} next month?
+q|Which early sign would you see first?
+q|What is your fallback?
+q|Which risk have you reduced, and how?
+e|Risk list or register entry kept by the person
+e|Fallback or continuity plan
+e|Example of a risk reported early
+=R4|Stay effective under pressure
+do|Stay calm when work piles up or something unexpected happens. Keep to the safe method and ask for help early.
+kn|Keep clear judgement in tight or uncertain situations, and say what is known and what is not.
+le|Give calm direction in a crisis: protect people first, then the customer, then the plant and the plan.
+he|Lead through crises with presence, facts and care for those affected.
+a|Keeps safe behaviour and good manners under pressure
+a|Chooses the most important action first
+a|Asks for help before the situation is lost
+a|Gives short and clear information
+a|Adapts to change without losing the goal
+a|Reflects afterwards on what helped
+l|Priorities in a crisis: people, environment, property, output
+l|Own stress signs and ways to stay calm
+l|Simulation of a difficult situation
+q|Tell me about your hardest day at work. What did you do first?
+q|How do you notice your own stress?
+q|Whom did you ask for help, and when?
+q|What did you change afterwards?
+e|Simulation or drill with observer notes
+e|Account of a real event, confirmed by a witness
+e|Feedback from the team
+=B1|Understand and serve customers and users
+do|Know who uses the result of the work: {ppl}. Treat each of them with respect and care about what they need.
+kn|Find out what {ppl} really need, and check that the result helps them.
+le|Agree service levels with {ppl}, follow them and act on feedback.
+he|Keep the organization close to {ppl}, and make their needs part of every major decision.
+a|Names the users of the work and what matters to them
+a|Listens and asks before offering a solution
+a|Gives polite, correct and timely answers
+a|Keeps promises or explains early why not
+a|Asks for feedback and acts on it
+a|Treats difficult people calmly and fairly
+l|Users of the work and their needs
+l|Listening, questions and polite refusal
+l|Day spent with a customer or the next department
+q|Who uses your work, and what do they need most?
+q|What was the last complaint about, and what did you do?
+q|How do you say no and still keep trust?
+q|What did a user teach you?
+e|Feedback or survey from users
+e|Record of a request handled from start to finish
+e|Observed contact with a user
+=B2|Speak, write and report clearly
+do|Give and take instructions clearly. Repeat back what is important, and write notes that others can read.
+kn|Explain technical or complex matters in plain words, and write reports that lead to a decision.
+le|Hold short and useful meetings, give clear instructions and report results and problems openly.
+he|Speak clearly and honestly to staff, owners, authorities and the public.
+a|Gives information that is short, complete and correct
+a|Adapts words to the listener
+a|Checks that the message was understood
+a|Writes readable notes, reports or messages
+a|Reports good and bad news in the same open way
+a|Uses the right channel for urgent matters
+l|Report and message forms used in the role
+l|Clear speaking, listening and repeating back
+l|Practice of a short presentation or report with feedback
+q|Explain to me in one minute how you {job}.
+q|How do you make sure that an instruction was understood?
+q|Show me a report you wrote. Which decision did it lead to?
+q|Which message was misunderstood, and why?
+e|Written report, log or message by the person
+e|Short explanation or presentation, observed
+e|Feedback from readers or listeners
+=B3|Work across departments and with partners
+do|Agree with colleagues before and after own step, so that work flows without gaps.
+kn|Work with other fields and partners as one team, and settle differences on facts.
+le|Build good working relations with {ppl}, and solve problems at the border between departments.
+he|Build strong partnerships with {ppl}, and remove rivalry between units.
+a|Knows what other departments or partners need and give
+a|Shares information before being asked
+a|Settles differences on facts and with respect
+a|Keeps agreements with others
+a|Looks for the best result for the whole, not only for own area
+a|Thanks and supports others openly
+l|How the work flows through the organization
+l|Agreements between departments or with partners
+l|Visit to or short exchange with another department
+q|What does the department before you need from you?
+q|Tell me about a conflict with another team. How was it settled?
+q|Which agreement do you have with partners, and is it kept?
+q|When did you put the whole before your own area?
+e|Meeting notes or agreements with other departments
+e|Feedback from two partners
+e|Example of a problem solved together
+=B4|Protect the good name of the organization
+do|Look after appearance, manners and property, and speak fairly about the organization inside and outside.
+kn|Give correct and balanced information in public, and leave official statements to those who are appointed.
+le|Set an example in conduct and make sure that visitors, customers and neighbours are treated well.
+he|Represent the organization with integrity, and protect its reputation by doing what it says.
+a|Behaves and dresses as the role requires
+a|Knows who may speak for the organization
+a|Uses social media with care and respect
+a|Handles visitors and calls politely
+a|Reports conduct that could harm trust
+a|Explains what the organization stands for
+l|Code of conduct and communication rules
+l|Values of the organization and examples from daily work
+l|Discussion of a real reputation case
+q|What does this organization stand for?
+q|What would you answer if a journalist called?
+q|Which behaviour damages trust most?
+q|How do you treat a visitor who has lost the way?
+e|Observation of contact with visitors or customers
+e|Signed code of conduct
+e|Feedback from outside the team
+=P1|Be a reliable and respectful team member
+do|Be on time, keep agreements and help colleagues when the load is high. Treat everyone with the same respect.
+kn|Share knowledge and credit, listen to other views and give honest and kind feedback.
+le|Treat people fairly, know each person and make sure that every voice is heard.
+he|Shape a culture of respect, inclusion and high standards by personal example.
+a|Keeps time, promises and team rules
+a|Helps others without being asked
+a|Respects people of every background, age and position
+a|Gives and accepts feedback calmly
+a|Speaks with people and not about them
+a|Adds to a good mood in the team
+l|Team rules and what good cooperation looks like
+l|Respect, inclusion and prevention of harassment
+l|Feedback practice in pairs
+q|What do colleagues value in working with you?
+q|How did you help somebody last week?
+q|What do you do when a joke hurts somebody?
+q|Which feedback has changed you?
+e|Feedback from three colleagues
+e|Attendance and roster record
+e|Observed team meeting
+=P2|Teach others and pass on know-how
+do|Show new colleagues how to {job} safely and well, and let them try under your eyes.
+kn|Coach less experienced colleagues, explain the reason behind each step and keep guides current.
+le|Know the skills of each person, plan cover for absence and give time for training on the job.
+he|Develop future leaders and protect know-how that the organization cannot afford to lose.
+a|Explains the task in steps and gives reasons
+a|Shows it, then lets the learner do it
+a|Corrects patiently and praises progress
+a|Checks that the learner can do it alone
+a|Writes or improves a guide, picture or video
+a|Shares know-how instead of guarding it
+l|Training on the job: prepare, show, let do, follow up
+l|Skill matrix of the team
+l|Teaching one task with a trainer watching
+q|How would you teach me to {job}?
+q|How do you know that the learner is ready to work alone?
+q|Which knowledge would be lost if you left today?
+q|What have you written down for others?
+e|Observed training of a colleague
+e|Skill sign-off by the learner's supervisor
+e|Guide, checklist or video made by the person
+=P3|Care for morale and wellbeing
+do|Notice when a colleague is under strain or left out, and offer help or tell the supervisor.
+kn|Help to keep workload fair, and speak up when pressure harms people or quality.
+le|Watch workload, mood, absence and turnover. Talk with people early and act on the causes.
+he|Follow staff engagement and turnover as closely as financial results, and act on what people say.
+a|Notices signs of stress, conflict or isolation
+a|Speaks with the person in private and with care
+a|Shares or reorganizes work fairly
+a|Recognizes good work in a sincere way
+a|Knows where people can find support
+a|Protects private information
+l|Signs of stress and ways to support colleagues
+l|Support channels: supervisor, HR, counselling
+l|Conversation practice about workload and conflict
+q|How do you notice that a colleague is not well?
+q|What did you do the last time?
+q|How do you thank people?
+q|What lowers morale here, and what can you do about it?
+e|Feedback from the team
+e|Example of a workload or conflict that was settled
+e|Engagement, absence or turnover figures where they apply
+=P4|Reach goals together
+do|Know the goal of the team and how own work adds to it. Celebrate results and learn from misses.
+kn|Link own work to the goals of the organization, and review progress with the manager.
+le|Agree clear goals with each person, follow them regularly and deal with weak performance early and fairly.
+he|Turn the strategy into a few clear goals for each leader, and hold them to account.
+a|Explains the goals of the team and own part in them
+a|Agrees goals that are clear and can be measured
+a|Reviews progress regularly and openly
+a|Acts early when a goal is at risk
+a|Puts the result of the team before own credit
+a|Learns from goals that were missed
+l|Goals and key figures of the team
+l|Goal setting and review talks
+l|Preparation of own review with a mentor
+q|What are the three main goals of your team this year?
+q|How does it help the goal when you {job}?
+q|Which goal is at risk, and what are you doing?
+q|What did you learn from a missed goal?
+e|Goal sheet or review record
+e|Team results over the period
+e|Minutes of a goal or performance review
+=N1|Know and limit environmental effects
+do|Know how the work affects the environment, above all through {env}, and keep the effect as small as possible.
+kn|Include {env} in every plan, design or recommendation, and choose the option with the lower effect over its whole life.
+le|Name the main environmental effects of the area, above all {env}, and set controls and targets for them.
+he|Set a clear direction for the environment, with goals for {env}, and report honestly on progress.
+a|Names the main environmental effects of the work
+a|Explains how they arise and whom they harm
+a|Uses controls that prevent the effect at the source
+a|Reports spills, leaks and unusual emissions at once
+a|Knows the legal or permit limits that apply
+a|Chooses the option with the lower effect
+l|Environmental effects of the work: {env}
+l|Limits, permits and site rules
+l|Walk through the area to find effects and controls
+q|How does your work affect the environment?
+q|What do you do in the first minutes of a spill or leak?
+q|Which limit applies, and how is it checked?
+q|Which choice of yours reduced the effect?
+e|Environmental check or inspection by the person
+e|Spill, leak or emission report
+e|Observation of controls in use
+=N2|Save energy, water and materials
+do|Switch off, close, repair or report whatever wastes energy, water or material.
+kn|Measure the use of energy, water and materials in own field, and design savings into the work.
+le|Follow the use per unit, compare it with the target and agree one saving each quarter.
+he|Invest in savings that pay back, and make resource use part of every major project.
+a|Knows the main uses of energy, water and materials in the work
+a|Sees and stops waste
+a|Compares use with output, not only in total
+a|Proposes a saving with figures
+a|Keeps the saving in place
+a|Gets others to join
+l|Meters, units and use per unit of output
+l|Common losses: leaks, idle running, overuse
+l|Resource walk at a time when nothing is produced
+q|What uses the most energy or water in your area?
+q|What stays on when nobody works?
+q|Which saving have you made?
+q|How do you check that it lasts?
+e|Meter or use record with comments
+e|Saving idea with before and after figures
+e|Photo or inspection of a repaired loss
+=N3|Reduce, sort and recover waste
+do|Create as little waste as possible. Sort the rest correctly and keep hazardous waste apart.
+kn|Look for ways to prevent, reuse and recycle waste, and choose lawful and safe disposal for what remains.
+le|Follow the amount and type of waste of the area, and work with others to reduce it.
+he|Aim for products and services that leave less waste, and choose partners who handle it lawfully.
+a|Prevents waste before thinking of disposal
+a|Sorts waste correctly
+a|Stores and labels hazardous waste safely
+a|Knows where each type of waste goes
+a|Finds a use for what was thrown away
+a|Keeps the records that the rules require
+l|Waste types, colours, labels and storage
+l|Order of choices: prevent, reuse, recycle, recover, dispose
+l|Check of one week of waste in the area
+q|What is the largest waste in your area, and why does it arise?
+q|Which waste is hazardous, and how is it kept?
+q|What could be reused?
+q|Where does it go after it leaves the site?
+e|Inspection of sorting and storage
+e|Waste record or transfer note
+e|Example of waste prevented or reused
+=N4|Act with care for community and future
+do|Respect neighbours, shared places and local customs, and take part in efforts that help the community.
+kn|Consider effects on communities, workers and future users, and make only claims that can be proven.
+le|Keep good relations with neighbours, answer their concerns and support useful local projects.
+he|Balance profit, people and nature in long-term decisions, and be open about the difficult ones.
+a|Knows who lives near or depends on the area
+a|Prevents noise, dust, traffic and other nuisance
+a|Answers concerns politely and passes them on
+a|Uses true facts in claims about sustainability
+a|Takes part in or supports community efforts
+a|Thinks about effects that appear years later
+l|Neighbours, stakeholders and their concerns
+l|Social responsibility and honest sustainability claims
+l|Visit to a community or environmental project
+q|Who is affected by our work outside the gate?
+q|What have neighbours complained about?
+q|Which claim about sustainability could you prove?
+q|What will our work leave behind in twenty years?
+e|Record of a concern that was answered
+e|Participation in a community or environmental activity
+e|Source that supports a sustainability claim
+=G1|Follow laws, standards and internal rules
+do|Know the rules that apply when you {job}, and follow them also when nobody is watching.
+kn|Keep up with laws, standards and codes in own field, and build them into the work.
+le|Make sure that the area meets laws, standards and internal rules, and close gaps on time.
+he|Be accountable for lawful conduct of the organization, and give compliance a direct voice.
+a|Names the main rules that apply to the work
+a|Explains the reason behind them
+a|Follows them without reminders
+a|Finds the current version of a rule
+a|Asks for advice when rules conflict or are unclear
+a|Reports a breach at once
+l|Laws, standards and internal rules of the role
+l|Changes in the rules during the last year
+l|Case discussion of a breach and its cost
+q|Which rules apply when you {job}?
+q|What could happen if they are ignored?
+q|Where do you find the current version?
+q|What would you do if a superior asked you to break a rule?
+e|Short test on the main rules
+e|Audit or inspection result
+e|Licence, permit or certificate where required
+=G2|Keep complete and truthful records
+do|Fill in records on the same day, with true values, date and name. Correct mistakes openly.
+kn|Document work so that another expert could follow it, and keep versions and approvals traceable.
+le|Check that records of the area are complete, signed and safe, and act on gaps.
+he|Make sure that reports to owners and authorities are complete, true and on time.
+a|Knows which records the work needs and why
+a|Fills them in completely, on time and readable
+a|Records real values, also when they are bad
+a|Corrects errors without hiding the first entry
+a|Stores records so that they can be found
+a|Respects how long they must be kept
+l|Forms, logs and systems of the role
+l|Good record rules: true, readable, timely, original
+l|Review of own records with an auditor or supervisor
+q|Show me the record of a recent job. What does it prove?
+q|How do you correct a wrong entry?
+q|What would an auditor ask here?
+q|How long must this record be kept?
+e|Sample of records checked for completeness
+e|Audit finding or clean audit
+e|Record traced from the result back to the source
+=G3|Act with honesty and integrity
+do|Refuse bribes, theft and false statements. Tell the supervisor or the reporting line when you see them.
+kn|Give independent and honest advice, declare conflicts of interest and never bend facts to please.
+le|Lead by example, treat everyone by the same rules and protect those who report wrongdoing.
+he|Set the tone for integrity, act on misconduct at every level and protect whistleblowers.
+a|Explains what bribery, fraud and conflict of interest mean in the work
+a|Declares gifts, interests and mistakes
+a|Refuses pressure to act wrongly
+a|Uses property and information only for work
+a|Reports suspicion through the right channel
+a|Treats all people by the same rules
+l|Code of conduct, gifts and conflicts of interest
+l|Reporting channel and protection of those who report
+l|Discussion of difficult cases in a group
+q|What would you do if a supplier offered you a gift?
+q|Where could a conflict of interest arise in your role?
+q|How would you report a manager?
+q|When was it hard to tell the truth, and what did you do?
+e|Declaration of interests and code signed
+e|Answers to case questions
+e|Reference from a former or present supervisor
+=G4|Respect approvals and separation of duties
+do|Start controlled work only with the right approval, and never sign for somebody else.
+kn|Prepare, check and approve as separate steps, and do not approve own work.
+le|Keep request, approval, execution and check in different hands, and use own authority only within limits.
+he|Approve a clear chart of authority, respect it personally and have it tested.
+a|Knows what needs approval and from whom
+a|Waits for approval before starting controlled work
+a|Never approves own request or shares access
+a|Gives the approver complete facts
+a|Recognizes attempts to go around a control
+a|Keeps proof of approval with the record
+l|Chart of authority and approval steps
+l|Why duties are separated, with fraud examples
+l|Follow a real approval from request to closing
+q|Which steps need approval in your work?
+q|Why may nobody approve their own request?
+q|What do you do when the approver is absent?
+q|How could this control be avoided, and how would you notice?
+e|Approved request with complete facts
+e|Test of approvals in a sample of records
+e|Explanation of own limits by the person
+=L1|Set direction and priorities
+le|Turn the goals of the organization into clear priorities for {out}. Say what comes first and what can wait.
+he|Define purpose, vision and strategy for {out}, and keep them simple enough for everybody to repeat.
+do|Know the direction of the team and act in line with it.
+kn|Give direction in own field and explain where it should go next.
+a|Explains the direction and the reason for it
+a|Chooses few priorities and says no to others
+a|Translates goals into tasks, owners and dates
+a|Checks that people understand their part
+a|Reviews direction when facts change
+a|Keeps own actions in line with the message
+l|Strategy and goals of the organization
+l|Setting of priorities and goal cascades
+l|Coaching by a senior leader on a real plan
+q|What are your three priorities, and what did you drop?
+q|How would a member of your team describe the goal?
+q|What would make you change direction?
+q|How does the work to {job} serve the strategy?
+e|Plan or strategy paper prepared by the person
+e|Answers of team members about the goals
+e|Results against priorities over a year
+=L2|Build and lead a strong team
+le|Choose, develop and keep people who can {job}. Give clear duties, honest feedback and a fair chance to grow.
+he|Build a leadership team with different strengths, and plan succession for key posts.
+do|Support the leader and the team in reaching their goal.
+kn|Lead by knowledge and example, also without formal authority.
+a|Gives clear duties, authority and expectations
+a|Selects people on facts and fair criteria
+a|Holds regular talks and follows them up
+a|Deals with weak performance early and fairly
+a|Develops successors for key posts
+a|Creates trust, so that people speak up
+l|Leadership styles, delegation and feedback
+l|Labour rules, fair selection and discipline
+l|Mentoring by an experienced leader
+q|How do you decide what to delegate?
+q|Tell me about a person who grew under your lead.
+q|How did you handle weak performance?
+q|Who could take over from you, and by when?
+e|Feedback from direct reports
+e|Development and succession plan
+e|Observed team meeting or talk
+=L3|Lead change, growth and innovation
+le|Prepare the area for new products, technology and demand, and lead people through the change.
+he|Look ahead at markets, technology and society, and renew the organization before it is forced to change.
+do|Take part in trials of new ways of working.
+kn|Bring new ideas from the field and show how they create value.
+a|Sees trends that will affect the area
+a|Builds a clear case for change
+a|Involves people early and removes barriers
+a|Tests, measures and then expands
+a|Keeps daily results steady during the change
+a|Confirms the benefit after the change
+l|Trends in technology, customers and regulation
+l|Business case, pilot and roll-out
+l|Visit to a leading organization
+q|What will change most in your field in five years?
+q|Which change did you lead, and what was hardest?
+q|How did you deal with resistance?
+q|What did the change bring in figures?
+e|Business case or change plan
+e|Benefit review after a change
+e|Feedback from people affected
+=L4|Answer for results
+le|Answer for safety, quality, cost, delivery and people of the area. Share success and own failure.
+he|Answer to owners, board and society for performance, risk and conduct of the organization.
+do|Take responsibility for own results.
+kn|Stand by own advice and correct it openly when facts change.
+a|Knows the full set of results of the area
+a|Explains causes without blaming others
+a|Acts on weak results with a clear plan
+a|Reports openly to superiors and staff
+a|Balances short-term results with long-term health
+a|Keeps promises made to others
+l|Balanced set of results: safety, quality, cost, delivery, people
+l|Reading of financial and operating reports
+l|Presentation of results to a review board
+q|Which result are you least satisfied with, and why?
+q|What did you promise last year, and what was reached?
+q|How do you balance this month and the next five years?
+q|When did you take the blame for your team?
+e|Results of the area over a year
+e|Review presentation with actions
+e|Feedback from superior and peers
+=W1|Keep skills and licences up to date
+do|Keep the skills and permits needed to {job} valid, and ask for training in time.
+kn|Follow new knowledge in the field and keep registration and certificates valid.
+le|Plan own learning as well as that of the team, and lead by example.
+he|Stay curious, seek honest feedback and learn from other organizations.
+a|Knows which skills, licences or permits the role needs
+a|Renews them before they expire
+a|Names own strengths and gaps honestly
+a|Agrees a learning plan with the supervisor
+a|Uses new knowledge at work
+a|Shares what was learned
+l|Skill and licence list of the role
+l|Personal learning plan for the next twelve months
+l|Refresher course or supervised practice
+q|Which permits do you need, and when do they expire?
+q|What is your largest gap, and how will you close it?
+q|What did you learn last month, and where did you use it?
+q|Who can help you to learn faster?
+e|Valid certificates and licences
+e|Learning plan with progress
+e|Example of new knowledge used at work
+=W2|Learn from experience and feedback
+do|Look back after each important job: what went well, what did not and what will be different next time.
+kn|Review finished work with others, and turn lessons into better methods.
+le|Hold short reviews after important work and make sure that lessons are used.
+he|Ask for open feedback on own leadership, and act on it.
+a|Describes what went well and what did not
+a|Asks for feedback and listens
+a|Names one thing to change next time
+a|Makes the change and checks the effect
+a|Admits mistakes early
+a|Uses lessons from others
+l|Review questions: goal, result, reason, change
+l|Giving and receiving feedback
+l|Learning diary for four weeks
+q|What did you learn the last time you had to {job}?
+q|Which mistake taught you most?
+q|What have you changed since your last review?
+q|Whose feedback do you ask for?
+e|Learning diary or review note
+e|Two examples of a changed habit
+e|Feedback from supervisor and colleague
+=W3|Prepare for the next step
+do|Learn a related task and get to know the next role, so that you can give cover and grow.
+kn|Broaden own field and take on tasks with more responsibility.
+le|Prepare for wider responsibility, and prepare someone else for own role.
+he|Prepare the next generation and own succession in good time.
+a|Names a realistic next step
+a|Knows what the next role requires
+a|Takes on tasks that build the missing skills
+a|Gives cover for a colleague successfully
+a|Asks for advice and a mentor
+a|Reviews progress at least twice a year
+l|Requirements of the next role in the reporting line
+l|Job rotation, cover or project work
+l|Meeting with a mentor every month
+q|Where do you want to be in three years?
+q|Which requirement of the next role do you not meet yet?
+q|For whom can you give cover today?
+q|What have you done this quarter to prepare?
+e|Development plan with dates
+e|Successful cover or project assignment
+e|Mentor's report

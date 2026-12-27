@@ -1,0 +1,629 @@
+=REP|Repair and maintain
+v|repair, maintain, overhaul, service, restore, fix, troubleshoot, replace, lubricate, rewire, disassemble, reassemble, re-assemble, dismantle, rebuild, reinforce, sharpen, tune
+w|maintenance, repair, repairs
+d|Find the cause first, restore the item to its limits and prove it by test before it goes back into use.
+a|Explains how the item works and how it usually fails
+a|Makes the item safe before opening or touching it
+a|Finds the cause of the fault with a logical sequence of checks
+a|Uses the right parts, tools and settings to {job}
+a|Tests the result under real conditions and compares it with {qual}
+a|Records cause, work, parts and readings, and hands over with the user
+l|Function, drawings and common faults of the item
+l|Guided practice: diagnose, strip, renew, set and test
+l|Study of repeat failures and how they were ended
+q|How do you prepare to {job}, and what do you isolate first?
+q|How did you tell the cause from the symptom?
+q|Which limits or settings matter most, and where do you find them?
+q|How do you prove that the repair will last?
+e|Observed repair or maintenance job from start to test
+e|Job record with cause, parts and readings
+e|History showing no repeat failure in the agreed period
+=OPR|Operate and control
+v|operate, run, tend, start, stop, drive, steer, fly, pump, activate, switch, control, regulate, adjust, feed, ignite, manoeuvre, maneuver, shunt, preheat, turn, navigate, pilot, ride, dive, rotate
+d|Prepare, start, run and stop in the approved order, watch the readings and react before limits are passed.
+a|Completes the checks before start and knows what each one prevents
+a|Starts, runs and stops in the correct order
+a|Keeps settings and readings within limits, including {qual}
+a|Notices small changes in sound, movement, reading or product
+a|Reacts correctly to alarms, jams and unusual conditions
+a|Reaches the expected output without extra waste or damage
+l|Controls, limits, alarms and safe stop
+l|Practice beside an experienced operator until signed off
+l|Typical disturbances and the right first reaction
+q|Take me through the start. What do you check, and why?
+q|Which reading tells you first that something is going wrong?
+q|What do you do when an alarm comes up while you {job}?
+q|How do you bring everything to a safe stop?
+e|Observed start, steady running and stop
+e|Operating log with readings and stops
+e|Authorization or licence where required
+=MON|Monitor and follow
+v|monitor, watch, observe, track, follow, oversee, patrol, spot, trace, detect, follow-up
+d|Know what normal looks like, look at the right signs at the right time and act on the first change.
+a|Explains what is watched and why it matters
+a|Knows the normal range and the limit for action
+a|Checks at the agreed times without gaps
+a|Tells a real change from a chance variation
+a|Acts or alerts in time, with facts
+a|Keeps a record that shows the development over time
+l|Normal values, limits and warning signs
+l|Reading of trends and comparison with past events
+l|Practice on past cases with known outcome
+q|What does normal look like when you {job}?
+q|At which point do you act, and at which point do you call for help?
+q|Tell me about a change you noticed early.
+q|How do you keep attention during quiet hours?
+e|Log, trend or round sheet kept by the person
+e|Example of an early warning that prevented harm
+e|Observation during a normal period
+=INS|Inspect, test and measure
+v|inspect, check, examine, test, measure, verify, weigh, calibrate, audit, screen, scan, validate, grade, proofread, confirm, count, score, visually, survey, taste, filter
+w|test, tests, testing, inspection, inspections, checks, examination, measurement, measurements, quality control
+d|Use a reliable method and tool, compare with the limit and give a clear result that others can trust.
+a|Chooses the right method, sample and tool to {job}
+a|Confirms that the tool or method is valid before use
+a|Carries out each step in the right order and conditions
+a|Compares the result with {qual}
+a|Decides clearly: accept, reject, repeat or refer
+a|Reports the result with evidence and without delay
+l|Methods, sampling and limits that apply
+l|Use and calibration status of the instruments
+l|Comparison of own results with those of an expert
+q|How do you select what to check, and how much?
+q|What could make the result wrong?
+q|What do you do when a result is just outside the limit?
+q|Who needs the result, and what do they decide with it?
+e|Inspection or test report by the person
+e|Repeat test that agrees with a known value
+e|Observation of the full method
+=ANL|Analyse and interpret
+v|analyse, analyze, evaluate, interpret, assess, determine, identify, diagnose, compare, study, investigate, distinguish, recognise, recognize, differentiate, classify, appraise, estimate, calculate, compute, value, quote, forecast, prospect, question, anticipate, judge, balance, reconcile, critique, synthesize, review, locate
+w|analysis, analyses, assessment, assessments, evaluation, diagnosis, calculations, calculation
+d|Collect the facts that matter, examine them with a sound method and reach a conclusion that others can check.
+a|States the question that the work has to answer
+a|Gathers enough reliable facts and rejects weak ones
+a|Applies the right method or calculation without error
+a|Looks for other explanations before concluding
+a|Explains the result, its meaning and its limits in plain words
+a|Turns the result into a clear recommendation or next step
+l|Methods, formulas and tools used to {job}
+l|Quality of sources and data, and common errors
+l|Worked example with known result
+q|Which question did you have to answer, and who asked it?
+q|How do you know that the facts are reliable?
+q|Which other explanation did you consider?
+q|How certain are you, and what would change your mind?
+e|Analysis, calculation or assessment by the person
+e|Check of the result by a second competent person
+e|Decision that was based on the result
+=RES|Research and develop knowledge
+v|research, seek, search, explore, innovate, contextualise, experiment
+w|research, survey, surveys, experiments, studies
+d|Ask a question worth answering, use a method that others can repeat and share the result openly.
+a|Finds and judges what is already known
+a|Forms a clear question or idea to test
+a|Chooses a method that fits the question
+a|Collects and stores data carefully and ethically
+a|Draws conclusions that the data support
+a|Shares results so that others can use and test them
+l|Literature search and judging of sources
+l|Design of studies, trials or interviews
+l|Ethics, data protection and permissions
+q|What is known already, and what is missing?
+q|Why did you choose this method to {job}?
+q|What did not work, and what did you learn from it?
+q|Who can use the result?
+e|Research note, protocol or paper
+e|Data set with description
+e|Review by an experienced researcher
+=DSG|Design and create
+v|design, create, draw, draft, compose, model, sketch, devise, conceptualise, customise, personalise, redesign, plot, illustrate, animate, shape, map, programme, choreograph, generate, brainstorm, replicate, reproduce, contextualize
+d|Understand the need, explore several solutions and develop one that works, can be made and is worth its cost.
+a|Collects the needs, limits and conditions of the user
+a|Develops more than one idea and compares them
+a|Applies the rules and standards of the field, including {qual}
+a|Tests the design by calculation, model, sample or trial
+a|Considers safety, cost, making, use and end of life
+a|Gives complete and clear documents to those who carry it out
+l|Principles, standards and tools of design in the field
+l|Study of good and failed examples
+l|Design of a small item with review at each stage
+q|Which need does this design meet?
+q|Which other solutions did you reject, and why?
+q|How did you test it before release?
+q|What would you change if you had to {job} again?
+e|Design, drawing, model or concept by the person
+e|Review notes and how they were answered
+e|Finished result in use
+=BLD|Install, assemble and build
+v|install, assemble, build, construct, erect, mount, fit, fasten, attach, connect, bolt, insert, weld, solder, join, position, align, place, lay, splice, rig, hang, anchor, level, set, wire, re-rig, tie, link, combine, secure, de-rig, set-up, dig, bind
+d|Read the drawing, prepare the parts, put them together in the right order and prove fit and function.
+a|Reads drawings, marks and instructions correctly
+a|Checks parts, materials and base before starting
+a|Works in the right order and to the right dimensions
+a|Uses joining, lifting and fixing methods safely
+a|Checks alignment, tightness, fit and function
+a|Leaves the work clean, labelled and recorded
+l|Drawings, symbols, tolerances and assembly order
+l|Practice of joints, fixings and alignment
+l|Tests before release and handover
+q|What do you check before you {job}?
+q|Which step cannot be corrected later?
+q|How do you prove alignment, strength or tightness?
+q|What do you do when a part does not fit?
+e|Finished piece checked against the drawing
+e|Test or release record
+e|Observation of critical steps
+=MAK|Make, cut and process
+v|make, manufacture, produce, cut, fabricate, mix, process, sew, finish, smooth, sand, polish, grind, press, pack, label, fill, wrap, package, bake, cook, heat, melt, pour, cast, mould, drill, trim, saw, dye, dry, blend, brew, convert, strip, chip, stamp, fold, slice, manipulate, extract, separate, decorate, paint, spray, coat, engrave, stain, sort, bundle, preserve, compound, homogenize, seal, cool, thread, embroider, scrape, craft, shear, skin, dress, form, mark, transpose, post-process, add, split, perforate, crush, upholster, smoothen, snap, stir, blast
+d|Prepare material and tools, keep to size, recipe or pattern, and check the first piece before continuing.
+a|Chooses and prepares the right material and tools
+a|Follows the drawing, recipe or pattern exactly
+a|Controls the points that decide the result, such as {qual}
+a|Checks the first piece and then at fixed intervals
+a|Keeps waste, damage and rework low
+a|Leaves machine, tools and place clean and safe
+l|Materials, how they behave and how they are stored
+l|Techniques of the craft or process, practised step by step
+l|Typical defects, their causes and how to avoid them
+q|How do you know that the material is right?
+q|Which point decides whether the result is good when you {job}?
+q|What does a typical defect look like, and what causes it?
+q|How do you keep results the same from first to last?
+e|Finished pieces compared with the standard
+e|Batch, job or production record
+e|Observation of technique and safe work
+=CLN|Clean, sterilize and dispose
+v|clean, wash, disinfect, sterilise, sterilize, rinse, dust, sweep, mop, vacuum, dispose, remove, clear, drain, empty, dump, iron, scrub, steam-clean, brush, wipe, segregate
+w|cleaning, hygiene, disinfection, sterilization
+d|Use the right agent, dose and time, protect people and surfaces, and show that the result is really clean or safe.
+a|Chooses the right method, agent and dose
+a|Protects self, others and surfaces
+a|Works from clean to dirty and from top to bottom where it applies
+a|Keeps the needed contact time, temperature or number of cycles
+a|Checks the result by eye, test or indicator
+a|Stores or disposes of agents and waste correctly
+l|Types of soil, agents, dilution and contact time
+l|Risks of chemicals, wet floors and infection
+l|Demonstration and practice with inspection of the result
+q|Which product do you use here, how much, and why?
+q|What must never be mixed or used together?
+q|How do you check that it is really clean?
+q|Where does the waste go after you {job}?
+e|Inspection of the finished area or item
+e|Cleaning, sterilization or disposal record
+e|Observation of protection and method
+=MOV|Move, lift, load and store
+v|load, unload, lift, move, transport, carry, store, stack, transfer, haul, deliver, distribute, dispatch, push, pull, lower, shovel, tow, discharge, fetch, park, moor, unmoor, raise, supply, stock, restock, refill, send, pass
+d|Plan the way, use the right aid, protect people and goods and put everything in its correct place.
+a|Checks weight, load, route and destination before moving
+a|Uses the right lifting aid, vehicle or packaging
+a|Keeps people out of danger and protects own back
+a|Protects goods from damage, mix-up and loss
+a|Puts goods in the right place with the right label
+a|Confirms quantity and condition with a record
+l|Safe lifting, load limits and securing of loads
+l|Storage rules: weight, date, hazard and access
+l|Practice with the aids and vehicles of the workplace
+q|How do you check that the load is safe before you {job}?
+q|What is the limit of this aid or vehicle?
+q|What do you do when goods are damaged or missing?
+q|How do you choose the place for each item?
+e|Observation of a real movement
+e|Delivery, stock or load record without error
+e|Licence or authorization where required
+=PLN|Plan and schedule
+v|plan, schedule, organise, organize, arrange, coordinate, assign, allocate, book, prepare, time, pre-assemble, harmonise, synchronise, route, specify, synchronize
+w|plan, plans, schedule, schedules, planning, preparation
+d|Know the goal, put the steps in order, match people and means, and keep the plan alive when facts change.
+a|States the goal, scope and date clearly
+a|Breaks the work into steps in a sensible order
+a|Matches people, materials, equipment and money to the steps
+a|Sees conflicts and risks before they happen
+a|Agrees the plan with everybody it affects
+a|Follows progress and adjusts in time
+l|Planning methods and tools used in the field
+l|Capacity, lead time and dependencies
+l|Plan of a small real activity with review
+q|How do you start when you have to {job}?
+q|Which step decides the finishing date?
+q|What was the last change to the plan, and how did you handle it?
+q|How do you know that everyone has what they need?
+e|Plan or schedule made by the person
+e|Comparison of plan and result
+e|Feedback from those who worked to the plan
+=MNG|Manage and direct
+v|manage, direct, administer, preside, chair, command, govern, head, account, own, budget, managing
+d|Set clear goals, provide the means, follow the facts and answer for the result.
+a|Sets clear goals and limits for the activity
+a|Provides people, money, tools and rules that fit the goal
+a|Delegates with clear duty and authority
+a|Follows results with a few meaningful figures
+a|Acts early when safety, quality, cost or time is at risk
+a|Reports openly and improves the way of working
+l|Goals, figures, rules and risks of the activity
+l|Management of people, budget and time
+l|Shadowing of an experienced manager, then own trial period
+q|What are the goals when you {job}, and how do you follow them?
+q|Which figure do you look at first, and why?
+q|What have you delegated, and how do you keep control?
+q|What did you change in the last year, and what was the effect?
+e|Results of the activity over several months
+e|Plan, budget or review report by the person
+e|Feedback from staff, customers and superiors
+=LEA|Supervise and lead people
+v|supervise, lead, motivate, empower, mentor, coach, delegate, appoint, inspire, nominate
+w|team, staff, leadership
+d|Give clear instructions, be present, support people and correct early and fairly.
+a|Gives clear tasks, limits and priorities
+a|Matches tasks to the skill and condition of each person
+a|Is present at the place of work and sees what happens
+a|Corrects early, with respect and without anger
+a|Recognizes good work and develops people
+a|Builds a team that speaks up and helps each other
+l|Instruction, delegation and feedback
+l|Labour rules, safety duty and fair treatment
+l|Leading a team for a limited time with a mentor
+q|How do you give an instruction so that it is understood?
+q|How do you deal with someone who does not follow it?
+q|Who in your team needs most support, and what do you do?
+q|What changes in the team when you {job} well?
+e|Observed shift meeting or instruction
+e|Team results, attendance and skill records
+e|Feedback from team members
+=TCH|Teach, train and explain
+v|teach, train, instruct, educate, demonstrate, explain, show, impart, brief, familiarise, tutor, present, guide, facilitate
+w|training, lessons, lesson, instruction, education, teaching
+d|Start from what learners know, show and explain, let them practise and check that they really can do it.
+a|Finds out what learners know and need
+a|Sets a clear learning goal
+a|Explains step by step with examples that fit
+a|Lets learners practise and gives useful feedback
+a|Checks learning by result and not only by attendance
+a|Adapts pace and method to different learners
+l|Preparation of a lesson or training session
+l|Methods: demonstration, practice, questions, feedback
+l|Trial lesson with observation
+q|How do you find out what learners already know?
+q|How do you explain the hardest part when you {job}?
+q|How do you know that they can do it alone?
+q|What do you change when someone does not follow?
+e|Lesson or training plan
+e|Observed lesson or session
+e|Results and feedback of learners
+=ADV|Advise and counsel
+v|advise, recommend, counsel, consult, suggest, propose, refer, inform, answer, respond, notify, remind, relate, warn, encourage, influence, persuade, contribute
+w|advice, guidance, recommendations, counselling
+d|Listen first, understand the situation, give honest options and leave the person able to decide.
+a|Asks and listens before giving advice
+a|Understands the need, limits and risks of the person or client
+a|Gives correct and current information
+a|Explains options with advantages and disadvantages
+a|Stays within own competence and refers when needed
+a|Follows up to see whether the advice helped
+l|Knowledge base and rules behind the advice
+l|Listening, questions and explaining risk
+l|Role play of simple and difficult cases
+q|What do you ask before you {job}?
+q|How do you explain a risk so that it is understood?
+q|When do you refer the person to someone else?
+q|Tell me about advice that was not followed. What did you do?
+e|Advice note, record or report
+e|Observed conversation with consent
+e|Feedback from the person or client
+=COM|Communicate and cooperate
+v|communicate, liaise, collaborate, cooperate, confer, discuss, meet, contact, interact, participate, attend, interview, speak, listen, greet, report, relay, call, describe, tell, network, engage, involve, exchange, accompany, talk, signal, introduce, share, visit, welcome, announce, ask, express, articulate
+w|relationship, relationships, contact, communication, meetings, meeting, liaison
+d|Exchange the right information with the right people at the right time, and make sure it is understood.
+a|Knows whom to involve and what they need
+a|Prepares the facts and the aim of the contact
+a|Listens actively and asks when something is unclear
+a|Speaks and writes in a way that suits the other person
+a|Reaches a clear agreement on who does what by when
+a|Follows up and keeps a short record
+l|People and bodies linked to the role and what they need
+l|Listening, questions, summary and agreement
+l|Practice of a real talk or meeting with feedback
+q|Whom do you involve when you {job}, and why?
+q|How do you make sure that both sides understood the same?
+q|Tell me about a misunderstanding. What did you change?
+q|What was agreed at the last contact, and was it done?
+e|Notes, minutes or messages by the person
+e|Observed contact or meeting
+e|Feedback from two partners
+=NEG|Negotiate, buy and agree terms
+v|negotiate, buy, purchase, procure, order, requisition, contract, agree, bargain, acquire, obtain, source, request
+w|negotiation, negotiations, purchase, purchasing, contract, contracts, procurement
+d|Know the need and the market, compare offers fairly and agree terms that hold.
+a|Defines the need, quantity, quality and date
+a|Knows the market, price range and other sources
+a|Compares offers on total value and not only on price
+a|Reaches terms that are fair, clear and in writing
+a|Follows approval rules and avoids conflicts of interest
+a|Checks that the agreement is kept
+l|Purchase or contract steps and approval limits
+l|Preparation of a negotiation: aim, limit, alternatives
+l|Role play with an experienced negotiator
+q|What do you find out before you {job}?
+q|What was your aim, and what was your limit?
+q|How did you compare the offers?
+q|What do you do when the other side does not keep the agreement?
+e|Comparison of offers with reason for the choice
+e|Order, contract or agreement prepared by the person
+e|Record of delivery against terms
+=SEL|Sell and promote
+v|sell, promote, advertise, upsell, market, pitch, solicit, offer, rent, trade, merchandise, display, exhibit
+w|sales, marketing, promotion, advertising
+d|Understand the customer, show honest value and turn interest into an agreement that both sides want to repeat.
+a|Knows the product, its benefits, limits and price
+a|Finds out what the customer needs and can afford
+a|Presents value honestly and answers objections
+a|Closes with clear terms and correct records
+a|Follows up and solves problems after the sale
+a|Reaches agreed sales or response goals
+l|Product, price and competitor knowledge
+l|Sales talk: need, offer, objection, agreement
+l|Joint visits or calls with an experienced seller
+q|How do you find out what the customer needs?
+q|What do you say when the customer finds it too expensive?
+q|When did you advise against a purchase, and why?
+q|Which results did you reach when you had to {job}?
+e|Sales, visit or campaign record
+e|Observed sales talk
+e|Feedback or repeat orders of customers
+=SRV|Serve, support and assist
+v|assist, serve, support, help, provide, accommodate, escort, entertain, host, seat, give, bring, hand
+w|customer, customers, guests, service, services
+d|See what is needed, help in time, keep dignity and safety, and make sure the need is really met.
+a|Notices or asks what help is needed
+a|Gives help promptly, politely and safely
+a|Respects dignity, privacy and wishes
+a|Knows the limits of own duty and calls others in time
+a|Has the things needed for the task ready
+a|Checks that the person or team is satisfied
+l|Tasks, standards and limits of the service
+l|Courtesy, safety and handling of difficult situations
+l|Practice beside an experienced colleague
+q|How do you find out what is needed?
+q|What do you prepare before you {job}?
+q|What do you do when you cannot give what is asked?
+q|How do you know that the help was useful?
+e|Observation during real service
+e|Feedback from the person served
+e|Service, visit or task record
+=CAR|Care for and treat people
+v|care, treat, nurse, prescribe, vaccinate, comfort, rehabilitate, bathe, immunize, massage, inject, resuscitate, triage, empathise, relieve
+w|patient, patients, care, therapy, treatment, nursing, rehabilitation
+d|Confirm identity and consent, give safe care by the current guideline and watch how the person responds.
+a|Confirms identity, consent and relevant history
+a|Assesses the condition and recognizes danger signs
+a|Gives care by the current guideline, in the right dose or order
+a|Protects against infection, falls and errors
+a|Explains what is done and respects dignity and wishes
+a|Follows the response, records it and refers in time
+l|Guidelines, doses, contraindications and danger signs
+l|Hygiene, consent and communication with patients
+l|Supervised practice with skill sign-off
+q|What do you check before you {job}?
+q|Which danger signs would make you call for help?
+q|How do you explain the care to the person and the family?
+q|What do you record, and who needs it next?
+e|Observed care with a clinical checklist
+e|Case notes reviewed by a senior
+e|Valid registration and training certificates
+=ANI|Care for plants and animals
+v|harvest, plant, grow, prune, cultivate, breed, herd, milk, irrigate, weed, fertilise, propagate, groom, pick, water, sow, rear, slaughter, catch, fish, mow, trap, hunt, gather
+w|animal, animals, crops, crop, livestock
+d|Know the condition of plant, animal or land, act at the right moment and leave it healthy.
+a|Recognizes the condition and stage of plant, animal or catch
+a|Chooses the right time, tool and method
+a|Works gently and safely, without needless harm
+a|Recognizes disease, pests or stress early
+a|Keeps soil, water, stable or gear in good condition
+a|Records yield, treatment and losses
+l|Growth, behaviour and needs through the seasons
+l|Pests, disease, feeding and safe use of products
+l|Work through one season or cycle with an expert
+q|How do you know that the time is right to {job}?
+q|Which signs show disease or stress?
+q|How do you prevent losses?
+q|What do you do differently in a dry or wet season?
+e|Condition of field, animals or catch at inspection
+e|Yield, treatment or health record
+e|Observation of the work
+=REC|Record, document and file
+v|record, document, write, archive, file, log, register, compile, collect, gather, enter, issue, publish, update, transcribe, type, digitise, inventory, submit, sign, post, edit, revise, synthesise, rewrite, disseminate, translate, catalogue, retrieve, copy, memorise, print, read, complete, input, profile
+w|records, record, report, reports, documentation, paperwork, documents, files
+d|Take down the right information, completely and correctly, so that others can find, read and rely on it.
+a|Knows what must be recorded, for whom and why
+a|Uses the right form, system or structure
+a|Enters complete, correct and readable information
+a|Checks facts, names and figures against the source
+a|Files or shares it so that it can be found again
+a|Protects confidential information
+l|Forms, systems, style and filing rules of the role
+l|Checking and correction of own texts and entries
+l|Study of good and weak examples
+q|Who will use the information, and what for?
+q|How do you check that it is correct when you {job}?
+q|Show me how you find a record from last year.
+q|What may not be written or shared?
+e|Sample of records or texts by the person
+e|Check against the source without errors
+e|Feedback from a reader or user
+=RUL|Apply rules, comply and enforce
+v|comply, adhere, ensure, enforce, guarantee, abide, respect, approve, grant, authorize, authorise, accept, keep, obey, impose, certify, license, rule, testify, witness, sanction, conform, uphold, advocate, defend, represent
+w|compliance, legislation, law, laws, policies, standards, regulations, rules, ethics
+d|Know the rule and its reason, apply it equally to everyone and keep proof that it was followed.
+a|Knows the rule, its reason and its limits
+a|Finds the current version and applies it correctly
+a|Treats every case and person equally
+a|Recognizes gaps, breaches and attempts to go around it
+a|Acts within own authority and escalates the rest
+a|Keeps proof that stands up to a review
+l|Rules, standards and limits that apply
+l|Cases: clear, unclear and disputed
+l|Work with an experienced colleague on real cases
+q|Which rule applies when you {job}, and what is its reason?
+q|What do you do when a powerful person asks for an exception?
+q|How do you handle a case that the rule does not cover?
+q|How do you prove that the rule was followed?
+e|Case, permit or check handled by the person
+e|Audit or review of a sample
+e|Test on the main rules
+=SAF|Protect people, property and environment
+v|protect, prevent, safeguard, rescue, evacuate, extinguish, guard, mitigate, isolate, contain, restrain, arrest, detain, save, avoid, wear, conserve, intervene, disarm, quarantine, cover
+w|safety, security, emergency, first aid, hazard, protective
+d|See danger early, prevent harm where possible and act fast and lawfully when it happens.
+a|Recognizes threats and weak points early
+a|Takes measures that prevent harm
+a|Reacts quickly, calmly and in the right order
+a|Uses equipment, force or powers only as allowed
+a|Works with others and keeps them informed
+a|Reports events with facts and proposes improvements
+l|Threats, plans and powers that apply
+l|Drills with equipment and scenarios
+l|Review of a real incident
+q|What are the main threats, and what are their early signs?
+q|What do you do in the first minutes?
+q|What are you not allowed to do when you {job}?
+q|What did the last incident or drill teach you?
+e|Drill or incident report
+e|Observation in a scenario
+e|Valid training or authorization
+=SFT|Develop software, systems and data
+v|program, debug, configure, integrate, implement, automate, deploy, encrypt, migrate, simulate, code, script, render, query, backup, scale
+w|software, database, databases, computer, ict
+d|Clarify the need, build in small tested steps, protect data and leave a system that others can maintain.
+a|Understands the need, the data and the users
+a|Builds in small steps that can be tested
+a|Checks function, security, speed and errors
+a|Uses version control, backup and change approval
+a|Documents settings and decisions for others
+a|Supports users and solves problems after release
+l|Languages, tools and platforms used
+l|Testing, security and version control
+l|Small real change from request to release with review
+q|What need does this change meet?
+q|How did you test it before release?
+q|How would you go back if it failed?
+q|How do you protect data when you {job}?
+e|Code, configuration or model with review notes
+e|Test and release record
+e|Explanation of the solution to a user
+=IMP|Improve and develop
+v|develop, improve, optimise, optimize, increase, maximise, reduce, minimise, enhance, streamline, modify, standardize, standardise, adapt, establish, initiate, strive, stimulate, foster, change, correct, reform, formulate, define, utilise, exert, structure, upgrade, normalize, customize, restrict
+w|improvement, improvements
+d|Know where things stand, set a goal, try a better way and keep what works.
+a|Describes the present situation with facts
+a|Sets a clear and realistic goal
+a|Finds the cause or the chance with the greatest effect
+a|Tries the idea on a small scale with those concerned
+a|Measures the result and compares it with the goal
+a|Makes the better way the new standard
+l|Improvement methods and good examples from the field
+l|Setting of goals and measures
+l|Own small improvement from idea to proof
+q|What was the situation before you began to {job}?
+q|Why did you choose this idea and not another?
+q|Who was involved, and who was against it?
+q|What is better now, and how do you know?
+e|Before and after figures
+e|Plan, concept or improvement report
+e|Feedback from users or team
+=FIN|Handle money, value and accounts
+v|invoice, pay, charge, price, fundraise, invest, insure, settle, tax, finance
+w|payment, payments, invoice, invoices, accounts, financial, cash, tax, budget
+d|Handle every amount correctly, with proof, within limits and open to checking.
+a|Knows the steps, limits and documents for each amount
+a|Calculates and records without error
+a|Matches amount, document and approval
+a|Recognizes errors, fraud and missing proof
+a|Balances and explains differences the same day
+a|Protects money, data and passwords
+l|Accounts, documents and approval limits
+l|Calculation, matching and balancing
+l|Fraud cases and warning signs
+q|Which documents do you need before you {job}?
+q|What do you do when the balance does not agree?
+q|Which signs make you suspect fraud?
+q|Who must approve, and from which amount?
+e|Balanced account, till or statement
+e|Sample of transactions with proof
+e|Clean check by finance or audit
+=HIR|Recruit, assess and develop people
+v|recruit, hire, employ, dismiss
+d|Define what the work needs, judge people on facts and treat everyone fairly.
+a|Defines the skills and conduct that the work needs
+a|Uses the same fair criteria for everyone
+a|Collects facts through interview, test or work sample
+a|Decides on evidence and records the reason
+a|Protects personal data and dignity
+a|Follows up during the first months
+l|Job requirements, fair selection and labour rules
+l|Structured interview and work sample
+l|Joint interviews with an experienced recruiter
+q|What does the work really need?
+q|How do you avoid personal bias?
+q|Which facts led to your last decision?
+q|How do you support a new person when you {job}?
+e|Interview or assessment record
+e|Reasoned decision
+e|Result after the trial period
+=ART|Perform and express
+v|play, sing, act, dance, rehearse, improvise, pose, exercise, practise, compete, swim, climb, travel, juggle, narrate, photograph, film, style
+d|Prepare body, voice, instrument or idea, and bring it to an audience or result with skill and feeling.
+a|Prepares and warms up in a planned way
+a|Masters the technique that the work requires
+a|Brings own expression while keeping to the concept
+a|Works with partners, director, coach or team
+a|Stays calm and professional in front of others
+a|Accepts criticism and improves from one time to the next
+l|Technique and regular practice plan
+l|Study of great examples and own recordings
+l|Coaching and rehearsal with feedback
+q|How do you prepare when you have to {job}?
+q|What is the hardest part technically?
+q|How do you react when something goes wrong in front of people?
+q|What have you improved in the last months?
+e|Recording, portfolio or result
+e|Observed rehearsal, training or performance
+e|Review by a coach, director or jury
+=SEE|Choose and decide
+v|select, choose, decide, match, prioritise, resolve, solve, mediate, conclude, address, deal, react, cope, tolerate, focus, consider, tackle, satisfy
+d|Look at the facts and the people affected, choose the option that fits best and stand by it.
+a|Clarifies what is to be decided and by when
+a|Sets criteria before looking at the options
+a|Compares options fairly against the criteria
+a|Hears those who are affected
+a|Decides, explains the reason and acts on it
+a|Reviews whether the choice was right
+l|Criteria and limits that guide the choice
+l|Comparison tables and weighing of risks
+l|Discussion of past cases with a mentor
+q|Which criteria do you use when you {job}?
+q|What was the second-best option, and why?
+q|Who disagreed, and how did you deal with it?
+q|How did the choice turn out?
+e|Decision with criteria and reason
+e|Case exercise
+e|Feedback from those affected
+=PRF|Carry out the work
+v|perform, conduct, carry, do, execute, undertake, handle, work, use, apply, have, take, act, hold, stay, stand, try, practice, behave, understand, comprehend, think, learn, be, put, open, close, find, locate, receive, get, feel, hear, see, recover, achieve
+d|Know the purpose, follow the right method, stay within limits and leave a result that others can rely on.
+a|Explains the purpose and the expected result
+a|Prepares what is needed before starting
+a|Follows the right method and order of steps
+a|Stays within limits for safety, quality and time, including {qual}
+a|Handles normal difficulties without help
+a|Completes, checks and records the result
+l|Purpose, method and limits of the task
+l|Demonstration, then practice with feedback
+l|Typical difficulties and how to handle them
+q|What is the purpose when you {job}?
+q|Take me through the steps in order.
+q|What usually goes wrong, and what do you do then?
+q|How do you know that the result is good?
+e|Observation of the full task
+e|Result compared with the standard
+e|Record or feedback from the next user

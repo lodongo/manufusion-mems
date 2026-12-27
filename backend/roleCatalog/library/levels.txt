@@ -1,0 +1,49 @@
+=T|Training and internship
+v|TRN
+a|Works safely under guidance and says openly what is not yet understood
+a|Shows clear progress between two assessments
+l|Weekly review with the mentor and an entry in the training log
+q|Which part can you already do alone, and which part not yet?
+e|Mentor's sign-off in the training log
+=O|Support, clerical and skilled execution
+v|SUP, CLR, EXE
+a|Does the work alone, at normal pace and with steady results
+a|Helps a new colleague to do the same correctly
+l|Practice on the job until three good results in a row
+q|What would you teach first to somebody new?
+e|Statement of the supervisor after a period of independent work
+=N|Technical
+v|TEC
+a|Solves unusual cases and explains the technical reason
+a|Improves the method and writes it down for others
+l|Technical documents of makers, standards bodies and past cases
+q|What was the most unusual case, and how did you solve it?
+e|Technical note or method written by the person
+=P|Professional and specialist
+v|PRO
+a|Handles complex cases with sound professional judgement
+a|Defends own view with evidence and changes it when facts require
+l|Exchange with experts and current publications in the field
+q|Which professional rule or evidence supports your approach?
+e|Peer review of a complex piece of work
+=S|Supervisory
+v|SUV
+a|Makes sure that every person in the team can do this and closes gaps
+a|Finds weak points during daily rounds and acts the same day
+l|Coaching practice: observe, ask, agree, follow up
+q|Who in your team cannot do this yet, and what is your plan?
+e|Skill matrix and observation notes for the team
+=M|Managerial
+v|MGT
+a|Sets the standard for the area, provides the means and follows results
+a|Removes obstacles between departments and confirms lasting improvement
+l|Benchmark visit or exchange with another manager
+q|How do you know that this works when you are not there?
+e|Area results and management review with actions
+=X|Senior management, executive and governance
+v|SNR, EXC, GOV
+a|Gives direction and resources that make this possible across the organization
+a|Asks for independent proof and holds leaders to account
+l|Exchange with leaders of other organizations and outside advisers
+q|What has the organization changed because of your lead?
+e|Independent review, audit or survey result

@@ -1,806 +1,1785 @@
 =9211-001|SUP|AGRI|6112-002;6114-001|9211-003;9214-002;9213-001;2250-012|~No direct reports
 O|To select and harvest fruits, vegetables and nuts according to the method appropriate for the type of fruit, vegetable or nut, with care for safety, quality and cost.
-D|Select fruit and vegetables for picking according to size, colour and ripeness
-D|Sort and pack vegetables or fruits considering specific methods for the different products
-D|Measure fruits or vegetables, using gauges or weight
-D|Carry work equipment, such as ladders, small containers or canvas drop cloths
-D|Harvest crop
-D|Store and preserve crops in accordance with standards and regulations to ensure their quality
-D|Maintain or ensure the maintenance of cleaning equipment, heating or air conditioning of storage facilities and the temperature of premises
-S|Apply health and safety when picking
-S|Report injuries, near misses and unsafe conditions linked to sun, knives, sprays and snakes
-S|Follow label instructions for sprays and keep people out of treated areas
-Q|Check own work against ripeness, clean cut and no bruising
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when measuring fruits or vegetables
-V|Meet the daily target: kilos picked or rows finished per day
-V|Prepare tools and materials early so that carrying picking work aids starts on time
-V|Deliver planted, weeded and picked crops in the quantity and at the time agreed
-C|Use labour days, crates and tools with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before measuring fruits or vegetables
-E|Help to prevent crop left in the field and bruised crop
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to storing crops and try them with the team
-P|Work well with farm supervisors and fellow workers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help new colleagues to learn packing vegetables or fruits
-N|Limit environmental impact, with attention to soil, water and plastic waste
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after harvesting crop
-G|Respect private and confidential matters seen at work
-G|Record treatments, withdrawal periods and sales
-G|Record packing vegetables or fruits truthfully, completely and on the same day
-W|Take short courses that open the way to a senior or lead role
-W|Keep licences and skills for carrying picking work aids valid
-K|Kilos picked or rows finished per day
-K|Rework, damage or complaints linked to harvesting crop
-K|Attendance and support to the team
+D01|Select fruits and vegetables|Select fruit and vegetables for picking according to size, colour and ripeness.
+D02|Harvest crop|Mow, pick or cut agricultural crop products manually or using appropriate tools and machinery. Taking into account the relevant quality criteria of products, hygiene prescriptions and using the appropriate methods.
+D03|Carry picking work aids|Carry work equipment, such as ladders, small containers or canvas drop cloths.
+D04|Store crops|Store and preserve crops in accordance with standards and regulations to ensure their quality. Ensure that storage facilities are kept according to hyginic standards, regulating temperature, heating and air conditioning of storage facilities.
+D05|Store products|Keep products in a safe place in order to maintain their quality. Ensure the stock facilities meet hygiene standards, regulating temperature, heating and air conditioning of storage facilities.
+D06|Work in outdoor conditions|Can cope with the different climate conditions such as heat, rain, cold or in strong wind.
+D07|Maintain storage facilities|Maintain or ensure the maintenance of cleaning equipment, heating or air conditioning of storage facilities and the temperature of premises.
+D08|Drive agricultural machines|Drive tractors, forklifts and other vehicles to transport crops as well as to deliver high torque at low speeds. Move equipment in fields and around buildings, making the appropriate adjustments and maneuvers.
+D09|Stack goods|Stack goods and manufactured products into containers. This may include anticipating the need for and utilizing additional protective materials in stacking the products.
+X01|Plant harvest methods|The various methods, timing and equipment involved in harvesting different crops and plants.
+X02|Crop production principles|Principles in growing crops, the natural cycle, nursing of nature, growth conditions and principles of organic and sustainable production. Quality criterias and requirements of seeds, plants and crop.
+X03|Plant disease control|Types and features of diseases in plants and crops. Different kinds control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X04|Pest control in plants|Types and features of pests in plants and crops. Different kinds of pest control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X05|Fruit and vegetable products|The offered fruit and vegetable products, their functionalities, properties and legal and regulatory requirements.
+S01|Apply health and safety when picking
+S02|Follow safety procedures when working at heights|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground. Prevent endangering people working under these structures and avoid falls from ladders, mobile scaffolding, fixed working bridges, single person lifts etc.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Kilos picked or rows finished per day
+K02|Rework, damage or complaints linked to harvesting crop
+K03|Attendance and support to the team
+K04|Own results within limits for ripeness, clean cut and no bruising
+K05|Lower loss from crop left in the field and bruised crop in own work
+K06|Feedback from farm supervisors and fellow workers
+K07|Own assessment and learning plan kept current
 =9211-002|SUP|AGRI|6112-003;6112-007|9211-003;9211-001;9214-002;2132-007|~No direct reports
 O|To carry out manual activities related to cultivation, propagation of grape varieties and the production and/or packaging of wines, right the first time, with little waste and no harm to people.
-D|Harvest grapes
-D|Participate in the maintenance of vines, trellising, pruning, weeding and watering
-D|Plant, thin, weed, sucker and tie vines
-D|Perform repairs on trellis in order to support grapes
-D|Plant vine yards perform planting preparation activites, plant vines and install trellis
-D|Operate hand pruning equipment
-D|Drive tractors, forklifts and other vehicles to transport crops as well as to deliver high torque at low speeds
-S|Execute fertilisation
-S|Report injuries, near misses and unsafe conditions linked to sun, knives, sprays and snakes
-S|Follow label instructions for sprays and keep people out of treated areas
-Q|Ask for clear instructions when ripeness, clean cut and no bruising are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when participating in vine maintenance
-V|Meet the daily target: kilos picked or rows finished per day
-V|Prepare tools and materials early so that tending vines starts on time
-V|Deliver planted, weeded and picked crops in the quantity and at the time agreed
-C|Use labour days, crates and tools with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before participating in vine maintenance
-E|Help to prevent crop left in the field and bruised crop
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for performing trellis repairs
-P|Work well with farm supervisors and fellow workers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help colleagues with participating in vine maintenance when their load is high
-N|Produce sustainable products
-N|Limit environmental impact, with attention to soil, water and plastic waste
-N|Build soil health and protect water, trees and pollinators
-G|Carry the licences, permits or certificates required for planting vine yards
-G|Record treatments, withdrawal periods and sales
-G|Record operating hand pruning equipment truthfully, completely and on the same day
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for participating in vine maintenance valid
-W|Keep knowledge current in viticulture, sustainable manufacturing and personal protective equipment
-K|Kilos picked or rows finished per day
-K|Rework, damage or complaints linked to tending vines
-K|Attendance and support to the team
+D01|Harvest grapes
+D02|Participate in vine maintenance|Participate in the maintenance of vines, trellising, pruning, weeding and watering.
+D03|Tend vines|Plant, thin, weed, sucker and tie vines.
+D04|Perform trellis repairs|Perform repairs on trellis in order to support grapes. Secure grapes to the trellis using a twine in case the grape wine should fall from the trellis and not break.
+D05|Manage canopy|Manage the parts of the vine visible above ground to improve grape yields, quality, and vigour. Prevent grape diseases, uneven grape ripening, sunburn, and frost damage.
+D06|Plant vine yards|Plant vine yards perform planting preparation activites, plant vines and install trellis.
+D07|Operate hand pruning equipment|Efficiently perform hand pruning by using specific pruning tools like shears, lopping shears, saw, a small pocket scale to weigh the pruned material, and twine.
+D08|Execute fertilization|Carry out fertilization tasks by hand or using appropriate equipment according to fertilization instructions taking into account the environmental, health and safety regulations and procedures.
+D09|Drive agricultural machines|Drive tractors, forklifts and other vehicles to transport crops as well as to deliver high torque at low speeds. Move equipment in fields and around buildings, making the appropriate adjustments and maneuvers.
+D10|Manage data|Administer all types of data resources through their lifecycle by performing data profiling, parsing, standardization, identity resolution, cleansing, enhancement and auditing. Ensure the data is fit for purpose, using specialized ICT tools to fulfil the data quality criteria.
+D11|Operate wine pumps|Connect pumps between wine tanks and turn valves to pump wine from one tank to the other. Pump the wine from fermenting and fortifying tanks to cooling tanks, then on to clarifying tanks when cooled, and add appropriate chemicals to wine. Pump the clarified wines through filtering tanks and a pasteurizer.
+X01|Sustainable manufacturing|The generation of manufactured products using efficient and sustainable production process that enhances the conservation of natural and energy resources while minimizing negative environmental impacts.
+X02|Viticulture|Understanding of vine growth and principles of viticulture.
+X03|Personal protective equipment|Types of protective materials and equipment foreseen for various types of tasks such as general or specialized cleaning activities.
+X04|Organic farming|Principles, techniques and regulations of organic farming. Organic farming or ecological agriculture is an agricultural production method, which places a strong emphasis on environmental protection and ecological balance.
+X05|Integrated pest management|An integrated approach to the prevention and/or suppression of organisms harmful to plants that aims to keep the use of pesticides and other forms of intervention only to levels that are economically and ecologically justified and which reduce or minimize risks for the human health and the environment.
+X06|Agronomy|The study of combining agriculture production and protection and regeneration of natural environment. It includes the principles and methods of critical selection and adequate application methods for sustainability in agriculture.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Assign duties to agriculture workers|Assign duties, such as the cultivation, irrigation, or harvesting of crops or plants. Supervise product packaging or grading and equipment maintenance.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@AGRI
+N01|Produce sustainable products|Manufacture goods in a sustainable manner throughout the product lifecycle which involves promoting social responsibility, conserving resources, and minimizing negative environmental impacts.
+N02|Manage environmental impact|Implement measures to minimize the biological, chemical and physical impacts of mining activity on the environment.
+N03|@N1
+N04|@N2
+N05|@N3
+N06|@N4
+N07|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Kilos picked or rows finished per day
+K02|Rework, damage or complaints linked to tending vines
+K03|Attendance and support to the team
+K04|Own results within limits for ripeness, clean cut and no bruising
+K05|Lower loss from crop left in the field and bruised crop in own work
+K06|Feedback from farm supervisors and fellow workers
+K07|Own assessment and learning plan kept current
 =9211-003|SUP|AGRI|6130-001;6114-001|9213-001;9211-001;9214-002;2250-012|~No direct reports
 O|To plant, weed and harvest crops, to the agreed standard, quantity and time.
-D|Plant, weed and harvest crops
-D|Spray and irrigate under instruction
-D|Carry and stack produce
-D|Harvest crop
-D|Store crops
-D|Cultivate crops for biomass
-S|Control the risks of sun, knives, sprays and snakes before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Check tools, workplace and protective equipment before spraying and irrigating under instruction
-Q|Ask for clear instructions when ripeness, clean cut and no bruising are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when spraying and irrigating under instruction
-V|Deliver planted, weeded and picked crops in the quantity and at the time agreed
-V|Prepare tools and materials early so that carrying and stacking produce starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use labour days, crates and tools with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before spraying and irrigating under instruction
-E|Help to prevent crop left in the field and bruised crop
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to carrying and stacking produce and try them with the team
-P|Work well with farm supervisors and fellow workers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help new colleagues to learn carrying and stacking produce
-N|Limit environmental impact, with attention to soil, water and plastic waste
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after spraying and irrigating under instruction
-G|Follow work instructions, site rules and the law that applies to the work
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for spraying and irrigating under instruction
-W|Take short courses that open the way to a senior or lead role
-W|Keep licences and skills for carrying and stacking produce valid
-K|Kilos picked or rows finished per day
-K|Instructions and records followed when checked
-K|Useful improvement ideas put into practice
+D01|Plant, weed and harvest crops
+D02|Spray and irrigate under instruction
+D03|Carry and stack produce
+D04|Record information about crops|Examples are pesticide use, yields, or costs.
+D05|Direct and monitor the work of casual and seasonal help|Direct and monitor the work of casual and seasonal help during planting and harvesting.
+D06|Harvest plants, and transplant or pot and label them
+D07|Repair and maintain farm vehicles, implements, and mechanical equipment
+D08|Harvest fruits and vegetables by hand
+D09|Set up and operate irrigation equipment
+D10|Inform farmers or farm managers of crop progress
+D11|Identify plants, pests, and weeds|The aim is to determine the selection and application of pesticides and fertilizers.
+D12|Operate tractors, tractor-drawn machinery, and self-propelled machinery|The aim is to plough, harrow and fertilize soil, or to plant, cultivate, spray and harvest crops.
+D13|Load agricultural products into trucks, and drive trucks to market or storage facilities
+D14|Clean work areas, and maintain grounds and landscaping
+D15|Feel plants' leaves and note their colouring|The aim is to detect the presence of insects or disease.
+D16|Provide information and advice|The aim is to the public regarding the selection, purchase, and care of products.
+X01|Plant harvest methods|The various methods, timing and equipment involved in harvesting different crops and plants.
+X02|Plant disease control|Types and features of diseases in plants and crops. Different kinds control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X03|Pest control in plants|Types and features of pests in plants and crops. Different kinds of pest control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X04|Crop production principles|Principles in growing crops, the natural cycle, nursing of nature, growth conditions and principles of organic and sustainable production. Quality criterias and requirements of seeds, plants and crop.
+X05|Technical equipment for crop production|Methods for service, maintaining and adjusting of technical equipment, machines and instatallations used for crop production.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|Inspect plants and bud ties to assess quality
+Q02|@Q1
+Q03|@Q2
+Q04|@Q3
+Q05|@Q4
+Q06|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Maintain inventory, ordering materials as required
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Sell and deliver plants and flowers to customers
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|Regulate greenhouse conditions, and indoor and outdoor irrigation systems
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Kilos picked or rows finished per day
+K02|Instructions and records followed when checked
+K03|Useful improvement ideas put into practice
+K04|Own results within limits for ripeness, clean cut and no bruising
+K05|Lower loss from crop left in the field and bruised crop in own work
+K06|Feedback from farm supervisors and fellow workers
+K07|Own assessment and learning plan kept current
 =9211-004|SUP|AGRI|6130-001;6114-001|9211-002;9211-003;9213-002;2132-007|~No direct reports
 O|To cut sugarcane by hand, meeting the needs of customers and colleagues on time.
-D|Cut cane low and clean
-D|Top, stack and load cane
-D|Sharpen knives and drink water often
-D|Operate hand pruning equipment
-D|Manage data
-S|Report injuries, near misses and unsafe conditions linked to sun, knives, sprays and snakes
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Check tools, workplace and protective equipment before cutting cane low and clean
-Q|Check own work against ripeness, clean cut and no bruising
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when cutting cane low and clean
-V|Meet the daily target: kilos picked or rows finished per day
-V|Prepare tools and materials early so that sharpening knives and drink water often starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use labour days, crates and tools with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before cutting cane low and clean
-E|Help to prevent crop left in the field and bruised crop
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for cutting cane low and clean
-P|Work well with farm supervisors and fellow workers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help new colleagues to learn sharpening knives and drink water often
-N|Limit environmental impact, with attention to soil, water and plastic waste
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after cutting cane low and clean
-G|Record sharpening knives and drink water often truthfully, completely and on the same day
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for cutting cane low and clean
-W|Keep licences and skills for cutting cane low and clean valid
-W|Train as a backup for a related task
-K|Kilos picked or rows finished per day
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Cut cane low and clean
+D02|Top, stack and load cane
+D03|Sharpen knives and drink water often
+D04|Cut close to the ground without splitting
+D05|Remove leaves and tops
+D06|Stack for easy loading
+D07|Wear guards for hand, shin and eyes
+D08|Take shade, water and rest breaks
+X01|Fish anatomy|The study of the form or morphology of fish species.
+X02|Fish grading|The method of how fish are graded according to their different characteristics: specification, size, quality and condition.
+X03|Rates of growth assessment|The different methods used to evaluate the growth of most important cultivated species.
+X04|Operation of lifting gears|The methods used to operate different types of lifting gears, such as winches, telescopic loaders, sea cranes, forklift trucks.
+X05|Rope manipulation|Rope manipulation which relates to knotting and splicing.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Kilos picked or rows finished per day
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for ripeness, clean cut and no bruising
+K05|Lower loss from crop left in the field and bruised crop in own work
+K06|Feedback from farm supervisors and fellow workers
+K07|Own assessment and learning plan kept current
 =9212-001|SUP|AGRI|6130-001;6114-001|9212-005;9212-002;9212-003;4321-007|~No direct reports
 O|To catch and crate poultry calmly and without injury, serving herd managers and veterinarians reliably and with respect.
-D|Handle poultry in compliance with animal welfare
-D|Keep hens in order to produce table eggs for eating or fertile eggs for breeding
-D|Prepare a suitable environment for duck breeding
-D|Assist skilled professional with immersions and injection vaccination procedures
-D|Load and unload animals safely into containers or cages for transportation
-D|Direct, control or restrain some or part of an animal's, or a group of animals', movement
-D|Plan and use appropriate hygiene measures to prevent transmission of diseases and ensure an effective overall hygiene
-S|Control the risks of kicks, bites, dust and disease before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Check tools, workplace and protective equipment before loading animals for transportation
-Q|Ask for clear instructions when clean water, right feed and calm handling are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when breeding ducks
-V|Deliver fed, moved and milked animals in the quantity and at the time agreed
-V|Prepare tools and materials early so that assisting with vaccination procedures starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use feed, bedding and labour with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before breeding ducks
-E|Help to prevent spilled feed and lost animals
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to controlling animal movement and try them with the team
-P|Work well with herd managers and veterinarians
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help colleagues with breeding ducks when their load is high
-N|Limit environmental impact, with attention to manure and water
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after loading animals for transportation
-G|Record controlling animal movement truthfully, completely and on the same day
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for breeding ducks
-W|Learn new tools and methods used in the trade
-W|Keep licences and skills for assisting with vaccination procedures valid
-W|Keep knowledge current in livestock farming systems, animal welfare and animal welfare legislation
-K|Animals attended each day
-K|Injuries and unsafe acts: none, with near misses reported
-K|Rework, damage or complaints linked to controlling animal movement
+D01|Handle poultry|Handle poultry in compliance with animal welfare. Catch the poultry for examination or movement. Ensure safety of animals during loading for transport.
+D02|Load animals for transportation|Load and unload animals safely into containers or cages for transportation. Make sure they are secure and safely established in the transport vehicle.
+D03|Control animal movement|Direct, control or restrain some or part of an animal's, or a group of animals', movement.
+D04|Apply animal hygiene practices|Plan and use appropriate hygiene measures to prevent transmission of diseases and ensure an effective overall hygiene. Maintain and follow hygiene procedures and regulations when working with animals, communicate site hygiene controls and protocols to others.
+D05|Raise hens|Keep hens in order to produce table eggs for eating or fertile eggs for breeding.
+D06|Breed ducks|Prepare a suitable environment for duck breeding. Select and prepare the appropriate habitats for specific kinds of ducks. Monitor the duck's growth and health and ensure correct feeding.
+D07|Assist with vaccination procedures|Assist skilled professional with immersions and injection vaccination procedures.
+D08|Use sex-determining genes and sex chromosomes to identify the gender of an animal
+X01|Livestock farming systems|The allocation of farming resources in relation to livestock farming and husbandry systems.
+X02|Animal welfare|Universally recognized animal welfare needs as applied to species, situation and occupation.
+X03|Livestock species|Livestock species and relevant genetics.
+X04|Animal nutrition|Aspects of how different animal species are fed and provided water. Different types of animal food, the quality criteria for animal food and methods to feed and give water to animals.
+X05|Biosecurity|Be aware of the general principles of the concept of bio-security and in particular, the disease prevention rules to be implemented in case of epidemics endangering public health.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Animals attended each day
+K02|Injuries and unsafe acts: none, with near misses reported
+K03|Rework, damage or complaints linked to controlling animal movement
+K04|Own results within limits for clean water, right feed and calm handling
+K05|Lower loss from spilled feed and lost animals in own work
+K06|Feedback from herd managers and veterinarians
+K07|Own assessment and learning plan kept current
 =9212-002|SUP|AGRI|6130-001;6114-001|9212-003;9212-004;9212-001;4321-007|~No direct reports
 O|To provide caring activities for horses and ponies, to the agreed standard, quantity and time.
-D|Clean horse's legs
-D|Provide care for horses
-D|Clean stalls to remove all soiled bedding to prevent moisture and fumes from building up and to cut down on potential parasite problems
-D|Teach young horses
-D|Maintain farm facilities such as fences, water supplies, and outdoor buildings
-D|Ensure that animals on pastures or grazing lands have enough feed
-D|Assist in animal births, and care for newborn livestock
-S|Control the risks of kicks, bites, dust and disease before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Check tools, workplace and protective equipment before maintaining pastures
-Q|Check own work against clean water, right feed and calm handling
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when teaching young horses
-V|Deliver fed, moved and milked animals in the quantity and at the time agreed
-V|Prepare tools and materials early so that maintaining the farm starts on time
-V|Meet the daily target: animals attended each day
-C|Use feed, bedding and labour with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before teaching young horses
-E|Help to prevent spilled feed and lost animals
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for maintaining pastures
-P|Ensure that hygiene procedures in agricultural settings are followed, taking into account the regulations of specific areas of action e.q
-P|Work well with herd managers and veterinarians
-P|Share work and knowledge fairly with workers, family and neighbours
-N|Limit environmental impact, with attention to manure and water
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after maintaining the farm
-G|Follow work instructions, site rules and the law that applies to the work
-G|Record treatments, withdrawal periods and sales
-G|Record providing care for horses truthfully, completely and on the same day
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for teaching young horses valid
-W|Keep knowledge current in breed-specific behaviour of horses, young horses training and biosecurity
-K|Animals attended each day
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+D01|Provide care for horses|Provide care for horses includes cleaning, housing, preparing horses and ponies for riding, fixating and leading horses, taking into account the safety regulations for horses and people and the specific requirements of horse at hand, using proper methods and equine tools and equipment.
+D02|Clean horse's legs|Wash and brush the legs of a horse. Keep an antifungal treatment cream or spray on hand to take care of infections as soon as they arise.
+D03|Teach young horses|Socialize young horses (cleaning, collaring, bridling, raising feet, etc.), taking into account the safety and welfare of the horse and teacher.
+D04|Clean stalls|Clean stalls to remove all soiled bedding to prevent moisture and fumes from building up and to cut down on potential parasite problems.
+D05|Maintain the farm|Maintain farm facilities such as fences, water supplies, and outdoor buildings.
+D06|Maintain pastures|Ensure that animals on pastures or grazing lands have enough feed. Employ pasture-conservation measures such as grazing in rotation.
+D07|Assist animal birth|Assist in animal births, and care for newborn livestock. Make sure the animal has a clean and quiet place where it can give birth. Have clean drying towels handy at hand and a bottle filled with iodine.
+D08|Supervise hygiene procedures in agricultural settings|Ensure that hygiene procedures in agricultural settings are followed, taking into account the regulations of specific areas of action e.q. Livestock, plants, local farm products, etc.
+D09|Control animal movement|Direct, control or restrain some or part of an animal's, or a group of animals', movement.
+D10|Assess lameness in horses|Monitor if the animal travels in a regular and sound manner on all four feet. Identify lameness and act accordingly and under veterinarian instructions.
+D11|Train horses|Harness, dress and train horses as per the instructions provided. Take into account the age and breed of the horse and the preparation purposes.
+X01|Young horses training|Principles and techiques of educating young horses important simple body control exercises.
+X02|Breed-specific behaviour of horses|The behaviour and specificities of different horse species.
+X03|Biosecurity|Be aware of the general principles of the concept of bio-security and in particular, the disease prevention rules to be implemented in case of epidemics endangering public health.
+X04|Biology|Tissues, cells, and functions of plant and animal organisms and their interdependencies and interactions with each other and the environment.
+X05|Equine dental diseases|Prevention, diagnosis and treatment of dental diseases for horses.
+X06|Transportation vehicles for horses|Types of transportation vehicles for horses and their safe methods of using.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Make farrier tools and supplies|Work sections of metal to produce farriery tools and horseshoes to required specifications.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|Keep task records|Organize and classify records of prepared reports and correspondence related to the performed work and progress records of tasks.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Animals attended each day
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for clean water, right feed and calm handling
+K05|Lower loss from spilled feed and lost animals in own work
+K06|Feedback from herd managers and veterinarians
+K07|Own assessment and learning plan kept current
 =9212-003|SUP|AGRI|6130-001;6114-001|9212-002;9212-004;9212-001;2250-012|~No direct reports
 O|To provide practical daily horse care to ensure the horses health, welfare and safety, with care for safety, quality and cost.
-D|Transport horses using safely special vehicles for horse transportation
-D|Clean stalls to remove all soiled bedding to prevent moisture and fumes from building up and to cut down on potential parasite problems
-D|Clean and sanitise equipment used in milking: milk storage tanks, collection cups, and udders of the animals
-D|Use oil, grease guns, and hand tools to lubricate, adjust, and make minor repairs to farm equipment
-D|Control the spread of disease and parasites in herds, by using vaccination and medication, and by separating sick animals
-D|Provide nutrition to animals
-D|Maintain farm facilities such as fences, water supplies, and outdoor buildings
-S|Teach young horses
-S|Control the risks of kicks, bites, dust and disease before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-Q|Ask for clear instructions when clean water, right feed and calm handling are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when providing nutrition to animals
-V|Deliver fed, moved and milked animals in the quantity and at the time agreed
-V|Prepare tools and materials early so that transporting horses starts on time
-V|Meet the daily target: animals attended each day
-C|Breed and raise livestock such as cattle, poultry, and honeybees
-C|Use feed, bedding and labour with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-E|Help to prevent spilled feed and lost animals
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to cleaning stalls and try them with the team
-P|Train horses
-P|Work well with herd managers and veterinarians
-P|Share work and knowledge fairly with workers, family and neighbours
-N|Limit environmental impact, with attention to manure and water
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after providing nutrition to animals
-G|Organise and classify records of prepared reports and correspondence related to the performed work and progress records of tasks
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Record treatments, withdrawal periods and sales
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for maintaining farm equipment valid
-W|Keep knowledge current in transportation vehicles for horses, training equipment for riding and breed-specific behaviour of horses
-K|Animals attended each day
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Transport horses|Transport horses using safely special vehicles for horse transportation; lead horses to vehicles taking into account the safety of people and horses.
+D02|Teach young horses|Socialize young horses (cleaning, collaring, bridling, raising feet, etc.), taking into account the safety and welfare of the horse and teacher.
+D03|Train horses|Harness, dress and train horses as per the instructions provided. Take into account the age and breed of the horse and the preparation purposes.
+D04|Provide nutrition to animals|Provide food and water to animals. This includes preparing food and water for animals and reporting any changes in the animal feeding or drinking habits.'.
+D05|Clean stalls|Clean stalls to remove all soiled bedding to prevent moisture and fumes from building up and to cut down on potential parasite problems.
+D06|Perform farm equipment hygiene|Clean and sanitise equipment used in milking: milk storage tanks, collection cups, and udders of the animals. Ensure that procedures for the sanitary handling of milk are followed.
+D07|Breed stock|Breed and raise livestock such as cattle, poultry, and honeybees. Use recognized breeding practices to strive for continuous improvement in the livestock.
+D08|Control livestock disease|Control the spread of disease and parasites in herds, by using vaccination and medication, and by separating sick animals.
+D09|Maintain the farm|Maintain farm facilities such as fences, water supplies, and outdoor buildings.
+D10|Maintain pastures|Ensure that animals on pastures or grazing lands have enough feed. Employ pasture-conservation measures such as grazing in rotation.
+D11|Operate agricultural machinery|Operate motorized agricultural equipment including tractors, balers, sprayers, ploughs, mowers, combines, earthmoving equipment, trucks, and irrigation equipment.
+D12|Assist animal birth|Assist in animal births, and care for newborn livestock. Make sure the animal has a clean and quiet place where it can give birth. Have clean drying towels handy at hand and a bottle filled with iodine.
+D13|Supervise hygiene procedures in agricultural settings|Ensure that hygiene procedures in agricultural settings are followed, taking into account the regulations of specific areas of action e.q. Livestock, plants, local farm products, etc.
+D14|Control animal movement|Direct, control or restrain some or part of an animal's, or a group of animals', movement.
+X01|Transportation vehicles for horses|Types of transportation vehicles for horses and their safe methods of using.
+X02|Young horses training|Principles and techiques of educating young horses important simple body control exercises.
+X03|Breed-specific behaviour of horses|The behaviour and specificities of different horse species.
+X04|Training equipment for riding|Training equipment used in different riding styles such as saddles, bits/curb straps, neck sweats, athletic boots, etc.
+X05|Equine dental diseases|Prevention, diagnosis and treatment of dental diseases for horses.
+X06|Livestock reproduction|The natural and artificial reproduction techniques, gestation periods and birthing for livestock.
+X07|Livestock species|Livestock species and relevant genetics.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Make farrier tools and supplies|Work sections of metal to produce farriery tools and horseshoes to required specifications.
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|Keep task records|Organize and classify records of prepared reports and correspondence related to the performed work and progress records of tasks.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Animals attended each day
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for clean water, right feed and calm handling
+K05|Lower loss from spilled feed and lost animals in own work
+K06|Feedback from herd managers and veterinarians
+K07|Own assessment and learning plan kept current
 =9212-004|SUP|AGRI|6130-001;6114-001|9212-005;9212-003;9212-002;2250-012|~No direct reports
 O|To maintain the health and welfare of animals, to the agreed standard, quantity and time.
-D|Manage the health and welfare of livestock
-D|Use oil, grease guns, and hand tools to lubricate, adjust, and make minor repairs to farm equipment
-D|Control the spread of disease and parasites in herds, by using vaccination and medication, and by separating sick animals
-D|Ensure that animals on pastures or grazing lands have enough feed
-D|Maintain farm facilities such as fences, water supplies, and outdoor buildings
-D|Recycle livestock manure
-D|Prepare a suitable environment for rabbit breeding
-S|Report injuries, near misses and unsafe conditions linked to kicks, bites, dust and disease
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Check tools, workplace and protective equipment before maintaining pastures
-Q|Check own work against clean water, right feed and calm handling
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Follow the approved method when managing the health and welfare of livestock, and report any deviation
-V|Meet the daily target: animals attended each day
-V|Prepare tools and materials early so that controlling livestock disease starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Breed and raise livestock such as cattle, poultry, and honeybees
-C|Use feed, bedding and labour with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-E|Help to prevent spilled feed and lost animals
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to maintaining pastures and try them with the team
-P|Work well with herd managers and veterinarians
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help colleagues with managing the health and welfare of livestock when their load is high
-N|Limit environmental impact, with attention to manure and water
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after controlling livestock disease
-G|Follow work instructions, site rules and the law that applies to the work
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for managing the health and welfare of livestock
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for maintaining farm equipment valid
-W|Keep knowledge current in livestock feeding, computerised feeding systems and agronomical production principles
-K|Animals attended each day
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Manage the health and welfare of livestock
+D02|Maintain farm equipment|Use oil, grease guns, and hand tools to lubricate, adjust, and make minor repairs to farm equipment.
+D03|Control livestock disease|Control the spread of disease and parasites in herds, by using vaccination and medication, and by separating sick animals.
+D04|Maintain pastures|Ensure that animals on pastures or grazing lands have enough feed. Employ pasture-conservation measures such as grazing in rotation.
+D05|Assist animal birth|Assist in animal births, and care for newborn livestock. Make sure the animal has a clean and quiet place where it can give birth. Have clean drying towels handy at hand and a bottle filled with iodine.
+D06|Breed rabbits|Prepare a suitable environment for rabbit breeding. Select and prepare the appropriate habitats for specific kinds of rabbits. Monitor the rabbit's growth and health and ensure correct feeding.
+D07|Breed stock|Breed and raise livestock such as cattle, poultry, and honeybees. Use recognized breeding practices to strive for continuous improvement in the livestock.
+D08|Operate agricultural machinery|Operate motorized agricultural equipment including tractors, balers, sprayers, ploughs, mowers, combines, earthmoving equipment, trucks, and irrigation equipment.
+D09|Monitor the production of eggs|Measure control of temperature and humidity in incubators and keep records of egg production.
+D10|Milk animals|Milk cows and other farm animals, manually or using mechanical means.
+D11|Maintain linen operation|Keep daily operations of a linen stock, including its distribution, maintenance, rotation and storage.
+X01|Livestock feeding|Food given to domestic animals in the course of animal husbandry.
+X02|Computerized feeding systems|The functioning of computered controlled systems that provide animal feeding.
+X03|Animal nutrition|Aspects of how different animal species are fed and provided water. Different types of animal food, the quality criteria for animal food and methods to feed and give water to animals.
+X04|Agronomical production principles|The techniques, methods and principles of conventional agronomical production.
+X05|Biology|Tissues, cells, and functions of plant and animal organisms and their interdependencies and interactions with each other and the environment.
+X06|Agritourism|Aspects of agritourism involving agriculturally based activities to bring visitors to a farm.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Manage farm supplies|Manage farm supplies by taking care of the purchase and storing procedures. Select and purchase supplies and equipment such as seeds, livestock feed, fertilizers and farm machinery.
+C02|Order supplies|Command products from relevant suppliers to get convenient and profitable products to purchase.
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|Recycle livestock manure|Apply livestock manure management techniques at appropriate application windows to recycle livestock manure as organic nutrients for soil and lower the impact on the environment.
+N02|@N1
+N03|@N2
+N04|@N3
+N05|@N4
+N06|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Animals attended each day
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for clean water, right feed and calm handling
+K05|Lower loss from spilled feed and lost animals in own work
+K06|Feedback from herd managers and veterinarians
+K07|Own assessment and learning plan kept current
 =9212-005|SUP|AGRI|6130-001;6114-001|9212-004;9213-002;9212-001;2132-007|~No direct reports
 O|To feed, herd and milk animals, to the agreed standard, quantity and time.
-D|Feed, herd and milk animals
-D|Clean pens and water points
-D|Report sick or lost animals
-D|Maintain the farm
-D|Manage the health and welfare of livestock
-D|Assist animal birth
-S|Control the risks of kicks, bites, dust and disease before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Stop work and report at once when cleaning pens and water points cannot be done safely
-Q|Ask for clear instructions when clean water, right feed and calm handling are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Follow the approved method when reporting sick or lost animals, and report any deviation
-V|Deliver fed, moved and milked animals in the quantity and at the time agreed
-V|Prepare tools and materials early so that reporting sick or lost animals starts on time
-V|Meet the daily target: animals attended each day
-C|Use feed, bedding and labour with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Avoid damage and rework when reporting sick or lost animals
-E|Help to prevent spilled feed and lost animals
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to reporting sick or lost animals and try them with the team
-P|Work well with herd managers and veterinarians
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help new colleagues to learn reporting sick or lost animals
-N|Limit environmental impact, with attention to manure and water
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after cleaning pens and water points
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Record treatments, withdrawal periods and sales
-G|Record reporting sick or lost animals truthfully, completely and on the same day
-W|Train as a backup for a related task
-W|Keep licences and skills for reporting sick or lost animals valid
-K|Animals attended each day
-K|Material and time used against the standard
-K|Work area found clean, safe and ready at inspection
+D01|Feed, herd and milk animals
+D02|Clean pens and water points
+D03|Report sick or lost animals
+D04|Herd livestock to pastures|Herd livestock to pastures for grazing or to scales, trucks, or other enclosures.
+D05|Provide medical treatment|Examples are administering medications and vaccinations, or arrange for veterinarians to provide more extensive treatment.
+D06|Mark livestock to identify ownership and grade|Use brands, tags, paint, or tattoos.
+D07|Drive trucks, tractors, and other equipment to distribute feed to animals
+D08|Segregate animals according to weight, age, colour, and physical condition
+D09|Inspect, maintain, and repair equipment, machinery, buildings, pens, yards, and fences
+D10|Move equipment, poultry, or livestock from one location|The aim is to another, manually or using trucks or carts.
+D11|Clean stalls, pens, and equipment|Use disinfectant solutions, brushes, shovels, water hoses, or pumps.
+D12|Mix feed, additives, and medicines in prescribed portions
+D13|Shift animals between grazing areas to ensure|Shift animals between grazing areas to ensure that they have sufficient access to food.
+D14|Protect herds from predators|Use trained dogs.
+D15|Perform duties related to livestock reproduction|Examples are breeding animals within appropriate timeframes, performing artificial inseminations, and helping with animal births.
+D16|Patrol grazing lands on horseback or using all-terrain vehicles
+X01|Livestock feeding|Food given to domestic animals in the course of animal husbandry.
+X02|Livestock species|Livestock species and relevant genetics.
+X03|Livestock reproduction|The natural and artificial reproduction techniques, gestation periods and birthing for livestock.
+X04|Quality criteria for livestock feed production|Quality assurance approaches, procedures and systems to allow for analysis of feeds and feed ingredients and determine their nutritional value. Evaluation of the functioning of a feed analysis laboratory and of its compliance to international standards.
+X05|Animal nutrition|Aspects of how different animal species are fed and provided water. Different types of animal food, the quality criteria for animal food and methods to feed and give water to animals.
+S01|Examine animals to detect illness, injury, or disease, and to check physical characteristics|Examples are rate of weight gain.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|Order food for animals, and arrange for its delivery
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|Feed and water livestock and monitor food and water supplies
+C02|Maintain growth, feeding, production, and cost records
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Animals attended each day
+K02|Material and time used against the standard
+K03|Work area found clean, safe and ready at inspection
+K04|Own results within limits for clean water, right feed and calm handling
+K05|Lower loss from spilled feed and lost animals in own work
+K06|Feedback from herd managers and veterinarians
+K07|Own assessment and learning plan kept current
 =9213-001|SUP|AGRI|6114-001;6130-001|9214-002;9213-002;9211-003;4321-007|~No direct reports
 O|To carry out practical activities and assist in the production of agronomical crops, with care for safety, quality and cost.
-D|Carry out the cultivation of crops for bio-mass, process of crops for bio-mass
-D|Store and preserve crops in accordance with standards and regulations to ensure their quality
-D|Prepare equipment for harvest
-D|Harvest crop
-D|Manage crop rotation
-D|Carry out propagation activities by appling appropriate propagation methods such as grafted cutting propagation or generative propagation considering the plant type
-D|Monitor orchards, fields and production areas to forecast when crops will be fully grown
-S|Execute disease and pest control activities
-S|Execute fertilisation
-S|Control the risks of machines, animals and sun before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-Q|Ask for clear instructions when farm instructions and clean stores are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when propagating plants
-V|Meet the daily target: daily farm tasks completed
-V|Prepare tools and materials early so that cultivating crops for biomass starts on time
-V|Deliver field work and animal care in the quantity and at the time agreed
-C|Use labour, feed and seed with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Avoid damage and rework when managing crop rotation
-E|Help to prevent idle time and spoiled feed
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to preparing equipment for harvest and try them with the team
-P|Work well with farmers and fellow workers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help colleagues with propagating plants when their load is high
-N|Limit environmental impact, with attention to manure, soil and water
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after storing crops
-G|Record preparing equipment for harvest truthfully, completely and on the same day
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for propagating plants
-W|Learn new tools and methods used in the trade
-W|Keep licences and skills for cultivating crops for biomass valid
-W|Keep knowledge current in agroforestry
-K|Daily farm tasks completed
-K|Work area found clean, safe and ready at inspection
-K|Instructions and records followed when checked
+D01|Cultivate crops for biomass|Carry out the cultivation of crops for bio-mass, process of crops for bio-mass.
+D02|Manage crop rotation|Plan and perform crop rotation and other crop management techniques such us rotation by plant family or by nutrients requirements, to optimize soil nutrients, improve its fertility, prevent erosion as well as to combat weed and pest pressure.
+D03|Store crops|Store and preserve crops in accordance with standards and regulations to ensure their quality. Ensure that storage facilities are kept according to hyginic standards, regulating temperature, heating and air conditioning of storage facilities.
+D04|Harvest crop|Mow, pick or cut agricultural crop products manually or using appropriate tools and machinery. Taking into account the relevant quality criteria of products, hygiene prescriptions and using the appropriate methods.
+D05|Execute disease and pest control activities|Execute disease and pest control activities using conventional or biological methods taking into account the climate, plant or crop type, health and safety and environmental regulations. Store and handle pesticides in accordance with recomandation and legislation.
+D06|Prepare equipment for harvest|Prepare the equipment for harvest. Supervise the smooth running of high pressure cleaning equipment, heating or air conditioning and the temperature of premises. Carry out the smooth running of tractors and other vehicles.
+D07|Execute fertilization|Carry out fertilization tasks by hand or using appropriate equipment according to fertilization instructions taking into account the environmental, health and safety regulations and procedures.
+D08|Propagate plants|Carry out propagation activities by appling appropriate propagation methods such as grafted cutting propagation or generative propagation considering the plant type. Carry out propagation control considering the required terms and conditions for specific plant type.
+D09|Monitor fields|Monitor orchards, fields and production areas to forecast when crops will be fully grown. Estimate how much damage the weather may cause to crops.
+D10|Operate agricultural machinery|Operate motorized agricultural equipment including tractors, balers, sprayers, ploughs, mowers, combines, earthmoving equipment, trucks, and irrigation equipment.
+D11|Store products|Keep products in a safe place in order to maintain their quality. Ensure the stock facilities meet hygiene standards, regulating temperature, heating and air conditioning of storage facilities.
+D12|Grow plants|Carry out plant growing activities. Carry out grow control considering the required terms and conditions for specific plant type.
+D13|Drive agricultural machines|Drive tractors, forklifts and other vehicles to transport crops as well as to deliver high torque at low speeds. Move equipment in fields and around buildings, making the appropriate adjustments and maneuvers.
+D14|Maintain storage facilities|Maintain or ensure the maintenance of cleaning equipment, heating or air conditioning of storage facilities and the temperature of premises.
+D15|Prepare planting area|Prepare planting area and soil for planting by for example fertilizing, mulching by hand or using mechanical tools or machinery. Prepare seeds and plants for sowing and planting by ensuring the quality of seed and plants. Sow and plant by hand, using mechanical tools or machinery and in accordance with national legislation.
+X01|Agroforestry|The application of land management systems and technologies that integrate trees and other woody perennials with traditional cropland farming in order to sustain agricultural production while ensuring the protection of the natural environment.
+X02|Crop production principles|Principles in growing crops, the natural cycle, nursing of nature, growth conditions and principles of organic and sustainable production. Quality criterias and requirements of seeds, plants and crop.
+X03|Technical equipment for crop production|Methods for service, maintaining and adjusting of technical equipment, machines and instatallations used for crop production.
+X04|Plant disease control|Types and features of diseases in plants and crops. Different kinds control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X05|Pest control in plants|Types and features of pests in plants and crops. Different kinds of pest control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X06|Plant harvest methods|The various methods, timing and equipment involved in harvesting different crops and plants.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|Use agricultural information systems and databases|Use relevant information systems and databases to plan, manage and operate agricultural enterprise and production.
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Assign duties to agriculture workers|Assign duties, such as the cultivation, irrigation, or harvesting of crops or plants. Supervise product packaging or grading and equipment maintenance.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@AGRI
+N01|Apply sustainable tillage techniques|Apply sustainable tillage techniques such as conservation tillage or no till farming in order to minimize the impact on soil.
+N02|@N1
+N03|@N2
+N04|@N3
+N05|@N4
+N06|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Daily farm tasks completed
+K02|Work area found clean, safe and ready at inspection
+K03|Instructions and records followed when checked
+K04|Own results within limits for farm instructions and clean stores
+K05|Lower loss from idle time and spoiled feed in own work
+K06|Feedback from farmers and fellow workers
+K07|Own assessment and learning plan kept current
 =9213-002|SUP|AGRI|6130-001;6114-001|9213-001;9212-005;9216-005;2132-007|~No direct reports
 O|To do simple work on mixed farms, meeting the needs of customers and colleagues on time.
-D|Work in fields and animal pens
-D|Repair fences and carry feed
-D|Clean tools and stores
-D|Monitor fields
-D|Store products
-S|Control the risks of machines, animals and sun before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Stop work and report at once when repairing fences cannot be done safely
-Q|Ask for clear instructions when farm instructions and clean stores are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when cleaning tools and stores
-V|Meet the daily target: daily farm tasks completed
-V|Prepare tools and materials early so that working in fields and animal pens starts on time
-V|Deliver field work and animal care in the quantity and at the time agreed
-C|Use labour, feed and seed with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before cleaning tools and stores
-E|Help to prevent idle time and spoiled feed
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for repairing fences
-P|Work well with farmers and fellow workers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help colleagues with cleaning tools and stores when their load is high
-N|Limit environmental impact, with attention to manure, soil and water
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after repairing fences
-G|Follow work instructions, site rules and the law that applies to the work
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for cleaning tools and stores
-W|Show new skills on the job and have them signed off
-W|Keep licences and skills for working in fields and animal pens valid
-K|Daily farm tasks completed
-K|Rework, damage or complaints linked to repairing fences
-K|Attendance and support to the team
+D01|Work in fields and animal pens
+D02|Repair fences and carry feed
+D03|Clean tools and stores
+D04|Herd livestock to pastures|Herd livestock to pastures for grazing or to scales, trucks, or other enclosures.
+D05|Provide medical treatment|Examples are administering medications and vaccinations, or arrange for veterinarians to provide more extensive treatment.
+D06|Mark livestock to identify ownership and grade|Use brands, tags, paint, or tattoos.
+D07|Drive trucks, tractors, and other equipment to distribute feed to animals
+D08|Segregate animals according to weight, age, colour, and physical condition
+D09|Inspect, maintain, and repair equipment, machinery, buildings, pens, yards, and fences
+D10|Move equipment, poultry, or livestock from one location|The aim is to another, manually or using trucks or carts.
+D11|Clean stalls, pens, and equipment|Use disinfectant solutions, brushes, shovels, water hoses, or pumps.
+D12|Mix feed, additives, and medicines in prescribed portions
+D13|Shift animals between grazing areas to ensure|Shift animals between grazing areas to ensure that they have sufficient access to food.
+D14|Protect herds from predators|Use trained dogs.
+D15|Perform duties related to livestock reproduction|Examples are breeding animals within appropriate timeframes, performing artificial inseminations, and helping with animal births.
+D16|Patrol grazing lands on horseback or using all-terrain vehicles
+X01|Dairy animal production|The life cycles of the animal in relation to milk production and the technical and economical aspects of milk production.
+X02|Plant disease control|Types and features of diseases in plants and crops. Different kinds control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X03|Pest control in plants|Types and features of pests in plants and crops. Different kinds of pest control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X04|Agricultural business management|The business principles behind agricultural production and the marketing of its products.
+X05|Agronomical production principles|The techniques, methods and principles of conventional agronomical production.
+S01|Examine animals to detect illness, injury, or disease, and to check physical characteristics|Examples are rate of weight gain.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|Order food for animals, and arrange for its delivery
+V02|@V1
+V03|@V2
+V04|@V3
+V05|@V4
+C01|Feed and water livestock and monitor food and water supplies
+C02|Maintain growth, feeding, production, and cost records
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Daily farm tasks completed
+K02|Rework, damage or complaints linked to repairing fences
+K03|Attendance and support to the team
+K04|Own results within limits for farm instructions and clean stores
+K05|Lower loss from idle time and spoiled feed in own work
+K06|Feedback from farmers and fellow workers
+K07|Own assessment and learning plan kept current
 =9214-001|SUP|AGRI|6130-001;6114-001|9214-002;9214-003;9211-002;2250-012|~No direct reports
 O|To perform simple tasks in cultivating and maintaining flowers, trees and shrubs, meeting the needs of customers and colleagues on time.
-D|Cut and prune trees and hedges in ornemental forms, considering botanical and esthetical aspects
-D|Support growth, appearance and intended purpose of the plants
-D|Plant according to guidelines including instructions on digging, staking and maintenance
-D|Prepare lawn areas by spreading top soil and planting grass, and by laying instant turf
-D|Establish and maintain fine turf, grassed fields, and synthetic surfaces for sports events
-D|Operate turf management equipment like hedge cutters, mowers and strimmers
-D|Maintain ground
-S|Use gardening equipment such as clippers, sprayers, mowers, chainsaws, complying to health and safety regulations
-S|Nurse plants
-S|Control the risks of sprays, lifting and wet floors before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-Q|Check own work against plant spacing, water and label
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when pruning hedges and trees
-V|Deliver potted, watered and planted plants in the quantity and at the time agreed
-V|Prepare tools and materials early so that maintaining plants' growth starts on time
-V|Meet the daily target: plants handled per day
-C|Use plants, pots and water with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before pruning hedges and trees
-E|Help to prevent broken plants and missed watering
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for planting according to guidelines
-P|Work well with growers, gardeners and packers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help colleagues with pruning hedges and trees when their load is high
-N|Limit environmental impact, with attention to water, pots and peat
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after planting according to guidelines
-G|Follow work instructions, site rules and the law that applies to the work
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for pruning hedges and trees
-W|Keep licences and skills for pruning hedges and trees valid
-W|Learn new tools and methods used in the trade
-W|Keep knowledge current in watering principles, plant propagation and soil structure
-K|Plants handled per day
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Prune hedges and trees|Cut and prune trees and hedges in ornemental forms, considering botanical and esthetical aspects.
+D02|Maintain plants' growth|Support growth, appearance and intended purpose of the plants.
+D03|Plant according to guidelines|Plant according to guidelines including instructions on digging, staking and maintenance.
+D04|Prepare sites for planting of grass|Prepare lawn areas by spreading top soil and planting grass, and by laying instant turf.
+D05|Maintain turf and grass|Establish and maintain fine turf, grassed fields, and synthetic surfaces for sports events. Ensure a pleasant appearance of the property grounds.
+D06|Operate turf management equipment|Operate turf management equipment like hedge cutters, mowers and strimmers.
+D07|Maintain ground|Mow grass, rake leaves, and remove fallen limbs and trash. Remove weeds from landscapes in parks, greenways and other properties. Maintain the grounds and landscapes of private clients and businesses.
+D08|Maintain plant soil nutrition|Manage and support overall soil nutrition. Practice sustainable gardening techniques and integrated pest management in gardens both outdoor and indoor.
+D09|Maintain plant health|Manage and support overall plant health. Practice sustainable gardening techniques and integrated pest management in gardens both outdoor and indoor.
+D10|Prepare the ground|Prepare the ground for laying turf or seeding by clearing the area, choosing the optimal soil, choosing the ground deepness and the appropriate fertilizers.
+D11|Use gardening equipment|Use gardening equipment such as clippers, sprayers, mowers, chainsaws, complying to health and safety regulations.
+D12|Operate hand pruning equipment|Efficiently perform hand pruning by using specific pruning tools like shears, lopping shears, saw, a small pocket scale to weigh the pruned material, and twine.
+D13|Plant green plants|Plant seeds manually or by using ground equipment.
+D14|Nurse plants|Determine the need for nursing activities and carry out nursing by cultivating, maintaining, watering and spraying the plants and trees manually or using appropriate equipment, taking into account the plant species and following safety requirements.
+D15|Handling chemical products for soil and plants|Handling chemical products for soil and plants includes cleaning the equipment used for spreading and spraying, mixing of chemicals, preparing pesticides and herbicides for spraying, preparing fertilizers for spreading.
+D16|Propagate plants|Carry out propagation activities by appling appropriate propagation methods such as grafted cutting propagation or generative propagation considering the plant type. Carry out propagation control considering the required terms and conditions for specific plant type.
+X01|Plant species|The variety of plants, trees and shrubs and their special characteristics.
+X02|Watering principles|Methods, principles and systems for supplying water to land or crops by means of pipes, sprinklers, ditches or streams.
+X03|Plant propagation|Types of different propagation methods, materials and seeds and their criteria for health and quality.
+X04|Soil structure|Diversity of soil elements and types of soil in relation to plant growth.
+X05|Pest control in plants|Types and features of pests in plants and crops. Different kinds of pest control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X06|Landscaping materials|Field of information which distinguishes certain required materials, such as wood and wood chips, cement, pebbles and soil for landscaping purposes.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Plants handled per day
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for plant spacing, water and label
+K05|Lower loss from broken plants and missed watering in own work
+K06|Feedback from growers, gardeners and packers
+K07|Own assessment and learning plan kept current
 =9214-002|SUP|AGRI|6113-003;6112-002|9213-001;9214-003;9211-001;2132-007|~No direct reports
 O|To carry out practical activities and assist in nurseries or greenhouses for the production of horticultural crops, with care for safety, quality and cost.
-D|Perform maintenance work on greenhouses
-D|Store and preserve crops in accordance with standards and regulations to ensure their quality
-D|Perform daily maintenance on tools and equipment and report major faults to a superior
-D|Harvest crop
-D|Carry out pruning with relevant tools, related to the different purposes like maintenance pruning, pruning for growth, pruning for fruiting, debudding and volume reduction
-D|Carry out propagation activities by appling appropriate propagation methods such as grafted cutting propagation or generative propagation considering the plant type
-D|Monitor orchards, fields and production areas to forecast when crops will be fully grown
-S|Use gardening equipment such as clippers, sprayers, mowers, chainsaws, complying to health and safety regulations
-S|Report injuries, near misses and unsafe conditions linked to sprays, lifting and wet floors
-S|Follow label instructions for sprays and keep people out of treated areas
-Q|Check own work against plant spacing, water and label
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when maintaining the greenhouse
-V|Meet the daily target: plants handled per day
-V|Prepare tools and materials early so that storing crops starts on time
-V|Deliver potted, watered and planted plants in the quantity and at the time agreed
-C|Use plants, pots and water with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Avoid damage and rework when propagating plants
-E|Help to prevent broken plants and missed watering
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for maintaining gardening equipment
-P|Ensure that hygiene procedures in agricultural settings are followed, taking into account the regulations of specific areas of action e.q
-P|Work well with growers, gardeners and packers
-P|Share work and knowledge fairly with workers, family and neighbours
-N|Limit environmental impact, with attention to water, pots and peat
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after storing crops
-G|Use company property only for its purpose and refuse gifts that influence work
-G|Record treatments, withdrawal periods and sales
-G|Record pruning plants truthfully, completely and on the same day
-W|Keep licences and skills for propagating plants valid
-W|Take short courses that open the way to a senior or lead role
-K|Plants handled per day
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Maintain the greenhouse|Perform maintenance work on greenhouses. Clean greenhouse windows, drains and gutters.
+D02|Store crops|Store and preserve crops in accordance with standards and regulations to ensure their quality. Ensure that storage facilities are kept according to hyginic standards, regulating temperature, heating and air conditioning of storage facilities.
+D03|Harvest crop|Mow, pick or cut agricultural crop products manually or using appropriate tools and machinery. Taking into account the relevant quality criteria of products, hygiene prescriptions and using the appropriate methods.
+D04|Maintain gardening equipment|Perform daily maintenance on tools and equipment and report major faults to a superior.
+D05|Prune plants|Carry out pruning with relevant tools, related to the different purposes like maintenance pruning, pruning for growth, pruning for fruiting, debudding and volume reduction.
+D06|Nurse plants|Determine the need for nursing activities and carry out nursing by cultivating, maintaining, watering and spraying the plants and trees manually or using appropriate equipment, taking into account the plant species and following safety requirements.
+D07|Execute fertilization|Carry out fertilization tasks by hand or using appropriate equipment according to fertilization instructions taking into account the environmental, health and safety regulations and procedures.
+D08|Propagate plants|Carry out propagation activities by appling appropriate propagation methods such as grafted cutting propagation or generative propagation considering the plant type. Carry out propagation control considering the required terms and conditions for specific plant type.
+D09|Monitor fields|Monitor orchards, fields and production areas to forecast when crops will be fully grown. Estimate how much damage the weather may cause to crops.
+D10|Maintain storage facilities|Maintain or ensure the maintenance of cleaning equipment, heating or air conditioning of storage facilities and the temperature of premises.
+D11|Drive agricultural machines|Drive tractors, forklifts and other vehicles to transport crops as well as to deliver high torque at low speeds. Move equipment in fields and around buildings, making the appropriate adjustments and maneuvers.
+D12|Store products|Keep products in a safe place in order to maintain their quality. Ensure the stock facilities meet hygiene standards, regulating temperature, heating and air conditioning of storage facilities.
+D13|Grow plants|Carry out plant growing activities. Carry out grow control considering the required terms and conditions for specific plant type.
+D14|Prepare planting area|Prepare planting area and soil for planting by for example fertilizing, mulching by hand or using mechanical tools or machinery. Prepare seeds and plants for sowing and planting by ensuring the quality of seed and plants. Sow and plant by hand, using mechanical tools or machinery and in accordance with national legislation.
+D15|Supervise hygiene procedures in agricultural settings|Ensure that hygiene procedures in agricultural settings are followed, taking into account the regulations of specific areas of action e.q. Livestock, plants, local farm products, etc.
+X01|Horticulture principles|The standard horticultural practices, including but not limited to planting, pruning, corrective pruning, and fertilization.
+X02|Greenhouse types|Different types of greenhouses (plastic, glass) and other horticultural facilities such as hotbed, seedbed, irrigations systems, storage and protective facilities etc.
+X03|Crop production principles|Principles in growing crops, the natural cycle, nursing of nature, growth conditions and principles of organic and sustainable production. Quality criterias and requirements of seeds, plants and crop.
+X04|Agritourism|Aspects of agritourism involving agriculturally based activities to bring visitors to a farm.
+X05|Plant disease control|Types and features of diseases in plants and crops. Different kinds control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X06|Plant harvest methods|The various methods, timing and equipment involved in harvesting different crops and plants.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|Use agricultural information systems and databases|Use relevant information systems and databases to plan, manage and operate agricultural enterprise and production.
+T02|@T1
+T03|@T2
+T04|@T3
+T05|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Advise customers on types of flowers|Provide customers with advice on types and varieties of plants and flowers, floral arrangements and decorations for specific occasions.
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|Apply sustainable tillage techniques|Apply sustainable tillage techniques such as conservation tillage or no till farming in order to minimize the impact on soil.
+N02|@N1
+N03|@N2
+N04|@N3
+N05|@N4
+N06|@AGRI
+G01|Keep task records|Organize and classify records of prepared reports and correspondence related to the performed work and progress records of tasks.
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Plants handled per day
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for plant spacing, water and label
+K05|Lower loss from broken plants and missed watering in own work
+K06|Feedback from growers, gardeners and packers
+K07|Own assessment and learning plan kept current
 =9214-003|SUP|AGRI|1311-003;6130-001|9214-002;9213-002;9211-003;2132-007|~No direct reports
 O|To do simple work with plants, serving growers, gardeners and packers reliably and with respect.
-D|Pot, water and move plants
-D|Weed beds and pick flowers
-D|Keep greenhouse paths clean
-D|Supervise hygiene procedures in agricultural settings
-S|Control the risks of sprays, lifting and wet floors before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Stop work and report at once when keeping greenhouse paths clean cannot be done safely
-Q|Check own work against plant spacing, water and label
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when keeping greenhouse paths clean
-V|Meet the daily target: plants handled per day
-V|Prepare tools and materials early so that weeding beds starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use plants, pots and water with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before keeping greenhouse paths clean
-E|Help to prevent broken plants and missed watering
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to weeding beds and try them with the team
-P|Work well with growers, gardeners and packers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help new colleagues to learn weeding beds
-N|Limit environmental impact, with attention to water, pots and peat
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after keeping greenhouse paths clean
-G|Carry the licences, permits or certificates required for keeping greenhouse paths clean
-G|Record treatments, withdrawal periods and sales
-G|Record weeding beds truthfully, completely and on the same day
-W|Learn new tools and methods used in the trade
-W|Keep licences and skills for weeding beds valid
-K|Plants handled per day
-K|Injuries and unsafe acts: none, with near misses reported
-K|Rework, damage or complaints linked to weeding beds
+D01|Pot, water and move plants
+D02|Weed beds and pick flowers
+D03|Keep greenhouse paths clean
+D04|Record information about crops|Examples are pesticide use, yields, or costs.
+D05|Direct and monitor the work of casual and seasonal help|Direct and monitor the work of casual and seasonal help during planting and harvesting.
+D06|Participate in the inspection, grading, sorting, storage, and post-harvest treatment of crops
+D07|Harvest plants, and transplant or pot and label them
+D08|Repair and maintain farm vehicles, implements, and mechanical equipment
+D09|Harvest fruits and vegetables by hand
+D10|Set up and operate irrigation equipment
+D11|Inform farmers or farm managers of crop progress
+D12|Identify plants, pests, and weeds|The aim is to determine the selection and application of pesticides and fertilizers.
+D13|Operate tractors, tractor-drawn machinery, and self-propelled machinery|The aim is to plough, harrow and fertilize soil, or to plant, cultivate, spray and harvest crops.
+D14|Load agricultural products into trucks, and drive trucks to market or storage facilities
+D15|Clean work areas, and maintain grounds and landscaping
+D16|Feel plants' leaves and note their colouring|The aim is to detect the presence of insects or disease.
+X01|Greenhouse types|Different types of greenhouses (plastic, glass) and other horticultural facilities such as hotbed, seedbed, irrigations systems, storage and protective facilities etc.
+X02|Plant disease control|Types and features of diseases in plants and crops. Different kinds control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X03|Pest control in plants|Types and features of pests in plants and crops. Different kinds of pest control methods, activities using conventional or biological methods taking into account the type of plant or crop, environmental and climate conditions and health and safety regulations.
+X04|Plant species|The variety of plants, trees and shrubs and their special characteristics.
+X05|Plant propagation|Types of different propagation methods, materials and seeds and their criteria for health and quality.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|Inspect plants and bud ties to assess quality
+Q02|@Q1
+Q03|@Q2
+Q04|@Q3
+Q05|@Q4
+Q06|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Maintain inventory, ordering materials as required
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Sell and deliver plants and flowers to customers
+B02|@B1
+B03|@B2
+B04|@B3
+B05|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|Regulate greenhouse conditions, and indoor and outdoor irrigation systems
+G02|@G1
+G03|@G2
+G04|@G3
+G05|@G4
+G06|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Plants handled per day
+K02|Injuries and unsafe acts: none, with near misses reported
+K03|Rework, damage or complaints linked to weeding beds
+K04|Own results within limits for plant spacing, water and label
+K05|Lower loss from broken plants and missed watering in own work
+K06|Feedback from growers, gardeners and packers
+K07|Own assessment and learning plan kept current
 =9215-001|SUP|AGRI|1311-002|9215-002;9213-001;9214-002;2132-007|~No direct reports
 O|To carry out a variety of jobs to care for and manage trees, woodland areas and forests, keeping people safe and the next step of the work supplied.
-D|Identify diseased or undesirable trees
-D|Perform tree thinning
-D|Plant trees
-D|Assist in the development and improvement of techniques for measuring and identifying trees
-D|Undertake aerial tree rigging to safely remove lower tree sections using suitable cuts, minimising shock loading in the rigging systems
-D|Protect life, property and resources by preventing forest fires
-D|Plant, fertilise and trim trees, shrubs and hedges
-S|Execute disease and pest control activities
-S|Climb trees
-S|Control the risks of falling branches, chainsaws and slopes before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-Q|Ask for clear instructions when spacing, depth and clear firebreak are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when planting trees
-V|Deliver planted seedlings and cleared undergrowth in the quantity and at the time agreed
-V|Prepare tools and materials early so that assisting tree identification starts on time
-V|Meet the daily target: seedlings planted or area cleared
-C|Use seedlings, tools and transport with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Avoid damage and rework when performing tree thinning
-E|Help to prevent dead seedlings and return trips
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for carrying out aerial tree rigging
-P|Assist forest survey crew
-P|Work well with foresters and work crews
-P|Share work and knowledge fairly with workers, family and neighbours
-N|Limit environmental impact, with attention to replanting, soil cover and fire
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after assisting tree identification
-G|Respect private and confidential matters seen at work
-G|Record treatments, withdrawal periods and sales
-G|Record controlling tree diseases truthfully, completely and on the same day
-W|Train as a backup for a related task
-W|Keep licences and skills for planting trees valid
-W|Keep knowledge current in sustainable forest management, reforestation and pollution prevention
-K|Seedlings planted or area cleared
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+D01|Carry out aerial tree rigging|Undertake aerial tree rigging to safely remove lower tree sections using suitable cuts, minimizing shock loading in the rigging systems. Take into account the expected load and the positions of the ground crew, other anchor points, equipment, planned drop zone, and processing area.
+D02|Execute disease and pest control activities|Execute disease and pest control activities using conventional or biological methods taking into account the climate, plant or crop type, health and safety and environmental regulations. Store and handle pesticides in accordance with recomandation and legislation.
+D03|Manage forest fires|Protect life, property and resources by preventing forest fires. Detect, control, restrict and suppress fires when they occur. Integrate knowledge of fire regimes, the effects of fire and the values at risk, the required level of forest protection, and costs of fire-related activities.
+D04|Perform tree thinning|Removing some trees from a stand in order to improve tree health, timber value and production.
+D05|Assist forest survey crew|Hold measuring tape and survey rods. Carry and stakes and set them. Clear vegetation from sighting line.
+D06|Assist tree identification|Assist in the development and improvement of techniques for measuring and identifying trees. Obtain and use various sources of information to accurately identify and name trees, use tree characteristics to aid identification, identify tree species in all seasons.
+D07|Climb trees|Ascend and descend from trees in a safely manner.
+D08|Nurse trees|Plant, fertilize and trim trees, shrubs and hedges. Examine trees to assess their condition and determine treatment. Work to eradicate insects, fungus and diseases which are harmful to trees, assist with prescribed burning, and work on preventing erosion.
+D09|De-limb trees|De-limb trees ensuring that the quality is within specified limits with regard to health and safety regulations. Cut trees or parts of trees to clear the public access and electrical cables.
+D10|Maintain the trails|Check trails and clear away brush from trails and roads when necessary. Inspect campsites and prepare the area for visitors.
+D11|Work independently in forestry services|Perform tasks individually in forestry services by taking decisions without help. Handle tasks and tackle with issues or problems without any outside assistance.
+D12|Put up signs|Put up signs using a posthole digger, shovel, tamper, and other manual tools.
+D13|Operate forestry equipment|Operate various forest instruments such as skidders, bulldozers to pull scarification or site preparation equipment over forest areas to be regenerated.
+D14|Build fences|Put up fences using a pothole digger, shovel, tamper, and other manual tools.
+D15|Plant green plants|Plant seeds manually or by using ground equipment.
+D16|Spray pesticides|Spray pesticide solutions to keep insects, fungus, weed growth, and diseases under control.
+X01|Reforestation|Methods for the recovery of deforested areas to reverse the destruction of forests and regreen an important number of hectares. Strategies as planting new trees, protecting ecosystems from destruction or sowing seeds are part of these reforestation methods.
+X02|Sustainable forest management
+X03|Pollution prevention|The processes used to prevent pollution: precautions to pollution of the environment, procedures to counter pollution and associated equipment, and possible measures to protect the environment.
+X04|Agroforestry|The application of land management systems and technologies that integrate trees and other woody perennials with traditional cropland farming in order to sustain agricultural production while ensuring the protection of the natural environment.
+X05|Animal hunting|The techniques, procedures and legislations concerning the hunting of animals such as wildlife and birds for the purpose of gaining food and animal products, recreation, trade and wildlife management.
+X06|Habitat restoration|The process of repairing and rehabilitating areas that suffered habitat destruction, alteration of seafloor or the threat of extinction of some animal and plant species. Habitat restoration also involves the mitigation of pollution, erosion, and deforestation.
+S01|Safeguard biodiversity|Protect biodiversity among animals, plants and microorganism by adopting environmentally sustainable actions such as maintaining natural habitats and preserving nature.
+S02|Act with a high level of safety awareness|Ensure high levels of safety awareness; use personal protection equipment; communicate with staff members and provide advice on health and safety issues.
+S03|@S1
+S04|@S2
+S05|@S3
+S06|@S4
+S07|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|Make decisions regarding forestry management|Decide on issues regarding various aspects concerning the management of natural resources such as forests and woodland areas.
+R02|@R1
+R03|@R2
+R04|@R3
+R05|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|Report pollution incidents|When an incident causes pollution, examine the extent of the damage and what the consequences could be and report it relevant institution following pollution reporting procedures.
+N02|@N1
+N03|@N2
+N04|@N3
+N05|@N4
+N06|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Seedlings planted or area cleared
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for spacing, depth and clear firebreak
+K05|Lower loss from dead seedlings and return trips in own work
+K06|Feedback from foresters and work crews
+K07|Own assessment and learning plan kept current
 =9215-002|SUP|AGRI|1311-002|9215-001;9213-002;9214-003;2132-007|~No direct reports
 O|To plant and clear in forests, keeping people safe and the next step of the work supplied.
-D|Plant seedlings and clear undergrowth
-D|Cut firebreaks
-D|Carry tools and thin young trees
-D|Carry out aerial tree rigging
-D|Perform tree thinning
-D|De-limb trees
-S|Control the risks of falling branches, chainsaws and slopes before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Stop work and report at once when carrying tools and thin young trees cannot be done safely
-Q|Ask for clear instructions when spacing, depth and clear firebreak are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when planting seedlings
-V|Meet the daily target: seedlings planted or area cleared
-V|Prepare tools and materials early so that cutting firebreaks starts on time
-V|Deliver planted seedlings and cleared undergrowth in the quantity and at the time agreed
-C|Use seedlings, tools and transport with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Avoid damage and rework when carrying tools and thin young trees
-E|Help to prevent dead seedlings and return trips
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for carrying tools and thin young trees
-P|Work well with foresters and work crews
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help new colleagues to learn carrying tools and thin young trees
-N|Limit environmental impact, with attention to replanting, soil cover and fire
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after carrying tools and thin young trees
-G|Record planting seedlings truthfully, completely and on the same day
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for planting seedlings
-W|Train as a backup for a related task
-W|Keep licences and skills for cutting firebreaks valid
-K|Seedlings planted or area cleared
-K|Material and time used against the standard
-K|Work area found clean, safe and ready at inspection
+D01|Plant seedlings and clear undergrowth
+D02|Cut firebreaks
+D03|Carry tools and thin young trees
+D04|Check equipment to ensure that it is operating properly
+D05|Fight forest fires or perform prescribed burning tasks under the direction of fire suppression officers or forestry technicians
+D06|Perform fire protection or suppression duties|Examples are constructing fire breaks or disposing of brush.
+D07|Maintain tallies of trees examined and counted|Maintain tallies of trees examined and counted during tree marking or measuring efforts.
+D08|Explain or enforce regulations regarding camping, vehicle use, fires, use of buildings, or sanitation
+D09|Operate skidders, bulldozers, or other prime movers|The aim is to pull a variety of scarification or site preparation equipment over areas to be regenerated.
+D10|Spray or inject vegetation with insecticides to kill insects or to protect|Spray or inject vegetation with insecticides to kill insects or to protect against disease or with herbicides to reduce competing vegetation.
+D11|Identify diseased or undesirable trees and remove them|Use power saws or hand saws.
+D12|Select or cut trees|Follow markings or sizes, types, or grades.
+D13|Prune or shear tree tops or limbs|The aim is to control growth, increase density, or improve shape.
+D14|Erect signs or fences|Use posthole diggers, shovels, or other hand tools.
+D15|Provide assistance to forest survey crews|This is done by clearing site-lines, holding measuring tools, or setting stakes.
+X01|Forest ecology|The ecosystems existing in a forest, starting from bacteria to trees and soil types.
+X02|Reforestation|Methods for the recovery of deforested areas to reverse the destruction of forests and regreen an important number of hectares. Strategies as planting new trees, protecting ecosystems from destruction or sowing seeds are part of these reforestation methods.
+X03|Sustainable forest management
+X04|Habitat restoration|The process of repairing and rehabilitating areas that suffered habitat destruction, alteration of seafloor or the threat of extinction of some animal and plant species. Habitat restoration also involves the mitigation of pollution, erosion, and deforestation.
+X05|Agroforestry|The application of land management systems and technologies that integrate trees and other woody perennials with traditional cropland farming in order to sustain agricultural production while ensuring the protection of the natural environment.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|Sort tree seedlings, discarding substandard seedlings, according to standard charts or verbal instructions
+Q02|@Q1
+Q03|@Q2
+Q04|@Q3
+Q05|@Q4
+Q06|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Maintain campsites or recreational areas, replenishing firewood or other supplies and cleaning kitchens or restrooms
+C02|@C1
+C03|@C2
+C04|@C3
+C05|@C4
+C06|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Confer with other workers to discuss issues|Examples are safety, cutting heights, or work needs.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Seedlings planted or area cleared
+K02|Material and time used against the standard
+K03|Work area found clean, safe and ready at inspection
+K04|Own results within limits for spacing, depth and clear firebreak
+K05|Lower loss from dead seedlings and return trips in own work
+K06|Feedback from foresters and work crews
+K07|Own assessment and learning plan kept current
 =9216-001|SUP|AGRI|6221-008;3142-003|9216-004;9216-002;9216-005;4321-007|~No direct reports
-O|To operate highly-specialised equipment in order to moor cages in stable stations, drifting cages or even self-propelled and semi-submerged cages, meeting the needs of customers and colleagues on time.
-D|Ensure maintenance of aquaculture cage equipment, by carrying out tasks such as cleaning floats and arranging ropes in cages
-D|Perform manual operations such as manually lift, transfer position and set down a load
-D|Assist in cage net changing and bird net repairing
-D|Clean fish cage
-D|Execute cleaning, drying and storage of removed cage nets
-D|Dispose fishing gear and ship's deck for successful extraction activities
-D|Set up fish harvesting equipment for the efficient slaughter of the fish and subsequent storage
-S|Utilise emergency equipment and tools such as fire extinguishers, wheel chocks, pocket lamps, and warning signs
-S|Report injuries, near misses and unsafe conditions linked to drowning, slips, hooks and cold
-S|Follow label instructions for sprays and keep people out of treated areas
-Q|Analyse the quality of water by monitoring the state of temperature and oxygen, among other parameters
-Q|Measure the passage of time, often with the assistance of a clock or stopwatch
-Q|Check own work against feed rate, clean nets and fresh catch
-Q|Keep produce clean, graded and traceable to field or herd
-V|Meet the daily target: cages or nets attended per day
-V|Prepare tools and materials early so that maintaining cage nets starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Collect aquatic resources
-C|Use feed, nets and ice with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-E|Help to prevent spilled feed and torn nets
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for maintaining cage nets
-P|Work well with site supervisors, crew and buyers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help new colleagues to learn using aquaculture heavy equipment
-N|Dispose of waste, blood and inferior quality fish according to site waste management procedures
-N|Collect biological specimens, record and summarise biological data for use in technical studies, developing environmental management plans and biological products
-N|Limit environmental impact, with attention to lost nets, feed waste and wild fish
-N|Build soil health and protect water, trees and pollinators
-G|Record maintaining cage nets truthfully, completely and on the same day
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for using aquaculture heavy equipment
-W|Learn new tools and methods used in the trade
-W|Keep licences and skills for assisting cage net changing valid
-W|Keep knowledge current in rope manipulation, maritime meteorology and global Maritime Distress and Safety System
-K|Cages or nets attended per day
-K|Material and time used against the standard
-K|Work area found clean, safe and ready at inspection
+O|To operate highly-specialized equipment in order to moor cages in stable stations, drifting cages or even self-propelled and semi-submerged cages, meeting the needs of customers and colleagues on time.
+D01|Maintain aquaculture cage equipment|Ensure maintenance of aquaculture cage equipment, by carrying out tasks such as cleaning floats and arranging ropes in cages.
+D02|Assist cage net changing|Assist in cage net changing and bird net repairing.
+D03|Clean fish cage|Efficiently clean the cage and perform dead fish removal from surface.
+D04|Prepare fishing equipment|Dispose fishing gear and ship's deck for successful extraction activities. Coordinate the crew in this operation.
+D05|Set up fish harvesting equipment|Set up fish harvesting equipment for the efficient slaughter of the fish and subsequent storage.
+D06|Monitor aquaculture feeding behaviour|Monitor aquaculture feeding behaviour of farm animals. Collect information on the growth of the animals, and forecast future growth. Assess biomass taking mortality into account.
+D07|Operate small craft|Operate small craft used for transport and feeding.
+D08|Maintain nets|Perform cage net changing and bird net repairing.
+D09|Transfer fish|Transfer fully grown fish to a body of water, using a tank truck.
+D10|Collect aquatic resources
+D11|Perform lookout duties during maritime operations|Maintain a watch during maritime operations, in order to anticipate events and potential hazards.
+D12|Handle fish harvesting waste|Dispose of waste, blood and inferior quality fish according to site waste management procedures.
+D13|Stock fish|Place fish into holding units. Maintain adequate environmental conditions within the unit.
+D14|Carry out fish transportation|Can manually lift, transfer, position and set down a load, using lifting gears such as forklifts, winches, sea cranes and others. Can operate equipment used in the transportation of fish, shellfish, crustaceans and others, such as trucks, tractors, trailers, conveyers, etc.
+D15|Collect growth rate information|Collect information on growth rate in farm aquatic species.
+D16|Collect live fish|Gather fish using techniques which minimize the stress caused to fish and avoid fish escapes occurring.
+X01|Rope manipulation|Rope manipulation which relates to knotting and splicing.
+X02|Maritime meteorology|The scientific field of study that interprets meteorological information and applies it to ensure the safety of marine traffic.
+X03|Global Maritime Distress and Safety System|The internationally agreed-upon set of safety procedures, types of equipment and communication protocols used to increase safety and make it easier to rescue distressed ships, boats and aircraft.
+X04|Health and safety in the workplace|The body of rules, procedures and regulations related to safety, health and welfare of people in their workplace.
+X05|Health and safety measures in transportation|The body of rules, procedures and regulations related to health and safety measures intended to prevent accidents or incidents in transportation.
+X06|Health and safety regulations|Necessary health, safety, hygiene and environmental standards and legislation rules in the sector of particular activity.
+S01|Operate emergency equipment|Utilize emergency equipment and tools such as fire extinguishers, wheel chocks, pocket lamps, and warning signs.
+S02|Conduct on board safety inspections|Conduct on board safety inspections; identify and remove potential threats to the physical integrity of the ship crew.
+S03|Communicate using the global maritime distress and safety system|Send an alert in case of distress, using any of the various GMDSS radio systems such that the alert has a very high probability of being received by either shore rescue authorities and/or other vessels in the area.
+S04|Act with a high level of safety awareness|Ensure high levels of safety awareness; use personal protection equipment; communicate with staff members and provide advice on health and safety issues.
+S05|@S1
+S06|@S2
+S07|@S3
+S08|@S4
+S09|@AGRI
+Q01|Assess cage water quality|Analyse the quality of water by monitoring the state of temperature and oxygen, among other parameters.
+Q02|Keep time accurately|Measure the passage of time, often with the assistance of a clock or stopwatch.
+Q03|@Q1
+Q04|@Q2
+Q05|@Q3
+Q06|@Q4
+Q07|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|Make time-critical decisions|Pursue optimal time-critical decision making within the organization.
+R02|@R1
+R03|@R2
+R04|@R3
+R05|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|Work in a fishery team|Work as part of a crew or team, and meet team deadlines and responsibilities together.
+P02|Report to the team leader|Keep the team leader informed on current and emerging issues.
+P03|@P1
+P04|@P2
+P05|@P3
+P06|@P4
+P07|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Cages or nets attended per day
+K02|Material and time used against the standard
+K03|Work area found clean, safe and ready at inspection
+K04|Own results within limits for feed rate, clean nets and fresh catch
+K05|Lower loss from spilled feed and torn nets in own work
+K06|Feedback from site supervisors, crew and buyers
+K07|Own assessment and learning plan kept current
 =9216-002|SUP|AGRI|3142-003;1312-001|9216-004;9216-001;9216-005;4321-007|~No direct reports
 O|To work in the harvesting of those aquatic organisms cultured in land-based on-growing processes, right the first time, with little waste and no harm to people.
-D|Clean and store fish harvesting equipment after use
-D|Set up fish harvesting equipment for the efficient slaughter of the fish and subsequent storage
-D|Handle harvested fish in a manner which maintains flesh quality
-D|Grade fish, molluscs, crustaceans manually and using equipment in preparation for harvesting
-D|Transport fish
-D|Apply fish harvest methods effectively and in a manner which minimises the stress caused to fish
-D|Examine live fish, including larvae, to detect deformities related to body shape, jaw deformity, vertebral deformity and skeletal deformity
-S|Comply with policies and institutional regulations to guarantee a safe workplace for employees in fishery and aquaculture operations
-S|Control the risks of drowning, slips, hooks and cold before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-Q|Measure water flow, water intakes and catchments
-Q|Measure water quality parameters
-Q|Check own work against feed rate, clean nets and fresh catch
-Q|Keep produce clean, graded and traceable to field or herd
-V|Deliver fed fish, repaired nets and harvests in the quantity and at the time agreed
-V|Prepare tools and materials early so that maintaining fish harvesting equipment starts on time
-V|Report shortages and delays early, before they stop the next person
-C|Use feed, nets and ice with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before applying fish harvest methods
-E|Help to prevent spilled feed and torn nets
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to handling harvested fish and try them with the team
-P|Work well with site supervisors, crew and buyers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help colleagues with applying fish harvest methods when their load is high
-N|Dispose of waste, blood and inferior quality fish according to site waste management procedures
-N|Limit environmental impact, with attention to lost nets, feed waste and wild fish
-N|Build soil health and protect water, trees and pollinators
-G|Respect private and confidential matters seen at work
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for transporting fish
-W|Keep licences and skills for transporting fish valid
-W|Learn to read the drawings, orders or signs used in the work
-W|Keep knowledge current in rope manipulation, fish welfare regulations and biosecurity
-K|Cages or nets attended per day
-K|Useful improvement ideas put into practice
-K|Injuries and unsafe acts: none, with near misses reported
+D01|Maintain fish harvesting equipment|Clean and store fish harvesting equipment after use.
+D02|Handle fish harvesting waste|Dispose of waste, blood and inferior quality fish according to site waste management procedures.
+D03|Harvest aquatic resources|Grade fish, molluscs, crustaceans manually and using equipment in preparation for harvesting. Harvest shellfish for human consumption. Harvest live fish for live transport.
+D04|Transport fish|Capture, load, transport, unload and stock live and harvested fish, molluscs, crustaceans from farm to client. Maintain water quality during transport to reduce stress.
+D05|Apply fish harvest methods|Apply fish harvest methods effectively and in a manner which minimizes the stress caused to fish. Slaughter the fish in a humane manner.
+D06|Screen live fish deformities|Examine live fish, including larvae, to detect deformities related to body shape, jaw deformity, vertebral deformity and skeletal deformity. If not detected, these could lead to risks for fish, such as swimming performance, feed efficiency, limit of the feed, infectious disease and lethality.
+D07|Operate fish capture equipment|Operate fish capture equipment, for grading, sampling or harvesting purposes.
+D08|Collect dead fish|Gather dead fish in recipients like tanks and cages.
+D09|Follow hygienic practices in fishery operations|Comply with the right regulations and practices for hygienically handling fishery related tasks and responsibilities in fishery operations.
+D10|Measure water flow|Measure water flow, water intakes and catchments.
+D11|Carry out preparations for fish disease specialist|Prepare environment and equipment for fish disease specialist treatments, including vaccination treatments.
+D12|Perform fish grading operations|Gather live fish using techniques which minimize the stress caused to fish and avoid fish escapes occurring. Grade them manually or using equipment. Report on the grading operation, ensuring compliance with specifications.
+D13|Monitor fish mortality rates|Monitor fish mortalities and assess possible causes.
+X01|Fish welfare regulations|The set of rules that apply in fish harvesting methods which ensure fish well-being.
+X02|Rope manipulation|Rope manipulation which relates to knotting and splicing.
+X03|Biosecurity|Be aware of the general principles of the concept of bio-security and in particular, the disease prevention rules to be implemented in case of epidemics endangering public health.
+X04|Fish harvesting methods|Knowledge of up-to-date fish harvesting methods.
+X05|Fishing industry|The business model of the fishing industry, including recreational, subsistence and commercial fishing, and the harvesting, processing, and marketing sectors.
+X06|Fish identification and classification|The processes which allow the identification and classification of fish.
+S01|Follow safety precautions in fishery operations|Comply with policies and institutional regulations to guarantee a safe workplace for employees in fishery and aquaculture operations. Deal with potential risks and dangers by taking appropriate safety measures.
+S02|@S1
+S03|@S2
+S04|@S3
+S05|@S4
+S06|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Use communication devices|Operate communication devices in order to interact with customers, colleagues, and others.
+B02|Communicate verbal instructions|Communicate transparent instructions. Ensure that messages are understood and followed correctly.
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|Report to the team leader|Keep the team leader informed on current and emerging issues.
+P02|Cooperate with colleagues|Cooperate with colleagues in order to ensure that operations run effectively.
+P03|@P1
+P04|@P2
+P05|@P3
+P06|@P4
+P07|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Cages or nets attended per day
+K02|Useful improvement ideas put into practice
+K03|Injuries and unsafe acts: none, with near misses reported
+K04|Own results within limits for feed rate, clean nets and fresh catch
+K05|Lower loss from spilled feed and torn nets in own work
+K06|Feedback from site supervisors, crew and buyers
+K07|Own assessment and learning plan kept current
 =9216-003|SUP|AGRI|3142-003;1312-003|9216-002;9216-004;9216-001;2132-007|~No direct reports
 O|To collect spat and seaweed, as well as shellfish or any other aquatic animal, such as crustacean and echinoderms, or vegetable resources, keeping people safe and the next step of the work supplied.
-D|Collect aquatic resources
-D|Collect and select fish or other organisms from the culture environment
-D|Gather fish using techniques which minimise the stress caused to fish and avoid fish escapes occurring
-D|Assemble spat collection equipment to be deployed at sea
-D|Collect broodstock
-D|Monitor conditions during gathering of live fish, including stress in the fish
-D|Place and classify fish products for proper conservation
-S|Report injuries, near misses and unsafe conditions linked to drowning, slips, hooks and cold
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Stop work and report at once when collecting aquatic resources cannot be done safely
-Q|Check own work against feed rate, clean nets and fresh catch
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Follow the approved method when managing spat collection equipment, and report any deviation
-V|Deliver fed fish, repaired nets and harvests in the quantity and at the time agreed
-V|Prepare tools and materials early so that monitoring live fish collection starts on time
-V|Meet the daily target: cages or nets attended per day
-C|Perform activities that ensure monitoring and implementation of aquaculture health standards and health analysis of the fish population
-C|Use feed, nets and ice with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-E|Help to prevent spilled feed and torn nets
-E|Do each task in its season and repair equipment before the peak
-E|Keep the workplace sorted, clean and ready for monitoring live fish collection
-P|Work well with site supervisors, crew and buyers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help colleagues with managing spat collection equipment when their load is high
-N|Limit environmental impact, with attention to lost nets, feed waste and wild fish
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after monitoring live fish collection
-G|Record collecting aquatic resources truthfully, completely and on the same day
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for managing spat collection equipment
-W|Train as a backup for a related task
-W|Keep licences and skills for collecting broodstock valid
-W|Keep knowledge current in fisheries legislation
-K|Cages or nets attended per day
-K|Attendance and support to the team
-K|Material and time used against the standard
+D01|Collect aquatic resources
+D02|Manage spat collection equipment|Assemble spat collection equipment to be deployed at sea. Deploy the spat collection equipment to maximize the yield and maintain it in working order.
+D03|Collect live fish|Gather fish using techniques which minimize the stress caused to fish and avoid fish escapes occurring.
+D04|Collect broodstock|Source broodstock from fisheries and held them in maturation tanks before collecting their seeds.
+D05|Preserve fish products|Place and classify fish products for proper conservation. Maintain suitable conditions for the conservation of fishery products.
+D06|Monitor aquaculture stock health standards|Perform activities that ensure monitoring and implementation of aquaculture health standards and health analysis of the fish population.
+D07|Tie and place seaweed lines
+D08|Remove weeds and grazing fish
+X01|Fisheries legislation|The study and analysis of different fisheries management approaches taking into account international treaties and industry norms in order to analyze fisheries management regulations.
+X02|Fishing industry|The business model of the fishing industry, including recreational, subsistence and commercial fishing, and the harvesting, processing, and marketing sectors.
+X03|Biosecurity|Be aware of the general principles of the concept of bio-security and in particular, the disease prevention rules to be implemented in case of epidemics endangering public health.
+X04|Husbandry and harvesting effects on aquatic resources|The effects on aquatic resources, fish, mollusks and crustaceans of husbandry and harvesting activities.
+X05|Shellfish cultivation systems|Technical design principles of shellfish cultivation systems, such as longline, Bouchot, tressels, suspended culture, tables, bottom culture.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Cages or nets attended per day
+K02|Attendance and support to the team
+K03|Material and time used against the standard
+K04|Own results within limits for feed rate, clean nets and fresh catch
+K05|Lower loss from spilled feed and torn nets in own work
+K06|Feedback from site supervisors, crew and buyers
+K07|Own assessment and learning plan kept current
 =9216-004|SUP|AGRI|3142-003;1312-003|9216-002;9216-001;9216-005;2250-012|~No direct reports
 O|To carry out manual activities in the ongrowing processes of cultured aquatic organisms in water-based suspended systems (floating or submerged structures), to the agreed standard, quantity and time.
-D|Carry out fish transportation
-D|Clean off fouling and maintain floating and submerged aquaculture structures
-D|Prepare environment and equipment for fish disease specialist treatments, including vaccination treatments
-D|Place shellfish into large tanks of clean water that is continuously disinfected to allow purging of physical impurities
-D|Maintain all utensils, equipment and work surfaces in clean condition
-D|Carry out disease prevention measures for fish, molluscs, and crustaceans for land-based and water-based aquaculture facilities
-D|Transfer fully grown fish to a body of water, using a tank truck
-S|Control the risks of drowning, slips, hooks and cold before and during the work
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Stop work and report at once when maintaining shellfish depuration equipment cannot be done safely
-Q|Identify and measure the biological, physico-chemical impacts of specific aquaculture farm activity on the environment
-Q|Ask for clear instructions when feed rate, clean nets and fresh catch are missing or unclear
-Q|Keep produce clean, graded and traceable to field or herd
-V|Meet the daily target: cages or nets attended per day
-V|Prepare tools and materials early so that carrying out preparations for fish disease specialist starts on time
-V|Deliver fed fish, repaired nets and harvests in the quantity and at the time agreed
-C|Grade fish, molluscs, crustaceans manually and using equipment in preparation for harvesting
-C|Perform activities that ensure monitoring and implementation of aquaculture health standards and health analysis of the fish population
-C|Use feed, nets and ice with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-E|Help to prevent spilled feed and torn nets
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to depurating shellfish and try them with the team
-P|Work as part of a crew or team, and meet team deadlines and responsibilities together
-P|Work well with site supervisors, crew and buyers
-P|Share work and knowledge fairly with workers, family and neighbours
-N|Collect biological specimens, record and summarise biological data for use in technical studies, developing environmental management plans and biological products
-N|Limit environmental impact, with attention to lost nets, feed waste and wild fish
-N|Build soil health and protect water, trees and pollinators
-G|Carry the licences, permits or certificates required for carrying out preparations for fish disease specialist
-G|Record treatments, withdrawal periods and sales
-G|Record depurating shellfish truthfully, completely and on the same day
-W|Keep licences and skills for maintaining shellfish depuration equipment valid
-W|Learn new tools and methods used in the trade
-W|Keep knowledge current in operation of lifting gears, operation of transport equipment and rope manipulation
-K|Cages or nets attended per day
-K|Instructions and records followed when checked
-K|Useful improvement ideas put into practice
+D01|Carry out fish transportation|Can manually lift, transfer, position and set down a load, using lifting gears such as forklifts, winches, sea cranes and others. Can operate equipment used in the transportation of fish, shellfish, crustaceans and others, such as trucks, tractors, trailers, conveyers, etc.
+D02|Maintain waterbased aquaculture facilities|Clean off fouling and maintain floating and submerged aquaculture structures. Repair floating and submerged aquaculture structures.
+D03|Harvest aquatic resources|Grade fish, molluscs, crustaceans manually and using equipment in preparation for harvesting. Harvest shellfish for human consumption. Harvest live fish for live transport.
+D04|Measure the impact of specific aquaculture activity|Identify and measure the biological, physico-chemical impacts of specific aquaculture farm activity on the environment. Carry out all necessary tests, including collection and processing of samples for analysis.
+D05|Measure water flow|Measure water flow, water intakes and catchments.
+D06|Depurate shellfish|Place shellfish into large tanks of clean water that is continuously disinfected to allow purging of physical impurities.
+D07|Maintain shellfish depuration equipment|Maintain all utensils, equipment and work surfaces in clean condition. Disinfect frequently tanks with chlorine or other disinfecting agents approved by State regulatory authorities.
+D08|Transfer fish|Transfer fully grown fish to a body of water, using a tank truck.
+D09|Transport fish|Capture, load, transport, unload and stock live and harvested fish, molluscs, crustaceans from farm to client. Maintain water quality during transport to reduce stress.
+D10|Stock fish|Place fish into holding units. Maintain adequate environmental conditions within the unit.
+D11|Prepare fish holding units|Clean the holding unit before receiving fish. Determine the water volume and flow rate.
+D12|Collect live fish|Gather fish using techniques which minimize the stress caused to fish and avoid fish escapes occurring.
+D13|Collect growth rate information|Collect information on growth rate in farm aquatic species.
+D14|Operate hatchery trays|Fill hatchery trays with fertilized eggs and place trays in incubation troughs.
+D15|Observe abnormal fish behaviour|Observe, describe and monitor abnormal fish behaviour in respect of feeding, swimming, surfacing.
+D16|Prepare fish treatment facilities|Prepare fish treatment facilities to effectively isolate contaminated fish during treatment. Control the application of treatments to avoid contaminating other stock, containers and the wider environment.
+X01|Fish welfare regulations|The set of rules that apply in fish harvesting methods which ensure fish well-being.
+X02|Operation of lifting gears|The methods used to operate different types of lifting gears, such as winches, telescopic loaders, sea cranes, forklift trucks.
+X03|Operation of transport equipment|Use of transportation gear, such as car, forklift, truck, tractor, trailer, convoy.
+X04|Rope manipulation|Rope manipulation which relates to knotting and splicing.
+X05|Pedagogy|The discipline that concerns the theory and practice of education including the various instructional methods for educating individuals or groups.
+X06|Fish anatomy|The study of the form or morphology of fish species.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|Monitor aquaculture stock health standards|Perform activities that ensure monitoring and implementation of aquaculture health standards and health analysis of the fish population.
+Q02|Assess cage water quality|Analyse the quality of water by monitoring the state of temperature and oxygen, among other parameters.
+Q03|@Q1
+Q04|@Q2
+Q05|@Q3
+Q06|@Q4
+Q07|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|@C1
+C02|@C2
+C03|@C3
+C04|@C4
+C05|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|Maintain internal communication systems|Maintain an effective internal communication system among employees and department managers.
+B02|Communicate in an outdoor setting
+B03|@B1
+B04|@B2
+B05|@B3
+B06|@B4
+P01|Work in a fishery team|Work as part of a crew or team, and meet team deadlines and responsibilities together.
+P02|@P1
+P03|@P2
+P04|@P3
+P05|@P4
+P06|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Cages or nets attended per day
+K02|Instructions and records followed when checked
+K03|Useful improvement ideas put into practice
+K04|Own results within limits for feed rate, clean nets and fresh catch
+K05|Lower loss from spilled feed and torn nets in own work
+K06|Feedback from site supervisors, crew and buyers
+K07|Own assessment and learning plan kept current
 =9216-005|SUP|AGRI|3142-003;1312-003|9213-002;9216-001;9216-002;2250-012|~No direct reports
 O|To help to catch and raise fish, with care for safety, quality and cost.
-D|Haul nets and sort fish
-D|Feed fish and clean cages
-D|Unload and ice the catch
-D|Clean fish cage
-D|Assist cage net changing
-D|Maintain cage nets
-S|Report injuries, near misses and unsafe conditions linked to drowning, slips, hooks and cold
-S|Follow label instructions for sprays and keep people out of treated areas
-S|Check tools, workplace and protective equipment before hauling nets
-Q|Check own work against feed rate, clean nets and fresh catch
-Q|Keep produce clean, graded and traceable to field or herd
-Q|Take pride in right-first-time results when feeding fish
-V|Meet the daily target: cages or nets attended per day
-V|Prepare tools and materials early so that unloading and ice the catch starts on time
-V|Deliver fed fish, repaired nets and harvests in the quantity and at the time agreed
-C|Use feed, nets and ice with care and account for what is used
-C|Match inputs to soil, crop and animal needs
-C|Ask for the right quantity, not more, before feeding fish
-E|Help to prevent spilled feed and torn nets
-E|Do each task in its season and repair equipment before the peak
-E|Suggest small improvements to feeding fish and try them with the team
-P|Work well with site supervisors, crew and buyers
-P|Share work and knowledge fairly with workers, family and neighbours
-P|Help colleagues with feeding fish when their load is high
-N|Limit environmental impact, with attention to lost nets, feed waste and wild fish
-N|Build soil health and protect water, trees and pollinators
-N|Sort, store and dispose of waste as instructed after hauling nets
-G|Follow work instructions, site rules and the law that applies to the work
-G|Record treatments, withdrawal periods and sales
-G|Carry the licences, permits or certificates required for feeding fish
-W|Keep licences and skills for feeding fish valid
-W|Learn new tools and methods used in the trade
-K|Cages or nets attended per day
-K|Rework, damage or complaints linked to hauling nets
-K|Attendance and support to the team
+D01|Haul nets and sort fish
+D02|Feed fish and clean cages
+D03|Unload and ice the catch
+D04|Steer vessels and operate navigational instruments
+D05|Remove catches from fishing equipment and measure them|The aim is to ensure compliance with legal size.
+D06|Direct fishing or hunting operations, and supervise crew members
+D07|Interpret weather and vessel conditions to determine appropriate responses
+D08|Travel on foot|This is done by vehicle, or by equipment such as boats, snowmobiles, helicopters, snowshoes, or skis to reach hunting areas.
+D09|Select, bait, and set traps, and lay poison along trails|Follow species, size, habits, and environs of birds or animals and reasons for trapping them.
+D10|Maintain engines, fishing gear, and other on-board equipment and perform minor repairs
+D11|Connect accessories such as floats, weights, flags, lights, or markers to nets, lines, or traps
+D12|Wash decks, conveyors, knives, and other equipment|Use brushes, detergents, and water.
+D13|Harvest marine life for human or animal consumption|Use diving or dredging equipment, traps, barges, rods, reels, or tackle.
+D14|Scrape fat, blubber, or flesh from skin sides of pelts
+D15|Locate fish, using fish-finding equipment
+D16|Kill or stun trapped quarry|Use clubs, poisons, guns, or drowning methods.
+X01|Fishing industry|The business model of the fishing industry, including recreational, subsistence and commercial fishing, and the harvesting, processing, and marketing sectors.
+X02|Fish biology|The study of fish, shellfish or crustacean organisms, categorized into many specialized fields that cover their morphology, physiology, anatomy, behaviour, origins and distribution.
+X03|Effect of water currents|The impact of water currents on fish farms, in cages, ponds, lagoons and rivers.
+X04|Fish identification and classification|The processes which allow the identification and classification of fish.
+X05|Fish anatomy|The study of the form or morphology of fish species.
+S01|@S1
+S02|@S2
+S03|@S3
+S04|@S4
+S05|@AGRI
+Q01|@Q1
+Q02|@Q2
+Q03|@Q3
+Q04|@Q4
+Q05|@AGRI
+V01|@V1
+V02|@V2
+V03|@V3
+V04|@V4
+C01|Oversee the purchase of supplies, gear, and equipment
+C02|Load and unload vessel equipment and supplies|This is done by hand or using hoisting equipment.
+C03|@C1
+C04|@C2
+C05|@C3
+C06|@C4
+C07|@AGRI
+E01|@E1
+E02|@E2
+E03|@E3
+E04|@E4
+E05|@AGRI
+T01|@T1
+T02|@T2
+T03|@T3
+T04|@T4
+R01|@R1
+R02|@R2
+R03|@R3
+R04|@R4
+B01|@B1
+B02|@B2
+B03|@B3
+B04|@B4
+P01|@P1
+P02|@P2
+P03|@P3
+P04|@P4
+P05|@AGRI
+N01|@N1
+N02|@N2
+N03|@N3
+N04|@N4
+N05|@AGRI
+G01|@G1
+G02|@G2
+G03|@G3
+G04|@G4
+G05|@AGRI
+W01|@W1
+W02|@W2
+W03|@W3
+K01|Cages or nets attended per day
+K02|Rework, damage or complaints linked to hauling nets
+K03|Attendance and support to the team
+K04|Own results within limits for feed rate, clean nets and fresh catch
+K05|Lower loss from spilled feed and torn nets in own work
+K06|Feedback from site supervisors, crew and buyers
+K07|Own assessment and learning plan kept current
