@@ -1,0 +1,1809 @@
+=1111-001|GOV|PUBL|~Citizens and the law that created the office|1111-007;1111-005;1111-011|~No direct reports, oversees through the council, house or board
+O|To represent residents of a city in the city's council and perform local legislative duties, in the lasting interest of the people served.
+D|Maintain good relations with representatives of the local scientific, economic and civil society
+D|Write meeting reports
+D|Build community relations
+D|Perform political negotiation
+D|Advise officials in a legislature on the propositioning of new bills and the consideration of items of legislation
+D|Analyse the existing legislation from a national or local government in order to assess which improvements could be made and which items of legislation could be proposed
+S|Make sure that systems and money are in place to control threats to public safety and personal security
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Review serious incidents in person and remove their causes across the organization
+Q|Uphold the constitution, standing orders and evidence placed before the house as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Ask for independent evidence of quality and act on weak results
+V|Set targets for laws, budgets and public decisions and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on bills, motions and budgets decided on time, and correct course early
+C|Challenge the plan for public funds and the cost of proposed laws and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Allocate money to the activities with the best long-term value
+E|Remove delayed sittings and overlapping mandates that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Establish and maintain cordial working relationships with peers in different governmental agencies
+P|Keep an open dialogue with citizens, colleagues in office and interest groups
+P|Make it normal practice to serve every citizen equally, without favour
+N|Set the direction for sustainable growth, with attention to the effect of laws on land, water and climate
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Weigh the needs of future generations and communities in major decisions
+G|Manage administrative systems
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+L|Define vision and strategy for laws, budgets and public decisions
+L|Test the strategy against changes in markets, technology and society
+L|Stay informed on public administration, good governance and government policy implementation
+K|Bills, motions and budgets decided on time
+K|Serious incidents and breaches: none
+K|Leadership succession and staff engagement
+=1111-002|EXC|PUBL|~The electorate, parliament and the constitution|1111-006;1111-009;1111-003|1112-002
+O|To function as decision-makers in national or regional governments, and head government ministries, so that public trust, safety and shared resources are protected.
+D|Take control over plans and strategies in critical circumstances showing empathy and understanding to achieve resolution
+D|Brainstorm ideas
+D|Build positive communication dynamics with organisations from different countries in order to build a cooperative relationship and optimise information exchange
+D|Decide independently or in collaboration with other legislators on the acceptance or rejection of new items of legislation, or changes in the existing legislation
+D|Speak in public and interact with those present
+D|Perform political negotiation
+S|Make sure that systems and money are in place to control threats to public safety and personal security
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Uphold the constitution, standing orders and evidence placed before the house as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Make sure that promises to customers and the public can be kept
+V|Judge performance on bills, motions and budgets decided on time, and correct course early
+V|Match capacity and investment to long-term demand
+V|Set targets for laws, budgets and public decisions and review progress with the leadership team
+C|Challenge the plan for public funds and the cost of proposed laws and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Protect the organization's assets, cash and reserves
+E|Remove delayed sittings and overlapping mandates that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with citizens, colleagues in office and interest groups
+P|Make it normal practice to serve every citizen equally, without favour
+P|Build a capable leadership team and plan succession
+N|Set the direction for sustainable growth, with attention to the effect of laws on land, water and climate
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Present the proposition for new items of legislation or changes to existing legislation in a manner which is clear, persuasive, and compliant with regulations
+G|Prepare the necessary documentation in order to propose a new item of legislation or a change to existing legislation, according to regulations
+G|Answer openly to owners, regulators and the public
+G|Make it normal practice to refuse bribes and declare every gift and interest
+L|Define vision and strategy for laws, budgets and public decisions
+L|Test the strategy against changes in markets, technology and society
+L|Stay informed on government representation, constitutional law and good governance
+K|Bills, motions and budgets decided on time
+K|Trust and satisfaction of citizens, colleagues in office and interest groups
+K|Long-term financial strength and return on investment
+=1111-003|EXC|PUBL|~The electorate, parliament and the constitution|1111-010;1111-004;1111-006|1112-008
+O|To supervise staff, perform administrative and ceremonial duties, and function as the main representative for their governed region, in the lasting interest of the people served.
+D|Perform the ritual tasks and duties, according to traditions and regulations, as a representative of the government during an official government ceremonial event
+D|Construct and present arguments used in a constructive debate and discussion in order to convince the opposing party or a neutral third party of the debater's stance
+D|Apply diplomatic principles
+D|Inspect government incomes
+D|Monitor political conflicts
+D|Build community relations
+S|Make sure that systems and money are in place to control threats to public safety and personal security
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold the constitution, standing orders and evidence placed before the house as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Make sure that promises to customers and the public can be kept
+V|Judge performance on bills, motions and budgets decided on time, and correct course early
+V|Set targets for laws, budgets and public decisions and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+C|Plan, monitor, report on the budget and prepare set production budgets
+C|Challenge the plan for public funds and the cost of proposed laws and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+E|Remove delayed sittings and overlapping mandates that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Maintain the liaison and exchange of information with regional or local authorities
+P|Keep an open dialogue with citizens, colleagues in office and interest groups
+P|Make it normal practice to serve every citizen equally, without favour
+N|Set the direction for sustainable growth, with attention to the effect of laws on land, water and climate
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Weigh the needs of future generations and communities in major decisions
+G|Manage government policy implementation
+G|Make sure that controls, delegation and reporting lines are clear
+G|Make it normal practice to refuse bribes and declare every gift and interest
+L|Represent the organization to citizens, colleagues in office and interest groups
+L|Decide on major risks, investments and changes in structure
+L|Stay informed on constitutional law, good governance and legislation procedure
+K|Bills, motions and budgets decided on time
+K|Leadership succession and staff engagement
+K|Trust and satisfaction of citizens, colleagues in office and interest groups
+=1111-004|EXC|PUBL|~The electorate, parliament and the constitution|1111-003;1111-002;1111-009|1112-008;1112-002
+O|To chair their jurisdiction's council meetings and act as main supervisor of the local government's administrative and operational policies, so that public trust, safety and shared resources are protected.
+D|Perform the ritual tasks and duties, according to traditions and regulations, as a representative of the government during an official government ceremonial event
+D|Maintain good relations with representatives of the local scientific, economic and civil society
+D|Build community relations
+D|Perform political negotiation
+D|Manage administrative systems
+D|Present the proposition for new items of legislation or changes to existing legislation in a manner which is clear, persuasive, and compliant with regulations
+D|Perform project management
+S|Make sure that systems and money are in place to control threats to public safety and personal security
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Uphold the constitution, standing orders and evidence placed before the house as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Ask for independent evidence of quality and act on weak results
+V|Judge performance on bills, motions and budgets decided on time, and correct course early
+V|Match capacity and investment to long-term demand
+V|Set targets for laws, budgets and public decisions and review progress with the leadership team
+C|Challenge the plan for public funds and the cost of proposed laws and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Allocate money to the activities with the best long-term value
+E|Remove delayed sittings and overlapping mandates that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Invest in systems, skills and technology that raise productivity
+P|Establish and maintain cordial working relationships with peers in different governmental agencies
+P|Keep an open dialogue with citizens, colleagues in office and interest groups
+P|Make it normal practice to serve every citizen equally, without favour
+N|Set the direction for sustainable growth, with attention to the effect of laws on land, water and climate
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Manage government policy implementation
+G|Make sure that controls, delegation and reporting lines are clear
+G|Make it normal practice to refuse bribes and declare every gift and interest
+L|Represent the organization to citizens, colleagues in office and interest groups
+L|Define vision and strategy for laws, budgets and public decisions
+L|Stay informed on public administration, government representation and good governance
+K|Bills, motions and budgets decided on time
+K|Trust and satisfaction of citizens, colleagues in office and interest groups
+K|Long-term financial strength and return on investment
+=1111-005|GOV|PUBL|~Citizens and the law that created the office|1111-007;1111-001;1111-011|~No direct reports, oversees through the council, house or board
+O|To represent their political party's interests in parliaments, with integrity, openness and respect for the law.
+D|Monitor political conflicts
+D|Construct and present arguments used in a constructive debate and discussion in order to convince the opposing party or a neutral third party of the debater's stance
+D|Perform political negotiation
+D|Build positive communication dynamics with organisations from different countries in order to build a cooperative relationship and optimise information exchange
+D|Ensure information transparency
+D|Decide independently or in collaboration with other legislators on the acceptance or rejection of new items of legislation, or changes in the existing legislation
+S|Make sure that systems and money are in place to control threats to public safety and personal security
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold the constitution, standing orders and evidence placed before the house as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Ask for independent evidence of quality and act on weak results
+V|Judge performance on bills, motions and budgets decided on time, and correct course early
+V|Match capacity and investment to long-term demand
+V|Set targets for laws, budgets and public decisions and review progress with the leadership team
+C|Challenge the plan for public funds and the cost of proposed laws and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Expect a clear business case and a review after each major investment
+E|Remove delayed sittings and overlapping mandates that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Invest in systems, skills and technology that raise productivity
+P|Keep an open dialogue with citizens, colleagues in office and interest groups
+P|Make it normal practice to serve every citizen equally, without favour
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to the effect of laws on land, water and climate
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Weigh the needs of future generations and communities in major decisions
+G|Present the proposition for new items of legislation or changes to existing legislation in a manner which is clear, persuasive, and compliant with regulations
+G|Answer openly to owners, regulators and the public
+G|Make it normal practice to refuse bribes and declare every gift and interest
+L|Define vision and strategy for laws, budgets and public decisions
+L|Represent the organization to citizens, colleagues in office and interest groups
+L|Stay informed on EU law, constitutional law and legislation procedure
+K|Bills, motions and budgets decided on time
+K|Serious incidents and breaches: none
+K|Leadership succession and staff engagement
+=1111-006|EXC|PUBL|~The electorate, parliament and the constitution|1111-002;1111-009;1111-008|1112-012;1112-008
+O|To assist heads of government departments, such as ministers, and aid in the supervision of proceedings in the department, with integrity, openness and respect for the law.
+D|Perform political negotiation
+D|Implement a strategy for the development and transformation of the company
+D|Advise legislators
+D|Evaluate and monitor the financial health, the operations and financial movements expressed in the financial statements of the company
+D|Prepare the necessary documentation in order to propose a new item of legislation or a change to existing legislation, according to regulations
+D|Present the proposition for new items of legislation or changes to existing legislation in a manner which is clear, persuasive, and compliant with regulations
+S|Make sure that systems and money are in place to control threats to public safety and personal security
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold the constitution, standing orders and evidence placed before the house as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Make sure that promises to customers and the public can be kept
+V|Judge performance on bills, motions and budgets decided on time, and correct course early
+V|Set targets for laws, budgets and public decisions and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+C|Challenge the plan for public funds and the cost of proposed laws and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Protect the organization's assets, cash and reserves
+E|Remove delayed sittings and overlapping mandates that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Invest in systems, skills and technology that raise productivity
+P|Maintain the liaison and exchange of information with regional or local authorities
+P|Keep an open dialogue with citizens, colleagues in office and interest groups
+P|Make it normal practice to serve every citizen equally, without favour
+N|Set the direction for sustainable growth, with attention to the effect of laws on land, water and climate
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Weigh the needs of future generations and communities in major decisions
+G|Analyse the existing legislation from a national or local government in order to assess which improvements could be made and which items of legislation could be proposed
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+L|Define vision and strategy for laws, budgets and public decisions
+L|Represent the organization to citizens, colleagues in office and interest groups
+L|Stay informed on public administration, legislation procedure and good governance
+K|Bills, motions and budgets decided on time
+K|Serious incidents and breaches: none
+K|Leadership succession and staff engagement
+=1111-007|GOV|PUBL|~Citizens and the law that created the office|1111-005;1111-001;1111-011|~No direct reports, oversees through the council, house or board
+O|To perform legislative duties on a central government level, such as working on constitutional reforms, negotiating on bills of law, and settling conflicts between other governmental institutions, with integrity, openness and respect for the law.
+D|Construct and present arguments used in a constructive debate and discussion in order to convince the opposing party or a neutral third party of the debater's stance
+D|Build positive communication dynamics with organisations from different countries in order to build a cooperative relationship and optimise information exchange
+D|Decide independently or in collaboration with other legislators on the acceptance or rejection of new items of legislation, or changes in the existing legislation
+D|Perform political negotiation
+D|Present the proposition for new items of legislation or changes to existing legislation in a manner which is clear, persuasive, and compliant with regulations
+D|Prepare the necessary documentation in order to propose a new item of legislation or a change to existing legislation, according to regulations
+S|Make sure that systems and money are in place to control threats to public safety and personal security
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold the constitution, standing orders and evidence placed before the house as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Ask for independent evidence of quality and act on weak results
+V|Judge performance on bills, motions and budgets decided on time, and correct course early
+V|Set targets for laws, budgets and public decisions and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+C|Challenge the plan for public funds and the cost of proposed laws and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Expect a clear business case and a review after each major investment
+E|Remove delayed sittings and overlapping mandates that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution
+P|Keep an open dialogue with citizens, colleagues in office and interest groups
+P|Make it normal practice to serve every citizen equally, without favour
+N|Set the direction for sustainable growth, with attention to the effect of laws on land, water and climate
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Weigh the needs of future generations and communities in major decisions
+G|Advise officials in a legislature on the propositioning of new bills and the consideration of items of legislation
+G|Manage government policy implementation
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+L|Define vision and strategy for laws, budgets and public decisions
+L|Decide on major risks, investments and changes in structure
+L|Stay informed on constitutional law, government representation and good governance
+K|Bills, motions and budgets decided on time
+K|Trust and satisfaction of citizens, colleagues in office and interest groups
+K|Long-term financial strength and return on investment
+=1111-008|EXC|PUBL|~The electorate, parliament and the constitution|1111-006;1111-003;1111-002|0110-013;1112-002
+O|To represent and lead a state under its constitution, so that public trust, safety and shared resources are protected.
+D|Represent the state at home and abroad
+D|Sign laws and appoint senior office holders as the constitution provides
+D|Call national institutions together in a crisis
+D|Liaise with local authorities
+D|Advise on legislative acts
+D|Manage government policy implementation
+S|Make sure that systems and money are in place to control threats to public safety and personal security
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold the constitution, standing orders and evidence placed before the house as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Make sure that promises to customers and the public can be kept
+V|Set targets for laws, budgets and public decisions and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on bills, motions and budgets decided on time, and correct course early
+C|Challenge the plan for public funds and the cost of proposed laws and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Allocate money to the activities with the best long-term value
+E|Remove delayed sittings and overlapping mandates that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with citizens, colleagues in office and interest groups
+P|Make it normal practice to serve every citizen equally, without favour
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to the effect of laws on land, water and climate
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Answer openly to owners, regulators and the public
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Lead by example in ethics, transparency and the law
+L|Represent the organization to citizens, colleagues in office and interest groups
+L|Define vision and strategy for laws, budgets and public decisions
+L|Test the strategy against changes in markets, technology and society
+K|Bills, motions and budgets decided on time
+K|Trust and satisfaction of citizens, colleagues in office and interest groups
+K|Long-term financial strength and return on investment
+=1111-009|EXC|PUBL|~The electorate, parliament and the constitution|1111-002;1111-006;1111-004|1112-002
+O|To lead the government and its ministers, in the lasting interest of the people served.
+D|Lead the cabinet and set government priorities
+D|Answer to parliament for government action
+D|Coordinate ministers on the budget and major programmes
+D|Manage government policy implementation
+D|Advise on legislative acts
+D|Liaise with local authorities
+S|Make sure that systems and money are in place to control threats to public safety and personal security
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold the constitution, standing orders and evidence placed before the house as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Ask for independent evidence of quality and act on weak results
+V|Set targets for laws, budgets and public decisions and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on bills, motions and budgets decided on time, and correct course early
+C|Challenge the plan for public funds and the cost of proposed laws and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Allocate money to the activities with the best long-term value
+E|Remove delayed sittings and overlapping mandates that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Invest in systems, skills and technology that raise productivity
+P|Keep an open dialogue with citizens, colleagues in office and interest groups
+P|Make it normal practice to serve every citizen equally, without favour
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to the effect of laws on land, water and climate
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Make sure that controls, delegation and reporting lines are clear
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Lead by example in ethics, transparency and the law
+L|Represent the organization to citizens, colleagues in office and interest groups
+L|Test the strategy against changes in markets, technology and society
+L|Define vision and strategy for laws, budgets and public decisions
+K|Bills, motions and budgets decided on time
+K|Leadership succession and staff engagement
+K|Trust and satisfaction of citizens, colleagues in office and interest groups
+=1111-010|EXC|PUBL|~The electorate, parliament and the constitution|1111-003;1111-008;1111-006|1112-012
+O|To lead the executive of a county, state or region, with integrity, openness and respect for the law.
+D|Lead the executive committee of the region
+D|Present the regional budget and development plan
+D|Coordinate services with the national government
+D|Manage government policy implementation
+D|Liaise with local authorities
+D|Present legislation proposition
+S|Make sure that systems and money are in place to control threats to public safety and personal security
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Uphold the constitution, standing orders and evidence placed before the house as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Ask for independent evidence of quality and act on weak results
+V|Set targets for laws, budgets and public decisions and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on bills, motions and budgets decided on time, and correct course early
+C|Challenge the plan for public funds and the cost of proposed laws and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Expect a clear business case and a review after each major investment
+E|Remove delayed sittings and overlapping mandates that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with citizens, colleagues in office and interest groups
+P|Make it normal practice to serve every citizen equally, without favour
+P|Build a capable leadership team and plan succession
+N|Set the direction for sustainable growth, with attention to the effect of laws on land, water and climate
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Weigh the needs of future generations and communities in major decisions
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Answer openly to owners, regulators and the public
+L|Define vision and strategy for laws, budgets and public decisions
+L|Test the strategy against changes in markets, technology and society
+L|Represent the organization to citizens, colleagues in office and interest groups
+K|Bills, motions and budgets decided on time
+K|Leadership succession and staff engagement
+K|Trust and satisfaction of citizens, colleagues in office and interest groups
+=1111-011|GOV|PUBL|~Citizens and the law that created the office|1111-005;1111-007;1111-001|~No direct reports, oversees through the council, house or board
+O|To make regional laws and oversee the regional executive, in the lasting interest of the people served.
+D|Debate and vote on regional laws and budgets
+D|Question the regional executive on spending and services
+D|Hold meetings with residents of the ward
+D|Maintain relations with local representatives
+D|Advise on legislative acts
+D|Maintain relationships with government agencies
+S|Make sure that systems and money are in place to control threats to public safety and personal security
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold the constitution, standing orders and evidence placed before the house as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Make sure that promises to customers and the public can be kept
+V|Set targets for laws, budgets and public decisions and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on bills, motions and budgets decided on time, and correct course early
+C|Challenge the plan for public funds and the cost of proposed laws and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Expect a clear business case and a review after each major investment
+E|Remove delayed sittings and overlapping mandates that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Invest in systems, skills and technology that raise productivity
+P|Keep an open dialogue with citizens, colleagues in office and interest groups
+P|Make it normal practice to serve every citizen equally, without favour
+P|Shape a culture of respect, inclusion and high standards
+N|Set the direction for sustainable growth, with attention to the effect of laws on land, water and climate
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Make sure that controls, delegation and reporting lines are clear
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Lead by example in ethics, transparency and the law
+L|Define vision and strategy for laws, budgets and public decisions
+L|Represent the organization to citizens, colleagues in office and interest groups
+L|Decide on major risks, investments and changes in structure
+K|Bills, motions and budgets decided on time
+K|Leadership succession and staff engagement
+K|Trust and satisfaction of citizens, colleagues in office and interest groups
+=1112-001|EXC|PUBL|~Minister or cabinet|1111-003;1112-009;1112-004|1112-002;1112-008;1112-005
+O|To set the monetary and regulatory policy, determine interest rates, maintain price stability, control the national money supply and issuance and foreign exchange currency rates and gold reserves, so that public trust, safety and shared resources are protected.
+D|Identify the actions concerning the financial policy of a country to maintain price stability and controlling the money supply such as changing the interest or inflation rate
+D|Supervise the economy of a country and their financial institutions such as banks and other credit institutions
+D|Perform bank supervision and control the subsidiaries' activities, for example credit operations and cash reserve ratio
+D|Administer and control the sale and purchase of tradable financial products such as equity and debt securities
+D|Gather and analyse economic data in order to predict economic trends and events
+D|Analyse economic trends
+S|Make sure that systems and money are in place to control security of staff, premises and official information
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Review serious incidents in person and remove their causes across the organization
+Q|Uphold public service standards, law and audit opinions as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Ask for independent evidence of quality and act on weak results
+V|Set targets for public services, national programmes and official advice and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on programme targets met in the year, and correct course early
+C|Develop a financial plan according to financial and client regulations, including an investor profile, financial advice, and negotiation and transaction plans
+C|Monitor and forecast the tendencies of a financial market to move in a particular direction over time
+C|Challenge the plan for approved votes, staffing and programme spending and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+E|Remove duplicated approvals and slow decisions between offices that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Invest in systems, skills and technology that raise productivity
+P|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution
+P|Keep an open dialogue with ministers, public servants and citizens
+P|Make it normal practice to serve every citizen equally, without favour
+N|Set the direction for sustainable growth, with attention to the footprint of public buildings, vehicles and programmes
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Answer openly to owners, regulators and the public
+L|Represent the organization to ministers, public servants and citizens
+L|Test the strategy against changes in markets, technology and society
+L|Stay informed on liquidity management, government policy and financial jurisdiction
+K|Programme targets met in the year
+K|Leadership succession and staff engagement
+K|Trust and satisfaction of ministers, public servants and citizens
+=1112-002|SNR|PUBL|1112-010;1112-011|1112-012|1112-003;1112-005;1112-008
+O|To represent governments in foreign institutions such as embassies in order to facilitate economic and political cooperation between the two nations, with integrity, openness and respect for the law.
+D|Advise public organisations such as governmental organisations on their financial operations and procedures, to ensure optimal efficiency
+D|Build positive communication dynamics with organisations from different countries in order to build a cooperative relationship and optimise information exchange
+D|Develop international cooperation strategies
+D|Offer assistance to national citizens abroad in emergency situations or for matters related to the national jurisdiction
+D|Develop proposals and take appropriate decisions taking into account economic criteria
+D|Issue and certify official documents to national citizens and foreigners such as passports and certificates
+S|Make sure that systems and money are in place to control security of staff, premises and official information
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Determine the influence of economical, political and cultural risk factors and additional issues
+Q|Uphold public service standards, law and audit opinions as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+V|Set targets for public services, national programmes and official advice and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on programme targets met in the year, and correct course early
+C|Challenge the plan for approved votes, staffing and programme spending and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Allocate money to the activities with the best long-term value
+E|Remove duplicated approvals and slow decisions between offices that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Invest in systems, skills and technology that raise productivity
+P|Establish and maintain cordial working relationships with peers in different governmental agencies
+P|Develop professional network
+P|Keep an open dialogue with ministers, public servants and citizens
+P|Make it normal practice to serve every citizen equally, without favour
+N|Set the direction for sustainable growth, with attention to the footprint of public buildings, vehicles and programmes
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Answer openly to owners, regulators and the public
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Make sure that controls, delegation and reporting lines are clear
+L|Represent the organization to ministers, public servants and citizens
+L|Decide on major risks, investments and changes in structure
+L|Stay informed on foreign languages for international careers, public finance and foreign affairs
+K|Programme targets met in the year
+K|Trust and satisfaction of ministers, public servants and citizens
+K|Long-term financial strength and return on investment
+=1112-003|PRO|PUBL|1112-008;1112-012|3411-007;2422-011|~No direct reports, guides assistants, juniors and project members
+O|To represent their home nation and government in international organisations, with integrity, evidence and good use of resources.
+D|Deal with threats to the home nation before, during and after they have occurred in order to help bridge the gap between the home nation and foreign nations
+D|Build positive communication dynamics with organisations from different countries in order to build a cooperative relationship and optimise information exchange
+D|Coordinate government activities in foreign institutions
+D|Consider several alternative possibilities carefully and in a diplomatic way before making a choice in order to facilitate decision-taking for political leaders
+D|Apply diplomatic principles
+D|Develop international cooperation strategies
+D|Establish collaborative relations
+S|Identify and reduce the risks of security of staff, premises and official information in own work and advice
+S|Protect the public and colleagues in crowded or hostile situations
+S|Build safety and wellbeing into building international relations
+Q|Determine the influence of economical, political and cultural risk factors and additional issues
+Q|Apply public service standards, law and audit opinions to every piece of work
+Q|Decide on facts and law, and give reasons in writing
+V|Deliver public services, national programmes and official advice at the agreed time and level of detail
+V|Agree scope, dates and responsibilities before developing international cooperation strategies
+V|Rank requests by value and urgency and keep requesters informed
+C|Manage approved votes, staffing and programme spending within the approved limits
+C|Treat public money as money held in trust
+C|Record hours and expenses accurately against the right work
+E|Observe political, economic and societal developments in the assigned country, gather and report relevant information to the relevant institution
+E|Remove duplicated approvals and slow decisions between offices from own work and from the process
+E|Remove steps that make citizens return for the same matter
+P|Establish and maintain cordial working relationships with peers in different governmental agencies
+P|Give ministers, public servants and citizens early and honest answers, including bad news
+P|Serve every citizen equally, without favour
+N|Represent national interests
+N|Consider long-term environmental and social effects, with attention to the footprint of public buildings, vehicles and programmes
+N|Apply environmental rules firmly and fairly
+G|Work within own competence and refer when limits are reached
+G|Refuse bribes and declare every gift and interest
+G|Respect intellectual property, licences and sources used in building international relations
+W|Follow standards and publications on public service standards, law and audit opinions
+W|Share lessons from coordinating government activities in foreign institutions with the wider team
+W|Keep knowledge current in foreign languages for international careers, foreign affairs and government representation
+K|Programme targets met in the year
+K|Advice or solutions put into use
+K|Satisfaction of ministers, public servants and citizens
+=1112-004|EXC|PUBL|~Minister or cabinet|1112-009;1112-013;1112-006|1112-005;1112-002;1112-008
+O|To represent their own government in foreign countries for diplomatic and peace-keeping purposes, so that public trust, safety and shared resources are protected.
+D|Coordinate government activities in foreign institutions
+D|Observe political, economic and societal developments in the assigned country, gather and report relevant information to the relevant institution
+D|Apply diplomatic principles
+D|Advise governments or other public organisations on the development and implementation of foreign affairs policies
+D|Represent national interests
+D|Show intercultural awareness
+D|Maintain good relations with representatives of the local scientific, economic and civil society
+S|Make sure that systems and money are in place to control security of staff, premises and official information
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Determine the influence of economical, political and cultural risk factors and additional issues
+Q|Uphold public service standards, law and audit opinions as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+V|Set targets for public services, national programmes and official advice and review progress with the leadership team
+V|Judge performance on programme targets met in the year, and correct course early
+V|Match capacity and investment to long-term demand
+C|Challenge the plan for approved votes, staffing and programme spending and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Expect a clear business case and a review after each major investment
+E|Remove duplicated approvals and slow decisions between offices that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Establish and maintain cordial working relationships with peers in different governmental agencies
+P|Develop professional network
+P|Keep an open dialogue with ministers, public servants and citizens
+P|Make it normal practice to serve every citizen equally, without favour
+N|Set the direction for sustainable growth, with attention to the footprint of public buildings, vehicles and programmes
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Manage government policy implementation
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+L|Represent the organization to ministers, public servants and citizens
+L|Test the strategy against changes in markets, technology and society
+L|Stay informed on foreign affairs policy development, foreign affairs and government representation
+K|Programme targets met in the year
+K|Leadership succession and staff engagement
+K|Trust and satisfaction of ministers, public servants and citizens
+=1112-005|MGT|PUBL|1112-012;1112-010|1112-008|1112-003
+O|To supervise specific sections in an embassy, such as economics, defence or political affairs, and be accountable for people, cost, quality and results of the area.
+D|Analyse the existing policies for the handling of foreign affairs within a government or public organisation in order to evaluate them and search for improvements
+D|Advise governments or other public organisations on the development and implementation of foreign affairs policies
+D|Observe political, economic and societal developments in the assigned country, gather and report relevant information to the relevant institution
+D|Build trust with everyone who depends on the work
+D|Show intercultural awareness
+D|Maintain good relations with representatives of the local scientific, economic and civil society
+D|Respond to enquiries and requests for information from other organisations and members of the public
+S|Own the safety plan of the area and its controls for security of staff, premises and official information
+S|Support teams to protect the public and colleagues in crowded or hostile situations
+S|Walk the area regularly and act on what staff report about safety
+Q|Set and review standards for the area: public service standards, law and audit opinions
+Q|Expect teams to decide on facts and law, and give reasons in writing
+Q|Act on complaints, audits and trends, not only on single errors
+V|Deliver public services, national programmes and official advice in full and on time
+V|Turn yearly targets into monthly, weekly and daily plans that every team understands
+V|Balance capacity, workload and stock against real demand
+C|Prepare and control the budget for approved votes, staffing and programme spending
+C|Expect teams to treat public money as money held in trust
+C|Approve spending only within the chart of authority
+E|Set improvement goals to cut duplicated approvals and slow decisions between offices
+E|Support teams to remove steps that make citizens return for the same matter
+E|Simplify steps, approvals and handovers around analysing foreign affairs policies
+P|Develop professional network
+P|Build strong working relations with ministers, public servants and citizens
+P|Require teams to serve every citizen equally, without favour
+N|Represent national interests
+N|Set and follow environmental targets, with attention to the footprint of public buildings, vehicles and programmes
+N|Support teams to apply environmental rules firmly and fairly
+G|Manage administrative systems
+G|Keep the area compliant with law, standards and internal policy
+G|Require teams to refuse bribes and declare every gift and interest
+L|Provide advice on risk management policies and prevention strategies and their implementation, being aware of different kinds of risks to a specific organisation
+L|Set the direction and priorities for public services, national programmes and official advice
+L|Advise senior management on needs, options and consequences of observing new developments in foreign countries
+L|Stay informed on foreign languages for international careers, foreign affairs policy development and foreign affairs
+K|Programme targets met in the year
+K|Complaints and audit findings closed
+K|Spending against budget and savings confirmed
+=1112-006|EXC|PUBL|~Minister or cabinet|1112-007;1112-013;1112-004|1349-007;1349-027
+O|To oversee the activity of the fire department making sure the services supplied are effective and the necessary equipment is provided, with integrity, openness and respect for the law.
+D|Inspect fire equipment, such as fire extinguishers, sprinkler systems, and fire vehicle systems, to ensure the equipment is functional and to assess its faults
+D|Monitor the fire alarm system in the building and maintain emergency lights and smoke detectors by performing regular testing
+D|Organise emergency procedures, practices and actions that should be performed to safely leave a building in case of fire
+D|Conduct fire safety inspections
+D|Educate public on fire safety
+D|Speak in public and interact with those present
+D|Ensure that the necessary equipment is provided, ready and available for use before start of procedures
+S|Implement fire safety management plans
+S|Make sure that systems and money are in place to control security of staff, premises and official information
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+Q|Uphold public service standards, law and audit opinions as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Make sure that promises to customers and the public can be kept
+V|Set targets for public services, national programmes and official advice and review progress with the leadership team
+V|Judge performance on programme targets met in the year, and correct course early
+V|Match capacity and investment to long-term demand
+C|Plan, monitor, report on the budget and prepare set production budgets
+C|Challenge the plan for approved votes, staffing and programme spending and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+E|Identify and assess factors that may jeopardise the success of a project or threaten the organisation's functioning
+E|Remove duplicated approvals and slow decisions between offices that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+P|Keep an open dialogue with ministers, public servants and citizens
+P|Make it normal practice to serve every citizen equally, without favour
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to the footprint of public buildings, vehicles and programmes
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Answer openly to owners, regulators and the public
+L|Take immediate action to respond to major incidents that affect the safety and security of individuals in private or public places such as road accidents
+L|Represent the organization to ministers, public servants and citizens
+L|Decide on major risks, investments and changes in structure
+L|Stay informed on fire prevention procedures, personnel management and fire safety regulations
+K|Programme targets met in the year
+K|Serious incidents and breaches: none
+K|Leadership succession and staff engagement
+=1112-007|EXC|PUBL|~Minister or cabinet|1112-013;1112-006;1112-004|1349-025;1112-002;1112-005;1112-008
+O|To supervise an entire police department by monitoring and regulating the administrative and operational activities of a police department, as well as developing policies and procedural methods, in the lasting interest of the people served.
+D|Maintain operational communications
+D|Ensure information security
+D|Form operational strategies for law enforcement
+D|Manage security clearance
+D|Develop investigation strategy
+D|Evaluate employees
+S|Make sure that systems and money are in place to control security of staff, premises and official information
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Undertake safety inspections in areas of concern to identify and report potential hazards or security breaches
+Q|Uphold public service standards, law and audit opinions as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+V|Judge performance on programme targets met in the year, and correct course early
+V|Match capacity and investment to long-term demand
+V|Set targets for public services, national programmes and official advice and review progress with the leadership team
+C|Plan, monitor, report on the budget and prepare set production budgets
+C|Challenge the plan for approved votes, staffing and programme spending and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+E|Remove duplicated approvals and slow decisions between offices that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Invest in systems, skills and technology that raise productivity
+P|Manage employees and subordinates, working in a team or individually, to maximise their performance and contribution
+P|Keep an open dialogue with ministers, public servants and citizens
+P|Make it normal practice to serve every citizen equally, without favour
+N|Set the direction for sustainable growth, with attention to the footprint of public buildings, vehicles and programmes
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Ensure compliance with policies
+G|Participate in setting organisational policies that cover issues such as participant eligibility, program requirements, and program benefits for the service users
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+L|Provide advice on risk management policies and prevention strategies and their implementation, being aware of different kinds of risks to a specific organisation
+L|Define vision and strategy for public services, national programmes and official advice
+L|Represent the organization to ministers, public servants and citizens
+L|Stay informed on criminology, investigation research methods and law enforcement
+K|Programme targets met in the year
+K|Serious incidents and breaches: none
+K|Leadership succession and staff engagement
+=1112-008|MGT|PUBL|1112-012;1112-011|1120-005;1112-005;1213-002|1112-003;3359-009;3353-003;3354-003;3354-002
+O|To direct, monitor and evaluate the implementation of government policies, in line with strategy, budget and the law.
+D|Manage government policy implementation
+D|Estimate duration of work
+D|Develop specific goals and plans to prioritise, organise, and accomplish work
+D|Plan the working schedule of a group of people in order to meet all time and quality requirements
+D|Oversee the selection, training, performance and motivation of staff
+D|Establish and maintain cordial working relationships with peers in different governmental agencies
+S|Own the safety plan of the area and its controls for security of staff, premises and official information
+S|Require teams to protect the public and colleagues in crowded or hostile situations
+S|Review incidents and inspections each month and close actions on time
+Q|Set and review standards for the area: public service standards, law and audit opinions
+Q|Expect teams to decide on facts and law, and give reasons in writing
+Q|Agree quality expectations with customers and suppliers in writing
+V|Schedule long term objectives and immediate to short term objectives through effective medium-term planning and reconciliation processes
+V|Deliver public services, national programmes and official advice in full and on time
+V|Review programme targets met in the year with the team and remove obstacles
+C|Plan, monitor, report on the budget and prepare set production budgets
+C|Prepare and control the budget for approved votes, staffing and programme spending
+C|Expect teams to treat public money as money held in trust
+E|Set improvement goals to cut duplicated approvals and slow decisions between offices
+E|Expect teams to remove steps that make citizens return for the same matter
+E|Simplify steps, approvals and handovers around maintaining relationships with government agencies
+P|Liaise with officials fulfilling important political and legislative roles in governments in order to ensure productive communication and build relations
+P|Manage employees and subordinates, working in a team or individually, to maximise their performance and contribution
+P|Build strong working relations with ministers, public servants and citizens
+P|Expect teams to serve every citizen equally, without favour
+N|Set and follow environmental targets, with attention to the footprint of public buildings, vehicles and programmes
+N|Support teams to apply environmental rules firmly and fairly
+N|Prefer suppliers and equipment with a lower life-cycle impact
+G|Close audit findings on time and prevent their return
+G|Expect teams to refuse bribes and declare every gift and interest
+G|Keep the area compliant with law, standards and internal policy
+L|Set the direction and priorities for public services, national programmes and official advice
+L|Advise senior management on needs, options and consequences of managing teamwork
+L|Stay informed on public administration, legislation procedure and budgetary principles
+K|Programme targets met in the year
+K|Injury rate and actions closed on time
+K|Staff engagement and turnover
+=1112-009|EXC|PUBL|~Member states or cabinet|1112-010;1111-006;1112-004|1112-012;1112-002;1112-008;1112-005
+O|To supervise staff, direct policy and strategy development, and function as main representative of the organisation, with integrity, openness and respect for the law.
+D|Act as representative of the institution, company or organisation to the outside world
+D|Prepare the documents, slide shows, posters and any other media needed for specific audiences
+D|Coordinate government activities in foreign institutions
+D|Evaluate and monitor the financial health, the operations and financial movements expressed in the financial statements of the company
+D|Represent national interests
+D|Perform project management
+S|Make sure that systems and money are in place to control security of staff, premises and official information
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold public service standards, law and audit opinions as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Make sure that promises to customers and the public can be kept
+V|Set targets for public services, national programmes and official advice and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on programme targets met in the year, and correct course early
+C|Challenge the plan for approved votes, staffing and programme spending and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Protect the organization's assets, cash and reserves
+E|Remove duplicated approvals and slow decisions between offices that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Invest in systems, skills and technology that raise productivity
+P|Establish and maintain cordial working relationships with peers in different governmental agencies
+P|Manage employees and subordinates, working in a team or individually, to maximise their performance and contribution
+P|Keep an open dialogue with ministers, public servants and citizens
+P|Make it normal practice to serve every citizen equally, without favour
+N|Set the direction for sustainable growth, with attention to the footprint of public buildings, vehicles and programmes
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Advise officials in a legislature on the propositioning of new bills and the consideration of items of legislation
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+L|Define vision and strategy for public services, national programmes and official advice
+L|Test the strategy against changes in markets, technology and society
+L|Stay informed on bookkeeping regulations, good governance and audit techniques
+K|Programme targets met in the year
+K|Serious incidents and breaches: none
+K|Leadership succession and staff engagement
+=1112-010|EXC|PUBL|~Minister or cabinet|1112-009;1111-006;1112-011|1112-012;1112-002;1213-002
+O|To head the administration of a ministry, so that public trust, safety and shared resources are protected.
+D|Run the administration of the ministry
+D|Account for the ministry budget before the audit office
+D|Advise the minister on policy options and risks
+D|Conduct financial audits
+D|Represent the organisation
+D|Maintain relationships with government agencies
+S|Make sure that systems and money are in place to control security of staff, premises and official information
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Uphold public service standards, law and audit opinions as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Make sure that promises to customers and the public can be kept
+V|Set targets for public services, national programmes and official advice and review progress with the leadership team
+V|Judge performance on programme targets met in the year, and correct course early
+V|Match capacity and investment to long-term demand
+C|Challenge the plan for approved votes, staffing and programme spending and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Protect the organization's assets, cash and reserves
+E|Remove duplicated approvals and slow decisions between offices that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Invest in systems, skills and technology that raise productivity
+P|Keep an open dialogue with ministers, public servants and citizens
+P|Make it normal practice to serve every citizen equally, without favour
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to the footprint of public buildings, vehicles and programmes
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Answer openly to owners, regulators and the public
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Make sure that controls, delegation and reporting lines are clear
+L|Represent the organization to ministers, public servants and citizens
+L|Define vision and strategy for public services, national programmes and official advice
+L|Decide on major risks, investments and changes in structure
+K|Programme targets met in the year
+K|Serious incidents and breaches: none
+K|Leadership succession and staff engagement
+=1112-011|EXC|PUBL|~Minister or cabinet|1112-013;1112-009;1112-006|1112-002;1112-008;1120-005;1213-002
+O|To lead a government agency or authority, with integrity, openness and respect for the law.
+D|Lead the agency to its legal mandate
+D|Agree performance targets with the ministry
+D|Report results and accounts to the board and public
+D|Manage government policy implementation
+D|Maintain relationships with government agencies
+D|Estimate duration of work
+S|Make sure that systems and money are in place to control security of staff, premises and official information
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold public service standards, law and audit opinions as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Ask for independent evidence of quality and act on weak results
+V|Judge performance on programme targets met in the year, and correct course early
+V|Set targets for public services, national programmes and official advice and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+C|Challenge the plan for approved votes, staffing and programme spending and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Protect the organization's assets, cash and reserves
+E|Remove duplicated approvals and slow decisions between offices that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with ministers, public servants and citizens
+P|Make it normal practice to serve every citizen equally, without favour
+P|Shape a culture of respect, inclusion and high standards
+N|Set the direction for sustainable growth, with attention to the footprint of public buildings, vehicles and programmes
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Answer openly to owners, regulators and the public
+L|Represent the organization to ministers, public servants and citizens
+L|Test the strategy against changes in markets, technology and society
+L|Decide on major risks, investments and changes in structure
+K|Programme targets met in the year
+K|Serious incidents and breaches: none
+K|Leadership succession and staff engagement
+=1112-012|SNR|PUBL|1112-010;1112-011|1112-002|1112-008;1112-005;1120-005
+O|To head the administration of a county or municipality, with integrity, openness and respect for the law.
+D|Coordinate departments of the county or municipality
+D|Keep records of the executive and carry its decisions through
+D|Oversee public service rules across departments
+D|Plan medium to long term objectives
+D|Estimate duration of work
+D|Maintain relationships with government agencies
+S|Make sure that systems and money are in place to control security of staff, premises and official information
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Uphold public service standards, law and audit opinions as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Make sure that promises to customers and the public can be kept
+V|Judge performance on programme targets met in the year, and correct course early
+V|Set targets for public services, national programmes and official advice and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+C|Challenge the plan for approved votes, staffing and programme spending and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Allocate money to the activities with the best long-term value
+E|Remove duplicated approvals and slow decisions between offices that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with ministers, public servants and citizens
+P|Make it normal practice to serve every citizen equally, without favour
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to the footprint of public buildings, vehicles and programmes
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Answer openly to owners, regulators and the public
+L|Define vision and strategy for public services, national programmes and official advice
+L|Test the strategy against changes in markets, technology and society
+L|Represent the organization to ministers, public servants and citizens
+K|Programme targets met in the year
+K|Serious incidents and breaches: none
+K|Leadership succession and staff engagement
+=1112-013|EXC|PUBL|~Minister or cabinet|1112-007;1112-006;1112-009|1349-025;1112-002;1112-008
+O|To lead a national or regional police service, so that public trust, safety and shared resources are protected.
+D|Set policing priorities and deploy commands
+D|Oversee discipline, complaints and use of force
+D|Report crime and safety results to government
+D|Maintain operational communications
+D|Undertake inspections
+D|Set organisational policies
+S|Make sure that systems and money are in place to control security of staff, premises and official information
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Uphold public service standards, law and audit opinions as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Ask for independent evidence of quality and act on weak results
+V|Set targets for public services, national programmes and official advice and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on programme targets met in the year, and correct course early
+C|Challenge the plan for approved votes, staffing and programme spending and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Expect a clear business case and a review after each major investment
+E|Remove duplicated approvals and slow decisions between offices that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Invest in systems, skills and technology that raise productivity
+P|Keep an open dialogue with ministers, public servants and citizens
+P|Make it normal practice to serve every citizen equally, without favour
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to the footprint of public buildings, vehicles and programmes
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Weigh the needs of future generations and communities in major decisions
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Make sure that controls, delegation and reporting lines are clear
+L|Define vision and strategy for public services, national programmes and official advice
+L|Decide on major risks, investments and changes in structure
+L|Represent the organization to ministers, public servants and citizens
+K|Programme targets met in the year
+K|Serious incidents and breaches: none
+K|Leadership succession and staff engagement
+=1112-014|GOV|PUBL|~Citizens and the law that created the office|1113-001;1111-007;1113-002|~No direct reports, oversees through the council, house or board
+O|To organize and oversee public elections, with integrity, openness and respect for the law.
+D|Register voters, parties and candidates
+D|Plan polling stations, materials and staff
+D|Announce verified results and settle election complaints
+D|Conduct public presentations
+D|Manage major incidents
+D|Maintain operational communications
+S|Make sure that systems and money are in place to control security of staff, premises and official information
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Review serious incidents in person and remove their causes across the organization
+Q|Uphold public service standards, law and audit opinions as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Make sure that promises to customers and the public can be kept
+V|Judge performance on programme targets met in the year, and correct course early
+V|Set targets for public services, national programmes and official advice and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+C|Challenge the plan for approved votes, staffing and programme spending and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Allocate money to the activities with the best long-term value
+E|Remove duplicated approvals and slow decisions between offices that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with ministers, public servants and citizens
+P|Make it normal practice to serve every citizen equally, without favour
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to the footprint of public buildings, vehicles and programmes
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Weigh the needs of future generations and communities in major decisions
+G|Make sure that controls, delegation and reporting lines are clear
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Lead by example in ethics, transparency and the law
+L|Define vision and strategy for public services, national programmes and official advice
+L|Test the strategy against changes in markets, technology and society
+L|Represent the organization to ministers, public servants and citizens
+K|Programme targets met in the year
+K|Trust and satisfaction of ministers, public servants and citizens
+K|Long-term financial strength and return on investment
+=1113-001|GOV|PUBL|~Customary council and community|1113-002;1113-004;1113-003|~No direct reports, oversees through the council, house or board
+O|To lead a community under custom and settle local matters, so that public trust, safety and shared resources are protected.
+D|Settle family, land and boundary disputes by custom
+D|Call and chair community meetings
+D|Represent the community before government
+S|Make sure that systems and money are in place to control conflict between families and unsafe gatherings
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Review serious incidents in person and remove their causes across the organization
+Q|Uphold custom, fairness and the law of the land as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Make sure that promises to customers and the public can be kept
+V|Judge performance on disputes settled without further conflict, and correct course early
+V|Match capacity and investment to long-term demand
+V|Set targets for settled disputes and fair use of shared land and review progress with the leadership team
+C|Challenge the plan for community contributions and shared resources and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Expect a clear business case and a review after each major investment
+E|Remove long unresolved disputes and unclear boundaries that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with elders, families and local authorities
+P|Make it normal practice to serve every citizen equally, without favour
+P|Build a capable leadership team and plan succession
+N|Set the direction for sustainable growth, with attention to grazing land, forests and water sources
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Make sure that controls, delegation and reporting lines are clear
+L|Represent the organization to elders, families and local authorities
+L|Test the strategy against changes in markets, technology and society
+L|Define vision and strategy for settled disputes and fair use of shared land
+K|Disputes settled without further conflict
+K|Long-term financial strength and return on investment
+K|Serious incidents and breaches: none
+=1113-002|GOV|PUBL|~Customary council and community|1113-004;1113-001;1111-007|~No direct reports, oversees through the council, house or board
+O|To represent a village, keep order and allocate shared resources, so that public trust, safety and shared resources are protected.
+D|Allocate shared land and water fairly
+D|Keep a list of households and newcomers
+D|Mobilize the village for shared work
+S|Make sure that systems and money are in place to control conflict between families and unsafe gatherings
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Uphold custom, fairness and the law of the land as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Make sure that promises to customers and the public can be kept
+V|Set targets for settled disputes and fair use of shared land and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on disputes settled without further conflict, and correct course early
+C|Challenge the plan for community contributions and shared resources and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Allocate money to the activities with the best long-term value
+E|Remove long unresolved disputes and unclear boundaries that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with elders, families and local authorities
+P|Make it normal practice to serve every citizen equally, without favour
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to grazing land, forests and water sources
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Weigh the needs of future generations and communities in major decisions
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Make sure that controls, delegation and reporting lines are clear
+L|Represent the organization to elders, families and local authorities
+L|Define vision and strategy for settled disputes and fair use of shared land
+L|Test the strategy against changes in markets, technology and society
+K|Disputes settled without further conflict
+K|Trust and satisfaction of elders, families and local authorities
+K|Long-term financial strength and return on investment
+=1113-003|GOV|PUBL|~Customary council and community|1113-001;1113-002;1113-004|~No direct reports, oversees through the council, house or board
+O|To hold a hereditary customary office over a people or area, so that public trust, safety and shared resources are protected.
+D|Preside over ceremonies and customary courts
+D|Appoint and guide lesser chiefs
+D|Protect the heritage and unity of the people
+S|Make sure that systems and money are in place to control conflict between families and unsafe gatherings
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Review serious incidents in person and remove their causes across the organization
+Q|Uphold custom, fairness and the law of the land as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Make sure that promises to customers and the public can be kept
+V|Judge performance on disputes settled without further conflict, and correct course early
+V|Match capacity and investment to long-term demand
+V|Set targets for settled disputes and fair use of shared land and review progress with the leadership team
+C|Challenge the plan for community contributions and shared resources and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Expect a clear business case and a review after each major investment
+E|Remove long unresolved disputes and unclear boundaries that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with elders, families and local authorities
+P|Make it normal practice to serve every citizen equally, without favour
+P|Build a capable leadership team and plan succession
+N|Set the direction for sustainable growth, with attention to grazing land, forests and water sources
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Weigh the needs of future generations and communities in major decisions
+G|Answer openly to owners, regulators and the public
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Make sure that controls, delegation and reporting lines are clear
+L|Define vision and strategy for settled disputes and fair use of shared land
+L|Decide on major risks, investments and changes in structure
+L|Test the strategy against changes in markets, technology and society
+K|Disputes settled without further conflict
+K|Long-term financial strength and return on investment
+K|Serious incidents and breaches: none
+=1113-004|GOV|PUBL|~Customary council and community|1113-001;1113-002;1111-007|~No direct reports, oversees through the council, house or board
+O|To advise on custom, land and family disputes, in the lasting interest of the people served.
+D|Advise the chief on custom and precedent
+D|Hear family and land disputes with other elders
+D|Teach customs to younger members
+S|Make sure that systems and money are in place to control conflict between families and unsafe gatherings
+S|Make it normal practice to protect the public and colleagues in crowded or hostile situations
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold custom, fairness and the law of the land as the measure of good performance
+Q|Make it normal practice to decide on facts and law, and give reasons in writing
+Q|Ask for independent evidence of quality and act on weak results
+V|Set targets for settled disputes and fair use of shared land and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on disputes settled without further conflict, and correct course early
+C|Challenge the plan for community contributions and shared resources and approve only what can be justified
+C|Make it normal practice to treat public money as money held in trust
+C|Protect the organization's assets, cash and reserves
+E|Remove long unresolved disputes and unclear boundaries that single departments cannot solve
+E|Make it normal practice to remove steps that make citizens return for the same matter
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with elders, families and local authorities
+P|Make it normal practice to serve every citizen equally, without favour
+P|Shape a culture of respect, inclusion and high standards
+N|Set the direction for sustainable growth, with attention to grazing land, forests and water sources
+N|Make it normal practice to apply environmental rules firmly and fairly
+N|Report honestly on environmental and social results
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to refuse bribes and declare every gift and interest
+G|Answer openly to owners, regulators and the public
+L|Represent the organization to elders, families and local authorities
+L|Define vision and strategy for settled disputes and fair use of shared land
+L|Test the strategy against changes in markets, technology and society
+K|Disputes settled without further conflict
+K|Long-term financial strength and return on investment
+K|Serious incidents and breaches: none
+=1114-001|MGT|SOCI|1344-004;1114-003|1114-005;1344-005|~The team assigned to the area
+O|To represent and act on behalf of special-interest groups such as trade unions, employer organisations, trade and industry associations, sports associations and humanitarian organisations, in line with strategy, budget and the law.
+D|Replace and speak for the members of special-interest groups in negotiations about policies, safety and working conditions
+D|Replace and speak for the members in negotiations with management about workplace topics and represent the union at conferences and negotiations
+D|Act as representative of the institution, company or organisation to the outside world
+D|Keep updated on the political landscape
+D|Communicate professionally and present a positive image while exchanging with media or potential sponsors
+D|Examine social, economic or political aspects in order to deliver a report or briefing
+D|Speak in public and interact with those present
+S|Consult, negotiate and agree on potential risks, measures and safety procedures with third parties
+S|Own the safety plan of the area and its controls for public events, travel and threats to staff
+S|Support teams to act at once on signs of abuse, neglect or danger
+Q|Set and review standards for the area: the constitution of the organization and member mandates
+Q|Support teams to review with the person whether the support really helps
+Q|Make quality a condition for every release, hand-over and payment
+V|Deliver member services, agreements and campaigns in full and on time
+V|Turn yearly targets into monthly, weekly and daily plans that every team understands
+V|Balance capacity, workload and stock against real demand
+C|Plan, monitor, report on the budget and prepare set production budgets
+C|Prepare and control the budget for member fees, grants and campaign spending
+C|Expect teams to direct limited funds to those with the greatest need
+E|Set improvement goals to cut low attendance and repeated campaigns
+E|Require teams to share assessments between agencies, with consent, to avoid repetition
+E|Simplify steps, approvals and handovers around representing union members
+P|Present the results of the company, answer questions in regards to the organisation, and receive guidelines on the future perspectives and plans for the company
+P|Carry out assessment and recruitment of members
+P|Build strong working relations with members, partner bodies and authorities
+P|Support teams to build on people's strengths and respect their culture and beliefs
+N|Set and follow environmental targets, with attention to event waste, travel and printed material
+N|Require teams to encourage clean water, shared resources and care for common places
+N|Include energy, water, waste and community effects in decisions on purchases, layout and methods
+G|Identify policy breach
+G|Separate duties and apply approval limits in buying, payment and release
+G|Expect teams to record concerns factually and protect the person's privacy
+L|Oversee that members pay their fees and that they get information about union or organisation activities
+L|Set the direction and priorities for member services, agreements and campaigns
+L|Advise senior management on needs, options and consequences of communicating with media
+L|Stay informed on public relations, good governance and communication principles
+K|Members served and agreements reached
+K|Complaints and audit findings closed
+K|Spending against budget and savings confirmed
+=1114-002|EXC|SOCI|~Elected board and general meeting of members|1114-004;1112-009;1114-003|1114-001;1114-005
+O|To lead a union and negotiate for its members, with integrity, openness and respect for the law.
+D|Negotiate pay and working conditions
+D|Represent members in disputes
+D|Organize elections, meetings and industrial action within the law
+D|Represent union members
+D|Represent the organisation
+D|Deal with pressure from unexpected circumstances
+S|Make sure that systems and money are in place to control public events, travel and threats to staff
+S|Make it normal practice to act at once on signs of abuse, neglect or danger
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Uphold the constitution of the organization and member mandates as the measure of good performance
+Q|Make it normal practice to review with the person whether the support really helps
+Q|Ask for independent evidence of quality and act on weak results
+V|Judge performance on members served and agreements reached, and correct course early
+V|Match capacity and investment to long-term demand
+V|Set targets for member services, agreements and campaigns and review progress with the leadership team
+C|Challenge the plan for member fees, grants and campaign spending and approve only what can be justified
+C|Make it normal practice to direct limited funds to those with the greatest need
+C|Protect the organization's assets, cash and reserves
+E|Remove low attendance and repeated campaigns that single departments cannot solve
+E|Make it normal practice to share assessments between agencies, with consent, to avoid repetition
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with members, partner bodies and authorities
+P|Make it normal practice to build on people's strengths and respect their culture and beliefs
+P|Shape a culture of respect, inclusion and high standards
+N|Set the direction for sustainable growth, with attention to event waste, travel and printed material
+N|Make it normal practice to encourage clean water, shared resources and care for common places
+N|Weigh the needs of future generations and communities in major decisions
+G|Answer openly to owners, regulators and the public
+G|Make it normal practice to record concerns factually and protect the person's privacy
+G|Make sure that controls, delegation and reporting lines are clear
+L|Define vision and strategy for member services, agreements and campaigns
+L|Represent the organization to members, partner bodies and authorities
+L|Decide on major risks, investments and changes in structure
+K|Members served and agreements reached
+K|Long-term financial strength and return on investment
+K|Serious incidents and breaches: none
+=1114-003|EXC|SOCI|~Elected board and general meeting of members|1114-002;1114-004|1344-004;1114-005;1344-005;1114-001
+O|To lead a charity, foundation or non-governmental organization, with integrity, openness and respect for the law.
+D|Lead programmes that serve the charity's purpose
+D|Raise funds and report to donors
+D|Answer to the board for results and accounts
+S|Make sure that systems and money are in place to control public events, travel and threats to staff
+S|Make it normal practice to act at once on signs of abuse, neglect or danger
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold the constitution of the organization and member mandates as the measure of good performance
+Q|Make it normal practice to review with the person whether the support really helps
+Q|Make sure that promises to customers and the public can be kept
+V|Set targets for member services, agreements and campaigns and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on members served and agreements reached, and correct course early
+C|Challenge the plan for member fees, grants and campaign spending and approve only what can be justified
+C|Make it normal practice to direct limited funds to those with the greatest need
+C|Protect the organization's assets, cash and reserves
+E|Remove low attendance and repeated campaigns that single departments cannot solve
+E|Make it normal practice to share assessments between agencies, with consent, to avoid repetition
+E|Invest in systems, skills and technology that raise productivity
+P|Keep an open dialogue with members, partner bodies and authorities
+P|Make it normal practice to build on people's strengths and respect their culture and beliefs
+P|Shape a culture of respect, inclusion and high standards
+N|Set the direction for sustainable growth, with attention to event waste, travel and printed material
+N|Make it normal practice to encourage clean water, shared resources and care for common places
+N|Report honestly on environmental and social results
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to record concerns factually and protect the person's privacy
+G|Answer openly to owners, regulators and the public
+L|Represent the organization to members, partner bodies and authorities
+L|Test the strategy against changes in markets, technology and society
+L|Define vision and strategy for member services, agreements and campaigns
+K|Members served and agreements reached
+K|Long-term financial strength and return on investment
+K|Serious incidents and breaches: none
+=1114-004|EXC|SOCI|~Elected board and general meeting of members|1114-002;1114-003|1114-001;1114-005
+O|To lead an association that represents businesses, so that public trust, safety and shared resources are protected.
+D|Speak for member companies on law and policy
+D|Organize member services, training and events
+D|Prepare positions for collective bargaining
+D|Represent union members
+D|Represent the organisation
+D|Identify policy breach
+S|Make sure that systems and money are in place to control public events, travel and threats to staff
+S|Make it normal practice to act at once on signs of abuse, neglect or danger
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Uphold the constitution of the organization and member mandates as the measure of good performance
+Q|Make it normal practice to review with the person whether the support really helps
+Q|Ask for independent evidence of quality and act on weak results
+V|Set targets for member services, agreements and campaigns and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on members served and agreements reached, and correct course early
+C|Challenge the plan for member fees, grants and campaign spending and approve only what can be justified
+C|Make it normal practice to direct limited funds to those with the greatest need
+C|Expect a clear business case and a review after each major investment
+E|Remove low attendance and repeated campaigns that single departments cannot solve
+E|Make it normal practice to share assessments between agencies, with consent, to avoid repetition
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with members, partner bodies and authorities
+P|Make it normal practice to build on people's strengths and respect their culture and beliefs
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to event waste, travel and printed material
+N|Make it normal practice to encourage clean water, shared resources and care for common places
+N|Weigh the needs of future generations and communities in major decisions
+G|Lead by example in ethics, transparency and the law
+G|Make it normal practice to record concerns factually and protect the person's privacy
+G|Make sure that controls, delegation and reporting lines are clear
+L|Define vision and strategy for member services, agreements and campaigns
+L|Test the strategy against changes in markets, technology and society
+L|Decide on major risks, investments and changes in structure
+K|Members served and agreements reached
+K|Trust and satisfaction of members, partner bodies and authorities
+K|Long-term financial strength and return on investment
+=1114-005|MGT|SOCI|1114-003;1344-004|1114-001|~The team assigned to the area
+O|To run the organization and campaigns of a political party, so that member services, agreements and campaigns meet targets for service, cost and safety.
+D|Run party offices, membership and events
+D|Organize election campaigns within the law
+D|Prepare policy positions and candidate lists
+D|Identify policy breach
+D|Manage government policy implementation
+D|Perform public relations
+S|Own the safety plan of the area and its controls for public events, travel and threats to staff
+S|Expect teams to act at once on signs of abuse, neglect or danger
+S|Provide the people, equipment and time needed to work safely
+Q|Set and review standards for the area: the constitution of the organization and member mandates
+Q|Require teams to review with the person whether the support really helps
+Q|Agree quality expectations with customers and suppliers in writing
+V|Review members served and agreements reached with the team and remove obstacles
+V|Deliver member services, agreements and campaigns in full and on time
+V|Balance capacity, workload and stock against real demand
+C|Prepare and control the budget for member fees, grants and campaign spending
+C|Support teams to direct limited funds to those with the greatest need
+C|Build a yearly savings plan and confirm the results with finance
+E|Set improvement goals to cut low attendance and repeated campaigns
+E|Require teams to share assessments between agencies, with consent, to avoid repetition
+E|Simplify steps, approvals and handovers around organizing election campaigns within the law
+P|Build strong working relations with members, partner bodies and authorities
+P|Require teams to build on people's strengths and respect their culture and beliefs
+P|Select, develop and keep capable people, with a successor in view for each key post
+N|Set and follow environmental targets, with attention to event waste, travel and printed material
+N|Support teams to encourage clean water, shared resources and care for common places
+N|Prefer suppliers and equipment with a lower life-cycle impact
+G|Separate duties and apply approval limits in buying, payment and release
+G|Expect teams to record concerns factually and protect the person's privacy
+G|Close audit findings on time and prevent their return
+L|Set the direction and priorities for member services, agreements and campaigns
+L|Advise senior management on needs, options and consequences of running party offices, membership and events
+L|Prepare the area for growth, new technology and disruption
+K|Members served and agreements reached
+K|Staff engagement and turnover
+K|Complaints and audit findings closed
+=1114-006|GOV|SOCI|~General meeting of members or shareholders|~Others who hold the same office or do the same work nearby|~No direct reports, oversees through the council, house or board
+O|To lead the elected board of a cooperative, so that public trust, safety and shared resources are protected.
+D|Chair board and general meetings of members
+D|Oversee the manager, loans and share of surplus
+D|Protect member interests in contracts and audits
+D|Deal with pressure from unexpected circumstances
+D|Represent the organisation
+D|Perform public relations
+S|Make sure that systems and money are in place to control public events, travel and threats to staff
+S|Make it normal practice to act at once on signs of abuse, neglect or danger
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold the constitution of the organization and member mandates as the measure of good performance
+Q|Make it normal practice to review with the person whether the support really helps
+Q|Make sure that promises to customers and the public can be kept
+V|Set targets for member services, agreements and campaigns and review progress with the leadership team
+V|Judge performance on members served and agreements reached, and correct course early
+V|Match capacity and investment to long-term demand
+C|Challenge the plan for member fees, grants and campaign spending and approve only what can be justified
+C|Make it normal practice to direct limited funds to those with the greatest need
+C|Expect a clear business case and a review after each major investment
+E|Remove low attendance and repeated campaigns that single departments cannot solve
+E|Make it normal practice to share assessments between agencies, with consent, to avoid repetition
+E|Invest in systems, skills and technology that raise productivity
+P|Keep an open dialogue with members, partner bodies and authorities
+P|Make it normal practice to build on people's strengths and respect their culture and beliefs
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to event waste, travel and printed material
+N|Make it normal practice to encourage clean water, shared resources and care for common places
+N|Weigh the needs of future generations and communities in major decisions
+G|Answer openly to owners, regulators and the public
+G|Make it normal practice to record concerns factually and protect the person's privacy
+G|Make sure that controls, delegation and reporting lines are clear
+L|Define vision and strategy for member services, agreements and campaigns
+L|Test the strategy against changes in markets, technology and society
+L|Decide on major risks, investments and changes in structure
+K|Members served and agreements reached
+K|Long-term financial strength and return on investment
+K|Serious incidents and breaches: none
+=1120-001|MGT|AGRI|1219-017;1120-007|1120-005|5164-015;5164-013;2250-004;2250-003;3240-007
+O|To coordinate and plan all activities of a zoo, and be accountable for people, cost, quality and results of the area.
+D|Oversee all aspects of animal management
+D|Work effectively with animal-related organisations
+D|Respond to visitors complaints, in a correct and polite manner, offering a solution when possible and taking action when necessary
+D|Manage zoo staff, including zoo keeping staff at all levels and/or veterinarians and/or educators and/or horticulturalists
+D|Develop visitor engagement strategies
+D|Read and process the reports of zookeepers and other zoological professionals, and compile the information for zoo records
+D|Perform project management
+S|Own the safety plan of the area and its controls for serious incidents, crises and unsafe operations
+S|Require teams to follow label instructions for sprays and keep people out of treated areas
+S|Review incidents and inspections each month and close actions on time
+Q|Set and review standards for the area: governance codes, board policy and audited results
+Q|Require teams to keep produce clean, graded and traceable to field or herd
+Q|Act on complaints, audits and trends, not only on single errors
+V|Organise zoological exhibitions and the display of live animals and zoological collections
+V|Review growth, profit and service targets met with the team and remove obstacles
+V|Deliver the strategy, results and long-term value of the organization in full and on time
+C|Plan, monitor, report on the budget and prepare set production budgets
+C|Prepare and control the budget for capital, operating budgets and debt
+C|Expect teams to match inputs to soil, crop and animal needs
+E|Set improvement goals to cut slow decisions, overlapping units and idle capital
+E|Support teams to do each task in its season and repair equipment before the peak
+E|Simplify steps, approvals and handovers around managing zoo staff
+P|Plan the working schedule of a group of people in order to meet all time and quality requirements
+P|Build strong working relations with the board, investors, staff and regulators
+P|Require teams to share work and knowledge fairly with workers, family and neighbours
+N|Set and follow environmental targets, with attention to emissions, resource use and social impact across the organization
+N|Expect teams to build soil health and protect water, trees and pollinators
+N|Include energy, water, waste and community effects in decisions on purchases, layout and methods
+G|Keep the area compliant with law, standards and internal policy
+G|Require teams to record treatments, withdrawal periods and sales
+G|Close audit findings on time and prevent their return
+L|Implement a strategy for the development and transformation of the company
+L|Apply generation and effective application of business insights and possible opportunities, in order to achieve competitive business advantage on a long-term basis
+L|Set the direction and priorities for the strategy, results and long-term value of the organization
+L|Advise senior management on needs, options and consequences of working effectively with animal-related organisations
+L|Stay informed on zoo exhibit design, zoo regulations and zoo community
+K|Growth, profit and service targets met
+K|Spending against budget and savings confirmed
+K|Injury rate and actions closed on time
+=1120-002|EXC|GOVN|1120-009;~Board of directors|1120-004;1120-007;1120-008|1120-004;1211-007;1212-007;1330-004;1349-030
+O|To hold the highest ranking in a pyramidal corporate structure, so that the organization stays trusted, sound and ready for the future.
+D|Listen to the perspectives, interests, and vision of the owners of the company in order to translate those guidelines into pragmatic business actions and plans
+D|Shape corporate culture
+D|Lead managers of company departments
+D|Negotiate, revise, and sign mercantile and business documents such as contracts, business agreements, deeds, purchases and wills, and bills of exchange
+D|Integrate ambition and visionary plans in both the planning and the day-to-day operations in order to set goals for the company to strive for
+D|Adopt and assume the responsibility that entails running a business, prioritising the interest of its owners, the societal expectation, and the welfare of employees
+D|Plan, write and collaborate in the implement business plans
+S|Make sure that systems and money are in place to control serious incidents, crises and unsafe operations
+S|Review safety and wellbeing results at every leadership meeting
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Define organisational standards
+Q|Uphold governance codes, board policy and audited results as the measure of good performance
+Q|Ask customers directly how the organization performs, and act on the answers
+V|Schedule long term objectives and immediate to short term objectives through effective medium-term planning and reconciliation processes
+V|Judge performance on growth, profit and service targets met, and correct course early
+V|Match capacity and investment to long-term demand
+C|Develop revenue generation strategies
+C|Challenge the plan for capital, operating budgets and debt and approve only what can be justified
+C|Protect cash flow, margins and return on invested capital
+E|Analyse business plans
+E|Remove slow decisions, overlapping units and idle capital that single departments cannot solve
+E|Remove layers, reports and meetings that add no value
+P|Study the profiles of collaborators and decide the best place for directors and collaborators following an strategic mindset and serving to the goals of the company
+P|Keep an open dialogue with the board, investors, staff and regulators
+P|Set the tone for respect and fair treatment by personal example
+N|Set the direction for sustainable growth, with attention to emissions, resource use and social impact across the organization
+N|Tie part of leadership goals to energy, waste and community results
+N|Weigh the needs of future generations and communities in major decisions
+G|Develop organisational policies
+G|Make sure that controls, delegation and reporting lines are clear
+G|Keep board papers, delegations and decisions complete and open to review
+L|Negotiate compromises with stakeholders and strive to reach the most beneficial agreements for the company
+L|Make strategic business decisions
+L|Define vision and strategy for the strategy, results and long-term value of the organization
+L|Test the strategy against changes in markets, technology and society
+L|Stay informed on marketing management, business process modelling and financial statements
+K|Growth, profit and service targets met
+K|Serious incidents and breaches: none
+K|Leadership succession and staff engagement
+=1120-003|EXC|TRAN|1120-002;1120-007|1120-004;1120-008;1330-004;1211-007|1324-001;1324-095;1120-012;1120-001
+O|To lead a group of airport directors who are responsible for all areas of the airport, creating lasting value for owners, staff and society.
+D|Direct the work of consulting architects, engineers and related subcontractors
+D|Compose and keep up-to-date airport certification manuals
+D|Assess the day-to-day service quality delivered by the different departments of an air transport operator to its customers
+D|Compose a master plan for the long term development of an airport
+D|Support and assist various types of airport customers
+D|Prepare annual airport budget, taking into account factors such as fuel supplies, facilities maintenance, and communications
+D|Deal with people in a sensitive and tactful way
+S|Design and execute the plan to ensure full implementation of emergency procedures during any crisis or disaster situations
+S|Make sure that systems and money are in place to control serious incidents, crises and unsafe operations
+S|Make it normal practice to rest enough, stay sober and never use a phone while in control
+Q|Uphold governance codes, board policy and audited results as the measure of good performance
+Q|Make it normal practice to protect passengers and cargo from harm and damage
+Q|Make sure that promises to customers and the public can be kept
+V|Set targets for the strategy, results and long-term value of the organization and review progress with the leadership team
+V|Judge performance on growth, profit and service targets met, and correct course early
+V|Match capacity and investment to long-term demand
+C|Challenge the plan for capital, operating budgets and debt and approve only what can be justified
+C|Make it normal practice to save fuel, tyres and brakes through smooth operation
+C|Protect the organization's assets, cash and reserves
+E|Carry out improvement procedures in airport operations based on an understanding of the needs of an airport
+E|Remove slow decisions, overlapping units and idle capital that single departments cannot solve
+E|Make it normal practice to use the best route and reduce waiting time
+P|Interact with airport stakeholders
+P|Supervise airport staff during operational and maintenance activities such as aeroplane refuelling, flight communications, runway maintenance, etc.
+P|Keep an open dialogue with the board, investors, staff and regulators
+P|Make it normal practice to be courteous to passengers, crew and other road, rail, sea or air users
+N|Coordinate airport environmental policies
+N|Set the direction for sustainable growth, with attention to emissions, resource use and social impact across the organization
+N|Make it normal practice to avoid idling and report smoke, leaks and spills
+G|Compose comprehensive reports on airport security incidents, such as the detaining od unruly travellers, confiscation of luggage items, or damaging of airport property
+G|Compose work-related reports that support effective relationship management and a high standard of documentation and record keeping
+G|Answer openly to owners, regulators and the public
+G|Make it normal practice to carry valid licences and complete trip, load and defect records
+L|Develop proposals and take appropriate decisions taking into account economic criteria
+L|Represent the organization to the board, investors, staff and regulators
+L|Test the strategy against changes in markets, technology and society
+L|Stay informed on airport lighting equipment, airport electrical systems and airport operating environment
+K|Growth, profit and service targets met
+K|Long-term financial strength and return on investment
+K|Serious incidents and breaches: none
+=1120-004|EXC|GOVN|1120-002;1120-007|1120-008;1120-003;1330-004;1211-007|1219-017;1324-086;1324-094;1322-001
+O|To ensure that the daily operations of the company run smoothly, so that the organization stays trusted, sound and ready for the future.
+D|Collaborate in company's daily operations
+D|Lead managers of company departments
+D|Negotiate, revise, and sign mercantile and business documents such as contracts, business agreements, deeds, purchases and wills, and bills of exchange
+D|Comply with legislation in the daily operations of a company
+D|Evaluate the performance and results of managers and employees considering their efficiency and effectivity at work
+D|Integrate strategic foundation in daily performance
+D|Establish collaborative relations
+S|Make sure that systems and money are in place to control serious incidents, crises and unsafe operations
+S|Review safety and wellbeing results at every leadership meeting
+S|Review serious incidents in person and remove their causes across the organization
+Q|Uphold governance codes, board policy and audited results as the measure of good performance
+Q|Ask customers directly how the organization performs, and act on the answers
+Q|Ask for independent evidence of quality and act on weak results
+V|Schedule long term objectives and immediate to short term objectives through effective medium-term planning and reconciliation processes
+V|Set targets for the strategy, results and long-term value of the organization and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+C|Read, understand, and interpret the key lines and indicators in financial statements
+C|Challenge the plan for capital, operating budgets and debt and approve only what can be justified
+C|Protect cash flow, margins and return on invested capital
+E|Analyse business plans
+E|Remove slow decisions, overlapping units and idle capital that single departments cannot solve
+E|Remove layers, reports and meetings that add no value
+P|Study the profiles of collaborators and decide the best place for directors and collaborators following an strategic mindset and serving to the goals of the company
+P|Develop professional network
+P|Keep an open dialogue with the board, investors, staff and regulators
+P|Set the tone for respect and fair treatment by personal example
+N|Set the direction for sustainable growth, with attention to emissions, resource use and social impact across the organization
+N|Tie part of leadership goals to energy, waste and community results
+N|Weigh the needs of future generations and communities in major decisions
+G|Answer openly to owners, regulators and the public
+G|Keep board papers, delegations and decisions complete and open to review
+G|Lead by example in ethics, transparency and the law
+L|Negotiate compromises with stakeholders and strive to reach the most beneficial agreements for the company
+L|Make strategic business decisions
+L|Define vision and strategy for the strategy, results and long-term value of the organization
+L|Test the strategy against changes in markets, technology and society
+L|Stay informed on operations management, marketing management and business process modelling
+K|Growth, profit and service targets met
+K|Long-term financial strength and return on investment
+K|Serious incidents and breaches: none
+=1120-005|MGT|PUBL|1112-012;1112-011|1112-008;1120-001|~The team assigned to the area
+O|To supervise the operations of a public employment agency, so that the strategy, results and long-term value of the organization meet targets for service, cost and safety.
+D|Find agreements between employers and potential employees on salary, working conditions and non-statutory benefits
+D|Promote employment policy
+D|Promote gender equality in business contexts
+D|Organise staff assessment
+D|Maintain good relations with representatives of the local scientific, economic and civil society
+D|Oversee the selection, training, performance and motivation of staff
+S|Own the safety plan of the area and its controls for serious incidents, crises and unsafe operations
+S|Support teams to protect the public and colleagues in crowded or hostile situations
+S|Review incidents and inspections each month and close actions on time
+Q|Set and review standards for the area: governance codes, board policy and audited results
+Q|Support teams to decide on facts and law, and give reasons in writing
+Q|Make quality a condition for every release, hand-over and payment
+V|Coordinate operational activities
+V|Review growth, profit and service targets met with the team and remove obstacles
+V|Turn yearly targets into monthly, weekly and daily plans that every team understands
+C|Plan, monitor, report on the budget and prepare set production budgets
+C|Prepare and control the budget for capital, operating budgets and debt
+C|Require teams to treat public money as money held in trust
+E|Set improvement goals to cut slow decisions, overlapping units and idle capital
+E|Support teams to remove steps that make citizens return for the same matter
+E|Simplify steps, approvals and handovers around promoting employment policy
+P|Plan, develop, and implement programs aimed at keeping the satisfaction of the employees in the best levels
+P|Direct and supervise the day-to-day activities of subordinate personnel
+P|Build strong working relations with the board, investors, staff and regulators
+P|Require teams to serve every citizen equally, without favour
+N|Set and follow environmental targets, with attention to emissions, resource use and social impact across the organization
+N|Require teams to apply environmental rules firmly and fairly
+N|Include energy, water, waste and community effects in decisions on purchases, layout and methods
+G|Manage government policy implementation
+G|Separate duties and apply approval limits in buying, payment and release
+G|Support teams to refuse bribes and declare every gift and interest
+L|Apply generation and effective application of business insights and possible opportunities, in order to achieve competitive business advantage on a long-term basis
+L|Set the direction and priorities for the strategy, results and long-term value of the organization
+L|Advise senior management on needs, options and consequences of maintaining relations with local representatives
+L|Stay informed on supervision of persons, labour legislation and employment law
+K|Growth, profit and service targets met
+K|Complaints and audit findings closed
+K|Spending against budget and savings confirmed
+=1120-006|EXC|GOVN|~Lenders, partners and the law, as owner|1120-011;1120-008;1120-002;1330-004|1120-012
+O|To create innovative products or service models to tackle social and environmental challenges, pursuing through their profits a social mission that benefits a wider community or the environment, and be accountable for strategy, risk and results.
+D|Build cross-sector long-term relationships with stakeholders to achieve common goals and address common societal challenges through their joint capabilities
+D|Monitor the practices of organisations and companies with regard to ethics and impact on the larger community
+D|Promote and nurture the efficient spread of plans and business information throughout the organisation by strengthening the channels of communication at its disposal
+D|Adopt and assume the responsibility that entails running a business, prioritising the interest of its owners, the societal expectation, and the welfare of employees
+D|Speak in public and interact with those present
+D|Deliver arguments in favour of something, such as a cause, idea, or policy, to benefit another person
+D|Prepare charts and graphs in order to present data in a visual manner
+S|Make sure that systems and money are in place to control serious incidents, crises and unsafe operations
+S|Review safety and wellbeing results at every leadership meeting
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold governance codes, board policy and audited results as the measure of good performance
+Q|Ask customers directly how the organization performs, and act on the answers
+Q|Ask for independent evidence of quality and act on weak results
+V|Prepare and deliver an understandably constructed sales talk for a product or a service, identifying and using persuasive argumentation
+V|Set targets for the strategy, results and long-term value of the organization and review progress with the leadership team
+V|Judge performance on growth, profit and service targets met, and correct course early
+C|Monitor and control budgets and financial resources providing capable stewardship in company management
+C|Manage financial risk
+C|Challenge the plan for capital, operating budgets and debt and approve only what can be justified
+C|Protect cash flow, margins and return on invested capital
+E|Perform business analysis
+E|Remove slow decisions, overlapping units and idle capital that single departments cannot solve
+E|Remove layers, reports and meetings that add no value
+P|Develop professional network
+P|Keep an open dialogue with the board, investors, staff and regulators
+P|Set the tone for respect and fair treatment by personal example
+N|Monitor environmental impacts and carry out assessments in order to identify and to reduce the organisation's environmental risks while taking costs into account
+N|Set the direction for sustainable growth, with attention to emissions, resource use and social impact across the organization
+N|Tie part of leadership goals to energy, waste and community results
+G|Lead by example in ethics, transparency and the law
+G|Keep board papers, delegations and decisions complete and open to review
+G|Make sure that controls, delegation and reporting lines are clear
+L|Initiate fundraising activities managing the place, teams involved, causes and budgets
+L|Define vision and strategy for the strategy, results and long-term value of the organization
+L|Represent the organization to the board, investors, staff and regulators
+L|Stay informed on social alliances, social innovation and social entrepreneurship
+K|Growth, profit and service targets met
+K|Trust and satisfaction of the board, investors, staff and regulators
+K|Long-term financial strength and return on investment
+=1120-007|EXC|GOVN|1120-009;~Board of directors|1120-008;1120-002;1120-004|1219-017;1211-006;1212-002;1221-013;1349-030
+O|To direct a whole company and answer to its board, so that the organization stays trusted, sound and ready for the future.
+D|Carry out the strategy set by the board
+D|Direct the executive team and allocate capital
+D|Report company performance to the board
+D|Analyse financial performance of a company
+D|Develop company strategies
+D|Lead managers of company departments
+S|Make sure that systems and money are in place to control serious incidents, crises and unsafe operations
+S|Review safety and wellbeing results at every leadership meeting
+S|Set clear expectations for safety and health, and be accountable for results
+Q|Uphold governance codes, board policy and audited results as the measure of good performance
+Q|Ask customers directly how the organization performs, and act on the answers
+Q|Ask for independent evidence of quality and act on weak results
+V|Judge performance on growth, profit and service targets met, and correct course early
+V|Set targets for the strategy, results and long-term value of the organization and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+C|Challenge the plan for capital, operating budgets and debt and approve only what can be justified
+C|Protect cash flow, margins and return on invested capital
+C|Protect the organization's assets, cash and reserves
+E|Remove slow decisions, overlapping units and idle capital that single departments cannot solve
+E|Remove layers, reports and meetings that add no value
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with the board, investors, staff and regulators
+P|Set the tone for respect and fair treatment by personal example
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to emissions, resource use and social impact across the organization
+N|Tie part of leadership goals to energy, waste and community results
+N|Weigh the needs of future generations and communities in major decisions
+G|Make sure that controls, delegation and reporting lines are clear
+G|Keep board papers, delegations and decisions complete and open to review
+G|Answer openly to owners, regulators and the public
+L|Represent the organization to the board, investors, staff and regulators
+L|Test the strategy against changes in markets, technology and society
+L|Decide on major risks, investments and changes in structure
+K|Growth, profit and service targets met
+K|Long-term financial strength and return on investment
+K|Serious incidents and breaches: none
+=1120-008|EXC|GOVN|1120-002;1120-007|1120-004;1120-003;1330-004;1211-007|1321-018;1211-006;1221-006;1212-002
+O|To manage all activities of a company, country or business unit, creating lasting value for owners, staff and society.
+D|Direct all functions of the business unit
+D|Set yearly targets and review them each month
+D|Decide on people, investment and pricing within limits
+D|Lead managers of company departments
+D|Analyse business plans
+D|Collaborate in company's daily operations
+S|Make sure that systems and money are in place to control serious incidents, crises and unsafe operations
+S|Review safety and wellbeing results at every leadership meeting
+S|Review serious incidents in person and remove their causes across the organization
+Q|Uphold governance codes, board policy and audited results as the measure of good performance
+Q|Ask customers directly how the organization performs, and act on the answers
+Q|Make sure that promises to customers and the public can be kept
+V|Set targets for the strategy, results and long-term value of the organization and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+V|Judge performance on growth, profit and service targets met, and correct course early
+C|Challenge the plan for capital, operating budgets and debt and approve only what can be justified
+C|Protect cash flow, margins and return on invested capital
+C|Allocate money to the activities with the best long-term value
+E|Remove slow decisions, overlapping units and idle capital that single departments cannot solve
+E|Remove layers, reports and meetings that add no value
+E|Invest in systems, skills and technology that raise productivity
+P|Keep an open dialogue with the board, investors, staff and regulators
+P|Set the tone for respect and fair treatment by personal example
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to emissions, resource use and social impact across the organization
+N|Tie part of leadership goals to energy, waste and community results
+N|Weigh the needs of future generations and communities in major decisions
+G|Answer openly to owners, regulators and the public
+G|Keep board papers, delegations and decisions complete and open to review
+G|Make sure that controls, delegation and reporting lines are clear
+L|Define vision and strategy for the strategy, results and long-term value of the organization
+L|Represent the organization to the board, investors, staff and regulators
+L|Decide on major risks, investments and changes in structure
+K|Growth, profit and service targets met
+K|Trust and satisfaction of the board, investors, staff and regulators
+K|Long-term financial strength and return on investment
+=1120-009|GOV|GOVN|~General meeting of members or shareholders|1120-010|1120-002;2619-013;1213-016
+O|To lead the board of directors, and be accountable for strategy, risk and results.
+D|Set the agenda of the board and chair its meetings
+D|Lead the appointment and review of the chief executive
+D|Represent shareholders and the board to outside parties
+D|Lead managers of company departments
+D|Establish collaborative relations
+D|Analyse business plans
+S|Make sure that systems and money are in place to control serious incidents, crises and unsafe operations
+S|Review safety and wellbeing results at every leadership meeting
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Uphold governance codes, board policy and audited results as the measure of good performance
+Q|Ask customers directly how the organization performs, and act on the answers
+Q|Make sure that promises to customers and the public can be kept
+V|Judge performance on growth, profit and service targets met, and correct course early
+V|Set targets for the strategy, results and long-term value of the organization and review progress with the leadership team
+V|Match capacity and investment to long-term demand
+C|Challenge the plan for capital, operating budgets and debt and approve only what can be justified
+C|Protect cash flow, margins and return on invested capital
+C|Expect a clear business case and a review after each major investment
+E|Remove slow decisions, overlapping units and idle capital that single departments cannot solve
+E|Remove layers, reports and meetings that add no value
+E|Invest in systems, skills and technology that raise productivity
+P|Keep an open dialogue with the board, investors, staff and regulators
+P|Set the tone for respect and fair treatment by personal example
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to emissions, resource use and social impact across the organization
+N|Tie part of leadership goals to energy, waste and community results
+N|Report honestly on environmental and social results
+G|Answer openly to owners, regulators and the public
+G|Keep board papers, delegations and decisions complete and open to review
+G|Lead by example in ethics, transparency and the law
+L|Represent the organization to the board, investors, staff and regulators
+L|Test the strategy against changes in markets, technology and society
+L|Define vision and strategy for the strategy, results and long-term value of the organization
+K|Growth, profit and service targets met
+K|Leadership succession and staff engagement
+K|Trust and satisfaction of the board, investors, staff and regulators
+=1120-010|GOV|GOVN|~General meeting of members or shareholders|1120-009|1120-002;2619-013;1213-016
+O|To oversee a company from its board without managing it, creating lasting value for owners, staff and society.
+D|Question strategy, risk and performance at board level
+D|Serve on audit, pay or risk committees
+D|Give independent judgement on conflicts of interest
+D|Analyse financial performance of a company
+D|Track key performance indicators
+D|Develop company strategies
+S|Make sure that systems and money are in place to control serious incidents, crises and unsafe operations
+S|Review safety and wellbeing results at every leadership meeting
+S|Review serious incidents in person and remove their causes across the organization
+Q|Uphold governance codes, board policy and audited results as the measure of good performance
+Q|Ask customers directly how the organization performs, and act on the answers
+Q|Make sure that promises to customers and the public can be kept
+V|Judge performance on growth, profit and service targets met, and correct course early
+V|Match capacity and investment to long-term demand
+V|Set targets for the strategy, results and long-term value of the organization and review progress with the leadership team
+C|Challenge the plan for capital, operating budgets and debt and approve only what can be justified
+C|Protect cash flow, margins and return on invested capital
+C|Protect the organization's assets, cash and reserves
+E|Remove slow decisions, overlapping units and idle capital that single departments cannot solve
+E|Remove layers, reports and meetings that add no value
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with the board, investors, staff and regulators
+P|Set the tone for respect and fair treatment by personal example
+P|Speak plainly about results, change and difficult decisions
+N|Set the direction for sustainable growth, with attention to emissions, resource use and social impact across the organization
+N|Tie part of leadership goals to energy, waste and community results
+N|Weigh the needs of future generations and communities in major decisions
+G|Make sure that controls, delegation and reporting lines are clear
+G|Keep board papers, delegations and decisions complete and open to review
+G|Lead by example in ethics, transparency and the law
+L|Represent the organization to the board, investors, staff and regulators
+L|Test the strategy against changes in markets, technology and society
+L|Define vision and strategy for the strategy, results and long-term value of the organization
+K|Growth, profit and service targets met
+K|Leadership succession and staff engagement
+K|Trust and satisfaction of the board, investors, staff and regulators
+=1120-011|EXC|GOVN|~Lenders, partners and the law, as owner|1120-006;1120-008;1120-007;1330-004|5163-004;1120-012
+O|To start, own and direct a business, and be accountable for strategy, risk and results.
+D|Decide what the business sells and to whom
+D|Raise money and manage cash day by day
+D|Hire staff and agree terms with customers and suppliers
+D|Assume responsibility for the management of a business
+D|Perform business analysis
+D|Manage financial risk
+S|Make sure that systems and money are in place to control serious incidents, crises and unsafe operations
+S|Review safety and wellbeing results at every leadership meeting
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Uphold governance codes, board policy and audited results as the measure of good performance
+Q|Ask customers directly how the organization performs, and act on the answers
+Q|Ask for independent evidence of quality and act on weak results
+V|Set targets for the strategy, results and long-term value of the organization and review progress with the leadership team
+V|Judge performance on growth, profit and service targets met, and correct course early
+V|Match capacity and investment to long-term demand
+C|Challenge the plan for capital, operating budgets and debt and approve only what can be justified
+C|Protect cash flow, margins and return on invested capital
+C|Protect the organization's assets, cash and reserves
+E|Remove slow decisions, overlapping units and idle capital that single departments cannot solve
+E|Remove layers, reports and meetings that add no value
+E|Compare results with leading organizations and set the next step
+P|Keep an open dialogue with the board, investors, staff and regulators
+P|Set the tone for respect and fair treatment by personal example
+P|Shape a culture of respect, inclusion and high standards
+N|Set the direction for sustainable growth, with attention to emissions, resource use and social impact across the organization
+N|Tie part of leadership goals to energy, waste and community results
+N|Report honestly on environmental and social results
+G|Make sure that controls, delegation and reporting lines are clear
+G|Keep board papers, delegations and decisions complete and open to review
+G|Lead by example in ethics, transparency and the law
+L|Represent the organization to the board, investors, staff and regulators
+L|Decide on major risks, investments and changes in structure
+L|Define vision and strategy for the strategy, results and long-term value of the organization
+K|Growth, profit and service targets met
+K|Long-term financial strength and return on investment
+K|Serious incidents and breaches: none
+=1120-012|SNR|GOVN|1120-002;1120-007|1349-030;1219-017|3341-007;1219-006;1219-001;2622-001;1213-008
+O|To coordinate the priorities and office of a chief executive, and be accountable for strategy, risk and results.
+D|Set priorities and meetings of the chief executive
+D|Follow decisions through to completion
+D|Prepare briefings and settle matters between departments
+D|Make strategic business decisions
+D|Track key performance indicators
+D|Analyse business plans
+S|Make sure that systems and money are in place to control serious incidents, crises and unsafe operations
+S|Review safety and wellbeing results at every leadership meeting
+S|Hold leaders to account for the wellbeing of staff, contractors and the public
+Q|Uphold governance codes, board policy and audited results as the measure of good performance
+Q|Ask customers directly how the organization performs, and act on the answers
+Q|Make sure that promises to customers and the public can be kept
+V|Set targets for the strategy, results and long-term value of the organization and review progress with the leadership team
+V|Judge performance on growth, profit and service targets met, and correct course early
+V|Match capacity and investment to long-term demand
+C|Challenge the plan for capital, operating budgets and debt and approve only what can be justified
+C|Protect cash flow, margins and return on invested capital
+C|Expect a clear business case and a review after each major investment
+E|Remove slow decisions, overlapping units and idle capital that single departments cannot solve
+E|Remove layers, reports and meetings that add no value
+E|Invest in systems, skills and technology that raise productivity
+P|Keep an open dialogue with the board, investors, staff and regulators
+P|Set the tone for respect and fair treatment by personal example
+P|Build a capable leadership team and plan succession
+N|Set the direction for sustainable growth, with attention to emissions, resource use and social impact across the organization
+N|Tie part of leadership goals to energy, waste and community results
+N|Weigh the needs of future generations and communities in major decisions
+G|Make sure that controls, delegation and reporting lines are clear
+G|Keep board papers, delegations and decisions complete and open to review
+G|Answer openly to owners, regulators and the public
+L|Define vision and strategy for the strategy, results and long-term value of the organization
+L|Test the strategy against changes in markets, technology and society
+L|Represent the organization to the board, investors, staff and regulators
+K|Growth, profit and service targets met
+K|Trust and satisfaction of the board, investors, staff and regulators
+K|Long-term financial strength and return on investment

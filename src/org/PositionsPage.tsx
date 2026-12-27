@@ -12,6 +12,8 @@ import { appConfirm } from '../components/dialogs';
 import { withSodAcknowledgement } from '../lib/sod';
 import RolePicker, { PlaceRow, roleCall, type GroupRow, type Place } from './RolePicker';
 import { EDU } from '../shared/roleCatalog';
+import { ProfileSheet } from './RoleProfile';
+import type { ProfileView } from '../shared/roleProfile';
 
 export interface Position {
     code: string;
@@ -111,7 +113,7 @@ export default function PositionsPage({ canEdit, code }: { canEdit: boolean; cod
                 <Card className='space-y-2 text-sm'>
                     <Detail label='Code' value={current.code} />
                     <Detail label='Job role title' value={current.title} />
-                    <StandsUnder code={current.code} />
+                    <StandsUnder code={current.code} up={reportsTo ? [reportsTo.title] : []} down={children.map((c) => c.title)} />
                     <Detail label='Reports to' value={reportsTo ? `${reportsTo.code} · ${reportsTo.title}` : 'Nobody (top role)'} />
                     <Detail label='Operates at' value={operatingLabel(current.operatingLevel, names)} />
                     <Detail label='Direct reports' value={String(children.length)} />
@@ -206,6 +208,7 @@ export default function PositionsPage({ canEdit, code }: { canEdit: boolean; cod
                 </div>
             )}
             {actionError && <Alert tone='error'>{actionError}</Alert>}
+            {current && canEdit && <Card className='space-y-2 text-sm'><StandsUnder code={current.code} up={current.parentCode ? [byCode.get(current.parentCode)?.title ?? current.parentCode] : []} down={children.map((c) => c.title)} /></Card>}
             {current && canEdit && <RoleVacancyOverview role={current} units={data.scopeNodes ?? []} />}
 
             <p className='px-1 text-xs font-semibold uppercase tracking-wider text-slate-500'>{current ? `Reporting to ${current.title}` : 'Top roles'}</p>
@@ -242,9 +245,10 @@ export default function PositionsPage({ canEdit, code }: { canEdit: boolean; cod
 }
 
 /** The universal roles of a job role, by name. */
-function StandsUnder({ code }: { code: string }) {
+function StandsUnder({ code, up, down }: { code: string; up: string[]; down: string[] }) {
+    const [open, setOpen] = useState<Place | null>(null);
     const { data } = useLoad(() => roleCall<{ jobRoles: Array<{ code: string; places: Place[] }> }>('home'), [code]), l = data?.jobRoles.find((x) => x.code === code)?.places ?? [];
-    return data ? <>{l.length ? l.map((x, i) => <Detail key={x.code} label={i ? 'Also' : 'Universal role'} value={`${x.name}, ${x.subName}`} />) : <Detail label='Universal role' value='Not placed yet' />}</> : null;
+    return data ? <>{l.length ? l.map((x, i) => <Detail key={x.code} label={i ? 'Also' : 'Universal role'} value={`${x.name}, ${x.subName}`} />) : <Detail label='Universal role' value='Not placed yet' />}{l.map((x) => <Button key={x.code} variant='secondary' className='w-full' onClick={() => setOpen(x)}>Objective and responsibilities{l.length > 1 ? `, ${x.name}` : ''}</Button>)}{open && <ProfileSheet code={open.code} title={open.name} ours={{ up, down }} read={(c) => roleCall('profile', { code: c })} onClose={() => setOpen(null)} />}</> : null;
 }
 
 function Detail({ label, value }: { label: string; value: string }) {
@@ -480,7 +484,7 @@ function PositionForm({
                         </>
                     )}
                 </Card>
-                <TextArea id='pos-desc' label='Purpose and responsibilities (optional)' rows={3} maxLength={500} value={description} onChange={(e) => setDescription(e.target.value)} />
+                <TextArea id='pos-desc' label='Purpose and responsibilities (optional)' rows={3} maxLength={500} value={description} onChange={(e) => setDescription(e.target.value)} />{!description.trim() && stands[0] && <Button variant='secondary' onClick={() => void roleCall<{ profile: ProfileView | null }>('profile', { code: stands[0].code }).then((x) => { if (x.profile) setDescription(x.profile.objective.slice(0, 500)); }).catch(() => undefined)}>Use the objective of {stands[0].name}</Button>}
                 <Card className='space-y-3 border border-line bg-panel'>
                     <h3 className='text-base font-semibold text-ink'>Job grade assignment by legal entity</h3>
                     <p className='text-xs text-soft'>Assign this organizational job role to an approved job grade in each legal entity. Employees inherit leave eligibility from the grade for their own primary legal entity. Job grades are prepared and approved under HR → Job Grades. This is not a Security role.</p>

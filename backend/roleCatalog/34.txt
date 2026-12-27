@@ -11,6 +11,7 @@
 3411-011|Paralegal|LEGAL|3||mems|Legal clerk;Legal assistant|Supports lawyers with research and documents.
 3411-012|Private investigator|LEGAL|3||mems|Private detective|Finds facts for private clients.
 3411-013|Process server|LEGAL|3||mems|Court process server|Delivers court documents.
+3411-014|Paralegal trainee|LEGAL|3||mems|Legal clerk trainee|Learns court filing and legal research.
 3412-001|Crisis helpline operator|SOC|3||92df4ee3-bce3-45f6-a693-597df1b96f43|Telephone crisis counselor;Crisis hotline operator;Distress helpline operator;Crisis helpline worker;Telephone crisis support;Distress hotline operator|Crisis helpline operators provide advice and support to distraught callers via the telephone. They have to deal with a diverse range of issues such as abuse, depression and financial problems.
 3412-002|Legal guardian|SOC|3||021663ca-a367-472e-a1f0-6d8ab5b2d860|Department of work and pensions appointee;Foster parent;Welfare guardian;Court-appointed guardian;Financial guardian;Legal parent;Youth legal guardian;Conservator;Intervenor|Legal guardians legally assist and support minor children, mentally disabled persons or incapacitated older adults in their personal life.
 3412-003|Life coach|SOC|3||fc85156e-4f0b-46c4-ba66-a3b17318d932|Life mentor;Life coaches;Personal development counsellor|Life coaches help clients set clear objectives for their personal development and help them achieve their goals and personal vision.

@@ -1,0 +1,1928 @@
+=7411-001|EXE|CONS|3123-012;3122-031|7411-002;7411-004;7411-003;3257-011|9329-005
+O|To fit and repair electrical circuits and wiring systems, with care for safety, quality and cost.
+D|Fix the electrodes deep in the ground, fasten the metal conductors such as copper cables to the walls, and install the lightning conductor on the roof
+D|Test electrical equipment for malfunctions
+D|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields
+D|Test electrical equipment
+D|Install electricity sockets into walls or sub-floor compartments
+D|Prepare wires for installation in a switch
+D|Bind cables or wire together using cable ties, conduit, cable lacing, sleeves, spot ties, cable clamps, or straps
+S|Use safety equipment in construction
+S|Report injuries, near misses and unsafe conditions linked to electric shock, height, drilling and dust
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Ask for clear instructions when wiring rules, insulation test and drawings are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver safe wiring, meters and lighting in the quantity and at the time agreed
+V|Prepare tools and materials early so that installing lightning protection system starts on time
+V|Meet the daily target: installations passing the test first time
+C|Check electrical supplies for damage, moisture, loss or other problems
+C|Use cable, fittings and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent repeat visits and missing materials
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for installing lightning protection system
+P|Work well with owners, site supervisors and inspectors
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with installing electricity sockets when their load is high
+N|Limit environmental impact, with attention to cable offcuts, lamps and energy-saving fittings
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after installing lightning protection system
+G|Maintain records of the progress of the work including time, defects, malfunctions, etc.
+G|Respect private and confidential matters seen at work
+G|Keep site diary, test results and permits up to date
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for installing electricity sockets valid
+W|Keep knowledge current in building systems monitoring technology, electrical testing methods and electrical wiring plans
+K|Installations passing the test first time
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7411-002|EXE|CONS|3123-012;3122-031|7411-004;7411-001;7411-003;2149-037|9329-005
+O|To install and maintain electricity cables and other electrical infrastructure in buildings, serving owners, site supervisors and inspectors reliably and with respect.
+D|Install electricity sockets into walls or sub-floor compartments
+D|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields
+D|Prepare wires for installation in a switch
+D|Join and weave electric and communications cable and trunk lines together
+D|Test procedures in electricity transmission
+D|Check electrical supplies for damage, moisture, loss or other problems
+D|Use precision tools
+S|Use safety equipment in construction
+S|Report injuries, near misses and unsafe conditions linked to electric shock, height, drilling and dust
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Test electronic units using appropriate equipment
+Q|Ask for clear instructions when wiring rules, insulation test and drawings are missing or unclear
+Q|Cover up work only after inspection
+V|Meet the daily target: installations passing the test first time
+V|Prepare tools and materials early so that testing procedures in electricity transmission starts on time
+V|Deliver safe wiring, meters and lighting in the quantity and at the time agreed
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use cable, fittings and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent repeat visits and missing materials
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for testing procedures in electricity transmission
+P|Work well with owners, site supervisors and inspectors
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn installing electrical and electronic equipment
+N|Limit environmental impact, with attention to cable offcuts, lamps and energy-saving fittings
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after testing procedures in electricity transmission
+G|Carry the licences, permits or certificates required for installing electricity sockets
+G|Keep site diary, test results and permits up to date
+G|Record installing electrical and electronic equipment truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for splicing cable valid
+W|Keep knowledge current in building systems monitoring technology, electrical wiring plans and electricity
+K|Installations passing the test first time
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to inspecting electrical supplies
+=7411-003|EXE|CONS|3123-012;3122-031|7411-002;7411-004;7411-001;3257-011|9329-005
+O|To install and maintain electrical infrastructures and domestic machinery in homes and other residential buildings, keeping people safe and the next step of the work supplied.
+D|Install electricity sockets into walls or sub-floor compartments
+D|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields
+D|Connect electrical equipment, such as dishwashers, ovens and refrigerators, to the electricity network and perform electrical bonding to avoid dangerous potential differences
+D|Prepare wires for installation in a switch
+D|Repair household appliances
+D|Check electrical supplies for damage, moisture, loss or other problems
+D|Join and weave electric and communications cable and trunk lines together
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Report injuries, near misses and unsafe conditions linked to electric shock, height, drilling and dust
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Test procedures in electricity transmission
+Q|Ask for clear instructions when wiring rules, insulation test and drawings are missing or unclear
+Q|Cover up work only after inspection
+V|Meet the daily target: installations passing the test first time
+V|Prepare tools and materials early so that installing electrical household appliances starts on time
+V|Deliver safe wiring, meters and lighting in the quantity and at the time agreed
+C|Use cable, fittings and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before installing electrical and electronic equipment
+E|Help to prevent repeat visits and missing materials
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for installing electric switches
+P|Work well with owners, site supervisors and inspectors
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with installing electrical and electronic equipment when their load is high
+N|Limit environmental impact, with attention to cable offcuts, lamps and energy-saving fittings
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after installing electric switches
+G|Respect private and confidential matters seen at work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for installing electrical and electronic equipment
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for installing electrical household appliances valid
+W|Keep knowledge current in electrical household appliances products, building systems monitoring technology and electrical wiring plans
+K|Installations passing the test first time
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7411-004|EXE|CONS|3123-012;3122-031|7411-002;7411-001;7411-003;2149-037|9329-005
+O|To install and maintain electricity cables and other electrical infrastructure in large industrial and commercial buildings, keeping people safe and the next step of the work supplied.
+D|Install electricity sockets into walls or sub-floor compartments
+D|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields
+D|Prepare wires for installation in a switch
+D|Join and weave electric and communications cable and trunk lines together
+D|Check electrical supplies for damage, moisture, loss or other problems
+D|Use precision tools
+D|React to events in time-critical environments
+S|Use safety equipment in construction
+S|Report injuries, near misses and unsafe conditions linked to electric shock, height, drilling and dust
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Test electronic units using appropriate equipment
+Q|Ask for clear instructions when wiring rules, insulation test and drawings are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver safe wiring, meters and lighting in the quantity and at the time agreed
+V|Prepare tools and materials early so that inspecting electrical supplies starts on time
+V|Meet the daily target: installations passing the test first time
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use cable, fittings and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent repeat visits and missing materials
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to using precision tools and try them with the team
+P|Work well with owners, site supervisors and inspectors
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with installing electric switches when their load is high
+N|Limit environmental impact, with attention to cable offcuts, lamps and energy-saving fittings
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after inspecting electrical supplies
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Record installing electrical and electronic equipment truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for splicing cable valid
+W|Keep knowledge current in building systems monitoring technology, electrical wiring plans and electricity
+K|Installations passing the test first time
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7411-005|EXE|CONS|3122-031;3115-007|7411-002;7411-004;7411-001;4321-007|9329-005
+O|To install and maintain electric meter systems in facilities or buildings, with care for safety, quality and cost.
+D|Place an electricity meter connecting the building to the electrical grid
+D|Monitor utility measuring instruments, in order to assess whether the readings are accurate, and to identify damage and need for repairs and maintenance
+D|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields
+D|Use wire hand tools
+D|Use tools to manipulate wire which will be used for electrical purposes, such as wire strippers, crimpers, soldering irons, torque wrenches, and heat guns
+D|Check electrical supplies for damage, moisture, loss or other problems
+S|Report injuries, near misses and unsafe conditions linked to electric shock, height, drilling and dust
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Check tools, workplace and protective equipment before using wire hand tools
+Q|Use equipment to test performance and operation of machinery
+Q|Measure voltage, current, resistance or other electrical characteristics by using electrical measuring equipment such as multimeters, voltmeters, and ammeters
+Q|Check own work against wiring rules, insulation test and drawings
+Q|Cover up work only after inspection
+V|Meet the daily target: installations passing the test first time
+V|Prepare tools and materials early so that identifying faults in utility meters starts on time
+V|Deliver safe wiring, meters and lighting in the quantity and at the time agreed
+C|Use cable, fittings and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before installing electricity meter
+E|Help to prevent repeat visits and missing materials
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to using wire hand tools and try them with the team
+P|Work well with owners, site supervisors and inspectors
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn inspecting electrical supplies
+N|Limit environmental impact, with attention to cable offcuts, lamps and energy-saving fittings
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after installing electrical and electronic equipment
+G|Understand and use technical documentation in the overall technical process
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for installing electricity meter valid
+W|Keep knowledge current in electrical wire accessories, smart grids systems and electrical equipment regulations
+K|Installations passing the test first time
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7411-006|EXE|CONS|3122-031;3123-012|7411-004;7411-001;7119-005;3257-011|9329-005
+O|To set up and dismantle temporary, reliable electrical systems to support events, meeting the needs of customers and colleagues on time.
+D|Take the necessary precautions while providing temporary power distribution independently
+D|Test electrical equipment for malfunctions
+D|Set up sound, light and video equipment on stage before performance event according to specifications
+D|Manage and monitor technical resources stock to ensure that production demands and deadlines can be met at all times
+D|File and organise personal administration documents comprehensively
+D|Organise resources for artistic production
+S|Dismantle sound, light and video equipment after a performance event and store in a safe place
+S|Report injuries, near misses and unsafe conditions linked to electric shock, height, drilling and dust
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Ask for clear instructions when wiring rules, insulation test and drawings are missing or unclear
+Q|Cover up work only after inspection
+Q|Follow the approved method when ensuring safety of mobile electrical systems, and report any deviation
+V|Meet the daily target: installations passing the test first time
+V|Prepare tools and materials early so that assembling performance equipment starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use cable, fittings and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when ensuring safety of mobile electrical systems
+E|Help to prevent repeat visits and missing materials
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to keeping personal administration and try them with the team
+P|Develop professional network
+P|Work well with owners, site supervisors and inspectors
+P|Coordinate with other trades and keep neighbours informed
+N|Limit environmental impact, with attention to cable offcuts, lamps and energy-saving fittings
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after assembling performance equipment
+G|Understand and use technical documentation in the overall technical process
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for ensuring safety of mobile electrical systems valid
+K|Installations passing the test first time
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to assembling performance equipment
+=7411-007|EXE|CONS|3122-031;3115-007|7411-008;7411-001;7411-004;2149-037|9329-005
+O|To install and maintain systems that collect solar energy, with care for safety, quality and cost.
+D|Install concentrated solar power systems
+D|Use solar tube collectors systems to generate and store domestic potable hot water and heating, in order to increase energy performance
+D|Install systems which generate electrical energy through the conversion of light into electric currents, the photovoltaic effect
+D|Install electrical switches designed to switch off automatically in case of an overload or short-circuit
+D|Mount photovoltaic panels
+D|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields
+D|Interpret and understand plans and drawings in manufacturing processes which include representations in two dimensions
+S|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Control the risks of electric shock, height, drilling and dust before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Test procedures in electricity transmission
+Q|Ask for clear instructions when wiring rules, insulation test and drawings are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver safe wiring, meters and lighting in the quantity and at the time agreed
+V|Prepare tools and materials early so that installing circuit breakers starts on time
+V|Meet the daily target: installations passing the test first time
+C|Check electrical supplies for damage, moisture, loss or other problems
+C|Use cable, fittings and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent repeat visits and missing materials
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to mounting photovoltaic panels and try them with the team
+P|Work well with owners, site supervisors and inspectors
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with installing concentrated solar power systems when their load is high
+N|Limit environmental impact, with attention to cable offcuts, lamps and energy-saving fittings
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after installing circuit breakers
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for installing concentrated solar power systems
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for installing photovoltaic systems valid
+W|Keep knowledge current in solar energy, solar products and alternative energy
+K|Installations passing the test first time
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to mounting photovoltaic panels
+=7411-008|EXE|CONS|3122-031;3115-007|7411-007;7411-001;7411-002;2149-037|9329-005
+O|To install solar panels and batteries, with care for safety, quality and cost.
+D|Mount panels, inverters and batteries
+D|Connect, earth and test strings
+D|Explain use and safety to owners
+D|Mount photovoltaic panels
+D|Install concentrated solar power systems
+D|Test procedures in electricity transmission
+S|Report injuries, near misses and unsafe conditions linked to electric shock, height, drilling and dust
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Stop work and report at once when mounting panels, inverters and batteries cannot be done safely
+Q|Ask for clear instructions when wiring rules, insulation test and drawings are missing or unclear
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when mounting panels, inverters and batteries
+V|Deliver safe wiring, meters and lighting in the quantity and at the time agreed
+V|Prepare tools and materials early so that explaining use and safety to owners starts on time
+V|Meet the daily target: installations passing the test first time
+C|Use cable, fittings and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when explaining use and safety to owners
+E|Help to prevent repeat visits and missing materials
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for mounting panels, inverters and batteries
+P|Work well with owners, site supervisors and inspectors
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with mounting panels, inverters and batteries when their load is high
+N|Limit environmental impact, with attention to cable offcuts, lamps and energy-saving fittings
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after mounting panels, inverters and batteries
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Record explaining use and safety to owners truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for explaining use and safety to owners valid
+K|Installations passing the test first time
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7412-001|EXE|MAIN|3122-031;3115-007|7412-002;7412-003;7412-004;4321-007|7412-016;9329-005
+O|To assemble, install, inspect, maintain and repair batteries in motor vehicles, meeting the needs of customers and colleagues on time.
+D|Repair and replace electrical equipment inside vehicles, such as lighting and air conditioning systems
+D|Place electrical circuits and wiring in vehicles such as lighting and voltage gauges
+D|Install batteries in transport equipmentby using hand and power tools
+D|Use appropriate tools, machinery, and equipment to solve problems related to components of the electrical system of vehicles, such as the battery, alternator, or starter
+D|Maintain electrical engines
+D|Operate equipment used for battery testing, such as a soldering iron, a battery tester, or a multimeter
+D|Manufacture batteries using hand tools, power tools or automated machines
+S|Dispose of dangerous materials such as chemical or radioactive substances according to environmental and to health and safety regulations
+S|Report injuries, near misses and unsafe conditions linked to arc flash, stored charge, rotation and acid
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Ask for clear instructions when circuit diagram, insulation test and settings are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+V|Deliver working motors, panels and generators in the quantity and at the time agreed
+V|Prepare tools and materials early so that installing automotive electrical equipment starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when operating battery test equipment
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to repairing vehicle electrical systems and try them with the team
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with repairing vehicle's electrical equipment when their load is high
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after installing transport equipment batteries
+G|Understand and use technical documentation in the overall technical process
+G|Follow work instructions, site rules and the law that applies to the work
+G|Close work orders with cause, time, parts and readings
+W|Train as a backup for a related task
+W|Keep licences and skills for repairing vehicle's electrical equipment valid
+W|Keep knowledge current in battery fluids, battery chemistry and battery components
+K|Electrical breakdowns cleared and test passed
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7412-002|EXE|MAIN|3122-031;3115-007|7412-008;7412-001;7412-011;3122-012|7412-016;9329-005
+O|To install, maintain and repair electrical and electronic systems in motor vehicles such as air conditioning systems, lamps, radios, heating systems, batteries, electrical wiring and alternators, to the agreed standard, quantity and time.
+D|Repair and replace electrical equipment inside vehicles, such as lighting and air conditioning systems
+D|Place electrical circuits and wiring in vehicles such as lighting and voltage gauges
+D|Search for flaws in a vehicle's electric system
+D|Perform diagnostic procedures on vehicle systems
+D|Place electrically operated accessories in vehicles such as batteries which power heating systems, radios and anti-theft systems
+D|Identify mechanical/technical car problems
+D|Use of a variety of specialised tools, instruments and machines, such as presses, drills and grinders
+S|Control the risks of arc flash, stored charge, rotation and acid before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Check tools, workplace and protective equipment before repairing vehicle's electrical equipment
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Ask for clear instructions when circuit diagram, insulation test and settings are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+V|Deliver working motors, panels and generators in the quantity and at the time agreed
+V|Prepare tools and materials early so that carrying out improvised vehicle repairs starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Ask for the right quantity, not more, before installing car electronics
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to repairing vehicle's electrical equipment and try them with the team
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn performing vehicle diagnostic procedures
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after inspecting for faults in the vehicle's electric system
+G|Understand and use technical documentation in the overall technical process
+G|Follow work instructions, site rules and the law that applies to the work
+G|Close work orders with cause, time, parts and readings
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for installing car electronics valid
+W|Keep knowledge current in automotive diagnostic equipment, energy storage systems and vehicle electrical systems
+K|Electrical breakdowns cleared and test passed
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7412-003|EXE|MAIN|3122-031;3115-007|7411-004;7412-002;7412-009;3257-011|7412-016;9329-005
+O|To install, repair and maintain mechanical and electrical components of machinery, tools and equipment, right the first time, with little waste and no harm to people.
+D|Diagnose and detect malfunctions in electromechanical components and systems and remove, replace, or repair these components when necessary
+D|Test electrical equipment for malfunctions
+D|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields
+D|Fit mechanical equipment such as hoists and winches to various types of car chassis
+D|Identify technical problems when operating devices and using digital environments, and solve them
+D|Put together electromechanical equipment and machinery according to specifications
+D|Use precision tools
+S|Comply with electrical safety regulations
+S|Report injuries, near misses and unsafe conditions linked to arc flash, stored charge, rotation and acid
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Calibrate electromechanical system
+Q|Ask for clear instructions when circuit diagram, insulation test and settings are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+V|Meet the daily target: electrical breakdowns cleared and test passed
+V|Prepare tools and materials early so that installing electrical and electronic equipment starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Check electrical supplies for damage, moisture, loss or other problems
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for installing electrical and electronic equipment
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with maintaining electromechanical equipment when their load is high
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after installing electrical and electronic equipment
+G|Respect private and confidential matters seen at work
+G|Close work orders with cause, time, parts and readings
+G|Record assembling electromechanical systems truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for maintaining electrical equipment valid
+W|Keep knowledge current in electrical safety regulations, energy storage systems and electromechanics
+K|Electrical breakdowns cleared and test passed
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7412-004|EXE|MAIN|3122-031;3115-007|7412-007;7412-008;7412-015;3122-012|7412-016;9329-005
+O|To install and maintain geothermal power plants and commercial and residential geothermal heating installations, to the agreed standard, quantity and time.
+D|Test electrical equipment for malfunctions
+D|Respond promptly to clients' emergency calls for repairs and troubleshooting of devices
+D|Ensure the conservation of pipelines by undertaking adequate maintenance of the system and its coating properties
+D|Operate a range of drilling equipment, pneumatic as well as electrical and mechanical
+D|Test electrical equipment
+D|Test procedures in electricity transmission
+S|Control the risks of arc flash, stored charge, rotation and acid before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Check tools, workplace and protective equipment before maintaining electrical equipment
+Q|Test pipeline infrastructure operations
+Q|Ask for clear instructions when circuit diagram, insulation test and settings are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+V|Meet the daily target: electrical breakdowns cleared and test passed
+V|Prepare tools and materials early so that testing electrical equipment starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when preventing pipeline deterioration
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to maintaining electrical equipment and try them with the team
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn preventing pipeline deterioration
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after testing procedures in electricity transmission
+G|Record maintaining electrical equipment truthfully, completely and on the same day
+G|Close work orders with cause, time, parts and readings
+G|Carry the licences, permits or certificates required for operating drilling equipment
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for testing electrical equipment valid
+W|Keep knowledge current in geothermal power generation methods, geothermal power plant operations and geothermal energy systems
+K|Electrical breakdowns cleared and test passed
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7412-005|EXE|MAIN|3122-031;3115-007|7412-008;7412-007;7412-002;4321-007|7412-016;9329-005
+O|To carry out the inspection and maintenance of airports' lighting systems, right the first time, with little waste and no harm to people.
+D|Ensure functionality of airport lighting systems
+D|Supervise routine maintenance tasks for airport lighting systems
+D|Produce operational reports on inspection and intervention of airport lighting systems
+D|Differentiate between airfield lighting
+D|Identify and resolve lighting issues and reduce the risk of lighting failure
+D|Lead inspections
+S|Educate and train team members in the safety procedures relevant to the mission of the team
+S|Report injuries, near misses and unsafe conditions linked to arc flash, stored charge, rotation and acid
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Ask for clear instructions when circuit diagram, insulation test and settings are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+Q|Follow the approved method when ensuring functionality of airport lighting systems, and report any deviation
+V|Meet the daily target: electrical breakdowns cleared and test passed
+V|Prepare tools and materials early so that producing airport lighting system reports starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Ask for the right quantity, not more, before supervising routine maintenance of airport lighting systems
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for differentiating between airfield lighting
+P|Educate and train team members in the quality procedures related to the mission of the team
+P|Work in an aviation team
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after producing airport lighting system reports
+G|Apply airport standards and regulations
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Close work orders with cause, time, parts and readings
+W|Keep licences and skills for leading inspections valid
+W|Learn new tools and methods used in the trade
+W|Keep knowledge current in airport lighting equipment, artificial lighting systems and electrical wiring plans
+K|Electrical breakdowns cleared and test passed
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7412-006|EXE|MAIN|3122-031;3115-007|7412-010;7421-005;7421-001;4321-007|7412-016;9329-005
+O|To use electrical equipment to test resistance or voltage and to identify appliances' malfunctions, to the agreed standard, quantity and time.
+D|Repair household appliances
+D|Connect electrical equipment, such as dishwashers, ovens and refrigerators, to the electricity network and perform electrical bonding to avoid dangerous potential differences
+D|Use diagnostic equipment to measure current, resistance and voltage
+D|Use repair manuals
+D|Inform customers about necessary repairs or replacements, discuss products, services and costs, include accurate technical information
+D|Perform the maintenance on installed equipment on-site
+D|Maintain equipment
+S|Lift heavy weights and apply ergonomic lifting techniques to avoid damaging the body
+S|Control the risks of arc flash, stored charge, rotation and acid before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Remove defective parts and replace them with functioning components
+Q|Check own work against circuit diagram, insulation test and settings
+Q|Test equipment after repair and hand it over with the operator
+V|Deliver working motors, panels and generators in the quantity and at the time agreed
+V|Prepare tools and materials early so that providing customer information related to repairs starts on time
+V|Meet the daily target: electrical breakdowns cleared and test passed
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when using diagnostic tools for electronic repairs
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to repairing household appliances and try them with the team
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn using diagnostic tools for electronic repairs
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after performing maintenance on installed equipment
+G|Keep written records of all repairs and maintenance interventions undertaken, including information on the parts and materials used, etc.
+G|Record repairing household appliances truthfully, completely and on the same day
+G|Close work orders with cause, time, parts and readings
+W|Train as a backup for a related task
+W|Keep licences and skills for using repair manuals valid
+W|Keep knowledge current in electrical household appliances products
+K|Electrical breakdowns cleared and test passed
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7412-007|EXE|MAIN|3122-031;3115-007|7412-013;7412-003;7412-004;3122-012|7412-016;9329-005
+O|To set lifts into a prepared framed hoist-way, serving operators, mechanics and planners reliably and with respect.
+D|Install lift shaft support equipment
+D|Install the lift controller, which processes and transmits lift control signals to the motor, in the machine room at the top of the shaft
+D|Install the lift governor, which controls the movement speed and braking mechanisms of the lift, in the machine room at the top of the shaft
+D|Guide the process where a crane hoists the lift car to the top of the finished shaft and lowers it along the support rails
+D|Install hydraulic systems
+D|Configure the lift controller to make sure the lift operates correctly and efficiently
+D|Install systems and components that use pneumatics to create mechanical movements such as air brakes, pneumatic cylinders, air compressors and other systems
+S|Secure the operation site fixing boundaries, restricting access, placing signs and taking other measures in order to guarantee public and staff safety
+S|Use safety equipment in construction
+S|Control the risks of arc flash, stored charge, rotation and acid before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Test all features of a lift to ensure proper and efficient functioning
+Q|Ask for clear instructions when circuit diagram, insulation test and settings are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+V|Meet the daily target: electrical breakdowns cleared and test passed
+V|Prepare tools and materials early so that programming lift controller starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for programming lift controller
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with guiding lift car installation when their load is high
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after programming lift controller
+G|Record test data
+G|Respect private and confidential matters seen at work
+G|Close work orders with cause, time, parts and readings
+W|Train as a backup for a related task
+W|Keep licences and skills for guiding lift car installation valid
+W|Keep knowledge current in lift safety legislation, lift safety mechanisms and types of lifts
+K|Electrical breakdowns cleared and test passed
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7412-008|EXE|MAIN|3122-031;3115-007|7412-002;7412-011;7421-004;3257-011|7412-016;9329-005
+O|To install, maintain and repair electrical and electronic systems in vessels such as air conditioning systems, lamps, radios, heating systems, batteries, electrical wiring and alternators, serving operators, mechanics and planners reliably and with respect.
+D|Install electrical equipment and accessories such as lighting, gauges and radios in vessels
+D|Install batteries in transport equipmentby using hand and power tools
+D|Install lighting elements in transport equipment according to blueprints and other technical plans
+D|Test electrical equipment
+D|Write records of the repairs and maintenance interventions undertaken, of parts and materials used, and other repair facts
+D|Apply soldering techniques
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+S|Follow procedures to control substances hazardous to health
+S|Control the risks of arc flash, stored charge, rotation and acid before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Check own work against circuit diagram, insulation test and settings
+Q|Test equipment after repair and hand it over with the operator
+V|Meet the daily target: electrical breakdowns cleared and test passed
+V|Prepare tools and materials early so that testing electrical equipment starts on time
+V|Deliver working motors, panels and generators in the quantity and at the time agreed
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when installing transport equipment batteries
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to applying soldering techniques and try them with the team
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with installing transport equipment lighting when their load is high
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after writing records for repairs
+G|Understand and use technical documentation in the overall technical process
+G|Respect private and confidential matters seen at work
+G|Close work orders with cause, time, parts and readings
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for installing transport equipment lighting valid
+W|Keep knowledge current in vessel electrical system, maritime electric drives and electrical testing methods
+K|Electrical breakdowns cleared and test passed
+K|Rework, damage or complaints linked to testing electrical equipment
+K|Attendance and support to the team
+=7412-009|EXE|MAIN|3122-031;3115-007|7233-013;7412-003;7412-002;3122-012|7412-016;9329-005
+O|To install, maintain and repair specialised electrical mining equipment using their knowledge of electrical principles, to the agreed standard, quantity and time.
+D|Assemble and disassemble electrical mining machinery
+D|Inspect and conduct planned maintenance of electrical mining equipment
+D|Communicate transparently and efficiently with mine production management and machine operators
+D|Test repaired machinery or mining equipment to ensure correct operation
+D|Record repair and maintenance tasks executed on mine machinery
+D|Maintain records of mine production and development performance, including performance of machinery
+D|Communicate relevant information about the conditions in the workplace, progress, events, and potential problems to the workers in the next shift
+S|Control the risks of arc flash, stored charge, rotation and acid before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Stop work and report at once when installing electrical mining machinery cannot be done safely
+Q|Ask for clear instructions when circuit diagram, insulation test and settings are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+Q|Follow the approved method when testing mine equipment, and report any deviation
+V|Deliver working motors, panels and generators in the quantity and at the time agreed
+V|Prepare tools and materials early so that maintaining records of mining operations starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when testing mine equipment
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for installing electrical mining machinery
+P|Demonstrate mining equipment features and functions to machine operators
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after maintaining records of mining operations
+G|Record installing electrical mining machinery truthfully, completely and on the same day
+G|Close work orders with cause, time, parts and readings
+G|Carry the licences, permits or certificates required for testing mine equipment
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for reporting mine machinery repairs valid
+W|Keep knowledge current in electrical mine machinery manuals, electronics and electricity
+K|Electrical breakdowns cleared and test passed
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7412-010|EXE|MAIN|3122-031;3115-007|7412-006;7421-001;7421-005;3122-012|7412-016;9329-005
+O|To identify defects and repair electrically powered tools such as drills, chainsaws, lawn mowers and grinding machines, with care for safety, quality and cost.
+D|Repair power tools
+D|Use of a variety of specialised tools, instruments and machines, such as presses, drills and grinders
+D|Disassemble machines following defined procedures and inventory for the suitable handling of parts
+D|Use wire hand tools
+D|Use power tools correctly and keep them in safe condition
+D|Put together devices, and components according to drawings
+D|Use repair manuals
+S|Lift heavy weights and apply ergonomic lifting techniques to avoid damaging the body
+S|Report injuries, near misses and unsafe conditions linked to arc flash, stored charge, rotation and acid
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Remove defective parts and replace them with functioning components
+Q|Correct and adjust the reliability of an electronic instrument by measuring output and comparing results with the data of a reference device or a set of standardised results
+Q|Check own work against circuit diagram, insulation test and settings
+Q|Test equipment after repair and hand it over with the operator
+V|Meet the daily target: electrical breakdowns cleared and test passed
+V|Prepare tools and materials early so that using specialised tools in electric repairs starts on time
+V|Deliver working motors, panels and generators in the quantity and at the time agreed
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when assembling machines
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to using wire hand tools and try them with the team
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn assembling machines
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after disassembling machines
+G|Keep written records of all repairs and maintenance interventions undertaken, including information on the parts and materials used, etc.
+G|Carry the licences, permits or certificates required for using power tools
+G|Close work orders with cause, time, parts and readings
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for repairing power tools valid
+W|Keep knowledge current in mechanical tools
+K|Electrical breakdowns cleared and test passed
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7412-011|EXE|MAIN|3122-031;3115-007|7412-008;7412-002;7412-003;4321-007|7412-016;9329-005
+O|To install, maintain and repair electrical and electronic systems in rail vehicles such as air conditioning systems, lamps, heating systems, electrical wiring etc, right the first time, with little waste and no harm to people.
+D|Install, adjust, and test electronic communication equipment, which includes sound, security, navigation, and surveillance systems
+D|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields
+D|Use of a variety of specialised tools, instruments and machines, such as presses, drills and grinders
+D|Test electrical equipment for malfunctions
+D|Apply soldering techniques
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+S|Report injuries, near misses and unsafe conditions linked to arc flash, stored charge, rotation and acid
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Stop work and report at once when using specialised tools in electric repairs cannot be done safely
+Q|Conduct performance tests
+Q|Use equipment to test performance and operation of machinery
+Q|Check own work against circuit diagram, insulation test and settings
+Q|Test equipment after repair and hand it over with the operator
+V|Deliver working motors, panels and generators in the quantity and at the time agreed
+V|Prepare tools and materials early so that installing electronic communication devices on trains starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Ask for the right quantity, not more, before fastening components
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to using specialised tools in electric repairs and try them with the team
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn applying soldering techniques
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after installing electrical and electronic equipment
+G|Understand and use technical documentation in the overall technical process
+G|Follow work instructions, site rules and the law that applies to the work
+G|Close work orders with cause, time, parts and readings
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for fastening components valid
+W|Keep knowledge current in electrical systems used in transportation, mechanics of trains and electrical wiring plans
+K|Electrical breakdowns cleared and test passed
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7412-012|EXE|MAIN|3122-031;3115-007|7412-007;7412-015;7412-004;3122-012|7412-016;9329-005
+O|To work to maintain and repair amusement park attractions, meeting the needs of customers and colleagues on time.
+D|Maintain, control and repair rides and attractions, both mechanically and electronically
+D|Calibrate and maintain electronic systems
+D|Keep an exhaustive inventory of mechanic and electronic ride parts, to ensure a safe and continuous operation
+D|Follow up activities to ensure permanent safety and decent behaviour of park visitors
+D|Check and make sure that all the communication functions of an assigned ride operate properly
+D|Control the ride safety restraints to see if everything works in a normal, safe manner
+D|Connect various electronic and computer parts to form an electronic product or device
+S|Ensure health and safety of staff
+S|Report injuries, near misses and unsafe conditions linked to arc flash, stored charge, rotation and acid
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Ask for clear instructions when circuit diagram, insulation test and settings are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+Q|Take pride in right-first-time results when maintaining amusement park attractions
+V|Deliver working motors, panels and generators in the quantity and at the time agreed
+V|Prepare tools and materials early so that maintaining electronic systems starts on time
+V|Meet the daily target: electrical breakdowns cleared and test passed
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when checking ride safety restraints
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for maintaining ride parts inventory
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with maintaining amusement park attractions when their load is high
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after maintaining ride parts inventory
+G|Record monitoring amusement park safety truthfully, completely and on the same day
+G|Close work orders with cause, time, parts and readings
+G|Carry the licences, permits or certificates required for maintaining amusement park attractions
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for maintaining electronic systems valid
+W|Keep knowledge current in amusement park emergency procedures, mechanical components of vehicles and electronics
+K|Electrical breakdowns cleared and test passed
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7412-013|EXE|MAIN|3122-031;3115-007|7412-007;7412-003;7412-015;4321-007|7412-016;9329-005
+O|To implement actions for preventions of disruptions and repair of ski lifts, keeping people safe and the next step of the work supplied.
+D|Install the lift governor, which controls the movement speed and braking mechanisms of the lift, in the machine room at the top of the shaft
+D|Install the lift controller, which processes and transmits lift control signals to the motor, in the machine room at the top of the shaft
+D|Conduct routine maintenance on equipment
+D|Test all features of a lift to ensure proper and efficient functioning
+D|Safely operate hand equipment while suspended on a rope
+D|Identify, report and repair equipment damage and malfunctions
+D|Maintain equipment
+S|Implement safety programmes to comply with national laws and legislation
+S|Report injuries, near misses and unsafe conditions linked to arc flash, stored charge, rotation and acid
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Ask for clear instructions when circuit diagram, insulation test and settings are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+Q|Take pride in right-first-time results when handling equipment while suspended
+V|Deliver working motors, panels and generators in the quantity and at the time agreed
+V|Prepare tools and materials early so that resolving equipment malfunctions starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Ask for the right quantity, not more, before handling equipment while suspended
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to installing lift controller and try them with the team
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with handling equipment while suspended when their load is high
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after installing lift governor
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Close work orders with cause, time, parts and readings
+G|Record testing lift operation truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for resolving equipment malfunctions valid
+W|Keep knowledge current in types of lifts and lift safety mechanisms
+K|Electrical breakdowns cleared and test passed
+K|Rework, damage or complaints linked to installing lift governor
+K|Attendance and support to the team
+=7412-014|EXE|MAIN|3122-031;3115-007|7412-002;7412-007;7412-015;4321-007|7412-016;9329-005
+O|To rewind electric motors, right the first time, with little waste and no harm to people.
+D|Strip, rewind and insulate motors
+D|Test windings and balance
+D|Varnish, bake and reassemble
+D|Fasten components
+D|Maintain electrical equipment
+D|Operate soldering equipment
+S|Report injuries, near misses and unsafe conditions linked to arc flash, stored charge, rotation and acid
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Stop work and report at once when testing windings and balance cannot be done safely
+Q|Check own work against circuit diagram, insulation test and settings
+Q|Test equipment after repair and hand it over with the operator
+Q|Follow the approved method when testing windings and balance, and report any deviation
+V|Deliver working motors, panels and generators in the quantity and at the time agreed
+V|Prepare tools and materials early so that testing windings and balance starts on time
+V|Meet the daily target: electrical breakdowns cleared and test passed
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Ask for the right quantity, not more, before testing windings and balance
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to testing windings and balance and try them with the team
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with testing windings and balance when their load is high
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after testing windings and balance
+G|Follow work instructions, site rules and the law that applies to the work
+G|Close work orders with cause, time, parts and readings
+G|Record testing windings and balance truthfully, completely and on the same day
+W|Keep licences and skills for testing windings and balance valid
+W|Take short courses that open the way to a senior or lead role
+K|Electrical breakdowns cleared and test passed
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7412-015|EXE|MAIN|3122-031;3115-007|7412-003;7412-007;7412-004;3257-011|7412-016;9329-005
+O|To service standby generators, meeting the needs of customers and colleagues on time.
+D|Service generators and changeover panels
+D|Test load, batteries and protection
+D|Diagnose starting and voltage faults
+D|Test electronic units
+D|Use precision tools
+D|Use measurement instruments
+S|Report injuries, near misses and unsafe conditions linked to arc flash, stored charge, rotation and acid
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Stop work and report at once when servicing generators and changeover panels cannot be done safely
+Q|Ask for clear instructions when circuit diagram, insulation test and settings are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+Q|Follow the approved method when servicing generators and changeover panels, and report any deviation
+V|Deliver working motors, panels and generators in the quantity and at the time agreed
+V|Prepare tools and materials early so that diagnosing starting and voltage faults starts on time
+V|Meet the daily target: electrical breakdowns cleared and test passed
+C|Use motors, contactors, wire and downtime with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when servicing generators and changeover panels
+E|Help to prevent repeat trips and waiting for spares
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to testing load, batteries and protection and try them with the team
+P|Work well with operators, mechanics and planners
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn servicing generators and changeover panels
+N|Limit environmental impact, with attention to batteries, oil and motor efficiency
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after servicing generators and changeover panels
+G|Carry the licences, permits or certificates required for diagnosing starting and voltage faults
+G|Close work orders with cause, time, parts and readings
+G|Record servicing generators and changeover panels truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for diagnosing starting and voltage faults valid
+K|Electrical breakdowns cleared and test passed
+K|Rework, damage or complaints linked to servicing generators and changeover panels
+K|Attendance and support to the team
+=7412-016|TRN|MAIN|3122-031;3115-007|7233-023;7212-010;7231-015|~No direct reports
+O|To learn electrical installation and repair, and prepare for a permanent role in the field.
+D|Pull cables and fit devices under guidance
+D|Learn testing and circuit drawings
+D|Practise lock-out and proving dead
+S|Work only beside a mentor until signed off, and learn the risks of arc flash, stored charge, rotation and acid
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Stop and ask before practising lock-out and proving dead if a step is not clear or not safe
+Q|Learn the required standard: circuit diagram, insulation test and settings
+Q|Compare own results in learning testing and circuit drawings with those of an experienced colleague
+Q|Have own work checked, note each correction and repeat the task until it is right
+V|Tell the mentor early when a task will be late
+V|Build speed in learning testing and circuit drawings only after the method is correct
+V|Complete assigned tasks and logbook pages by the agreed date
+C|Learn what drives cost in the work: motors, contactors, wire and downtime
+C|Ask before using costly items when learning testing and circuit drawings
+C|Avoid waste of training material, tools and time
+E|Learn why repeat trips and waiting for spares happens and how the team prevents it
+E|Look for a simpler or safer way to do the task and discuss it with the mentor
+E|Keep tools, notes and workplace in order to save time
+P|Learn how the role serves operators, mechanics and planners
+P|Take part in the team, ask questions and respect the experience of others
+P|Give honest feedback on the training and support other learners
+N|Learn how the work affects the environment, with attention to batteries, oil and motor efficiency
+N|Sort waste and switch off what is not in use
+G|Protect confidential information seen during the placement
+G|Close work orders with cause, time, parts and readings
+G|Follow site rules and the code of conduct
+W|Learn practising lock-out and proving dead, pulling cables and learning testing and circuit drawings step by step
+W|Follow the training plan and pass each stage assessment
+K|Electrical breakdowns cleared and test passed
+K|Training stages passed on schedule
+K|Mentor rating of skill, safety and conduct
+=7413-001|EXE|UTIL|3123-019;~Network operations manager|7413-003;7413-002;7413-004;3115-029|~No direct reports, guides helpers and new staff on the job
+O|To construct and maintain electric power transmission and distribution systems, meeting the needs of customers and colleagues on time.
+D|Repair overhead power lines
+D|Repair underground power cables
+D|Install cables and networks for electricity distribution on the street, in the fields and in buildings, and put them into operation
+D|Ensure compliance with electricity distribution schedule
+D|Inspect overhead power lines
+D|Test electrical equipment for malfunctions
+S|Enforce safety procedures when working at heights
+S|Report injuries, near misses and unsafe conditions linked to high voltage, height, storms and traffic
+S|Follow switching, pressure and chemical handling rules without exception
+Q|Inspect underground power cables
+Q|Ask for clear instructions when clearance, joint test and earthing rules are missing or unclear
+Q|Keep supply within limits for pressure, temperature and purity
+V|Deliver energized lines, joints and poles in the quantity and at the time agreed
+V|Prepare tools and materials early so that inspecting overhead power lines starts on time
+V|Meet the daily target: faults restored and lines commissioned
+C|Transport construction supplies
+C|Use conductors, poles, vehicles and outage time with care and account for what is used
+C|Track fuel, power and chemical use per unit supplied
+E|Help to prevent repeat outages and missing isolation
+E|Run the best combination of equipment for the load
+E|Suggest small improvements to maintaining electrical equipment and try them with the team
+P|Work well with control room, customers and civil crews
+P|Warn users in time of planned interruptions
+P|Help new colleagues to learn repairing underground power cables
+N|Limit environmental impact, with attention to tree cutting, line losses and oil
+N|Reduce emissions, losses and untreated discharge
+N|Sort, store and dispose of waste as instructed after inspecting overhead power lines
+G|Carry the licences, permits or certificates required for repairing overhead power lines
+G|Log readings truthfully and report exceedances
+G|Record repairing underground power cables truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for ensuring compliance with electricity distribution schedule valid
+W|Keep knowledge current in transmission towers, electric current and electrical discharge
+K|Faults restored and lines commissioned
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7413-002|EXE|UTIL|3123-019;~Network operations manager|7413-003;7413-001;7413-004;3122-012|~No direct reports, guides helpers and new staff on the job
+O|To construct and maintain power supply and control cables in underground pipes and grooves, right the first time, with little waste and no harm to people.
+D|Repair underground power cables
+D|Repair overhead power lines
+D|Inspect underground power cables
+D|Test electrical equipment for malfunctions
+D|Install cables and networks for electricity distribution on the street, in the fields and in buildings, and put them into operation
+D|Ensure safety in electrical power operations
+S|Report injuries, near misses and unsafe conditions linked to high voltage, height, storms and traffic
+S|Follow switching, pressure and chemical handling rules without exception
+S|Stop work and report at once when repairing overhead power lines cannot be done safely
+Q|Inspect overhead power lines
+Q|Ask for clear instructions when clearance, joint test and earthing rules are missing or unclear
+Q|Keep supply within limits for pressure, temperature and purity
+V|Deliver energized lines, joints and poles in the quantity and at the time agreed
+V|Prepare tools and materials early so that ensuring safety in electrical power operations starts on time
+V|Meet the daily target: faults restored and lines commissioned
+C|Take measurements on site and estimate the amount of materials required for the construction or restoration project
+C|Use conductors, poles, vehicles and outage time with care and account for what is used
+C|Track fuel, power and chemical use per unit supplied
+E|Help to prevent repeat outages and missing isolation
+E|Run the best combination of equipment for the load
+E|Keep the workplace sorted, clean and ready for ensuring safety in electrical power operations
+P|Work well with control room, customers and civil crews
+P|Warn users in time of planned interruptions
+P|Help new colleagues to learn inspecting underground power cables
+N|Limit environmental impact, with attention to tree cutting, line losses and oil
+N|Reduce emissions, losses and untreated discharge
+N|Sort, store and dispose of waste as instructed after ensuring safety in electrical power operations
+G|Ensure compliance with electricity distribution schedule
+G|Follow work instructions, site rules and the law that applies to the work
+G|Log readings truthfully and report exceedances
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for maintaining electrical equipment valid
+W|Keep knowledge current in transmission towers, electric current and electrical discharge
+K|Faults restored and lines commissioned
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7413-003|EXE|UTIL|3123-019;~Network operations manager|7413-001;7413-002;7413-005;3122-012|~No direct reports, guides helpers and new staff on the job
+O|To construct and maintain power supply and control cables in overhead power lines, meeting the needs of customers and colleagues on time.
+D|Repair overhead power lines
+D|Repair underground power cables
+D|Assess areas for power line installation
+D|Inspect overhead power lines
+D|Install cables and networks for electricity distribution on the street, in the fields and in buildings, and put them into operation
+D|Inspect underground power cables
+S|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground
+S|Control the risks of high voltage, height, storms and traffic before and during the work
+S|Follow switching, pressure and chemical handling rules without exception
+Q|Ask for clear instructions when clearance, joint test and earthing rules are missing or unclear
+Q|Keep supply within limits for pressure, temperature and purity
+Q|Follow the approved method when inspecting underground power cables, and report any deviation
+V|Deliver energized lines, joints and poles in the quantity and at the time agreed
+V|Prepare tools and materials early so that repairing underground power cables starts on time
+V|Meet the daily target: faults restored and lines commissioned
+C|Take measurements on site and estimate the amount of materials required for the construction or restoration project
+C|Transport construction supplies
+C|Use conductors, poles, vehicles and outage time with care and account for what is used
+C|Track fuel, power and chemical use per unit supplied
+E|Help to prevent repeat outages and missing isolation
+E|Run the best combination of equipment for the load
+E|Suggest small improvements to assessing areas for power line installation and try them with the team
+P|Work well with control room, customers and civil crews
+P|Warn users in time of planned interruptions
+P|Help new colleagues to learn installing power lines
+N|Limit environmental impact, with attention to tree cutting, line losses and oil
+N|Reduce emissions, losses and untreated discharge
+N|Sort, store and dispose of waste as instructed after repairing underground power cables
+G|Record assessing areas for power line installation truthfully, completely and on the same day
+G|Log readings truthfully and report exceedances
+G|Carry the licences, permits or certificates required for inspecting underground power cables
+W|Train as a backup for a related task
+W|Keep licences and skills for repairing overhead power lines valid
+W|Keep knowledge current in transmission towers, electric current and electrical discharge
+K|Faults restored and lines commissioned
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7413-004|EXE|UTIL|3123-019;~Network operations manager|7413-001;7413-002;7413-003;3122-012|~No direct reports, guides helpers and new staff on the job
+O|To construct and maintain electric power transmission and distribution in street lights, meeting the needs of customers and colleagues on time.
+D|Ensure functionality of airport lighting systems
+D|Repair overhead power lines
+D|Repair underground power cables
+D|Anticipate possible technical problems with lighting equipment
+D|Install cables and networks for electricity distribution on the street, in the fields and in buildings, and put them into operation
+D|Inspect underground power cables
+S|Ensure safety in electrical power operations
+S|Report injuries, near misses and unsafe conditions linked to high voltage, height, storms and traffic
+S|Follow switching, pressure and chemical handling rules without exception
+Q|Ask for clear instructions when clearance, joint test and earthing rules are missing or unclear
+Q|Keep supply within limits for pressure, temperature and purity
+Q|Take pride in right-first-time results when repairing overhead power lines
+V|Deliver energized lines, joints and poles in the quantity and at the time agreed
+V|Prepare tools and materials early so that repairing underground power cables starts on time
+V|Meet the daily target: faults restored and lines commissioned
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use conductors, poles, vehicles and outage time with care and account for what is used
+C|Track fuel, power and chemical use per unit supplied
+E|Help to prevent repeat outages and missing isolation
+E|Run the best combination of equipment for the load
+E|Keep the workplace sorted, clean and ready for repairing underground power cables
+P|Work well with control room, customers and civil crews
+P|Warn users in time of planned interruptions
+P|Help colleagues with ensuring functionality of airport lighting systems when their load is high
+N|Limit environmental impact, with attention to tree cutting, line losses and oil
+N|Reduce emissions, losses and untreated discharge
+N|Sort, store and dispose of waste as instructed after repairing underground power cables
+G|Carry the licences, permits or certificates required for installing power lines
+G|Log readings truthfully and report exceedances
+G|Record inspecting underground power cables truthfully, completely and on the same day
+W|Keep licences and skills for ensuring functionality of airport lighting systems valid
+W|Show new skills on the job and have them signed off
+W|Keep knowledge current in artificial lighting systems, transmission towers and electric current
+K|Faults restored and lines commissioned
+K|Rework, damage or complaints linked to repairing underground power cables
+K|Attendance and support to the team
+=7413-005|EXE|UTIL|3123-019;~Network operations manager|7413-002;7413-003;7413-001;3122-012|~No direct reports, guides helpers and new staff on the job
+O|To build and repair power lines and cables, keeping people safe and the next step of the work supplied.
+D|Erect poles and string lines
+D|Joint and test cables
+D|Restore supply after faults
+D|Repair overhead power lines
+D|Repair underground power cables
+D|Install power lines
+S|Report injuries, near misses and unsafe conditions linked to high voltage, height, storms and traffic
+S|Follow switching, pressure and chemical handling rules without exception
+S|Check tools, workplace and protective equipment before restoring supply after faults
+Q|Check own work against clearance, joint test and earthing rules
+Q|Keep supply within limits for pressure, temperature and purity
+Q|Follow the approved method when restoring supply after faults, and report any deviation
+V|Meet the daily target: faults restored and lines commissioned
+V|Prepare tools and materials early so that jointing and testing cables starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use conductors, poles, vehicles and outage time with care and account for what is used
+C|Track fuel, power and chemical use per unit supplied
+C|Avoid damage and rework when restoring supply after faults
+E|Help to prevent repeat outages and missing isolation
+E|Run the best combination of equipment for the load
+E|Keep the workplace sorted, clean and ready for restoring supply after faults
+P|Work well with control room, customers and civil crews
+P|Warn users in time of planned interruptions
+P|Help new colleagues to learn restoring supply after faults
+N|Limit environmental impact, with attention to tree cutting, line losses and oil
+N|Reduce emissions, losses and untreated discharge
+N|Sort, store and dispose of waste as instructed after restoring supply after faults
+G|Record erecting poles and string lines truthfully, completely and on the same day
+G|Log readings truthfully and report exceedances
+G|Carry the licences, permits or certificates required for erecting poles and string lines
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for jointing and testing cables valid
+K|Faults restored and lines commissioned
+K|Rework, damage or complaints linked to restoring supply after faults
+K|Attendance and support to the team
+=7421-001|EXE|MAIN|3122-031;3115-007|7421-003;7421-005;7422-002;3122-012|9329-005
+O|To install, diagnose, maintain and repair automatic teller machines, right the first time, with little waste and no harm to people.
+D|Inform customers about necessary repairs or replacements, discuss products, services and costs, include accurate technical information
+D|Identify malfunctions and repair or replace multi-media, audio-visual and computer systems, hardware and equipment on site
+D|Use repair manuals
+D|Register, follow-up, solve and respond to customer requests, complaints and after-sales services
+D|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way
+D|Perform the maintenance on installed equipment on-site
+D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
+S|Lift heavy weights and apply ergonomic lifting techniques to avoid damaging the body
+S|Control the risks of electric shock, solder fumes and height before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Remove defective parts and replace them with functioning components
+Q|Check own work against circuit test, settings and function check
+Q|Test equipment after repair and hand it over with the operator
+V|Deliver repaired electronics, alarms and control devices in the quantity and at the time agreed
+V|Prepare tools and materials early so that using repair manuals starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use boards, sensors and bench hours with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Ask for the right quantity, not more, before repairing equipment on site
+E|Help to prevent no-fault returns and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to maintaining customer service and try them with the team
+P|Work well with owners, operators and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn providing customer information related to repairs
+N|Limit environmental impact, with attention to electronic waste and batteries
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after providing customer follow-up services
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Close work orders with cause, time, parts and readings
+G|Carry the licences, permits or certificates required for repairing equipment on site
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for using repair manuals valid
+W|Keep knowledge current in ATM systems, security threats and mechanical tools
+K|Devices returned to service
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7421-002|EXE|MAIN|3122-031;3115-007|7232-005;7421-004;7421-010;3122-012|9329-005
+O|To install, test, inspect and adjust electrical and electronic equipment, such as navigation, communication and flight control systems in aircrafts and spacecrafts, with care for safety, quality and cost.
+D|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields
+D|Assemble switches, electrical controls, circuit boards and other electrical components by using hand and soldering equipment
+D|Test electronic units using appropriate equipment
+D|Operate and use soldering tools and soldering iron, which supply high temperatures to melt the solder and to join electronic components
+D|Use soldering equipment to melt and join together pieces of metal or steel, such as a soldering gun, soldering torch, gas-powered iron, and others
+D|Use computer-aided design and drafting software to make detailed drawings and blueprints of designs
+D|Apply soldering techniques
+S|Report injuries, near misses and unsafe conditions linked to electric shock, solder fumes and height
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Check tools, workplace and protective equipment before testing electronic units
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Check own work against circuit test, settings and function check
+Q|Test equipment after repair and hand it over with the operator
+V|Meet the daily target: devices returned to service
+V|Prepare tools and materials early so that installing electrical and electronic equipment starts on time
+V|Deliver repaired electronics, alarms and control devices in the quantity and at the time agreed
+C|Use boards, sensors and bench hours with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when operating soldering equipment
+E|Help to prevent no-fault returns and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to testing electronic units and try them with the team
+P|Work well with owners, operators and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn operating soldering equipment
+N|Limit environmental impact, with attention to electronic waste and batteries
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after assembling electrical components
+G|Carry the licences, permits or certificates required for soldering electronics
+G|Close work orders with cause, time, parts and readings
+G|Record operating soldering equipment truthfully, completely and on the same day
+W|Keep licences and skills for using CADD software valid
+W|Show new skills on the job and have them signed off
+W|Keep knowledge current in electrical systems used in transportation, electronics principles and aircraft flight control systems
+K|Devices returned to service
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7421-003|EXE|MAIN|3122-031;3115-007|7421-001;7421-005;7421-010;3257-011|9329-005
+O|To use electrical equipment to diagnose malfunctions and test functionality of consumer electronics such as TVs, video and audio systems and digital cameras, to the agreed standard, quantity and time.
+D|Identify malfunctions and repair or replace multi-media, audio-visual and computer systems, hardware and equipment on site
+D|Set up consumer electronics
+D|Use repair manuals
+D|Inform customers about necessary repairs or replacements, discuss products, services and costs, include accurate technical information
+D|Identify technical problems when operating devices and using digital environments, and solve them
+D|Maintain equipment
+D|Register, follow-up, solve and respond to customer requests, complaints and after-sales services
+S|Control the risks of electric shock, solder fumes and height before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Check tools, workplace and protective equipment before maintaining equipment
+Q|Remove defective parts and replace them with functioning components
+Q|Check own work against circuit test, settings and function check
+Q|Test equipment after repair and hand it over with the operator
+V|Deliver repaired electronics, alarms and control devices in the quantity and at the time agreed
+V|Prepare tools and materials early so that providing customer information related to repairs starts on time
+V|Meet the daily target: devices returned to service
+C|Use boards, sensors and bench hours with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Ask for the right quantity, not more, before using repair manuals
+E|Help to prevent no-fault returns and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for solving technical problems
+P|Work well with owners, operators and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with using repair manuals when their load is high
+N|Limit environmental impact, with attention to electronic waste and batteries
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after solving technical problems
+G|Follow work instructions, site rules and the law that applies to the work
+G|Close work orders with cause, time, parts and readings
+G|Record setting up consumer electronics truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for providing customer information related to repairs valid
+W|Keep knowledge current in consumer electronics and electronics
+K|Devices returned to service
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7421-004|EXE|MAIN|3122-031;3115-007|7421-010;7421-002;7412-008;3257-011|9329-005
+O|To lay out, install and repair electronic systems and equipment in vessels, keeping people safe and the next step of the work supplied.
+D|Clean components before fixing them to other compounds or units of components during the assembly process
+D|Connect various electronic and computer parts to form an electronic product or device
+D|Read and interpret drawings listing all the parts and subassemblies of a certain product
+D|Operate and use soldering tools and soldering iron, which supply high temperatures to melt the solder and to join electronic components
+D|Use water navigation devices
+D|Align and lay out components in order to put them together correctly according to blueprints and technical plans
+D|Fasten components together according to blueprints and technical plans in order to create subassemblies or finished products
+S|Control the risks of electric shock, solder fumes and height before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Stop work and report at once when aligning components cannot be done safely
+Q|Ask for clear instructions when circuit test, settings and function check are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+Q|Take pride in right-first-time results when soldering electronics
+V|Meet the daily target: devices returned to service
+V|Prepare tools and materials early so that using water navigation devices starts on time
+V|Deliver repaired electronics, alarms and control devices in the quantity and at the time agreed
+C|Use boards, sensors and bench hours with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Ask for the right quantity, not more, before soldering electronics
+E|Help to prevent no-fault returns and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for aligning components
+P|Work well with owners, operators and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with soldering electronics when their load is high
+N|Limit environmental impact, with attention to electronic waste and batteries
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after aligning components
+G|Follow work instructions, site rules and the law that applies to the work
+G|Close work orders with cause, time, parts and readings
+G|Record reading assembly drawings truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for using water navigation devices valid
+W|Keep knowledge current in types of electronics, maritime electric drives and electronic equipment standards
+K|Devices returned to service
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7421-005|EXE|MAIN|3122-031;3115-007|7421-003;7421-001;7421-010;3257-011|9329-005
+O|To provide services to businesses related to installing, maintaining and repairing new or existing equipment such as printers, scanners and modems, on the clients' premises, serving owners, operators and suppliers reliably and with respect.
+D|Provide customers with information about office equipment and instruct them on how to use equipment such as printers, scanners and modems
+D|Inform customers about necessary repairs or replacements, discuss products, services and costs, include accurate technical information
+D|Identify malfunctions and repair or replace multi-media, audio-visual and computer systems, hardware and equipment on site
+D|Connect office equipment, such as modems, scanners and printers, to the electricity network and perform electrical bonding to avoid dangerous potential differences
+D|Repair, replace or adjust damaged electronics components or circuitry
+D|Conduct routine maintenance on equipment
+D|Use diagnostic equipment to measure current, resistance and voltage
+S|Report injuries, near misses and unsafe conditions linked to electric shock, solder fumes and height
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Check tools, workplace and protective equipment before instructing clients on the usage of office equipment
+Q|Remove defective parts and replace them with functioning components
+Q|Check own work against circuit test, settings and function check
+Q|Test equipment after repair and hand it over with the operator
+V|Meet the daily target: devices returned to service
+V|Prepare tools and materials early so that repairing electronic components starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use boards, sensors and bench hours with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when repairing equipment on site
+E|Help to prevent no-fault returns and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for performing minor repairs to equipment
+P|Work well with owners, operators and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with setting up office equipment when their load is high
+N|Limit environmental impact, with attention to electronic waste and batteries
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after performing minor repairs to equipment
+G|Keep written records of all repairs and maintenance interventions undertaken, including information on the parts and materials used, etc.
+G|Carry the licences, permits or certificates required for providing customer information related to repairs
+G|Close work orders with cause, time, parts and readings
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for setting up office equipment valid
+W|Keep knowledge current in electronics
+K|Devices returned to service
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7421-006|EXE|MAIN|3122-031;3115-007|7421-002;7421-010;7421-004;3257-011|9329-005
+O|To be responsible for installing, inspecting, testing, and maintaining train control systems, radio, radar, electronic and electromagnetic components, with care for safety, quality and cost.
+D|Detect malfunctions in train control systems such as radios, radar systems, and electronic and electromagnetic components
+D|Install, adjust, and test electronic communication equipment, which includes sound, security, navigation, and surveillance systems
+D|Operate and maintain grade crossing warning systems, signals and railroad signal equipment such as hot box detectors and interlocks
+D|Operate various types of railway control panels such as Individual Function Switch, One Control Switch or Entrance Exit
+D|Operate railway communication systems
+D|Test, operate, and maintain railway signalling equipment such as power switches and grade crossing warning devices
+D|Read and comprehend circuit plans during initial construction, during troubleshooting, maintenance, and testing activities and while repairing or replacing components
+S|Drive railroad vehicles or other railway equipment in a competent and safe manner
+S|Take the necessary precautions while providing temporary power distribution independently
+S|Control the risks of electric shock, solder fumes and height before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Test electronic units using appropriate equipment
+Q|Ask for clear instructions when circuit test, settings and function check are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+V|Meet the daily target: devices returned to service
+V|Prepare tools and materials early so that detecting malfunctions in train control systems starts on time
+V|Deliver repaired electronics, alarms and control devices in the quantity and at the time agreed
+C|Use boards, sensors and bench hours with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when operating railway communication systems
+E|Help to prevent no-fault returns and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to operating railway warning systems and try them with the team
+P|Work well with owners, operators and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn operating railway communication systems
+N|Limit environmental impact, with attention to electronic waste and batteries
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after installing electronic communication devices on trains
+G|Ensure compliance with all railway rules, procedures, and legal regulations relating to safety, operations, and EU frameworks
+G|Compose regular reports by writing clear observations on the monitored processes in a respective field
+G|Carry the licences, permits or certificates required for operating railway control panels
+G|Close work orders with cause, time, parts and readings
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for maintaining railway signal equipment valid
+W|Keep knowledge current in electronics principles, electrical systems used in transportation and electrical wiring plans
+K|Devices returned to service
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to installing electronic communication devices on trains
+=7421-007|EXE|MAIN|3122-031;3115-007|7421-011;7422-006;7421-002;3257-011|9329-005
+O|To install and maintain home automation systems (heating, ventilation and air conditioning (HVAC), lighting, solar shading, irrigation, security, safety, etc.), connected devices, and smart appliances at customersites, meeting the needs of customers and colleagues on time.
+D|Install smart devices
+D|Give advice to customers on the possibilities of installation of smart home technologies, given the requisites and the preconditions of the structure
+D|Set up, connect and test lighting equipment in a live performance environment
+D|Spot and monitor individuals or groups of people at the door who intend to enter the premises unlawfully or have potential for causing threats
+D|Connect electrical equipment, such as dishwashers, ovens and refrigerators, to the electricity network and perform electrical bonding to avoid dangerous potential differences
+D|Prepare wires for installation in a switch
+D|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Control the risks of electric shock, solder fumes and height before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Understand designs and specifications provided by producers of domotics integrated systems and choose a concept that fulfils specific needs within the project
+Q|Ask for clear instructions when circuit test, settings and function check are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+V|Meet the daily target: devices returned to service
+V|Prepare tools and materials early so that advising customers on smart homes technology starts on time
+V|Deliver repaired electronics, alarms and control devices in the quantity and at the time agreed
+C|Check electrical supplies for damage, moisture, loss or other problems
+C|Use boards, sensors and bench hours with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+E|Help to prevent no-fault returns and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for advising customers on smart homes technology
+P|Work well with owners, operators and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn installing electrical household appliances
+N|Limit environmental impact, with attention to electronic waste and batteries
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after advising customers on smart homes technology
+G|Follow work instructions, site rules and the law that applies to the work
+G|Close work orders with cause, time, parts and readings
+G|Carry the licences, permits or certificates required for installing electric switches
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for installing smart devices valid
+W|Keep knowledge current in smart grids systems, cameras and alarm systems
+K|Devices returned to service
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7421-008|EXE|MAIN|3122-031;3115-007|7421-010;7421-004;7421-011;4321-007|9329-005
+O|To set up equipment and accessories in motor vehicles such as CD players and GPS. They use electric drills and routers to install and examine malfunctioning electronic systems, right the first time, with little waste and no harm to people.
+D|Place electrical circuits and wiring in vehicles such as lighting and voltage gauges
+D|Place electrically operated accessories in vehicles such as batteries which power heating systems, radios and anti-theft systems
+D|Use of a variety of specialised tools, instruments and machines, such as presses, drills and grinders
+D|Maintain audiovisual equipment
+D|Apply technologies for re-creation or recording of sounds, such as speaking, sound of instruments in electrical or mechanical form
+D|Perform technical tasks with great care
+D|Perform manual work autonomously
+S|Report injuries, near misses and unsafe conditions linked to electric shock, solder fumes and height
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Stop work and report at once when performing technical tasks with great care cannot be done safely
+Q|Check own work against circuit test, settings and function check
+Q|Test equipment after repair and hand it over with the operator
+Q|Take pride in right-first-time results when maintaining audiovisual equipment
+V|Meet the daily target: devices returned to service
+V|Prepare tools and materials early so that operating audio equipment starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use boards, sensors and bench hours with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when using specialised tools in electric repairs
+E|Help to prevent no-fault returns and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for performing technical tasks with great care
+P|Work well with owners, operators and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with maintaining audiovisual equipment when their load is high
+N|Limit environmental impact, with attention to electronic waste and batteries
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after performing technical tasks with great care
+G|Keep written records of the amount of stock in storage, incoming and outgoing products required for the proper operation of services, repairs and maintenance tasks
+G|Implement and monitor repairs and/or replacements by the supplier in compliance with warranty contracts
+G|Carry the licences, permits or certificates required for installing car electronics
+G|Close work orders with cause, time, parts and readings
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for maintaining audiovisual equipment valid
+W|Keep knowledge current in electronic and telecommunication equipment and electrical wiring plans
+K|Devices returned to service
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7421-009|EXE|MAIN|3122-031;3115-007|7421-010;7421-002;7421-001;4321-007|9329-005
+O|To conduct maintenance tasks to prevent and repair damages to lifts or aerial tramways, with care for safety, quality and cost.
+D|Cooperate with tram maintenance department to ensure that tram operations and inspections take place as scheduled
+D|Plan maintenance activities
+D|Conduct routine maintenance on equipment
+D|Oversee maintenance activities, making sure that staff is following procedures and ensuring routine and periodic refurbishment and maintenance activities
+D|Ensure equipment maintenance
+D|Observe and listen to machinery operation to detect malfunction
+D|Maintain equipment
+S|Follow safety procedures in the event of an alarm
+S|Report injuries, near misses and unsafe conditions linked to electric shock, solder fumes and height
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Ask for clear instructions when circuit test, settings and function check are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+Q|Take pride in right-first-time results when planning maintenance activities
+V|Meet the daily target: devices returned to service
+V|Prepare tools and materials early so that performing minor repairs to equipment starts on time
+V|Deliver repaired electronics, alarms and control devices in the quantity and at the time agreed
+C|Use boards, sensors and bench hours with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when coordinating with tram maintenance department
+E|Help to prevent no-fault returns and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to ensuring equipment maintenance and try them with the team
+P|Work well with owners, operators and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn coordinating with tram maintenance department
+N|Limit environmental impact, with attention to electronic waste and batteries
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after managing maintenance operations
+G|Carry the licences, permits or certificates required for maintaining mechanical equipment
+G|Close work orders with cause, time, parts and readings
+G|Record coordinating with tram maintenance department truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for performing minor repairs to equipment valid
+W|Keep knowledge current in mechanical composition of trams and operational tactics for emergency responses
+K|Devices returned to service
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7421-010|EXE|MAIN|3122-031;3115-007|7421-003;7421-005;7421-004;3257-011|9329-005
+O|To repair electronic equipment, to the agreed standard, quantity and time.
+D|Test boards and replace components
+D|Repair controls and appliances
+D|Calibrate and test after repair
+D|Replace defect components
+D|Repair equipment on site
+D|Use repair manuals
+S|Control the risks of electric shock, solder fumes and height before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Stop work and report at once when calibrating and testing after repair cannot be done safely
+Q|Check own work against circuit test, settings and function check
+Q|Test equipment after repair and hand it over with the operator
+Q|Take pride in right-first-time results when testing boards
+V|Meet the daily target: devices returned to service
+V|Prepare tools and materials early so that repairing controls and appliances starts on time
+V|Deliver repaired electronics, alarms and control devices in the quantity and at the time agreed
+C|Use boards, sensors and bench hours with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when calibrating and testing after repair
+E|Help to prevent no-fault returns and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for calibrating and testing after repair
+P|Work well with owners, operators and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with testing boards when their load is high
+N|Limit environmental impact, with attention to electronic waste and batteries
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after calibrating and testing after repair
+G|Record testing boards truthfully, completely and on the same day
+G|Close work orders with cause, time, parts and readings
+G|Carry the licences, permits or certificates required for testing boards
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for repairing controls and appliances valid
+K|Devices returned to service
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7421-011|EXE|MAIN|3122-031;3115-007|7422-006;7421-007;7421-008;4321-007|9329-005
+O|To fit cameras, alarms and access control, meeting the needs of customers and colleagues on time.
+D|Fit cameras, alarms and access control
+D|Set up recording and zones
+D|Teach users and service systems
+D|Program home alarm systems
+D|Install electrical and electronic equipment
+S|Control the risks of electric shock, solder fumes and height before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Check tools, workplace and protective equipment before teaching users
+Q|Check own work against circuit test, settings and function check
+Q|Test equipment after repair and hand it over with the operator
+Q|Take pride in right-first-time results when fitting cameras, alarms and access control
+V|Deliver repaired electronics, alarms and control devices in the quantity and at the time agreed
+V|Prepare tools and materials early so that setting up recording and zones starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use boards, sensors and bench hours with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when teaching users
+E|Help to prevent no-fault returns and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for teaching users
+P|Work well with owners, operators and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with fitting cameras, alarms and access control when their load is high
+N|Limit environmental impact, with attention to electronic waste and batteries
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after teaching users
+G|Carry the licences, permits or certificates required for setting up recording and zones
+G|Close work orders with cause, time, parts and readings
+G|Record teaching users truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for setting up recording and zones valid
+K|Devices returned to service
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7422-001|EXE|MAIN|3122-031;1330-012|7422-007;7422-008;7422-005;3257-011|9329-005
+O|To install, repair, run and maintain infrastructure for communication systems, serving customers, network staff and suppliers reliably and with respect.
+D|Install and operate complex communication systems
+D|Set up and deploy digital and analogue electronic communications
+D|Monitor communication channels' performance
+D|Use applications and devices which provide users with accurate assessment of their location using system of satellites, such as navigation systems
+D|Plan, deploy, troubleshoot and test low voltage wiring
+D|Assess telecommunication infrastructure issues
+D|Operate and use construction equipment, such as digger derricks, backhoes, track hoes, front-end loaders, trenchers, or cable ploughs
+S|Control the risks of height, batteries, heat guns and live lines before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Check tools, workplace and protective equipment before monitoring communication channels' performance
+Q|Ask for clear instructions when signal test, function test and data privacy are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+Q|Follow the approved method when solving location and navigation problems by using GPS tools, and report any deviation
+V|Deliver working phones, cabling and network equipment in the quantity and at the time agreed
+V|Prepare tools and materials early so that installing electronic communication equipment starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use screens, cable and modules with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when solving location and navigation problems by using GPS tools
+E|Help to prevent repeat visits and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to installing low voltage wiring and try them with the team
+P|Work well with customers, network staff and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn solving location and navigation problems by using GPS tools
+N|Limit environmental impact, with attention to batteries, screens and old devices
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after monitoring communication channels' performance
+G|Implement statements, assertions or rules that specify the appropriate use and protection of the ICT assets and systems from an organisation
+G|Carry the licences, permits or certificates required for assessing telecommunication infrastructure issues
+G|Close work orders with cause, time, parts and readings
+W|Keep licences and skills for solving location and navigation problems by using GPS tools valid
+W|Learn new tools and methods used in the trade
+W|Keep knowledge current in ICT communications protocols, concepts of telecommunications and telecommunication trunking
+K|Repairs or installations closed first visit
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7422-002|EXE|MAIN|3122-031;1330-012|7421-001;7421-003;7422-004;3257-011|9329-005
+O|To install, examine, test and repair computer hardware and peripheral components, with care for safety, quality and cost.
+D|Test computer hardware systems and components using appropriate equipment
+D|Assemble hardware components
+D|Provide customers with information about the quality of hardware, equipment and tools
+D|Use ICT hardware
+D|Identify malfunctions and repair or replace multi-media, audio-visual and computer systems, hardware and equipment on site
+D|Use repair manuals
+D|Inform customers about necessary repairs or replacements, discuss products, services and costs, include accurate technical information
+S|Control the risks of height, batteries, heat guns and live lines before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Check tools, workplace and protective equipment before using ICT hardware
+Q|Remove defective parts and replace them with functioning components
+Q|Check own work against signal test, function test and data privacy
+Q|Test equipment after repair and hand it over with the operator
+V|Deliver working phones, cabling and network equipment in the quantity and at the time agreed
+V|Prepare tools and materials early so that assembling hardware components starts on time
+V|Meet the daily target: repairs or installations closed first visit
+C|Use screens, cable and modules with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Ask for the right quantity, not more, before testing computer hardware
+E|Help to prevent repeat visits and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to using ICT hardware and try them with the team
+P|Implement a virtual private network
+P|Work well with customers, network staff and suppliers
+P|Teach operators basic care and early signs of failure
+N|Limit environmental impact, with attention to batteries, screens and old devices
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after assembling hardware components
+G|Keep written records of all repairs and maintenance interventions undertaken, including information on the parts and materials used, etc.
+G|Follow work instructions, site rules and the law that applies to the work
+G|Close work orders with cause, time, parts and readings
+W|Keep licences and skills for repairing equipment on site valid
+W|Take short courses that open the way to a senior or lead role
+W|Keep knowledge current in hardware components suppliers, ICT hardware specifications and electronics
+K|Repairs or installations closed first visit
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7422-003|EXE|MAIN|3122-031;1330-012|7422-004;7422-010;7422-005;4321-007|9329-005
+O|To carry out proper fault diagnosis to improve the quality of mobile devices and repair them, serving customers, network staff and suppliers reliably and with respect.
+D|Replace parts and repair faults of mobile phones, tablets and other small mobile devices
+D|Maintain and repair ICT related equipment such as laptops, desktops, tablets, mobile devices, communications equipment, printers and any piece of computer related peripheral
+D|Disassemble mobile devices
+D|Use diagnostic equipment to measure current, resistance and voltage
+D|Provide internal customers with warranty documentation used for digital equipment
+D|Use repair manuals
+D|Create, manage and implement ICT system recovery plan in case of crisis in order to retrieve information and reacquire use of the system
+S|Control the risks of height, batteries, heat guns and live lines before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Stop work and report at once when using repair manuals cannot be done safely
+Q|Check own work against signal test, function test and data privacy
+Q|Test equipment after repair and hand it over with the operator
+Q|Follow the approved method when disassembling mobile devices, and report any deviation
+V|Deliver working phones, cabling and network equipment in the quantity and at the time agreed
+V|Prepare tools and materials early so that handling warranty for digital equipment starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use screens, cable and modules with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when disassembling mobile devices
+E|Monitor technology trends
+E|Help to prevent repeat visits and missing parts
+E|Remove the root cause so that the same failure does not return
+P|Work well with customers, network staff and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn repairing ICT devices
+N|Limit environmental impact, with attention to batteries, screens and old devices
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after handling warranty for digital equipment
+G|Ensure proper document management
+G|Follow work instructions, site rules and the law that applies to the work
+G|Close work orders with cause, time, parts and readings
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for disassembling mobile devices valid
+W|Keep knowledge current in mobile operating systems, distributed directory information services and ICT system user requirements
+K|Repairs or installations closed first visit
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7422-004|EXE|MAIN|3122-031;1330-012|7422-010;7422-003;7422-002;4321-007|9329-005
+O|To run tests to assess the mobile phones' functionality, install and update phone software, troubleshoot wiring problems, and replace damaged parts and components such as batteries, LCD screens, keypads, buttons, serving customers, network staff and suppliers reliably and with respect.
+D|Replace parts and repair faults of mobile phones, tablets and other small mobile devices
+D|Provide internal customers with warranty documentation used for digital equipment
+D|Inform customers about necessary repairs or replacements, discuss products, services and costs, include accurate technical information
+D|Use repair manuals
+D|Disassemble mobile devices
+D|Use radios that can receive and transmit sound signals in order to communicate with similar radios on the same frequency such as mobile phones and walkie talkies
+D|Use precision tools
+S|Report injuries, near misses and unsafe conditions linked to height, batteries, heat guns and live lines
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Check tools, workplace and protective equipment before disassembling mobile devices
+Q|Check own work against signal test, function test and data privacy
+Q|Test equipment after repair and hand it over with the operator
+Q|Follow the approved method when handling warranty for digital equipment, and report any deviation
+V|Deliver working phones, cabling and network equipment in the quantity and at the time agreed
+V|Prepare tools and materials early so that using repair manuals starts on time
+V|Meet the daily target: repairs or installations closed first visit
+C|Use screens, cable and modules with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Ask for the right quantity, not more, before providing customer information related to repairs
+E|Help to prevent repeat visits and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to operating two-way radio systems and try them with the team
+P|Work well with customers, network staff and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with providing customer information related to repairs when their load is high
+N|Limit environmental impact, with attention to batteries, screens and old devices
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after disassembling mobile devices
+G|Keep written records of all repairs and maintenance interventions undertaken, including information on the parts and materials used, etc.
+G|Carry the licences, permits or certificates required for repairing mobile devices
+G|Close work orders with cause, time, parts and readings
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for providing customer information related to repairs valid
+W|Keep knowledge current in mobile device software frameworks, android (mobile operating systems) and mobile operating systems
+K|Repairs or installations closed first visit
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7422-005|EXE|MAIN|3122-031;1330-012|7422-007;7422-008;7422-003;3122-012|9329-005
+O|To install, adjust, test, maintain, and repair mobile or stationary radio transmitting and receiving equipment and two-way radio communications systems, serving customers, network staff and suppliers reliably and with respect.
+D|Perform testing or repairing activities on radio transmitting and receiving equipment, such as testing control circuits
+D|Set up and deploy digital and analogue electronic communications
+D|Install and operate complex communication systems
+D|Analyse and understand given technical information for electronic repair work
+D|Check and repair electronic equipment
+D|Plan and deploy a system of monitors for controlling specific processes in an organisation or a system
+D|Put together the parts and components of devices using technological methods for the transmission and reception of information
+S|Control the risks of height, batteries, heat guns and live lines before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Stop work and report at once when interpreting technical information for electronic repair work cannot be done safely
+Q|Examine cables and lines to detect possible breakage or damage
+Q|Ask for clear instructions when signal test, function test and data privacy are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+V|Meet the daily target: repairs or installations closed first visit
+V|Prepare tools and materials early so that installing electronic communication equipment starts on time
+V|Deliver working phones, cabling and network equipment in the quantity and at the time agreed
+C|Use screens, cable and modules with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when installing monitors for process control
+E|Help to prevent repeat visits and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for using a complex communication system
+P|Work well with customers, network staff and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with maintaining radio communications equipment when their load is high
+N|Limit environmental impact, with attention to batteries, screens and old devices
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after using a complex communication system
+G|Record interpreting technical information for electronic repair work truthfully, completely and on the same day
+G|Close work orders with cause, time, parts and readings
+G|Carry the licences, permits or certificates required for maintaining radio communications equipment
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for installing electronic communication equipment valid
+W|Keep knowledge current in analog electronics theory, electromagnetism and electronics principles
+K|Repairs or installations closed first visit
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7422-006|EXE|MAIN|3122-031;1330-012|7421-011;7422-008;7421-002;3122-012|9329-005
+O|To install and maintain security alarm systems to protect against hazards such as fire and burglary, keeping people safe and the next step of the work supplied.
+D|Select the right settings for the specific situation where the alarm system will operate
+D|Draw wires from the correct contact points in a variety of security sensors to the control panel
+D|Install equipment which is dependent on electric currents or electromagnetic fields in order to work, or equipment to generate, transfer or measure such currents and fields
+D|Check electrical supplies for damage, moisture, loss or other problems
+D|Test sensors using appropriate equipment
+D|Identify, report and repair equipment damage and malfunctions
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Report injuries, near misses and unsafe conditions linked to height, batteries, heat guns and live lines
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Test electronic units using appropriate equipment
+Q|Ask for clear instructions when signal test, function test and data privacy are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+V|Deliver working phones, cabling and network equipment in the quantity and at the time agreed
+V|Prepare tools and materials early so that resolving equipment malfunctions starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use screens, cable and modules with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+E|Help to prevent repeat visits and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for resolving equipment malfunctions
+P|Work well with customers, network staff and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn installing electrical and electronic equipment
+N|Limit environmental impact, with attention to batteries, screens and old devices
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after resolving equipment malfunctions
+G|Respect private and confidential matters seen at work
+G|Close work orders with cause, time, parts and readings
+G|Carry the licences, permits or certificates required for inspecting electrical supplies
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for testing sensors valid
+W|Keep knowledge current in security panels, types of alarm systems and electrical wiring plans
+K|Repairs or installations closed first visit
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7422-007|EXE|MAIN|3122-031;1330-012|7422-005;7422-008;7422-001;4321-007|9329-005
+O|To repair, install or maintain mobile or stationary radio transmitting, broadcasting, and receiving equipment, and two-way radio communications systems (cellular telecommunications, mobile, right the first time, with little waste and no harm to people.
+D|Perform testing or repairing activities on radio transmitting and receiving equipment, such as testing control circuits
+D|Use radios that can receive and transmit sound signals in order to communicate with similar radios on the same frequency such as mobile phones and walkie talkies
+D|Handle equipment that is used for broadcasting from locations which are far from central station
+D|Find faults in wires or cables by using specialised equipment and repair these faults depending on type of wiring
+D|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones
+D|Use applications and devices which provide users with accurate assessment of their location using system of satellites, such as navigation systems
+D|Plan, deploy, troubleshoot and test low voltage wiring
+S|Control the risks of height, batteries, heat guns and live lines before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Check tools, workplace and protective equipment before operating two-way radio systems
+Q|Assess telecommunication infrastructure issues
+Q|Ask for clear instructions when signal test, function test and data privacy are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+V|Meet the daily target: repairs or installations closed first visit
+V|Prepare tools and materials early so that solving location and navigation problems by using GPS tools starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use screens, cable and modules with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when repairing wiring
+E|Help to prevent repeat visits and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for maintaining radio communications equipment
+P|Work well with customers, network staff and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with operating radio equipment when their load is high
+N|Limit environmental impact, with attention to batteries, screens and old devices
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after maintaining radio communications equipment
+G|Follow work instructions, site rules and the law that applies to the work
+G|Close work orders with cause, time, parts and readings
+G|Record repairing wiring truthfully, completely and on the same day
+W|Keep licences and skills for operating radio equipment valid
+W|Learn new tools and methods used in the trade
+W|Keep knowledge current in ICT network cable limitations
+K|Repairs or installations closed first visit
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7422-008|EXE|MAIN|3122-031;1330-012|7422-007;7422-001;7422-005;3257-011|9329-005
+O|To install, test, maintain and troubleshoot telecommunications systems, keeping people safe and the next step of the work supplied.
+D|Ensure that home or offices are properly wired to receive cable TV
+D|Apply assigning methods to provide clients with the best possible service by connecting them with the most suitable agent
+D|Set up and configure devices which enhance strength of signal of a communication channel to enable proper reception and reproduction in further places
+D|Tend mechanical devices that allow momentary access to high, usually inaccessible areas
+D|Plan, deploy, troubleshoot and test low voltage wiring
+D|Set up and deploy digital and analogue electronic communications
+D|Operate signal generator
+S|Report injuries, near misses and unsafe conditions linked to height, batteries, heat guns and live lines
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Stop work and report at once when installing electronic communication equipment cannot be done safely
+Q|Ask for clear instructions when signal test, function test and data privacy are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+Q|Take pride in right-first-time results when operating aerial work platforms
+V|Meet the daily target: repairs or installations closed first visit
+V|Prepare tools and materials early so that installing low voltage wiring starts on time
+V|Deliver working phones, cabling and network equipment in the quantity and at the time agreed
+C|Use screens, cable and modules with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Ask for the right quantity, not more, before operating aerial work platforms
+E|Help to prevent repeat visits and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to installing cable TV services and try them with the team
+P|Work well with customers, network staff and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help new colleagues to learn installing signal repeaters
+N|Limit environmental impact, with attention to batteries, screens and old devices
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after installing electronic communication equipment
+G|Carry the licences, permits or certificates required for operating call distribution system
+G|Close work orders with cause, time, parts and readings
+G|Record installing signal repeaters truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for installing low voltage wiring valid
+W|Keep knowledge current in concepts of telecommunications, telecommunication trunking and direct inward dialing
+K|Repairs or installations closed first visit
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7422-009|EXE|MAIN|3122-031;1330-012|7422-008;7422-005;7421-011;4321-007|9329-005
+O|To carry out the installation of optical fibre and are responsible for all the tasks required to assemble the cabling system: soldering, splicing, connecting and troubleshooting, with care for safety, quality and cost.
+D|Use wire hand tools
+D|Find faults in wires or cables by using specialised equipment and repair these faults depending on type of wiring
+D|Apply soldering techniques
+D|Advise on equipment maintenance
+D|Install cables and networks for electricity distribution on the street, in the fields and in buildings, and put them into operation
+D|Set up and deploy digital and analogue electronic communications
+D|Use soldering equipment to melt and join together pieces of metal or steel, such as a soldering gun, soldering torch, gas-powered iron, and others
+S|Control the risks of height, batteries, heat guns and live lines before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Check tools, workplace and protective equipment before advising on equipment maintenance
+Q|Examine cables and lines to detect possible breakage or damage
+Q|Ask for clear instructions when signal test, function test and data privacy are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+V|Meet the daily target: repairs or installations closed first visit
+V|Prepare tools and materials early so that repairing wiring starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use screens, cable and modules with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Ask for the right quantity, not more, before using wire hand tools
+E|Help to prevent repeat visits and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for applying soldering techniques
+P|Work well with customers, network staff and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with using wire hand tools when their load is high
+N|Limit environmental impact, with attention to batteries, screens and old devices
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after applying soldering techniques
+G|Guarantee compliance with building regulations, licensing, legal requirements, electrical installations and health and safety procedures
+G|Respect private and confidential matters seen at work
+G|Close work orders with cause, time, parts and readings
+W|Train as a backup for a related task
+W|Keep licences and skills for using wire hand tools valid
+W|Keep knowledge current in fibre optics, soldering techniques and wire harnesses
+K|Repairs or installations closed first visit
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7422-010|EXE|MAIN|3122-031;1330-012|7422-004;7422-003;7422-008;3122-012|9329-005
+O|To repair phones and tablets, keeping people safe and the next step of the work supplied.
+D|Replace screens, batteries and ports
+D|Recover data with consent
+D|Repair boards and update software
+D|Repair mobile devices
+D|Use repair manuals
+D|Provide customer information related to repairs
+S|Control the risks of height, batteries, heat guns and live lines before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Stop work and report at once when replacing screens, batteries and ports cannot be done safely
+Q|Check own work against signal test, function test and data privacy
+Q|Test equipment after repair and hand it over with the operator
+Q|Take pride in right-first-time results when recovering data with consent
+V|Meet the daily target: repairs or installations closed first visit
+V|Prepare tools and materials early so that repairing boards starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use screens, cable and modules with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Ask for the right quantity, not more, before recovering data with consent
+E|Help to prevent repeat visits and missing parts
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to recovering data with consent and try them with the team
+P|Work well with customers, network staff and suppliers
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with recovering data with consent when their load is high
+N|Limit environmental impact, with attention to batteries, screens and old devices
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after replacing screens, batteries and ports
+G|Respect private and confidential matters seen at work
+G|Close work orders with cause, time, parts and readings
+G|Record replacing screens, batteries and ports truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for repairing boards valid
+K|Repairs or installations closed first visit
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice

@@ -1,0 +1,2636 @@
+=7111-001|EXE|CONS|3123-001;3123-029|7111-002;7121-001;7115-001;2149-037|9329-005
+O|To construct, maintain and repair houses or similar small buildings using a range of techniques and materials of several construction building workers, meeting the needs of customers and colleagues on time.
+D|Draw up blueprints for the construction of houses and other types of buildings
+D|Repair and maintain existing construction structures in order to keep these structures in a safe and sanitary condition, and compliant to safety standards and regulations
+D|Prepare ground or site for construction of wooden and brick terraces, fences and ground surfaces
+D|Draw up building plans and prepare building sites for erecting buildings or other structures
+D|Use a suitable sealer to seal a floor, preventing damage from fluids and other spills
+D|Recommend and perform maintenance and repair work such as fixing broken shingles, replacing flashing, clearing debris and securing the gutters
+D|Plan a floor to be created from different types of materials, like wood, stone or carpet
+S|Use safety equipment in construction
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Control the risks of falls, collapse, tools and lifting before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Inspect the condition of an existing roof
+Q|Inspect concrete structures
+Q|Check own work against drawings, level, plumb and building rules
+Q|Cover up work only after inspection
+V|Lay out the floor plan of the area to be covered on a suitable medium, such as strong paper
+V|Deliver completed houses and repairs in the quantity and at the time agreed
+V|Prepare tools and materials early so that planning construction of houses starts on time
+C|Use cement, timber, blocks and labour with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before sealing flooring
+E|Help to prevent waiting for materials and rework
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to maintaining construction structures and try them with the team
+P|Work well with owners, labourers and other trades
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn preparing building site
+N|Limit environmental impact, with attention to rubble, timber offcuts and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after planning construction of houses
+G|Determine whether a construction complies with laws and regulations
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+W|Keep licences and skills for preparing building site valid
+W|Learn new tools and methods used in the trade
+W|Keep knowledge current in roofing techniques, building materials industry and building codes
+K|Building stages finished on date
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7111-002|EXE|CONS|3123-029;3123-001|7111-001;7121-001;7112-002;4321-007|9329-005
+O|To build and repair houses, right the first time, with little waste and no harm to people.
+D|Set out, build and repair small houses
+D|Coordinate masons, carpenters and roofers
+D|Estimate materials and stages
+D|Check compatibility of materials
+D|Create smooth wood surface
+D|Follow safety procedures when working at heights
+S|Control the risks of falls, collapse, tools and lifting before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Check tools, workplace and protective equipment before setting out, build
+Q|Ask for clear instructions when drawings, level, plumb and building rules are missing or unclear
+Q|Cover up work only after inspection
+Q|Follow the approved method when setting out, build, and report any deviation
+V|Meet the daily target: building stages finished on date
+V|Prepare tools and materials early so that estimating materials and stages starts on time
+V|Deliver completed houses and repairs in the quantity and at the time agreed
+C|Use cement, timber, blocks and labour with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before coordinating masons, carpenters and roofers
+E|Help to prevent waiting for materials and rework
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to coordinating masons, carpenters and roofers and try them with the team
+P|Work well with owners, labourers and other trades
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn setting out, build
+N|Limit environmental impact, with attention to rubble, timber offcuts and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after setting out, build
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Record setting out, build truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for estimating materials and stages valid
+K|Building stages finished on date
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7112-001|EXE|CONS|3123-029;3123-001|7112-002;7115-001;7121-001;3257-011|9329-005
+O|To assemble brick walls and structures by skilfully laying the bricks in an established pattern, using a binding agent like cement to bond the bricks together, with care for safety, quality and cost.
+D|Lay bricks in the specified pattern and apply a layer of mortar to create walls
+D|Use the appropriate tools to trim, split and shape bricks for use in walls
+D|Use tools such as the level or the mason's line to check if the wall is straight and flush, and take action it isn't
+D|Discharge the cement from the mixer into cans
+D|Use a trowel to apply extra mortar to joints to smoothen and finish them after the mortar has partially hardened
+D|Mix construction materials with water and other materials based on the appropriate recipe
+D|Snap chalk line
+S|Secure the operation site fixing boundaries, restricting access, placing signs and taking other measures in order to guarantee public and staff safety
+S|Report injuries, near misses and unsafe conditions linked to falls from scaffold, lifting and cement burns
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Check own work against line, level, bond and mortar mix
+Q|Cover up work only after inspection
+V|Meet the daily target: square metres laid true to line
+V|Prepare tools and materials early so that mixing construction grouts starts on time
+V|Deliver brick, block and stone walls in the quantity and at the time agreed
+C|Transport construction supplies
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use blocks, mortar and scaffold hire with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent broken blocks and waiting for mortar
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for mixing construction grouts
+P|Work well with labourers, site supervisors and carpenters
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn checking straightness of brick
+N|Sort waste
+N|Limit environmental impact, with attention to cement dust and broken blocks
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+G|Carry the licences, permits or certificates required for laying bricks
+G|Keep site diary, test results and permits up to date
+G|Record splitting bricks truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for discharging cement valid
+K|Square metres laid true to line
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7112-002|EXE|CONS|3123-029;3123-001|7112-001;7113-001;7123-002;4321-007|9329-005
+O|To lay bricks, blocks and stone, with care for safety, quality and cost.
+D|Lay bricks, blocks and stone to line
+D|Mix mortar and cut blocks
+D|Point, plaster and repair walls
+D|Lay bricks
+D|Mix construction grouts
+D|Snap chalk line
+S|Report injuries, near misses and unsafe conditions linked to falls from scaffold, lifting and cement burns
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Check tools, workplace and protective equipment before laying bricks, blocks and stone to line
+Q|Check own work against line, level, bond and mortar mix
+Q|Cover up work only after inspection
+Q|Follow the approved method when mixing mortar, and report any deviation
+V|Deliver brick, block and stone walls in the quantity and at the time agreed
+V|Prepare tools and materials early so that mixing mortar starts on time
+V|Meet the daily target: square metres laid true to line
+C|Use blocks, mortar and scaffold hire with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when mixing mortar
+E|Help to prevent broken blocks and waiting for mortar
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to mixing mortar and try them with the team
+P|Work well with labourers, site supervisors and carpenters
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn mixing mortar
+N|Limit environmental impact, with attention to cement dust and broken blocks
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after laying bricks, blocks and stone to line
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for laying bricks, blocks and stone to line
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for mixing mortar valid
+K|Square metres laid true to line
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to mixing mortar
+=7113-001|EXE|CONS|3123-029;3123-001|7113-002;7112-002;7112-001;3257-011|9329-005
+O|To manually carve and assemble stone for construction purposes, with care for safety, quality and cost.
+D|Polish by hand the stone parts which cannot be polished by a machine, rubbing it with abrasive blocks
+D|Use a stonemason's chisel with a mallet to chisel away stone and create a straight edge on the workpiece
+D|Mark planes, lines and points onto a stone workpiece to show where material will be removed
+D|Prepare the stone for the smoothing process by wetting it with the hose
+D|Inspect the surface of the stone to identify any uneven areas
+D|Operate a variety of hand tools designed for grinding production materials, such as angle grinders, die grinders, grindstones, bench grinders, and others
+D|Draw up plans to show how the material will be cut into functional pieces to minimise loss of material
+S|Use safety equipment in construction
+S|Report injuries, near misses and unsafe conditions linked to silica dust, flying chips and lifting
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Ask for clear instructions when template, joint width and finish are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver cut, carved and set stone in the quantity and at the time agreed
+V|Prepare tools and materials early so that preparing stone for smoothing starts on time
+V|Meet the daily target: pieces cut and fitted to template
+C|Transport construction supplies
+C|Use stone, blades and carving hours with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent broken stone and wrong cuts
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for preparing stone for smoothing
+P|Work well with architects, masons and restorers
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with using stonemason's chisel when their load is high
+N|Limit environmental impact, with attention to dust, slurry and stone offcuts
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after preparing stone for smoothing
+G|Regulate the speed and depth of stone cutting by pulling the levers and turning the wheels
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for using stonemason's chisel valid
+W|Keep knowledge current in types of stone for working and building codes
+K|Pieces cut and fitted to template
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7113-002|EXE|CONS|3123-029;3123-001|7113-001;7112-002;7112-001;2149-037|9329-005
+O|To use hand tools, machines and chemical products to etch and carve patterns and inscriptions on stone surfaces, right the first time, with little waste and no harm to people.
+D|Wash the stone chips obtained while drilling, by using water hose
+D|Inspect the surface of the stone to identify any uneven areas
+D|Engrave patterns
+D|Prepare mechanical tools and work pieces for etching by polishing their surface and bevelling the work piece to remove sharp edges
+D|Sketch or scribe layouts and designs on workpieces, plates, dies or rollers
+D|Prepare mechanical tools and workpieces for engraving by polishing their surface and bevelling the workpiece to remove sharp edges
+D|Operate mechanical engraving tools and machines, set controls of cutting tools
+S|Cool down the workpiece to keep it safe and comfortable to work with
+S|Control the risks of silica dust, flying chips and lifting before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Measure the raw materials prior to their loading in the mixer or in machines, ensuring they conform with the specifications
+Q|Check own work against template, joint width and finish
+Q|Cover up work only after inspection
+V|Meet the daily target: pieces cut and fitted to template
+V|Prepare tools and materials early so that preparing workpieces for engraving starts on time
+V|Deliver cut, carved and set stone in the quantity and at the time agreed
+C|Use stone, blades and carving hours with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before sketching designs on workpieces
+E|Help to prevent broken stone and wrong cuts
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to inspecting stone surface and try them with the team
+P|Work well with architects, masons and restorers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn preparing workpieces for etching
+N|Limit environmental impact, with attention to dust, slurry and stone offcuts
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after washing stone
+G|Respect private and confidential matters seen at work
+G|Keep site diary, test results and permits up to date
+G|Record preparing workpieces for etching truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for preparing workpieces for engraving valid
+W|Keep knowledge current in types of engraving stone, types of engraving needles and quality standards
+K|Pieces cut and fitted to template
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7114-001|EXE|CONS|3123-005;3123-029|7114-002;7112-001;7112-002;3257-011|9329-005
+O|To work with binding agents like cement and concrete, keeping people safe and the next step of the work supplied.
+D|Remove concrete forms after the concrete has cured fully
+D|Set up forms out of wood, plywood, various plastics, or other suitable materials to form concrete into supportive columns or walls
+D|Pour concrete into a form from a mixer truck chute, hopper or hose
+D|Smooth the surface of freshly poured concrete using a screed
+D|Monitor the process where the poured concrete cures or sets
+D|Use compact concrete mixers or various ad-hoc containers such as wheelbarrows to mix concrete
+D|Use a variety of techniques on a wood surface to ensure it is free of dust, sawdust, grease, stains, and other contaminants
+S|Use safety equipment in construction
+S|Report injuries, near misses and unsafe conditions linked to cement burns, pump pressure, bars and collapse of formwork
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Check the quantity and quality of delivered concrete
+Q|Inspect concrete structures
+Q|Check own work against slump, level, bar spacing and curing
+Q|Cover up work only after inspection
+V|Meet the daily target: cubic metres placed and finished
+V|Prepare tools and materials early so that monitoring concrete curing process starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Transport construction supplies
+C|Use concrete, steel, pump hire and formwork with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent cold joints and rejected loads
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for monitoring concrete curing process
+P|Work well with engineers, batching plant and carpenters
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn placing concrete forms
+N|Limit environmental impact, with attention to wash-out water and waste concrete
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after monitoring concrete curing process
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Record placing concrete forms truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for screeding concrete valid
+K|Cubic metres placed and finished
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7114-002|EXE|CONS|3123-025;3123-029|7114-001;7123-002;7112-001;4321-007|9329-005
+O|To create terrazzo surfaces, to the agreed standard, quantity and time.
+D|Pour the prepared terrazzo mixture on the planned floor section
+D|Make sure the floor is ready to receive a terrazzo layer
+D|Create a mix of stone fragments and cement in consistent proportions
+D|Grout terrazzo
+D|Grind the poured and cured terrazzo layer in several steps, from rough to fine, using a grinding machine
+D|Blast a surface with sand, metal shot, dry ice or other blasting material to remove impurities or rough up a smooth surface
+D|Smooth the surface of freshly poured concrete using a screed
+S|Take the precautionary steps to avoid a product or a surface from drying to quickly, for example by covering it with a protective film or by humidifying it regularly
+S|Take the necessary precautions for storing, using and disposing chemical products
+S|Control the risks of cement burns, pump pressure, bars and collapse of formwork before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Ask for clear instructions when slump, level, bar spacing and curing are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver placed, finished and reinforced concrete in the quantity and at the time agreed
+V|Prepare tools and materials early so that blasting surface starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Transport construction supplies
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use concrete, steel, pump hire and formwork with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent cold joints and rejected loads
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to pouring terrazzo and try them with the team
+P|Work well with engineers, batching plant and carpenters
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn mixing terrazzo material
+N|Limit environmental impact, with attention to wash-out water and waste concrete
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after blasting surface
+G|Record pouring terrazzo truthfully, completely and on the same day
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for grouting terrazzo
+W|Train as a backup for a related task
+W|Keep licences and skills for grinding terrazzo valid
+K|Cubic metres placed and finished
+K|Rework, damage or complaints linked to blasting surface
+K|Attendance and support to the team
+=7114-003|EXE|CONS|3123-029;3123-001|7114-001;7114-002;7119-006;2149-037|9329-005
+O|To place steel bars for concrete, keeping people safe and the next step of the work supplied.
+D|Cut, bend and tie steel bars
+D|Place spacers and check cover
+D|Read bar schedules
+D|Place concrete forms
+D|Inspect concrete structures
+D|Inspect supplied concrete
+S|Report injuries, near misses and unsafe conditions linked to cement burns, pump pressure, bars and collapse of formwork
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Stop work and report at once when placing spacers cannot be done safely
+Q|Check own work against slump, level, bar spacing and curing
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when placing spacers
+V|Meet the daily target: cubic metres placed and finished
+V|Prepare tools and materials early so that reading bar schedules starts on time
+V|Deliver placed, finished and reinforced concrete in the quantity and at the time agreed
+C|Use concrete, steel, pump hire and formwork with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before placing spacers
+E|Help to prevent cold joints and rejected loads
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to reading bar schedules and try them with the team
+P|Work well with engineers, batching plant and carpenters
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn reading bar schedules
+N|Limit environmental impact, with attention to wash-out water and waste concrete
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after placing spacers
+G|Carry the licences, permits or certificates required for placing spacers
+G|Keep site diary, test results and permits up to date
+G|Record reading bar schedules truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for reading bar schedules valid
+K|Cubic metres placed and finished
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7115-001|EXE|CONS|3123-004;3123-029|7115-005;7115-007;7112-001;4321-007|7115-008;9329-005
+O|To cut, shape and assemble wooden elements for the construction of buildings and other structures, meeting the needs of customers and colleagues on time.
+D|Order wooden elements to be used for a workpiece in a logical way
+D|Install elements made of wood and wood-based composite materials, such as doors, stairs, plinths, and ceiling frames
+D|Install a variety of metal or plastic profiles used to attach materials to each other or to structural elements
+D|Identify wood that has changed shape due to stresses, wear or incorrect installation
+D|Use hinges, knobs and rails to fix wooden hardware on wooden elements, making sure that the hardware fits onto or into the element and can be moved smoothly and securely
+D|Bind wooden materials together using a variety of techniques and materials
+D|Use the proper tools and processes to create the joints where multiple pieces of wood fit together
+S|Make sure sawing equipment is always in good and safe working condition
+S|Report injuries, near misses and unsafe conditions linked to saws, falls, dust and nail guns
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Ask for clear instructions when drawings, square, joints and finish are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver formwork, frames, doors and stairs in the quantity and at the time agreed
+V|Prepare tools and materials early so that installing construction profiles starts on time
+V|Meet the daily target: items made and fixed to dimension
+C|Transport construction supplies
+C|Use timber, fittings and blades with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent wrong cuts and waiting for sizes
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for installing construction profiles
+P|Work well with site supervisors, joiners and owners
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with keeping track of wooden elements when their load is high
+N|Sort waste
+N|Limit environmental impact, with attention to certified timber, offcuts and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+G|Record installing construction profiles truthfully, completely and on the same day
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for joining wood elements
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for keeping track of wooden elements valid
+W|Keep knowledge current in woodworking tools, wood cuts and types of wood
+K|Items made and fixed to dimension
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7115-002|EXE|CONS|3123-029;3123-001|7115-006;7115-001;7115-004;3257-011|7115-008;9329-005
+O|To set doors in place, serving site supervisors, joiners and owners reliably and with respect.
+D|Fit a door into a prepared space and attach the hinges to the door and door frame
+D|Install locks
+D|Spray foam insulation, usually polyurethane, to fill a space
+D|Make incisions in house wrap to insert windows, doors or other objects
+D|Apply insulation strips, which prevent air exchange between outdoors and indoors areas
+D|Cut insulation material to fit snugly into a space if that space is too small, too large, or of an irregular shape
+D|Set shims in gaps to keep objects firmly in place
+S|Use safety equipment in construction
+S|Report injuries, near misses and unsafe conditions linked to saws, falls, dust and nail guns
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Ask for clear instructions when drawings, square, joints and finish are missing or unclear
+Q|Cover up work only after inspection
+V|Meet the daily target: items made and fixed to dimension
+V|Prepare tools and materials early so that applying insulation strips starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use timber, fittings and blades with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent wrong cuts and waiting for sizes
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for applying insulation strips
+P|Work well with site supervisors, joiners and owners
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with applying spray foam insulation when their load is high
+N|Limit environmental impact, with attention to certified timber, offcuts and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after applying insulation strips
+G|Record cutting insulation material to size truthfully, completely and on the same day
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for applying spray foam insulation
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for cutting house wrap valid
+K|Items made and fixed to dimension
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7115-003|EXE|CONS|3123-029;3123-001|7115-004;7115-005;7115-006;2149-037|7115-008;9329-005
+O|To install wood, gas and electric fireplaces in homes, according to the instructions from the manufacturer and in compliance with health and safety requirements, meeting the needs of customers and colleagues on time.
+D|Attach fire resistant collars or material to pipes and ducts to prevent the spread of fire and smoke through wall or ceiling openings
+D|Install a variety of metal or plastic profiles used to attach materials to each other or to structural elements
+D|Gather goods to be transported and place them in a transportation vehicle
+D|Perform the maintenance on installed equipment on-site
+D|Handle safe unloading of equipment in given restrictive conditions
+D|Handle safe unloading of goods from transportation vehicles
+D|Identify, report and repair equipment damage and malfunctions
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Use safety equipment in construction
+S|Control the risks of saws, falls, dust and nail guns before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Ask for clear instructions when drawings, square, joints and finish are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver formwork, frames, doors and stairs in the quantity and at the time agreed
+V|Prepare tools and materials early so that installing firestops starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use timber, fittings and blades with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent wrong cuts and waiting for sizes
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for installing firestops
+P|Work well with site supervisors, joiners and owners
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with unloading equipment when their load is high
+N|Limit environmental impact, with attention to certified timber, offcuts and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after installing firestops
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Record performing maintenance on installed equipment truthfully, completely and on the same day
+W|Keep licences and skills for unloading equipment valid
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep knowledge current in sustainable installation materials, carpentry and construction product regulation
+K|Items made and fixed to dimension
+K|Rework, damage or complaints linked to installing firestops
+K|Attendance and support to the team
+=7115-004|EXE|CONS|3123-029;3123-001|7126-001;7115-001;7115-002;2149-037|7115-008;9329-005
+O|To install kitchen elements in homes, right the first time, with little waste and no harm to people.
+D|Install various types of cooktops onto prepared surfaces
+D|Install oven
+D|Lay different types and sizes of PVC piping in prepared spaces
+D|Use hinges, knobs and rails to fix wooden hardware on wooden elements, making sure that the hardware fits onto or into the element and can be moved smoothly and securely
+D|Install a variety of metal or plastic profiles used to attach materials to each other or to structural elements
+D|Remove taps using the appropriate tool, such as a tap wrench, a monkey wrench or a ratcheting wrench
+D|Gather goods to be transported and place them in a transportation vehicle
+S|Safely install gas pipes and tubes made of steel or copper
+S|Handle safe unloading of goods from transportation vehicles
+S|Control the risks of saws, falls, dust and nail guns before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Check the water pressure in a water circulation system, using a built-in gauge or by attaching a water pressure gauge onto a pipe
+Q|Ask for clear instructions when drawings, square, joints and finish are missing or unclear
+Q|Cover up work only after inspection
+V|Meet the daily target: items made and fixed to dimension
+V|Prepare tools and materials early so that installing construction profiles starts on time
+V|Deliver formwork, frames, doors and stairs in the quantity and at the time agreed
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use timber, fittings and blades with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent wrong cuts and waiting for sizes
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to replacing faucets and try them with the team
+P|Work well with site supervisors, joiners and owners
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn installing oven
+N|Limit environmental impact, with attention to certified timber, offcuts and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after installing construction profiles
+G|Carry the licences, permits or certificates required for installing cooktops
+G|Keep site diary, test results and permits up to date
+G|Record installing oven truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for installing wood hardware valid
+W|Keep knowledge current in plumbing tools, types of piping and electricity
+K|Items made and fixed to dimension
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7115-005|EXE|CONS|3123-001;3123-029|7115-001;7115-006;7115-004;3257-011|7115-008;9329-005
+O|To put in place standard or custom designed staircases between the various levels in buildings, with care for safety, quality and cost.
+D|Set stair carriages to their final position
+D|Install handrails on stairs or balustrades
+D|Fasten treads and risers
+D|Use a variety of techniques to finish wood
+D|Snap chalk line
+D|Use a variety of techniques on a wood surface to ensure it is free of dust, sawdust, grease, stains, and other contaminants
+D|Bind wooden materials together using a variety of techniques and materials
+S|Use safety equipment in construction
+S|Report injuries, near misses and unsafe conditions linked to saws, falls, dust and nail guns
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Ask for clear instructions when drawings, square, joints and finish are missing or unclear
+Q|Cover up work only after inspection
+V|Meet the daily target: items made and fixed to dimension
+V|Prepare tools and materials early so that positioning stair carriage starts on time
+V|Deliver formwork, frames, doors and stairs in the quantity and at the time agreed
+C|Transport construction supplies
+C|Use timber, fittings and blades with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent wrong cuts and waiting for sizes
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for positioning stair carriage
+P|Work well with site supervisors, joiners and owners
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with snapping chalk line when their load is high
+N|Limit environmental impact, with attention to certified timber, offcuts and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after positioning stair carriage
+G|Carry the licences, permits or certificates required for fastening treads and risers
+G|Keep site diary, test results and permits up to date
+G|Record applying wood finishes truthfully, completely and on the same day
+W|Keep licences and skills for snapping chalk line valid
+W|Take short courses that open the way to a senior or lead role
+W|Keep knowledge current in woodworking tools
+K|Items made and fixed to dimension
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to installing handrail
+=7115-006|EXE|CONS|3123-029;3123-001|7115-002;7115-005;7115-003;4321-007|7115-008;9329-005
+O|To place windows into structures and service them, right the first time, with little waste and no harm to people.
+D|Place a window in a prepared position such as a wall or floor, in case of full height glass
+D|Install sill pan
+D|Make incisions in house wrap to insert windows, doors or other objects
+D|Spray foam insulation, usually polyurethane, to fill a space
+D|Cut insulation material to fit snugly into a space if that space is too small, too large, or of an irregular shape
+D|Apply insulation strips, which prevent air exchange between outdoors and indoors areas
+D|Set shims in gaps to keep objects firmly in place
+S|Use safety equipment in construction
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Control the risks of saws, falls, dust and nail guns before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Check own work against drawings, square, joints and finish
+Q|Cover up work only after inspection
+V|Meet the daily target: items made and fixed to dimension
+V|Prepare tools and materials early so that applying insulation strips starts on time
+V|Deliver formwork, frames, doors and stairs in the quantity and at the time agreed
+C|Transport construction supplies
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use timber, fittings and blades with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent wrong cuts and waiting for sizes
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for applying insulation strips
+P|Work well with site supervisors, joiners and owners
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with applying spray foam insulation when their load is high
+N|Limit environmental impact, with attention to certified timber, offcuts and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after applying insulation strips
+G|Record setting window truthfully, completely and on the same day
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for applying spray foam insulation
+W|Train as a backup for a related task
+W|Keep licences and skills for cutting insulation material to size valid
+K|Items made and fixed to dimension
+K|Rework, damage or complaints linked to applying insulation strips
+K|Attendance and support to the team
+=7115-007|EXE|CONS|3123-029;3123-001|7115-001;7111-002;7115-002;4321-007|7115-008;9329-005
+O|To build frames, mostly out of wood, for pictures and mirrors, right the first time, with little waste and no harm to people.
+D|Build the rigid structure, most working with wood, that encloses pictures and mirrors or holds canvasses for painting
+D|Match frames to pictures
+D|Use the proper tools and processes to create the joints where multiple pieces of wood fit together
+D|Use a variety of techniques to finish wood
+D|Operate various machinery and equipment to cut wood in different sizes and shapes
+D|Use sanding machines or hand tools to remove paint or other substances from the surface of the wood, or to smoothen and finish the wood
+D|Create smooth wood surface
+S|Apply a layer of protective solutions such as permethrine to protect the product from damage such as corrosion, fire or parasites, using a spray gun or paintbrush
+S|Report injuries, near misses and unsafe conditions linked to saws, falls, dust and nail guns
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Check own work against drawings, square, joints and finish
+Q|Cover up work only after inspection
+Q|Follow the approved method when operating wood sawing equipment, and report any deviation
+V|Deliver formwork, frames, doors and stairs in the quantity and at the time agreed
+V|Prepare tools and materials early so that building picture frames starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use timber, fittings and blades with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when operating wood sawing equipment
+E|Help to prevent wrong cuts and waiting for sizes
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for matching frames to pictures
+P|Work well with site supervisors, joiners and owners
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with sanding wood when their load is high
+N|Limit environmental impact, with attention to certified timber, offcuts and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after matching frames to pictures
+G|Carry the licences, permits or certificates required for applying wood finishes
+G|Keep site diary, test results and permits up to date
+G|Record operating wood sawing equipment truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for building picture frames valid
+W|Keep knowledge current in organic building materials and types of wood
+K|Items made and fixed to dimension
+K|Rework, damage or complaints linked to matching frames to pictures
+K|Attendance and support to the team
+=7115-008|TRN|CONS|3123-004;3123-029|7126-017|~No direct reports
+O|To learn carpentry and joinery under a tradesperson, and prepare for a permanent role in the field.
+D|Mark, cut and join timber under guidance
+D|Help to fix formwork, doors and roofs
+D|Learn safe use of saws and nail guns
+S|Work only beside a mentor until signed off, and learn the risks of saws, falls, dust and nail guns
+S|Stop and ask before helping to fix formwork, doors and roofs if a step is not clear or not safe
+S|Learn the exits, alarms and first aid points of every area entered
+Q|Learn the required standard: drawings, square, joints and finish
+Q|Compare own results in learning safe use of saws with those of an experienced colleague
+Q|Have own work checked, note each correction and repeat the task until it is right
+V|Build speed in learning safe use of saws only after the method is correct
+V|Complete assigned tasks and logbook pages by the agreed date
+V|Tell the mentor early when a task will be late
+C|Learn what drives cost in the work: timber, fittings and blades
+C|Measure material loss on site and protect stored goods from weather
+C|Ask before using costly items when helping to fix formwork, doors and roofs
+E|Learn why wrong cuts and waiting for sizes happens and how the team prevents it
+E|Line up materials, tools and trades before starting
+E|Keep tools, notes and workplace in order to save time
+P|Learn how the role serves site supervisors, joiners and owners
+P|Give honest feedback on the training and support other learners
+P|Take part in the team, ask questions and respect the experience of others
+N|Learn how the work affects the environment, with attention to certified timber, offcuts and dust
+N|Sort waste and switch off what is not in use
+G|Follow site rules and the code of conduct
+G|Keep the training record complete, honest and signed
+G|Protect confidential information seen during the placement
+W|Meet the mentor each week to review progress and gaps
+W|Learn learning safe use of saws, helping to fix formwork, doors and roofs and learning safe use of saws step by step
+K|Items made and fixed to dimension
+K|Mentor rating of skill, safety and conduct
+K|Training stages passed on schedule
+=7119-001|EXE|CONS|3123-007;3123-029|7119-006;7119-004;7119-007;4321-007|9329-005
+O|To put up scaffolds and platforms in order to make safe construction work at heights possible, with care for safety, quality and cost.
+D|Attach working platforms which approach or touch the structure to be worked on when the structural elements of the scaffolding structure have been completed
+D|Position the base plates, the metal footing components that support the scaffolding structure
+D|Set the sole plates, wooden boards on which a scaffolding structure rests
+D|Assemble temporary scaffolding structures for construction, maintenance or event-related purposes
+D|Check whether a wood element shows signs of rot
+D|Recognise signs of corrosion
+D|Interpret and understand plans and drawings in manufacturing processes which include representations in two dimensions
+S|Safely dismantle a scaffolding structure according to a plan and in the set order
+S|Attach guardrails and toeboards to the scaffolding standards at set heights and intervals to ensure the safety of the workers and prevent objects from falling
+S|Control the risks of falls, falling objects and collapse before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Ask for clear instructions when load class, tie pattern and safety tags are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver scaffolds, frames, fences and cleared sites in the quantity and at the time agreed
+V|Prepare tools and materials early so that recognising signs of wood rot starts on time
+V|Meet the daily target: structures erected or removed to plan
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use tubes, boards, posts and hire days with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent late handover and missing parts
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for recognising signs of wood rot
+P|Work well with trades, site supervisors and safety officers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn positioning base plates
+N|Limit environmental impact, with attention to reuse of materials, dust and asbestos
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after recognising signs of wood rot
+G|Record recognising signs of corrosion truthfully, completely and on the same day
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for positioning sole plates
+W|Train as a backup for a related task
+W|Keep licences and skills for building scaffolding valid
+W|Keep knowledge current in scaffolding components
+K|Structures erected or removed to plan
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7119-002|EXE|CONS|3123-009;3123-029|7119-004;8342-004;7119-001;2149-037|9329-005
+O|To operate equipment to demolish structures, right the first time, with little waste and no harm to people.
+D|Remove a structure in a safe and efficient manner and dispose of the debris in a correct and environmentally responsible manner
+D|Use a jackhammer, either manually or attached to a mobile piece of heavy equipment, to break up material
+D|Drive movable heavy equipment used in construction
+D|Inspect heavy equipment for construction projects before each use
+D|Work with heavy construction machinery independently without the intervention of a supervisor
+D|Consult utility companies or plans on the location of any utility infrastructure that may interfere with a project or be damaged by it
+D|React to events in time-critical environments
+S|Dispose of waste materials which pose no risk to health and safety in a manner which complies with recycling and waste management procedures except for waste incineration
+S|Report injuries, near misses and unsafe conditions linked to falls, falling objects and collapse
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Check own work against load class, tie pattern and safety tags
+Q|Cover up work only after inspection
+Q|Follow the approved method when operating jackhammer, and report any deviation
+V|Meet the daily target: structures erected or removed to plan
+V|Prepare tools and materials early so that keeping heavy construction equipment in good condition starts on time
+V|Deliver scaffolds, frames, fences and cleared sites in the quantity and at the time agreed
+C|Transport construction supplies
+C|Use tubes, boards, posts and hire days with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent late handover and missing parts
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to operating heavy construction machinery without supervision and try them with the team
+P|Work well with trades, site supervisors and safety officers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn demolishing structures
+N|Limit environmental impact, with attention to reuse of materials, dust and asbestos
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after keeping heavy construction equipment in good condition
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+G|Record demolishing structures truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for driving mobile heavy construction equipment valid
+W|Keep knowledge current in mechanical tools
+K|Structures erected or removed to plan
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7119-003|EXE|CONS|3123-029;3123-001|7115-001;7111-001;7111-002;3257-011|9329-005
+O|To put together wooden elements for use in construction, meeting the needs of customers and colleagues on time.
+D|Install elements made of wood and wood-based composite materials, such as doors, stairs, plinths, and ceiling frames
+D|Use hinges, knobs and rails to fix wooden hardware on wooden elements, making sure that the hardware fits onto or into the element and can be moved smoothly and securely
+D|Bind wooden materials together using a variety of techniques and materials
+D|Place insulation material, often shaped into rolls, in order to insulate a structure from thermical or acoustic influences and to prevent fire
+D|Use a variety of techniques to finish wood
+D|Use a variety of techniques on a wood surface to ensure it is free of dust, sawdust, grease, stains, and other contaminants
+D|Manipulate the properties, shape and size of wood
+S|Report injuries, near misses and unsafe conditions linked to falls, falling objects and collapse
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Check tools, workplace and protective equipment before installing wood hardware
+Q|Inspect product parts for faults or damages, using testing equipment if necessary, and check that the received lot is complete before assembling the finished products
+Q|Ask for clear instructions when load class, tie pattern and safety tags are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver scaffolds, frames, fences and cleared sites in the quantity and at the time agreed
+V|Prepare tools and materials early so that cleaning wood surface starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use tubes, boards, posts and hire days with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before applying wood finishes
+E|Help to prevent late handover and missing parts
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for installing wood elements in structures
+P|Work well with trades, site supervisors and safety officers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn installing insulation material
+N|Limit environmental impact, with attention to reuse of materials, dust and asbestos
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after installing wood elements in structures
+G|Understand and use technical documentation in the overall technical process
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+W|Keep licences and skills for installing insulation material valid
+W|Train as a backup for a related task
+W|Keep knowledge current in woodworking tools, wood products and construction products
+K|Structures erected or removed to plan
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7119-004|EXE|CONS|3123-001;3123-029|7119-001;7119-002;7119-006;2149-037|9329-005
+O|To follow safety procedures when working at heights and work from suspended access cradle, right the first time, with little waste and no harm to people.
+D|Assemble temporary scaffolding structures for construction, maintenance or event-related purposes
+D|Attach working platforms which approach or touch the structure to be worked on when the structural elements of the scaffolding structure have been completed
+D|Inspect climbing equipment
+D|Work safely from a suspended access cradle, also known as a swing stage, a cradle suspended from four ropes
+D|Safely operate hand equipment while suspended on a rope
+D|Attend to another climber's safety and climbing progress
+S|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground
+S|Use safety equipment in construction
+S|Control the risks of falls, falling objects and collapse before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Ask for clear instructions when load class, tie pattern and safety tags are missing or unclear
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when handling equipment while suspended
+V|Deliver scaffolds, frames, fences and cleared sites in the quantity and at the time agreed
+V|Prepare tools and materials early so that spotting other climbers starts on time
+V|Meet the daily target: structures erected or removed to plan
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use tubes, boards, posts and hire days with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent late handover and missing parts
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to building scaffolding and try them with the team
+P|Work well with trades, site supervisors and safety officers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn inspecting climbing equipment
+N|Limit environmental impact, with attention to reuse of materials, dust and asbestos
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after spotting other climbers
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+G|Record inspecting climbing equipment truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for handling equipment while suspended valid
+W|Keep knowledge current in climbing equipment
+K|Structures erected or removed to plan
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7119-005|EXE|CONS|3123-029;3123-001|7411-006;7119-004;7119-002;3257-011|9329-005
+O|To set up and dismantle temporary shelters, tents and circus tents with the associated accommodation for events and performances, serving trades, site supervisors and safety officers reliably and with respect.
+D|Set up sound, light and video equipment on stage before performance event according to specifications
+D|Safely and efficiently construct small and large temporary tent structures for live events or other purposes
+D|Take steps to prevent fire in a performance environment
+D|Dismantle sound, light and video equipment after a performance event and store in a safe place
+D|Organise resources for artistic production
+D|Take the necessary precautions while providing temporary power distribution for performance and art facility purposes under supervision
+S|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground
+S|Work with respect for own safety
+S|Control the risks of falls, falling objects and collapse before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Ask for clear instructions when load class, tie pattern and safety tags are missing or unclear
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when organising resources for artistic production
+V|Meet the daily target: structures erected or removed to plan
+V|Prepare tools and materials early so that working safely with mobile electrical systems under supervision starts on time
+V|Deliver scaffolds, frames, fences and cleared sites in the quantity and at the time agreed
+C|Use tubes, boards, posts and hire days with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before organising resources for artistic production
+E|Help to prevent late handover and missing parts
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for assembling performance equipment
+P|Work well with trades, site supervisors and safety officers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn storing performance equipment
+N|Limit environmental impact, with attention to reuse of materials, dust and asbestos
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after assembling performance equipment
+G|Understand and use technical documentation in the overall technical process
+G|Record assembling tent constructions truthfully, completely and on the same day
+G|Keep site diary, test results and permits up to date
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for organising resources for artistic production valid
+K|Structures erected or removed to plan
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7119-006|EXE|CONS|3123-029;3123-001|7119-001;7119-007;7119-004;4321-007|9329-005
+O|To erect and remove scaffolding, right the first time, with little waste and no harm to people.
+D|Erect, alter and strike scaffolds
+D|Tie, brace and tag platforms
+D|Inspect after wind or change
+D|Recognise signs of corrosion
+D|Interpret 2D plans
+D|Interpret 3D plans
+S|Report injuries, near misses and unsafe conditions linked to falls, falling objects and collapse
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Check tools, workplace and protective equipment before inspecting after wind or change
+Q|Check own work against load class, tie pattern and safety tags
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when inspecting after wind or change
+V|Meet the daily target: structures erected or removed to plan
+V|Prepare tools and materials early so that inspecting after wind or change starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use tubes, boards, posts and hire days with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when inspecting after wind or change
+E|Help to prevent late handover and missing parts
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for inspecting after wind or change
+P|Work well with trades, site supervisors and safety officers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn inspecting after wind or change
+N|Limit environmental impact, with attention to reuse of materials, dust and asbestos
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after inspecting after wind or change
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+G|Record inspecting after wind or change truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for inspecting after wind or change valid
+K|Structures erected or removed to plan
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7119-007|EXE|CONS|3123-029;3123-001|7119-006;7119-001;7119-005;4321-007|9329-005
+O|To build fences, with care for safety, quality and cost.
+D|Set posts, wire and gates
+D|Build boundary and security fences
+D|Repair breaks and earthing
+D|Interpret 2D plans
+D|Interpret 3D plans
+D|Use measurement instruments
+S|Report injuries, near misses and unsafe conditions linked to falls, falling objects and collapse
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Check tools, workplace and protective equipment before repairing breaks and earthing
+Q|Check own work against load class, tie pattern and safety tags
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when setting posts, wire and gates
+V|Meet the daily target: structures erected or removed to plan
+V|Prepare tools and materials early so that building boundary and security fences starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use tubes, boards, posts and hire days with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before setting posts, wire and gates
+E|Help to prevent late handover and missing parts
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for repairing breaks and earthing
+P|Work well with trades, site supervisors and safety officers
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with setting posts, wire and gates when their load is high
+N|Limit environmental impact, with attention to reuse of materials, dust and asbestos
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after repairing breaks and earthing
+G|Carry the licences, permits or certificates required for building boundary and security fences
+G|Keep site diary, test results and permits up to date
+G|Record repairing breaks and earthing truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for building boundary and security fences valid
+K|Structures erected or removed to plan
+K|Rework, damage or complaints linked to repairing breaks and earthing
+K|Attendance and support to the team
+=7121-001|EXE|CONS|3123-022;3123-029|7115-001;7112-001;7124-001;2149-037|9329-005
+O|To cover structures with roofs, with care for safety, quality and cost.
+D|Form and fix the pieces, usually made of metal, that make the joint between the roof and the masonry or brick work, and prevent water infiltration into the structure
+D|Build the structural elements of wood flat or pitched roofs
+D|Install gutters
+D|Remove faulty or otherwise unneeded roofs
+D|Lay interlocking roof tiles of various shapes and materials
+D|Recommend and perform maintenance and repair work such as fixing broken shingles, replacing flashing, clearing debris and securing the gutters
+D|Select the appropriate pieces and, if necessary, prepare them for fixing by cutting, sawing, trimming the edges
+S|Secure the operation site fixing boundaries, restricting access, placing signs and taking other measures in order to guarantee public and staff safety
+S|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground
+S|Control the risks of falls, heat, wind and hot bitumen before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Inspect the condition of an existing roof
+Q|Use different measurement instruments depending on the property to be measured
+Q|Check own work against slope, overlap, fixings and leak test
+Q|Cover up work only after inspection
+V|Deliver weather-tight roofs in the quantity and at the time agreed
+V|Prepare tools and materials early so that laying interlocking roof tiles starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Transport construction supplies
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use sheets, tiles, fixings and access with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent weather delay and leaks
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to performing roof maintenance and try them with the team
+P|Work well with carpenters, site supervisors and owners
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with installing gutters when their load is high
+N|Sort waste
+N|Limit environmental impact, with attention to old sheets, insulation and rainwater
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+G|Carry the licences, permits or certificates required for performing roof maintenance
+G|Keep site diary, test results and permits up to date
+G|Record installing roof flashing truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for installing gutters valid
+W|Keep knowledge current in roofing techniques
+K|Square metres covered without leaks
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to laying interlocking roof tiles
+=7122-001|EXE|CONS|3123-029;3123-001|7122-003;7122-002;7122-004;2149-037|9329-005
+O|To lay rolls of carpet as a floor covering, meeting the needs of customers and colleagues on time.
+D|Lay the carpet in the right location and remove wrinkles
+D|Cut the carpet with a sharp knife according to the cutting plan
+D|Make sure the floor is free of dust, protrusions, moisture and mould
+D|Finish carpet edges cleanly and securely
+D|Fit carpet seams
+D|Apply a suitable adhesive to a floor or underlay to keep a floor covering, such as carpet or linoleum, in place
+D|Lay an underlayment or pad on the surface before placing the top surface covering in order to protect the carpet from damage and wear
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Control the risks of dust, kneeling, cutters and adhesives before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Ask for clear instructions when level, joint line and moisture test are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver level floors and tiled surfaces in the quantity and at the time agreed
+V|Prepare tools and materials early so that fitting carpet seams starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Transport construction supplies
+C|Use tiles, adhesive, carpet and cutting loss with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent breakage and uneven base
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to applying floor adhesive and try them with the team
+P|Work well with site supervisors, owners and plumbers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn cutting carpet
+N|Limit environmental impact, with attention to offcuts, adhesive fumes and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after fitting carpet seams
+G|Record applying floor adhesive truthfully, completely and on the same day
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for preparing floor for underlayment
+W|Keep licences and skills for preparing floor for underlayment valid
+W|Show new skills on the job and have them signed off
+W|Keep knowledge current in types of carpet
+K|Square metres laid without defect
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7122-002|EXE|CONS|3123-029;3123-001|7122-003;7122-001;7122-005;4321-007|9329-005
+O|To install floors made of solid wood, with care for safety, quality and cost.
+D|Make sure the base is properly prepared
+D|Treat wood surfaces with an appropriate wax, such as solid paste wax or liquid wax
+D|Apply one or several layers of lacquer to a wood surface to coat it
+D|Install elements made of wood and wood-based composite materials, such as doors, stairs, plinths, and ceiling frames
+D|Fill holes left by nails in wood planks with wood putty
+D|Use air fired pins to pin parquet to the underfloor while the adhesive cures
+D|Use a variety of techniques on a wood surface to ensure it is free of dust, sawdust, grease, stains, and other contaminants
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Report injuries, near misses and unsafe conditions linked to dust, kneeling, cutters and adhesives
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Check own work against level, joint line and moisture test
+Q|Cover up work only after inspection
+V|Lay out the floor plan of the area to be covered on a suitable medium, such as strong paper
+V|Meet the daily target: square metres laid without defect
+V|Prepare tools and materials early so that pinning parquet starts on time
+C|Transport construction supplies
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use tiles, adhesive, carpet and cutting loss with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent breakage and uneven base
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for filling nail holes in wood planks
+P|Work well with site supervisors, owners and plumbers
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with lacquering wood surfaces when their load is high
+N|Limit environmental impact, with attention to offcuts, adhesive fumes and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after filling nail holes in wood planks
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+G|Record waxing wood surfaces truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for installing wood elements in structures valid
+W|Keep knowledge current in wood cuts and types of wood
+K|Square metres laid without defect
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7122-003|EXE|CONS|3123-029;3123-001|7122-001;7122-002;7122-004;4321-007|9329-005
+O|To place prefabricated tiles or rolls of flooring materials such as linoleum, vinyl, rubber or cork to serve as floor covering, to the agreed standard, quantity and time.
+D|Cut materials used for resilient floor covering such as vinyl, linoleum or cork with a sharp knife according to the cutting plan
+D|Lay resilient flooring tiles on a prepared surface
+D|Lay laminate floor planks, usually with tongue-and-groove edges, on a prepared underlayment
+D|Make sure the floor is free of dust, protrusions, moisture and mould
+D|Apply a suitable adhesive to a floor or underlay to keep a floor covering, such as carpet or linoleum, in place
+D|Lay out the floor plan of the area to be covered on a suitable medium, such as strong paper
+D|Lay an underlayment or pad on the surface before placing the top surface covering in order to protect the carpet from damage and wear
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Control the risks of dust, kneeling, cutters and adhesives before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Check own work against level, joint line and moisture test
+Q|Cover up work only after inspection
+V|Deliver level floors and tiled surfaces in the quantity and at the time agreed
+V|Prepare tools and materials early so that preparing floor for underlayment starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Transport construction supplies
+C|Use tiles, adhesive, carpet and cutting loss with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent breakage and uneven base
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to applying floor adhesive and try them with the team
+P|Work well with site supervisors, owners and plumbers
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with laying resilient flooring tiles when their load is high
+N|Limit environmental impact, with attention to offcuts, adhesive fumes and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after preparing floor for underlayment
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for laying resilient flooring tiles
+W|Train as a backup for a related task
+W|Keep licences and skills for installing laminate floor valid
+K|Square metres laid without defect
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7122-004|EXE|CONS|3123-026;3123-029|7122-005;7122-001;7122-003;4321-007|9329-005
+O|To install tiles onto walls and floors, to the agreed standard, quantity and time.
+D|Cut tiles to the right size and shape using a wet tile saw
+D|Lay tiles
+D|Use grout, silicone paste, mastic or other appropriate material to fill the joints between tiles
+D|Apply the tile adhesive, often thinset, to the surface
+D|Fill the space intentionally created to allow for expansion or contraction of the construction materials with a sealant such as silicone
+D|Mix construction materials with water and other materials based on the appropriate recipe
+D|Snap chalk line
+S|Use safety equipment in construction
+S|Report injuries, near misses and unsafe conditions linked to dust, kneeling, cutters and adhesives
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Ask for clear instructions when level, joint line and moisture test are missing or unclear
+Q|Cover up work only after inspection
+V|Plan the position of the tiling on the surface
+V|Meet the daily target: square metres laid without defect
+V|Prepare tools and materials early so that cutting tiles starts on time
+C|Transport construction supplies
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use tiles, adhesive, carpet and cutting loss with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent breakage and uneven base
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to cutting tiles and try them with the team
+P|Work well with site supervisors, owners and plumbers
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with applying tile adhesive when their load is high
+N|Limit environmental impact, with attention to offcuts, adhesive fumes and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after mixing construction grouts
+G|Record cutting tiles truthfully, completely and on the same day
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for applying tile adhesive
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for caulking expansion joints valid
+W|Keep knowledge current in types of tile adhesive and sanding techniques
+K|Square metres laid without defect
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7122-005|EXE|CONS|3123-029;3123-001|7122-004;7122-002;7122-003;2149-037|9329-005
+O|To lay tiles and floors, keeping people safe and the next step of the work supplied.
+D|Set out and lay floor and wall tiles
+D|Cut around pipes and corners
+D|Grout, seal and clean
+D|Lay tiles
+D|Cut tiles
+D|Mix construction grouts
+S|Control the risks of dust, kneeling, cutters and adhesives before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Stop work and report at once when cutting around pipes and corners cannot be done safely
+Q|Ask for clear instructions when level, joint line and moisture test are missing or unclear
+Q|Cover up work only after inspection
+Q|Follow the approved method when setting out, and report any deviation
+V|Meet the daily target: square metres laid without defect
+V|Prepare tools and materials early so that setting out starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use tiles, adhesive, carpet and cutting loss with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when setting out
+E|Help to prevent breakage and uneven base
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for cutting around pipes and corners
+P|Work well with site supervisors, owners and plumbers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn setting out
+N|Limit environmental impact, with attention to offcuts, adhesive fumes and dust
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after cutting around pipes and corners
+G|Respect private and confidential matters seen at work
+G|Keep site diary, test results and permits up to date
+G|Record setting out truthfully, completely and on the same day
+W|Keep licences and skills for cutting around pipes and corners valid
+W|Train as a backup for a related task
+K|Square metres laid without defect
+K|Rework, damage or complaints linked to cutting around pipes and corners
+K|Attendance and support to the team
+=7123-001|EXE|CONS|3123-029;3123-001|7123-002;7122-004;7124-001;2149-037|9329-005
+O|To install ceilings in buildings, meeting the needs of customers and colleagues on time.
+D|Lay standard size ceiling tiles on prepared profiles separated from the original ceiling to leave space between the two
+D|Attach ceiling tiles to an existing ceiling to mask imperfections, provide visual interest, or change the physical characteristics of the room
+D|Seal the joints between panels of drywall
+D|Install a variety of metal or plastic profiles used to attach materials to each other or to structural elements
+D|Place sections of drywall against a surface
+D|Protect surfaces during construction work
+D|Disassemble, clean, and reassemble paint sprayers and other vehicle painting equipment
+S|Use safety equipment in construction
+S|Report injuries, near misses and unsafe conditions linked to falls, dust, lime and overhead work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Ask for clear instructions when plumb, thickness and surface finish are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver smooth walls and ceilings in the quantity and at the time agreed
+V|Prepare tools and materials early so that taping drywall starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Transport construction supplies
+C|Use plaster, boards and scaffold with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent cracks and mixed plaster gone hard
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to installing construction profiles and try them with the team
+P|Work well with painters, electricians and site supervisors
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with installing drop ceiling when their load is high
+N|Limit environmental impact, with attention to plaster waste, dust and water
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after taping drywall
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for installing drop ceiling
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for fitting ceiling tiles valid
+K|Square metres plastered or fixed
+K|Rework, damage or complaints linked to taping drywall
+K|Attendance and support to the team
+=7123-002|EXE|CONS|3123-029;3123-001|7123-001;7124-001;7112-002;4321-007|9329-005
+O|To apply plaster made from gypsum, cement or other solutions to walls as a smooth finish, meeting the needs of customers and colleagues on time.
+D|Apply an adhesive coating, usually based on PVA, to a wall to ensure a good bond between the wall and a covering layer, such as plaster
+D|Apply plaster to a prepared surface manually or using a mechanical plaster spreader
+D|Cut a narrow channel in a wall or other partition in order to run cables through it
+D|Mix construction materials with water and other materials based on the appropriate recipe
+D|Apply specialised membranes to prevent penetration of a structure by dampness or water
+D|Prepare the wall or other surface to be plastered
+D|Place sections of drywall against a surface
+S|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground
+S|Report injuries, near misses and unsafe conditions linked to falls, dust, lime and overhead work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Check own work against plumb, thickness and surface finish
+Q|Cover up work only after inspection
+V|Meet the daily target: square metres plastered or fixed
+V|Prepare tools and materials early so that applying proofing membranes starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Transport construction supplies
+C|Use plaster, boards and scaffold with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent cracks and mixed plaster gone hard
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for applying proofing membranes
+P|Work well with painters, electricians and site supervisors
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with cutting wall chases when their load is high
+N|Limit environmental impact, with attention to plaster waste, dust and water
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after applying proofing membranes
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for cutting wall chases
+W|Train as a backup for a related task
+W|Keep licences and skills for mixing construction grouts valid
+W|Keep knowledge current in types of plastering materials
+K|Square metres plastered or fixed
+K|Rework, damage or complaints linked to applying proofing membranes
+K|Attendance and support to the team
+=7124-001|EXE|CONS|3123-014;3123-029|7124-002;7123-002;7115-006;2149-037|9329-005
+O|To install a variety of insulation materials to shield a structure or materials from heat, cold, and noise from the environment, serving pipefitters, boiler operators and builders reliably and with respect.
+D|Install insulation materials shaped into blocks on the outside or inside of a structure
+D|Place insulation material, often shaped into rolls, in order to insulate a structure from thermical or acoustic influences and to prevent fire
+D|Cut insulation material to fit snugly into a space if that space is too small, too large, or of an irregular shape
+D|Apply insulation strips, which prevent air exchange between outdoors and indoors areas
+D|Apply house wrap
+D|Apply an adhesive coating, usually based on PVA, to a wall to ensure a good bond between the wall and a covering layer, such as plaster
+D|Install a variety of metal or plastic profiles used to attach materials to each other or to structural elements
+S|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground
+S|Use safety equipment in construction
+S|Control the risks of fibres, hot pipes, height and tight spaces before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Ask for clear instructions when thickness, joints and vapour seal are missing or unclear
+Q|Cover up work only after inspection
+V|Meet the daily target: metres insulated without gaps
+V|Prepare tools and materials early so that cutting insulation material to size starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Transport construction supplies
+C|Use insulation, cladding and access with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent damaged insulation and gaps
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to applying insulation strips and try them with the team
+P|Work well with pipefitters, boiler operators and builders
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn applying adhesive wall coating
+N|Limit environmental impact, with attention to heat loss, fibre waste and foam gases
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after cutting insulation material to size
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Record applying adhesive wall coating truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for installing insulation material valid
+W|Keep knowledge current in types of insulation material, environmental indoor quality and airtight construction
+K|Metres insulated without gaps
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7124-002|EXE|CONS|3123-029;3123-014|7124-001;7126-015;7122-005;4321-007|9329-005
+O|To insulate pipes, vessels and buildings, to the agreed standard, quantity and time.
+D|Insulate pipes, vessels and ducts
+D|Fit cladding and vapour seal
+D|Remove old insulation safely
+D|Install insulation material
+D|Interpret 2D plans
+D|Transport construction supplies
+S|Report injuries, near misses and unsafe conditions linked to fibres, hot pipes, height and tight spaces
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Stop work and report at once when insulating pipes, vessels and ducts cannot be done safely
+Q|Ask for clear instructions when thickness, joints and vapour seal are missing or unclear
+Q|Cover up work only after inspection
+Q|Follow the approved method when insulating pipes, vessels and ducts, and report any deviation
+V|Deliver insulated pipes, vessels and buildings in the quantity and at the time agreed
+V|Prepare tools and materials early so that removing old insulation safely starts on time
+V|Meet the daily target: metres insulated without gaps
+C|Use insulation, cladding and access with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before fitting cladding and vapour seal
+E|Help to prevent damaged insulation and gaps
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for insulating pipes, vessels and ducts
+P|Work well with pipefitters, boiler operators and builders
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn insulating pipes, vessels and ducts
+N|Limit environmental impact, with attention to heat loss, fibre waste and foam gases
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after insulating pipes, vessels and ducts
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for fitting cladding and vapour seal
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for removing old insulation safely valid
+K|Metres insulated without gaps
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7125-001|EXE|CONS|3123-029;3123-001|7115-006;7115-002;7125-002;2149-037|9329-005
+O|To fit panes of glass into windows and other structural elements like glass doors, walls, façades and other structures, right the first time, with little waste and no harm to people.
+D|Remove glass from windows without causing damage
+D|Install glass frames
+D|Set frameless glass panes, usually in showers and on bathtubs
+D|Handle the damaged glass sheets so that they do not collapse into the kiln by closing the roll of the drawing kiln
+D|Rinse the glass following the bevelling process using water in order to remove the abrasive residue
+D|Use automated abrasive belts to smooth or shape glass edges
+D|Adjust glass sheets' thickness, according to the gauge readings, using asbestos pads on the sides of the kilns' cooling jacket
+S|Use safety equipment in construction
+S|Report injuries, near misses and unsafe conditions linked to broken glass, height and lifting
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Inspect the drawn sheets of glass in order to detect any flows such as blisters or stones, signalling the defective glass sheets
+Q|Use different measurement instruments depending on the property to be measured
+Q|Check own work against size, seal, glass type and alignment
+Q|Cover up work only after inspection
+V|Meet the daily target: panes fitted without break or leak
+V|Prepare tools and materials early so that removing glass from windows starts on time
+V|Deliver fitted windows, glass fronts and windscreens in the quantity and at the time agreed
+C|Transport construction supplies
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use glass, sealant and lifting gear with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent broken panes and wrong sizes
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for removing glass from windows
+P|Work well with builders, vehicle owners and architects
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn handling broken glass sheets
+N|Limit environmental impact, with attention to glass recycling and heat gain
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after removing glass from windows
+G|Respect private and confidential matters seen at work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for rinsing glass
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for smoothing glass edges valid
+K|Panes fitted without break or leak
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7125-002|EXE|CONS|3123-029;3123-001|7125-001;7126-002;7126-001;3257-011|9329-005
+O|To install glass in motor vehicles taking into account the automobile manufacturer specifications such as glass type, thickness, size and shape, meeting the needs of customers and colleagues on time.
+D|Install replacement glass in motor vehicles by using hand and power tools
+D|Fix rubber channeling strips around frames of windshields or window glass of motor vehicles to make them watertight and to prevent rattling
+D|Wash, clean, polish and wax vehicle's exterior glass and chrome parts
+D|Polish replaced or repaired windshield or window glass of motor vehicles by using polish and a cloth
+D|Remove cracked windshield or window glass from motor vehicles by using hand tools
+D|Use resin to repair cracks and chips on windshields and window glass of motor vehicles
+D|Remove and replace windshield wipers by using hand tools
+S|Control the risks of broken glass, height and lifting before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Check tools, workplace and protective equipment before installing rubber channeling strips
+Q|Examine chips and cracks on windshields and window glass of motor vehicle to assess the damage
+Q|Check own work against size, seal, glass type and alignment
+Q|Cover up work only after inspection
+V|Deliver fitted windows, glass fronts and windscreens in the quantity and at the time agreed
+V|Prepare tools and materials early so that repairing small damages to windshields starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use glass, sealant and lifting gear with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before removing windshields
+E|Help to prevent broken panes and wrong sizes
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for installing windshields
+P|Work well with builders, vehicle owners and architects
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn polishing windshields
+N|Limit environmental impact, with attention to glass recycling and heat gain
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after installing windshields
+G|Respect private and confidential matters seen at work
+G|Keep site diary, test results and permits up to date
+G|Record polishing windshields truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for repairing small damages to windshields valid
+K|Panes fitted without break or leak
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7126-001|EXE|CONS|3123-029;3123-001|7126-008;7126-012;7115-004;4321-007|7126-017;9329-005
+O|To install bathroom elements, meeting the needs of customers and colleagues on time.
+D|Place sanitary equipment, such as toilets and sinks
+D|Make attachments between PEX pipes and between PEX and other materials
+D|Install a variety of metal or plastic profiles used to attach materials to each other or to structural elements
+D|Remove taps using the appropriate tool, such as a tap wrench, a monkey wrench or a ratcheting wrench
+D|Set shims in gaps to keep objects firmly in place
+D|Gather goods to be transported and place them in a transportation vehicle
+D|Snap chalk line
+S|Handle safe unloading of goods from transportation vehicles
+S|Use safety equipment in construction
+S|Control the risks of hot water, pressure, trenches and sewer gas before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Check the water pressure in a water circulation system, using a built-in gauge or by attaching a water pressure gauge onto a pipe
+Q|Make sure the materials are fit to be used together, and if there are any foreseeable interferences
+Q|Check own work against drawings, slope, joint and pressure test
+Q|Cover up work only after inspection
+V|Make sure the planned surface has the necessary slope to prevent puddling of water or fluids
+V|Meet the daily target: joints passing the pressure test
+V|Prepare tools and materials early so that installing construction profiles starts on time
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for attaching PEX pipe
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with loading cargo when their load is high
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after attaching PEX pipe
+G|Record installing construction profiles truthfully, completely and on the same day
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for loading cargo
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for placing sanitary equipment valid
+W|Keep knowledge current in types of toilets, types of showers and types of bath tubs
+K|Joints passing the pressure test
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7126-002|EXE|CONS|3123-029;3123-001|7126-011;7126-014;7126-008;4321-007|7126-017;9329-005
+O|To install and maintain drainage equipment used in sewer systems, such as pipes and valves, with care for safety, quality and cost.
+D|Install drainage well systems
+D|Install systems of pipes, drains, fittings, valves, and fixtures designed for the distribution of potable water for drinking, heating, washing and waste removal
+D|Adjust the tension on the cylinder valves or change the valves with torque wrench
+D|Lay pipe installation
+D|Assemble parts and components made for pipelines in companies or sites
+D|Detect flaws in pipeline infrastructure during construction or over the passage of time
+S|Report injuries, near misses and unsafe conditions linked to hot water, pressure, trenches and sewer gas
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Check tools, workplace and protective equipment before laying pipe installation
+Q|Test pipeline infrastructure operations
+Q|Ask for clear instructions when drawings, slope, joint and pressure test are missing or unclear
+Q|Cover up work only after inspection
+V|Meet the daily target: joints passing the pressure test
+V|Prepare tools and materials early so that installing plumbing systems starts on time
+V|Deliver leak-free pipes, fittings and pumps in the quantity and at the time agreed
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when detecting flaws in pipeline infrastructure
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to laying pipe installation and try them with the team
+P|Collaborate with engineers to ensure common understanding and discuss product design, development and improvement
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after installing plumbing systems
+G|Ensure that the regulations for pipeline operations are met
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for detecting flaws in pipeline infrastructure valid
+W|Keep knowledge current in types of pipelines
+K|Joints passing the pressure test
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7126-003|EXE|CONS|3123-029;3123-001|7126-008;7126-010;7126-004;2149-037|7126-017;9329-005
+O|To install and maintain gas service appliances and systems in facilities or buildings, with care for safety, quality and cost.
+D|Repair, by use of welding techniques applied to cut and formed metal sheets, boilers, heat exchangers, fired heaters, tanks, reactors and other pressure vessels, and others
+D|Use the appropriate copper pipes to serve as gas lines
+D|Ensure correct gas pressure
+D|Conduct maintenance and repair work on pipelines to prevent or remedy damages using, if necessary, remote-controlled robots
+D|Safely install gas pipes and tubes made of steel or copper
+D|Operate sealed vessels which contain fluids which are heated or vaporised, not always up to boiling, for heating or power generation, such as in utilities
+D|Identify, report and repair equipment damage and malfunctions
+S|Control the risks of hot water, pressure, trenches and sewer gas before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Check tools, workplace and protective equipment before repairing pipelines
+Q|Inspect pipelines
+Q|Check own work against drawings, slope, joint and pressure test
+Q|Cover up work only after inspection
+V|Deliver leak-free pipes, fittings and pumps in the quantity and at the time agreed
+V|Prepare tools and materials early so that preparing copper gas-lines pipes starts on time
+V|Meet the daily target: joints passing the pressure test
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before repairing heating equipment
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for ensuring correct gas pressure
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with repairing heating equipment when their load is high
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after ensuring correct gas pressure
+G|Record repairing pipelines truthfully, completely and on the same day
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for repairing heating equipment
+W|Keep licences and skills for repairing heating equipment valid
+W|Learn new tools and methods used in the trade
+W|Keep knowledge current in natural gas, fuel gas and types of pipelines
+K|Joints passing the pressure test
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7126-004|EXE|CONS|3123-029;3123-001|7127-001;7126-003;7126-008;2149-037|7126-017;9329-005
+O|To install and maintain gas, electric, oil, solid-fuel and multiple fuel heating and ventilation equipment as stand-alone heating and ventilation systems or build into machinery and transport equipment, right the first time, with little waste and no harm to people.
+D|Install ducts to deliver and remove air
+D|Design the details of electric heating systems
+D|Place a furnace which heats air to be distributed around a structure
+D|Perform the evaluation and assessment of the potential of electric heating
+D|Install heat exchangers that transfer thermal energy to heat or cool their environment
+D|Design and calculate installations for heating and potable hot water making use of biogas
+D|Perform the maintenance on installed equipment on-site
+S|Use welding equipment to melt and join together pieces of metal or steel, wearing protective eyewear during the working process
+S|Control the risks of hot water, pressure, trenches and sewer gas before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Check machinery and equipment to ensure reliable performance during use and operations in worksites
+Q|Ask for clear instructions when drawings, slope, joint and pressure test are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver leak-free pipes, fittings and pumps in the quantity and at the time agreed
+V|Prepare tools and materials early so that integrating biogas energy in buildings starts on time
+V|Meet the daily target: joints passing the pressure test
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before integrating biogas energy in buildings
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for installing heating furnace
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn integrating biogas energy in buildings
+N|Investigate and select the appropriate system according to the heating and cooling generation system
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+G|Record test data
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for designing an electric heating system valid
+W|Keep knowledge current in electric heating systems, combined heat and power generation and types of fuels
+K|Joints passing the pressure test
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=7126-005|EXE|CONS|3123-029;3123-001|7126-012;7126-006;7126-008;4321-007|7126-017;9329-005
+O|To build the necessary infrastructure for irrigation of soil, usually for agricultural purposes, to the agreed standard, quantity and time.
+D|Connect all necessary parts of a drip irrigation system, including any filtration devices, sensors and valves
+D|Install and shift irrigation systems to distribute water according to needs
+D|Place the appropriate filtration units for water filtration and connect them to the source and destination pipes
+D|Install different types of mechanisms that prevent impurities from getting into the recovered water
+D|Apply specialised membranes to prevent penetration of a structure by dampness or water
+D|Check the water pressure in a water circulation system, using a built-in gauge or by attaching a water pressure gauge onto a pipe
+S|Use safety equipment in construction
+S|Report injuries, near misses and unsafe conditions linked to hot water, pressure, trenches and sewer gas
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Check own work against drawings, slope, joint and pressure test
+Q|Cover up work only after inspection
+V|Meet the daily target: joints passing the pressure test
+V|Prepare tools and materials early so that installing water purity mechanism starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Transport construction supplies
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for installing water purity mechanism
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with installing irrigation systems when their load is high
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after installing water purity mechanism
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for installing irrigation systems
+W|Keep licences and skills for installing irrigation systems valid
+W|Take short courses that open the way to a senior or lead role
+W|Keep knowledge current in types of piping, mechanical systems and mechanics
+K|Joints passing the pressure test
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7126-006|EXE|CONS|3123-029;3123-001|7126-012;7126-005;7126-002;4321-007|7126-017;9329-005
+O|To specialise in the installation, maintenance and repair of sprinklers, pipes and other irrigation systems, right the first time, with little waste and no harm to people.
+D|Repair and replace sprinkler system components: pumps, main feeder and lateral lines, sprinkler heads, valves, PVC pipes, controls, and electronically controlled water sensors
+D|Inspect and assess irrigation systems according to agreed time schedules
+D|Install and shift irrigation systems to distribute water according to needs
+D|Keep up to date with trends in irrigation systems
+D|Maintain and program different types of irrigation controllers including mechanical, solar battery, digital and computer controlled systems
+D|Calculate how much pressure is needed for existing and planned irrigation systems
+D|Lay pipe installation
+S|Report injuries, near misses and unsafe conditions linked to hot water, pressure, trenches and sewer gas
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Stop work and report at once when computing irrigation pressure cannot be done safely
+Q|Measure water flow, water intakes and catchments
+Q|Ask for clear instructions when drawings, slope, joint and pressure test are missing or unclear
+Q|Cover up work only after inspection
+V|Follow water supply schedule
+V|Deliver leak-free pipes, fittings and pumps in the quantity and at the time agreed
+V|Prepare tools and materials early so that keeping competences about irrigation systems up-to-date starts on time
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when maintaining sprinkler systems
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for keeping competences about irrigation systems up-to-date
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with maintaining irrigation systems when their load is high
+N|Ensure compliance with environmental legislation
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for maintaining sprinkler systems
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for maintaining irrigation systems valid
+W|Keep knowledge current in irrigation systems, types of sprinklers and water pressure
+K|Joints passing the pressure test
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7126-007|EXE|MAIN|3122-031;1321-024|7126-014;7126-003;7126-010;3122-012|7126-017;9329-005
+O|To operate different equipment to keep the suitability of the pipelines, keeping people safe and the next step of the work supplied.
+D|Perform maintenance to pipelines and their coating properties by applying chemicals and techniques
+D|Use soldering equipment to melt and join together pieces of metal or steel, such as a soldering gun, soldering torch, gas-powered iron, and others
+D|Use rigging equipment
+D|Ensure the conservation of pipelines by undertaking adequate maintenance of the system and its coating properties
+D|Test pipeline infrastructure operations
+D|Inspect pipelines
+D|Maintain equipment
+S|Use welding equipment to melt and join together pieces of metal or steel, wearing protective eyewear during the working process
+S|Handle chemicals
+S|Control the risks of hot water, pressure, trenches and sewer gas before and during the work
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Operate measurement instruments to measure parts of manufactured objects
+Q|Check own work against drawings, slope, joint and pressure test
+Q|Test equipment after repair and hand it over with the operator
+V|Deliver leak-free pipes, fittings and pumps in the quantity and at the time agreed
+V|Prepare tools and materials early so that inspecting pipelines starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when preventing pipeline deterioration
+E|Help to prevent leaks and missing fittings
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for maintaining pipeline coating properties
+P|Cooperate with colleagues in order to ensure that operations run effectively
+P|Work well with site supervisors, owners, welders and operators
+P|Teach operators basic care and early signs of failure
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after inspecting pipelines
+G|Ensure that the regulations for pipeline operations are met
+G|Respect private and confidential matters seen at work
+G|Close work orders with cause, time, parts and readings
+W|Train as a backup for a related task
+W|Keep licences and skills for preventing pipeline deterioration valid
+W|Keep knowledge current in pipeline coating properties
+K|Joints passing the pressure test
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7126-008|EXE|CONS|3123-029;3123-001|7126-001;7126-012;7126-003;4321-007|7126-017;9329-005
+O|To maintain and install water, gas and sewage systems, keeping people safe and the next step of the work supplied.
+D|Use the appropriate copper pipes to serve as gas lines
+D|Make attachments between PEX pipes and between PEX and other materials
+D|Lay different types and sizes of PVC piping in prepared spaces
+D|Install systems of pipes, drains, fittings, valves, and fixtures designed for the distribution of potable water for drinking, heating, washing and waste removal
+D|Safely install gas pipes and tubes made of steel or copper
+D|Place sanitary equipment, such as toilets and sinks
+D|Remove organic materials and other debris from pipes, usually using a snake, a long device that is pushed down the pipes
+S|Use welding equipment to melt and join together pieces of metal or steel, wearing protective eyewear during the working process
+S|Report injuries, near misses and unsafe conditions linked to hot water, pressure, trenches and sewer gas
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Check the water pressure in a water circulation system, using a built-in gauge or by attaching a water pressure gauge onto a pipe
+Q|Ask for clear instructions when drawings, slope, joint and pressure test are missing or unclear
+Q|Cover up work only after inspection
+V|Meet the daily target: joints passing the pressure test
+V|Prepare tools and materials early so that installing metal gas piping starts on time
+V|Deliver leak-free pipes, fittings and pumps in the quantity and at the time agreed
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Transport construction supplies
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to placing sanitary equipment and try them with the team
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn attaching PEX pipe
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after installing metal gas piping
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Record attaching PEX pipe truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for installing plumbing systems valid
+W|Keep knowledge current in plumbing tools and types of piping
+K|Joints passing the pressure test
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7126-009|EXE|CONS|3123-029;3123-001|7126-010;7126-014;7126-008;2149-037|7126-017;9329-005
+O|To clean and maintain septic systems, meeting the needs of customers and colleagues on time.
+D|Maintain effluent sewer systems which use septic tanks to collect sewage, and separate solid waste from it, from residential buildings or organisations
+D|Clean and preserve the equipment and material used for cleaning purposes in a proper state
+D|Perform outdoor cleaning activities
+D|Operate industrial pumps used to remove excess liquid
+D|Undertake all cleaning duties in a manner which minimises environmental damage, follow methods that lessen pollution and wastage of resources
+D|Ensure equipment maintenance
+D|Operate industrial sumps used to remove excess liquid such as water or chemicals
+S|Report injuries, near misses and unsafe conditions linked to hot water, pressure, trenches and sewer gas
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Check tools, workplace and protective equipment before maintaining septic tanks
+Q|Check own work against drawings, slope, joint and pressure test
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when ensuring equipment maintenance
+V|Deliver leak-free pipes, fittings and pumps in the quantity and at the time agreed
+V|Prepare tools and materials early so that performing cleaning activities in an environmentally friendly way starts on time
+V|Meet the daily target: joints passing the pressure test
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before ensuring equipment maintenance
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for maintaining septic tanks
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with ensuring equipment maintenance when their load is high
+N|Ensure compliance with environmental legislation
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+G|Keep written records of all repairs and maintenance interventions undertaken, including information on the parts and materials used, etc.
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+W|Train as a backup for a related task
+W|Keep licences and skills for operating pumps valid
+W|Keep knowledge current in waste transport legislation
+K|Joints passing the pressure test
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7126-010|EXE|CONS|3123-029;3123-001|7126-014;7126-002;7126-007;3257-011|7126-017;9329-005
+O|To maintain sewerage systems which remove and transport wastewater and sewerage, to the agreed standard, quantity and time.
+D|Conduct maintenance and repair work on pipelines to prevent or remedy damages using, if necessary, remote-controlled robots
+D|Perform pipeline routing studies
+D|Operate industrial pumps used to remove excess liquid
+D|Operate industrial sumps used to remove excess liquid such as water or chemicals
+D|Inspect pipelines
+D|Ensure the conservation of pipelines by undertaking adequate maintenance of the system and its coating properties
+D|Detect flaws in pipeline infrastructure during construction or over the passage of time
+S|Implement safety programmes to comply with national laws and legislation
+S|Report injuries, near misses and unsafe conditions linked to hot water, pressure, trenches and sewer gas
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Test pipeline infrastructure operations
+Q|Check own work against drawings, slope, joint and pressure test
+Q|Cover up work only after inspection
+V|Meet the daily target: joints passing the pressure test
+V|Prepare tools and materials early so that preventing pipeline deterioration starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when operating sumps
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for repairing pipelines
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with inspecting pipelines when their load is high
+N|Make sure to comply with environmental legislation in food production
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+G|Keep written records of all repairs and maintenance interventions undertaken, including information on the parts and materials used, etc.
+G|Ensure that the regulations for pipeline operations are met
+G|Carry the licences, permits or certificates required for performing pipeline routing studies
+G|Keep site diary, test results and permits up to date
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for operating sumps valid
+W|Keep knowledge current in types of pipelines
+K|Joints passing the pressure test
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7126-011|EXE|CONS|3123-023;3123-001|7126-002;7126-008;7126-005;3257-011|7126-017;9329-005
+O|To install sewer pipes to transport wastewater out of structures and to a body of water or treatment facility, to the agreed standard, quantity and time.
+D|Use the appropriate equipment, such as a hydraulic grappler, to lay sewer pipes into a prepared trench
+D|Transport pipes manually or by operating equipment such as mechanical lifts and truck winches
+D|Dig sewer trenches
+D|Lay bedding in a trench to stabilise a pipe if called for
+D|Change the profile of the earth surface, turning it flat or shaping it to match a certain slope
+D|Transport construction supplies
+D|Assemble parts and components made for pipelines in companies or sites
+S|Use safety equipment in construction
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Control the risks of hot water, pressure, trenches and sewer gas before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Ensure health and safety during the construction project by inspecting the construction site regularly
+Q|Test pipeline infrastructure operations
+Q|Check own work against drawings, slope, joint and pressure test
+Q|Cover up work only after inspection
+V|Deliver leak-free pipes, fittings and pumps in the quantity and at the time agreed
+V|Prepare tools and materials early so that digging sewer trenches starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for digging sewer trenches
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn transporting construction supplies
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after digging sewer trenches
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for laying sewer pipe
+W|Train as a backup for a related task
+W|Keep licences and skills for transporting pipes valid
+W|Keep knowledge current in excavation techniques, mechanical systems and mechanics
+K|Joints passing the pressure test
+K|Rework, damage or complaints linked to digging sewer trenches
+K|Attendance and support to the team
+=7126-012|EXE|CONS|3123-029;3123-001|7126-005;7126-006;7126-001;2149-037|7126-017;9329-005
+O|To take responsibility for the installation of fire protection systems that sprinkle water, serving site supervisors, owners, welders and operators reliably and with respect.
+D|Install individual fire sprinklers on a prepared pipe system
+D|Install a device that pumps water from a lower location to a higher location
+D|Lay pipe installation
+D|Check the water pressure in a water circulation system, using a built-in gauge or by attaching a water pressure gauge onto a pipe
+D|Interpret and understand plans and drawings in manufacturing processes which include representations in two dimensions
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Report injuries, near misses and unsafe conditions linked to hot water, pressure, trenches and sewer gas
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Make sure the materials are fit to be used together, and if there are any foreseeable interferences
+Q|Use different measurement instruments depending on the property to be measured
+Q|Check own work against drawings, slope, joint and pressure test
+Q|Cover up work only after inspection
+V|Deliver leak-free pipes, fittings and pumps in the quantity and at the time agreed
+V|Prepare tools and materials early so that laying pipe installation starts on time
+V|Meet the daily target: joints passing the pressure test
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to checking water pressure and try them with the team
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with installing fire sprinklers when their load is high
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after laying pipe installation
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Record interpreting 3D plans truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for setting up water pump valid
+W|Keep knowledge current in automated sprinkler bulbs, types of sprinklers and plumbing tools
+K|Joints passing the pressure test
+K|Rework, damage or complaints linked to laying pipe installation
+K|Attendance and support to the team
+=7126-013|EXE|CONS|3123-027;3123-029|7126-008;7126-005;7126-014;2149-037|7126-017;9329-005
+O|To install systems to recover, filter, store and distribute water from different sources such as rainwater and domestic greywater, meeting the needs of customers and colleagues on time.
+D|Set up different types of water reservoirs either above ground or in a prepared hole
+D|Place the appropriate filtration units for water filtration and connect them to the source and destination pipes
+D|Treat contaminated water using a variety of techniques such as lagoons and reed beds
+D|Lay different types and sizes of PVC piping in prepared spaces
+D|Perform water treatment procedures
+D|Perform water treatments
+D|Perform bending techniques in order to shape metal sheets into parts used in the manufacture of objects
+S|Use safety equipment in construction
+S|Report injuries, near misses and unsafe conditions linked to hot water, pressure, trenches and sewer gas
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Measure water quality: temperature, oxygen, salinity, pH, N2, NO2,NH4, CO2, turbidity, chlorophyll
+Q|Use different measurement instruments depending on the property to be measured
+Q|Check own work against drawings, slope, joint and pressure test
+Q|Cover up work only after inspection
+V|Develop timetables and working strategies for the collection, storage, and distribution of water used for water supply to facilities and residences
+V|Deliver leak-free pipes, fittings and pumps in the quantity and at the time agreed
+V|Prepare tools and materials early so that installing PVC piping starts on time
+C|Strive to conserve ground irrigation water
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for treating contaminated water
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with installing water reservoir when their load is high
+N|Perform repairs and routine maintenance tasks on equipment used in the purification and treatment processes of water and waste water
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+G|Carry the licences, permits or certificates required for installing PVC piping
+G|Keep site diary, test results and permits up to date
+G|Record performing water treatment procedures truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for installing water reservoir valid
+W|Keep knowledge current in water policies and habitat restoration
+K|Joints passing the pressure test
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7126-014|EXE|CONS|3123-029;3123-001|7126-010;7126-002;7126-003;4321-007|7126-017;9329-005
+O|To maintain pipes and pumping stations used for water supply, waste water removal and sewerage, to the agreed standard, quantity and time.
+D|Develop timetables and working strategies for the collection, storage, and distribution of water used for water supply to facilities and residences
+D|Lay pipe installation
+D|Perform repairs and routine maintenance tasks on equipment used in the purification and treatment processes of water and waste water
+D|Conduct maintenance and repair work on pipelines to prevent or remedy damages using, if necessary, remote-controlled robots
+D|Operate industrial pumps used to remove excess liquid
+D|Operate industrial sumps used to remove excess liquid such as water or chemicals
+D|Assemble parts and components made for pipelines in companies or sites
+S|Control the risks of hot water, pressure, trenches and sewer gas before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Stop work and report at once when developing water supply schedule cannot be done safely
+Q|Inspect pipelines
+Q|Ask for clear instructions when drawings, slope, joint and pressure test are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver leak-free pipes, fittings and pumps in the quantity and at the time agreed
+V|Prepare tools and materials early so that operating pumps starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before repairing pipelines
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to developing water supply schedule and try them with the team
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn maintaining water treatment equipment
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after operating sumps
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+G|Record maintaining water treatment equipment truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for operating pumps valid
+W|Keep knowledge current in percolation and types of pipelines
+K|Joints passing the pressure test
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7126-015|EXE|CONS|3123-029;3123-001|7126-012;7126-008;7126-001;2149-037|7126-017;9329-005
+O|To fit industrial pipes for steam, air and process, right the first time, with little waste and no harm to people.
+D|Cut, thread and fit industrial pipe
+D|Prepare spools for welding
+D|Test lines for steam, air and process
+D|Lay pipe installation
+D|Check compatibility of materials
+D|Interpret 2D plans
+S|Control the risks of hot water, pressure, trenches and sewer gas before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Check tools, workplace and protective equipment before preparing spools for welding
+Q|Ask for clear instructions when drawings, slope, joint and pressure test are missing or unclear
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when preparing spools for welding
+V|Meet the daily target: joints passing the pressure test
+V|Prepare tools and materials early so that testing lines for steam, air and process starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before preparing spools for welding
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for preparing spools for welding
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn testing lines for steam, air and process
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after preparing spools for welding
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for preparing spools for welding
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for testing lines for steam, air and process valid
+K|Joints passing the pressure test
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7126-016|EXE|CONS|3123-029;3123-001|7126-003;7126-008;7126-002;4321-007|7126-017;9329-005
+O|To install and repair borehole pumps, to the agreed standard, quantity and time.
+D|Install pumps, risers and cables
+D|Test yield and water level
+D|Pull and repair failed pumps
+D|Install water purity mechanism
+D|Check water pressure
+D|Transport construction supplies
+S|Control the risks of hot water, pressure, trenches and sewer gas before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Stop work and report at once when testing yield and water level cannot be done safely
+Q|Ask for clear instructions when drawings, slope, joint and pressure test are missing or unclear
+Q|Cover up work only after inspection
+Q|Follow the approved method when testing yield and water level, and report any deviation
+V|Deliver leak-free pipes, fittings and pumps in the quantity and at the time agreed
+V|Prepare tools and materials early so that installing pumps, risers and cables starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use pipe, fittings, valves and call-outs with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when testing yield and water level
+E|Help to prevent leaks and missing fittings
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for testing yield and water level
+P|Work well with site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with pulling and repairing failed pumps when their load is high
+N|Limit environmental impact, with attention to water loss, grease and sewage
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after testing yield and water level
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Record testing yield and water level truthfully, completely and on the same day
+W|Keep licences and skills for pulling and repairing failed pumps valid
+W|Train as a backup for a related task
+K|Joints passing the pressure test
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7126-017|TRN|CONS|3123-029;3123-001|7115-008|~No direct reports
+O|To learn pipework and fittings under a tradesperson, and prepare for a permanent role in the field.
+D|Cut and join pipe under guidance
+D|Help to test and trace leaks
+D|Learn drawings, slopes and fittings
+S|Work only beside a mentor until signed off, and learn the risks of hot water, pressure, trenches and sewer gas
+S|Stop and ask before cutting and joining pipe under guidance if a step is not clear or not safe
+S|Wear the protective equipment shown at induction and report every near miss
+Q|Learn the required standard: drawings, slope, joint and pressure test
+Q|Cover up work only after inspection
+Q|Compare own results in helping to test with those of an experienced colleague
+V|Build speed in learning drawings, slopes and fittings only after the method is correct
+V|Tell the mentor early when a task will be late
+V|Complete assigned tasks and logbook pages by the agreed date
+C|Learn what drives cost in the work: pipe, fittings, valves and call-outs
+C|Ask before using costly items when cutting and joining pipe under guidance
+C|Avoid waste of training material, tools and time
+E|Learn why leaks and missing fittings happens and how the team prevents it
+E|Line up materials, tools and trades before starting
+E|Look for a simpler or safer way to do the task and discuss it with the mentor
+P|Learn how the role serves site supervisors, owners, welders and operators
+P|Coordinate with other trades and keep neighbours informed
+P|Take part in the team, ask questions and respect the experience of others
+N|Learn how the work affects the environment, with attention to water loss, grease and sewage
+N|Sort waste and switch off what is not in use
+G|Protect confidential information seen during the placement
+G|Keep site diary, test results and permits up to date
+G|Follow site rules and the code of conduct
+W|Learn helping to test, learning drawings, slopes and fittings and cutting and joining pipe under guidance step by step
+W|Follow the training plan and pass each stage assessment
+K|Joints passing the pressure test
+K|Training stages passed on schedule
+K|Mentor rating of skill, safety and conduct
+=7127-001|EXE|MAIN|3122-031;1321-024|7127-002;7126-004;7233-007;3122-012|9329-005
+O|To maintain and place industrial heating and refrigeration systems, to the agreed standard, quantity and time.
+D|Install ducts to deliver and remove air
+D|Install heating boiler
+D|Place a furnace which heats air to be distributed around a structure
+D|Install equipment to enable the ventilation of a structure
+D|Operate the electric machine used to apply hot melt adhesive to join two pieces of material
+D|Check and repair electronic equipment
+D|Use a hand drill to make holes in various types of material such as stone, brick and wood
+S|Use welding equipment to melt and join together pieces of metal or steel, wearing protective eyewear during the working process
+S|Report injuries, near misses and unsafe conditions linked to refrigerant, electricity, height and pressure
+S|Isolate, lock, tag and prove zero energy before opening equipment
+Q|Check machinery and equipment to ensure reliable performance during use and operations in worksites
+Q|Use equipment to test performance and operation of machinery
+Q|Check own work against charge weight, airflow and temperature
+Q|Test equipment after repair and hand it over with the operator
+V|Deliver working cooling, heating and ventilation in the quantity and at the time agreed
+V|Prepare tools and materials early so that installing heating boiler starts on time
+V|Meet the daily target: temperature reached and units in service
+C|Use refrigerant, compressors and power with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when maintaining electronic equipment
+E|Help to prevent repeat leaks and dirty coils
+E|Remove the root cause so that the same failure does not return
+E|Suggest small improvements to operating hot glue gun and try them with the team
+P|Work well with building users, electricians and stores
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with installing heating furnace when their load is high
+N|Limit environmental impact, with attention to refrigerant release and power use
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after operating hot glue gun
+G|Record test data
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Close work orders with cause, time, parts and readings
+W|Keep licences and skills for installing heating furnace valid
+W|Train as a backup for a related task
+W|Keep knowledge current in electric heating systems, refrigerants and fluid mechanics
+K|Temperature reached and units in service
+K|Rework, damage or complaints linked to operating hot glue gun
+K|Attendance and support to the team
+=7127-002|EXE|MAIN|3122-031;1321-024|7127-001;7233-019;7126-003;4321-007|9329-005
+O|To install and repair cooling systems, right the first time, with little waste and no harm to people.
+D|Install and charge cooling systems
+D|Find leaks and electrical faults
+D|Service cold rooms and compressors
+D|Install electrical and electronic equipment
+D|Maintain electrical equipment
+D|Perform maintenance on installed equipment
+S|Report injuries, near misses and unsafe conditions linked to refrigerant, electricity, height and pressure
+S|Isolate, lock, tag and prove zero energy before opening equipment
+S|Stop work and report at once when servicing cold rooms and compressors cannot be done safely
+Q|Ask for clear instructions when charge weight, airflow and temperature are missing or unclear
+Q|Test equipment after repair and hand it over with the operator
+Q|Follow the approved method when servicing cold rooms and compressors, and report any deviation
+V|Meet the daily target: temperature reached and units in service
+V|Prepare tools and materials early so that finding leaks and electrical faults starts on time
+V|Deliver working cooling, heating and ventilation in the quantity and at the time agreed
+C|Use refrigerant, compressors and power with care and account for what is used
+C|Weigh repair against replacement and avoid rush purchases of spares
+C|Avoid damage and rework when servicing cold rooms and compressors
+E|Help to prevent repeat leaks and dirty coils
+E|Remove the root cause so that the same failure does not return
+E|Keep the workplace sorted, clean and ready for servicing cold rooms and compressors
+P|Work well with building users, electricians and stores
+P|Teach operators basic care and early signs of failure
+P|Help colleagues with installing and charging cooling systems when their load is high
+N|Limit environmental impact, with attention to refrigerant release and power use
+N|Stop leaks of oil, steam, air and water as soon as they are found
+N|Sort, store and dispose of waste as instructed after servicing cold rooms and compressors
+G|Record installing and charging cooling systems truthfully, completely and on the same day
+G|Close work orders with cause, time, parts and readings
+G|Carry the licences, permits or certificates required for installing and charging cooling systems
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for finding leaks and electrical faults valid
+K|Temperature reached and units in service
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7131-001|EXE|CONS|3123-029;3123-001|7131-004;7131-003;7131-002;2149-037|9329-005
+O|To paint the interior and exterior of buildings and other structures, right the first time, with little waste and no harm to people.
+D|Remove paint by using chemical strippers, a heat gun, sanding or scraping the surface
+D|Protect surfaces during construction work
+D|Use brushes and rollers to apply a coat of paint to a prepared surface evenly and without leaving drops
+D|Make sure the surface to be painted is free of scratches and dents
+D|Sand between coats
+D|Disassemble, clean, and reassemble paint sprayers and other vehicle painting equipment
+D|Snap chalk line
+S|Dispose of waste materials which pose no risk to health and safety in a manner which complies with recycling and waste management procedures except for waste incineration
+S|Report injuries, near misses and unsafe conditions linked to falls, fumes and sanding dust
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Inspect a painted surface, either one recently painted or an old layer
+Q|Ask for clear instructions when surface preparation, coat count and colour are missing or unclear
+Q|Cover up work only after inspection
+V|Deliver painted and papered surfaces in the quantity and at the time agreed
+V|Prepare tools and materials early so that removing paint starts on time
+V|Meet the daily target: square metres finished without defect
+C|Transport construction supplies
+C|Use paint, masking and access with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent repaint and drying time
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to protecting surfaces during construction work and try them with the team
+P|Work well with owners, plasterers and site supervisors
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with sanding between coats when their load is high
+N|Limit environmental impact, with attention to paint tins, solvents and wash water
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after removing paint
+G|Respect private and confidential matters seen at work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for sanding between coats
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for cleaning painting equipment valid
+W|Keep knowledge current in types of paint
+K|Square metres finished without defect
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7131-002|EXE|CONS|3123-029;3123-001|7131-004;7132-003;7131-001;4321-007|9329-005
+O|To work in the shipbuilding industry and are responsible for completing the blasting, painting, hull washing and cleaning, scraping and protection jobs of all varieties as assigned by supervisors, meeting the needs of customers and colleagues on time.
+D|Use brushes, rollers, spray guns and other painting equipment in accordance with the work
+D|Operate motorised winches and hoists used by marine riggers
+D|Disassemble, clean, and reassemble paint sprayers and other vehicle painting equipment
+D|Remove paint by using chemical strippers, a heat gun, sanding or scraping the surface
+D|Apply primer
+D|Prepare the paint ingredients to be mixed such as thinner, solvent, paint or lacquer making sure they are correctly weighted and are accroding to the specified formula
+D|Use a paint gun to coat or paint surfaces of items which are stationary or moving on a conveyor belt
+S|Dispose of waste materials which pose no risk to health and safety in a manner which complies with recycling and waste management procedures except for waste incineration
+S|Report injuries, near misses and unsafe conditions linked to falls, fumes and sanding dust
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Inspect paint to ensure it is of a good quality by testing the viscosity, homogeneity and other factors
+Q|Check paint consistency
+Q|Check own work against surface preparation, coat count and colour
+Q|Cover up work only after inspection
+V|Deliver painted and papered surfaces in the quantity and at the time agreed
+V|Prepare tools and materials early so that using painting equipment starts on time
+V|Meet the daily target: square metres finished without defect
+C|Use paint, masking and access with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when applying primer
+E|Help to prevent repaint and drying time
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for operating maritime lifting equipment
+P|Work well with owners, plasterers and site supervisors
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with preparing paint ingredients when their load is high
+N|Limit environmental impact, with attention to paint tins, solvents and wash water
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after operating maritime lifting equipment
+G|Maintain records of the progress of the work including time, defects, malfunctions, etc.
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for preparing paint ingredients valid
+W|Keep knowledge current in paint spraying techniques, lacquer paint applications and industrial paint
+K|Square metres finished without defect
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to operating maritime lifting equipment
+=7131-003|EXE|CONS|3123-016;3123-029|7131-001;7131-004;7112-001;2149-037|9329-005
+O|To do specialised work in hanging up wallpaper, serving owners, plasterers and site supervisors reliably and with respect.
+D|Apply wallpaper paste evenly, usually onto the wallpaper
+D|Make sure the wall is prepared for papering
+D|Use large scissors or other cutting implements to cut wallpaper to size
+D|Hang a pasted and soaked piece of wallpaper on the wall
+D|Mix wallpaper paste
+D|Remove existent wallpaper, or traces of it, from a wall without damaging the wall
+D|Protect surfaces during construction work
+S|Apply the relevant health and safety procedures in construction in order to prevent accidents, pollution and other risks
+S|Control the risks of falls, fumes and sanding dust before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use different measurement instruments depending on the property to be measured
+Q|Check own work against surface preparation, coat count and colour
+Q|Cover up work only after inspection
+V|Meet the daily target: square metres finished without defect
+V|Prepare tools and materials early so that cutting wallpaper to size starts on time
+V|Deliver painted and papered surfaces in the quantity and at the time agreed
+C|Transport construction supplies
+C|Check construction supplies for damage, moisture, loss or other problems before using the material
+C|Use paint, masking and access with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent repaint and drying time
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to hanging wallpaper and try them with the team
+P|Work well with owners, plasterers and site supervisors
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with applying wallpaper paste when their load is high
+N|Limit environmental impact, with attention to paint tins, solvents and wash water
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after cutting wallpaper to size
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for applying wallpaper paste
+W|Train as a backup for a related task
+W|Keep licences and skills for preparing wall for wallpaper valid
+K|Square metres finished without defect
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=7131-004|EXE|CONS|3123-029;3123-001|7131-001;7131-002;7132-004;4321-007|9329-005
+O|To paint buildings, serving owners, plasterers and site supervisors reliably and with respect.
+D|Prepare, prime and paint walls
+D|Mix colours and cut edges
+D|Protect floors and clean up
+D|Clean painting equipment
+D|Paint surfaces
+D|Interpret 2D plans
+S|Report injuries, near misses and unsafe conditions linked to falls, fumes and sanding dust
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Check tools, workplace and protective equipment before mixing colours
+Q|Ask for clear instructions when surface preparation, coat count and colour are missing or unclear
+Q|Cover up work only after inspection
+Q|Follow the approved method when protecting floors, and report any deviation
+V|Meet the daily target: square metres finished without defect
+V|Prepare tools and materials early so that protecting floors starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use paint, masking and access with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when protecting floors
+E|Help to prevent repaint and drying time
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to protecting floors and try them with the team
+P|Work well with owners, plasterers and site supervisors
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with mixing colours when their load is high
+N|Limit environmental impact, with attention to paint tins, solvents and wash water
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after mixing colours
+G|Record protecting floors truthfully, completely and on the same day
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for mixing colours
+W|Train as a backup for a related task
+W|Keep licences and skills for protecting floors valid
+K|Square metres finished without defect
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7132-001|EXE|CONS|3123-029;3123-001|7132-002;7132-004;7132-003;2149-037|9329-005
+O|To operate lacquer spray guns designed to provide otherwise finished metal, wooden or plastic workpieces with a hard, durable finishing coat, through lacquer coating or paint that is either matte, sheen or highly glossy, but is always meant for hard surfaces, right the first time, with little waste and no harm to people.
+D|Operate a semi-automatic or handheld spray gun designed to provide the surface of a workpiece with a hard, durable finishing coat, safely and according to regulations
+D|Operate metal polishing equipment
+D|Choose proper primer coat
+D|Sand between coats
+D|Select the optimal spraying pressure taking into account the kind of paint or primer being sprayed, the sprayed material, the spraying environment and other factors
+D|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation
+D|Apply spraying techniques
+S|Control the risks of solvent vapour, fire, spray mist and noise before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Stop work and report at once when sanding between coats cannot be done safely
+Q|Check own work against film thickness, adhesion and gloss
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when operating metal polishing equipment
+V|Deliver sprayed and coated parts in the quantity and at the time agreed
+V|Prepare tools and materials early so that choosing proper primer coat starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use paint, filters and booth time with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when operating lacquer spray gun
+E|Help to prevent runs, dust marks and overspray
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for sanding between coats
+P|Work well with fabricators, quality inspectors and assemblers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn operating lacquer spray gun
+N|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations
+N|Limit environmental impact, with attention to solvent vapour, filters and paint sludge
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+G|Respect private and confidential matters seen at work
+G|Keep site diary, test results and permits up to date
+G|Record applying preliminary treatment to workpieces truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for operating metal polishing equipment valid
+W|Keep knowledge current in lacquer spray gun parts, lacquer paint applications and health and safety in the workplace
+K|Parts coated to thickness
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7132-002|EXE|CONS|3123-029;3123-001|7132-004;7132-001;7131-004;2149-037|9329-005
+O|To apply chemicals and paint to the material surface in order to protect against corrosion, to the agreed standard, quantity and time.
+D|Make sure the surface to be painted is free of scratches and dents
+D|Apply preparatory treatment, through mechanical or chemical processes, to the workpiece preceding the main operation
+D|Apply spraying techniques
+D|Remove the thin layer made of paint, lacquer, metal or other elements covering an object through chemical, mechanical or other processes
+D|Choose proper primer coat
+D|Handle chemicals and select specific ones for certain processes
+D|Select the optimal spraying pressure taking into account the kind of paint or primer being sprayed, the sprayed material, the spraying environment and other factors
+S|Dispose of dangerous materials such as chemical or radioactive substances according to environmental and to health and safety regulations
+S|Report injuries, near misses and unsafe conditions linked to solvent vapour, fire, spray mist and noise
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Use various techniques to ensure the product quality is respecting the quality standards and specifications
+Q|Read and comprehend standard blueprints, machine, and process drawings
+Q|Check own work against film thickness, adhesion and gloss
+Q|Cover up work only after inspection
+V|Meet the daily target: parts coated to thickness
+V|Prepare tools and materials early so that applying spraying techniques starts on time
+V|Deliver sprayed and coated parts in the quantity and at the time agreed
+C|Use paint, filters and booth time with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before applying preliminary treatment to workpieces
+E|Help to prevent runs, dust marks and overspray
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for removing coating
+P|Work well with fabricators, quality inspectors and assemblers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn preparing surface for painting
+N|Evaluate which deficient processed workpieces do not meet the set-up standard and should be removed and sort the waste according to regulations
+N|Limit environmental impact, with attention to solvent vapour, filters and paint sludge
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+G|Maintain records of the progress of the work including time, defects, malfunctions, etc.
+G|Respect private and confidential matters seen at work
+G|Keep site diary, test results and permits up to date
+W|Keep licences and skills for working with chemicals valid
+W|Learn new tools and methods used in the trade
+W|Keep knowledge current in metal coating technologies, corrosion types and ferrous metal processing
+K|Parts coated to thickness
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7132-003|EXE|CONS|3123-029;3123-001|7131-002;7132-004;7131-004;2149-037|9329-005
+O|To use painting machines and hand tools to coat individual parts and to paint the surface of all types of transport equipment such as cars, buses, boats, aircraft, motorcycles and railway cars, to the agreed standard, quantity and time.
+D|Use brushes, rollers, spray guns and other painting equipment in accordance with the work
+D|Set up vehicles for standard or custom paint job
+D|Employ air compressors and other specialist equipment to dry inside as well as outside surfaces of a vehicle
+D|Select appropriate paint varieties and mix paint using mixing equipment and according to the colour formulas presented by vehicle manufacturers
+D|Monitor the painting in progress to prevent flaws
+D|Disassemble, clean, and reassemble paint sprayers and other vehicle painting equipment
+D|Spray colour coats onto vehicle parts, operate painting equipment and leave freshly sprayed vehicles to dry in a temperature-controlled and dust-proof environment
+S|Wear safety equipment appropriately such as face masks, gloves and overalls, in order to stay protected from toxic chemicals emitted during paint spraying
+S|Report injuries, near misses and unsafe conditions linked to solvent vapour, fire, spray mist and noise
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Inspect paint to ensure it is of a good quality by testing the viscosity, homogeneity and other factors
+Q|Check paint consistency
+Q|Check own work against film thickness, adhesion and gloss
+Q|Cover up work only after inspection
+V|Meet the daily target: parts coated to thickness
+V|Prepare tools and materials early so that cleaning painting equipment starts on time
+V|Deliver sprayed and coated parts in the quantity and at the time agreed
+C|Define and make a list of the required resources and equipment based on the technical needs of the production
+C|Use paint, filters and booth time with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+E|Help to prevent runs, dust marks and overspray
+E|Line up materials, tools and trades before starting
+E|Keep the workplace sorted, clean and ready for cleaning painting equipment
+P|Work well with fabricators, quality inspectors and assemblers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn using drying equipment for vehicles
+N|Limit environmental impact, with attention to solvent vapour, filters and paint sludge
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after cleaning painting equipment
+G|Maintain records of the progress of the work including time, defects, malfunctions, etc.
+G|Record using painting equipment truthfully, completely and on the same day
+G|Keep site diary, test results and permits up to date
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for mixing paints for vehicles valid
+W|Keep knowledge current in paint spraying techniques, lacquer paint applications and industrial paint
+K|Parts coated to thickness
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7132-004|EXE|CONS|3123-029;3123-001|7132-003;7131-004;7131-001;2149-037|9329-005
+O|To coat steel and equipment, meeting the needs of customers and colleagues on time.
+D|Blast and coat steel
+D|Measure film thickness and humidity
+D|Repair damaged coating
+D|Clean painting equipment
+D|Use power tools correctly and keep them in safe condition
+D|Maintain work area cleanliness
+S|Control the risks of solvent vapour, fire, spray mist and noise before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+S|Stop work and report at once when blasting and coating steel cannot be done safely
+Q|Ask for clear instructions when film thickness, adhesion and gloss are missing or unclear
+Q|Cover up work only after inspection
+Q|Take pride in right-first-time results when measuring film thickness and humidity
+V|Meet the daily target: parts coated to thickness
+V|Prepare tools and materials early so that repairing damaged coating starts on time
+V|Deliver sprayed and coated parts in the quantity and at the time agreed
+C|Use paint, filters and booth time with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before measuring film thickness and humidity
+E|Help to prevent runs, dust marks and overspray
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to measuring film thickness and humidity and try them with the team
+P|Work well with fabricators, quality inspectors and assemblers
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn blasting and coating steel
+N|Limit environmental impact, with attention to solvent vapour, filters and paint sludge
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after blasting and coating steel
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for measuring film thickness and humidity
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for repairing damaged coating valid
+K|Parts coated to thickness
+K|Attendance and support to the team
+K|Material and time used against the standard
+=7133-001|EXE|CONS|3123-029;3123-001|7133-005;7133-002;7133-003;3257-011|9329-005
+O|To remove asbestos from buildings and other constructions, compliant with health and safety regulations concerning the handling of hazardous materials, keeping people safe and the next step of the work supplied.
+D|Tend the blower used to dry asbestos and eliminate fumes from asbestos
+D|Use chemicals and solvents to remove contaminants from products or surfaces
+D|Perform the activities involved in the creation and fixing of boundaries around a restricted area
+D|Remove contaminated materials
+D|Investigate contamination
+D|Package and store materials which pose risks to health and safety due to contamination, and awaiting disposal or treatment, in a manner compliant with safety regulations
+D|Avoid the mixing or contamination of materials
+S|Ensure operability of protective equipment
+S|Disinfect surfaces
+S|Control the risks of falls, asbestos, pressure water and soot before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Assess contamination
+Q|Check own work against surface test, clearance check and finish
+Q|Cover up work only after inspection
+V|Deliver clean facades, flues and safe structures in the quantity and at the time agreed
+V|Prepare tools and materials early so that tending asbestos blower starts on time
+V|Meet the daily target: areas cleaned or cleared to plan
+C|Use detergents, access gear and disposal with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when investigating contamination
+E|Help to prevent repeat cleaning and bad weather
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to performing demarcation and try them with the team
+P|Work well with building owners, safety officers and tenants
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with storing contaminated materials when their load is high
+N|Limit environmental impact, with attention to wash water, soot and asbestos waste
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after removing contaminants
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+G|Record investigating contamination truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for tending asbestos blower valid
+W|Keep knowledge current in asbestos removal regulations, contamination exposure regulations and health, safety and hygiene legislation
+K|Areas cleaned or cleared to plan
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=7133-002|EXE|CONS|3123-029;3123-001|7133-005;7133-001;7133-003;4321-007|9329-005
+O|To remove dirt and litter from a building's exterior, as well as perform restoration tasks, keeping people safe and the next step of the work supplied.
+D|Monitor the state of building exteriors in order to identify any possible damage and to assess the nature of the damage and treatment methods
+D|Perform cleaning activities of the main face of a building, using appropriate equipment, as required by the complexity and height of the building
+D|Use chemicals and solvents to remove contaminants from products or surfaces
+D|Operate a mechanical sprayer which makes use of high pressure to clean surfaces and rid them of contamination, paint residue, dirt and grime, and mould
+D|Clean the floors and stairways of buildings by sweeping, vacuuming, and mopping them, according to hygienic and organisational standards
+D|Apply spraying techniques
+D|Avoid the mixing or contamination of materials
+S|Secure the operation site fixing boundaries, restricting access, placing signs and taking other measures in order to guarantee public and staff safety
+S|Control the risks of falls, asbestos, pressure water and soot before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Assess contamination
+Q|Ask for clear instructions when surface test, clearance check and finish are missing or unclear
+Q|Cover up work only after inspection
+V|Meet the daily target: areas cleaned or cleared to plan
+V|Prepare tools and materials early so that cleaning building floors starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use detergents, access gear and disposal with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before operating pressure washer
+E|Help to prevent repeat cleaning and bad weather
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to identifying damage to buildings and try them with the team
+P|Work well with building owners, safety officers and tenants
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn removing contaminants
+N|Limit environmental impact, with attention to wash water, soot and asbestos waste
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after applying spraying techniques
+G|Record identifying damage to buildings truthfully, completely and on the same day
+G|Keep site diary, test results and permits up to date
+G|Carry the licences, permits or certificates required for operating pressure washer
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for cleaning building floors valid
+W|Keep knowledge current in cleaning techniques and cleaning industry health and safety measures
+K|Areas cleaned or cleared to plan
+K|Rework, damage or complaints linked to applying spraying techniques
+K|Attendance and support to the team
+=7133-003|EXE|CONS|7133-004;3123-029|7133-002;7133-005;7133-001;3257-011|9329-005
+O|To undertake cleaning activities of chimneys for all types of buildings, serving building owners, safety officers and tenants reliably and with respect.
+D|Operate tools and equipment meant to clean debris from chimneys such as dust sheets, torches, mirrors, floor sheets, bags for debris and various rods and brushes
+D|Use tools to extract debris from chimneys by using a vacuum cleaner or brush suitable to remove the products of combustion within the flue
+D|Dispose and transport soot from the sweeping process in an appropriate manner and according to local and national regulations
+D|Use protection methods and materials to keep the surrounding area of the fire place entrance and floor clean before and during the sweeping process
+D|Perform tests to ensure there are no leaks allowing smoke to enter interior surfaces
+D|Clean combustion and ventilation systems and related equipment
+D|Work outdoors in hot or cold circumstances
+S|Enforce safety procedures when working at heights
+S|Report injuries, near misses and unsafe conditions linked to falls, asbestos, pressure water and soot
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Monitor and check the faults and current conditions of chimneys and fire places by using specialised smoke-detecting machinery and video surveillance equipment
+Q|Check ventilation systems for operationality and fire safety
+Q|Check own work against surface test, clearance check and finish
+Q|Cover up work only after inspection
+V|Meet the daily target: areas cleaned or cleared to plan
+V|Prepare tools and materials early so that disposing soot from the sweeping process starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use detergents, access gear and disposal with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Avoid damage and rework when using chimney sweeping equipment
+E|Help to prevent repeat cleaning and bad weather
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to carrying out chimney pressure testing and try them with the team
+P|Work well with building owners, safety officers and tenants
+P|Coordinate with other trades and keep neighbours informed
+P|Help new colleagues to learn using chimney sweeping equipment
+N|Limit environmental impact, with attention to wash water, soot and asbestos waste
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Sort, store and dispose of waste as instructed after protecting surrounding area during chimney sweeping process
+G|Inform property owners and relevant authorities on any chimney malfunctions
+G|Follow work instructions, site rules and the law that applies to the work
+G|Keep site diary, test results and permits up to date
+W|Keep licences and skills for using chimney sweeping equipment valid
+W|Take short courses that open the way to a senior or lead role
+W|Keep knowledge current in ventilation systems, domestic heating systems and personal protective equipment
+K|Areas cleaned or cleared to plan
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=7133-004|SUV|CONS|1323-004;1323-001|3123-029;3122-012;3122-033|7133-003;7133-005
+O|To oversee and coordinate the activities of chimney sweeps, so that each shift or job ends on plan, on cost and without harm.
+D|Coordinate the activities of chimney sweeps
+D|Enforce chimney sweeping quality standards
+D|Monitor and check the faults and current conditions of chimneys and fire places by using specialised smoke-detecting machinery and video surveillance equipment
+D|Provide training and on the job instructions to newly hired chimney sweeps in order to align them with the company and industry's working standards and procedures
+D|Use protection methods and materials to keep the surrounding area of the fire place entrance and floor clean before and during the sweeping process
+D|Inform property owners and relevant authorities on any chimney malfunctions
+D|Administer complaints and negative feedback from customers in order to address concerns and where applicable provide a quick service recovery
+S|Enforce safety procedures when working at heights
+S|Brief the team on falls, asbestos, pressure water and soot before each shift or job
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Check ventilation systems for operationality and fire safety
+Q|Verify the work of the team against surface test, clearance check and finish
+Q|Cover up work only after inspection
+V|Follow areas cleaned or cleared to plan during the shift and act on gaps the same day
+V|Agree priorities with planning and the next department before protecting surrounding area during chimney sweeping process
+V|Assign people and work each day to deliver clean facades, flues and safe structures
+C|Estimate the expected input in terms of time, human and financial resources necessary to achieve the project objectives
+C|Control detergents, access gear and disposal for the shift or team
+C|Measure material loss on site and protect stored goods from weather
+E|Lead the team in reducing repeat cleaning and bad weather
+E|Line up materials, tools and trades before starting
+E|Keep standard work for protecting surrounding area during chimney sweeping process current and visible
+P|Maintain relationship with customers
+P|Lead, coach and motivate the team in work with building owners, safety officers and tenants
+P|Coordinate with other trades and keep neighbours informed
+N|Make the team aware of environmental duties, with attention to wash water, soot and asbestos waste
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+N|Check waste sorting, spill kits and resource use while training chimney sweeps
+G|Apply rules fairly to everyone in the team
+G|Keep site diary, test results and permits up to date
+G|Make sure that instructions, permits and records of coordinating the activities of chimney sweeps are current and signed
+L|Turn department goals into daily targets for clean facades, flues and safe structures
+L|Spot risks to the plan early and agree a fallback
+L|Stay informed on ventilation systems, domestic heating systems and leadership principles
+K|Areas cleaned or cleared to plan
+K|Injuries and overdue safety actions in the team
+K|Reject, rework or complaint rate of the team
+=7133-005|EXE|CONS|3123-029;3123-001|7133-001;7133-002;7133-003;2149-037|9329-005
+O|To remove and dispose of hazardous materials, such as radioactive materials or contaminated soil, with care for safety, quality and cost.
+D|Remove contaminated materials
+D|Use chemicals and solvents to remove contaminants from products or surfaces
+D|Package and store materials which pose risks to health and safety due to contamination, and awaiting disposal or treatment, in a manner compliant with safety regulations
+D|Assist people in contaminated areas
+D|Investigate contamination
+D|Avoid the mixing or contamination of materials
+S|Disinfect surfaces
+S|Take necessary precautions and follow a set of measures that assess, prevent and tackle risks when working at a high distance from the ground
+S|Control the risks of falls, asbestos, pressure water and soot before and during the work
+S|Use scaffolds, trench support and edge protection that have been inspected
+Q|Assess contamination
+Q|Check own work against surface test, clearance check and finish
+Q|Cover up work only after inspection
+V|Meet the daily target: areas cleaned or cleared to plan
+V|Prepare tools and materials early so that avoiding contamination starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use detergents, access gear and disposal with care and account for what is used
+C|Measure material loss on site and protect stored goods from weather
+C|Ask for the right quantity, not more, before investigating contamination
+E|Help to prevent repeat cleaning and bad weather
+E|Line up materials, tools and trades before starting
+E|Suggest small improvements to removing contaminants and try them with the team
+P|Work well with building owners, safety officers and tenants
+P|Coordinate with other trades and keep neighbours informed
+P|Help colleagues with investigating contamination when their load is high
+N|Implement and monitor company procedures for the collection, transport and disposal of waste, in compliance with all regulations and legal requirements
+N|Limit environmental impact, with attention to wash water, soot and asbestos waste
+N|Reuse formwork, soil and offcuts, and control dust and run-off
+G|Carry the licences, permits or certificates required for removing contaminants
+G|Keep site diary, test results and permits up to date
+G|Record storing contaminated materials truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for investigating contamination valid
+W|Keep knowledge current in decontamination techniques, contamination exposure regulations and radioactive contamination
+K|Areas cleaned or cleared to plan
+K|Rework, damage or complaints linked to avoiding contamination
+K|Attendance and support to the team

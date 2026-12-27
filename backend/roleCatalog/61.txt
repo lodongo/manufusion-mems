@@ -48,3 +48,4 @@
 6129-003|Crocodile or ostrich farmer|AGRI|2||mems|Game farmer|Raises less usual animals for products.
 6130-001|Farm manager|AGRI|2||4552095e-3396-4831-86ad-4fc34ec39a19|Estate manager, agriculture;Ranch manager;Plantation manager;Agricultural manager;Farming operations manager;Agricultural operations manager;Farmer|Farm managers plan and organise the daily operations, resourcing and business management of animal and crops producing farms.
 6130-002|Mixed farmer|AGRI|2||1c1e86f9-6347-42d6-aa6e-c95b138bf640|Crop and livestock farmer;Working farm manager;Smallholder;Crofter|Mixed farmers are responsible for managing all aspects of livestock and crop production as a small enterprise or for self-sufficiency.
+6130-003|Agriculture attachment student|AGRI|3|H|mems|Farm trainee;Agriculture intern|Learns crop, animal and farm business work.

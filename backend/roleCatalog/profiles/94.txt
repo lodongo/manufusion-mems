@@ -1,0 +1,194 @@
+=9411-001|SUP|HOSP|3434-002;5131-003|9412-001;9411-003;9412-002;4226-001|~No direct reports
+O|To be responsible for preparing and cooking pizzas, right the first time, with little waste and no harm to people.
+D|Make pizza dough and topping ingredients like cheese, tomato sauce, vegetables and meat and decorate, bake and serve pizzas
+D|Use a brick oven used for baking, drying or heating at the right temperature
+D|Apply cooking techniques including grilling, frying, boiling, braising, poaching, baking or roasting
+D|Apply culinary finishing techniques including garnishing, decorating, plating, glazing, presenting and portioning
+D|Apply food preparation techniques including the selecting, washing, cooling, peeling, marinating, preparing of dressings and cutting of ingredients
+D|Use food cutting tools
+D|Keep in reserve raw materials and other food supplies, following stock control procedures
+S|Guarantee the continuous cleanliness of kitchen preparation, production and storage areas according to hygiene, safety and health regulations
+S|Handover the food preparation area
+S|Control the risks of burns, slips and hot oil before and during the work
+S|Know allergens, fire exits and first aid steps
+Q|Check own work against recipe card, cook time and hygiene
+Q|Look at the service through the eyes of the guest
+Q|Follow the approved method when using food preparation techniques, and report any deviation
+V|Organise menus taking into account the nature and style of the establishment, client feedback, cost and the seasonality of ingredients
+V|Deliver quick meals prepared to order in the quantity and at the time agreed
+V|Prepare tools and materials early so that preparing pizza starts on time
+C|Accept the delivery of ordered kitchen supplies and make sure everything is included and in good condition
+C|Use portions, oil and packaging with care and account for what is used
+C|Control portions, breakages and utilities
+E|Help to prevent waiting orders and thrown food
+E|Set up fully before service to stay ahead of the rush
+E|Keep the workplace sorted, clean and ready for using food cutting tools
+P|Work well with customers, cashiers and shift leaders
+P|Welcome each guest warmly and help colleagues at peak time
+P|Help colleagues with using culinary finishing techniques when their load is high
+N|Limit environmental impact, with attention to packaging, oil and food waste
+N|Cut food waste, linen washing and single-use items
+N|Sort, store and dispose of waste as instructed after using food cutting tools
+G|Follow work instructions, site rules and the law that applies to the work
+G|Follow licensing, hygiene and guest privacy rules
+G|Record using cooking techniques truthfully, completely and on the same day
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for using food preparation techniques valid
+W|Keep knowledge current in health, safety and hygiene legislation
+K|Orders ready within minutes
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=9411-002|SUP|HOSP|5246-002;5131-003|9411-003;9411-001;9412-001;4226-001|~No direct reports
+O|To prepare, cook and serve food and beverages in a quick service operation, with care for safety, quality and cost.
+D|Accept orders from customers and record them into the Point of Sale system
+D|Make food and drinks orders ready in order to be served to the customers
+D|Prepare snacks and sandwiches or heat up ready-made bar products if requested
+D|Present menus
+D|Apply standard opening and closing procedures for bar, store or restaurant
+D|Check deliveries on receipt
+D|Apply reheating techniques including steaming, boiling or bain marie
+S|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products
+S|Control the risks of burns, slips and hot oil before and during the work
+S|Know allergens, fire exits and first aid steps
+Q|Preserve impeccable personal hygiene standards and have a tidy appearance
+Q|Ask for clear instructions when recipe card, cook time and hygiene are missing or unclear
+Q|Look at the service through the eyes of the guest
+V|Meet the daily target: orders ready within minutes
+V|Prepare tools and materials early so that taking food and beverage orders from customers starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Accept payments such as cash, credit cards and debit cards
+C|Use portions, oil and packaging with care and account for what is used
+C|Control portions, breakages and utilities
+E|Help to prevent waiting orders and thrown food
+E|Set up fully before service to stay ahead of the rush
+E|Suggest small improvements to preparing orders and try them with the team
+P|Work in a hospitality team
+P|Work well with customers, cashiers and shift leaders
+P|Welcome each guest warmly and help colleagues at peak time
+N|Limit environmental impact, with attention to packaging, oil and food waste
+N|Cut food waste, linen washing and single-use items
+N|Sort, store and dispose of waste as instructed after checking deliveries on receipt
+G|Record taking food and beverage orders from customers truthfully, completely and on the same day
+G|Follow licensing, hygiene and guest privacy rules
+G|Carry the licences, permits or certificates required for presenting menus
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for executing opening and closing procedures valid
+K|Orders ready within minutes
+K|Attendance and support to the team
+K|Material and time used against the standard
+=9411-003|SUP|HOSP|5131-003;1412-001|9411-002;9411-001;4321-007;4226-001|~No direct reports
+O|To prepare simple fast food, keeping people safe and the next step of the work supplied.
+D|Fry, grill and assemble quick meals
+D|Take orders and pack food
+D|Clean the counter and equipment
+D|Take food and beverage orders from customers
+D|Prepare orders
+D|Prepare ready-made dishes
+S|Control the risks of burns, slips and hot oil before and during the work
+S|Know allergens, fire exits and first aid steps
+S|Check tools, workplace and protective equipment before cleaning the counter and equipment
+Q|Check own work against recipe card, cook time and hygiene
+Q|Look at the service through the eyes of the guest
+Q|Take pride in right-first-time results when cleaning the counter and equipment
+V|Meet the daily target: orders ready within minutes
+V|Prepare tools and materials early so that taking orders starts on time
+V|Deliver quick meals prepared to order in the quantity and at the time agreed
+C|Use portions, oil and packaging with care and account for what is used
+C|Control portions, breakages and utilities
+C|Avoid damage and rework when taking orders
+E|Help to prevent waiting orders and thrown food
+E|Set up fully before service to stay ahead of the rush
+E|Keep the workplace sorted, clean and ready for cleaning the counter and equipment
+P|Work well with customers, cashiers and shift leaders
+P|Welcome each guest warmly and help colleagues at peak time
+P|Help colleagues with cleaning the counter and equipment when their load is high
+N|Limit environmental impact, with attention to packaging, oil and food waste
+N|Cut food waste, linen washing and single-use items
+N|Sort, store and dispose of waste as instructed after cleaning the counter and equipment
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Follow licensing, hygiene and guest privacy rules
+G|Record taking orders truthfully, completely and on the same day
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for taking orders valid
+K|Orders ready within minutes
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=9412-001|SUP|HOSP|3434-002;3434-004|9412-002;9411-001;9411-003;4226-001|~No direct reports
+O|To assist in the preparation of food and cleaning of the kitchen area, serving cooks, waiters and storekeepers reliably and with respect.
+D|Apply food preparation techniques including the selecting, washing, cooling, peeling, marinating, preparing of dressings and cutting of ingredients
+D|Guarantee the continuous cleanliness of kitchen preparation, production and storage areas according to hygiene, safety and health regulations
+D|Clean kitchen equipment
+D|Handover the food preparation area
+D|Oversee stock levels for supplies used in the kitchen
+D|Keep delivered kitchen supplies for future use in a safe and hygiene place according to guidelines
+D|Use food cutting tools
+S|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products
+S|Preserve health, hygiene, safety and security in the workplace in accordance with relevant regulations
+S|Control the risks of knives, hot water, slips and chemicals before and during the work
+S|Know allergens, fire exits and first aid steps
+Q|Check own work against hygiene checklist and cut size
+Q|Look at the service through the eyes of the guest
+Q|Follow the approved method when using food preparation techniques, and report any deviation
+V|Meet the daily target: clean dishes and prepared items on time
+V|Prepare tools and materials early so that cleaning kitchen equipment starts on time
+V|Deliver clean kitchen, dishes and prepared vegetables in the quantity and at the time agreed
+C|Accept the delivery of ordered kitchen supplies and make sure everything is included and in good condition
+C|Execute repositioning of packaged and perishable products with an earlier sell-by date to the front of a shelf
+C|Use breakages, detergent and food trim with care and account for what is used
+C|Control portions, breakages and utilities
+E|Help to prevent missing clean dishes
+E|Set up fully before service to stay ahead of the rush
+E|Keep the workplace sorted, clean and ready for cleaning kitchen equipment
+P|Work in a hospitality team
+P|Work well with cooks, waiters and storekeepers
+P|Welcome each guest warmly and help colleagues at peak time
+N|Determine key performance indicators for reducing food waste and managing in line with established standards
+N|Manage waste
+N|Limit environmental impact, with attention to water, detergent and food waste
+N|Cut food waste, linen washing and single-use items
+G|Adhere to set portion sizes by cooking meals according to standard food portion sizes and recipe specifications
+G|Respect private and confidential matters seen at work
+G|Follow licensing, hygiene and guest privacy rules
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for monitoring kitchen supplies valid
+K|Clean dishes and prepared items on time
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=9412-002|SUP|HOSP|3434-002;3434-004|9412-001;9411-001;4226-001;3257-003|~No direct reports
+O|To wash and clean kitchen areas, including pots, pans, utensils, cutlery and dishes, to the agreed standard, quantity and time.
+D|Clean kitchen equipment
+D|Handle dishwashing machines with used plates, glass, service utensils and cutlery
+D|Clean surfaces
+D|Utilise glassware by polishing, cleaning and storing it properly
+D|Guarantee the continuous cleanliness of kitchen preparation, production and storage areas according to hygiene, safety and health regulations
+D|Execute repositioning of packaged and perishable products with an earlier sell-by date to the front of a shelf
+D|Ensure proper handling, storage, management and disposal of cleaning chemicals in accordance with regulations
+S|Communicate hazard risks and malfunctioning equipment so that incidents are quickly dealt with
+S|Report injuries, near misses and unsafe conditions linked to knives, hot water, slips and chemicals
+S|Know allergens, fire exits and first aid steps
+Q|Check own work against hygiene checklist and cut size
+Q|Look at the service through the eyes of the guest
+Q|Follow the approved method when carrying out stock rotation, and report any deviation
+V|Meet the daily target: clean dishes and prepared items on time
+V|Prepare tools and materials early so that operating dishwashing machine starts on time
+V|Deliver clean kitchen, dishes and prepared vegetables in the quantity and at the time agreed
+C|Use breakages, detergent and food trim with care and account for what is used
+C|Control portions, breakages and utilities
+C|Avoid damage and rework when carrying out stock rotation
+E|Help to prevent missing clean dishes
+E|Set up fully before service to stay ahead of the rush
+E|Suggest small improvements to handling glassware and try them with the team
+P|Work in a hospitality team
+P|Work well with cooks, waiters and storekeepers
+P|Welcome each guest warmly and help colleagues at peak time
+N|Limit environmental impact, with attention to water, detergent and food waste
+N|Cut food waste, linen washing and single-use items
+N|Sort, store and dispose of waste as instructed after operating dishwashing machine
+G|Respect private and confidential matters seen at work
+G|Follow licensing, hygiene and guest privacy rules
+G|Record ensuring cleanliness of food preparation area truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for cleaning kitchen equipment valid
+K|Clean dishes and prepared items on time
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported

@@ -1,0 +1,1635 @@
+=4211-001|CLR|FINA|1346-007;1346-001|4211-002;4312-004;4312-005;4313-001|~No direct reports, guides new clerks and temporary staff
+O|To deal most frequently with customers of the bank, so that customers, branch supervisors and cash officers get accurate and timely service.
+D|Give the customer or client information about financial products, the financial market, insurances, loans or other types of financial data
+D|Convert valuta from one currency to another at a financial institution such as a bank at the right exchange rate
+D|Provide a broad range of financial services to clients such as assistance with financial products, financial planning, insurances, money and investment management
+D|Communicate with customers
+D|Observe, track and analyse financial transactions made in companies or in banks
+D|Review and analyse individual and company financial data in order to produce statistical reports or records
+S|Keep the workplace free of robbery, forged notes and stress, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while providing financial product information
+Q|Check entries and documents against identity checks, cash limits and transaction slips before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when communicating with customers
+V|Provide cash, deposits and customer transactions by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in producing statistical financial records
+V|Sort work by urgency each day and clear the backlog
+C|Accept payments such as cash, credit cards and debit cards
+C|Administer currencies, financial exchange activities, deposits as well as company and voucher payments
+C|Keep track of cash differences and counter hours
+C|Warn early of overspending, late collections and idle cash
+E|Reduce long queues and reversed entries
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when producing statistical financial records
+P|Serve customers, branch supervisors and cash officers politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about offering financial services
+N|Support greener working habits, with attention to paper slips and worn notes
+N|Give decision makers the cost of energy, waste and carbon
+N|Print, travel and order supplies only when needed
+G|Maintain records of financial transactions
+G|Keep files traceable, complete and within retention rules
+G|Separate the duties of requesting, approving, paying and recording
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and communicating with customers current
+W|Keep knowledge current in financial jurisdiction, banking activities and financial products
+K|Customers served and till balanced
+K|Records found complete at audit
+K|Errors found after release
+=4211-002|CLR|FINA|1346-007;1346-001|4211-001;4311-003;4213-001;3323-010|~No direct reports, guides new clerks and temporary staff
+O|To sell products and services at a post office, keeping records complete, secure and easy to trace.
+D|Sell post office products
+D|Communicate with customers and make them feel satisfied
+D|Assist customers
+D|Distribute mail correspondence, newspapers, packages and private messages to customers
+D|Communicate with customers
+D|Prepare the invoice of goods sold or services provided, containing individual prices, the total charge, and the terms
+D|Register and handle cash transactions by using point of sale register
+S|Keep the workplace free of robbery, forged notes and stress, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while communicating with customers
+Q|Check entries and documents against identity checks, cash limits and transaction slips before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when satisfying customers
+V|Provide cash, deposits and customer transactions by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in delivering correspondence
+V|Sort work by urgency each day and clear the backlog
+C|Accept payments such as cash, credit cards and debit cards
+C|Keep track of cash differences and counter hours
+C|Warn early of overspending, late collections and idle cash
+E|Reduce long queues and reversed entries
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when delivering correspondence
+P|Serve customers, branch supervisors and cash officers politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about selling post office products
+N|Support greener working habits, with attention to paper slips and worn notes
+N|Give decision makers the cost of energy, waste and carbon
+N|Choose digital records where the rules allow it
+G|Protect personal and confidential information
+G|Separate the duties of requesting, approving, paying and recording
+G|Follow approval limits and report irregularities in selling post office products
+W|Keep skills in office systems and satisfying customers current
+W|Ask for training when rules or systems change
+W|Keep knowledge current in customer service, characteristics of services and characteristics of products
+K|Customers served and till balanced
+K|Response time to customers, branch supervisors and cash officers
+K|Records found complete at audit
+=4212-001|CLR|CREA|4212-004;1431-007|4212-002;4212-003;4212-008;3521-014|~No direct reports, guides new clerks and temporary staff
+O|To organise and run games of bingo in a bingo hall, social club or other entertainment facility, keeping records complete, secure and easy to trace.
+D|Announce bingo numbers
+D|Make the bingo rules clear before the game to the audience
+D|Inform about the applicable rules and guidelines in force in the gambling industry such as betting ceilings
+D|Show good manners with players
+D|Practice principles related to group behaviour, trends in society, and influence of societal dynamics
+D|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way
+S|Keep the workplace free of robbery, cheating and problem gambling, and report what cannot be corrected at once
+S|Check stage, set, equipment and audience areas before use
+S|Set up desk, screen and seating to prevent strain while showing good manners with players
+Q|Check entries and documents against game rules, licence terms and cash count before release
+Q|Rehearse, review and refine until the work reaches its artistic aim
+Q|Keep a consistent format and complete information when announcing bingo numbers
+V|Provide bets, games and winnings paid by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in communicating gambling rules
+V|Sort work by urgency each day and clear the backlog
+C|Maximise sales revenues
+C|Keep track of cash differences and staffing
+C|Plan materials, hire and crew time to the budget of the production
+E|Reduce idle tables and disputed payouts
+E|Organize files, props and cues so that nothing is searched for
+E|Use templates, shortcuts and system functions when communicating gambling rules
+P|Lead and guide employees through a process in which they are taught the necessary skills for the perspective job
+P|Serve players, supervisors and inspectors politely and promptly
+P|Respect the ideas, culture and effort of fellow artists
+N|Support greener working habits, with attention to printed slips and power
+N|Reuse sets, costumes and materials
+N|Choose digital records where the rules allow it
+G|Follow the rules and ethical code used in gambling, betting and lottery
+G|Keep files traceable, complete and within retention rules
+G|Respect copyright, consent and image rights
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and maintaining customer service current
+W|Keep knowledge current in vocal techniques and games rules
+K|Games run and payouts without error
+K|Errors found after release
+K|Backlog at the end of the day
+=4212-002|CLR|CREA|4212-004;1431-007|4212-008;4212-010;4212-009;3332-002|~No direct reports, guides new clerks and temporary staff
+O|To take bets on sports games and other events at agreed upon odds, they calculate odds and pay out winnings, so that decisions rest on correct information.
+D|Place bets for sports and racing activities
+D|Execute end of day accounts to ensure that business transactions from the current day have been correctly processed
+D|Inform about the applicable rules and guidelines in force in the gambling industry such as betting ceilings
+D|Handle the movement of money into or out of a business, project, or financial product
+D|Answer betting queries and put betting information on display
+D|Assist customers
+D|Administer complaints and negative feedback from customers in order to address concerns and where applicable provide a quick service recovery
+S|Keep the workplace free of robbery, cheating and problem gambling, and report what cannot be corrected at once
+S|Check stage, set, equipment and audience areas before use
+S|Set up desk, screen and seating to prevent strain while displaying betting information
+Q|Check entries and documents against game rules, licence terms and cash count before release
+Q|Rehearse, review and refine until the work reaches its artistic aim
+Q|Keep a consistent format and complete information when carrying out end of day accounts
+V|Provide bets, games and winnings paid by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in handling cash flow
+V|Sort work by urgency each day and clear the backlog
+C|Maximise sales revenues
+C|Keep track of cash differences and staffing
+C|Plan materials, hire and crew time to the budget of the production
+E|Reduce idle tables and disputed payouts
+E|Organize files, props and cues so that nothing is searched for
+E|Use templates, shortcuts and system functions when handling cash flow
+P|Serve players, supervisors and inspectors politely and promptly
+P|Respect the ideas, culture and effort of fellow artists
+P|Keep colleagues informed so that nobody has to ask twice about placing bets
+N|Support greener working habits, with attention to printed slips and power
+N|Reuse sets, costumes and materials
+N|Print, travel and order supplies only when needed
+G|Follow the rules and ethical code used in gambling, betting and lottery
+G|Organise and classify records of prepared reports and correspondence related to the performed work and progress records of tasks
+G|Follow approval limits and report irregularities in displaying betting information
+G|Respect copyright, consent and image rights
+W|Keep skills in office systems and placing bets current
+W|Ask for training when rules or systems change
+W|Keep knowledge current in sports competition information and mathematics
+K|Games run and payouts without error
+K|Backlog at the end of the day
+K|Response time to players, supervisors and inspectors
+=4212-003|CLR|CREA|4212-004;1431-007|4212-006;4212-002;4212-005;3332-002|~No direct reports, guides new clerks and temporary staff
+O|To exchange tokens, coins or chips for money, so that decisions rest on correct information.
+D|Exchange money for chips
+D|Take steps to prevent the abuse of the casino for avoiding taxation or obscuring the origin of money
+D|Monitor and review the finances and betting accounts of a casino
+D|Handle the movement of money into or out of a business, project, or financial product
+D|Focus on service
+D|Show good manners with players
+D|Administer complaints and negative feedback from customers in order to address concerns and where applicable provide a quick service recovery
+S|Handle incidents, such as accidents, emergencies or theft in a appropriate manner according to the organisation's policies and regulations
+S|Keep the workplace free of robbery, cheating and problem gambling, and report what cannot be corrected at once
+S|Check stage, set, equipment and audience areas before use
+Q|Check entries and documents against game rules, licence terms and cash count before release
+Q|Rehearse, review and refine until the work reaches its artistic aim
+Q|Keep a consistent format and complete information when focusing on service
+V|Provide bets, games and winnings paid by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in exchanging money for chips
+V|Sort work by urgency each day and clear the backlog
+C|Implement control procedures and documentation related to inventory transactions
+C|Keep track of cash differences and staffing
+C|Plan materials, hire and crew time to the budget of the production
+E|Reduce idle tables and disputed payouts
+E|Organize files, props and cues so that nothing is searched for
+E|Use templates, shortcuts and system functions when exchanging money for chips
+P|Serve players, supervisors and inspectors politely and promptly
+P|Respect the ideas, culture and effort of fellow artists
+P|Keep colleagues informed so that nobody has to ask twice about handling cash flow
+N|Support greener working habits, with attention to printed slips and power
+N|Reuse sets, costumes and materials
+N|Choose digital records where the rules allow it
+G|Follow the rules and ethical code used in gambling, betting and lottery
+G|Protect personal and confidential information
+G|Respect copyright, consent and image rights
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and focusing on service current
+K|Games run and payouts without error
+K|Backlog at the end of the day
+K|Response time to players, supervisors and inspectors
+=4212-004|SUV|CREA|1431-007;1349-003|3122-033;3122-031|4212-005;4212-006
+O|To oversee the day-to-day operations of gaming facilities, leading a safe, skilled and motivated team.
+D|Manage opportunities for cost and process efficiencies in relation to the maintenance, cleaning, security, administration and other peripheral functions within the casino
+D|Monitor gaming room
+D|Manage casino
+D|Monitor and review the finances and betting accounts of a casino
+D|Monitor gaming operations to ensure that juridical regulations and house rules are respected at all times
+D|Follow the safety rules concerning gaming rooms to ensure the safety and the pleausure of the gamers, personnel and other by-standers
+S|Brief the team on robbery, cheating and problem gambling before each shift or job
+S|Check stage, set, equipment and audience areas before use
+S|Check that permits, guards and protective equipment are in place before following safety precautions in a gaming room
+Q|Verify the work of the team against game rules, licence terms and cash count
+Q|Rehearse, review and refine until the work reaches its artistic aim
+Q|Coach team members whose results in managing casino vary from the method
+V|Follow games run and payouts without error during the shift and act on gaps the same day
+V|Agree priorities with planning and the next department before ensuring legal gaming
+V|Hand over open work, problems and promises clearly at the end of the shift
+C|Control cash differences and staffing for the shift or team
+C|Plan materials, hire and crew time to the budget of the production
+C|Plan managing casino so that overtime and rush orders are the exception
+E|Lead the team in reducing idle tables and disputed payouts
+E|Organize files, props and cues so that nothing is searched for
+E|Keep standard work for following safety precautions in a gaming room current and visible
+P|Set clear goals for the team and support it to reach them
+P|Lead, coach and motivate the team in work with players, supervisors and inspectors
+P|Respect the ideas, culture and effort of fellow artists
+N|Make the team aware of environmental duties, with attention to printed slips and power
+N|Reuse sets, costumes and materials
+N|Check waste sorting, spill kits and resource use while ensuring legal gaming
+G|Follow the rules and ethical code used in gambling, betting and lottery
+G|Apply rules fairly to everyone in the team
+G|Respect copyright, consent and image rights
+L|Turn department goals into daily targets for bets, games and winnings paid
+L|Decide within own limits and escalate the rest with a proposal
+L|Stay informed on casino policies, casino game rules and company policies
+K|Games run and payouts without error
+K|Injuries and overdue safety actions in the team
+K|Reject, rework or complaint rate of the team
+=4212-005|CLR|CREA|4212-004;1431-007|4212-006;4212-003;4212-002;3521-014|~No direct reports, guides new clerks and temporary staff
+O|To support the management team and are able to manage, inspect and deal with all gaming activities, so that players, supervisors and inspectors get accurate and timely service.
+D|Sell gaming activities in casino
+D|Detect and expel suspected cheating players
+D|Monitor and review the finances and betting accounts of a casino
+D|Ensure compliance with gaming laws
+D|Observe, supervise and schedule the daily tasks of casino employees
+D|Follow the safety rules concerning gaming rooms to ensure the safety and the pleausure of the gamers, personnel and other by-standers
+D|Deliver thoughts and ideas in impactful and influencing manner to persuade customers to become interested in new products and promotions
+S|Keep the workplace free of robbery, cheating and problem gambling, and report what cannot be corrected at once
+S|Check stage, set, equipment and audience areas before use
+S|Set up desk, screen and seating to prevent strain while supervising casino staff
+Q|Check entries and documents against game rules, licence terms and cash count before release
+Q|Rehearse, review and refine until the work reaches its artistic aim
+Q|Keep a consistent format and complete information when removing cheating players
+V|Provide bets, games and winnings paid by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in ensuring compliance with gaming laws
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of cash differences and staffing
+C|Plan materials, hire and crew time to the budget of the production
+C|Check amounts, quantities and approvals before removing cheating players
+E|Reduce idle tables and disputed payouts
+E|Organize files, props and cues so that nothing is searched for
+E|Use templates, shortcuts and system functions when supervising casino staff
+P|Manage employees and subordinates, working in a team or individually, to maximise their performance and contribution
+P|Serve players, supervisors and inspectors politely and promptly
+P|Respect the ideas, culture and effort of fellow artists
+N|Support greener working habits, with attention to printed slips and power
+N|Reuse sets, costumes and materials
+N|Choose digital records where the rules allow it
+G|Follow the rules and ethical code used in gambling, betting and lottery
+G|Follow approval limits and report irregularities in supervising casino staff
+G|Respect copyright, consent and image rights
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and removing cheating players current
+W|Keep knowledge current in casino policies and casino game rules
+K|Games run and payouts without error
+K|Records found complete at audit
+K|Errors found after release
+=4212-006|CLR|CREA|4212-004;1431-007|4212-005;4212-003;4212-007;3332-002|~No direct reports, guides new clerks and temporary staff
+O|To operate table games, keeping records complete, secure and easy to trace.
+D|Participate in casino games to ensure the minimum amount of players at a given table
+D|Operate games
+D|Deal cards
+D|Conduct gambling games
+D|Instruct and teach new dealers about the description of their job and introduce them to the team
+D|Redistribute wagered money
+D|Attract gamers
+S|Maintain cleanliness and overall safety of gaming and working areas
+S|Keep the workplace free of robbery, cheating and problem gambling, and report what cannot be corrected at once
+S|Check stage, set, equipment and audience areas before use
+Q|Check entries and documents against game rules, licence terms and cash count before release
+Q|Rehearse, review and refine until the work reaches its artistic aim
+Q|Keep a consistent format and complete information when redistributing wagered money
+V|Provide bets, games and winnings paid by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in operating games
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of cash differences and staffing
+C|Plan materials, hire and crew time to the budget of the production
+C|Check amounts, quantities and approvals before redistributing wagered money
+E|Reduce idle tables and disputed payouts
+E|Organize files, props and cues so that nothing is searched for
+E|Use templates, shortcuts and system functions when dealing cards
+P|Serve players, supervisors and inspectors politely and promptly
+P|Respect the ideas, culture and effort of fellow artists
+P|Keep colleagues informed so that nobody has to ask twice about redistributing wagered money
+N|Support greener working habits, with attention to printed slips and power
+N|Reuse sets, costumes and materials
+N|Print, travel and order supplies only when needed
+G|Report incidents such as giving signs to other players and laundering money to the gaming manager without necessarily disturbing the gaming process
+G|Follow the rules and ethical code used in gambling, betting and lottery
+G|Keep files traceable, complete and within retention rules
+G|Respect copyright, consent and image rights
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and participating in games for player distribution current
+W|Keep knowledge current in casino policies, casino game rules and responsible gambling
+K|Games run and payouts without error
+K|Backlog at the end of the day
+K|Response time to players, supervisors and inspectors
+=4212-007|CLR|CREA|4212-004;1431-008|4212-008;4212-009;4212-001;3332-002|~No direct reports, guides new clerks and temporary staff
+O|To run the day-to-day functions of lotteries, so that decisions rest on correct information.
+D|Manage lottery equipments and monitor selling procedures
+D|Manage all lottery activities to ensure that operations are conducted properly
+D|Analyse relevant data points collected during gambling, betting or lottery activities
+D|Recognise and react adequately to signs of problem gambling, such as obsession, undue persistence in the face of mounting losses, irrational behaviour, and borrowing money
+D|Create gambling games concepts
+D|Use ICT resources, tools and competence in order to solve gambling, betting and lottery problems such as game operation problems
+D|Maintain equipment
+S|Keep the workplace free of robbery, cheating and problem gambling, and report what cannot be corrected at once
+S|Check stage, set, equipment and audience areas before use
+S|Set up desk, screen and seating to prevent strain while identifying indicators of problem gambling
+Q|Check entries and documents against game rules, licence terms and cash count before release
+Q|Rehearse, review and refine until the work reaches its artistic aim
+Q|Keep a consistent format and complete information when maintaining lottery equipment
+V|Provide bets, games and winnings paid by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in analysing gambling data
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of cash differences and staffing
+C|Plan materials, hire and crew time to the budget of the production
+C|Check amounts, quantities and approvals before maintaining lottery equipment
+E|Reduce idle tables and disputed payouts
+E|Organize files, props and cues so that nothing is searched for
+E|Use templates, shortcuts and system functions when identifying indicators of problem gambling
+P|Serve players, supervisors and inspectors politely and promptly
+P|Respect the ideas, culture and effort of fellow artists
+P|Keep colleagues informed so that nobody has to ask twice about maintaining lottery equipment
+N|Support greener working habits, with attention to printed slips and power
+N|Reuse sets, costumes and materials
+N|Print, travel and order supplies only when needed
+G|Display results, statistics and conclusions to an audience in a transparent and straightforward way
+G|Follow the rules and ethical code used in gambling, betting and lottery
+G|Follow approval limits and report irregularities in creating gambling games concepts
+G|Respect copyright, consent and image rights
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and managing lottery operations current
+W|Keep knowledge current in lottery company policies, responsible gambling and legal standards in gambling
+K|Games run and payouts without error
+K|Response time to players, supervisors and inspectors
+K|Records found complete at audit
+=4212-008|CLR|CREA|4212-004;1431-007|4212-002;4212-007;4212-001;3332-002|~No direct reports, guides new clerks and temporary staff
+O|To be responsible for counting the odds in gambling, keeping records complete, secure and easy to trace.
+D|Make informed decisions to work out the odds for sports and races
+D|Calculate betting target odds to guarantee profitability for the house and fair share for the customers
+D|Conduct gambling games
+D|Use ICT resources, tools and competence in order to solve gambling, betting and lottery problems such as game operation problems
+D|Employ human psychology principles for gaming development strategies in order to create appealing games
+D|Place bets for sports and racing activities
+D|Answer betting queries and put betting information on display
+S|Keep the workplace free of robbery, cheating and problem gambling, and report what cannot be corrected at once
+S|Check stage, set, equipment and audience areas before use
+S|Set up desk, screen and seating to prevent strain while working out odds
+Q|Check entries and documents against game rules, licence terms and cash count before release
+Q|Rehearse, review and refine until the work reaches its artistic aim
+Q|Keep a consistent format and complete information when solving problems in gambling through digital means
+V|Provide bets, games and winnings paid by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in placing bets
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of cash differences and staffing
+C|Plan materials, hire and crew time to the budget of the production
+C|Check amounts, quantities and approvals before solving problems in gambling through digital means
+E|Reduce idle tables and disputed payouts
+E|Organize files, props and cues so that nothing is searched for
+E|Use templates, shortcuts and system functions when working out odds
+P|Serve players, supervisors and inspectors politely and promptly
+P|Respect the ideas, culture and effort of fellow artists
+P|Keep colleagues informed so that nobody has to ask twice about solving problems in gambling through digital means
+N|Support greener working habits, with attention to printed slips and power
+N|Reuse sets, costumes and materials
+N|Print, travel and order supplies only when needed
+G|Follow the rules and ethical code used in gambling, betting and lottery
+G|Protect personal and confidential information
+G|Respect copyright, consent and image rights
+W|Keep skills in office systems and solving problems in gambling through digital means current
+W|Learn the work of a colleague to give cover
+W|Keep knowledge current in legal standards in gambling, games rules and mathematics
+K|Games run and payouts without error
+K|Response time to players, supervisors and inspectors
+K|Records found complete at audit
+=4212-009|CLR|CREA|4212-004;1431-007|4212-002;4212-007;4212-001;3521-014|~No direct reports, guides new clerks and temporary staff
+O|To run the day-to-day functions of the tote operation at a horse race track, so that decisions rest on correct information.
+D|Install and the tote board used to display information relevant to tote betting at an event
+D|Operate a tote board, either manually or using software such as Autotote
+D|Read reports related to horse racing betting and interpret the information
+D|Calculate the current dividend pay-out on the event of an outcome happening
+D|Enter, check and process data with the right system
+D|Maintain equipment
+D|Practice principles related to group behaviour, trends in society, and influence of societal dynamics
+S|Keep the workplace free of robbery, cheating and problem gambling, and report what cannot be corrected at once
+S|Check stage, set, equipment and audience areas before use
+S|Set up desk, screen and seating to prevent strain while setting up tote board
+Q|Check entries and documents against game rules, licence terms and cash count before release
+Q|Rehearse, review and refine until the work reaches its artistic aim
+Q|Keep a consistent format and complete information when calculating tote price
+V|Provide bets, games and winnings paid by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in maintaining equipment
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of cash differences and staffing
+C|Plan materials, hire and crew time to the budget of the production
+C|Check amounts, quantities and approvals before calculating tote price
+E|Use models and techniques for statistical analysis and ICT tools to analyse data, uncover correlations and forecast trends
+E|Reduce idle tables and disputed payouts
+E|Organize files, props and cues so that nothing is searched for
+P|Serve players, supervisors and inspectors politely and promptly
+P|Respect the ideas, culture and effort of fellow artists
+P|Keep colleagues informed so that nobody has to ask twice about analysing tote reports
+N|Support greener working habits, with attention to printed slips and power
+N|Reuse sets, costumes and materials
+N|Print, travel and order supplies only when needed
+G|Follow the rules and ethical code used in gambling, betting and lottery
+G|Keep files traceable, complete and within retention rules
+G|Respect copyright, consent and image rights
+W|Keep skills in office systems and analysing tote reports current
+W|Ask for training when rules or systems change
+W|Keep knowledge current in configuration of the tote room hardware, horse racing regulation and parimutuel betting
+K|Games run and payouts without error
+K|Records found complete at audit
+K|Errors found after release
+=4212-010|CLR|CREA|4212-004;1431-006|4212-002;4212-003;4212-008;3332-002|~No direct reports, guides new clerks and temporary staff
+O|To take bets and pay winnings, so that players, supervisors and inspectors get accurate and timely service.
+D|Take bets and issue slips
+D|Pay winnings after checks
+D|Balance the till and report suspicion
+D|Display betting information
+D|Maximise sales revenues
+D|Handle customer complaints
+S|Keep the workplace free of robbery, cheating and problem gambling, and report what cannot be corrected at once
+S|Check stage, set, equipment and audience areas before use
+S|Set up desk, screen and seating to prevent strain while taking bets
+Q|Check entries and documents against game rules, licence terms and cash count before release
+Q|Rehearse, review and refine until the work reaches its artistic aim
+Q|Keep a consistent format and complete information when taking bets
+V|Provide bets, games and winnings paid by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in balancing the till
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of cash differences and staffing
+C|Plan materials, hire and crew time to the budget of the production
+C|Check amounts, quantities and approvals before taking bets
+E|Reduce idle tables and disputed payouts
+E|Organize files, props and cues so that nothing is searched for
+E|Use templates, shortcuts and system functions when taking bets
+P|Serve players, supervisors and inspectors politely and promptly
+P|Respect the ideas, culture and effort of fellow artists
+P|Keep colleagues informed so that nobody has to ask twice about taking bets
+N|Support greener working habits, with attention to printed slips and power
+N|Reuse sets, costumes and materials
+N|Choose digital records where the rules allow it
+G|Protect personal and confidential information
+G|Respect copyright, consent and image rights
+G|Follow approval limits and report irregularities in taking bets
+W|Keep skills in office systems and paying winnings after checks current
+W|Learn the work of a colleague to give cover
+K|Games run and payouts without error
+K|Response time to players, supervisors and inspectors
+K|Records found complete at audit
+=4213-001|CLR|FINA|3312-004;1346-008|4214-002;4214-001;4211-001;2411-015|~No direct reports, guides new clerks and temporary staff
+O|To offer loans to clients by securing them with personal objects or items, so that borrowers, members and authorities get accurate and timely service.
+D|Determine resale value of items
+D|Decide on loan applications
+D|Estimate value of used goods
+D|Collect customer data such as contact information, credit card or billing information
+D|Monitor the current inventory of the pawnshop and ensure that there are never too many or too few items present in the inventory
+D|Negotiate on asset value
+D|Use research techniques and tracing strategies to identify overdue payment arrangements and address them
+S|Keep the workplace free of robbery, stolen goods and default, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while collecting customer data
+Q|Assess customer credibility
+Q|Check entries and documents against valuation, identity and written terms before release
+Q|Reconcile balances and clear unexplained items promptly
+V|Provide pledges, loans and member savings records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in deciding on loan applications
+V|Sort work by urgency each day and clear the backlog
+C|Identify and analyse risks that could impact an organisation or individual financially, such as credit and market risks, and propose solutions to cover against those risks
+C|Administer currencies, financial exchange activities, deposits as well as company and voucher payments
+C|Keep track of bad debt, storage and valuation loss
+C|Warn early of overspending, late collections and idle cash
+E|Reduce unclear records and disputes
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when deciding on loan applications
+P|Serve borrowers, members and authorities politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about managing pawnshop inventory
+N|Support greener working habits, with attention to reuse of pledged goods
+N|Give decision makers the cost of energy, waste and carbon
+N|Print, travel and order supplies only when needed
+G|Preserve a list with the debt records of clients and update it regularly
+G|Maintain records of financial transactions
+G|Protect personal and confidential information
+G|Separate the duties of requesting, approving, paying and recording
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and negotiating on asset value current
+W|Keep knowledge current in debt collection techniques and debt systems
+K|Loans recorded and items redeemed
+K|Response time to borrowers, members and authorities
+K|Records found complete at audit
+=4213-002|CLR|FINA|1346-008;3312-004|4213-001;4211-001;4311-003;2411-015|~No direct reports, guides new clerks and temporary staff
+O|To keep records of a savings group, so that borrowers, members and authorities get accurate and timely service.
+D|Record savings, shares and loans
+D|Count cash before the group
+D|Prepare the share-out at period end
+D|Decide on loan applications
+D|Maintain client debt records
+D|Maintain records of financial transactions
+S|Keep the workplace free of robbery, stolen goods and default, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while recording savings, shares and loans
+Q|Check entries and documents against valuation, identity and written terms before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when recording savings, shares and loans
+V|Provide pledges, loans and member savings records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in preparing the share-out at period end
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of bad debt, storage and valuation loss
+C|Warn early of overspending, late collections and idle cash
+C|Check amounts, quantities and approvals before recording savings, shares and loans
+E|Reduce unclear records and disputes
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when recording savings, shares and loans
+P|Serve borrowers, members and authorities politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about recording savings, shares and loans
+N|Support greener working habits, with attention to reuse of pledged goods
+N|Give decision makers the cost of energy, waste and carbon
+N|Choose digital records where the rules allow it
+G|Follow approval limits and report irregularities in counting cash before the group
+G|Separate the duties of requesting, approving, paying and recording
+G|Protect personal and confidential information
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and preparing the share-out at period end current
+K|Loans recorded and items redeemed
+K|Backlog at the end of the day
+K|Response time to borrowers, members and authorities
+=4214-001|CLR|FINA|3312-004;1346-008|4214-002;4213-001;4312-008;2411-015|~No direct reports, guides new clerks and temporary staff
+O|To compile debt owned to the organisation or third parties, mostly in cases when the debt is past its due date, keeping records complete, secure and easy to trace.
+D|Monitor customers to pay all debts and amounts due
+D|Calculate the amount of money owed by applying basic numeracy principles
+D|Use research techniques and tracing strategies to identify overdue payment arrangements and address them
+D|Facilitate official agreement
+D|Select and apply security measures and regulations related to sensitive customer information with the aim of protecting their privacy
+D|Preserve a list with the debt records of clients and update it regularly
+D|Deal with people in a sensitive and tactful way
+S|Keep the workplace free of threats, confrontation and road travel, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while enforcing customer's debt repayment
+Q|Evaluate customers' personal circumstances, needs and preferences
+Q|Check entries and documents against debt records, fair collection rules and receipts before release
+Q|Reconcile balances and clear unexplained items promptly
+V|Provide agreed payment plans and collected debts by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in securing sensitive customer's information
+V|Sort work by urgency each day and clear the backlog
+C|Accept payments such as cash, credit cards and debit cards
+C|Keep track of collection cost and written-off debt
+C|Warn early of overspending, late collections and idle cash
+E|Reduce wrong contacts and broken promises
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when securing sensitive customer's information
+P|Serve debtors, credit teams and courts politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about calculating debt costs
+N|Support greener working habits, with attention to calls in place of trips
+N|Give decision makers the cost of energy, waste and carbon
+N|Choose digital records where the rules allow it
+G|Revise and formulate questions in regards to documents in general
+G|Organise and classify records of prepared reports and correspondence related to the performed work and progress records of tasks
+G|Follow approval limits and report irregularities in maintaining client debt records
+G|Separate the duties of requesting, approving, paying and recording
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and performing debt investigation current
+W|Keep knowledge current in debt classification, debt collection techniques and debt systems
+K|Amounts collected against target
+K|Backlog at the end of the day
+K|Response time to debtors, credit teams and courts
+=4214-002|CLR|FINA|3312-004;1346-005|4214-001;4213-001;4312-005;2411-015|~No direct reports, guides new clerks and temporary staff
+O|To collect payment for an overdue insurance bill, so that debtors, credit teams and courts get accurate and timely service.
+D|Use research techniques and tracing strategies to identify overdue payment arrangements and address them
+D|Identify the areas in which the client may require aid and investigate the possibilities for meeting those needs
+D|Create cooperation modalities
+D|Provide colleagues, clients or other parties with financial support for complex files or calculations
+D|Preserve a list with the debt records of clients and update it regularly
+D|Gather information on securities, market conditions, governmental regulations and the financial situation, goals and needs of clients or companies
+S|Keep the workplace free of threats, confrontation and road travel, and report what cannot be corrected at once
+S|Protect cash, cheques, passwords and staff who handle them
+S|Set up desk, screen and seating to prevent strain while identifying clients' needs
+Q|Check entries and documents against debt records, fair collection rules and receipts before release
+Q|Reconcile balances and clear unexplained items promptly
+Q|Keep a consistent format and complete information when maintaining client debt records
+V|Provide agreed payment plans and collected debts by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in performing debt investigation
+V|Sort work by urgency each day and clear the backlog
+C|Identify and analyse risks that could impact an organisation or individual financially, such as credit and market risks, and propose solutions to cover against those risks
+C|Keep track of collection cost and written-off debt
+C|Warn early of overspending, late collections and idle cash
+E|Reduce wrong contacts and broken promises
+E|Automate matching, posting and reports where controls allow
+E|Use templates, shortcuts and system functions when performing debt investigation
+P|Serve debtors, credit teams and courts politely and promptly
+P|Help managers without a finance background to understand their numbers
+P|Keep colleagues informed so that nobody has to ask twice about providing support in financial calculation
+N|Support greener working habits, with attention to calls in place of trips
+N|Give decision makers the cost of energy, waste and carbon
+N|Choose digital records where the rules allow it
+G|Maintain records of financial transactions
+G|Protect personal and confidential information
+G|Separate the duties of requesting, approving, paying and recording
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and maintaining client debt records current
+W|Keep knowledge current in credit card payments, debt collection techniques and types of insurance
+K|Amounts collected against target
+K|Response time to debtors, credit teams and courts
+K|Records found complete at audit
+=4221-001|CLR|HOSP|1439-007;1439-008|4221-008;4221-003;4221-004;3257-003|~No direct reports, guides new clerks and temporary staff
+O|To assist rail passengers before they board, keeping records complete, secure and easy to trace.
+D|Compare passenger identity documents with the information in the system
+D|Provide help to people getting in and out of their car or any other transportation vehicle, by opening doors, provide physical support or hold belongings
+D|Weigh luggage to ensure it does not exceed the weight limit
+D|Assist customers
+D|Upsell products
+D|Liaise via telephone by making and answering calls in a timely, professional and polite manner
+D|Handle customer expectations in a professional manner, anticipating and addressing their needs and desires
+S|Keep the workplace free of payment fraud, crowds and angry customers, and report what cannot be corrected at once
+S|Know allergens, fire exits and first aid steps
+S|Set up desk, screen and seating to prevent strain while checking in passengers
+Q|Check entries and documents against fare rules, travel documents and customer details before release
+Q|Look at the service through the eyes of the guest
+Q|Keep a consistent format and complete information when assisting customers
+V|Provide bookings, tickets and travel advice by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in communicating by telephone
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of commission, refunds and penalties
+C|Control portions, breakages and utilities
+C|Check amounts, quantities and approvals before assisting customers
+E|Reduce wrong bookings and long queues
+E|Set up fully before service to stay ahead of the rush
+E|Use templates, shortcuts and system functions when checking in passengers
+P|Serve travellers, airlines and hotels politely and promptly
+P|Welcome each guest warmly and help colleagues at peak time
+P|Keep colleagues informed so that nobody has to ask twice about assisting customers
+N|Support greener working habits, with attention to electronic tickets and low-impact travel choices
+N|Cut food waste, linen washing and single-use items
+N|Choose digital records where the rules allow it
+G|Keep files traceable, complete and within retention rules
+G|Follow licensing, hygiene and guest privacy rules
+G|Follow approval limits and report irregularities in assisting customers
+W|Keep skills in office systems and upselling products current
+W|Ask for training when rules or systems change
+W|Keep knowledge current in air passenger behaviour and air transport law
+K|Bookings issued correctly
+K|Backlog at the end of the day
+K|Response time to travellers, airlines and hotels
+=4221-002|CLR|HOSP|1439-007;1439-008|4221-007;4221-005;5131-001;4321-007|~No direct reports, guides new clerks and temporary staff
+O|To welcome and inform visitors at airports, train stations, hotels, exhibitions fairs, and function events and/or attend to passengers in the mean of transport, keeping records complete, secure and easy to trace.
+D|Provide directions and other relevant information to visitors
+D|Escort visitors to places of interest
+D|Welcome tour groups
+D|Brief groups of tourists on departure and arrival times as part of their itinerary
+D|Understand, respect and build constructive and positive relations with intercultural clients, guests and collaborators in the field of hospitality
+D|Respond to customers' inquiries and provide customers with appropriate information
+D|Hand out leaflets, maps and tour brochures to visitors with information and tips about local sites, attractions and events
+S|Keep the workplace free of payment fraud, crowds and angry customers, and report what cannot be corrected at once
+S|Know allergens, fire exits and first aid steps
+S|Set up desk, screen and seating to prevent strain while answering incoming calls
+Q|Check entries and documents against fare rules, travel documents and customer details before release
+Q|Look at the service through the eyes of the guest
+Q|Keep a consistent format and complete information when welcoming tour groups
+V|Provide bookings, tickets and travel advice by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in demonstrating intercultural competences in hospitality services
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of commission, refunds and penalties
+C|Control portions, breakages and utilities
+C|Check amounts, quantities and approvals before welcoming tour groups
+E|Reduce wrong bookings and long queues
+E|Set up fully before service to stay ahead of the rush
+E|Use templates, shortcuts and system functions when answering incoming calls
+P|Maintain relationship with customers
+P|Serve travellers, airlines and hotels politely and promptly
+P|Welcome each guest warmly and help colleagues at peak time
+N|Promote the use of sustainable transport to reduce the carbon footprint and noise and increase safety and efficiency of transport systems
+N|Support greener working habits, with attention to electronic tickets and low-impact travel choices
+N|Cut food waste, linen washing and single-use items
+G|Protect personal and confidential information
+G|Follow licensing, hygiene and guest privacy rules
+G|Follow approval limits and report irregularities in providing visitor information
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and welcoming tour groups current
+K|Bookings issued correctly
+K|Records found complete at audit
+K|Errors found after release
+=4221-003|CLR|HOSP|1439-007;1439-008|4221-008;4221-009;4221-004;4226-001|~No direct reports, guides new clerks and temporary staff
+O|To provide initial service to customers, sell travel tickets and fit the reservation offer to customers' queries and needs, so that travellers, airlines and hotels get accurate and timely service.
+D|Sell tickets
+D|Brief customers about changes, delays or cancellations of planned activities
+D|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner
+D|Answer customers' questions about itineraries, rates and reservations in person, by mail, by e-mail and on the phone
+D|Assist clients with special needs
+D|Operate a computer reservations system or a global distribution system to book or reserve transportations and accommodations
+D|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way
+S|Keep the workplace free of payment fraud, crowds and angry customers, and report what cannot be corrected at once
+S|Know allergens, fire exits and first aid steps
+S|Set up desk, screen and seating to prevent strain while responding to customers' inquiries
+Q|Check entries and documents against fare rules, travel documents and customer details before release
+Q|Look at the service through the eyes of the guest
+Q|Keep a consistent format and complete information when selling tickets
+V|Provide bookings, tickets and travel advice by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in providing tourism related information
+V|Sort work by urgency each day and clear the backlog
+C|Refer to prices for the client by researching and estimating fare rates
+C|Accept payments such as cash, credit cards and debit cards
+C|Keep track of commission, refunds and penalties
+C|Control portions, breakages and utilities
+E|Follow the information about upcoming events, services or activities by checking information sheets and online communication
+E|Reduce wrong bookings and long queues
+E|Set up fully before service to stay ahead of the rush
+P|Serve travellers, airlines and hotels politely and promptly
+P|Welcome each guest warmly and help colleagues at peak time
+P|Keep colleagues informed so that nobody has to ask twice about assisting clients with special needs
+N|Support greener working habits, with attention to electronic tickets and low-impact travel choices
+N|Cut food waste, linen washing and single-use items
+N|Print, travel and order supplies only when needed
+G|Keep files traceable, complete and within retention rules
+G|Follow licensing, hygiene and guest privacy rules
+G|Follow approval limits and report irregularities in assisting clients with special needs
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and selling tickets current
+W|Keep knowledge current in cancellation policies of service providers
+K|Bookings issued correctly
+K|Errors found after release
+K|Backlog at the end of the day
+=4221-004|CLR|HOSP|1439-007;1439-008|4221-003;4221-008;4221-005;4321-007|~No direct reports, guides new clerks and temporary staff
+O|To provide service to customers who visit the ticket counter, so that decisions rest on correct information.
+D|Advise customers on the product range of railway companies
+D|Obtain, enter and process customers' names, addresses and billing information
+D|Communicate with customer service in a transparent and collaborative manner
+D|Update message displays that show passenger information
+D|Handle petty cash for minor expenses and transactions required for the daily running of a business
+D|Adapt communication style to that of the recipient of the message in order to create a rapport
+D|Persuade clients with alternatives
+S|Ensure high levels of safety awareness
+S|Keep the workplace free of payment fraud, crowds and angry customers, and report what cannot be corrected at once
+S|Know allergens, fire exits and first aid steps
+Q|Check entries and documents against fare rules, travel documents and customer details before release
+Q|Look at the service through the eyes of the guest
+Q|Keep a consistent format and complete information when communicating with customer service department
+V|Provide bookings, tickets and travel advice by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in handling petty cash
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of commission, refunds and penalties
+C|Control portions, breakages and utilities
+C|Check amounts, quantities and approvals before communicating with customer service department
+E|Reduce wrong bookings and long queues
+E|Set up fully before service to stay ahead of the rush
+E|Use templates, shortcuts and system functions when adapting communication style according to recipient
+P|Sell train tickets to railway travellers, taking into account destinations, schedules, and discounts available
+P|Serve travellers, airlines and hotels politely and promptly
+P|Welcome each guest warmly and help colleagues at peak time
+N|Support greener working habits, with attention to electronic tickets and low-impact travel choices
+N|Cut food waste, linen washing and single-use items
+N|Choose digital records where the rules allow it
+G|Follow approval limits and report irregularities in adapting communication style according to recipient
+G|Follow licensing, hygiene and guest privacy rules
+G|Protect personal and confidential information
+W|Keep skills in office systems and communicating with customer service department current
+W|Learn the work of a colleague to give cover
+W|Keep knowledge current in geographic areas
+K|Bookings issued correctly
+K|Response time to travellers, airlines and hotels
+K|Records found complete at audit
+=4221-005|CLR|HOSP|1439-006;1439-007|4221-008;4221-007;4221-006;4226-001|~No direct reports, guides new clerks and temporary staff
+O|To provide information and advice to travellers about local attractions, events, travelling and accommodation, keeping records complete, secure and easy to trace.
+D|Create documents such as leaflets, brochures or city guides to inform tourists about local, cultural, social and historical activities and places of interest
+D|Gather and compile relevant touristic information from a variety of sources
+D|Hand out leaflets, maps and tour brochures to visitors with information and tips about local sites, attractions and events
+D|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner
+D|Provide directions to guests
+D|Assist visitors
+D|Administer sensitive personal information on customers securely and discreetly
+S|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products
+S|Keep the workplace free of payment fraud, crowds and angry customers, and report what cannot be corrected at once
+S|Know allergens, fire exits and first aid steps
+Q|Check entries and documents against fare rules, travel documents and customer details before release
+Q|Look at the service through the eyes of the guest
+Q|Keep a consistent format and complete information when developing tourist information materials
+V|Monitor with relevant stakeholders, such as business owners and government institutions to develop a cooperative product or promotion campaign
+V|Provide bookings, tickets and travel advice by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in distributing local information materials
+C|Refer to prices for the client by researching and estimating fare rates
+C|Keep track of commission, refunds and penalties
+C|Control portions, breakages and utilities
+E|Reduce wrong bookings and long queues
+E|Set up fully before service to stay ahead of the rush
+E|Use templates, shortcuts and system functions when collecting tourist information
+P|Establish a widely spread network of suppliers in the tourism industry
+P|Serve travellers, airlines and hotels politely and promptly
+P|Welcome each guest warmly and help colleagues at peak time
+N|Support greener working habits, with attention to electronic tickets and low-impact travel choices
+N|Cut food waste, linen washing and single-use items
+N|Print, travel and order supplies only when needed
+G|Keep and store structured data and records about customers in accordance with customer data protection and privacy regulations
+G|Keep files traceable, complete and within retention rules
+G|Follow licensing, hygiene and guest privacy rules
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and providing directions to guests current
+W|Keep knowledge current in local area tourism industry and geographical areas relevant to tourism
+K|Bookings issued correctly
+K|Records found complete at audit
+K|Errors found after release
+=4221-006|CLR|HOSP|1439-007;1439-008|4221-007;4221-005;4221-008;3257-003|~No direct reports, guides new clerks and temporary staff
+O|To act on behalf of the tour operator to give practical information, provide assistance, handle services and sell excursions to tourists while at their destinations, so that travellers, airlines and hotels get accurate and timely service.
+D|Gather and compile relevant touristic information from a variety of sources
+D|Administer sensitive personal information on customers securely and discreetly
+D|Make and develop custom-made products and solutions for customer's specific needs
+D|Provide performance feedback and observation remarks to third parties with regard to quality
+D|Cooperate with coach operators, transport providers and accommodation providers in order to schedule transport, accommodation and activities
+D|Plan and invent promotion activities to stimulate sales
+D|Develop inclusive communication resources
+S|Oversee all personnel and processes to comply with health, safety and hygiene standards
+S|Keep the workplace free of payment fraud, crowds and angry customers, and report what cannot be corrected at once
+S|Know allergens, fire exits and first aid steps
+Q|Check entries and documents against fare rules, travel documents and customer details before release
+Q|Look at the service through the eyes of the guest
+Q|Keep a consistent format and complete information when devising special promotions
+V|Provide bookings, tickets and travel advice by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in handling personal identifiable information
+V|Sort work by urgency each day and clear the backlog
+C|Accept payments such as cash, credit cards and debit cards
+C|Keep track of commission, refunds and penalties
+C|Control portions, breakages and utilities
+E|Reduce wrong bookings and long queues
+E|Set up fully before service to stay ahead of the rush
+E|Use templates, shortcuts and system functions when handling personal identifiable information
+P|Establish a widely spread network of suppliers in the tourism industry
+P|Serve travellers, airlines and hotels politely and promptly
+P|Welcome each guest warmly and help colleagues at peak time
+N|Educate on sustainable tourism
+N|Support greener working habits, with attention to electronic tickets and low-impact travel choices
+N|Cut food waste, linen washing and single-use items
+G|Protect personal and confidential information
+G|Follow licensing, hygiene and guest privacy rules
+G|Follow approval limits and report irregularities in providing customised products
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and making logistical arrangements current
+W|Keep knowledge current in self-service technologies in tourism, ecotourism and geographical areas relevant to tourism
+K|Bookings issued correctly
+K|Response time to travellers, airlines and hotels
+K|Records found complete at audit
+=4221-007|CLR|HOSP|1439-007;1439-008|4221-006;4221-005;4221-008;4226-001|~No direct reports, guides new clerks and temporary staff
+O|To be responsible for managing and supervising the itinerary of a touristic voyage and provide practical information to tourists, so that decisions rest on correct information.
+D|Arrange the rent of cars or buses for groups and schedule timely departures and returns
+D|Welcome tour groups
+D|Brief groups of tourists on departure and arrival times as part of their itinerary
+D|Schedule planning for a series of event dates, plan timetables, organise venues, accommodations and transportation for longer tours
+D|Administer sensitive personal information on customers securely and discreetly
+D|Arrange the enrolment in activities and attractions
+D|Use the mastery of foreign languages orally or written in the tourism sector in order to communicate with collaborators or customers
+S|Oversee all personnel and processes to comply with health, safety and hygiene standards
+S|Keep the workplace free of payment fraud, crowds and angry customers, and report what cannot be corrected at once
+S|Know allergens, fire exits and first aid steps
+Q|Check entries and documents against fare rules, travel documents and customer details before release
+Q|Look at the service through the eyes of the guest
+Q|Keep a consistent format and complete information when handling personal identifiable information
+V|Make sure that travel arrangements run according to plan and ensure effective and satisfactory service, accommodation and catering
+V|Provide bookings, tickets and travel advice by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in organising transportation of tour groups
+C|Keep track of commission, refunds and penalties
+C|Control portions, breakages and utilities
+C|Check amounts, quantities and approvals before coordinating performance tours
+E|Reduce wrong bookings and long queues
+E|Set up fully before service to stay ahead of the rush
+E|Use templates, shortcuts and system functions when organising transportation of tour groups
+P|Communicate with hotel personnel, transport companies and other relevant services well before arrival and ensure everything is accurately planned beforehand
+P|Serve travellers, airlines and hotels politely and promptly
+P|Welcome each guest warmly and help colleagues at peak time
+N|Support greener working habits, with attention to electronic tickets and low-impact travel choices
+N|Cut food waste, linen washing and single-use items
+N|Print, travel and order supplies only when needed
+G|Control tickets and travel documents, allocate seats and note food preferences of people on tour
+G|Follow approval limits and report irregularities in organising transportation of tour groups
+G|Follow licensing, hygiene and guest privacy rules
+W|Keep skills in office systems and informing tourist groups on logistical times current
+W|Ask for training when rules or systems change
+W|Keep knowledge current in local area tourism industry and geographical areas relevant to tourism
+K|Bookings issued correctly
+K|Errors found after release
+K|Backlog at the end of the day
+=4221-008|CLR|HOSP|1439-008;1439-007|4221-009;4221-003;4221-006;4321-007|~No direct reports, guides new clerks and temporary staff
+O|To design and market travel programme itineraries for potential travellers or visitors, keeping records complete, secure and easy to trace.
+D|Advertise travel insurance
+D|Sell tourist packages
+D|Create content for leaflets and tourism brochures, travel services and package deals
+D|Make sure that travel arrangements run according to plan and ensure effective and satisfactory service, accommodation and catering
+D|Hand out leaflets, maps and tour brochures to visitors with information and tips about local sites, attractions and events
+D|Develop inclusive communication resources
+D|Make and develop custom-made products and solutions for customer's specific needs
+S|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products
+S|Keep the workplace free of payment fraud, crowds and angry customers, and report what cannot be corrected at once
+S|Know allergens, fire exits and first aid steps
+Q|Check entries and documents against fare rules, travel documents and customer details before release
+Q|Look at the service through the eyes of the guest
+Q|Keep a consistent format and complete information when distributing local information materials
+V|Provide bookings, tickets and travel advice by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in advertising travel insurance
+V|Sort work by urgency each day and clear the backlog
+C|Refer to prices for the client by researching and estimating fare rates
+C|Keep track of commission, refunds and penalties
+C|Control portions, breakages and utilities
+E|Reduce wrong bookings and long queues
+E|Set up fully before service to stay ahead of the rush
+E|Use templates, shortcuts and system functions when advertising travel insurance
+P|Use specialised software to manage company's interactions with current and future customers
+P|Serve travellers, airlines and hotels politely and promptly
+P|Welcome each guest warmly and help colleagues at peak time
+N|Educate on sustainable tourism
+N|Support greener working habits, with attention to electronic tickets and low-impact travel choices
+N|Cut food waste, linen washing and single-use items
+G|Develop methods and strategies to ensure maximum customer privacy
+G|Create and maintain computer archives and databases, incorporating latest developments in electronic information storage technology
+G|Keep files traceable, complete and within retention rules
+G|Follow licensing, hygiene and guest privacy rules
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and producing content for tourism brochures current
+W|Keep knowledge current in ecotourism, self-service technologies in tourism and geographical areas relevant to tourism
+K|Bookings issued correctly
+K|Response time to travellers, airlines and hotels
+K|Records found complete at audit
+=4221-009|CLR|HOSP|1439-008;1439-007|4221-008;4221-003;4221-005;3257-003|~No direct reports, guides new clerks and temporary staff
+O|To provide customised information and consultation on travel offers, make reservations and sell travel services together with other related services, so that decisions rest on correct information.
+D|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner
+D|Customise travel package
+D|Sell tourist packages
+D|Advertise travel insurance
+D|Create custom-made itineraries, taking into account the specific needs and preferences of customers
+D|Make sure that travel arrangements run according to plan and ensure effective and satisfactory service, accommodation and catering
+D|Operate a computer reservations system or a global distribution system to book or reserve transportations and accommodations
+S|Prepare protection plans to apply against unexpected disasters to reduce the impact on cultural heritage as buildings, structures or landscapes
+S|Keep the workplace free of payment fraud, crowds and angry customers, and report what cannot be corrected at once
+S|Know allergens, fire exits and first aid steps
+Q|Check entries and documents against fare rules, travel documents and customer details before release
+Q|Look at the service through the eyes of the guest
+Q|Keep a consistent format and complete information when advertising travel insurance
+V|Provide bookings, tickets and travel advice by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in overseeing all travel arrangements
+V|Sort work by urgency each day and clear the backlog
+C|Accept payments such as cash, credit cards and debit cards
+C|Keep track of commission, refunds and penalties
+C|Control portions, breakages and utilities
+E|Reduce wrong bookings and long queues
+E|Set up fully before service to stay ahead of the rush
+E|Use templates, shortcuts and system functions when overseeing all travel arrangements
+P|Establish a widely spread network of suppliers in the tourism industry
+P|Use specialised software to manage company's interactions with current and future customers
+P|Serve travellers, airlines and hotels politely and promptly
+P|Welcome each guest warmly and help colleagues at peak time
+N|Measure sustainability of tourism activities
+N|Educate on sustainable tourism
+N|Support greener working habits, with attention to electronic tickets and low-impact travel choices
+N|Cut food waste, linen washing and single-use items
+G|Keep and store structured data and records about customers in accordance with customer data protection and privacy regulations
+G|Protect personal and confidential information
+G|Follow licensing, hygiene and guest privacy rules
+W|Keep skills in office systems and providing tourism related information current
+W|Learn the work of a colleague to give cover
+W|Keep knowledge current in self-service technologies in tourism, ecotourism and geographical areas relevant to tourism
+K|Bookings issued correctly
+K|Backlog at the end of the day
+K|Response time to travellers, airlines and hotels
+=4222-001|CLR|CUST|3341-004;1439-003|4225-001;4223-001;4226-001;3512-005|~No direct reports, guides new clerks and temporary staff
+O|To provide information to customers via the telephone and other media such as email, so that decisions rest on correct information.
+D|Provide customers with cordial, prompt communication to accept orders, notify them in the event of shipment issues, and provide quick resolutions
+D|Establish customer rapport
+D|Collect customer data such as contact information, credit card or billing information
+D|Identify and understand the customer's needs
+D|Respond to customers' inquiries and provide customers with appropriate information
+D|Liaise via telephone by making and answering calls in a timely, professional and polite manner
+D|Use databases
+S|Keep the workplace free of voice strain, stress and posture, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+S|Set up desk, screen and seating to prevent strain while performing customer management
+Q|Check entries and documents against script, call quality and correct records before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when providing customer follow-up
+V|Provide answered enquiries and logged cases by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in collecting customer data
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of call time, staffing and repeat contacts
+C|Offer refunds and goodwill within approved limits
+C|Check amounts, quantities and approvals before providing customer follow-up
+E|Reduce transfers and repeat contacts
+E|Keep answers to common questions correct and easy to find
+E|Use templates, shortcuts and system functions when performing customer management
+P|Keep records of customer interaction
+P|Serve callers, back office and team leaders politely and promptly
+P|Show patience and respect in every contact
+N|Support greener working habits, with attention to energy and paperless replies
+N|Guide customers to digital and low-waste options
+N|Choose digital records where the rules allow it
+G|Protect personal and confidential information
+G|Check identity before giving personal information
+G|Follow approval limits and report irregularities in communicating by telephone
+W|Keep skills in office systems and providing customer follow-up current
+W|Learn the work of a colleague to give cover
+W|Keep knowledge current in customer insight, customer service and characteristics of services
+K|Contacts answered in time and solved first time
+K|Records found complete at audit
+K|Errors found after release
+=4222-002|CLR|CUST|3341-004;1439-003|4225-001;4226-001;4227-003;3512-005|~No direct reports, guides new clerks and temporary staff
+O|To respond to answers and requests posed by customers of all nature through online platforms in websites and online assistance services in real time, keeping records complete, secure and easy to trace.
+D|Draft concise and to-the-point answers in order to reply, in a written form, to entering inquiries formulated in written formats as well
+D|Use internet chat
+D|Use, manage and work with public and private online services, such as e-commerce, e-governance, e-banking, e-health services
+D|Strive to understand and give sense to written communication either live, emails, and texts
+D|Type texts accurately at a high speed
+D|Handle inquiries or information independently with little or no supervision
+D|Persuade clients with alternatives
+S|Keep the workplace free of voice strain, stress and posture, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+S|Set up desk, screen and seating to prevent strain while typing at speed
+Q|Check entries and documents against script, call quality and correct records before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when using internet chat
+V|Provide answered enquiries and logged cases by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in discerning written communication
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of call time, staffing and repeat contacts
+C|Offer refunds and goodwill within approved limits
+C|Check amounts, quantities and approvals before using internet chat
+E|Reduce transfers and repeat contacts
+E|Keep answers to common questions correct and easy to find
+E|Use templates, shortcuts and system functions when typing at speed
+P|Serve callers, back office and team leaders politely and promptly
+P|Show patience and respect in every contact
+P|Keep colleagues informed so that nobody has to ask twice about using internet chat
+N|Support greener working habits, with attention to energy and paperless replies
+N|Guide customers to digital and low-waste options
+N|Print, travel and order supplies only when needed
+G|Organise and classify records of prepared reports and correspondence related to the performed work and progress records of tasks
+G|Keep files traceable, complete and within retention rules
+G|Check identity before giving personal information
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and working with e-services available to citizens current
+W|Keep knowledge current in information confidentiality, characteristics of services and characteristics of products
+K|Contacts answered in time and solved first time
+K|Errors found after release
+K|Backlog at the end of the day
+=4223-001|CLR|CUST|3341-004;1439-003|4226-001;4222-001;4226-003;3512-005|~No direct reports, guides new clerks and temporary staff
+O|To establish telephone connections by using switchboards and consoles, so that decisions rest on correct information.
+D|Investigate what causes problems, test and improve solutions in order to reduce number of calls to the helpdesk
+D|Respond to customers' inquiries and provide customers with appropriate information
+D|Answer customers' questions about itineraries, rates and reservations in person, by mail, by e-mail and on the phone
+D|Maintain telephony system
+D|Utilise technology that allows interaction between telephone and computer in order to enable call services directly within a desktop environment
+D|Answer the phone as first contact person
+D|Liaise via telephone by making and answering calls in a timely, professional and polite manner
+S|Keep the workplace free of stress, headset noise and night work, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+S|Set up desk, screen and seating to prevent strain while using computer telephony integration
+Q|Check entries and documents against call procedure, correct extension and call log before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when answering incoming calls
+V|Provide connected calls and urgent dispatches by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in maintaining telephony system
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of call charges and shift cover
+C|Offer refunds and goodwill within approved limits
+C|Check amounts, quantities and approvals before answering incoming calls
+E|Reduce misdirected calls and long holding
+E|Keep answers to common questions correct and easy to find
+E|Use templates, shortcuts and system functions when using computer telephony integration
+P|Implement a virtual private network
+P|Serve callers, staff and emergency crews politely and promptly
+P|Show patience and respect in every contact
+N|Support greener working habits, with attention to equipment energy
+N|Guide customers to digital and low-waste options
+N|Choose digital records where the rules allow it
+G|Follow approval limits and report irregularities in using computer telephony integration
+G|Check identity before giving personal information
+G|Protect personal and confidential information
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and responding to customers' inquiries current
+W|Keep knowledge current in electronic communication
+K|Calls answered within the set seconds
+K|Errors found after release
+K|Backlog at the end of the day
+=4223-002|CLR|CUST|3341-004;1439-003|4223-001;4226-001;4227-003;3512-005|~No direct reports, guides new clerks and temporary staff
+O|To respond to urgent calls made to the control center, take information about the emergency situation, the address and other details and dispatch the nearest ambulance or paramedic helicopter, keeping records complete, secure and easy to trace.
+D|Register the information received from emergency callers into a computer for further processing or record keeping purposes
+D|Send the appropriate emergency response vehicle to the indicated location in order to offer support to individuals who find themselves in life-threatening situations
+D|Take calls from individuals who find themselves in life threating situations and who require assistance
+D|Provide technical or practical advice to emergency callers prior to the arrival of the ambulance
+D|Provide emotional support and guidance to emergency callers, helping them to cope with the distressing situation
+D|Manage dispatch software systems to execute tasks such as work order generation, route planning, and other activities
+D|Communicate transparent instructions
+S|Work in multidisciplinary teams related to emergency care
+S|Operate an emergency communication system
+S|Keep the workplace free of stress, headset noise and night work, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+Q|Check entries and documents against call procedure, correct extension and call log before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when managing dispatch software systems
+V|Provide connected calls and urgent dispatches by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in dispatching ambulance
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of call charges and shift cover
+C|Offer refunds and goodwill within approved limits
+C|Check amounts, quantities and approvals before managing dispatch software systems
+E|Reduce misdirected calls and long holding
+E|Keep answers to common questions correct and easy to find
+E|Use templates, shortcuts and system functions when answering emergency calls
+P|Serve callers, staff and emergency crews politely and promptly
+P|Show patience and respect in every contact
+P|Keep colleagues informed so that nobody has to ask twice about managing dispatch software systems
+N|Support greener working habits, with attention to equipment energy
+N|Guide customers to digital and low-waste options
+N|Print, travel and order supplies only when needed
+G|Comply with quality standards related to healthcare practice
+G|Keep files traceable, complete and within retention rules
+G|Check identity before giving personal information
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and logging emergency call information electronically current
+W|Keep knowledge current in medical dispatch and local geography
+K|Calls answered within the set seconds
+K|Backlog at the end of the day
+K|Response time to callers, staff and emergency crews
+=4224-001|CLR|HOSP|1411-003;1411-001|4224-003;4229-001;4224-002;4226-001|~No direct reports, guides new clerks and temporary staff
+O|To provide first point of contact and assistance to the guests of a hospitality establishment, keeping records complete, secure and easy to trace.
+D|Handle departures, guest's luggage, client's check-out in line with company standards and local legislation ensuring high levels of customer service
+D|Handle arrivals, guest's luggage, check-in clients in line with company standards and local legislation ensuring high levels of customer service
+D|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner
+D|Clarify guests' accommodation facilities and demonstrate and show how to use them
+D|Organise and maintain the reception area, including hygiene, to keep up appearances for incoming guests and visitors
+D|Welcome guests in a friendly manner in a certain place
+D|Execute a booking of a place according to client's requirement in advance and issue all appropriate documents
+S|Handover the service area
+S|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products
+S|Keep the workplace free of robbery, aggression and night work, and report what cannot be corrected at once
+S|Know allergens, fire exits and first aid steps
+Q|Help guests and visitors with their check-in and show them their accommodation
+Q|Check entries and documents against booking details, identity rules and guest rating before release
+Q|Look at the service through the eyes of the guest
+V|Provide checked-in guests and correct bills by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in maintaining reception area
+V|Sort work by urgency each day and clear the backlog
+C|Accept payments such as cash, credit cards and debit cards
+C|Administer currencies, financial exchange activities, deposits as well as company and voucher payments
+C|Keep track of room revenue, unpaid bills and commission
+C|Control portions, breakages and utilities
+E|Reduce queues, double bookings and wrong bills
+E|Set up fully before service to stay ahead of the rush
+E|Use templates, shortcuts and system functions when maintaining reception area
+P|Maintain relationship with customers
+P|Serve guests, housekeeping and porters politely and promptly
+P|Welcome each guest warmly and help colleagues at peak time
+N|Support greener working habits, with attention to key cards, towels and guest awareness
+N|Cut food waste, linen washing and single-use items
+N|Choose digital records where the rules allow it
+G|Keep and store structured data and records about customers in accordance with customer data protection and privacy regulations
+G|Keep files traceable, complete and within retention rules
+G|Follow licensing, hygiene and guest privacy rules
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and dealing with arrivals in accommodation current
+K|Guests checked in without delay
+K|Response time to guests, housekeeping and porters
+K|Records found complete at audit
+=4224-002|CLR|HOSP|1439-002;1411-003|4224-003;4224-001;4229-001;3257-003|~No direct reports, guides new clerks and temporary staff
+O|To perform customer care in a campsite facility and other operational work, so that guests, housekeeping and porters get accurate and timely service.
+D|Clean camping facilities
+D|Keep campsites or areas for recreation, including maintenance and supply selection
+D|Monitor stocks of camp-site supplies and camping equipment, select and monitor suppliers and ensure stock rotation and maintenance
+D|Administer complaints and negative feedback from customers in order to address concerns and where applicable provide a quick service recovery
+D|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner
+D|Assist clients with special needs
+D|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way
+S|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products
+S|Keep the workplace free of robbery, aggression and night work, and report what cannot be corrected at once
+S|Know allergens, fire exits and first aid steps
+Q|Help guests and visitors with their check-in and show them their accommodation
+Q|Check entries and documents against booking details, identity rules and guest rating before release
+Q|Look at the service through the eyes of the guest
+V|Provide checked-in guests and correct bills by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in maintaining camping facilities
+V|Sort work by urgency each day and clear the backlog
+C|Administer currencies, financial exchange activities, deposits as well as company and voucher payments
+C|Keep track of room revenue, unpaid bills and commission
+C|Control portions, breakages and utilities
+E|Reduce queues, double bookings and wrong bills
+E|Set up fully before service to stay ahead of the rush
+E|Use templates, shortcuts and system functions when maintaining camping facilities
+P|Serve guests, housekeeping and porters politely and promptly
+P|Welcome each guest warmly and help colleagues at peak time
+P|Keep colleagues informed so that nobody has to ask twice about providing tourism related information
+N|Support greener working habits, with attention to key cards, towels and guest awareness
+N|Cut food waste, linen washing and single-use items
+N|Choose digital records where the rules allow it
+G|Follow approval limits and report irregularities in managing campsite supplies
+G|Follow licensing, hygiene and guest privacy rules
+G|Protect personal and confidential information
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and cleaning camping facilities current
+K|Guests checked in without delay
+K|Response time to guests, housekeeping and porters
+K|Records found complete at audit
+=4224-003|CLR|HOSP|1411-003;1411-001|4224-001;4224-002;4229-001;4226-001|~No direct reports, guides new clerks and temporary staff
+O|To oversee night customer care in hospitality establishment and perform a wide variety of activities from front desk to bookkeeping, so that guests, housekeeping and porters get accurate and timely service.
+D|Handle arrivals, guest's luggage, check-in clients in line with company standards and local legislation ensuring high levels of customer service
+D|Handle departures, guest's luggage, client's check-out in line with company standards and local legislation ensuring high levels of customer service
+D|Execute end of day accounts to ensure that business transactions from the current day have been correctly processed
+D|Execute customers' reservations in accordance to their schedules and needs by phone, electronically or in person
+D|Administer complaints and negative feedback from customers in order to address concerns and where applicable provide a quick service recovery
+D|Keep and store structured data and records about customers in accordance with customer data protection and privacy regulations
+D|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way
+S|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products
+S|Keep the workplace free of robbery, aggression and night work, and report what cannot be corrected at once
+S|Know allergens, fire exits and first aid steps
+Q|Help guests and visitors with their check-in and show them their accommodation
+Q|Check entries and documents against booking details, identity rules and guest rating before release
+Q|Look at the service through the eyes of the guest
+V|Provide checked-in guests and correct bills by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in handling customer complaints
+V|Sort work by urgency each day and clear the backlog
+C|Accept payments such as cash, credit cards and debit cards
+C|Keep track of room revenue, unpaid bills and commission
+C|Control portions, breakages and utilities
+E|Reduce queues, double bookings and wrong bills
+E|Set up fully before service to stay ahead of the rush
+E|Use templates, shortcuts and system functions when handling customer complaints
+P|Serve guests, housekeeping and porters politely and promptly
+P|Welcome each guest warmly and help colleagues at peak time
+P|Keep colleagues informed so that nobody has to ask twice about dealing with departures in accommodation
+N|Support greener working habits, with attention to key cards, towels and guest awareness
+N|Cut food waste, linen washing and single-use items
+N|Print, travel and order supplies only when needed
+G|Keep files traceable, complete and within retention rules
+G|Follow licensing, hygiene and guest privacy rules
+G|Follow approval limits and report irregularities in dealing with departures in accommodation
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and processing reservations current
+K|Guests checked in without delay
+K|Errors found after release
+K|Backlog at the end of the day
+=4225-001|CLR|CUST|3341-004;1439-003|4225-002;4222-001;4222-002;3322-004|~No direct reports, guides new clerks and temporary staff
+O|To handle complaints and are responsible for maintaining overall goodwill between an organisation and its customers, keeping records complete, secure and easy to trace.
+D|Determine prices and charges for services as requested by customers
+D|Obtain, enter and process customers' names, addresses and billing information
+D|Assess situations in which a solution cannot be provided right away, and ensure that it is brought to the next levels of support
+D|Process customer orders
+D|Implement customer follow-up
+D|Register, follow-up, solve and respond to customer requests, complaints and after-sales services
+D|Ensure quality and correctness of provided information, depending on the type of audience and context
+S|Keep the workplace free of aggression, stress and posture, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+S|Set up desk, screen and seating to prevent strain while providing customer follow-up services
+Q|Check entries and documents against service standard, correct information and records before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when performing escalation procedure
+V|Maintain an overview of all the incoming tasks in order to prioritise the tasks, plan their execution, and integrate new tasks as they present themselves
+V|Provide clear information and solved requests by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in implementing customer follow-up
+C|Monitor and maintain effective cost controls, in regards to efficiencies, waste, overtime and staffing
+C|Keep track of counter hours and refunds
+C|Offer refunds and goodwill within approved limits
+E|Reduce repeat visits and wrong referrals
+E|Keep answers to common questions correct and easy to find
+E|Use templates, shortcuts and system functions when processing customer orders
+P|Keep records of customer interaction
+P|Take ownership of the handling of all complaints and disputes showing empathy and understanding to achieve resolution
+P|Serve visitors, customers and back office politely and promptly
+P|Show patience and respect in every contact
+N|Support greener working habits, with attention to leaflets and paperless information
+N|Guide customers to digital and low-waste options
+N|Print, travel and order supplies only when needed
+G|Protect personal and confidential information
+G|Check identity before giving personal information
+G|Follow approval limits and report irregularities in providing customer follow-up services
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and processing order forms with customer's information current
+W|Keep knowledge current in knowledge base and customer service
+K|Requests answered at first contact
+K|Records found complete at audit
+K|Errors found after release
+=4225-002|CLR|CUST|3341-004;1439-003|4225-001;4226-001;4227-003;3322-004|~No direct reports, guides new clerks and temporary staff
+O|To give information to visitors, so that visitors, customers and back office get accurate and timely service.
+D|Greet visitors and find what they need
+D|Give correct forms and directions
+D|Record questions and complaints
+D|Provide information
+D|Enter, check and process data with the right system
+D|Apply knowledge of human behaviour
+S|Keep the workplace free of aggression, stress and posture, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+S|Set up desk, screen and seating to prevent strain while greeting visitors
+Q|Check entries and documents against service standard, correct information and records before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when greeting visitors
+V|Provide clear information and solved requests by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in recording questions and complaints
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of counter hours and refunds
+C|Offer refunds and goodwill within approved limits
+C|Check amounts, quantities and approvals before greeting visitors
+E|Reduce repeat visits and wrong referrals
+E|Keep answers to common questions correct and easy to find
+E|Use templates, shortcuts and system functions when greeting visitors
+P|Serve visitors, customers and back office politely and promptly
+P|Show patience and respect in every contact
+P|Keep colleagues informed so that nobody has to ask twice about greeting visitors
+N|Support greener working habits, with attention to leaflets and paperless information
+N|Guide customers to digital and low-waste options
+N|Choose digital records where the rules allow it
+G|Keep files traceable, complete and within retention rules
+G|Check identity before giving personal information
+G|Follow approval limits and report irregularities in greeting visitors
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and recording questions and complaints current
+K|Requests answered at first contact
+K|Errors found after release
+K|Backlog at the end of the day
+=4226-001|CLR|CUST|~Front office supervisor;3341-007|4226-002;4226-003;4225-002;3322-004|~No direct reports, guides new clerks and temporary staff
+O|To take responsibility for the reception area of a business, so that decisions rest on correct information.
+D|Organise and maintain the reception area, including hygiene, to keep up appearances for incoming guests and visitors
+D|Welcome guests in a friendly manner in a certain place
+D|Maintain the required logbooks according to practice and in established formats
+D|Disseminate internal communications using the different communication channels that a company has at its disposal
+D|Use the standard programs contained in Microsoft Office
+D|Receive, process, and pass messages to people coming from phone calls, faxes, postal, and emails
+D|Accept, schedule and cancel appointments
+S|Keep the workplace free of unauthorized entry, aggression and infection, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+S|Set up desk, screen and seating to prevent strain while greeting guests
+Q|Check entries and documents against visitor rules, correct messages and appearance before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when using microsoft office
+V|Provide welcomed visitors, calls and appointments by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in maintaining reception area
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of desk hours, supplies and couriers
+C|Offer refunds and goodwill within approved limits
+C|Check amounts, quantities and approvals before using microsoft office
+E|Reduce missed messages and long waits
+E|Keep answers to common questions correct and easy to find
+E|Use templates, shortcuts and system functions when greeting guests
+P|Serve visitors, staff and security politely and promptly
+P|Show patience and respect in every contact
+P|Keep colleagues informed so that nobody has to ask twice about using microsoft office
+N|Support greener working habits, with attention to visitor passes and paper use
+N|Guide customers to digital and low-waste options
+N|Choose digital records where the rules allow it
+G|Follow approval limits and report irregularities in maintaining logbooks
+G|Check identity before giving personal information
+G|Protect personal and confidential information
+W|Keep skills in office systems and disseminating messages to people current
+W|Ask for training when rules or systems change
+W|Keep knowledge current in customer service and company policies
+K|Visitors attended within minutes
+K|Backlog at the end of the day
+K|Response time to visitors, staff and security
+=4226-002|CLR|CUST|~Front office supervisor;3341-007|4226-001;4226-003;4227-003;3512-005|~No direct reports, guides new clerks and temporary staff
+O|To greet clients and patients as they arrive at the medical facility and check them in, collect patient notes and make appointments work under the supervision and direction of healthcare institution manager, keeping records complete, secure and easy to trace.
+D|Collect healthcare user's general data
+D|Respond in a friendly and professional manner to all inquiries from current or potential patients, and their families, of a healthcare establishment
+D|Accept, schedule and cancel appointments
+D|Locate, retrieve and present medical records, as requested by authorized medical personnel
+D|Type fast and flawless on electronic devices such as computers in order to ensure a quick and accurate data entry
+D|Organise and maintain the reception area, including hygiene, to keep up appearances for incoming guests and visitors
+D|Communicate effectively with patients, families and other caregivers, health care professionals, and community partners
+S|Keep the workplace free of unauthorized entry, aggression and infection, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+S|Set up desk, screen and seating to prevent strain while typing on electronic devices
+Q|Check entries and documents against visitor rules, correct messages and appearance before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when answering patients' questions
+V|Provide welcomed visitors, calls and appointments by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in identifying patients' medical records
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of desk hours, supplies and couriers
+C|Offer refunds and goodwill within approved limits
+C|Check amounts, quantities and approvals before answering patients' questions
+E|Reduce missed messages and long waits
+E|Keep answers to common questions correct and easy to find
+E|Use templates, shortcuts and system functions when typing on electronic devices
+P|Participate in the delivery of multidisciplinary health care, and understand the rules and competences of other healthcare related professions
+P|Serve visitors, staff and security politely and promptly
+P|Show patience and respect in every contact
+N|Support greener working habits, with attention to visitor passes and paper use
+N|Guide customers to digital and low-waste options
+N|Choose digital records where the rules allow it
+G|Comply with and maintain the confidentiality of healthcare users' illness and treatment information
+G|Use electronic health records management system
+G|Keep files traceable, complete and within retention rules
+G|Check identity before giving personal information
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and answering patients' questions current
+W|Keep knowledge current in administrative tasks in a medical environment, health records management and medical terminology
+K|Visitors attended within minutes
+K|Response time to visitors, staff and security
+K|Records found complete at audit
+=4226-003|CLR|CUST|~Front office supervisor;3341-007|4226-001;4226-002;4224-001;4323-022|~No direct reports, guides new clerks and temporary staff
+O|To provide reception and office/administrative support in a veterinary practice, scheduling appointments and receiving clients, sale and advice on animal related products, in accordance with national legislation, keeping records complete, secure and easy to trace.
+D|Receive veterinary clients, making sure that they and their animals are prepared for appointments
+D|Assist clients seeking veterinary treatment and during the provision of veterinary services
+D|Create and maintain administrative records for activities such as appointments and sales in the veterinary office.'
+D|Manage the waiting area in a veterinary practice and ensure that both the clients' and the animals' needs are monitored and prioritised
+D|Organise and maintain the reception area, including hygiene, to keep up appearances for incoming guests and visitors
+D|Plan and use appropriate hygiene measures to prevent transmission of diseases and ensure an effective overall hygiene
+D|Handle unforeseen incidents concerning animals and circumstances which call for urgent action in an appropriate professional manner
+S|Apply safe work practices in a veterinary setting in order to identify hazards and associated risks so as to prevent accidents or incidents
+S|Keep the workplace free of unauthorized entry, aggression and infection, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+Q|Check entries and documents against visitor rules, correct messages and appearance before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when receiving veterinary clients and their animals for appointments
+V|Provide welcomed visitors, calls and appointments by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in maintaining administrative records in the veterinary office
+V|Sort work by urgency each day and clear the backlog
+C|Accept payments such as cash, credit cards and debit cards
+C|Keep track of desk hours, supplies and couriers
+C|Offer refunds and goodwill within approved limits
+E|Reduce missed messages and long waits
+E|Keep answers to common questions correct and easy to find
+E|Use templates, shortcuts and system functions when maintaining administrative records in the veterinary office
+P|Serve visitors, staff and security politely and promptly
+P|Show patience and respect in every contact
+P|Keep colleagues informed so that nobody has to ask twice about applying animal hygiene practices
+N|Support greener working habits, with attention to visitor passes and paper use
+N|Guide customers to digital and low-waste options
+N|Choose digital records where the rules allow it
+G|Follow approval limits and report irregularities in managing veterinary practice waiting area
+G|Check identity before giving personal information
+G|Protect personal and confidential information
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and providing support to veterinary clients current
+W|Keep knowledge current in veterinary terminology, safe work practices in a veterinary setting and biosecurity related to animals
+K|Visitors attended within minutes
+K|Errors found after release
+K|Backlog at the end of the day
+=4227-001|CLR|CUST|~Field survey supervisor;3341-006|4227-002;4227-003;4225-001;3322-004|~No direct reports, guides new clerks and temporary staff
+O|To strive to collect information on the perceptions, opinions, and preferences of customers in relation to commercial products or services, keeping records complete, secure and easy to trace.
+D|Report on the outcomes of the market research, main observations and outcomes, and notes helpful for analysing the information
+D|Tabulate survey results
+D|Explain the main purpose and objective of the interview in a manner that the recipient understands and responds to the questions accordingly
+D|Formulate questions appropriate to the purpose, such as eliciting accurate information or supporting the learning process
+D|Capture people's attention
+D|Follow and ask the questions laid out in questionnaires when interviewing somebody
+D|Respond to enquiries and requests for information from other organisations and members of the public
+S|Keep the workplace free of road travel, dogs and lone work, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+S|Set up desk, screen and seating to prevent strain while explaining interview purposes
+Q|Check entries and documents against questionnaire, sample and consent before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when adhering to questionnaires
+V|Provide completed interviews and clean answers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in tabulating survey results
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of travel, tablets and incentives
+C|Offer refunds and goodwill within approved limits
+C|Check amounts, quantities and approvals before adhering to questionnaires
+E|Gather, assess and represent data about target market and customers in order to facilitate strategic development and feasibility studies
+E|Reduce refusals and incomplete forms
+E|Keep answers to common questions correct and easy to find
+P|Serve respondents, supervisors and analysts politely and promptly
+P|Show patience and respect in every contact
+P|Keep colleagues informed so that nobody has to ask twice about capturing people's attention
+N|Support greener working habits, with attention to shared travel and digital forms
+N|Guide customers to digital and low-waste options
+N|Choose digital records where the rules allow it
+G|Assess the quality and plausibility of the interview results on the basis of the documentation while taking various factors into account such as the weighting scale
+G|Keep files traceable, complete and within retention rules
+G|Check identity before giving personal information
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and adhering to questionnaires current
+W|Keep knowledge current in communication, survey techniques and interview techniques
+K|Valid interviews against quota
+K|Response time to respondents, supervisors and analysts
+K|Records found complete at audit
+=4227-002|CLR|CUST|~Field survey supervisor;3341-006|4227-003;4227-001;4226-001;4323-022|~No direct reports, guides new clerks and temporary staff
+O|To perform interviews and fill in forms in order to collect the data provided by interviewees, so that decisions rest on correct information.
+D|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner
+D|Tabulate survey results
+D|Formulate questions appropriate to the purpose, such as eliciting accurate information or supporting the learning process
+D|Capture people's attention
+D|Follow and ask the questions laid out in questionnaires when interviewing somebody
+D|Interview people in a range of different circumstances
+D|Respond to enquiries and requests for information from other organisations and members of the public
+S|Keep the workplace free of road travel, dogs and lone work, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+S|Set up desk, screen and seating to prevent strain while filling out forms
+Q|Check entries and documents against questionnaire, sample and consent before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when capturing people's attention
+V|Provide completed interviews and clean answers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in interviewing people
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of travel, tablets and incentives
+C|Offer refunds and goodwill within approved limits
+C|Check amounts, quantities and approvals before capturing people's attention
+E|Reduce refusals and incomplete forms
+E|Keep answers to common questions correct and easy to find
+E|Use templates, shortcuts and system functions when filling out forms
+P|Serve respondents, supervisors and analysts politely and promptly
+P|Show patience and respect in every contact
+P|Keep colleagues informed so that nobody has to ask twice about capturing people's attention
+N|Support greener working habits, with attention to shared travel and digital forms
+N|Guide customers to digital and low-waste options
+N|Choose digital records where the rules allow it
+G|Gather the analysed data from the survey and write a detailed report on the outcome of the survey
+G|Record, write, and capture answers and information collected during interviews for processing and analysis using shorthand or technical equipment
+G|Protect personal and confidential information
+G|Check identity before giving personal information
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and adhering to questionnaires current
+W|Keep knowledge current in survey techniques, communication and interview techniques
+K|Valid interviews against quota
+K|Response time to respondents, supervisors and analysts
+K|Records found complete at audit
+=4227-003|CLR|CUST|~Field survey supervisor;3341-006|4227-002;4226-001;4227-001;3512-005|~No direct reports, guides new clerks and temporary staff
+O|To collect survey answers in the field, keeping records complete, secure and easy to trace.
+D|Find sampled households
+D|Ask questions exactly as written
+D|Upload clean answers each day
+D|Prepare survey report
+D|Interview people
+D|Respond to enquiries
+S|Keep the workplace free of road travel, dogs and lone work, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+S|Set up desk, screen and seating to prevent strain while uploading clean answers each day
+Q|Check entries and documents against questionnaire, sample and consent before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when uploading clean answers each day
+V|Provide completed interviews and clean answers by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in asking questions exactly as written
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of travel, tablets and incentives
+C|Offer refunds and goodwill within approved limits
+C|Check amounts, quantities and approvals before uploading clean answers each day
+E|Reduce refusals and incomplete forms
+E|Keep answers to common questions correct and easy to find
+E|Use templates, shortcuts and system functions when uploading clean answers each day
+P|Serve respondents, supervisors and analysts politely and promptly
+P|Show patience and respect in every contact
+P|Keep colleagues informed so that nobody has to ask twice about uploading clean answers each day
+N|Support greener working habits, with attention to shared travel and digital forms
+N|Guide customers to digital and low-waste options
+N|Choose digital records where the rules allow it
+G|Keep files traceable, complete and within retention rules
+G|Check identity before giving personal information
+G|Follow approval limits and report irregularities in uploading clean answers each day
+W|Keep skills in office systems and finding sampled households current
+W|Learn the work of a colleague to give cover
+K|Valid interviews against quota
+K|Backlog at the end of the day
+K|Response time to respondents, supervisors and analysts
+=4229-001|CLR|CUST|3341-004;1411-003|4224-001;4224-002;4226-001;3322-004|~No direct reports, guides new clerks and temporary staff
+O|To provide information to customers, assist guests with various tasks such as making restaurant reservations, recommending entertainment highlights, booking transportation (limousines, airplanes, boats, etc.) and, so that decisions rest on correct information.
+D|Give customers relevant information about historical and cultural locations and events while conveying this information in an entertaining and informative manner
+D|Assist clients with special needs
+D|Help guests and visitors with their check-in and show them their accommodation
+D|Welcome guests in a friendly manner in a certain place
+D|Administer complaints and negative feedback from customers in order to address concerns and where applicable provide a quick service recovery
+D|Keep the highest possible customer service and make sure that the customer service is at all times performed in a professional way
+D|Use appropriate questions and active listening in order to identify customer expectations, desires and requirements according to product and services
+S|Respect optimal food safety and hygiene during preparation, manufacturing, processing, storage, distribution and delivery of food products
+S|Keep the workplace free of infection, aggression and privacy breach, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+Q|Check entries and documents against identity, cover and complete forms before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when providing tourism related information
+V|Provide registered clients and arranged services by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in assisting at check-in
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of unpaid fees and desk hours
+C|Offer refunds and goodwill within approved limits
+C|Check amounts, quantities and approvals before providing tourism related information
+E|Reduce missing details and long queues
+E|Keep answers to common questions correct and easy to find
+E|Use templates, shortcuts and system functions when greeting guests
+P|Maintain relationship with customers
+P|Serve guests or patients, billing and service staff politely and promptly
+P|Show patience and respect in every contact
+N|Support greener working habits, with attention to paper forms
+N|Guide customers to digital and low-waste options
+N|Choose digital records where the rules allow it
+G|Keep files traceable, complete and within retention rules
+G|Check identity before giving personal information
+G|Follow approval limits and report irregularities in maintaining customer service
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and assisting clients with special needs current
+K|Clients registered without error
+K|Backlog at the end of the day
+K|Response time to guests or patients, billing and service staff
+=4229-002|CLR|CUST|3341-004;1411-003|4229-001;4226-001;4227-003;4323-022|~No direct reports, guides new clerks and temporary staff
+O|To register patients, so that decisions rest on correct information.
+D|Register patients and check cover
+D|Assign beds or clinics
+D|Collect deposits and consent forms
+D|Assist at check-in
+D|Greet guests
+D|Assist clients with special needs
+S|Keep the workplace free of infection, aggression and privacy breach, and report what cannot be corrected at once
+S|Stay calm with upset people and call for help when needed
+S|Set up desk, screen and seating to prevent strain while registering patients
+Q|Check entries and documents against identity, cover and complete forms before release
+Q|Solve the cause of a complaint, not only the case
+Q|Keep a consistent format and complete information when registering patients
+V|Provide registered clients and arranged services by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in collecting deposits and consent forms
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of unpaid fees and desk hours
+C|Offer refunds and goodwill within approved limits
+C|Check amounts, quantities and approvals before registering patients
+E|Reduce missing details and long queues
+E|Keep answers to common questions correct and easy to find
+E|Use templates, shortcuts and system functions when registering patients
+P|Serve guests or patients, billing and service staff politely and promptly
+P|Show patience and respect in every contact
+P|Keep colleagues informed so that nobody has to ask twice about registering patients
+N|Support greener working habits, with attention to paper forms
+N|Guide customers to digital and low-waste options
+N|Print, travel and order supplies only when needed
+G|Follow approval limits and report irregularities in assigning beds or clinics
+G|Check identity before giving personal information
+G|Protect personal and confidential information
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and collecting deposits and consent forms current
+K|Clients registered without error
+K|Errors found after release
+K|Backlog at the end of the day

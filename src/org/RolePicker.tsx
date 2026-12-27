@@ -5,17 +5,18 @@ import { Alert, SearchField, SelectField } from '../components/ui';
 import { Badge, Button, Spinner, useLoad } from '../admin/kit';
 import { messageOf } from '../components/screen';
 import Sheet from '../components/Sheet';
+import { levelName } from '../shared/roleProfile';
 import { AREAS, EDU, MAX_PLACES, catOf, subOf, type StdRole } from '../shared/roleCatalog';
 
 // The universal role of a job role: found by its name, by another name or by category. Used wherever a job role is placed.
 
 export interface GroupRow { code: string; name: string; total?: number; used?: number; placed?: number; on?: boolean }
-export interface Place { code: string; name: string; area: string; edu: string; licence: boolean; hazard: boolean; sub: string; subName: string; cat: string; catName: string }
+export interface Place { code: string; name: string; area: string; edu: string; licence: boolean; hazard: boolean; sub: string; subName: string; cat: string; catName: string; level?: string; cls?: string }
 export type RoleRow = StdRole & { on: boolean };
 export interface Best extends Place { sure: number; adopted: boolean }
 export const roleCall = <T,>(path: string, body: Record<string, unknown> = {}) => callBackend<T>(`/api/org/standard-roles/${path}`, body);
 export const marks = (r: { licence: boolean; hazard: boolean }) => <>{r.licence && <Badge tone='warn'>Licence</Badge>}{r.hazard && <Badge tone='danger'>Adults only</Badge>}</>;
-export const sayRole = (r: { code: string; area: string; edu: string; licence: boolean; hazard: boolean }) => [r.code, AREAS[r.area], EDU[r.edu], r.licence && 'Licence', r.hazard && 'Adults only'].filter(Boolean).join('. ');
+export const sayRole = (r: { code: string; level?: string; area: string; edu: string; licence: boolean; hazard: boolean }) => [r.code, levelName(r.level), AREAS[r.area], EDU[r.edu], r.licence && 'Licence', r.hazard && 'Adults only'].filter(Boolean).join('. ');
 
 export default function RolePicker({ title, value, groups, adopt, onClose, onDone }: { title: string; /** Adopt a role that is not in use yet. Where job roles are placed, the server does it. */ adopt?: boolean; value: Array<{ code: string; name: string }>; groups: GroupRow[]; onClose: () => void; onDone: (v: Array<{ code: string; name: string }>) => void }) {
     const [mine, setMine] = useState(value), [q, setQ] = useState(''), [cat, setCat] = useState(''), [sub, setSub] = useState(''), [rows, setRows] = useState<{ rows: RoleRow[]; version: number } | null>(null), [busy, setBusy] = useState(false), [fresh, setFresh] = useState<string[]>([]), [problem, setProblem] = useState(''), best = useLoad(() => roleCall<{ rows: Array<{ best: Best[] }>; version: number }>('suggest', { title: title || 'role' }), [title]), looking = q.trim().length > 1 || !!sub;

@@ -1,0 +1,599 @@
+=0310-001|EXE|DEFE|0110-001;0210-006|0310-010;0310-011;0310-004;0310-012|0310-016
+O|To operate aircrafts in combat missions, patrol missions, or search and rescue missions, keeping people safe and the next step of the work supplied.
+D|Apply the procedures present in a military air force and on a specific base and being compliant with all the regulations and policies
+D|Undertake procedures to meet aircraft flight requirements
+D|Operate cockpit control panels
+D|Operate radio navigation instruments to determine the position of aircraft in the airspace
+D|Use radios that can receive and transmit sound signals in order to communicate with similar radios on the same frequency such as mobile phones and walkie talkies
+D|Operate radar screens and other radar equipment
+D|Listen to the briefing given by the captain or the crew manager
+S|Apply a series of airfield safety rules and procedures to ensure a safe working environment for airport crew
+S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
+S|Apply weapon, vehicle and range safety rules at all times
+Q|Perform routine flight operations checks
+Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
+Q|Reach the training standard and keep it by regular drills
+V|Meet the daily target: tasks completed to orders
+V|Prepare tools and materials early so that operating cockpit control panels starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Avoid damage and rework when applying air force procedures
+E|Analyse weather forecasts and the information provided on meteorological conditions, such as wind forces, atmospheric structures, clouds, and visibility
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help colleagues with applying air force procedures when their load is high
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after operating cockpit control panels
+G|Apply the procedures and regulations present in military aviation operations and missions, ensuring compliance with policies, safety and security
+G|Carry the licences, permits or certificates required for operating two-way radio systems
+G|Obey lawful orders and the law of armed conflict
+W|Train as a backup for a related task
+W|Keep licences and skills for applying air force procedures valid
+W|Keep knowledge current in air force operations, military aviation and air traffic control operations
+K|Tasks completed to orders
+K|Rework, damage or complaints linked to undertaking procedures to meet aircraft flight requirements
+K|Attendance and support to the team
+=0310-002|EXE|DEFE|0210-006;0110-002|0310-003;0210-003;0310-006;0310-013|0310-016
+O|To search areas using special equipment such as metal detectors, or using trained animals, for the presence of land mines and bombs, and remove the explosive materials according to safety regulations, to the agreed standard, quantity and time.
+D|Disarm land mine
+D|Operate the equipment used in the detection of metal products and elements to identify presence in an area and search for potentially dangerous items
+D|Identify the presence and state of land mines to ensure an area is cleared, to assess the danger of detonation, and to perform demining activities
+D|Perform the activities involved in the creation and fixing of boundaries around a restricted area
+D|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones
+D|Advise superiors on military operations
+D|Maintain operational communications
+S|Assess danger in risk areas
+S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
+S|Apply weapon, vehicle and range safety rules at all times
+Q|Check own work against standing orders, drills and equipment inspections
+Q|Reach the training standard and keep it by regular drills
+Q|Follow the approved method when identifying land mines, and report any deviation
+V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
+V|Prepare tools and materials early so that operating radio equipment starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Ask for the right quantity, not more, before performing demarcation
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+E|Suggest small improvements to disarming land mine and try them with the team
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help colleagues with performing demarcation when their load is high
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after advising superiors on military operations
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Obey lawful orders and the law of armed conflict
+G|Carry the licences, permits or certificates required for performing demarcation
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for operating radio equipment valid
+W|Keep knowledge current in demining operations, pyrotechnic articles legislation and explosives
+K|Tasks completed to orders
+K|Rework, damage or complaints linked to advising superiors on military operations
+K|Attendance and support to the team
+=0310-003|EXE|DEFE|0210-005;0210-006|0310-006;0310-012;0310-005;0310-013|0310-016
+O|To fight in combat missions or provide aid in peacekeeping missions and other humanitarian services, with care for safety, quality and cost.
+D|Provide humanitarian aid
+D|Perform covert investigations
+D|Restrain individuals
+D|Perform military operations
+D|Read maps
+D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
+D|Understand, interpret and properly apply work instructions regarding different tasks in the workplace
+S|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety
+S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
+S|Apply weapon, vehicle and range safety rules at all times
+Q|Check own work against standing orders, drills and equipment inspections
+Q|Reach the training standard and keep it by regular drills
+Q|Follow the approved method when identifying security threats, and report any deviation
+V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
+V|Prepare tools and materials early so that performing covert investigations starts on time
+V|Meet the daily target: tasks completed to orders
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Ask for the right quantity, not more, before providing humanitarian aid
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+E|Suggest small improvements to performing military operations and try them with the team
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help new colleagues to learn identifying security threats
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after restraining individuals
+G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
+G|Carry the licences, permits or certificates required for reading maps
+G|Obey lawful orders and the law of armed conflict
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for providing humanitarian aid valid
+W|Keep knowledge current in camouflage, military combat techniques and military drill
+K|Tasks completed to orders
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=0310-004|EXE|DEFE|0210-006;0210-005|0310-001;0310-013;0310-010;0310-012|0310-016
+O|To work in the air force in the development of intelligence in places like headquarters and command posts, to the agreed standard, quantity and time.
+D|Monitor and analyse data, waveforms, measurements, images or transmitted communications and emissions and identify electrical anomalies
+D|Perform signal identification by analysing collected parameters in different languages and by electromagnetic radiation
+D|Analyse information and develop military intelligence records by putting multiple types of information with other sources of information in perspective
+D|Use tools, techniques, and procedures to remotely exploit and establish persistence on a target
+D|Ensure correct and safe operation of Mode S Secondary Surveillance Radars
+D|Control and monitor the air force radio network and perform scrambling operations or intrusions, which mean to disrupt the functioning of adverse emissions
+D|Operate radio navigation instruments to determine the position of aircraft in the airspace
+S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
+S|Apply weapon, vehicle and range safety rules at all times
+S|Check tools, workplace and protective equipment before identifying electronic signals
+Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
+Q|Reach the training standard and keep it by regular drills
+Q|Take pride in right-first-time results when coordinating the allocation of Mode S radars to Interrogator Codes
+V|Meet the daily target: tasks completed to orders
+V|Prepare tools and materials early so that analysing transmitted communications starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Ask for the right quantity, not more, before coordinating the allocation of Mode S radars to Interrogator Codes
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+E|Keep the workplace sorted, clean and ready for identifying electronic signals
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help new colleagues to learn performing scrambling operations
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after identifying electronic signals
+G|Compose regular reports by writing clear observations on the monitored processes in a respective field
+G|Respect private and confidential matters seen at work
+G|Obey lawful orders and the law of armed conflict
+W|Train as a backup for a related task
+W|Keep licences and skills for coordinating the allocation of Mode S radars to Interrogator Codes valid
+W|Keep knowledge current in electronic signals intelligence, air force operations and surveillance radars
+K|Tasks completed to orders
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=0310-005|EXE|DEFE|0210-006;0210-005|0310-013;0310-012;0310-011;0110-018|0310-016
+O|To perform technical and scientific functions in the military, right the first time, with little waste and no harm to people.
+D|Plan and supervise the routine maintenance and repair work of military equipment and weaponry to ensure proper working order
+D|Monitor military equipment use
+D|Advise superiors on military operations
+D|Ensure safety during ground-handling procedures, maintain ground service equipment, and conduct equipment checks
+D|Design engineering parts, assemblies, products, or systems
+D|Monitor and assure the quality of the provided goods or services by overseeing that all the factors of the production meet quality requirements
+D|Maintain operational communications
+S|Monitor surveillance equipment to observe what people are doing in a given area and ensure their safety
+S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
+S|Apply weapon, vehicle and range safety rules at all times
+Q|Analyse the principles that need to be considered for engineering designs and projects such as functionality, replicability, costs and other principles
+Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
+Q|Reach the training standard and keep it by regular drills
+V|Meet the daily target: tasks completed to orders
+V|Prepare tools and materials early so that supervising the maintenance of military equipment starts on time
+V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Ask for the right quantity, not more, before overseeing quality control
+E|Monitor technology trends
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help new colleagues to learn performing ground-handling maintenance procedures
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after supervising the maintenance of military equipment
+G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
+G|Record monitoring military equipment use truthfully, completely and on the same day
+G|Obey lawful orders and the law of armed conflict
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for designing engineering components valid
+W|Keep knowledge current in terminology, project commissioning and packaging engineering
+K|Tasks completed to orders
+K|Attendance and support to the team
+K|Material and time used against the standard
+=0310-006|EXE|DEFE|0210-006;0210-005|0310-003;0310-013;0310-012;0110-018|0310-016
+O|To serve in an army unit and carry out military duties, right the first time, with little waste and no harm to people.
+D|Guard posts, patrol and take part in field operations
+D|Maintain personal weapon and kit
+D|Follow drills and orders of the section leader
+D|Perform military operations
+D|Ensure compliance with types of weapons
+D|Identify security threats
+S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
+S|Apply weapon, vehicle and range safety rules at all times
+S|Stop work and report at once when maintaining personal weapon and kit cannot be done safely
+Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
+Q|Reach the training standard and keep it by regular drills
+Q|Take pride in right-first-time results when following drills and orders of the section leader
+V|Meet the daily target: tasks completed to orders
+V|Prepare tools and materials early so that guarding posts, patrol starts on time
+V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Ask for the right quantity, not more, before following drills and orders of the section leader
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+E|Keep the workplace sorted, clean and ready for maintaining personal weapon and kit
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help colleagues with following drills and orders of the section leader when their load is high
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after maintaining personal weapon and kit
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Obey lawful orders and the law of armed conflict
+G|Carry the licences, permits or certificates required for following drills and orders of the section leader
+W|Keep licences and skills for following drills and orders of the section leader valid
+W|Train as a backup for a related task
+K|Tasks completed to orders
+K|Attendance and support to the team
+K|Material and time used against the standard
+=0310-007|EXE|DEFE|0210-006;0210-005|0310-008;0310-015;0310-009;0110-018|0310-016
+O|To drive, load or operate the weapons of an armoured vehicle, meeting the needs of customers and colleagues on time.
+D|Drive, load or fire the systems of an armoured vehicle
+D|Check tracks, engine, gun and radios before use
+D|Work as one crew during movement and firing
+D|Operate two-way radio systems
+D|Operate radio navigation instruments
+D|Operate radio equipment
+S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
+S|Apply weapon, vehicle and range safety rules at all times
+S|Stop work and report at once when checking tracks, engine, gun and radios before use cannot be done safely
+Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
+Q|Reach the training standard and keep it by regular drills
+Q|Take pride in right-first-time results when working as one crew during movement and firing
+V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
+V|Prepare tools and materials early so that driving starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Ask for the right quantity, not more, before working as one crew during movement and firing
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+E|Suggest small improvements to working as one crew during movement and firing and try them with the team
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help colleagues with working as one crew during movement and firing when their load is high
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after checking tracks, engine, gun and radios before use
+G|Follow work instructions, site rules and the law that applies to the work
+G|Obey lawful orders and the law of armed conflict
+G|Carry the licences, permits or certificates required for working as one crew during movement and firing
+W|Train as a backup for a related task
+W|Keep licences and skills for driving valid
+K|Tasks completed to orders
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=0310-008|EXE|DEFE|0110-006;0210-006|0310-007;0310-015;0310-009;0310-013|0310-016
+O|To operate guns, rockets or missiles in an artillery unit, right the first time, with little waste and no harm to people.
+D|Load, aim and fire guns, rockets or missiles
+D|Calculate or apply firing data
+D|Handle and store ammunition by the safety distance rules
+D|Handle surveillance equipment
+D|Maintain operational communications
+D|Operate radio navigation instruments
+S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
+S|Apply weapon, vehicle and range safety rules at all times
+S|Check tools, workplace and protective equipment before handling and storing ammunition by the safety distance rules
+Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
+Q|Reach the training standard and keep it by regular drills
+Q|Take pride in right-first-time results when handling and storing ammunition by the safety distance rules
+V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
+V|Prepare tools and materials early so that calculating or apply firing data starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Avoid damage and rework when calculating or apply firing data
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+E|Suggest small improvements to calculating or apply firing data and try them with the team
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help colleagues with handling and storing ammunition by the safety distance rules when their load is high
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after handling and storing ammunition by the safety distance rules
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Obey lawful orders and the law of armed conflict
+G|Record calculating or apply firing data truthfully, completely and on the same day
+W|Keep licences and skills for handling and storing ammunition by the safety distance rules valid
+W|Learn new tools and methods used in the trade
+K|Tasks completed to orders
+K|Rework, damage or complaints linked to handling and storing ammunition by the safety distance rules
+K|Attendance and support to the team
+=0310-009|EXE|DEFE|0210-006;0210-005|0310-006;0310-015;0310-008;0110-018|0310-016
+O|To work aboard naval ships in deck, engine or weapon duties, to the agreed standard, quantity and time.
+D|Stand deck, engine or weapon watches
+D|Handle ropes, boats and stores on board
+D|Take part in firefighting and damage control drills
+D|Apply signalling control procedures
+D|Operate cockpit control panels
+D|Perform take off and landing
+S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
+S|Apply weapon, vehicle and range safety rules at all times
+S|Stop work and report at once when taking part in firefighting and damage control drills cannot be done safely
+Q|Check own work against standing orders, drills and equipment inspections
+Q|Reach the training standard and keep it by regular drills
+Q|Take pride in right-first-time results when standing deck, engine or weapon watches
+V|Meet the daily target: tasks completed to orders
+V|Prepare tools and materials early so that handling ropes, boats and stores on board starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Avoid damage and rework when taking part in firefighting and damage control drills
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+E|Keep the workplace sorted, clean and ready for taking part in firefighting and damage control drills
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help colleagues with standing deck, engine or weapon watches when their load is high
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after taking part in firefighting and damage control drills
+G|Carry the licences, permits or certificates required for handling ropes, boats and stores on board
+G|Obey lawful orders and the law of armed conflict
+G|Record taking part in firefighting and damage control drills truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for handling ropes, boats and stores on board valid
+K|Tasks completed to orders
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=0310-010|EXE|DEFE|0210-006;0110-001|0310-001;0310-015;0310-011;0310-013|0310-016
+O|To support aircraft, bases and equipment of an air force, keeping people safe and the next step of the work supplied.
+D|Prepare aircraft, runways and ground equipment
+D|Guard air bases and aircraft
+D|Load cargo, fuel or weapons under supervision
+D|Apply air force procedures
+D|Undertake procedures to meet aircraft flight requirements
+D|Operate radar equipment
+S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
+S|Apply weapon, vehicle and range safety rules at all times
+S|Check tools, workplace and protective equipment before loading cargo, fuel or weapons under supervision
+Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
+Q|Reach the training standard and keep it by regular drills
+Q|Take pride in right-first-time results when preparing aircraft, runways and ground equipment
+V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
+V|Prepare tools and materials early so that guarding air bases and aircraft starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Avoid damage and rework when loading cargo, fuel or weapons under supervision
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+E|Keep the workplace sorted, clean and ready for loading cargo, fuel or weapons under supervision
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help new colleagues to learn loading cargo, fuel or weapons under supervision
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after loading cargo, fuel or weapons under supervision
+G|Record preparing aircraft, runways and ground equipment truthfully, completely and on the same day
+G|Obey lawful orders and the law of armed conflict
+G|Carry the licences, permits or certificates required for preparing aircraft, runways and ground equipment
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for guarding air bases and aircraft valid
+K|Tasks completed to orders
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to preparing aircraft, runways and ground equipment
+=0310-011|EXE|DEFE|0210-005;0210-006|0310-015;0310-005;0310-013;0110-018|0310-016
+O|To enforce law and discipline within the armed forces, right the first time, with little waste and no harm to people.
+D|Patrol bases and control military traffic
+D|Investigate offences by service members
+D|Escort convoys, prisoners and important persons
+D|Apply signalling control procedures
+D|Operate cockpit control panels
+D|Operate radio equipment
+S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
+S|Apply weapon, vehicle and range safety rules at all times
+S|Stop work and report at once when investigating offences by service members cannot be done safely
+Q|Check own work against standing orders, drills and equipment inspections
+Q|Reach the training standard and keep it by regular drills
+Q|Follow the approved method when investigating offences by service members, and report any deviation
+V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
+V|Prepare tools and materials early so that patroling bases starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Avoid damage and rework when investigating offences by service members
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+E|Suggest small improvements to escorting convoys, prisoners and important persons and try them with the team
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help new colleagues to learn investigating offences by service members
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after investigating offences by service members
+G|Carry the licences, permits or certificates required for patroling bases
+G|Obey lawful orders and the law of armed conflict
+G|Record investigating offences by service members truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for patroling bases valid
+K|Tasks completed to orders
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=0310-012|EXE|DEFE|0210-006;0210-005|0310-003;0310-005;0310-013;0110-018|0310-016
+O|To give emergency care to the wounded in military operations, meeting the needs of customers and colleagues on time.
+D|Treat wounds, bleeding and shock in the field
+D|Move casualties to safety and evacuation points
+D|Check medical packs and teach soldiers first aid
+D|Perform military operations
+D|Execute working instructions
+D|Identify security threats
+S|Control the risks of live weapons, blast, fatigue and hostile action before and during the work
+S|Apply weapon, vehicle and range safety rules at all times
+S|Check tools, workplace and protective equipment before checking medical packs
+Q|Check own work against standing orders, drills and equipment inspections
+Q|Reach the training standard and keep it by regular drills
+Q|Follow the approved method when checking medical packs, and report any deviation
+V|Deliver completed patrols, watches and support tasks in the quantity and at the time agreed
+V|Prepare tools and materials early so that moving casualties to safety and evacuation points starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Avoid damage and rework when checking medical packs
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+E|Keep the workplace sorted, clean and ready for checking medical packs
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help new colleagues to learn checking medical packs
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after checking medical packs
+G|Respect private and confidential matters seen at work
+G|Obey lawful orders and the law of armed conflict
+G|Record checking medical packs truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for moving casualties to safety and evacuation points valid
+K|Tasks completed to orders
+K|Rework, damage or complaints linked to checking medical packs
+K|Attendance and support to the team
+=0310-013|EXE|DEFE|0210-006;0210-005|0310-005;0310-014;0310-011;0110-018|0310-016
+O|To set up and operate military communications, keeping people safe and the next step of the work supplied.
+D|Set up radio, satellite and field cable links
+D|Send, receive and encrypt messages
+D|Find and repair faults in field equipment
+D|Monitor military equipment use
+D|Supervise the maintenance of military equipment
+D|Advise superiors on military operations
+S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
+S|Apply weapon, vehicle and range safety rules at all times
+S|Stop work and report at once when finding and repairing faults in field equipment cannot be done safely
+Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
+Q|Reach the training standard and keep it by regular drills
+Q|Take pride in right-first-time results when finding and repairing faults in field equipment
+V|Meet the daily target: tasks completed to orders
+V|Prepare tools and materials early so that setting up radio, satellite and field cable links starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Avoid damage and rework when setting up radio, satellite and field cable links
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+E|Keep the workplace sorted, clean and ready for finding and repairing faults in field equipment
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help colleagues with finding and repairing faults in field equipment when their load is high
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after finding and repairing faults in field equipment
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Obey lawful orders and the law of armed conflict
+G|Record setting up radio, satellite and field cable links truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for setting up radio, satellite and field cable links valid
+K|Tasks completed to orders
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=0310-014|EXE|DEFE|0210-006;0210-005|0310-005;0310-013;0310-011;0310-012|0310-016
+O|To fly unmanned aircraft for observation and defence, keeping people safe and the next step of the work supplied.
+D|Plan and fly unmanned aircraft missions
+D|Watch live images and report what is seen
+D|Check batteries, links and airframe before launch
+D|Monitor military equipment use
+D|Advise superiors on military operations
+D|Define technology strategy
+S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
+S|Apply weapon, vehicle and range safety rules at all times
+S|Stop work and report at once when planning and flying unmanned aircraft missions cannot be done safely
+Q|Check own work against standing orders, drills and equipment inspections
+Q|Reach the training standard and keep it by regular drills
+Q|Take pride in right-first-time results when watching live images
+V|Meet the daily target: tasks completed to orders
+V|Prepare tools and materials early so that checking batteries, links and airframe before launch starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Avoid damage and rework when planning and flying unmanned aircraft missions
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+E|Keep the workplace sorted, clean and ready for planning and flying unmanned aircraft missions
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help new colleagues to learn planning and flying unmanned aircraft missions
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after planning and flying unmanned aircraft missions
+G|Follow work instructions, site rules and the law that applies to the work
+G|Obey lawful orders and the law of armed conflict
+G|Record planning and flying unmanned aircraft missions truthfully, completely and on the same day
+W|Keep licences and skills for watching live images valid
+W|Learn new tools and methods used in the trade
+K|Tasks completed to orders
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=0310-015|EXE|DEFE|0210-006;0210-005|0310-011;0310-001;0310-006;0310-012|0310-016
+O|To serve in an international force that protects civilians and monitor peace, to the agreed standard, quantity and time.
+D|Patrol agreed zones and observation posts
+D|Report ceasefire breaches and threats to civilians
+D|Escort aid convoys and work with local communities
+D|Read maps
+D|Operate radio equipment
+D|Write routine reports
+S|Report injuries, near misses and unsafe conditions linked to live weapons, blast, fatigue and hostile action
+S|Apply weapon, vehicle and range safety rules at all times
+S|Check tools, workplace and protective equipment before escorting aid convoys
+Q|Ask for clear instructions when standing orders, drills and equipment inspections are missing or unclear
+Q|Reach the training standard and keep it by regular drills
+Q|Take pride in right-first-time results when patroling agreed zones and observation posts
+V|Meet the daily target: tasks completed to orders
+V|Prepare tools and materials early so that reporting ceasefire breaches and threats to civilians starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use ammunition, fuel and issued kit with care and account for what is used
+C|Look after issued kit, fuel and ammunition
+C|Avoid damage and rework when escorting aid convoys
+E|Help to prevent repeated drills and equipment not ready
+E|Review each exercise and use the lessons in the next
+E|Keep the workplace sorted, clean and ready for escorting aid convoys
+P|Work well with fellow soldiers, commanders and civilians nearby
+P|Support comrades and keep discipline under strain
+P|Help colleagues with patroling agreed zones and observation posts when their load is high
+N|Limit environmental impact, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort, store and dispose of waste as instructed after escorting aid convoys
+G|Follow work instructions, site rules and the law that applies to the work
+G|Obey lawful orders and the law of armed conflict
+G|Record escorting aid convoys truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for reporting ceasefire breaches and threats to civilians valid
+K|Tasks completed to orders
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to patroling agreed zones and observation posts
+=0310-016|TRN|DEFE|0210-006;0210-005|~Fellow trainees and interns in the same field|~No direct reports
+O|To learn drill, weapons safety and field skills in basic training, building safe habits, sound skills and good judgement.
+D|Complete drill, fitness and weapons safety training
+D|Learn field skills, first aid and orders
+D|Keep kit, barracks and training records in order
+S|Work only beside a mentor until signed off, and learn the risks of live weapons, blast, fatigue and hostile action
+S|Apply weapon, vehicle and range safety rules at all times
+S|Stop and ask before keeping kit, barracks and training records in order if a step is not clear or not safe
+Q|Learn the required standard: standing orders, drills and equipment inspections
+Q|Compare own results in learning field skills, first aid and orders with those of an experienced colleague
+Q|Have own work checked, note each correction and repeat the task until it is right
+V|Build speed in completing drill, fitness and weapons safety training only after the method is correct
+V|Complete assigned tasks and logbook pages by the agreed date
+V|Tell the mentor early when a task will be late
+C|Learn what drives cost in the work: ammunition, fuel and issued kit
+C|Ask before using costly items when learning field skills, first aid and orders
+C|Avoid waste of training material, tools and time
+E|Learn why repeated drills and equipment not ready happens and how the team prevents it
+E|Review each exercise and use the lessons in the next
+E|Look for a simpler or safer way to do the task and discuss it with the mentor
+P|Learn how the role serves fellow soldiers, commanders and civilians nearby
+P|Give honest feedback on the training and support other learners
+P|Take part in the team, ask questions and respect the experience of others
+N|Learn how the work affects the environment, with attention to spent casings, field waste and fuel leaks
+N|Protect civilians, heritage and nature in training and operations
+N|Sort waste and switch off what is not in use
+G|Protect confidential information seen during the placement
+G|Obey lawful orders and the law of armed conflict
+G|Keep the training record complete, honest and signed
+W|Prepare for the next step: a permanent role in the same field
+W|Learn learning field skills, first aid and orders, keeping kit, barracks and training records in order and completing drill, fitness and weapons safety training step by step
+K|Tasks completed to orders
+K|Training stages passed on schedule
+K|Mentor rating of skill, safety and conduct

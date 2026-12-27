@@ -1,0 +1,306 @@
+=4110-001|CLR|ADMI|3341-005;3341-007|3343-001;4120-001;4415-001;4416-002|4110-003
+O|To be responsible for performing clerical and administrative duties in an office setting and support of business operations within a department, keeping records complete, secure and easy to trace.
+D|Classify incoming correspondence, select priority mails and packages, and distribute them in the different departments of the company
+D|Prepare correspondence for customers
+D|Perform office routine activities
+D|Facilitate access to information
+D|Use office systems
+D|Manage the booking schedule for conferences and meetings of internal or external nature
+D|Align form and content to make sure they fit together
+S|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail
+S|Keep the workplace free of posture, fire and trip hazards, and report what cannot be corrected at once
+S|Report faulty sockets, blocked exits and poor lighting
+Q|Check entries and documents against accuracy, office procedure and completeness before release
+Q|Proofread names, dates and figures before sending
+Q|Keep a consistent format and complete information when performing office routine activities
+V|Administer delivered packages and ensure that they reach their destination on time
+V|Distribute mail correspondence, newspapers, packages and private messages to customers
+V|Provide processed documents, records and enquiries by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in using office systems
+C|Keep track of stationery, postage and clerk hours
+C|Order supplies against real use and compare prices
+C|Check amounts, quantities and approvals before preparing correspondence for customers
+E|Reduce missing papers and repeated entry
+E|Keep shared folders, forms and calendars simple and current
+E|Use templates, shortcuts and system functions when using office systems
+P|Serve staff, visitors and suppliers politely and promptly
+P|Answer requests politely, even when the answer is no
+P|Keep colleagues informed so that nobody has to ask twice about preparing correspondence for customers
+N|Support greener working habits, with attention to paper, toner and office power
+N|Reduce printing and reuse office supplies
+N|Choose digital records where the rules allow it
+G|Sort correspondence and attach previous records or files of correspondence with incoming mails
+G|Put together documents coming from the photocopier, the mail, or the daily operations of businesses
+G|Follow approval limits and report irregularities in organising facilities for office personnel
+G|Lock away confidential papers and screens when leaving the desk
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and performing office routine activities current
+W|Keep knowledge current in information confidentiality and company policies
+K|Items processed the same day
+K|Backlog at the end of the day
+K|Response time to staff, visitors and suppliers
+=4110-002|CLR|ADMI|3341-005;3341-007|4110-001;3343-003;3343-001;4311-003|4110-003
+O|To ensure an effective membership administration, documentation and communication, so that decisions rest on correct information.
+D|Complete membership administration
+D|Ensure good service for all members by monitoring the mail box on a regular basis, by resolving membership issues that arise and by advising members on benefits and renewals
+D|Manage problems, protestations and disputes on the job
+D|Create flyers such as recruitment flyers in order to recruit people or publicity flyers in order to contribute to the development of publicity campaigns
+D|Add and update membership information and analyze and report on statistical membership information
+D|Oversee that members pay their fees and that they get information about union or organisation activities
+D|Perform office routine activities
+S|Keep the workplace free of posture, fire and trip hazards, and report what cannot be corrected at once
+S|Report faulty sockets, blocked exits and poor lighting
+S|Set up desk, screen and seating to prevent strain while managing members
+Q|Check entries and documents against accuracy, office procedure and completeness before release
+Q|Proofread names, dates and figures before sending
+Q|Keep a consistent format and complete information when handling complaints
+V|Provide processed documents, records and enquiries by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in managing membership database
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of stationery, postage and clerk hours
+C|Order supplies against real use and compare prices
+C|Check amounts, quantities and approvals before handling complaints
+E|Reduce missing papers and repeated entry
+E|Keep shared folders, forms and calendars simple and current
+E|Use templates, shortcuts and system functions when managing members
+P|Carry out assessment and recruitment of members
+P|Develop professional network
+P|Serve staff, visitors and suppliers politely and promptly
+P|Answer requests politely, even when the answer is no
+N|Support greener working habits, with attention to paper, toner and office power
+N|Reduce printing and reuse office supplies
+N|Choose digital records where the rules allow it
+G|Keep files traceable, complete and within retention rules
+G|Lock away confidential papers and screens when leaving the desk
+G|Follow approval limits and report irregularities in providing membership service
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and writing leaflets current
+W|Keep knowledge current in sales strategies and customer service
+K|Items processed the same day
+K|Backlog at the end of the day
+K|Response time to staff, visitors and suppliers
+=4110-003|TRN|ADMI|3341-005;3341-007|~Fellow trainees and interns in the same field|~No direct reports
+O|To learn office routines and customer service, under guidance, until the work can be done without help.
+D|Help at reception, filing and data entry
+D|Learn office systems and confidentiality
+D|Prepare simple letters and lists
+S|Work only beside a mentor until signed off, and learn the risks of posture, fire and trip hazards
+S|Report faulty sockets, blocked exits and poor lighting
+S|Stop and ask before preparing simple letters and lists if a step is not clear or not safe
+Q|Learn the required standard: accuracy, office procedure and completeness
+Q|Compare own results in learning office systems and confidentiality with those of an experienced colleague
+Q|Have own work checked, note each correction and repeat the task until it is right
+V|Build speed in helping at reception, filing and data entry only after the method is correct
+V|Complete assigned tasks and logbook pages by the agreed date
+V|Tell the mentor early when a task will be late
+C|Learn what drives cost in the work: stationery, postage and clerk hours
+C|Order supplies against real use and compare prices
+C|Ask before using costly items when preparing simple letters and lists
+E|Learn why missing papers and repeated entry happens and how the team prevents it
+E|Look for a simpler or safer way to do the task and discuss it with the mentor
+E|Keep tools, notes and workplace in order to save time
+P|Learn how the role serves staff, visitors and suppliers
+P|Answer requests politely, even when the answer is no
+P|Give honest feedback on the training and support other learners
+N|Learn how the work affects the environment, with attention to paper, toner and office power
+N|Sort waste and switch off what is not in use
+G|Protect confidential information seen during the placement
+G|Keep the training record complete, honest and signed
+G|Follow site rules and the code of conduct
+W|Learn preparing simple letters and lists, helping at reception, filing and data entry and learning office systems and confidentiality step by step
+W|Meet the mentor each week to review progress and gaps
+K|Items processed the same day
+K|Training stages passed on schedule
+K|Mentor rating of skill, safety and conduct
+=4120-001|CLR|ADMI|3341-005;3341-007|3343-001;4110-001;3343-010;3512-005|~No direct reports, guides new clerks and temporary staff
+O|To perform a variety of administrative tasks to help keep an organisation run smoothly, so that managers, visitors and colleagues get accurate and timely service.
+D|Maintain an effective internal communication system among employees and department managers
+D|Prepare, compile, and write mails with the adequate information and an appropriate language to make internal or external communications
+D|Use the standard programs contained in Microsoft Office
+D|Disseminate internal communications using the different communication channels that a company has at its disposal
+D|Fill out forms of a different nature with accurate information, legible calligraphy, and within a timely manner
+D|Use computer software applications for composition, editing, formatting, and printing of any sort of written material
+D|Process instructions, usually oral ones, provided by managers and directives on actions required to be made
+S|Handle mail considering data protection issues, health and safety requirements, and specifications of different kinds of mail
+S|Keep the workplace free of posture, eye strain and confidential papers, and report what cannot be corrected at once
+S|Report faulty sockets, blocked exits and poor lighting
+Q|Check entries and documents against format, spelling and correct distribution before release
+Q|Proofread names, dates and figures before sending
+Q|Keep a consistent format and complete information when maintaining internal communication systems
+V|Communicate schedules to the people concerned
+V|Provide letters, minutes, diaries and files by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in using microsoft office
+C|Keep track of stationery, courier and overtime
+C|Order supplies against real use and compare prices
+C|Check amounts, quantities and approvals before using word processing software
+E|Reduce retyping and double bookings
+E|Keep shared folders, forms and calendars simple and current
+E|Use templates, shortcuts and system functions when using microsoft office
+P|Keep an overview of the employees's vacations, sick leaves and absences, register these in the agenda and file the necessary documents and certificates
+P|Serve managers, visitors and colleagues politely and promptly
+P|Answer requests politely, even when the answer is no
+N|Support greener working habits, with attention to paper and printing
+N|Reduce printing and reuse office supplies
+N|Print, travel and order supplies only when needed
+G|Organise and classify records of prepared reports and correspondence related to the performed work and progress records of tasks
+G|Manage various data formats and files by naming, publishing, transforming and sharing files and documents and transforming file formats
+G|Protect personal and confidential information
+G|Lock away confidential papers and screens when leaving the desk
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and using word processing software current
+W|Keep knowledge current in company policies
+K|Letters and minutes issued on time
+K|Records found complete at audit
+K|Errors found after release
+=4131-001|CLR|ADMI|3341-005;3341-007|4131-002;3343-012;4132-001;4416-002|~No direct reports, guides new clerks and temporary staff
+O|To operate computers to type and revise documents and compile material to be typed, such as correspondence, reports, statistical tables, forms, and audios, so that authors, secretaries and managers get accurate and timely service.
+D|Analyse, understand, and read handwritten texts with different writing styles
+D|Type documents and written content in general avoiding any grammatical or spelling errors
+D|Align form and content to make sure they fit together
+D|Give instructions to typists about the addressees, the appropriate format, the number of copies required, etc. for them to type the final documents
+D|Use free typing techniques
+D|Use glossaries and dictionaries to search for the meaning, the spelling, and synonyms of words
+D|Prepare, compile, and write mails with the adequate information and an appropriate language to make internal or external communications
+S|Keep the workplace free of repetitive strain and eye strain, and report what cannot be corrected at once
+S|Report faulty sockets, blocked exits and poor lighting
+S|Set up desk, screen and seating to prevent strain while typing error-free documents
+Q|Check entries and documents against source document, layout and spelling before release
+Q|Proofread names, dates and figures before sending
+Q|Keep a consistent format and complete information when using free typing techniques
+V|Provide typed letters, reports and transcripts by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in decoding handwritten texts
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of paper, ink and typing hours
+C|Order supplies against real use and compare prices
+C|Check amounts, quantities and approvals before using free typing techniques
+E|Reduce unclear drafts and retyping
+E|Keep shared folders, forms and calendars simple and current
+E|Use templates, shortcuts and system functions when typing error-free documents
+P|Serve authors, secretaries and managers politely and promptly
+P|Answer requests politely, even when the answer is no
+P|Keep colleagues informed so that nobody has to ask twice about using free typing techniques
+N|Support greener working habits, with attention to paper and energy
+N|Reduce printing and reuse office supplies
+N|Choose digital records where the rules allow it
+G|Revise and formulate questions in regards to documents in general
+G|Keep files traceable, complete and within retention rules
+G|Lock away confidential papers and screens when leaving the desk
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and using dictionaries current
+W|Keep knowledge current in transcription methods and company policies
+K|Pages typed without error
+K|Records found complete at audit
+K|Errors found after release
+=4131-002|CLR|ADMI|3341-005;3341-007|4131-001;4120-001;4416-002;3512-005|~No direct reports, guides new clerks and temporary staff
+O|To type documents from recordings or draft, keeping records complete, secure and easy to trace.
+D|Type recordings and drafts
+D|Check names, numbers and layout
+D|Keep recordings confidential
+D|Type error-free documents
+D|Draft corporate emails
+D|Apply grammar and spelling rules
+S|Keep the workplace free of repetitive strain and eye strain, and report what cannot be corrected at once
+S|Report faulty sockets, blocked exits and poor lighting
+S|Set up desk, screen and seating to prevent strain while keeping recordings confidential
+Q|Check entries and documents against source document, layout and spelling before release
+Q|Proofread names, dates and figures before sending
+Q|Keep a consistent format and complete information when keeping recordings confidential
+V|Provide typed letters, reports and transcripts by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in checking names, numbers and layout
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of paper, ink and typing hours
+C|Order supplies against real use and compare prices
+C|Check amounts, quantities and approvals before keeping recordings confidential
+E|Reduce unclear drafts and retyping
+E|Keep shared folders, forms and calendars simple and current
+E|Use templates, shortcuts and system functions when keeping recordings confidential
+P|Serve authors, secretaries and managers politely and promptly
+P|Answer requests politely, even when the answer is no
+P|Keep colleagues informed so that nobody has to ask twice about keeping recordings confidential
+N|Support greener working habits, with attention to paper and energy
+N|Reduce printing and reuse office supplies
+N|Print, travel and order supplies only when needed
+G|Keep files traceable, complete and within retention rules
+G|Lock away confidential papers and screens when leaving the desk
+G|Follow approval limits and report irregularities in keeping recordings confidential
+W|Learn the work of a colleague to give cover
+W|Keep skills in office systems and checking names, numbers and layout current
+K|Pages typed without error
+K|Backlog at the end of the day
+K|Response time to authors, secretaries and managers
+=4132-001|CLR|ADMI|3341-005;3341-007|4132-002;4131-001;4415-002;4311-003|~No direct reports, guides new clerks and temporary staff
+O|To update, maintain and retrieve information held on computer systems, so that decisions rest on correct information.
+D|Maintain data entry requirements
+D|Reduce data to their accurate core form in order to achieve such results as minimisation of dependency, elimination of redundancy, increase of consistency
+D|Detect and correct corrupt records from data sets, ensure that the data become and remain structured according to guidelines
+D|Apply quality analysis, validation and verification techniques on data to check data quality integrity
+D|Enter, check and process data with the right system
+D|Use computer software applications for composition, editing, formatting, and printing of any sort of written material
+D|Use databases
+S|Keep the workplace free of repetitive strain and exposure to disturbing content, and report what cannot be corrected at once
+S|Report faulty sockets, blocked exits and poor lighting
+S|Set up desk, screen and seating to prevent strain while processing data
+Q|Check entries and documents against source documents, coding rules and sample checks before release
+Q|Proofread names, dates and figures before sending
+Q|Keep a consistent format and complete information when normalising data
+V|Provide complete and accurate data records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in implementing data quality processes
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of entry hours and correction work
+C|Order supplies against real use and compare prices
+C|Check amounts, quantities and approvals before normalising data
+E|Use models and techniques for statistical analysis and ICT tools to analyse data, uncover correlations and forecast trends
+E|Reduce missing fields and duplicate entry
+E|Keep shared folders, forms and calendars simple and current
+P|Serve data owners, analysts and supervisors politely and promptly
+P|Answer requests politely, even when the answer is no
+P|Keep colleagues informed so that nobody has to ask twice about maintaining data entry requirements
+N|Support greener working habits, with attention to paper forms and digital capture
+N|Reduce printing and reuse office supplies
+N|Print, travel and order supplies only when needed
+G|Implement policies, methods and regulations for data and information security in order to respect confidentiality, integrity and availability principles
+G|Protect personal and confidential information
+G|Lock away confidential papers and screens when leaving the desk
+W|Keep skills in office systems and maintaining data entry requirements current
+W|Ask for training when rules or systems change
+W|Keep knowledge current in documentation types, database and query languages
+K|Records entered per hour with few errors
+K|Errors found after release
+K|Backlog at the end of the day
+=4132-002|CLR|ADMI|3341-005;3341-007|4132-001;4131-001;4311-003;4416-002|~No direct reports, guides new clerks and temporary staff
+O|To label or check data and content by set rules, keeping records complete, secure and easy to trace.
+D|Label images, text or sound by set rules
+D|Check samples of other annotators
+D|Report unclear cases and rule gaps
+D|Enter, check and process data with the right system
+D|Perform data cleansing
+D|Apply statistical analysis techniques
+S|Keep the workplace free of repetitive strain and exposure to disturbing content, and report what cannot be corrected at once
+S|Report faulty sockets, blocked exits and poor lighting
+S|Set up desk, screen and seating to prevent strain while checking samples of other annotators
+Q|Check entries and documents against source documents, coding rules and sample checks before release
+Q|Proofread names, dates and figures before sending
+Q|Keep a consistent format and complete information when checking samples of other annotators
+V|Provide complete and accurate data records by the agreed cut-off time
+V|Warn the supervisor early when volumes exceed what can be processed in labelling images, text or sound by set rules
+V|Sort work by urgency each day and clear the backlog
+C|Keep track of entry hours and correction work
+C|Order supplies against real use and compare prices
+C|Check amounts, quantities and approvals before checking samples of other annotators
+E|Reduce missing fields and duplicate entry
+E|Keep shared folders, forms and calendars simple and current
+E|Use templates, shortcuts and system functions when checking samples of other annotators
+P|Serve data owners, analysts and supervisors politely and promptly
+P|Answer requests politely, even when the answer is no
+P|Keep colleagues informed so that nobody has to ask twice about checking samples of other annotators
+N|Support greener working habits, with attention to paper forms and digital capture
+N|Reduce printing and reuse office supplies
+N|Choose digital records where the rules allow it
+G|Protect personal and confidential information
+G|Lock away confidential papers and screens when leaving the desk
+G|Follow approval limits and report irregularities in checking samples of other annotators
+W|Ask for training when rules or systems change
+W|Keep skills in office systems and labelling images, text or sound by set rules current
+K|Records entered per hour with few errors
+K|Records found complete at audit
+K|Errors found after release

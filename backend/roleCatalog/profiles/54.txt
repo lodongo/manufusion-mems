@@ -1,0 +1,1458 @@
+=5411-001|EXE|SAFE|~Station officer;1349-007|5411-002;5411-003;5411-005;3115-029|5411-006
+O|To take responsibility for emergency response in case of a fire outbreak or other hazardous situations, right the first time, with little waste and no harm to people.
+D|Manage situations in which decision making under time pressure is essential to save lives
+D|Understand and apply various methods of firefighting and various types and classes of fire extinguishing equipment
+D|Extinguish fires
+D|Implement fire safety management plans
+D|Apply first response
+D|Work as a team in a hazardous environment
+S|Evacuate a person from a dangerous building or situation for protection purposes, ensuring the victim reaches safety and is able to receive medical care if necessary
+S|Assist in fighting natural and civic disasters, such as forest fires, floods and road accidents
+S|Control the risks of smoke, heat, collapse and explosion before and during the work
+S|Prefer removal of a hazard to reliance on protective equipment
+Q|Check own work against operating procedures, drills and equipment checks
+Q|Verify on site that closed actions really work
+Q|Take pride in right-first-time results when applying first response
+V|Meet the daily target: response time and fires contained
+V|Prepare tools and materials early so that working as a team in a hazardous environment starts on time
+V|Deliver rescues, controlled fires and prevention visits in the quantity and at the time agreed
+C|Use water, foam, equipment and fuel with care and account for what is used
+C|Show the cost of incidents avoided and of controls proposed
+C|Ask for the right quantity, not more, before applying first response
+E|Help to prevent slow turnout and blocked hydrants
+E|Focus inspections on the highest risks and repeated causes
+E|Keep the workplace sorted, clean and ready for managing emergency care situations
+P|Work well with the public, ambulance crews and building owners
+P|Involve workers in finding hazards and choosing controls
+P|Help new colleagues to learn implementing fire safety management plans
+N|Limit environmental impact, with attention to foam run-off, smoke and polluted water
+N|Prevent pollution at the source and be ready for spills
+N|Sort, store and dispose of waste as instructed after managing emergency care situations
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Report notifiable events to the authority on time
+G|Carry the licences, permits or certificates required for applying first response
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for working as a team in a hazardous environment valid
+W|Keep knowledge current in fire prevention procedures, fire-fighting systems and fire safety regulations
+K|Response time and fires contained
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=5411-002|EXE|SAFE|~Station officer;1349-007|5411-001;5411-003;5411-005;2423-003|5411-006
+O|To take responsibility for emergency response in case of a fire outbreak or other hazardous situations in industrial areas or facilities, keeping people safe and the next step of the work supplied.
+D|Take the appropriate measures to prevent fires from spreading
+D|Assist people in contaminated areas
+D|Manage situations in which decision making under time pressure is essential to save lives
+D|Understand and apply various methods of firefighting and various types and classes of fire extinguishing equipment
+D|Extinguish fires
+D|Organise emergency procedures, practices and actions that should be performed to safely leave a building in case of fire
+D|Monitor chemical process condition
+S|Implement fire safety management plans
+S|Report injuries, near misses and unsafe conditions linked to smoke, heat, collapse and explosion
+S|Prefer removal of a hazard to reliance on protective equipment
+Q|Determine the influence of economical, political and cultural risk factors and additional issues
+Q|Ask for clear instructions when operating procedures, drills and equipment checks are missing or unclear
+Q|Verify on site that closed actions really work
+V|Meet the daily target: response time and fires contained
+V|Prepare tools and materials early so that managing emergency care situations starts on time
+V|Deliver rescues, controlled fires and prevention visits in the quantity and at the time agreed
+C|Use water, foam, equipment and fuel with care and account for what is used
+C|Show the cost of incidents avoided and of controls proposed
+C|Ask for the right quantity, not more, before assisting people in contaminated areas
+E|Help to prevent slow turnout and blocked hydrants
+E|Focus inspections on the highest risks and repeated causes
+E|Suggest small improvements to extinguishing fires and try them with the team
+P|Work well with the public, ambulance crews and building owners
+P|Involve workers in finding hazards and choosing controls
+P|Help colleagues with assisting people in contaminated areas when their load is high
+N|Limit environmental impact, with attention to foam run-off, smoke and polluted water
+N|Prevent pollution at the source and be ready for spills
+N|Sort, store and dispose of waste as instructed after using different types of fire extinguishers
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Report notifiable events to the authority on time
+G|Carry the licences, permits or certificates required for assisting people in contaminated areas
+W|Keep licences and skills for assisting people in contaminated areas valid
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep knowledge current in industrial tools, fire prevention procedures and industrial engineering
+K|Response time and fires contained
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=5411-003|EXE|SAFE|~Station officer;1349-007|5411-001;5411-002;5411-005;2423-003|5411-006
+O|To take responsibility for emergency response in case of a fire outbreak or other hazardous situations in marine environments, to the agreed standard, quantity and time.
+D|Operate marine machinery systems
+D|Operate on board marine communication systems
+D|Manage situations in which decision making under time pressure is essential to save lives
+D|Understand and apply various methods of firefighting and various types and classes of fire extinguishing equipment
+D|Work as a team in a hazardous environment
+D|Extinguish fires
+D|Ensure that security requirements for vessels are met according to legal norms
+S|Investigate maritime accidents
+S|Implement fire safety management plans
+S|Control the risks of smoke, heat, collapse and explosion before and during the work
+S|Prefer removal of a hazard to reliance on protective equipment
+Q|Ask for clear instructions when operating procedures, drills and equipment checks are missing or unclear
+Q|Verify on site that closed actions really work
+Q|Follow the approved method when using different types of fire extinguishers, and report any deviation
+V|Meet the daily target: response time and fires contained
+V|Prepare tools and materials early so that working as a team in a hazardous environment starts on time
+V|Deliver rescues, controlled fires and prevention visits in the quantity and at the time agreed
+C|Use water, foam, equipment and fuel with care and account for what is used
+C|Show the cost of incidents avoided and of controls proposed
+C|Ask for the right quantity, not more, before extinguishing fires
+E|Help to prevent slow turnout and blocked hydrants
+E|Focus inspections on the highest risks and repeated causes
+E|Suggest small improvements to operating marine communication systems and try them with the team
+P|Work well with the public, ambulance crews and building owners
+P|Involve workers in finding hazards and choosing controls
+P|Help new colleagues to learn using different types of fire extinguishers
+N|Conduct inspections and take measures in order to prevent or mitigate marine pollution
+N|Limit environmental impact, with attention to foam run-off, smoke and polluted water
+N|Prevent pollution at the source and be ready for spills
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Report notifiable events to the authority on time
+G|Carry the licences, permits or certificates required for using different types of fire extinguishers
+W|Keep licences and skills for using different types of fire extinguishers valid
+W|Show new skills on the job and have them signed off
+W|Keep knowledge current in navy operations, fire prevention procedures and fire-fighting systems
+K|Response time and fires contained
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=5411-004|EXE|SAFE|~Station officer;1349-027|5411-002;5411-001;5411-003;3115-029|5411-006
+O|To coordinate mine rescue operations and need to be trained to work underground, to the agreed standard, quantity and time.
+D|Provide training and development in first aid, fire rescue and emergency situations for employees on the site
+D|Provide advice in first aid, fire rescue and emergency situations for employees on the site
+D|Check and maintain stocks of ambulance room supplies to ensure the effective provision of emergency services
+D|Conduct investigation of mining accidents
+D|Verify incident information, complete reporting requirements and report to management and relevant site personnel, in order to enable follow-up and future prevention
+D|React to mining emergencies
+D|Deal with pressure from unexpected circumstances
+S|React quickly in case of emergency and set planned emergency procedures in motion
+S|Implement safety programmes to comply with national laws and legislation
+S|Control the risks of smoke, heat, collapse and explosion before and during the work
+S|Prefer removal of a hazard to reliance on protective equipment
+Q|Check own work against operating procedures, drills and equipment checks
+Q|Verify on site that closed actions really work
+Q|Take pride in right-first-time results when providing emergency training
+V|Deliver rescues, controlled fires and prevention visits in the quantity and at the time agreed
+V|Prepare tools and materials early so that providing emergency advice starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use water, foam, equipment and fuel with care and account for what is used
+C|Show the cost of incidents avoided and of controls proposed
+C|Avoid damage and rework when reacting to mining emergencies
+E|Help to prevent slow turnout and blocked hydrants
+E|Focus inspections on the highest risks and repeated causes
+E|Keep the workplace sorted, clean and ready for maintaining ambulance room stock
+P|Work well with the public, ambulance crews and building owners
+P|Involve workers in finding hazards and choosing controls
+P|Help colleagues with providing emergency training when their load is high
+N|Limit environmental impact, with attention to foam run-off, smoke and polluted water
+N|Prevent pollution at the source and be ready for spills
+N|Sort, store and dispose of waste as instructed after maintaining ambulance room stock
+G|Fill in an incident report after an accident has happened at the company or facility, such as an unusual event which caused an occupational injury to a worker
+G|Record investigating mine accidents truthfully, completely and on the same day
+G|Report notifiable events to the authority on time
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for providing emergency training valid
+W|Keep knowledge current in electricity
+K|Response time and fires contained
+K|Rework, damage or complaints linked to providing emergency advice
+K|Attendance and support to the team
+=5411-005|EXE|SAFE|~Station officer;1349-007|5411-001;5411-002;5411-003;3122-012|5411-006
+O|To assist firefighting operations by controlling the pumps which supply water and other substances for extinguishing fires, to the agreed standard, quantity and time.
+D|Control and operate the pumps of a firetruck or water supply to ensure the firehose is supplied with the right substances under the appropriate hydraulic pressure
+D|Keep firefighting vehicles ready for use at any time
+D|Understand the operation of fire extinguishing equipment and fire extinguishing techniques
+D|Operate hydraulic pumps
+D|Understand and apply various methods of firefighting and various types and classes of fire extinguishing equipment
+D|Extinguish fires
+D|Perform routine maintenance and repairs on systems which use pressurised fluids to provide power to machines and equipment
+S|Manage situations in which decision making under time pressure is essential to save lives
+S|Work as a team in a hazardous environment
+S|Control the risks of smoke, heat, collapse and explosion before and during the work
+S|Prefer removal of a hazard to reliance on protective equipment
+Q|Check own work against operating procedures, drills and equipment checks
+Q|Verify on site that closed actions really work
+Q|Take pride in right-first-time results when operating pumps for fire extinguishing
+V|Coordinate fire fighting
+V|Deliver rescues, controlled fires and prevention visits in the quantity and at the time agreed
+V|Prepare tools and materials early so that performing preventive maintenance on fire fighting vehicles starts on time
+C|Use water, foam, equipment and fuel with care and account for what is used
+C|Show the cost of incidents avoided and of controls proposed
+C|Ask for the right quantity, not more, before extinguishing fires
+E|Help to prevent slow turnout and blocked hydrants
+E|Focus inspections on the highest risks and repeated causes
+E|Suggest small improvements to operating fire extinguishers and try them with the team
+P|Work well with the public, ambulance crews and building owners
+P|Involve workers in finding hazards and choosing controls
+P|Help colleagues with extinguishing fires when their load is high
+N|Limit environmental impact, with attention to foam run-off, smoke and polluted water
+N|Prevent pollution at the source and be ready for spills
+N|Sort, store and dispose of waste as instructed after performing preventive maintenance on fire fighting vehicles
+G|Respect private and confidential matters seen at work
+G|Report notifiable events to the authority on time
+G|Record using different types of fire extinguishers truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for operating pumps for fire extinguishing valid
+W|Keep knowledge current in hydraulic fluid, fire prevention procedures and fire-fighting systems
+K|Response time and fires contained
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to operating fire extinguishers
+=5411-006|TRN|SECU|~Station officer;1349-027|5412-004|~No direct reports
+O|To learn fire-fighting and rescue, and prepare for a permanent role in the field.
+D|Complete hose, ladder and breathing drills
+D|Learn building risks and hydrants
+D|Pass fitness and first aid tests
+S|Work only beside a mentor until signed off, and learn the risks of smoke, heat, collapse and explosion
+S|Stop and ask before passing fitness and first aid tests if a step is not clear or not safe
+S|Wear the protective equipment shown at induction and report every near miss
+Q|Learn the required standard: operating procedures, drills and equipment checks
+Q|Write clear, factual and timely incident reports
+Q|Compare own results in completing hose, ladder and breathing drills with those of an experienced colleague
+V|Complete assigned tasks and logbook pages by the agreed date
+V|Build speed in passing fitness and first aid tests only after the method is correct
+V|Tell the mentor early when a task will be late
+C|Learn what drives cost in the work: water, foam, equipment and fuel
+C|Protect vehicles, radios and equipment from loss and damage
+C|Ask before using costly items when completing hose, ladder and breathing drills
+E|Learn why slow turnout and blocked hydrants happens and how the team prevents it
+E|Place people where incidents are most likely
+E|Keep tools, notes and workplace in order to save time
+P|Learn how the role serves the public, ambulance crews and building owners
+P|Use calm words first and treat all people with dignity
+P|Give honest feedback on the training and support other learners
+N|Learn how the work affects the environment, with attention to foam run-off, smoke and polluted water
+N|Sort waste and switch off what is not in use
+G|Protect confidential information seen during the placement
+G|Follow site rules and the code of conduct
+G|Keep the training record complete, honest and signed
+W|Prepare for the next step: a permanent role in the same field
+W|Learn learning building risks and hydrants, passing fitness and first aid tests and completing hose, ladder and breathing drills step by step
+K|Response time and fires contained
+K|Training stages passed on schedule
+K|Mentor rating of skill, safety and conduct
+=5412-001|EXE|SECU|~Station sergeant;1349-025|5412-002;5412-003;5413-002;3258-003|5412-004
+O|To use investigation methods to prevent crime, to pursue and apprehend criminals, and protect the public from violent and criminal activities, right the first time, with little waste and no harm to people.
+D|Give instructions to the public during situations where they behave in a manner which is not compliant with laws and regulations, or to guide them during abnormal situations
+D|Handle case evidence
+D|Keep back offenders and trespassers in a certain area
+D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
+D|Apply first response
+D|Patrol areas
+S|Control the risks of violence, traffic and weapons before and during the work
+S|Plan routes, backup and communication before entering danger
+S|Check tools, workplace and protective equipment before handling case evidence
+Q|Check own work against law, human rights and written statements
+Q|Write clear, factual and timely incident reports
+Q|Follow the approved method when applying first response, and report any deviation
+V|Deliver patrols, arrests and safer streets in the quantity and at the time agreed
+V|Prepare tools and materials early so that instructing public starts on time
+V|Meet the daily target: response time and offences dealt with
+C|Use vehicles, fuel and overtime with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when applying first response
+E|Help to prevent false calls and incomplete statements
+E|Place people where incidents are most likely
+E|Suggest small improvements to detaining offenders and try them with the team
+P|Work well with the public, investigators and courts
+P|Use calm words first and treat all people with dignity
+P|Help colleagues with patroling areas when their load is high
+N|Limit environmental impact, with attention to noise, dumping and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after handling case evidence
+G|Observe the principles according to which a person should only use so much force as is required to repel an attack
+G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
+G|Respect private and confidential matters seen at work
+G|Use force and search powers only within the law
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for patroling areas valid
+W|Keep knowledge current in first response, legal use-of-force and law enforcement
+K|Response time and offences dealt with
+K|Rework, damage or complaints linked to instructing public
+K|Attendance and support to the team
+=5412-002|EXE|SECU|~Station sergeant;1349-025|5412-001;5412-003;5419-008;3257-011|5412-004
+O|To keep public order and prevent crime, meeting the needs of customers and colleagues on time.
+D|Patrol the beat and answer calls
+D|Record statements and complaints
+D|Arrest suspects within the law
+D|Ensure law application
+D|Identify security threats
+D|Patrol areas
+S|Report injuries, near misses and unsafe conditions linked to violence, traffic and weapons
+S|Plan routes, backup and communication before entering danger
+S|Check tools, workplace and protective equipment before arresting suspects within the law
+Q|Check own work against law, human rights and written statements
+Q|Write clear, factual and timely incident reports
+Q|Follow the approved method when arresting suspects within the law, and report any deviation
+V|Meet the daily target: response time and offences dealt with
+V|Prepare tools and materials early so that recording statements and complaints starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use vehicles, fuel and overtime with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when arresting suspects within the law
+E|Help to prevent false calls and incomplete statements
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for arresting suspects within the law
+P|Work well with the public, investigators and courts
+P|Use calm words first and treat all people with dignity
+P|Help new colleagues to learn arresting suspects within the law
+N|Limit environmental impact, with attention to noise, dumping and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after arresting suspects within the law
+G|Follow work instructions, site rules and the law that applies to the work
+G|Use force and search powers only within the law
+G|Carry the licences, permits or certificates required for patroling the beat
+W|Train as a backup for a related task
+W|Keep licences and skills for recording statements and complaints valid
+K|Response time and offences dealt with
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=5412-003|EXE|SECU|~Station sergeant;1349-025|5412-001;5412-002;5419-013;3257-011|5412-004
+O|To control traffic and road offences, right the first time, with little waste and no harm to people.
+D|Direct traffic at junctions
+D|Check licences, speed and alcohol
+D|Record and measure crashes
+D|Identify security threats
+D|Ensure law application
+D|Regulate traffic
+S|Report injuries, near misses and unsafe conditions linked to violence, traffic and weapons
+S|Plan routes, backup and communication before entering danger
+S|Stop work and report at once when directing traffic at junctions cannot be done safely
+Q|Ask for clear instructions when law, human rights and written statements are missing or unclear
+Q|Write clear, factual and timely incident reports
+Q|Take pride in right-first-time results when checking licences, speed and alcohol
+V|Deliver patrols, arrests and safer streets in the quantity and at the time agreed
+V|Prepare tools and materials early so that recording and measuring crashes starts on time
+V|Meet the daily target: response time and offences dealt with
+C|Use vehicles, fuel and overtime with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Ask for the right quantity, not more, before checking licences, speed and alcohol
+E|Help to prevent false calls and incomplete statements
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for directing traffic at junctions
+P|Work well with the public, investigators and courts
+P|Use calm words first and treat all people with dignity
+P|Help new colleagues to learn directing traffic at junctions
+N|Limit environmental impact, with attention to noise, dumping and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after directing traffic at junctions
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Use force and search powers only within the law
+G|Record directing traffic at junctions truthfully, completely and on the same day
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for recording and measuring crashes valid
+K|Response time and offences dealt with
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=5412-004|TRN|SECU|~Station sergeant;1349-025|5411-006|~No direct reports
+O|To learn policing, law and use of force rules, and prepare for a permanent role in the field.
+D|Study law, evidence and human rights
+D|Practise patrol and arrest with a tutor
+D|Complete drill, firearms and fitness tests
+S|Work only beside a mentor until signed off, and learn the risks of violence, traffic and weapons
+S|Stop and ask before completing drill, firearms and fitness tests if a step is not clear or not safe
+S|Learn the exits, alarms and first aid points of every area entered
+Q|Learn the required standard: law, human rights and written statements
+Q|Write clear, factual and timely incident reports
+Q|Compare own results in studying law, evidence and human rights with those of an experienced colleague
+V|Build speed in practising patrol only after the method is correct
+V|Tell the mentor early when a task will be late
+V|Complete assigned tasks and logbook pages by the agreed date
+C|Learn what drives cost in the work: vehicles, fuel and overtime
+C|Ask before using costly items when completing drill, firearms and fitness tests
+C|Avoid waste of training material, tools and time
+E|Learn why false calls and incomplete statements happens and how the team prevents it
+E|Keep tools, notes and workplace in order to save time
+E|Look for a simpler or safer way to do the task and discuss it with the mentor
+P|Learn how the role serves the public, investigators and courts
+P|Use calm words first and treat all people with dignity
+P|Give honest feedback on the training and support other learners
+N|Learn how the work affects the environment, with attention to noise, dumping and vehicle fuel
+N|Sort waste and switch off what is not in use
+G|Follow site rules and the code of conduct
+G|Keep the training record complete, honest and signed
+G|Protect confidential information seen during the placement
+W|Follow the training plan and pass each stage assessment
+W|Learn practising patrol, completing drill, firearms and fitness tests and studying law, evidence and human rights step by step
+K|Response time and offences dealt with
+K|Training stages passed on schedule
+K|Mentor rating of skill, safety and conduct
+=5413-001|EXE|SECU|5414-010;1349-009|5413-002;5412-001;5414-001;4226-001|~No direct reports, guides helpers and new staff on the job
+O|To monitor and provide security to juvenile offenders, serving prisoners, health staff and visitors reliably and with respect.
+D|Oversee rehabilitation process
+D|Escort defendants
+D|Check the personal information of clients and make sure they are not on any blacklist or registered for any severe offences
+D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
+D|Restrain individuals
+D|Practice principles related to group behaviour, trends in society, and influence of societal dynamics
+S|Patrol areas
+S|Report injuries, near misses and unsafe conditions linked to assault, escape, fire and disease
+S|Plan routes, backup and communication before entering danger
+Q|Undertake safety inspections in areas of concern to identify and report potential hazards or security breaches
+Q|Ask for clear instructions when prison rules, humane treatment and logs are missing or unclear
+Q|Write clear, factual and timely incident reports
+V|Meet the daily target: counts correct and incidents prevented
+V|Prepare tools and materials early so that identifying security threats starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use overtime, meals and damage with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when escorting defendants
+E|Help to prevent slow movement and missed searches
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for restraining individuals
+P|Mentor individuals
+P|Work well with prisoners, health staff and visitors
+P|Use calm words first and treat all people with dignity
+N|Limit environmental impact, with attention to water, power and waste of the prison
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after identifying security threats
+G|Respect private and confidential matters seen at work
+G|Use force and search powers only within the law
+G|Record overseeing rehabilitation process truthfully, completely and on the same day
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for screening clients valid
+W|Keep knowledge current in correctional procedures, illegal substances and legal use-of-force
+K|Counts correct and incidents prevented
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=5413-002|EXE|SECU|5414-010;1349-026|5413-001;5414-001;5412-001;3258-003|~No direct reports, guides helpers and new staff on the job
+O|To supervise inmates in a correctional facility and ensure the security and peace-keeping in the facility, meeting the needs of customers and colleagues on time.
+D|See to the detainees' well-being
+D|Oversee rehabilitation process
+D|Escort defendants
+D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
+D|Restrain individuals
+D|Undertake safety inspections in areas of concern to identify and report potential hazards or security breaches
+S|Patrol areas
+S|Report injuries, near misses and unsafe conditions linked to assault, escape, fire and disease
+S|Plan routes, backup and communication before entering danger
+Q|Check own work against prison rules, humane treatment and logs
+Q|Write clear, factual and timely incident reports
+Q|Follow the approved method when undertaking inspections, and report any deviation
+V|Deliver secure custody and orderly days in the quantity and at the time agreed
+V|Prepare tools and materials early so that overseeing rehabilitation process starts on time
+V|Meet the daily target: counts correct and incidents prevented
+C|Use overtime, meals and damage with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Ask for the right quantity, not more, before seeing to the detainees' well-being
+E|Help to prevent slow movement and missed searches
+E|Place people where incidents are most likely
+E|Suggest small improvements to identifying security threats and try them with the team
+P|Work well with prisoners, health staff and visitors
+P|Use calm words first and treat all people with dignity
+P|Help new colleagues to learn undertaking inspections
+N|Limit environmental impact, with attention to water, power and waste of the prison
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after escorting defendants
+G|Observe the principles according to which a person should only use so much force as is required to repel an attack
+G|Comply with legal requirements when using different kinds of firearms and other types of weapons and their matching ammunition
+G|Carry the licences, permits or certificates required for restraining individuals
+G|Use force and search powers only within the law
+W|Keep licences and skills for undertaking inspections valid
+W|Learn new tools and methods used in the trade
+W|Keep knowledge current in correctional procedures, legal use-of-force and illegal substances
+K|Counts correct and incidents prevented
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to escorting defendants
+=5414-001|EXE|SECU|5414-010;1219-003|5414-002;5414-004;5414-006;3258-003|~No direct reports, guides helpers and new staff on the job
+O|To observe, detect irregularities and protect people, buildings and assets, with care for safety, quality and cost.
+D|Examine visitors by performing a body search, in order to detect weapons or illegal substances
+D|Deal with aggressive behaviour
+D|Monitor the operation of equipment used in surveillance and gathering of intelligence to ensure it functions properly and to gather the surveillance information detected by it
+D|Monitor and check individuals' bags or personal items in order to make sure the individuals present no threats and that their behaviour is legally compliant
+D|Ensure that proper and functional security systems are in place, including alarm systems, fire alarms, sprinklers and emergency exits
+D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
+D|Restrain individuals
+S|Identify terrorism threats
+S|Report injuries, near misses and unsafe conditions linked to assault, armed robbery, fire and night work
+S|Plan routes, backup and communication before entering danger
+Q|Ensure that all guests have valid tickets for the specific venue or show and report on irregularities
+Q|Carry out a route in order to verify if all the doors and windows are closed
+Q|Check own work against post orders, patrol records and access rules
+Q|Write clear, factual and timely incident reports
+V|Deliver protected people, property and cash in the quantity and at the time agreed
+V|Prepare tools and materials early so that identifying security threats starts on time
+V|Meet the daily target: patrols completed and incidents prevented
+C|Use overtime, equipment and losses prevented with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when performing security checks
+E|Help to prevent missed patrols and false alarms
+E|Place people where incidents are most likely
+E|Suggest small improvements to dealing with aggressive behaviour and try them with the team
+P|Respond quickly to security incidents and violations by calling the police and keep in touch with other relevant parties involved in the potential prosecution of the offender
+P|Work well with staff, visitors, clients and police
+P|Use calm words first and treat all people with dignity
+N|Limit environmental impact, with attention to lighting, dogs and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after identifying security threats
+G|Observe the principles according to which a person should only use so much force as is required to repel an attack
+G|Check an individuals' official documentation, such as driver's licenses and identification, to ensure compliance with legal regulations, and to identify and assess individuals
+G|Follow work instructions, site rules and the law that applies to the work
+G|Use force and search powers only within the law
+W|Train as a backup for a related task
+W|Keep licences and skills for performing security checks valid
+W|Keep knowledge current in security threats
+K|Patrols completed and incidents prevented
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=5414-002|EXE|SECU|5414-010;1219-003|5414-001;5414-006;5414-004;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To interact with passengers to ensure smooth transition between areas of the airport, compliant with safety regulations, serving staff, visitors, clients and police reliably and with respect.
+D|Monitor passenger flow through the screening checkpoint and facilitate the orderly and efficient processing of passengers
+D|Conduct airport inspections to achieve maximum safety
+D|Handle X-ray machines in order to screen suitcases or boxes
+D|Compose comprehensive reports on airport security incidents, such as the detaining od unruly travellers, confiscation of luggage items, or damaging of airport property
+D|Ensure compliance with airport security measures prior to the boarding of planes
+D|Examine visitors by performing a body search, in order to detect weapons or illegal substances
+D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
+S|Spot threats related to security at the airport and apply procedures to counteract them in a quick, safe, and efficient way
+S|Conduct frisk
+S|Control the risks of assault, armed robbery, fire and night work before and during the work
+S|Plan routes, backup and communication before entering danger
+Q|Monitor and check individuals' bags or personal items in order to make sure the individuals present no threats and that their behaviour is legally compliant
+Q|Ask for clear instructions when post orders, patrol records and access rules are missing or unclear
+Q|Write clear, factual and timely incident reports
+V|Deliver protected people, property and cash in the quantity and at the time agreed
+V|Prepare tools and materials early so that reporting airport security incidents starts on time
+V|Meet the daily target: patrols completed and incidents prevented
+C|Use overtime, equipment and losses prevented with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Ask for the right quantity, not more, before using X-ray machines
+E|Help to prevent missed patrols and false alarms
+E|Place people where incidents are most likely
+E|Suggest small improvements to performing body searches and try them with the team
+P|Work well with staff, visitors, clients and police
+P|Use calm words first and treat all people with dignity
+P|Help colleagues with using X-ray machines when their load is high
+N|Limit environmental impact, with attention to lighting, dogs and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after ensuring compliance with airport security measures
+G|Apply airport standards and regulations
+G|Carry the licences, permits or certificates required for conducting airport security screening
+G|Use force and search powers only within the law
+W|Train as a backup for a related task
+W|Keep licences and skills for using X-ray machines valid
+W|Keep knowledge current in airport safety regulations and illegal substances
+K|Patrols completed and incidents prevented
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=5414-003|EXE|SECU|5414-010;1219-003|5414-001;5414-011;5414-006;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To ensure the safe transportation of valuable items such as money between locations like stores and banks, keeping people safe and the next step of the work supplied.
+D|Manage secured transportation of cash or other valuable cargo, like securities, jewellery or important individuals
+D|Manage the appropriate and safe transportation of cash
+D|Gather goods to be transported and place them in a transportation vehicle
+D|Monitor security measures
+D|Administer delivered packages and ensure that they reach their destination on time
+D|Ensure that vehicle delivery documents are made up accurately and on time
+S|Handle safe unloading of goods from transportation vehicles
+S|Report injuries, near misses and unsafe conditions linked to assault, armed robbery, fire and night work
+S|Plan routes, backup and communication before entering danger
+Q|Check own work against post orders, patrol records and access rules
+Q|Write clear, factual and timely incident reports
+Q|Follow the approved method when managing cash transportation, and report any deviation
+V|Meet the daily target: patrols completed and incidents prevented
+V|Prepare tools and materials early so that monitoring security measures starts on time
+V|Deliver protected people, property and cash in the quantity and at the time agreed
+C|Use overtime, equipment and losses prevented with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Ask for the right quantity, not more, before loading cargo
+E|Help to prevent missed patrols and false alarms
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for handling delivered packages
+P|Respond quickly to security incidents and violations by calling the police and keep in touch with other relevant parties involved in the potential prosecution of the offender
+P|Work well with staff, visitors, clients and police
+P|Use calm words first and treat all people with dignity
+N|Limit environmental impact, with attention to lighting, dogs and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after monitoring security measures
+G|Observe the principles according to which a person should only use so much force as is required to repel an attack
+G|Respect private and confidential matters seen at work
+G|Use force and search powers only within the law
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for managing cash transportation valid
+W|Keep knowledge current in security threats
+K|Patrols completed and incidents prevented
+K|Rework, damage or complaints linked to loading cargo
+K|Attendance and support to the team
+=5414-004|EXE|SECU|5414-010;1219-003|5414-001;5414-002;5414-006;3258-003|~No direct reports, guides helpers and new staff on the job
+O|To offer protection to their clients against injury, attacks and harassment, with care for safety, quality and cost.
+D|Search premises for potential insecurities or risks
+D|Restrain individuals
+D|Examine visitors by performing a body search, in order to detect weapons or illegal substances
+D|Identify suspicious behaviour
+D|Keep clients safe who have extraordinary level of risk by organising and providing the relevant security
+D|Control crowd
+D|Keep back offenders and trespassers in a certain area
+S|React quickly, calmly, and safely to unexpected situations
+S|Report injuries, near misses and unsafe conditions linked to assault, armed robbery, fire and night work
+S|Plan routes, backup and communication before entering danger
+Q|Gather and check all relevant information on a person, company or other subject in the context of an investigation
+Q|Carry out a route in order to verify if all the doors and windows are closed
+Q|Check own work against post orders, patrol records and access rules
+Q|Write clear, factual and timely incident reports
+V|Meet the daily target: patrols completed and incidents prevented
+V|Prepare tools and materials early so that controlling crowd starts on time
+V|Deliver protected people, property and cash in the quantity and at the time agreed
+C|Use overtime, equipment and losses prevented with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when identifying suspicious behaviour
+E|Help to prevent missed patrols and false alarms
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for securing premises
+P|Respond quickly to security incidents and violations by calling the police and keep in touch with other relevant parties involved in the potential prosecution of the offender
+P|Work well with staff, visitors, clients and police
+P|Use calm words first and treat all people with dignity
+N|Limit environmental impact, with attention to lighting, dogs and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after controlling crowd
+G|Observe the principles according to which a person should only use so much force as is required to repel an attack
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Use force and search powers only within the law
+W|Keep licences and skills for performing body searches valid
+W|Train as a backup for a related task
+W|Keep knowledge current in body language, check methods and security threats
+K|Patrols completed and incidents prevented
+K|Attendance and support to the team
+K|Material and time used against the standard
+=5414-005|SUV|SECU|1219-003;1349-007|5414-010|5414-004;5414-001;5414-006;5419-005
+O|To ensure that the people entering public places such as bars, restaurants and concert venues are suitable and that they do not represent potential problems, leading a safe, skilled and motivated team.
+D|Ensure that all guests have valid tickets for the specific venue or show and report on irregularities
+D|Deal with aggressive behaviour
+D|Control crowd
+D|Check the personal information of clients and make sure they are not on any blacklist or registered for any severe offences
+D|Oversee guests access, ensuring that guest needs are addressed and security is maintained at all times
+D|Restrain individuals
+D|Keep back offenders and trespassers in a certain area
+S|React quickly, calmly, and safely to unexpected situations
+S|Practice vigilance
+S|Brief the team on assault, armed robbery, fire and night work before each shift or job
+S|Plan routes, backup and communication before entering danger
+Q|Monitor and check individuals' bags or personal items in order to make sure the individuals present no threats and that their behaviour is legally compliant
+Q|Verify the work of the team against post orders, patrol records and access rules
+Q|Write clear, factual and timely incident reports
+V|Follow patrols completed and incidents prevented during the shift and act on gaps the same day
+V|Agree priorities with planning and the next department before controlling crowd
+V|Assign people and work each day to deliver protected people, property and cash
+C|Control overtime, equipment and losses prevented for the shift or team
+C|Protect vehicles, radios and equipment from loss and damage
+C|Plan checking tickets at venue entry so that overtime and rush orders are the exception
+E|Lead the team in reducing missed patrols and false alarms
+E|Place people where incidents are most likely
+E|Keep standard work for screening clients current and visible
+P|Lead, coach and motivate the team in work with staff, visitors, clients and police
+P|Use calm words first and treat all people with dignity
+P|Recognize good work in checking tickets at venue entry and deal with poor performance early
+N|Make the team aware of environmental duties, with attention to lighting, dogs and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Check waste sorting, spill kits and resource use while screening clients
+G|Observe the principles according to which a person should only use so much force as is required to repel an attack
+G|Escalate breaches, fraud or harassment without delay
+G|Use force and search powers only within the law
+L|Turn department goals into daily targets for protected people, property and cash
+L|Spot risks to the plan early and agree a fallback
+L|Stay informed on illegal substances and fire safety regulations
+K|Patrols completed and incidents prevented
+K|Overtime and material use against the standard
+K|Injuries and overdue safety actions in the team
+=5414-006|EXE|SECU|5414-010;1219-003|5414-001;5414-002;5414-004;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To control the access and exit to buildings, warehouses or other type of property to prevent unauthorized presence and unwanted incidents, meeting the needs of customers and colleagues on time.
+D|Use control panels to steer mechanisms, like automatic gates or machines
+D|Monitor human flow through the screening checkpoint and facilitate the orderly and efficient processing of people
+D|Oversee guests access, ensuring that guest needs are addressed and security is maintained at all times
+D|Keep a system for recording details of unusual events that occur at the facility, such as job-related injuries
+D|Take immediate action to respond to major incidents that affect the safety and security of individuals in private or public places such as road accidents
+D|Work in rotating shifts, where the goal is to keep a service or production line running around the clock and each day of the week
+D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
+S|Practice vigilance
+S|Report injuries, near misses and unsafe conditions linked to assault, armed robbery, fire and night work
+S|Plan routes, backup and communication before entering danger
+Q|Ensure that all guests have valid tickets for the specific venue or show and report on irregularities
+Q|Ask for clear instructions when post orders, patrol records and access rules are missing or unclear
+Q|Write clear, factual and timely incident reports
+V|Meet the daily target: patrols completed and incidents prevented
+V|Prepare tools and materials early so that monitoring guest access starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use overtime, equipment and losses prevented with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when operating control panels
+E|Help to prevent missed patrols and false alarms
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for maintaining incident reporting records
+P|Work well with staff, visitors, clients and police
+P|Use calm words first and treat all people with dignity
+P|Help colleagues with conducting security screenings when their load is high
+N|Limit environmental impact, with attention to lighting, dogs and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after maintaining incident reporting records
+G|Check an individuals' official documentation, such as driver's licenses and identification, to ensure compliance with legal regulations, and to identify and assess individuals
+G|Record managing major incidents truthfully, completely and on the same day
+G|Use force and search powers only within the law
+W|Keep licences and skills for operating control panels valid
+W|Take short courses that open the way to a senior or lead role
+W|Keep knowledge current in check methods, illegal substances and security threats
+K|Patrols completed and incidents prevented
+K|Rework, damage or complaints linked to monitoring guest access
+K|Attendance and support to the team
+=5414-007|EXE|SECU|5414-010;1219-003|5414-001;5414-004;5414-006;3258-003|~No direct reports, guides helpers and new staff on the job
+O|To be responsible for managing the overall process and implementation of hospitality facility security in terms of both safety of belongings, personal safety and building security, meeting the needs of customers and colleagues on time.
+D|Handle unexpected incidents following the appropriate protocol by solving, organising, reporting and documenting them
+D|Guarantee the security of guests and the premises by monitoring the different hotel zones
+D|Oversee and regularly review external security provision
+D|Perform internal investigations
+D|Oversee and conduct inventory of security tools and equipment
+D|Oversee activities during special events taking into account specific objectives, schedule, timetable, agenda, cultural limitations, account rules and legislation
+D|Keep back offenders and trespassers in a certain area
+S|Keep clients safe who have extraordinary level of risk by organising and providing the relevant security
+S|Report injuries, near misses and unsafe conditions linked to assault, armed robbery, fire and night work
+S|Plan routes, backup and communication before entering danger
+Q|Ask for clear instructions when post orders, patrol records and access rules are missing or unclear
+Q|Write clear, factual and timely incident reports
+Q|Follow the approved method when managing outsourced security, and report any deviation
+V|Meet the daily target: patrols completed and incidents prevented
+V|Prepare tools and materials early so that managing security equipment starts on time
+V|Deliver protected people, property and cash in the quantity and at the time agreed
+C|Plan, monitor, report on the budget and prepare set production budgets
+C|Use overtime, equipment and losses prevented with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+E|Help to prevent missed patrols and false alarms
+E|Place people where incidents are most likely
+E|Suggest small improvements to monitoring work for special events and try them with the team
+P|Screen employees by compiling criminal records, commercial records and financial records of an individual
+P|Guarantee communication and cooperation with all the entities and teams in a given organisation, according to the company strategy
+P|Work well with staff, visitors, clients and police
+P|Use calm words first and treat all people with dignity
+N|Limit environmental impact, with attention to lighting, dogs and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after performing internal investigations
+G|Keep a system for recording details of unusual events that occur at the facility, such as job-related injuries
+G|Carry the licences, permits or certificates required for monitoring work for special events
+G|Use force and search powers only within the law
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for ensuring hotel security valid
+W|Keep knowledge current in human dynamics as part of hospitality security and legal use-of-force
+K|Patrols completed and incidents prevented
+K|Rework, damage or complaints linked to managing outsourced security
+K|Attendance and support to the team
+=5414-008|EXE|SECU|5414-010;1219-003|5414-009;5414-001;5414-004;4226-001|~No direct reports, guides helpers and new staff on the job
+O|To respond to burglar alarm signals and investigate disturbances identified by the alarm system on the clients' premises, keeping people safe and the next step of the work supplied.
+D|Monitor the received signals from a burglar alarm system and react promptly to investigate the issues
+D|Set up and maintain system for detection of intrusions and unauthorised entries into a facility
+D|Assist police investigations
+D|Read and understand the technical specifications describing the characteristics and functionality mode of a product, component or machine, usually provided by the manufacturer
+D|Monitor the operation of equipment used in surveillance and gathering of intelligence to ensure it functions properly and to gather the surveillance information detected by it
+D|Keep back offenders and trespassers in a certain area
+D|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones
+S|Apply and supervise measures and regulations concerning security and safety in order to maintain a safe environment in the workplace
+S|Control the risks of assault, armed robbery, fire and night work before and during the work
+S|Plan routes, backup and communication before entering danger
+Q|Check own work against post orders, patrol records and access rules
+Q|Write clear, factual and timely incident reports
+Q|Take pride in right-first-time results when reading technical datasheet
+V|Meet the daily target: patrols completed and incidents prevented
+V|Prepare tools and materials early so that monitoring surveillance equipment starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use overtime, equipment and losses prevented with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when assisting police investigations
+E|Help to prevent missed patrols and false alarms
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for detaining offenders
+P|Respond quickly to security incidents and violations by calling the police and keep in touch with other relevant parties involved in the potential prosecution of the offender
+P|Work well with staff, visitors, clients and police
+P|Use calm words first and treat all people with dignity
+N|Limit environmental impact, with attention to lighting, dogs and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after monitoring surveillance equipment
+G|Organise and classify records of prepared reports and correspondence related to the performed work and progress records of tasks
+G|Record detaining offenders truthfully, completely and on the same day
+G|Use force and search powers only within the law
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for assisting police investigations valid
+W|Keep knowledge current in security in industrial buildings, security in commercial buildings and building's electronic access equipment
+K|Patrols completed and incidents prevented
+K|Work area found clean, safe and ready at inspection
+K|Instructions and records followed when checked
+=5414-009|EXE|SECU|5414-010;1219-003|5414-001;5414-004;5414-002;3258-003|~No direct reports, guides helpers and new staff on the job
+O|To provide security services to clients and individuals that help them preventing, planning and mitigating threats, keeping people safe and the next step of the work supplied.
+D|Provide information and guidance to clients on how to prevent security threats and incidents
+D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
+D|Identify terrorism threats
+D|Advice on security risk management
+D|Assess risks of clients' assets
+D|Compile data on inspections, patrols and security incidents into a report for management purposes
+D|Advise clients in different personal or professional matters
+S|Ensure public safety and security
+S|Report injuries, near misses and unsafe conditions linked to assault, armed robbery, fire and night work
+S|Plan routes, backup and communication before entering danger
+Q|Check own work against post orders, patrol records and access rules
+Q|Write clear, factual and timely incident reports
+Q|Follow the approved method when writing security reports, and report any deviation
+V|Deliver protected people, property and cash in the quantity and at the time agreed
+V|Prepare tools and materials early so that identifying security threats starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use overtime, equipment and losses prevented with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when writing security reports
+E|Help to prevent missed patrols and false alarms
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for identifying terrorism threats
+P|Respond quickly to security incidents and violations by calling the police and keep in touch with other relevant parties involved in the potential prosecution of the offender
+P|Work well with staff, visitors, clients and police
+P|Use calm words first and treat all people with dignity
+N|Limit environmental impact, with attention to lighting, dogs and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after identifying security threats
+G|Ensure the laws are followed, and where they are broken, that the correct measures are taken to ensure compliance to the law and law enforcement
+G|Ensure compliance with legal requirements
+G|Respect private and confidential matters seen at work
+G|Use force and search powers only within the law
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for writing security reports valid
+W|Keep knowledge current in international security studies, security of assets legislation and security engineering
+K|Patrols completed and incidents prevented
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to identifying security threats
+=5414-010|SUV|SECU|1219-003;1349-007|5414-005|5414-001;5414-009;5419-007;5413-002;5419-004
+O|To monitor and oversee the activities of guards who protect properties from vandalism acts and theft, so that each shift or job ends on plan, on cost and without harm.
+D|Organise the personal, technical and organizational security requirements
+D|Monitor the operation of equipment used in surveillance and gathering of intelligence to ensure it functions properly and to gather the surveillance information detected by it
+D|Oversee and conduct inventory of security tools and equipment
+D|Coordinate patrols
+D|Manage the security team
+D|Ensure that surveillance operations undertaken at manned access gates are carried out as effectively as possible
+D|Keep back offenders and trespassers in a certain area
+S|Ensure that proper and functional security systems are in place, including alarm systems, fire alarms, sprinklers and emergency exits
+S|Brief the team on assault, armed robbery, fire and night work before each shift or job
+S|Plan routes, backup and communication before entering danger
+Q|Carry out a route in order to verify if all the doors and windows are closed
+Q|Verify the work of the team against post orders, patrol records and access rules
+Q|Write clear, factual and timely incident reports
+V|Assign people and work each day to deliver protected people, property and cash
+V|Agree priorities with planning and the next department before managing security equipment
+V|Hand over open work, problems and promises clearly at the end of the shift
+C|Control overtime, equipment and losses prevented for the shift or team
+C|Protect vehicles, radios and equipment from loss and damage
+C|Plan coordinating security so that overtime and rush orders are the exception
+E|Lead the team in reducing missed patrols and false alarms
+E|Place people where incidents are most likely
+E|Keep standard work for coordinating patrols current and visible
+P|Respond quickly to security incidents and violations by calling the police and keep in touch with other relevant parties involved in the potential prosecution of the offender
+P|Lead, coach and motivate the team in work with staff, visitors, clients and police
+P|Use calm words first and treat all people with dignity
+N|Make the team aware of environmental duties, with attention to lighting, dogs and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Check waste sorting, spill kits and resource use while managing security equipment
+G|Compile data on inspections, patrols and security incidents into a report for management purposes
+G|Apply rules fairly to everyone in the team
+G|Use force and search powers only within the law
+L|Turn department goals into daily targets for protected people, property and cash
+L|Decide within own limits and escalate the rest with a proposal
+L|Stay informed on security threats, criminal law and surveillance methods
+K|Patrols completed and incidents prevented
+K|Injuries and overdue safety actions in the team
+K|Reject, rework or complaint rate of the team
+=5414-011|EXE|SECU|5414-010;1219-003|5414-003;5414-001;5414-006;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To protect cash during transport, meeting the needs of customers and colleagues on time.
+D|Collect and deliver cash under escort
+D|Check seals, routes and vehicles
+D|Follow robbery procedures
+D|Manage theft prevention
+D|Manage major incidents
+D|Ensure regulatory compliance concerning distribution activities
+S|Control the risks of assault, armed robbery, fire and night work before and during the work
+S|Plan routes, backup and communication before entering danger
+S|Check tools, workplace and protective equipment before collecting and delivering cash under escort
+Q|Check own work against post orders, patrol records and access rules
+Q|Write clear, factual and timely incident reports
+Q|Follow the approved method when collecting and delivering cash under escort, and report any deviation
+V|Deliver protected people, property and cash in the quantity and at the time agreed
+V|Prepare tools and materials early so that following robbery procedures starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use overtime, equipment and losses prevented with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when collecting and delivering cash under escort
+E|Help to prevent missed patrols and false alarms
+E|Place people where incidents are most likely
+E|Suggest small improvements to checking seals, routes and vehicles and try them with the team
+P|Work well with staff, visitors, clients and police
+P|Use calm words first and treat all people with dignity
+P|Help new colleagues to learn collecting and delivering cash under escort
+N|Limit environmental impact, with attention to lighting, dogs and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after collecting and delivering cash under escort
+G|Carry the licences, permits or certificates required for following robbery procedures
+G|Use force and search powers only within the law
+G|Record collecting and delivering cash under escort truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for following robbery procedures valid
+K|Patrols completed and incidents prevented
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=5414-012|EXE|SECU|5414-010;1219-003|5414-008;5414-001;5414-002;3258-003|~No direct reports, guides helpers and new staff on the job
+O|To watch cameras and alarms, meeting the needs of customers and colleagues on time.
+D|Watch cameras and alarm panels
+D|Direct guards by radio
+D|Save footage and write incident logs
+D|Operate radio equipment
+D|Liaise with security authorities
+D|Apply safety management
+S|Report injuries, near misses and unsafe conditions linked to assault, armed robbery, fire and night work
+S|Plan routes, backup and communication before entering danger
+S|Stop work and report at once when saving footage cannot be done safely
+Q|Check own work against post orders, patrol records and access rules
+Q|Write clear, factual and timely incident reports
+Q|Take pride in right-first-time results when watching cameras and alarm panels
+V|Deliver protected people, property and cash in the quantity and at the time agreed
+V|Prepare tools and materials early so that directing guards by radio starts on time
+V|Meet the daily target: patrols completed and incidents prevented
+C|Use overtime, equipment and losses prevented with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when saving footage
+E|Help to prevent missed patrols and false alarms
+E|Place people where incidents are most likely
+E|Suggest small improvements to watching cameras and alarm panels and try them with the team
+P|Work well with staff, visitors, clients and police
+P|Use calm words first and treat all people with dignity
+P|Help colleagues with watching cameras and alarm panels when their load is high
+N|Limit environmental impact, with attention to lighting, dogs and vehicle fuel
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after saving footage
+G|Carry the licences, permits or certificates required for directing guards by radio
+G|Use force and search powers only within the law
+G|Record saving footage truthfully, completely and on the same day
+W|Keep licences and skills for watching cameras and alarm panels valid
+W|Take short courses that open the way to a senior or lead role
+K|Patrols completed and incidents prevented
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=5419-001|EXE|SECU|5414-010;1219-003|5419-014;5419-012;5419-007;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To signal pilots to assist them in operations such as turning, slowing down, stopping, and shutting down engines, with care for safety, quality and cost.
+D|Perform a series of standard checks before bringing aircraft into a stand
+D|Perform a series of actions prior to aircraft take-off
+D|Ensure the implementation of an efficient communication exchange in air traffic services involving airport movement areas
+D|Drive the 'follow me'-vehicle in a safe and efficient manner in order to marshal the aircraft through a designated area
+D|Act in compliance with instruction provided by air traffic controllers
+D|Set up and operate radio devices and accessories, such as broadcast consoles, amplifiers, and microphones
+S|Spot threats related to security at the airport and apply procedures to counteract them in a quick, safe, and efficient way
+S|Control the risks of traffic, water, wild animals and animal bites before and during the work
+S|Plan routes, backup and communication before entering danger
+Q|Check own work against standing orders, signals and incident records
+Q|Write clear, factual and timely incident reports
+Q|Take pride in right-first-time results when complying with air traffic control operations
+V|Deliver watched areas, guided traffic and rescues in the quantity and at the time agreed
+V|Prepare tools and materials early so that operating radio equipment starts on time
+V|Meet the daily target: incidents prevented and response time
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Ask for the right quantity, not more, before complying with air traffic control operations
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for performing necessary checks before moving aircraft onto stand
+P|Work in an aviation team
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after operating radio equipment
+G|Apply airport standards and regulations
+G|Respect private and confidential matters seen at work
+G|Use force and search powers only within the law
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for operating follow-me vehicles valid
+W|Keep knowledge current in aircraft marshalling signals, ramp safety requirements and dangers of marshalling activity
+K|Incidents prevented and response time
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=5419-002|EXE|SECU|5414-010;1219-003|5419-008;5419-004;5412-001;4226-001|~No direct reports, guides helpers and new staff on the job
+O|To patrol the streets to enforce parking restrictions, ensure a free flow of traffic is maintained, ensure the safety of pedestrians, and ensure traffic and parking laws are complied with, to the agreed standard, quantity and time.
+D|Help pedestrians who have difficulties crossing streets across the street, stopping traffic if necessary
+D|Monitor the traffic that passes by a certain point, like for instance a pedestrian crossing
+D|Issue fines
+D|Regulate the flow of traffic by using assigned hand signals, assisting travellers on the road, and aiding people to cross the street
+D|Patrol areas
+D|Practice principles related to group behaviour, trends in society, and influence of societal dynamics
+S|Assist and cooperate with the police and emergency services when needed
+S|Report injuries, near misses and unsafe conditions linked to traffic, water, wild animals and animal bites
+S|Plan routes, backup and communication before entering danger
+Q|Check own work against standing orders, signals and incident records
+Q|Write clear, factual and timely incident reports
+Q|Take pride in right-first-time results when applying knowledge of human behaviour
+V|Deliver watched areas, guided traffic and rescues in the quantity and at the time agreed
+V|Prepare tools and materials early so that escorting pedestrians across streets starts on time
+V|Meet the daily target: incidents prevented and response time
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Ask for the right quantity, not more, before applying knowledge of human behaviour
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+E|Suggest small improvements to issuing fines and try them with the team
+P|Liaise with managers
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after escorting pedestrians across streets
+G|Ensure the laws are followed, and where they are broken, that the correct measures are taken to ensure compliance to the law and law enforcement
+G|Carry the licences, permits or certificates required for issuing fines
+G|Use force and search powers only within the law
+W|Train as a backup for a related task
+W|Keep licences and skills for patroling areas valid
+W|Keep knowledge current in parking regulations, law enforcement and local geography
+K|Incidents prevented and response time
+K|Rework, damage or complaints linked to applying knowledge of human behaviour
+K|Attendance and support to the team
+=5419-003|EXE|SECU|5414-010;1219-003|5419-012;5419-006;5412-001;3258-003|~No direct reports, guides helpers and new staff on the job
+O|To patrol and survey coast and sea regions to prevent accidents, as well as perform search and rescue missions in the event of an emergency, serving the public, police and rescue teams reliably and with respect.
+D|Coordinate rescue missions
+D|Provide assistance during maritime rescue operations
+D|Read maps
+D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
+D|Analyse weather forecasts and the information provided on meteorological conditions, such as wind forces, atmospheric structures, clouds, and visibility
+D|Apply first response
+S|Develop contingency plans for emergencies
+S|Report injuries, near misses and unsafe conditions linked to traffic, water, wild animals and animal bites
+S|Plan routes, backup and communication before entering danger
+Q|Ask for clear instructions when standing orders, signals and incident records are missing or unclear
+Q|Write clear, factual and timely incident reports
+Q|Take pride in right-first-time results when assisting in maritime rescue operations
+V|Deliver watched areas, guided traffic and rescues in the quantity and at the time agreed
+V|Prepare tools and materials early so that reading maps starts on time
+V|Meet the daily target: incidents prevented and response time
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Ask for the right quantity, not more, before assisting in maritime rescue operations
+E|Identify and assess factors that may jeopardise the success of a project or threaten the organisation's functioning
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+P|Supervise and observe the behaviour of employees
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after assisting in maritime rescue operations
+G|Ensure the laws are followed, and where they are broken, that the correct measures are taken to ensure compliance to the law and law enforcement
+G|Compose work-related reports that support effective relationship management and a high standard of documentation and record keeping
+G|Follow work instructions, site rules and the law that applies to the work
+G|Use force and search powers only within the law
+W|Keep licences and skills for analysing weather forecast valid
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep knowledge current in first response
+K|Incidents prevented and response time
+K|Attendance and support to the team
+K|Material and time used against the standard
+=5419-004|EXE|SECU|5414-010;1219-003|5419-002;5419-013;5419-007;3258-003|~No direct reports, guides helpers and new staff on the job
+O|To direct pedestrians in public places like streets nearby schools or railways to cross public roads and intersections by observing traffic and holding a stop sign towards the vehicles to allow the crossing of pedestrians in a safe and orderly manner, keeping people safe and the next step of the work supplied.
+D|Stop speeding vehicles
+D|Help pedestrians who have difficulties crossing streets across the street, stopping traffic if necessary
+D|Educate public on road safety
+D|Monitor the traffic that passes by a certain point, like for instance a pedestrian crossing
+D|Utilise signalling equipment, like traffic signs or signalling lights, to regulate traffic or transport
+D|Regulate the flow of traffic by using assigned hand signals, assisting travellers on the road, and aiding people to cross the street
+S|Report unsafe behaviour of children to parents, supervisors or school officials, depending on the location or situation
+S|Observe lights on the road, road conditions, nearby traffic, and prescribed speed limits to ensure safety
+S|Control the risks of traffic, water, wild animals and animal bites before and during the work
+S|Plan routes, backup and communication before entering danger
+Q|Ask for clear instructions when standing orders, signals and incident records are missing or unclear
+Q|Write clear, factual and timely incident reports
+Q|Take pride in right-first-time results when using signalling equipment
+V|Deliver watched areas, guided traffic and rescues in the quantity and at the time agreed
+V|Prepare tools and materials early so that regulating traffic starts on time
+V|Meet the daily target: incidents prevented and response time
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when monitoring traffic flow
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+E|Suggest small improvements to escorting pedestrians across streets and try them with the team
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+P|Help new colleagues to learn monitoring traffic flow
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after stopping speeding vehicles
+G|Write down license numbers of vehicles of drivers who disregard traffic lights who violate traffic laws in any way
+G|Respect private and confidential matters seen at work
+G|Use force and search powers only within the law
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for using signalling equipment valid
+W|Keep knowledge current in traffic signs, local geography and road traffic laws
+K|Incidents prevented and response time
+K|Rework, damage or complaints linked to regulating traffic
+K|Attendance and support to the team
+=5419-005|EXE|SECU|5414-010;1219-003|5414-001;5414-004;5419-003;3258-003|~No direct reports, guides helpers and new staff on the job
+O|To keep constant watch of the crowd during a specific event such as public speeches, sporting events or concerts, in order to prevent and react quickly to incidents, to the agreed standard, quantity and time.
+D|Control crowd
+D|Deal with aggressive behaviour
+D|Oversee guests access, ensuring that guest needs are addressed and security is maintained at all times
+D|Restrain individuals
+D|Monitor and check individuals' bags or personal items in order to make sure the individuals present no threats and that their behaviour is legally compliant
+D|Identify security threats during investigations, inspections, or patrols, and perform the necessary actions to minimise or neutralise the threat
+S|Identify terrorism threats
+S|Monitor quick and safe emergency evacuation plans
+S|Control the risks of traffic, water, wild animals and animal bites before and during the work
+S|Plan routes, backup and communication before entering danger
+Q|Ask for clear instructions when standing orders, signals and incident records are missing or unclear
+Q|Write clear, factual and timely incident reports
+Q|Take pride in right-first-time results when controlling crowd
+V|Deliver watched areas, guided traffic and rescues in the quantity and at the time agreed
+V|Prepare tools and materials early so that dealing with aggressive behaviour starts on time
+V|Meet the daily target: incidents prevented and response time
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when identifying security threats
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for monitoring guest access
+P|Respond quickly to security incidents and violations by calling the police and keep in touch with other relevant parties involved in the potential prosecution of the offender
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after dealing with aggressive behaviour
+G|Observe the principles according to which a person should only use so much force as is required to repel an attack
+G|Follow work instructions, site rules and the law that applies to the work
+G|Use force and search powers only within the law
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for identifying security threats valid
+W|Keep knowledge current in security threats, fire safety regulations and surveillance methods
+K|Incidents prevented and response time
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=5419-006|EXE|SECU|5414-010;1219-003|5419-003;5419-012;5411-002;4226-001|~No direct reports, guides helpers and new staff on the job
+O|To work in missions to aid in emergency and disaster situations, such as natural disasters or oil spills, meeting the needs of customers and colleagues on time.
+D|Coordinate the firefighters' work with the activities of the emergency medical services and of the police
+D|Provide emergency supplies
+D|Safely clean up and dispose of spilled oil
+D|Evacuate people from areas heavily affected by floods and flood damage, and ensure they reach a safe place where they have access to medical treatment if necessary
+D|Treat damage caused by floods by using the necessary tools and equipment, and ensuring the safety of the public during remediation activities
+D|Remove debris
+S|Evacuate a person from a dangerous building or situation for protection purposes, ensuring the victim reaches safety and is able to receive medical care if necessary
+S|Estimate damage in case of accidents or natural disasters
+S|Control the risks of traffic, water, wild animals and animal bites before and during the work
+S|Plan routes, backup and communication before entering danger
+Q|Ask for clear instructions when standing orders, signals and incident records are missing or unclear
+Q|Write clear, factual and timely incident reports
+Q|Take pride in right-first-time results when evacuating people from flooded areas
+V|Meet the daily target: incidents prevented and response time
+V|Prepare tools and materials early so that treating flood damage starts on time
+V|Deliver watched areas, guided traffic and rescues in the quantity and at the time agreed
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Ask for the right quantity, not more, before evacuating people from flooded areas
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for removing debris
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+P|Help colleagues with evacuating people from flooded areas when their load is high
+N|Carry out activities which ensure the removal of sources of pollution and contamination from the environment, in compliance with environmental remediation regulations
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Use force and search powers only within the law
+G|Record providing emergency supplies truthfully, completely and on the same day
+W|Train as a backup for a related task
+W|Keep licences and skills for evacuating people from flooded areas valid
+W|Keep knowledge current in operational tactics for emergency responses, flood remediation equipment and first aid
+K|Incidents prevented and response time
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=5419-007|EXE|SECU|5414-010;1219-003|5419-012;5419-004;5419-005;4226-001|~No direct reports, guides helpers and new staff on the job
+O|To monitor and ensure safety in the aquatic facility by preventing and responding to any emergencies, meeting the needs of customers and colleagues on time.
+D|Help swimmers or water sport participants out of the water when they get into difficulties at a beach or a swimming pool
+D|Offer guidance to pool users within the facility and help them with any requirements such as towel provision or restroom direction
+D|Control crowd
+D|Handle unforeseen incidents concerning animals and circumstances which call for urgent action in an appropriate professional manner
+D|Provide advice to individuals, groups or organisation on safety measures applicable for a specific activity or in a specific location
+D|Swim strongly enough to reach and rescue a person in trouble
+S|React quickly, calmly, and safely to unexpected situations
+S|Report injuries, near misses and unsafe conditions linked to traffic, water, wild animals and animal bites
+S|Plan routes, backup and communication before entering danger
+Q|Check own work against standing orders, signals and incident records
+Q|Write clear, factual and timely incident reports
+Q|Follow the approved method when rescuing bathers, and report any deviation
+V|Deliver watched areas, guided traffic and rescues in the quantity and at the time agreed
+V|Prepare tools and materials early so that controlling crowd starts on time
+V|Meet the daily target: incidents prevented and response time
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when rescuing bathers
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+E|Suggest small improvements to advising on safety measures and try them with the team
+P|Supervise pool activities
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after controlling crowd
+G|Carry the licences, permits or certificates required for advising on safety measures
+G|Use force and search powers only within the law
+G|Record swimming truthfully, completely and on the same day
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for assisting pool users valid
+W|Keep knowledge current in swimming pool safety guidelines, security threats and first aid
+K|Incidents prevented and response time
+K|Rework, damage or complaints linked to controlling crowd
+K|Attendance and support to the team
+=5419-008|EXE|SECU|5414-010;1219-003|5419-002;5412-001;5419-011;3258-003|~No direct reports, guides helpers and new staff on the job
+O|To patrol designated areas to ensure a sense of security with the public, and provide general support, keeping people safe and the next step of the work supplied.
+D|Give instructions to the public during situations where they behave in a manner which is not compliant with laws and regulations, or to guide them during abnormal situations
+D|Patrol areas
+D|Respond to enquiries and requests for information from other organisations and members of the public
+D|Assist and cooperate with the police and emergency services when needed
+D|Ensure public safety and security
+D|Apply first response
+S|Control the risks of traffic, water, wild animals and animal bites before and during the work
+S|Plan routes, backup and communication before entering danger
+S|Stop work and report at once when applying first response cannot be done safely
+Q|Ask for clear instructions when standing orders, signals and incident records are missing or unclear
+Q|Write clear, factual and timely incident reports
+Q|Follow the approved method when responding to enquiries, and report any deviation
+V|Deliver watched areas, guided traffic and rescues in the quantity and at the time agreed
+V|Prepare tools and materials early so that ensuring public safety and security starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Ask for the right quantity, not more, before assisting emergency services
+E|Identify and assess factors that may jeopardise the success of a project or threaten the organisation's functioning
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+P|Help colleagues with responding to enquiries when their load is high
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after ensuring public safety and security
+G|Check an individuals' official documentation, such as driver's licenses and identification, to ensure compliance with legal regulations, and to identify and assess individuals
+G|Ensure the laws are followed, and where they are broken, that the correct measures are taken to ensure compliance to the law and law enforcement
+G|Follow work instructions, site rules and the law that applies to the work
+G|Use force and search powers only within the law
+W|Train as a backup for a related task
+W|Keep licences and skills for responding to enquiries valid
+K|Incidents prevented and response time
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=5419-009|EXE|SECU|5414-010;1219-003|5419-012;5419-003;5419-011;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To investigate alleged reports of animal cruelty or neglect, rescue or collect animals in immediate or potential risk, liaise with internal and external agencies and other animal welfare establishments, with care for safety, quality and cost.
+D|Liaise with animal welfare agencies
+D|Rescue animals found in situations which present an immediate or potential threat to their welfare.'
+D|Ensure good relations with other animal welfare establishments and agencies
+D|Instruct and provide advice to animal owners and carers to enable them to improve and maintain the welfare of the animal.'
+D|Promote animal welfare
+D|Make a choice from several alternative possibilities that promote the animal's well-being
+D|Advise on animal welfare
+S|Work safely and communicate effectively with individuals and groups of people who are in challenging circumstances
+S|Report injuries, near misses and unsafe conditions linked to traffic, water, wild animals and animal bites
+S|Plan routes, backup and communication before entering danger
+Q|Inspect the animal for any external signs of parasites, disease or injury
+Q|Check own work against standing orders, signals and incident records
+Q|Write clear, factual and timely incident reports
+V|Meet the daily target: incidents prevented and response time
+V|Prepare tools and materials early so that liaising with animal welfare agencies starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Ask for the right quantity, not more, before making decisions regarding the animal's welfare
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for rescuing animals
+P|Guide and support less knowledgeable or less experienced colleagues
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after liaising with animal welfare agencies
+G|Carry out activities according to accepted principles of right and wrong, including transparency in work practices and conduct towards clients and their animals
+G|Respect private and confidential matters seen at work
+G|Use force and search powers only within the law
+W|Take short courses that open the way to a senior or lead role
+W|Keep licences and skills for promoting animal welfare valid
+W|Keep knowledge current in animal production science, environmental enrichment for animals and animal welfare
+K|Incidents prevented and response time
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=5419-010|EXE|SECU|5414-010;1219-003|5419-008;5419-012;5419-011;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To manage the habitat and wild game population in a defined area, keeping people safe and the next step of the work supplied.
+D|Develop and apply a habitat management plan
+D|Prevent unlicensed hunting by patrolling the area at night
+D|Rear and care for juvenile game in accordance with a game production plan
+D|Repair game equipment, buildings and game pens
+D|Develop, manage and monitor a game management plan to ensure that there is enough game such as deer, pheasant, partridge and grouse
+D|Plan shoots of game, such as grouse, pheasant or partridge
+D|Control predators such as foxes, crows and rats by shooting and trapping
+S|Control the risks of traffic, water, wild animals and animal bites before and during the work
+S|Plan routes, backup and communication before entering danger
+S|Check tools, workplace and protective equipment before maintaining game equipment
+Q|Check own work against standing orders, signals and incident records
+Q|Write clear, factual and timely incident reports
+Q|Follow the approved method when managing habitats to benefit game, and report any deviation
+V|Support the hygienic handling of dead game
+V|Meet the daily target: incidents prevented and response time
+V|Prepare tools and materials early so that rearing game starts on time
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when organising game shoots
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+E|Suggest small improvements to maintaining game equipment and try them with the team
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+P|Help colleagues with managing habitats to benefit game when their load is high
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after rearing game
+G|Record maintaining game equipment truthfully, completely and on the same day
+G|Use force and search powers only within the law
+G|Carry the licences, permits or certificates required for managing habitats to benefit game
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for protecting game valid
+W|Keep knowledge current in understand game species, wild game meat food safety requirements and animal welfare legislation
+K|Incidents prevented and response time
+K|Rework, damage or complaints linked to rearing game
+K|Attendance and support to the team
+=5419-011|EXE|SECU|5414-010;1219-003|5419-010;5419-008;5419-012;3258-003|~No direct reports, guides helpers and new staff on the job
+O|To protect wildlife and park, serving the public, police and rescue teams reliably and with respect.
+D|Patrol parks against poaching
+D|Track animals and remove snares
+D|Work with communities on wildlife conflict
+D|Patrol areas
+D|Respond to enquiries
+D|Apply animal hygiene practices
+S|Control the risks of traffic, water, wild animals and animal bites before and during the work
+S|Plan routes, backup and communication before entering danger
+S|Check tools, workplace and protective equipment before tracking animals
+Q|Check own work against standing orders, signals and incident records
+Q|Write clear, factual and timely incident reports
+Q|Take pride in right-first-time results when working with communities on wildlife conflict
+V|Meet the daily target: incidents prevented and response time
+V|Prepare tools and materials early so that patroling parks against poaching starts on time
+V|Deliver watched areas, guided traffic and rescues in the quantity and at the time agreed
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Ask for the right quantity, not more, before working with communities on wildlife conflict
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for tracking animals
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+P|Help colleagues with working with communities on wildlife conflict when their load is high
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after tracking animals
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Use force and search powers only within the law
+G|Record tracking animals truthfully, completely and on the same day
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for patroling parks against poaching valid
+K|Incidents prevented and response time
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=5419-012|EXE|SECU|5414-010;1219-003|5419-007;5419-003;5419-004;3258-003|~No direct reports, guides helpers and new staff on the job
+O|To prevent drowning and rescue swimmers, with care for safety, quality and cost.
+D|Watch swimmers and water conditions
+D|Rescue and resuscitate
+D|Enforce pool or beach rules
+D|Swim strongly enough to reach and rescue a person in trouble
+D|Handle veterinary emergencies
+D|Provide first aid
+S|Report injuries, near misses and unsafe conditions linked to traffic, water, wild animals and animal bites
+S|Plan routes, backup and communication before entering danger
+S|Check tools, workplace and protective equipment before watching swimmers and water conditions
+Q|Check own work against standing orders, signals and incident records
+Q|Write clear, factual and timely incident reports
+Q|Take pride in right-first-time results when rescuing and resuscitate
+V|Deliver watched areas, guided traffic and rescues in the quantity and at the time agreed
+V|Prepare tools and materials early so that enforcing pool or beach rules starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when watching swimmers and water conditions
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+E|Suggest small improvements to rescuing and resuscitate and try them with the team
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+P|Help new colleagues to learn watching swimmers and water conditions
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after watching swimmers and water conditions
+G|Follow work instructions, site rules and the law that applies to the work
+G|Use force and search powers only within the law
+G|Carry the licences, permits or certificates required for rescuing and resuscitate
+W|Keep licences and skills for rescuing and resuscitate valid
+W|Learn new tools and methods used in the trade
+K|Incidents prevented and response time
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=5419-013|EXE|SECU|5414-010;1219-003|5419-004;5419-007;5412-003;3257-011|~No direct reports, guides helpers and new staff on the job
+O|To guide vehicles and people safely, meeting the needs of customers and colleagues on time.
+D|Guide vehicles and people around works
+D|Place signs, cones and barriers
+D|Stop traffic for reversing plant
+D|Regulate traffic
+D|Interpret traffic signals
+D|Ensure law application
+S|Control the risks of traffic, water, wild animals and animal bites before and during the work
+S|Plan routes, backup and communication before entering danger
+S|Check tools, workplace and protective equipment before placing signs, cones and barriers
+Q|Check own work against standing orders, signals and incident records
+Q|Write clear, factual and timely incident reports
+Q|Follow the approved method when placing signs, cones and barriers, and report any deviation
+V|Meet the daily target: incidents prevented and response time
+V|Prepare tools and materials early so that guiding vehicles and people around works starts on time
+V|Deliver watched areas, guided traffic and rescues in the quantity and at the time agreed
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Ask for the right quantity, not more, before stopping traffic for reversing plant
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+E|Keep the workplace sorted, clean and ready for placing signs, cones and barriers
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+P|Help new colleagues to learn placing signs, cones and barriers
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after placing signs, cones and barriers
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Use force and search powers only within the law
+G|Carry the licences, permits or certificates required for stopping traffic for reversing plant
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for guiding vehicles and people around works valid
+K|Incidents prevented and response time
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=5419-014|EXE|SECU|5414-010;1219-003|5419-001;5419-012;5419-008;4226-001|~No direct reports, guides helpers and new staff on the job
+O|To work with trained dogs for security, right the first time, with little waste and no harm to people.
+D|Handle dogs on patrol and searches
+D|Train and exercise dogs daily
+D|Record finds and dog health
+D|Operate radio equipment
+D|Identify airport safety hazards
+D|Work in an aviation team
+S|Control the risks of traffic, water, wild animals and animal bites before and during the work
+S|Plan routes, backup and communication before entering danger
+S|Check tools, workplace and protective equipment before handling dogs on patrol and searches
+Q|Check own work against standing orders, signals and incident records
+Q|Write clear, factual and timely incident reports
+Q|Take pride in right-first-time results when training and exercising dogs daily
+V|Meet the daily target: incidents prevented and response time
+V|Prepare tools and materials early so that recording finds and dog health starts on time
+V|Deliver watched areas, guided traffic and rescues in the quantity and at the time agreed
+C|Use equipment, fuel and shift cover with care and account for what is used
+C|Protect vehicles, radios and equipment from loss and damage
+C|Avoid damage and rework when handling dogs on patrol and searches
+E|Help to prevent blind spots and slow response
+E|Place people where incidents are most likely
+E|Suggest small improvements to training and exercising dogs daily and try them with the team
+P|Work well with the public, police and rescue teams
+P|Use calm words first and treat all people with dignity
+P|Help new colleagues to learn handling dogs on patrol and searches
+N|Limit environmental impact, with attention to wildlife, water and habitat protection
+N|Protect public land, water and wildlife while on duty
+N|Sort, store and dispose of waste as instructed after handling dogs on patrol and searches
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Use force and search powers only within the law
+G|Carry the licences, permits or certificates required for training and exercising dogs daily
+W|Keep licences and skills for training and exercising dogs daily valid
+W|Learn new tools and methods used in the trade
+K|Incidents prevented and response time
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to training and exercising dogs daily

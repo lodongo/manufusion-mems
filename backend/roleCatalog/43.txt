@@ -20,6 +20,7 @@
 4321-007|Storekeeper|LOG|2||mems|Store keeper;Stores clerk;Stores assistant;Spares storekeeper|Receives, keeps and issues materials.
 4321-008|Warehouse clerk|LOG|2||mems|Inventory clerk;Stock controller|Records movement and count of stock.
 4321-009|Weighbridge clerk|LOG|2||mems|Weighbridge operator|Weighs vehicles and loads.
+4321-010|Stores and logistics trainee|LOG|2|H|mems|Warehouse trainee;Stores intern|Learns receipt, storage and issue of goods.
 4322-001|Machinery assembly coordinator|PLAN|2||187f063b-1002-4d46-9b79-c46b2caedbb3|Assembly line coordinator;Manufacturing co-ordinator;Assembly line co-ordinator;Production line co-ordinator;Machinery assembly co-ordinator;Machinery manufacturing co-ordinator;Machinery production inspector;Production line coordinator;Machinery production co-ordinator;Machinery manufacturing manager|Machinery assembly coordinators prepare and plan the manufacturing of machinery. They monitor the entire production process and ensure that individual assemblies and resources are provided on time.
 4322-002|Production planner|PLAN|2||mems|Production planning officer;Material planner;MRP planner|Plans production, materials and capacity.
 4322-003|Production clerk, records|PLAN|2||mems|Production data clerk|Records output, downtime and waste.

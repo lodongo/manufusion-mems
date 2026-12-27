@@ -1,0 +1,289 @@
+=6310-001|EXE|AGRI|~Head of the household|6330-001;6114-002;6310-002|~No direct reports, guides helpers and new staff on the job
+O|To grow crops mainly to feed the household, meeting the needs of customers and colleagues on time.
+D|Plant, weed and harvest food crops
+D|Save seed and store grain
+D|Share labour with neighbours
+D|Harvest crop
+D|Manage crop production
+D|Cultivate crops for biomass
+S|Control the risks of hand tools, heat and snakes before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when saving seed cannot be done safely
+Q|Check own work against good seed, storage and safe food
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when sharing labour with neighbours, and report any deviation
+V|Meet the daily target: months of food in store
+V|Prepare tools and materials early so that sharing labour with neighbours starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use seed, tools and family labour with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before saving seed
+E|Help to prevent late planting and storage loss
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to sharing labour with neighbours and try them with the team
+P|Work well with household members and neighbours
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn sharing labour with neighbours
+N|Limit environmental impact, with attention to soil fertility, burning and water
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after saving seed
+G|Carry the licences, permits or certificates required for saving seed
+G|Record treatments, withdrawal periods and sales
+G|Record sharing labour with neighbours truthfully, completely and on the same day
+W|Keep licences and skills for saving seed valid
+W|Train as a backup for a related task
+K|Months of food in store
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=6310-002|EXE|AGRI|~Head of the household|6310-001;6114-002;6112-004|~No direct reports, guides helpers and new staff on the job
+O|To grow crops on land that rests between seasons, serving household members and neighbours reliably and with respect.
+D|Clear and plant resting land
+D|Mix crops on small plots
+D|Move plots so soil recovers
+D|Grow plants
+D|Harvest crop
+D|Store crops
+S|Control the risks of hand tools, heat and snakes before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before moving plots so soil recovers
+Q|Ask for clear instructions when good seed, storage and safe food are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when moving plots so soil recovers, and report any deviation
+V|Deliver food crops for the household in the quantity and at the time agreed
+V|Prepare tools and materials early so that mixing crops on small plots starts on time
+V|Meet the daily target: months of food in store
+C|Use seed, tools and family labour with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when moving plots so soil recovers
+E|Help to prevent late planting and storage loss
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for moving plots so soil recovers
+P|Work well with household members and neighbours
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with clearing and planting resting land when their load is high
+N|Limit environmental impact, with attention to soil fertility, burning and water
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after moving plots so soil recovers
+G|Carry the licences, permits or certificates required for mixing crops on small plots
+G|Record treatments, withdrawal periods and sales
+G|Record moving plots so soil recovers truthfully, completely and on the same day
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for mixing crops on small plots valid
+K|Months of food in store
+K|Instructions and records followed when checked
+K|Useful improvement ideas put into practice
+=6320-001|EXE|AGRI|~Head of the household|6320-002;6340-002;6340-001|~No direct reports, guides helpers and new staff on the job
+O|To keep animals mainly for the needs of the household, right the first time, with little waste and no harm to people.
+D|Herd animals to grass and water
+D|Milk and treat animals
+D|Watch for theft and predators
+D|Milk animals
+D|Assist animal birth
+D|Provide nutrition to animals
+S|Control the risks of kicks, bites, disease and long walks before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before watching for theft and predators
+Q|Ask for clear instructions when animal health and clean milk are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when watching for theft and predators, and report any deviation
+V|Meet the daily target: animals alive and producing
+V|Prepare tools and materials early so that milking and treating animals starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use feed, water and simple medicines with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before herding animals to grass and water
+E|Help to prevent lost animals and drought losses
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to herding animals to grass and water and try them with the team
+P|Work well with household members and animal health workers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with herding animals to grass and water when their load is high
+N|Limit environmental impact, with attention to overgrazing, water points and manure
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after watching for theft and predators
+G|Carry the licences, permits or certificates required for milking and treating animals
+G|Record treatments, withdrawal periods and sales
+G|Record watching for theft and predators truthfully, completely and on the same day
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for milking and treating animals valid
+K|Animals alive and producing
+K|Rework, damage or complaints linked to watching for theft and predators
+K|Attendance and support to the team
+=6320-002|EXE|AGRI|~Head of the household|6320-001;6122-003;6122-002|~No direct reports, guides helpers and new staff on the job
+O|To keep a few birds mainly for home use, to the agreed standard, quantity and time.
+D|Feed and house a few birds
+D|Collect eggs and hatch chicks
+D|Protect birds from disease and predators
+S|Report injuries, near misses and unsafe conditions linked to kicks, bites, disease and long walks
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Stop work and report at once when protecting birds from disease and predators cannot be done safely
+Q|Check own work against animal health and clean milk
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when protecting birds from disease and predators, and report any deviation
+V|Deliver milk, eggs, meat and healthy animals for the household in the quantity and at the time agreed
+V|Prepare tools and materials early so that collecting eggs starts on time
+V|Meet the daily target: animals alive and producing
+C|Use feed, water and simple medicines with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when protecting birds from disease and predators
+E|Help to prevent lost animals and drought losses
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to feeding and house a few birds and try them with the team
+P|Work well with household members and animal health workers
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn protecting birds from disease and predators
+N|Limit environmental impact, with attention to overgrazing, water points and manure
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after protecting birds from disease and predators
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for feeding and house a few birds
+W|Keep licences and skills for feeding and house a few birds valid
+W|Learn new tools and methods used in the trade
+K|Animals alive and producing
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=6330-001|EXE|AGRI|~Head of the household|6310-001;6130-002;6114-002|~No direct reports, guides helpers and new staff on the job
+O|To grow crops and keep animals mainly for home use, serving household members and neighbours reliably and with respect.
+D|Grow crops and keep animals together
+D|Use manure on fields
+D|Store food and feed for dry months
+D|Cultivate crops for biomass
+D|Manage crop production
+D|Harvest crop
+S|Control the risks of tools, animals and heat before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before growing crops
+Q|Ask for clear instructions when good seed, animal health and safe storage are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when using manure on fields
+V|Deliver crops and animals that feed the household in the quantity and at the time agreed
+V|Prepare tools and materials early so that storing food starts on time
+V|Report shortages and delays early, before they stop the next person
+C|Use seed, feed and family labour with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when growing crops
+E|Help to prevent storage loss and unused manure
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for growing crops
+P|Work well with household members and neighbours
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn growing crops
+N|Limit environmental impact, with attention to manure use, trees and soil cover
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after growing crops
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for using manure on fields
+W|Show new skills on the job and have them signed off
+W|Keep licences and skills for storing food valid
+K|Harvest and animals kept through the year
+K|Injuries and unsafe acts: none, with near misses reported
+K|Rework, damage or complaints linked to using manure on fields
+=6340-001|EXE|AGRI|~Head of the household|6222-002;6340-002;6320-001|~No direct reports, guides helpers and new staff on the job
+O|To catch fish mainly to feed the household, serving household members and local leaders reliably and with respect.
+D|Catch fish with simple gear
+D|Clean, dry or smoke fish
+D|Repair nets and canoe
+D|Operate fish capture equipment
+D|Preserve fish products
+D|Handle fish products
+S|Control the risks of drowning, wild animals and poisonous plants before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before catching fish with simple gear
+Q|Ask for clear instructions when season rules, fresh catch and safe plants are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Take pride in right-first-time results when catching fish with simple gear
+V|Meet the daily target: days of food gathered
+V|Prepare tools and materials early so that repairing nets and canoe starts on time
+V|Deliver fish, game and wild foods for the household in the quantity and at the time agreed
+C|Use nets, tools and time walked with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when repairing nets and canoe
+E|Help to prevent empty trips and spoiled food
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for catching fish with simple gear
+P|Work well with household members and local leaders
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with catching fish with simple gear when their load is high
+N|Limit environmental impact, with attention to breeding seasons, wild plants and forest cover
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after catching fish with simple gear
+G|Respect private and confidential matters seen at work
+G|Record treatments, withdrawal periods and sales
+G|Record repairing nets and canoe truthfully, completely and on the same day
+W|Keep licences and skills for catching fish with simple gear valid
+W|Train as a backup for a related task
+K|Days of food gathered
+K|Useful improvement ideas put into practice
+K|Injuries and unsafe acts: none, with near misses reported
+=6340-002|EXE|AGRI|~Head of the household|6340-001;6224-001;6340-003|~No direct reports, guides helpers and new staff on the job
+O|To hunt mainly to feed the household, to the agreed standard, quantity and time.
+D|Track and hunt permitted animals
+D|Prepare and share meat
+D|Respect seasons and protected animals
+D|Hunt animals
+D|Dispose of dead animals
+S|Report injuries, near misses and unsafe conditions linked to drowning, wild animals and poisonous plants
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before tracking and hunting permitted animals
+Q|Check own work against season rules, fresh catch and safe plants
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when tracking and hunting permitted animals, and report any deviation
+V|Meet the daily target: days of food gathered
+V|Prepare tools and materials early so that respecting seasons and protected animals starts on time
+V|Deliver fish, game and wild foods for the household in the quantity and at the time agreed
+C|Use nets, tools and time walked with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Avoid damage and rework when tracking and hunting permitted animals
+E|Help to prevent empty trips and spoiled food
+E|Do each task in its season and repair equipment before the peak
+E|Suggest small improvements to preparing and sharing meat and try them with the team
+P|Work well with household members and local leaders
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help colleagues with preparing and sharing meat when their load is high
+N|Limit environmental impact, with attention to breeding seasons, wild plants and forest cover
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after tracking and hunting permitted animals
+G|Record preparing and sharing meat truthfully, completely and on the same day
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for preparing and sharing meat
+W|Learn new tools and methods used in the trade
+W|Keep licences and skills for respecting seasons and protected animals valid
+K|Days of food gathered
+K|Material and time used against the standard
+K|Work area found clean, safe and ready at inspection
+=6340-003|EXE|AGRI|~Head of the household|6340-002;6123-002;6224-001|~No direct reports, guides helpers and new staff on the job
+O|To collect wild foods, honey and medicines, with care for safety, quality and cost.
+D|Find wild fruit, honey and plants
+D|Tell safe from poisonous plants
+D|Harvest so that plants grow back
+S|Control the risks of drowning, wild animals and poisonous plants before and during the work
+S|Follow label instructions for sprays and keep people out of treated areas
+S|Check tools, workplace and protective equipment before harvesting so that plants grow back
+Q|Ask for clear instructions when season rules, fresh catch and safe plants are missing or unclear
+Q|Keep produce clean, graded and traceable to field or herd
+Q|Follow the approved method when harvesting so that plants grow back, and report any deviation
+V|Deliver fish, game and wild foods for the household in the quantity and at the time agreed
+V|Prepare tools and materials early so that telling safe from poisonous plants starts on time
+V|Meet the daily target: days of food gathered
+C|Use nets, tools and time walked with care and account for what is used
+C|Match inputs to soil, crop and animal needs
+C|Ask for the right quantity, not more, before finding wild fruit, honey and plants
+E|Help to prevent empty trips and spoiled food
+E|Do each task in its season and repair equipment before the peak
+E|Keep the workplace sorted, clean and ready for harvesting so that plants grow back
+P|Work well with household members and local leaders
+P|Share work and knowledge fairly with workers, family and neighbours
+P|Help new colleagues to learn harvesting so that plants grow back
+N|Limit environmental impact, with attention to breeding seasons, wild plants and forest cover
+N|Build soil health and protect water, trees and pollinators
+N|Sort, store and dispose of waste as instructed after harvesting so that plants grow back
+G|Use company property only for its purpose and refuse gifts that influence work
+G|Record treatments, withdrawal periods and sales
+G|Carry the licences, permits or certificates required for finding wild fruit, honey and plants
+W|Learn to read the drawings, orders or signs used in the work
+W|Keep licences and skills for telling safe from poisonous plants valid
+K|Days of food gathered
+K|Rework, damage or complaints linked to harvesting so that plants grow back
+K|Attendance and support to the team
