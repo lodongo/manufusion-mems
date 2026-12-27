@@ -4,6 +4,8 @@
  * The all projects manager names the project manager, who names the sponsor. One of the two sets the core settings and the
  * other certifies them. The project manager plans the team, the sponsor picks the people, they accept, then their managers.
  */
+import { AREAS } from './roleCatalog';
+
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : {});
 const arr = (v: unknown): Obj[] => (Array.isArray(v) ? (v.filter((x) => x && typeof x === 'object') as Obj[]) : []);
@@ -38,6 +40,9 @@ export const labelIn = (l: Item[], code: string) => l.find((x) => x.code === cod
 
 export interface TeamRole { code: string; label: string; weight: number; /** Cost of a day, shown and never charged. */ day: number; active: boolean }
 export const DEFAULT_ROLES: TeamRole[] = [['PROD', 'Production and use', 3], ['MAINT', 'Maintenance', 3], ['ENG', 'Engineering and design', 3], ['SAFE', 'Safety and environment', 3], ['QUAL', 'Quality', 2], ['PROC', 'Procurement', 2], ['FIN', 'Finance', 2], ['ASSET', 'Asset management', 2], ['IT', 'IT and automation', 2], ['PLAN', 'Planning', 1], ['HR', 'People and training', 1], ['LEGAL', 'Legal', 1]].map(([code, label, weight]) => ({ code: code as string, label: label as string, weight: weight as number, day: 0, active: true }));
+/** Every work area of the universal roles, with the weight of its vote. The first twelve weigh as above, the others 1. */
+export const TEAM_AREAS: TeamRole[] = Object.entries(AREAS).map(([code, label]) => DEFAULT_ROLES.find((x) => x.code === code) ?? { code, label, weight: 1, day: 0, active: true });
+export type SizeKey = 'small' | 'medium' | 'large';
 /** Who is usually needed for each kind of project. */
 export const KIND_ROLES: Record<string, string[]> = { equipment: ['PROD', 'MAINT', 'ENG', 'SAFE'], replace: ['PROD', 'MAINT', 'ENG', 'ASSET'], building: ['ENG', 'SAFE', 'MAINT', 'PROD'], safety: ['SAFE', 'PROD', 'MAINT'], digital: ['IT', 'PROD', 'FIN'], product: ['PROD', 'QUAL', 'PLAN', 'PROC'], energy: ['ENG', 'MAINT', 'SAFE'], improve: ['PROD', 'QUAL'] };
 /** The usual scope of each kind, ticked at the start. */
@@ -53,16 +58,18 @@ export const KIND_RISKS: Record<string, string[]> = { equipment: ['LATE', 'PRICE
 
 export interface Lead { nodeId: string; positionCode: string }
 export type Evaluate = 'joint' | 'individual';
-export interface TeamRules { leads: Lead[]; allowSkip: boolean; answerDays: number; minTeam: { small: number; medium: number; large: number }; evaluate: Evaluate; passMark: number; quotesBy: 'procurement' | 'team'; minQuotes: number; sponsorCostPct: number; sponsorDays: number; roles: TeamRole[]; lists: Record<ListKey, Item[]> }
-export const DEFAULT_TEAM: TeamRules = { leads: [], allowSkip: false, answerDays: 3, minTeam: { small: 1, medium: 3, large: 5 }, evaluate: 'individual', passMark: 60, quotesBy: 'procurement', minQuotes: 2, sponsorCostPct: 5, sponsorDays: 14, roles: DEFAULT_ROLES, lists: DEFAULT_LISTS };
+export interface TeamRules { leads: Lead[]; allowSkip: boolean; answerDays: number; minTeam: { small: number; medium: number; large: number }; evaluate: Evaluate; passMark: number; quotesBy: 'procurement' | 'team'; minQuotes: number; sponsorCostPct: number; sponsorDays: number; roles: TeamRole[]; /** Work areas that a team must have, by kind and size of project. */ must: Record<string, Record<SizeKey, string[]>>; lists: Record<ListKey, Item[]> }
+const DEFAULT_MUST: Record<string, Record<SizeKey, string[]>> = Object.fromEntries(Object.entries(KIND_ROLES).map(([k, l]) => [k, { small: l.slice(0, 1), medium: l.slice(0, 3), large: l }]));
+export const DEFAULT_TEAM: TeamRules = { leads: [], allowSkip: false, answerDays: 3, minTeam: { small: 1, medium: 3, large: 5 }, evaluate: 'individual', passMark: 60, quotesBy: 'procurement', minQuotes: 2, sponsorCostPct: 5, sponsorDays: 14, roles: TEAM_AREAS, must: DEFAULT_MUST, lists: DEFAULT_LISTS };
 export function readTeamRules(raw: unknown): TeamRules {
-    const o = obj(raw), D = DEFAULT_TEAM, m = obj(o.minTeam), l = obj(o.lists), seen = new Set<string>(), nodes = new Set<string>();
-    const roles = Array.isArray(o.roles) ? arr(o.roles).slice(0, 30).map((x, i): TeamRole => { const label = txt(x.label, 60), code = txt(x.code, 10).toUpperCase().replace(/[^A-Z0-9]/g, '') || `R${i + 1}`; if (label.length < 2) fail('Give every team role a name.'); if (seen.has(code)) fail(`${label}: its code is used twice.`); seen.add(code); return { code, label, weight: whole(x.weight, 1, 5, 1), day: Math.max(0, Number(x.day) || 0), active: x.active !== false }; }) : D.roles;
-    if (!roles.some((x) => x.active)) fail('Keep at least one team role in use.');
+    const o = obj(raw), D = DEFAULT_TEAM, m = obj(o.minTeam), l = obj(o.lists), nodes = new Set<string>();
+    const set = new Map(arr(o.roles).map((x) => [txt(x.code, 10), x])), roles = TEAM_AREAS.map((a): TeamRole => { const x = set.get(a.code); return x ? { ...a, weight: whole(x.weight, 1, 5, a.weight), day: Math.max(0, Number(x.day) || 0), active: x.active !== false } : a; });
+    if (!roles.some((x) => x.active)) fail('Keep at least one work area in use.');
     const minTeam = { small: whole(m.small, 1, 20, D.minTeam.small), medium: whole(m.medium, 1, 20, D.minTeam.medium), large: whole(m.large, 1, 20, D.minTeam.large) };
     if (minTeam.medium < minTeam.small || minTeam.large < minTeam.medium) fail('Larger projects need at least as many people as smaller ones.');
+    const inUse = new Set(roles.filter((x) => x.active).map((x) => x.code)), given = obj(o.must), must = Object.fromEntries(Object.entries(DEFAULT_MUST).map(([k, d]) => { const g = obj(given[k]), one = (z: SizeKey) => (Array.isArray(g[z]) ? Array.from(new Set((g[z] as unknown[]).map((x) => txt(x, 10)))) : d[z]).filter((x) => inUse.has(x)).slice(0, 12); return [k, { small: one('small'), medium: one('medium'), large: one('large') }]; }));
     return {
-        leads: arr(o.leads).slice(0, 100).map((x) => ({ nodeId: txt(x.nodeId, 120), positionCode: txt(x.positionCode, 40) })).filter((x) => x.nodeId && x.positionCode && !nodes.has(x.nodeId) && !!nodes.add(x.nodeId)), allowSkip: o.allowSkip === true, answerDays: whole(o.answerDays, 1, 30, D.answerDays), minTeam, evaluate: o.evaluate === 'joint' ? 'joint' : 'individual', passMark: whole(o.passMark, 1, 100, D.passMark),
+        must, leads: arr(o.leads).slice(0, 100).map((x) => ({ nodeId: txt(x.nodeId, 120), positionCode: txt(x.positionCode, 40) })).filter((x) => x.nodeId && x.positionCode && !nodes.has(x.nodeId) && !!nodes.add(x.nodeId)), allowSkip: o.allowSkip === true, answerDays: whole(o.answerDays, 1, 30, D.answerDays), minTeam, evaluate: o.evaluate === 'joint' ? 'joint' : 'individual', passMark: whole(o.passMark, 1, 100, D.passMark),
         quotesBy: o.quotesBy === 'team' ? 'team' : 'procurement', minQuotes: whole(o.minQuotes, 1, 9, D.minQuotes), sponsorCostPct: Math.max(0, Math.min(25, Number(o.sponsorCostPct ?? D.sponsorCostPct) || 0)), sponsorDays: whole(o.sponsorDays, 0, 365, D.sponsorDays), roles,
         lists: Object.fromEntries((Object.keys(DEFAULT_LISTS) as ListKey[]).map((k) => [k, readList(l[k], D.lists[k], LIST_LABEL[k])])) as Record<ListKey, Item[]>,
     };
@@ -93,13 +100,16 @@ export function coreGaps(c: Core, replacement: boolean): string[] {
 
 // ----- The team -----
 
-export interface Need { id: string; role: string; nodeId: string; count: number; days: number }
+export interface Need { id: string; role: string; nodeId: string; /** The job role of the organization, ROL_. */ position?: string; count: number; days: number }
 export type Answer = 'asked' | 'accepted' | 'declined';
 export interface Member { needId: string; role: string; nodeId: string; uid: string; name: string; status: Answer; askedAt: string; at: string; manager: { status: Answer; uids: string[]; title: string; upUids: string[]; upTitle: string; askedAt: string; by: string; byName: string; at: string } }
 export function readNeeds(raw: unknown, r: TeamRules): Need[] {
     const known = new Set(r.roles.filter((x) => x.active).map((x) => x.code));
-    return arr(raw).slice(0, 30).map((x, i) => ({ id: `T${i + 1}`, role: txt(x.role, 10), nodeId: txt(x.nodeId, 120), count: whole(x.count, 1, 10, 1), days: whole(x.days, 0, 400, 5) })).filter((x) => known.has(x.role) && x.nodeId);
+    return arr(raw).slice(0, 30).map((x, i) => ({ id: `T${i + 1}`, role: txt(x.role, 10), nodeId: txt(x.nodeId, 120), position: /^ROL_\w{1,12}$/.test(txt(x.position, 16)) ? txt(x.position, 16) : '', count: whole(x.count, 1, 10, 1), days: whole(x.days, 0, 400, 5) })).filter((x) => known.has(x.role) && x.nodeId);
 }
+/** Compulsory work areas that no line of the plan covers. */
+export const missingAreas = (needs: Array<Pick<Need, 'role'>>, r: TeamRules, kind: string, size: string) => mustAreas(r, kind, size).filter((a) => !needs.some((n) => n.role === a));
+export const mustAreas = (r: TeamRules, kind: string, size: string) => (r.must[kind] ?? r.must.equipment)?.[(size || 'small') as SizeKey] ?? [];
 export const teamSize = (n: Need[]) => n.reduce((s, x) => s + x.count, 0);
 const late = (since: string, days: number, now: string) => !!since && Date.parse(now) - Date.parse(since) >= days * 86_400_000;
 export const complete = (m: Member) => m.status === 'accepted' && m.manager.status === 'accepted';

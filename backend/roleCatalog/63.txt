@@ -1,0 +1,8 @@
+6310-001|Subsistence crop farmer|AGRI|2||mems|Smallholder crop farmer;Peasant farmer|Grows crops mainly to feed the household.
+6310-002|Shifting cultivator|AGRI|2||mems|Slash and burn farmer|Grows crops on land that rests between seasons.
+6320-001|Subsistence herder|AGRI|2||mems|Pastoralist;Herdsman;Nomadic herder|Keeps animals mainly for the needs of the household.
+6320-002|Subsistence poultry keeper|AGRI|2||mems|Backyard poultry keeper|Keeps a few birds mainly for home use.
+6330-001|Subsistence mixed farmer|AGRI|2||mems|Smallholder farmer;Family farmer|Grows crops and keeps animals mainly for home use.
+6340-001|Subsistence fisher|AGRI|2||mems|Household fisher|Catches fish mainly to feed the household.
+6340-002|Subsistence hunter|AGRI|2||mems|Bush hunter|Hunts mainly to feed the household.
+6340-003|Gatherer|AGRI|2||mems|Wild food gatherer;Honey hunter;Wild fruit collector|Collects wild foods, honey and medicines.

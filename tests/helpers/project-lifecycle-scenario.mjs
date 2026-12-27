@@ -43,7 +43,7 @@ const PERMS = { CLERK: ['PRJ.view'], HEAD: [], MEM1: ['PRJ.committee'], MEM2: ['
 for (const p of Object.values(PERMS)) p.push('PRC.case.view', 'PRC.req.raise', 'PRJ.idea');
 for (const u of Object.keys(PERMS)) seed('users/' + u, { orgId: org, firstName: u, email: u + '@x.test', status: 'active', assignments: [{ type: 'primary', nodeId: ['ANN', 'BEN', 'CAT'].includes(u) ? 'CC01' : 'LE01', positionCode: u === 'LEAD' ? 'ROL_L' : ['BOSS', 'SPON'].includes(u) ? 'ROL_B' : u === 'STEWARD' ? 'ROL_S' : 'ROL_A' }] });
 seed(r + '/positions/ROL_A', { title: 'Clerk', parentCode: 'ROL_B' }); seed(r + '/positions/ROL_B', { title: 'Manager' }); seed(r + '/positions/ROL_S', { title: 'Data steward' }); seed(r + '/positions/ROL_L', { title: 'Head of projects' });
-seed(r + '/prj_settings/ideas', { rules: { ...DEFAULT_RULES, team: { ...DEFAULT_TEAM, leads: [{ nodeId: 'LE01', positionCode: 'ROL_L' }], minTeam: { small: 1, medium: 1, large: 2 } } }, version: 1 });
+seed(r + '/prj_settings/ideas', { rules: { ...DEFAULT_RULES, team: { ...DEFAULT_TEAM, leads: [{ nodeId: 'LE01', positionCode: 'ROL_L' }], minTeam: { small: 1, medium: 1, large: 2 }, must: Object.fromEntries(Object.keys(DEFAULT_TEAM.must).map((k) => [k, { small: [], medium: [], large: ['PROD', 'QUAL'] }])) } }, version: 1 });
 seed(r + '/assets/AST-000077', { status: 'active', name: 'Old nut line', nodeId: 'CC01', classCode: 'PRESS', attributes: {} });
 const code = ['1500', '1590', '2150', '6100'];
 for (const c of code) seed(`${r}/fin_accounts/LE01__${c}`, { leId: 'LE01', code: c, name: 'Account ' + c, statement: c[0] === '6' ? 'PL' : 'BS', status: 'active', postable: true });
@@ -117,11 +117,12 @@ await ppl('SPON', id, 'core_send', { core: { ...core, sponsorCostPct: 90 } }); a
 await assert.rejects(() => ppl('SPON', id, 'certify'), /OWNER to certify/);
 await ppl('OWNER', id, 'core_return', { note: text }); await ppl('OWNER', id, 'core_send', { core }); await assert.rejects(() => ppl('OWNER', id, 'certify'), /SPON to certify/); await ppl('SPON', id, 'certify');
 // ----- The team: planned by the manager, chosen by the sponsor, accepted by each person and their manager -----
-const needs = [{ role: 'PROD', nodeId: 'CC01', count: 1, days: 10 }, { role: 'QUAL', nodeId: 'CC01', count: 1, days: 5 }];
-await assert.rejects(() => ppl('SPON', id, 'plan_send', { needs }), /plans the team/); await assert.rejects(() => ppl('OWNER', id, 'plan_send', { needs: needs.slice(1) }), /at least 2/);
+const needs = [{ role: 'PROD', position: 'ROL_A', nodeId: 'CC01', count: 1, days: 10 }, { role: 'QUAL', position: 'ROL_A', nodeId: 'CC01', count: 1, days: 5 }];
+await assert.rejects(() => ppl('SPON', id, 'plan_send', { needs }), /plans the team/); await assert.rejects(() => ppl('OWNER', id, 'plan_send', { needs: needs.slice(1) }), /also needs Production and use/); await assert.rejects(() => ppl('OWNER', id, 'plan_send', { needs: [needs[0], { ...needs[1], position: '' }] }), /choose the job role/); await assert.rejects(() => ppl('OWNER', id, 'plan_send', { needs: [needs[0], { ...needs[1], position: 'ROL_S' }] }), /only 0 people/);
+{ const x = await idea('job-roles', 'OWNER', { id, nodeId: 'CC01' }), s = x.roles.find((y) => y.code === 'ROL_S'); assert.deepEqual([x.line.map((l) => l.id), x.roles.find((y) => y.code === 'ROL_A').people[0], s.people], [['CC01', 'DP01', 'LE01', 'org'], 3, [0, 0, 1, 1]], 'a role that nobody holds here is found one level up'); }
 await ppl('OWNER', id, 'plan_send', { needs }); await assert.rejects(() => ppl('OWNER', id, 'pick', { people: [] }), /chooses the team/);
-assert.deepEqual((await idea('candidates', 'SPON', { id })).people.CC01.map((x) => x.id), ['ANN', 'BEN', 'CAT']);
-await assert.rejects(() => ppl('SPON', id, 'pick', { people: [{ needId: 'T1', uid: 'BUYER' }, { needId: 'T2', uid: 'BEN' }] }), /cost center/);
+assert.deepEqual((await idea('candidates', 'SPON', { id })).people.T1.map((x) => x.id), ['ANN', 'BEN', 'CAT']);
+await assert.rejects(() => ppl('SPON', id, 'pick', { people: [{ needId: 'T1', uid: 'BUYER' }, { needId: 'T2', uid: 'BEN' }] }), /job role that was asked/);
 await assert.rejects(() => ppl('SPON', id, 'pick', { people: [{ needId: 'T1', uid: 'ANN' }, { needId: 'T2', uid: 'ANN' }] }), /twice/);
 await ppl('SPON', id, 'pick', { people: [{ needId: 'T1', uid: 'ANN' }, { needId: 'T2', uid: 'BEN' }] });
 await assert.rejects(() => ppl('HEAD', id, 'accept', { index: 0 }), /Waits for ANN/); await assert.rejects(() => ppl('ANN', id, 'accept', { index: 1 }), /Waits for BEN/);

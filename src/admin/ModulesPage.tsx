@@ -12,6 +12,7 @@ import {MntToolCatalogueAdmin} from '../org/MntToolCatalogue';
 import SupplierRelationshipAdmin from './SupplierRelationshipAdmin';
 import HaccpMetadataBrowser from './HaccpMetadataBrowser';
 import ProjectListsAdmin from './ProjectListsAdmin';
+import RoleCatalogAdmin from './RoleCatalogAdmin';
 import AssetFailureMetadataBrowser from './AssetFailureMetadataBrowser';
 import AssetEngineeringLibraryBrowser from './AssetEngineeringLibraryBrowser';
 import MaintenanceProgramMetadataBrowser from './MaintenanceProgramMetadataBrowser';
@@ -327,6 +328,7 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the module workspace.'}</Alert>;
     if (!data.workspace && view==='metadata' && module.code==='AST') return <div className='space-y-3'><AssetEngineeringLibraryBrowser canWrite={canWrite} isSuper={isSuper}/><AssetFailureMetadataBrowser/></div>;
     if (!data.workspace && view==='metadata' && module.code==='PRJ') return <ProjectListsAdmin canWrite={canWrite}/>;
+    if (!data.workspace && view==='metadata' && module.code==='HRM') return <RoleCatalogAdmin canWrite={canWrite}/>;
     if (!data.workspace && view==='metadata' && module.code==='QLT') return <HaccpMetadataBrowser canWrite={canWrite}/>;
     if (!data.workspace) return <Card tone='danger'><p className='text-sm text-slate-300'>Initialise this module first.</p></Card>;
 
@@ -396,6 +398,7 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
     return (
         <div className='space-y-3'>
             {module.code==='PRJ' && <ProjectListsAdmin canWrite={canWrite}/>}
+            {module.code==='HRM' && <RoleCatalogAdmin canWrite={canWrite}/>}
             {module.code==='QLT' && <HaccpMetadataBrowser canWrite={canWrite}/>}
             {module.code==='AST' && <AssetEngineeringLibraryBrowser canWrite={canWrite} isSuper={isSuper}/>}
             {module.code==='AST' && <AssetFailureMetadataBrowser/>}

@@ -1,0 +1,3 @@
+9510-001|Leaflet distributor|PERS|1||5ff100c2-00cd-4c64-82ae-8feab6712557|Marketeer;Flyer distributor;Door to door leaflet distributor;Leafler distributer;Door to door leaflet distributer|Leaflet distributors hand out flyers, leaflet and advertisements in order to inform people or sell products and services.
+9510-002|Shoe shiner|PERS|1||mems|Errand runner;Windscreen cleaner|Gives simple services on the street.
+9520-001|Hawker|SALES|1||b059d331-2dd9-4d7d-923e-1dd029d2e58c|Street vendor;Itinerant trader;Newspaper seller;Stall holder;Indoor market trader;Street seller;Outdoor market trader;Peddler;Licensed hawker;Street trader;Costermonger;Car-boot sale trader;Stallholder;Street hawker|Hawkers sell goods and services on established routes, street and market locations.

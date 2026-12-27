@@ -10,6 +10,8 @@ import { parentSkillSources } from './skillAdoption';
 import { matchingRoleNodes, staffingSummary, type RoleStaffingRow, type RoleStaffingCount, type StaffingUnit } from './roleStaffing';
 import { appConfirm } from '../components/dialogs';
 import { withSodAcknowledgement } from '../lib/sod';
+import RolePicker, { PlaceRow, roleCall, type GroupRow, type Place } from './RolePicker';
+import { EDU } from '../shared/roleCatalog';
 
 export interface Position {
     code: string;
@@ -22,6 +24,7 @@ export interface Position {
     coreSkills?: string[];
     jobGradeByLegalEntity?:Record<string,string>;
     minEducation?:string;
+    standardRoles?: string[];
     staffingPlan?: RoleStaffingRow[];
 }
 
@@ -108,6 +111,7 @@ export default function PositionsPage({ canEdit, code }: { canEdit: boolean; cod
                 <Card className='space-y-2 text-sm'>
                     <Detail label='Code' value={current.code} />
                     <Detail label='Job role title' value={current.title} />
+                    <StandsUnder code={current.code} />
                     <Detail label='Reports to' value={reportsTo ? `${reportsTo.code} · ${reportsTo.title}` : 'Nobody (top role)'} />
                     <Detail label='Operates at' value={operatingLabel(current.operatingLevel, names)} />
                     <Detail label='Direct reports' value={String(children.length)} />
@@ -237,6 +241,12 @@ export default function PositionsPage({ canEdit, code }: { canEdit: boolean; cod
     );
 }
 
+/** The universal roles of a job role, by name. */
+function StandsUnder({ code }: { code: string }) {
+    const { data } = useLoad(() => roleCall<{ jobRoles: Array<{ code: string; places: Place[] }> }>('home'), [code]), l = data?.jobRoles.find((x) => x.code === code)?.places ?? [];
+    return data ? <>{l.length ? l.map((x, i) => <Detail key={x.code} label={i ? 'Also' : 'Universal role'} value={`${x.name}, ${x.subName}`} />) : <Detail label='Universal role' value='Not placed yet' />}</> : null;
+}
+
 function Detail({ label, value }: { label: string; value: string }) {
     return (
         <div className='flex justify-between gap-3'>
@@ -336,6 +346,8 @@ function PositionForm({
             return [...current.filter(r => r.nodeId !== nodeId), next];
         });
     };
+    const universal = useLoad(() => roleCall<{ groups: GroupRow[]; jobRoles: Array<{ code: string; places: Place[] }> }>('home'), []), [places, setPlaces] = useState<Array<{ code: string; name: string }> | null>(null), [placing, setPlacing] = useState(false);
+    const known = universal.data?.jobRoles.find((x) => x.code === existing?.code)?.places ?? [], stands = places ?? known, usual = known.find((x) => x.code === stands[0]?.code)?.edu;
     const [securityRoles, setSecurityRoles] = useState<string[]>(existing?.securityRoles ?? []);
     const [coreSkills,setCoreSkills]=useState<string[]>(existing?.coreSkills??[]);
     const [jobGradeByLegalEntity,setJobGradeByLegalEntity]=useState<Record<string,string>>(existing?.jobGradeByLegalEntity??{});
@@ -350,12 +362,13 @@ function PositionForm({
     const save = async () => {
         setError('');
         if (title.trim().length < 2) return setError('Enter the job role title (2 to 80 characters).');
+        if (!stands.length) return setError('Choose the universal role of this job role.');
         if (securityRoles.length > 10) return setError('Map up to 10 security roles.');
         if (rows.some(r => !Number.isSafeInteger(r.required) || r.required < 0 || r.required > 999999)) return setError('Enter a valid non-negative whole-number requirement for every enabled unit.');
         if (hasGrade && !minEducation) return setError('Choose the minimum level of education for this role. It is required when the role has a job grade.');
         setBusy(true);
         try {
-            await withSodAcknowledgement((extra) => callBackend('/api/org/positions/save', { code: existing?.code, title: title.trim(), description, parentCode: parent, operatingLevel, securityRoles, coreSkills,jobGradeByLegalEntity,minEducation, staffingPlan: rows, ...extra }));
+            await withSodAcknowledgement((extra) => callBackend('/api/org/positions/save', { code: existing?.code, title: title.trim(), description, parentCode: parent, operatingLevel, securityRoles, coreSkills,jobGradeByLegalEntity,minEducation, standardRoles: stands.map((x) => x.code), staffingPlan: rows, ...extra }));
             onDone();
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Could not save.');
@@ -377,6 +390,8 @@ function PositionForm({
                     <span className='font-mono text-slate-300'>{existing?.code ?? 'ROL_ + next number (automatic)'}</span>
                 </div>
                 <Field id='pos-title' label='Job role title' maxLength={80} placeholder='e.g. Manufacturing Manager' value={title} onChange={(e) => setTitle(e.target.value)} />
+                <div className='space-y-1'><p className='text-sm font-medium text-ink'>Universal role *</p>{universal.error ? <Alert tone='error'>{universal.error}</Alert> : universal.data ? <PlaceRow places={stands} onOpen={() => setPlacing(true)} /> : <Spinner />}</div>
+                {placing && universal.data && <RolePicker adopt title={title.trim()} value={stands} groups={universal.data.groups} onClose={() => setPlacing(false)} onDone={(v) => { setPlaces(v); setPlacing(false); }} />}
                 <SelectField id='pos-parent' label='Reports to' value={parent} onChange={(e) => setParent(e.target.value)}>
                     <option value=''>Nobody (top role)</option>
                     {positions
@@ -484,6 +499,7 @@ function PositionForm({
                 <Card className='space-y-3 border border-line bg-panel'>
                     <h3 className='text-base font-semibold text-ink'>Minimum level of education</h3>
                     <p className='text-xs text-soft'>One requirement for this job role, the same in every legal entity. Only levels enabled in every legal entity are listed. It is required when the role has a job grade.</p>
+                    {usual && <p className='text-xs text-ink'>Usual for this universal role: {EDU[usual]}.</p>}
                     <SelectField id='pos-min-education' label={'Minimum level of education'+(hasGrade?' (required)':'')} value={minEducation}
                         error={hasGrade&&!minEducation?'Required because this role has a job grade.':undefined}
                         onChange={e=>setMinEducation(e.target.value)}>

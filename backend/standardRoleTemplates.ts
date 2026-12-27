@@ -62,6 +62,12 @@ export function standardRoleTemplates(groups: PermGroup[]): StandardRoleTemplate
         permissions:['HRM.shell.view','HRM.benefits.manage']});
       assigned.add('HRM.benefits.manage');
     }
+    if(enabled.get('HRM')?.has('HRM.roles.narrow')){
+      templates.push({id:'std_hrm_roles_narrow',module:'HRM',name:'HR – Company Role List',
+        description:'Propose which universal roles the company does not use; an organization administrator confirms.',
+        permissions:['HRM.shell.view','HRM.roles.narrow']});
+      assigned.add('HRM.roles.narrow');
+    }
     if(enabled.get('HRM')?.has('HRM.education.manage')){
       templates.push({id:'std_hrm_education_maintainer',module:'HRM',name:'HR – Education Maintainer',
         description:'Maintain education levels and qualifications for assigned legal entities.',
