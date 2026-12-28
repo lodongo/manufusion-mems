@@ -52,7 +52,7 @@ test('removing keeps what was below it, and the history says what was done', () 
     const w = readPlan(rollUp(removeWork(n, 'T-001'))); assert.deepEqual([w.activities.length, w.items[0].split, w.items[0].milestone, w.activities.find((a) => a.id === 'T-003').after], [2, [], '', []]);
     const f = readPlan(rollUp(removePhase(n, 'F1'))); assert.deepEqual([f.phases.map((x) => x.id), f.controls, f.activities.map((a) => a.milestone), f.items[0].parts, f.costs[0].total], [['F2'], [], ['', '', ''], [{ phase: 'F2', qty: 2 }], 200]); assert.equal(removePhase(f, 'F2'), f);
     assert.deepEqual(planDiff(n, n), []); const said = planDiff(n, f).join('. '); for (const x of [/Removed phase Phase 1/, /Removed milestone First/, /Changed activity Work T-001: milestone from First to no milestone/]) assert.match(said, x);
-    assert.match(planDiff(n, w).join('. '), /Removed activity Work T-001.*Changed purchase line Cabling: links from Work T-001 100% to none/); assert.match(planDiff(n, readPlan({ ...n, items: [{ ...n.items[0], price: 150 }] })).join(), /price from 100 to 150/);
+    assert.match(planDiff(n, w).join('. '), /Removed activity Work T-001.*Changed scope Cabling: links from Work T-001 100% to none/); assert.match(planDiff(n, readPlan({ ...n, items: [{ ...n.items[0], price: 150 }] })).join(), /price from 100 to 150/);
 });
 test('an own milestone needs only a name; milestones the sponsor closes keep the name of the list', () => {
     const { lists } = fromGithub(), e = lists.controls.find((x) => x.category && x.attrs?.check), base = { ...make(), costs: [], activities: [] }, p = readPlan({ ...base, controls: [ownMark('Site ready', 'F1', 'K1'), { id: 'K2', phase: 'F1', code: e.code, name: 'Renamed' }] });

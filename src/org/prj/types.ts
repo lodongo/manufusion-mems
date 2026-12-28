@@ -1,3 +1,4 @@
+import type { CurrencyInfo } from '../../lib/viewCurrency';
 import { callBackend } from '../../lib/backend';
 import type { PrjListKey, PrjPerm } from '../../../backend/prjSpec';
 import type { HNode } from '../astProjects/types';
@@ -76,6 +77,7 @@ export interface CostView {
     cashflow: Array<{ month: string; paid: number; certified: number; cumPaid: number; cumCertified: number }>; curve: Array<{ month: string; pv: number; ev: number | null; ac: number | null }>;
 }
 export interface Portfolio {
+    view: CurrencyInfo;
     nodes: Array<{ id: string; parentId: string; level: string; code: string; name: string; /** False when only a level below it may be seen. */ open?: boolean }>; ideas: Array<{ id: string; title: string; status: string; nodeId: string; value: number; currency: string; since: string }>;
     projects: Array<{ nodeId: string; kind: string; method: Method; size: string; allocated: number; start: string; finish: string; test: boolean; id: string; name: string; phase: string; status: string; manager: string; currency: string; health: number | null; rag: string; working: number; committed: number; actual: number; forecast: number; variance: number; percent: number; spi: number | null; cpi: number | null;
         tasks: Progress['tasks']; milestonesOverdue: number; openRisks: number; highRisks: number; ltifr: number | null; nearMisses: number; actionsOpen: number; actionsOverdue: number; pendingApprovals: number; score: number | null; value: number | null; urgency: number | null; redKpis: string[]; live: boolean }>;

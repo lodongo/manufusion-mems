@@ -16,18 +16,23 @@ export interface ScopeLine {
     percentage: number; percentageBase: 'scope' | 'amount' | 'parent'; baseAmount: number;
     /** Labor is estimated for one material, asset or service in this scope. */ parentId: string; specialization: string; baseRate: number; overtimeFactor: number; doubleFactor: number;
     normalHours: number; overtimeHours: number; doubleHours: number;
+    /** Taxes of Finance that apply. Missing: not answered yet. Empty: none applies. */ taxes?: LineTax[];
+    /** Prices are typed in this currency and carried at this rate to the currency of the project. Missing: the currency of the project. */ currency?: string; fx?: number; fxAt?: string;
 }
+/** A tax of the Finance configuration, with the rate it had when it was chosen. */
+export interface LineTax { /** Tax and rate: VAT.STD */ code: string; name: string; rate: number; /** Worked out on the cost, or on the cost and the taxes before it. */ on: 'cost' | 'running'; /** Kept back from the supplier, so no extra cost. */ held: boolean }
 export interface ScopeTax { id: string; name: string; basis: 'amount' | 'percent'; value: number }
 export interface ScopeDetails { estimate: 'original' | 'detailed'; lines: ScopeLine[]; taxes?: ScopeTax[] }
 export interface ProjectWorkSetup { start: string; end: string; workStart: string; workEnd: string; workingDays: number[]; weeklyHours: number; overtimeBasis: 'daily' | 'weekly' }
 
 export const blankScopeLine = (kind: ScopeKind, id: string): ScopeLine => ({ id, kind, name: '', note: '', category: '', categoryName: '', subcategory: '', subcategoryName: '', familyCode: '', itemCode: '', materialId: '', materialName: '', attributes: {}, entryGaps: [], extraAttributes: [], quantity: 1, unit: '', unitName: '', mode: kind === 'labor' ? 'hours' : 'fixed', unitPrice: 0, percentage: 0, percentageBase: 'scope', baseAmount: 0, parentId: '', specialization: '', baseRate: 0, overtimeFactor: 1.5, doubleFactor: 2, normalHours: 0, overtimeHours: 0, doubleHours: 0 });
+const readLineTaxes = (v: unknown): LineTax[] => { const seen = new Set<string>(); return (Array.isArray(v) ? v : []).slice(0, 20).map((x): LineTax => { const t = obj(x); return { code: text(t.code, 30), name: text(t.name, 160), rate: num(t.rate, 100), on: t.on === 'running' ? 'running' : 'cost', held: t.held === true }; }).filter((t) => /^[A-Z0-9_]{2,12}\.[A-Z0-9_]{2,16}$/.test(t.code) && !seen.has(t.code) && !!seen.add(t.code)); };
 export function readScope(v: unknown): ScopeDetails | undefined {
     if (!v || typeof v !== 'object' || Array.isArray(v)) return undefined;
     const s = obj(v), seen = new Set<string>();
     const lines = (Array.isArray(s.lines) ? s.lines : []).slice(0, 100).map((raw): ScopeLine => {
         const l = obj(raw), kind: ScopeKind = l.kind === 'material' || l.kind === 'asset' || l.kind === 'labor' ? l.kind : 'service', b = blankScopeLine(kind, text(l.id, 12));
-        return { ...b, name: text(l.name), note: text(l.note, 2000), category: text(l.category, 40), categoryName: text(l.categoryName, 120), subcategory: text(l.subcategory, 40), subcategoryName: text(l.subcategoryName, 120), familyCode: text(l.familyCode, 80), itemCode: text(l.itemCode, 80), materialId: text(l.materialId, 80), materialName: text(l.materialName, 160), attributes: attrs(l.attributes), ...(Array.isArray(l.relevant) ? { relevant: [...new Set(l.relevant.slice(0, 200).map((x) => text(x, 80)).filter((x) => /^[a-zA-Z0-9_.-]{1,80}$/.test(x)))] } : {}), entryGaps: (Array.isArray(l.entryGaps) ? l.entryGaps : []).slice(0, 80).map((x) => text(x, 120)), extraAttributes: (Array.isArray(l.extraAttributes) ? l.extraAttributes : []).slice(0, 40).map((v) => { const a = obj(v); return { name: text(a.name, 120), value: text(a.value, 300), unit: text(a.unit, 40) }; }).filter((a) => a.name || a.value), quantity: num(l.quantity, 1e12), unit: text(l.unit, 20), unitName: text(l.unitName, 40), mode: l.mode === 'included' || l.mode === 'percentage' || l.mode === 'hours' ? l.mode : 'fixed', unitPrice: num(l.unitPrice), percentage: num(l.percentage, 10000), percentageBase: l.percentageBase === 'amount' ? 'amount' : l.percentageBase === 'parent' && kind === 'labor' ? 'parent' : 'scope', baseAmount: num(l.baseAmount), parentId: /^L\d{1,4}$/.test(text(l.parentId, 12)) ? text(l.parentId, 12) : '', specialization: text(l.specialization), baseRate: num(l.baseRate), overtimeFactor: num(l.overtimeFactor, 100), doubleFactor: num(l.doubleFactor, 100), normalHours: num(l.normalHours, 1e8), overtimeHours: num(l.overtimeHours, 1e8), doubleHours: num(l.doubleHours, 1e8) };
+        return { ...b, name: text(l.name), note: text(l.note, 2000), category: text(l.category, 40), categoryName: text(l.categoryName, 120), subcategory: text(l.subcategory, 40), subcategoryName: text(l.subcategoryName, 120), familyCode: text(l.familyCode, 80), itemCode: text(l.itemCode, 80), materialId: text(l.materialId, 80), materialName: text(l.materialName, 160), attributes: attrs(l.attributes), ...(Array.isArray(l.relevant) ? { relevant: [...new Set(l.relevant.slice(0, 200).map((x) => text(x, 80)).filter((x) => /^[a-zA-Z0-9_.-]{1,80}$/.test(x)))] } : {}), entryGaps: (Array.isArray(l.entryGaps) ? l.entryGaps : []).slice(0, 80).map((x) => text(x, 120)), extraAttributes: (Array.isArray(l.extraAttributes) ? l.extraAttributes : []).slice(0, 40).map((v) => { const a = obj(v); return { name: text(a.name, 120), value: text(a.value, 300), unit: text(a.unit, 40) }; }).filter((a) => a.name || a.value), quantity: num(l.quantity, 1e12), unit: text(l.unit, 20), unitName: text(l.unitName, 40), mode: l.mode === 'included' || l.mode === 'percentage' || l.mode === 'hours' ? l.mode : 'fixed', unitPrice: num(l.unitPrice), percentage: num(l.percentage, 10000), percentageBase: l.percentageBase === 'amount' ? 'amount' : l.percentageBase === 'parent' && kind === 'labor' ? 'parent' : 'scope', baseAmount: num(l.baseAmount), parentId: /^L\d{1,4}$/.test(text(l.parentId, 12)) ? text(l.parentId, 12) : '', specialization: text(l.specialization), baseRate: num(l.baseRate), overtimeFactor: num(l.overtimeFactor, 100), doubleFactor: num(l.doubleFactor, 100), normalHours: num(l.normalHours, 1e8), overtimeHours: num(l.overtimeHours, 1e8), doubleHours: num(l.doubleHours, 1e8), ...(Array.isArray(l.taxes) ? { taxes: readLineTaxes(l.taxes) } : {}), ...(/^[A-Z]{3}$/.test(text(l.currency, 3)) ? { currency: text(l.currency, 3), fx: num(l.fx, 1e9), fxAt: text(l.fxAt, 30) } : {}) };
     }).filter((l) => /^L\d{1,4}$/.test(l.id) && !seen.has(l.id) && !!seen.add(l.id));
     const taxIds = new Set<string>(), taxes = (Array.isArray(s.taxes) ? s.taxes : []).slice(0, 15).map((raw): ScopeTax => { const t = obj(raw); return { id: text(t.id, 12), name: text(t.name, 120), basis: t.basis === 'percent' ? 'percent' : 'amount', value: num(t.value, t.basis === 'percent' ? 100 : 1e13) }; }).filter((t) => /^X\d{1,4}$/.test(t.id) && !taxIds.has(t.id) && !!taxIds.add(t.id));
     return { estimate: s.estimate === 'detailed' ? 'detailed' : 'original', lines, ...(taxes.length ? { taxes } : {}) };
@@ -42,18 +47,33 @@ export function readWorkSetup(v: unknown): ProjectWorkSetup | undefined {
 /** Percentages based on the scope exclude all percentage lines, so there are no circular or compounded estimates. */
 export function scopeLineMoney(line: ScopeLine, lines: ScopeLine[]): number {
     if (line.mode === 'included') return 0;
-    if (line.mode === 'fixed') return money(line.quantity * line.unitPrice);
-    if (line.mode === 'hours') return money(line.baseRate * (line.normalHours + line.overtimeHours * line.overtimeFactor + line.doubleHours * line.doubleFactor));
+    const fx = line.currency ? line.fx ?? 0 : 1;
+    if (line.mode === 'fixed') return money(fx * line.quantity * line.unitPrice);
+    if (line.mode === 'hours') return money(fx * line.baseRate * (line.normalHours + line.overtimeHours * line.overtimeFactor + line.doubleHours * line.doubleFactor));
     const parent = line.kind === 'labor' && line.percentageBase === 'parent' ? lines.find((l) => l.id === line.parentId && l.kind !== 'labor') : undefined;
-    const base = line.percentageBase === 'amount' ? line.baseAmount : parent ? scopeLineMoney(parent, lines) : line.percentageBase === 'parent' ? 0 : lines.filter((l) => l.mode !== 'percentage').reduce((s, l) => s + scopeLineMoney(l, []), 0);
+    const base = line.percentageBase === 'amount' ? fx * line.baseAmount : parent ? scopeLineMoney(parent, lines) : line.percentageBase === 'parent' ? 0 : lines.filter((l) => l.mode !== 'percentage').reduce((s, l) => s + scopeLineMoney(l, []), 0);
     return money(base * line.percentage / 100);
 }
 export const scopeTaxMoney = (tax: ScopeTax, subtotal: number) => money(tax.basis === 'percent' ? subtotal * tax.value / 100 : tax.value);
+/** Each tax of a line in money. Those on the cost come first, then those on the cost and the taxes before them. */
+export function lineTaxes(line: ScopeLine, lines: ScopeLine[]): Array<LineTax & { amount: number }> {
+    const cost = scopeLineMoney(line, lines); let added = 0;
+    return [...(line.taxes ?? [])].sort((a, b) => Number(a.on === 'running') - Number(b.on === 'running')).map((t) => { const amount = money((t.on === 'running' && !t.held ? cost + added : cost) * t.rate / 100); if (!t.held) added = money(added + amount); return { ...t, amount }; });
+}
+export const lineTaxMoney = (line: ScopeLine, lines: ScopeLine[]) => money(lineTaxes(line, lines).reduce((s, t) => s + (t.held ? 0 : t.amount), 0));
+/** The estimated cost of a line with its taxes. */
+export const lineTotal = (line: ScopeLine, lines: ScopeLine[]) => money(scopeLineMoney(line, lines) + lineTaxMoney(line, lines));
+/** What a scope still needs before anyone confirms it: every cost carries its taxes, or says that none applies. */
+export function scopeTaxGap(s: ScopeDetails | undefined): string {
+    const l = s?.estimate === 'detailed' ? s.lines.filter((x) => scopeLineMoney(x, s.lines) > 0) : []; if (!s || !l.length) return 'add its lines, each with its cost and taxes';
+    if (s.taxes?.length) return s.lines.some((x) => x.taxes?.length) ? 'remove the tax of the whole scope, because its lines carry their own taxes' : '';
+    const open = l.filter((x) => !x.taxes); return open.length ? `choose the taxes of ${open.slice(0, 4).map((x) => x.name || 'a line').join(', ')}${open.length > 4 ? ` and ${open.length - 4} more` : ''}, or that none applies` : '';
+}
 /** The four line subtotals are disjoint; taxes are extra, never counted a second time as labor or goods. */
 export function scopeBreakdown(s: ScopeDetails) {
     const sums = { material: 0, asset: 0, service: 0, labor: 0 };
     for (const l of s.lines) sums[l.kind] = money(sums[l.kind] + scopeLineMoney(l, s.lines));
-    const subtotal = money(sums.material + sums.asset + sums.service + sums.labor), taxes = money((s.taxes ?? []).reduce((sum, t) => sum + scopeTaxMoney(t, subtotal), 0));
+    const subtotal = money(sums.material + sums.asset + sums.service + sums.labor), taxes = money((s.taxes ?? []).reduce((sum, t) => sum + scopeTaxMoney(t, subtotal), 0) + s.lines.reduce((sum, l) => sum + lineTaxMoney(l, s.lines), 0));
     return { ...sums, subtotal, taxes, total: money(subtotal + taxes) };
 }
 export const scopeTotal = (s: ScopeDetails) => scopeBreakdown(s).total;

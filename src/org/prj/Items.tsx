@@ -5,7 +5,8 @@ import { Alert, Field, SearchField, SelectField, TextArea } from '../../componen
 import { Badge, Button, Toggle, useLoad } from '../../admin/kit';
 import { Segmented, messageOf } from '../../components/screen';
 import Sheet from '../../components/Sheet';
-import { Facts, Section, money, todayIso } from '../PoExtras';
+import { Facts, Section, todayIso } from '../PoExtras';
+import { money } from './moneyView';
 import { ASPECT, EFFECT, OPTION_KEYS, RUN, attrsOf, bestOption, categoriesOf, entriesOf, entryOf, firstLines, mustQuote, needText, newLine, perYear, readNeedItems, readOptions, readProposals, weighOption, type Aspect, type Effect, type Entry, type Lists, type NeedRow, type OptionRow, type ProposalRow, type QuoteRow, type QuoteRule, type Ratings, type ScopeLine, type Weighed } from '../../shared/projectItems';
 import { AttachButton, openFile } from './Files';
 import { UnitPick } from './CaseEditor';

@@ -5,7 +5,8 @@ import { Screen } from '../../components/screen';
 import { Alert } from '../../components/ui';
 import RichTable, { type Column } from '../../components/RichTable';
 import { Spinner, useLoad } from '../../admin/kit';
-import { Panel, money } from '../astPlanning/common';
+import { Panel } from '../astPlanning/common';
+import { moneyShort as money, useProjectMoney } from './moneyView';
 import { PROJECT_STATUSES } from '../../../backend/prjSpec';
 import ProjectView, { ProjectStatus } from './ProjectView';
 import { PortfolioDashboard } from './ProjectDashboards';
@@ -43,20 +44,20 @@ function Projects({ submodule, selected }: { submodule: string; selected?: strin
     const ref = refQ.data;
     const title = PRJ_SUBMODULES.find((s) => s.path === submodule)?.label ?? 'Projects';
     const actions = <button type='button' aria-label='Refresh' onClick={() => { refQ.reload(); setKey((k) => k + 1); }} className='flex h-11 w-11 items-center justify-center rounded-xl border border-line text-soft active:bg-panel'><RefreshCw className={`h-5 w-5 ${refQ.loading ? 'animate-spin' : ''}`} /></button>;
+    const flush = submodule === 'prj_projects' && !open && !!ref, seen = useProjectMoney(flush ? ref.currency : '');
     let body = null;
     if (ref) {
         if (open && open !== 'new') body = <ProjectView id={open} refData={ref} onClose={() => { setOpen(null); setKey((k) => k + 1); }} />;
         else if (submodule === 'prj_dashboard') body = <PortfolioDashboard key={key} refData={ref} onOpen={setOpen} />;
         else if (submodule === 'prj_performance') body = <PerformanceView refData={ref} />;
-        else body = <Register key={key} refData={ref} onOpen={setOpen} />;
+        else body = <Register key={key} refData={ref} seenIn={seen.code} onOpen={setOpen} />;
     }
-    const flush = submodule === 'prj_projects' && !open && !!ref;
-    return <Screen title={title} actions={actions} bodyFlush={flush} onBack={open ? () => setOpen(null) : undefined}>
+    return <Screen title={title} actions={flush ? <div className='flex gap-2'>{seen.button}{actions}</div> : actions} bodyFlush={flush} onBack={open ? () => setOpen(null) : undefined}>
         {refQ.loading && !ref ? <Spinner /> : refQ.error || !ref ? <Alert tone='error'>{refQ.error || 'Could not load Project Management.'}</Alert> : <>{body}</>}
     </Screen>;
 }
 
-function Register({ refData, onOpen }: { refData: Reference; onOpen: (id: string) => void }) {
+function Register({ refData, seenIn, onOpen }: { refData: Reference; /** The currency shown. */ seenIn: string; onOpen: (id: string) => void }) {
     const q = useLoad(loadProjects, []);
     const cur = refData.currency;
     const cols = useMemo<Array<Column<Row>>>(() => [
@@ -79,7 +80,7 @@ function Register({ refData, onOpen }: { refData: Reference; onOpen: (id: string
         { key: 'cc', label: 'Cost center', value: (r) => `${r.nodeCode} ${r.nodeName}`, hidden: true },
         { key: 'sponsor', label: 'Sponsor', value: (r) => r.sponsor, hidden: true },
         { key: 'source', label: 'Idea', value: (r) => r.source, hidden: true },
-    ], [refData, cur]);
+    ], [refData, cur, seenIn]);
     if (q.loading && !q.data) return <Spinner />;
     if (q.error) return <Alert tone='error'>{q.error}</Alert>;
     return <RichTable id='prj.register' title='Project register' fileName='MEMS_projects' columns={cols} rows={q.data?.projects ?? []} rowKey={(r) => r.id} height='h-full' onRowClick={(r) => onOpen(r.id)}

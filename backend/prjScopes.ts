@@ -4,14 +4,17 @@ import type { OrgContext } from './guards';
 import { record } from './org';
 import { nameOfUser } from './prjIdeas';
 import { testMark } from './testRecords';
-import { itemMoney, scopeBudgetKey, type Plan, type PlanItem } from '../src/shared/projectPlan';
-import type { ScopeLine } from '../src/shared/projectScopes';
-import { scopeCode, scopeStatus, type ScopeRecord, type ScopeSign, type ScopeStatus } from '../src/shared/scopeControl';
+import { currenciesFor } from './currencyView';
+import { purchaseTaxes } from './taxes';
+import type { TaxOption } from '../src/shared/taxTypes';
+import { firstMoney, itemMoney, itemQty, scopeBudgetKey, type Plan, type PlanItem } from '../src/shared/projectPlan';
+import { scopeLineMoney, type ScopeLine } from '../src/shared/projectScopes';
+import { initialOf, scopeCode, scopeFigures, scopeStatus, type ScopeFigures, type ScopeRecord, type ScopeSign, type ScopeStatus } from '../src/shared/scopeControl';
 
 // ---------------------------------------------------------------------------
 // The confirmation of the scopes of a project.
 //
-//   organizations/{org}/prj_scopes/{PRJ}__{I1}   who confirmed which amount, and what waits
+//   organizations/{org}/prj_scopes/{PRJ}__{I1}   its first cost, who confirmed which amount, what waits, and every review
 //
 // The project manager and the sponsor each confirm every scope. A price above the confirmed amount needs both again.
 // It is kept apart from the plan, because the plan is written by the browser and a confirmation never is.
@@ -26,37 +29,98 @@ export const scopeSignature = (i: PlanItem) => createHash('sha256').update(scope
 const sign = (v: unknown): ScopeSign | null => { const x = o(v); return str(x.uid) ? { uid: str(x.uid), name: str(x.name), at: str(x.at) } : null; };
 export function readRecord(d: Obj): ScopeRecord {
     const p = isObj(d.pending) ? d.pending : null, r = isObj(d.returned) ? d.returned : null;
-    return { amount: typeof d.amount === 'number' ? d.amount : null, signature: str(d.signature), manager: sign(d.manager), sponsor: sign(d.sponsor), pending: p ? { amount: Number(p.amount) || 0, signature: str(p.signature), manager: sign(p.manager), sponsor: sign(p.sponsor) } : null, returned: r ? { reason: str(r.reason), name: str(r.name), at: str(r.at), signature: str(r.signature) } : null };
+    return { initial: typeof d.initial === 'number' ? d.initial : null, rejected: Number(d.rejected) || 0, amount: typeof d.amount === 'number' ? d.amount : null, signature: str(d.signature), manager: sign(d.manager), sponsor: sign(d.sponsor), pending: p ? { amount: Number(p.amount) || 0, signature: str(p.signature), manager: sign(p.manager), sponsor: sign(p.sponsor), reason: str(p.reason) } : null, returned: r ? { reason: str(r.reason), name: str(r.name), at: str(r.at), signature: str(r.signature) } : null };
 }
 export type ScopeDocs = Map<string, Doc>;
 export async function scopeDocs(orgId: string, project: string): Promise<ScopeDocs> { return new Map((await runQuery({ from: [{ collectionId: 'prj_scopes' }], where: fieldEq('projectId', project) }, root(orgId))).map((d) => [str(d.data.item), d])); }
 export const statusOf = (docs: ScopeDocs, i: PlanItem): ScopeStatus => { const d = docs.get(i.id); return scopeStatus(d ? readRecord(d.data) : undefined, itemMoney(i), scopeSignature(i)); };
 export const confirmedIds = (docs: ScopeDocs, p: Plan) => p.items.filter((i) => { const d = docs.get(i.id); return d && typeof d.data.amount === 'number'; }).map((i) => i.id);
 
-async function put(ctx: OrgContext, p: Obj, project: string, i: PlanItem, prior: Doc | undefined, patch: Obj, action: string, note: string, override = false): Promise<void> {
-    const now = nowIso(), data = { ...(prior?.data ?? { projectId: project, item: i.id, createdAt: now }), code: scopeCode(project, i.id), name: i.name, projectName: str(p.name), nodeId: str(p.nodeId), currency: str(p.currency), ...testMark(ctx, false, p), ...patch, updatedAt: now, history: [...objs(prior?.data.history), { at: now, by: ctx.uid, byName: nameOfUser(ctx.me), action, note: note.slice(0, 1000), override }].slice(-200) } as Fields;
+export interface Review { at: string; by: string; byName: string; action: string; note: string; from: number | null; to: number | null; reason: string; override: boolean }
+export const reviewsOf = (d: Doc | undefined): Review[] => objs(d?.data.history).map((h) => ({ at: str(h.at), by: str(h.by), byName: str(h.byName), action: str(h.action), note: str(h.note), from: typeof h.from === 'number' ? h.from : null, to: typeof h.to === 'number' ? h.to : null, reason: str(h.reason), override: h.override === true })).reverse();
+interface Said { from?: number; to?: number; reason?: string; override?: boolean; /** Edits one after the other by one person are one entry. */ joins?: boolean }
+const HALF_HOUR = 30 * 60_000;
+async function put(ctx: OrgContext, p: Obj, project: string, i: PlanItem, prior: Doc | undefined, patch: Obj, action: string, note: string, said: Said = {}): Promise<void> {
+    const now = nowIso(), before = objs(prior?.data.history), last = before[before.length - 1], join = said.joins && last && str(last.action) === action && str(last.by) === ctx.uid && Date.parse(now) - Date.parse(str(last.at)) < HALF_HOUR;
+    const entry: Obj = { at: now, by: ctx.uid, byName: nameOfUser(ctx.me), action, note: note.slice(0, 1000), override: said.override === true, ...(said.from !== undefined ? { from: join && typeof last.from === 'number' ? last.from : said.from } : {}), ...(said.to !== undefined ? { to: said.to } : {}), ...(said.reason ? { reason: said.reason.slice(0, 600) } : {}) };
+    const data = { ...(prior?.data ?? { projectId: project, item: i.id, createdAt: now, status: 'open', amount: null, signature: '', manager: null, sponsor: null, pending: null, returned: null, initial: firstMoney(i) || null }), code: scopeCode(project, i.id), name: i.name, projectName: str(p.name), nodeId: str(p.nodeId), currency: str(p.currency), ...testMark(ctx, false, p), ...patch, updatedAt: now, history: [...(join ? before.slice(0, -1) : before), entry].slice(-400) } as Fields;
     if (!(await writeDoc(pathOf(ctx.orgId, project, i.id), data, prior ? { updateTime: prior.updateTime } : { exists: false }))) throw new HttpError(409, `Someone else decided on ${i.name} just now. Open it again.`);
-    await record(ctx, `org.prj.scope.${action.replace(/[^a-z]+/gi, '_').toLowerCase()}`, scopeCode(project, i.id), note.slice(0, 1000));
+    await record(ctx, `org.prj.scope.${action.replace(/[^a-z]+/gi, '_').toLowerCase()}`, scopeCode(project, i.id), [note, said.reason].filter(Boolean).join('. ').slice(0, 1000));
 }
+const recordOf = (d: Doc | undefined) => (d ? readRecord(d.data) : undefined);
+/** What was agreed last: the confirmed cost, or the cost the scope started with. */
+export const agreedOf = (d: Doc | undefined, live: PlanItem | undefined, i: PlanItem): number => { const r = recordOf(d); return r && r.amount !== null ? r.amount : live && itemMoney(live) > 0 ? itemMoney(live) : initialOf(r, live, i); };
+export const figuresOf = (docs: ScopeDocs, live: PlanItem | undefined, i: PlanItem): ScopeFigures => scopeFigures(recordOf(docs.get(i.id)), live, i, statusOf(docs, i) === 'confirmed');
+/** Above what was agreed, and nobody said why yet. */
+export const needsReason = (docs: ScopeDocs, live: PlanItem | undefined, i: PlanItem): boolean => { const d = docs.get(i.id), w = recordOf(d)?.pending; return itemMoney(i) > agreedOf(d, live, i) + 0.005 && !(w && w.signature === scopeSignature(i) && w.reason); };
+
 /** One person's confirmation of the amount as it stands. True when both have confirmed. */
-export async function confirmScope(ctx: OrgContext, p: Obj, project: string, i: PlanItem, docs: ScopeDocs, side: 'manager' | 'sponsor', override: boolean): Promise<boolean> {
-    const prior = docs.get(i.id), r = prior ? readRecord(prior.data) : null, amount = itemMoney(i), signature = scopeSignature(i), me: ScopeSign = { uid: ctx.uid, name: nameOfUser(ctx.me), at: nowIso() };
-    const had = r?.pending?.signature === signature ? r.pending : { amount, signature, manager: null, sponsor: null }, next = { ...had, [side]: me }, both = !!next.manager && !!next.sponsor, up = r?.amount !== null && r?.amount !== undefined, who = side === 'manager' ? 'project manager' : 'sponsor';
-    const note = `${i.name}, ${amount.toLocaleString('en-US')} ${str(p.currency)}${up ? `, before ${r!.amount!.toLocaleString('en-US')}` : ''}`;
-    if (both) await put(ctx, p, project, i, prior, { status: 'confirmed', amount, signature, manager: next.manager as unknown as Fields, sponsor: next.sponsor as unknown as Fields, confirmedAt: me.at, pending: null, returned: null }, up ? `price increase approved by the ${who}` : `scope confirmed by the ${who}`, note, override);
-    else await put(ctx, p, project, i, prior, { status: 'waiting', pending: next as unknown as Fields, returned: null }, up ? `price increase approved by the ${who}` : `scope confirmed by the ${who}`, note, override);
+export async function confirmScope(ctx: OrgContext, p: Obj, project: string, i: PlanItem, live: PlanItem | undefined, docs: ScopeDocs, side: 'manager' | 'sponsor', override: boolean, reason: string): Promise<boolean> {
+    const prior = docs.get(i.id), r = recordOf(prior), amount = itemMoney(i), signature = scopeSignature(i), me: ScopeSign = { uid: ctx.uid, name: nameOfUser(ctx.me), at: nowIso() }, agreed = agreedOf(prior, live, i);
+    const had = r?.pending?.signature === signature ? r.pending : { amount, signature, manager: null, sponsor: null, reason: '' }, next = { ...had, [side]: me, reason: had.reason || reason }, both = !!next.manager && !!next.sponsor, up = !!r && r.amount !== null, who = side === 'manager' ? 'project manager' : 'sponsor';
+    const note = `${i.name}, ${amount.toLocaleString('en-US')} ${str(p.currency)}${up ? `, before ${agreed.toLocaleString('en-US')}` : ''}`, action = up ? `price increase approved by the ${who}` : `scope confirmed by the ${who}`, said = { from: agreed, to: amount, reason: reason || had.reason, override };
+    // A scope that was not in the business case starts with the first cost both confirmed.
+    if (both) await put(ctx, p, project, i, prior, { status: 'confirmed', amount, signature, initial: r?.initial ?? (initialOf(r, live, i) || amount), manager: next.manager as unknown as Fields, sponsor: next.sponsor as unknown as Fields, confirmedAt: me.at, reason: next.reason, pending: null, returned: null }, action, note, said);
+    else await put(ctx, p, project, i, prior, { status: 'waiting', pending: next as unknown as Fields, returned: null }, action, note, said);
     return both;
 }
-export async function returnScope(ctx: OrgContext, p: Obj, project: string, i: PlanItem, docs: ScopeDocs, reason: string, override: boolean): Promise<void> {
-    await put(ctx, p, project, i, docs.get(i.id), { status: 'returned', pending: null, returned: { reason, name: nameOfUser(ctx.me), at: nowIso(), signature: scopeSignature(i) } }, 'scope returned', `${i.name}: ${reason}`, override);
+const refused = (d: Doc | undefined, amount: number) => ({ rejected: Math.max(recordOf(d)?.rejected ?? 0, amount) });
+export async function returnScope(ctx: OrgContext, p: Obj, project: string, i: PlanItem, live: PlanItem | undefined, docs: ScopeDocs, reason: string, override: boolean): Promise<void> {
+    const d = docs.get(i.id), amount = itemMoney(i);
+    await put(ctx, p, project, i, d, { status: 'returned', ...refused(d, amount), pending: null, returned: { reason, name: nameOfUser(ctx.me), at: nowIso(), signature: scopeSignature(i) } }, 'cost rejected', `${i.name}, ${amount.toLocaleString('en-US')} ${str(p.currency)}`, { from: agreedOf(d, live, i), to: amount, reason, override });
 }
-/** After a plan was written: a price that went up asks again, and a new scope never inherits what an old one with its number had. */
+const at = (plans: Plan[], id: string) => plans.reduce<PlanItem | undefined>((l, x) => x.items.find((y) => y.id === id) ?? l, undefined);
+/** After a plan was written: every change of a scope and its cost is kept, and a price that went up asks again. */
 export async function syncScopes(ctx: OrgContext, p: Obj, project: string, next: Plan, before: Plan[], docs: ScopeDocs): Promise<void> {
     for (const i of next.items) {
-        const d = docs.get(i.id); if (!d) continue;
-        if (!before.some((x) => x.items.some((y) => y.id === i.id))) { if (d.data.amount !== null || d.data.pending) await put(ctx, p, project, i, d, { status: 'open', amount: null, signature: '', manager: null, sponsor: null, pending: null, returned: null }, 'new scope', `${i.name}: not confirmed yet`); continue; }
-        const now = statusOf(docs, i); if (now === str(d.data.status) || now === 'open') continue;
-        await put(ctx, p, project, i, d, { status: now }, now === 'increase' ? 'price increased' : now === 'confirmed' ? 'price within the confirmed amount' : 'scope changed', `${i.name}, ${itemMoney(i).toLocaleString('en-US')} ${str(p.currency)}`);
+        const d = docs.get(i.id), w = at(before, i.id), now = i.off ? 'disabled' : statusOf(docs, i), was = str(d?.data.status), same = !!w && w.name === i.name && scopeSignature(w) === scopeSignature(i);
+        if (same && (!d || now === was || (now === 'open' && was !== 'disabled'))) continue;
+        const action = !w ? 'scope added' : i.off && !w.off ? 'scope disabled' : !i.off && w.off ? 'scope enabled again' : now === 'increase' ? 'price increased' : same ? 'scope checked again' : 'scope changed';
+        // A number that belonged to another scope before never passes on what that one had.
+        const fresh = !w && d ? { amount: null, signature: '', initial: null, rejected: 0, manager: null, sponsor: null, pending: null, returned: null } : {};
+        const base = w ? (d ? {} : { initial: firstMoney(w) || null }) : { initial: null };
+        await put(ctx, p, project, i, d, { ...base, ...fresh, status: !w && !i.off ? 'open' : now }, action, i.name, { from: w ? itemMoney(w) : 0, to: itemMoney(i), reason: i.off && !w?.off ? i.off.reason : '', joins: true });
+    }
+}
+/** The decision on a plan, kept with every scope whose cost it changes. */
+export async function reviewedWithPlan(ctx: OrgContext, p: Obj, project: string, next: Plan, live: Plan | null, yes: boolean, reason: string, override: boolean): Promise<void> {
+    const docs = await scopeDocs(ctx.orgId, project);
+    for (const i of next.items) {
+        const w = live?.items.find((x) => x.id === i.id), to = itemMoney(i), from = w ? itemMoney(w) : agreedOf(docs.get(i.id), undefined, i); if (w && scopeSignature(w) === scopeSignature(i)) continue;
+        const d = docs.get(i.id); await put(ctx, p, project, i, d, yes ? {} : to > from ? refused(d, to) : {}, yes ? 'in force with the plan' : 'rejected with the plan', i.name, { from, to, reason, override });
+    }
+}
+
+// ----- What a browser may not decide: which scopes stay, who disabled them, their taxes and exchange rates -----
+
+/** Scopes are never deleted. One that is missing comes back disabled, and only the server says who disabled a scope. */
+export function keepScopes(ctx: OrgContext, next: Plan, before: Plan[]): { plan: Plan; disabled: PlanItem[] } {
+    const known = new Map(before.flatMap((x) => x.items.map((i): [string, PlanItem] => [i.id, i]))), stamp = (reason: string) => ({ reason, by: ctx.uid, byName: nameOfUser(ctx.me), at: nowIso() }), phases = new Set(next.phases.map((f) => f.id)), disabled: PlanItem[] = [];
+    const items = next.items.map((i) => { const w = known.get(i.id); if (!i.off) return i; if (w?.off) return { ...i, off: w.off }; const reason = i.off.reason.trim(); if (reason.length < 10) throw new HttpError(400, `${i.name}: say why it is not needed any more, in at least 10 characters.`); const out = { ...i, off: stamp(reason) }; if (w) disabled.push(out); return out; });
+    for (const [id, w] of known) if (!items.some((i) => i.id === id)) { const out = { ...w, parts: w.parts.every((q) => phases.has(q.phase)) || !next.phases.length ? w.parts : [{ phase: next.phases[0].id, qty: itemQty(w) }], off: w.off ?? stamp('Taken out of the plan') }; items.push(out); if (!w.off) disabled.push(out); }
+    return { plan: { ...next, items }, disabled };
+}
+/** Taxes come from Finance with their rate, prices in another currency take the rate of the day, and both stay while the line stays. */
+export async function checkMoney(ctx: OrgContext, p: Obj, next: Plan, before: Plan[]): Promise<void> {
+    let taxes: TaxOption[] | null = null, rates: Awaited<ReturnType<typeof currenciesFor>> | null = null; const cur = str(p.currency);
+    for (const i of next.items) {
+        const old = before.flatMap((x) => x.items.filter((y) => y.id === i.id)), s = i.scope; if (!s) continue;
+        if (s.taxes?.some((x) => !old.some((y) => y.scope?.taxes?.some((z) => JSON.stringify(z) === JSON.stringify(x))))) throw new HttpError(400, `${i.name}: choose the taxes on each line, from the taxes of Finance.`);
+        for (const l of s.lines) {
+            const was = old.flatMap((y) => y.scope?.lines.filter((x) => x.id === l.id) ?? []), no = (m: string) => new HttpError(400, `${i.name}, ${l.name || 'new line'}: ${m}`); if (was.some((x) => JSON.stringify(x) === JSON.stringify(l))) continue;
+            if (l.kind === 'labor' && l.name.length < 3) throw no('enter the labor name.');
+            if (l.currency === cur || l.mode === 'included') { delete l.currency; delete l.fx; delete l.fxAt; }
+            if (l.currency) {
+                const same = was.filter((x) => x.currency === l.currency && (x.fx ?? 0) > 0).pop();
+                if (same && l.fxAt) { l.fx = same.fx; l.fxAt = same.fxAt; } else { rates ??= await currenciesFor(ctx.orgId, str(ctx.org.data.currencyCode), cur); const r = rates.find((x) => x.code === l.currency); if (!r) throw no(`there is no exchange rate from ${l.currency} to ${cur}.`); l.fx = r.rate; l.fxAt = nowIso().slice(0, 10); }
+            }
+            if (!l.taxes) { if (scopeLineMoney(l, s.lines) > 0 && !s.taxes?.length) throw no('choose its taxes, or that none applies.'); continue; }
+            if (!l.taxes.length) continue;
+            taxes ??= (await purchaseTaxes(ctx.orgId, str(p.nodeId))).options;
+            const picked = taxes.filter((x) => l.taxes!.some((y) => y.code === x.code)), gone = l.taxes.filter((x) => !picked.some((y) => y.code === x.code)); if (gone.length) throw no(`${gone.map((x) => x.name || x.code).join(', ')} is not a tax in force. Choose the taxes again.`);
+            const wrong = picked.filter((x) => x.covers.length && !x.covers.includes(l.kind)); if (wrong.length) throw no(`${wrong.map((x) => x.name).join(', ')} does not apply to this kind of line.`);
+            l.taxes = picked.map(({ code, name, rate, on, held }) => ({ code, name, rate, on, held }));
+        }
     }
 }
 

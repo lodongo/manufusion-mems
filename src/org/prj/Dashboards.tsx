@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import RichTable, { type Column } from '../../components/RichTable';
-import { Panel, money } from '../astPlanning/common';
+import { Panel } from '../astPlanning/common';
+import { moneyShort as money } from './moneyView';
 import type { ClosureRow, Detail, Kpi, Rating } from './types';
 
 // Parts of the project dashboards (ProjectDashboards puts them together): for each project its overall KPI dashboard, progress dashboard, cost dashboard

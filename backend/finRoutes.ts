@@ -15,6 +15,8 @@ import {financeLocalDate,requestedPeriodStatus,canResumeCurrentPeriod} from './c
 import {advanceFinancePeriods} from './finCore';
 import {forceDeletableCalendarRecord,calendarDependencyFingerprint,forceDeleteYearReview} from './calendarResetDependencies';
 import {legacyGlIssues} from './legacyGlCleanup';
+import { COVERS, TAX_KINDS } from '../src/shared/taxTypes';
+import { taxTypes } from './taxes';
 import { selectedCostCenterSubcategories } from '../src/shared/costCenterTaxonomy';
 import { DEFAULT_MODULE_METADATA } from './moduleDefaults';
 import {DETERMINATION_EVENTS,resolveAccountRule,validateRuleDraft,type AccountRule} from './finAccountRules';
@@ -619,7 +621,6 @@ registerHandler('mapping.save', {
     },
 });
 
-const TAX_KINDS: Record<string, string> = { vat: 'Value added tax', withholding: 'Withholding tax', excise: 'Excise duty', other: 'Other tax' };
 function readTaxes(raw: unknown): Obj[] {
     const regimes = objs(raw).slice(0, 30);
     const codes = new Set<string>();
@@ -648,12 +649,12 @@ function readTaxes(raw: unknown): Obj[] {
             if (!/^\d{4}-\d{2}-\d{2}$/.test(validFrom) || (validTo && (!/^\d{4}-\d{2}-\d{2}$/.test(validTo) || validTo < validFrom))) throw new HttpError(400, `${rat}: enter the date it applies from (and, if it ends, the date it ends, after the start).`);
             const purchaseGl = str(x.purchaseGl);
             const saleGl = str(x.saleGl);
-            if (appliesTo.includes('purchase') && !purchaseGl) throw new HttpError(400, `${rat}: choose the GL account for purchases.`);
+            if (appliesTo.includes('purchase') && x.recoverable !== false && !purchaseGl) throw new HttpError(400, `${rat}: choose the GL account for purchases.`);
             if (appliesTo.includes('sale') && !saleGl) throw new HttpError(400, `${rat}: choose the GL account for sales.`);
             return { code: rc, name: oneLine(x.name, 60) || rc, rate: Math.round(rate * 1000) / 1000, validFrom, validTo, purchaseGl: appliesTo.includes('purchase') ? purchaseGl : '', saleGl: appliesTo.includes('sale') ? saleGl : '', recoverable: x.recoverable !== false };
         });
         if (!rates.length) throw new HttpError(400, `${at}: add at least one rate.`);
-        return { code, name, kind, authority: oneLine(r.authority, 80), registrationNo: oneLine(r.registrationNo, 40), appliesTo, rates, active: r.active !== false };
+        return { code, name, kind, onTop: r.onTop === true, covers: strs(r.covers).filter((x) => x in COVERS), authority: oneLine(r.authority, 80), registrationNo: oneLine(r.registrationNo, 40), appliesTo, rates, active: r.active !== false };
     });
 }
 registerHandler('tax.save', {
@@ -1410,7 +1411,7 @@ export const finRoutes = {
             const e = await env(ctx, ctx.body.leId);
             needView(ctx, e);
             const [doc, chart, pending] = await Promise.all([getDoc(P(ctx.orgId).taxes(e.le.id)), chartOf(ctx.orgId, e.le.id), pendingFor(ctx, e.le.id, ['tax.save'])]);
-            return { regimes: objs(doc?.data.regimes), version: Number(doc?.data.version) || 0, kinds: TAX_KINDS, accounts: Array.from(chart.values()).filter((a) => a.status === 'active' && a.postable && a.statement === 'BS').map((a) => ({ code: a.code, name: a.name })), country: str(e.le.attributes.countryCode), pending, can: flags(ctx, e) };
+            return { regimes: objs(doc?.data.regimes), version: Number(doc?.data.version) || 0, kinds: TAX_KINDS, types: await taxTypes(), accounts: Array.from(chart.values()).filter((a) => a.status === 'active' && a.postable && a.statement === 'BS').map((a) => ({ code: a.code, name: a.name })), country: str(e.le.attributes.countryCode), pending, can: flags(ctx, e) };
         }),
     ],
     'POST /api/org/fin/tax/propose': [

@@ -5,7 +5,8 @@ import { Badge, Button, Toggle } from '../../admin/kit';
 import { Segmented } from '../../components/screen';
 import Sheet from '../../components/Sheet';
 import RichTable, { type Column } from '../../components/RichTable';
-import { Facts, Section, money } from '../PoExtras';
+import { Facts, Section } from '../PoExtras';
+import { money } from './moneyView';
 import { DEP_LABEL, MODELS, PER_YEAR, TERM_LABEL, advise, bestMix, breakEven, compare, impact, measure, modelOf, r2, readTerms, whatIf, type Compared, type Cost, type DepMethod, type FinanceRules, type Plan, type Terms, type Year } from '../../shared/projectFinance';
 
 // The money of a project: what it brings, where the money comes from, what each way of paying costs, and every year in one table.

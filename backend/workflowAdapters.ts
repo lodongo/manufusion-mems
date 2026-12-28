@@ -877,7 +877,7 @@ const prjScopes: Adapter = {
     async stage(env, _id, d) {
         const proj = await getDoc(`${root(env.orgId)}/prj_projects/${str(d.projectId)}`), s = str(d.status), at = onPlan(str(d.projectId)); if (!proj || str(proj.data.status) !== 'active') return null;
         const manager = str(o(proj.data.manager).uid), sponsor = str(o(proj.data.sponsor).uid), w = s === 'waiting' ? o(d.pending) : {}, details = [{ label: 'Project', value: `${proj.id} ${str(proj.data.name)}` }, { label: 'Scope', value: str(d.code) }];
-        if (s === 'returned') return at(`returned|${short(str(o(d.returned).reason))}`, 'Correct the returned scope', only(env, manager), { details });
+        if (s === 'returned') return at(`returned|${short(str(o(d.returned).reason))}`, 'Correct the rejected scope cost', only(env, manager), { details });
         const up = typeof d.amount === 'number', open = [...(str(o(w.manager).uid) ? [] : [manager]), ...(str(o(w.sponsor).uid) ? [] : [sponsor])].filter(Boolean);
         return at(`${s}|${str(o(w).signature)}|${open.length}`, up ? 'Approve the higher price of a scope' : 'Confirm the scope', only(env, ...open), { details });
     },

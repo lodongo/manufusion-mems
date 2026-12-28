@@ -1,4 +1,4 @@
-import { MAX, addDays, itemMoney, mapTo, nextId, rollUp, scheduled, splitOf, type Activity, type Control, type Plan, type PlanItem } from './projectPlan';
+import { MAX, addDays, firstMoney, itemMoney, mapTo, nextId, r2, rollUp, scheduled, splitOf, type Activity, type Control, type Plan, type PlanItem } from './projectPlan';
 import type { ScopeKind } from './projectScopes';
 
 // Scopes: their codes, the confirmation by the project manager and the sponsor, and the activities a confirmed scope brings.
@@ -18,7 +18,7 @@ export const markCode = (k: Control) => k.code || k.id;
 // ----- Confirmation -----
 
 export interface ScopeSign { uid: string; name: string; at: string }
-export interface ScopeRecord { amount: number | null; signature: string; manager: ScopeSign | null; sponsor: ScopeSign | null; pending: { amount: number; signature: string; manager: ScopeSign | null; sponsor: ScopeSign | null } | null; returned: { reason: string; name: string; at: string; signature: string } | null }
+export interface ScopeRecord { /** The cost first approved: the business case, or the first confirmation of a scope added later. */ initial: number | null; /** The highest cost that was refused. */ rejected: number; amount: number | null; signature: string; manager: ScopeSign | null; sponsor: ScopeSign | null; pending: { amount: number; signature: string; manager: ScopeSign | null; sponsor: ScopeSign | null; reason: string } | null; returned: { reason: string; name: string; at: string; signature: string } | null }
 export type ScopeStatus = 'open' | 'waiting' | 'confirmed' | 'increase' | 'returned';
 /** A confirmed scope stays confirmed up to its confirmed amount. Any higher price needs both persons again. */
 export function scopeStatus(r: ScopeRecord | undefined, amount: number, signature: string): ScopeStatus {
@@ -26,6 +26,16 @@ export function scopeStatus(r: ScopeRecord | undefined, amount: number, signatur
     if (r?.pending && r.pending.signature === signature && (r.pending.manager || r.pending.sponsor)) return 'waiting';
     if (r?.returned && r.returned.signature === signature) return 'returned';
     return r && r.amount !== null ? 'increase' : 'open';
+}
+
+// ----- What a scope cost, costs and may cost -----
+
+export interface ScopeFigures { initial: number; current: number; /** What the open change adds or takes off. */ proposed: number; rejected: number }
+export const initialOf = (r: ScopeRecord | undefined, live: PlanItem | undefined, now: PlanItem | undefined): number => r?.initial ?? ((live && firstMoney(live)) || (now && firstMoney(now)) || (r?.amount ?? (live ? itemMoney(live) : 0)));
+/** `live` is the scope in the approved plan, `now` as it is being written. */
+export function scopeFigures(r: ScopeRecord | undefined, live: PlanItem | undefined, now: PlanItem, confirmed: boolean): ScopeFigures {
+    const initial = initialOf(r, live, now), current = live ? itemMoney(live) : now.off ? r?.amount ?? initial : confirmed ? itemMoney(now) : r?.amount ?? initial;
+    return { initial, current, proposed: r2(itemMoney(now) - current), rejected: r?.rejected ?? 0 };
 }
 
 // ----- Activities of a confirmed scope -----
@@ -63,11 +73,11 @@ export const workName = (w: Work, i: PlanItem) => { const code = ` (${scopeShort
  * milestone. `from` is the plan they may exist in already, so that they keep their number.
  */
 export function withScopeWork(p: Plan, confirmed: string[], from?: Plan): Plan {
-    const carries = new Set(p.items.flatMap((i) => splitOf(i).map((s) => p.costs.find((c) => c.id === s.on)?.activity)));
+    const carries = new Set(p.items.filter((i) => !i.off).flatMap((i) => splitOf(i).map((s) => p.costs.find((c) => c.id === s.on)?.activity)));
     // Work of a scope that left the plan goes too, unless it was started or carries money.
-    let activities = p.activities.filter((a) => !a.auto || p.items.some((i) => i.id === a.auto!.split(':')[0]) || carries.has(a.id) || a.parts.some((q) => q.progress > 0)), changed = activities.length !== p.activities.length;
+    let activities = p.activities.filter((a) => !a.auto || p.items.some((i) => !i.off && i.id === a.auto!.split(':')[0]) || carries.has(a.id) || a.parts.some((q) => q.progress > 0)), changed = activities.length !== p.activities.length;
     for (const i of p.items) {
-        if (!confirmed.includes(i.id)) continue;
+        if (i.off || !confirmed.includes(i.id)) continue;
         const main = splitOf(i).reduce<{ on: string; pct: number } | null>((b, s) => (s.pct > (b?.pct ?? 0) ? s : b), null), home = p.costs.find((c) => c.id === main?.on)?.parts[0]?.phase ?? i.parts[0]?.phase ?? '', first = Math.max(0, p.phases.findIndex((f) => f.id === home));
         const phases = [...p.phases.slice(first), ...p.phases.slice(0, first)].filter((f) => f.status !== 'closed');
         const place = (at: string[]) => { for (const f of phases) for (const w of at) { const k = p.controls.find((x) => x.phase === f.id && !x.done && (x.step === w || x.check === w)); if (k) return k.id; } return ''; };

@@ -3,7 +3,8 @@ import { Plus, Trash2 } from 'lucide-react';
 import { Field } from '../../components/ui';
 import { Button } from '../../admin/kit';
 import Sheet from '../../components/Sheet';
-import { Section, money } from '../PoExtras';
+import { Section } from '../PoExtras';
+import { money } from './moneyView';
 import { addDays, days, type RoughPhase } from '../../shared/projectPlan';
 
 // The rough phases of a business case: name, dates and share of the money. The project manager completes them later.
