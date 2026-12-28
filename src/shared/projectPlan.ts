@@ -13,7 +13,7 @@
  * The steps of a purchase are never typed here. They are read from the purchase itself.
  */
 import { attrsOf, entryOf, type CheckKey, type ItemKind, type Lists, type BuyStep } from './projectItems';
-import { readScope, readWorkSetup, scopeLineMoney, scopeTotal, type ProjectWorkSetup, type ScopeDetails, type ScopeLine } from './projectScopes';
+import { laborTarget, readScope, readWorkSetup, scopeBreakdown, scopeLineMoney, scopeTotal, type ProjectWorkSetup, type ScopeDetails, type ScopeLine } from './projectScopes';
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : {});
 const arr = (v: unknown): Obj[] => (Array.isArray(v) ? (v.filter((x) => x && typeof x === 'object') as Obj[]) : []);
@@ -73,6 +73,8 @@ export const itemMoney = (i: PlanItem, phase?: string) => {
     const total = scopeTotal(i.scope), qty = itemQty(i);
     return !phase ? total : qty > 0 ? r2(total * i.parts.filter((x) => x.phase === phase).reduce((s, x) => s + x.qty, 0) / qty) : 0;
 };
+/** The cost inputs of a scope; activity allocation and progress are deliberately excluded. */
+export const scopeBudgetKey = (i: PlanItem) => JSON.stringify([i.price, itemQty(i), i.scope ?? null]);
 export const splitOf = (i: PlanItem): Split[] => (i.split?.length ? i.split : i.milestone ? [{ on: i.milestone, pct: 100 }] : []);
 /** What each linked activity carries of a purchase line, to the cent: a typed amount, or a percentage. */
 export function sharesIn(i: PlanItem): number[] {
@@ -91,7 +93,14 @@ export const placed = (i: PlanItem) => !!i.milestone && (i.scope?.estimate === '
 export function scopePurchases(i: PlanItem): Array<{ line: string; kind: ItemKind; category: string; subcategory: string; name: string; note: string; qty: number; uom: string; budget: number; familyCode: string; itemCode: string; materialId: string; materialName: string; attributes: Record<string, unknown>; entryGaps: string[] }> {
     if (i.scope?.estimate !== 'detailed') return i.category && i.subcategory && !i.ask ? [{ line: '', kind: i.kind, category: i.category, subcategory: i.subcategory, name: i.name, note: i.note, qty: itemQty(i), uom: i.uom, budget: itemMoney(i), familyCode: '', itemCode: '', materialId: '', materialName: '', attributes: {}, entryGaps: [] }] : [];
     const lines = i.scope.lines;
-    return lines.filter((l: ScopeLine) => l.mode !== 'included' && !!l.category && !!l.subcategory && scopeLineMoney(l, lines) > 0).map((l) => ({ line: l.id, kind: l.kind === 'labor' ? 'service' : l.kind, category: l.category, subcategory: l.subcategory, name: l.name, note: [l.note, ...l.extraAttributes.filter((a) => a.name && a.value).map((a) => `${a.name}: ${a.value}${a.unit ? ` ${a.unit}` : ''}`)].filter(Boolean).join('\n').slice(0, 2000), qty: l.mode === 'fixed' ? l.quantity : 1, uom: l.unit, budget: scopeLineMoney(l, lines), familyCode: l.familyCode, itemCode: l.itemCode, materialId: l.materialId, materialName: l.materialName, attributes: l.attributes, entryGaps: l.entryGaps }));
+    // A linked labor estimate is part of its requirement, not a second purchase line. Previously saved unlinked labor remains visible as its own line until it is attached.
+    const roots = lines.filter((l) => l.kind !== 'labor' || !laborTarget(l, lines));
+    const net = roots.map((l) => {
+        const attachedLabor = l.kind === 'labor' ? 0 : sum(lines.filter((a) => a.kind === 'labor' && a.parentId === l.id).map((a) => scopeLineMoney(a, lines)));
+        return r2(scopeLineMoney(l, lines) + attachedLabor);
+    });
+    const subtotal = sum(net), tax = scopeBreakdown(i.scope).taxes, taxShares = subtotal > 0 ? sharePct(tax, net.map((x) => x * 100 / subtotal)) : roots.map(() => 0);
+    return roots.flatMap((l: ScopeLine, n) => { const budget = r2(net[n] + taxShares[n]); if (!l.category || !l.subcategory || !(budget > 0)) return []; const labor = lines.filter((a) => a.kind === 'labor' && a.parentId === l.id); return [{ line: l.id, kind: l.kind === 'labor' ? 'service' : l.kind, category: l.category, subcategory: l.subcategory, name: l.name, note: [l.note, ...l.extraAttributes.filter((a) => a.name && a.value).map((a) => `${a.name}: ${a.value}${a.unit ? ` ${a.unit}` : ''}`), ...labor.map((a) => `Labor: ${a.specialization || a.name}${a.mode === 'hours' ? ` (${a.normalHours} normal, ${a.overtimeHours} overtime, ${a.doubleHours} double overtime hours)` : ''}`)].filter(Boolean).join('\n').slice(0, 2000), qty: l.mode === 'fixed' ? l.quantity : 1, uom: l.unit, budget, familyCode: l.familyCode, itemCode: l.itemCode, materialId: l.materialId, materialName: l.materialName, attributes: l.attributes, entryGaps: l.entryGaps }]; });
 }
 
 const yearOf = (d: string, m: number) => (Number(d.slice(5, 7)) >= m ? Number(d.slice(0, 4)) : Number(d.slice(0, 4)) - 1);
@@ -262,12 +271,16 @@ export function planDiff(a: Plan, b: Plan): string[] {
 export const nextId = (l: Array<{ id: string }>, p: string, pad = 1) => { const n = Math.max(0, ...l.map((x) => Number(x.id.replace(/\D/g, '')) || 0)) + 1; return `${p}${String(n).padStart(pad, '0')}`; };
 export const newPhase = (p: Plan, x: Partial<Phase>): Phase => ({ id: nextId(p.phases, 'F'), name: '', note: '', start: '', end: '', owner: null, years: {}, yearsTyped: false, status: 'open', closing: null, closedAt: '', closedByName: '', ...x });
 /** Names and settings always come from the lists, whatever the browser sent. An entry in use before may stay. */
-export function settlePlan(lists: Lists, p: Plan, had: Plan): void {
+export function settlePlan(lists: Lists, p: Plan, had: Plan, previousDraft?: Plan): void {
     const fail = (m: string): never => { throw new Error(m); }, ok = (l: Lists['costs'], code: string, was: boolean, what: string) => { const e = entryOf(l, code); if (!e || (!was && (!e.active || (e.category && !entryOf(l, e.category)?.active)))) fail(`${what}: choose it from the list.`); return e!; };
     for (const c of p.costs) if (c.parts.length > 1) fail(`${c.name || 'A milestone'}: it belongs to one phase.`);
     for (const c of p.costs) { if (!c.code) continue; const e = ok(lists.costs, c.code, had.costs.some((x) => x.code === c.code), c.name || 'Cost milestone'); c.category = e.category || e.code; c.name ||= e.name; }
     for (const k of p.controls) { const was = had.controls.find((x) => x.id === k.id); if (!k.code) { if (k.name.length < 3) fail('A name for every milestone.'); if (was?.code) fail(`${was.name}: a milestone from the list stays one.`); const group = k.category ? entryOf(lists.controls, k.category) : null; if (k.category && ((group && !!group.category) || ((!group || !group.active) && was?.category !== k.category))) fail(`${k.name}: choose an active milestone category.`); k.step = ''; k.check = ''; k.must = false; continue; } const e = ok(lists.controls, k.code, had.controls.some((x) => x.code === k.code), k.name || 'Control milestone'), a = attrsOf(lists.controls, k.code); if (!e.category) fail(`${e.name}: choose the milestone, not only its group.`); k.category = e.category; k.step = was?.code === k.code ? was.step : ((a.step ?? '') as Control['step']); k.check = was?.code === k.code ? was.check : ((a.check ?? '') as Control['check']); if (k.step || k.check || k.must || k.name.length < 3) k.name = e.name; }
     for (const a of p.activities) { if (!a.code) continue; const e = ok(lists.activities, a.code, had.activities.some((x) => x.code === a.code), a.name || 'Activity'); a.name ||= e.name; }
+    for (const i of p.items) for (const l of i.scope?.lines ?? []) if (l.kind === 'labor' && !laborTarget(l, i.scope!.lines)) {
+        const unchangedLegacy = [had, previousDraft].some((plan) => { const oldScope = plan?.items.find((x) => x.id === i.id)?.scope, old = oldScope?.lines.find((x) => x.id === l.id && x.kind === 'labor'); return !!old && !laborTarget(old, oldScope!.lines) && JSON.stringify(old) === JSON.stringify(l); });
+        if (!unchangedLegacy) fail(`${l.name || l.specialization || 'Labor'}: attach it to a material, asset or service in ${i.name}.`);
+    }
 }
 
 // ----- Checks -----
@@ -298,7 +311,7 @@ export function planGaps(p: Plan, x: { startMonth: number }): string[] {
         if (!k || !a.parts.some((q) => q.phase === k.phase)) out.push(`${a.name}: a milestone of its phase`);
         for (const b of a.after) { const y = p.activities.find((z) => z.id === b), end = y?.parts.map((q) => q.end).sort().pop() ?? '', start = a.parts.map((q) => q.start).sort()[0] ?? ''; if (!a.overlap && end && start && start <= end) out.push(`${a.name} starts before ${y!.name} ends`); }
     }
-    for (const i of p.items) { if (i.name.length < 3) out.push('A name for every scope'); if (itemMoney(i) > 0 && !linked(i)) out.push(`${i.name}: link its whole cost to activities, 100% in all (now ${fmt(attached(i))}%)`); }
+    for (const i of p.items) { if (i.name.length < 3) out.push('A name for every scope'); if (itemMoney(i) > 0 && !linked(i)) out.push(`${i.name}: link its whole cost to activities, 100% in all (now ${fmt(attached(i))}%)`); if (i.scope?.estimate === 'detailed') { for (const l of i.scope.lines.filter((l) => l.kind === 'labor' && !laborTarget(l, i.scope!.lines))) out.push(`${i.name}: attach ${l.name || 'labor'} to a requirement`); if ((i.scope.taxes ?? []).some((t) => !t.name || !(t.value > 0))) out.push(`${i.name}: complete the tax estimates`); if (scopeBreakdown(i.scope).taxes > 0 && !(scopeBreakdown(i.scope).subtotal > 0)) out.push(`${i.name}: add a cost before estimating taxes`); } }
     void x; return Array.from(new Set(out));
 }
 /** Allowed, but worth knowing. */
@@ -306,7 +319,7 @@ export function planNotes(p: Plan): string[] {
     const out: string[] = [], l = p.phases.filter((f) => f.start && f.end);
     l.forEach((a, i) => l.slice(i + 1).forEach((b) => { if (b.start <= a.end && a.start <= b.end) out.push(`${a.name} and ${b.name} overlap by ${days(b.start > a.start ? b.start : a.start, a.end < b.end ? a.end : b.end)} days`); }));
     const waits = p.activities.filter((x) => !x.parts.length).length; if (waits) out.push(waits === 1 ? 'One activity is not in a milestone yet' : `${waits} activities are not in a milestone yet`);
-    const open = p.items.filter((i) => i.scope?.estimate === 'detailed' ? i.scope.lines.some((l) => l.mode !== 'included' && (!l.category || !l.subcategory)) : !i.category || !i.subcategory || !!i.ask).length; if (open) out.push(open === 1 ? 'One scope has a line without a category, so that line cannot be bought yet' : `${open} scopes have lines without a category, so those lines cannot be bought yet`);
+    const open = p.items.filter((i) => i.scope?.estimate === 'detailed' ? i.scope.lines.some((l) => l.kind !== 'labor' && (l.mode !== 'included' || i.scope!.lines.some((a) => a.kind === 'labor' && a.parentId === l.id && scopeLineMoney(a, i.scope!.lines) > 0)) && (!l.category || !l.subcategory)) : !i.category || !i.subcategory || !!i.ask).length; if (open) out.push(open === 1 ? 'One scope has a line without a category, so that line cannot be bought yet' : `${open} scopes have lines without a category, so those lines cannot be bought yet`);
     return out;
 }
 

@@ -20,6 +20,7 @@ export default {
         brand: v('brand'),
         brandsoft: v('brandsoft'),
         danger: v('danger'),
+        positive: v('positive'),
         slate: {
           200: v('soft'),
           300: v('soft'),

@@ -13,22 +13,24 @@ export interface ScopeLine {
     category: string; categoryName: string; subcategory: string; subcategoryName: string;
     familyCode: string; itemCode: string; materialId: string; materialName: string; attributes: Record<string, unknown>; entryGaps: string[]; extraAttributes: Array<{ name: string; value: string; unit: string }>;
     quantity: number; unit: string; unitName: string; mode: ScopeCostMode; unitPrice: number;
-    percentage: number; percentageBase: 'scope' | 'amount'; baseAmount: number;
-    specialization: string; baseRate: number; overtimeFactor: number; doubleFactor: number;
+    percentage: number; percentageBase: 'scope' | 'amount' | 'parent'; baseAmount: number;
+    /** Labor is estimated for one material, asset or service in this scope. */ parentId: string; specialization: string; baseRate: number; overtimeFactor: number; doubleFactor: number;
     normalHours: number; overtimeHours: number; doubleHours: number;
 }
-export interface ScopeDetails { estimate: 'original' | 'detailed'; lines: ScopeLine[] }
+export interface ScopeTax { id: string; name: string; basis: 'amount' | 'percent'; value: number }
+export interface ScopeDetails { estimate: 'original' | 'detailed'; lines: ScopeLine[]; taxes?: ScopeTax[] }
 export interface ProjectWorkSetup { start: string; end: string; workStart: string; workEnd: string; workingDays: number[]; weeklyHours: number; overtimeBasis: 'daily' | 'weekly' }
 
-export const blankScopeLine = (kind: ScopeKind, id: string): ScopeLine => ({ id, kind, name: '', note: '', category: '', categoryName: '', subcategory: '', subcategoryName: '', familyCode: '', itemCode: '', materialId: '', materialName: '', attributes: {}, entryGaps: [], extraAttributes: [], quantity: 1, unit: '', unitName: '', mode: kind === 'labor' ? 'hours' : 'fixed', unitPrice: 0, percentage: 0, percentageBase: 'scope', baseAmount: 0, specialization: '', baseRate: 0, overtimeFactor: 1.5, doubleFactor: 2, normalHours: 0, overtimeHours: 0, doubleHours: 0 });
+export const blankScopeLine = (kind: ScopeKind, id: string): ScopeLine => ({ id, kind, name: '', note: '', category: '', categoryName: '', subcategory: '', subcategoryName: '', familyCode: '', itemCode: '', materialId: '', materialName: '', attributes: {}, entryGaps: [], extraAttributes: [], quantity: 1, unit: '', unitName: '', mode: kind === 'labor' ? 'hours' : 'fixed', unitPrice: 0, percentage: 0, percentageBase: 'scope', baseAmount: 0, parentId: '', specialization: '', baseRate: 0, overtimeFactor: 1.5, doubleFactor: 2, normalHours: 0, overtimeHours: 0, doubleHours: 0 });
 export function readScope(v: unknown): ScopeDetails | undefined {
     if (!v || typeof v !== 'object' || Array.isArray(v)) return undefined;
     const s = obj(v), seen = new Set<string>();
     const lines = (Array.isArray(s.lines) ? s.lines : []).slice(0, 100).map((raw): ScopeLine => {
         const l = obj(raw), kind: ScopeKind = l.kind === 'material' || l.kind === 'asset' || l.kind === 'labor' ? l.kind : 'service', b = blankScopeLine(kind, text(l.id, 12));
-        return { ...b, name: text(l.name), note: text(l.note, 2000), category: text(l.category, 40), categoryName: text(l.categoryName, 120), subcategory: text(l.subcategory, 40), subcategoryName: text(l.subcategoryName, 120), familyCode: text(l.familyCode, 80), itemCode: text(l.itemCode, 80), materialId: text(l.materialId, 80), materialName: text(l.materialName, 160), attributes: attrs(l.attributes), entryGaps: (Array.isArray(l.entryGaps) ? l.entryGaps : []).slice(0, 80).map((x) => text(x, 120)), extraAttributes: (Array.isArray(l.extraAttributes) ? l.extraAttributes : []).slice(0, 40).map((v) => { const a = obj(v); return { name: text(a.name, 120), value: text(a.value, 300), unit: text(a.unit, 40) }; }).filter((a) => a.name || a.value), quantity: num(l.quantity, 1e12), unit: text(l.unit, 20), unitName: text(l.unitName, 40), mode: l.mode === 'included' || l.mode === 'percentage' || l.mode === 'hours' ? l.mode : 'fixed', unitPrice: num(l.unitPrice), percentage: num(l.percentage, 10000), percentageBase: l.percentageBase === 'amount' ? 'amount' : 'scope', baseAmount: num(l.baseAmount), specialization: text(l.specialization), baseRate: num(l.baseRate), overtimeFactor: num(l.overtimeFactor, 100), doubleFactor: num(l.doubleFactor, 100), normalHours: num(l.normalHours, 1e8), overtimeHours: num(l.overtimeHours, 1e8), doubleHours: num(l.doubleHours, 1e8) };
+        return { ...b, name: text(l.name), note: text(l.note, 2000), category: text(l.category, 40), categoryName: text(l.categoryName, 120), subcategory: text(l.subcategory, 40), subcategoryName: text(l.subcategoryName, 120), familyCode: text(l.familyCode, 80), itemCode: text(l.itemCode, 80), materialId: text(l.materialId, 80), materialName: text(l.materialName, 160), attributes: attrs(l.attributes), entryGaps: (Array.isArray(l.entryGaps) ? l.entryGaps : []).slice(0, 80).map((x) => text(x, 120)), extraAttributes: (Array.isArray(l.extraAttributes) ? l.extraAttributes : []).slice(0, 40).map((v) => { const a = obj(v); return { name: text(a.name, 120), value: text(a.value, 300), unit: text(a.unit, 40) }; }).filter((a) => a.name || a.value), quantity: num(l.quantity, 1e12), unit: text(l.unit, 20), unitName: text(l.unitName, 40), mode: l.mode === 'included' || l.mode === 'percentage' || l.mode === 'hours' ? l.mode : 'fixed', unitPrice: num(l.unitPrice), percentage: num(l.percentage, 10000), percentageBase: l.percentageBase === 'amount' ? 'amount' : l.percentageBase === 'parent' && kind === 'labor' ? 'parent' : 'scope', baseAmount: num(l.baseAmount), parentId: /^L\d{1,4}$/.test(text(l.parentId, 12)) ? text(l.parentId, 12) : '', specialization: text(l.specialization), baseRate: num(l.baseRate), overtimeFactor: num(l.overtimeFactor, 100), doubleFactor: num(l.doubleFactor, 100), normalHours: num(l.normalHours, 1e8), overtimeHours: num(l.overtimeHours, 1e8), doubleHours: num(l.doubleHours, 1e8) };
     }).filter((l) => /^L\d{1,4}$/.test(l.id) && !seen.has(l.id) && !!seen.add(l.id));
-    return { estimate: s.estimate === 'detailed' ? 'detailed' : 'original', lines };
+    const taxIds = new Set<string>(), taxes = (Array.isArray(s.taxes) ? s.taxes : []).slice(0, 15).map((raw): ScopeTax => { const t = obj(raw); return { id: text(t.id, 12), name: text(t.name, 120), basis: t.basis === 'percent' ? 'percent' : 'amount', value: num(t.value, t.basis === 'percent' ? 100 : 1e13) }; }).filter((t) => /^X\d{1,4}$/.test(t.id) && !taxIds.has(t.id) && !!taxIds.add(t.id));
+    return { estimate: s.estimate === 'detailed' ? 'detailed' : 'original', lines, ...(taxes.length ? { taxes } : {}) };
 }
 const iso = (v: unknown) => /^\d{4}-\d{2}-\d{2}$/.test(text(v, 10)) && !Number.isNaN(Date.parse(text(v, 10))) ? text(v, 10) : '';
 const clock = (v: unknown) => /^([01]\d|2[0-3]):[0-5]\d$/.test(text(v, 5)) ? text(v, 5) : '';
@@ -42,10 +44,20 @@ export function scopeLineMoney(line: ScopeLine, lines: ScopeLine[]): number {
     if (line.mode === 'included') return 0;
     if (line.mode === 'fixed') return money(line.quantity * line.unitPrice);
     if (line.mode === 'hours') return money(line.baseRate * (line.normalHours + line.overtimeHours * line.overtimeFactor + line.doubleHours * line.doubleFactor));
-    const base = line.percentageBase === 'amount' ? line.baseAmount : lines.filter((l) => l.mode !== 'percentage').reduce((s, l) => s + scopeLineMoney(l, []), 0);
+    const parent = line.kind === 'labor' && line.percentageBase === 'parent' ? lines.find((l) => l.id === line.parentId && l.kind !== 'labor') : undefined;
+    const base = line.percentageBase === 'amount' ? line.baseAmount : parent ? scopeLineMoney(parent, lines) : line.percentageBase === 'parent' ? 0 : lines.filter((l) => l.mode !== 'percentage').reduce((s, l) => s + scopeLineMoney(l, []), 0);
     return money(base * line.percentage / 100);
 }
-export const scopeTotal = (s: ScopeDetails) => money(s.lines.reduce((sum, l) => sum + scopeLineMoney(l, s.lines), 0));
+export const scopeTaxMoney = (tax: ScopeTax, subtotal: number) => money(tax.basis === 'percent' ? subtotal * tax.value / 100 : tax.value);
+/** The four line subtotals are disjoint; taxes are extra, never counted a second time as labor or goods. */
+export function scopeBreakdown(s: ScopeDetails) {
+    const sums = { material: 0, asset: 0, service: 0, labor: 0 };
+    for (const l of s.lines) sums[l.kind] = money(sums[l.kind] + scopeLineMoney(l, s.lines));
+    const subtotal = money(sums.material + sums.asset + sums.service + sums.labor), taxes = money((s.taxes ?? []).reduce((sum, t) => sum + scopeTaxMoney(t, subtotal), 0));
+    return { ...sums, subtotal, taxes, total: money(subtotal + taxes) };
+}
+export const scopeTotal = (s: ScopeDetails) => scopeBreakdown(s).total;
+export const laborTarget = (line: ScopeLine, lines: ScopeLine[]) => line.kind === 'labor' ? lines.find((x) => x.id === line.parentId && x.kind !== 'labor') : undefined;
 
 /** Project package lines may share an order only when every line belongs to the same project and scope. */
 export function samePurchaseScope(a: Array<Record<string, unknown>>, b: Array<Record<string, unknown>>): boolean {

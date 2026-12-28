@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readPlan, itemMoney, itemOn, planTotal, scopePurchases, closedTouched, outsidePhase, changeOf } from '../../src/shared/projectPlan.ts';
-import { blankScopeLine, readScope, scopeLineMoney, scopeTotal, samePurchaseScope } from '../../src/shared/projectScopes.ts';
+import { readPlan, itemMoney, itemOn, planTotal, scopePurchases, closedTouched, outsidePhase, changeOf, settlePlan, planGaps } from '../../src/shared/projectPlan.ts';
+import { blankScopeLine, readScope, scopeBreakdown, scopeLineMoney, scopeTotal, samePurchaseScope } from '../../src/shared/projectScopes.ts';
+import { fromGithub } from '../../backend/projectLists.ts';
+import { scopeBudgetView } from '../../src/shared/scopeBudgetView.ts';
 
 const direct = { ...blankScopeLine('material', 'L1'), name: 'Pipe', quantity: 2, unitPrice: 500, category: 'M', subcategory: 'P', familyCode: 'F', itemCode: 'PIPE', attributes: { size: '50mm' }, materialId: 'MAT1' };
 const labor = { ...blankScopeLine('labor', 'L2'), name: 'Installation', category: 'S', subcategory: 'L', specialization: 'Mechanical specialist', mode: 'hours', baseRate: 100, normalHours: 10, overtimeHours: 2, doubleHours: 1, overtimeFactor: 1.5, doubleFactor: 2 };
@@ -18,7 +20,7 @@ test('normal, overtime and double overtime are entered by specialization; percen
     assert.equal(scopeLineMoney(external, lines), 100);
     assert.equal(scopeTotal({ estimate: 'detailed', lines }), 2850);
 });
-test('adding detailed lines preserves an existing estimate until the user selects the breakdown', () => {
+test('legacy original estimates remain intact until a detailed revision is saved', () => {
     const p = readPlan(raw());
     assert.equal(itemMoney(p.items[0]), 2000);
     assert.equal(planTotal(p), 2000);
@@ -38,6 +40,55 @@ test('scope data is sanitized and included costs remain zero', () => {
     assert.deepEqual(scope.lines.map((l) => l.id), ['L3', 'L2', 'L1']);
     assert.equal(scope.lines[1].baseRate, 0);
     assert.equal(scopeLineMoney(scope.lines[0], scope.lines), 0);
+});
+test('attached labor and additional tax count once and follow the requirement into purchasing', () => {
+    const attached = { ...labor, parentId: 'L1' }, service = { ...blankScopeLine('service', 'L6'), name: 'Training', category: 'S', subcategory: 'T', quantity: 1, unitPrice: 500 }, s = { estimate: 'detailed', lines: [direct, attached, service], taxes: [{ id: 'X1', name: 'VAT', basis: 'percent', value: 16 }] };
+    assert.deepEqual(scopeBreakdown(s), { material: 1000, asset: 0, service: 500, labor: 1500, subtotal: 3000, taxes: 480, total: 3480 });
+    const p = readPlan({ ...raw(), items: [{ ...raw().items[0], scope: s }] });
+    assert.equal(planTotal(p), 3480);
+    assert.deepEqual(scopePurchases(p.items[0]).map((l) => [l.line, l.kind, l.budget]), [['L1', 'material', 2900], ['L6', 'service', 580]]);
+    assert.match(scopePurchases(p.items[0])[0].note, /Mechanical specialist/);
+    assert.deepEqual(readPlan(p), p);
+});
+test('labor percentages may use their chosen requirement without compounding scope percentages', () => {
+    const percentage = { ...labor, parentId: 'L1', mode: 'percentage', percentageBase: 'parent', percentage: 10 };
+    assert.equal(scopeLineMoney(percentage, [direct, percentage]), 100);
+    assert.equal(scopeTotal({ estimate: 'detailed', lines: [direct, percentage] }), 1100);
+});
+test('tax allocation reconciles to the cent and a tax without a cost cannot be approved', () => {
+    const roots = (['material', 'asset', 'service']).map((kind, n) => ({ ...blankScopeLine(kind, `L${n + 1}`), name: kind, category: 'A', subcategory: 'B', quantity: 1, unitPrice: 0.01 }));
+    const p = readPlan({ ...raw(), items: [{ ...raw().items[0], scope: { estimate: 'detailed', lines: roots, taxes: [{ id: 'X1', name: 'Tax', basis: 'amount', value: 0.01 }] } }] });
+    assert.equal(itemMoney(p.items[0]), 0.04);
+    assert.equal(Math.round(scopePurchases(p.items[0]).reduce((s, l) => s + l.budget, 0) * 100), 4);
+    const empty = readPlan({ ...raw(), items: [{ ...raw().items[0], scope: { estimate: 'detailed', lines: [], taxes: [{ id: 'X1', name: 'Tax', basis: 'amount', value: 10 }] } }] });
+    assert.ok(planGaps(empty, { startMonth: 1 }).some((x) => /add a cost before estimating taxes/.test(x)));
+});
+test('new labor requires a real requirement and deleting a parent cannot orphan existing labor', () => {
+    const { lists } = fromGithub(), base = readPlan(raw()), original = base.items[0];
+    const invalid = readPlan({ ...base, items: [{ ...original, scope: { estimate: 'detailed', lines: [direct, { ...labor, id: 'L7' }] } }] });
+    assert.throws(() => settlePlan(lists, invalid, base), /attach it to a material, asset or service/);
+    assert.ok(planGaps(invalid, { startMonth: 1 }).some((x) => /attach .* to a requirement/.test(x)));
+    const attached = readPlan({ ...base, items: [{ ...original, scope: { estimate: 'detailed', lines: [direct, { ...labor, parentId: 'L1' }] } }] });
+    const withoutParent = readPlan({ ...attached, items: [{ ...attached.items[0], scope: { ...attached.items[0].scope, lines: attached.items[0].scope.lines.filter((l) => l.id !== 'L1') } }] });
+    assert.throws(() => settlePlan(lists, withoutParent, attached), /attach it to a material, asset or service/);
+    const legacy = readPlan({ ...base, items: [{ ...original, scope: { estimate: 'detailed', lines: [direct, labor] } }] });
+    assert.doesNotThrow(() => settlePlan(lists, structuredClone(legacy), legacy), 'unchanged historical unlinked labor is preserved');
+    const noApprovedScope = readPlan({ ...base, items: [{ ...original, scope: undefined }] });
+    assert.doesNotThrow(() => settlePlan(lists, structuredClone(legacy), noApprovedScope, legacy), 'legacy unlinked labor in an existing draft is preserved');
+});
+test('the budget view shows actual draft, awaiting, approved and rejected revision states', () => {
+    const approvedPlan = readPlan(raw()), proposedPlan = readPlan({ ...approvedPlan, items: [{ ...approvedPlan.items[0], price: 800 }] }), current = approvedPlan.items[0], changed = proposedPlan.items[0];
+    const record = { id: 'I1', draft: 'D1', status: 'sponsor_review', previous: 2000, proposed: 1600, reason: '' };
+    const ctx = { d: { plan: approvedPlan, approved: true, written: true, drafts: [{ id: 'D1', plan: proposedPlan }], scopeRevisions: [record] }, editing: false, selectedDraft: '' };
+    const awaiting = scopeBudgetView(ctx, current);
+    assert.deepEqual([awaiting.revision.status, awaiting.revision.previous, awaiting.revision.proposed, awaiting.revision.approved, itemMoney(awaiting.item)], ['awaiting', 2000, 1600, 2000, 1600]);
+    const editing = scopeBudgetView({ ...ctx, editing: true }, changed);
+    assert.deepEqual([editing.revision.status, editing.revision.previous, editing.revision.proposed], ['draft', 2000, 1600]);
+    const rejected = scopeBudgetView({ ...ctx, d: { ...ctx.d, drafts: [], scopeRevisions: [{ ...record, status: 'rejected', reason: 'Revise the estimate' }] } }, current);
+    assert.deepEqual([rejected.revision.status, rejected.revision.approved, rejected.revision.proposed, rejected.revision.reason, itemMoney(rejected.item)], ['rejected', 2000, 1600, 'Revise the estimate', 2000]);
+    const applied = scopeBudgetView({ ...ctx, d: { ...ctx.d, plan: proposedPlan, drafts: [], scopeRevisions: [{ ...record, status: 'applied' }] } }, changed);
+    assert.deepEqual([applied.revision.status, applied.revision.previous, applied.revision.approved, itemMoney(applied.item)], ['approved', 2000, 1600, 1600]);
+    assert.equal(scopeBudgetView({ ...ctx, d: { ...ctx.d, drafts: [], scopeRevisions: [] } }, current).revision, undefined);
 });
 test('closed work and phase owners cannot silently change scope details or the project calendar', () => {
     const base = readPlan(raw()), closed = { ...base, phases: base.phases.map((p) => ({ ...p, status: 'closed' })) };
