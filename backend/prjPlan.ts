@@ -1,5 +1,6 @@
 import { byPhase } from '../src/shared/projectIdeas';
-import { createHash } from 'node:crypto';
+import { confirmScope, confirmedIds, returnScope, scopeDocs, scopeSignature, statusOf, syncScopes, type ScopeDocs } from './prjScopes';
+import { newWork, scopeCode, withScopeWork } from '../src/shared/scopeControl';
 import { HttpError, commitChecked, getDoc, isObj, listDocs, nowIso, rateLimit, str, writeDoc, type Doc, type Fields } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
@@ -19,7 +20,7 @@ import { STEP_KEYS, purchases, usedMoney, withTurns, type Purchase } from './prj
 import { asMethod, phasesFor } from '../src/shared/projectMethod';
 import { ITEM_KIND } from '../src/shared/projectItems';
 import { yearLabel, yearOf } from '../src/shared/projectBudget';
-import { carry, changeOf, closedTouched, itemMoney, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planDiff, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, rollUp, scheduled, scopeBudgetKey, scopePurchases, splitOf, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan, type PlanItem } from '../src/shared/projectPlan';
+import { carry, changeOf, closedTouched, itemMoney, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planDiff, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, rollUp, scheduled, scopePurchases, splitOf, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan, type PlanItem } from '../src/shared/projectPlan';
 
 // ---------------------------------------------------------------------------
 // The plan of a project: phases, milestones, activities, purchase lines and their money.
@@ -118,7 +119,7 @@ export interface Ask { wbs: string; phase: string; amount: number; lines: Obj[];
 export async function needPlan(orgId: string, currency: string, proj: Doc, asks: Ask[], except: { requirement?: string; order?: string } = {}, priceOnly = false): Promise<void> {
     const p = proj.data; if (isTest(p)) return;
     if (!isObj(p.plan)) { if (p.planNeeded === true && !priceOnly) throw new HttpError(409, 'The phases, activities and money of this project are not approved yet. Complete them in Phase plan first.'); return; }
-    const plan = readPlan(p.plan), used = usedMoney(await purchases(orgId, currency, (id) => id === proj.id), homeOf(plan), except), { rules } = await budgetRules(orgId), money = await fundingOf(orgId, proj), out: string[] = [], sums = new Map<string, number>(), phases = new Map<string, number>();
+    const plan = readPlan(p.plan), used = usedMoney(await purchases(orgId, currency, (id) => id === proj.id), homeOf(plan), except), { rules } = await budgetRules(orgId), money = await fundingOf(orgId, proj), scopes = priceOnly ? null : await scopeDocs(orgId, proj.id), out: string[] = [], sums = new Map<string, number>(), phases = new Map<string, number>();
     for (const a of asks) {
         const c = costBy(plan, a.wbs), f = plan.phases.find((x) => x.id === a.phase) ?? plan.phases.find((x) => x.id === c?.parts[0]?.phase), q = c && f ? partOf(c, f.id) : undefined;
         if (!c || !f || !q) { if (!priceOnly) out.push(`${a.name}: choose a phase and one of its activities`); continue; }
@@ -128,7 +129,7 @@ export async function needPlan(orgId: string, currency: string, proj: Doc, asks:
         if (priceOnly) continue;
         if (f.status === 'closed') out.push(`${f.name} is closed`);
         if (!accepted(f)) out.push(`${f.owner?.name || 'The person responsible'} has not accepted ${f.name} yet`);
-        for (const l of a.lines) { const kind = str(l.type), hit = plan.items.some((i) => splitOf(i).some((y) => y.on === c.id) && scopePurchases(i).some((x) => x.kind === kind && x.category === str(l.categoryCode) && (!str(l.subcategoryCode) || x.subcategory === str(l.subcategoryCode)))); if (!hit) out.push(`${str(l.requirement) || a.name}: no purchase line for this ${ITEM_KIND[kind as keyof typeof ITEM_KIND]?.toLowerCase() ?? 'kind'} category is planned under ${c.name} in ${f.name}`); }
+        for (const l of a.lines) { const kind = str(l.type), hits = plan.items.filter((i) => splitOf(i).some((y) => y.on === c.id) && scopePurchases(i).some((x) => x.kind === kind && x.category === str(l.categoryCode) && (!str(l.subcategoryCode) || x.subcategory === str(l.subcategoryCode)))), named = hits.filter((i) => i.id === str(l.planItem)), these = named.length ? named : hits; if (these.length && scopes && !these.some((i) => statusOf(scopes, i) === 'confirmed')) out.push(`${these.map((i) => `${scopeCode(proj.id, i.id)} ${i.name}`).join(' or ')}: the project manager and the sponsor confirm this scope first`); if (!hits.length) out.push(`${str(l.requirement) || a.name}: no purchase line for this ${ITEM_KIND[kind as keyof typeof ITEM_KIND]?.toLowerCase() ?? 'kind'} category is planned under ${c.name} in ${f.name}`); }
     }
     // Money of a later year is spent now only when it is there and no other phase of this year needs it.
     if (!priceOnly) {
@@ -179,7 +180,6 @@ const draftOut = (d: Doc | null, ctx: OrgContext, p: Obj, approveHere: boolean) 
 export type PlanDraft = NonNullable<ReturnType<typeof draftOut>>;
 
 /** A compact baseline of the amounts and cost details, captured before a plan revision starts. */
-const scopeSignature = (i: PlanItem) => createHash('sha256').update(scopeBudgetKey(i)).digest('hex');
 const scopeBaseline = (p: Plan) => p.items.map((i) => ({ id: i.id, amount: itemMoney(i), signature: scopeSignature(i) }));
 /** Recover a previous approved plan only when an older revision has a matching project snapshot. */
 async function olderScopeBaselines(x: Loaded, docs: Array<Doc | null>) {
@@ -206,6 +206,16 @@ function scopeRevisions(docs: Array<Doc | null>, current: Plan, written: boolean
     return [...out.values()];
 }
 
+/** The scope as it is being written, or as it is in force. */
+function scopeNow(x: Loaded, docs: Array<Doc | null>, id: string): PlanItem | undefined {
+    const live = x.plan.items.find((i) => i.id === id), mark = live ? scopeSignature(live) : '';
+    for (const d of docs) { if (!d || ['applied', 'rejected', 'withdrawn'].includes(str(d.data.status)) || !isObj(d.data.plan)) continue; const i = readPlan(d.data.plan).items.find((y) => y.id === id); if (i && (!x.written || scopeSignature(i) !== mark)) return i; }
+    return live;
+}
+/** Scopes that both persons must confirm before this plan goes for approval: all of a first plan, afterwards those whose cost changed. */
+const unconfirmed = (x: Loaded, next: Plan, scopes: ScopeDocs) => next.items.filter((i) => { if (!(itemMoney(i) > 0) || statusOf(scopes, i) === 'confirmed') return false; const live = x.written ? x.plan.items.find((y) => y.id === i.id) : undefined; return !live || scopeSignature(live) !== scopeSignature(i); }).map((i) => `${scopeCode(x.doc.id, i.id)} ${i.name}: to be confirmed by the project manager and the sponsor`);
+const draftDocs = (ctx: OrgContext, x: Loaded) => Promise.all([x.doc.id, ...x.plan.phases.map((f) => `${x.doc.id}__${f.id}`)].map((k) => getDoc(planPath(ctx.orgId, k))));
+
 const LIST = ['costs', 'controls', 'activities'] as const;
 
 async function save(ctx: OrgContext, key: string, prior: Doc | null, patch: Obj, action: string, note: string, p: Obj, override = false): Promise<void> {
@@ -222,8 +232,10 @@ export const prjPlanRoutes = {
     'POST /api/org/prj/plan/get': [
         orgRoute('org.prj.plan.get', 'PRJ.idea', async (ctx) => {
             const x = await open(ctx, ctx.body.id), { p, doc } = x, [rt, m, docs, funding, { rules }, list, users, { rules: idea }] = await Promise.all([rights(ctx, p), moneyOf(ctx, x), Promise.all([doc.id, ...x.plan.phases.map((f) => `${doc.id}__${f.id}`)].map((k) => getDoc(planPath(ctx.orgId, k)))), fundingOf(ctx.orgId, doc), budgetRules(ctx.orgId), purchases(ctx.orgId, str(p.currency), (id) => id === doc.id, isTest(p)), people(ctx.orgId), ideaRules(ctx.orgId)]), buys = await withTurns(ctx, list), used = usedMoney(buys, homeOf(x.plan)), drafts = docs.map((d) => draftOut(d, ctx, p, rt.approve)).filter((d): d is PlanDraft => !!d && !['applied', 'rejected', 'withdrawn'].includes(d.status)), own = drafts.find((d) => (d.id === doc.id ? x.isLead || x.alone : x.mine.some((f) => d.id.endsWith(`__${f}`)))) ?? null, base = own?.plan ?? x.plan;
-            const live = str(p.status) === 'active', lead = live && (x.isLead || (ctx.testMode === true && rt.manage)), days = idea.team.answerDays, older = await olderScopeBaselines(x, docs);
+            const live = str(p.status) === 'active', lead = live && (x.isLead || (ctx.testMode === true && rt.manage)), days = idea.team.answerDays, older = await olderScopeBaselines(x, docs), scopes = await scopeDocs(ctx.orgId, doc.id), boss = str(o(p.manager).uid) === ctx.uid, spon = str(o(p.sponsor).uid) === ctx.uid;
+            const ids = [...new Set([...x.plan.items, ...drafts.flatMap((d) => d.plan.items)].map((i) => i.id))], scopeStates = Object.fromEntries(ids.flatMap((id) => { const i = scopeNow(x, docs, id); if (!i) return []; const status = statusOf(scopes, i), r = scopes.get(id)?.data ?? {}, w = o(status === 'waiting' ? r.pending : status === 'confirmed' ? r : {}), open = live && itemMoney(i) > 0 && status !== 'confirmed'; return [[id, { status, amount: itemMoney(i), confirmed: typeof r.amount === 'number' ? r.amount : null, manager: { name: str(o(w.manager).name), at: str(o(w.manager).at) }, sponsor: { name: str(o(w.sponsor).name), at: str(o(w.sponsor).at) }, reason: status === 'returned' ? `${str(o(r.returned).name)}: ${str(o(r.returned).reason)}` : '', mine: open && ((boss && !str(o(w.manager).uid)) || (spon && !str(o(w.sponsor).uid)) || x.alone), mayReturn: open && (boss || spon || x.alone) }]]; }));
             return {
+                scopeStates, scopeGaps: unconfirmed(x, base, scopes), managerName: str(o(p.manager).name), sponsorName: str(o(p.sponsor).name),
                 id: doc.id, name: str(p.name), currency: str(p.currency), status: str(p.status), kind: str(p.kind), size: str(p.size), test: isTest(p), plan: x.plan, approved: x.approved, written: x.written, drafts, scopeRevisions: scopeRevisions(docs, x.plan, x.written, older), own: own?.id ?? '', money: m, rooms: roomsOf(x.plan, used), buys, startMonth: rules.startMonth,
                 years: funding.years.map((y) => ({ fy: y.fy, label: y.label, net: y.net, ahead: y.ahead })), funded: funding.funded, today: day(),
                 lists: Object.fromEntries(LIST.map((n) => [n, x.lists.lists[n]])), must: mustFor(x.lists.must, str(p.kind), str(p.size)), checks: checksOf(p), users,
@@ -241,12 +253,13 @@ export const prjPlanRoutes = {
             const rt = await rights(ctx, x.p); if (phase ? !x.mine.includes(phase) && !x.alone : !x.isLead && !(ctx.testMode === true && rt.manage)) throw new HttpError(403, phase ? 'Only the person responsible for this phase changes it.' : 'Only the project manager writes the plan.');
             if (str(x.p.status) !== 'active') throw new HttpError(409, 'The project is not active.');
             if (OPEN.includes(s)) throw new HttpError(409, 'This plan is with its approver. Take it back first.');
-            const said = readPlan(ctx.body.plan), next = rollUp(scheduled(said, phase)); if (phase && JSON.stringify(next.workSetup ?? null) !== JSON.stringify(x.plan.workSetup ?? null)) throw new HttpError(403, 'Only the project manager changes the project setup.'); try { settlePlan(x.lists.lists, next, x.plan, prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : undefined); } catch (e) { return bad(e); }
+            const said = readPlan(ctx.body.plan), had = prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : null, scopes = await scopeDocs(ctx.orgId, x.doc.id); let next = rollUp(scheduled(said, phase)); if (phase && JSON.stringify(next.workSetup ?? null) !== JSON.stringify(x.plan.workSetup ?? null)) throw new HttpError(403, 'Only the project manager changes the project setup.'); try { settlePlan(x.lists.lists, next, x.plan, prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : undefined); } catch (e) { return bad(e); }
             const touched = x.written ? closedTouched(x.plan, next) || (phase ? outsidePhase(x.plan, next, phase) : '') : ''; if (touched) throw new HttpError(409, touched);
+            const known = [x.plan, ...(had ? [had] : [])]; if (!phase) try { next = withScopeWork(next, confirmedIds(scopes, next).filter((id) => known.some((y) => y.items.some((i) => i.id === id))), x.written ? x.plan : had ?? undefined); } catch (e) { return bad(e); }
             const keep = s === 'returned';
             const continuing = !['applied', 'rejected', 'withdrawn'].includes(s) && Array.isArray(prior?.data.scopeBefore) && Number(prior?.data.baseRev) === x.plan.rev, baseline = continuing ? objs(prior?.data.scopeBefore) : scopeBaseline(x.written ? x.plan : prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : x.plan);
             await save(ctx, key, prior, { status: keep ? 'returned' : 'draft', phase, plan: { ...next, rev: x.plan.rev } as unknown as Fields, scopeBefore: baseline, baseRev: x.plan.rev, by: ctx.uid, byName: nameOfUser(ctx.me), ...(keep ? {} : { steps: [], returned: null, returnReason: '' }) }, prior || x.written ? 'plan edited' : 'plan started', planDiff(prior ? readPlan(prior.data.plan) : x.plan, next).join('. ') || 'Dates worked out again', x.p);
-            await settleAsks(ctx, x, next);
+            await settleAsks(ctx, x, next); await syncScopes(ctx, x.p, x.doc.id, next, known, scopes);
             const m = await moneyOf(ctx, x), { rules } = await budgetRules(ctx.orgId);
             return { ok: true, id: key, gaps: planGaps(next, rules), notes: planNotes(next), needs: needsOf(x, next, m) };
         }),
@@ -259,6 +272,7 @@ export const prjPlanRoutes = {
             if (str(d.by) !== ctx.uid) throw new HttpError(403, 'The person who wrote it sends it.');
             if (Number(d.baseRev) !== x.plan.rev && x.written) throw new HttpError(409, 'The plan in force changed since you started. Open your plan, check it and save it again.');
             const { rules } = await budgetRules(ctx.orgId), next = readPlan(d.plan), gaps = planGaps(next, rules); if (gaps.length) throw new HttpError(409, `Still needed. ${gaps.slice(0, 12).join('. ')}${gaps.length > 12 ? `. And ${gaps.length - 12} more` : ''}.`);
+            const wait = unconfirmed(x, next, await scopeDocs(ctx.orgId, x.doc.id)); if (wait.length) throw new HttpError(409, `Scopes to confirm. ${wait.slice(0, 8).join('. ')}${wait.length > 8 ? `. And ${wait.length - 8} more` : ''}.`);
             sure(ctx.body, 'the phases, dates and money are right');
             if (!str(o(x.p.sponsor).uid)) throw new HttpError(409, 'Appoint the sponsor of the project first.');
             await keepUsed(ctx, x, next);
@@ -298,6 +312,38 @@ export const prjPlanRoutes = {
             }
             if (need.reserve > 0) await drawContingency(ctx, x.doc, need.reserve, `Released by the sponsor with the phase plan. ${str(d.note)}`.slice(0, 500), `PLAN-${key}-${Number(d.baseRev) + 1}`);
             await apply(ctx, x, prior, next, {}, t.override, note); return { ok: true, status: 'applied' };
+        }),
+    ],
+    // The project manager and the sponsor confirm each scope. When both have, its activities are added.
+    'POST /api/org/prj/plan/scope': [
+        orgRoute('org.prj.plan.scope', 'PRJ.idea', async (ctx) => {
+            await rateLimit('prj-plan', ctx.uid, 600, 3600);
+            const x = await open(ctx, ctx.body.id), id = x.doc.id, act = str(ctx.body.action), asked = objs(ctx.body.items).slice(0, 100), docs = await draftDocs(ctx, x), scopes = await scopeDocs(ctx.orgId, id), boss = str(o(x.p.manager).uid) === ctx.uid, spon = str(o(x.p.sponsor).uid) === ctx.uid;
+            if (str(x.p.status) !== 'active') throw new HttpError(409, 'The project is not active.');
+            if (!boss && !spon && !x.alone) throw new HttpError(403, 'The project manager and the sponsor confirm the scopes.');
+            if (!x.alone && (!str(o(x.p.manager).uid) || !str(o(x.p.sponsor).uid) || str(o(x.p.manager).uid) === str(o(x.p.sponsor).uid))) throw new HttpError(409, 'Appoint a project manager and a sponsor first. They are two different people.');
+            if (!asked.length) throw new HttpError(400, 'Choose the scope.');
+            // Everything is checked before anything is written.
+            const work = asked.map((a) => { const i = scopeNow(x, docs, str(a.id)); if (!i) throw new HttpError(404, 'Scope not found.'); if (!(itemMoney(i) > 0)) throw new HttpError(409, `${i.name}: enter its cost first.`); if (Math.abs(itemMoney(i) - Number(a.amount)) > 0.005) throw new HttpError(409, `${i.name} changed meanwhile. Open it again.`); return i; });
+            if (act === 'return') { const why = reason(ctx.body, 'Say what must change'); for (const i of work) { if (statusOf(scopes, i) === 'confirmed') throw new HttpError(409, `${i.name} is confirmed already.`); if (!boss && !spon) bypass(ctx, 'prj.plan.scope'); await returnScope(ctx, x.p, id, i, scopes, why, !boss && !spon); } return { ok: true, confirmed: 0 }; }
+            if (act !== 'confirm') throw new HttpError(400, 'Unknown action.');
+            sure(ctx.body, 'you checked the scope and its cost');
+            const main = docs[0], draft = main && ['draft', 'returned'].includes(str(main.data.status)) && isObj(main.data.plan) ? readPlan(main.data.plan) : null;
+            try { withScopeWork(draft ?? x.plan, work.map((i) => i.id), x.plan); } catch (e) { return bad(e); }
+            const done: string[] = [];
+            for (const i of work) {
+                if (statusOf(scopes, i) === 'confirmed') { done.push(i.id); continue; }
+                const d = scopes.get(i.id), w = o(d?.data.pending), same = str(w.signature) === scopeSignature(i), has = (k: string) => same && !!str(o(w[k]).uid), side = boss && !has('manager') ? 'manager' : spon && !has('sponsor') ? 'sponsor' : x.alone ? (has('manager') ? 'sponsor' : 'manager') : null;
+                if (!side) throw new HttpError(409, `${i.name} waits for ${boss ? `the sponsor, ${str(o(x.p.sponsor).name)}` : `the project manager, ${str(o(x.p.manager).name)}`}.`);
+                const override = side === 'manager' ? !boss : !spon; if (override) bypass(ctx, `prj.plan.scope_${side}`);
+                if (await confirmScope(ctx, x.p, id, i, scopes, side, override)) done.push(i.id);
+            }
+            if (done.length) {
+                const names = done.map((k) => `${scopeCode(id, k)} ${work.find((i) => i.id === k)!.name}`).join(', '), all = await scopeDocs(ctx.orgId, id), live = x.written ? withScopeWork(x.plan, confirmedIds(all, x.plan)) : x.plan;
+                if (live !== x.plan) await putPlan(ctx, x.path, x.doc, live, 'scope activities added', names);
+                if (draft && main) { const next = withScopeWork(draft, confirmedIds(all, draft), live); if (next !== draft) await save(ctx, id, main, { plan: { ...next, rev: draft.rev } as unknown as Fields }, 'scope activities added', `${names}: ${work.flatMap((i) => newWork(draft, i)).join('; ')}`, x.p); }
+            }
+            return { ok: true, confirmed: done.length };
         }),
     ],
     // Progress, steps reached, answers and closing happen on the plan in force, at once.
@@ -369,6 +415,7 @@ async function steps(ctx: OrgContext, x: Loaded, over: number): Promise<Step[]> 
 async function apply(ctx: OrgContext, x: Loaded, draft: Doc, next: Plan, patch: Obj, override: boolean, note = ''): Promise<void> {
     // The project may have moved on when money was added just now.
     const doc = (await getDoc(x.path))!, now = nowIso(), before = x.written ? readPlan(doc.data.plan) : null, plan = await asked(ctx, doc.data, { ...carry(next, before), rev: (before?.rev ?? 0) + 1 }), big = !before || ['sponsor', 'authority'].includes(String(patch.level ?? draft.data.level));
+    const worked = withScopeWork(plan, confirmedIds(await scopeDocs(ctx.orgId, x.doc.id), plan), before ?? undefined); plan.activities = worked.activities; plan.costs = worked.costs; plan.phases = worked.phases; plan.controls = worked.controls; plan.items = worked.items;
     const first = !before && !isObj(doc.data.plan), old = first ? x.plan : null; if (old && doc.data.planNeeded !== true) plan.controls = plan.controls.map((k) => ({ ...k, done: (k.code && old.controls.find((y) => y.code === k.code)?.done) || null }));
     if (old && doc.data.planNeeded !== true) { plan.activities = plan.activities.map((a) => ({ ...a, parts: a.parts.map((q) => ({ ...q, progress: old.activities.find((y) => y.id === a.id)?.parts[0]?.progress ?? 0 })) })); }
     await putPlan(ctx, x.path, doc, plan, first ? 'phase plan approved' : 'phase plan changed', [str(patch.note ?? draft.data.note), note].filter(Boolean).join('. '), { override, baseline: big ? (first ? 'Approved phase plan' : `Changed phase plan ${plan.rev}`) : '', also: [{ path: planPath(ctx.orgId, draft.id), data: { ...draft.data, ...patch, status: 'applied', appliedAt: now, updatedAt: now, history: [...objs(draft.data.history), { at: now, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'plan in force', note: note.slice(0, 600), override }].slice(-150) }, precondition: { updateTime: draft.updateTime } }] });

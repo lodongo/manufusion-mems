@@ -867,6 +867,21 @@ const prjPlans: Adapter = {
         return at(`${s}|${str(d.sentAt)}|${str(x?.level)}`, s === 'lead_review' ? 'Confirm the change of a phase' : s === 'sponsor_review' ? 'Approve the phase plan' : `Approve the money above the project budget, level ${str(x?.level)} (${str(x?.positionTitle)})`, rule(env, async (p) => !!planTurn(p.ctx, d, proj.data, await env.at(p, 'PRJ.approve', str(proj.data.nodeId))).turn), { details: Number(d.over) > 0 ? [...details, { label: 'Above the budget', value: Number(d.over).toLocaleString('en-US') }] : details });
     },
 };
+/** Scopes: the project manager and the sponsor each confirm, and again when the price goes up. */
+const prjScopes: Adapter = {
+    key: 'prj.scope', module: 'Projects', label: 'Project scope', ...PRJ_LINK,
+    collection: (org) => `${root(org)}/prj_scopes`, statuses: ['waiting', 'increase', 'returned'],
+    routes: /^org\.prj\.plan\.scope/,
+    ref: (_id, d) => str(d.code), title: (_id, d) => `${str(d.name)}, ${str(d.projectName)}`,
+    by: lastBy,
+    async stage(env, _id, d) {
+        const proj = await getDoc(`${root(env.orgId)}/prj_projects/${str(d.projectId)}`), s = str(d.status), at = onPlan(str(d.projectId)); if (!proj || str(proj.data.status) !== 'active') return null;
+        const manager = str(o(proj.data.manager).uid), sponsor = str(o(proj.data.sponsor).uid), w = s === 'waiting' ? o(d.pending) : {}, details = [{ label: 'Project', value: `${proj.id} ${str(proj.data.name)}` }, { label: 'Scope', value: str(d.code) }];
+        if (s === 'returned') return at(`returned|${short(str(o(d.returned).reason))}`, 'Correct the returned scope', only(env, manager), { details });
+        const up = typeof d.amount === 'number', open = [...(str(o(w.manager).uid) ? [] : [manager]), ...(str(o(w.sponsor).uid) ? [] : [sponsor])].filter(Boolean);
+        return at(`${s}|${str(o(w).signature)}|${open.length}`, up ? 'Approve the higher price of a scope' : 'Confirm the scope', only(env, ...open), { details });
+    },
+};
 /** Phases: the person responsible and the manager answer, and the sponsor closes. */
 const prjPhases: Adapter = {
     key: 'prj.phase', module: 'Projects', label: 'Project phase', ...PRJ_LINK,
@@ -1208,7 +1223,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, stockTransfers, productionOrders, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjPhases, prjGroups, prjPackages, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjScopes, prjPhases, prjGroups, prjPackages, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

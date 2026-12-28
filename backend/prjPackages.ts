@@ -1,3 +1,4 @@
+import { lineCode, scopeCode } from '../src/shared/scopeControl';
 import { HttpError, deleteDoc, fieldEq, getDoc, isObj, listDocs, nowIso, runQuery, str, writeDoc, type Doc, type Fields } from './core';
 import { orgRoute, runAs, type OrgContext } from './guards';
 import { record, orgUsers } from './org';
@@ -460,7 +461,7 @@ export const prjPackageRoutes = {
 async function planned(ctx: OrgContext, proj: Doc): Promise<Obj> {
     if (!isObj(proj.data.plan)) return { phases: [], planItems: [], planNeeded: proj.data.planNeeded === true };
     const { purchases, usedMoney } = await import('./prjTrail'), { roomsOf } = await import('./prjPlan'), plan = readPlan(proj.data.plan), list = await purchases(ctx.orgId, str(proj.data.currency), (id) => id === proj.id, isTest(proj.data)), used = usedMoney(list, (w, f) => `${plan.costs.find((c) => c.wbs === w.split('.')[0])?.id ?? ''}|${f || plan.phases[0]?.id}`), rooms = roomsOf(plan, used);
-    const planItems = plan.items.filter(placed).flatMap((i) => { const split = splitOf(i), total = itemMoney(i), percents = split.map((s) => total ? itemOn(i, s.on) * 100 / total : 0); return scopePurchases(i).flatMap((l) => { const budgets = sharePct(l.budget, percents); return split.flatMap((s, index) => { const c = plan.costs.find((x) => x.id === s.on), q = c?.parts[0], qty = Math.round(l.qty * percents[index] * 10) / 1000; return c && q && qty > 0 && budgets[index] > 0 ? [{ id: i.id, scopeName: i.name, phase: q.phase, wbs: c.wbs, ...l, qty, budget: budgets[index], needed: q.end }] : []; }); }); });
+    const planItems = plan.items.filter(placed).flatMap((i) => { const split = splitOf(i), total = itemMoney(i), percents = split.map((s) => total ? itemOn(i, s.on) * 100 / total : 0); return scopePurchases(i).flatMap((l) => { const budgets = sharePct(l.budget, percents); return split.flatMap((s, index) => { const c = plan.costs.find((x) => x.id === s.on), q = c?.parts[0], qty = Math.round(l.qty * percents[index] * 10) / 1000; const src = i.scope?.lines.find((y) => y.id === l.line); return c && q && qty > 0 && budgets[index] > 0 ? [{ id: i.id, scopeName: i.name, scopeCode: scopeCode(proj.id, i.id), code: src ? lineCode(proj.id, i.id, src) : scopeCode(proj.id, i.id), phase: q.phase, wbs: c.wbs, ...l, qty, budget: budgets[index], needed: q.end }] : []; }); }); });
     return { planNeeded: false, phases: plan.phases.map((f) => ({ id: f.id, name: f.name, status: f.status, start: f.start, end: f.end, milestones: rooms.filter((r) => r.phase === f.id && (r.money > 0 || r.used > 0)).map((r) => ({ wbs: plan.costs.find((c) => c.id === r.milestone)!.wbs, name: plan.costs.find((c) => c.id === r.milestone)!.name, left: r.left })) })), planItems };
 }
 /** A line with the phases that pay for it. */
@@ -508,7 +509,8 @@ async function sendLots(ctx: OrgContext, id: string): Promise<{ ok: true; sent: 
             const scopeIds = Array.from(new Set(lot.lines.map((l) => str(l.planItem)).filter(Boolean))), scopeId = scopeIds.length === 1 ? scopeIds[0] : '';
             for (const { request, wbs: _w, phase: _f, ...l } of lot.lines) {
                 const shares = sharesOf(lot, { wbs: _w, phase: _f }), a = asks.find((x) => str(x.data.code) === str(request));
-                lines.push({ ...l, no: (lines.length + 1) * 10, technical: str(l.technical) || lot.scope.slice(0, 2000), assetTags: strs(a?.data.tags), investment: { ...invOf(lot, shares[0]), ...(str(l.planItem) || scopeId ? { scope: str(l.planItem) || scopeId, scopeLine: str(l.planLine) } : {}), ...(shares.length > 1 ? { shares } : {}) } });
+                const from = readPlan(p.plan).items.find((x) => x.id === (str(l.planItem) || scopeId)), src = from?.scope?.lines.find((x) => x.id === str(l.planLine)), code = from ? (src ? lineCode(proj.id, from.id, src) : scopeCode(proj.id, from.id)) : '';
+                lines.push({ ...l, ...(code ? { requirement: `${str(l.requirement).slice(0, 158 - code.length)} [${code}]` } : {}), no: (lines.length + 1) * 10, technical: str(l.technical) || lot.scope.slice(0, 2000), assetTags: strs(a?.data.tags), investment: { ...invOf(lot, shares[0]), ...(str(l.planItem) || scopeId ? { scope: str(l.planItem) || scopeId, scopeLine: str(l.planLine), code, scopeCode: from ? scopeCode(proj.id, from.id) : '' } : {}), ...(shares.length > 1 ? { shares } : {}) } });
             }
         }
         const first = open[0];
