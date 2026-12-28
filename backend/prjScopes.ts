@@ -5,6 +5,7 @@ import { record } from './org';
 import { nameOfUser } from './prjIdeas';
 import { testMark } from './testRecords';
 import { itemMoney, scopeBudgetKey, type Plan, type PlanItem } from '../src/shared/projectPlan';
+import type { ScopeLine } from '../src/shared/projectScopes';
 import { scopeCode, scopeStatus, type ScopeRecord, type ScopeSign, type ScopeStatus } from '../src/shared/scopeControl';
 
 // ---------------------------------------------------------------------------
@@ -56,5 +57,23 @@ export async function syncScopes(ctx: OrgContext, p: Obj, project: string, next:
         if (!before.some((x) => x.items.some((y) => y.id === i.id))) { if (d.data.amount !== null || d.data.pending) await put(ctx, p, project, i, d, { status: 'open', amount: null, signature: '', manager: null, sponsor: null, pending: null, returned: null }, 'new scope', `${i.name}: not confirmed yet`); continue; }
         const now = statusOf(docs, i); if (now === str(d.data.status) || now === 'open') continue;
         await put(ctx, p, project, i, d, { status: now }, now === 'increase' ? 'price increased' : now === 'confirmed' ? 'price within the confirmed amount' : 'scope changed', `${i.name}, ${itemMoney(i).toLocaleString('en-US')} ${str(p.currency)}`);
+    }
+}
+
+/** Requirements come from the catalogue only: its category, its entry and its attributes. Lines that did not change are left alone. */
+export async function checkCatalogue(next: Plan, before: Plan[]): Promise<void> {
+    const { specOf, readAttrs, catalogueNeeded } = await import('./purchaseRequirements'), of = (l: ScopeLine) => JSON.stringify([l.category, l.subcategory, l.familyCode, l.itemCode, l.materialId, l.attributes, l.relevant ?? null, l.extraAttributes]);
+    for (const i of next.items) for (const l of i.scope?.lines ?? []) {
+        if (l.kind === 'labor') continue;
+        const was = before.flatMap((p) => p.items.find((x) => x.id === i.id)?.scope?.lines.filter((x) => x.id === l.id) ?? []), name = `${i.name}, ${l.name || 'new line'}`, no = (m: string) => new HttpError(400, `${name}: ${m}`); if (was.some((x) => of(x) === of(l))) continue;
+        if (l.extraAttributes.some((a) => !was.some((x) => x.extraAttributes.some((y) => y.name === a.name && y.value === a.value && y.unit === a.unit)))) throw no('choose the attributes from the catalogue.');
+        if (!l.category || !l.subcategory) throw no('choose its category and subcategory.');
+        if (!l.itemCode) { if (!l.materialId && (await catalogueNeeded(l.kind, l.category, l.subcategory))) throw no('choose the entry of the catalogue.'); l.attributes = {}; delete l.relevant; continue; }
+        const spec = await specOf(l.kind, l.itemCode); if (!spec || spec.categoryCode !== l.category || spec.subcategoryCode !== l.subcategory) throw no('that entry is not in this category of the catalogue.');
+        if (!l.relevant) throw no('choose the attributes that matter at this stage.');
+        const known = l.relevant.filter((c) => spec.attributes.some((a) => a.code === c)); let values: Obj;
+        try { values = readAttrs(spec, Object.fromEntries(Object.entries(l.attributes).filter(([c]) => known.includes(c)))).values; } catch (e) { throw no(e instanceof Error ? e.message : 'check its attributes.'); }
+        const open = spec.attributes.filter((a) => known.includes(a.code) && !(a.code in values)); if (open.length) throw no(`fill in ${open.map((a) => a.name).join(', ')}, or take it out.`);
+        l.relevant = known; l.attributes = values; l.entryGaps = [];
     }
 }

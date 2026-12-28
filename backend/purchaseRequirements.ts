@@ -277,7 +277,7 @@ function row(d: Obj, id: string, now: Now) {
 
 // ----- Technical attributes -----
 
-async function specOf(type: LineKind, code: string): Promise<ItemSpec | null> {
+export async function specOf(type: LineKind, code: string): Promise<ItemSpec | null> {
     if (type === 'asset') return assetClassSpec(code);
     return catalogItemSpec(type === 'material' ? 'materials' : 'services', code);
 }
@@ -291,7 +291,7 @@ async function treeOf(type: LineKind, categoryCode: string, subcategoryCode: str
 }
 
 /** Checks the values entered for the attributes of a catalogue entry. Missing mandatory ones are reported by missingOf, so a draft can be saved part way. */
-function readAttrs(spec: ItemSpec, raw: unknown): { values: Obj; view: Array<{ code: string; name: string; value: string; unit: string }> } {
+export function readAttrs(spec: ItemSpec, raw: unknown): { values: Obj; view: Array<{ code: string; name: string; value: string; unit: string }> } {
     const input = isObj(raw) ? raw : {};
     const values: Obj = {};
     const view: Array<{ code: string; name: string; value: string; unit: string }> = [];

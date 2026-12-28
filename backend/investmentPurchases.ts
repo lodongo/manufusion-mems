@@ -38,14 +38,14 @@ const DEAD = ['draft', 'cancelled', 'rejected', 'discarded'];
 export interface Investment { kind: 'asset' | 'project' | 'study'; id: string; package?: string; lot?: number; turnkey?: boolean; name: string; wbs?: string; wbsName?: string; form?: string; method?: string; completion?: string }
 
 /** Checks the lines a person plans to buy for an investment, exactly like a purchase requirement. */
-export async function planLines(ctx: OrgContext, raw: unknown, nodeId: string, limit: number, kinds: string[]): Promise<Obj[]> {
+export async function planLines(ctx: OrgContext, raw: unknown, nodeId: string, limit: number, kinds: string[], /** The attributes the approved scope asks for; every mandatory one otherwise. */ relevantOf?: (l: Obj) => string[] | undefined): Promise<Obj[]> {
     const [{ missingOf, prepareItem }, { settleLines }] = await Promise.all([import('./purchaseRequirements'), import('./materialMatch')]), list = objs(raw);
     if (!list.length || list.length > 40) throw new HttpError(400, 'Add 1 to 40 items to buy.');
     const out: Obj[] = [];
     for (let i = 0; i < list.length; i++) {
         const l = list[i], no = (i + 1) * 10;
         if (!kinds.includes(str(l.type))) throw new HttpError(400, `Item ${no}: choose ${kinds.join(', ')}.`);
-        const [item] = await settleLines(ctx.orgId, [await prepareItem(ctx, { ...l, costCenterId: str(l.costCenterId) || nodeId }, no)]), gaps = missingOf(item);
+        const [made] = await settleLines(ctx.orgId, [await prepareItem(ctx, { ...l, costCenterId: str(l.costCenterId) || nodeId }, no)]), chosen = relevantOf?.(l), item: Obj = chosen ? { ...made, relevant: chosen, requiredAttrs: objs(made.requiredAttrs).filter((a) => chosen.includes(str(a.code))) } : made, gaps = missingOf(item);
         if (gaps.length) throw new HttpError(400, `Item ${no}: complete ${gaps.join(', ')}.`);
         if (!(Number(item.budget) > 0)) throw new HttpError(400, `Item ${no}: enter its budget.`);
         out.push({ ...item, critical: l.critical === true });
