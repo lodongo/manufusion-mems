@@ -1,4 +1,5 @@
 import { byPhase } from '../src/shared/projectIdeas';
+import { createHash } from 'node:crypto';
 import { HttpError, commitChecked, getDoc, isObj, listDocs, nowIso, rateLimit, str, writeDoc, type Doc, type Fields } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
@@ -18,7 +19,7 @@ import { STEP_KEYS, purchases, usedMoney, withTurns, type Purchase } from './prj
 import { asMethod, phasesFor } from '../src/shared/projectMethod';
 import { ITEM_KIND } from '../src/shared/projectItems';
 import { yearLabel, yearOf } from '../src/shared/projectBudget';
-import { carry, changeOf, closedTouched, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planDiff, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, rollUp, scheduled, scopePurchases, splitOf, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan } from '../src/shared/projectPlan';
+import { carry, changeOf, closedTouched, itemMoney, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planDiff, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, rollUp, scheduled, scopeBudgetKey, scopePurchases, splitOf, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan, type PlanItem } from '../src/shared/projectPlan';
 
 // ---------------------------------------------------------------------------
 // The plan of a project: phases, milestones, activities, purchase lines and their money.
@@ -177,6 +178,34 @@ const needsOf = (x: Loaded, next: Plan, m: { working: number; reserve: number })
 const draftOut = (d: Doc | null, ctx: OrgContext, p: Obj, approveHere: boolean) => { if (!d) return null; const t = planTurn(ctx, d.data, p, approveHere); return { id: d.id, status: str(d.data.status), plan: readPlan(d.data.plan), byName: str(d.data.byName), mine: str(d.data.by) === ctx.uid, sentAt: str(d.data.sentAt), why: Array.isArray(d.data.why) ? d.data.why.map(str) : [], over: Number(d.data.over) || 0, reserve: Number(d.data.reserve) || 0, note: str(d.data.note), returnReason: str(d.data.returnReason), returnedByName: str(o(d.data.returned).byName), steps: objs(d.data.steps).map((s) => ({ level: str(s.level), positionTitle: str(s.positionTitle), status: str(s.status), byName: str(s.byName) })), history: objs(d.data.history).slice(-30).reverse(), turn: t.turn, waits: t.why, override: t.override, baseRev: Number(d.data.baseRev) || 0 }; };
 export type PlanDraft = NonNullable<ReturnType<typeof draftOut>>;
 
+/** A compact baseline of the amounts and cost details, captured before a plan revision starts. */
+const scopeSignature = (i: PlanItem) => createHash('sha256').update(scopeBudgetKey(i)).digest('hex');
+const scopeBaseline = (p: Plan) => p.items.map((i) => ({ id: i.id, amount: itemMoney(i), signature: scopeSignature(i) }));
+/** Recover a previous approved plan only when an older revision has a matching project snapshot. */
+async function olderScopeBaselines(x: Loaded, docs: Array<Doc | null>) {
+    const history = objs(x.p.history).filter((h) => ['phase plan approved', 'phase plan changed'].includes(str(h.action)));
+    const revisions = [...new Set(docs.filter((d): d is Doc => !!d && str(d.data.status) === 'applied' && !Array.isArray(d.data.scopeBefore)).map((d) => Number(d.data.baseRev)).filter((v) => Number.isInteger(v) && v > 0 && v < x.plan.rev))].slice(0, 12);
+    const found = await Promise.all(revisions.map(async (rev) => {
+        const event = history[history.length - 1 - (x.plan.rev - rev)], version = Number(event?.version);
+        if (!Number.isInteger(version) || version <= 0) return null;
+        const snapshot = await getDoc(`${x.path}/versions/${String(version).padStart(6, '0')}`), plan = o(snapshot?.data.snapshot).plan;
+        return isObj(plan) && Number(plan.rev) === rev ? [rev, scopeBaseline(readPlan(plan))] as const : null;
+    }));
+    return new Map(found.filter((r): r is NonNullable<typeof r> => !!r));
+}
+function scopeRevisions(docs: Array<Doc | null>, current: Plan, written: boolean, older: Awaited<ReturnType<typeof olderScopeBaselines>>) {
+    const out = new Map<string, { id: string; draft: string; status: string; previous: number; proposed: number; reason: string }>();
+    for (const d of docs.filter((x): x is Doc => !!x && !['withdrawn'].includes(str(x.data.status))).sort((a, b) => str(b.data.updatedAt).localeCompare(str(a.data.updatedAt)))) {
+        if (!isObj(d.data.plan)) continue;
+        // Older open drafts did not record a scope baseline. The current approved revision is a safe fallback only when its revision still matches the draft's base.
+        const raw = Array.isArray(d.data.scopeBefore) ? objs(d.data.scopeBefore) : written && str(d.data.status) !== 'applied' && Number(d.data.baseRev) === current.rev ? scopeBaseline(current) : older.get(Number(d.data.baseRev)) ?? null;
+        if (!raw) continue;
+        const before = new Map<string, Obj>(raw.map((x): [string, Obj] => [str(x.id), x]));
+        for (const i of readPlan(d.data.plan).items) { const b = before.get(i.id), live = current.items.find((x) => x.id === i.id); if (out.has(i.id) || (b && str(b.signature) === scopeSignature(i)) || (str(d.data.status) === 'applied' && (!live || scopeSignature(live) !== scopeSignature(i)))) continue; out.set(i.id, { id: i.id, draft: d.id, status: str(d.data.status), previous: Number(b?.amount) || 0, proposed: itemMoney(i), reason: str(d.data.returnReason).slice(0, 600) }); }
+    }
+    return [...out.values()];
+}
+
 const LIST = ['costs', 'controls', 'activities'] as const;
 
 async function save(ctx: OrgContext, key: string, prior: Doc | null, patch: Obj, action: string, note: string, p: Obj, override = false): Promise<void> {
@@ -193,9 +222,9 @@ export const prjPlanRoutes = {
     'POST /api/org/prj/plan/get': [
         orgRoute('org.prj.plan.get', 'PRJ.idea', async (ctx) => {
             const x = await open(ctx, ctx.body.id), { p, doc } = x, [rt, m, docs, funding, { rules }, list, users, { rules: idea }] = await Promise.all([rights(ctx, p), moneyOf(ctx, x), Promise.all([doc.id, ...x.plan.phases.map((f) => `${doc.id}__${f.id}`)].map((k) => getDoc(planPath(ctx.orgId, k)))), fundingOf(ctx.orgId, doc), budgetRules(ctx.orgId), purchases(ctx.orgId, str(p.currency), (id) => id === doc.id, isTest(p)), people(ctx.orgId), ideaRules(ctx.orgId)]), buys = await withTurns(ctx, list), used = usedMoney(buys, homeOf(x.plan)), drafts = docs.map((d) => draftOut(d, ctx, p, rt.approve)).filter((d): d is PlanDraft => !!d && !['applied', 'rejected', 'withdrawn'].includes(d.status)), own = drafts.find((d) => (d.id === doc.id ? x.isLead || x.alone : x.mine.some((f) => d.id.endsWith(`__${f}`)))) ?? null, base = own?.plan ?? x.plan;
-            const live = str(p.status) === 'active', lead = live && (x.isLead || (ctx.testMode === true && rt.manage)), days = idea.team.answerDays;
+            const live = str(p.status) === 'active', lead = live && (x.isLead || (ctx.testMode === true && rt.manage)), days = idea.team.answerDays, older = await olderScopeBaselines(x, docs);
             return {
-                id: doc.id, name: str(p.name), currency: str(p.currency), status: str(p.status), kind: str(p.kind), size: str(p.size), test: isTest(p), plan: x.plan, approved: x.approved, written: x.written, drafts, own: own?.id ?? '', money: m, rooms: roomsOf(x.plan, used), buys, startMonth: rules.startMonth,
+                id: doc.id, name: str(p.name), currency: str(p.currency), status: str(p.status), kind: str(p.kind), size: str(p.size), test: isTest(p), plan: x.plan, approved: x.approved, written: x.written, drafts, scopeRevisions: scopeRevisions(docs, x.plan, x.written, older), own: own?.id ?? '', money: m, rooms: roomsOf(x.plan, used), buys, startMonth: rules.startMonth,
                 years: funding.years.map((y) => ({ fy: y.fy, label: y.label, net: y.net, ahead: y.ahead })), funded: funding.funded, today: day(),
                 lists: Object.fromEntries(LIST.map((n) => [n, x.lists.lists[n]])), must: mustFor(x.lists.must, str(p.kind), str(p.size)), checks: checksOf(p), users,
                 gaps: planGaps(base, rules), notes: planNotes(base), needs: needsOf(x, base, m), progress: planProgress(x.plan),
@@ -212,10 +241,11 @@ export const prjPlanRoutes = {
             const rt = await rights(ctx, x.p); if (phase ? !x.mine.includes(phase) && !x.alone : !x.isLead && !(ctx.testMode === true && rt.manage)) throw new HttpError(403, phase ? 'Only the person responsible for this phase changes it.' : 'Only the project manager writes the plan.');
             if (str(x.p.status) !== 'active') throw new HttpError(409, 'The project is not active.');
             if (OPEN.includes(s)) throw new HttpError(409, 'This plan is with its approver. Take it back first.');
-            const said = readPlan(ctx.body.plan), next = rollUp(scheduled(said, phase)); if (phase && JSON.stringify(next.workSetup ?? null) !== JSON.stringify(x.plan.workSetup ?? null)) throw new HttpError(403, 'Only the project manager changes the project setup.'); try { settlePlan(x.lists.lists, next, x.plan); } catch (e) { return bad(e); }
+            const said = readPlan(ctx.body.plan), next = rollUp(scheduled(said, phase)); if (phase && JSON.stringify(next.workSetup ?? null) !== JSON.stringify(x.plan.workSetup ?? null)) throw new HttpError(403, 'Only the project manager changes the project setup.'); try { settlePlan(x.lists.lists, next, x.plan, prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : undefined); } catch (e) { return bad(e); }
             const touched = x.written ? closedTouched(x.plan, next) || (phase ? outsidePhase(x.plan, next, phase) : '') : ''; if (touched) throw new HttpError(409, touched);
             const keep = s === 'returned';
-            await save(ctx, key, prior, { status: keep ? 'returned' : 'draft', phase, plan: { ...next, rev: x.plan.rev } as unknown as Fields, baseRev: x.plan.rev, by: ctx.uid, byName: nameOfUser(ctx.me), ...(keep ? {} : { steps: [], returned: null, returnReason: '' }) }, prior || x.written ? 'plan edited' : 'plan started', planDiff(prior ? readPlan(prior.data.plan) : x.plan, next).join('. ') || 'Dates worked out again', x.p);
+            const continuing = !['applied', 'rejected', 'withdrawn'].includes(s) && Array.isArray(prior?.data.scopeBefore) && Number(prior?.data.baseRev) === x.plan.rev, baseline = continuing ? objs(prior?.data.scopeBefore) : scopeBaseline(x.written ? x.plan : prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : x.plan);
+            await save(ctx, key, prior, { status: keep ? 'returned' : 'draft', phase, plan: { ...next, rev: x.plan.rev } as unknown as Fields, scopeBefore: baseline, baseRev: x.plan.rev, by: ctx.uid, byName: nameOfUser(ctx.me), ...(keep ? {} : { steps: [], returned: null, returnReason: '' }) }, prior || x.written ? 'plan edited' : 'plan started', planDiff(prior ? readPlan(prior.data.plan) : x.plan, next).join('. ') || 'Dates worked out again', x.p);
             await settleAsks(ctx, x, next);
             const m = await moneyOf(ctx, x), { rules } = await budgetRules(ctx.orgId);
             return { ok: true, id: key, gaps: planGaps(next, rules), notes: planNotes(next), needs: needsOf(x, next, m) };

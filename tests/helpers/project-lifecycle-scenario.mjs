@@ -326,10 +326,14 @@ p1.items = p1.items.filter((i) => i.milestone !== 'M3').map((i) => ({ ...i, cate
 p1.phases[0].owner = { uid: 'ANN', name: 'ANN' }; const under = p1.activities.find((a) => a.id === act4).milestone; p1.activities.find((a) => a.id === act4).milestone = '';
 let sv = await pl('save', 'OWNER', { id: pid, plan: p1 }); assert.ok(sv.gaps.some((g) => /a milestone of its phase/.test(g)), 'every activity sits under a milestone'); await assert.rejects(() => pl('send', 'OWNER', { draft: pid, confirm: true, note: text }), /a milestone of its phase/);
 p1.activities.find((a) => a.id === act4).milestone = under; sv = await pl('save', 'OWNER', { id: pid, plan: p1 }); assert.deepEqual([sv.gaps, sv.needs.level, sv.needs.reserve], [[], 'sponsor', 30_000]);
+const revisedScope = p1.items.find((i) => i.milestone === 'M4').id;
+assert.deepEqual(((await pl('get', 'OWNER', { id: pid })).scopeRevisions.find((r) => r.id === revisedScope) || {}).status, 'draft');
 assert.equal((await pl('send', 'OWNER', { draft: pid, confirm: true, note: text })).status, 'sponsor_review'); await assert.rejects(() => pl('decide', 'OWNER', { id: pid, action: 'approve', confirm: true }), /Waits for|someone else/);
+assert.equal((await pl('get', 'OWNER', { id: pid })).scopeRevisions.find((r) => r.id === revisedScope).status, 'sponsor_review');
 { const row = (await reqs('SPON')).find((x) => x.source === 'plan'); assert.deepEqual([row.turn, row.kind], [true, 'Phase plan']); assert.deepEqual((await call('prj/requests/get', 'SPON', { id: pid })).actions.map((a) => a.key), ['approve', 'return']); }
 await pl('decide', 'SPON', { id: pid, action: 'return', note: text }); await assert.rejects(() => pl('send', 'SPON', { draft: pid, confirm: true, note: text }), /wrote it/); assert.equal((await pl('send', 'OWNER', { draft: pid, confirm: true, note: text })).status, 'sponsor_review');
 await pl('decide', 'SPON', { id: pid, action: 'approve', confirm: true }); assert.deepEqual([PL().rev, prj().wbs.map((w) => [w.code, w.budget]), PL().phases[0].owner.status, prj().baselines.length], [1, [['1', 100_000], ['2', 600_000], ['4', 250_000], ['5', 80_000]], 'asked', 2]);
+{ const r = (await pl('get', 'OWNER', { id: pid })).scopeRevisions.find((x) => x.id === revisedScope); assert.deepEqual([r.status, r.previous, r.proposed], ['applied', 150_000, 250_000]); }
 await assert.rejects(() => pk('act', 'OWNER', { id: kid, action: 'submit', confirm: true }), /ANN has not accepted/);
 await assert.rejects(() => pl('act', 'BEN', { id: pid, phase: 'F1', action: 'accept', confirm: true }), /not found|Waits for/); await pl('act', 'ANN', { id: pid, phase: 'F1', action: 'accept', confirm: true }); assert.equal(PL().phases[0].owner.manager.status, 'asked'); await pl('act', 'HEAD', { id: pid, phase: 'F1', action: 'accept', confirm: true }); assert.equal(PL().phases[0].owner.manager.status, 'accepted');
 // What the plan does not carry is not bought.
@@ -458,7 +462,28 @@ scopeItem.scope = { estimate: 'detailed', lines: [
     { id: 'L3', kind: 'service', name: 'Included in contract', category: service.categoryCode, subcategory: service.subcategoryCode, mode: 'included' },
 ] };
 seed(`${r}/prj_projects/${scopeProject}`, { ...prj(), name: 'Scope estimate', plan: detailedPlan });
+const priorPlanEvent = [...prj().history].reverse().find((h) => ['phase plan approved', 'phase plan changed'].includes(h.action));
+assert.ok(priorPlanEvent, 'the approved plan has a project version');
+const priorPlanVersion = `${r}/prj_projects/${scopeProject}/versions/${String(priorPlanEvent.version).padStart(6, '0')}`;
+seed(priorPlanVersion, { snapshot: { plan: detailedPlan } });
 const offered = (await pk('get', 'OWNER', { id: scopeProject })).planItems.filter((l) => l.id === scopeItem.id);
 assert.deepEqual(offered.map((l) => [l.line, l.kind, l.budget]), [['L1', 'service', 100], ['L2', 'service', 70]]);
 assert.ok(offered.every((l) => l.scopeName === scopeItem.name));
+const scopeChange = structuredClone(get(`prj_projects/${scopeProject}`).plan), revised = scopeChange.items.find((i) => i.id === scopeItem.id);
+revised.scope.lines.find((l) => l.id === 'L2').parentId = 'L1'; revised.scope.taxes = [{ id: 'X1', name: 'Estimated tax', basis: 'percent', value: 10 }];
+await pl('save', 'OWNER', { id: scopeProject, plan: scopeChange });
+{ const r = (await pl('get', 'OWNER', { id: scopeProject })).scopeRevisions.find((x) => x.id === scopeItem.id); assert.deepEqual([r.status, r.previous, r.proposed], ['draft', 170, 187]); }
+await pl('send', 'OWNER', { draft: scopeProject, confirm: true, note: text });
+assert.equal((await pl('get', 'OWNER', { id: scopeProject })).scopeRevisions.find((x) => x.id === scopeItem.id).status, 'sponsor_review');
+await pl('decide', 'SPON', { id: scopeProject, action: 'reject', note: text });
+{ const r = (await pl('get', 'OWNER', { id: scopeProject })).scopeRevisions.find((x) => x.id === scopeItem.id); assert.deepEqual([r.status, r.previous, r.proposed], ['rejected', 170, 187]); assert.equal(r.reason, text); }
+assert.equal(get(`prj_projects/${scopeProject}`).plan.items.find((i) => i.id === scopeItem.id).scope.taxes, undefined, 'rejection keeps the approved estimate');
+await pl('save', 'OWNER', { id: scopeProject, plan: scopeChange }); await pl('send', 'OWNER', { draft: scopeProject, confirm: true, note: text }); await pl('decide', 'SPON', { id: scopeProject, action: 'approve', confirm: true });
+for (const uid of ['SPON', 'BOSS']) if (get('prj_plans/' + scopeProject).status === 'authority') await pl('decide', uid, { id: scopeProject, action: 'approve', confirm: true });
+{ const r = (await pl('get', 'OWNER', { id: scopeProject })).scopeRevisions.find((x) => x.id === scopeItem.id); assert.deepEqual([r.status, r.previous, r.proposed], ['applied', 170, 187]); }
+// Plans approved before scope baselines existed can recover them from a matching project version.
+{ const path = `${r}/prj_plans/${scopeProject}`, saved = get(`prj_plans/${scopeProject}`), legacy = { ...saved }; delete legacy.scopeBefore; seed(path, legacy);
+  const recovered = (await pl('get', 'OWNER', { id: scopeProject })).scopeRevisions.find((x) => x.id === scopeItem.id); assert.deepEqual([recovered.status, recovered.previous, recovered.proposed], ['applied', 170, 187]);
+  seed(priorPlanVersion, { snapshot: { plan: { ...detailedPlan, rev: 999 } } }); assert.equal((await pl('get', 'OWNER', { id: scopeProject })).scopeRevisions.find((x) => x.id === scopeItem.id), undefined, 'never invent a previous value from a different revision'); seed(path, saved); }
+{ const rows = (await pk('get', 'OWNER', { id: scopeProject })).planItems.filter((x) => x.id === scopeItem.id); assert.deepEqual(rows.map((x) => [x.line, x.kind, x.budget]), [['L1', 'service', 187]]); assert.match(rows[0].note, /Mechanical specialist/); }
 console.log('project lifecycle scenario passed');

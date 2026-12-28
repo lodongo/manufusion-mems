@@ -87,6 +87,7 @@ html[data-mems-appearance='dark'] .mems-organization-ui {
     --c-brandsoft: 110 231 183;
     --c-onbrand: 2 6 23;
     --c-danger: 248 113 113;
+    --c-positive: 134 239 172;
 }
 
 html,
