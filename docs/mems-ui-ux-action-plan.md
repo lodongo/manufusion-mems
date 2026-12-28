@@ -576,3 +576,9 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 
 - The project milestone tab and each phase group milestones under their configured categories, with counts and expandable sections. Milestones without a category remain visible under Other milestones; older entries can recover their category name from the configured list. Search includes category names, and changing the sequence still uses the full first-to-last list.
 - The web type check, production build, project sequence tests and a focused category/phase/legacy-data check passed. Browser and live-site verification were unavailable in this environment.
+
+### Milestone category workspace · 28 December 2026
+
+- Open a category from the project or a phase to work in its progress, milestones, activities and PO lines tabs. Arrange milestones within a phase, add and edit own milestones in a category, and link activities and planned purchase lines without changing unrelated links. Existing plan permissions, approvals and closed-phase restrictions apply.
+- Planned lines show only their share allocated to the category. Actual order lines load on demand through the existing purchase-order access and price controls and open the authoritative order for further work.
+- Project sequence and focused category tests cover ordering, phase scope, shared costs, order-line allocation, category validation and history. A static render checked the category tabs and actions; browser interaction and live-site behavior were not verified in this environment.
