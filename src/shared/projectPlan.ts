@@ -195,8 +195,8 @@ export function mapTo(p: Plan, a: Activity, mark: string): Activity {
 }
 /** Takes a milestone out of its phase; its activities go back to the list. */
 export const unmap = (p: Plan, mark: string): Plan => ({ ...p, controls: p.controls.filter((k) => k.id !== mark), activities: p.activities.map((a) => (a.milestone === mark ? mapTo(p, a, '') : a)) });
-/** An own milestone, not taken from the list: a name and a duration. */
-export const ownMark = (name: string, phase: string, id: string): Control => ({ id, phase, category: '', code: '', name, step: '', check: '', date: '', must: false, done: null, days: 0 });
+/** An own milestone may be placed in a configured category. */
+export const ownMark = (name: string, phase: string, id: string, category = ''): Control => ({ id, phase, category, code: '', name, step: '', check: '', date: '', must: false, done: null, days: 0 });
 
 // ----- First to last: the lists over the whole project, and moving one entry in them -----
 
@@ -241,7 +241,7 @@ export function planDiff(a: Plan, b: Plan): string[] {
         const both = (l: T[], m: T[]) => l.filter((e) => m.some((z) => z.id === e.id)).map((e) => e.id).join(); if (both(x, y) !== both(y, x)) out.push(`New order of ${what === 'activity' ? 'activities' : `${what}s`}`);
     };
     each('phase', a.phases, b.phases, (f) => [['name', f.name], ['start', f.start], ['responsible', f.owner?.name ?? ''], ['notes', f.note], ['money by year', f.yearsTyped ? JSON.stringify(f.years) : '']]);
-    each('milestone', marksInOrder(a), marksInOrder(b), (k, p) => [['name', k.name], ['phase', phase(p, k.phase)], ['days', String(k.days ?? 0)]]);
+    each('milestone', marksInOrder(a), marksInOrder(b), (k, p) => [['name', k.name], ['phase', phase(p, k.phase)], ['category', k.category], ['days', String(k.days ?? 0)]]);
     each('activity', workInOrder(a), workInOrder(b), (x, p) => [['name', x.name], ['milestone', mark(p, x.milestone)], ['days', String(x.days ?? 0)], ['person', x.owner?.name ?? ''], ['overlap', x.overlap ? 'yes' : 'no'], ['comes after', x.after.map((y) => p.activities.find((z) => z.id === y)?.name ?? '').join(' and ')], ['notes', x.note]]);
     each('purchase line', a.items, b.items, (i, p) => [['name', i.name], ['kind', i.kind], ['category', [i.categoryName || i.category, i.subcategoryName || i.subcategory].filter(Boolean).join(' / ')], ['price', fmt(i.price)], ['quantity', `${itemQty(i)} ${i.unit}`.trim()], ['links', splitOf(i).map((x) => `${work(p, x.on)} ${x.amount === undefined ? `${fmt(x.pct)}%` : fmt(x.amount)}`).join(' and ')], ['what exactly', i.note]]);
     return out;
@@ -253,7 +253,7 @@ export function settlePlan(lists: Lists, p: Plan, had: Plan): void {
     const fail = (m: string): never => { throw new Error(m); }, ok = (l: Lists['costs'], code: string, was: boolean, what: string) => { const e = entryOf(l, code); if (!e || (!was && (!e.active || (e.category && !entryOf(l, e.category)?.active)))) fail(`${what}: choose it from the list.`); return e!; };
     for (const c of p.costs) if (c.parts.length > 1) fail(`${c.name || 'A milestone'}: it belongs to one phase.`);
     for (const c of p.costs) { if (!c.code) continue; const e = ok(lists.costs, c.code, had.costs.some((x) => x.code === c.code), c.name || 'Cost milestone'); c.category = e.category || e.code; c.name ||= e.name; }
-    for (const k of p.controls) { const was = had.controls.find((x) => x.id === k.id); if (!k.code) { if (k.name.length < 3) fail('A name for every milestone.'); if (was?.code) fail(`${was.name}: a milestone from the list stays one.`); k.category = ''; k.step = ''; k.check = ''; k.must = false; continue; } const e = ok(lists.controls, k.code, had.controls.some((x) => x.code === k.code), k.name || 'Control milestone'), a = attrsOf(lists.controls, k.code); if (!e.category) fail(`${e.name}: choose the milestone, not only its group.`); k.category = e.category; k.step = was?.code === k.code ? was.step : ((a.step ?? '') as Control['step']); k.check = was?.code === k.code ? was.check : ((a.check ?? '') as Control['check']); if (k.step || k.check || k.must || k.name.length < 3) k.name = e.name; }
+    for (const k of p.controls) { const was = had.controls.find((x) => x.id === k.id); if (!k.code) { if (k.name.length < 3) fail('A name for every milestone.'); if (was?.code) fail(`${was.name}: a milestone from the list stays one.`); const group = k.category ? entryOf(lists.controls, k.category) : null; if (k.category && ((group && !!group.category) || ((!group || !group.active) && was?.category !== k.category))) fail(`${k.name}: choose an active milestone category.`); k.step = ''; k.check = ''; k.must = false; continue; } const e = ok(lists.controls, k.code, had.controls.some((x) => x.code === k.code), k.name || 'Control milestone'), a = attrsOf(lists.controls, k.code); if (!e.category) fail(`${e.name}: choose the milestone, not only its group.`); k.category = e.category; k.step = was?.code === k.code ? was.step : ((a.step ?? '') as Control['step']); k.check = was?.code === k.code ? was.check : ((a.check ?? '') as Control['check']); if (k.step || k.check || k.must || k.name.length < 3) k.name = e.name; }
     for (const a of p.activities) { if (!a.code) continue; const e = ok(lists.activities, a.code, had.activities.some((x) => x.code === a.code), a.name || 'Activity'); a.name ||= e.name; }
 }
 
@@ -366,7 +366,7 @@ const fresh = (o: Owner): Owner => ({ uid: o.uid, name: o.name, status: 'none', 
 /** What closed work holds can no longer change. */
 export function closedTouched(now: Plan, next: Plan): string {
     for (const f of now.phases.filter((x) => x.status === 'closed')) {
-        const w = next.phases.find((x) => x.id === f.id), cut = (p: Plan) => JSON.stringify([p.costs.map((c) => [c.id, partOf(c, f.id)?.amount ?? 0, partOf(c, f.id)?.start ?? '', partOf(c, f.id)?.end ?? '']).filter((x) => x[1] || x[2]), p.activities.flatMap((a) => a.parts.filter((q) => q.phase === f.id).map((q) => [a.id, q.start, q.end, q.amount])), p.controls.filter((k) => k.phase === f.id).map((k) => k.id)]);
+        const w = next.phases.find((x) => x.id === f.id), cut = (p: Plan) => JSON.stringify([p.costs.map((c) => [c.id, partOf(c, f.id)?.amount ?? 0, partOf(c, f.id)?.start ?? '', partOf(c, f.id)?.end ?? '']).filter((x) => x[1] || x[2]), p.activities.flatMap((a) => a.parts.filter((q) => q.phase === f.id).map((q) => [a.id, q.start, q.end, q.amount])), p.controls.filter((k) => k.phase === f.id).map((k) => [k.id, k.code ? '' : k.category])]);
         if (!w || w.start !== f.start || w.end !== f.end || cut(now) !== cut(next)) return `${f.name} is closed. Its dates, money and milestones stay as they are.`;
     }
     return '';
