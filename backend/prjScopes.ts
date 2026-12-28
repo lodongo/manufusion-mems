@@ -31,6 +31,21 @@ export function readRecord(d: Obj): ScopeRecord {
     const p = isObj(d.pending) ? d.pending : null, r = isObj(d.returned) ? d.returned : null;
     return { initial: typeof d.initial === 'number' ? d.initial : null, rejected: Number(d.rejected) || 0, amount: typeof d.amount === 'number' ? d.amount : null, signature: str(d.signature), manager: sign(d.manager), sponsor: sign(d.sponsor), pending: p ? { amount: Number(p.amount) || 0, signature: str(p.signature), manager: sign(p.manager), sponsor: sign(p.sponsor), reason: str(p.reason) } : null, returned: r ? { reason: str(r.reason), name: str(r.name), at: str(r.at), signature: str(r.signature) } : null };
 }
+/** The exact scope both people signed. Older confirmations may be recovered from a matching stored plan. */
+export function approvedScopeSnapshot(doc: Doc | undefined, candidates: PlanItem[]): PlanItem | undefined {
+    if (!doc) return undefined;
+    const r = readRecord(doc.data);
+    if (r.amount === null || !r.signature || !r.manager || !r.sponsor) return undefined;
+    let saved: unknown = null;
+    try { saved = typeof doc.data.approvedItem === 'string' ? JSON.parse(doc.data.approvedItem) : doc.data.approvedItem; } catch { /* Use a matching plan if the snapshot cannot be read. */ }
+    for (const raw of [...(isObj(saved) ? [saved] : []), ...candidates]) {
+        try {
+            const item = raw as unknown as PlanItem;
+            if (item.id === str(doc.data.item) && scopeSignature(item) === r.signature && Math.abs(itemMoney(item) - r.amount) < 0.005) return item;
+        } catch { /* An old or incomplete snapshot cannot establish an approved amount. */ }
+    }
+    return undefined;
+}
 export type ScopeDocs = Map<string, Doc>;
 export async function scopeDocs(orgId: string, project: string): Promise<ScopeDocs> { return new Map((await runQuery({ from: [{ collectionId: 'prj_scopes' }], where: fieldEq('projectId', project) }, root(orgId))).map((d) => [str(d.data.item), d])); }
 export const statusOf = (docs: ScopeDocs, i: PlanItem): ScopeStatus => { const d = docs.get(i.id); return scopeStatus(d ? readRecord(d.data) : undefined, itemMoney(i), scopeSignature(i)); };
@@ -60,7 +75,8 @@ export async function confirmScope(ctx: OrgContext, p: Obj, project: string, i: 
     const had = r?.pending?.signature === signature ? r.pending : { amount, signature, manager: null, sponsor: null, reason: '' }, next = { ...had, [side]: me, reason: had.reason || reason }, both = !!next.manager && !!next.sponsor, up = !!r && r.amount !== null, who = side === 'manager' ? 'project manager' : 'sponsor';
     const note = `${i.name}, ${amount.toLocaleString('en-US')} ${str(p.currency)}${up ? `, before ${agreed.toLocaleString('en-US')}` : ''}`, action = up ? `price increase approved by the ${who}` : `scope confirmed by the ${who}`, said = { from: agreed, to: amount, reason: reason || had.reason, override };
     // A scope that was not in the business case starts with the first cost both confirmed.
-    if (both) await put(ctx, p, project, i, prior, { status: 'confirmed', amount, signature, initial: r?.initial ?? (initialOf(r, live, i) || amount), manager: next.manager as unknown as Fields, sponsor: next.sponsor as unknown as Fields, confirmedAt: me.at, reason: next.reason, pending: null, returned: null }, action, note, said);
+    // Keep the serialized value so database map-key ordering cannot change what was signed.
+    if (both) await put(ctx, p, project, i, prior, { status: 'confirmed', amount, signature, approvedItem: JSON.stringify(i), initial: r?.initial ?? (initialOf(r, live, i) || amount), manager: next.manager as unknown as Fields, sponsor: next.sponsor as unknown as Fields, confirmedAt: me.at, reason: next.reason, pending: null, returned: null }, action, note, said);
     else await put(ctx, p, project, i, prior, { status: 'waiting', pending: next as unknown as Fields, returned: null }, action, note, said);
     return both;
 }
@@ -77,7 +93,7 @@ export async function syncScopes(ctx: OrgContext, p: Obj, project: string, next:
         if (same && (!d || now === was || (now === 'open' && was !== 'disabled'))) continue;
         const action = !w ? 'scope added' : i.off && !w.off ? 'scope disabled' : !i.off && w.off ? 'scope enabled again' : now === 'increase' ? 'price increased' : same ? 'scope checked again' : 'scope changed';
         // A number that belonged to another scope before never passes on what that one had.
-        const fresh = !w && d ? { amount: null, signature: '', initial: null, rejected: 0, manager: null, sponsor: null, pending: null, returned: null } : {};
+        const fresh = !w && d ? { amount: null, signature: '', approvedItem: null, initial: null, rejected: 0, manager: null, sponsor: null, pending: null, returned: null } : {};
         const base = w ? (d ? {} : { initial: firstMoney(w) || null }) : { initial: null };
         await put(ctx, p, project, i, d, { ...base, ...fresh, status: !w && !i.off ? 'open' : now }, action, i.name, { from: w ? itemMoney(w) : 0, to: itemMoney(i), reason: i.off && !w?.off ? i.off.reason : '', joins: true });
     }
