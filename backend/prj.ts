@@ -21,6 +21,7 @@ import { CHECKS, type CheckKey } from '../src/shared/projectItems';
 // ---------------------------------------------------------------------------
 import { HttpError, commitChecked, fieldEq, getDoc, isObj, listDocs, nowIso, runQuery, str, writeDoc, type Doc, type Fields, type Plain } from './core';
 import { audit } from './audit';
+import { lensOf } from './currencyView';
 import { orgRoute, type OrgContext } from './guards';
 import { allowedAt } from './scopeGuard';
 import { allowedNodeIds, nextOrgCounter } from './positions';
@@ -578,12 +579,12 @@ export const prjRoutes = {
     'POST /api/org/prj/portfolio': [
         orgRoute('org.prj.portfolio', 'PRJ.view', async (ctx) => {
             requirePrj(ctx);
-            const { booksOf } = await import('./prjBudget'), { allocatedTo } = await import('../src/shared/projectBudget'), { unitsOf } = await import('./finCore'), [docs, lists, users, ideas, real, tests, units] = await Promise.all([listDocs(`${root(ctx.orgId)}/prj_projects`), prjLists(), orgUsers(ctx.orgId), listDocs(`${root(ctx.orgId)}/prj_ideas`), booksOf(ctx.orgId, false), booksOf(ctx.orgId, true), unitsOf(ctx.orgId)]), seen = await viewScope(ctx);
+            const { booksOf } = await import('./prjBudget'), { allocatedTo } = await import('../src/shared/projectBudget'), { unitsOf } = await import('./finCore'), [docs, lists, users, ideas, real, tests, units, lens] = await Promise.all([listDocs(`${root(ctx.orgId)}/prj_projects`), prjLists(), orgUsers(ctx.orgId), listDocs(`${root(ctx.orgId)}/prj_ideas`), booksOf(ctx.orgId, false), booksOf(ctx.orgId, true), unitsOf(ctx.orgId), lensOf(ctx)]), seen = await viewScope(ctx);
             const t = today();
             const nameById = new Map(users.map((u) => [u.id, `${str(u.data.firstName)} ${str(u.data.lastName)}`.trim() || str(u.data.email)]));
             type PRow = { [k: string]: unknown; live: boolean; health: number | null; phase: string; working: number; committed: number; actual: number; forecast: number; tasks: { total: number; overdue: number; completed: number; inProgress: number };
                 milestonesOverdue: number; highRisks: number; actionsOpen: number; actionsOverdue: number; nearMisses: number; pendingApprovals: number };
-            const projects: PRow[] = [], milestones: Array<{ project: string; projectName: string; id: string; name: string; date: string; overdue: boolean }> = [], risks: Array<{ project: string; projectName: string; score: number; code: string }> = [];
+            const seenIn = (v: number, d: Obj) => r2v(lens.to(v, str(d.currency))), projects: PRow[] = [], milestones: Array<{ project: string; projectName: string; id: string; name: string; date: string; overdue: boolean }> = [], risks: Array<{ project: string; projectName: string; score: number; code: string }> = [];
             const workload = new Map<string, { name: string; hours: number; actions: number; overdue: number }>();
             for (const x of docs) {
                 const d = x.data;
@@ -595,8 +596,8 @@ export const prjRoutes = {
                 const first = (await benefitsOf(ctx, d))?.scores, value = first?.value || null, urgency = first?.urgency || null;
                 const lastRpt = all.filter((e) => e.type === 'report').sort((a, b2) => str(a.data.periodEnd).localeCompare(str(b2.data.periodEnd))).pop();
                 const red = k.groups.flatMap((g) => g.kpis).filter((kp) => kp.rating === 'bad').map((kp) => kp.label);
-                projects.push({ id: x.id, nodeId: str(d.nodeId), kind: str(d.kind), method: asMethod(d.method), size: str(d.size), allocated: allocatedTo((isTest(d) ? tests : real).list, x.id), start: str(o(d.charter).start), finish: str(o(d.charter).finish), test: isTest(d), name: str(d.name), phase: str(d.phase), status: str(d.status), manager: str(o(d.manager).name), currency: str(d.currency), health: k.health, rag: str(lastRpt?.data.overall),
-                    working: b.working, committed: b.committed, actual: b.actual, forecast: b.forecast, variance: r2v(b.working - b.forecast), percent: k.evm?.percentComplete ?? 0, spi: k.evm?.spi ?? null, cpi: k.evm?.cpi ?? null,
+                projects.push({ id: x.id, nodeId: str(d.nodeId), kind: str(d.kind), method: asMethod(d.method), size: str(d.size), allocated: seenIn(allocatedTo((isTest(d) ? tests : real).list, x.id), d), start: str(o(d.charter).start), finish: str(o(d.charter).finish), test: isTest(d), name: str(d.name), phase: str(d.phase), status: str(d.status), manager: str(o(d.manager).name), currency: lens.currency, health: k.health, rag: str(lastRpt?.data.overall),
+                    working: seenIn(b.working, d), committed: seenIn(b.committed, d), actual: seenIn(b.actual, d), forecast: seenIn(b.forecast, d), variance: seenIn(b.working - b.forecast, d), percent: k.evm?.percentComplete ?? 0, spi: k.evm?.spi ?? null, cpi: k.evm?.cpi ?? null,
                     tasks: k.progress.tasks, milestonesOverdue: k.progress.milestones.overdue, openRisks: k.risk.open, highRisks: k.risk.high, ltifr: hseStats(all, lists, t).ltifr, nearMisses: k.nearMiss.nearMisses,
                     actionsOpen: all.filter((e) => e.type === 'action' && ['open', 'done'].includes(e.status)).length, actionsOverdue: all.filter((e) => e.type === 'action' && e.status === 'open' && str(e.data.due) < t).length,
                     pendingApprovals: all.filter((e) => e.status === 'pending_approval').length, score: n(o(d.lastScore).total) || null, value, urgency, redKpis: red.slice(0, 5), live });
@@ -622,9 +623,10 @@ export const prjRoutes = {
             const live = projects.filter((p) => p.live);
             const sum = (f: (p: PRow) => number) => r2v(live.reduce((a, p) => a + f(p), 0));
             return {
+                view: { ...lens.view(), options: [] },
                 // Levels above what a person may see are shown only as the way to it.
                 nodes: (() => { const on = Array.from(units.values()).filter((u) => u.status !== 'inactive' && !['warehouse', 'location', 'bin'].includes(u.level)), may = (id: string) => seen === 'all' || seen.has(id), way = new Set<string>(); for (const u of on) if (may(u.id)) for (let c: typeof u | undefined = u, i = 0; c && i < 20; c = units.get(c.parentId), i++) way.add(c.id); return on.filter((u) => way.has(u.id)).map((u) => ({ id: u.id, parentId: units.has(u.parentId) ? u.parentId : '', level: u.level, code: u.code, name: u.name, open: may(u.id) })); })(),
-                ideas: ideas.filter((i) => !['draft', 'approved', 'rejected', 'cancelled'].includes(str(i.data.status)) && (seen === 'all' || seen.has(str(i.data.nodeId)))).map((i) => ({ id: i.id, title: str(i.data.title), status: str(i.data.status), nodeId: str(i.data.nodeId), value: n(o(i.data.budget).total) || n(i.data.estimate), currency: str(i.data.currency), since: str(i.data.updatedAt) })),
+                ideas: ideas.filter((i) => !['draft', 'approved', 'rejected', 'cancelled'].includes(str(i.data.status)) && (seen === 'all' || seen.has(str(i.data.nodeId)))).map((i) => ({ id: i.id, title: str(i.data.title), status: str(i.data.status), nodeId: str(i.data.nodeId), value: seenIn(n(o(i.data.budget).total) || n(i.data.estimate), i.data), currency: lens.currency, since: str(i.data.updatedAt) })),
                 projects, totals: { projects: projects.length, live: live.length, working: sum((p) => p.working), committed: sum((p) => p.committed), actual: sum((p) => p.actual), forecast: sum((p) => p.forecast),
                     tasks: sum((p) => p.tasks.total), tasksOverdue: sum((p) => p.tasks.overdue), tasksDone: sum((p) => p.tasks.completed), tasksInProgress: sum((p) => p.tasks.inProgress), milestonesOverdue: sum((p) => p.milestonesOverdue),
                     highRisks: sum((p) => p.highRisks), actionsOpen: sum((p) => p.actionsOpen), actionsOverdue: sum((p) => p.actionsOverdue), nearMisses: sum((p) => p.nearMisses), pendingApprovals: sum((p) => p.pendingApprovals),

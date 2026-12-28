@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { CheckCircle2, Circle, Plus, Trash2 } from 'lucide-react';
 import { Alert, Field, SelectField } from '../../components/ui';
 import { Button, TextArea } from '../../admin/kit';
-import { Decision, Panel, fmtDate, money } from '../astPlanning/common';
+import { Decision, Panel, fmtDate } from '../astPlanning/common';
+import { moneyShort as money } from './moneyView';
 import { Gantt } from '../astProjects/Schedule';
 import { labelOf, phaseName, prjCall, type Detail, type Reference } from './types';
 

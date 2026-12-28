@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { CheckCircle2, Circle } from 'lucide-react';
 import { Alert, Field, SelectField } from '../../components/ui';
 import { Badge, Button, Spinner, SubTabs, useLoad } from '../../admin/kit';
-import { Decision, Panel, fmtDate, money, type DecisionAction } from '../astPlanning/common';
+import { Decision, Panel, fmtDate, type DecisionAction } from '../astPlanning/common';
+import { moneyShort as money, useProjectMoney } from './moneyView';
 import { GROUPS, PROJECT_STATUSES, SCORECARD_STATUSES, SCORE_KINDS } from '../../../backend/prjSpec';
 import { GROUP_TYPES, RegisterGroup } from './Registers';
 import Packages from './Packages';
@@ -28,7 +29,7 @@ export const ProjectStatus = ({ status }: { status: string }) => { const s = PRO
 export default function ProjectView({ id, refData, onClose }: { id: string; refData: Reference; onClose: () => void }) {
     const [baseline, setBaseline] = useState('');
     const { data, error, loading, reload } = useLoad(() => loadProject(id, baseline), [id, baseline]);
-    const [tab, setTab] = useState<Tab>('home');
+    const [tab, setTab] = useState<Tab>('home'), view = useProjectMoney(data?.project.currency ?? '');
     useProjectHistory(data ? `${data.project.id} · ${data.project.name}` : '', data?.project.history.slice().reverse().map((h) => ({ ...h, action: `${h.version ? `v${h.version} · ` : ''}${h.action}` })));
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the project.'}</Alert>;
@@ -43,7 +44,7 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
     ];
     return <div className='space-y-3'>
         <div className='rounded-xl border border-line bg-panel p-3'>
-            <p className='font-mono text-xs text-brandsoft'>{p.id} · v{p.version}{p.source.id ? ` · ${p.source.id}` : ''}</p>
+            <div className='float-right ml-2'>{view.button}</div><p className='font-mono text-xs text-brandsoft'>{p.id} · v{p.version}{p.source.id ? ` · ${p.source.id}` : ''}</p>
             <p className='text-base font-semibold text-ink'>{p.name}</p>
             <div className='mt-1 flex flex-wrap items-center gap-2 text-xs text-soft'><ProjectStatus status={p.status} /><span>{d.steps.length ? d.steps.map((x) => `${x.phaseName}: ${x.name.replace(/ complete$/, '')}`).slice(0, 2).join(', ') : phaseName(refData, p.phase)}</span><span>{p.nodePath || `${p.nodeCode} ${p.nodeName}`}</span>{p.lastScore && <span>Score {p.lastScore.total}% ({p.lastScore.rating})</span>}</div>
         </div>

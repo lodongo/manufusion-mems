@@ -7,7 +7,8 @@ import { Badge, Button, Spinner, Toggle, useLoad } from '../../admin/kit';
 import { Screen, Segmented, messageOf } from '../../components/screen';
 import Sheet from '../../components/Sheet';
 import RichTable, { type Column } from '../../components/RichTable';
-import { Facts, money } from '../PoExtras';
+import { Facts } from '../PoExtras';
+import { money, useProjectMoney } from './moneyView';
 import { RequestFiles } from './Files';
 import { ProjectRecordHistoryButton } from './ProjectHistory';
 
@@ -25,9 +26,9 @@ const COLS: Array<Column<Row>> = [
     { key: 'project', label: 'Project', value: (r) => r.project }, { key: 'by', label: 'Asked by', value: (r) => r.byName }, { key: 'at', label: 'Asked on', type: 'date', value: (r) => r.at.slice(0, 10) }, { key: 'updated', label: 'Last change', type: 'date', value: (r) => r.updatedAt.slice(0, 10) }, { key: 'id', label: 'Number', value: (r) => r.id },
 ];
 export default function Requests() {
-    const { data, error, loading, reload } = useLoad(() => callBackend<{ rows: Row[] }>('/api/org/prj/requests/list'), []), [view, setView] = useState<View | ''>(''), [at, setAt] = useState<Row | null>(null), [notice, setNotice] = useState('');
+    const { data, error, loading, reload } = useLoad(() => callBackend<{ rows: Row[] }>('/api/org/prj/requests/list'), []), [view, setView] = useState<View | ''>(''), [at, setAt] = useState<Row | null>(null), [notice, setNotice] = useState(''), seen = useProjectMoney(data?.rows.find((r) => r.currency)?.currency ?? '');
     const all = data?.rows ?? [], by: Record<View, Row[]> = { turn: all.filter((r) => r.turn), mine: all.filter((r) => r.mine), open: all.filter((r) => r.open), returned: all.filter((r) => r.returned && r.open), done: all.filter((r) => !r.open) }, shown = view || (by.turn.length ? 'turn' : 'open');
-    return <Screen title='Project requests' bodyFlush toolbar={<Segmented label='Requests shown' value={shown} onChange={setView} options={[{ value: 'turn', label: 'My turn', count: by.turn.length }, { value: 'mine', label: 'Mine', count: by.mine.length }, { value: 'open', label: 'All open', count: by.open.length }, { value: 'returned', label: 'Returned', count: by.returned.length }, { value: 'done', label: 'Decided', count: by.done.length }]} />}>
+    return <Screen title='Project requests' bodyFlush actions={seen.button} toolbar={<Segmented label='Requests shown' value={shown} onChange={setView} options={[{ value: 'turn', label: 'My turn', count: by.turn.length }, { value: 'mine', label: 'Mine', count: by.mine.length }, { value: 'open', label: 'All open', count: by.open.length }, { value: 'returned', label: 'Returned', count: by.returned.length }, { value: 'done', label: 'Decided', count: by.done.length }]} />}>
         {notice && <div className='p-2'><Alert tone='success'>{notice}</Alert></div>}
         {error ? <Alert tone='error'>{error}</Alert> : loading && !data ? <Spinner /> : <RichTable id='prj-requests' tabKey={shown} title='Project requests' fileName='project-requests' columns={COLS} rows={by[shown]} rowKey={(r) => `${r.source}.${r.id}`} height='h-full' onRowClick={(r) => { setNotice(''); setAt(r); }} mobileRecordFields={['title', 'status', 'kind', 'next', 'who', 'amount']} empty={shown === 'turn' ? 'Nothing waits for you.' : 'No request here.'} />}
         {at && <Detail r={at} onClose={() => setAt(null)} onDone={(m) => { setAt(null); setNotice(m); reload(); }} />}

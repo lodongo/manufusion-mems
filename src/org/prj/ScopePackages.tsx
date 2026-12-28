@@ -6,7 +6,9 @@ import { Alert, Field, SelectField, TextArea } from '../../components/ui';
 import { Badge, Button, Spinner, Toggle, useLoad } from '../../admin/kit';
 import { Segmented, messageOf, useConfirm } from '../../components/screen';
 import Sheet from '../../components/Sheet';
-import { FilePick, Section, money, todayIso } from '../PoExtras';
+import { FilePick, Section, todayIso } from '../PoExtras';
+import { money } from './moneyView';
+import { money as exact } from '../PoExtras';
 import type { Upload } from '../fileTools';
 import { ItemsPlanner, blankLine, lineGaps, lineOf, linesOut, type PlanLine } from '../InvestmentBuying';
 import { DEFAULT_RFP } from '../../shared/rfp';
@@ -111,9 +113,9 @@ function PackPage({ d, k, projectId, notice, onBack, onDone }: { d: Data; k: Pac
                 {k.edit && missing.length > 0 && <div className='text-sm text-soft'><p>Still needed:</p><ul className='list-disc pl-5'>{missing.map((m) => <li key={m}>{m}</li>)}</ul></div>}
                 <div className='flex flex-wrap gap-2'>
                     {k.edit && <Button className='flex-1' variant={missing.length ? 'primary' : 'secondary'} onClick={() => setEdit(true)}>Change the items</Button>}
-                    {k.edit && !missing.length && <Button className='flex-1' onClick={() => confirm.ask({ title: 'Send for technical review', message: `${lotCount(k.lots.length)}, ${money(k.total, d.currency)}.`, confirmLabel: 'Send', acknowledge: 'The scope, the specifications and the budgets are complete.' }, async () => { await act('submit', { confirm: true }); onDone('Sent for technical review.'); })}>Send for review</Button>}
+                    {k.edit && !missing.length && <Button className='flex-1' onClick={() => confirm.ask({ title: 'Send for technical review', message: `${lotCount(k.lots.length)}, ${exact(k.total, d.currency)}.`, confirmLabel: 'Send', acknowledge: 'The scope, the specifications and the budgets are complete.' }, async () => { await act('submit', { confirm: true }); onDone('Sent for technical review.'); })}>Send for review</Button>}
                     {k.turn === 'technical' && <><Button className='flex-1' onClick={() => confirm.ask({ title: 'Pass the technical review', message: k.title, confirmLabel: 'Pass', acknowledge: 'I checked the specifications and the proposal drafts.', reason: { label: 'Your conclusion', minLength: 10, placeholder: '' } }, async (note) => { await act('technical_ok', { note, confirm: true }); onDone('The sponsor releases it next.'); })}>Pass the review</Button>{back}</>}
-                    {k.turn === 'sponsor' && <><Button className='flex-1' disabled={k.status === 'sponsor_review' && over > d.contingencyLeft} onClick={() => (k.status === 'releasing' ? void send({}).catch((e) => setProblem(messageOf(e))) : confirm.ask({ title: 'Release to Procurement', message: over > 0 ? `This releases ${money(over, d.currency)} of the approved contingency.` : 'MEMS raises one requirement for one request for proposal. Each item gets its own order. No second money approval is needed.', confirmLabel: 'Release', acknowledge: over > 0 ? 'The scope is complete and I release this contingency.' : 'The scope is complete and Procurement may start.' }, () => send({ confirm: true, contingency: over > 0 })))}>{k.status === 'releasing' ? 'Send again' : 'Release to Procurement'}</Button>{k.status === 'sponsor_review' && back}</>}
+                    {k.turn === 'sponsor' && <><Button className='flex-1' disabled={k.status === 'sponsor_review' && over > d.contingencyLeft} onClick={() => (k.status === 'releasing' ? void send({}).catch((e) => setProblem(messageOf(e))) : confirm.ask({ title: 'Release to Procurement', message: over > 0 ? `This releases ${exact(over, d.currency)} of the approved contingency.` : 'MEMS raises one requirement for one request for proposal. Each item gets its own order. No second money approval is needed.', confirmLabel: 'Release', acknowledge: over > 0 ? 'The scope is complete and I release this contingency.' : 'The scope is complete and Procurement may start.' }, () => send({ confirm: true, contingency: over > 0 })))}>{k.status === 'releasing' ? 'Send again' : 'Release to Procurement'}</Button>{k.status === 'sponsor_review' && back}</>}
                 </div>
                 {k.override && <p className='text-xs text-soft'>You take this step alone because this is a test. It is recorded.</p>}
             </Section>

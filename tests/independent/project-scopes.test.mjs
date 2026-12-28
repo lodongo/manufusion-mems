@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readPlan, itemMoney, itemOn, planTotal, scopePurchases, closedTouched, outsidePhase, changeOf, settlePlan, planGaps } from '../../src/shared/projectPlan.ts';
-import { blankScopeLine, readScope, scopeBreakdown, scopeLineMoney, scopeTotal, samePurchaseScope } from '../../src/shared/projectScopes.ts';
+import { blankScopeLine, readScope, scopeBreakdown, scopeLineMoney, scopeTotal, scopeTaxGap, lineTaxes, lineTotal, samePurchaseScope } from '../../src/shared/projectScopes.ts';
 import { fromGithub } from '../../backend/projectLists.ts';
 import { scopeBudgetView } from '../../src/shared/scopeBudgetView.ts';
 
@@ -106,4 +106,15 @@ test('a project purchase order can consolidate only lines of the same project an
     assert.equal(samePurchaseScope([line('A', '')], [line('A', '')]), false);
     assert.equal(samePurchaseScope([{ type: 'material' }], [{ type: 'material' }]), true);
     assert.equal(samePurchaseScope([line('A', 'I1')], [{ type: 'material' }]), false);
+});
+test('line taxes: duty on the cost, value added tax on both, withholding kept back; another currency at its rate', () => {
+    const tax = (code, rate, on = 'cost', held = false) => ({ code, name: code, rate, on, held }), asset = { ...blankScopeLine('asset', 'L1'), name: 'Filler', category: 'A', subcategory: 'B', unitPrice: 100, currency: 'USD', fx: 10, fxAt: '2027-01-01', taxes: [tax('VAT.STD', 16, 'running'), tax('DUTY.STD', 25), tax('WHT.STD', 5, 'cost', true)] };
+    assert.equal(scopeLineMoney(asset, [asset]), 1000); assert.deepEqual(lineTaxes(asset, [asset]).map((t) => [t.code, t.amount]), [['DUTY.STD', 250], ['WHT.STD', 50], ['VAT.STD', 200]]); assert.equal(lineTotal(asset, [asset]), 1450);
+    const work = { ...labor, parentId: 'L1', taxes: [tax('VAT.STD', 10)] }, s = { estimate: 'detailed', lines: [asset, work] }, b = scopeBreakdown(s); assert.deepEqual([b.subtotal, b.taxes, b.total], [2500, 600, 3100]);
+    const p = readPlan({ ...raw(), items: [{ ...raw().items[0], scope: s }] }); assert.deepEqual(readPlan(p), p); assert.deepEqual(scopePurchases(p.items[0]).map((l) => [l.line, l.budget]), [['L1', 3100]]); assert.equal(scopeTaxGap(s), '');
+    assert.match(scopeTaxGap({ estimate: 'detailed', lines: [{ ...asset, taxes: undefined }] }), /choose the taxes of Filler/); assert.match(scopeTaxGap(undefined), /add its lines/); assert.equal(scopeTaxGap({ estimate: 'detailed', lines: [{ ...asset, taxes: [] }] }), '');
+});
+test('a disabled scope costs nothing, buys nothing and keeps what it held', () => {
+    const p = readPlan(raw()), off = readPlan({ ...p, items: [{ ...p.items[0], off: { reason: 'Not needed', by: 'A', byName: 'A', at: '2027-01-01' } }] });
+    assert.deepEqual([itemMoney(off.items[0]), planTotal(off), scopePurchases(off.items[0]).length, off.items[0].price, off.items[0].scope.lines.length], [0, 0, 0, 1000, 5]); assert.deepEqual(readPlan(off), off); assert.notEqual(changeOf(p, off, 1e9).level, 'now');
 });

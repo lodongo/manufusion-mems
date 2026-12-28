@@ -6,7 +6,9 @@ import { Alert, Field, SelectField, TextArea } from '../../components/ui';
 import { Badge, Button, Spinner, Toggle, useLoad } from '../../admin/kit';
 import { Screen, Segmented, messageOf, useConfirm } from '../../components/screen';
 import RichTable, { type Column } from '../../components/RichTable';
-import { Facts, Section, money, todayIso } from '../PoExtras';
+import { Facts, Section, todayIso } from '../PoExtras';
+import { money, useProjectMoney } from './moneyView';
+import { money as exact } from '../PoExtras';
 import { CostCenterPicker } from '../astProjects/Pickers';
 import type { HNode } from '../astProjects/types';
 import { METHODS, PROJECT_KINDS, kindOf, suggestMethod } from '../../shared/projectMethod';
@@ -62,11 +64,11 @@ const COLS: Array<Column<Row>> = [
 ];
 type View = 'turn' | 'open' | 'done' | 'mine';
 function List({ r }: { r: Ref }) {
-    const { data, error, loading } = useLoad(() => call<{ ideas: Row[] }>('list'), []), [view, setView] = useState<View | ''>('');
+    const { data, error, loading } = useLoad(() => call<{ ideas: Row[] }>('list'), []), [view, setView] = useState<View | ''>(''), seen = useProjectMoney(data?.ideas[0]?.currency ?? '');
     const all = data?.ideas ?? [], done = ['approved', 'rejected', 'cancelled'], by: Record<View, Row[]> = { turn: all.filter((x) => x.turn), open: all.filter((x) => !done.includes(x.status) && x.status !== 'draft').sort((a, b) => (b.score ?? -1) - (a.score ?? -1)), done: all.filter((x) => done.includes(x.status)), mine: all.filter((x) => x.mine) };
     const shown = view || (by.turn.length ? 'turn' : 'open');
     return (
-        <Screen title='Project ideas' bodyFlush actions={<div className='flex gap-2'>{r.can.lead && <Button variant='secondary' onClick={() => navigate(`${BASE}/quotes`)}>Quote rules</Button>}<Button onClick={() => navigate(`${BASE}/new`)}><Plus className='h-4 w-4' /> New idea</Button></div>}
+        <Screen title='Project ideas' bodyFlush actions={<div className='flex gap-2'>{seen.button}{r.can.lead && <Button variant='secondary' onClick={() => navigate(`${BASE}/quotes`)}>Quote rules</Button>}<Button onClick={() => navigate(`${BASE}/new`)}><Plus className='h-4 w-4' /> New idea</Button></div>}
             toolbar={<Segmented label='Ideas shown' value={shown} onChange={setView} options={[{ value: 'turn', label: 'Waits for me', count: by.turn.length }, { value: 'open', label: 'In progress', count: by.open.length }, { value: 'mine', label: 'Mine', count: by.mine.length }, { value: 'done', label: 'Decided', count: by.done.length }]} />}>
             {error ? <Alert tone='error'>{error}</Alert> : loading && !data ? <Spinner /> : <RichTable id='prj-ideas' tabKey={shown} title='Project ideas' fileName='project-ideas' columns={COLS} rows={by[shown]} rowKey={(x) => x.id} height='h-full' onRowClick={(x) => navigate(`${BASE}/${x.id}`)} empty={shown === 'turn' ? 'Nothing waits for you.' : 'No idea here yet.'} />}
         </Screen>
@@ -140,7 +142,7 @@ function approvalHistory(a: Approval | null | undefined, label: string): History
 }
 
 function IdeaPage({ id, r }: { id: string; r: Ref }) {
-    const { data: d, error, loading, reload } = useLoad(() => call<Detail>('get', { id }), [id]), loaded = useLists(), confirm = useConfirm(), [mode, setMode] = useState<'' | 'edit' | 'case' | 'study' | 'core' | 'plan' | 'pick'>(''), [notice, setNotice] = useState(''), [editScore, setEditScore] = useState(false);
+    const { data: d, error, loading, reload } = useLoad(() => call<Detail>('get', { id }), [id]), loaded = useLists(), confirm = useConfirm(), [mode, setMode] = useState<'' | 'edit' | 'case' | 'study' | 'core' | 'plan' | 'pick'>(''), [notice, setNotice] = useState(''), [editScore, setEditScore] = useState(false), seen = useProjectMoney(mode === 'case' || mode === 'edit' || mode === 'study' ? '' : d?.currency ?? '');
     useProjectHistory(d ? `${d.idea.id} · ${d.idea.title}` : '', d ? [...approvalHistory(d.idea.approval, 'Approval'), ...(d.idea.pastApprovals ?? []).slice().reverse().flatMap((a) => [{ action: 'Earlier approval returned for revision', byName: a.archivedByName, at: a.archivedAt, note: a.reason }, ...approvalHistory(a, 'Earlier approval')]), ...d.idea.history] : undefined);
     if (loading && !d) return <Spinner />;
     if (error || !d) return <Screen title='Project idea' onBack={() => navigate(BASE)}><Alert tone='error'>{error || 'Not found.'}</Alert></Screen>;
@@ -157,7 +159,7 @@ function IdeaPage({ id, r }: { id: string; r: Ref }) {
     const ask = (title: string, action: string, o: { reason?: string; confirm?: string; body?: Record<string, unknown>; done: string; message?: string; danger?: boolean; needed?: boolean }) => confirm.ask({ title, message: o.message ?? x.title, confirmLabel: title, acknowledge: o.confirm, ...(o.danger ? { tone: 'danger' as const } : {}), ...(o.reason ? { reason: { label: o.reason, minLength: o.needed === false ? 0 : 10, placeholder: '' } } : {}) }, async (note) => { await act(action, { ...o.body, note, confirm: true }); done(o.done); });
     const back = (action: string, who: string) => <Button variant='secondary' onClick={() => ask('Return', action, { reason: 'What must change?', done: `Returned to ${who}.` })}>Return</Button>, no = <Button variant='danger' onClick={() => ask('Reject', x.status === 'head_review' ? 'head_reject' : 'reject', { reason: 'Reason', done: 'Rejected.', danger: true })}>Reject</Button>;
     return (
-        <Screen title={x.title} eyebrow={x.id} subtitle={`${x.nodeCode} ${x.nodeName}`} onBack={() => navigate(BASE)}>
+        <Screen title={x.title} eyebrow={x.id} subtitle={`${x.nodeCode} ${x.nodeName}`} actions={seen.button} onBack={() => navigate(BASE)}>
             {notice && <Alert tone='success'>{notice}</Alert>}
             {x.returnReason && <Alert tone={['rejected', 'cancelled'].includes(x.status) ? 'error' : 'warn'}>{x.status === 'parked' ? 'Parked' : x.status === 'rejected' ? 'Rejected' : x.status === 'cancelled' ? 'Cancelled' : 'Returned'}: {x.returnReason}</Alert>}
             {x.changed && <Alert tone='warn'>The amount changed from {money(x.changed.from, d.currency)} to {money(x.changed.to, d.currency)} after {x.changed.after.join(', ')} approved.</Alert>}
@@ -182,7 +184,7 @@ function IdeaPage({ id, r }: { id: string; r: Ref }) {
             </Turnbox>}
             {d.turn === 'technical' && <Turnbox title='Is it technically sound?'><Button className='flex-1' onClick={() => ask('Pass the review', 'technical_ok', { reason: 'Your conclusion', confirm: 'I checked the technical assessment.', done: 'Finance reviews it next.' })}>Pass</Button>{back('technical_return', x.owner?.name ?? '')}</Turnbox>}
             {d.turn === 'finance' && <Finance onPass={(body) => ask('Pass the review', 'finance_ok', { body, reason: 'Your review: funding, capital or expense', confirm: 'I checked the costs, the funding and the accounting treatment.', done: 'It goes to the approvers.' })} back={back('finance_return', x.owner?.name ?? '')} />}
-            {d.turn === 'approve' && <Turnbox title={`Approve ${money(x.approval?.amount, d.currency)}?`}><Button className='flex-1' onClick={() => confirm.ask({ title: 'Approve the budget', message: `${x.title}, ${money(x.approval?.amount, d.currency)}. Its budget is allocated next.`, confirmLabel: 'Approve', acknowledge: 'I reviewed the business case and its budget.' }, async () => { const y = await act('approve', { confirm: true }); done(y.funding ? 'Approved. It opens once its budget is allocated.' : 'Approved at your level.'); })}>Approve</Button>{back('return', x.owner?.name ?? '')}{no}</Turnbox>}
+            {d.turn === 'approve' && <Turnbox title={`Approve ${money(x.approval?.amount, d.currency)}?`}><Button className='flex-1' onClick={() => confirm.ask({ title: 'Approve the budget', message: `${x.title}, ${exact(x.approval?.amount, d.currency)}. Its budget is allocated next.`, confirmLabel: 'Approve', acknowledge: 'I reviewed the business case and its budget.' }, async () => { const y = await act('approve', { confirm: true }); done(y.funding ? 'Approved. It opens once its budget is allocated.' : 'Approved at your level.'); })}>Approve</Button>{back('return', x.owner?.name ?? '')}{no}</Turnbox>}
             {x.status === 'funding' && <Turnbox title='Approved. Next is its budget'><Button className='flex-1' onClick={() => navigate(`organization_home/prj_budget/ask-allocation-${id}`)}>Ask for the budget</Button></Turnbox>}
             {x.status === 'approved' && x.projectId && <Turnbox title='This idea is an active project'><Button className='flex-1' onClick={() => void call('open-project', { id }).then(() => navigate(`organization_home/prj_projects/${x.projectId}`)).catch((e) => setNotice(messageOf(e)))}>Open {x.projectId}</Button></Turnbox>}
 

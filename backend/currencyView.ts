@@ -63,12 +63,18 @@ export async function lensOf(ctx: Pick<OrgContext, 'body' | 'org'>, fallback = s
     };
 }
 
+/** The currencies an organization works with, each with what one unit is worth today in `to`. */
+export async function currenciesFor(orgId: string, own: string, to: string): Promise<Array<{ code: string; name: string; rate: number }>> {
+    const b = await book(), used = new Set<string>([own, to, 'USD', 'EUR']);
+    for (const n of await listDocs(`organizations/${orgId}/structure`)) { const c = str((isObj(n.data.attributes) ? n.data.attributes : {}).currencyCode); if (c) used.add(c); }
+    return b.names.filter((x) => used.has(x.code)).map((x) => ({ ...x, rate: cross(b.today, x.code, to) })).filter((x) => x.rate > 0);
+}
 export const currencyViewRoutes = {
     'POST /api/org/currency/options': [
         orgRoute('org.currency.options', 'ADM.records.search', async (ctx) => {
             const b = await book(), own = str(ctx.org.data.currencyCode), used = new Set<string>([own, 'USD', 'EUR']);
             for (const n of await listDocs(`organizations/${ctx.orgId}/structure`)) { const c = str((isObj(n.data.attributes) ? n.data.attributes : {}).currencyCode); if (c) used.add(c); }
-            return { own, asOf: b.asOf, days: b.days.length, near: b.names.filter((x) => used.has(x.code)), options: b.names };
+            return { own, asOf: b.asOf, days: b.days.length, near: b.names.filter((x) => used.has(x.code)), options: b.names, rates: b.today };
         }),
     ],
 };

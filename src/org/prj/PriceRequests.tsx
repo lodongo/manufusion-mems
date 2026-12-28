@@ -7,7 +7,8 @@ import { Badge, Button, Spinner, Toggle, useLoad } from '../../admin/kit';
 import { Screen, Segmented, messageOf, useConfirm } from '../../components/screen';
 import Sheet from '../../components/Sheet';
 import RichTable, { type Column } from '../../components/RichTable';
-import { Facts, Section, money, todayIso } from '../PoExtras';
+import { Facts, Section, todayIso } from '../PoExtras';
+import { money, useProjectMoney } from './moneyView';
 import { AttachButton, openFile } from './Files';
 import { CurrencySelect } from './Items';
 import { useProjectHistory, type HistoryItem } from './ProjectHistory';
@@ -29,12 +30,12 @@ function List() {
     return <Screen title='Budgetary prices' bodyFlush toolbar={<Segmented label='Requests shown' value={at} onChange={setView} options={[{ value: 'mine', label: 'To collect', count: mine.length }, { value: 'all', label: 'All', count: all.length }]} />}>{error ? <Alert tone='error'>{error}</Alert> : !data ? <Spinner /> : <RichTable id='prj-prices' tabKey={at} title='Budgetary prices' fileName='budgetary-prices' columns={COLS} rows={at === 'mine' ? mine : all} rowKey={(r) => r.id} height='h-full' onRowClick={(r) => navigate(`${BASE}/${r.id}`)} empty='No request here.' />}</Screen>;
 }
 function One({ id }: { id: string }) {
-    const { data, error, reload } = useLoad(() => call<{ request: Request; collect: boolean; use: boolean; emailReady: boolean }>('get', { id }), [id]), [notice, setNotice] = useState(''), [open, setOpen] = useState<'supplier' | 'price' | ''>(''), [picks, setPicks] = useState<Record<string, string>>({}), confirm = useConfirm();
+    const { data, error, reload } = useLoad(() => call<{ request: Request; collect: boolean; use: boolean; emailReady: boolean }>('get', { id }), [id]), [notice, setNotice] = useState(''), [open, setOpen] = useState<'supplier' | 'price' | ''>(''), [picks, setPicks] = useState<Record<string, string>>({}), confirm = useConfirm(), seen = useProjectMoney(data?.request.currency ?? '');
     useProjectHistory(data ? `${data.request.id} · ${data.request.title}` : '', data?.request.history, 2);
     if (error) return <Screen title='Budgetary prices' onBack={() => navigate(BASE)}><Alert tone='error'>{error}</Alert></Screen>;
     if (!data) return <Spinner />;
     const q = data.request, done = (m: string) => { setOpen(''); setNotice(m); reload(); }, of = (code: string) => q.prices.flatMap((p) => p.lines.filter((l) => l.code === code).map((l) => ({ ...p, ...l }))), few = q.items.some((i) => of(i.code).length < q.minQuotes), none = q.items.some((i) => !of(i.code).length), mid = (l: number[]) => { const s = [...l].sort((a, b) => a - b); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
-    return <Screen title={q.title} eyebrow={q.id} subtitle={`${q.by === 'team' ? 'Project team' : 'Procurement'} collects, needed by ${q.needBy}`} onBack={() => navigate(BASE)} actions={data.use && q.status === 'open' ? <Button disabled={none} onClick={() => confirm.ask({ title: 'Put the prices into the scope', message: 'The business case is updated.', confirmLabel: 'Use', acknowledge: 'These prices fit the scope.', ...(few ? { reason: { label: `Fewer than ${q.minQuotes} prices came in. Why is that enough?`, minLength: 10, placeholder: '' } } : {}) }, async (note) => { await call('use', { id, picks, note, confirm: true }); navigate(`organization_home/prj_ideas/${q.ideaId}`); })}>Use prices</Button> : undefined}>
+    return <Screen title={q.title} eyebrow={q.id} subtitle={`${q.by === 'team' ? 'Project team' : 'Procurement'} collects, needed by ${q.needBy}`} onBack={() => navigate(BASE)} toolbar={seen.button} actions={data.use && q.status === 'open' ? <Button disabled={none} onClick={() => confirm.ask({ title: 'Put the prices into the scope', message: 'The business case is updated.', confirmLabel: 'Use', acknowledge: 'These prices fit the scope.', ...(few ? { reason: { label: `Fewer than ${q.minQuotes} prices came in. Why is that enough?`, minLength: 10, placeholder: '' } } : {}) }, async (note) => { await call('use', { id, picks, note, confirm: true }); navigate(`organization_home/prj_ideas/${q.ideaId}`); })}>Use prices</Button> : undefined}>
         {notice && <Alert tone='success'>{notice}</Alert>}
         <div className='flex flex-wrap items-center gap-2'><Badge tone={STATUS[q.status]?.[1]}>{STATUS[q.status]?.[0]}</Badge>{q.test && <Badge tone='warn'>Test</Badge>}<span className='text-xs text-soft'>At least {q.minQuotes} price(s) for each item</span></div>
         {data.collect && <div className='flex gap-2'><Button className='flex-1' variant={q.suppliers.length ? 'secondary' : 'primary'} onClick={() => setOpen('supplier')}><Plus className='h-4 w-4' /> Supplier</Button><Button className='flex-1' disabled={!q.suppliers.length} onClick={() => setOpen('price')}><Plus className='h-4 w-4' /> Price</Button></div>}
