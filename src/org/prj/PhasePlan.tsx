@@ -16,7 +16,7 @@ import { BUY_STEPS, CHECKS, ITEM_KIND, categoriesOf, entriesOf, entryOf, type En
 import { addDays, controlOf, days, attached, itemMoney, itemOn, leftOf, linked, mapTo, marksInOrder, moveMark, moveWork, ownMark, removePhase, removeWork, unmap, workInOrder, itemQty, scheduled, splitOf, waitsFor, type Split, moveOpen, movePhase, newPhase, nextId, partOf, phaseMoney, phaseProgress, planGaps, planNotes, planTotal, plannedProgress, rollUp, usualControls, yearsOf, type Activity, type Control, type Move, type Must, type Phase, type Plan, type PlanItem } from '../../shared/projectPlan';
 import { useProjectHistory } from './ProjectHistory';
 import { ScopeWorkspace, WorkSetupSheet } from './ScopeWorkspace';
-import { SCOPE_STATUS, type ScopeState } from './ScopeBudgetWorkspace';
+import { SCOPE_STATUS, ScopeApproval, type ScopeState } from './ScopeBudgetWorkspace';
 import { markCode, newWork, scopeCode, scopeShort } from '../../shared/scopeControl';
 import { scopeBudgetView } from '../../shared/scopeBudgetView';
 import ScopePackages from './ScopePackages';
@@ -38,7 +38,7 @@ const fyLabel = (fy: number, m: number) => (m === 1 ? String(fy) : `${fy}/${Stri
 const STATE: Record<string, [string, 'brand' | 'warn' | 'danger' | 'muted']> = { draft: ['Being written', 'muted'], returned: ['Returned', 'danger'], lead_review: ['With the project manager', 'warn'], sponsor_review: ['With the sponsor', 'warn'], authority: ['In approval', 'warn'] };
 type View = 'plan' | 'marks' | 'activities' | 'items';
 type CategoryView = 'progress' | 'milestones' | 'activities' | 'lines';
-type At = { kind: 'phase' | 'control' | 'activity' | 'scopeLinks' | 'newScope' | 'setup' | 'steps' | 'link' | 'lines' | 'chooseActivities' | 'chooseLines'; id: string; edit?: boolean; /** The milestone a new activity goes to. */ into?: string; category?: string; within?: string } | null;
+type At = { kind: 'phase' | 'control' | 'activity' | 'scopeLinks' | 'scopeApproval' | 'newScope' | 'setup' | 'steps' | 'link' | 'lines' | 'chooseActivities' | 'chooseLines'; id: string; edit?: boolean; /** The milestone a new activity goes to. */ into?: string; category?: string; within?: string } | null;
 interface Page { kind: 'phase' | 'mark' | 'activity' | 'map' | 'time' | 'category' | 'scope' | 'buyScope'; id: string; phase?: string }
 /** What every list and page works with. */
 interface Ctx { d: Data; p: Plan; can: boolean; /** The last change is not on the server yet. */ saving: boolean; confirmScopes: (items: PlanItem[]) => void; returnScope: (i: PlanItem) => void; editing: boolean; selectedDraft: string; only: string; mayStart: boolean; mayReturn: boolean; startChange: () => void; seeCurrent: () => void; open: (a: At) => void; go: (x: Page) => void; back: () => void; arrange: (p: Plan) => void; say: (m: string) => void; refreshPurchasing: () => void; fixed: (kind: 'phase' | 'mark' | 'work', id: string) => string; remove: (title: string, message: string, next: () => Plan, then?: () => void) => void; act: Act }
@@ -105,6 +105,7 @@ export default function PhasePlan({ projectId, named, onChanged }: { projectId: 
         {(at?.kind === 'chooseActivities' || at?.kind === 'chooseLines') && <ChooseCategoryLink c={c} category={at.category ?? ''} within={at.within ?? ''} kind={at.kind} onClose={() => setAt(null)} />}
         {at?.kind === 'setup' && <WorkSetupSheet setup={p.workSetup ?? { start: p.phases.map((x) => x.start).filter(Boolean).sort()[0] ?? '', end: p.phases.map((x) => x.end).filter(Boolean).sort().pop() ?? '', workStart: '', workEnd: '', workingDays: [], weeklyHours: 0, overtimeBasis: 'daily' }} currency={d.currency} can={can && d.can.lead} onClose={() => setAt(null)} onSave={(workSetup) => change({ ...p, workSetup })} />}
         {at?.kind === 'newScope' && <NewScopeSheet c={c} category={at.category} within={at.within} onClose={() => setAt(null)} onCreate={(item) => { change({ ...p, items: [...p.items, item] }); c.go({ kind: 'scope', id: item.id }); }} />}
+        {at?.kind === 'scopeApproval' && <ScopeApproval state={d.scopeStates[at.id]} names={{ manager: d.managerName, sponsor: d.sponsorName }} currency={d.currency} onClose={() => setAt(null)} />}
         {at?.kind === 'scopeLinks' && p.items.some((i) => i.id === at.id) && <ScopeLinksSheet key={at.id} d={d} p={p} id={at.id} edit={can && at.edit !== false} only={phase} onClose={() => setAt(null)} onSet={change} />}
         {confirm.sheet}
     </>;
@@ -175,7 +176,7 @@ function PageView({ c, page, kept, undo, categoryTab, onCategoryTab, children }:
         <header className='flex shrink-0 items-center gap-1 border-b border-line px-2 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))]' style={{ borderTop: home ? `6px solid ${colourOf(p, home.id)}` : undefined }}><button type='button' autoFocus aria-label='Back' onClick={c.back} className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-soft active:bg-panel'><ArrowLeft aria-hidden className='h-5 w-5' /></button>
             <div className='min-w-0 flex-1'><h1 className='truncate text-base font-semibold'>{title}</h1>{(above || kept) && <p className='truncate text-xs text-soft'>{[above, kept].filter(Boolean).join(', ')}</p>}</div>{undo}<Menu label='More' title={title} items={menu} /></header>
         <div className='min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3 pb-[max(2rem,env(safe-area-inset-bottom))]'>{children}
-            {page.kind === 'map' ? <Milestones d={c.d} p={p} edit={c.can} only={c.only} onOpen={c.open} onArrange={c.arrange} /> : page.kind === 'time' ? <Timeline p={p} /> : page.kind === 'category' ? <CategoryPage c={c} category={page.id} within={page.phase ?? ''} tab={categoryTab} onTab={onCategoryTab} /> : page.kind === 'buyScope' && item ? <ScopePackages projectId={c.d.id} focusScope={item.id} onChanged={c.refreshPurchasing} /> : item && budget ? <ScopeWorkspace item={budget.item} project={c.d.id} state={c.d.scopeStates[item.id]} names={{ manager: c.d.managerName, sponsor: c.d.sponsorName }} saving={c.saving} onConfirm={() => c.confirmScopes([item])} revision={budget.revision} approved={c.d.approved} currency={c.d.currency} can={editItem} onChange={(x) => c.arrange({ ...p, items: p.items.map((i) => i.id === x.id ? x : i) })} /> : f ? <PhasePage c={c} x={f} /> : k ? <MarkPage c={c} k={k} /> : a ? <ActivityPage c={c} a={a} /> : <p className='text-sm text-soft'>It is no longer in the plan.</p>}</div>
+            {page.kind === 'map' ? <Milestones d={c.d} p={p} edit={c.can} only={c.only} onOpen={c.open} onArrange={c.arrange} /> : page.kind === 'time' ? <Timeline p={p} /> : page.kind === 'category' ? <CategoryPage c={c} category={page.id} within={page.phase ?? ''} tab={categoryTab} onTab={onCategoryTab} /> : page.kind === 'buyScope' && item ? <ScopePackages projectId={c.d.id} focusScope={item.id} onChanged={c.refreshPurchasing} /> : item && budget ? <ScopeWorkspace item={budget.item} project={c.d.id} state={c.d.scopeStates[item.id]} saving={c.saving} onConfirm={() => c.confirmScopes([item])} revision={budget.revision} approved={c.d.approved} currency={c.d.currency} can={editItem} onChange={(x) => c.arrange({ ...p, items: p.items.map((i) => i.id === x.id ? x : i) })} /> : f ? <PhasePage c={c} x={f} /> : k ? <MarkPage c={c} k={k} /> : a ? <ActivityPage c={c} a={a} /> : <p className='text-sm text-soft'>It is no longer in the plan.</p>}</div>
     </section>;
 }
 
@@ -222,6 +223,7 @@ function scopeMenu(c: Ctx, i: PlanItem, here = false, whole = false): MenuItem[]
     return [...(here ? [] : [{ label: 'Open scope', icon: Eye, run: () => c.go({ kind: 'scope', id: i.id }) }]),
         ...(s?.mine ? [{ label: s.confirmed !== null ? 'Approve the higher price' : 'Confirm scope', icon: CheckCircle2, off: c.saving ? 'The last change is being saved.' : '', run: () => c.confirmScopes([i]) }] : []),
         ...(s?.mayReturn ? [{ label: 'Return for changes', icon: Undo2, run: () => c.returnScope(i) }] : []),
+        { label: 'Approval', icon: Info, run: () => c.open({ kind: 'scopeApproval', id: i.id }) },
         { label: 'Prepare purchasing', icon: ShoppingCart, off: s?.status === 'confirmed' || (s?.confirmed ?? null) !== null ? '' : 'The project manager and the sponsor confirm it first.', run: () => c.go({ kind: 'buyScope', id: i.id }) },
         { label: edit ? 'Link to activities' : 'View activity links', icon: Link2, run: () => c.open({ kind: 'scopeLinks', id: i.id, edit }) },
         ...(!c.can && c.mayStart && !off ? [{ label: 'Change the plan', icon: Pencil, run: c.startChange }] : []),

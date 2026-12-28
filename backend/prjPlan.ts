@@ -1,5 +1,5 @@
 import { byPhase } from '../src/shared/projectIdeas';
-import { confirmScope, confirmedIds, returnScope, scopeDocs, scopeSignature, statusOf, syncScopes, type ScopeDocs } from './prjScopes';
+import { checkCatalogue, confirmScope, confirmedIds, returnScope, scopeDocs, scopeSignature, statusOf, syncScopes, type ScopeDocs } from './prjScopes';
 import { newWork, scopeCode, withScopeWork } from '../src/shared/scopeControl';
 import { HttpError, commitChecked, getDoc, isObj, listDocs, nowIso, rateLimit, str, writeDoc, type Doc, type Fields } from './core';
 import { orgRoute, type OrgContext } from './guards';
@@ -255,7 +255,7 @@ export const prjPlanRoutes = {
             if (OPEN.includes(s)) throw new HttpError(409, 'This plan is with its approver. Take it back first.');
             const said = readPlan(ctx.body.plan), had = prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : null, scopes = await scopeDocs(ctx.orgId, x.doc.id); let next = rollUp(scheduled(said, phase)); if (phase && JSON.stringify(next.workSetup ?? null) !== JSON.stringify(x.plan.workSetup ?? null)) throw new HttpError(403, 'Only the project manager changes the project setup.'); try { settlePlan(x.lists.lists, next, x.plan, prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : undefined); } catch (e) { return bad(e); }
             const touched = x.written ? closedTouched(x.plan, next) || (phase ? outsidePhase(x.plan, next, phase) : '') : ''; if (touched) throw new HttpError(409, touched);
-            const known = [x.plan, ...(had ? [had] : [])]; if (!phase) try { next = withScopeWork(next, confirmedIds(scopes, next).filter((id) => known.some((y) => y.items.some((i) => i.id === id))), x.written ? x.plan : had ?? undefined); } catch (e) { return bad(e); }
+            const known = [x.plan, ...(had ? [had] : [])]; await checkCatalogue(next, known); if (!phase) try { next = withScopeWork(next, confirmedIds(scopes, next).filter((id) => known.some((y) => y.items.some((i) => i.id === id))), x.written ? x.plan : had ?? undefined); } catch (e) { return bad(e); }
             const keep = s === 'returned';
             const continuing = !['applied', 'rejected', 'withdrawn'].includes(s) && Array.isArray(prior?.data.scopeBefore) && Number(prior?.data.baseRev) === x.plan.rev, baseline = continuing ? objs(prior?.data.scopeBefore) : scopeBaseline(x.written ? x.plan : prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : x.plan);
             await save(ctx, key, prior, { status: keep ? 'returned' : 'draft', phase, plan: { ...next, rev: x.plan.rev } as unknown as Fields, scopeBefore: baseline, baseRev: x.plan.rev, by: ctx.uid, byName: nameOfUser(ctx.me), ...(keep ? {} : { steps: [], returned: null, returnReason: '' }) }, prior || x.written ? 'plan edited' : 'plan started', planDiff(prior ? readPlan(prior.data.plan) : x.plan, next).join('. ') || 'Dates worked out again', x.p);

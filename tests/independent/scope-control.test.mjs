@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { itemMoney, planGaps, readPlan } from '../../src/shared/projectPlan.ts';
+import { itemMoney, planGaps, readPlan, scopePurchases } from '../../src/shared/projectPlan.ts';
 import { blankScopeLine } from '../../src/shared/projectScopes.ts';
 import { lineCode, scopeCode, scopeStatus, withScopeWork } from '../../src/shared/scopeControl.ts';
 
@@ -31,4 +31,8 @@ test('a higher price asks again; a lower one stays confirmed; a change while wai
     const who = { uid: 'A', name: 'A', at: 'x' }, r = { amount: 100, signature: 'a', manager: who, sponsor: who, pending: null, returned: null };
     assert.deepEqual([scopeStatus(undefined, 1, 'a'), scopeStatus(r, 100, 'b'), scopeStatus(r, 80, 'b'), scopeStatus(r, 101, 'b')], ['open', 'confirmed', 'confirmed', 'increase']);
     const w = { ...r, pending: { amount: 120, signature: 'c', manager: who, sponsor: null } }; assert.deepEqual([scopeStatus(w, 120, 'c'), scopeStatus(w, 130, 'd')], ['waiting', 'increase']);
+});
+test('the attributes chosen for a requirement are kept with it and go along to purchasing', () => {
+    const p = make([line('asset', 'L1', { category: 'C1', subcategory: 'S1', itemCode: 'HFF', relevant: ['A2', 'A2', 'A5'], attributes: { A2: 'Maker' } }), line('service', 'L2', { category: 'C2', subcategory: 'S2' })]);
+    assert.deepEqual(p.items[0].scope.lines.map((l) => l.relevant), [['A2', 'A5'], undefined]); assert.deepEqual(scopePurchases(p.items[0]).map((l) => l.relevant), [['A2', 'A5'], undefined]);
 });
