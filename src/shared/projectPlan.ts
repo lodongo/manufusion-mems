@@ -13,7 +13,7 @@
  * The steps of a purchase are never typed here. They are read from the purchase itself.
  */
 import { attrsOf, entryOf, type CheckKey, type ItemKind, type Lists, type BuyStep } from './projectItems';
-import { laborTarget, lineTaxMoney, readScope, readWorkSetup, scopeBreakdown, scopeLineMoney, scopeTotal, type ProjectWorkSetup, type ScopeDetails, type ScopeLine } from './projectScopes';
+import { costLines, laborTarget, lineTaxMoney, readScope, readWorkSetup, scopeBreakdown, scopeLineMoney, scopeTotal, type ProjectWorkSetup, type ScopeDetails, type ScopeLine } from './projectScopes';
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : {});
 const arr = (v: unknown): Obj[] => (Array.isArray(v) ? (v.filter((x) => x && typeof x === 'object') as Obj[]) : []);
@@ -107,7 +107,7 @@ export function scopePurchases(i: PlanItem): Array<{ line: string; kind: ItemKin
         return r2(scopeLineMoney(l, lines) + attachedLabor);
     });
     const subtotal = sum(net), own = (l: ScopeLine) => r2(lineTaxMoney(l, lines) + (l.kind === 'labor' ? 0 : sum(lines.filter((a) => a.kind === 'labor' && a.parentId === l.id).map((a) => lineTaxMoney(a, lines))))), tax = r2(scopeBreakdown(i.scope).taxes - sum(roots.map(own))), taxShares = subtotal > 0 ? sharePct(tax, net.map((x) => x * 100 / subtotal)) : roots.map(() => 0);
-    return roots.flatMap((l: ScopeLine, n) => { const budget = r2(net[n] + taxShares[n] + own(l)); if (!l.category || !l.subcategory || !(budget > 0)) return []; const labor = lines.filter((a) => a.kind === 'labor' && a.parentId === l.id); return [{ line: l.id, kind: l.kind === 'labor' ? 'service' : l.kind, category: l.category, subcategory: l.subcategory, name: l.name, note: [l.note, ...l.extraAttributes.filter((a) => a.name && a.value).map((a) => `${a.name}: ${a.value}${a.unit ? ` ${a.unit}` : ''}`), ...labor.map((a) => `Labor: ${a.specialization || a.name}${a.mode === 'hours' ? ` (${a.normalHours} normal, ${a.overtimeHours} overtime, ${a.doubleHours} double overtime hours)` : ''}`)].filter(Boolean).join('\n').slice(0, 2000), qty: l.mode === 'fixed' ? l.quantity : 1, uom: l.unit, budget, familyCode: l.familyCode, itemCode: l.itemCode, materialId: l.materialId, materialName: l.materialName, attributes: l.attributes, ...(l.relevant ? { relevant: l.relevant } : {}), entryGaps: l.entryGaps }]; });
+    return roots.flatMap((l: ScopeLine, n) => { const budget = r2(net[n] + taxShares[n] + own(l)); if (!l.category || !l.subcategory || !(budget > 0)) return []; const labor = lines.filter((a) => a.kind === 'labor' && a.parentId === l.id); return [{ line: l.id, kind: l.kind === 'labor' ? 'service' : l.kind, category: l.category, subcategory: l.subcategory, name: l.name, note: [l.note, ...l.extraAttributes.filter((a) => a.name && a.value).map((a) => `${a.name}: ${a.value}${a.unit ? ` ${a.unit}` : ''}`), ...labor.flatMap(costLines).map((a) => `Labor: ${a.specialization || a.name}${a.mode === 'hours' ? ` (${a.normalHours} normal, ${a.overtimeHours} overtime, ${a.doubleHours} double overtime hours)` : ''}`)].filter(Boolean).join('\n').slice(0, 2000), qty: l.mode === 'fixed' ? l.quantity : 1, uom: l.unit, budget, familyCode: l.familyCode, itemCode: l.itemCode, materialId: l.materialId, materialName: l.materialName, attributes: l.attributes, ...(l.relevant ? { relevant: l.relevant } : {}), entryGaps: l.entryGaps }]; });
 }
 
 const yearOf = (d: string, m: number) => (Number(d.slice(5, 7)) >= m ? Number(d.slice(0, 4)) : Number(d.slice(0, 4)) - 1);

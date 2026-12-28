@@ -271,6 +271,15 @@ export const prjPlanRoutes = {
             return { ok: true, id: key, gaps: planGaps(next, rules), notes: planNotes(next), needs: needsOf(x, next, m) };
         }),
     ],
+    // Checks a scope while its form is still open, with the same rules as saving, so that nothing wrong enters the plan.
+    'POST /api/org/prj/plan/check': [
+        orgRoute('org.prj.plan.check', 'PRJ.idea', async (ctx) => {
+            await rateLimit('prj-plan-check', ctx.uid, 600, 3600);
+            const x = await open(ctx, ctx.body.id), phase = str(ctx.body.phase), rt = await rights(ctx, x.p); if (phase ? !x.mine.includes(phase) && !x.alone : !x.isLead && !(ctx.testMode === true && rt.manage)) throw new HttpError(403, 'Only the project manager or the person responsible for the phase changes a scope.');
+            const prior = await getDoc(planPath(ctx.orgId, phase ? `${x.doc.id}__${phase}` : x.doc.id)), had = prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : null, known = x.written ? [x.plan, ...(had ? [had] : [])] : [had ?? x.plan], next = readPlan({ phases: [...x.plan.phases, ...(had?.phases ?? [])], items: [ctx.body.item] });
+            await checkCatalogue(next, known); await checkMoney(ctx, x.p, next, known); return { ok: true };
+        }),
+    ],
     'POST /api/org/prj/plan/send': [
         orgRoute('org.prj.plan.send', 'PRJ.idea', async (ctx) => {
             const key = str(ctx.body.draft); if (!ID.test(key)) throw new HttpError(400, 'Choose the plan.');

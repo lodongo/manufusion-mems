@@ -118,3 +118,12 @@ test('a disabled scope costs nothing, buys nothing and keeps what it held', () =
     const p = readPlan(raw()), off = readPlan({ ...p, items: [{ ...p.items[0], off: { reason: 'Not needed', by: 'A', byName: 'A', at: '2027-01-01' } }] });
     assert.deepEqual([itemMoney(off.items[0]), planTotal(off), scopePurchases(off.items[0]).length, off.items[0].price, off.items[0].scope.lines.length], [0, 0, 0, 1000, 5]); assert.deepEqual(readPlan(off), off); assert.notEqual(changeOf(p, off, 1e9).level, 'now');
 });
+test('a labor entry holds several lines, each with its own cost, currency and taxes; an entry from before is one line itself', () => {
+    const vat = [{ code: 'VAT.STD', name: 'VAT', rate: 10, on: 'cost', held: false }], part = (id, more) => ({ id, specialization: id, mode: 'hours', baseRate: 100, normalHours: 10, ...more });
+    const entry = { ...blankScopeLine('labor', 'L2'), name: 'Labor for installation', parentId: 'L1', baseRate: 999, normalHours: 999, parts: [part('C1', { taxes: vat }), part('C2', { currency: 'USD', fx: 2, taxes: [] }), part('C2', {}), part('C3', { mode: 'percentage', percentage: 10, percentageBase: 'parent', taxes: [] })] };
+    const s = readScope({ estimate: 'detailed', lines: [{ ...direct, taxes: [] }, entry] }), l = s.lines[1]; assert.deepEqual([l.parts.map((x) => x.id), l.baseRate], [['C1', 'C2', 'C3'], 0]); assert.deepEqual(readScope(s), s);
+    assert.deepEqual([scopeLineMoney(l, s.lines), lineTotal(l, s.lines), scopeTaxGap(s)], [3100, 3200, '']); assert.deepEqual(lineTaxes(l, s.lines).map((t) => t.amount), [100]);
+    const all = { ...blankScopeLine('service', 'L3'), name: 'Management', mode: 'percentage', percentage: 10 }; assert.equal(scopeLineMoney(all, [...s.lines, all]), 400, 'a share of the scope counts direct labor lines, never other shares');
+    const p = readPlan({ ...raw(), items: [{ ...raw().items[0], scope: s }] }), [buy] = scopePurchases(p.items[0]); assert.equal(buy.budget, 4200); assert.match(buy.note, /Labor: C1.*\nLabor: C2.*\nLabor: C3/);
+    assert.match(scopeTaxGap({ ...s, lines: [s.lines[0], { ...l, parts: [{ ...l.parts[0], taxes: undefined }] }] }), /Labor for installation, C1/);
+});

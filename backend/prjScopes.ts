@@ -8,7 +8,7 @@ import { currenciesFor } from './currencyView';
 import { purchaseTaxes } from './taxes';
 import type { TaxOption } from '../src/shared/taxTypes';
 import { firstMoney, itemMoney, itemQty, scopeBudgetKey, type Plan, type PlanItem } from '../src/shared/projectPlan';
-import { scopeLineMoney, type ScopeLine } from '../src/shared/projectScopes';
+import { costLines, scopeLineMoney, type LaborPart, type ScopeLine } from '../src/shared/projectScopes';
 import { initialOf, scopeCode, scopeFigures, scopeStatus, type ScopeFigures, type ScopeRecord, type ScopeSign, type ScopeStatus } from '../src/shared/scopeControl';
 
 // ---------------------------------------------------------------------------
@@ -109,17 +109,23 @@ export async function checkMoney(ctx: OrgContext, p: Obj, next: Plan, before: Pl
         for (const l of s.lines) {
             const was = old.flatMap((y) => y.scope?.lines.filter((x) => x.id === l.id) ?? []), no = (m: string) => new HttpError(400, `${i.name}, ${l.name || 'new line'}: ${m}`); if (was.some((x) => JSON.stringify(x) === JSON.stringify(l))) continue;
             if (l.kind === 'labor' && l.name.length < 3) throw no('enter the labor name.');
-            if (l.currency === cur || l.mode === 'included') { delete l.currency; delete l.fx; delete l.fxAt; }
-            if (l.currency) {
-                const same = was.filter((x) => x.currency === l.currency && (x.fx ?? 0) > 0).pop();
-                if (same && l.fxAt) { l.fx = same.fx; l.fxAt = same.fxAt; } else { rates ??= await currenciesFor(ctx.orgId, str(ctx.org.data.currencyCode), cur); const r = rates.find((x) => x.code === l.currency); if (!r) throw no(`there is no exchange rate from ${l.currency} to ${cur}.`); l.fx = r.rate; l.fxAt = nowIso().slice(0, 10); }
+            if (l.parts && !l.parts.length) throw no('add at least one labor line.');
+            for (const c of l.parts ?? [l]) {
+                const no = (m: string) => new HttpError(400, `${i.name}, ${l.name || 'new line'}${l.parts ? `, ${c.specialization || 'new labor line'}` : ''}: ${m}`), before_: Array<ScopeLine | LaborPart> = was.flatMap((x) => (l.parts ? x.parts?.filter((y) => y.id === c.id) ?? [] : [x]));
+                if (l.parts && before_.some((x) => JSON.stringify(x) === JSON.stringify(c))) continue;
+                if (l.parts && c.specialization.length < 2) throw no('enter the specialization.');
+                if (c.currency === cur || c.mode === 'included') { delete c.currency; delete c.fx; delete c.fxAt; }
+                if (c.currency) {
+                    const same = before_.filter((x) => x.currency === c.currency && (x.fx ?? 0) > 0).pop();
+                    if (same && c.fxAt) { c.fx = same.fx; c.fxAt = same.fxAt; } else { rates ??= await currenciesFor(ctx.orgId, str(ctx.org.data.currencyCode), cur); const r = rates.find((x) => x.code === c.currency); if (!r) throw no(`there is no exchange rate from ${c.currency} to ${cur}.`); c.fx = r.rate; c.fxAt = nowIso().slice(0, 10); }
+                }
+                if (!c.taxes) { if (scopeLineMoney(l.parts ? costLines({ ...l, parts: [c] })[0] : l, s.lines) > 0 && !s.taxes?.length) throw no('choose its taxes, or that none applies.'); continue; }
+                if (!c.taxes.length) continue;
+                taxes ??= (await purchaseTaxes(ctx.orgId, str(p.nodeId))).options;
+                const picked = taxes.filter((x) => c.taxes!.some((y) => y.code === x.code)), gone = c.taxes.filter((x) => !picked.some((y) => y.code === x.code)); if (gone.length) throw no(`${gone.map((x) => x.name || x.code).join(', ')} is not a tax in force. Choose the taxes again.`);
+                const wrong = picked.filter((x) => x.covers.length && !x.covers.includes(l.kind)); if (wrong.length) throw no(`${wrong.map((x) => x.name).join(', ')} does not apply to this kind of line.`);
+                c.taxes = picked.map(({ code, name, rate, on, held }) => ({ code, name, rate, on, held }));
             }
-            if (!l.taxes) { if (scopeLineMoney(l, s.lines) > 0 && !s.taxes?.length) throw no('choose its taxes, or that none applies.'); continue; }
-            if (!l.taxes.length) continue;
-            taxes ??= (await purchaseTaxes(ctx.orgId, str(p.nodeId))).options;
-            const picked = taxes.filter((x) => l.taxes!.some((y) => y.code === x.code)), gone = l.taxes.filter((x) => !picked.some((y) => y.code === x.code)); if (gone.length) throw no(`${gone.map((x) => x.name || x.code).join(', ')} is not a tax in force. Choose the taxes again.`);
-            const wrong = picked.filter((x) => x.covers.length && !x.covers.includes(l.kind)); if (wrong.length) throw no(`${wrong.map((x) => x.name).join(', ')} does not apply to this kind of line.`);
-            l.taxes = picked.map(({ code, name, rate, on, held }) => ({ code, name, rate, on, held }));
         }
     }
 }
