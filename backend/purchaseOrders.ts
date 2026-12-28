@@ -33,6 +33,7 @@ import {preparePoApprovalBudget,preparePoCancellationBudget,parsePoGatePolicy,PO
 import { agreementLinker, loadLinkData } from './agreementPerformance';
 import { orderDateOf } from './vendorPerformanceModel';
 import { RESPONSIBILITY_VERSION, verificationProblems } from '../src/shared/postingVerification';
+import { samePurchaseScope } from '../src/shared/projectScopes';
 
 // Purchase requisitions (PRQ + 9 digits) and purchase orders (PO + 9 digits).
 //   organizations/{org}/procurement_requisitions/{PRQ000000001}   one per recommended quotation
@@ -1179,7 +1180,7 @@ async function consolidationCandidates(ctx: OrgContext, po: Obj, poId: string) {
         .map((r) => ({ id: r.id, number: str(r.data.number) || r.id, title: str(r.data.requirementTitle), items: objs(r.data.lines).length, total: Number(r.data.total) || objs(r.data.lines).reduce((x, l) => x + (Number(l.total) || 0), 0), currency: str(r.data.currency), requester: str(r.data.requesterName), dateRequired: objs(r.data.lines).map((l) => str(l.dateRequired)).filter(Boolean).sort()[0] ?? '' }));
     const pipeline: Array<{ kind: string; ref: string; title: string; items: number; dateRequired: string; status: string }> = [];
     for (const r of reqs) {
-        if (!['draft', 'returned'].includes(str(r.data.status)) || str(r.data.vendorId) !== str(po.vendorId) || !keysOk(scopeKeysOf(objs(r.data.lines)))) continue;
+        if (!['draft', 'returned'].includes(str(r.data.status)) || str(r.data.vendorId) !== str(po.vendorId) || !keysOk(scopeKeysOf(objs(r.data.lines))) || !samePurchaseScope(objs(po.lines), objs(r.data.lines))) continue;
         pipeline.push({ kind: 'Requisition waiting for the requester', ref: str(r.data.number) || r.id, title: str(r.data.requirementTitle), items: objs(r.data.lines).length, dateRequired: objs(r.data.lines).map((l) => str(l.dateRequired)).filter(Boolean).sort()[0] ?? '', status: str(r.data.status) });
     }
     const taken = new Set(reqs.filter((r) => str(r.data.status) !== 'cancelled').map((r) => str(r.data.quotationId)));
@@ -1188,7 +1189,7 @@ async function consolidationCandidates(ctx: OrgContext, po: Obj, poId: string) {
         const status = str(c.data.status);
         if (status === 'recommended' && taken.has(c.id)) continue;
         const vendorHere = status === 'recommended' ? str(rec.vendorId) === str(po.vendorId) : status === 'sourcing' && objs(c.data.invites).some((i) => str(i.vendorId) === str(po.vendorId));
-        if (!vendorHere || !keysOk(scopeKeysOf(objs(c.data.lines)))) continue;
+        if (!vendorHere || !keysOk(scopeKeysOf(objs(c.data.lines))) || !samePurchaseScope(objs(po.lines), objs(c.data.lines))) continue;
         pipeline.push({ kind: status === 'recommended' ? (waiverBlock(c.data) ? 'Recommended quotation (waiver pending)' : 'Recommended quotation, no requisition yet') : 'Quotation collecting quotes (vendor invited)', ref: str(c.data.number) || c.id, title: str(c.data.requirementTitle), items: objs(c.data.lines).length, dateRequired: objs(c.data.lines).map((l) => str(l.dateRequired)).filter(Boolean).sort()[0] ?? '', status });
     }
     return { ready: ready.filter((r) => !objs(po.lines).some((l) => str(l.requisitionId) === r.id)), pipeline: pipeline.slice(0, 50), poId };
@@ -1203,10 +1204,16 @@ function poLinesFrom(rq: Obj, rqId: string, firstNo: number): Obj[] {
         itemCode: str(l.itemCode),
         itemName: str(l.itemName),
         requirement: str(l.requirement),
+        technical: str(l.technical),
         categoryCode: str(l.categoryCode),
         categoryName: str(l.categoryName),
         subcategoryCode: str(l.subcategoryCode),
         subcategoryName: str(l.subcategoryName),
+        familyCode: str(l.familyCode),
+        attributes: o(l.attributes),
+        attributeView: objs(l.attributeView),
+        planItem: str(l.planItem),
+        planLine: str(l.planLine),
         quantity: Number(l.quantity) || 0,
         unit: str(l.unit),
         uomCode: str(l.uomCode),
@@ -1918,7 +1925,7 @@ export const purchaseOrderRoutes = {
                 const all = await listDocs(ordersPath(ctx.orgId));
                 const newestV = new Map<string, number>();
                 for (const p of all) newestV.set(baseOf(p.id), Math.max(newestV.get(baseOf(p.id)) ?? 0, verOf(p.id)));
-                const open = rqDoc.data.itemNo ? [] : all.filter((p) => editable(p.data) && ownerOf(p.data) === ctx.uid && verOf(p.id) === newestV.get(baseOf(p.id)) && !str(p.data.amendOf) && covers(scopeNow, scopeLinesOf(p.data)) && matches(p.data, rqDoc.data, keys));
+                const open = all.filter((p) => editable(p.data) && ownerOf(p.data) === ctx.uid && verOf(p.id) === newestV.get(baseOf(p.id)) && !str(p.data.amendOf) && covers(scopeNow, scopeLinesOf(p.data)) && matches(p.data, rqDoc.data, keys));
                 const separate = cleanText(ctx.body.separateReason).slice(0, 400);
                 if (open.length && separate.length < 20) throw new HttpError(409, `${open.map((p) => str(p.data.number) || p.id).join(', ')} already fit${open.length === 1 ? 's' : ''} this requisition. Add it there, or give the reason for a separate order (at least 20 characters).`);
                 if (open.length) bypassNote = `Separate order although ${open.map((p) => p.id).join(', ')} fit: ${separate}`;
@@ -1978,7 +1985,6 @@ export const purchaseOrderRoutes = {
                 if (!target || !covers(scope, scopeLinesOf(target.data))) throw new HttpError(404, 'Purchase order not found.');
                 needOwner(ctx, target.data);
                 if (str(target.data.amendOf)) throw new HttpError(409, 'An amendment cannot take lines from other requisitions.');
-                if (rqDoc.data.itemNo || objs(target.data.lines).some((l) => str(o(l.investment).package))) throw new HttpError(409, 'Each item of a project request for proposal has its own order. Create a new order.');
                 if (!editable(target.data)) throw new HttpError(409, 'Only a draft or validated order can take more lines.');
                 if (!matches(target.data, rqDoc.data, scopeKeysOf(objs(rqDoc.data.lines)))) throw new HttpError(409, 'This requisition does not match that order: it needs the same kind of purchase, vendor, currency, payment terms, buyer group and the one category the order holds (materials, services or assets of a single category).');
                 const cur = objs(target.data.lines);
@@ -2772,6 +2778,7 @@ async function releaseRequisitions(ctx: OrgContext, po: Obj, poId: string, why: 
 /** A requisition matches an order when vendor, currency, payment terms, buyer group and categories agree. */
 function matches(po: Obj, rq: Obj, keys: string[]): boolean {
     if (isTest(po) !== isTest(rq)) return false;
+    if (!samePurchaseScope(objs(po.lines), objs(rq.lines))) return false;
     const pt = str(po.poType) || poTypeOf(objs(po.lines));
     if (pt && str(rq.poType) && pt !== str(rq.poType)) return false;
     // One category per order: the requisition is in one category, the same as the order's.

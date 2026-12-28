@@ -145,4 +145,24 @@ real(7, 'cancelled'); real(8, 'draft', { lines: [{ ...line, requirementId: 'REQ0
 const both = await call('procurement/test/continue', T, { id: 'REQ000000007' }); assert.deepEqual(both.documents, ['PO00000098-V1', 'REQ000000007', 'REQ000000008']);
 await call('procurement/test/continue', T, { id: 'REQ000000007', confirm: true, documents: both.documents });
 assert.ok(isTest(get('procurement_requirements/REQ000000008')) && !isTest(get('procurement_orders/PO00000097-V1')));
+
+// Project requisitions of one scope can share an order, but cannot be combined with another scope.
+const scopeRequest = (number, scope) => {
+    const rid = `PRQ${String(number).padStart(9, '0')}`;
+    const lines = rd().lines.map((l) => ({ ...l, technical: 'Capacity: 1000 per hour', familyCode: 'FAMILY1', attributes: { capacity: 1000 }, planItem: scope, planLine: `L${number}`, investment: { kind: 'project', id: 'PRJ_2026_000001', package: 'PKG1', lot: number, scope } }));
+    seed(`${r}/procurement_requisitions/${rid}`, { ...rd(), number: rid, status: 'confirmed', itemNo: number, orderId: '', orderNumber: '', lines, history: [] });
+    return rid;
+};
+const ra = scopeRequest(80, 'I1'), rb = scopeRequest(81, 'I1'), rc = scopeRequest(82, 'I2');
+const creation = (rid, mode, orderId = '') => call('procurement/orders/create', T, { requisitionId: rid, mode, orderId, postingVerified: true, posting: posting(get('procurement_requisitions/' + rid).lines) });
+const scopeOrder = (await creation(ra, 'new')).id;
+assert.ok((await call('procurement/requisitions/targets', T, { id: rb })).items.some((x) => x.id === scopeOrder));
+assert.ok(!(await call('procurement/requisitions/targets', T, { id: rc })).items.some((x) => x.id === scopeOrder));
+await assert.rejects(() => creation(rc, 'consolidate', scopeOrder), /does not match/);
+await creation(rb, 'consolidate', scopeOrder);
+const combined = get('procurement_orders/' + scopeOrder);
+assert.equal(combined.lines.length, 2);
+assert.deepEqual(combined.lines.map((l) => l.investment.scope), ['I1', 'I1']);
+assert.equal(combined.lines[0].attributes.capacity, 1000);
+assert.equal(combined.lines[0].technical, 'Capacity: 1000 per hour');
 console.log('going on as a test, every stage alone scenario passed');

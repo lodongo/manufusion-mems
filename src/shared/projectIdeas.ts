@@ -241,7 +241,7 @@ export interface LotRfp { full: boolean; criteria: Criterion[]; qualification: s
 export interface Share { wbs: string; phase: string; pct: number }
 /** One item of the request for proposal: it becomes its own order and its line items are the order lines. */
 export interface Lot {
-    kind: 'asset' | 'service'; categoryCode: string; /** How its money is split over the phases. */ alloc: 'full' | 'percent' | 'line'; shares: Share[];
+    kind: 'asset' | 'service' | 'material'; categoryCode: string; /** How its money is split over the phases. */ alloc: 'full' | 'percent' | 'line'; shares: Share[];
     no: number; name: string; covers: string[]; turnkey: boolean; /** Its cost milestone, and the phase that pays for it. */ wbs: string; phase: string; form: string; method: string; completion: string; scope: string; exclusions: string; spec: SpecRow[]; standards: string; tests: string; documents: string; training: string; warranty: string; delivery: string;
     rfp: LotRfp; lines: Obj[]; requests: string[]; requirementId: string; problem: string;
 }
@@ -252,7 +252,7 @@ export function readLot(raw: unknown, no: number): Lot {
     const alloc = o.alloc === 'percent' || o.alloc === 'line' ? o.alloc : 'full', shares = alloc === 'percent' ? arr(o.shares).slice(0, 6).map((x) => ({ wbs: txt(x.wbs, 12), phase: txt(x.phase, 6), pct: r2(num(x.pct)) })) : [];
     const first = alloc === 'percent' ? shares[0] : alloc === 'line' ? obj(arr(o.lines)[0]) : o;
     return {
-        kind: o.kind === 'service' ? 'service' : 'asset', categoryCode: txt(o.categoryCode, 40), alloc, shares,
+        kind: o.kind === 'service' || o.kind === 'material' ? o.kind : 'asset', categoryCode: txt(o.categoryCode, 40), alloc, shares,
         no, name: txt(o.name, 120), covers: Array.from(new Set(Array.isArray(o.covers) ? o.covers.map((x) => txt(x, 8)) : [])), turnkey: o.turnkey === true, wbs: txt(first?.wbs, 12), phase: txt(first?.phase, 6), form: txt(o.form, 20), method: txt(o.method, 20), completion: DATE.test(txt(o.completion)) ? txt(o.completion) : '',
         scope: txt(o.scope, 6000), exclusions: txt(o.exclusions, 2000), spec: rows(o.spec), standards: txt(o.standards, 2000), tests: txt(o.tests, 3000), documents: txt(o.documents, 2000), training: txt(o.training, 2000), warranty: txt(o.warranty, 1000), delivery: txt(o.delivery, 1000),
         rfp: { full: f.full === true, criteria: arr(f.criteria).slice(0, 15).map((c, i) => ({ code: txt(c.code, 12).toUpperCase().replace(/[^A-Z0-9_]/g, '') || `C${i + 1}`, label: txt(c.label, 80), weight: Math.round(num(c.weight)) })), qualification: txt(f.qualification, 3000), submit: txt(f.submit, 3000), terms: txt(f.terms, 3000) },

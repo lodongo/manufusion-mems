@@ -450,4 +450,15 @@ await assert.rejects(() => ok('ASSET', ds, { plan: { method: 'x' } }), /disposed
 const dsp = await through(ds, ['FIN']); assert.match(dsp.result.opened[0].code, /^DSP_/); assert.equal(dsp.problem, '');
 const other = (status) => scopeElsewhere([{ id: 'A', status, lots: [{ covers: ['equipment'] }], notNeeded: { it: 'Not in this project' } }], 'B');
 assert.deepEqual(other('released'), { equipment: 'In another package', it: 'Not in this project' }, 'a further package asks only for what is not settled yet'); assert.deepEqual(other('draft'), {}); assert.deepEqual(other('cancelled'), {});
+// The approved project plan offers each detailed scope line to purchasing with its own amount and reference.
+const scopeProject = `PRJ_${fyNow}_000778`, detailedPlan = structuredClone(PL()), scopeItem = detailedPlan.items.find((i) => i.milestone), service = svc('Specialist work', 100);
+scopeItem.scope = { estimate: 'detailed', lines: [
+    { id: 'L1', kind: 'service', name: 'Installation', category: service.categoryCode, subcategory: service.subcategoryCode, mode: 'fixed', quantity: 1, unitPrice: 100 },
+    { id: 'L2', kind: 'labor', name: 'Mechanical specialist', category: service.categoryCode, subcategory: service.subcategoryCode, mode: 'hours', specialization: 'Mechanical specialist', baseRate: 10, normalHours: 2, overtimeHours: 2, overtimeFactor: 1.5, doubleHours: 1, doubleFactor: 2 },
+    { id: 'L3', kind: 'service', name: 'Included in contract', category: service.categoryCode, subcategory: service.subcategoryCode, mode: 'included' },
+] };
+seed(`${r}/prj_projects/${scopeProject}`, { ...prj(), name: 'Scope estimate', plan: detailedPlan });
+const offered = (await pk('get', 'OWNER', { id: scopeProject })).planItems.filter((l) => l.id === scopeItem.id);
+assert.deepEqual(offered.map((l) => [l.line, l.kind, l.budget]), [['L1', 'service', 100], ['L2', 'service', 70]]);
+assert.ok(offered.every((l) => l.scopeName === scopeItem.name));
 console.log('project lifecycle scenario passed');
