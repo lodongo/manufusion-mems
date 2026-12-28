@@ -18,7 +18,7 @@ import { STEP_KEYS, purchases, usedMoney, withTurns, type Purchase } from './prj
 import { asMethod, phasesFor } from '../src/shared/projectMethod';
 import { ITEM_KIND } from '../src/shared/projectItems';
 import { yearLabel, yearOf } from '../src/shared/projectBudget';
-import { carry, changeOf, closedTouched, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planDiff, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, rollUp, scheduled, splitOf, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan } from '../src/shared/projectPlan';
+import { carry, changeOf, closedTouched, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planDiff, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, rollUp, scheduled, scopePurchases, splitOf, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan } from '../src/shared/projectPlan';
 
 // ---------------------------------------------------------------------------
 // The plan of a project: phases, milestones, activities, purchase lines and their money.
@@ -97,7 +97,7 @@ async function follow(p: Obj, plan: Plan): Promise<Obj> {
     const find = (name: string) => { const hit = DISC.find(([a]) => a.test(name)); return (disc.find((x) => hit?.[1].test(x.label)) ?? disc[0])?.code ?? ''; };
     const wbs = plan.costs.flatMap((c) => { const w = had.find((x) => str(x.code) === c.wbs); return [{ code: c.wbs, name: c.name, discipline: str(w?.discipline) || find(c.name), parent: '', budget: c.total, owner: plan.phases.find((f) => f.id === c.parts[0]?.phase)?.owner?.name ?? '', scope: str(w?.scope), milestone: c.id }, ...had.filter((x) => str(x.code).startsWith(`${c.wbs}.`))]; });
     const next = nextCheck(plan), all = [...plan.phases.map((f) => f.start), ...plan.phases.map((f) => f.end)].filter(Boolean).sort();
-    return { plan: plan as unknown as Fields, wbs, schedule: { tasks: tasksOf(plan).map((x) => { const w = tasks.find((y) => str(y.id) === x.id); return { ...x, resources: objs(w?.resources), ...(x.progress >= 100 ? { actualFinish: str(w?.actualFinish) || t } : {}) }; }) }, ...(next ? { phase: next.check, planPhase: next.phase } : {}), charter: { ...o(p.charter), start: all[0] ?? '', finish: all[all.length - 1] ?? '' } };
+    return { plan: plan as unknown as Fields, wbs, schedule: { tasks: tasksOf(plan).map((x) => { const w = tasks.find((y) => str(y.id) === x.id); return { ...x, resources: objs(w?.resources), ...(x.progress >= 100 ? { actualFinish: str(w?.actualFinish) || t } : {}) }; }) }, ...(next ? { phase: next.check, planPhase: next.phase } : {}), charter: { ...o(p.charter), start: plan.workSetup?.start || all[0] || '', finish: plan.workSetup?.end || all[all.length - 1] || '' } };
 }
 /** Writes the plan in force, with the draft it came from. */
 export async function putPlan(ctx: OrgContext, path: string, doc: Doc, plan: Plan, action: string, note: string, x: { override?: boolean; baseline?: string; also?: Parameters<typeof commitChecked>[0]; more?: Obj } = {}): Promise<void> {
@@ -127,7 +127,7 @@ export async function needPlan(orgId: string, currency: string, proj: Doc, asks:
         if (priceOnly) continue;
         if (f.status === 'closed') out.push(`${f.name} is closed`);
         if (!accepted(f)) out.push(`${f.owner?.name || 'The person responsible'} has not accepted ${f.name} yet`);
-        for (const l of a.lines) { const kind = str(l.type), hit = plan.items.some((i) => i.kind === kind && i.category === str(l.categoryCode) && (!str(l.subcategoryCode) || i.subcategory === str(l.subcategoryCode)) && splitOf(i).some((y) => y.on === c.id)); if (!hit) out.push(`${str(l.requirement) || a.name}: no purchase line for this ${ITEM_KIND[kind as keyof typeof ITEM_KIND]?.toLowerCase() ?? 'kind'} category is planned under ${c.name} in ${f.name}`); }
+        for (const l of a.lines) { const kind = str(l.type), hit = plan.items.some((i) => splitOf(i).some((y) => y.on === c.id) && scopePurchases(i).some((x) => x.kind === kind && x.category === str(l.categoryCode) && (!str(l.subcategoryCode) || x.subcategory === str(l.subcategoryCode)))); if (!hit) out.push(`${str(l.requirement) || a.name}: no purchase line for this ${ITEM_KIND[kind as keyof typeof ITEM_KIND]?.toLowerCase() ?? 'kind'} category is planned under ${c.name} in ${f.name}`); }
     }
     // Money of a later year is spent now only when it is there and no other phase of this year needs it.
     if (!priceOnly) {
@@ -212,7 +212,7 @@ export const prjPlanRoutes = {
             const rt = await rights(ctx, x.p); if (phase ? !x.mine.includes(phase) && !x.alone : !x.isLead && !(ctx.testMode === true && rt.manage)) throw new HttpError(403, phase ? 'Only the person responsible for this phase changes it.' : 'Only the project manager writes the plan.');
             if (str(x.p.status) !== 'active') throw new HttpError(409, 'The project is not active.');
             if (OPEN.includes(s)) throw new HttpError(409, 'This plan is with its approver. Take it back first.');
-            const said = readPlan(ctx.body.plan), next = rollUp(scheduled(said, phase)); try { settlePlan(x.lists.lists, next, x.plan); } catch (e) { return bad(e); }
+            const said = readPlan(ctx.body.plan), next = rollUp(scheduled(said, phase)); if (phase && JSON.stringify(next.workSetup ?? null) !== JSON.stringify(x.plan.workSetup ?? null)) throw new HttpError(403, 'Only the project manager changes the project setup.'); try { settlePlan(x.lists.lists, next, x.plan); } catch (e) { return bad(e); }
             const touched = x.written ? closedTouched(x.plan, next) || (phase ? outsidePhase(x.plan, next, phase) : '') : ''; if (touched) throw new HttpError(409, touched);
             const keep = s === 'returned';
             await save(ctx, key, prior, { status: keep ? 'returned' : 'draft', phase, plan: { ...next, rev: x.plan.rev } as unknown as Fields, baseRev: x.plan.rev, by: ctx.uid, byName: nameOfUser(ctx.me), ...(keep ? {} : { steps: [], returned: null, returnReason: '' }) }, prior || x.written ? 'plan edited' : 'plan started', planDiff(prior ? readPlan(prior.data.plan) : x.plan, next).join('. ') || 'Dates worked out again', x.p);

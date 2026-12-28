@@ -12,7 +12,7 @@ import { P, commit, entityOf, financeState, fxRate, leOf, mappingOf, post, roleA
 import { boughtFor, planLines, raiseForInvestment } from './investmentPurchases';
 import { ideaRules, nameOfUser, requireProjects } from './prjIdeas';
 import { lotPdf } from './lotPdf';
-import { itemOn, itemQty, placed, readPlan, splitOf } from '../src/shared/projectPlan';
+import { itemMoney, itemOn, placed, readPlan, scopePurchases, sharePct, splitOf } from '../src/shared/projectPlan';
 import { PACKAGE_STATUS, EQUIPMENT, lotBudget, byPhase, lotGaps, readLot, readSpec, sharesOf, scopeElsewhere, scopeLeft, shareCosts, type CostRow, type CostWay, type Lot, type PackageStatus, type ScopeItem, type SpecRow } from '../src/shared/projectIdeas';
 
 // ---------------------------------------------------------------------------
@@ -205,6 +205,7 @@ export const prjPackageRoutes = {
             if (raw.length > 20) throw new HttpError(400, 'Use up to 20 items.');
             const asks = await byProject(ctx.orgId, 'prj_asset_requests', proj.id), codes = new Set(asks.map((a) => str(a.data.code))), wbs = new Set(objs(p.wbs).map((w) => str(w.code))), { rules } = await ideaRules(ctx.orgId), known = new Set(rules.scope.map((s) => s.code)), lots: Lot[] = [];
             const old = new Map(lotsOf(prior?.data ?? {}).map((l) => [l.no, l]));
+            const approvedPlan = isObj(p.plan) ? readPlan(p.plan) : null;
             // One procurement process: the buying method and the proposal are written once for every item.
             const method = text(ctx.body.method, 20), rfp = readLot({ rfp: ctx.body.rfp }, 0).rfp;
             let top = Math.max(0, ...Array.from(old.keys()), ...raw.map((x) => Number(x.no) || 0));
@@ -216,11 +217,14 @@ export const prjPackageRoutes = {
                 if (items.length) {
                     let clean: Obj[];
                     if (!l.categoryCode) throw new HttpError(400, gone('choose its category.'));
+                    const selected = Array.from(new Set(items.map((i) => str(i.planItem)).filter(Boolean))), existing = new Set((old.get(l.no)?.lines ?? []).map((i) => str(i.planItem)).filter(Boolean));
+                    if (selected.length > 1 && !(existing.size > 1 && selected.every((id) => existing.has(id)))) throw new HttpError(400, gone('keep the lines of each project scope together in its own purchasing item.'));
+                    for (const source of items.filter((i) => str(i.planItem))) { const plannedScope = approvedPlan?.items.find((i) => i.id === str(source.planItem)), plannedLine = str(source.planLine); if (!plannedScope || !scopePurchases(plannedScope).some((q) => q.line === plannedLine && q.kind === l.kind && q.category === l.categoryCode && q.subcategory === str(source.subcategoryCode))) throw new HttpError(409, gone('a planned scope line has changed. Reopen the package and choose it again.')); }
                     try { clean = await planLines(ctx, items.map((i) => ({ ...i, type: l.kind, categoryCode: l.categoryCode, technical: str(i.technical).trim() || l.scope.slice(0, 2000) })), str(p.nodeId), 1e13, [l.kind]); } catch (e) { throw e instanceof HttpError ? new HttpError(e.status, gone(e.message)) : e; }
                     // Every line takes its attributes from the catalogue; a planned asset already carries them.
                     const { catalogueNeeded } = await import('./purchaseRequirements');
-                    for (const [i, c] of clean.entries()) if (!str(c.itemCode) && !str(items[i].request) && (await catalogueNeeded(l.kind, l.categoryCode, str(c.subcategoryCode)))) throw new HttpError(400, gone(`line ${i + 1}: choose the ${l.kind === 'asset' ? 'asset class' : 'service'} and fill in its attributes.`));
-                    l.lines = clean.map((c, i) => ({ ...c, request: str(c.type) === 'asset' ? str(items[i].request) : '', planItem: str(items[i].planItem).slice(0, 6), ...(l.alloc === 'line' ? { wbs: str(items[i].wbs).slice(0, 12), phase: str(items[i].phase).slice(0, 6) } : {}) }));
+                    for (const [i, c] of clean.entries()) if (!str(c.itemCode) && !str(c.materialId) && !str(items[i].request) && (await catalogueNeeded(l.kind, l.categoryCode, str(c.subcategoryCode)))) throw new HttpError(400, gone(`line ${i + 1}: choose the ${l.kind === 'asset' ? 'asset class' : l.kind === 'material' ? 'material' : 'service'} and fill in its attributes.`));
+                    l.lines = clean.map((c, i) => ({ ...c, request: str(c.type) === 'asset' ? str(items[i].request) : '', planItem: str(items[i].planItem).slice(0, 6), planLine: str(items[i].planLine).slice(0, 12), ...(l.alloc === 'line' ? { wbs: str(items[i].wbs).slice(0, 12), phase: str(items[i].phase).slice(0, 6) } : {}) }));
                     for (const c of l.lines) if (str(c.request) && !l.requests.includes(str(c.request))) throw new HttpError(400, gone('choose the asset request first.'));
                 }
                 lots.push(l);
@@ -456,7 +460,8 @@ export const prjPackageRoutes = {
 async function planned(ctx: OrgContext, proj: Doc): Promise<Obj> {
     if (!isObj(proj.data.plan)) return { phases: [], planItems: [], planNeeded: proj.data.planNeeded === true };
     const { purchases, usedMoney } = await import('./prjTrail'), { roomsOf } = await import('./prjPlan'), plan = readPlan(proj.data.plan), list = await purchases(ctx.orgId, str(proj.data.currency), (id) => id === proj.id, isTest(proj.data)), used = usedMoney(list, (w, f) => `${plan.costs.find((c) => c.wbs === w.split('.')[0])?.id ?? ''}|${f || plan.phases[0]?.id}`), rooms = roomsOf(plan, used);
-    return { planNeeded: false, phases: plan.phases.map((f) => ({ id: f.id, name: f.name, status: f.status, start: f.start, end: f.end, milestones: rooms.filter((r) => r.phase === f.id && (r.money > 0 || r.used > 0)).map((r) => ({ wbs: plan.costs.find((c) => c.id === r.milestone)!.wbs, name: plan.costs.find((c) => c.id === r.milestone)!.name, left: r.left })) })), planItems: plan.items.filter(placed).flatMap((i) => splitOf(i).flatMap((s) => { const c = plan.costs.find((x) => x.id === s.on), q = c?.parts[0], qty = Math.round(itemQty(i) * s.pct * 10) / 1000; return c && q && qty > 0 ? [{ id: i.id, phase: q.phase, wbs: c.wbs, kind: i.kind, category: i.category, subcategory: i.subcategory, name: i.name, note: i.note, qty, uom: i.uom, budget: itemOn(i, s.on), needed: q.end }] : []; })) };
+    const planItems = plan.items.filter(placed).flatMap((i) => { const split = splitOf(i), total = itemMoney(i), percents = split.map((s) => total ? itemOn(i, s.on) * 100 / total : 0); return scopePurchases(i).flatMap((l) => { const budgets = sharePct(l.budget, percents); return split.flatMap((s, index) => { const c = plan.costs.find((x) => x.id === s.on), q = c?.parts[0], qty = Math.round(l.qty * percents[index] * 10) / 1000; return c && q && qty > 0 && budgets[index] > 0 ? [{ id: i.id, scopeName: i.name, phase: q.phase, wbs: c.wbs, ...l, qty, budget: budgets[index], needed: q.end }] : []; }); }); });
+    return { planNeeded: false, phases: plan.phases.map((f) => ({ id: f.id, name: f.name, status: f.status, start: f.start, end: f.end, milestones: rooms.filter((r) => r.phase === f.id && (r.money > 0 || r.used > 0)).map((r) => ({ wbs: plan.costs.find((c) => c.id === r.milestone)!.wbs, name: plan.costs.find((c) => c.id === r.milestone)!.name, left: r.left })) })), planItems };
 }
 /** A line with the phases that pay for it. */
 const paid = (lot: Lot, line: Obj): Obj => ({ ...line, shares: sharesOf(lot, line) });
@@ -500,9 +505,10 @@ async function sendLots(ctx: OrgContext, id: string): Promise<{ ok: true; sent: 
         for (const lot of open) {
             files.push({ name: `Scope and specification, item ${lot.no}.pdf`, type: 'application/pdf', data: `data:application/pdf;base64,${(await render(ctx, now, proj, lot)).toString('base64')}` });
             for (const f of objs(now.data.files).filter((x) => Number(x.lot) === lot.no)) { const x = await getDoc(`${packPath(ctx.orgId, id)}/files/${str(f.id)}`); if (x) files.push({ name: str(x.data.name), type: str(x.data.type), data: str(x.data.data) }); }
+            const scopeIds = Array.from(new Set(lot.lines.map((l) => str(l.planItem)).filter(Boolean))), scopeId = scopeIds.length === 1 ? scopeIds[0] : '';
             for (const { request, wbs: _w, phase: _f, ...l } of lot.lines) {
                 const shares = sharesOf(lot, { wbs: _w, phase: _f }), a = asks.find((x) => str(x.data.code) === str(request));
-                lines.push({ ...l, no: (lines.length + 1) * 10, technical: str(l.technical) || lot.scope.slice(0, 2000), assetTags: strs(a?.data.tags), investment: { ...invOf(lot, shares[0]), ...(shares.length > 1 ? { shares } : {}) } });
+                lines.push({ ...l, no: (lines.length + 1) * 10, technical: str(l.technical) || lot.scope.slice(0, 2000), assetTags: strs(a?.data.tags), investment: { ...invOf(lot, shares[0]), ...(str(l.planItem) || scopeId ? { scope: str(l.planItem) || scopeId, scopeLine: str(l.planLine) } : {}), ...(shares.length > 1 ? { shares } : {}) } });
             }
         }
         const first = open[0];
