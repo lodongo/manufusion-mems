@@ -32,7 +32,7 @@ K03-09 | Clarifications answered | All questions of bidders answered
 K04-01 | Contract or order written | The order is prepared | step=po
 K04-02 | PO approved | Approved along the chart of authority | step=po_ok start=1
 K04-03 | PO sent to the supplier | The supplier has the order | step=sent start=1
-K04-04 | PO accepted by the supplier | The supplier confirmed the order | step=accepted
+K04-04 | PO accepted by the supplier | The supplier confirmed the order | step=accepted scope=asset,material,service
 K04-05 | Performance security received | Bond or guarantee is held
 K04-06 | Advance payment security received | Guarantee for the advance is held
 K04-07 | Insurance received | Contractor insurance is valid
@@ -40,11 +40,11 @@ K04-08 | Contract signed | Both parties signed
 # K05 | Making and delivery | From the order to the site
 K05-01 | Drawings of the supplier approved | Production may start
 K05-02 | Production started at the supplier | Main parts are in production
-K05-03 | Inspection at the supplier passed | Tested before shipping
+K05-03 | Inspection at the supplier passed | Tested before shipping | scope=asset
 K05-04 | Shipped | Goods left the supplier
 K05-05 | Customs cleared | Goods are free to move
-K05-06 | Delivered to site | Goods or services received | step=delivered start=1
-K05-07 | Inspection on arrival passed | Checked for damage and quality
+K05-06 | Delivered to site | Goods or services received | step=delivered start=1 scope=asset,material,service
+K05-07 | Inspection on arrival passed | Checked for damage and quality | scope=material
 K05-08 | Asset records created | Every asset has its record
 # K06 | Money | Budget, invoices and payment
 K06-01 | Budget allocated | The yearly budget of the phase is given
@@ -64,14 +64,14 @@ K07-03 | Building weather tight | Roof and walls protect the inside
 K07-04 | Power available | Permanent power at the machines
 K07-05 | Utilities available | Water, air, steam and drains ready
 K07-06 | Equipment in position | Placed, leveled and fixed
-K07-07 | Installation complete | Ready for checks
+K07-07 | Installation complete | Ready for checks | scope=asset
 K07-08 | Shutdown started | Production handed over the area
 K07-09 | Shutdown ended | Production has the area back
 # K08 | Testing and start-up | From checks to full output
 K08-01 | Safety check passed | Released for energy and movement
 K08-02 | Cold test passed | Runs without product
 K08-03 | First product made | First product under real conditions
-K08-04 | Performance test passed | Capacity, quality and consumption proven
+K08-04 | Performance test passed | Capacity, quality and consumption proven | scope=asset
 K08-05 | Validation accepted | Documented proof accepted
 K08-06 | Ramp-up reached | Planned output is reached
 K08-07 | In service | Used every day by its owner
@@ -89,7 +89,7 @@ K10-02 | Maintenance trained | Team can care for it
 K10-03 | Spare parts in store | First spare parts are in stock
 K10-04 | Manuals and drawings received | Documents filed
 K10-05 | Maintenance plan active | Plans are running
-K10-06 | Open points closed | No open point is left
+K10-06 | Open points closed | No open point is left | scope=asset,service
 K10-07 | Warranty started | Date is agreed and recorded
 K10-08 | Warranty ended | Last claims are settled
 # K11 | Digital | For software and data

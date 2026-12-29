@@ -170,7 +170,11 @@ export function keepScopes(ctx: OrgContext, next: Plan, before: Plan[]): { plan:
     const known = new Map(before.flatMap((x) => x.items.map((i): [string, PlanItem] => [i.id, i]))), stamp = (reason: string) => ({ reason, by: ctx.uid, byName: nameOfUser(ctx.me), at: nowIso() }), phases = new Set(next.phases.map((f) => f.id)), disabled: PlanItem[] = [];
     const items = next.items.map((i) => { const w = known.get(i.id); if (!i.off) return i; if (w?.off) return { ...i, off: w.off }; const reason = i.off.reason.trim(); if (reason.length < 10) throw new HttpError(400, `${i.name}: say why it is not needed any more, in at least 10 characters.`); const out = { ...i, off: stamp(reason) }; if (w) disabled.push(out); return out; });
     for (const [id, w] of known) if (!items.some((i) => i.id === id)) { const out = { ...w, parts: w.parts.every((q) => phases.has(q.phase)) || !next.phases.length ? w.parts : [{ phase: next.phases[0].id, qty: itemQty(w) }], off: w.off ?? stamp('Taken out of the plan') }; items.push(out); if (!w.off) disabled.push(out); }
-    return { plan: { ...next, items }, disabled };
+    // Its milestones, their cost records and activities come back with it.
+    const back = items.filter((i) => !next.items.some((y) => y.id === i.id)).map((i) => ({ id: i.id, from: [...before].reverse().find((x) => x.items.some((y) => y.id === i.id))! })), first = next.phases[0]?.id ?? '', at = (f: string) => (phases.has(f) || !first ? f : first);
+    const controls = [...next.controls, ...back.flatMap((b) => b.from.controls.filter((k) => k.scope === b.id && !next.controls.some((y) => y.id === k.id)).map((k) => ({ ...k, phase: at(k.phase) })))], fresh = new Set(controls.slice(next.controls.length).map((k) => k.id)), costs = [...next.costs, ...back.flatMap((b) => b.from.costs.filter((c) => fresh.has(c.mark ?? '') && !next.costs.some((y) => y.id === c.id)))];
+    const own = back.flatMap((b) => b.from.activities.filter((a) => fresh.has(a.milestone ?? '')).map((a) => ({ ...a, parts: a.parts.map((q) => ({ ...q, phase: at(q.phase) })) }))), had = new Set(own.map((a) => a.id)), activities = [...next.activities.filter((a) => !had.has(a.id)), ...own];
+    return { plan: { ...next, items, controls, costs, activities }, disabled };
 }
 /** Taxes come from Finance with their rate, prices in another currency take the rate of the day, and both stay while the line stays. */
 export async function checkMoney(ctx: OrgContext, p: Obj, next: Plan, before: Plan[]): Promise<void> {

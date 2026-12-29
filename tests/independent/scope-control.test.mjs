@@ -5,11 +5,11 @@ import { blankScopeLine } from '../../src/shared/projectScopes.ts';
 import { lineCode, scopeCode, scopeCostIncreased, scopeStatus, withScopeWork } from '../../src/shared/scopeControl.ts';
 
 const owner = { uid: 'A', name: 'A', status: 'accepted', manager: { uids: [], title: '', status: 'accepted', byName: '', at: '' } };
-const mark = (id, over) => ({ id, phase: 'F1', code: '', name: 'Mark ' + id, step: '', check: '', ...over });
+const mark = (id, over) => ({ id, phase: 'F1', code: '', name: 'Mark ' + id, step: '', check: '', scope: 'I1', ...over });
 const line = (kind, id, more = {}) => ({ ...blankScopeLine(kind, id), name: kind, unitPrice: 100, ...more });
-const make = (lines) => readPlan({ sequenced: true, phases: [{ id: 'F1', name: 'Phase 1', start: '2027-03-01', end: '2027-03-31', owner }], controls: [mark('K1', { step: 'need_ok' }), mark('K2', { step: 'rfp' }), mark('K3', { step: 'po_ok' }), mark('K4', { check: 'execution' }), mark('K5', { check: 'handover' })],
-    activities: [{ id: 'T-001', milestone: 'K4', name: 'Site work', days: 5, parts: [{ phase: 'F1', start: '2027-03-01', end: '2027-03-05' }], after: [] }], costs: [{ id: 'M1', activity: 'T-001', wbs: '1', name: 'Site work', parts: [{ phase: 'F1', pct: 100 }] }],
-    items: [{ id: 'I1', kind: 'service', name: 'Transport insurance', price: 0, parts: [{ phase: 'F1', qty: 1 }], split: [{ on: 'M1', pct: 100 }], scope: { estimate: 'detailed', lines } }] });
+const make = (lines) => readPlan({ form: 2, sequenced: true, phases: [{ id: 'F1', name: 'Phase 1', start: '2027-03-01', end: '2027-03-31', owner }], controls: [mark('K1', { at: 'need_ok' }), mark('K2', { at: 'rfp' }), mark('K3', { at: 'po_ok' }), mark('K4', { at: 'execution' }), mark('K5', { at: 'handover' })],
+    activities: [{ id: 'T-001', milestone: 'K4', name: 'Site work', days: 5, parts: [{ phase: 'F1', start: '2027-03-01', end: '2027-03-05' }], after: [] }], costs: [{ id: 'M1', mark: 'K4', wbs: '1', name: 'Site work', parts: [{ phase: 'F1', pct: 100 }] }],
+    items: [{ id: 'I1', kind: 'service', name: 'Transport insurance', price: 0, parts: [{ phase: 'F1', qty: 1 }], shares: { '*': { K4: 100 } }, scope: { estimate: 'detailed', lines } }] });
 const autos = (p) => p.activities.filter((a) => a.auto).map((a) => a.auto.split(':')[1]);
 
 test('codes start with the project and follow the scope and its lines', () => {

@@ -154,7 +154,7 @@ async function readScope(ctx: OrgContext, b: Obj): Promise<Scope> {
     if (!str(b.projectId)) throw new HttpError(400, 'Choose the approved project.');
     const { projectToBuyFor } = await import('./prj'), p = await projectToBuyFor(ctx, str(b.projectId)), wbs = p.wbs.find((w) => w.code === str(b.wbs));
     if (p.wbs.length && !wbs) throw new HttpError(400, 'Choose the cost milestone of the project.');
-    return { ...base, investment: { kind: 'project', id: p.id, name: p.name, wbs: (wbs?.code ?? '').split('@')[0], ...(wbs?.code.includes('@') ? { phase: wbs.code.split('@')[1] } : {}), wbsName: wbs?.name ?? '' }, project: { id: p.id, name: p.name, phase: p.phase, manager: p.manager, sponsor: p.sponsor, location: p.location, nodeId: p.nodeId, start: p.start, finish: p.finish, source: p.source, currency: p.currency } };
+    return { ...base, investment: { kind: 'project', id: p.id, name: p.name, wbs: (wbs?.code ?? '').split('@')[0], ...(wbs?.code.includes('@') ? { phase: wbs.code.split('@')[1] } : {}), wbsName: wbs?.name ?? '', ...(wbs?.code.includes('@') ? { pay: 'milestone' } : {}) }, project: { id: p.id, name: p.name, phase: p.phase, manager: p.manager, sponsor: p.sponsor, location: p.location, nodeId: p.nodeId, start: p.start, finish: p.finish, source: p.source, currency: p.currency } };
 }
 /** What a person raises in Procurement itself: only what the setup lets start here. A requirement that was accepted before may be corrected. */
 async function startHere(ctx: OrgContext, d: Obj, lines: Obj[]): Promise<void> {

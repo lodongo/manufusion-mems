@@ -6,7 +6,7 @@ import type { Lot, ScopeItem, SpecRow } from '../src/shared/projectIdeas';
 // It never holds a budget, an estimate or a name inside the organization.
 
 const W = 595.28, H = 841.89, M = 44, FLOOR = 54, INK = rgb(0.06, 0.09, 0.16), SOFT = rgb(0.32, 0.39, 0.48), LINE = rgb(0.8, 0.84, 0.88), GREEN = rgb(0.02, 0.45, 0.35);
-export async function lotPdf(x: { orgName: string; reference: string; project: string; lot: Lot; covers: ScopeItem[]; assets: Array<{ name: string; quantity: number; spec: SpecRow[]; notes: string }>; form: string; date: string }): Promise<Buffer> {
+export async function lotPdf(x: { orgName: string; reference: string; project: string; lot: Lot; covers: ScopeItem[]; assets: Array<{ name: string; quantity: number; spec: SpecRow[]; notes: string }>; form: string; date: string; /** What each accepted milestone pays. */ payment?: Array<{ name: string; pct: number }> }): Promise<Buffer> {
     const { lot: l } = x, pdf = await PDFDocument.create(), pen = await Pen.create(pdf, JSON.stringify(x));
     pdf.setTitle(printable(`${x.reference} ${l.name}`)); pdf.setAuthor(printable(x.orgName)); pdf.setCreator('MEMS'); pdf.setProducer('MEMS');
     let page: PDFPage = pdf.addPage([W, H]), y = H - M;
@@ -32,6 +32,7 @@ export async function lotPdf(x: { orgName: string; reference: string; project: s
     }); }
     block('Standards and codes', l.standards); block('Tests and acceptance', l.tests); block('Delivery and logistics', l.delivery); block('Documents to hand over', l.documents); block('Training', l.training); block('Warranty and support', l.warranty);
     head('Time and contract'); para(`Complete by ${l.completion}. Contract form: ${x.form}.`);
+    if (x.payment?.length) { head('Payment by milestone'); para('An invoice is paid for the milestones the project has accepted. Percentages are of the price of this item.'); table(x.payment.map((m) => ({ name: m.name, value: String(m.pct), unit: '%' }))); }
     if (l.rfp.full) { block('What a supplier must prove', l.rfp.qualification); block('What the proposal must contain', l.rfp.submit); block('Commercial terms', l.rfp.terms); head('How proposals are scored'); table(l.rfp.criteria.map((c) => ({ name: c.label, value: String(c.weight), unit: '%' }))); }
     pdf.getPages().forEach((p, i, all) => pen.draw(p, `${x.reference}, page ${i + 1} of ${all.length}`, M, 30, 8, 'normal', SOFT));
     return Buffer.from(await pdf.save());

@@ -1,4 +1,4 @@
-import { MAX, addDays, firstMoney, itemMoney, mapTo, nextId, r2, rollUp, scheduled, splitOf, type Activity, type Control, type Plan, type PlanItem } from './projectPlan';
+import { MAX, addDays, firstMoney, itemMoney, mapTo, marksOf, nextId, r2, rollUp, scheduled, type Activity, type Control, type Plan, type PlanItem } from './projectPlan';
 import { costLines, lineTotal, type ScopeKind } from './projectScopes';
 
 // Scopes: their codes, the confirmation by the project manager and the sponsor, and the activities a confirmed scope brings.
@@ -65,6 +65,7 @@ export function scopeFigures(r: ScopeRecord | undefined, live: PlanItem | undefi
 
 // ----- Activities of a confirmed scope -----
 
+const BUYING = ['need', 'rfp', 'po', 'sent'];
 interface Work { key: string; name: string; days: number; at: string[]; kind?: ScopeKind }
 /** `at`: the steps or checks of the milestones it belongs under, best first. */
 export const SCOPE_WORK: Work[] = [
@@ -94,21 +95,21 @@ export const workOf = (i: PlanItem) => { const kinds = kindsOf(i); return SCOPE_
 export const workName = (w: Work, i: PlanItem) => { const code = ` (${scopeShort(i.id)})`; return `${`${w.name} ${i.name}`.slice(0, 120 - code.length)}${code}`; };
 
 /**
- * Makes sure every confirmed scope has its activities, once. They carry no cost and run alongside each other in their
- * milestone. `from` is the plan they may exist in already, so that they keep their number.
+ * Makes sure every confirmed scope has its activities, once. They carry no cost and run alongside each other in the
+ * milestones of the scope. `from` is the plan they may exist in already, so that they keep their number.
  */
 export function withScopeWork(p: Plan, confirmed: string[], from?: Plan): Plan {
-    const carries = new Set(p.items.filter((i) => !i.off).flatMap((i) => splitOf(i).map((s) => p.costs.find((c) => c.id === s.on)?.activity)));
-    // Work of a scope that left the plan goes too, unless it was started or carries money.
-    let activities = p.activities.filter((a) => !a.auto || p.items.some((i) => !i.off && i.id === a.auto!.split(':')[0]) || carries.has(a.id) || a.parts.some((q) => q.progress > 0)), changed = activities.length !== p.activities.length;
+    // Work of a scope that left the plan goes too, unless it was started.
+    let activities = p.activities.filter((a) => !a.auto || p.items.some((i) => !i.off && i.id === a.auto!.split(':')[0]) || a.parts.some((q) => q.progress > 0)), changed = activities.length !== p.activities.length;
     for (const i of p.items) {
         if (i.off || !confirmed.includes(i.id)) continue;
-        const main = splitOf(i).reduce<{ on: string; pct: number } | null>((b, s) => (s.pct > (b?.pct ?? 0) ? s : b), null), home = p.costs.find((c) => c.id === main?.on)?.parts[0]?.phase ?? i.parts[0]?.phase ?? '', first = Math.max(0, p.phases.findIndex((f) => f.id === home));
-        const phases = [...p.phases.slice(first), ...p.phases.slice(0, first)].filter((f) => f.status !== 'closed');
-        const place = (at: string[]) => { for (const f of phases) for (const w of at) { const k = p.controls.find((x) => x.phase === f.id && !x.done && (x.step === w || x.check === w)); if (k) return k.id; } return ''; };
+        const own = marksOf(p, i.id).filter((k) => p.phases.some((f) => f.id === k.phase && f.status !== 'closed'));
+        // Its own milestones, by the step each stands for; before the order the first one, afterwards the last.
+        const place = (at: string[]) => { for (const w of at) { const k = own.find((x) => !x.done && x.at === w); if (k) return k.id; } return (BUYING.some((w) => at.includes(w)) ? own[0] : own[own.length - 1])?.id ?? ''; };
         let last = '';
         for (const w of workOf(i)) {
             const auto = `${i.id}:${w.key}`, name = workName(w, i), had = activities.find((a) => a.auto === auto);
+            if (had && !had.milestone && place(w.at)) { activities = activities.map((a) => (a === had ? { ...mapTo(p, a, place(w.at)), name } : a)); changed = true; last = had.id; continue; }
             if (had) { if (had.name !== name) { activities = activities.map((a) => (a === had ? { ...a, name } : a)); changed = true; } last = had.id; continue; }
             const old = from?.activities.find((a) => a.auto === auto), id = old && !activities.some((a) => a.id === old.id) ? old.id : nextId([...activities, ...(from?.activities ?? [])], 'T-', 3);
             const bare: Activity = old ? { ...old, id, name } : { id, auto, name, days: w.days, overlap: true, milestone: '', code: '', note: '', owner: null, after: last ? [last] : [], parts: [] };
