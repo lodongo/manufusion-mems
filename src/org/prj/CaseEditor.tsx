@@ -14,7 +14,8 @@ import { labelIn, type Item } from '../../shared/projectSetup';
 import { EXITS, bestExit, oldAssets, weighExit, type Cost, type Exit, type ExitOption, type FinanceRules, type OldAsset, type Replacement } from '../../shared/projectFinance';
 import { BASIS, REMOVAL, SIZE_LABEL, TECH_FIELDS, TECH_LIST, techText, caseBudget, caseCost, caseGaps, openQuotes, readCase, riskScore, riskTone, sizeOf, weakReturn, type Case, type RiskRow, type TechKey } from '../../shared/projectIdeas';
 import { aspectsOf, mustDo, type NeedRow, type ProposalRow } from '../../shared/projectItems';
-import { EstimateNote, Needs, Options, Proposals, RatingsView, Returns, useLists } from './Items';
+import { EstimateNote, Needs, Options, Proposals, RatingsView, useLists } from './Items';
+import Opportunity from './Opportunity';
 import RoughPhases from './RoughPhases';
 import { MoneyResult, PlanInputs, Sources, type Room } from './MoneyPlan';
 import type { Detail, Ref } from './Ideas';
@@ -42,36 +43,37 @@ function TechPart({ k, label, items, t, onChange }: { k: TechKey; label: string;
     return <div className='space-y-2 border-b border-line pb-3 last:border-0 last:pb-0'><p className='text-sm font-semibold text-ink'>{label} *</p><Chips label={label} items={items} value={t.picks?.[k] ?? []} onChange={(v) => onChange({ ...t, picks: { ...t.picks, [k]: v } })} />
         {open ? <TextArea label='Details' rows={2} value={t[k]} maxLength={k === 'conditions' ? 1000 : 2000} onChange={(e) => onChange({ ...t, [k]: e.target.value })} /> : <button type='button' className='flex min-h-11 items-center gap-1 text-sm font-semibold text-brand' onClick={() => setOpen(true)}><Plus className='h-4 w-4' /> Details</button>}</div>;
 }
-type Tab = 'why' | 'scope' | 'return' | 'risk' | 'old' | 'money' | 'technical' | 'time';
+const peopleOf = (d: Detail) => ({ creator: d.idea.createdBy ?? '', owner: d.idea.owner?.uid ?? '' });
+type Tab = 'why' | 'opp' | 'scope' | 'return' | 'risk' | 'old' | 'money' | 'technical' | 'time';
 export function CaseForm({ r, d, onClose }: { r: Ref; d: Detail; onClose: (done?: string) => void }) {
     const [c, setC] = useState<Case>(d.case!), [tab, setTab] = useState<Tab>('why'), [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), loaded = useLists(), [risk, setRisk] = useState<number | null>(null), [asking, setAsking] = useState(false);
     const put = (p: Partial<Case>) => setC({ ...c, ...p }), study = d.budget?.study ?? 0, lists = r.rules.team.lists, cur = d.currency;
     // Read the way the server reads it, so that totals and the chosen option always agree.
     const now = readCase(c, r.rules.scope, r.finance), b = caseBudget(now, study), cost = caseCost(now, study), size = sizeOf(b.total || d.idea.estimate, d.idea.risks, r.rules), gaps = caseGaps(now, size), codes = d.people?.core.models ?? r.finance.on, saleMost = now.replacement ? oldAssets(now.replacement, now.plan.taxPct).toProject : 0;
     const save = async (then?: () => void) => { setBusy(true); setProblem(''); try { await call('case', { id: d.idea.id, case: now }); if (then) then(); else onClose('Business case saved.'); } catch (e) { setProblem(messageOf(e)); } setBusy(false); };
-    const tabs = [{ value: 'why' as Tab, label: 'Need' }, { value: 'scope' as Tab, label: 'Proposals' }, { value: 'return' as Tab, label: 'Return' }, { value: 'risk' as Tab, label: 'Risks' }, ...(now.replacement ? [{ value: 'old' as Tab, label: 'Old asset' }] : []), { value: 'money' as Tab, label: 'Money' }, ...(size === 'large' ? [{ value: 'technical' as Tab, label: 'Technical' }] : []), { value: 'time' as Tab, label: 'Time and after' }];
-    const waiting = now.pick ? openQuotes(now) : now.proposals.flatMap((p) => p.lines.filter((l) => l.quote && !l.pick).map((l) => ({ proposal: p.id, code: l.code, label: l.label }))), skip = now.replacement ? [REMOVAL] : [], aspects = aspectsOf(now.needItems, d.idea.risks), lists2 = loaded.data?.lists;
+    const tabs = [{ value: 'why' as Tab, label: 'Need' }, { value: 'opp' as Tab, label: 'Opportunity' }, { value: 'scope' as Tab, label: 'Proposals and costs' }, { value: 'return' as Tab, label: 'Return' }, { value: 'risk' as Tab, label: 'Risks' }, ...(now.replacement ? [{ value: 'old' as Tab, label: 'Old asset' }] : []), { value: 'money' as Tab, label: 'Money' }, ...(size === 'large' ? [{ value: 'technical' as Tab, label: 'Technical' }] : []), { value: 'time' as Tab, label: 'Time and after' }];
+    const waiting = now.pick ? openQuotes(now) : now.proposals.flatMap((p) => p.lines.filter((l) => l.quote && !l.pick).map((l) => ({ proposal: p.id, code: l.code, label: l.label }))), skip = now.replacement ? [REMOVAL] : [], aspects = aspectsOf(now.needItems, d.idea.risks), people = peopleOf(d), lists2 = loaded.data?.lists;
     // Quotes that Procurement collected arrive on the server; the lines keep what is typed here.
     return (
         <Screen title='Business case' eyebrow={d.idea.id} subtitle={`${SIZE_LABEL[size]} project, ${money(b.total, cur)}`} onBack={() => onClose()} actions={<Button busy={busy} onClick={() => void save()}>Save</Button>} toolbar={<Segmented label='Parts of the case' value={tab} onChange={setTab} options={tabs} />}>
             {problem && <Alert tone='error'>{problem}</Alert>}
             {loaded.error && <Alert tone='error'>{loaded.error}</Alert>}
             {tab === 'why' && lists2 && <>
-                <Needs r={r} lists={lists2} value={c.needItems} full onChange={(needItems: NeedRow[]) => put({ needItems })} />
+                <Needs r={r} lists={lists2} value={c.needItems} people={people} full onChange={(needItems: NeedRow[]) => put({ needItems })} />
                 <RatingsView aspects={aspects} value={c.ratings} onChange={(ratings) => put({ ratings })} />
                 <Section title='Limits and assumptions'><p className='text-sm text-soft'>We assume that</p><Chips label='Assumptions' items={lists.assumptions} value={c.assumptions} onChange={(assumptions) => put({ assumptions })} /><p className='text-sm text-soft'>Limits to respect</p><Chips label='Limits' items={lists.limits} value={c.limits} onChange={(limits) => put({ limits })} /><TextArea label='Not included' rows={2} value={c.outOfScope} maxLength={2000} onChange={(e) => put({ outOfScope: e.target.value })} /></Section>
             </>}
+            {tab === 'opp' && <Opportunity r={r} value={now.needItems} people={people} onChange={(needItems) => put({ needItems })} />}
             {tab === 'scope' && lists2 && <>
-                {waiting.length > 0 && <Section title={`Budgetary quotes, ${waiting.length} to come`}><p className='text-sm text-soft'>{d.people?.core.quotesBy === 'team' ? 'Attach them to the scope line, or let the team collect them.' : 'Procurement collects them.'}</p><div className='flex flex-wrap gap-2'><Button onClick={() => setAsking(true)}>Ask for prices</Button>{d.quotes.length > 0 && <Button variant='secondary' onClick={() => navigate(`organization_home/prj_prices/${d.quotes[0].id}`)}>See prices</Button>}</div></Section>}
-                <Proposals r={r} lists={lists2} value={c.proposals} onChange={(proposals: ProposalRow[]) => put({ proposals })} full={{ rule: d.quoteRule, life: now.plan.life, byTeam: d.people?.core.quotesBy === 'team', owner: d.idea.id }} />
+                {waiting.length > 0 && <Section title={`Budgetary quotes, ${waiting.length} to come`}><p className='text-sm text-soft'>{d.people?.core.quotesBy === 'team' ? 'Attach them to the cost item, or let the team collect them.' : 'Procurement collects them.'}</p><div className='flex flex-wrap gap-2'><Button onClick={() => setAsking(true)}>Ask for prices</Button>{d.quotes.length > 0 && <Button variant='secondary' onClick={() => navigate(`organization_home/prj_prices/${d.quotes[0].id}`)}>See prices</Button>}</div></Section>}
+                <Proposals r={r} lists={lists2} value={c.proposals} people={people} onChange={(proposals: ProposalRow[]) => put({ proposals })} full={{ rule: d.quoteRule, life: now.plan.life, byTeam: d.people?.core.quotesBy === 'team', owner: d.idea.id }} />
                 {now.pick && <Section title='Budget of the recommended option'><Field label='Reserve, % *' inputMode='decimal' value={String(c.contingencyPct)} onChange={(e) => put({ contingencyPct: Math.min(50, Number(num(e.target.value)) || 0) })} /><Budget b={b} cur={cur} /></Section>}
                 <EstimateNote />
             </>}
             {tab === 'return' && <>
                 <Section title='Years of use'><Field label='Years of use *' hideLabel inputMode='numeric' value={String(now.plan.life)} onChange={(e) => put({ plan: { ...now.plan, life: Math.min(60, Number(e.target.value.replace(/\D/g, '')) || 1) } })} /></Section>
-                <Returns value={c.needItems} currency={cur} onChange={(needItems) => put({ needItems })} />
                 <Options needs={c.needItems} proposals={c.proposals} value={c.optionSet} pick={now.pick} life={now.plan.life} ratePct={now.plan.discountPct} currency={cur} skip={skip} onChange={(p) => put(p)} />
-                {!now.proposals.length && <Section title='Return on investment'><p className='text-sm text-soft'>Add a proposal with its scope lines first.</p></Section>}
+                {!now.proposals.length && <Section title='Return on investment'><p className='text-sm text-soft'>Add a proposal with its cost items first.</p></Section>}
                 {now.pick && <Section title={weakReturn(now) ? 'It earns less than it costs' : 'Why this option'}>{weakReturn(now) && <p className='text-sm text-soft'>{mustDo(now.ratings).length ? 'It removes a danger or meets a duty, so it can still go ahead. The approver sees your reason.' : 'Say why it should still go ahead. The approver sees your reason.'}</p>}<TextArea label={`Reason${size !== 'small' || weakReturn(now) ? ' *' : ''}`} rows={3} value={c.optionReason} maxLength={2000} onChange={(e) => put({ optionReason: e.target.value })} /></Section>}
             </>}
             {tab === 'risk' && <Section title='What can go wrong? *'>
@@ -163,8 +165,8 @@ export function CaseView({ r, d }: { r: Ref; d: Detail }) {
     return <>
         <Segmented label='Business case' value={part} onChange={setPart} options={[{ value: 'case', label: 'Business case' }, { value: 'money', label: 'Money' }]} />
         {part === 'money' ? <MoneyResult plan={c.plan} cost={d.cost as Cost} rules={r.finance as FinanceRules} room={d.room as Room | null} currency={d.currency} codes={d.people?.core.models ?? r.finance.on} /> : <>
-            {loaded.data && c.proposals.length > 0 ? <><Needs r={r} lists={loaded.data.lists} value={c.needItems} full /><RatingsView aspects={aspectsOf(c.needItems, d.idea.risks)} value={c.ratings} />
-                <Proposals r={r} lists={loaded.data.lists} value={c.proposals} full={{ rule: d.quoteRule, life: c.plan.life, byTeam: false, owner: d.idea.id }} />
+            {loaded.data && c.proposals.length > 0 ? <><Needs r={r} lists={loaded.data.lists} value={c.needItems} people={peopleOf(d)} full /><Opportunity r={r} value={c.needItems} people={peopleOf(d)} /><RatingsView aspects={aspectsOf(c.needItems, d.idea.risks)} value={c.ratings} />
+                <Proposals r={r} lists={loaded.data.lists} value={c.proposals} people={peopleOf(d)} full={{ rule: d.quoteRule, life: c.plan.life, byTeam: false, owner: d.idea.id }} />
                 <Options needs={c.needItems} proposals={c.proposals} value={c.optionSet} pick={c.pick} life={c.plan.life} ratePct={c.plan.discountPct} currency={d.currency} skip={c.replacement ? [REMOVAL] : []} />
                 {weakReturn(c) && <Alert tone='warn'>It earns less than it costs.{mustDo(c.ratings).length ? ' It goes ahead to remove a danger or to meet a duty.' : ''} {c.optionReason}</Alert>}
                 <Section title={`Budget, ${money(b.total, d.currency)}`}><Budget b={b} cur={d.currency} /></Section></>

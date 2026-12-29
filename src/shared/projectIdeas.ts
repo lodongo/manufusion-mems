@@ -3,7 +3,8 @@
  * No database access: shared by the server and the screens.
  */
 import { exitCosts, oldAssets, planGaps, readPlan, readReplacement, running, DEFAULT_FINANCE, type Cost, type FinanceRules, type Plan, type Replacement } from './projectFinance';
-import { aspectsOf, benefitText, firstLines, itemGaps, mustDo, mustQuote, needText, proposalText, readNeedItems, readOptions, readProposals, readRatings, roughOf, weighOption, type Lists, type NeedRow, type OptionRow, type ProposalRow, type QuoteRule, type Ratings, type Weighed } from './projectItems';
+import { DEFAULT_OPP, readOppRules, type OppRules } from './opportunity';
+import { aspectsOf, benefitText, firstLines, itemGaps, lossYear, mustDo, mustQuote, needText, proposalText, readNeedItems, readOptions, readProposals, readRatings, roughOf, weighOption, type Lists, type NeedRow, type OptionRow, type ProposalRow, type QuoteRule, type Ratings, type Weighed } from './projectItems';
 import { readRough, roughGaps, type RoughPhase } from './projectPlan';
 import { DEFAULT_TEAM, KIND_BENEFITS, KIND_DRIVERS, KIND_RISKS, labelIn, readTeamRules, type Core, type Item, type ListKey, type TeamRules } from './projectSetup';
 type Obj = Record<string, unknown>;
@@ -35,7 +36,7 @@ export const SIZE_NOTE: Record<Size, string> = { small: 'Short case, team evalua
 export interface Criterion { code: string; label: string; weight: number }
 export type Treatment = 'share' | 'expense';
 export interface ScopeItem { code: string; group: string; label: string; treatment: Treatment; active: boolean }
-export interface IdeaRules { smallMax: number; largeFrom: number; studyCap: number; quorum: number; passMark: number; criteria: Criterion[]; scope: ScopeItem[]; team: TeamRules }
+export interface IdeaRules { smallMax: number; largeFrom: number; studyCap: number; quorum: number; passMark: number; criteria: Criterion[]; scope: ScopeItem[]; team: TeamRules; /** The kinds of losses and gains, and the usual period. */ opportunity: OppRules }
 export const GROUPS = ['Design and engineering', 'Supply and logistics', 'Site and installation', 'Start-up and handover'] as const;
 const S = (code: string, g: number, label: string, treatment: Treatment = 'share'): ScopeItem => ({ code, group: GROUPS[g], label, treatment, active: true });
 export const DEFAULT_RULES: IdeaRules = {
@@ -47,7 +48,7 @@ export const DEFAULT_RULES: IdeaRules = {
         S('SI1', 2, 'Civil works and foundations'), S('SI2', 2, 'Utility connections'), S('SI3', 2, 'Installation'), S('SI4', 2, 'Automation and controls'), S('SI5', 2, 'IT and software'), S('SI6', 2, 'Safety and environment measures'), S('SI7', 2, 'Removal of old equipment', 'expense'),
         S('SH1', 3, 'Testing and commissioning'), S('SH2', 3, 'Performance test'), S('SH3', 3, 'Training', 'expense'), S('SH4', 3, 'Manuals and as-built drawings'), S('SH5', 3, 'Warranty and support', 'expense'),
     ],
-    team: DEFAULT_TEAM,
+    team: DEFAULT_TEAM, opportunity: DEFAULT_OPP,
 };
 /** The one scope element that is the asset itself: its cost belongs to the asset directly. */
 export const EQUIPMENT = 'SL1';
@@ -81,7 +82,7 @@ export function readRules(raw: unknown): IdeaRules {
     });
     if (scope.length < 4 || scope.length > 60) fail('Keep 4 to 60 scope items.');
     if (!scope.some((x) => x.code === EQUIPMENT && x.active)) fail('Equipment stays in the scope list.');
-    return { smallMax, largeFrom, studyCap, quorum, passMark, criteria, scope, team: readTeamRules(o.team) };
+    return { smallMax, largeFrom, studyCap, quorum, passMark, criteria, scope, team: readTeamRules(o.team), opportunity: readOppRules(o.opportunity) };
 }
 
 /** Value and risk decide the path. Safety and legal risk always take the full one. */
@@ -159,7 +160,7 @@ export function readCase(raw: unknown, scope: ScopeItem[], fin: FinanceRules = D
         // The scope lines of the recommended option become the scope of the project, by the part they belong to.
         const lines = proposals.filter((p) => p.option === pick).flatMap((p) => p.lines.map((l) => ({ ...l, of: p.name }))).filter((l) => !l.repeat && !skip.includes(l.part));
         spent = scope.filter((s) => lines.some((l) => l.part === s.code)).map((s): ScopeCost => { const l = lines.filter((x) => x.part === s.code), was = costs.find((x) => x.code === s.code), amount = r2(l.reduce((a, x) => a + x.amount, 0)), exp = r2(l.filter((x) => x.expense).reduce((a, x) => a + x.amount, 0)); return { code: s.code, amount, note: l.map((x) => (x.note ? `${x.label}: ${x.note}` : x.label)).join('; ').slice(0, 600), qty: 0, uomCategory: '', uom: '', unit: '', rate: 0, basis: l.every((x) => x.pick) ? 'quote' : 'estimate', quote: l.some((x) => x.quote), expense: exp > amount / 2, start: was?.start ?? '', finish: was?.finish ?? '' }; });
-        const now = r2(needItems.filter((n) => n.effect === 'loses' || n.effect === 'extra').reduce((s, n) => s + n.yearly, 0));
+        const now = lossYear(needItems);
         options = [{ name: 'Continue as today', capex: 0, annualCost: 0, annualBenefit: 0, lifeYears: plan.life, note: now ? `The needs go on costing about ${now.toLocaleString('en-US')} a year` : '' }, ...weighed.map((w) => ({ name: w.name, capex: w.invest, annualCost: w.running, annualBenefit: w.brings, lifeYears: plan.life, note: '' }))];
         chosen = pick ? 1 + optionSet.findIndex((x) => x.key === pick) : -1;
         plan.upkeep = mine?.runs.upkeep ?? 0; plan.energy = mine?.runs.energy ?? 0; plan.labour = mine?.runs.labour ?? 0; plan.other = mine?.runs.other ?? 0;
@@ -200,9 +201,9 @@ export function caseGaps(c: Case, size: Size): string[] {
     out.push(...itemGaps(c.needItems, c.proposals, true).map((x) => x.replace(/\.$/, '')));
     const mine = c.weighed.find((x) => x.key === c.pick), blank = c.weighed.reduce((s, x) => s + x.missing, 0);
     need(!c.proposals.length || !!mine, 'The option you recommend');
-    need(!mine || mine.invest + mine.running > 0, 'Scope lines with their amounts for the recommended option');
-    need(!blank, `An amount for ${blank} scope line(s), or take them out`);
-    need(openQuotes(c).length === 0, `Budgetary quotes for ${openQuotes(c).length} scope line(s)`);
+    need(!mine || mine.invest + mine.running > 0, 'Cost items with their amounts for the recommended option');
+    need(!blank, `An amount for ${blank} cost item(s), or take them out`);
+    need(openQuotes(c).length === 0, `Budgetary quotes for ${openQuotes(c).length} cost item(s)`);
     for (const k of aspectsOf(c.needItems)) need(!!c.ratings[k]?.before && !!c.ratings[k]?.after, `${{ safety: 'Safety and health', duty: 'Legal duties', quality: 'Quality', environment: 'Environment', people: 'People and community' }[k]}: today and after the project`);
     need(!mine || !weakReturn(c) || c.optionReason.length >= 30, mustDo(c.ratings).length ? 'Why it goes ahead with a weak return, in at least 30 characters' : 'Why it should go ahead although it earns less than it costs, in at least 30 characters');
     need(c.risks.length >= (size === 'large' ? 3 : 1), size === 'large' ? 'At least three risks' : 'At least one risk');
@@ -343,7 +344,7 @@ export function starterCase(d: Obj, rules: IdeaRules, core: Core, fin: FinanceRu
     const kind = txt(d.kind), had = obj(d.case), lists = rules.team.lists, use = (key: 'drivers' | 'benefits' | 'risks', by: Record<string, string[]>) => (by[kind] ?? by.equipment).filter((c) => lists[key].some((x) => x.code === c && x.active));
     const replacing = core.replaces.length > 0, chosen = 0;
     // Each proposal of the idea opens with its main purchase only; people add the rest. Its rough amount starts as the price of the asset.
-    const ways = readProposals(arr(had.proposals).length ? had.proposals : d.proposals).map((p) => (from && !p.lines.length && p.code ? { ...p, lines: firstLines(from.lists, p.code, from.rule, p.rough) } : p));
+    const ways = readProposals(arr(had.proposals).length ? had.proposals : d.proposals).map((p) => (from && !p.lines.length && p.code ? { ...p, lines: firstLines(from.lists, p.code, from.rule, p.rough).map((l) => ({ ...l, mark: { ...(p.mark ?? { by: txt(d.createdBy, 128), byName: txt(d.createdByName, 120), at: txt(d.createdAt, 30) }) } })) } : p));
     return readCase({
         needItems: arr(had.needItems).length ? had.needItems : d.needItems, proposals: ways, optionSet: had.optionSet, pick: had.pick, ratings: had.ratings,
         need: txt(had.need) || txt(d.problem), solution: txt(had.solution) || txt(d.proposal), outOfScope: had.outOfScope, afterwards: had.afterwards, technical: had.technical, optionReason: had.optionReason, method: core.method, sponsorUid: obj(d.sponsor).uid, managerUid: obj(d.owner).uid, start: core.start, finish: core.finish, contingencyPct: core.reservePct,

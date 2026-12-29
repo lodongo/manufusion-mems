@@ -5,6 +5,9 @@
  * Each has categories and entries with a code, a name, a description and settings. An organization can switch entries off
  * and add its own. Every amount here is an estimate for the proposal and its return, never an order or a budget.
  */
+import { EFFECT, analyse, annualOf, fromOld, readMark, readOppLine, type Effect, type Mark, type OppLine } from './opportunity';
+export { EFFECT, type Effect, type Mark, type OppLine };
+
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : {});
 const arr = (v: unknown): Obj[] => (Array.isArray(v) ? (v.filter((x) => x && typeof x === 'object') as Obj[]) : []);
@@ -34,8 +37,6 @@ export const ASPECT = { safety: 'Safety and health', duty: 'Legal duties and sta
 export type Aspect = keyof typeof ASPECT;
 export const RUN = { upkeep: 'Maintenance', energy: 'Energy and water', labour: 'People', other: 'Other costs' } as const;
 export type Run = keyof typeof RUN;
-export const EFFECT = { loses: 'We lose money', extra: 'It costs us more', saves: 'It will save money', earns: 'It will earn more', none: 'No money effect' } as const;
-export type Effect = keyof typeof EFFECT;
 export const PARTS: Record<string, string> = { DE1: 'Surveys and studies', DE2: 'Design and drawings', DE3: 'Permits and licences', DE4: 'Project supervision', SL1: 'Equipment', SL2: 'Project materials', SL3: 'Spare parts', SL4: 'Shipping and freight', SL5: 'Transport insurance', SL6: 'Customs and clearing', SL7: 'Local transport and unloading', SI1: 'Civil works and foundations', SI2: 'Utility connections', SI3: 'Installation', SI4: 'Automation and controls', SI5: 'IT and software', SI6: 'Safety and environment measures', SI7: 'Removal of old equipment', SH1: 'Testing and commissioning', SH2: 'Performance test', SH3: 'Training', SH4: 'Manuals and as-built drawings', SH5: 'Warranty and support' };
 export const SETS = { equipment: 'Equipment', upgrade: 'Upgrade', building: 'Building', software: 'Software', safety: 'Safety', study: 'Study', improve: 'Improvement', rent: 'Rent or service', none: 'None' } as const;
 /** The steps of a purchase, read from its own records. */
@@ -95,10 +96,10 @@ export const mustQuote = (r: QuoteRule | null, code: string, amount: number) => 
 
 // ----- Rows people fill in -----
 
-export interface NeedRow { id: string; category: string; code: string; name: string; description: string; qty: number; target: number | null; uomCategory: string; uom: string; unit: string; notes: string; effect: Effect | ''; how: 'amount' | 'qty'; /** Units a year, for an amount worked out. */ yearQty: number; price: number; cost: number; yearly: number; aspect: string; benefit: string; driver: string }
+export interface NeedRow { id: string; category: string; code: string; name: string; description: string; qty: number; target: number | null; uomCategory: string; uom: string; unit: string; notes: string; effect: Effect | ''; /** What is lost or gained, line by line. */ opp: OppLine[]; /** Worked out from the lines. */ yearly: number; aspect: string; benefit: string; driver: string; mark?: Mark }
 export interface QuoteRow { id: string; supplier: string; reference: string; price: number; currency: string; rate: number; amount: number; validUntil: string; leadDays: number; file: string; fileName: string; byName: string; /** Collected by Procurement or the team under this number. */ request: string }
-export interface ScopeLine { code: string; label: string; amount: number; note: string; repeat: boolean; /** Years a yearly cost runs. 0 is every year of use. */ years: number; /** Days a one-time line takes. */ days: number; expense: boolean; part: string; run: Run; quote: boolean; quotes: QuoteRow[]; /** The quote used, or middle for the middle price. Empty is an estimate. */ pick: string }
-export interface ProposalRow { id: string; option: string; category: string; code: string; name: string; description: string; asset: { code: string; name: string } | null; qty: number; uomCategory: string; uom: string; unit: string; notes: string; /** Rough amount in the idea, before the scope lines are known. */ rough: number; lines: ScopeLine[] }
+export interface ScopeLine { code: string; label: string; amount: number; note: string; repeat: boolean; /** Years a yearly cost runs. 0 is every year of use. */ years: number; /** Days a one-time line takes. */ days: number; expense: boolean; part: string; run: Run; quote: boolean; quotes: QuoteRow[]; /** The quote used, or middle for the middle price. Empty is an estimate. */ pick: string; mark?: Mark }
+export interface ProposalRow { id: string; option: string; category: string; code: string; name: string; description: string; asset: { code: string; name: string } | null; qty: number; uomCategory: string; uom: string; unit: string; notes: string; /** Rough amount in the idea, before the scope lines are known. */ rough: number; lines: ScopeLine[]; mark?: Mark }
 export interface OptionRow { key: string; name: string; /** How much of the money effect of the needs it takes away. */ solvesPct: number }
 export type Ratings = Partial<Record<Aspect, { before: number; after: number }>>;
 export const OPTION_KEYS = ['A', 'B', 'C', 'D', 'E'];
@@ -108,22 +109,20 @@ const uniq = <T extends { id: string }>(l: T[]) => { const seen = new Set<string
 
 export function readNeedItems(raw: unknown): NeedRow[] {
     return uniq(arr(raw).slice(0, 40).map((o, i): NeedRow => {
-        const effect = (txt(o.effect) in EFFECT ? txt(o.effect) : '') as NeedRow['effect'], how = o.how === 'qty' ? 'qty' : 'amount', yearQty = pos(o.yearQty), price = pos(o.price), cost = pos(o.cost);
-        // More output is worth its price less what it costs to make. Counting full sales would overstate the return.
-        const yearly = effect === 'none' || !effect ? 0 : how === 'qty' ? r2(yearQty * Math.max(0, price - (effect === 'earns' ? cost : 0))) : pos(o.yearly);
-        return { id: id(o.id, 'n', i), category: txt(o.category, 12), code: txt(o.code, 12), name: txt(o.name, 120), description: txt(o.description, 1000), qty: pos(o.qty), target: txt(o.target) === '' || !Number.isFinite(Number(o.target)) ? null : pos(o.target), ...unit(o), notes: txt(o.notes, 1000), effect, how, yearQty, price, cost, yearly, aspect: txt(o.aspect, 20), benefit: txt(o.benefit, 10), driver: txt(o.driver, 10) };
+        const said = (own(EFFECT, txt(o.effect)) ? txt(o.effect) : '') as NeedRow['effect'], opp = said === 'none' ? [] : uniq(Array.isArray(o.opp) ? arr(o.opp).slice(0, 40).map(readOppLine) : fromOld(o, txt(o.name, 120))), most = [...opp].sort((a, b) => annualOf(b).yearly - annualOf(a).yearly)[0], mark = readMark(o.mark);
+        return { id: id(o.id, 'n', i), category: txt(o.category, 12), code: txt(o.code, 12), name: txt(o.name, 120), description: txt(o.description, 1000), qty: pos(o.qty), target: txt(o.target) === '' || !Number.isFinite(Number(o.target)) ? null : pos(o.target), ...unit(o), notes: txt(o.notes, 1000), effect: most ? most.effect : said, opp, yearly: sum(opp.map((l) => annualOf(l).yearly)), aspect: txt(o.aspect, 20), benefit: txt(o.benefit, 10), driver: txt(o.driver, 10), ...(mark ? { mark } : {}) };
     }));
 }
 const middle = (l: number[]) => { const s = [...l].sort((a, b) => a - b); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : r2((s[s.length / 2 - 1] + s[s.length / 2]) / 2)) : 0; };
 function readLine(o: Obj): ScopeLine {
     const quotes = uniq(arr(o.quotes).slice(0, 12).map((q, i): QuoteRow => { const price = pos(q.price), rate = Number(q.rate) > 0 ? Number(q.rate) : 1; return { id: id(q.id, 'q', i), supplier: txt(q.supplier, 120), reference: txt(q.reference, 80), price, currency: txt(q.currency, 3).toUpperCase(), rate, amount: r2(price * rate), validUntil: /^\d{4}-\d{2}-\d{2}$/.test(txt(q.validUntil)) ? txt(q.validUntil) : '', leadDays: Math.round(pos(q.leadDays, 2000)), file: txt(q.file, 40), fileName: txt(q.fileName, 140), byName: txt(q.byName, 120), request: txt(q.request, 20) }; }).filter((q) => q.price > 0));
-    const used = quotes.find((q) => q.id === txt(o.pick)), pick = used ? used.id : txt(o.pick) === 'middle' && quotes.length > 1 ? 'middle' : '', repeat = o.repeat === true;
-    return { code: txt(o.code, 16), label: txt(o.label, 120), amount: used ? used.amount : pick ? middle(quotes.map((q) => q.amount)) : pos(o.amount), note: txt(o.note, 600), repeat, years: repeat ? Math.round(pos(o.years, 60)) : 0, days: repeat ? 0 : Math.round(pos(o.days, 3650)), expense: repeat || o.expense === true, part: own(PARTS, txt(o.part)) ? txt(o.part) : 'SL2', run: (own(RUN, txt(o.run)) ? txt(o.run) : 'other') as Run, quote: o.quote === true, quotes, pick };
+    const mark = readMark(o.mark), used = quotes.find((q) => q.id === txt(o.pick)), pick = used ? used.id : txt(o.pick) === 'middle' && quotes.length > 1 ? 'middle' : '', repeat = o.repeat === true;
+    return { code: txt(o.code, 16), label: txt(o.label, 120), amount: used ? used.amount : pick ? middle(quotes.map((q) => q.amount)) : pos(o.amount), note: txt(o.note, 600), repeat, years: repeat ? Math.round(pos(o.years, 60)) : 0, days: repeat ? 0 : Math.round(pos(o.days, 3650)), expense: repeat || o.expense === true, part: own(PARTS, txt(o.part)) ? txt(o.part) : 'SL2', run: (own(RUN, txt(o.run)) ? txt(o.run) : 'other') as Run, quote: o.quote === true, quotes, pick, ...(mark ? { mark } : {}) };
 }
 export function readProposals(raw: unknown): ProposalRow[] {
     return uniq(arr(raw).slice(0, 20).map((o, i): ProposalRow => {
-        const seen = new Set<string>(), a = obj(o.asset), code = txt(a.code, 60);
-        return { id: id(o.id, 'p', i), option: OPTION_KEYS.includes(txt(o.option)) ? txt(o.option) : 'A', category: txt(o.category, 12), code: txt(o.code, 12), name: txt(o.name, 120), description: txt(o.description, 2000), asset: code ? { code, name: txt(a.name, 160) } : null, qty: pos(o.qty), ...unit(o), notes: txt(o.notes, 1000), rough: pos(o.rough), lines: arr(o.lines).slice(0, 80).map(readLine).filter((l) => l.code && !seen.has(l.code) && !!seen.add(l.code)) };
+        const seen = new Set<string>(), a = obj(o.asset), code = txt(a.code, 60), mark = readMark(o.mark);
+        return { id: id(o.id, 'p', i), option: OPTION_KEYS.includes(txt(o.option)) ? txt(o.option) : 'A', category: txt(o.category, 12), code: txt(o.code, 12), name: txt(o.name, 120), description: txt(o.description, 2000), asset: code ? { code, name: txt(a.name, 160) } : null, qty: pos(o.qty), ...unit(o), notes: txt(o.notes, 1000), rough: pos(o.rough), lines: arr(o.lines).slice(0, 80).map(readLine).filter((l) => l.code && !seen.has(l.code) && !!seen.add(l.code)), ...(mark ? { mark } : {}) };
     }));
 }
 /** The options that have a proposal, in order, with the names people gave them. */
@@ -188,8 +187,45 @@ export const benefitText = (n: NeedRow[], currency = '') => { const y = sum(n.ma
 export function itemGaps(needs: NeedRow[], proposals: ProposalRow[], full = false): string[] {
     const out: string[] = [];
     if (!needs.length) out.push('Add at least one problem or need.');
-    for (const n of needs) { if (!n.code) out.push(`${n.name || 'Need'}: choose the category and subcategory of the need.`); else if (n.description.length < 10) out.push(`${n.name}: describe the need, in at least 10 characters.`); if (!n.effect) out.push(`${n.name || 'Need'}: say what the need does to money.`); if (n.qty > 0 && !n.uom) out.push(`${n.name}: choose the unit of the need.`); if (full && n.effect && n.effect !== 'none' && !n.yearly) out.push(`${n.name}: estimate the money of this need a year.`); }
+    for (const n of needs) { if (!n.code) out.push(`${n.name || 'Need'}: choose the category and subcategory of the need.`); else if (n.description.length < 10) out.push(`${n.name}: describe the need, in at least 10 characters.`); if (!n.effect) out.push(`${n.name || 'Need'}: say what the need does to money.`); if (n.qty > 0 && !n.uom) out.push(`${n.name}: choose the unit of the need.`); if (full && n.effect && n.effect !== 'none' && !n.yearly) out.push(`${n.name}: add its losses or gains in the opportunity analysis.`); }
     if (!proposals.length) out.push('Add at least one proposal: what you propose.');
     for (const p of proposals) { if (!p.code) out.push(`${p.name || 'Proposal'}: choose the category and subcategory of what you propose.`); else if (p.description.length < 10) out.push(`${p.name}: describe what you propose, in at least 10 characters.`); if (p.qty > 0 && !p.uom) out.push(`${p.name}: choose the unit of what you propose.`); }
     return out;
+}
+
+/** What the needs cost today in a year, whatever the project takes away of it. */
+export const lossYear = (needs: NeedRow[]) => analyse(needs).lossFull;
+
+// ----- Who added and changed what -----
+
+export type ItemKindOf = 'need' | 'opportunity' | 'proposal' | 'cost';
+export interface ItemChange { kind: ItemKindOf; act: 'added' | 'changed' | 'removed'; id: string; name: string; /** The need or proposal it belongs to. */ of: string; from: number; to: number }
+export interface Who { by: string; byName: string; at: string }
+const KIND_WORD: Record<ItemKindOf, string> = { need: 'need', opportunity: 'opportunity', proposal: 'proposal', cost: 'cost item' };
+const amountText = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+export const changeText = (c: ItemChange) => `${KIND_WORD[c.kind]} ${c.act}: ${c.name}${c.from !== c.to ? `, ${c.act === 'changed' ? `${amountText(c.from)} to ` : ''}${amountText(c.act === 'removed' ? c.from : c.to)}` : ''}`;
+type Items = { needs: NeedRow[]; proposals: ProposalRow[] };
+/** Marks who added and who changed each row, and tells what changed. A mark that a browser sent is never believed. */
+export function track(was: Items, now: Items, who: Who): ItemChange[] {
+    const out: ItemChange[] = [], bare = (x: object, ...drop: string[]) => JSON.stringify(Object.entries(x).filter(([k]) => k !== 'mark' && !drop.includes(k)).sort(([a], [b]) => (a < b ? -1 : 1)));
+    const one = <T extends { mark?: Mark }>(kind: ItemKindOf, had: T[], has: T[], key: (x: T) => string, name: (x: T) => string, amount: (x: T) => number, of: string, ...drop: string[]) => {
+        for (const x of has) {
+            const old = had.find((y) => key(y) === key(x)); delete x.mark;
+            if (!old) { x.mark = { ...who }; out.push({ kind, act: 'added', id: key(x), name: name(x), of, from: 0, to: amount(x) }); continue; }
+            const same = bare(old, ...drop) === bare(x, ...drop); if (old.mark) x.mark = { ...old.mark };
+            if (!same) { x.mark = { ...(old.mark ?? { by: '', byName: '', at: '' }), edBy: who.by, edName: who.byName, edAt: who.at }; out.push({ kind, act: 'changed', id: key(x), name: name(x), of, from: amount(old), to: amount(x) }); }
+        }
+        for (const y of had) if (!has.some((x) => key(x) === key(y))) out.push({ kind, act: 'removed', id: key(y), name: name(y), of, from: amount(y), to: 0 });
+    };
+    one('need', was.needs, now.needs, (x) => x.id, (x) => x.name, () => 0, '', 'opp', 'yearly', 'effect');
+    for (const x of [...now.needs, ...was.needs.filter((y) => !now.needs.some((z) => z.id === y.id)).map((y) => ({ ...y, opp: [] }))]) one('opportunity', was.needs.find((y) => y.id === x.id)?.opp ?? [], x.opp, (l) => l.id, (l) => l.label, (l) => annualOf(l).yearly, x.name, 'days');
+    one('proposal', was.proposals, now.proposals, (x) => x.id, (x) => x.name, (x) => x.rough, '', 'lines');
+    for (const x of [...now.proposals, ...was.proposals.filter((y) => !now.proposals.some((z) => z.id === y.id)).map((y) => ({ ...y, lines: [] }))]) one('cost', was.proposals.find((y) => y.id === x.id)?.lines ?? [], x.lines, (l) => l.code, (l) => l.label, (l) => l.amount, x.name);
+    return out;
+}
+/** Rows from before the tracking that came with the idea belong to the person who raised it. */
+export function seedMarks(items: Items, idea: Items, maker: Who): void {
+    if (!maker.by) return;
+    for (const n of items.needs) { const i = idea.needs.find((x) => x.id === n.id); if (!i) continue; n.mark ??= { ...maker }; for (const l of n.opp) if (i.opp.some((x) => x.id === l.id)) l.mark ??= { ...maker }; }
+    for (const p of items.proposals) if (idea.proposals.some((x) => x.id === p.id)) p.mark ??= { ...maker };
 }

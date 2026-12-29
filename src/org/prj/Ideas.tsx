@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Building2, Check, Factory, Leaf, MonitorSmartphone, Package, Plus, ShieldCheck, Trash2, TrendingUp, Wrench } from 'lucide-react';
+import { Building2, Check, ChevronRight, Download, Factory, Leaf, MonitorSmartphone, Package, Plus, ShieldCheck, Trash2, TrendingUp, Wrench } from 'lucide-react';
 import { callBackend } from '../../lib/backend';
 import { navigate } from '../../lib/route';
-import { Alert, Field, SelectField, TextArea } from '../../components/ui';
+import { Alert, Field, SearchField, SelectField, TextArea } from '../../components/ui';
 import { Badge, Button, Spinner, Toggle, useLoad } from '../../admin/kit';
 import { Screen, Segmented, messageOf, useConfirm } from '../../components/screen';
-import RichTable, { type Column } from '../../components/RichTable';
+import { buildXlsx, downloadBlob, type Cell } from '../../lib/xlsx';
+import { scoreInk } from '../../shared/score';
 import { Facts, Section, todayIso } from '../PoExtras';
 import { money, useProjectMoney } from './moneyView';
 import { money as exact } from '../PoExtras';
@@ -19,7 +20,8 @@ import { CaseForm, CaseView } from './CaseEditor';
 import { Needs, Proposals, useLists } from './Items';
 import { RequestFiles } from './Files';
 import SetupHub from './SetupHub';
-import { roughOf, type NeedRow, type ProposalRow, type QuoteRule } from '../../shared/projectItems';
+import Opportunity from './Opportunity';
+import { changeText, readNeedItems, roughOf, type ItemChange, type NeedRow, type ProposalRow, type QuoteRule } from '../../shared/projectItems';
 import type { Room } from './MoneyPlan';
 import { useProjectHistory, type HistoryItem } from './ProjectHistory';
 import { ItemsPlanner, PurchasesView, blankLine, lineGaps, linesOut, type Bought, type PlanLine } from '../InvestmentBuying';
@@ -30,15 +32,15 @@ import { FULL_RISKS, GROUPS, IDEA_STATUS, RISKS, SIZE_LABEL, SIZE_NOTE, STEPS, T
 const API = '/api/org/prj/ideas', BASE = 'organization_home/prj_ideas';
 const call = <T,>(path: string, body: Record<string, unknown> = {}) => callBackend<T>(`${API}/${path}`, body);
 export interface Ref { rules: IdeaRules; version: number; byName: string; at: string; settingsHistory?: HistoryItem[]; currency: string; thisYear: number; myUid: string; testMode: boolean; discountRatePct: number; can: { setup: boolean; committee: boolean; lead?: boolean }; nodes: HNode[]; users: Array<{ id: string; name: string }>; finance: FinanceRules; units: Array<{ code: string; name: string; units: Array<{ code: string; label: string; symbol: string }> }>; levels: Array<{ id: string; name: string; level: string }>; positions: Array<{ code: string; title: string }> }
-interface Row { id: string; title: string; status: IdeaStatus; statusLabel: string; size: Size; unit: string; estimate: number; currency: string; year: number; score: number | null; scores: number; byName: string; createdAt: string; updatedAt: string; owner: string; projectId: string; assets: boolean; risks: string[]; test: boolean; mine: boolean; turn: boolean }
+interface Row { id: string; title: string; status: IdeaStatus; statusLabel: string; size: Size; unit: string; estimate: number; currency: string; year: number; score: number | null; scores: number; byName: string; createdAt: string; updatedAt: string; owner: string; projectId: string; assets: boolean; risks: string[]; test: boolean; mine: boolean; turn: boolean; /** Who or what it waits for. */ waits: string }
 type Turn = 'head' | 'score' | 'chair' | 'lead' | 'core' | 'certify' | 'plan' | 'pick' | 'answer' | 'judge' | 'case' | 'technical' | 'finance' | 'approve' | null;
 interface Step { level: string; positionTitle: string; status: string; byName: string; at: string }
-interface Approval { amount: number; steps: Step[]; finance: { byName: string; note: string; line: string; inBudget: boolean; at?: string } }
+interface Approval { amount: number; steps: Step[]; finance: { byName: string; note: string; /** Older reviews named a budget line. */ line?: string; at?: string } }
 export interface Detail {
-    idea: { id: string; title: string; status: IdeaStatus; nodeId: string; nodeCode: string; nodeName: string; problem: string; proposal: string; benefit: string; estimate: number; year: number; risks: string[]; assets: boolean; kind?: string; replaces?: string[]; needItems?: NeedRow[]; proposals?: ProposalRow[]; changed?: { from: number; to: number; after: string[] } | null; returned?: { byName: string } | null; sponsor?: { uid: string; name: string }; early?: { status: string; amount: number; ref: string; why: string; requirementId?: string; problem?: string } | null; createdByName: string; returnReason?: string; projectId?: string; quorum?: number; scoreCount: number; scores: Array<{ name: string; at: string; marks: Record<string, number>; note: string; pct: number }>;
+    idea: { id: string; title: string; status: IdeaStatus; nodeId: string; nodeCode: string; nodeName: string; problem: string; proposal: string; benefit: string; estimate: number; year: number; risks: string[]; assets: boolean; kind?: string; replaces?: string[]; needItems?: NeedRow[]; proposals?: ProposalRow[]; changed?: { from: number; to: number; after: string[] } | null; returned?: { byName: string } | null; sponsor?: { uid: string; name: string }; early?: { status: string; amount: number; ref: string; why: string; requirementId?: string; problem?: string } | null; createdBy?: string; itemLog?: Array<ItemChange & { at: string; byName: string }>; createdByName: string; returnReason?: string; projectId?: string; quorum?: number; scoreCount: number; scores: Array<{ name: string; at: string; marks: Record<string, number>; note: string; pct: number }>;
         head?: { title: string; byName?: string; note?: string }; owner?: { uid: string; name: string }; chair?: { byName: string; score: number; note: string }; technicalReview?: { byName: string; note: string } | null; approval?: Approval | null; pastApprovals?: Array<Approval & { archivedAt: string; archivedByName: string; reason: string }>; revision?: { target: string; reason: string; caseNeedsSave: boolean } | null;
         study?: { status: string; amount: number; why: string; requirementId?: string; problem?: string; returnReason?: string; steps: Step[]; lines: Array<{ requirement: string; budget: number }> }; history: Array<{ at: string; byName: string; action: string; note: string; override?: boolean }> };
-    score: number | null; criteria: Criterion[]; myScore: Record<string, number>; case: Case | null; people: People | null; quotes: Array<{ id: string; status: string }>; cost: Cost | null; room: Room | null; budget: CaseBudget | null; gaps: string[]; size: Size; options: Array<{ cost: number; npv: number; payback: number | null }>; turn: Turn; override: boolean; why: string; studyTurn: boolean; bought: Bought | null; can: { edit: boolean; withdraw: boolean; cancel: boolean; study: boolean; reappoint: boolean; sponsor: boolean; revisit: { committee: boolean; people: boolean; settings: boolean }; reviseScore: boolean }; currency: string; test: boolean; quoteRule: QuoteRule | null;
+    fund: { mine: boolean; why: string; ask: string }; score: number | null; criteria: Criterion[]; myScore: Record<string, number>; case: Case | null; people: People | null; quotes: Array<{ id: string; status: string }>; cost: Cost | null; room: Room | null; budget: CaseBudget | null; gaps: string[]; size: Size; options: Array<{ cost: number; npv: number; payback: number | null }>; turn: Turn; override: boolean; why: string; studyTurn: boolean; bought: Bought | null; can: { edit: boolean; withdraw: boolean; cancel: boolean; study: boolean; reappoint: boolean; sponsor: boolean; revisit: { committee: boolean; people: boolean; settings: boolean }; reviseScore: boolean }; currency: string; test: boolean; quoteRule: QuoteRule | null;
 }
 const Status = ({ s }: { s: IdeaStatus }) => <Badge tone={IDEA_STATUS[s]?.[1] ?? 'muted'}>{IDEA_STATUS[s]?.[0] ?? s}</Badge>;
 const day = (iso: string) => (iso ? new Date(iso).toLocaleDateString() : '');
@@ -55,24 +57,39 @@ export default function Ideas({ id }: { id?: string }) {
 
 // ----- The list -----
 
-const COLS: Array<Column<Row>> = [
-    { key: 'title', label: 'Idea', value: (r) => r.title, render: (r) => <span className='font-semibold text-ink'>{r.title}</span> },
-    { key: 'status', label: 'Stands at', value: (r) => r.statusLabel, render: (r) => <span className='flex items-center gap-1'><Status s={r.status} />{r.test && <Badge>Test</Badge>}</span> },
-    { key: 'score', label: 'Score %', type: 'number', value: (r) => r.score }, { key: 'estimate', label: 'Cost', type: 'number', value: (r) => r.estimate, render: (r) => money(r.estimate, r.currency) },
-    { key: 'size', label: 'Size', value: (r) => SIZE_LABEL[r.size] ?? '' }, { key: 'unit', label: 'Cost center', value: (r) => r.unit }, { key: 'year', label: 'Year', value: (r) => String(r.year) }, { key: 'by', label: 'Raised by', value: (r) => r.byName }, { key: 'owner', label: 'Project manager', value: (r) => r.owner },
-    { key: 'risks', label: 'Risks', value: (r) => r.risks.map((x) => RISKS[x as keyof typeof RISKS] ?? x).join(', '), hidden: true }, { key: 'created', label: 'Raised on', type: 'date', value: (r) => r.createdAt.slice(0, 10), hidden: true }, { key: 'id', label: 'Number', value: (r) => r.id }, { key: 'project', label: 'Project', value: (r) => r.projectId, hidden: true },
-];
 type View = 'turn' | 'open' | 'done' | 'mine';
 function List({ r }: { r: Ref }) {
     const { data, error, loading } = useLoad(() => call<{ ideas: Row[] }>('list'), []), [view, setView] = useState<View | ''>(''), seen = useProjectMoney(data?.ideas[0]?.currency ?? '');
     const all = data?.ideas ?? [], done = ['approved', 'rejected', 'cancelled'], by: Record<View, Row[]> = { turn: all.filter((x) => x.turn), open: all.filter((x) => !done.includes(x.status) && x.status !== 'draft').sort((a, b) => (b.score ?? -1) - (a.score ?? -1)), done: all.filter((x) => done.includes(x.status)), mine: all.filter((x) => x.mine) };
     const shown = view || (by.turn.length ? 'turn' : 'open');
     return (
-        <Screen title='Project ideas' bodyFlush actions={<div className='flex gap-2'>{seen.button}{r.can.lead && <Button variant='secondary' onClick={() => navigate(`${BASE}/quotes`)}>Quote rules</Button>}<Button onClick={() => navigate(`${BASE}/new`)}><Plus className='h-4 w-4' /> New idea</Button></div>}
+        <Screen title='Project ideas' actions={<div className='flex gap-2'>{seen.button}{r.can.lead && <Button variant='secondary' onClick={() => navigate(`${BASE}/quotes`)}>Quote rules</Button>}<Button onClick={() => navigate(`${BASE}/new`)}><Plus className='h-4 w-4' /> New idea</Button></div>}
             toolbar={<Segmented label='Ideas shown' value={shown} onChange={setView} options={[{ value: 'turn', label: 'Waits for me', count: by.turn.length }, { value: 'open', label: 'In progress', count: by.open.length }, { value: 'mine', label: 'Mine', count: by.mine.length }, { value: 'done', label: 'Decided', count: by.done.length }]} />}>
-            {error ? <Alert tone='error'>{error}</Alert> : loading && !data ? <Spinner /> : <RichTable id='prj-ideas' tabKey={shown} title='Project ideas' fileName='project-ideas' columns={COLS} rows={by[shown]} rowKey={(x) => x.id} height='h-full' onRowClick={(x) => navigate(`${BASE}/${x.id}`)} empty={shown === 'turn' ? 'Nothing waits for you.' : 'No idea here yet.'} />}
+            {error ? <Alert tone='error'>{error}</Alert> : loading && !data ? <Spinner /> : <IdeaRows key={shown} rows={by[shown]} pass={r.rules.passMark} empty={shown === 'turn' ? 'Nothing waits for you.' : 'No idea here yet.'} />}
         </Screen>
     );
+}
+
+type Order = 'new' | 'score' | 'cost' | 'name';
+const ORDER: Record<Order, [string, (a: Row, b: Row) => number]> = { new: ['Latest change', (a, b) => b.updatedAt.localeCompare(a.updatedAt)], score: ['Highest score', (a, b) => (b.score ?? -1) - (a.score ?? -1)], cost: ['Highest cost', (a, b) => b.estimate - a.estimate], name: ['Name', (a, b) => a.title.localeCompare(b.title)] };
+/** Each idea with what a decision needs: where it stands, who has it, what it costs and how it scored. */
+function IdeaRows({ rows, pass, empty }: { rows: Row[]; pass: number; empty: string }) {
+    const [find, setFind] = useState(''), [order, setOrder] = useState<Order>('new'), [more, setMore] = useState(50), word = find.trim().toLowerCase(), risksOf = (x: Row) => x.risks.map((k) => RISKS[k as keyof typeof RISKS] ?? k).join(', ');
+    const list = rows.filter((x) => !word || [x.id, x.title, x.statusLabel, x.unit, x.byName, x.owner, x.projectId, String(x.year), SIZE_LABEL[x.size]].join(' ').toLowerCase().includes(word)).sort(ORDER[order][1]), stage = (s: IdeaStatus) => STEPS.findIndex((x) => x.at.includes(s));
+    const excel = () => downloadBlob(buildXlsx('Project ideas', ['Number', 'Idea', 'Stands at', 'Waits for', 'Score %', 'Cost', 'Currency', 'Size', 'Cost center', 'Year', 'Raised by', 'Raised on', 'Project manager', 'Risks', 'Project'], list.map((x): Cell[] => [x.id, x.title, x.statusLabel, x.waits, x.score, x.estimate, x.currency, SIZE_LABEL[x.size] ?? '', x.unit, x.year, x.byName, x.createdAt.slice(0, 10), x.owner, risksOf(x), x.projectId])), 'MEMS_project_ideas.xlsx');
+    if (!rows.length) return <p className='rounded-xl border border-line p-4 text-sm text-soft'>{empty}</p>;
+    return <div className='space-y-2'>
+        <div className='flex items-end gap-2'><div className='min-w-0 flex-1'><SearchField label='Search an idea' placeholder='Name, number, person or cost center' value={find} onChange={(e) => { setFind(e.target.value); setMore(50); }} /></div><button type='button' aria-label='Download Excel' disabled={!list.length} onClick={excel} className='flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line text-soft active:bg-panel disabled:opacity-50'><Download aria-hidden className='h-5 w-5' /></button></div>
+        {rows.length > 1 && <Segmented label='Order' value={order} onChange={setOrder} options={(Object.keys(ORDER) as Order[]).map((k) => ({ value: k, label: ORDER[k][0] }))} />}
+        {list.length ? <ul className='divide-y divide-line overflow-hidden rounded-2xl border border-line bg-panel'>{list.slice(0, more).map((x) => { const at = stage(x.status); return <li key={x.id}><button type='button' onClick={() => navigate(`${BASE}/${x.id}`)} className='flex w-full items-center gap-2 px-3 py-3 text-left active:bg-page'><span className='min-w-0 flex-1 space-y-1.5'>
+            <span className='flex flex-wrap items-center gap-x-2 gap-y-1'><span className='min-w-0 break-words text-sm font-semibold text-ink'>{x.title}</span><Status s={x.status} />{x.test && <Badge>Test</Badge>}{x.turn && <Badge tone='warn'>Your turn</Badge>}</span>
+            <span className='block break-words text-xs text-soft'>{[x.projectId || x.id, x.unit, String(x.year)].filter(Boolean).join(', ')}</span>
+            {at >= 0 && <span className='flex gap-0.5' role='img' aria-label={`Step ${at + 1} of ${STEPS.length}: ${STEPS[at].label}`}>{STEPS.map((s, i) => <span key={s.label} className={`h-1.5 flex-1 rounded-full ${i <= at ? 'bg-brand' : 'bg-line'}`} />)}</span>}
+            <span className='flex flex-wrap justify-between gap-x-3 text-xs text-soft'><span className='font-semibold tabular-nums text-ink'>{x.estimate ? money(x.estimate, x.currency) : 'Cost not known'}</span><span>{SIZE_LABEL[x.size] ?? ''} project</span>{x.score !== null && <span className='font-semibold tabular-nums' style={{ color: scoreInk(x.score >= pass ? 50 + ((x.score - pass) / Math.max(1, 100 - pass)) * 50 : (x.score / Math.max(1, pass)) * 50) }}>Score {x.score}%</span>}</span>
+            <span className='block break-words text-xs text-soft'>{[`Raised by ${x.byName}, ${day(x.createdAt)}`, x.owner ? `project manager ${x.owner}` : ''].filter(Boolean).join('; ')}</span>
+            {x.waits && <span className='block break-words text-xs text-ink'>{x.waits}</span>}</span><ChevronRight aria-hidden className='h-5 w-5 shrink-0 text-muted' /></button></li>; })}</ul> : <p className='rounded-xl border border-line p-4 text-sm text-soft'>Nothing found.</p>}
+        {list.length > more && <button type='button' onClick={() => setMore(more + 50)} className='min-h-11 w-full rounded-xl border border-line text-sm font-semibold text-ink'>Show more ({list.length - more})</button>}
+    </div>;
 }
 
 // ----- The idea -----
@@ -82,7 +99,7 @@ type Step4 = 0 | 1 | 2 | 3;
 const STEP_TITLES = ['What kind of project is it?', 'Needs and proposals', 'Where and when', 'Look it over'];
 /** Four short steps. Choosing a kind fills in what is usual, and the last step shows the way ahead. */
 function IdeaForm({ r, d, onClose }: { r: Ref; d?: Detail['idea']; onClose?: (done?: string) => void }) {
-    const [f, setF] = useState({ kind: d?.kind ?? '', title: d?.title ?? '', nodeId: d?.nodeId ?? '', needItems: d?.needItems ?? [] as NeedRow[], proposals: d?.proposals ?? [] as ProposalRow[], year: String(d?.year ?? r.thisYear), risks: d?.risks ?? [], assets: d?.assets ?? false, replaces: d?.replaces ?? [] as string[] }), [step, setStep] = useState<Step4>(d ? 1 : 0);
+    const [f, setF] = useState({ kind: d?.kind ?? '', title: d?.title ?? '', nodeId: d?.nodeId ?? '', needItems: readNeedItems(d?.needItems), proposals: d?.proposals ?? [] as ProposalRow[], year: String(d?.year ?? r.thisYear), risks: d?.risks ?? [], assets: d?.assets ?? false, replaces: d?.replaces ?? [] as string[] }), [step, setStep] = useState<Step4>(d ? 1 : 0);
     const [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), [tried, setTried] = useState(false), loaded = useLists(), rough = roughOf(f.proposals), all = ideaGaps(f, r.thisYear), size = rough ? sizeOf(rough, f.risks, r.rules) : null, kind = kindOf(f.kind), only = (re: RegExp) => all.filter((g) => re.test(g)), gaps = [[], all.filter((g) => !/cost center|Choose the year|replaced/.test(g)), only(/cost center|Choose the year|replaced/), all][step], body = useRef<HTMLDivElement>(null);
     const go = (n: Step4) => { setTried(false); setStep(n); body.current?.scrollIntoView({ block: 'start' }); }, next = () => { setTried(true); if (!gaps.length) go(Math.min(3, step + 1) as Step4); }, put = (p: Partial<typeof f>) => setF({ ...f, ...p });
     const save = async () => {
@@ -105,7 +122,7 @@ function IdeaForm({ r, d, onClose }: { r: Ref; d?: Detail['idea']; onClose?: (do
             {step === 1 && loaded.data && <><Section title={kind?.label ?? 'The idea'} right={<Button variant='secondary' onClick={() => go(0)}>Kind</Button>}>
                 <Field label='Name *' value={f.title} maxLength={120} onChange={(e) => put({ title: e.target.value })} />
             </Section>
-            <Needs r={r} lists={loaded.data.lists} value={f.needItems} onChange={needs} /><Proposals r={r} lists={loaded.data.lists} value={f.proposals} onChange={(proposals) => put({ proposals })} /></>}
+            <Needs r={r} lists={loaded.data.lists} value={f.needItems} onChange={needs} />{f.needItems.length > 0 && <Opportunity r={r} value={f.needItems} title='Losses and gains' optional onChange={(needItems) => put({ needItems })} />}<Proposals r={r} lists={loaded.data.lists} value={f.proposals} onChange={(proposals) => put({ proposals })} /></>}
             {step === 2 && <>
                 <Section title='Where and when'>
                     <CostCenterPicker nodes={r.nodes} value={f.nodeId} onChange={(nodeId) => put({ nodeId })} label='Cost center *' />
@@ -119,8 +136,8 @@ function IdeaForm({ r, d, onClose }: { r: Ref; d?: Detail['idea']; onClose?: (do
             </>}
             {step === 3 && <>
                 <Section title={f.title || 'No name yet'} right={<Button variant='secondary' onClick={() => go(1)}>Change</Button>}>                    <Facts rows={[['Cost center', (() => { const n = r.nodes.find((x) => x.id === f.nodeId); return n ? `${n.code} ${n.name}` : ''; })()], ['Rough cost', rough ? `${money(rough, r.currency)}, estimate` : 'Not known yet'], ['Year', f.year], ['At stake', f.risks.map((k) => RISKS[k as keyof typeof RISKS]).join(', ') || 'Nothing named']]} /></Section>
-                {loaded.data && <><Needs r={r} lists={loaded.data.lists} value={f.needItems} /><Proposals r={r} lists={loaded.data.lists} value={f.proposals} /></>}
-                {size && <Section title='The way ahead' right={<Badge tone='brand'>{SIZE_LABEL[size]} project</Badge>}><ol className='space-y-2'>{[['Department head', 'Confirms that it is needed'], ['Committee', `${r.rules.quorum} members score it`], ['People and settings', 'Manager, sponsor and team are named and accept'], ['Business case', SIZE_NOTE[size]], ['Budget', 'Money is allocated from the yearly budget'], ['Active project', `Runs in ${METHODS[suggestMethod(f.kind, size)].label.toLowerCase()}`]].map(([t, x], i) => <li key={t} className='flex items-start gap-3'><span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-semibold text-ink'>{i + 1}</span><span className='text-sm'><span className='block font-semibold text-ink'>{t}</span><span className='block text-xs text-soft'>{x}</span></span></li>)}</ol>{f.risks.some((x) => FULL_RISKS.includes(x)) && <p className='text-xs text-soft'>Safety and legal matters always take the full path.</p>}</Section>}
+                {loaded.data && <><Needs r={r} lists={loaded.data.lists} value={f.needItems} />{f.needItems.some((n) => n.opp?.length) && <Opportunity r={r} value={f.needItems} />}<Proposals r={r} lists={loaded.data.lists} value={f.proposals} /></>}
+                {size && <Section title='The way ahead' right={<Badge tone='brand'>{SIZE_LABEL[size]} project</Badge>}><ol className='space-y-2'>{[['Department head', 'Confirms that it is needed'], ['Committee', `${r.rules.quorum} members score it`], ['People and settings', 'Manager, sponsor and team are named and accept'], ['Business case', SIZE_NOTE[size]], ['Budget', 'The project manager requests it from the yearly budget'], ['Active project', `Runs in ${METHODS[suggestMethod(f.kind, size)].label.toLowerCase()}`]].map(([t, x], i) => <li key={t} className='flex items-start gap-3'><span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-semibold text-ink'>{i + 1}</span><span className='text-sm'><span className='block font-semibold text-ink'>{t}</span><span className='block text-xs text-soft'>{x}</span></span></li>)}</ol>{f.risks.some((x) => FULL_RISKS.includes(x)) && <p className='text-xs text-soft'>Safety and legal matters always take the full path.</p>}</Section>}
             </>}
         </Screen>
     );
@@ -138,15 +155,15 @@ const Text = ({ label, children }: { label: string; children?: ReactNode }) => (
 
 function approvalHistory(a: Approval | null | undefined, label: string): HistoryItem[] {
     if (!a) return [];
-    return [...(a.finance ? [{ action: `${label}: finance, budget line ${a.finance.line}`, byName: a.finance.byName, at: a.finance.at, note: a.finance.note }] : []), ...(a.steps ?? []).map((s) => ({ action: `${label}: ${s.positionTitle} — ${s.status === 'approved' ? 'approved' : 'waiting'}`, byName: s.byName, at: s.at }))];
+    return [...(a.finance ? [{ action: `${label}: finance${a.finance.line ? `, budget line ${a.finance.line}` : ''}`, byName: a.finance.byName, at: a.finance.at, note: a.finance.note }] : []), ...(a.steps ?? []).map((s) => ({ action: `${label}: ${s.positionTitle} — ${s.status === 'approved' ? 'approved' : 'waiting'}`, byName: s.byName, at: s.at }))];
 }
 
 function IdeaPage({ id, r }: { id: string; r: Ref }) {
     const { data: d, error, loading, reload } = useLoad(() => call<Detail>('get', { id }), [id]), loaded = useLists(), confirm = useConfirm(), [mode, setMode] = useState<'' | 'edit' | 'case' | 'study' | 'core' | 'plan' | 'pick'>(''), [notice, setNotice] = useState(''), [editScore, setEditScore] = useState(false), seen = useProjectMoney(mode === 'case' || mode === 'edit' || mode === 'study' ? '' : d?.currency ?? '');
-    useProjectHistory(d ? `${d.idea.id} · ${d.idea.title}` : '', d ? [...approvalHistory(d.idea.approval, 'Approval'), ...(d.idea.pastApprovals ?? []).slice().reverse().flatMap((a) => [{ action: 'Earlier approval returned for revision', byName: a.archivedByName, at: a.archivedAt, note: a.reason }, ...approvalHistory(a, 'Earlier approval')]), ...d.idea.history] : undefined);
+    useProjectHistory(d ? `${d.idea.id} · ${d.idea.title}` : '', d ? [...approvalHistory(d.idea.approval, 'Approval'), ...(d.idea.pastApprovals ?? []).slice().reverse().flatMap((a) => [{ action: 'Earlier approval returned for revision', byName: a.archivedByName, at: a.archivedAt, note: a.reason }, ...approvalHistory(a, 'Earlier approval')]), ...[...d.idea.history, ...(d.idea.itemLog ?? []).map((c) => ({ at: c.at, byName: c.byName, action: changeText(c), note: c.of }))].sort((a, b) => b.at.localeCompare(a.at))] : undefined);
     if (loading && !d) return <Spinner />;
     if (error || !d) return <Screen title='Project idea' onBack={() => navigate(BASE)}><Alert tone='error'>{error || 'Not found.'}</Alert></Screen>;
-    const x = d.idea, done = (m: string) => { setMode(''); setNotice(m); reload(); };
+    const x = { ...d.idea, needItems: d.idea.needItems && readNeedItems(d.idea.needItems) }, done = (m: string) => { setMode(''); setNotice(m); reload(); };
     if (mode === 'edit') return <IdeaForm r={r} d={x} onClose={(m) => (m ? done(m) : setMode(''))} />;
     if (mode === 'case' && d.case) return <CaseForm r={r} d={d} onClose={(m) => (m ? done(m) : setMode(''))} />;
     const back2 = (m?: string) => (m ? done(m) : setMode(''));
@@ -166,7 +183,7 @@ function IdeaPage({ id, r }: { id: string; r: Ref }) {
             <Path status={x.status} />
             <div className='flex flex-wrap items-center gap-2'><Status s={x.status} /><Badge>{SIZE_LABEL[d.size] ?? ''} project</Badge>{d.score !== null && <Badge>Score {d.score}%</Badge>}{d.test && <Badge tone='warn'>Test</Badge>}{d.why && <span className='text-xs text-soft'>{d.why}</span>}</div>
             {d.override && <p className='text-xs text-soft'>You take this step alone because this is a test. It is recorded.</p>}
-            {x.revision && <Alert tone='info'>Returned to {x.revision.target}: {x.revision.reason}. {d.case ? 'Review and save the business case before sending it for review again.' : 'Complete the reopened step to continue.'}</Alert>}
+            {x.revision && (x.status === 'case' ? x.revision.caseNeedsSave : !['case_team', 'case_technical', 'case_finance', 'approval', 'funding'].includes(x.status)) && <Alert tone='info'>Returned to {x.revision.target}: {x.revision.reason}. {d.case ? 'Review and save the business case before sending it for review again.' : 'Complete the reopened step to continue.'}</Alert>}
             {Object.values(d.can.revisit ?? {}).some(Boolean) && <Section title='Return to edit'><div className='flex flex-wrap gap-2'>{(['committee', 'people', 'settings'] as const).filter((key) => d.can.revisit[key]).map((key) => <Button key={key} variant='secondary' onClick={() => ask(`Return to ${key}`, 'revisit', { body: { target: key }, reason: 'Reason for the change', confirm: 'The earlier step should be reopened.', message: 'The business case is kept. If it was sent or approved, it will need review and approval again. Older budget requests must be withdrawn and made again.', done: `Returned to ${key}.` })}>Edit {key}</Button>)}</div></Section>}
 
             {x.status === 'draft' && d.can.edit && <div className='flex flex-wrap gap-2'><Button className='flex-1' onClick={() => ask('Send', 'submit', { confirm: 'The idea is described as well as I can now.', message: 'It goes to the head of your department.', done: 'Sent to the department head.' })}>Send to department head</Button><Button variant='secondary' onClick={() => setMode('edit')}>Change</Button></div>}
@@ -183,9 +200,9 @@ function IdeaPage({ id, r }: { id: string; r: Ref }) {
                 {!x.early && <Button variant='secondary' onClick={() => navigate(`organization_home/prj_budget/ask-early-${id}`)}>Ask for early work</Button>}
             </Turnbox>}
             {d.turn === 'technical' && <Turnbox title='Is it technically sound?'><Button className='flex-1' onClick={() => ask('Pass the review', 'technical_ok', { reason: 'Your conclusion', confirm: 'I checked the technical assessment.', done: 'Finance reviews it next.' })}>Pass</Button>{back('technical_return', x.owner?.name ?? '')}</Turnbox>}
-            {d.turn === 'finance' && <Finance onPass={(body) => ask('Pass the review', 'finance_ok', { body, reason: 'Your review: funding, capital or expense', confirm: 'I checked the costs, the funding and the accounting treatment.', done: 'It goes to the approvers.' })} back={back('finance_return', x.owner?.name ?? '')} />}
-            {d.turn === 'approve' && <Turnbox title={`Approve ${money(x.approval?.amount, d.currency)}?`}><Button className='flex-1' onClick={() => confirm.ask({ title: 'Approve the budget', message: `${x.title}, ${exact(x.approval?.amount, d.currency)}. Its budget is allocated next.`, confirmLabel: 'Approve', acknowledge: 'I reviewed the business case and its budget.' }, async () => { const y = await act('approve', { confirm: true }); done(y.funding ? 'Approved. It opens once its budget is allocated.' : 'Approved at your level.'); })}>Approve</Button>{back('return', x.owner?.name ?? '')}{no}</Turnbox>}
-            {x.status === 'funding' && <Turnbox title='Approved. Next is its budget'><Button className='flex-1' onClick={() => navigate(`organization_home/prj_budget/ask-allocation-${id}`)}>Ask for the budget</Button></Turnbox>}
+            {d.turn === 'finance' && <Turnbox title='Finance review'><Button className='flex-1' onClick={() => ask('Pass the review', 'finance_ok', { reason: 'Your review: funding, capital or expense', confirm: 'I checked the costs, the funding and the accounting treatment.', done: 'It goes to the approvers.' })}>Pass</Button>{back('finance_return', x.owner?.name ?? '')}</Turnbox>}
+            {d.turn === 'approve' && <Turnbox title={`Approve ${money(x.approval?.amount, d.currency)}?`}><Button className='flex-1' onClick={() => confirm.ask({ title: 'Approve the budget', message: `${x.title}, ${exact(x.approval?.amount, d.currency)}. The project manager requests its budget next.`, confirmLabel: 'Approve', acknowledge: 'I reviewed the business case and its budget.' }, async () => { const y = await act('approve', { confirm: true }); done(y.funding ? 'Approved. The project manager requests its budget next.' : 'Approved at your level.'); })}>Approve</Button>{back('return', x.owner?.name ?? '')}{no}</Turnbox>}
+            {x.status === 'funding' && <Turnbox title='Approved. The budget is the last step'>{d.fund.why && <p className='w-full text-sm text-soft'>{d.fund.why}</p>}{d.fund.ask ? <Button className='flex-1' variant={d.fund.mine ? 'primary' : 'secondary'} onClick={() => navigate(`organization_home/prj_budget/${d.fund.ask}`)}>Open the request</Button> : d.fund.mine && <><p className='w-full text-sm text-soft'>Request all of {money(d.budget?.total, d.currency)}, or a percentage of it. The project opens once the request is approved.</p><Button className='flex-1' onClick={() => navigate(`organization_home/prj_budget/ask-allocation-${id}`)}>Request budget</Button></>}</Turnbox>}
             {x.status === 'approved' && x.projectId && <Turnbox title='This idea is an active project'><Button className='flex-1' onClick={() => void call('open-project', { id }).then(() => navigate(`organization_home/prj_projects/${x.projectId}`)).catch((e) => setNotice(messageOf(e)))}>Open {x.projectId}</Button></Turnbox>}
 
             {x.study && <Study d={d} id={id} onDone={done} />}
@@ -193,7 +210,7 @@ function IdeaPage({ id, r }: { id: string; r: Ref }) {
             {d.case && d.budget && d.budget.works > 0 && <CaseView r={r} d={d} />}
             {d.turn === 'judge' && <PeopleTurn r={r} d={d} done={done} onOpen={setMode} />}
             <PeopleView r={r} d={d} done={done} />
-            {x.needItems?.length && !(d.case && d.budget && d.budget.works > 0) && loaded.data ? <><Needs r={r} lists={loaded.data.lists} value={x.needItems} /><Proposals r={r} lists={loaded.data.lists} value={x.proposals ?? []} /></> : null}
+            {x.needItems?.length && !(d.case && d.budget && d.budget.works > 0) && loaded.data ? <><Needs r={r} lists={loaded.data.lists} value={x.needItems} />{x.needItems.some((n) => n.opp?.length) && <Opportunity r={r} value={x.needItems} />}<Proposals r={r} lists={loaded.data.lists} value={x.proposals ?? []} /></> : null}
             <RequestFiles owner={id} />
             <Section title='The idea'>{!x.needItems?.length && <><Text label='Problem or need'>{x.problem}</Text><Text label='Proposal'>{x.proposal}</Text><Text label='What it brings'>{x.benefit}</Text></>}
                 <Facts rows={[['Rough cost', money(x.estimate, d.currency)], ['Year', String(x.year)], ['New assets', x.assets ? 'Yes' : 'No'], ['At stake', x.risks.map((k) => RISKS[k as keyof typeof RISKS]).join(', ') || 'Nothing named'], ['Raised by', x.createdByName], ['Department head', x.head?.byName || x.head?.title || '']]} /></Section>
@@ -227,10 +244,6 @@ function Score({ d, onDone, revise = false }: { d: Detail; onDone: () => void; r
 function Chair({ r, d, onPromote, onPark, no }: { r: Ref; d: Detail; onPromote: (body: Record<string, unknown>, below: boolean) => void; onPark: () => void; no: ReactNode }) {
     const below = (d.score ?? 0) < r.rules.passMark;
     return <Turnbox title={`The committee gave ${d.score}% (pass mark ${r.rules.passMark}%)`}><Button className='flex-1' onClick={() => onPromote({}, below)}>Promote</Button><Button variant='secondary' onClick={onPark}>Park</Button>{no}</Turnbox>;
-}
-function Finance({ onPass, back }: { onPass: (body: Record<string, unknown>) => void; back: ReactNode }) {
-    const [line, setLine] = useState(''), [inBudget, setIn] = useState('');
-    return <Turnbox title='Finance review'><div className='grid w-full gap-3 sm:grid-cols-2'><Field label='Budget line *' value={line} maxLength={80} onChange={(e) => setLine(e.target.value)} /><SelectField label='Is it in the budget? *' value={inBudget} onChange={(e) => setIn(e.target.value)}><option value=''>Choose</option><option value='yes'>Yes</option><option value='no'>No, new money is needed</option></SelectField></div><Button className='flex-1' disabled={line.trim().length < 3 || !inBudget} onClick={() => onPass({ line, inBudget })}>Pass</Button>{back}</Turnbox>;
 }
 
 // ----- The study before approval -----

@@ -224,7 +224,7 @@ export type StepKey = 'budget' | 'giver' | 'need' | 'head' | 'assets' | 'finance
 export const KINDS: Record<Kind, { label: string; prefix: string; steps: StepKey[]; hint: string }> = {
     total: { label: 'Yearly budget', prefix: 'BUD', steps: ['finance', 'level'], hint: 'Set or change the budget of a year' },
     division: { label: 'Division', prefix: 'DIV', steps: ['finance', 'level'], hint: 'Divide a budget over the levels below' },
-    allocation: { label: 'Allocate project budgets', prefix: 'ALC', steps: ['budget', 'level'], hint: 'Fund approved projects across years and phases' },
+    allocation: { label: 'Request project budget', prefix: 'ALC', steps: ['budget', 'level'], hint: 'Fund approved projects across years and phases' },
     shift: { label: 'Budget shift', prefix: 'SHF', steps: ['giver', 'finance', 'level'], hint: 'Move money between levels or projects' },
     early: { label: 'Early release', prefix: 'ERL', steps: ['finance', 'level'], hint: 'Use money before its quarter, year or project approval' },
     unbudgeted: { label: 'Not budgeted', prefix: 'NBR', steps: ['need', 'finance', 'level'], hint: 'Money that was not planned, such as an emergency' },
