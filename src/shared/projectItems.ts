@@ -76,7 +76,9 @@ export function parseList(list: ListName, text: string): Entry[] {
     });
     return out;
 }
-export const entryOf = (l: Entry[], code: string) => l.find((x) => x.code === code) ?? null;
+/** The same scope line can be there more than once. The second and later ones have their number behind the code: S01-02~2. */
+export const baseCode = (code: string) => code.split('~')[0];
+export const entryOf = (l: Entry[], code: string) => l.find((x) => x.code === baseCode(code)) ?? null;
 /** The settings of an entry, with those of its category where it has none. */
 export const attrsOf = (l: Entry[], code: string): Record<string, string> => { const e = entryOf(l, code); return e ? { ...(e.category ? entryOf(l, e.category)?.attrs : {}), ...e.attrs } : {}; };
 export const categoriesOf = (l: Entry[], keep = '') => l.filter((x) => !x.category && (x.active || x.code === keep));
@@ -89,7 +91,7 @@ export function readQuoteRule(raw: unknown, scope: Entry[]): QuoteRule {
     const o = obj(raw), lines = Array.isArray(o.lines) ? Array.from(new Set(o.lines.map((x) => txt(x, 12)))) : [];
     return { nodeId: txt(o.nodeId, 120), above: pos(o.above), lines: lines.filter((x) => scope.some((e) => e.code === x && e.category)) };
 }
-export const mustQuote = (r: QuoteRule | null, code: string, amount: number) => !!r && (r.lines.includes(code) || (r.above > 0 && amount >= r.above));
+export const mustQuote = (r: QuoteRule | null, code: string, amount: number) => !!r && (r.lines.includes(baseCode(code)) || (r.above > 0 && amount >= r.above));
 
 // ----- Rows people fill in -----
 
@@ -116,7 +118,7 @@ const middle = (l: number[]) => { const s = [...l].sort((a, b) => a - b); return
 function readLine(o: Obj): ScopeLine {
     const quotes = uniq(arr(o.quotes).slice(0, 12).map((q, i): QuoteRow => { const price = pos(q.price), rate = Number(q.rate) > 0 ? Number(q.rate) : 1; return { id: id(q.id, 'q', i), supplier: txt(q.supplier, 120), reference: txt(q.reference, 80), price, currency: txt(q.currency, 3).toUpperCase(), rate, amount: r2(price * rate), validUntil: /^\d{4}-\d{2}-\d{2}$/.test(txt(q.validUntil)) ? txt(q.validUntil) : '', leadDays: Math.round(pos(q.leadDays, 2000)), file: txt(q.file, 40), fileName: txt(q.fileName, 140), byName: txt(q.byName, 120), request: txt(q.request, 20) }; }).filter((q) => q.price > 0));
     const used = quotes.find((q) => q.id === txt(o.pick)), pick = used ? used.id : txt(o.pick) === 'middle' && quotes.length > 1 ? 'middle' : '', repeat = o.repeat === true;
-    return { code: txt(o.code, 12), label: txt(o.label, 120), amount: used ? used.amount : pick ? middle(quotes.map((q) => q.amount)) : pos(o.amount), note: txt(o.note, 600), repeat, years: repeat ? Math.round(pos(o.years, 60)) : 0, days: repeat ? 0 : Math.round(pos(o.days, 3650)), expense: repeat || o.expense === true, part: own(PARTS, txt(o.part)) ? txt(o.part) : 'SL2', run: (own(RUN, txt(o.run)) ? txt(o.run) : 'other') as Run, quote: o.quote === true, quotes, pick };
+    return { code: txt(o.code, 16), label: txt(o.label, 120), amount: used ? used.amount : pick ? middle(quotes.map((q) => q.amount)) : pos(o.amount), note: txt(o.note, 600), repeat, years: repeat ? Math.round(pos(o.years, 60)) : 0, days: repeat ? 0 : Math.round(pos(o.days, 3650)), expense: repeat || o.expense === true, part: own(PARTS, txt(o.part)) ? txt(o.part) : 'SL2', run: (own(RUN, txt(o.run)) ? txt(o.run) : 'other') as Run, quote: o.quote === true, quotes, pick };
 }
 export function readProposals(raw: unknown): ProposalRow[] {
     return uniq(arr(raw).slice(0, 20).map((o, i): ProposalRow => {
@@ -146,13 +148,21 @@ export function settle(lists: Lists, needs: NeedRow[], proposals: ProposalRow[],
     for (const p of proposals) {
         const e = check(lists.proposals, p.code, p.category, had.proposals.some((x) => x.code === p.code), p.name || 'Proposal'); p.name ||= e.name;
         const was = had.proposals.find((x) => x.id === p.id);
-        for (const l of p.lines) { const s = entryOf(lists.scope, l.code), a = attrsOf(lists.scope, l.code); if (!s?.category || (!s.active && !was?.lines.some((x) => x.code === l.code))) fail(`${p.name}: choose scope lines from the list.`); l.label = s!.name; l.repeat = a.repeat === '1'; l.part = a.part ?? 'SL2'; l.run = (a.run ?? 'other') as Run; if (l.repeat) { l.expense = true; l.days = 0; } else l.years = 0; }
+        for (const l of p.lines) { const s = entryOf(lists.scope, l.code), a = attrsOf(lists.scope, l.code); if (!s?.category || (!s.active && !was?.lines.some((x) => x.code === l.code))) fail(`${p.name}: choose scope lines from the list.`); if (l.label.length < 3) l.label = s!.name; if (!/^[^~]+(~[2-9]|~[1-9]\d)?$/.test(l.code)) fail(`${p.name}: choose scope lines from the list.`); l.repeat = a.repeat === '1'; l.part = a.part ?? 'SL2'; l.run = (a.run ?? 'other') as Run; if (l.repeat) { l.expense = true; l.days = 0; } else l.years = 0; }
     }
 }
-/** The scope lines a new proposal starts with. */
-export function firstLines(lists: Lists, code: string, rule: QuoteRule | null, asset = 0): ScopeLine[] {
+/** The scope lines that proposals of this kind usually have. */
+export function usualLines(lists: Lists, code: string, rule: QuoteRule | null, asset = 0): ScopeLine[] {
     const set = attrsOf(lists.proposals, code).set ?? 'none';
     return lists.scope.filter((e) => e.category && e.active && entryOf(lists.scope, e.category)?.active && (attrsOf(lists.scope, e.code).in ?? '').split(',').includes(set)).map((e) => newLine(lists, e.code, rule)).map((l) => (asset && l.part === 'SL1' ? { ...l, amount: asset, quote: l.quote || mustQuote(rule, l.code, asset) } : l));
+}
+/** What a new proposal starts with: its main purchase, or its first usual line. The rest is added by people, one choice at a time. */
+export function firstLines(lists: Lists, code: string, rule: QuoteRule | null, asset = 0): ScopeLine[] { const l = usualLines(lists, code, rule, asset), main = l.find((x) => x.part === 'SL1') ?? l.find((x) => x.code.startsWith('S01-')) ?? l[0]; return main ? [main] : []; }
+/** New lines beside those that are there. A line that is there already comes again under its next number. */
+export function addLines(lists: Lists, have: ScopeLine[], codes: string[], rule: QuoteRule | null): ScopeLine[] {
+    const out = [...have];
+    for (const c of codes) { const nums = out.filter((l) => baseCode(l.code) === c).map((l) => Number(l.code.split('~')[1] ?? 1)), n = nums.length ? Math.max(...nums) + 1 : 1; if (n > 99) continue; const x = newLine(lists, c, rule); out.push(n > 1 ? { ...x, code: `${c}~${n}`, label: `${x.label} ${n}`.slice(0, 120) } : x); }
+    return out;
 }
 export function newLine(lists: Lists, code: string, rule: QuoteRule | null): ScopeLine { const a = attrsOf(lists.scope, code); return readLine({ code, label: entryOf(lists.scope, code)?.name, repeat: a.repeat === '1', expense: a.expense === '1', part: a.part, run: a.run, quote: mustQuote(rule, code, 0) }); }
 

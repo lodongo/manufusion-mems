@@ -5,7 +5,7 @@
 import { exitCosts, oldAssets, planGaps, readPlan, readReplacement, running, DEFAULT_FINANCE, type Cost, type FinanceRules, type Plan, type Replacement } from './projectFinance';
 import { aspectsOf, benefitText, firstLines, itemGaps, mustDo, mustQuote, needText, proposalText, readNeedItems, readOptions, readProposals, readRatings, roughOf, weighOption, type Lists, type NeedRow, type OptionRow, type ProposalRow, type QuoteRule, type Ratings, type Weighed } from './projectItems';
 import { readRough, roughGaps, type RoughPhase } from './projectPlan';
-import { DEFAULT_TEAM, KIND_BENEFITS, KIND_DRIVERS, KIND_RISKS, readTeamRules, type Core, type TeamRules } from './projectSetup';
+import { DEFAULT_TEAM, KIND_BENEFITS, KIND_DRIVERS, KIND_RISKS, labelIn, readTeamRules, type Core, type Item, type ListKey, type TeamRules } from './projectSetup';
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : {});
 const arr = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') as Obj[] : []);
@@ -121,7 +121,12 @@ export const averagePct = (scores: Array<{ marks: Record<string, number> }>, cri
 
 export interface Option { name: string; capex: number; annualCost: number; annualBenefit: number; lifeYears: number; note: string }
 export interface Benefit { code: string; type: string; description: string; measure: string; today: number | null; target: number | null; uomCategory: string; uom: string; unit: string; yearly: number; dueDate: string }
-export interface Technical { site: string; utilities: string; permits: string; safety: string; operation: string; feasible: 'yes' | 'conditions' | ''; conditions: string }
+export interface Technical { site: string; utilities: string; permits: string; safety: string; operation: string; feasible: 'yes' | 'conditions' | ''; conditions: string; /** Chosen from the lists of the organization. The texts beside them are details. */ picks?: Partial<Record<TechKey, string[]>> }
+export type TechKey = 'site' | 'utilities' | 'permits' | 'safety' | 'operation' | 'conditions';
+export const TECH_LIST: Record<TechKey, ListKey> = { site: 'techSite', utilities: 'techUtilities', permits: 'techPermits', safety: 'techSafety', operation: 'techOperation', conditions: 'techConditions' };
+export const techSaid = (t: Technical, k: TechKey) => (t.picks?.[k] ?? []).length > 0 || t[k].length >= 10;
+/** What was chosen, then the details. */
+export const techText = (lists: Record<ListKey, Item[]>, t: Technical, k: TechKey) => [(t.picks?.[k] ?? []).map((x) => labelIn(lists[TECH_LIST[k]] ?? [], x)).join(', '), t[k]].filter(Boolean).join('. ')
 export type Basis = 'estimate' | 'quote' | 'past' | 'list';
 export const BASIS: Record<Basis, string> = { estimate: 'Estimate', quote: 'Budgetary quote', past: 'An earlier purchase', list: 'Price list or agreement' };
 export interface ScopeCost { code: string; amount: number; note: string; qty: number; uomCategory: string; uom: string; unit: string; rate: number; basis: Basis; /** Prices are asked from suppliers before the case is sent. */ quote: boolean; expense: boolean; start: string; finish: string }
@@ -131,7 +136,7 @@ export interface Case {
     drivers: string[]; need: string; solution: string; outOfScope: string; assumptions: string[]; limits: string[]; risks: RiskRow[]; after: string; afterNode: string; afterwards: string; costs: ScopeCost[]; contingencyPct: number; start: string; finish: string; /** Rough phases with their share of the money. None means one phase. */ phases: RoughPhase[];
     sponsorUid: string; managerUid: string; benefits: Benefit[]; options: Option[]; chosen: number; optionReason: string; technical: Technical; method: string; plan: Plan; replacement: Replacement | null;
 }
-export const TECH_FIELDS: Array<[Exclude<keyof Technical, 'feasible' | 'conditions'>, string]> = [['site', 'Site, space and layout'], ['utilities', 'Power, water, air and other utilities'], ['permits', 'Standards, permits and licences'], ['safety', 'Safety and environment'], ['operation', 'Effect on production, operation and maintenance']];
+export const TECH_FIELDS: Array<[Exclude<TechKey, 'conditions'>, string]> = [['site', 'Site, space and layout'], ['utilities', 'Power, water, air and other utilities'], ['permits', 'Standards, permits and licences'], ['safety', 'Safety and environment'], ['operation', 'Effect on production, operation and maintenance']];
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? r2(Number(v)) : 0);
 const codes = (v: unknown, n = 20) => (Array.isArray(v) ? Array.from(new Set(v.map((x) => txt(x, 10)).filter(Boolean))).slice(0, n) : []);
 const date = (v: unknown) => (DATE.test(txt(v)) ? txt(v) : '');
@@ -169,7 +174,7 @@ export function readCase(raw: unknown, scope: ScopeItem[], fin: FinanceRules = D
         risks: arr(o.risks).slice(0, 30).map((x) => ({ type: txt(x.type, 10), detail: txt(x.detail, 300), chance: level(x.chance), effect: level(x.effect), response: txt(x.response, 10), action: txt(x.action, 400), owner: txt(x.owner, 128) })), costs: spent, phases: readRough(o.phases),
         contingencyPct: Math.max(0, Math.min(50, num(o.contingencyPct))), start: date(o.start), finish: date(o.finish), sponsorUid: txt(o.sponsorUid, 128), managerUid: txt(o.managerUid, 128), benefits: list, plan, replacement, chosen,
         options, optionReason: txt(o.optionReason, 2000),
-        technical: { site: txt(t.site, 2000), utilities: txt(t.utilities, 2000), permits: txt(t.permits, 2000), safety: txt(t.safety, 2000), operation: txt(t.operation, 2000), feasible: t.feasible === 'yes' || t.feasible === 'conditions' ? t.feasible : '', conditions: txt(t.conditions, 1000) },
+        technical: { site: txt(t.site, 2000), utilities: txt(t.utilities, 2000), permits: txt(t.permits, 2000), safety: txt(t.safety, 2000), operation: txt(t.operation, 2000), feasible: t.feasible === 'yes' || t.feasible === 'conditions' ? t.feasible : '', conditions: txt(t.conditions, 1000), picks: Object.fromEntries((Object.keys(TECH_LIST) as TechKey[]).map((k) => [k, codes(obj(t.picks)[k])] as const).filter(([, l]) => l.length)) },
     };
 }
 export interface CaseBudget { works: number; study: number; contingency: number; /** Taking out the old asset, when the project pays for it. */ removal: number; total: number }
@@ -218,9 +223,9 @@ export function caseGaps(c: Case, size: Size): string[] {
         need(!!c.after, 'Who maintains it afterwards');
     }
     if (size === 'large') {
-        for (const [k, label] of TECH_FIELDS) need(c.technical[k].length >= 10, label);
+        for (const [k, label] of TECH_FIELDS) need(techSaid(c.technical, k), label);
         need(!!c.technical.feasible, 'Whether it is feasible');
-        need(c.technical.feasible !== 'conditions' || c.technical.conditions.length >= 10, 'The conditions');
+        need(c.technical.feasible !== 'conditions' || techSaid(c.technical, 'conditions'), 'The conditions');
     }
     return out;
 }
@@ -337,7 +342,7 @@ export function shareCosts(costs: CostRow[], assets: Array<{ tag: string; price:
 export function starterCase(d: Obj, rules: IdeaRules, core: Core, fin: FinanceRules, unitName: string, from?: { lists: Lists; rule: QuoteRule | null }): Case {
     const kind = txt(d.kind), had = obj(d.case), lists = rules.team.lists, use = (key: 'drivers' | 'benefits' | 'risks', by: Record<string, string[]>) => (by[kind] ?? by.equipment).filter((c) => lists[key].some((x) => x.code === c && x.active));
     const replacing = core.replaces.length > 0, chosen = 0;
-    // Each proposal of the idea opens with its usual scope lines. Its rough amount starts as the price of the asset.
+    // Each proposal of the idea opens with its main purchase only; people add the rest. Its rough amount starts as the price of the asset.
     const ways = readProposals(arr(had.proposals).length ? had.proposals : d.proposals).map((p) => (from && !p.lines.length && p.code ? { ...p, lines: firstLines(from.lists, p.code, from.rule, p.rough) } : p));
     return readCase({
         needItems: arr(had.needItems).length ? had.needItems : d.needItems, proposals: ways, optionSet: had.optionSet, pick: had.pick, ratings: had.ratings,

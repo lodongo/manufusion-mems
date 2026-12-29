@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { ChevronRight, FileText, Paperclip, Plus, Star, Trash2 } from 'lucide-react';
+import { ChevronRight, FileText, Paperclip, Pencil, Plus, Star, Trash2 } from 'lucide-react';
 import { callBackend } from '../../lib/backend';
 import { Alert, Field, SearchField, SelectField, TextArea } from '../../components/ui';
 import { Badge, Button, Toggle, useLoad } from '../../admin/kit';
@@ -7,7 +7,7 @@ import { Segmented, messageOf } from '../../components/screen';
 import Sheet from '../../components/Sheet';
 import { Facts, Section, todayIso } from '../PoExtras';
 import { money } from './moneyView';
-import { ASPECT, EFFECT, OPTION_KEYS, RUN, attrsOf, bestOption, categoriesOf, entriesOf, entryOf, firstLines, mustQuote, needText, newLine, perYear, readNeedItems, readOptions, readProposals, weighOption, type Aspect, type Effect, type Entry, type Lists, type NeedRow, type OptionRow, type ProposalRow, type QuoteRow, type QuoteRule, type Ratings, type ScopeLine, type Weighed } from '../../shared/projectItems';
+import { ASPECT, EFFECT, OPTION_KEYS, RUN, addLines, attrsOf, baseCode, bestOption, categoriesOf, entriesOf, entryOf, firstLines, mustQuote, needText, perYear, readNeedItems, readOptions, readProposals, usualLines, weighOption, type Aspect, type Effect, type Entry, type Lists, type NeedRow, type OptionRow, type ProposalRow, type QuoteRow, type QuoteRule, type Ratings, type ScopeLine, type Weighed } from '../../shared/projectItems';
 import { AttachButton, openFile } from './Files';
 import { UnitPick } from './CaseEditor';
 import type { Ref } from './Ideas';
@@ -44,8 +44,36 @@ export function Needs({ r, lists, value, onChange, full }: { r: Ref; lists: List
         {edit && onChange && <NeedSheet r={r} list={lists.needs} x={edit} full={full} onClose={() => setEdit(null)} onDone={(x) => { onChange(value.some((y) => y.id === x.id) ? value.map((y) => (y.id === x.id ? x : y)) : [...value, x]); setEdit(null); }} />}
     </Section>;
 }
+type MoneyText = { yearQty: string; price: string; cost: string; yearly: string };
+/** What a need does to money: the return of the project is worked out from it. */
+function NeedMoney({ f, t, row, currency, put, type }: { f: NeedRow; t: MoneyText; row: NeedRow; currency: string; put: (p: Partial<NeedRow>) => void; type: (x: Partial<MoneyText>) => void }) {
+    const counts = f.effect !== '' && f.effect !== 'none';
+    return <>
+        <SelectField label='What does it do to money? *' value={f.effect} onChange={(e) => put({ effect: e.target.value as Effect })}><option value=''>Choose</option>{Object.entries(EFFECT).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</SelectField>
+        {counts && <div className='space-y-3 rounded-xl border border-line p-3'>
+            <Segmented label='How is it known?' value={f.how} onChange={(how) => put({ how })} options={[{ value: 'amount', label: 'Amount a year' }, { value: 'qty', label: 'Quantity and price' }]} />
+            {f.how === 'amount' ? <Amount label={`Amount a year (${currency})`} currency={currency} value={t.yearly} onChange={(yearly) => type({ yearly })} /> : <>
+                <Field label={`${f.effect === 'earns' ? 'More sold' : 'Quantity'} a year${f.unit ? ` (${f.unit})` : ''}`} inputMode='decimal' value={t.yearQty} onChange={(e) => type({ yearQty: digits(e.target.value) })} />
+                <div className='grid grid-cols-2 gap-3'><Field label={`${f.effect === 'earns' ? 'Selling price' : 'Price'} of one`} inputMode='decimal' value={t.price} onChange={(e) => type({ price: digits(e.target.value) })} />{f.effect === 'earns' && <Field label='Cost to make one' inputMode='decimal' value={t.cost} onChange={(e) => type({ cost: digits(e.target.value) })} />}</div>
+                <p className='text-sm text-ink'>{row.yearly ? <b>{money(row.yearly, currency)} a year</b> : 'Leave it empty when the price is not known. The need still counts, without money.'}{f.effect === 'earns' && row.yearly > 0 ? '. Finance checks the price and the cost.' : ''}</p></>}
+            <EstimateNote />
+        </div>}
+    </>;
+}
+/** The yearly returns, one for each need, to correct where the return is read. */
+export function Returns({ value, currency, onChange }: { value: NeedRow[]; currency: string; onChange: (v: NeedRow[]) => void }) {
+    const rows = readNeedItems(value), [edit, setEdit] = useState<NeedRow | null>(null), total = rows.reduce((s, x) => s + x.yearly, 0);
+    return <Section title='What it brings a year' right={<span className='text-sm font-semibold tabular-nums text-ink'>{money(total, currency)}</span>}>
+        {rows.length ? <ul className='divide-y divide-line'>{rows.map((x) => <li key={x.id}><button type='button' aria-label={`Change the return of ${x.name}`} onClick={() => setEdit(x)} className='flex min-h-14 w-full items-center gap-3 py-2 text-left text-sm'><span className='min-w-0 flex-1'><span className='block break-words font-semibold text-ink'>{x.name}</span><span className='block text-xs text-soft'>{x.effect ? EFFECT[x.effect] : 'Money effect not set'}</span></span><span className='shrink-0 text-right tabular-nums text-ink'>{x.yearly ? money(x.yearly) : <span className='text-brand'>Set</span>}{x.yearly > 0 && total > 0 && <span className='block text-xs text-soft'>{Math.round((x.yearly / total) * 1000) / 10}%</span>}</span><Pencil aria-hidden className='h-4 w-4 shrink-0 text-muted' /></button></li>)}</ul> : <p className='text-sm text-soft'>Add a need first. Each one can bring money.</p>}
+        {edit && <ReturnSheet x={edit} currency={currency} onClose={() => setEdit(null)} onDone={(x) => { onChange(rows.map((y) => (y.id === x.id ? x : y))); setEdit(null); }} />}
+    </Section>;
+}
+function ReturnSheet({ x, currency, onClose, onDone }: { x: NeedRow; currency: string; onClose: () => void; onDone: (x: NeedRow) => void }) {
+    const [f, setF] = useState(x), [t, setT] = useState<MoneyText>({ yearQty: show(x.yearQty), price: show(x.price), cost: show(x.cost), yearly: show(x.yearly) }), row = readNeedItems([{ ...f, yearQty: n(t.yearQty), price: n(t.price), cost: n(t.cost), yearly: n(t.yearly) }])[0];
+    return <Sheet title={x.name} onClose={onClose} footer={<Button className='w-full' disabled={!f.effect} onClick={() => onDone(row)}>Apply</Button>}><NeedMoney f={f} t={t} row={row} currency={currency} put={(p) => setF({ ...f, ...p })} type={(y) => setT({ ...t, ...y })} /></Sheet>;
+}
 function NeedSheet({ r, list, x, full, onClose, onDone }: { r: Ref; list: Entry[]; x: NeedRow; full?: boolean; onClose: () => void; onDone: (x: NeedRow) => void }) {
-    const [f, setF] = useState(x), [t, setT] = useState({ qty: show(x.qty), target: x.target === null ? '' : String(x.target), yearQty: show(x.yearQty), price: show(x.price), cost: show(x.cost), yearly: show(x.yearly) }), [tried, setTried] = useState(false), put = (p: Partial<NeedRow>) => setF({ ...f, ...p }), a = attrsOf(list, f.code), money2 = f.effect !== '' && f.effect !== 'none';
+    const [f, setF] = useState(x), [t, setT] = useState({ qty: show(x.qty), target: x.target === null ? '' : String(x.target), yearQty: show(x.yearQty), price: show(x.price), cost: show(x.cost), yearly: show(x.yearly) }), [tried, setTried] = useState(false), put = (p: Partial<NeedRow>) => setF({ ...f, ...p }), a = attrsOf(list, f.code);
     const row = readNeedItems([{ ...f, qty: n(t.qty), target: t.target, yearQty: n(t.yearQty), price: n(t.price), cost: n(t.cost), yearly: n(t.yearly) }])[0], gap = !f.code ? 'Choose the category and subcategory.' : f.name.trim().length < 3 ? 'Enter a name.' : f.description.trim().length < 10 ? 'Describe it in at least 10 characters.' : !f.effect ? 'Say what it does to money.' : row.qty > 0 && !f.uom ? 'Choose the unit.' : '';
     return <Sheet title={x.code ? 'Need' : 'New need'} onClose={onClose} footer={<div className='w-full space-y-2'>{tried && gap && <p role='alert' className='text-sm text-danger'>{gap}</p>}<Button className='w-full' onClick={() => { if (gap) setTried(true); else onDone({ ...row, aspect: a.aspect ?? 'money', benefit: a.benefit ?? '', driver: a.driver ?? '' }); }}>{x.code ? 'Apply' : 'Add'}</Button></div>}>
         <ListPick list={list} category={f.category} code={f.code} onChange={(category, code) => { const was = entryOf(list, f.code)?.name ?? '', e = entryOf(list, code); put({ category, code, name: !f.name || f.name === was ? e?.name ?? '' : f.name, effect: (attrsOf(list, code).effect as Effect) || f.effect }); }} />
@@ -53,15 +81,7 @@ function NeedSheet({ r, list, x, full, onClose, onDone }: { r: Ref; list: Entry[
         <TextArea label='Description *' rows={2} value={f.description} maxLength={1000} placeholder='What happens, where and how often' onChange={(e) => put({ description: e.target.value })} />
         <UnitPick r={r} category={f.uomCategory} unit={f.uom} onChange={put} />
         <div className='grid grid-cols-2 gap-3'><Field label={full ? 'Quantity today' : 'Quantity'} inputMode='decimal' value={t.qty} onChange={(e) => setT({ ...t, qty: digits(e.target.value) })} />{full && <Field label='Target after' inputMode='decimal' value={t.target} onChange={(e) => setT({ ...t, target: digits(e.target.value) })} />}</div>
-        <SelectField label='What does it do to money? *' value={f.effect} onChange={(e) => put({ effect: e.target.value as Effect })}><option value=''>Choose</option>{Object.entries(EFFECT).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</SelectField>
-        {money2 && <div className='space-y-3 rounded-xl border border-line p-3'>
-            <Segmented label='How is it known?' value={f.how} onChange={(how) => put({ how })} options={[{ value: 'amount', label: 'Amount a year' }, { value: 'qty', label: 'Quantity and price' }]} />
-            {f.how === 'amount' ? <Amount label={`Amount a year (${r.currency})`} currency={r.currency} value={t.yearly} onChange={(yearly) => setT({ ...t, yearly })} /> : <>
-                <Field label={`${f.effect === 'earns' ? 'More sold' : 'Quantity'} a year${f.unit ? ` (${f.unit})` : ''}`} inputMode='decimal' value={t.yearQty} onChange={(e) => setT({ ...t, yearQty: digits(e.target.value) })} />
-                <div className='grid grid-cols-2 gap-3'><Field label={`${f.effect === 'earns' ? 'Selling price' : 'Price'} of one`} inputMode='decimal' value={t.price} onChange={(e) => setT({ ...t, price: digits(e.target.value) })} />{f.effect === 'earns' && <Field label='Cost to make one' inputMode='decimal' value={t.cost} onChange={(e) => setT({ ...t, cost: digits(e.target.value) })} />}</div>
-                <p className='text-sm text-ink'>{row.yearly ? <b>{money(row.yearly, r.currency)} a year</b> : 'Leave it empty when the price is not known. The need still counts, without money.'}{f.effect === 'earns' && row.yearly > 0 ? '. Finance checks the price and the cost.' : ''}</p></>}
-            <EstimateNote />
-        </div>}
+        <NeedMoney f={f} t={t} row={row} currency={r.currency} put={put} type={(x) => setT({ ...t, ...x })} />
         <TextArea label='Notes' rows={2} value={f.notes} maxLength={1000} onChange={(e) => put({ notes: e.target.value })} />
     </Sheet>;
 }
@@ -110,24 +130,24 @@ function Scope({ r, lists, p, full, onChange, onEdit, onClose }: { r: Ref; lists
     return <Sheet title={p.name} onClose={onClose} footer={onChange ? <><Button className='flex-1' variant='secondary' onClick={onEdit}>Change</Button><Button className='flex-1' onClick={() => setAdding(true)}><Plus className='h-4 w-4' /> Scope line</Button></> : undefined}>
         <Facts rows={[['Once', <b key='o'>{money(total, r.currency)}</b>], ['Every year', money(year, r.currency)], [`A year, over ${full.life} years`, money(Math.round(total / Math.max(1, full.life) + year), r.currency)]]} />
         {list('Once', once)}{list('Every year', yearly)}{!p.lines.length && <p className='text-sm text-soft'>Add what this proposal costs.</p>}<EstimateNote />
-        {adding && onChange && <LineAdd lists={lists} has={p.lines.map((l) => l.code)} onClose={() => setAdding(false)} onDone={(codes) => { onChange({ ...p, lines: [...p.lines, ...codes.map((c) => newLine(lists, c, full.rule))] }); setAdding(false); }} />}
+        {adding && onChange && <LineAdd lists={lists} has={p.lines.map((l) => baseCode(l.code))} usual={usualLines(lists, p.code, null).map((l) => l.code)} onClose={() => setAdding(false)} onDone={(codes) => { onChange({ ...p, lines: addLines(lists, p.lines, codes, full.rule) }); setAdding(false); }} />}
         {line && <LineSheet r={r} l={line} hint={entryOf(lists.scope, line.code)?.description ?? ''} full={full} readOnly={!onChange} onClose={() => setEdit('')} onDone={(l) => { onChange?.({ ...p, lines: p.lines.map((x) => (x.code === l.code ? l : x)) }); setEdit(''); }} />}
     </Sheet>;
 }
-function LineAdd({ lists, has, onClose, onDone }: { lists: Lists; has: string[]; onClose: () => void; onDone: (codes: string[]) => void }) {
-    const [q, setQ] = useState(''), [pick, setPick] = useState<string[]>([]), find = q.trim().toLowerCase(), groups = categoriesOf(lists.scope).map((c) => ({ c, items: entriesOf(lists.scope, c.code).filter((e) => !has.includes(e.code) && (!find || `${e.name} ${e.description} ${c.name}`.toLowerCase().includes(find))) })).filter((g) => g.items.length), [open, setOpen] = useState('');
+function LineAdd({ lists, has, usual, onClose, onDone }: { lists: Lists; /** Already there. They can be added again. */ has: string[]; usual: string[]; onClose: () => void; onDone: (codes: string[]) => void }) {
+    const [q, setQ] = useState(''), [pick, setPick] = useState<string[]>([]), find = q.trim().toLowerCase(), often = usual.filter((x) => !has.includes(x)).flatMap((x) => entryOf(lists.scope, x) ?? []), groups = [...(often.length && !find ? [{ c: { code: 'usual', name: 'Usual for this proposal', description: 'Often needed, not added yet' }, items: often }] : []), ...categoriesOf(lists.scope).map((c) => ({ c: { code: c.code, name: c.name, description: c.description }, items: entriesOf(lists.scope, c.code).filter((e) => (!find || `${e.name} ${e.description} ${c.name}`.toLowerCase().includes(find))) }))].filter((g) => g.items.length), [open, setOpen] = useState('');
     return <Sheet title='Add scope lines' onClose={onClose} footer={<Button className='w-full' disabled={!pick.length} onClick={() => onDone(pick)}>Add {pick.length || ''}</Button>}>
         <SearchField label='Search scope lines' placeholder='For example freight or training' value={q} onChange={(e) => setQ(e.target.value)} />
         {groups.map(({ c, items }) => { const on = !!find || open === c.code, mine = items.filter((e) => pick.includes(e.code)).length; return <div key={c.code} className='rounded-xl border border-line'><button type='button' aria-expanded={on} onClick={() => setOpen(open === c.code ? '' : c.code)} className='flex min-h-12 w-full items-center justify-between gap-3 px-3 text-left text-sm'><span className='min-w-0'><span className='block font-semibold text-ink'>{c.name}</span><span className='block text-xs text-soft'>{c.description}</span></span>{mine > 0 ? <Badge tone='brand'>{mine}</Badge> : <ChevronRight className={`h-4 w-4 shrink-0 text-muted ${on ? 'rotate-90' : ''}`} />}</button>
-            {on && <ul className='divide-y divide-line border-t border-line px-3'>{items.map((e) => { const yes = pick.includes(e.code); return <li key={e.code}><button type='button' role='checkbox' aria-checked={yes} onClick={() => setPick(yes ? pick.filter((x) => x !== e.code) : [...pick, e.code])} className='flex min-h-12 w-full items-center gap-3 py-2 text-left text-sm'><span aria-hidden className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border text-xs ${yes ? 'border-brand bg-brand text-onbrand' : 'border-line'}`}>{yes && '✓'}</span><span className='min-w-0'><span className='block text-ink'>{e.name}</span><span className='block text-xs text-soft'>{e.description}</span></span></button></li>; })}</ul>}</div>; })}
+            {on && <ul className='divide-y divide-line border-t border-line px-3'>{items.map((e) => { const yes = pick.includes(e.code); return <li key={e.code}><button type='button' role='checkbox' aria-checked={yes} onClick={() => setPick(yes ? pick.filter((x) => x !== e.code) : [...pick, e.code])} className='flex min-h-12 w-full items-center gap-3 py-2 text-left text-sm'><span aria-hidden className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border text-xs ${yes ? 'border-brand bg-brand text-onbrand' : 'border-line'}`}>{yes && '✓'}</span><span className='min-w-0'><span className='block text-ink'>{e.name}</span><span className='block text-xs text-soft'>{e.description}</span>{has.includes(e.code) && <span className='block text-xs font-semibold text-brand'>Added{has.filter((x) => x === e.code).length > 1 ? ` ${has.filter((x) => x === e.code).length} times` : ''}. Tick to add another.</span>}</span></button></li>; })}</ul>}</div>; })}
         {!groups.length && <p className='text-sm text-soft'>Nothing found.</p>}
     </Sheet>;
 }
 const Radio = ({ on, title, sub, right, onClick, disabled }: { on: boolean; title: string; sub?: string; right: ReactNode; onClick: () => void; disabled?: boolean }) => <button type='button' role='radio' aria-checked={on} disabled={disabled} onClick={onClick} className='flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2 text-left text-sm'><span aria-hidden className={`h-5 w-5 shrink-0 rounded-full border ${on ? 'border-4 border-brand' : 'border-line'}`} /><span className='min-w-0 flex-1'><span className='block text-ink'>{title}</span>{sub && <span className='block text-xs text-soft'>{sub}</span>}</span><span className='shrink-0 text-right tabular-nums text-ink'>{right}</span></button>;
 function LineSheet({ r, l, hint, full, readOnly, onClose, onDone }: { r: Ref; l: ScopeLine; hint: string; full: NonNullable<ProposalProps['full']>; readOnly: boolean; onClose: () => void; onDone: (l: ScopeLine) => void }) {
     const [f, setF] = useState(l), [t, setT] = useState({ amount: show(l.amount), days: show(l.days), years: show(l.years) }), [adding, setAdding] = useState(false), [problem, setProblem] = useState(''), put = (p: Partial<ScopeLine>) => setF({ ...f, ...p }), now = readProposals([{ lines: [{ ...f, amount: n(t.amount), days: n(t.days), years: n(t.years) }] }])[0].lines[0], must = mustQuote(full.rule, l.code, now.amount), mid = readProposals([{ lines: [{ ...f, pick: 'middle' }] }])[0].lines[0].amount;
-    return <Sheet title={l.label} onClose={onClose} footer={readOnly ? undefined : <Button className='w-full' onClick={() => onDone({ ...now, quote: now.quote || must })}>Apply</Button>}>
-        <p className='text-sm text-soft'>{l.code}. {hint}</p>{problem && <Alert tone='error'>{problem}</Alert>}
+    return <Sheet title={l.label} onClose={onClose} footer={readOnly ? undefined : <Button className='w-full' disabled={f.label.trim().length < 3} onClick={() => onDone({ ...now, quote: now.quote || must })}>Apply</Button>}>
+        <p className='text-sm text-soft'>{l.code.replace('~', ', number ')}. {hint}</p><Field label='Name *' disabled={readOnly} value={f.label} maxLength={120} onChange={(e) => put({ label: e.target.value })} />{problem && <Alert tone='error'>{problem}</Alert>}
         <Amount label={`${l.repeat ? 'Amount a year' : 'Amount'} (${r.currency}) *`} currency={r.currency} value={f.pick ? String(now.amount) : t.amount} disabled={readOnly || !!f.pick} hint={f.pick ? 'From the quote chosen below' : undefined} onChange={(amount) => setT({ ...t, amount })} />
         {l.repeat ? <Field label='For how many years?' hint={`Empty is every year of use. A year on average: ${money(perYear(now, full.life), r.currency)}`} inputMode='numeric' disabled={readOnly} value={t.years} onChange={(e) => setT({ ...t, years: e.target.value.replace(/\D/g, '') })} /> : <Field label='Duration, days' inputMode='numeric' disabled={readOnly} value={t.days} hint={now.amount ? `A year, over ${full.life} years of use: ${money(Math.round(now.amount / full.life), r.currency)}` : undefined} onChange={(e) => setT({ ...t, days: e.target.value.replace(/\D/g, '') })} />}
         <TextArea label={`What exactly?${f.quote || must ? ' *' : ''}`} rows={2} disabled={readOnly} value={f.note} maxLength={600} onChange={(e) => put({ note: e.target.value })} />
