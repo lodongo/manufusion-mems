@@ -169,7 +169,7 @@ async function contractorAt(ctx: OrgContext, project: string, id: unknown): Prom
 export const prjLaborRoutes = {
     ...siteRoutes,
     'POST /api/org/prj/labor/get': [
-        orgRoute('org.prj.labor.get', null, async (ctx) => {
+        orgRoute('org.prj.labor.get', 'PRJ.view', async (ctx) => {
             const x = await open(ctx, ctx.body.id), id = x.doc.id, [set, versions, cos, men, days] = await Promise.all([getDoc(setPath(ctx.orgId, id)), versionsOf(ctx.orgId, id), of(ctx.orgId, 'prj_labor_contractors', id), of(ctx.orgId, 'prj_labor_workers', id), of(ctx.orgId, 'prj_labor_days', id)]), d = set?.data ?? {}, here = can(ctx, 'PRJ.approve') && (await allowedAt(ctx, ['PRJ.approve'], str(x.p.nodeId), 'write')), turn = laborTurn(ctx, d, here), step = pendingBudgetStep(laborView(d)), active = versions[versions.length - 1];
             const vendors = x.rt.edit ? (await runQuery({ from: [{ collectionId: 'vendors' }], where: fieldEq('status', 'approved') }, root(ctx.orgId))).map((v) => ({ id: v.id, name: str(v.data.legalName) || str(v.data.tradingName) || v.id, email: str(o(v.data.contact).email) })).sort((a, b) => a.name.localeCompare(b.name)) : [];
             return {
@@ -183,7 +183,7 @@ export const prjLaborRoutes = {
     ],
     // The live cost report. The day by day rows cover the asked period.
     'POST /api/org/prj/labor/report': [
-        orgRoute('org.prj.labor.report', null, async (ctx) => {
+        orgRoute('org.prj.labor.report', 'PRJ.view', async (ctx) => {
             const x = await open(ctx, ctx.body.id), id = x.doc.id, [versions, cos, men, days] = await Promise.all([versionsOf(ctx.orgId, id), of(ctx.orgId, 'prj_labor_contractors', id), of(ctx.orgId, 'prj_labor_workers', id), of(ctx.orgId, 'prj_labor_days', id)]); if (!versions.length) return { ready: false };
             const from = goodDay(ctx.body.from) ? ctx.body.from : addDays(today(), -30), to = goodDay(ctx.body.to) ? ctx.body.to : addDays(today(), 1), { rows, ...r } = reportOf(versions, days.map(sheetOf), men.map((m) => ({ id: str(m.data.workerId), from: str(m.data.from), to: str(m.data.to), name: str(m.data.name), badge: str(m.data.badge) })), cos.map((c) => ({ id: str(c.data.contractorId), name: str(c.data.name) })), today()), scopes = scopesOf(x.p), now = days.filter((d) => str(d.data.date) >= addDays(today(), -1)).flatMap((d) => objs(d.data.rows).filter((w) => str(w.presence) === 'present' && !str(w.end)).map((w) => ({ name: str(w.name), contractor: str(d.data.contractorName), since: str(w.start), date: str(d.data.date) })));
             const list = rows.filter((w) => w.date >= from && w.date <= to);
@@ -191,7 +191,7 @@ export const prjLaborRoutes = {
         }),
     ],
     'POST /api/org/prj/labor/save': [
-        orgRoute('org.prj.labor.save', null, async (ctx) => {
+        orgRoute('org.prj.labor.save', 'PRJ.view', async (ctx) => {
             const x = await open(ctx, ctx.body.id); needEdit(x); const set = await getDoc(setPath(ctx.orgId, x.doc.id)), d = set?.data ?? {};
             if (str(d.status) === 'review') throw new HttpError(409, 'This plan waits for approval. Take it back before you change it.'); if (n(ctx.body.version) !== n(d.version)) throw new HttpError(409, 'Someone else changed this plan. Reload and try again.');
             const next = run(() => readLabor(ctx.body.model)), was = isObj(d.draft) ? modelOf(d.draft) : firstDraft(x.p), known = scopesOf(x.p), cos = await of(ctx.orgId, 'prj_labor_contractors', x.doc.id);
@@ -201,7 +201,7 @@ export const prjLaborRoutes = {
         }),
     ],
     'POST /api/org/prj/labor/scenario': [
-        orgRoute('org.prj.labor.scenario', null, async (ctx) => {
+        orgRoute('org.prj.labor.scenario', 'PRJ.view', async (ctx) => {
             const x = await open(ctx, ctx.body.id); needEdit(x); const set = await getDoc(setPath(ctx.orgId, x.doc.id)); if (!set) throw new HttpError(409, 'Save the labor plan first.');
             const had = objs(set.data.scenarios), drop = str(ctx.body.remove); if (drop) { const s = had.find((y) => str(y.id) === drop); if (!s) throw new HttpError(404, 'This simulation is not there any more.'); await put(ctx, setPath(ctx.orgId, x.doc.id), set, { ...set.data, scenarios: had.filter((y) => y !== s) }, 'simulation removed', x.doc.id, str(s.name)); return { ok: true }; }
             const name = line(ctx.body.name, 60); if (name.length < 3) throw new HttpError(400, 'Enter a name for this simulation.'); if (had.length >= 12) throw new HttpError(409, 'Keep 12 simulations at most. Remove one first.');
@@ -210,7 +210,7 @@ export const prjLaborRoutes = {
     ],
     // Send for approval, take back, approve, return.
     'POST /api/org/prj/labor/act': [
-        orgRoute('org.prj.labor.act', null, async (ctx) => {
+        orgRoute('org.prj.labor.act', 'PRJ.view', async (ctx) => {
             const x = await open(ctx, ctx.body.id), id = x.doc.id, path = setPath(ctx.orgId, id), set = await getDoc(path), b = ctx.body, act = str(b.action); if (!set) throw new HttpError(409, 'Save the labor plan first.'); const d = set.data, s = str(d.status), model = modelOf(d.draft);
             if (act === 'send') {
                 needEdit(x); if (s === 'review') throw new HttpError(409, 'This plan waits for approval already.'); sure(b, 'the calendar, the rates and the crews are right'); const why = reason(b, 'Say what this plan is for, or what changes'), gaps = laborGaps(model); if (gaps.length) throw new HttpError(400, gaps.join(' '));
@@ -234,7 +234,7 @@ export const prjLaborRoutes = {
     ],
     // A contractor on this project and its secure link. The link is shown once, and a new one ends the one before.
     'POST /api/org/prj/labor/contractor': [
-        orgRoute('org.prj.labor.contractor', null, async (ctx) => {
+        orgRoute('org.prj.labor.contractor', 'PRJ.view', async (ctx) => {
             const x = await open(ctx, ctx.body.id); needEdit(x); const b = ctx.body, id = x.doc.id, act = str(b.action), all = await of(ctx.orgId, 'prj_labor_contractors', id);
             if (act === 'save') {
                 const had = str(b.contractor) ? await contractorAt(ctx, id, b.contractor) : null, vendor = /^[A-Za-z0-9_-]{1,40}$/.test(str(b.vendorId)) ? await getDoc(`${root(ctx.orgId)}/vendors/${str(b.vendorId)}`) : null, email = line(b.email, 120).toLowerCase(), person = line(b.person, 80), until = str(b.until);
@@ -258,7 +258,7 @@ export const prjLaborRoutes = {
     ],
     // People that a contractor may bring on site.
     'POST /api/org/prj/labor/workers': [
-        orgRoute('org.prj.labor.workers', null, async (ctx) => {
+        orgRoute('org.prj.labor.workers', 'PRJ.view', async (ctx) => {
             const x = await open(ctx, ctx.body.id), b = ctx.body, id = x.doc.id, act = str(b.action); if (!x.rt.edit && !x.rt.confirm) throw new HttpError(403, 'The project team decides who comes on site.');
             if (act === 'add') { const co = await contractorAt(ctx, id, b.contractor), w = await askWorker(ctx.orgId, x.doc, co, o(b.worker), by(ctx)); await record(ctx, 'org.prj.labor.worker_added', id, `${w} ${line(o(b.worker).name, 80)}, ${str(co.data.name)}`); return { ok: true, worker: w }; }
             const next = ({ allow: 'allowed', refuse: 'refused', stop: 'stopped' } as Record<string, string>)[act]; if (!next) throw new HttpError(400, 'Unknown action.'); const ids = [...new Set((Array.isArray(b.workers) ? b.workers : []).map(str))].slice(0, 200), why = act === 'allow' ? str(b.note).slice(0, 300) : reason(b, 'Give the reason'); if (!ids.length) throw new HttpError(400, 'Choose at least one person.'); if (act === 'allow') sure(b, 'these people may come on site');
@@ -269,13 +269,13 @@ export const prjLaborRoutes = {
     ],
     // Attendance entered by the project for a contractor that could not. Someone else confirms it.
     'POST /api/org/prj/labor/day': [
-        orgRoute('org.prj.labor.day', null, async (ctx) => {
+        orgRoute('org.prj.labor.day', 'PRJ.view', async (ctx) => {
             const x = await open(ctx, ctx.body.id), b = ctx.body; if (!x.rt.edit && !x.rt.confirm) throw new HttpError(403, 'The project team does this.'); const co = await contractorAt(ctx, x.doc.id, b.contractor), why = reason(b, 'Say why the project enters this day'), r = await saveDay(ctx.orgId, x.doc, co, { date: str(b.date), rows: b.rows, send: b.send !== false, who: by(ctx), note: why, late: true });
             await record(ctx, 'org.prj.labor.day_entered', x.doc.id, `${str(co.data.name)}, ${str(b.date)}, ${r.people} present: ${why}`); return { ok: true, ...r };
         }),
     ],
     'POST /api/org/prj/labor/decide': [
-        orgRoute('org.prj.labor.decide', null, async (ctx) => {
+        orgRoute('org.prj.labor.decide', 'PRJ.view', async (ctx) => {
             const x = await open(ctx, ctx.body.id), b = ctx.body, act = str(b.action), ids = [...new Set((Array.isArray(b.sheets) ? b.sheets : []).map(str))].slice(0, 60); if (!x.rt.confirm) throw new HttpError(403, 'The project manager or whoever confirms attendance does this.');
             if (!['confirm', 'return', 'reopen'].includes(act)) throw new HttpError(400, 'Unknown action.'); if (!ids.length) throw new HttpError(400, 'Choose at least one day.'); const why = act === 'confirm' ? str(b.note).slice(0, 300) : reason(b, act === 'return' ? 'Say what must change' : 'Give the reason'); if (act === 'confirm') sure(b, 'these people were on site');
             const docs = await Promise.all(ids.map((s) => (s.startsWith(`${x.doc.id}__`) && /^[A-Z0-9_]+__K\d+__\d{4}-\d{2}-\d{2}$/.test(s) ? getDoc(dayPath(ctx.orgId, s)) : null)));
