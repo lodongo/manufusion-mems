@@ -1,5 +1,5 @@
 import { MAX, addDays, firstMoney, itemMoney, mapTo, nextId, r2, rollUp, scheduled, splitOf, type Activity, type Control, type Plan, type PlanItem } from './projectPlan';
-import type { ScopeKind } from './projectScopes';
+import { costLines, lineTotal, type ScopeKind } from './projectScopes';
 
 // Scopes: their codes, the confirmation by the project manager and the sponsor, and the activities a confirmed scope brings.
 
@@ -18,11 +18,36 @@ export const markCode = (k: Control) => k.code || k.id;
 // ----- Confirmation -----
 
 export interface ScopeSign { uid: string; name: string; at: string }
-export interface ScopeRecord { /** The cost first approved: the business case, or the first confirmation of a scope added later. */ initial: number | null; /** The highest cost that was refused. */ rejected: number; amount: number | null; signature: string; manager: ScopeSign | null; sponsor: ScopeSign | null; pending: { amount: number; signature: string; manager: ScopeSign | null; sponsor: ScopeSign | null; reason: string } | null; returned: { reason: string; name: string; at: string; signature: string } | null }
+export interface ScopeRecord { /** The cost first approved: the business case, or the first confirmation of a scope added later. */ initial: number | null; /** The highest cost that was refused. */ rejected: number; amount: number | null; signature: string; manager: ScopeSign | null; sponsor: ScopeSign | null; pending: { amount: number; signature: string; manager: ScopeSign | null; sponsor: ScopeSign | null; reason: string; fromSignature?: string; fromRev?: number | null } | null; returned: { reason: string; name: string; at: string; signature: string } | null }
 export type ScopeStatus = 'open' | 'waiting' | 'confirmed' | 'increase' | 'returned';
-/** A confirmed scope stays confirmed up to its confirmed amount. Any higher price needs both persons again. */
-export function scopeStatus(r: ScopeRecord | undefined, amount: number, signature: string): ScopeStatus {
-    if (r && r.amount !== null && amount <= r.amount + 0.005) return 'confirmed';
+export interface CostIncrease { id: string; name: string; from: number; to: number }
+const costRate = (line: ReturnType<typeof costLines>[number]) => (line.currency ? line.fx ?? 0 : 1) * (line.mode === 'fixed' ? line.unitPrice : line.mode === 'hours' ? line.baseRate : 0);
+/** A line increase needs the same review even when another line decreases by as much. */
+export function scopeCostIncreases(before: PlanItem, after: PlanItem): CostIncrease[] {
+    if (before.scope?.estimate !== 'detailed' || after.scope?.estimate !== 'detailed') return [];
+    const old = before.scope.lines, next = after.scope.lines, result: CostIncrease[] = [];
+    for (const line of next) {
+        const prior = old.find((x) => x.id === line.id && x.kind === line.kind);
+        const from = prior ? lineTotal(prior, old) : 0, to = lineTotal(line, next);
+        if (to > from + 0.005) result.push({ id: line.id, name: line.name || line.id, from, to });
+        if (!prior) continue;
+        if (!line.parts && !prior.parts && line.mode === prior.mode && (line.mode === 'fixed' || line.mode === 'hours') && to <= from + 0.005 && costRate(line) > costRate(prior) + 0.005) result.push({ id: `${line.id}.rate`, name: `${line.name || line.id} ${line.mode === 'hours' ? 'hourly rate' : 'unit cost'}`, from: costRate(prior), to: costRate(line) });
+        if (line.parts && prior.parts) {
+            const was = costLines(prior), now = costLines(line);
+            for (let n = 0; n < line.parts.length; n++) {
+                const p = prior.parts.findIndex((x) => x.id === line.parts![n].id);
+                const fromPart = p < 0 ? 0 : lineTotal(was[p], old), toPart = lineTotal(now[n], next);
+                if (toPart > fromPart + 0.005) result.push({ id: `${line.id}.${line.parts[n].id}`, name: `${line.name}, ${line.parts[n].specialization}`, from: fromPart, to: toPart });
+                else if (p >= 0 && now[n].mode === was[p].mode && (now[n].mode === 'fixed' || now[n].mode === 'hours') && costRate(now[n]) > costRate(was[p]) + 0.005) result.push({ id: `${line.id}.${line.parts[n].id}.rate`, name: `${line.name}, ${line.parts[n].specialization} rate`, from: costRate(was[p]), to: costRate(now[n]) });
+            }
+        }
+    }
+    return result;
+}
+export const scopeCostIncreased = (before: PlanItem, after: PlanItem) => scopeCostIncreases(before, after).length > 0;
+/** A confirmed scope stays confirmed up to its confirmed amount, provided no individual cost increased. */
+export function scopeStatus(r: ScopeRecord | undefined, amount: number, signature: string, lineIncrease = false): ScopeStatus {
+    if (r && r.amount !== null && amount <= r.amount + 0.005 && !lineIncrease) return 'confirmed';
     if (r?.pending && r.pending.signature === signature && (r.pending.manager || r.pending.sponsor)) return 'waiting';
     if (r?.returned && r.returned.signature === signature) return 'returned';
     return r && r.amount !== null ? 'increase' : 'open';

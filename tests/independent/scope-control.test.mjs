@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { itemMoney, planGaps, readPlan, scopePurchases } from '../../src/shared/projectPlan.ts';
 import { blankScopeLine } from '../../src/shared/projectScopes.ts';
-import { lineCode, scopeCode, scopeStatus, withScopeWork } from '../../src/shared/scopeControl.ts';
+import { lineCode, scopeCode, scopeCostIncreased, scopeStatus, withScopeWork } from '../../src/shared/scopeControl.ts';
 
 const owner = { uid: 'A', name: 'A', status: 'accepted', manager: { uids: [], title: '', status: 'accepted', byName: '', at: '' } };
 const mark = (id, over) => ({ id, phase: 'F1', code: '', name: 'Mark ' + id, step: '', check: '', ...over });
@@ -31,6 +31,30 @@ test('a higher price asks again; a lower one stays confirmed; a change while wai
     const who = { uid: 'A', name: 'A', at: 'x' }, r = { amount: 100, signature: 'a', manager: who, sponsor: who, pending: null, returned: null };
     assert.deepEqual([scopeStatus(undefined, 1, 'a'), scopeStatus(r, 100, 'b'), scopeStatus(r, 80, 'b'), scopeStatus(r, 101, 'b')], ['open', 'confirmed', 'confirmed', 'increase']);
     const w = { ...r, pending: { amount: 120, signature: 'c', manager: who, sponsor: null } }; assert.deepEqual([scopeStatus(w, 120, 'c'), scopeStatus(w, 130, 'd')], ['waiting', 'increase']);
+});
+test('an increase in one cost is reviewed even when another cost offsets it', () => {
+    const before = make([line('asset', 'L1'), line('service', 'L2')]).items[0];
+    const after = make([line('asset', 'L1', { unitPrice: 150 }), line('service', 'L2', { unitPrice: 50 })]).items[0];
+    assert.equal(itemMoney(before), itemMoney(after));
+    assert.equal(scopeCostIncreased(before, after), true);
+    const who = { uid: 'A', name: 'A', at: 'x' }, record = { amount: 200, signature: 'a', manager: who, sponsor: who, pending: null, returned: null };
+    assert.equal(scopeStatus(record, 200, 'b', true), 'increase');
+    assert.equal(scopeStatus({ ...record, pending: { amount: 200, signature: 'b', manager: who, sponsor: null } }, 200, 'b', true), 'waiting');
+    assert.equal(scopeCostIncreased(before, make([line('asset', 'L1', { unitPrice: 90 }), line('service', 'L2')]).items[0]), false);
+    assert.equal(scopeCostIncreased(before, make([line('asset', 'L1'), line('service', 'L2'), line('service', 'L3', { unitPrice: 1 })]).items[0]), true);
+});
+test('labor specialization increases are reviewed even when labor total stays the same', () => {
+    const part = (id, price) => ({ id, specialization: id, mode: 'fixed', quantity: 1, unitPrice: price, taxes: [] });
+    const before = make([line('asset', 'L1'), line('labor', 'L2', { parentId: 'L1', parts: [part('C1', 100), part('C2', 100)] })]).items[0];
+    const after = make([line('asset', 'L1'), line('labor', 'L2', { parentId: 'L1', parts: [part('C1', 120), part('C2', 80)] })]).items[0];
+    assert.equal(itemMoney(before), itemMoney(after));
+    assert.equal(scopeCostIncreased(before, after), true);
+});
+test('a higher unit cost needs review even when reduced quantity keeps the line total lower', () => {
+    const before = make([line('asset', 'L1', { quantity: 10, unitPrice: 100 })]).items[0];
+    const after = make([line('asset', 'L1', { quantity: 5, unitPrice: 150 })]).items[0];
+    assert.ok(itemMoney(after) < itemMoney(before));
+    assert.equal(scopeCostIncreased(before, after), true);
 });
 test('the attributes chosen for a requirement are kept with it and go along to purchasing', () => {
     const p = make([line('asset', 'L1', { category: 'C1', subcategory: 'S1', itemCode: 'HFF', relevant: ['A2', 'A2', 'A5'], attributes: { A2: 'Maker' } }), line('service', 'L2', { category: 'C2', subcategory: 'S2' })]);

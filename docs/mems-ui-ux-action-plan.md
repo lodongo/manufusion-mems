@@ -607,3 +607,10 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - The scope lists show the name, code and line total, with the existing remove action. The approved requirements list retains its approved-only grouping and opens the same workspace. An older approved version remains read-only when the draft differs.
 - Line logs record server-derived additions, edits, removals and calculated line-cost changes, with actor and time. Scope approval decisions are separately labelled as applying to the whole scope. Earlier line events are not fabricated. Line numbers remain reserved after removal, using a server-maintained high-water mark.
 - Focused line-history, project lifecycle, scope-cost and purchasing checks cover financial approval, tax, line isolation and permissions. The workspaces and concise lists were statically rendered; interactive browser and live-site behavior were not verified in this environment.
+
+### Scope cost changes and purchasing statistics · 29 December 2026
+
+- A scope cost increase requires the project manager and sponsor to confirm it, including when another line decreases by the same amount. Decisions are tied to the in-force plan revision. The requirement's Costs tab offers a direct way to start a change.
+- Project managers and sponsors can record a quotation and a reported submitted PO amount with a reason and reference. These records are evidence and do not create an order or change an approved estimate. Line and scope amounts show their share of the scope estimate.
+- Scope statistics show the proposed estimate, approved PO commitments and delivered quantities valued at PO prices, with order charges shared proportionally. Amended orders are counted once; returned quantities follow the purchasing record. Price access and missing currency rates are respected.
+- Focused approval and cost calculations are covered by financial checks. Full release, responsive and live-site verification are pending the project workflow.
