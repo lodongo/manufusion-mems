@@ -4,7 +4,9 @@ const obj = (v: unknown): Obj => v && typeof v === 'object' && !Array.isArray(v)
 const text = (v: unknown, max = 160) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max);
 const num = (v: unknown, max = 1e13) => { const n = Number(v); return Number.isFinite(n) ? Math.max(0, Math.min(max, n)) : 0; };
 const money = (v: number) => Math.round((v + Number.EPSILON) * 100) / 100;
-const attrs = (v: unknown) => Object.fromEntries(Object.entries(obj(v)).slice(0, 80).filter(([k]) => /^[a-zA-Z0-9_.-]{1,80}$/.test(k)).map(([k, a]) => [k, Array.isArray(a) ? a.slice(0, 40).map((x) => text(x, 300)) : typeof a === 'boolean' || typeof a === 'number' ? a : text(a, 1000)]));
+/** The database gives the keys of a map in any order. One order here keeps two readings of a line the same, and an approval valid. */
+export const inOrder = (v: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+const attrs = (v: unknown) => Object.fromEntries(Object.entries(inOrder(obj(v))).slice(0, 80).filter(([k]) => /^[a-zA-Z0-9_.-]{1,80}$/.test(k)).map(([k, a]) => [k, Array.isArray(a) ? a.slice(0, 40).map((x) => text(x, 300)) : typeof a === 'boolean' || typeof a === 'number' ? a : text(a, 1000)]));
 
 export type ScopeKind = 'material' | 'asset' | 'labor' | 'service';
 export type ScopeCostMode = 'fixed' | 'included' | 'percentage' | 'hours';

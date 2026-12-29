@@ -1,4 +1,5 @@
-import type { CurrencyInfo } from '../../lib/viewCurrency';
+import type { Core, ProjectFacts } from '../../shared/projectStats';
+import type { CurrencyInfo, CurrencyChoice } from '../../lib/viewCurrency';
 import { callBackend } from '../../lib/backend';
 import type { PrjListKey, PrjPerm } from '../../../backend/prjSpec';
 import type { HNode } from '../astProjects/types';
@@ -17,6 +18,7 @@ export interface Reference {
 }
 export interface Row {
     id: string; name: string; phase: string; status: string; nodeCode: string; nodeName: string; source: string; manager: string; sponsor: string; base: number; contingency: number; working: number; currency: string;
+    test: boolean; start: string; finish: string; closedAt: string; core: Core; scopes: ProjectFacts['scopes'];
     score: number | null; rating: string; health: string; version: number; updatedAt: string; committed: number; actual: number; percent: number; spi: number | null; cpi: number | null; ltifr: number | null; openNcr: number; overrun: boolean; pendingApprovals: number;
 }
 export interface Flag { ok: boolean; override: boolean; why?: string }
@@ -87,7 +89,7 @@ export interface Portfolio {
 }
 
 export const loadReference = () => callBackend<Reference>('/api/org/prj/reference');
-export const loadProjects = () => callBackend<{ projects: Row[]; myUid: string }>('/api/org/prj/list');
+export const loadProjects = (seen: CurrencyChoice) => callBackend<{ projects: Row[]; myUid: string; today: string; testMode: boolean; view: CurrencyInfo }>('/api/org/prj/list', { ...seen });
 export const loadProject = (id: string, baseline = '') => callBackend<Detail>('/api/org/prj/get', { id, baseline });
 export const prjCall = <T = unknown>(path: string, body: Record<string, unknown>) => callBackend<T>(`/api/org/prj/${path}`, body);
 export const labelOf = (l: Item[] | undefined, code: string) => l?.find((x) => x.code === code)?.label ?? code;

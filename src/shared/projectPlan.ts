@@ -13,7 +13,7 @@
  * The steps of a purchase are never typed here. They are read from the purchase itself.
  */
 import { attrsOf, entryOf, type CheckKey, type ItemKind, type Lists, type BuyStep } from './projectItems';
-import { costLines, laborTarget, lineTaxMoney, readScope, readWorkSetup, scopeBreakdown, scopeLineMoney, scopeTotal, type ProjectWorkSetup, type ScopeDetails, type ScopeLine } from './projectScopes';
+import { costLines, inOrder, laborTarget, lineTaxMoney, readScope, readWorkSetup, scopeBreakdown, scopeLineMoney, scopeTotal, type ProjectWorkSetup, type ScopeDetails, type ScopeLine } from './projectScopes';
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : {});
 const arr = (v: unknown): Obj[] => (Array.isArray(v) ? (v.filter((x) => x && typeof x === 'object') as Obj[]) : []);
@@ -76,7 +76,9 @@ export const itemMoney = (i: PlanItem, phase?: string) => {
     return !phase ? total : qty > 0 ? r2(total * i.parts.filter((x) => x.phase === phase).reduce((s, x) => s + x.qty, 0) / qty) : 0;
 };
 /** The cost inputs of a scope; activity allocation and progress are deliberately excluded. */
-export const scopeBudgetKey = (i: PlanItem) => JSON.stringify([i.price, itemQty(i), i.scope ?? null, ...(i.off ? ['off'] : [])]);
+/** The key before attributes had one order. Only to recognise what was signed with it. */
+export const oldBudgetKey = (i: PlanItem) => JSON.stringify([i.price, itemQty(i), i.scope ?? null, ...(i.off ? ['off'] : [])]);
+export const scopeBudgetKey = (i: PlanItem) => oldBudgetKey(i.scope ? { ...i, scope: { ...i.scope, lines: i.scope.lines.map((l) => ({ ...l, attributes: inOrder(l.attributes ?? {}) })) } } : i);
 /** What a scope costs, also when it is disabled. */
 export const fullMoney = (i: PlanItem) => itemMoney({ ...i, off: undefined });
 /** The estimate a scope started with, before its lines were written. */
