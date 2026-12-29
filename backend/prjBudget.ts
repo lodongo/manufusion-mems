@@ -172,12 +172,12 @@ export function budgetTurn(ctx: Pick<OrgContext, 'uid' | 'me' | 'role' | 'testMo
 export const stepHere = (ctx: OrgContext, d: Obj) => { const s = pendingBudgetStep(d); return s?.perm ? at(ctx, s.perm, str(s.nodeId)) : Promise.resolve(false); };
 const PERM: Record<StepKey, string> = { budget: 'PRJ.budget.manage', giver: 'PRJ.budget.manage', need: '', head: '', assets: 'AST.disposal.manage', finance: 'PRJ.finance', level: 'PRJ.budget.approve' };
 
-async function levelSteps(ctx: OrgContext, creatorUid: string, amount: number, leId: string | undefined, node: string, alone: boolean): Promise<ReqStep[]> {
+export async function levelSteps(ctx: OrgContext, creatorUid: string, amount: number, leId: string | undefined, node: string, alone: boolean, perm = PERM.level): Promise<ReqStep[]> {
     const who = (await orgUsers(ctx.orgId)).find((u) => u.id === creatorUid) ?? null, r = await approvalRoute(ctx.orgId, who, Math.max(amount, 0.01), await getAuthority(ctx.orgId, leId), alone);
     if (r.problems.length && !alone) throw new HttpError(409, r.problems.join(' '));
     if (r.problems.length) bypass(ctx, 'prj.budget.authority_route');
     if (!r.steps.length) throw new HttpError(409, 'The chart of authority has no approval level for this amount. Ask its administrator to set the limits.');
-    return r.steps.map((s) => ({ ...s, key: 'level' as const, label: s.positionTitle, perm: PERM.level, nodeId: node, status: 'pending' as const }));
+    return r.steps.map((s) => ({ ...s, key: 'level' as const, label: s.positionTitle, perm, nodeId: node, status: 'pending' as const }));
 }
 
 // ----- What a request asks for -----
