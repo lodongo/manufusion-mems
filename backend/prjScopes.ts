@@ -189,6 +189,8 @@ export async function checkMoney(ctx: OrgContext, p: Obj, next: Plan, before: Pl
             const was = old.flatMap((y) => y.scope?.lines.filter((x) => x.id === l.id) ?? []), no = (m: string) => new HttpError(400, `${i.name}, ${l.name || 'new line'}: ${m}`); if (was.some((x) => JSON.stringify(x) === JSON.stringify(l))) continue;
             if (l.kind === 'labor' && l.name.length < 3) throw no('enter the labor name.');
             if (l.parts && !l.parts.length) throw no('add at least one labor line.');
+            // Labor is costed in one way: from its labor plan. Lines written by hand before stay as they are until a plan replaces them.
+            if (l.kind === 'labor' && !l.labor) { const cost = (x: ScopeLine | LaborPart) => JSON.stringify([x.specialization, x.mode, x.quantity, x.unitPrice, x.percentage, x.percentageBase, x.baseAmount, x.baseRate, x.overtimeFactor, x.doubleFactor, x.normalHours, x.overtimeHours, x.doubleHours, x.people ?? 1]), had = new Set(was.flatMap((x) => (x.parts ?? [x]).map(cost))); if ((l.parts ?? [l]).some((x) => !had.has(cost(x)))) throw no('make the labor plan first. Its specializations, rates and overtime set the cost.'); }
             for (const c of l.parts ?? [l]) {
                 const no = (m: string) => new HttpError(400, `${i.name}, ${l.name || 'new line'}${l.parts ? `, ${c.specialization || 'new labor line'}` : ''}: ${m}`), before_: Array<ScopeLine | LaborPart> = was.flatMap((x) => (l.parts ? x.parts?.filter((y) => y.id === c.id) ?? [] : [x]));
                 if (l.parts && before_.some((x) => JSON.stringify(x) === JSON.stringify(c))) continue;

@@ -117,13 +117,18 @@ export function readLabor(raw: unknown): LaborModel {
     const trigger = pick(o.trigger ?? D.trigger, TRIGGER, 'Overtime: choose what starts it');
     return { start, end, week, special, shifts, trigger, weekHours: num(o.weekHours ?? D.weekHours, 'Normal hours of a week', trigger === 'day' ? 0 : 1, 168), overtime, least: { hours: num(least.hours, 'Least hours paid', 0, least.per === 'week' ? 168 : 24), per: least.per === 'week' ? 'week' : 'day' }, limits: L, trades, allowances, crews, marginPct: num(o.marginPct, 'Contractor margin', 0, 100), reservePct: num(o.reservePct, 'Reserve', 0, 100), backDays: Math.round(num(o.backDays ?? D.backDays, 'Days back for corrections', 0, 31)), stops, travelPct: num(o.travelPct ?? D.travelPct, 'Pay of a travel day', 0, 200), gate: { early: Math.round(num(gate.early, 'Sign-in before the shift', 0, 240)), late: Math.round(num(gate.late, 'Sign-in after the start', 0, 480)), out: Math.round(num(gate.out, 'Sign-out after the end', 0, 480)) } };
 }
-/** What still stops a model from being approved. */
-export function laborGaps(m: LaborModel): string[] {
+/** What a plan needs before labor lines can be added: its dates, a specialization with its rate, and an overtime type. */
+export function setupGaps(m: LaborModel): string[] {
     const out: string[] = [];
     if (!m.start || !m.end) out.push('Enter the first and the last day of the calendar.');
     if (!m.trades.length) out.push('Add the specializations and their rates.');
     for (const t of m.trades) if (!(t.rate > 0)) out.push(`${t.name}: enter the rate.`);
-    if (!m.crews.length) out.push('Add at least one crew.');
+    if (!m.overtime.length) out.push('Add at least one overtime type.');
+    return out;
+}
+/** What still stops a model from being approved. */
+export function laborGaps(m: LaborModel): string[] {
+    const out = setupGaps(m); if (!m.crews.length) out.push('Add at least one labor line.');
     for (const c of m.crews) if (m.start && m.end && (c.start < m.start || c.end > m.end)) out.push(`${c.name}: its days are outside the calendar.`);
     return out;
 }

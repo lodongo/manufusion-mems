@@ -4,7 +4,7 @@ import { seed, snapshot, listDocs } from './maintenance-fixture.ts';
 import { getAuthority } from '../../backend/procurementPolicy.ts';
 import { laborAsk, laborCap, laborQuote, prjWorkRoutes } from '../../backend/prjWork.ts';
 import { prjWorkSiteRoutes, sweepWork } from '../../backend/prjWorkSite.ts';
-import { scopeSignature } from '../../backend/prjScopes.ts';
+import { checkMoney, scopeSignature } from '../../backend/prjScopes.ts';
 import { ADAPTERS } from '../../backend/workflowAdapters.ts';
 import { DEFAULT_LABOR, addDays, estimate, mondayOf, readLabor } from '../../src/shared/laborModel.ts';
 import { itemMoney, readPlan } from '../../src/shared/projectPlan.ts';
@@ -33,6 +33,11 @@ seed(`${r}/prj_projects/${id}`, { name: 'New line', nodeId: 'CC01', nodeCode: 'C
 const ctx = (uid, body = {}) => ({ uid, orgId: org, role: 'x', testMode: false, bypassed: [], org: snapshot(r), me: snapshot('users/' + uid), permissions: PERMS[uid], directPermissions: PERMS[uid], grants: [{ source: 'job', nodeId: 'LE01', permissions: PERMS[uid] }], actor: { uid, email: uid + '@x.test', role: 'x', orgId: org }, meta: { ip: 't', userAgent: 't' }, body });
 const call = (path, uid, body = {}) => prjWorkRoutes['POST /api/org/prj/work/' + path][0](ctx(uid, { id, ...body })), get = (p) => snapshot(r + '/' + p)?.data, where = { scope: 'I1', line: 'L2' }, detail = (uid = 'PM') => call('line', uid, where);
 const pub = async (path, body) => { const res = await prjWorkSiteRoutes['POST /api/supplier/work/' + path][0]({ event: { headers: {}, requestContext: {} }, body }), b = typeof res.body === 'string' ? JSON.parse(res.body) : res.body; if (res.statusCode >= 400) throw new Error(b.error); return b; };
+
+// ----- One way to cost labor: from its plan. Lines written by hand before stay, and new ones are refused -----
+{ const by = (over, plan = {}) => readPlan({ phases: [], items: [{ id: 'I1', name: 'Tanks', scope: { estimate: 'detailed', lines: [L({ id: 'L1', kind: 'asset', name: 'Tank', unitPrice: 100 }), { id: 'L2', kind: 'labor', name: 'Installation', parentId: 'L1', parts: [{ id: 'C1', specialization: 'Welder', mode: 'hours', baseRate: 500, normalHours: 10, taxes: [], ...over }], ...plan }] } }] }), old = by({}), money = (next, before) => checkMoney(ctx('PM'), { currency: 'KES', nodeId: 'CC01' }, next, before);
+    await assert.rejects(() => money(by({}), []), /labor plan first/); await assert.rejects(() => money(by({ normalHours: 20 }), [old]), /labor plan first/); await money(by({ note: 'Same cost' }), [old]); await assert.rejects(() => money(by({}, { labor: { ...model, crews: [] } }), [old]), /at least one labor line/); await assert.rejects(() => money(by({}, { labor: { ...model, overtime: [] } }), [old]), /overtime type/);
+    const next = by({}, { labor: model }); await money(next, [old]); assert.equal(next.items[0].scope.lines[1].parts[0].unitPrice, parts[0].unitPrice, 'the plan replaces what was written by hand'); }
 
 // ----- The quotation: the supplier prices the labor and never sees our rates -----
 const inv = { kind: 'project', id, scope: 'I1', scopeLine: 'L1' }, kase = { lines: [{ no: 10, itemName: 'Tank', investment: inv }] }, ask = await laborAsk(org, kase); assert.equal(ask.length, 1); assert.deepEqual([ask[0].model.trades[0].rate, ask[0].model.allowances[0].amount, ask[0].model.reservePct], [0, 0, 0]);
