@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { marksOf, planGaps, purchaseShares, readPlan, rollUp, scopePurchases, settlePlan, itemMoney } from '../../src/shared/projectPlan.ts';
 import { blankScopeLine, laborGap, lineTotal, scopeLineMoney, suggestShares, withoutTarget } from '../../src/shared/projectScopes.ts';
-import { joinCopies, phaseSplit, purchaseParts, spreadMark, spreadScope } from '../../src/shared/scopePhases.ts';
-import { placeAll, placeGap, scopeCostIncreased, withScopeWork } from '../../src/shared/scopeControl.ts';
+import { joinCopies, orderPhases, phaseSplit, purchaseParts, spreadMark, spreadScope } from '../../src/shared/scopePhases.ts';
+import { placeAll, placeGap, placeWork, workToPlace, scopeCostIncreased, withScopeWork } from '../../src/shared/scopeControl.ts';
 import { fromGithub } from '../../backend/projectLists.ts';
 
 const owner = { uid: 'A', name: 'A', status: 'accepted', manager: { uids: [], title: '', status: 'accepted', byName: '', at: '' } };
@@ -35,17 +35,25 @@ test('a milestone only stands in a phase its scope is in', () => {
 test('a milestone in several phases is there once for each, with the money as agreed and its work in each', () => {
     const p = withScopeWork(placeAll(make([line('asset', 'L1', { unitPrice: 1000 })]), 'I1'), ['I1']), before = p.activities.filter((a) => a.milestone === 'K2').length; assert.ok(before > 3);
     const s = rollUp(spreadMark(p, 'K2', { F1: 25, F2: 75 })); assert.deepEqual(names(s), ['Ordered', 'Delivered_Phase 1', 'Delivered_Phase 2']); assert.deepEqual(s.costs.map((c) => c.total), [200, 200, 600]); assert.deepEqual(phaseSplit(s, item(s)), { F1: 40, F2: 60 }); assert.deepEqual(readPlan(s), s);
-    const two = marksOf(s, 'I1')[2]; assert.equal(s.activities.filter((a) => a.milestone === two.id).length, before); assert.equal(s.activities.filter((a) => /:(need|pr|po)/.test(a.auto)).length, 3, 'bought once'); const w = withScopeWork(s, ['I1']); assert.equal(w.activities.length, s.activities.length); assert.ok(w.activities.some((a) => /_Phase 2$/.test(a.name))); assert.equal(withScopeWork(w, ['I1']), w);
-    assert.deepEqual(names(readPlan({ ...s, phases: s.phases.map((f) => (f.id === 'F2' ? { ...f, name: 'Next year' } : f)) })).at(-1), 'Delivered_Next year');
-    const each = withScopeWork({ ...w, items: w.items.map((i) => ({ ...i, buy: 'each' })) }, ['I1']); assert.equal(each.activities.filter((a) => /:(need|pr|po)/.test(a.auto)).length, 6, 'bought phase by phase'); assert.equal(withScopeWork({ ...each, items: each.items.map((i) => ({ ...i, buy: 'once' })) }, ['I1']).activities.length, w.activities.length);
+    const two = marksOf(s, 'I1')[2]; assert.equal(s.activities.length, p.activities.length); assert.equal(s.activities.filter((a) => a.milestone === two.id).length, 0, 'work stays until its phase is chosen');
+    assert.equal(names(readPlan({ ...s, phases: s.phases.map((f) => (f.id === 'F2' ? { ...f, name: 'Next year' } : f)) })).at(-1), 'Delivered_Next year');
+    // Each activity on its own: one moves, one is done in both, the rest stays. Bought in both: two orders.
+    const w = placeWork(s, 'I1', { install: ['F2'], pay: ['F1', 'F2'], po: ['F1', 'F2'] }), at = (q, k) => q.activities.filter((a) => a.auto === 'I1:' + k || a.auto.startsWith('I1:' + k + ':')).map((a) => a.parts[0].phase); assert.deepEqual([at(w, 'install'), at(w, 'pay'), at(w, 'po'), at(w, 'deliver'), at(w, 'need')], [['F2'], ['F1', 'F2'], ['F1', 'F2'], ['F1'], ['F1']]);
+    assert.equal(w.activities.length, p.activities.length + 2); assert.ok(w.activities.some((a) => a.auto.startsWith('I1:pay') && /_Phase 2$/.test(a.name))); assert.equal(withScopeWork(w, ['I1']), w); assert.deepEqual(readPlan(w).activities.length, w.activities.length); assert.deepEqual([...orderPhases(w, item(w))], [['F1', ['F1']], ['F2', ['F2']]]);
+    const less = placeWork(w, 'I1', { pay: ['F2'], po: ['F1'] }); assert.deepEqual([at(less, 'pay'), at(less, 'po'), less.activities.length], [['F2'], ['F1'], p.activities.length]);
+    const begun = { ...w, activities: w.activities.map((a) => (a.auto === 'I1:pay' ? { ...a, parts: a.parts.map((q) => ({ ...q, progress: 20 })) } : a)) }; assert.deepEqual(at(placeWork(begun, 'I1', { pay: ['F2'] }), 'pay'), ['F1', 'F2'], 'started work stays');
+    const third = placeWork(w, 'I1', { close: ['F3'] }); assert.deepEqual([at(third, 'close'), names(third).at(-1), third.costs.at(-1).total], [['F3'], 'Delivered_Phase 3', 0]);
+    const mine = placeWork({ ...w, activities: [...w.activities, { ...w.activities[0], auto: undefined, id: 'T-900', name: 'Own work', milestone: 'K2' }] }, 'I1', { 'T-900': ['F2'] }); assert.equal(mine.activities.find((a) => a.id === 'T-900').parts[0].phase, 'F2');
     const back = rollUp(spreadMark(w, 'K2', { F1: 100 })); assert.deepEqual([names(back), back.costs.map((c) => c.total), back.activities.length], [['Ordered', 'Delivered'], [200, 800], p.activities.length]); const joined = rollUp(joinCopies(w, 'F2', 'F1')); assert.deepEqual(joined.costs.map((c) => c.total), [200, 800]);
 });
 test('a scope in several phases asks for the ratio, and gives each phase a milestone that carries it', () => {
     const s = rollUp(spreadScope(make([line('asset', 'L1', { unitPrice: 1000 })]), 'I1', { F1: 30, F2: 50, F3: 20 })); assert.deepEqual([item(s).phases, phaseSplit(s, item(s)), names(s)], [['F1', 'F2', 'F3'], { F1: 30, F2: 50, F3: 20 }, ['Ordered', 'Delivered_Phase 1', 'Delivered_Phase 2', 'Delivered_Phase 3']]);
-    assert.match(placeGap(s, item(s)), /choose the milestone of \d+ activities/); const placed = placeAll(s, 'I1', undefined); assert.match(placeGap(placed, item(placed)) || 'once', /once/); const ok = placeAll(s, 'I1'); assert.equal(placeGap(ok, item(ok)), '');
+    assert.match(placeGap(s, item(s)), /choose the phase of \d+ activities/); const some = placeWork(s, 'I1', Object.fromEntries(workToPlace(s, item(s)).slice(1).map((w) => [w.key, ['F2', 'F3']]))); assert.match(placeGap(some, item(some)), /choose the phase of one activity/); assert.equal(item(some).homes.pay.length, 2); const ok = placeAll(s, 'I1'); assert.equal(placeGap(ok, item(ok)), '');
     const moved = rollUp(spreadScope(ok, 'I1', { F1: 40, F2: 40, F3: 20 })); assert.match(placeGap(moved, item(moved)), /confirm how its money is split/);
 });
 test('bought phase by phase, a line is offered for each phase; one machine stays one purchase', () => {
-    const p = rollUp(spreadScope(make([line('asset', 'L1', { quantity: 1 }), line('service', 'L2', { quantity: 1, unitPrice: 100.01 }), line('material', 'L3', { quantity: 10 })], { buy: 'each' }), 'I1', { F1: 40, F2: 60 })), parts = Object.fromEntries(scopePurchases(item(p)).map((l) => [l.line, purchaseParts(p, item(p), l)]));
-    assert.deepEqual(parts.L1.map((x) => [x.phase, x.qty]), [['', 1]]); assert.deepEqual(parts.L2.map((x) => [x.phase, x.qty, x.budget]), [['F1', 1, 40], ['F2', 1, 60.01]]); assert.deepEqual(parts.L3.map((x) => [x.phase, x.qty, x.budget]), [['F1', 4, 400], ['F2', 6, 600]]); assert.equal(purchaseShares(p, item(p), 'L3', 'F2').reduce((s, x) => s + x.pct, 0), 100);
+    const p = placeWork(rollUp(spreadScope(make([line('asset', 'L1', { quantity: 1 }), line('service', 'L2', { quantity: 1, unitPrice: 100.01 }), line('material', 'L3', { quantity: 10 })]), 'I1', { F1: 40, F2: 60 })), 'I1', { po: ['F1', 'F2'] }), parts = Object.fromEntries(scopePurchases(item(p)).map((l) => [l.line, purchaseParts(p, item(p), l)]));
+    assert.deepEqual(parts.L1.map((x) => [x.phase, x.qty]), [['', 1]]); assert.deepEqual(parts.L2.map((x) => [x.phase, x.qty, x.budget]), [['F1', 1, 40], ['F2', 1, 60.01]]); assert.deepEqual(parts.L3.map((x) => [x.phase, x.qty, x.budget]), [['F1', 4, 400], ['F2', 6, 600]]); assert.equal(purchaseShares(p, item(p), 'L3', ['F2']).reduce((s, x) => s + x.pct, 0), 100);
+    // Three phases and two orders: the order of Phase 2 also carries the money of Phase 3.
+    const t = placeWork(rollUp(spreadScope(p, 'I1', { F1: 40, F2: 40, F3: 20 })), 'I1', { po: ['F1', 'F2'] }); assert.deepEqual(purchaseParts(t, item(t), scopePurchases(item(t)).find((l) => l.line === 'L3')).map((x) => [x.phase, x.qty]), [['F1', 4], ['F2', 6]]);
 });
