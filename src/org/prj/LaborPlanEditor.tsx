@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Alert } from '../../components/ui';
 import { Button } from '../../admin/kit';
 import { Segmented, messageOf, useConfirm } from '../../components/screen';
-import { estimate, laborGaps, readLabor, setupGaps, type LaborModel } from '../../shared/laborModel';
+import { estimate, laborGaps, oneRule, readLabor, setupGaps, type LaborModel } from '../../shared/laborModel';
 import { LaborCalendar, LaborCrews, LaborHours, LaborRates } from './LaborRules';
 import LaborSimulate from './LaborSimulate';
 import { amount, type LaborCtx, type PlanFacts } from './laborKit';
@@ -11,8 +11,8 @@ import { amount, type LaborCtx, type PlanFacts } from './laborKit';
 // One labor plan over the whole screen: the plan of a labor line, the terms of a supplier, or the template of a project.
 
 type Tab = 'calendar' | 'hours' | 'rates' | 'crews' | 'simulate';
-export default function LaborPlanEditor({ title, model, currency, can, facts, template, fresh, save = 'Use it', onSave, onClose, today = new Date().toISOString().slice(0, 10) }: { title: string; model: LaborModel; currency: string; can: boolean; facts?: Partial<PlanFacts>; /** A template has no rates and no crews. */ template?: boolean; /** Not saved yet: it can be used without a change, and its labor lines may follow later. */ fresh?: boolean; save?: string; onSave: (m: LaborModel) => void | Promise<void>; onClose: () => void; today?: string }) {
-    const [m, setM] = useState(model), [tab, setTab] = useState<Tab>('calendar'), [wrong, setWrong] = useState(''), [busy, setBusy] = useState(false), confirm = useConfirm(), est = useMemo(() => estimate(m), [m]), changed = JSON.stringify(m) !== JSON.stringify(model), money = (n: number) => amount(n, currency), gaps = template ? [] : fresh ? setupGaps(m) : laborGaps(m);
+export default function LaborPlanEditor({ title, model, currency, can, facts, template, fresh, agreed, save = 'Use it', onSave, onClose, today = new Date().toISOString().slice(0, 10) }: { title: string; model: LaborModel; currency: string; can: boolean; facts?: Partial<PlanFacts>; /** A template has no rates and no crews. */ template?: boolean; /** Not saved yet: it can be used without a change, and its labor lines may follow later. */ fresh?: boolean; /** Terms a supplier agreed: its own values stay until they are removed on purpose. */ agreed?: boolean; save?: string; onSave: (m: LaborModel) => void | Promise<void>; onClose: () => void; today?: string }) {
+    const [m, setM] = useState(() => (can && !agreed ? oneRule(model) : model)), [tab, setTab] = useState<Tab>('calendar'), [wrong, setWrong] = useState(''), [busy, setBusy] = useState(false), confirm = useConfirm(), est = useMemo(() => estimate(m), [m]), changed = JSON.stringify(m) !== JSON.stringify(model), money = (n: number) => amount(n, currency), gaps = template ? [] : fresh ? setupGaps(m) : laborGaps(m);
     // A list shows its own problem in its form. A single field shows it above, and keeps what was typed.
     const put = (p: Partial<LaborModel>): string => { const next = { ...m, ...p }; try { readLabor(next); setWrong(''); } catch (e) { const text = messageOf(e); if (Object.keys(p).length > 1 || Array.isArray(Object.values(p)[0])) return text; setWrong(text); } setM(next); return ''; };
     const go = async () => { if (gaps.length) return setWrong(gaps.join(' ')); setBusy(true); setWrong(''); try { await onSave(readLabor(m)); } catch (e) { setWrong(messageOf(e)); } finally { setBusy(false); } }, c: LaborCtx = { d: { today, currency, ...facts }, m, est, can, put, money };
