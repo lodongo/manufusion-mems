@@ -24,7 +24,7 @@ const pub = async (path, body) => { const res = await prjLaborRoutes['POST /api/
 
 // ----- The plan -----
 const D = JSON.parse(JSON.stringify(DEFAULT_LABOR)), model = { ...D, start, end: addDays(start, 90), week: D.week.map(() => ({ kind: 'full', hours: 8, min: 0, type: '' })), trigger: 'day', limits: { day: 14, week: 100, rest: 0 }, shifts: D.shifts.map((s) => ({ ...s, days: [0, 1, 2, 3, 4, 5, 6] })), trades: [{ id: 'T1', name: 'Welder', by: 'hour', rate: 500 }], allowances: [{ id: 'A1', kind: 'meal', per: 'day', amount: 300 }, { id: 'A2', kind: 'mileage', per: 'km', amount: 10, qty: 20 }], crews: [{ id: 'C1', name: 'Welders', trade: 'T1', shift: 'S1', people: 2, start, end: addDays(start, 90), contractor: '' }] };
-let v = await call('get', 'PM'); assert.deepEqual([v.saved, v.draft.start, v.rights], [false, start, { edit: true, confirm: true, see: true }]); await assert.rejects(() => call('get', 'OTHER'), /not found/);
+let v = await call('get', 'PM'); assert.deepEqual([v.saved, v.draft.start, v.rights], [false, start, { edit: true, confirm: true, see: true }]); await assert.rejects(() => call('get', 'OTHER'), /permission denied/);
 await assert.rejects(() => call('save', 'KEEP', { model, version: 0 }), /project team/); await assert.rejects(() => call('save', 'PM', { model: { ...model, crews: [{ ...model.crews[0], scope: 'P9' }] }, version: 0 }), /scope of this project/);
 await call('save', 'TEAM', { model, version: 0 }); await assert.rejects(() => call('save', 'PM', { model, version: 0 }), /Someone else changed/); assert.match(get('prj_labor/' + id).history[0].note, /specializations added: Welder 500/);
 await assert.rejects(() => call('act', 'PM', { action: 'send', note: text }), /Confirm that/);
