@@ -480,6 +480,8 @@ async function executeCalendarTransition(mode:'scheduled'|'manual',deadline:numb
 const JOBS: Job[] = [
     {id:CALENDAR_JOB_ID,due:async()=>true,run:executeCalendarTransition},
     {id:'mnt.pm-generation',due:async()=>true,run:(_mode,deadline)=>sweepPmGeneration(Math.min(deadline,Date.now()+15000))},
+    // Codes of the day for people on site, and reminders to sign out.
+    { id: 'prj.work-codes', due: async () => true, run: async (_mode, deadline) => (await import('./prjWorkSite')).sweepWork(Math.min(deadline, Date.now() + 25_000)) },
     {
         id: JOB_ID,
         due: async (at) => automationDue(settingsOf(await getDoc('system/fx_config')), str((await getDoc(STATE))?.data.lastCompletedAt), at),

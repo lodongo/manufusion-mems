@@ -332,6 +332,9 @@ async function draftInvoice(ctx: OrgContext, po: Doc, v: { scope: string; delive
         emergencyProblem: emergencyId && str(emergency?.data.status) !== 'ratified' ? `${emergencyId} is not ratified yet, so nothing can be paid on it.` : '',
         taxInvoice: { required: rules.limits.taxInvoice && v.tax >= 0, label: rules.limits.taxInvoiceLabel, number: v.taxInvoiceNo ?? '', exemption: v.taxExemption ?? '' },
     });
+    // Labor on site is paid from confirmed attendance only.
+    const { laborCap, capText } = await import('./prjWork'), cap = await laborCap(ctx.orgId, po.id);
+    if (cap) { const before = r2(others.reduce((s, [, x]) => s + (Number(x.goods) || 0), 0)), ok = before + goods <= cap.cap + 0.01; checks.push({ code: 'match.labor', label: 'Confirmed attendance', result: ok ? 'pass' : 'fail', detail: `${capText(cap, str(d.currency))}${before ? ` ${fmt(before)} was invoiced before.` : ''}` }); }
     return { po, deliveries: chosen, leId, goods, expected, lines: Array.from(lines.values()), checks, grir: Array.from(grir.values()), varianceCc, rate: rate || 1 };
 }
 

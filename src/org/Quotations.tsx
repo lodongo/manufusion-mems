@@ -1,3 +1,4 @@
+import type { LaborModel } from '../shared/laborModel';
 import { PurchaseStrip } from './PurchaseSteps';
 import { CriteriaEditor, OffersPanel, QuestionsPanel, type RfpView } from './RfpPanel';
 import { useMemo, useState } from 'react';
@@ -173,6 +174,8 @@ interface FileMeta {
 }
 interface Quote {
     id: string;
+    /** What the supplier asked for the labor inside its price. */
+    labor?: Array<{ key: string; name: string; total: number; note: string; model: LaborModel }>;
     source?: string;
     entryReason?: string;
     enteredByName?: string;
@@ -1222,6 +1225,7 @@ function QuotesTab({ c, run, confirm, onEdit, setProblem }: { c: CaseOut; run: R
                                 {(q.charges ?? []).map((x) => ` · ${x.label} ${money(x.amount, q.currency)}`).join('')}
                             </p>
                         )}
+                        {q.labor?.map((l) => <details key={l.key} className='rounded-xl border border-line px-3 text-sm'><summary className='flex min-h-11 cursor-pointer items-center justify-between gap-3'><span className='text-ink'>Labor: {l.name}</span><span className='text-xs font-semibold text-ink'>{money(l.total, q.currency)}{q.total ? ` (${Math.round((l.total / q.total) * 1000) / 10}%)` : ''}</span></summary><ul className='space-y-1 pb-3 text-xs text-soft'>{l.model.trades.map((t) => <li key={t.id} className='flex justify-between gap-3'><span>{t.name}, {l.model.crews.filter((x) => x.trade === t.id).reduce((n, x) => n + x.people, 0)} people</span><span>{t.rate.toLocaleString()} per {t.by}</span></li>)}{l.model.overtime.map((t) => <li key={t.code} className='flex justify-between gap-3'><span>{t.name}</span><span>{t.how === 'factor' ? `${t.value} times` : `${t.value.toLocaleString()} an hour`}</span></li>)}{l.model.allowances.map((t) => <li key={t.id} className='flex justify-between gap-3'><span>{t.name}</span><span>{t.amount.toLocaleString()} per {t.per}</span></li>)}{l.note && <li>{l.note}</li>}</ul></details>)}
                         <p className='text-xs text-soft'>{q.paymentTermsLabel || 'No payment terms'} · lead time {q.leadTimeDays ?? '-'} days{q.warrantyMonths !== null ? ` · warranty ${q.warrantyMonths} months` : ''}{q.discountPct ? ` · discount ${q.discountPct}%` : ''}</p>
                         {q.gaps.length > 0 ? <Alert tone='warn'>Not ranked yet. Missing: {q.gaps.join(', ')}.</Alert> : <p className='text-xs text-brandsoft'>All mandatory fields filled.</p>}
                         <p className='text-xs text-muted'>{q.source === 'supplier' ? `Sent by the supplier through the secure link, submission ${q.submission ?? 1}` : q.source === 'buyer' ? `Entered by ${q.enteredByName || 'the buyer'}: ${q.entryReason}. ${q.verified?.at ? `Verified by ${q.verified.byName}` : 'Not verified yet'}` : ''}</p>

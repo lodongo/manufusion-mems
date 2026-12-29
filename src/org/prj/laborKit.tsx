@@ -6,23 +6,31 @@ import { Button, Toggle } from '../../admin/kit';
 import { messageOf, useConfirm } from '../../components/screen';
 import { money } from '../PoExtras';
 import { scoreInk } from '../../shared/score';
-import type { AttendanceRow, Estimate, Knobs, LaborModel } from '../../shared/laborModel';
+import type { AttendanceRow, Estimate, Knobs, LaborModel, Place, Sum } from '../../shared/laborModel';
 import { Box, IconBtn, Menu, Row } from './PhasePlan';
 import { prjCall } from './types';
 
 export interface Named { id: string; name: string }
-export interface Contractor extends Named { vendorId: string; person: string; email: string; status: string; until: string; sentAt: string; openedAt: string; waiting: number }
-export interface Man extends Named { contractor: string; badge: string; trade: string; shift: string; scope: string; from: string; to: string; status: string; note: string; askedAt: string }
-export interface DayDoc { id: string; contractor: string; date: string; status: string; rows: AttendanceRow[]; note: string; byName: string; sentAt: string; decidedByName: string; returnReason: string; mine: boolean }
-export interface LaborData {
-    id: string; name: string; currency: string; today: string; test: boolean; rights: { edit: boolean; confirm: boolean; see: boolean }; draft: LaborModel; saved: boolean; version: number; status: string; returnReason: string; why: string; from: string; sentByName: string; amount: number;
-    active: { rev: number; from: string; model: LaborModel } | null; versions: Array<{ rev: number; from: string }>; steps: Array<{ label: string; status: string; byName: string; at: string; note: string }>; turn: { ok: boolean; override: boolean; why: string; step: string };
-    scenarios: Array<{ id: string; name: string; knobs: Knobs; byName: string; at: string }>; history: Array<{ at: string; byName: string; action: string; note: string; override: boolean }>;
-    scopes: Array<{ id: string; name: string; labor: number; lines: Array<{ id: string; name: string; amount: number }> }>; vendors: Array<{ id: string; name: string; email: string }>; contractors: Contractor[]; workers: Man[]; sheets: DayDoc[];
-}
-export const laborCall = <T = unknown,>(path: string, body: Record<string, unknown>) => prjCall<T>(`labor/${path}`, body);
+export interface Terms { rev: number; from: string; model: LaborModel }
+export interface Change { status: string; from: string; why: string; limit: number; model: LaborModel | null; byName: string; returnReason: string; steps: Array<{ label: string; status: string; byName: string }>; turn: { ok: boolean; override: boolean; why: string } }
+export interface Supplier { id: string; scope: string; line: string; vendorId: string; name: string; person: string; email: string; status: string; from: string; to: string; until: string; order: string; source: string; currency: string; fx: number; limit: number; spent: number; confirmed: number; used: number; waiting: number; linkAt: string; openedAt: string; place: Place | null; endReason: string; terms: Terms | null; versions: Array<{ rev: number; from: string }>; change: Change | null; history: Array<{ at: string; byName: string; action: string; note: string; override: boolean }> }
+export interface Man extends Named { contract: string; badge: string; email: string; firm: string; trade: string; shift: string; from: string; to: string; status: string; papers: Array<{ id: string; until: string; file: string }>; phone: string; linkAt: string; stop: string }
+export interface Mark { by: string; byName: string; at: string; what: string; reason?: string; photo?: string; metres?: number; start?: string; end?: string }
+export interface DayRow extends AttendanceRow { marks: Mark[] }
+export interface DayDoc { id: string; contract: string; date: string; status: string; rows: DayRow[]; blocked: Array<{ name: string; time: string; what: string; why: string }>; fixes: Array<{ id: string; worker: string; name: string; start: string; end: string; why: string; byName: string; status: string }>; decidedByName: string; mine: boolean }
+export interface Overtime { id: string; contract: string; date: string; hours: number; people: string[]; why: string; status: string; byName: string; late: boolean; decidedByName: string; mine: boolean }
+export interface Tally { key: string; name: string; people: number; hours: number; overtime: number; allowances: number; cost: number; waiting: number }
+export interface Report { cut: string; approved: number; planToDate: number; planHours: number; actual: number; confirmed: number; waiting: number; forecast: number; hours: number; unpaid: number; stopped: number; sum: Sum; names: { over: Record<string, string>; allowances: Record<string, string> }; contractors: Tally[]; trades: Tally[]; scopes: Tally[]; lines: Tally[]; days: Array<{ date: string; plan: number; actual: number; people: number; planPeople: number }>; warnings: Array<{ date: string; name: string; contractor: string; note: string }> }
+export interface PayLine { date: string; name: string; contractor: string; trade: string; hours: number; normal: number; overtime: number; unpaid: number; stopped: number; idle: number; labor: number; overtimePay: number; allowances: number; cost: number; confirmed: boolean; notes: string[] }
+export interface Paper { id: string; name: string }
+export interface Rights { edit: boolean; confirm: boolean; site: boolean; see: boolean; money: boolean }
+export interface LineData { id: string; name: string; currency: string; today: string; test: boolean; solo: boolean; rights: Rights; scope: string; line: string; lineName: string; scopeName: string; code: string; amount: number; targets: string[]; ready: boolean; model: LaborModel; place: Place | null; papers: Paper[]; scenarios: Scenario[]; orders: Array<{ id: string; number: string; vendorId: string; vendorName: string; currency: string; value: number }>; vendors: Array<{ id: string; name: string; email: string }>; suppliers: Supplier[]; people: Man[]; days: DayDoc[]; overtime: Overtime[]; report: (Report & { at: string; from: string; to: string; rows: PayLine[] }) | null }
+export interface Scenario { id: string; name: string; knobs: Knobs; byName: string; at: string }
+export const workCall = <T = unknown,>(path: string, body: Record<string, unknown>) => prjCall<T>(`work/${path}`, body);
+/** What the calendar shows beside the plan: who was on site. */
+export interface PlanFacts { today: string; currency: string; here?: Record<string, number>; scenarios?: Scenario[]; keep?: (body: Record<string, unknown>) => Promise<unknown> }
 /** What the parts of the page share: the plan being edited, its estimate, and how to change it. */
-export interface LaborCtx { d: LaborData; m: LaborModel; est: Estimate; can: boolean; /** Checks a change; returns what is wrong with it. */ put: (p: Partial<LaborModel>) => string; reload: () => void; money: (n: number) => string }
+export interface LaborCtx { d: PlanFacts; m: LaborModel; est: Estimate; can: boolean; /** Checks a change; returns what is wrong with it. */ put: (p: Partial<LaborModel>) => string; money: (n: number) => string }
 
 export const dayText = (d: string, long = false) => (d ? new Date(`${d}T00:00:00Z`).toLocaleDateString(undefined, { timeZone: 'UTC', day: 'numeric', month: 'short', ...(long ? { weekday: 'long' } : {}), year: 'numeric' }) : '');
 /** Whole amounts from a thousand up, so that they fit on a phone. */

@@ -1,3 +1,5 @@
+import LaborTerms, { laborTotal, startLabor, type LaborAsk, type LaborSaid } from './LaborTerms';
+import type { LaborModel } from '../shared/laborModel';
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Lock, Plus, ShieldCheck, Trash2 } from 'lucide-react';
 import { publicPost } from '../lib/backend';
@@ -21,9 +23,9 @@ const fmt = (n: number, cur: string) => `${cur} ${n.toLocaleString(undefined, { 
 interface Intro { buyer: string; supplier: string; number: string; email: string; closingAt: string; closed: boolean; clarify?: boolean }
 interface Opt { code: string; label: string }
 interface QLine { no: number; bid?: boolean; unitPrice?: number; quantity?: number; leadTimeDays?: number | null; compliance?: string; note?: string }
-interface Saved { ref: string; date: string; validUntil: string; currency: string; paymentTermsCode: string; incotermCode: string; leadTimeDays: number | null; warrantyMonths: number | null; vatIncluded: boolean | null; notes: string; charges: Array<{ code: string; basis: string; value: number; note: string }>; lines: QLine[]; attachments: Array<{ id: string; name: string }>; submission: number }
+interface Saved { labor?: Array<{ key: string; model: LaborModel; note: string }>; ref: string; date: string; validUntil: string; currency: string; paymentTermsCode: string; incotermCode: string; leadTimeDays: number | null; warrantyMonths: number | null; vatIncluded: boolean | null; notes: string; charges: Array<{ code: string; basis: string; value: number; note: string }>; lines: QLine[]; attachments: Array<{ id: string; name: string }>; submission: number }
 interface Msg { id: string; kind: string; text: string; at: string; answer: string; answeredAt: string; mine: boolean }
-interface Loaded { documents?: Array<{ id: string; name: string }>; documentNeeded?: boolean; messages: Msg[]; questionsUntil: string; rfp: { criteria: Array<{ code: string; label: string; weight: number }>; techWeight: number; passMark: number; technical: { answers: Record<string, string>; files: Array<{ id: string; name: string }> } | null } | null; conduct?: Array<{ title: string; text: string }> | null; declined?: boolean; validityDays?: number; buyer: string; supplier: string; number: string; closingAt: string; closed: boolean; sealed: boolean; currencies: Array<{ code: string; name: string }>; currency: string; paymentTerms: Opt[]; incoterms: Opt[]; chargeTypes: Array<{ code: string; label: string; kind: string }>; maxFiles: number; lines: Array<{ no: number; item: string; description: string; quantity: number; unit: string; dateRequired: string; full?: boolean }>; quote: Saved | null }
+interface Loaded { labor?: LaborAsk[]; documents?: Array<{ id: string; name: string }>; documentNeeded?: boolean; messages: Msg[]; questionsUntil: string; rfp: { criteria: Array<{ code: string; label: string; weight: number }>; techWeight: number; passMark: number; technical: { answers: Record<string, string>; files: Array<{ id: string; name: string }> } | null } | null; conduct?: Array<{ title: string; text: string }> | null; declined?: boolean; validityDays?: number; buyer: string; supplier: string; number: string; closingAt: string; closed: boolean; sealed: boolean; currencies: Array<{ code: string; name: string }>; currency: string; paymentTerms: Opt[]; incoterms: Opt[]; chargeTypes: Array<{ code: string; label: string; kind: string }>; maxFiles: number; lines: Array<{ no: number; item: string; description: string; quantity: number; unit: string; dateRequired: string; full?: boolean }>; quote: Saved | null }
 
 function Closing({ at }: { at: string }) {
     const [, tick] = useState(0);
@@ -70,6 +72,7 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
     const holdUntil = new Date(Math.max(Date.now(), Date.parse(d.closingAt) || 0) + (d.validityDays ?? 0) * 86_400_000).toISOString().slice(0, 10);
     const [f, setF] = useState({ ref: q?.ref ?? '', date: q?.date || today(), validUntil: q?.validUntil || (d.validityDays ? holdUntil : ''), currency: q?.currency || d.currency, paymentTermsCode: q?.paymentTermsCode ?? '', incotermCode: q?.incotermCode ?? '', leadTimeDays: q?.leadTimeDays === null || q?.leadTimeDays === undefined ? '' : String(q.leadTimeDays), warrantyMonths: q?.warrantyMonths ? String(q.warrantyMonths) : '', vat: q?.vatIncluded === true ? 'yes' : q?.vatIncluded === false ? 'no' : '', notes: q?.notes ?? '' });
     const [lines, setLines] = useState(d.lines.map((l) => { const x = q?.lines.find((y) => y.no === l.no); return { no: l.no, bid: x ? x.bid !== false : true, unitPrice: x?.unitPrice ? String(x.unitPrice) : '', quantity: String(x?.quantity ?? l.quantity), compliance: x?.compliance ?? '', note: x?.note ?? '' }; }));
+    const [labor, setLabor] = useState<LaborSaid[]>(() => (d.labor ?? []).map((a) => ({ ...startLabor(a, q?.labor?.find((x) => x.key === a.key)?.model), note: q?.labor?.find((x) => x.key === a.key)?.note ?? '' })));
     const [charges, setCharges] = useState((q?.charges ?? []).map((c) => ({ code: c.code, basis: c.basis, value: String(c.value), note: c.note ?? '' })));
     const [keep, setKeep] = useState((q?.attachments ?? []).map((a) => a.id));
     const [files, setFiles] = useState<Array<Upload | null>>([null]);
@@ -88,7 +91,10 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
     const goods = useMemo(() => lines.filter((l) => l.bid).reduce((s, l) => s + num(l.quantity) * num(l.unitPrice), 0), [lines]);
     const extra = charges.reduce((s, c) => s + (c.basis === 'percent' ? (goods * num(c.value)) / 100 : num(c.value)), 0);
     const given = files.filter((x): x is Upload => !!x);
+    // Labor counts for the items that are quoted, and it is a part of their price.
+    const work = (d.labor ?? []).filter((a) => lines.some((l) => l.bid && a.nos.includes(l.no))), laborGap = work.map((a) => { const { total, problem } = laborTotal(a, labor.find((x) => x.key === a.key)!), price = lines.filter((l) => l.bid && a.nos.includes(l.no)).reduce((s, l) => s + num(l.quantity) * num(l.unitPrice), 0); return problem || (total > price + 0.01 ? `${a.name}: the labor is more than the price of its items` : ''); }).filter(Boolean);
     const missing = [
+        ...laborGap,
         d.rfp && d.rfp.criteria.some((c) => (tech[c.code] ?? '').trim().length < 20) ? 'Every technical answer (20 characters or more)' : '', d.rfp && !noPrices ? 'Your confirmation that the technical part has no price' : '',
         !f.ref.trim() ? 'Your quotation number' : '', !f.date || f.date > today() ? 'Quotation date' : '', !f.validUntil || f.validUntil < f.date ? 'Valid until' : '', !f.paymentTermsCode ? 'Payment terms' : '', f.leadTimeDays === '' ? 'Delivery time' : '',
         !lines.some((l) => l.bid) ? 'A price for at least one item' : '', lines.some((l) => l.bid && (!num(l.unitPrice) || !num(l.quantity))) ? 'Price and quantity of every item you quote' : '', charges.some((c) => !c.code || !num(c.value)) ? 'Kind and amount of every tax or charge' : '',
@@ -99,7 +105,7 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
     const save = async () => {
         setBusy(true); setProblem('');
         try {
-            onSaved(await publicPost(`${API}/save`, { token, session, ...f, vatIncluded: f.vat === '' ? null : f.vat === 'yes', leadTimeDays: num(f.leadTimeDays), warrantyMonths: f.warrantyMonths ? num(f.warrantyMonths) : null, accurate: true, conduct: agree, signer, ...(d.rfp ? { technical: { answers: tech, keepFiles: techKeep, files: techFiles.filter((x): x is Upload => !!x), noPrices } } : {}), keepFiles: keep, files: given, charges: charges.map((c) => ({ ...c, value: num(c.value) })), lines: lines.map((l) => (l.bid ? { ...l, unitPrice: num(l.unitPrice), quantity: num(l.quantity) } : { no: l.no, bid: false })) }));
+            onSaved(await publicPost(`${API}/save`, { token, session, ...f, vatIncluded: f.vat === '' ? null : f.vat === 'yes', leadTimeDays: num(f.leadTimeDays), warrantyMonths: f.warrantyMonths ? num(f.warrantyMonths) : null, accurate: true, conduct: agree, signer, ...(d.rfp ? { technical: { answers: tech, keepFiles: techKeep, files: techFiles.filter((x): x is Upload => !!x), noPrices } } : {}), keepFiles: keep, files: given, charges: charges.map((c) => ({ ...c, value: num(c.value) })), labor, lines: lines.map((l) => (l.bid ? { ...l, unitPrice: num(l.unitPrice), quantity: num(l.quantity) } : { no: l.no, bid: false })) }));
         } catch (e) {
             const m = messageOf(e);
             if (/session has ended/i.test(m)) onExpired(); else setProblem(m);
@@ -145,6 +151,7 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
                             </section>
                         );
                     })}
+                    {work.map((a) => <LaborTerms key={a.key} a={a} s={labor.find((x) => x.key === a.key)!} currency={f.currency} onChange={(s) => setLabor(labor.map((x) => (x.key === s.key ? s : x)))} />)}
                     <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
                         <div className='flex items-center justify-between'><h2 className='text-sm font-semibold text-ink'>Taxes, freight and other charges</h2><Button variant='secondary' disabled={charges.length >= 15} onClick={() => setCharges([...charges, { code: '', basis: 'amount', value: '', note: '' }])}><Plus className='h-4 w-4' /> Add</Button></div>
                         <SelectField label='Do your prices include VAT?' value={f.vat} onChange={(e) => set({ vat: e.target.value })}><option value=''>Not stated</option><option value='yes'>Yes</option><option value='no'>No</option></SelectField>
