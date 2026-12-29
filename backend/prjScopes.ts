@@ -95,16 +95,17 @@ export const costEvidenceOf = (d: Doc | undefined): ScopeCostEvidence[] => objs(
     const kind = str(x.kind), amount = Number(x.amount);
     return (kind === 'quote' || kind === 'submitted_po') && Number.isFinite(amount) && amount >= 0 ? [{ line: str(x.line), kind, amount, reason: str(x.reason), reference: str(x.reference), byName: str(x.byName), at: str(x.at) }] : [];
 });
-export async function recordScopeCost(ctx: OrgContext, p: Obj, project: string, i: PlanItem, docs: ScopeDocs, raw: Obj): Promise<void> {
+export async function recordScopeCost(ctx: OrgContext, p: Obj, project: string, i: PlanItem, docs: ScopeDocs, raw: Obj, override = false): Promise<void> {
     const line = str(raw.line), kind = str(raw.kind), amount = Number(raw.amount), why = str(raw.reason).trim().slice(0, 600), reference = str(raw.reference).trim().slice(0, 120);
     if (i.off) throw new HttpError(409, 'Enable this scope before recording a cost.');
-    if (!i.scope?.lines.some((x) => x.id === line)) throw new HttpError(404, 'Save the requirement before recording its cost.');
+    const [parent, part] = line.split('.'), target = i.scope?.lines.find((x) => x.id === parent);
+    if (!/^L\d{1,4}(?:\.C\d{1,3})?$/.test(line) || !target || (part && !target.parts?.some((x) => x.id === part))) throw new HttpError(404, 'Save the requirement or labor line before recording its cost.');
     if (kind !== 'quote' && kind !== 'submitted_po') throw new HttpError(400, 'Choose a quote or submitted purchase order.');
     if ((typeof raw.amount !== 'number' && typeof raw.amount !== 'string') || (typeof raw.amount === 'string' && !raw.amount.trim()) || !Number.isFinite(amount) || amount < 0 || amount > 1e13) throw new HttpError(400, 'Enter a valid non-negative amount.');
     if (why.length < 10) throw new HttpError(400, 'Give the reason, in at least 10 characters.');
     const prior = docs.get(i.id), rounded = Math.round((amount + Number.EPSILON) * 100) / 100, entries = costEvidenceOf(prior).filter((x) => x.line !== line || x.kind !== kind);
     entries.push({ line, kind, amount: rounded, reason: why, reference, byName: nameOfUser(ctx.me), at: nowIso() });
-    await put(ctx, p, project, i, prior, { costEvidence: entries as unknown as Fields[] }, kind === 'quote' ? 'quote cost recorded' : 'submitted PO cost recorded', `${line}: ${rounded} ${str(p.currency)}${reference ? `, ${reference}` : ''}`, { to: rounded, reason: why });
+    await put(ctx, p, project, i, prior, { costEvidence: entries as unknown as Fields[] }, kind === 'quote' ? 'quote cost recorded' : 'submitted PO cost recorded', `${line}: ${rounded} ${str(p.currency)}${reference ? `, ${reference}` : ''}`, { to: rounded, reason: why, override });
 }
 /** What was agreed last: the confirmed cost, or the cost the scope started with. */
 export const agreedOf = (d: Doc | undefined, live: PlanItem | undefined, i: PlanItem): number => { const r = recordOf(d); return r && r.amount !== null ? r.amount : live && itemMoney(live) > 0 ? itemMoney(live) : initialOf(r, live, i); };

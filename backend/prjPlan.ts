@@ -367,7 +367,8 @@ export const prjPlanRoutes = {
             if (act === 'record_cost') {
                 const i = scopeNow(x, docs, str(ctx.body.scope));
                 if (!i) throw new HttpError(404, 'Scope not found.');
-                await recordScopeCost(ctx, x.p, id, i, scopes, ctx.body);
+                const override = !boss && !spon; if (override) bypass(ctx, 'prj.plan.scope_cost');
+                await recordScopeCost(ctx, x.p, id, i, scopes, ctx.body, override);
                 return { ok: true };
             }
             if (!x.alone && (!str(o(x.p.manager).uid) || !str(o(x.p.sponsor).uid) || str(o(x.p.manager).uid) === str(o(x.p.sponsor).uid))) throw new HttpError(409, 'Appoint a project manager and a sponsor first. They are two different people.');

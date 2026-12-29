@@ -35,6 +35,7 @@ test('a later increase is measured from the in-force cost, even after an approve
 test('recorded quotes and submitted PO prices require a valid line, amount and reason', async () => {
     const i = item(100, 100), args = [{}, {}, 'PRJ_2026_000001', i, new Map()];
     await assert.rejects(() => recordScopeCost(...args, { line: 'L9', kind: 'quote', amount: 1, reason: 'Supplier price update' }), /Save the requirement/);
+    await assert.rejects(() => recordScopeCost(...args, { line: 'L1.C1', kind: 'quote', amount: 1, reason: 'Supplier price update' }), /Save the requirement/);
     await assert.rejects(() => recordScopeCost(...args, { line: 'L1', kind: 'other', amount: 1, reason: 'Supplier price update' }), /Choose a quote/);
     await assert.rejects(() => recordScopeCost(...args, { line: 'L1', kind: 'quote', amount: null, reason: 'Supplier price update' }), /valid non-negative/);
     await assert.rejects(() => recordScopeCost(...args, { line: 'L1', kind: 'submitted_po', amount: 50, reason: 'short' }), /at least 10/);
