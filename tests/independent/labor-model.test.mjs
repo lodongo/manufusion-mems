@@ -40,3 +40,12 @@ test('attendance is checked, and paid with the model in force on the day', () =>
     const paid = actualCost(v, [sheet('2027-01-08', 'confirmed'), sheet('2027-01-11', 'sent')], [{ id: 'W1', from: '2027-01-04', to: '', person: 'a' }]); assert.deepEqual(paid.map((x) => [x.date, x.cost, x.confirmed]), [['2027-01-08', 800, true], ['2027-01-11', 1600, false]]);
     const twice = actualCost(v, [sheet('2027-01-04', 'sent'), { ...sheet('2027-01-04', 'sent'), contractor: 'K2', rows: [{ ...read([row({ start: '18:00', end: '20:00', breakMin: 0 })])[0], worker: 'W2' }] }], [{ id: 'W1', from: '2027-01-04', to: '', person: 'a' }, { id: 'W2', from: '2027-01-04', to: '', person: 'a' }]); assert.deepEqual(twice.map((x) => [x.normal, x.over]), [[8, { OT1: 2 }]], 'one person at two contractors has one normal day');
 });
+
+test('overtime and least hours have one place, and what a supplier agreed is never dropped silently', async () => {
+    const { oneRule, DEFAULT_LABOR } = await import('../../src/shared/laborModel.ts');
+    const trade = { id: 'T1', name: 'Electrician', by: 'hour', rate: 500, over: { OT1: 900 }, minHours: 4 }, had = { ...DEFAULT_LABOR, trades: [trade] }, one = (m, agreed) => { const { over, minHours } = oneRule(m, agreed).trades[0]; return [over, minHours]; };
+    assert.deepEqual(one(had), [{}, 0]);
+    assert.deepEqual(one(had, had), [{ OT1: 900 }, 4]);
+    assert.deepEqual(one({ ...had, trades: [{ ...trade, over: { OT1: 950 }, minHours: 5 }] }, had), [{}, 0]);
+    assert.deepEqual(one({ ...had, trades: [{ ...trade, over: {}, minHours: 0 }] }, had), [{}, 0]);
+});
