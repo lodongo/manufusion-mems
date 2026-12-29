@@ -9,7 +9,7 @@ const sections: Array<[string, Array<keyof ScopeLine>]> = [
     ['Attributes', ['category', 'categoryName', 'subcategory', 'subcategoryName', 'familyCode', 'itemCode', 'materialId', 'materialName', 'attributes', 'relevant', 'entryGaps', 'extraAttributes']],
     ['Costs', ['quantity', 'unit', 'unitName', 'mode', 'unitPrice', 'percentage', 'percentageBase', 'baseAmount', 'currency', 'fx', 'fxAt']],
     ['Taxes', ['taxes']],
-    ['Labor', ['parentId', 'specialization', 'baseRate', 'overtimeFactor', 'doubleFactor', 'normalHours', 'overtimeHours', 'doubleHours', 'parts']],
+    ['Labor', ['parentId', 'serves', 'people', 'specialization', 'baseRate', 'overtimeFactor', 'doubleFactor', 'normalHours', 'overtimeHours', 'doubleHours', 'parts']],
 ];
 const different = (a: unknown, b: unknown) => JSON.stringify(a ?? null) !== JSON.stringify(b ?? null);
 export const maxLineNumber = (...groups: Array<ScopeLine[] | undefined>) => Math.max(0, ...groups.flatMap((lines) => (lines ?? []).map((l) => /^L\d{1,4}$/.test(l.id) ? Number(l.id.slice(1)) : 0)));

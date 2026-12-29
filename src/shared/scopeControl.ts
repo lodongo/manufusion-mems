@@ -1,4 +1,5 @@
 import { MAX, addDays, firstMoney, itemMoney, mapTo, marksOf, nextId, r2, rollUp, scheduled, type Activity, type Control, type Plan, type PlanItem } from './projectPlan';
+import { BUY_KEYS, groupOf, phaseSplit, phasesOf, ratioGap, sameSplit } from './scopePhases';
 import { costLines, lineTotal, type ScopeKind } from './projectScopes';
 
 // Scopes: their codes, the confirmation by the project manager and the sponsor, and the activities a confirmed scope brings.
@@ -66,7 +67,7 @@ export function scopeFigures(r: ScopeRecord | undefined, live: PlanItem | undefi
 // ----- Activities of a confirmed scope -----
 
 const BUYING = ['need', 'rfp', 'po', 'sent'];
-interface Work { key: string; name: string; days: number; at: string[]; kind?: ScopeKind }
+export interface Work { key: string; name: string; days: number; at: string[]; kind?: ScopeKind }
 /** `at`: the steps or checks of the milestones it belongs under, best first. */
 export const SCOPE_WORK: Work[] = [
     { key: 'need', name: 'Create Requirements for', days: 3, at: ['need', 'need_ok', 'initiation'] },
@@ -94,6 +95,27 @@ export function kindsOf(i: PlanItem): ScopeKind[] { const l = i.scope?.estimate 
 export const workOf = (i: PlanItem) => { const kinds = kindsOf(i); return SCOPE_WORK.filter((w) => !w.kind || kinds.includes(w.kind)); };
 export const workName = (w: Work, i: PlanItem) => { const code = ` (${scopeShort(i.id)})`; return `${`${w.name} ${i.name}`.slice(0, 120 - code.length)}${code}`; };
 
+/** The milestone the work fits best: by the step each one stands for; before the order the first one, afterwards the last. */
+export function suggestedMark(p: Plan, i: PlanItem, w: Work): string {
+    const own = marksOf(p, i.id).filter((k) => p.phases.some((f) => f.id === k.phase && f.status !== 'closed'));
+    for (const x of w.at) { const k = own.find((y) => !y.done && y.at === x); if (k) return k.id; }
+    return (BUYING.some((x) => w.at.includes(x)) ? own[0] : own[own.length - 1])?.id ?? '';
+}
+/** The work a scope brings that is not in the plan yet. */
+export const workToPlace = (p: Plan, i: PlanItem): Work[] => workOf(i).filter((w) => !p.activities.some((a) => a.auto === `${i.id}:${w.key}`));
+/** Takes the suggested milestone wherever none was chosen, buys once unless said otherwise, and agrees with the split as it is. */
+export function placeAll(p: Plan, id: string, buy: PlanItem['buy'] = 'once'): Plan {
+    return { ...p, items: p.items.map((i) => { if (i.id !== id) return i; const own = marksOf(p, id), place = Object.fromEntries(workToPlace(p, i).flatMap((w) => { const k = own.find((x) => x.id === i.place?.[w.key])?.id ?? suggestedMark(p, i, w); return k ? [[w.key, k]] : []; })); return { ...i, place: { ...i.place, ...place }, buy: i.buy ?? buy, agreed: phaseSplit(p, i) }; }) };
+}
+/** What the project manager still decides before anyone confirms the scope: its phases, the milestone of each activity, and how it is bought. */
+export function placeGap(p: Plan, i: PlanItem): string {
+    const todo = workToPlace(p, i); if (i.off || !todo.length) return ''; const phases = phasesOf(p, i), own = marksOf(p, i.id);
+    if (!phases.length) return 'put it in at least one phase'; if (!own.length) return 'add its milestones';
+    const open = todo.filter((w) => !own.some((k) => k.id === i.place?.[w.key])).length; if (open) return `choose the milestone of ${open === 1 ? 'one activity' : `${open} activities`}`;
+    if (phases.length < 2) return ''; if (!i.buy) return 'say if it is bought once or phase by phase';
+    return ratioGap(phaseSplit(p, i)) ? 'share its cost over its phases, 100% in all' : sameSplit(i.agreed, phaseSplit(p, i)) ? '' : 'confirm how its money is split over the phases';
+}
+
 /**
  * Makes sure every confirmed scope has its activities, once. They carry no cost and run alongside each other in the
  * milestones of the scope. `from` is the plan they may exist in already, so that they keep their number.
@@ -103,20 +125,32 @@ export function withScopeWork(p: Plan, confirmed: string[], from?: Plan): Plan {
     let activities = p.activities.filter((a) => !a.auto || p.items.some((i) => !i.off && i.id === a.auto!.split(':')[0]) || a.parts.some((q) => q.progress > 0)), changed = activities.length !== p.activities.length;
     for (const i of p.items) {
         if (i.off || !confirmed.includes(i.id)) continue;
-        const own = marksOf(p, i.id).filter((k) => p.phases.some((f) => f.id === k.phase && f.status !== 'closed'));
-        // Its own milestones, by the step each stands for; before the order the first one, afterwards the last.
-        const place = (at: string[]) => { for (const w of at) { const k = own.find((x) => !x.done && x.at === w); if (k) return k.id; } return (BUYING.some((w) => at.includes(w)) ? own[0] : own[own.length - 1])?.id ?? ''; };
-        let last = '';
-        for (const w of workOf(i)) {
-            const auto = `${i.id}:${w.key}`, name = workName(w, i), had = activities.find((a) => a.auto === auto);
-            if (had && !had.milestone && place(w.at)) { activities = activities.map((a) => (a === had ? { ...mapTo(p, a, place(w.at)), name } : a)); changed = true; last = had.id; continue; }
-            if (had) { if (had.name !== name) { activities = activities.map((a) => (a === had ? { ...a, name } : a)); changed = true; } last = had.id; continue; }
+        const all = marksOf(p, i.id), own = all.filter((k) => p.phases.some((f) => f.id === k.phase && f.status !== 'closed'));
+        // The milestone the project manager chose. Without a choice, the step each one stands for.
+        const place = (w: Work) => own.find((k) => k.id === i.place?.[w.key] && !k.done)?.id ?? suggestedMark(p, i, w);
+        /** The other phases this work is also done in: those of a milestone that was split, or every phase when bought phase by phase. */
+        const others = (w: Work, home: string): Control[] => {
+            const k = all.find((x) => x.id === home), free = (x: Control) => x.id !== home && !x.done && own.includes(x); if (!k) return [];
+            if (!BUY_KEYS.includes(w.key)) return groupOf(p, k).filter(free);
+            return i.buy !== 'each' ? [] : phasesOf(p, i).filter((f) => f !== k.phase).flatMap((f) => { const l = own.filter((x) => x.phase === f); return (groupOf(p, k).find((x) => x.phase === f && free(x)) ?? l.find((x) => free(x))) || []; });
+        };
+        const put = (auto: string, name: string, w: Work, mark: string, after: string) => {
             const old = from?.activities.find((a) => a.auto === auto), id = old && !activities.some((a) => a.id === old.id) ? old.id : nextId([...activities, ...(from?.activities ?? [])], 'T-', 3);
-            const bare: Activity = old ? { ...old, id, name } : { id, auto, name, days: w.days, overlap: true, milestone: '', code: '', note: '', owner: null, after: last ? [last] : [], parts: [] };
-            const put = mapTo(p, bare, old && p.controls.some((k) => k.id === old.milestone) ? old.milestone : place(w.at)), f = p.phases.find((x) => x.id === put.parts[0]?.phase);
-            activities = [...activities, { ...put, after: put.after.filter((x) => activities.some((a) => a.id === x)), parts: put.parts.map((q) => ({ ...q, end: f?.end && q.end > f.end && !p.sequenced ? f.end : q.end || (q.start ? addDays(q.start, w.days - 1) : '') })) }];
-            last = id; changed = true;
+            const bare: Activity = old ? { ...old, id, name } : { id, auto, name, days: w.days, overlap: true, milestone: '', code: '', note: '', owner: null, after: after ? [after] : [], parts: [] };
+            const a = mapTo(p, bare, old && p.controls.some((k) => k.id === old.milestone) ? old.milestone : mark), f = p.phases.find((x) => x.id === a.parts[0]?.phase);
+            activities = [...activities, { ...a, after: a.after.filter((x) => activities.some((y) => y.id === x)), parts: a.parts.map((q) => ({ ...q, end: f?.end && q.end > f.end && !p.sequenced ? f.end : q.end || (q.start ? addDays(q.start, w.days - 1) : '') })) }]; changed = true; return id;
+        };
+        const rename = (id: string, name: string) => { if (activities.find((a) => a.id === id)?.name === name) return; activities = activities.map((a) => (a.id === id ? { ...a, name } : a)); changed = true; };
+        const last = new Map<string, string>(), wanted = new Set<string>();
+        for (const w of workOf(i)) {
+            const auto = `${i.id}:${w.key}`, plain = workName(w, i); let had = activities.find((a) => a.auto === auto);
+            if (had && !had.milestone && place(w)) { const at = mapTo(p, had, place(w)); activities = activities.map((a) => (a.id === at.id ? at : a)); had = at; changed = true; }
+            const home = had?.milestone || place(w), more = others(w, home), named = (mark: string) => (more.length ? `${plain.slice(0, 90)}_${p.phases.find((f) => f.id === p.controls.find((k) => k.id === mark)?.phase)?.name ?? ''}`.slice(0, 120) : plain), first = p.controls.find((k) => k.id === home)?.phase ?? '';
+            if (had) rename(had.id, named(home)); last.set(first, had?.id ?? put(auto, named(home), w, home, last.get(first) ?? ''));
+            for (const k of more) { const key = `${auto}:${k.id}`, twin = activities.find((a) => a.auto === key); wanted.add(key); if (twin) rename(twin.id, named(k.id)); last.set(k.phase, twin?.id ?? put(key, named(k.id), w, k.id, last.get(k.phase) ?? '')); }
         }
+        // A copy for a phase the work is not in any more goes, unless it was started.
+        const kept = activities.filter((a) => !(a.auto?.startsWith(`${i.id}:`) && a.auto.split(':').length > 2 && !wanted.has(a.auto) && !a.parts.some((q) => q.progress > 0) && !p.controls.find((k) => k.id === a.milestone)?.done)); if (kept.length !== activities.length) { activities = kept; changed = true; }
     }
     if (!changed) return p;
     if (activities.length > MAX.activities) throw new Error(`The plan would have ${activities.length} activities; it holds ${MAX.activities}. Remove activities you do not need first.`);
