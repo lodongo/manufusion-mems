@@ -131,6 +131,13 @@ jobs:
             backend/corporateCommitment.test.ts \
             backend/corporateIntercompanyPosting.test.ts \
             backend/inventoryValuation.test.ts \
+            tests/independent/scope-control.test.mjs \
+            tests/independent/scope-cost-approval.test.mjs \
+            tests/independent/scope-cost-stats.test.mjs \
+            tests/independent/project-plan.test.mjs \
+            tests/independent/project-scopes.test.mjs \
+            tests/independent/approved-scope-requirements.test.mjs \
+            tests/independent/scope-line-history.test.mjs \
             tests/independent/test-mode-override.test.mjs \
             tests/independent/dev-deploy-gate.test.mjs
 
