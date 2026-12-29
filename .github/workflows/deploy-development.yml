@@ -14,7 +14,8 @@ jobs:
   deploy-development:
     if: github.ref == 'refs/heads/develop' && github.repository == 'lodongo/manufusion-mems'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # A release takes about four minutes. Three times that is a fault and stops.
+    timeout-minutes: 12
     environment: development
     permissions:
       contents: read
@@ -47,9 +48,7 @@ jobs:
               target_url: context.payload.repository.html_url + '/actions/runs/' + context.runId
             })
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
+      # The runner already has Node for the small checks below; the image brings its own version.
 
       - name: Verify development-only target
         run: |
@@ -204,7 +203,7 @@ jobs:
           '
           # Deployment is not green until the current revision's full master projection is verified.
           sync_ok=false
-          for attempt in $(seq 1 90); do
+          for attempt in $(seq 1 120); do
             if curl --max-time 60 --fail --silent --show-error "$URL/health?masterSync=1" > "$RUNNER_TEMP/mems-master-sync.json"; then
               if node --input-type=module -e '
                 import {readFileSync} from "node:fs";
@@ -219,7 +218,7 @@ jobs:
                 console.log("Asset failure diagnostics verified: "+JSON.stringify(m.failureDiagnostics));
               '; then sync_ok=true; break; fi
             fi
-            sleep 10
+            sleep 3
           done
           if [ "$sync_ok" != true ]; then
             echo "::error::Current revision master synchronization is not verified. Review masterSync health status."

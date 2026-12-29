@@ -135,6 +135,12 @@ export async function returnScope(ctx: OrgContext, p: Obj, project: string, i: P
     const d = docs.get(i.id), amount = itemMoney(i);
     await put(ctx, p, project, i, d, { status: 'returned', ...refused(d, amount), pending: null, returned: { reason, name: nameOfUser(ctx.me), at: nowIso(), signature: scopeSignature(i) } }, 'cost rejected', `${i.name}, ${amount.toLocaleString('en-US')} ${str(p.currency)}`, { from: agreedOf(d, live, i), to: amount, reason, override });
 }
+/** Takes scopes out of the list, or puts them back. Nothing else about them changes. */
+export async function hideScopes(ctx: OrgContext, p: Obj, project: string, items: PlanItem[], docs: ScopeDocs, hide: boolean, override: boolean): Promise<number> {
+    let changed = 0;
+    for (const i of items) { const d = docs.get(i.id); if (isObj(d?.data.hidden) === hide) continue; await put(ctx, p, project, i, d, { hidden: hide ? { by: ctx.uid, byName: nameOfUser(ctx.me), at: nowIso() } : null }, hide ? 'scope hidden from the list' : 'scope shown in the list again', i.name, { override }); changed++; }
+    return changed;
+}
 const at = (plans: Plan[], id: string) => plans.reduce<PlanItem | undefined>((l, x) => x.items.find((y) => y.id === id) ?? l, undefined);
 /** After a plan was written: every change of a scope and its cost is kept, and a price that went up asks again. */
 export async function syncScopes(ctx: OrgContext, p: Obj, project: string, next: Plan, before: Plan[], docs: ScopeDocs, live?: Plan): Promise<void> {

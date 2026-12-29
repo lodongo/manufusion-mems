@@ -14,6 +14,8 @@ import { MethodCard, ProjectFunding, Sprints } from './ProjectHome';
 import { KpiDashboard } from './Dashboards';
 import { OneDashboard } from './ProjectDashboards';
 import PhasePlan from './PhasePlan';
+import MyActions from './MyActions';
+import Engagement from './Engagement';
 import { Charter, PhaseChecklist, SchedulePanel } from './Plan';
 import { loadProject, phaseName, prjCall, type Detail, type Entry, type Reference } from './types';
 import { useProjectHistory } from './ProjectHistory';
@@ -21,7 +23,7 @@ import { useProjectHistory } from './ProjectHistory';
 // One project: overview and gates, charter and team, WBS, schedule, cost control, tenders, then the registers for
 // contracts, HSE, quality, legal, control and close-out, performance scorecards, versions and history.
 
-type Tab = 'home' | 'plan' | 'funding' | 'money' | 'sprints' | 'overview' | 'actions' | 'charter' | 'schedule' | 'scope' | 'tenders' | 'assetcosts' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions';
+type Tab = 'home' | 'mine' | 'engagement' | 'plan' | 'funding' | 'money' | 'sprints' | 'overview' | 'actions' | 'charter' | 'schedule' | 'scope' | 'tenders' | 'assetcosts' | 'commercial' | 'hse' | 'quality' | 'legal' | 'control' | 'closeout' | 'performance' | 'versions';
 const TONE = { brand: 'brand', warn: 'warn', danger: 'danger', muted: 'muted' } as const;
 export const ProjectStatus = ({ status }: { status: string }) => { const s = PROJECT_STATUSES[status] ?? [status, 'muted']; return <Badge tone={TONE[s[1]]}>{s[0]}</Badge>; };
 
@@ -29,14 +31,14 @@ export const ProjectStatus = ({ status }: { status: string }) => { const s = PRO
 export default function ProjectView({ id, refData, onClose }: { id: string; refData: Reference; onClose: () => void }) {
     const [baseline, setBaseline] = useState('');
     const { data, error, loading, reload } = useLoad(() => loadProject(id, baseline), [id, baseline]);
-    const [tab, setTab] = useState<Tab>('home'), view = useProjectMoney(data?.project.currency ?? '');
+    const [tab, setTab] = useState<Tab>('home'), [scope, setScope] = useState(''), view = useProjectMoney(data?.project.currency ?? '');
     useProjectHistory(data ? `${data.project.id} · ${data.project.name}` : '', data?.project.history.slice().reverse().map((h) => ({ ...h, action: `${h.version ? `v${h.version} · ` : ''}${h.action}` })));
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'Could not load the project.'}</Alert>;
     const d = data, p = d.project;
     const count = (types: string[]) => d.entries.filter((e) => types.includes(e.type)).length;
     const tabs: Array<{ key: Tab; label: string }> = [
-        { key: 'home', label: 'Dashboard' }, { key: 'plan', label: 'Phase plan' }, { key: 'overview', label: 'Steps and KPIs' }, { key: 'funding', label: 'Budget by year' }, { key: 'money', label: 'Project finance' }, ...(d.method === 'phases' ? [] : [{ key: 'sprints' as const, label: 'Sprints' }]),
+        { key: 'home', label: 'Dashboard' }, { key: 'mine', label: 'My actions' }, { key: 'plan', label: 'Phase plan' }, { key: 'engagement', label: 'Engagement' }, { key: 'overview', label: 'Steps and KPIs' }, { key: 'funding', label: 'Budget by year' }, { key: 'money', label: 'Project finance' }, ...(d.method === 'phases' ? [] : [{ key: 'sprints' as const, label: 'Sprints' }]),
         { key: 'actions', label: `Action tracker (${count(['action'])})` },
         { key: 'charter', label: 'Charter & team' }, { key: 'schedule', label: 'Schedule and baselines' }, { key: 'scope', label: 'Request for proposal' }, { key: 'tenders', label: 'Buying & tenders' }, { key: 'assetcosts', label: 'Asset costs' },
         ...(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).map((g) => ({ key: g as Tab, label: `${GROUPS[g]} (${count(GROUP_TYPES(g))})` })),
@@ -48,9 +50,11 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
             <p className='text-base font-semibold text-ink'>{p.name}</p>
             <div className='mt-1 flex flex-wrap items-center gap-2 text-xs text-soft'><ProjectStatus status={p.status} /><span>{d.steps.length ? d.steps.map((x) => `${x.phaseName}: ${x.name.replace(/ complete$/, '')}`).slice(0, 2).join(', ') : phaseName(refData, p.phase)}</span><span>{p.nodePath || `${p.nodeCode} ${p.nodeName}`}</span>{p.lastScore && <span>Score {p.lastScore.total}% ({p.lastScore.rating})</span>}</div>
         </div>
-        <SubTabs value={tab} tabs={tabs} onChange={setTab} />
+        <SubTabs value={tab} tabs={tabs} onChange={(t) => { setScope(''); setTab(t); }} />
         {tab === 'home' && <OneDashboard d={d} onTab={(t) => setTab((t === 'sprints' && d.method === 'phases' ? 'plan' : t === 'wbs' ? 'plan' : t) as Tab)} />}
-        {tab === 'plan' && <PhasePlan projectId={p.id} onChanged={reload} />}
+        {tab === 'mine' && <MyActions projectId={p.id} onPlan={(scope) => { setScope(scope ?? ''); setTab('plan'); }} />}
+        {tab === 'engagement' && <Engagement projectId={p.id} />}
+        {tab === 'plan' && <PhasePlan projectId={p.id} startScope={scope} onChanged={reload} />}
         {tab === 'funding' && <ProjectFunding d={d} />}
         {tab === 'money' && <ProjectMoney projectId={p.id} />}
         {tab === 'sprints' && <Sprints d={d} reload={reload} />}

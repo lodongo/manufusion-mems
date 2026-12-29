@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import RichTable, { type Column } from '../../components/RichTable';
 import { Panel } from '../astPlanning/common';
 import { moneyShort as money } from './moneyView';
+import { scoreFill, scoreInk } from '../../shared/score';
 import type { ClosureRow, Detail, Kpi, Rating } from './types';
 
 // Parts of the project dashboards (ProjectDashboards puts them together): for each project its overall KPI dashboard, progress dashboard, cost dashboard
@@ -66,10 +67,12 @@ function Heat({ grid, title }: { grid: number[][]; title: string }) {
         <p className='text-[10px] text-muted'>Rows: probability 5 to 1 · columns: impact 1 to 5 · red ≥ 15, amber ≥ 8</p>
     </figure>;
 }
-export function Tile({ label, value, sub, rating }: { label: string; value: string; sub?: string; rating?: Rating }) {
+/** `score`: 0 is red, 50 yellow, 100 green. A rating stands for one of the three. */
+export function Tile({ label, value, sub, rating, score }: { label: string; value: string; sub?: string; rating?: Rating; score?: number }) {
+    const at = score ?? (rating === 'good' ? 100 : rating === 'warn' ? 50 : rating === 'bad' ? 0 : undefined);
     return <div className='min-w-0 rounded-xl border border-line bg-panel p-3'>
-        <p className='flex items-center gap-1 text-xs text-muted'>{rating && <span aria-hidden className={`inline-block h-2 w-2 rounded-full ${RATE[rating].dot}`} />}{label}</p>
-        <p className={`mt-1 text-lg font-bold tabular-nums ${rating ? RATE[rating].text : 'text-ink'}`}>{value}</p>{sub && <p className='text-[11px] text-soft'>{sub}</p>}
+        <p className='flex items-center gap-1 text-xs text-muted'>{at !== undefined && <span aria-hidden className='inline-block h-2 w-2 rounded-full' style={{ background: scoreFill(at) }} />}{label}</p>
+        <p className='mt-1 break-words text-lg font-bold tabular-nums text-ink' style={{ color: at === undefined ? undefined : scoreInk(at) }}>{value}</p>{sub && <p className='text-[11px] text-soft'>{sub}</p>}
     </div>;
 }
 
