@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { fromGithub } from '../../backend/projectLists.ts';
 import { recognized } from '../../backend/prjFiles.ts';
-import { ATTRS, attrsOf, bestOption, firstLines, itemGaps, mustDo, mustQuote, parseList, perYear, readNeedItems, readOptions, readProposals, settle, weighOption } from '../../src/shared/projectItems.ts';
+import { shareOut } from '../../src/shared/projectPlan.ts';
+import { ATTRS, addLines, usualLines, attrsOf, bestOption, firstLines, itemGaps, mustDo, mustQuote, parseList, perYear, readNeedItems, readOptions, readProposals, settle, weighOption } from '../../src/shared/projectItems.ts';
 import { DEFAULT_RULES, caseCost, enforceQuotes, readCase, weakReturn } from '../../src/shared/projectIdeas.ts';
 
 const { lists } = fromGithub(), entries = (n) => lists[n].filter((x) => x.category);
@@ -11,8 +12,16 @@ test('the lists of GitHub are complete, coded once and described', () => {
     for (const n of ['needs', 'proposals', 'scope']) { const l = lists[n]; assert.equal(new Set(l.map((x) => x.code)).size, l.length); for (const c of l.filter((x) => !x.category)) { const names = l.filter((x) => x.category === c.code).map((x) => x.name.toLowerCase()); assert.ok(names.length >= 3, c.name); assert.equal(new Set(names).size, names.length, c.name); } }
     for (const x of entries('needs')) for (const k of ['effect', 'aspect', 'benefit', 'driver']) assert.ok(attrsOf(lists.needs, x.code)[k], `${x.code} ${k}`);
     for (const x of entries('proposals')) assert.ok(attrsOf(lists.proposals, x.code).set, x.code); for (const x of entries('scope')) { const a = attrsOf(lists.scope, x.code); assert.ok(a.repeat === '1' ? a.run : a.part, x.code); assert.ok(!a.part || DEFAULT_RULES.scope.some((s) => s.code === a.part), x.code); }
-    for (const set of Object.keys(ATTRS.proposals[0].values).filter((x) => x !== 'none')) { const p = entries('proposals').find((x) => attrsOf(lists.proposals, x.code).set === set); assert.ok(p && firstLines(lists, p.code, null).length >= 2, set); }
+    for (const set of Object.keys(ATTRS.proposals[0].values).filter((x) => x !== 'none')) { const p = entries('proposals').find((x) => attrsOf(lists.proposals, x.code).set === set); assert.ok(p && usualLines(lists, p.code, null).length >= 2 && firstLines(lists, p.code, null).length === 1, set); }
     assert.throws(() => parseList('needs', '# N01 | Name | Words here\nN02-01 | Other | Words here'), /not below/); assert.throws(() => parseList('needs', '# N01 | Name | Words here | effect=luck'), /choose from/);
+});
+test('a scope line that is there can be added again, and keeps its own name, price and rule', () => {
+    const l = addLines(lists, addLines(lists, [], ['S04-01', 'S04-02'], null), ['S04-01', 'S04-01'], null); assert.deepEqual(l.map((x) => [x.code, x.label]), [['S04-01', 'Shipping or air freight'], ['S04-02', 'Transport insurance'], ['S04-01~2', 'Shipping or air freight 2'], ['S04-01~3', 'Shipping or air freight 3']]);
+    assert.equal(readProposals([{ id: 'p1', name: 'P', lines: l }])[0].lines.length, 4); assert.equal(mustQuote({ nodeId: 'x', above: 0, lines: ['S04-01'] }, 'S04-01~3', 0), true); assert.equal(attrsOf(lists.scope, 'S04-01~2').part, attrsOf(lists.scope, 'S04-01').part);
+});
+test('phases share one total: a new share comes out of the others', () => {
+    const p = (...l) => l.map((pct, i) => ({ name: 'Phase ' + (i + 1), start: '', finish: '', pct })), v = (l) => l.map((x) => x.pct);
+    assert.deepEqual([v(shareOut(p(100, 0), 1, 40)), v(shareOut(p(50, 30, 20), 2, 40)), v(shareOut(p(100, 40))), v(shareOut(p(70))), v(shareOut(p(0, 0, 0)))], [[60, 40], [37.5, 22.5, 40], [71.43, 28.57], [100], [33.33, 33.33, 33.34]]);
 });
 const need = (x) => readNeedItems([{ id: 'n', code: 'N01-01', category: 'N01', name: 'Need', description: 'Long enough', effect: 'loses', yearly: 300, ...x }])[0];
 test('money of a need: more output counts its margin, never its full sales', () => {

@@ -12,9 +12,9 @@ import { CostCenterPicker } from '../astProjects/Pickers';
 import { METHODS, suggestMethod, type Method } from '../../shared/projectMethod';
 import { labelIn, type Item } from '../../shared/projectSetup';
 import { EXITS, bestExit, oldAssets, weighExit, type Cost, type Exit, type ExitOption, type FinanceRules, type OldAsset, type Replacement } from '../../shared/projectFinance';
-import { BASIS, REMOVAL, SIZE_LABEL, TECH_FIELDS, caseBudget, caseCost, caseGaps, openQuotes, readCase, riskScore, riskTone, sizeOf, weakReturn, type Case, type RiskRow } from '../../shared/projectIdeas';
+import { BASIS, REMOVAL, SIZE_LABEL, TECH_FIELDS, TECH_LIST, techText, caseBudget, caseCost, caseGaps, openQuotes, readCase, riskScore, riskTone, sizeOf, weakReturn, type Case, type RiskRow, type TechKey } from '../../shared/projectIdeas';
 import { aspectsOf, mustDo, type NeedRow, type ProposalRow } from '../../shared/projectItems';
-import { EstimateNote, Needs, Options, Proposals, RatingsView, useLists } from './Items';
+import { EstimateNote, Needs, Options, Proposals, RatingsView, Returns, useLists } from './Items';
 import RoughPhases from './RoughPhases';
 import { MoneyResult, PlanInputs, Sources, type Room } from './MoneyPlan';
 import type { Detail, Ref } from './Ideas';
@@ -36,6 +36,12 @@ export function UnitPick({ r, category, unit, onChange, label = 'Unit' }: { r: R
 const Bin = ({ label, onClick }: { label: string; onClick: () => void }) => <button type='button' aria-label={label} className='flex h-11 w-11 shrink-0 items-center justify-center text-muted' onClick={onClick}><Trash2 className='h-4 w-4' /></button>;
 const Scale = ({ label, value, onChange }: { label: string; value: number; onChange: (n: number) => void }) => <div role='radiogroup' aria-label={label} className='space-y-1'><p className='text-xs text-soft'>{label}</p><div className='grid grid-cols-5 gap-1'>{[1, 2, 3, 4, 5].map((n) => <button key={n} type='button' role='radio' aria-checked={value === n} aria-label={`${label} ${n}`} onClick={() => onChange(n)} className={`h-11 rounded-lg border text-sm font-semibold ${value === n ? 'border-brand bg-brand text-onbrand' : 'border-line text-ink'}`}>{n}</button>)}</div></div>;
 
+/** One part of the technical assessment: choose one or several answers, and add details only where they help. */
+function TechPart({ k, label, items, t, onChange }: { k: TechKey; label: string; items: Item[]; t: Case['technical']; onChange: (t: Case['technical']) => void }) {
+    const [open, setOpen] = useState(!!t[k]);
+    return <div className='space-y-2 border-b border-line pb-3 last:border-0 last:pb-0'><p className='text-sm font-semibold text-ink'>{label} *</p><Chips label={label} items={items} value={t.picks?.[k] ?? []} onChange={(v) => onChange({ ...t, picks: { ...t.picks, [k]: v } })} />
+        {open ? <TextArea label='Details' rows={2} value={t[k]} maxLength={k === 'conditions' ? 1000 : 2000} onChange={(e) => onChange({ ...t, [k]: e.target.value })} /> : <button type='button' className='flex min-h-11 items-center gap-1 text-sm font-semibold text-brand' onClick={() => setOpen(true)}><Plus className='h-4 w-4' /> Details</button>}</div>;
+}
 type Tab = 'why' | 'scope' | 'return' | 'risk' | 'old' | 'money' | 'technical' | 'time';
 export function CaseForm({ r, d, onClose }: { r: Ref; d: Detail; onClose: (done?: string) => void }) {
     const [c, setC] = useState<Case>(d.case!), [tab, setTab] = useState<Tab>('why'), [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), loaded = useLists(), [risk, setRisk] = useState<number | null>(null), [asking, setAsking] = useState(false);
@@ -63,6 +69,7 @@ export function CaseForm({ r, d, onClose }: { r: Ref; d: Detail; onClose: (done?
             </>}
             {tab === 'return' && <>
                 <Section title='Years of use'><Field label='Years of use *' hideLabel inputMode='numeric' value={String(now.plan.life)} onChange={(e) => put({ plan: { ...now.plan, life: Math.min(60, Number(e.target.value.replace(/\D/g, '')) || 1) } })} /></Section>
+                <Returns value={c.needItems} currency={cur} onChange={(needItems) => put({ needItems })} />
                 <Options needs={c.needItems} proposals={c.proposals} value={c.optionSet} pick={now.pick} life={now.plan.life} ratePct={now.plan.discountPct} currency={cur} skip={skip} onChange={(p) => put(p)} />
                 {!now.proposals.length && <Section title='Return on investment'><p className='text-sm text-soft'>Add a proposal with its scope lines first.</p></Section>}
                 {now.pick && <Section title={weakReturn(now) ? 'It earns less than it costs' : 'Why this option'}>{weakReturn(now) && <p className='text-sm text-soft'>{mustDo(now.ratings).length ? 'It removes a danger or meets a duty, so it can still go ahead. The approver sees your reason.' : 'Say why it should still go ahead. The approver sees your reason.'}</p>}<TextArea label={`Reason${size !== 'small' || weakReturn(now) ? ' *' : ''}`} rows={3} value={c.optionReason} maxLength={2000} onChange={(e) => put({ optionReason: e.target.value })} /></Section>}
@@ -78,13 +85,13 @@ export function CaseForm({ r, d, onClose }: { r: Ref; d: Detail; onClose: (done?
                 <MoneyResult plan={now.plan} cost={cost} rules={r.finance} room={d.room} currency={cur} codes={codes} onUse={(sources) => put({ plan: { ...now.plan, sources } })} /></>}
             </>}
             {tab === 'technical' && <Section title='Technical assessment'>
-                {TECH_FIELDS.map(([k, l]) => <TextArea key={k} label={`${l} *`} rows={2} value={c.technical[k]} maxLength={2000} onChange={(e) => put({ technical: { ...c.technical, [k]: e.target.value } })} />)}
+                {TECH_FIELDS.map(([k, l]) => <TechPart key={k} k={k} label={l} items={lists[TECH_LIST[k]]} t={c.technical} onChange={(technical) => put({ technical })} />)}
                 <SelectField label='Is it feasible? *' value={c.technical.feasible} onChange={(e) => put({ technical: { ...c.technical, feasible: e.target.value as Case['technical']['feasible'] } })}><option value=''>Choose</option><option value='yes'>Yes</option><option value='conditions'>Yes, on conditions</option></SelectField>
-                {c.technical.feasible === 'conditions' && <TextArea label='The conditions *' rows={2} value={c.technical.conditions} maxLength={1000} onChange={(e) => put({ technical: { ...c.technical, conditions: e.target.value } })} />}
+                {c.technical.feasible === 'conditions' && <TechPart k='conditions' label='The conditions' items={lists.techConditions} t={c.technical} onChange={(technical) => put({ technical })} />}
             </Section>}
             {tab === 'time' && <>
                 <Section title='Time'><div className='grid grid-cols-2 gap-3'><Field label='Start *' type='date' min={todayIso()} value={c.start} onChange={(e) => put({ start: e.target.value })} /><Field label='Finish *' type='date' min={c.start || todayIso()} value={c.finish} onChange={(e) => put({ finish: e.target.value })} /></div></Section>
-                {loaded.data && <RoughPhases value={c.phases} start={c.start} finish={c.finish} total={caseBudget(now).total} currency={r.currency} onChange={(phases) => put({ phases })} />}
+                {loaded.data && <RoughPhases value={c.phases} start={c.start} finish={c.finish} total={b.total} currency={r.currency} onChange={(phases) => put({ phases })} />}
                 <Section title='Afterwards'><SelectField label={`Who maintains it?${size === 'small' ? '' : ' *'}`} value={c.after} onChange={(e) => put({ after: e.target.value })}><option value=''>Choose</option>{lists.after.filter((x) => x.active || x.code === c.after).map((x) => <option key={x.code} value={x.code}>{x.label}</option>)}</SelectField><CostCenterPicker nodes={r.nodes} value={c.afterNode} onChange={(afterNode) => put({ afterNode })} label='Cost center that runs it' /><TextArea label='Anything else' rows={2} value={c.afterwards} maxLength={2000} onChange={(e) => put({ afterwards: e.target.value })} /></Section>
             </>}
             {gaps.length > 0 && <Section title={`Still needed (${gaps.length})`}><ul className='list-disc pl-5 text-sm text-soft'>{gaps.map((g) => <li key={g}>{g}</li>)}</ul></Section>}
@@ -165,7 +172,7 @@ export function CaseView({ r, d }: { r: Ref; d: Detail }) {
             <Section title='Conditions'>{c.proposals.length === 0 && <><Text label='Need'>{c.need}</Text><Text label='Solution'>{c.solution}</Text></>}<Text label='Reasons'>{many(l.drivers, c.drivers)}</Text><Text label='Not included'>{c.outOfScope}</Text><Text label='We assume that'>{many(l.assumptions, c.assumptions)}</Text><Text label='Limits'>{many(l.limits, c.limits)}</Text><Text label='Why this option'>{weakReturn(c) ? '' : c.optionReason}</Text></Section>
             <Section title='Risks'><ul className='divide-y divide-line text-sm'>{[...c.risks].sort((p, q) => riskScore(q) - riskScore(p)).map((x, i) => <li key={i} className='flex items-center justify-between gap-3 py-2'><span className='min-w-0'><span className='block text-ink'>{labelIn(l.risks, x.type) || x.detail}</span><span className='block text-xs text-soft'>{[labelIn(l.responses, x.response), x.action, name(x.owner)].filter(Boolean).join('. ')}</span></span><Badge tone={riskTone(riskScore(x))}>{riskScore(x)}</Badge></li>)}</ul></Section>
             {c.replacement && old && <Section title='Old asset'>{c.replacement.assets.map((a) => <Text key={a.tag} label={`${a.name}, ${a.tag}`}>{a.chosen ? `${EXITS[a.chosen].label}. ${a.reason}` : 'Not chosen yet'}</Text>)}<Facts rows={[['Money received', money(old.proceeds, d.currency)], ['Costs', `${money(old.costs, d.currency)}, ${c.replacement.costs === 'project' ? 'in this project' : 'paid by the department'}`], ['Gain or loss', money(old.gain, d.currency)], ['Sale money goes to', c.replacement.money === 'project' ? 'This project, once received' : 'The organization']]} /></Section>}
-            {d.size === 'large' && <Section title='Technical assessment'>{TECH_FIELDS.map(([k, t]) => <Text key={k} label={t}>{c.technical[k]}</Text>)}<Text label='Conditions'>{c.technical.conditions}</Text>{d.idea.technicalReview && <Text label={`Technical review, ${d.idea.technicalReview.byName}`}>{d.idea.technicalReview.note}</Text>}</Section>}
+            {d.size === 'large' && <Section title='Technical assessment'>{TECH_FIELDS.map(([k, t]) => <Text key={k} label={t}>{techText(l, c.technical, k)}</Text>)}<Text label='Conditions'>{c.technical.feasible === 'conditions' ? techText(l, c.technical, 'conditions') : ''}</Text>{d.idea.technicalReview && <Text label={`Technical review, ${d.idea.technicalReview.byName}`}>{d.idea.technicalReview.note}</Text>}</Section>}
             <Section title='Time and people'><Facts rows={[['Sponsor', name(c.sponsorUid)], ['Project manager', name(c.managerUid)], ['From', c.start], ['To', c.finish], ['Runs in', METHODS[(c.method || suggestMethod(d.idea.kind, d.size)) as Method].label], ['Afterwards', labelIn(l.after, c.after)]]} /></Section>{loaded.data && <RoughPhases value={c.phases} start={c.start} finish={c.finish} total={b.total} currency={r.currency} />}
         </>}
     </>;

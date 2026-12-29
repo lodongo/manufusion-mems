@@ -1,5 +1,5 @@
 import { isTest, testMark } from './testRecords';
-import { GROUPS, readCase } from '../src/shared/projectIdeas';
+import { GROUPS, readCase, techText } from '../src/shared/projectIdeas';
 import { asMethod, cleanAgile, phaseAfter, phasesFor, readAgile, suggestMethod } from '../src/shared/projectMethod';
 import { milestoneProgress, mustFor, nextCheck, partOf, readPlan, starterPlan, tasksOf, type Plan } from '../src/shared/projectPlan';
 import { CHECKS, type CheckKey } from '../src/shared/projectItems';
@@ -309,7 +309,7 @@ export async function createProjectFromIdea(ctx: OrgContext, id: string, ideaId:
         ...testMark(ctx, false, d), source: { kind: 'idea', id: ideaId }, phase: 'initiation', status: 'active', phaseDates: { initiation: { start: today() } },
         budget: { base: n(b.total), contingency: n(b.contingency), line: str(o(o(d.approval).finance).line) }, studyIdea: study > 0 ? ideaId : '', funding: (d.funding ?? null) as Plain,
         charter: { objectives: c.need, scope: `${pick ? `Chosen option: ${pick.name}. ` : ''}${c.solution}`.slice(0, 4000), outOfScope: c.outOfScope, deliverables: c.costs.map((x) => rules.scope.find((y) => y.code === x.code)?.label ?? x.code).join('\n').slice(0, 3000),
-            successCriteria: c.benefits.map((x) => `${x.code} ${x.description}${x.target !== null ? `: ${x.target} ${x.unit}` : ''}`).join('\n').slice(0, 2000), constraints: [named(rules.team.lists.limits, c.limits), c.technical.conditions].filter(Boolean).join('\n').slice(0, 2000), assumptions: named(rules.team.lists.assumptions, c.assumptions).slice(0, 2000), governance: `Sponsor and project manager as approved with the business case. Afterwards: ${after}. ${c.afterwards}`.slice(0, 2000), start: c.start, finish: c.finish },
+            successCriteria: c.benefits.map((x) => `${x.code} ${x.description}${x.target !== null ? `: ${x.target} ${x.unit}` : ''}`).join('\n').slice(0, 2000), constraints: [named(rules.team.lists.limits, c.limits), c.technical.feasible === 'conditions' ? techText(rules.team.lists, c.technical, 'conditions') : ''].filter(Boolean).join('\n').slice(0, 2000), assumptions: named(rules.team.lists.assumptions, c.assumptions).slice(0, 2000), governance: `Sponsor and project manager as approved with the business case. Afterwards: ${after}. ${c.afterwards}`.slice(0, 2000), start: c.start, finish: c.finish },
         sponsorLimit: { costPct: n(core.sponsorCostPct), days: n(core.sponsorDays) }, replaces: (c.replacement?.assets ?? []).map((a) => a.tag), fundingSources: c.plan.sources.filter((s) => s.pct > 0 && !['cash', 'sale'].includes(s.code)).map((s) => s.code),
         sponsor: who(c.sponsorUid), manager: who(c.managerUid), team: Array.from(new Map(objs(d.team).filter((m) => str(m.status) === 'accepted').map((m) => [str(m.uid), { uid: str(m.uid), name: str(m.name), role: rules.team.roles.find((r) => r.code === str(m.role))?.label ?? 'Team member' }])).values()), wbs, schedule: { tasks }, baselines: first, checklist: {}, gates: [], createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: nowIso(),
     }, `opened from ${ideaId} after budget approval`);

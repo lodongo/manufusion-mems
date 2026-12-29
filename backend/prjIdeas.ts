@@ -9,7 +9,7 @@ import { allowedNodeIds, nextOrgCounter } from './positions';
 import { getAuthority } from './procurementPolicy';
 import { approvalRoute, myPositions, type Step } from './purchaseOrders';
 import { leOf, unitsOf, type Unit } from './finCore';
-import { DEFAULT_RULES, IDEA_ID, IDEA_STATUS, SETUP_STATUS, averagePct, caseBudget, enforceQuotes, caseCost, caseGaps, cleanIdea, cleanMarks, ideaGaps, markPct, readCase, readRules, sizeOf, weigh, type Idea, type IdeaRules, type IdeaStatus, type Size } from '../src/shared/projectIdeas';
+import { DEFAULT_RULES, IDEA_ID, IDEA_STATUS, SETUP_STATUS, averagePct, caseBudget, enforceQuotes, caseCost, caseGaps, cleanIdea, cleanMarks, ideaGaps, markPct, readCase, readRules, sizeOf, weigh, type Idea, type IdeaRules, type IdeaStatus, type Size, TECH_LIST, type TechKey } from '../src/shared/projectIdeas';
 import { settle, type NeedRow, type ProposalRow } from '../src/shared/projectItems';
 import { allIn, answers, type Member, type Need } from '../src/shared/projectSetup';
 import { financeRules } from './prjFinance';
@@ -271,6 +271,7 @@ export const prjIdeaRoutes = {
             // People, the old assets and the prices from suppliers come from their own steps. They cannot be typed into the case.
             c.sponsorUid = str(o(d.sponsor).uid); c.managerUid = str(o(d.owner).uid);
             for (const r of c.risks) if (r.owner && !users.has(r.owner)) throw new HttpError(400, 'Choose risk owners of your organization.');
+            for (const [k, l] of Object.entries(c.technical.picks ?? {}) as Array<[TechKey, string[]]>) if (l.some((x) => !rules.team.lists[TECH_LIST[k]].some((y) => y.code === x))) throw new HttpError(400, 'Technical assessment: choose from the list.');
             await unitsIn(ctx.orgId, [...c.needItems, ...c.proposals]);
             const { listsFor, quoteRuleFor } = await import('./projectLists'), { lists, rules: quoteRules } = await listsFor(ctx.orgId), rule = await quoteRuleFor(ctx.orgId, str(d.nodeId), quoteRules), { fileFor } = await import('./prjFiles'), { fxRate } = await import('./finCore');
             try { settle(lists, c.needItems, c.proposals, { needs: was.needItems, proposals: was.proposals }); } catch (e) { return bad(e); }
