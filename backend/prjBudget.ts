@@ -13,9 +13,10 @@ import { headOf, nameOfUser, requireProjects } from './prjIdeas';
 import { IDEA_ID, cleanIdea, sizeOf } from '../src/shared/projectIdeas';
 import { phaseMoney, readPlan, readRough, sharePct } from '../src/shared/projectPlan';
 import {
-    DEFAULT_BUDGET_RULES, EARLY, KINDS, REF, ROOT, STEP_LABEL, addUnbudgeted, allocate, allocatedTo, bestSource, closeRows, closeYear, divide, earlyQuarter, earlyYear, emptyBudget, hold, inBudget, netOf, nodeView, quarterOf, r2, readBudgetRules, releasedTo, setTotal, shift, sum, under, upward, yearLabel, yearOf,
+    DEFAULT_BUDGET_RULES, EARLY, KINDS, REF, ROOT, STEP_LABEL, addUnbudgeted, allocate, allocatedTo, bestSource, closeRows, closeYear, divide, earlyQuarter, earlyYear, emptyBudget, hold, inBudget, netOf, nodeView, quarterOf, r2, readBudgetRules, releasedTo, revise, setTotal, shift, sum, under, upward, yearLabel, yearOf,
     type Budget, type BudgetRules, type CloseRow, type Kind, type Level, type ProjectRef, type Side, type StepKey, type TotalChange,
 } from '../src/shared/projectBudget';
+import { byWeight, phaseYears, readAmounts, sameAmounts, totalOf, wholeBudget, type Amounts, type Board, type BoardPeriod, type BoardProject } from '../src/shared/budgetReview';
 
 // ---------------------------------------------------------------------------
 // The yearly project budget, from the organization down to the project cost centers, and what each project gets.
@@ -191,7 +192,8 @@ async function fundingPhases(orgId: string, g: Target, source?: Doc | null): Pro
         if (phases.length) return phases;
     }
     const idea = g.kind === 'idea' ? g.doc : source === undefined && g.ref.ideaId ? await getDoc(`${root(orgId)}/prj_ideas/${g.ref.ideaId}`) : source;
-    const rough = readRough(o(idea?.data.case).phases), amounts = sharePct(g.full, rough.map((p) => p.pct));
+    const rough = readRough(o(idea?.data.case).phases); if (!rough.length) { const c = g.kind === 'idea' ? o(g.doc.data.case) : o(g.doc.data.charter); return g.full > 0 ? [{ id: 'F1', name: 'Whole project', amount: g.full, start: str(c.start), finish: str(c.finish) }] : []; }
+    const amounts = sharePct(g.full, rough.map((p) => p.pct));
     return rough.map((p, i) => ({ id: `F${i + 1}`, name: p.name, amount: amounts[i], start: p.start, finish: p.finish }));
 }
 const pendingPlan = (g: Target, books: Books): FundingYear[] => (objs(o(g.doc.data.funding).plan) as unknown as FundingYear[]).filter((y) => !books.list.some((b) => b.fy === n(y.fy) && !!b.allocs[g.ref.key]));
@@ -205,6 +207,56 @@ async function target(ctx: OrgContext, id: string, units: Map<string, Unit>, tes
     if (kind === 'project') { const { projectBudget } = await import('./prj'), v = await projectBudget(ctx.orgId, doc); full = r2(v.base + v.added); }
     return { doc, kind, full, ref: { key: id, nodeId: homeOf(units, str(d.nodeId)), ideaId: kind === 'idea' ? id : str(src.kind) === 'idea' ? str(src.id) : '', projectId: kind === 'project' ? id : '', name: str(d.name) || str(d.title), currency: str(d.currency) } };
 }
+const closedYears = (books: Books) => books.list.filter((b) => b.closed).map((b) => b.fy);
+/** What each phase was given before, over all years. A budget from before the phases is shared by their size. */
+function givenByPhase(books: Books, key: string, phases: FundingPhase[], only?: number): Amounts {
+    const out: Amounts = Object.fromEntries(phases.map((p) => [p.id, 0]));
+    for (const b of books.list) { const a = b.allocs[key]; if (!a || (only !== undefined && b.fy !== only)) continue; const known = phases.map((p) => ({ id: p.id, weight: n(a.phases?.[p.id]) })), part = byWeight(netOf(a), known.some((x) => x.weight > 0) ? known : phases.map((p) => ({ id: p.id, weight: p.amount }))); for (const [k, v] of Object.entries(part)) out[k] = r2((out[k] ?? 0) + v); }
+    return out;
+}
+const phasesWith = (books: Books, g: Target, phases: FundingPhase[]) => { const had = givenByPhase(books, g.ref.key, phases); return phases.map((p) => ({ ...p, allocated: had[p.id] ?? 0 })); };
+/** A project asks for everything it still needs. Only an answer to a returned request may say other amounts. */
+async function wholeRequest(ctx: OrgContext, x: Obj, test: boolean, answer: boolean): Promise<Obj> {
+    const [units, books] = await Promise.all([unitsOf(ctx.orgId), booksOf(ctx.orgId, test)]), many = Array.isArray(x.projects);
+    const one = async (v: Obj): Promise<Obj> => {
+        if (Array.isArray(v.years) && v.years.length) return v;
+        const g = await target(ctx, str(v.id), units, test), phases = phasesWith(books, g, await fundingPhases(ctx.orgId, g)), need = r2(g.full - allocatedTo(books.list, g.ref.key));
+        if (!(need > 0)) throw new HttpError(409, `The whole budget of ${g.ref.name} is given already.`);
+        return { id: str(v.id), phases: answer && isObj(v.phases) ? run(() => readAmounts(v.phases, phases), 400) : wholeBudget(need, phases) };
+    };
+    return many ? { projects: await Promise.all(objs(x.projects).map(one)) } : one(x);
+}
+/** The amounts by phase of every project in a request, also of one that was made year by year. */
+const askedOf = (x: Obj): Array<{ id: string; phases: Amounts | null; total: number }> => (Array.isArray(x.projects) ? objs(x.projects) : [x]).map((v) => { if (isObj(v.phases)) return { id: str(v.id), phases: v.phases as Amounts, total: totalOf(v.phases as Amounts) }; const years = objs(v.years), total = sum(years.flatMap((y) => (Array.isArray(y.quarters) ? y.quarters : []).map(n))), out: Amounts = {}; for (const y of years) for (const [k, a] of Object.entries(o(y.phases))) out[k] = r2((out[k] ?? 0) + n(a)); return { id: str(v.id), phases: total > 0 && Math.abs(totalOf(out) - total) < 0.01 ? out : null, total }; });
+/** Ordered money of a project by phase, from its purchase orders. */
+async function orderedByPhase(ctx: OrgContext, p: Doc): Promise<Amounts> {
+    if (!isObj(p.data.plan)) return {};
+    const [{ purchases, usedMoney }, { homeOf: home }] = await Promise.all([import('./prjTrail'), import('./prjPlan')]), used = usedMoney((await purchases(ctx.orgId, str(p.data.currency), (id) => id === p.id, isTest(p.data))).filter((x) => x.orderId), home(readPlan(p.data.plan))), out: Amounts = {};
+    for (const [k, v] of Object.entries(used)) { const f = k.split('|')[1]; if (f) out[f] = r2((out[f] ?? 0) + v); }
+    return out;
+}
+/** What cannot be taken from a year: orders that no other year pays for. */
+async function floorsOf(ctx: OrgContext, books: Books, p: Doc, phases: FundingPhase[], fy: number): Promise<{ phases: Amounts; total: number; now: Amounts }> {
+    const [ordered, used] = await Promise.all([orderedByPhase(ctx, p), usedBy(ctx.orgId, [p])]), now = givenByPhase(books, p.id, phases, fy), all = givenByPhase(books, p.id, phases), u = used[p.id], a = books.list.find((b) => b.fy === fy)!.allocs[p.id], net = netOf(a);
+    return { now, phases: Object.fromEntries(phases.map((f) => [f.id, r2(Math.max(0, Math.min(now[f.id] ?? 0, (ordered[f.id] ?? 0) - ((all[f.id] ?? 0) - (now[f.id] ?? 0)))))])), total: r2(Math.max(0, Math.min(net, u.committed + u.pending - (allocatedTo(books.list, p.id) - net)))) };
+}
+/** Everything a person needs to decide: the projects by phase, and the full budget of each year they draw on. */
+async function boardOf(ctx: OrgContext, asks: Array<{ id: string; phases: Amounts | null; total: number }>, test: boolean, year: number | null, open: (node: string) => boolean): Promise<Board> {
+    const [units, books, { rules }] = await Promise.all([unitsOf(ctx.orgId), booksOf(ctx.orgId, test), budgetRules(ctx.orgId)]), levels = levelsOf(units, orgName(ctx)), list = books.list.filter((b) => !b.closed && (year === null || b.fy === year)), ideas = new Set<string>(), projects: BoardProject[] = [], periods: BoardPeriod[] = [];
+    for (const a of asks) {
+        const g = await target(ctx, a.id, units, test), base = await fundingPhases(ctx.orgId, g), phases = phasesWith(books, g, base), had = allocatedTo(books.list, g.ref.key), need = Math.max(0, r2(g.full - had)), floor = year !== null ? await floorsOf(ctx, books, g.doc, base, year) : null; if (g.ref.ideaId) ideas.add(g.ref.ideaId);
+        const asked = floor ? floor.now : a.phases ?? byWeight(a.total, phases.map((p) => ({ id: p.id, weight: Math.max(0, p.amount - p.allocated) || p.amount })));
+        projects.push({ id: a.id, name: g.ref.name, unit: `${str(g.doc.data.nodeCode)} ${str(g.doc.data.nodeName)}`.trim(), currency: g.ref.currency, full: g.full, allocated: had, cap: floor ? r2(Math.max(totalOf(floor.now), g.full - (had - totalOf(floor.now)))) : Math.max(need, totalOf(asked)), floor: floor?.total ?? 0, phases: phases.map((p) => ({ id: p.id, name: p.name, start: p.start, finish: p.finish, approved: p.amount, allocated: p.allocated, asked: asked[p.id] ?? 0, floor: floor?.phases[p.id] ?? 0 })),
+            homes: Object.fromEntries(list.map((b) => [b.fy, { node: budgetNodeOf(units, str(g.doc.data.nodeId), b, g.ref.key), rate: g.ref.currency === b.currency ? 1 : b.rates[g.ref.currency] > 0 ? b.rates[g.ref.currency] : null }])) });
+    }
+    for (const b of list) for (const node of new Set(projects.map((p) => p.homes[b.fy].node))) {
+        const v = nodeView(b, levels, node), mine = Object.entries(b.allocs).filter(([, a]) => a.nodeId === node).map(([k, a]) => ({ key: k, name: a.name, amount: inBudget(b, sum(a.quarters) - a.returned, a.currency) })), here = year === null ? 0 : sum(mine.filter((x) => projects.some((p) => p.id === x.key)).map((x) => x.amount)), kept = sum(Object.values(b.holds).filter((h) => h.nodeId === node && ideas.has(h.ideaId)).map((h) => h.amount));
+        periods.push({ fy: b.fy, label: yearLabel(b.fy, rules.startMonth), node, level: levels.find((l) => l.id === node)?.name ?? '', currency: b.currency, amount: v.amount, reserve: v.reserve, divided: v.divided, projects: r2(v.projects - here), held: r2(v.held - kept), free: r2(v.free + here + kept), others: open(node) ? mine.filter((x) => year === null || !projects.some((p) => p.id === x.key)).filter((x) => x.amount > 0).map(({ name, amount }) => ({ name, amount })).sort((x, y) => y.amount - x.amount).slice(0, 30) : [] });
+    }
+    return { startMonth: rules.startMonth, today: day(), closed: closedYears(books), year, projects, periods };
+}
+/** Who may change a budget that is given: whoever prepares or approves the budget of its level. */
+const mayReview = async (ctx: OrgContext, node: string, test: boolean) => (test && canTestBudget(ctx)) || (await at(ctx, 'PRJ.budget.approve', node)) || (await at(ctx, 'PRJ.budget.manage', node));
 /** `effects` follow the write. Each can be repeated without doing anything twice. */
 type Extra = { effects?: Obj[]; writes?: Write[] };
 /** Applies a request to the budgets. Called when it is raised, to refuse early, and again by its last approver. */
@@ -242,7 +294,8 @@ async function apply(ctx: OrgContext, d: Obj, ref: string, final: boolean, simul
             }
             return done([...changed.values()], total, ROOT, { name: `${projects.length} projects`, projects: facts }, { writes, effects });
         }
-        const g = await target(ctx, str(x.id), units, test), entries = objs(x.years).map((y): FundingYear => ({ fy: n(y.fy), quarters: (Array.isArray(y.quarters) ? y.quarters : []).map(n), ...(isObj(y.phases) ? { phases: Object.fromEntries(Object.entries(y.phases).map(([k, v]) => [k, n(v)])) } : {}) })), clearPlans = (Array.isArray(x.clearPlans) ? x.clearPlans : []).map(n), rows = entries.filter((y) => sum(y.quarters) > 0).sort((a, b) => a.fy - b.fy), asked = sum(rows.map((y) => sum(y.quarters)));
+        const g = await target(ctx, str(x.id), units, test), byPhases = isObj(x.phases), spans = byPhases ? await fundingPhases(ctx.orgId, g) : [], made = byPhases ? phaseYears(spans, run(() => readAmounts(x.phases, spans), 400), rules.startMonth, t, closedYears(books)) : null;
+        const entries = made ?? objs(x.years).map((y): FundingYear => ({ fy: n(y.fy), quarters: (Array.isArray(y.quarters) ? y.quarters : []).map(n), ...(isObj(y.phases) ? { phases: Object.fromEntries(Object.entries(y.phases).map(([k, v]) => [k, n(v)])) } : {}) })), clearPlans = made ? pendingPlan(g, books).map((y) => n(y.fy)).filter((fy) => !made.some((y) => y.fy === fy)) : (Array.isArray(x.clearPlans) ? x.clearPlans : []).map(n), rows = entries.filter((y) => sum(y.quarters) > 0).sort((a, b) => a.fy - b.fy), asked = sum(rows.map((y) => sum(y.quarters)));
         if (!rows.length && !clearPlans.length) throw new HttpError(400, 'Enter an amount or remove an existing planned year.');
         if (entries.some((y) => !Number.isInteger(y.fy) || y.fy < 1900 || y.fy > 9999 || y.quarters.length !== 4 || y.quarters.some((q) => !Number.isFinite(q) || q < 0))) throw new HttpError(400, 'Choose a valid year and enter four non-negative quarterly amounts.');
         if (new Set(rows.map((y) => y.fy)).size !== rows.length) throw new HttpError(400, 'Enter each year once.');
@@ -261,17 +314,29 @@ async function apply(ctx: OrgContext, d: Obj, ref: string, final: boolean, simul
             byPhase[id] = r2((byPhase[id] ?? 0) + value);
         }
         for (const y of rows) if (y.phases && Object.keys(y.phases).length && Math.abs(r2(sum(Object.values(y.phases)) - sum(y.quarters))) > 0) throw new HttpError(400, `The phases in ${y.fy} must add up to its amount.`);
-        for (const p of allowedPhases) if (r2((byPhase[p.id] ?? 0) - p.amount) > 0) throw new HttpError(409, `${p.name} exceeds its approved ${fmt(p.amount)} ${g.ref.currency}.`);
+        // Whoever decides may give a phase more or less than suggested. The total keeps its limit.
+        if (!byPhases) for (const p of allowedPhases) if (r2((byPhase[p.id] ?? 0) - p.amount) > 0) throw new HttpError(409, `${p.name} exceeds its approved ${fmt(p.amount)} ${g.ref.currency}.`);
         const open = rows.filter((y) => books.list.some((b) => b.fy === y.fy));
         // The number is given in the same write, so that a repeated tap can never open two projects.
         const pid = g.kind === 'idea' && final && open.length ? str(g.doc.data.projectId) || (await (await import('./prj')).newProjectId(ctx.orgId)) : '', key = pid || g.ref.key, p: ProjectRef = { ...g.ref, key, projectId: pid || g.ref.projectId };
-        const next = open.map((y) => { const b = book(y.fy), target = { ...p, nodeId: budgetNodeOf(units, str(g.doc.data.nodeId), b, p.key) }; return run(() => allocate(b, levels, target, y.quarters, ref, y.phases)); }), plan = [...retained, ...rows.filter((y) => !open.includes(y))];
+        const next = open.map((y) => { const b = book(y.fy), target = { ...p, nodeId: budgetNodeOf(units, str(g.doc.data.nodeId), b, p.key) }; return run(() => allocate(b, levels, target, y.quarters, ref, y.phases, byPhases && !final)); }), plan = [...retained, ...rows.filter((y) => !open.includes(y))];
         const rate = p.currency === oc || (!removed && !rows.some((y) => !books.list.some((b) => b.fy === y.fy))) ? 1 : await fxRate(p.currency, oc), amount = Math.max(r2(removed * rate), sum(rows.map((y) => { const b = books.list.find((v) => v.fy === y.fy); return b ? toOrg(b, inBudget(b, sum(y.quarters), p.currency)) : r2(sum(y.quarters) * rate); }))), at2 = nowIso(), more: Extra = {};
         if (final) {
             if (g.kind === 'idea') { more.writes = [{ path: `${root(ctx.orgId)}/prj_ideas/${g.doc.id}`, updateTime: g.doc.updateTime, fields: { ...g.doc.data, ...(pid ? { status: 'approved', projectId: pid, fundedAt: at2 } : {}), funding: { ...o(g.doc.data.funding), ref, plan }, version: n(g.doc.data.version) + 1, updatedAt: at2, history: [...objs(g.doc.data.history), { at: at2, by: ctx.uid, byName: nameOfUser(ctx.me), action: pid ? 'budget allocated' : 'future budget planned', note: pid ? `${ref}, ${pid} opened` : ref, from: 'funding', to: pid ? 'approved' : 'funding', override: false }].slice(-300) } as unknown as Write['fields'] }]; if (pid) more.effects = [{ do: 'project', projectId: pid, ideaId: g.doc.id }]; }
             else more.writes = [{ path: `${root(ctx.orgId)}/prj_projects/${g.doc.id}`, updateTime: g.doc.updateTime, fields: { ...g.doc.data, funding: { ...o(g.doc.data.funding), ref, plan }, updatedAt: at2 } as unknown as Write['fields'] }];
         }
         return done(next, amount, p.nodeId, { name: p.name, asked, currency: p.currency, plan, phases: allowedPhases.map(({ id, name }) => ({ id, name })) }, more, le(str(g.doc.data.nodeId)));
+    }
+    if (kind === 'review') {
+        const b = book(fy), g = await target(ctx, str(x.id), units, test), a = b.allocs[g.ref.key]; if (g.kind !== 'project' || !a) throw new HttpError(409, 'This project has no budget in this year.');
+        if (!['active', 'on_hold', 'gate_review'].includes(str(g.doc.data.status))) throw new HttpError(409, 'This project is not open.');
+        const spans = await fundingPhases(ctx.orgId, g), want = run(() => readAmounts(x.phases, spans), 400), low = await floorsOf(ctx, books, g.doc, spans, fy), before = netOf(a), after = totalOf(want);
+        if (sameAmounts(want, low.now)) throw new HttpError(400, 'Nothing has changed.');
+        for (const p of spans) if (r2((low.phases[p.id] ?? 0) - want[p.id]) > 0) throw new HttpError(409, `${p.name} has ${fmt(low.phases[p.id])} ${g.ref.currency} on orders. It cannot have less.`);
+        if (r2(low.total - after) > 0) throw new HttpError(409, `${fmt(low.total)} ${g.ref.currency} of this budget is on orders. It cannot be less.`);
+        const most = r2(Math.max(before, g.full - (allocatedTo(books.list, g.ref.key) - before))); if (r2(after - most) > 0) throw new HttpError(409, `The approved project budget allows ${fmt(most)} ${g.ref.currency} in this year. More money is asked for as Not budgeted.`);
+        const diff = spans.map((p) => r2(want[p.id] - (low.now[p.id] ?? 0))), moved = Math.max(sum(diff.filter((v) => v > 0)), -sum(diff.filter((v) => v < 0))), next = run(() => revise(b, levels, g.ref.key, want, fy === yearOf(t, rules.startMonth) ? quarter : 1, ref)), at2 = nowIso(), note = `${ref}, ${fy}: ${fmt(before)} to ${fmt(after)} ${g.ref.currency}. ${str(d.why)}`.slice(0, 400);
+        return done([next], toOrg(b, inBudgetOf(b, moved, g.ref.currency)), a.nodeId, { name: g.ref.name, currency: g.ref.currency, before, after, was: low.now, phases: spans.map(({ id, name }) => ({ id, name })) }, final ? { writes: [{ path: `${root(ctx.orgId)}/prj_projects/${g.doc.id}`, updateTime: g.doc.updateTime, fields: { ...g.doc.data, updatedAt: at2, version: n(g.doc.data.version) + 1, history: [...objs(g.doc.data.history), { at: at2, by: ctx.uid, byName: nameOfUser(ctx.me), action: 'budget reviewed', note, from: str(g.doc.data.status), to: str(g.doc.data.status), override: false }].slice(-400) } as unknown as Write['fields'] }] } : {}, le(str(g.doc.data.nodeId)));
     }
     if (kind === 'shift') {
         const b = book(fy), side = async (v: Obj): Promise<[Side, Target | null]> => { if (str(v.project)) { const g = await target(ctx, str(v.project), units, test); if (g.kind !== 'project') throw new HttpError(400, 'Choose an open project.'); return [{ project: { ...g.ref, nodeId: budgetNodeOf(units, str(g.doc.data.nodeId), b, g.ref.key) } }, g]; } return [{ level: level(str(v.level)).id }, null]; };
@@ -360,11 +425,12 @@ async function save(ctx: OrgContext, id: string, prior: Doc | null, next: Obj, a
     await record(ctx, `org.prj.budget.${action.replace(/[^a-z]+/gi, '_').toLowerCase()}`, `${id} ${str(next.title)}`, `${override ? '[test-mode override] ' : ''}${note}`.slice(0, 400));
 }
 const TITLE: Record<Kind, (f: Obj, d: Obj, l: Level[]) => string> = {
-    total: (_f, d) => `Project budget ${n(d.fy)}`, division: (_f, d, l) => `Division of ${l.find((x) => x.id === str(o(d.data).level))?.name ?? ''}`, allocation: (f) => `Budget for ${str(f.name)}`, shift: (f) => `${str(f.fromName)} to ${str(f.toName)}`, early: (f) => `Early money for ${str(f.name)}`,
+    total: (_f, d) => `Project budget ${n(d.fy)}`, division: (_f, d, l) => `Division of ${l.find((x) => x.id === str(o(d.data).level))?.name ?? ''}`, allocation: (f) => `Budget for ${str(f.name)}`, review: (f, d) => `Budget review ${n(d.fy)}, ${str(f.name)}`, shift: (f) => `${str(f.fromName)} to ${str(f.toName)}`, early: (f) => `Early money for ${str(f.name)}`,
     unbudgeted: (f) => `Not budgeted: ${str(f.name)}`, acquisition: (f) => `Acquire ${str(f.name)}`, disposal: (f) => `Dispose of ${objs(f.assets).map((a) => str(a.name)).slice(0, 3).join(', ')}`, close: (_f, d) => `Close ${n(d.fy)}`,
 };
 async function mayAsk(ctx: OrgContext, kind: Kind, x: Obj, node: string, test: boolean): Promise<void> {
     if (test && canTestBudget(ctx)) return;
+    if (kind === 'review') { if (await mayReview(ctx, node, test)) return; throw new HttpError(403, 'Whoever prepares or approves the budget of this level reviews it.'); }
     if (await at(ctx, 'PRJ.budget.manage', node)) return;
     if ((kind === 'division' || kind === 'allocation') && await organizationProjectLead(ctx)) return;
     if (['total', 'division', 'close'].includes(kind)) throw new HttpError(403, 'A budget manager of this level does this.');
@@ -386,9 +452,10 @@ const plainData = (kind: Kind, b: Obj): Obj => {
     if (kind === 'total') return { amount: n(x.amount), reserve: n(x.reserve), currency: str(x.currency).toUpperCase(), rates: Object.fromEntries(Object.entries(o(x.rates)).slice(0, 40).map(([k, v]) => [str(k), n(v)])) };
     if (kind === 'division') return { level: str(x.level), rows: objs(x.rows).slice(0, 300).map((r) => ({ id: str(r.id), amount: n(r.amount), reserve: n(r.reserve) })) };
     if (kind === 'allocation') {
-        const clean = (v: Obj) => ({ id: str(v.id), years: objs(v.years).slice(0, 20).map((y) => ({ fy: n(y.fy), quarters: (Array.isArray(y.quarters) ? y.quarters : []).slice(0, 4).map(n), ...(isObj(y.phases) ? { phases: Object.fromEntries(Object.entries(y.phases).slice(0, 12).map(([id, value]) => [id, n(value)])) } : {}) })), clearPlans: (Array.isArray(v.clearPlans) ? v.clearPlans : []).slice(0, 20).map(n) });
+        const clean = (v: Obj) => (!Array.isArray(v.years) || !v.years.length) && !Array.isArray(v.clearPlans) ? { id: str(v.id), ...(isObj(v.phases) ? { phases: Object.fromEntries(Object.entries(v.phases).slice(0, 40).map(([k, a]) => [k, n(a)])) } : {}) } : ({ id: str(v.id), years: objs(v.years).slice(0, 20).map((y) => ({ fy: n(y.fy), quarters: (Array.isArray(y.quarters) ? y.quarters : []).slice(0, 4).map(n), ...(isObj(y.phases) ? { phases: Object.fromEntries(Object.entries(y.phases).slice(0, 12).map(([id, value]) => [id, n(value)])) } : {}) })), clearPlans: (Array.isArray(v.clearPlans) ? v.clearPlans : []).slice(0, 20).map(n) });
         return Array.isArray(x.projects) ? { projects: objs(x.projects).slice(0, 30).map(clean) } : clean(x);
     }
+    if (kind === 'review') return { id: str(x.id), phases: Object.fromEntries(Object.entries(o(x.phases)).slice(0, 40).map(([k, a]) => [k, n(a)])) };
     if (kind === 'shift') return { from: side(x.from), to: side(x.to), amount: n(x.amount) };
     if (kind === 'early') return { id: str(x.id), mode: str(x.mode), amount: n(x.amount), lines: objs(x.lines).slice(0, 40) };
     if (kind === 'unbudgeted') return str(x.id) ? { id: str(x.id), amount: n(x.amount), emergency: x.emergency === true } : { idea: o(x.idea), emergency: x.emergency === true };
@@ -421,6 +488,15 @@ export async function seesReq(ctx: OrgContext, d: Obj, seen?: Set<string>, units
     if (budgetTurn(ctx, d, await stepHere(ctx, d)).ok) return true;
     const u = units ?? (await unitsOf(ctx.orgId)), set = seen ?? (await seenLevels(ctx, u, levelsOf(u, orgName(ctx))));
     return set.has(str(d.node)) || set.has(homeOf(u, str(d.node)));
+}
+
+/** The amounts that a decider set for the phases, read against the request. */
+async function decided(ctx: OrgContext, d: Obj, raw: unknown): Promise<{ changed: boolean; data: Obj; projects: Array<{ id: string; phases: Amounts }>; from: number; to: number; text: string }> {
+    const kind = str(d.kind), x = o(d.data), test = isTest(d); if (kind !== 'allocation' && kind !== 'review') throw new HttpError(400, 'The amounts of this request cannot be changed here.');
+    const board = await boardOf(ctx, askedOf(x), test, kind === 'review' ? n(d.fy) : null, () => false), sent = o(raw), was = (p: BoardProject): Amounts => (kind === 'review' ? readAmounts(x.phases, p.phases) : Object.fromEntries(p.phases.map((f) => [f.id, f.asked]))), rows = board.projects.map((p) => ({ id: p.id, name: p.name, currency: p.currency, was: was(p), phases: sent[p.id] === undefined ? was(p) : run(() => readAmounts(sent[p.id], p.phases), 400), of: p.phases })), changed = rows.some((r) => !sameAmounts(r.was, r.phases));
+    if (rows.some((r) => !(totalOf(r.phases) > 0)) && kind === 'allocation') throw new HttpError(400, 'Give each project an amount, or return or reject the request.');
+    const text = rows.filter((r) => !sameAmounts(r.was, r.phases)).map((r) => `${r.name}: ${fmt(totalOf(r.was))} to ${fmt(totalOf(r.phases))} ${r.currency} (${r.of.filter((f) => Math.abs((r.was[f.id] ?? 0) - r.phases[f.id]) >= 0.005).map((f) => `${f.name} ${fmt(r.was[f.id] ?? 0)} to ${fmt(r.phases[f.id])}`).join(', ')})`).join('. '), projects = rows.map((r) => ({ id: r.id, phases: r.phases }));
+    return { changed, projects, data: Array.isArray(x.projects) ? { projects } : { ...projects[0] }, from: sum(rows.map((r) => totalOf(r.was))), to: sum(rows.map((r) => totalOf(r.phases))), text };
 }
 
 export const prjBudgetRoutes = {
@@ -457,7 +533,7 @@ export const prjBudgetRoutes = {
                 fy, thisYear, quarter: quarterOf(t, rules.startMonth), label: yearLabel(fy, rules.startMonth), years: Array.from(new Set([thisYear, thisYear + 1, ...books.list.map((x) => x.fy)])).sort().map((y) => ({ fy: y, label: yearLabel(y, rules.startMonth), set: books.list.some((x) => x.fy === y), closed: books.list.some((x) => x.fy === y && x.closed) })), rules, version, test, testMode: canTestBudget(ctx), orgCurrency: oc,
                 budget: b && seen.size ? { currency: b.currency, rates: b.rates, closed: b.closed, nodes: Object.fromEntries(open.map((l) => [l.id, b.nodes[l.id] ?? { amount: 0, reserve: 0 }])) } : b ? { currency: b.currency, rates: b.rates, closed: b.closed, nodes: {} } : null,
                 levels: open, level, view, projects: rows, requests: reqRows.sort((x, y) => y.createdAt.localeCompare(x.createdAt)), toFund, finance, rates,
-                can: { manage: test || can(ctx, 'PRJ.budget.manage'), divide: test || can(ctx, 'PRJ.budget.manage') || lead, allocate: test || can(ctx, 'PRJ.budget.manage') || lead, portfolio: test || lead || ctx.role === 'org_super_admin', see: seen.size > 0, setup: can(ctx, 'PRJ.setup'), assets: o(ctx.org.data.modules).AST === true && can(ctx, 'AST.view') },
+                can: { manage: test || can(ctx, 'PRJ.budget.manage'), divide: test || can(ctx, 'PRJ.budget.manage') || lead, allocate: test || can(ctx, 'PRJ.budget.manage') || lead, review: test || can(ctx, 'PRJ.budget.manage') || can(ctx, 'PRJ.budget.approve'), portfolio: test || lead || ctx.role === 'org_super_admin', see: seen.size > 0, setup: can(ctx, 'PRJ.setup'), assets: o(ctx.org.data.modules).AST === true && can(ctx, 'AST.view') },
                 open: live.filter((p) => ['active', 'on_hold'].includes(str(p.data.status)) && (inside.has(homeOf(units, str(p.data.nodeId))) || onProject(ctx.uid, p.data))).map((p) => ({ id: p.id, name: str(p.data.name), currency: str(p.data.currency), funded: books.list.some((x) => x.allocs[p.id]), later: b?.allocs[p.id] && fy === thisYear ? sum(b.allocs[p.id].quarters.slice(quarterOf(t, rules.startMonth))) : 0, next: (() => { const x = books.list.find((y) => y.fy === thisYear + 1)?.allocs[p.id]; return x ? Math.max(0, netOf(x)) : 0; })() })),
                 cases: ideas.filter((i) => isTest(i.data) === test && ['case', 'case_technical', 'case_finance', 'approval', 'funding'].includes(str(i.data.status)) && mayFund(i.data)).map((i) => ({ id: i.id, name: str(i.data.title), currency: str(i.data.currency), nodeId: str(i.data.nodeId), early: str(i.data.status) === 'case' && !str(o(i.data.early).ref) })),
             };
@@ -482,8 +558,22 @@ export const prjBudgetRoutes = {
     'POST /api/org/prj/budget/get': [
         orgRoute('org.prj.budget.get', 'PRJ.idea', async (ctx) => {
             const doc = await loadReq(ctx, ctx.body.id), d = doc.data, turn = budgetTurn(ctx, d, await stepHere(ctx, d)), s = pendingBudgetStep(d), units = await unitsOf(ctx.orgId), levels = levelsOf(units, orgName(ctx)), users = await orgUsers(ctx.orgId), name = (u: string) => nameOfUser(users.find((x) => x.id === u));
-            return { request: { ...reqOut(doc.id, d, ctx.uid, turn), why: str(d.why), data: o(d.data), facts: o(d.facts), result: o(d.result), problem: str(d.problem), changed: d.changed ?? null, returnReason: str(d.returnReason), nodeName: levels.find((l) => l.id === str(d.node))?.name ?? units.get(str(d.node))?.name ?? '', steps: stepsOf(d).map((x) => ({ key: x.key, label: x.key === 'level' ? `${x.level} ${x.positionTitle}` : x.label, status: x.status, who: (x.uids ?? []).map(name).filter(Boolean).join(', '), byName: str(x.byName), at: str(x.at), note: str(x.note) })), history: objs(d.history).slice(-60).reverse() },
+            const kind = str(d.kind), live = ['open', 'returned'].includes(str(d.status)) && (kind === 'allocation' || kind === 'review'), seen = live ? await seenLevels(ctx, units, levels) : new Set<string>(); let board: Board | null = null, boardProblem = '';
+            if (live) try { board = await boardOf(ctx, askedOf(o(d.data)), isTest(d), kind === 'review' ? n(d.fy) : null, (node) => turn.ok || seen.has(node)); if (kind === 'review') { const want = o(o(d.data).phases); board.projects = board.projects.map((p) => ({ ...p, phases: p.phases.map((f) => ({ ...f, asked: n(want[f.id]) })) })); } } catch (e) { if (!(e instanceof HttpError)) throw e; boardProblem = e.message; }
+            return { board, boardProblem, request: { ...reqOut(doc.id, d, ctx.uid, turn), suggestion: d.suggestion ?? null, asked: d.asked ?? null, adjusted: objs(d.adjusted), why: str(d.why), data: o(d.data), facts: o(d.facts), result: o(d.result), problem: str(d.problem), changed: d.changed ?? null, returnReason: str(d.returnReason), nodeName: levels.find((l) => l.id === str(d.node))?.name ?? units.get(str(d.node))?.name ?? '', steps: stepsOf(d).map((x) => ({ key: x.key, label: x.key === 'level' ? `${x.level} ${x.positionTitle}` : x.label, status: x.status, who: (x.uids ?? []).map(name).filter(Boolean).join(', '), byName: str(x.byName), at: str(x.at), note: str(x.note) })), history: objs(d.history).slice(-60).reverse() },
                 step: s?.key ?? null, why: turn.why, override: turn.override, budgetCurrency: str(d.budgetCurrency), levels: levels.map((l) => ({ id: l.id, name: l.name })), can: { withdraw: str(d.createdBy) === ctx.uid && ['open', 'returned'].includes(str(d.status)), edit: str(d.createdBy) === ctx.uid && str(d.status) === 'returned', retry: !!str(d.problem) }, methods: s?.key === 'assets' && turn.ok ? await (await import('./astCare')).disposalMethods() : [] };
+        }),
+    ],
+    // A budget that is given, with the full budget of its year, to review it.
+    'POST /api/org/prj/budget/board': [
+        orgRoute('org.prj.budget.board', 'PRJ.idea', async (ctx) => {
+            requireProjects(ctx);
+            const id = str(ctx.body.id), p = PRJ_ID.test(id) ? await getDoc(`${root(ctx.orgId)}/prj_projects/${id}`) : null; if (!p) throw new HttpError(404, 'Choose a project.');
+            const test = isTest(p.data), books = await booksOf(ctx.orgId, test), mine = books.list.filter((b) => b.allocs[id] && !b.closed), { rules } = await budgetRules(ctx.orgId), now = yearOf(day(), rules.startMonth), fy = n(ctx.body.fy) || (mine.find((b) => b.fy >= now) ?? mine[mine.length - 1])?.fy || 0, b = mine.find((v) => v.fy === fy);
+            if (!mine.length || !(await mayReview(ctx, (b ?? mine[0]).allocs[id].nodeId, test))) throw new HttpError(404, 'There is no budget of this project that you can review.');
+            if (!b) throw new HttpError(409, 'This project has no open budget in that year.');
+            const waits = (await listDocs(`${root(ctx.orgId)}/prj_budget_requests`)).find((r) => str(r.data.kind) === 'review' && str(r.data.status) === 'open' && str(o(r.data.data).id) === id && n(r.data.fy) === fy);
+            return { fy, years: mine.map((v) => ({ fy: v.fy, label: yearLabel(v.fy, v.startMonth) })), board: await boardOf(ctx, [{ id, phases: null, total: 0 }], test, fy, () => true), waits: waits?.id ?? '', test };
         }),
     ],
     // Raises a request, or sends a returned one again under the same number.
@@ -500,6 +590,7 @@ export const prjBudgetRoutes = {
             // The things for early work are checked like any purchase, and their total is the amount.
             if (kind === 'early' && str(data.mode) === 'work') { const { planLines } = await import('./investmentPurchases'), idea = await getDoc(`${root(ctx.orgId)}/prj_ideas/${IDEA_ID.test(str(data.id)) ? str(data.id) : '-'}`); if (!idea) throw new HttpError(404, 'Choose the project.'); data.lines = await planLines(ctx, objs(data.lines).map((l) => ({ ...l, technical: str(l.technical).trim() || why })), str(idea.data.nodeId), 1e13, ['asset', 'material', 'service']); data.amount = sum(objs(data.lines).map((l) => n(l.budget))); }
             if (isObj(data.idea)) { const { cleanItems } = await import('./prjIdeas'); data.idea = await cleanItems(ctx.orgId, run(() => cleanIdea(data.idea, Number(day().slice(0, 4))), 400), o(o(prior?.data.data).idea)) as unknown as Obj; }
+            if (kind === 'allocation' && !(Array.isArray(data.clearPlans) && !Array.isArray(data.projects))) { const whole = await wholeRequest(ctx, data, test, !!prior); for (const k of Object.keys(data)) delete data[k]; Object.assign(data, whole); }
             const same = subject(kind, d), requestedProjects = subjectsOf(kind, data), twin = (await listDocs(`${root(ctx.orgId)}/prj_budget_requests`)).find((r) => r.id !== id && str(r.data.status) === 'open' && isTest(r.data) === test && (kind === 'allocation' && str(r.data.kind) === 'allocation' ? subjectsOf('allocation', o(r.data.data)).some((p) => requestedProjects.includes(p)) : subject(str(r.data.kind) as Kind, r.data) === same));
             if (twin) throw new HttpError(409, `${twin.id} already asks for this. Wait for its decision, or withdraw it.`);
             const p = await plan(ctx, d, id || `${KINDS[kind].prefix}_0000_000000`); await mayAsk(ctx, kind, data, p.node, test);
@@ -514,7 +605,16 @@ export const prjBudgetRoutes = {
             }
             const changed = prior && late.length && Math.abs(n(prior.data.amount) - p.amount) > 0.01 ? { from: n(prior.data.amount), to: p.amount, after: late } : null;
             const title = TITLE[kind](facts, d, levelsOf(units, orgName(ctx))).slice(0, 160);
-            await save(ctx, ref, prior, { ...d, title, facts, changed, amount: p.amount, node: p.node, steps: p.steps, status: 'open', returnReason: '', effects: [], result: {}, problem: '' }, prior ? 'request sent again' : 'request raised', `${title}, ${fmt(p.amount)} ${orgCur(ctx)}${changed ? `, it was ${fmt(changed.from)}` : ''}`, ctx.bypassed?.some((rule) => rule.startsWith('prj.budget.')) === true);
+            // Taking back or moving given money is the right of whoever holds the authority for it. More money always needs a second person.
+            if (kind === 'review' && n(facts.after) <= n(facts.before) + 0.005) {
+                const lastStep = p.steps[p.steps.length - 1], alone = test && canTestBudget(ctx);
+                if (alone || (lastStep && (await at(ctx, 'PRJ.budget.approve', p.node)) && holdsStep(ctx, lastStep as unknown as Step, p.amount))) {
+                    const books = await booksOf(ctx.orgId, test), when = nowIso(), r = await apply(ctx, d, ref, true, books), by = { status: 'approved' as const, by: ctx.uid, byName: nameOfUser(ctx.me), at: when, note: why.slice(0, 300) };
+                    await save(ctx, ref, prior, { ...d, title, facts, changed: null, amount: p.amount, node: p.node, steps: [{ ...lastStep, ...by }], status: 'approved', approvedAt: when, returnReason: '', suggestion: null, effects: [], result: {}, problem: '' }, 'budget reviewed', `${title}, ${fmt(n(facts.before))} to ${fmt(n(facts.after))} ${str(facts.currency)}. ${why}`, ctx.bypassed?.some((rule) => rule.startsWith('prj.budget.')) === true, [...budgetWrites(ctx, books, r.next, ref, test), ...(r.more.writes ?? [])]);
+                    return { ok: true, id: ref, approved: true };
+                }
+            }
+            await save(ctx, ref, prior, { ...d, title, facts, changed, amount: p.amount, node: p.node, steps: p.steps, status: 'open', returnReason: '', suggestion: null, effects: [], result: {}, problem: '' }, prior ? 'request sent again' : 'request raised', `${title}, ${fmt(p.amount)} ${orgCur(ctx)}${changed ? `, it was ${fmt(changed.from)}` : ''}`, ctx.bypassed?.some((rule) => rule.startsWith('prj.budget.')) === true);
             await (await import('./prjFiles')).bindFiles(ctx, b.files, ref);
             return { ok: true, id: ref };
         }),
@@ -527,10 +627,11 @@ export const prjBudgetRoutes = {
             const turn = budgetTurn(ctx, d, await stepHere(ctx, d)), step = pendingBudgetStep(d);
             if (!turn.ok || !step) throw new HttpError(403, turn.why || 'Nothing waits for your decision here.');
             if (turn.override) bypass(ctx, `prj.budget.${step.key}`);
-            if (act === 'return' || act === 'reject') { const why = reason(b.note, act === 'return' ? 'Say what must change' : 'Give the reason'); await save(ctx, doc.id, doc, { ...d, status: act === 'return' ? 'returned' : 'rejected', returnReason: why }, act === 'return' ? 'request returned' : 'request rejected', why, turn.override); return { ok: true }; }
+            if (act === 'return' || act === 'reject') { const why = reason(b.note, act === 'return' ? 'Say what must change' : 'Give the reason'), said = act === 'return' && b.amounts ? await decided(ctx, d, b.amounts) : null; await save(ctx, doc.id, doc, { ...d, status: act === 'return' ? 'returned' : 'rejected', returnReason: why, suggestion: said?.changed ? { projects: said.projects, from: said.from, to: said.to, byName: nameOfUser(ctx.me), at: now } : null }, act === 'return' ? 'request returned' : 'request rejected', said?.changed ? `${said.text}. ${why}` : why, turn.override); return { ok: true }; }
             if (act !== 'approve') throw new HttpError(400, 'Unknown action.');
             sure(b, 'you checked this request');
-            const kind = str(d.kind) as Kind, data: Obj = { ...o(d.data) }; let steps = stepsOf(d).map((s) => (s === step || (s.key === step.key && s.level === step.level && s.status === 'pending') ? { ...s, status: 'approved' as const, by: ctx.uid, byName: nameOfUser(ctx.me), at: now, note: str(b.note).slice(0, 300) } : s)), amount = n(d.amount);
+            const kind = str(d.kind) as Kind, given = b.amounts ? await decided(ctx, d, b.amounts) : null, data: Obj = given?.changed ? given.data : { ...o(d.data) }; if (given?.changed) reason(b.note, 'Say why the amounts change');
+            let steps = stepsOf(d).map((s) => (s === step || (s.key === step.key && s.level === step.level && s.status === 'pending') ? { ...s, status: 'approved' as const, by: ctx.uid, byName: nameOfUser(ctx.me), at: now, note: str(b.note).slice(0, 300) } : s)), amount = n(d.amount);
             if (step.key === 'finance' && kind === 'unbudgeted' && str(b.source)) data.source = str(b.source);
             if (step.key === 'assets') {
                 const v = o(b.plan), date = str(v.date), methods = await (await import('./astCare')).disposalMethods();
@@ -540,14 +641,22 @@ export const prjBudgetRoutes = {
                 data.plan = { method: str(v.method), date, value: r2(n(v.value)), proceeds: r2(n(v.proceeds)), costs: r2(n(v.costs)), by: ctx.uid, byName: nameOfUser(ctx.me) }; amount = Math.max(n(v.value), n(v.proceeds));
                 const units = await unitsOf(ctx.orgId); steps = [...steps, ...(await levelSteps(ctx, str(d.createdBy), amount, leOf(units, str(d.node))?.id, str(d.node), canTestBudget(ctx) && solo(ctx, d)))];
             }
-            const next: Obj = { ...d, data, steps, amount, returnReason: '' }, last = steps.every((s) => s.status === 'approved');
+            if (given?.changed) {
+                const look = await apply(ctx, { ...d, data }, doc.id, false), units = await unitsOf(ctx.orgId);
+                // More than what was sent for approval can need a higher level of the chart of authority.
+                if (look.amount > n(d.amount) + 0.01) for (const s of await levelSteps(ctx, str(d.createdBy), look.amount, look.leId ?? leOf(units, look.node)?.id, look.node, canTestBudget(ctx) && solo(ctx, d))) if (!steps.some((v) => v.key === 'level' && str(v.level) === str(s.level) && str(v.positionCode) === str(s.positionCode))) steps = [...steps, s];
+                amount = look.amount;
+            }
+            const next: Obj = { ...d, data, steps, amount, returnReason: '', ...(given?.changed ? { asked: d.asked ?? d.data, adjusted: [...objs(d.adjusted), { by: ctx.uid, byName: nameOfUser(ctx.me), at: now, note: str(b.note).slice(0, 300), from: given.from, to: given.to }].slice(-20) } : {}) }, last = steps.every((s) => s.status === 'approved');
             // The preconditions must belong to the same snapshot used to calculate the new balances.
             // A later read could otherwise make a stale calculation overwrite another approval.
             const books = last ? await booksOf(ctx.orgId, test) : undefined, r = await apply(ctx, next, doc.id, last, books);
             if (kind === 'unbudgeted') { const { need: _n, ...facts } = r.facts; next.facts = facts; }
-            if (!last) { await save(ctx, doc.id, doc, next, `${step.key === 'level' ? `approved at level ${step.level}` : `passed by ${step.label.toLowerCase()}`}`, str(b.note), turn.override); return { ok: true }; }
+            if (given?.changed) next.facts = { ...o(d.facts), ...r.facts };
+            const told = [given?.changed ? given.text : '', str(b.note)].filter(Boolean).join('. ');
+            if (!last) { await save(ctx, doc.id, doc, next, `${step.key === 'level' ? `approved at level ${step.level}` : `passed by ${step.label.toLowerCase()}`}`, told, turn.override); return { ok: true }; }
             // The budget and the request change together, or not at all.
-            await save(ctx, doc.id, doc, { ...next, status: 'approved', approvedAt: now, effects: r.more.effects ?? [], result: { ...o(next.result), ...(kind === 'allocation' && !r.next.length ? { plannedOnly: true } : {}) } }, 'request approved', `${r.amountText}`, turn.override, [...budgetWrites(ctx, books!, r.next, doc.id, test), ...(r.more.writes ?? [])]);
+            await save(ctx, doc.id, doc, { ...next, status: 'approved', approvedAt: now, effects: r.more.effects ?? [], result: { ...o(next.result), ...(kind === 'allocation' && !r.next.length ? { plannedOnly: true } : {}) } }, 'request approved', [r.amountText, told].filter(Boolean).join('. '), turn.override, [...budgetWrites(ctx, books!, r.next, doc.id, test), ...(r.more.writes ?? [])]);
             const problem = await finish(ctx, doc.id), done = (await getDoc(reqPath(ctx.orgId, doc.id)))!.data;
             return { ok: true, approved: true, problem, result: o(done.result) };
         }),

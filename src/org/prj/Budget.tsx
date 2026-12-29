@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { readChoice, saveChoice, useViewCurrency } from '../../lib/viewCurrency';
 import Sheet from '../../components/Sheet';
-import { ArrowDownUp, ArrowLeftRight, ArrowRight, CalendarCheck, ChevronRight, Clock, Flame, FolderKanban, Landmark, Plus, Recycle, Split as SplitIcon, Target } from 'lucide-react';
+import { ArrowDownUp, ArrowLeftRight, ArrowRight, CalendarCheck, ChevronRight, Clock, Flame, FolderKanban, Landmark, Plus, Recycle, SlidersHorizontal, Split as SplitIcon, Target } from 'lucide-react';
 import { callBackend } from '../../lib/backend';
 import { navigate } from '../../lib/route';
 import { Alert, SelectField } from '../../components/ui';
@@ -14,6 +14,9 @@ import { ROOT, nodeView, type Budget as BudgetDoc, type BudgetRules, type Kind, 
 import { Bars } from './Dashboards';
 import BudgetAsk from './BudgetAsk';
 import BudgetRequest from './BudgetRequest';
+import BudgetReview from './BudgetReview';
+import { scoreFill, scoreInk } from '../../shared/score';
+import { fillScore } from '../../shared/budgetReview';
 
 // Projects › Budget: the budget of a year from the organization down, the projects it pays for, and every request about it.
 
@@ -26,9 +29,9 @@ export interface Home {
     fy: number; thisYear: number; quarter: number; label: string; years: Array<{ fy: number; label: string; set: boolean; closed: boolean }>; rules: BudgetRules; version: number; test: boolean; testMode: boolean; orgCurrency: string;
     budget: { currency: string; rates: Record<string, number>; closed: boolean; nodes: BudgetDoc['nodes'] } | null; levels: Level[]; level: string; view: Record<string, NodeView>; projects: ProjectRow[]; requests: RequestRow[]; toFund: ToFund[]; finance: Array<{ id: string; name: string; amount: number | null }>; rates: Array<{ currency: string; fixed: number; today: number }>;
     currencies: Array<{ code: string; name: string; perUsd: number }>; ratesAt: string; entity: { name: string; currency: string };
-    can: { manage: boolean; divide: boolean; allocate: boolean; portfolio: boolean; see: boolean; setup: boolean; assets: boolean }; open: Array<{ id: string; name: string; currency: string; funded: boolean; later: number; next: number }>; cases: Array<{ id: string; name: string; currency: string; nodeId: string; early: boolean }>;
+    can: { manage: boolean; divide: boolean; allocate: boolean; review: boolean; portfolio: boolean; see: boolean; setup: boolean; assets: boolean }; open: Array<{ id: string; name: string; currency: string; funded: boolean; later: number; next: number }>; cases: Array<{ id: string; name: string; currency: string; nodeId: string; early: boolean }>;
 }
-export const KIND_ICON: Record<Kind, typeof Plus> = { total: Landmark, division: SplitIcon, allocation: Target, shift: ArrowLeftRight, early: Clock, unbudgeted: Flame, acquisition: FolderKanban, disposal: Recycle, close: CalendarCheck };
+export const KIND_ICON: Record<Kind, typeof Plus> = { total: Landmark, division: SplitIcon, allocation: Target, review: SlidersHorizontal, shift: ArrowLeftRight, early: Clock, unbudgeted: Flame, acquisition: FolderKanban, disposal: Recycle, close: CalendarCheck };
 export const REQ_STATUS: Record<string, [string, 'brand' | 'warn' | 'danger' | 'muted']> = { open: ['Waits', 'warn'], returned: ['Returned', 'danger'], approved: ['Approved', 'brand'], rejected: ['Rejected', 'danger'], cancelled: ['Withdrawn', 'muted'] };
 const short = (n: number) => (Math.abs(n) >= 1e9 ? `${(n / 1e9).toFixed(2)}B` : Math.abs(n) >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : Math.abs(n) >= 1e4 ? `${(n / 1e3).toFixed(1)}K` : n.toLocaleString(undefined, { maximumFractionDigits: 0 }));
 const add = (l: number[]) => Math.round(l.reduce((s, x) => s + x, 0) * 100) / 100;
@@ -61,6 +64,7 @@ export default function Budget({ id }: { id?: string }) {
     const [pick, setPick] = useState(kept), [view, setView] = useState<View>('overview'), { data: h, error, loading, reload } = useLoad(() => budgetCall<Home>('home', pick), [pick.fy, pick.level, pick.test]);
     const go = (p: Partial<typeof kept>) => { kept = { ...pick, ...p }; setPick(kept); };
     const l = useLens(h);
+    if (id?.startsWith('review-')) return <BudgetReview key={id} id={id.slice(7)} />;
     if (id && !id.startsWith('ask')) return <BudgetRequest key={id} id={id} />;
     if (error) return <Screen title='Project budget'><Alert tone='error'>{error}</Alert></Screen>;
     if (!h) return <Spinner />;
@@ -117,11 +121,12 @@ function Overview({ h, l, mine, onOpen }: { h: Home; l: Lens; mine: RequestRow[]
                 <Shares v={v} l={l} />
                 {(h.can.manage || h.can.divide) && !b.closed && (h.level === ROOT || below.length > 0) && <div className='grid grid-cols-2 gap-2'>{h.can.manage && h.level === ROOT && <Button variant='secondary' onClick={() => navigate(`${BUDGET}/ask-total`)}>Change</Button>}{h.can.divide && below.length > 0 && <Button variant='secondary' onClick={() => navigate(`${BUDGET}/ask-division-${h.level}`)}>Divide</Button>}</div>}
             </section>}
-            {h.toFund.length > 0 && <Section title={`Projects needing allocation (${h.toFund.length})`} right={h.can.allocate ? <Button variant='secondary' onClick={() => navigate(`${BUDGET}/ask-allocation`)}>Allocate projects</Button> : undefined}><ul className='divide-y divide-line'>{h.toFund.slice(0, 5).map((x) => <Line key={x.id} onClick={() => navigate(x.asked ? (x.id.startsWith('IDEA') ? `organization_home/prj_ideas/${x.id}` : `organization_home/prj_projects/${x.id}`) : `${BUDGET}/ask-allocation-${x.id}`)} title={x.name} sub={x.why} right={<span className='shrink-0 text-right text-sm tabular-nums text-ink'>{x.currency} {short(x.need)}{x.asked && <span className='block text-xs text-muted'>Asked</span>}</span>} />)}</ul></Section>}
+            {h.toFund.length > 0 && <Section title={`Projects waiting for budget (${h.toFund.length})`} right={h.can.allocate ? <Button variant='secondary' onClick={() => navigate(`${BUDGET}/ask-allocation`)}>Request budget</Button> : undefined}><ul className='divide-y divide-line'>{h.toFund.slice(0, 5).map((x) => <Line key={x.id} onClick={() => navigate(x.asked ? (x.id.startsWith('IDEA') ? `organization_home/prj_ideas/${x.id}` : `organization_home/prj_projects/${x.id}`) : `${BUDGET}/ask-allocation-${x.id}`)} title={x.name} sub={x.why} right={<span className='shrink-0 text-right text-sm tabular-nums text-ink'>{x.currency} {short(x.need)}{x.asked && <span className='block text-xs text-muted'>Asked</span>}</span>} />)}</ul></Section>}
             {P.length > 0 && <>
                 <div className='grid grid-cols-2 gap-2 lg:grid-cols-3'><Stat label='Given to projects' v={t.given} l={l} sub={`${P.length} project${P.length === 1 ? '' : 's'}`} /><Stat label='Left to order' v={t.left} l={l} bad={t.left < 0} /><Stat label='Ordered' v={t.ordered} l={l} sub={pc(t.ordered)} bad={t.ordered > t.given} /><Stat label='Forecast' v={t.forecast} l={l} sub={t.forecast > t.given ? `${l.big(t.forecast - t.given)} over` : 'Within budget'} bad={t.forecast > t.given} />{more && <><Stat label='Released by today' v={t.released} l={l} sub={`Quarter ${h.quarter}`} /><Stat label='Spent' v={t.spent} l={l} sub={pc(t.spent)} /></>}</div>
+                {h.can.review && !h.budget?.closed && <Given P={P} l={l} />}
                 {over.length > 0 && <Section title={`Over budget (${over.length})`}><ul className='divide-y divide-line'>{over.map((p) => <Line key={p.id} onClick={() => navigate(`organization_home/prj_projects/${p.id}`)} title={p.name} sub={p.manager} right={<Money v={Math.min(p.left, p.allYears - p.forecast)} l={l} className='font-semibold !text-danger' />} />)}</ul></Section>}
-                <Section title='Largest projects' right={<Button variant='secondary' onClick={() => onOpen('projects')}>All</Button>}><Bars rows={[...P].sort((a, z) => z.allYears - a.allYears).slice(0, 5).map((p) => ({ label: p.name, value: p.allYears ? Math.round((p.committed / p.allYears) * 100) : 0, tone: p.over ? 'bg-danger' : 'bg-brand', sub: `Ordered ${l.big(p.committed)} of ${l.big(p.allYears)}` }))} max={100} fmt={(x) => `${x}%`} /></Section>
+                {!h.can.review && <Section title='Largest projects' right={<Button variant='secondary' onClick={() => onOpen('projects')}>All</Button>}><Bars rows={[...P].sort((a, z) => z.allYears - a.allYears).slice(0, 5).map((p) => ({ label: p.name, value: p.allYears ? Math.round((p.committed / p.allYears) * 100) : 0, tone: p.over ? 'bg-danger' : 'bg-brand', sub: `Ordered ${l.big(p.committed)} of ${l.big(p.allYears)}` }))} max={100} fmt={(x) => `${x}%`} /></Section>}
             </>}
             {b && <button type='button' aria-expanded={more} onClick={() => setMore(!more)} className='flex min-h-12 w-full items-center justify-between rounded-2xl border border-line bg-panel px-4 text-sm font-semibold text-ink'>{more ? 'Show less' : 'Quarters, levels, Finance and rates'}<ChevronRight className={`h-4 w-4 text-muted ${more ? 'rotate-90' : ''}`} /></button>}
             {more && b && <>
@@ -132,6 +137,11 @@ function Overview({ h, l, mine, onOpen }: { h: Home; l: Lens; mine: RequestRow[]
             </>}
         </>
     );
+}
+/** Budgets that are given, with what is on orders. Each opens for review. */
+function Given({ P, l }: { P: ProjectRow[]; l: Lens }) {
+    const [all, setAll] = useState(false), rows = [...P].sort((a, z) => z.allYears - a.allYears);
+    return <Section title={`Review given budgets (${P.length})`}><ul className='divide-y divide-line'>{rows.slice(0, all ? 200 : 5).map((p) => { const used = p.allYears > 0 ? Math.round((p.committed / p.allYears) * 1000) / 10 : 0, s = fillScore(used); return <li key={p.id}><button type='button' onClick={() => navigate(`${BUDGET}/review-${p.id}`)} className='w-full space-y-1.5 py-2.5 text-left active:bg-line'><span className='flex items-start justify-between gap-3 text-sm'><span className='min-w-0 break-words font-semibold text-ink'>{p.name}</span><Money v={p.allYears} l={l} /></span><span className='flex items-center gap-2'><span className='h-2 flex-1 overflow-hidden rounded-full bg-line'><span className='block h-full rounded-full' style={{ width: `${Math.min(100, used)}%`, background: scoreFill(s) }} /></span><span className='shrink-0 text-xs font-semibold tabular-nums' style={{ color: scoreInk(s) }}>{used}% ordered</span></span><span className='block text-xs text-soft'>{l.big(p.left)} not ordered yet</span></button></li>; })}</ul>{P.length > 5 && <Button className='w-full' variant='secondary' onClick={() => setAll(!all)}>{all ? 'Show less' : `Show all (${P.length})`}</Button>}</Section>;
 }
 function Quarters({ h, l }: { h: Home; l: Lens }) {
     const q = [0, 1, 2, 3].map((i) => add(h.projects.map((p) => p.quarters[i] ?? 0))), max = Math.max(1, ...q), now = h.fy === h.thisYear ? h.quarter : h.fy < h.thisYear ? 5 : 0;
