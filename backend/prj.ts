@@ -547,11 +547,11 @@ export const prjRoutes = {
     'POST /api/org/prj/list': [
         orgRoute('org.prj.list', 'PRJ.view', async (ctx) => {
             requirePrj(ctx);
-            const docs = await listDocs(`${root(ctx.orgId)}/prj_projects`);
-            const out = [];
+            const docs: Doc[] = []; for (const x of await listDocs(`${root(ctx.orgId)}/prj_projects`)) if (await canSee(ctx, x.data)) docs.push(x);
+            const { projectFacts } = await import('./prjPlan'), [facts, lens] = await Promise.all([projectFacts(ctx, docs), lensOf(ctx)]), out = [];
             const lists = await prjLists();
             for (const x of docs) {
-                if (!(await canSee(ctx, x.data))) continue;
+                const f = facts.get(x.id)!, inView = (v: number) => r2v(lens.to(v, str(x.data.currency)));
                 const d = x.data, b = o(d.budget), ls = o(d.lastScore);
                 const all = await entriesOf(ctx.orgId, x.id);
                 const bv = budgetView(d, all);
@@ -559,13 +559,14 @@ export const prjRoutes = {
                 let ev: ReturnType<typeof earnedValue> | null = null;
                 try { ev = tasks.length ? earnedValue(tasks, objs(d.baselines).slice(-1)[0] as unknown as Baseline | undefined, bv.actual, today()) : null; } catch { ev = null; }
                 const lastRpt = all.filter((e) => e.type === 'report').sort((a, b2) => str(a.data.periodEnd).localeCompare(str(b2.data.periodEnd))).pop();
-                const summary = { committed: bv.committed, actual: bv.actual, percent: ev?.percentComplete ?? 0, spi: ev?.spi ?? null, cpi: ev?.cpi ?? null, ltifr: hseStats(all, lists, today()).ltifr, openNcr: qualityStats(all).ncrOpen, overrun: bv.overrun };
+                const summary = { committed: inView(bv.committed), actual: inView(bv.actual), percent: ev?.percentComplete ?? 0, spi: ev?.spi ?? null, cpi: ev?.cpi ?? null, ltifr: hseStats(all, lists, today()).ltifr, openNcr: qualityStats(all).ncrOpen, overrun: bv.overrun };
                 const lr = { overall: str(lastRpt?.data.overall) };
                 out.push({ id: x.id, name: str(d.name), phase: str(d.phase), status: str(d.status), nodeCode: str(d.nodeCode), nodeName: str(d.nodeName), source: str(o(d.source).id), manager: str(o(d.manager).name), sponsor: str(o(d.sponsor).name),
-                    base: n(b.base), contingency: n(b.contingency), currency: str(d.currency), score: n(ls.total) || null, rating: str(ls.rating), health: str(lr.overall), version: n(d.version), updatedAt: str(d.updatedAt),
-                    working: bv.working, pendingApprovals: all.filter((e) => e.status === 'pending_approval').length, ...summary });
+                    base: inView(n(b.base)), contingency: inView(n(b.contingency)), currency: lens.currency, test: isTest(d), start: str(o(d.charter).start) || f.start, finish: str(o(d.charter).finish) || f.finish, closedAt: str(d.status) === 'closed' ? (str(d.closedAt) || str(d.updatedAt)).slice(0, 10) : '', core: f.core,
+                    scopes: { ...f.scopes, initial: inView(f.scopes.initial), current: inView(f.scopes.current), proposed: inView(f.scopes.proposed), rejected: inView(f.scopes.rejected) }, score: n(ls.total) || null, rating: str(ls.rating), health: str(lr.overall), version: n(d.version), updatedAt: str(d.updatedAt),
+                    working: inView(bv.working), pendingApprovals: all.filter((e) => e.status === 'pending_approval').length, ...summary });
             }
-            return { projects: out.sort((a, b) => b.id.localeCompare(a.id)), myUid: ctx.uid };
+            return { projects: out.sort((a, b) => b.id.localeCompare(a.id)), myUid: ctx.uid, today: today(), testMode: ctx.testMode === true, view: { ...lens.view(), options: [] } };
         }),
     ],
     'POST /api/org/prj/get': [

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { blankScopeLine } from '../../src/shared/projectScopes.ts';
-import { readPlan, itemMoney } from '../../src/shared/projectPlan.ts';
+import { createHash } from 'node:crypto';
+import { oldBudgetKey, readPlan, itemMoney } from '../../src/shared/projectPlan.ts';
 import { costEvidenceOf, needsReason, recordScopeCost, scopeSignature, statusOf } from '../../backend/prjScopes.ts';
 
 const line = (id, amount) => ({ ...blankScopeLine('asset', id), name: id, unitPrice: amount, taxes: [] });
@@ -40,4 +41,13 @@ test('recorded quotes and submitted PO prices require a valid line, amount and r
     await assert.rejects(() => recordScopeCost(...args, { line: 'L1', kind: 'quote', amount: null, reason: 'Supplier price update' }), /valid non-negative/);
     await assert.rejects(() => recordScopeCost(...args, { line: 'L1', kind: 'submitted_po', amount: 50, reason: 'short' }), /at least 10/);
     assert.deepEqual(costEvidenceOf({ data: { costEvidence: [{ line: 'L1', kind: 'quote', amount: 110, reason: 'New supplier quote', reference: 'Q1', byName: 'A', at: 'now' }, { line: 'L2', kind: 'invalid', amount: 5 }] } }), [{ line: 'L1', kind: 'quote', amount: 110, reason: 'New supplier quote', reference: 'Q1', byName: 'A', at: 'now' }]);
+});
+
+test('an approval stays valid whatever order the database gives the attributes in, also one signed before', () => {
+    const withAttrs = (attributes, price = 150) => { const i = item(price, 50); return readPlan({ phases: [{ id: 'F1', name: 'Phase' }], items: [{ ...i, scope: { ...i.scope, lines: i.scope.lines.map((l, n) => (n ? l : { ...l, attributes })) } }] }).items[0]; };
+    const one = withAttrs({ B: 'x', A: 'y', C: 1 }), two = withAttrs({ C: 1, A: 'y', B: 'x' }), prior = item(100, 50); assert.equal(scopeSignature(one), scopeSignature(two)); assert.notEqual(scopeSignature(one), scopeSignature(withAttrs({ C: 2, A: 'y', B: 'x' })));
+    const pending = docsFor(prior, { pending: { amount: itemMoney(one), signature: scopeSignature(one), manager: signer, sponsor: null, reason: 'Supplier pricing changed', fromSignature: scopeSignature(prior), fromRev: 7 } }); assert.equal(statusOf(pending, two, prior, 7), 'waiting', 'the first approval is not lost');
+    // Signed with the former key, which followed the order of the attributes.
+    const raw = { ...one, scope: { ...one.scope, lines: one.scope.lines.map((l, n) => (n ? l : { ...l, attributes: { B: 'x', A: 'y', C: 1 } })) } }, old = createHash('sha256').update(oldBudgetKey(raw)).digest('hex'); assert.notEqual(old, scopeSignature(one));
+    assert.equal(statusOf(docsFor(one, { signature: old, approvedItem: JSON.stringify(raw) }), two, two), 'confirmed'); assert.equal(statusOf(docsFor(one, { signature: old, approvedItem: JSON.stringify({ ...raw, price: 9 }) }), withAttrs({ A: 'y' }, 151), one), 'increase', 'a copy that does not match proves nothing');
 });

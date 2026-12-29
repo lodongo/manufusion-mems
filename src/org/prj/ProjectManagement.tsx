@@ -1,14 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { navigate } from '../../lib/route';
 import { Screen } from '../../components/screen';
 import { Alert } from '../../components/ui';
-import RichTable, { type Column } from '../../components/RichTable';
 import { Spinner, useLoad } from '../../admin/kit';
 import { Panel } from '../astPlanning/common';
-import { moneyShort as money, useProjectMoney } from './moneyView';
-import { PROJECT_STATUSES } from '../../../backend/prjSpec';
-import ProjectView, { ProjectStatus } from './ProjectView';
+import ProjectsPage from './ProjectsPage';
+import ProjectView from './ProjectView';
 import { PortfolioDashboard } from './ProjectDashboards';
 import Ideas from './Ideas';
 import PhasePlan from './PhasePlan';
@@ -17,7 +15,7 @@ import Requests from './Requests';
 import Budget from './Budget';
 import PriceRequests from './PriceRequests';
 import { PRJ_SUBMODULES } from './submodules';
-import { loadProjects, loadReference, phaseName, prjCall, type Reference, type Row } from './types';
+import { loadReference, prjCall, type Reference } from './types';
 import { ProjectHistoryProvider } from './ProjectHistory';
 
 // Project Management (PRJ): the module's submodules. prj_projects = register and projects; prj_performance = project
@@ -44,47 +42,16 @@ function Projects({ submodule, selected }: { submodule: string; selected?: strin
     const ref = refQ.data;
     const title = PRJ_SUBMODULES.find((s) => s.path === submodule)?.label ?? 'Projects';
     const actions = <button type='button' aria-label='Refresh' onClick={() => { refQ.reload(); setKey((k) => k + 1); }} className='flex h-11 w-11 items-center justify-center rounded-xl border border-line text-soft active:bg-panel'><RefreshCw className={`h-5 w-5 ${refQ.loading ? 'animate-spin' : ''}`} /></button>;
-    const flush = submodule === 'prj_projects' && !open && !!ref, seen = useProjectMoney(flush ? ref.currency : '');
     let body = null;
     if (ref) {
         if (open && open !== 'new') body = <ProjectView id={open} refData={ref} onClose={() => { setOpen(null); setKey((k) => k + 1); }} />;
         else if (submodule === 'prj_dashboard') body = <PortfolioDashboard key={key} refData={ref} onOpen={setOpen} />;
         else if (submodule === 'prj_performance') body = <PerformanceView refData={ref} />;
-        else body = <Register key={key} refData={ref} seenIn={seen.code} onOpen={setOpen} />;
+        else body = <ProjectsPage key={key} onOpen={setOpen} />;
     }
-    return <Screen title={title} actions={flush ? <div className='flex gap-2'>{seen.button}{actions}</div> : actions} bodyFlush={flush} onBack={open ? () => setOpen(null) : undefined}>
+    return <Screen title={title} actions={actions} onBack={open ? () => setOpen(null) : undefined}>
         {refQ.loading && !ref ? <Spinner /> : refQ.error || !ref ? <Alert tone='error'>{refQ.error || 'Could not load Project Management.'}</Alert> : <>{body}</>}
     </Screen>;
-}
-
-function Register({ refData, seenIn, onOpen }: { refData: Reference; /** The currency shown. */ seenIn: string; onOpen: (id: string) => void }) {
-    const q = useLoad(loadProjects, []);
-    const cur = refData.currency;
-    const cols = useMemo<Array<Column<Row>>>(() => [
-        { key: 'id', label: 'Project', value: (r) => r.id, className: 'font-mono whitespace-nowrap' },
-        { key: 'name', label: 'Name', value: (r) => r.name },
-        { key: 'status', label: 'Status', value: (r) => PROJECT_STATUSES[r.status]?.[0] ?? r.status, render: (r) => <ProjectStatus status={r.status} /> },
-        { key: 'phase', label: 'Phase', value: (r) => phaseName(refData, r.phase) },
-        { key: 'manager', label: 'Project manager', value: (r) => r.manager },
-        { key: 'percent', label: '% complete', type: 'number', value: (r) => r.percent },
-        { key: 'spi', label: 'SPI', type: 'number', value: (r) => r.spi, render: (r) => (r.spi === null ? '—' : <span className={r.spi < 0.9 ? 'text-danger' : ''}>{r.spi}</span>) },
-        { key: 'cpi', label: 'CPI', type: 'number', value: (r) => r.cpi, render: (r) => (r.cpi === null ? '—' : <span className={r.cpi < 0.9 ? 'text-danger' : ''}>{r.cpi}</span>) },
-        { key: 'working', label: `Working budget (${cur})`, type: 'number', value: (r) => r.working, render: (r) => money(r.working, r.currency || cur) },
-        { key: 'committed', label: `Committed (${cur})`, type: 'number', value: (r) => r.committed, render: (r) => <span className={r.overrun ? 'text-danger' : ''}>{money(r.committed, r.currency || cur)}</span> },
-        { key: 'actual', label: `Actual (${cur})`, type: 'number', value: (r) => r.actual, render: (r) => money(r.actual, r.currency || cur), hidden: true },
-        { key: 'score', label: 'Score %', type: 'number', value: (r) => r.score, render: (r) => (r.score === null ? '—' : `${r.score} (${r.rating})`) },
-        { key: 'health', label: 'Health', value: (r) => refData.lists.prjRag.find((x) => x.code === r.health)?.label ?? '' },
-        { key: 'ltifr', label: 'LTIFR', type: 'number', value: (r) => r.ltifr, hidden: true },
-        { key: 'ncr', label: 'Open NCR', type: 'number', value: (r) => r.openNcr, hidden: true },
-        { key: 'pending', label: 'Awaiting approval', type: 'number', value: (r) => r.pendingApprovals },
-        { key: 'cc', label: 'Cost center', value: (r) => `${r.nodeCode} ${r.nodeName}`, hidden: true },
-        { key: 'sponsor', label: 'Sponsor', value: (r) => r.sponsor, hidden: true },
-        { key: 'source', label: 'Idea', value: (r) => r.source, hidden: true },
-    ], [refData, cur, seenIn]);
-    if (q.loading && !q.data) return <Spinner />;
-    if (q.error) return <Alert tone='error'>{q.error}</Alert>;
-    return <RichTable id='prj.register' title='Project register' fileName='MEMS_projects' columns={cols} rows={q.data?.projects ?? []} rowKey={(r) => r.id} height='h-full' onRowClick={(r) => onOpen(r.id)}
-        mobileRecordFields={['id', 'name', 'status', 'percent', 'score']} empty='No active project yet. A project opens when the budget of an idea is approved.' />;
 }
 
 function PerformanceView({ refData }: { refData: Reference }) {

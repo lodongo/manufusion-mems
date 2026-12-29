@@ -7,7 +7,7 @@ import { testMark } from './testRecords';
 import { currenciesFor } from './currencyView';
 import { purchaseTaxes } from './taxes';
 import type { TaxOption } from '../src/shared/taxTypes';
-import { firstMoney, itemMoney, itemQty, scopeBudgetKey, type Plan, type PlanItem } from '../src/shared/projectPlan';
+import { firstMoney, itemMoney, itemQty, oldBudgetKey, scopeBudgetKey, type Plan, type PlanItem } from '../src/shared/projectPlan';
 import { costLines, scopeLineMoney, type LaborPart, type ScopeLine } from '../src/shared/projectScopes';
 import { maxLineNumber, scopeLineChanges, type LineChange } from '../src/shared/scopeLineHistory';
 import { initialOf, scopeCode, scopeCostIncreased, scopeFigures, scopeStatus, type ScopeFigures, type ScopeRecord, type ScopeSign, type ScopeStatus } from '../src/shared/scopeControl';
@@ -26,11 +26,17 @@ const o = (v: unknown): Obj => (isObj(v) ? v : {});
 const objs = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isObj) : []);
 const root = (orgId: string) => `organizations/${orgId}`;
 const pathOf = (orgId: string, project: string, item: string) => `${root(orgId)}/prj_scopes/${project}__${item}`;
-export const scopeSignature = (i: PlanItem) => createHash('sha256').update(scopeBudgetKey(i)).digest('hex');
+const hash = (key: string) => createHash('sha256').update(key).digest('hex');
+export const scopeSignature = (i: PlanItem) => hash(scopeBudgetKey(i));
+/** An approval signed before attributes had one order still counts: its kept copy proves what was signed. */
+function signedAs(d: Obj): string {
+    const old = str(d.signature); if (!old || typeof d.approvedItem !== 'string') return old;
+    try { const i = JSON.parse(d.approvedItem) as PlanItem; return hash(oldBudgetKey(i)) === old ? scopeSignature(i) : old; } catch { return old; }
+}
 const sign = (v: unknown): ScopeSign | null => { const x = o(v); return str(x.uid) ? { uid: str(x.uid), name: str(x.name), at: str(x.at) } : null; };
 export function readRecord(d: Obj): ScopeRecord {
     const p = isObj(d.pending) ? d.pending : null, r = isObj(d.returned) ? d.returned : null;
-    return { initial: typeof d.initial === 'number' ? d.initial : null, rejected: Number(d.rejected) || 0, amount: typeof d.amount === 'number' ? d.amount : null, signature: str(d.signature), manager: sign(d.manager), sponsor: sign(d.sponsor), pending: p ? { amount: Number(p.amount) || 0, signature: str(p.signature), manager: sign(p.manager), sponsor: sign(p.sponsor), reason: str(p.reason), fromSignature: str(p.fromSignature), fromRev: typeof p.fromRev === 'number' ? p.fromRev : null } : null, returned: r ? { reason: str(r.reason), name: str(r.name), at: str(r.at), signature: str(r.signature) } : null };
+    return { initial: typeof d.initial === 'number' ? d.initial : null, rejected: Number(d.rejected) || 0, amount: typeof d.amount === 'number' ? d.amount : null, signature: signedAs(d), manager: sign(d.manager), sponsor: sign(d.sponsor), pending: p ? { amount: Number(p.amount) || 0, signature: str(p.signature), manager: sign(p.manager), sponsor: sign(p.sponsor), reason: str(p.reason), fromSignature: str(p.fromSignature), fromRev: typeof p.fromRev === 'number' ? p.fromRev : null } : null, returned: r ? { reason: str(r.reason), name: str(r.name), at: str(r.at), signature: str(r.signature) } : null };
 }
 /** The exact scope both people signed. Older confirmations may be recovered from a matching stored plan. */
 export function approvedScopeSnapshot(doc: Doc | undefined, candidates: PlanItem[]): PlanItem | undefined {
