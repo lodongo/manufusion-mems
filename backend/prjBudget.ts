@@ -374,6 +374,12 @@ async function mayAsk(ctx: OrgContext, kind: Kind, x: Obj, node: string, test: b
     throw new HttpError(403, 'The project team or a budget manager asks for this.');
 }
 const subjectsOf = (kind: Kind, x: Obj): string[] => kind === 'allocation' && Array.isArray(x.projects) ? objs(x.projects).map((p) => str(p.id)).filter(Boolean) : kind === 'allocation' ? [str(x.id)].filter(Boolean) : [];
+/** The open or returned budget request of each project or approved idea. */
+export async function asksFor(orgId: string): Promise<Map<string, { id: string; status: string; by: string }>> {
+    const out = new Map<string, { id: string; status: string; by: string }>();
+    for (const r of await listDocs(`${root(orgId)}/prj_budget_requests`)) if (str(r.data.kind) === 'allocation' && ['open', 'returned'].includes(str(r.data.status))) for (const id of subjectsOf('allocation', o(r.data.data))) out.set(id, { id: r.id, status: str(r.data.status), by: str(r.data.createdBy) });
+    return out;
+}
 const subject = (kind: Kind, d: Obj) => { const x = o(d.data); return `${kind}|${n(d.fy)}|${str(x.level) || str(x.id) || strs(x.tags).join() || str(o(x.idea).title) || JSON.stringify([x.from ?? '', x.to ?? ''])}`; };
 const plainData = (kind: Kind, b: Obj): Obj => {
     const x = o(b.data), side = (v: unknown) => (str(o(v).project) ? { project: str(o(v).project) } : { level: str(o(v).level) });
