@@ -1,7 +1,8 @@
 import { byPhase } from '../src/shared/projectIdeas';
-import { approvedScopeSnapshot, checkCatalogue, checkMoney, confirmScope, confirmedIds, figuresOf, keepScopes, needsReason, returnScope, reviewedWithPlan, reviewsOf, scopeDocs, scopeSignature, statusOf, syncScopes, type ScopeDocs } from './prjScopes';
+import { approvedScopeSnapshot, checkCatalogue, checkMoney, confirmScope, confirmedIds, figuresOf, keepScopes, lineLogsOf, lineScopeDecisionsOf, needsReason, returnScope, reviewedWithPlan, reviewsOf, scopeDocs, scopeSignature, statusOf, syncScopes, type ScopeDocs } from './prjScopes';
 import { newWork, scopeCode, withScopeWork } from '../src/shared/scopeControl';
 import { scopeTaxGap } from '../src/shared/projectScopes';
+import { maxLineNumber } from '../src/shared/scopeLineHistory';
 import { currenciesFor, lensOf } from './currencyView';
 import { purchaseTaxes } from './taxes';
 import { HttpError, commitChecked, getDoc, isObj, listDocs, nowIso, rateLimit, str, writeDoc, type Doc, type Fields } from './core';
@@ -239,7 +240,7 @@ export const prjPlanRoutes = {
         orgRoute('org.prj.plan.get', 'PRJ.idea', async (ctx) => {
             const x = await open(ctx, ctx.body.id), { p, doc } = x, [rt, m, docs, funding, { rules }, list, users, { rules: idea }, tax, currencies] = await Promise.all([rights(ctx, p), moneyOf(ctx, x), Promise.all([doc.id, ...x.plan.phases.map((f) => `${doc.id}__${f.id}`)].map((k) => getDoc(planPath(ctx.orgId, k)))), fundingOf(ctx.orgId, doc), budgetRules(ctx.orgId), purchases(ctx.orgId, str(p.currency), (id) => id === doc.id, isTest(p)), people(ctx.orgId), ideaRules(ctx.orgId), purchaseTaxes(ctx.orgId, str(p.nodeId)), currenciesFor(ctx.orgId, str(ctx.org.data.currencyCode), str(p.currency))]), buys = await withTurns(ctx, list), used = usedMoney(buys, homeOf(x.plan)), drafts = docs.map((d) => draftOut(d, ctx, p, rt.approve)).filter((d): d is PlanDraft => !!d && !['applied', 'rejected', 'withdrawn'].includes(d.status)), own = drafts.find((d) => (d.id === doc.id ? x.isLead || x.alone : x.mine.some((f) => d.id.endsWith(`__${f}`)))) ?? null, base = own?.plan ?? x.plan;
             const live = str(p.status) === 'active', lead = live && (x.isLead || (ctx.testMode === true && rt.manage)), days = idea.team.answerDays, older = await olderScopeBaselines(x, docs), scopes = await scopeDocs(ctx.orgId, doc.id), boss = str(o(p.manager).uid) === ctx.uid, spon = str(o(p.sponsor).uid) === ctx.uid;
-            const ids = [...new Set([...x.plan.items, ...drafts.flatMap((d) => d.plan.items)].map((i) => i.id))], scopeStates = Object.fromEntries(ids.flatMap((id) => { const i = scopeNow(x, docs, id); if (!i) return []; const status = statusOf(scopes, i), r = scopes.get(id)?.data ?? {}, was = liveOf(x, id), w = o(status === 'waiting' ? r.pending : status === 'confirmed' ? r : {}), open = live && itemMoney(i) > 0 && status !== 'confirmed'; return [[id, { status, ...figuresOf(scopes, was, i), taxGap: taxGapOf(i), needsReason: open && needsReason(scopes, was, i), why: str(w.reason), reviews: reviewsOf(scopes.get(id)).slice(0, 100), amount: itemMoney(i), confirmed: typeof r.amount === 'number' ? r.amount : null, manager: { name: str(o(w.manager).name), at: str(o(w.manager).at) }, sponsor: { name: str(o(w.sponsor).name), at: str(o(w.sponsor).at) }, reason: status === 'returned' ? `${str(o(r.returned).name)}: ${str(o(r.returned).reason)}` : '', mine: open && ((boss && !str(o(w.manager).uid)) || (spon && !str(o(w.sponsor).uid)) || x.alone), mayReturn: open && (boss || spon || x.alone) }]]; }));
+            const ids = [...new Set([...x.plan.items, ...drafts.flatMap((d) => d.plan.items)].map((i) => i.id))], scopeStates = Object.fromEntries(ids.flatMap((id) => { const i = scopeNow(x, docs, id); if (!i) return []; const status = statusOf(scopes, i), r = scopes.get(id)?.data ?? {}, was = liveOf(x, id), w = o(status === 'waiting' ? r.pending : status === 'confirmed' ? r : {}), open = live && itemMoney(i) > 0 && status !== 'confirmed'; return [[id, { status, ...figuresOf(scopes, was, i), lineSerial: Math.max(Number(r.lineSerial) || 0, maxLineNumber(i.scope?.lines, was?.scope?.lines)), taxGap: taxGapOf(i), needsReason: open && needsReason(scopes, was, i), why: str(w.reason), reviews: reviewsOf(scopes.get(id)).slice(0, 100), amount: itemMoney(i), confirmed: typeof r.amount === 'number' ? r.amount : null, manager: { name: str(o(w.manager).name), at: str(o(w.manager).at) }, sponsor: { name: str(o(w.sponsor).name), at: str(o(w.sponsor).at) }, reason: status === 'returned' ? `${str(o(r.returned).name)}: ${str(o(r.returned).reason)}` : '', mine: open && ((boss && !str(o(w.manager).uid)) || (spon && !str(o(w.sponsor).uid)) || x.alone), mayReturn: open && (boss || spon || x.alone) }]]; }));
             // The in-force plan is authoritative. Before the first plan, use only the exact cost signed by both people.
             const candidates = [x.plan, ...drafts.map((d) => d.plan)], approvedScopes = Object.fromEntries(ids.flatMap((id) => {
                 const item = x.written ? liveOf(x, id) : approvedScopeSnapshot(scopes.get(id), candidates.flatMap((p) => p.items.filter((i) => i.id === id)));
@@ -254,6 +255,14 @@ export const prjPlanRoutes = {
                 closing: Object.fromEntries(x.plan.phases.map((f) => [f.id, closeGaps(x.plan, f, buys)])), answer: Object.fromEntries(x.plan.phases.map((f) => { const t = ownerTurn(f, days); return [f.id, { who: t.who, title: t.title, mine: t.uids.includes(ctx.uid) || (!!t.who && x.alone) }]; })),
                 can: { lead, phases: live ? (lead ? x.plan.phases.map((f) => f.id) : x.mine) : [], close: live && (str(o(p.sponsor).uid) === ctx.uid || x.alone), setup: can(ctx, 'PRJ.setup') },
             };
+        }),
+    ],
+    'POST /api/org/prj/plan/line-logs': [
+        orgRoute('org.prj.plan.line_logs', 'PRJ.idea', async (ctx) => {
+            const x = await open(ctx, ctx.body.id), scope = str(ctx.body.scope), line = str(ctx.body.line);
+            if (!/^I\d{1,3}$/.test(scope) || !/^L\d{1,4}$/.test(line)) throw new HttpError(400, 'Choose a scope and requirement.');
+            const d = (await scopeDocs(ctx.orgId, x.doc.id)).get(scope);
+            return { line: lineLogsOf(d, line), scope: lineScopeDecisionsOf(d) };
         }),
     ],
     // Keeps what was written, complete or not.

@@ -9,6 +9,7 @@ import { purchaseTaxes } from './taxes';
 import type { TaxOption } from '../src/shared/taxTypes';
 import { firstMoney, itemMoney, itemQty, scopeBudgetKey, type Plan, type PlanItem } from '../src/shared/projectPlan';
 import { costLines, scopeLineMoney, type LaborPart, type ScopeLine } from '../src/shared/projectScopes';
+import { maxLineNumber, scopeLineChanges, type LineChange } from '../src/shared/scopeLineHistory';
 import { initialOf, scopeCode, scopeFigures, scopeStatus, type ScopeFigures, type ScopeRecord, type ScopeSign, type ScopeStatus } from '../src/shared/scopeControl';
 
 // ---------------------------------------------------------------------------
@@ -52,13 +53,24 @@ export const statusOf = (docs: ScopeDocs, i: PlanItem): ScopeStatus => { const d
 export const confirmedIds = (docs: ScopeDocs, p: Plan) => p.items.filter((i) => { const d = docs.get(i.id); return d && typeof d.data.amount === 'number'; }).map((i) => i.id);
 
 export interface Review { at: string; by: string; byName: string; action: string; note: string; from: number | null; to: number | null; reason: string; override: boolean }
-export const reviewsOf = (d: Doc | undefined): Review[] => objs(d?.data.history).map((h) => ({ at: str(h.at), by: str(h.by), byName: str(h.byName), action: str(h.action), note: str(h.note), from: typeof h.from === 'number' ? h.from : null, to: typeof h.to === 'number' ? h.to : null, reason: str(h.reason), override: h.override === true })).reverse();
-interface Said { from?: number; to?: number; reason?: string; override?: boolean; /** Edits one after the other by one person are one entry. */ joins?: boolean }
+const review = (h: Obj): Review => ({ at: str(h.at), by: str(h.by), byName: str(h.byName), action: str(h.action), note: str(h.note), from: typeof h.from === 'number' ? h.from : null, to: typeof h.to === 'number' ? h.to : null, reason: str(h.reason), override: h.override === true });
+export const reviewsOf = (d: Doc | undefined): Review[] => objs(d?.data.history).map(review).reverse();
+const currentHistory = (d: Doc | undefined) => { const all = objs(d?.data.history), start = all.map((h) => str(h.action)).lastIndexOf('scope added'); return all.slice(Math.max(0, start)); };
+/** Scope-wide decisions are kept separate from line events, and from any prior scope that used this number. */
+export const lineScopeDecisionsOf = (d: Doc | undefined): Review[] => currentHistory(d).map(review).filter((h) => /scope confirmed by|price increase approved by|cost rejected|in force with the plan|rejected with the plan/.test(h.action)).reverse().slice(0, 50);
+/** Line events are only available from when individual changes began to be recorded. */
+export function lineLogsOf(d: Doc | undefined, id: string) {
+    return currentHistory(d).flatMap((h) => objs(h.lineChanges).filter((c) => str(c.id) === id).map((c) => ({ at: str(h.at), byName: str(h.byName), action: str(c.action), sections: Array.isArray(c.sections) ? c.sections.map(str) : [], from: typeof c.from === 'number' ? c.from : null, to: typeof c.to === 'number' ? c.to : null, override: h.override === true }))).reverse();
+}
+interface Said { from?: number; to?: number; reason?: string; override?: boolean; lineChanges?: LineChange[]; /** Edits one after the other by one person are one entry. */ joins?: boolean }
 const HALF_HOUR = 30 * 60_000;
 async function put(ctx: OrgContext, p: Obj, project: string, i: PlanItem, prior: Doc | undefined, patch: Obj, action: string, note: string, said: Said = {}): Promise<void> {
-    const now = nowIso(), before = objs(prior?.data.history), last = before[before.length - 1], join = said.joins && last && str(last.action) === action && str(last.by) === ctx.uid && Date.parse(now) - Date.parse(str(last.at)) < HALF_HOUR;
-    const entry: Obj = { at: now, by: ctx.uid, byName: nameOfUser(ctx.me), action, note: note.slice(0, 1000), override: said.override === true, ...(said.from !== undefined ? { from: join && typeof last.from === 'number' ? last.from : said.from } : {}), ...(said.to !== undefined ? { to: said.to } : {}), ...(said.reason ? { reason: said.reason.slice(0, 600) } : {}) };
-    const data = { ...(prior?.data ?? { projectId: project, item: i.id, createdAt: now, status: 'open', amount: null, signature: '', manager: null, sponsor: null, pending: null, returned: null, initial: firstMoney(i) || null }), code: scopeCode(project, i.id), name: i.name, projectName: str(p.name), nodeId: str(p.nodeId), currency: str(p.currency), ...testMark(ctx, false, p), ...patch, updatedAt: now, history: [...(join ? before.slice(0, -1) : before), entry].slice(-400) } as Fields;
+    const now = nowIso(), before = objs(prior?.data.history), last = before[before.length - 1], join = said.joins && !said.lineChanges?.length && !objs(last?.lineChanges).length && last && str(last.action) === action && str(last.by) === ctx.uid && Date.parse(now) - Date.parse(str(last.at)) < HALF_HOUR;
+    const entry: Obj = { at: now, by: ctx.uid, byName: nameOfUser(ctx.me), action, note: note.slice(0, 1000), override: said.override === true, ...(said.from !== undefined ? { from: join && typeof last.from === 'number' ? last.from : said.from } : {}), ...(said.to !== undefined ? { to: said.to } : {}), ...(said.reason ? { reason: said.reason.slice(0, 600) } : {}), ...(said.lineChanges?.length ? { lineChanges: said.lineChanges } : {}) };
+    const history = [...(join ? before.slice(0, -1) : before), entry].slice(-400).map((h) => ({ ...h })); let remaining = 600;
+    // Keep recent line details bounded without removing the existing scope-level audit entries.
+    for (let n = history.length - 1; n >= 0; n--) { const changes = objs(history[n].lineChanges); if (!changes.length) continue; if (!remaining) delete history[n].lineChanges; else if (changes.length > remaining) history[n].lineChanges = changes.slice(-remaining); remaining = Math.max(0, remaining - changes.length); }
+    const data = { ...(prior?.data ?? { projectId: project, item: i.id, createdAt: now, status: 'open', amount: null, signature: '', manager: null, sponsor: null, pending: null, returned: null, initial: firstMoney(i) || null }), code: scopeCode(project, i.id), name: i.name, projectName: str(p.name), nodeId: str(p.nodeId), currency: str(p.currency), ...testMark(ctx, false, p), ...patch, updatedAt: now, history } as Fields;
     if (!(await writeDoc(pathOf(ctx.orgId, project, i.id), data, prior ? { updateTime: prior.updateTime } : { exists: false }))) throw new HttpError(409, `Someone else decided on ${i.name} just now. Open it again.`);
     await record(ctx, `org.prj.scope.${action.replace(/[^a-z]+/gi, '_').toLowerCase()}`, scopeCode(project, i.id), [note, said.reason].filter(Boolean).join('. ').slice(0, 1000));
 }
@@ -94,8 +106,8 @@ export async function syncScopes(ctx: OrgContext, p: Obj, project: string, next:
         const action = !w ? 'scope added' : i.off && !w.off ? 'scope disabled' : !i.off && w.off ? 'scope enabled again' : now === 'increase' ? 'price increased' : same ? 'scope checked again' : 'scope changed';
         // A number that belonged to another scope before never passes on what that one had.
         const fresh = !w && d ? { amount: null, signature: '', approvedItem: null, initial: null, rejected: 0, manager: null, sponsor: null, pending: null, returned: null } : {};
-        const base = w ? (d ? {} : { initial: firstMoney(w) || null }) : { initial: null };
-        await put(ctx, p, project, i, d, { ...base, ...fresh, status: !w && !i.off ? 'open' : now }, action, i.name, { from: w ? itemMoney(w) : 0, to: itemMoney(i), reason: i.off && !w?.off ? i.off.reason : '', joins: true });
+        const base = w ? (d ? {} : { initial: firstMoney(w) || null }) : { initial: null }, lineChanges = scopeLineChanges(w?.scope, i.scope), lineSerial = Math.max(w ? Number(d?.data.lineSerial) || 0 : 0, maxLineNumber(w?.scope?.lines, i.scope?.lines));
+        await put(ctx, p, project, i, d, { ...base, ...fresh, lineSerial, status: !w && !i.off ? 'open' : now }, action, i.name, { from: w ? itemMoney(w) : 0, to: itemMoney(i), reason: i.off && !w?.off ? i.off.reason : '', lineChanges, joins: true });
     }
 }
 /** The decision on a plan, kept with every scope whose cost it changes. */
