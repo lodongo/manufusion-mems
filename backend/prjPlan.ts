@@ -1,5 +1,5 @@
 import { byPhase } from '../src/shared/projectIdeas';
-import { approvedScopeSnapshot, checkCatalogue, checkMoney, confirmScope, confirmedIds, costEvidenceOf, figuresOf, keepScopes, lineLogsOf, lineScopeDecisionsOf, needsReason, recordScopeCost, returnScope, reviewedWithPlan, reviewsOf, scopeDocs, scopeSignature, statusOf, syncScopes, type ScopeDocs } from './prjScopes';
+import { approvedScopeSnapshot, checkCatalogue, checkMoney, confirmScope, confirmedIds, costEvidenceOf, figuresOf, hideScopes, keepScopes, lineLogsOf, lineScopeDecisionsOf, needsReason, recordScopeCost, returnScope, reviewedWithPlan, reviewsOf, scopeDocs, scopeSignature, statusOf, syncScopes, type ScopeDocs } from './prjScopes';
 import { newWork, scopeCode, scopeCostIncreases, withScopeWork } from '../src/shared/scopeControl';
 import { scopeTaxGap } from '../src/shared/projectScopes';
 import { maxLineNumber } from '../src/shared/scopeLineHistory';
@@ -166,7 +166,7 @@ export function closeGaps(plan: Plan, f: Phase, buys: Purchase[]): string[] {
 
 async function people(orgId: string) { return (await orgUsers(orgId)).filter(active).map((u) => ({ id: u.id, name: nameOfUser(u) })).sort((a, b) => a.name.localeCompare(b.name)); }
 interface Loaded { path: string; doc: Doc; p: Obj; plan: Plan; approved: boolean; written: boolean; lists: Awaited<ReturnType<typeof listsFor>>; isLead: boolean; mine: string[]; alone: boolean }
-async function open(ctx: OrgContext, id: unknown): Promise<Loaded> {
+export async function openPlan(ctx: OrgContext, id: unknown): Promise<Loaded> {
     requireProjects(ctx);
     const { path, doc } = await loadProject(ctx, str(id)); const d = doc.data, own = [str(o(d.manager).uid), str(o(d.sponsor).uid), str(d.createdBy), ...objs(d.team).map((t) => str(t.uid))].includes(ctx.uid);
     // The right to see projects opens those of the person's scope. Without it, only a part in this project does.
@@ -221,6 +221,7 @@ function scopeRevisions(docs: Array<Doc | null>, current: Plan, written: boolean
 }
 
 /** The scope as it is being written, or as it is in force. */
+const open = openPlan;
 function scopeNow(x: Pick<Loaded, 'plan' | 'written'>, docs: Array<Doc | null>, id: string): PlanItem | undefined {
     const live = x.plan.items.find((i) => i.id === id), mark = live ? scopeSignature(live) : '';
     for (const d of docs) { if (!d || ['applied', 'rejected', 'withdrawn'].includes(str(d.data.status)) || !isObj(d.data.plan)) continue; const i = readPlan(d.data.plan).items.find((y) => y.id === id); if (i && (!x.written || scopeSignature(i) !== mark)) return i; }
@@ -233,7 +234,7 @@ const taxGapOf = (i: PlanItem) => (i.off || (i.scope?.estimate !== 'detailed' &&
 const noSigners = (p: Obj, alone: boolean): string => { const m = str(o(p.manager).uid), s = str(o(p.sponsor).uid); return alone ? '' : !m && !s ? 'Name a project manager and a sponsor first.' : !m ? 'Name a project manager first.' : !s ? 'Name a sponsor first.' : m === s ? `${str(o(p.manager).name)} is both project manager and sponsor. Two different people must confirm, so name another sponsor.` : ''; };
 /** Scopes that both persons must confirm before this plan goes for approval: all of a first plan, afterwards those whose cost changed. */
 const unconfirmed = (x: Loaded, next: Plan, scopes: ScopeDocs) => next.items.filter((i) => { const live = x.written ? x.plan.items.find((y) => y.id === i.id) : undefined; if (!(itemMoney(i) > 0) || statusOf(scopes, i, live, x.written ? x.plan.rev : undefined) === 'confirmed') return false; return !live || scopeSignature(live) !== scopeSignature(i); }).map((i) => `${scopeCode(x.doc.id, i.id)} ${i.name}: to be confirmed by the project manager and the sponsor`);
-const draftDocs = (ctx: OrgContext, x: Loaded) => Promise.all([x.doc.id, ...x.plan.phases.map((f) => `${x.doc.id}__${f.id}`)].map((k) => getDoc(planPath(ctx.orgId, k))));
+export const draftDocs = (ctx: OrgContext, x: Loaded) => Promise.all([x.doc.id, ...x.plan.phases.map((f) => `${x.doc.id}__${f.id}`)].map((k) => getDoc(planPath(ctx.orgId, k))));
 
 const LIST = ['costs', 'controls', 'activities'] as const;
 
@@ -247,12 +248,26 @@ async function settleAsks(ctx: OrgContext, x: Loaded, plan: Plan): Promise<void>
     for (const a of await listDocs(`${root(ctx.orgId)}/prj_list_requests`)) if (str(a.data.projectId) === x.doc.id && str(a.data.status) !== 'closed' && !plan.items.some((i) => i.id === str(a.data.item) && i.ask)) await writeDoc(`${root(ctx.orgId)}/prj_list_requests/${a.id}`, { ...a.data, status: 'closed', updatedAt: nowIso() }, { updateTime: a.updateTime });
 }
 
+/** Every scope that waits for an answer, and the people it waits for: the signers, or the project manager while something is missing. */
+export function scopeWaits(x: Loaded, docs: Array<Doc | null>, scopes: ScopeDocs): Array<{ item: PlanItem; uids: string[]; step: string }> {
+    const ids = [...new Set([...x.plan.items, ...docs.flatMap((d) => (d && !['applied', 'rejected', 'withdrawn'].includes(str(d.data.status)) && isObj(d.data.plan) ? readPlan(d.data.plan).items : []))].map((i) => i.id))], manager = str(o(x.p.manager).uid), sponsor = str(o(x.p.sponsor).uid), stop = noSigners(x.p, x.alone), rev = x.written ? x.plan.rev : undefined;
+    return ids.flatMap((id) => {
+        const item = scopeNow(x, docs, id); if (!item || item.off || !(itemMoney(item) > 0)) return [];
+        const status = statusOf(scopes, item, liveOf(x, id), rev), w = status === 'waiting' ? o(scopes.get(id)?.data.pending) : {}; if (status === 'confirmed') return [];
+        const gap = taxGapOf(item); if (gap || stop || status === 'returned') return manager ? [{ item, uids: [manager], step: status === 'returned' ? 'Correct the rejected scope cost' : gap ? `Complete it: ${gap}` : stop }] : [];
+        const uids = [...new Set([...(str(o(w.manager).uid) ? [] : [manager]), ...(str(o(w.sponsor).uid) ? [] : [sponsor])])].filter(Boolean);
+        return uids.length ? [{ item, uids, step: status === 'increase' || typeof scopes.get(id)?.data.amount === 'number' ? 'Approve the higher price' : 'Confirm the scope' }] : [];
+    });
+}
+/** Whether the purchases under a milestone all passed its step. */
+export const projectFactsReach = (plan: Plan, buys: Purchase[]) => { const home = homeOf(plan); return (k: Plan['controls'][number]) => { const here = buys.filter((b) => home(b.milestone, b.phase).split('|')[1] === k.phase); return here.length > 0 && here.every((b) => b.reached > STEP_KEYS.indexOf(k.step as never)); }; };
+
 export const prjPlanRoutes = {
     'POST /api/org/prj/plan/get': [
         orgRoute('org.prj.plan.get', 'PRJ.idea', async (ctx) => {
             const x = await open(ctx, ctx.body.id), { p, doc } = x, [rt, m, docs, funding, { rules }, list, users, { rules: idea }, tax, currencies] = await Promise.all([rights(ctx, p), moneyOf(ctx, x), Promise.all([doc.id, ...x.plan.phases.map((f) => `${doc.id}__${f.id}`)].map((k) => getDoc(planPath(ctx.orgId, k)))), fundingOf(ctx.orgId, doc), budgetRules(ctx.orgId), purchases(ctx.orgId, str(p.currency), (id) => id === doc.id, isTest(p)), people(ctx.orgId), ideaRules(ctx.orgId), purchaseTaxes(ctx.orgId, str(p.nodeId)), currenciesFor(ctx.orgId, str(ctx.org.data.currencyCode), str(p.currency))]), buys = await withTurns(ctx, list), used = usedMoney(buys, homeOf(x.plan)), drafts = docs.map((d) => draftOut(d, ctx, p, rt.approve)).filter((d): d is PlanDraft => !!d && !['applied', 'rejected', 'withdrawn'].includes(d.status)), own = drafts.find((d) => (d.id === doc.id ? x.isLead || x.alone : x.mine.some((f) => d.id.endsWith(`__${f}`)))) ?? null, base = own?.plan ?? x.plan;
             const live = str(p.status) === 'active', lead = live && (x.isLead || (ctx.testMode === true && rt.manage)), days = idea.team.answerDays, older = await olderScopeBaselines(x, docs), scopes = await scopeDocs(ctx.orgId, doc.id), boss = str(o(p.manager).uid) === ctx.uid, spon = str(o(p.sponsor).uid) === ctx.uid;
-            const ids = [...new Set([...x.plan.items, ...drafts.flatMap((d) => d.plan.items)].map((i) => i.id))], scopeStates = Object.fromEntries(ids.flatMap((id) => { const i = scopeNow(x, docs, id); if (!i) return []; const was = liveOf(x, id), status = statusOf(scopes, i, was, x.written ? x.plan.rev : undefined), r = scopes.get(id)?.data ?? {}, w = o(status === 'waiting' ? r.pending : status === 'confirmed' ? r : {}), open = live && itemMoney(i) > 0 && status !== 'confirmed'; return [[id, { status, ...figuresOf(scopes, was, i, x.written ? x.plan.rev : undefined), increases: (was ?? approvedScopeSnapshot(scopes.get(id), [])) ? scopeCostIncreases((was ?? approvedScopeSnapshot(scopes.get(id), []))!, i) : [], evidence: costEvidenceOf(scopes.get(id)), canRecord: live && (boss || spon || x.alone), lineSerial: Math.max(Number(r.lineSerial) || 0, maxLineNumber(i.scope?.lines, was?.scope?.lines)), taxGap: taxGapOf(i), stop: open ? noSigners(p, x.alone) : '', /** Agreed, and the plan that carries it is not in force yet. */ toSend: x.written && status === 'confirmed' && (!was || scopeSignature(was) !== scopeSignature(i)), needsReason: open && needsReason(scopes, was, i, x.written ? x.plan.rev : undefined), why: str(w.reason), reviews: reviewsOf(scopes.get(id)).slice(0, 100), amount: itemMoney(i), confirmed: typeof r.amount === 'number' ? r.amount : null, manager: { name: str(o(w.manager).name), at: str(o(w.manager).at) }, sponsor: { name: str(o(w.sponsor).name), at: str(o(w.sponsor).at) }, reason: status === 'returned' ? `${str(o(r.returned).name)}: ${str(o(r.returned).reason)}` : '', mine: open && ((boss && !str(o(w.manager).uid)) || (spon && !str(o(w.sponsor).uid)) || x.alone), mayReturn: open && (boss || spon || x.alone) }]]; }));
+            const ids = [...new Set([...x.plan.items, ...drafts.flatMap((d) => d.plan.items)].map((i) => i.id))], scopeStates = Object.fromEntries(ids.flatMap((id) => { const i = scopeNow(x, docs, id); if (!i) return []; const was = liveOf(x, id), status = statusOf(scopes, i, was, x.written ? x.plan.rev : undefined), r = scopes.get(id)?.data ?? {}, w = o(status === 'waiting' ? r.pending : status === 'confirmed' ? r : {}), open = live && itemMoney(i) > 0 && status !== 'confirmed'; return [[id, { status, hidden: isObj(r.hidden), ...figuresOf(scopes, was, i, x.written ? x.plan.rev : undefined), increases: (was ?? approvedScopeSnapshot(scopes.get(id), [])) ? scopeCostIncreases((was ?? approvedScopeSnapshot(scopes.get(id), []))!, i) : [], evidence: costEvidenceOf(scopes.get(id)), canRecord: live && (boss || spon || x.alone), lineSerial: Math.max(Number(r.lineSerial) || 0, maxLineNumber(i.scope?.lines, was?.scope?.lines)), taxGap: taxGapOf(i), stop: open ? noSigners(p, x.alone) : '', /** Agreed, and the plan that carries it is not in force yet. */ toSend: x.written && status === 'confirmed' && (!was || scopeSignature(was) !== scopeSignature(i)), needsReason: open && needsReason(scopes, was, i, x.written ? x.plan.rev : undefined), why: str(w.reason), reviews: reviewsOf(scopes.get(id)).slice(0, 100), amount: itemMoney(i), confirmed: typeof r.amount === 'number' ? r.amount : null, manager: { name: str(o(w.manager).name), at: str(o(w.manager).at) }, sponsor: { name: str(o(w.sponsor).name), at: str(o(w.sponsor).at) }, reason: status === 'returned' ? `${str(o(r.returned).name)}: ${str(o(r.returned).reason)}` : '', mine: open && ((boss && !str(o(w.manager).uid)) || (spon && !str(o(w.sponsor).uid)) || x.alone), mayReturn: open && (boss || spon || x.alone) }]]; }));
             // The in-force plan is authoritative. Before the first plan, use only the exact cost signed by both people.
             const candidates = [x.plan, ...drafts.map((d) => d.plan)], approvedScopes = Object.fromEntries(ids.flatMap((id) => {
                 const item = x.written ? liveOf(x, id) : approvedScopeSnapshot(scopes.get(id), candidates.flatMap((p) => p.items.filter((i) => i.id === id)));
@@ -373,6 +388,12 @@ export const prjPlanRoutes = {
                 const override = !boss && !spon; if (override) bypass(ctx, 'prj.plan.scope_cost');
                 await recordScopeCost(ctx, x.p, id, i, scopes, ctx.body, override);
                 return { ok: true };
+            }
+            // Hidden scopes only leave the list. Their cost, their approvals and their reviews stay as they are.
+            if (act === 'hide' || act === 'show') {
+                const list = asked.map((a) => { const i = scopeNow(x, docs, str(a.id)); if (!i) throw new HttpError(404, 'Scope not found.'); return i; }); if (!list.length) throw new HttpError(400, 'Choose the scope.');
+                if (!boss && !spon) bypass(ctx, 'prj.plan.scope');
+                const changed = await hideScopes(ctx, x.p, id, list, scopes, act === 'hide', !boss && !spon); return { ok: true, changed };
             }
             const stop = noSigners(x.p, x.alone); if (stop) throw new HttpError(409, stop);
             if (!asked.length) throw new HttpError(400, 'Choose the scope.');
