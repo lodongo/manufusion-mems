@@ -35,7 +35,7 @@ const day = () => nowIso().slice(0, 10);
 const nameOf = (ctx: OrgContext) => [str(ctx.me.data.firstName), str(ctx.me.data.lastName)].filter(Boolean).join(' ') || str(ctx.me.data.email);
 const PLACED = ['open', 'sent', 'partial', 'full', 'completed', 'closed'];
 const DEAD = ['draft', 'cancelled', 'rejected', 'discarded'];
-export interface Investment { kind: 'asset' | 'project' | 'study'; id: string; package?: string; lot?: number; turnkey?: boolean; name: string; wbs?: string; wbsName?: string; form?: string; method?: string; completion?: string }
+export interface Investment { kind: 'asset' | 'project' | 'study'; id: string; package?: string; lot?: number; turnkey?: boolean; name: string; wbs?: string; wbsName?: string; form?: string; method?: string; completion?: string; /** Paid when the milestones of the project scope are accepted. */ pay?: 'milestone' }
 
 /** Checks the lines a person plans to buy for an investment, exactly like a purchase requirement. */
 export async function planLines(ctx: OrgContext, raw: unknown, nodeId: string, limit: number, kinds: string[], /** The attributes the approved scope asks for; every mandatory one otherwise. */ relevantOf?: (l: Obj) => string[] | undefined): Promise<Obj[]> {

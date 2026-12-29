@@ -188,6 +188,19 @@ export async function toOrgCurrency(ctx: OrgContext, amount: number, currency: s
     return r2(amount * (await fxRate(currency, orgCurrency)));
 }
 
+/** What the accepted milestones of the project release of this invoice. Everything, when it is not a purchase for a project scope. */
+async function releasedOf(ctx: OrgContext, inv: Doc): Promise<{ amount: number; waits: string[] }> {
+    const d = inv.data, whole = r2((Number(d.amount) || 0) - (Number(d.credited) || 0)), po = await getDoc(`${ordersPath(ctx.orgId)}/${str(d.poId)}`);
+    if (!po || !objs(po.data.lines).some((l) => str(o(l.investment).pay) === 'milestone')) return { amount: whole, waits: [] };
+    const { milestonesReached } = await import('./prjPlan'), x = await milestonesReached(ctx.orgId, po.data, objs(d.lines).map((l) => ({ no: Number(l.no), value: Number(l.value) || 0 })));
+    return { amount: r2(whole * x.part), waits: x.waits };
+}
+/** Refuses a payment above what the accepted milestones release. `held` is the part of the reserved money that is this payment itself. */
+async function needMilestones(ctx: OrgContext, inv: Doc, amount: number, held = 0): Promise<void> {
+    const x = await releasedOf(ctx, inv); if (!x.waits.length) return;
+    const used = r2((Number(inv.data.paid) || 0) + Math.max(0, (Number(inv.data.reserved) || 0) - held)), open = Math.max(0, r2(x.amount - used));
+    if (amount > open + 0.05) throw new HttpError(409, `${inv.id}: ${fmt(open)} can be paid now. The rest waits until the project accepts: ${x.waits.join('; ')}.`);
+}
 async function invoicesOfPo(orgId: string, poId: string) {
     return runQuery({ from: [{ collectionId: 'ap_invoices' }], where: fieldEq('poId', poId) }, `organizations/${orgId}`);
 }
@@ -775,9 +788,10 @@ export const apRoutes = {
         orgRoute('org.fin.ap.payments.options', 'FIN.ap.pay', async (ctx) => {
             const [units, scope, docs] = await Promise.all([unitsOf(ctx.orgId), scopeOf(ctx), listDocs(P(ctx.orgId).invoices)]);
             const open = docs.filter((x) => PAYABLE_INVOICE.includes(str(x.data.status)) && (ctx.role === 'org_super_admin' || permAt(ctx, 'FIN.ap.pay', str(x.data.legalEntityId), units, scope)));
+            const free = new Map((await Promise.all(open.map(async (x) => [x.id, await releasedOf(ctx, x)] as const))));
             return {
                 methods: Object.entries(PAY_METHODS).map(([value, label]) => ({ value, label })),
-                invoices: open.map((x) => ({ ...invoiceRow(x.id, x.data), vendorId: str(x.data.vendorId), legalEntityId: str(x.data.legalEntityId), legalEntityCode: units.get(str(x.data.legalEntityId))?.code ?? '', available: r2((Number(x.data.outstanding) || 0) - (Number(x.data.reserved) || 0)) })).filter((x) => x.available > 0),
+                invoices: open.map((x) => ({ ...invoiceRow(x.id, x.data), vendorId: str(x.data.vendorId), legalEntityId: str(x.data.legalEntityId), legalEntityCode: units.get(str(x.data.legalEntityId))?.code ?? '', milestones: free.get(x.id)!.waits, available: Math.max(0, r2(Math.min(Number(x.data.outstanding) || 0, free.get(x.id)!.waits.length ? free.get(x.id)!.amount - (Number(x.data.paid) || 0) : Infinity) - (Number(x.data.reserved) || 0))) })).filter((x) => x.available > 0 || x.milestones.length > 0),
             };
         }),
     ],
@@ -808,6 +822,7 @@ export const apRoutes = {
                     if (!doc || !PAYABLE_INVOICE.includes(str(doc.data.status))) throw new HttpError(409, `${a.id} is not approved and posted, so it cannot be paid.`);
                     const available = r2((Number(doc.data.outstanding) || 0) - (Number(doc.data.reserved) || 0));
                     if (a.amount > available + 0.005) throw new HttpError(409, `${a.id}: only ${fmt(available)} is open for payment.`);
+                    await needMilestones(ctx, doc, a.amount);
                 }
                 const first = docs[0].doc!.data;
                 testMark(ctx, true, ...docs.map(({ doc }) => doc!.data));
@@ -894,6 +909,7 @@ export const apRoutes = {
                     for (const a of objs(d.invoices)) {
                         const inv = await getDoc(`${P(ctx.orgId).invoices}/${str(a.id)}`);
                         if (!inv || !PAYABLE_INVOICE.includes(str(inv.data.status))) throw new HttpError(409, `${str(a.id)} is not open for payment any more.`);
+                        await needMilestones(ctx, inv, Number(a.amount) || 0, Number(a.amount) || 0);
                         bookedBase = r2(bookedBase + bookedPart(bookedOf(inv.data), Number(a.amount) || 0));
                         fxCc = fxCc || str(inv.data.varianceCc);
                     }

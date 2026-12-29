@@ -6,12 +6,12 @@ import { days, type Control, type Plan } from './projectPlan';
 export interface Core { total: number; done: number; /** Average of the core milestones, 0 to 100. */ percent: number; /** Dated in the year, and how many of those are done. */ dueYear: number; doneYear: number; late: number; next: { name: string; date: string } | null }
 /** `bought`: the milestone follows purchases, and all of them passed its step. */
 export function coreOf(p: Plan, bought: (k: Control) => boolean, today: string): Core {
-    const must = p.controls.filter((k) => k.must), list = must.length ? must : p.controls, year = today.slice(0, 4);
+    const must = p.controls.filter((k) => k.must || (k.scope && p.costs.some((c) => c.mark === k.id && c.total > 0))), list = must.length ? must : p.controls, year = today.slice(0, 4);
     const rows = list.map((k) => {
         const parts = p.activities.filter((a) => a.milestone === k.id).flatMap((a) => a.parts), span = (q: { start: string; end: string }) => Math.max(1, days(q.start, q.end)), whole = parts.reduce((s, q) => s + span(q), 0);
         const done = !!k.done || (!!k.step && bought(k)), work = whole > 0 ? parts.reduce((s, q) => s + Math.max(0, Math.min(100, q.progress)) * span(q), 0) / whole : 0;
         // Work that is all done still waits for the decision of a check, so only a milestone without one closes by its work.
-        const over = done || (!k.check && !k.step && parts.length > 0 && work >= 100); return { k, over, percent: over ? 100 : Math.min(99, work) };
+        const over = done || (!k.scope && !k.check && !k.step && parts.length > 0 && work >= 100); return { k, over, percent: over ? 100 : Math.min(99, work) };
     });
     const due = rows.filter((r) => r.k.date.startsWith(year)), open = rows.filter((r) => !r.over && r.k.date).sort((a, b) => a.k.date.localeCompare(b.k.date));
     return { total: rows.length, done: rows.filter((r) => r.over).length, percent: rows.length ? Math.floor(rows.reduce((s, r) => s + r.percent, 0) / rows.length) : 0, dueYear: due.length, doneYear: due.filter((r) => r.over).length, late: open.filter((r) => r.k.date < today).length, next: open[0] ? { name: open[0].k.name, date: open[0].k.date } : null };

@@ -882,6 +882,18 @@ const prjScopes: Adapter = {
         return at(`${s}|${str(o(w).signature)}|${open.length}`, up ? 'Approve the higher price of a scope' : 'Confirm the scope', only(env, ...open), { details });
     },
 };
+/** Milestones of scopes that were reported: the project manager accepts, or the sponsor when the manager reported it. */
+const prjMilestones: Adapter = {
+    key: 'prj.milestone', module: 'Projects', label: 'Scope milestone', ...PRJ_LINK,
+    collection: (org) => `${root(org)}/prj_projects`, statuses: ['active'], live: (d) => str(d.status) === 'active' && isObj(d.plan),
+    routes: /^org\.prj\.plan/,
+    ref: (id) => id, title: (id, d) => `Milestones of ${id} · ${str(d.name)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const { markTurn } = await import('./prjPlan'), { readPlan } = await import('../src/shared/projectPlan'), plan = readPlan(d.plan), l = plan.controls.filter((k) => k.scope && k.sent && !k.done); if (!l.length) return null;
+        return onPlan(id)(`accept|${l.map((k) => `${k.id}@${k.sent!.at}`).join(',')}`.slice(0, 900), `Accept or return: ${l.map((k) => `${k.name} of ${plan.items.find((i) => i.id === k.scope)?.name ?? ''}`).join('; ')}`.slice(0, 400), only(env, ...new Set(l.map((k) => markTurn(d, k).uid))), { details: [{ label: 'Project', value: `${id} ${str(d.name)}` }] });
+    },
+};
 /** Phases: the person responsible and the manager answer, and the sponsor closes. */
 const prjPhases: Adapter = {
     key: 'prj.phase', module: 'Projects', label: 'Project phase', ...PRJ_LINK,
@@ -1223,7 +1235,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, stockTransfers, productionOrders, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjScopes, prjPhases, prjGroups, prjPackages, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjScopes, prjPhases, prjMilestones, prjGroups, prjPackages, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

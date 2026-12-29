@@ -26,7 +26,7 @@ import { STEP_KEYS, purchases, usedMoney, withTurns, type Purchase } from './prj
 import { asMethod, phasesFor } from '../src/shared/projectMethod';
 import { ITEM_KIND } from '../src/shared/projectItems';
 import { yearLabel, yearOf } from '../src/shared/projectBudget';
-import { carry, changeOf, closedTouched, itemMoney, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planDiff, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, rollUp, scheduled, scopePurchases, splitOf, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan, type PlanItem } from '../src/shared/projectPlan';
+import { acceptedTouched, carry, changeOf, closedTouched, costByWbs, marksOf, itemMoney, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planDiff, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, rollUp, scheduled, scopePurchases, splitOf, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan, type PlanItem } from '../src/shared/projectPlan';
 
 // ---------------------------------------------------------------------------
 // The plan of a project: phases, milestones, activities, purchase lines and their money.
@@ -58,7 +58,7 @@ const checksOf = (p: Obj) => phasesFor(asMethod(p.method));
 /** The plan in force. A project without a written plan is read as one phase from its budget lines and schedule. */
 export function planIn(p: Obj, lists: Parameters<typeof planOf>[1]): { plan: Plan; approved: boolean; written: boolean } { const w = isObj(p.plan); return { plan: w ? readPlan(p.plan) : planOf(p, lists, checksOf(p)), approved: w || p.planNeeded !== true, written: w }; }
 /** Milestones are known to purchases by their number; a purchase below a milestone belongs to it. */
-const costBy = (p: Plan, wbs: string) => p.costs.find((c) => c.wbs === wbs) ?? p.costs.find((c) => c.wbs === wbs.split('.')[0]);
+const costBy = costByWbs;
 const homeOf = (p: Plan) => (wbs: string, phase: string) => { const c = costBy(p, wbs); return `${c?.id ?? ''}|${c && phase && partOf(c, phase) ? phase : c?.parts[0]?.phase ?? ''}`; };
 
 // ----- Who -----
@@ -103,7 +103,7 @@ const DISC: Array<[RegExp, RegExp]> = [[/electric/i, /electric/i], [/structure|b
 async function follow(p: Obj, plan: Plan): Promise<Obj> {
     const lists = await (await import('./prj')).prjLists(), disc = lists.prjDisciplines.filter((x) => x.selectable), had = objs(p.wbs), tasks = objs(o(p.schedule).tasks), t = day();
     const find = (name: string) => { const hit = DISC.find(([a]) => a.test(name)); return (disc.find((x) => hit?.[1].test(x.label)) ?? disc[0])?.code ?? ''; };
-    const wbs = plan.costs.flatMap((c) => { const w = had.find((x) => str(x.code) === c.wbs); return [{ code: c.wbs, name: c.name, discipline: str(w?.discipline) || find(c.name), parent: '', budget: c.total, owner: plan.phases.find((f) => f.id === c.parts[0]?.phase)?.owner?.name ?? '', scope: str(w?.scope), milestone: c.id }, ...had.filter((x) => str(x.code).startsWith(`${c.wbs}.`))]; });
+    const wbs = plan.costs.flatMap((c) => { const w = had.find((x) => str(x.code) === c.wbs); if (!w && !(c.total > 0)) return []; return [{ code: c.wbs, name: c.name, discipline: str(w?.discipline) || find(c.name), parent: '', budget: c.total, owner: plan.phases.find((f) => f.id === c.parts[0]?.phase)?.owner?.name ?? '', scope: str(w?.scope), milestone: c.id }, ...had.filter((x) => str(x.code).startsWith(`${c.wbs}.`))]; });
     const next = nextCheck(plan), all = [...plan.phases.map((f) => f.start), ...plan.phases.map((f) => f.end)].filter(Boolean).sort();
     return { plan: plan as unknown as Fields, wbs, schedule: { tasks: tasksOf(plan).map((x) => { const w = tasks.find((y) => str(y.id) === x.id); return { ...x, resources: objs(w?.resources), ...(x.progress >= 100 ? { actualFinish: str(w?.actualFinish) || t } : {}) }; }) }, ...(next ? { phase: next.check, planPhase: next.phase } : {}), charter: { ...o(p.charter), start: plan.workSetup?.start || all[0] || '', finish: plan.workSetup?.end || all[all.length - 1] || '' } };
 }
@@ -124,14 +124,15 @@ export interface Ask { wbs: string; phase: string; amount: number; lines: Obj[];
 /** Refuses a purchase that the plan does not carry: not approved, no person responsible, no purchase line, no money in the milestone or the year. */
 export async function needPlan(orgId: string, currency: string, proj: Doc, asks: Ask[], except: { requirement?: string; order?: string } = {}, priceOnly = false): Promise<void> {
     const p = proj.data; if (isTest(p)) return;
-    if (!isObj(p.plan)) { if (p.planNeeded === true && !priceOnly) throw new HttpError(409, 'The phases, activities and money of this project are not approved yet. Complete them in Phase plan first.'); return; }
+    if (!isObj(p.plan)) { if (p.planNeeded === true && !priceOnly) throw new HttpError(409, 'The phases, scopes and money of this project are not approved yet. Complete them in Phase plan first.'); return; }
     const plan = readPlan(p.plan), used = usedMoney(await purchases(orgId, currency, (id) => id === proj.id), homeOf(plan), except), { rules } = await budgetRules(orgId), money = await fundingOf(orgId, proj), scopes = priceOnly ? null : await scopeDocs(orgId, proj.id), out: string[] = [], sums = new Map<string, number>(), phases = new Map<string, number>();
     for (const a of asks) {
         const c = costBy(plan, a.wbs), f = plan.phases.find((x) => x.id === a.phase) ?? plan.phases.find((x) => x.id === c?.parts[0]?.phase), q = c && f ? partOf(c, f.id) : undefined;
-        if (!c || !f || !q) { if (!priceOnly) out.push(`${a.name}: choose a phase and one of its activities`); continue; }
+        if (!c || !f || !q) { if (!priceOnly) out.push(`${a.name}: choose a phase and one of its scope milestones`); continue; }
         const k = `${c.id}|${f.id}`, before = sums.get(k) ?? 0; sums.set(k, r2(before + a.amount)); phases.set(f.id, r2((phases.get(f.id) ?? 0) + a.amount));
         const left = r2(q.amount - (used[k] ?? 0) - before);
-        if (a.amount > left + 0.005) out.push(`${a.name} needs ${fmt(a.amount)} and ${c.name} has ${fmt(Math.max(0, left))} left in ${f.name}. Move money in Phase plan first`);
+        // A percentage of a line can differ by a cent from the plan.
+        if (a.amount > left + 0.05) out.push(`${a.name} needs ${fmt(a.amount)} and ${c.name} has ${fmt(Math.max(0, left))} left in ${f.name}. Move money in Phase plan first`);
         if (priceOnly) continue;
         if (f.status === 'closed') out.push(`${f.name} is closed`);
         if (!accepted(f)) out.push(`${f.owner?.name || 'The person responsible'} has not accepted ${f.name} yet`);
@@ -152,12 +153,31 @@ export async function needPlanPrice(orgId: string, currency: string, order: Doc)
     for (const [id, m] of by) { const proj = await getDoc(`${root(orgId)}/prj_projects/${id}`); if (proj) await needPlan(orgId, currency, proj, [...m.values()], { order: order.id }, true); }
 }
 
+// ----- Payment by milestone -----
+
+/** How much of an order the accepted milestones release, line by line. Lines bought before this rule keep the terms of their order. */
+export async function milestonesReached(orgId: string, order: Obj, weights: Array<{ no: number; value: number }>): Promise<{ part: number; waits: string[] }> {
+    const lines = objs(order.lines), plans = new Map<string, Plan | null>(), waits = new Set<string>(); let all = 0, open = 0;
+    for (const w of weights) {
+        const inv = o(lines.find((l) => Number(l.no) === w.no)?.investment), value = Math.max(0, w.value); all += value;
+        if (str(inv.kind) !== 'project' || str(inv.pay) !== 'milestone') { open += value; continue; }
+        const id = str(inv.id); if (!plans.has(id)) { const p = await getDoc(`${root(orgId)}/prj_projects/${id}`); plans.set(id, p && isObj(p.data.plan) ? readPlan(p.data.plan) : null); }
+        const plan = plans.get(id); if (!plan) continue;
+        const list = objs(inv.shares).length ? objs(inv.shares) : [{ wbs: inv.wbs, pct: 100 }];
+        for (const q of list) { const c = costBy(plan, str(q.wbs)), k = plan.controls.find((x) => x.id === c?.mark), pct = Number(q.pct) || 0; if (k?.done) open += (value * pct) / 100; else waits.add(`${c?.name ?? `Milestone ${str(q.wbs)}`}, ${fmt(r2(pct))}%`); }
+    }
+    return { part: all > 0 ? Math.min(1, open / all) : waits.size ? 0 : 1, waits: [...waits] };
+}
+
 // ----- What a phase still needs before it closes -----
 
+/** Who accepts a reported milestone: the project manager, or the sponsor when the manager reported it. */
+export const markTurn = (p: Obj, k: { sent?: { by: string } | null }): { uid: string; name: string } => { const boss = o(p.manager), y = k.sent && k.sent.by === str(boss.uid) ? o(p.sponsor) : boss; return { uid: str(y.uid), name: str(y.name) }; };
+const turnOpens = (p: Obj, uid: string) => [str(o(p.manager).uid), str(o(p.sponsor).uid)].includes(uid);
 export function closeGaps(plan: Plan, f: Phase, buys: Purchase[]): string[] {
     const out: string[] = [], home = homeOf(plan), mine = buys.filter((b) => (b.split?.length ? b.split : [b]).some((q) => home(q.milestone, q.phase).endsWith(`|${f.id}`))), last = plan.phases.every((x) => x.id === f.id || x.status === 'closed');
-    for (const c of plan.costs) if (partOf(c, f.id) && milestoneProgress(plan, c, f.id) < 100) out.push(`${c.name} is ${milestoneProgress(plan, c, f.id)}% done`);
-    for (const k of plan.controls.filter((x) => x.phase === f.id && !x.done && !x.step && !(last && x.check === 'closeout'))) out.push(`${k.name} is not reached`);
+    for (const k of plan.controls.filter((x) => x.phase === f.id && x.scope && !x.done && !plan.items.find((i) => i.id === x.scope)?.off)) { const i = plan.items.find((y) => y.id === k.scope)!; out.push(`${k.name} of ${i.name} is ${k.sent ? 'reported and not accepted yet' : 'not reached'}`); }
+    for (const k of plan.controls.filter((x) => x.phase === f.id && !x.scope && !x.done && !x.step && !(last && x.check === 'closeout'))) out.push(`${k.name} is not reached`);
     const open = mine.filter((b) => b.step !== ''); if (open.length) out.push(`${open.length} purchase(s) are not received and paid`);
     return out;
 }
@@ -165,14 +185,19 @@ export function closeGaps(plan: Plan, f: Phase, buys: Purchase[]): string[] {
 // ----- Reading for the screens -----
 
 async function people(orgId: string) { return (await orgUsers(orgId)).filter(active).map((u) => ({ id: u.id, name: nameOfUser(u) })).sort((a, b) => a.name.localeCompare(b.name)); }
-interface Loaded { path: string; doc: Doc; p: Obj; plan: Plan; approved: boolean; written: boolean; lists: Awaited<ReturnType<typeof listsFor>>; isLead: boolean; mine: string[]; alone: boolean }
-export async function openPlan(ctx: OrgContext, id: unknown): Promise<Loaded> {
+interface Loaded { startMonth: number; path: string; doc: Doc; p: Obj; plan: Plan; approved: boolean; written: boolean; lists: Awaited<ReturnType<typeof listsFor>>; isLead: boolean; mine: string[]; alone: boolean }
+export async function openPlan(ctx: OrgContext, id: unknown, turned = false): Promise<Loaded> {
     requireProjects(ctx);
     const { path, doc } = await loadProject(ctx, str(id)); const d = doc.data, own = [str(o(d.manager).uid), str(o(d.sponsor).uid), str(d.createdBy), ...objs(d.team).map((t) => str(t.uid))].includes(ctx.uid);
     // The right to see projects opens those of the person's scope. Without it, only a part in this project does.
-    if (!own && !(can(ctx, 'PRJ.view') && (await canSee(ctx, d))) && !objs(o(doc.data.plan).phases).some((f) => [str(o(f.owner).uid), ...(Array.isArray(o(o(f.owner).manager).uids) ? (o(o(f.owner).manager).uids as unknown[]).map(str) : [])].includes(ctx.uid))) throw new HttpError(404, 'Project not found.');
-    const p = doc.data, lists = await listsFor(ctx.orgId), x = planIn(p, lists.lists);
-    return { path, doc, p, ...x, lists, isLead: str(o(p.manager).uid) === ctx.uid, mine: x.plan.phases.filter((f) => f.owner?.uid === ctx.uid && accepted(f) && f.status !== 'closed').map((f) => f.id), alone: solo(ctx, p) };
+    if (!own && !(can(ctx, 'PRJ.view') && (await canSee(ctx, d))) && !objs(o(doc.data.plan).phases).some((f) => [str(o(f.owner).uid), ...(Array.isArray(o(o(f.owner).manager).uids) ? (o(o(f.owner).manager).uids as unknown[]).map(str) : [])].includes(ctx.uid)) && !objs(o(doc.data.plan).items).some((i) => str(o(i.owner).uid) === ctx.uid)) throw new HttpError(404, 'Project not found.');
+    // A plan from before is written once in the new shape; the version before it keeps the plan as it was.
+    if (isObj(d.plan) && Number(d.plan.form) !== 2 && !turned) {
+        try { await putPlan(ctx, path, doc, readPlan(d.plan), 'plan moved to scopes with milestones', 'By MEMS. The version before this one keeps the old plan.'); } catch (e) { if (!(e instanceof HttpError) || e.status !== 409) throw e; }
+        return openPlan(ctx, id, true);
+    }
+    const p = doc.data, [lists, { rules }] = await Promise.all([listsFor(ctx.orgId), budgetRules(ctx.orgId)]), x = planIn(p, lists.lists);
+    return { startMonth: rules.startMonth, path, doc, p, ...x, lists, isLead: str(o(p.manager).uid) === ctx.uid, mine: x.plan.phases.filter((f) => f.owner?.uid === ctx.uid && accepted(f) && f.status !== 'closed').map((f) => f.id), alone: solo(ctx, p) };
 }
 /** Only orders whose price this reader may see contribute to a complete scope total. */
 async function scopePurchasingStats(ctx: OrgContext, x: Loaded, scope: string) {
@@ -185,8 +210,8 @@ async function scopePurchasingStats(ctx: OrgContext, x: Loaded, scope: string) {
 const moneyOf = async (ctx: OrgContext, x: Loaded) => { const v = budgetView(x.p, (await entriesOf(ctx.orgId, x.doc.id)) as unknown as Entry[]); return { working: v.working, reserve: Math.max(0, v.contingencyLeft) }; };
 /** What a draft needs, with the reserve that the sponsor may use. */
 const needsOf = (x: Loaded, next: Plan, m: { working: number; reserve: number }): Change & { reserve: number } => {
-    const over = r2(Math.max(0, planTotal(next) - m.working)), use = over > 0.005 && over <= m.reserve + 0.005 ? over : 0, c = changeOf(x.written ? x.plan : null, next, use ? m.working + use : m.working), must = mustFor(x.lists.must, str(x.p.kind), str(x.p.size));
-    const gone = must.filter((y) => (y.list === 'costs' ? !next.costs.some((z) => z.code === y.code || z.category === y.code) : !next.controls.some((z) => z.code === y.code))); if (gone.length) { c.why.push(`Without ${gone.map((y) => x.lists.lists[y.list].find((e) => e.code === y.code)?.name ?? y.code).join(', ')}, which your organization asks for`); if (c.level === 'now' || c.level === 'lead') c.level = 'sponsor'; }
+    const over = r2(Math.max(0, planTotal(next) - m.working)), use = over > 0.005 && over <= m.reserve + 0.005 ? over : 0, c = changeOf(x.written ? x.plan : null, next, use ? m.working + use : m.working, x.startMonth), must = mustFor(x.lists.must, str(x.p.kind), str(x.p.size));
+    const gone = must.filter((y) => (y.list === 'controls' && !next.controls.some((z) => z.code === y.code))); if (gone.length) { c.why.push(`Without ${gone.map((y) => x.lists.lists[y.list].find((e) => e.code === y.code)?.name ?? y.code).join(', ')}, which your organization asks for`); if (c.level === 'now' || c.level === 'lead') c.level = 'sponsor'; }
     if (use) { c.why.push(`${fmt(use)} of the reserve is used`); if (c.level !== 'authority') c.level = 'sponsor'; }
     return { ...c, reserve: use };
 };
@@ -279,6 +304,8 @@ export const prjPlanRoutes = {
                 years: funding.years.map((y) => ({ fy: y.fy, label: y.label, net: y.net, ahead: y.ahead })), funded: funding.funded, today: day(),
                 lists: Object.fromEntries(LIST.map((n) => [n, x.lists.lists[n]])), must: mustFor(x.lists.must, str(p.kind), str(p.size)), checks: checksOf(p), users,
                 gaps: planGaps(base, rules), notes: planNotes(base), needs: needsOf(x, base, m), progress: planProgress(x.plan),
+                marks: Object.fromEntries(x.written ? x.plan.controls.filter((k) => k.scope).map((k) => { const i = x.plan.items.find((y) => y.id === k.scope), f = x.plan.phases.find((y) => y.id === k.phase), t = markTurn(p, k), open = live && f?.status !== 'closed' && !!i && !i.off, sure = !!i && statusOf(scopes, i, i, x.plan.rev) === 'confirmed', first = marksOf(x.plan, k.scope!), ahead = first.slice(0, first.findIndex((y) => y.id === k.id)).find((y) => !y.done && !y.sent), own = i?.owner?.uid === ctx.uid || f?.owner?.uid === ctx.uid || x.isLead || x.alone;
+                    return [k.id, { report: open && sure && !k.sent && !k.done && !ahead && own, accept: open && !!k.sent && !k.done && ((t.uid === ctx.uid && k.sent.by !== ctx.uid) || x.alone), reopen: open && !!k.done && (turnOpens(p, ctx.uid) || x.alone), waits: t.name, stop: !open || k.sent ? '' : !sure ? 'The project manager and the sponsor confirm this scope first.' : ahead ? `First ${ahead.name}.` : '' }]; }) : []),
                 closing: Object.fromEntries(x.plan.phases.map((f) => [f.id, closeGaps(x.plan, f, buys)])), answer: Object.fromEntries(x.plan.phases.map((f) => { const t = ownerTurn(f, days); return [f.id, { who: t.who, title: t.title, mine: t.uids.includes(ctx.uid) || (!!t.who && x.alone) }]; })),
                 can: { lead, phases: live ? (lead ? x.plan.phases.map((f) => f.id) : x.mine) : [], close: live && (str(o(p.sponsor).uid) === ctx.uid || x.alone), setup: can(ctx, 'PRJ.setup') },
             };
@@ -301,12 +328,12 @@ export const prjPlanRoutes = {
             if (str(x.p.status) !== 'active') throw new HttpError(409, 'The project is not active.');
             if (OPEN.includes(s)) throw new HttpError(409, 'This plan is with its approver. Take it back first.');
             const said = readPlan(ctx.body.plan), had = prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : null, scopes = await scopeDocs(ctx.orgId, x.doc.id), known = x.written ? [x.plan, ...(had ? [had] : [])] : [had ?? x.plan], stay = keepScopes(ctx, said, known); let next = rollUp(scheduled(stay.plan, phase)); if (phase && JSON.stringify(next.workSetup ?? null) !== JSON.stringify(x.plan.workSetup ?? null)) throw new HttpError(403, 'Only the project manager changes the project setup.'); try { settlePlan(x.lists.lists, next, x.plan, prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : undefined); } catch (e) { return bad(e); }
-            const touched = x.written ? closedTouched(x.plan, next) || (phase ? outsidePhase(x.plan, next, phase) : '') : ''; if (touched) throw new HttpError(409, touched);
+            const touched = x.written ? closedTouched(x.plan, next) || acceptedTouched(x.plan, next) || (phase ? outsidePhase(x.plan, next, phase) : '') : ''; if (touched) throw new HttpError(409, touched);
             if (stay.disabled.length) { const buys = await purchases(ctx.orgId, str(x.p.currency), (id) => id === x.doc.id, isTest(x.p)); for (const i of stay.disabled) { const b = buys.filter((y) => y.items.includes(i.id)); if (b.length) throw new HttpError(409, `${scopeCode(x.doc.id, i.id)} ${i.name} has purchases: ${b.slice(0, 4).map((y) => y.ref || y.title).join(', ')}. Cancel them before you disable it.`); } }
             await checkCatalogue(next, known); await checkMoney(ctx, x.p, next, known); if (!phase) try { next = withScopeWork(next, confirmedIds(scopes, next).filter((id) => known.some((y) => y.items.some((i) => i.id === id))), x.written ? x.plan : had ?? undefined); } catch (e) { return bad(e); }
             const keep = s === 'returned';
             const continuing = !['applied', 'rejected', 'withdrawn'].includes(s) && Array.isArray(prior?.data.scopeBefore) && Number(prior?.data.baseRev) === x.plan.rev, baseline = continuing ? objs(prior?.data.scopeBefore) : scopeBaseline(x.written ? x.plan : prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : x.plan);
-            await save(ctx, key, prior, { status: keep ? 'returned' : 'draft', phase, plan: { ...next, rev: x.plan.rev } as unknown as Fields, scopeBefore: baseline, baseRev: x.plan.rev, by: ctx.uid, byName: nameOfUser(ctx.me), ...(keep ? {} : { steps: [], returned: null, returnReason: '' }) }, prior || x.written ? 'plan edited' : 'plan started', planDiff(prior ? readPlan(prior.data.plan) : x.plan, next).join('. ') || 'Dates worked out again', x.p);
+            await save(ctx, key, prior, { ...(prior && isObj(prior.data.plan) && Number(o(prior.data.plan).form) !== 2 ? { planBefore: prior.data.plan } : {}), status: keep ? 'returned' : 'draft', phase, plan: { ...next, rev: x.plan.rev } as unknown as Fields, scopeBefore: baseline, baseRev: x.plan.rev, by: ctx.uid, byName: nameOfUser(ctx.me), ...(keep ? {} : { steps: [], returned: null, returnReason: '' }) }, prior || x.written ? 'plan edited' : 'plan started', planDiff(prior ? readPlan(prior.data.plan) : x.plan, next).join('. ') || 'Dates worked out again', x.p);
             await settleAsks(ctx, x, next); await syncScopes(ctx, x.p, x.doc.id, next, known, scopes, x.written ? x.plan : undefined);
             const m = await moneyOf(ctx, x), { rules } = await budgetRules(ctx.orgId);
             return { ok: true, id: key, gaps: planGaps(next, rules), notes: planNotes(next), needs: needsOf(x, next, m) };
@@ -427,6 +454,10 @@ export const prjPlanRoutes = {
             await rateLimit('prj-plan', ctx.uid, 600, 3600);
             const x = await open(ctx, ctx.body.id), b = ctx.body, act = str(b.action), plan = x.plan, f = plan.phases.find((y) => y.id === str(b.phase)), now = nowIso(), me = nameOfUser(ctx.me), rt = await rights(ctx, x.p), { rules: idea } = await ideaRules(ctx.orgId);
             if (!x.written) throw new HttpError(409, 'Approve the plan of phases first.');
+            if (act === 'checked') {
+                if (!x.isLead && !x.alone) throw new HttpError(403, 'The project manager checks what moved.'); const l = plan.check ?? [], id = str(b.item), gone = id === 'all' ? l : l.filter((y) => y.id === id); if (!gone.length) throw new HttpError(409, 'It was checked already.');
+                await putPlan(ctx, x.path, x.doc, { ...plan, check: l.filter((y) => !gone.includes(y)) }, 'new structure checked', gone.map((y) => y.what).join(' ').slice(0, 1000)); return { ok: true };
+            }
             if (!f) throw new HttpError(404, 'Phase not found.');
             if (str(x.p.status) !== 'active') throw new HttpError(409, 'The project is not active.');
             const works = x.isLead || x.mine.includes(f.id) || (ctx.testMode === true && rt.manage), needs = () => { if (!works) throw new HttpError(403, 'The project manager or the person responsible for the phase does this.'); if (f.status === 'closed') throw new HttpError(409, `${f.name} is closed.`); }, put = (next: Plan, what: string, note = '') => putPlan(ctx, x.path, x.doc, next, what, note), phases = (y: Partial<Phase>) => ({ ...plan, phases: plan.phases.map((z) => (z.id === f.id ? { ...z, ...y } : z)) });
@@ -434,14 +465,34 @@ export const prjPlanRoutes = {
                 const a = plan.activities.find((y) => y.id === str(b.item)), c = plan.costs.find((y) => y.id === str(b.item)), v = Number(b.progress), q = a?.parts.find((y) => y.phase === f.id) ?? partOf(c, f.id);
                 if (!(works || (a?.owner?.uid === ctx.uid && f.status !== 'closed'))) needs(); if (f.status === 'closed') throw new HttpError(409, `${f.name} is closed.`);
                 if (!q) throw new HttpError(404, 'This work was not found in the phase.'); if (!Number.isInteger(v) || v < 0 || v > 100) throw new HttpError(400, 'Progress: 0 to 100.');
-                if (c?.activity) throw new HttpError(409, 'Progress is recorded on the activity.');
+                if (c) throw new HttpError(409, 'Progress is recorded on the activities.');
                 const set = <T extends { phase: string }>(l: T[]) => l.map((y) => (y.phase === f.id ? { ...y, progress: v } : y));
-                await put({ ...plan, activities: plan.activities.map((y) => (y === a ? { ...y, parts: set(y.parts) } : y)), costs: plan.costs.map((y) => (y === c ? { ...y, parts: set(y.parts) } : y)) }, 'progress updated', `${(a ?? c)!.name}: ${v}%`);
+                await put({ ...plan, activities: plan.activities.map((y) => (y === a ? { ...y, parts: set(y.parts) } : y)) }, 'progress updated', `${a!.name}: ${v}%`);
+            } else if (act === 'mark_send' || act === 'mark_ok' || act === 'mark_back' || act === 'mark_open') {
+                // A milestone of a scope: the person responsible reports it with its proof, someone else accepts it. Payment follows.
+                const k = plan.controls.find((y) => y.id === str(b.item) && y.phase === f.id && y.scope), i = plan.items.find((y) => y.id === k?.scope); if (!k || !i) throw new HttpError(404, 'Milestone not found.');
+                if (f.status === 'closed') throw new HttpError(409, `${f.name} is closed.`); if (i.off) throw new HttpError(409, 'Its scope is disabled.');
+                const code = `${scopeCode(x.doc.id, i.id)} ${i.name}, ${k.name}`, set = (y: Partial<typeof k>) => ({ ...plan, controls: plan.controls.map((z) => (z === k ? { ...z, ...y } : z)) }), turn = markTurn(x.p, k);
+                if (act === 'mark_send') {
+                    if (k.done || k.sent) throw new HttpError(409, k.done ? 'It is accepted already.' : 'It is reported already.');
+                    const own = i.owner?.uid === ctx.uid || f.owner?.uid === ctx.uid || x.isLead; if (!own && !x.alone) throw new HttpError(403, `${i.owner?.name || f.owner?.name || 'The person responsible'} reports this milestone.`); if (!own) bypass(ctx, 'prj.plan.mark_report');
+                    if (statusOf(await scopeDocs(ctx.orgId, x.doc.id), i, i, plan.rev) !== 'confirmed') throw new HttpError(409, 'The project manager and the sponsor confirm this scope first.');
+                    const open = marksOf(plan, i.id).slice(0, marksOf(plan, i.id).findIndex((y) => y.id === k.id)).filter((y) => !y.done && !y.sent); if (open.length) throw new HttpError(409, `First ${open.map((y) => y.name).join(', ')}.`);
+                    const note = reason(b, 'Say what was reached and where the proof is'); sure(b, 'the milestone is reached');
+                    await put(set({ sent: { by: ctx.uid, byName: me, at: now, note } }), 'milestone reported', `${code}: ${note}`);
+                } else if (act === 'mark_open') {
+                    if (!k.done) throw new HttpError(409, 'It is not accepted yet.'); if (!turnOpens(x.p, ctx.uid) && !x.alone) throw new HttpError(403, 'The project manager or the sponsor opens it again.'); if (!turnOpens(x.p, ctx.uid)) bypass(ctx, 'prj.plan.mark_open');
+                    const why = reason(b, 'Give the reason'); await put(set({ done: null, sent: null }), 'milestone opened again', `${code}: ${why}`);
+                } else {
+                    if (!k.sent) throw new HttpError(409, 'Nobody reported it yet.'); const mineNow = turn.uid === ctx.uid && k.sent.by !== ctx.uid; if (!mineNow && !x.alone) throw new HttpError(403, k.sent.by === ctx.uid ? 'You reported it, so someone else accepts it.' : `Waits for ${turn.name || 'the project manager'}.`); if (!mineNow) bypass(ctx, 'prj.plan.mark_accept');
+                    if (act === 'mark_back') { const why = reason(b, 'Say what is missing'); await put(set({ sent: null }), 'milestone returned', `${code}: ${why}`); }
+                    else { sure(b, 'you checked the proof'); const note = str(b.note).trim().slice(0, 600); await put(set({ sent: k.sent, done: { at: now, by: ctx.uid, byName: me, note: [k.sent.note, note].filter(Boolean).join('. ').slice(0, 600) } }), 'milestone accepted', `${code}${note ? `: ${note}` : ''}`); }
+                }
             } else if (act === 'reach' || act === 'reopen') {
-                needs(); const k = plan.controls.find((y) => y.id === str(b.item) && y.phase === f.id); if (!k) throw new HttpError(404, 'Milestone not found.');
-                if (k.step) throw new HttpError(409, 'This milestone follows the purchases by itself.'); if (k.check) throw new HttpError(409, 'The sponsor closes this step. Ask for it on the project.');
+                needs(); const k = plan.controls.find((y) => y.id === str(b.item) && y.phase === f.id && !y.scope); if (!k) throw new HttpError(404, 'Check not found.');
+                if (k.step) throw new HttpError(409, 'This check follows the purchases by itself.'); if (k.check) throw new HttpError(409, 'The sponsor closes this step. Ask for it on the project.');
                 const note = str(b.note).trim(); if (act === 'reach' ? note.length < 5 : note.length < 10) throw new HttpError(400, act === 'reach' ? 'Say where the proof is, in at least 5 characters.' : 'Give the reason, in at least 10 characters.');
-                await put({ ...plan, controls: plan.controls.map((y) => (y === k ? { ...y, done: act === 'reach' ? { at: now, byName: me, note: note.slice(0, 600) } : null } : y)) }, act === 'reach' ? 'milestone reached' : 'milestone opened again', `${k.name}: ${note}`);
+                await put({ ...plan, controls: plan.controls.map((y) => (y === k ? { ...y, done: act === 'reach' ? { at: now, byName: me, note: note.slice(0, 600) } : null } : y)) }, act === 'reach' ? 'check reached' : 'check opened again', `${k.name}: ${note}`);
             } else if (act === 'accept' || act === 'decline') {
                 const t = ownerTurn(f, idea.team.answerDays), w = f.owner!; if (!t.who || !(t.uids.includes(ctx.uid) || x.alone)) throw new HttpError(403, t.title ? `Waits for ${t.title}.` : 'This answer was given.'); if (!t.uids.includes(ctx.uid)) bypass(ctx, 'prj.plan.owner');
                 const yes = act === 'accept'; if (yes) sure(b, 'the time for this phase is free'); const why = yes ? str(b.note).slice(0, 500) : reason(b, 'Give the reason'), boss = w.manager.uids.includes(ctx.uid) && w.uid !== ctx.uid; let next: Owner;
@@ -534,7 +585,7 @@ export const prjStepRoutes = {
                     const k = x.plan.controls.filter((c) => c.phase === f.id && c.check && !c.done).sort((a, b) => a.code.localeCompare(b.code))[0], money = phaseMoney(x.plan, f.id), here = mine.filter((b) => b.phase === f.id), ordered = r2(here.filter((b) => b.orderId).reduce((s, b) => s + b.amount, 0));
                     if (x.approved && k && f.status !== 'closed' && (x.written || f.id === 'F1')) { const asked = str(p.status) === 'gate_review' && str(gate.control) === k.id; steps.push({ ...base, kind: 'check', name: k.name, check: k.check, phase: f.name, who: asked ? sponsor || 'Sponsor' : f.owner?.name || manager, waiting: asked, since: asked ? str(gate.requestedAt) : '' }); }
                     phases.push({ ...base, id: f.id, name: f.name, start: f.start, end: f.end, status: f.status, owner: f.owner?.name ?? '', ownerState: accepted(f) ? 'accepted' : f.owner?.status === 'declined' || f.owner?.manager.status === 'declined' ? 'declined' : f.owner ? 'asked' : 'none', money: inView(money), ordered, paid: r2(here.filter((b) => b.step === '').reduce((s, b) => s + b.amount, 0)), progress: phaseProgress(x.plan, f.id), planned: plannedProgress(x.plan, f.id, t), late: f.status !== 'closed' && f.end < t, years: Object.entries(yearsOf(x.plan, f, rules.startMonth)).map(([fy, v]) => ({ fy: yearLabel(Number(fy), rules.startMonth), amount: inView(v) })), controls: x.plan.controls.filter((c) => c.phase === f.id).map((c) => ({ id: c.id, name: c.name, step: c.step, date: c.date, done: c.step ? here.length > 0 && here.every((b) => b.reached > STEP_KEYS.indexOf(c.step as never)) : !!c.done, count: c.step ? here.length : 0, reached: c.step ? here.filter((b) => b.reached > STEP_KEYS.indexOf(c.step as never)).length : 0 })) });
-                    for (const c of x.plan.costs) { const q = partOf(c, f.id); if (q && (q.amount > 0 || used[`${c.id}|${f.id}`])) cells.push({ ...base, phase: f.id, phaseName: f.name, milestone: c.id, name: c.name, group: lists.lists.costs.find((e) => e.code === c.category)?.name ?? c.name, money: inView(q.amount), used: used[`${c.id}|${f.id}`] ?? 0, ordered: r2(here.filter((b) => b.milestone === c.id && b.orderId && !['po', 'po_ok'].includes(b.step)).reduce((s, b) => s + b.amount, 0)), paid: r2(here.filter((b) => b.milestone === c.id && b.step === '').reduce((s, b) => s + b.amount, 0)), progress: milestoneProgress(x.plan, c, f.id), start: q.start, end: q.end, late: f.status !== 'closed' && !!q.end && q.end < t && milestoneProgress(x.plan, c, f.id) < 100 }); }
+                    for (const c of x.plan.costs) { const q = partOf(c, f.id); if (q && (q.amount > 0 || used[`${c.id}|${f.id}`])) cells.push({ ...base, phase: f.id, phaseName: f.name, milestone: c.id, name: c.name, group: x.plan.items.find((i) => i.id === x.plan.controls.find((k) => k.id === c.mark)?.scope)?.name ?? c.name, money: inView(q.amount), used: used[`${c.id}|${f.id}`] ?? 0, ordered: r2(here.filter((b) => b.milestone === c.id && b.orderId && !['po', 'po_ok'].includes(b.step)).reduce((s, b) => s + b.amount, 0)), paid: r2(here.filter((b) => b.milestone === c.id && b.step === '').reduce((s, b) => s + b.amount, 0)), progress: milestoneProgress(x.plan, c, f.id), start: q.start, end: q.end, late: f.status !== 'closed' && !!q.end && q.end < t && milestoneProgress(x.plan, c, f.id) < 100 }); }
                 }
             }
             return { buys, steps, phases, cells, scopes, view: { ...lens.view(), options: [] } };

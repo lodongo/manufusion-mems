@@ -273,7 +273,7 @@ interface PayRow {
 }
 
 function NewPayment({ onDone, onClose }: { onDone: (m: string) => void; onClose: () => void }) {
-    const opts = useLoad(() => callBackend<{ methods: Array<{ value: string; label: string }>; invoices: Array<InvRow & { vendorId: string; legalEntityId: string; legalEntityCode: string; available: number }> }>(`${AP}/payments/options`, {}), []);
+    const opts = useLoad(() => callBackend<{ methods: Array<{ value: string; label: string }>; invoices: Array<InvRow & { vendorId: string; legalEntityId: string; legalEntityCode: string; available: number; milestones?: string[] }> }>(`${AP}/payments/options`, {}), []);
     const [group, setGroup] = useState('');
     const [payProblem, setPayProblem] = useState('');
     const [amt, setAmt] = useState<Record<string, string>>({});
@@ -325,11 +325,12 @@ function NewPayment({ onDone, onClose }: { onDone: (m: string) => void; onClose:
                     {list.map((i) => (
                         <div key={i.id} className='space-y-1 rounded-xl border border-line p-2'>
                             <p className='text-xs text-muted'>
-                                {i.id} · supplier {i.supplierInvoiceNo} · due {i.dueDate || '-'} · open {money(i.available, i.currency)}
+                                {i.id} · supplier {i.supplierInvoiceNo} · due {i.dueDate || '-'} · can be paid now {money(i.available, i.currency)}
                             </p>
+                            {!!i.milestones?.length && <p className='text-xs text-amber-700 dark:text-amber-400'>The rest waits until the project accepts: {i.milestones.join('; ')}.</p>}
                             <div className='flex gap-2'>
                                 <Field id={`py-a-${i.id}`} label='Pay' inputMode='decimal' value={amt[i.id] ?? ''} onChange={(e) => setAmt({ ...amt, [i.id]: e.target.value.replace(/[^\d.]/g, '') })} />
-                                <Button variant='secondary' onClick={() => setAmt({ ...amt, [i.id]: String(i.available) })}>
+                                <Button variant='secondary' disabled={!(i.available > 0)} onClick={() => setAmt({ ...amt, [i.id]: String(i.available) })}>
                                     All
                                 </Button>
                             </div>

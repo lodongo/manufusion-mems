@@ -37,13 +37,14 @@ export interface Delivery { milestones: { total: number; dated: number; onTime: 
 /** Dates of the plan against what was reached. `bought`: the purchases of the milestone passed its step. */
 export function deliveryOf(p: Plan, bought: (k: Plan['controls'][number]) => boolean, today: string, manager: { uid: string; name: string }): Delivery {
     const delays: Delay[] = [], m = { total: p.controls.length, dated: 0, onTime: 0, doneLate: 0, late: 0, ahead: 0 };
+    const boss = { uid: manager.uid, who: manager.name }, ofScope = (k: Plan['controls'][number]) => { const w = p.items.find((i) => i.id === k.scope)?.owner; return k.sent ? boss : w ? { uid: w.uid, who: w.name } : holder(k.phase); };
     const holder = (id: string) => { const w = p.phases.find((f) => f.id === id)?.owner; return w && w.status === 'accepted' ? { uid: w.uid, who: w.name } : { uid: manager.uid, who: manager.name }; }, phase = (id: string) => p.phases.find((f) => f.id === id)?.name ?? '';
     for (const k of p.controls) {
         if (!k.date) continue; m.dated++;
         // A milestone that follows purchases has no day of its own, so it only counts as reached.
         const done = !!k.done || (!!k.step && bought(k)), days = daysLate(k.date, k.done ? k.done.at : done ? k.date : today);
         if (done && days <= 0) m.onTime++; else if (done) m.doneLate++; else if (days > 0) m.late++; else m.ahead++;
-        if (days > 0) delays.push({ kind: 'milestone', id: k.id, name: k.name, phase: phase(k.phase), due: k.date, days, done, ...holder(k.phase) });
+        if (days > 0) delays.push({ kind: 'milestone', id: k.id, name: k.name, phase: phase(k.phase), due: k.date, days, done, ...ofScope(k) });
     }
     for (const f of p.phases) { const done = f.status === 'closed'; if (!f.end || (done && !f.closedAt)) continue; const days = daysLate(f.end, done ? f.closedAt : today); if (days > 0) delays.push({ kind: 'phase', id: f.id, name: f.name, phase: f.name, due: f.end, days, done, ...holder(f.id) }); }
     for (const a of p.activities) { const last = [...a.parts].sort((x, y) => x.end.localeCompare(y.end)).pop(); if (!last?.end || a.parts.every((q) => q.progress >= 100)) continue; const days = daysLate(last.end, today); if (days > 0) delays.push({ kind: 'activity', id: a.id, name: a.name, phase: phase(last.phase), due: last.end, days, done: false, ...(a.owner?.uid ? { uid: a.owner.uid, who: a.owner.name } : holder(last.phase)) }); }

@@ -23,7 +23,7 @@ export const LISTS: Record<ListName, { label: string; prefix: string; hint: stri
     proposals: { label: 'Proposals', prefix: 'P', hint: 'Ways to meet a need' },
     scope: { label: 'Scope lines', prefix: 'S', hint: 'What a proposal costs, once or every year' },
     costs: { label: 'Cost activities', prefix: 'C', hint: 'Activities that carry purchase lines' },
-    controls: { label: 'Milestones', prefix: 'K', hint: 'Steps to reach, never with money' },
+    controls: { label: 'Milestones', prefix: 'K', hint: 'Milestones of scopes, and checks of phases' },
     activities: { label: 'Activities', prefix: 'A', hint: 'The work under a milestone' },
 };
 export const LIST_NAMES = Object.keys(LISTS) as ListName[];
@@ -53,7 +53,7 @@ export const ATTRS: Record<ListName, Array<{ key: string; label: string; values:
     proposals: [{ key: 'set', label: 'Scope lines it starts with', values: SETS }, { key: 'asset', label: 'Has an asset', values: { 1: 'Yes', 0: 'No' } }],
     scope: [{ key: 'repeat', label: 'How often', values: { 0: 'Once', 1: 'Every year' } }, { key: 'part', label: 'Part of the project', values: PARTS }, { key: 'run', label: 'Yearly cost of', values: RUN }, { key: 'expense', label: 'In the accounts', values: { 0: 'Part of the asset', 1: 'Expense' } }, { key: 'in', label: 'Starts with', values: SETS, many: true }],
     costs: [{ key: 'item', label: 'Mostly bought as', values: ITEM_KIND }, { key: 'takes', label: 'Takes these scope lines', values: PARTS, many: true }, { key: 'for', label: 'Usual in', values: KINDS_OF, many: true }],
-    controls: [{ key: 'step', label: 'Followed from the purchase', values: BUY_STEPS }, { key: 'check', label: 'Closed with the checks of', values: CHECKS }, { key: 'start', label: 'In every new phase', values: { 1: 'Yes', 0: 'No' } }],
+    controls: [{ key: 'step', label: 'Followed from the purchase', values: BUY_STEPS }, { key: 'check', label: 'Closed with the checks of', values: CHECKS }, { key: 'start', label: 'Check in every new phase', values: { 1: 'Yes', 0: 'No' } }, { key: 'scope', label: 'Suggested in new scopes of', values: { asset: 'Assets', material: 'Materials', service: 'Services or works' }, many: true }],
     activities: [],
 };
 export function cleanAttrs(list: ListName, raw: unknown): Record<string, string> {
