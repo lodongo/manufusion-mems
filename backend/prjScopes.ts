@@ -100,7 +100,7 @@ export async function recordScopeCost(ctx: OrgContext, p: Obj, project: string, 
     if (i.off) throw new HttpError(409, 'Enable this scope before recording a cost.');
     if (!i.scope?.lines.some((x) => x.id === line)) throw new HttpError(404, 'Save the requirement before recording its cost.');
     if (kind !== 'quote' && kind !== 'submitted_po') throw new HttpError(400, 'Choose a quote or submitted purchase order.');
-    if (raw.amount === null || raw.amount === undefined || str(raw.amount).trim() === '' || !Number.isFinite(amount) || amount < 0 || amount > 1e13) throw new HttpError(400, 'Enter a valid non-negative amount.');
+    if ((typeof raw.amount !== 'number' && typeof raw.amount !== 'string') || (typeof raw.amount === 'string' && !raw.amount.trim()) || !Number.isFinite(amount) || amount < 0 || amount > 1e13) throw new HttpError(400, 'Enter a valid non-negative amount.');
     if (why.length < 10) throw new HttpError(400, 'Give the reason, in at least 10 characters.');
     const prior = docs.get(i.id), rounded = Math.round((amount + Number.EPSILON) * 100) / 100, entries = costEvidenceOf(prior).filter((x) => x.line !== line || x.kind !== kind);
     entries.push({ line, kind, amount: rounded, reason: why, reference, byName: nameOfUser(ctx.me), at: nowIso() });
