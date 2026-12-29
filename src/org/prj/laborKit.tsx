@@ -1,0 +1,69 @@
+import { useState, type ReactNode } from 'react';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { Alert, Field, SelectField } from '../../components/ui';
+import Sheet from '../../components/Sheet';
+import { Button, Toggle } from '../../admin/kit';
+import { messageOf, useConfirm } from '../../components/screen';
+import { money } from '../PoExtras';
+import { scoreInk } from '../../shared/score';
+import type { AttendanceRow, Estimate, Knobs, LaborModel } from '../../shared/laborModel';
+import { Box, IconBtn, Menu, Row } from './PhasePlan';
+import { prjCall } from './types';
+
+export interface Named { id: string; name: string }
+export interface Contractor extends Named { vendorId: string; person: string; email: string; status: string; until: string; sentAt: string; openedAt: string; waiting: number }
+export interface Man extends Named { contractor: string; badge: string; trade: string; shift: string; scope: string; from: string; to: string; status: string; note: string; askedAt: string }
+export interface DayDoc { id: string; contractor: string; date: string; status: string; rows: AttendanceRow[]; note: string; byName: string; sentAt: string; decidedByName: string; returnReason: string; mine: boolean }
+export interface LaborData {
+    id: string; name: string; currency: string; today: string; test: boolean; rights: { edit: boolean; confirm: boolean; see: boolean }; draft: LaborModel; saved: boolean; version: number; status: string; returnReason: string; why: string; from: string; sentByName: string; amount: number;
+    active: { rev: number; from: string; model: LaborModel } | null; versions: Array<{ rev: number; from: string }>; steps: Array<{ label: string; status: string; byName: string; at: string; note: string }>; turn: { ok: boolean; override: boolean; why: string; step: string };
+    scenarios: Array<{ id: string; name: string; knobs: Knobs; byName: string; at: string }>; history: Array<{ at: string; byName: string; action: string; note: string; override: boolean }>;
+    scopes: Array<{ id: string; name: string; labor: number; lines: Array<{ id: string; name: string; amount: number }> }>; vendors: Array<{ id: string; name: string; email: string }>; contractors: Contractor[]; workers: Man[]; sheets: DayDoc[];
+}
+export const laborCall = <T = unknown,>(path: string, body: Record<string, unknown>) => prjCall<T>(`labor/${path}`, body);
+/** What the parts of the page share: the plan being edited, its estimate, and how to change it. */
+export interface LaborCtx { d: LaborData; m: LaborModel; est: Estimate; can: boolean; /** Checks a change; returns what is wrong with it. */ put: (p: Partial<LaborModel>) => string; reload: () => void; money: (n: number) => string }
+
+export const dayText = (d: string, long = false) => (d ? new Date(`${d}T00:00:00Z`).toLocaleDateString(undefined, { timeZone: 'UTC', day: 'numeric', month: 'short', ...(long ? { weekday: 'long' } : {}), year: 'numeric' }) : '');
+/** Whole amounts from a thousand up, so that they fit on a phone. */
+export const amount = (n: number, cur: string) => money(Math.abs(n) >= 1000 ? Math.round(n) : n, cur);
+export const share = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 1000) / 10 : 0);
+export const hoursText = (h: number) => `${h.toLocaleString(undefined, { maximumFractionDigits: 1 })} h`;
+/** Red when far over what was planned, green when at or under it. */
+export const overScore = (now: number, plan: number) => (plan > 0 ? Math.max(0, Math.min(100, 100 - Math.max(0, now / plan - 1) * 500)) : now > 0 ? 0 : 100);
+export const Pct = ({ now, plan }: { now: number; plan: number }) => (plan > 0 ? <span className='font-semibold tabular-nums' style={{ color: scoreInk(overScore(now, plan)) }}>{share(now, plan)}%</span> : null);
+
+/** A number. The text stays as typed while it is being written. */
+export function Num({ label, value, onChange, hint, disabled, step = 'any', min = 0, max }: { label: string; value: number; onChange: (n: number) => void; hint?: string; disabled?: boolean; step?: string; min?: number; max?: number }) {
+    const [text, setText] = useState(value ? String(value) : ''), shown = Number(text || 0) === value ? text : String(value);
+    return <Field label={label} type='number' inputMode='decimal' step={step} min={min} max={max} hint={hint} disabled={disabled} placeholder='0' value={shown} onChange={(e) => { setText(e.target.value); onChange(Number(e.target.value) || 0); }} />;
+}
+export const Two = ({ children }: { children: ReactNode }) => <div className='grid grid-cols-2 items-start gap-3'>{children}</div>;
+export const Pick = <T extends string>({ label, value, of, onChange, disabled, none }: { label: string; value: T | ''; of: Record<string, string> | Named[]; onChange: (v: T) => void; disabled?: boolean; /** What the empty choice is called. */ none?: string }) => <SelectField label={label} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value as T)}>{(none !== undefined || !value) && <option value=''>{none ?? 'Choose'}</option>}{(Array.isArray(of) ? of.map((x) => [x.id, x.name]) : Object.entries(of)).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</SelectField>;
+export const Switch = ({ label, on, onChange, disabled }: { label: string; on: boolean; onChange: (v: boolean) => void; disabled?: boolean }) => <div className='flex min-h-11 items-center justify-between gap-3 text-sm text-ink'><span>{label}</span><Toggle label={label} checked={on} onChange={onChange} disabled={disabled} /></div>;
+/** Several of a list. None chosen means all of them. */
+export const Chips = ({ label, of, value, onChange, disabled, all }: { label: string; of: Named[]; value: string[]; onChange: (v: string[]) => void; disabled?: boolean; all?: string }) => <fieldset className='space-y-1.5'><legend className='text-sm font-medium text-soft'>{label}</legend><div className='flex flex-wrap gap-1.5'>{all && <button type='button' disabled={disabled} aria-pressed={!value.length} onClick={() => onChange([])} className={`min-h-10 rounded-full border px-3 text-sm ${!value.length ? 'border-brand bg-brand text-onbrand' : 'border-line text-soft'}`}>{all}</button>}{of.map((x) => { const on = value.includes(x.id); return <button key={x.id} type='button' disabled={disabled} aria-pressed={on} onClick={() => onChange(on ? value.filter((y) => y !== x.id) : [...value, x.id])} className={`min-h-10 rounded-full border px-3 text-sm ${on ? 'border-brand bg-brand text-onbrand' : 'border-line text-soft'}`}>{x.name}</button>; })}</div></fieldset>;
+
+/** A sheet that edits one entry. What is wrong shows over the button, and nothing is kept until it is right. */
+export function EditSheet<T>({ title, value, can, form, onSave, onClose, save = 'Apply' }: { title: string; value: T; can: boolean; form: (x: T, put: (p: Partial<T>) => void) => ReactNode; onSave: (x: T) => string | Promise<string>; onClose: () => void; save?: string }) {
+    const [x, setX] = useState(value), [wrong, setWrong] = useState(''), [busy, setBusy] = useState(false);
+    const go = async () => { setBusy(true); try { const w = await onSave(x); setWrong(w); if (!w) onClose(); } catch (e) { setWrong(messageOf(e)); } finally { setBusy(false); } };
+    return <Sheet title={title} onClose={onClose} footer={can && <div className='w-full space-y-2'>{wrong && <Alert tone='error'>{wrong}</Alert>}<Button className='w-full' busy={busy} onClick={() => void go()}>{save}</Button></div>}>{form(x, (p) => { setWrong(''); setX((y) => ({ ...y, ...p })); })}</Sheet>;
+}
+export interface Shown { name: string; sub?: string; right?: string; share?: string; warn?: string; colour?: string }
+/** A list of entries that can be added, changed and removed. */
+export function Entries<T extends object>({ title, one, list, show, blank, form, can, onChange, keyOf, empty, right }: { title: string; one: string; list: T[]; show: (x: T) => Shown; blank: () => T; form: (x: T, put: (p: Partial<T>) => void, fresh: boolean) => ReactNode; can: boolean; onChange: (l: T[]) => string; keyOf: (x: T) => string; empty: string; right?: ReactNode }) {
+    const [open, setOpen] = useState<{ x: T; fresh: boolean } | null>(null), [q, setQ] = useState(''), [wrong, setWrong] = useState(''), confirm = useConfirm(), shown = list.filter((x) => !q || JSON.stringify(show(x)).toLowerCase().includes(q.toLowerCase()));
+    return <section className='space-y-1.5'><div className='flex items-center gap-2'><h3 className='min-w-0 flex-1 text-sm font-semibold text-ink'>{title} <span className='font-normal text-soft'>({list.length})</span></h3>{right}{can && <IconBtn icon={Plus} label={`Add ${one}`} onClick={() => setOpen({ x: blank(), fresh: true })} />}</div>
+        {list.length > 12 && <Field label={`Search ${title.toLowerCase()}`} hideLabel placeholder='Search' value={q} onChange={(e) => setQ(e.target.value)} />}{wrong && <Alert tone='error'>{wrong}</Alert>}
+        {list.length ? <Box><ul className='max-h-[60dvh] divide-y divide-line overflow-y-auto overscroll-contain'>{shown.map((x) => { const s = show(x); return <li key={keyOf(x)}><Row colour={s.colour ?? 'rgb(var(--c-line))'} name={s.name} sub={s.sub} right={s.right} share={s.share} warn={s.warn} onOpen={() => setOpen({ x, fresh: false })} menu={can ? <Menu label={`Actions for ${s.name}`} title={s.name} items={[{ label: 'Edit', icon: Pencil, run: () => setOpen({ x, fresh: false }) }, { label: 'Remove', icon: Trash2, danger: true, run: () => confirm.ask({ title: `Remove ${s.name}?`, message: 'It is taken out of the plan.', confirmLabel: 'Remove', tone: 'danger' }, async () => setWrong(onChange(list.filter((y) => keyOf(y) !== keyOf(x))))) }]} /> : undefined} /></li>; })}</ul></Box> : <button type='button' disabled={!can} onClick={() => setOpen({ x: blank(), fresh: true })} className='flex min-h-12 w-full items-center gap-2 rounded-xl border border-dashed border-line px-3 text-left text-sm text-soft'>{can && <Plus className='h-4 w-4' />}{empty}</button>}
+        {open && <EditSheet title={open.fresh ? `Add ${one}` : show(open.x).name} value={open.x} can={can} onClose={() => setOpen(null)} form={(x, put) => form(x, put, open.fresh)} onSave={(x) => onChange(open.fresh ? [...list, x] : list.map((y) => (keyOf(y) === keyOf(open.x) ? x : y)))} />}{confirm.sheet}</section>;
+}
+export const nextId = (letter: string, l: Array<{ id: string }>) => `${letter}${Math.max(0, ...l.map((x) => Number(x.id.slice(1)) || 0)) + 1}`;
+/** Parts of a total as one bar, each with its amount and share. */
+export function Split({ parts, money }: { parts: Array<{ name: string; value: number; colour: string }>; money: (n: number) => string }) {
+    const l = parts.filter((x) => x.value > 0.005), sum = l.reduce((s, x) => s + x.value, 0); if (!l.length) return null;
+    return <div className='space-y-2'><div className='flex h-3 gap-px overflow-hidden rounded-full bg-line' role='img' aria-label={l.map((x) => `${x.name} ${share(x.value, sum)}%`).join(', ')}>{l.map((x) => <span key={x.name} style={{ width: `${(x.value / sum) * 100}%`, background: x.colour }} />)}</div><ul className='space-y-1 text-sm'>{l.map((x) => <li key={x.name} className='flex items-center gap-2'><span aria-hidden className='h-2.5 w-2.5 shrink-0 rounded-sm' style={{ background: x.colour }} /><span className='min-w-0 flex-1 text-soft'>{x.name}</span><span className='tabular-nums text-ink'>{money(x.value)}</span><span className='w-12 text-right text-xs tabular-nums text-soft'>{share(x.value, sum)}%</span></li>)}</ul></div>;
+}
+export const PARTS = { normal: '#2563eb', over: '#c2410c', allow: '#7c3aed', margin: '#0f766e', reserve: '#64748b' };
+export const partsOf = (s: Estimate['sum']) => [{ name: 'Normal pay', value: s.labor, colour: PARTS.normal }, { name: 'Overtime', value: s.overtime, colour: PARTS.over }, { name: 'Allowances', value: s.extra, colour: PARTS.allow }, { name: 'Contractor margin', value: s.margin, colour: PARTS.margin }, { name: 'Reserve', value: s.reserve, colour: PARTS.reserve }];

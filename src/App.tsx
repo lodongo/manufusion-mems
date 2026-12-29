@@ -20,6 +20,7 @@ import RegisterStart from './apply/RegisterStart';
 import SupplierQuotePage from './apply/SupplierQuotePage';
 import SupplierDeskPage from './apply/SupplierDeskPage';
 import SupplierPortal from './apply/SupplierPortal';
+import SiteAttendance from './apply/SiteAttendance';
 import CopyCheckPage from './apply/CopyCheckPage';
 import TendersPage from './apply/TendersPage';
 import OrgHomePage from './org/OrgHomePage';
@@ -241,6 +242,8 @@ function App() {
         if (/^supplier-quote\/[A-Za-z0-9_-]{43}$/.test(route)) return <SupplierQuotePage token={route.slice('supplier-quote/'.length)} />;
         // The supplier portal of one organization. Its own sign-in, never a MEMS account.
         if (/^supplier-portal\/[a-z0-9]{20}$/.test(route)) return <SupplierPortal key={route} portal={route.slice('supplier-portal/'.length)} />;
+        // A contractor of a project enters who was on site.
+        if (/^site-attendance\/[A-Za-z0-9_-]{43}$/.test(route)) return <SiteAttendance key={route} token={route.slice('site-attendance/'.length)} />;
         if (/^supplier\/[A-Za-z0-9_-]{43}$/.test(route)) return <SupplierDeskPage token={route.slice('supplier/'.length)} />;
         // Tenders and their results, open to everyone.
         if (/^tenders\/[a-z0-9]{20}(\/TND_\d{8})?$/.test(route)) return <TendersPage path={route.slice('tenders/'.length)} />;

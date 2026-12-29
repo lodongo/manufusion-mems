@@ -867,6 +867,45 @@ const prjPlans: Adapter = {
         return at(`${s}|${str(d.sentAt)}|${str(x?.level)}`, s === 'lead_review' ? 'Confirm the change of a phase' : s === 'sponsor_review' ? 'Approve the phase plan' : `Approve the money above the project budget, level ${str(x?.level)} (${str(x?.positionTitle)})`, rule(env, async (p) => !!planTurn(p.ctx, d, proj.data, await env.at(p, 'PRJ.approve', str(proj.data.nodeId))).turn), { details: Number(d.over) > 0 ? [...details, { label: 'Above the budget', value: Number(d.over).toLocaleString('en-US') }] : details });
     },
 };
+/** The labor plan of a project: calendar, rates and crews. */
+const prjLabor: Adapter = {
+    key: 'prj.labor', module: 'Projects', label: 'Labor plan', ...PRJ_LINK,
+    collection: (org) => `${root(org)}/prj_labor`, statuses: ['review', 'returned'],
+    routes: /^org\.prj\.labor\.act/,
+    ref: (id) => id, title: (_id, d) => `Labor plan of ${str(d.projectName)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const details = [{ label: 'Project', value: `${id} ${str(d.projectName)}` }, { label: 'Labor cost', value: money(d) }], extra = { details, link: `prj_projects/${id}` };
+        if (str(d.status) === 'returned') return stage(`returned|${short(str(d.returnReason))}`, 'Correct the returned labor plan', only(env, str(d.sentBy)), extra);
+        const { laborTurn } = await import('./prjLabor'), x = pendingStep(d.steps); if (!x) return null;
+        return stage(`level|${str(d.sentAt)}|${str(x.level)}`, `Approve the labor plan, level ${str(x.level)} (${str(x.positionTitle)})`, rule(env, async (p) => laborTurn(p.ctx, d, await env.at(p, 'PRJ.approve', str(d.nodeId))).ok), extra);
+    },
+};
+const confirmsLabor = (env: Env, manager: string, node: string) => rule(env, async (p) => p.uid === manager || (await env.at(p, 'PRJ.labor.confirm', node)));
+/** A day of attendance that a contractor sent. */
+const prjLaborDays: Adapter = {
+    key: 'prj.labor_day', module: 'Projects', label: 'Contractor attendance', ...PRJ_LINK,
+    collection: (org) => `${root(org)}/prj_labor_days`, statuses: ['sent'],
+    routes: /^org\.prj\.labor\.(day|decide)/,
+    ref: (_id, d) => str(d.date), title: (_id, d) => `Attendance of ${str(d.contractorName)}, ${str(d.date)}`,
+    by: (d) => str(o(d.enteredBy).byName),
+    async stage(env, _id, d) {
+        const proj = await getDoc(`${root(env.orgId)}/prj_projects/${str(d.projectId)}`); if (!proj) return null; const manager = str(o(proj.data.manager).uid), mine = str(o(d.enteredBy).by);
+        return stage(`sent|${str(d.sentAt)}`, 'Confirm who was on site', rule(env, async (p) => p.uid !== mine && (p.uid === manager || (await env.at(p, 'PRJ.labor.confirm', str(d.nodeId))))), { details: [{ label: 'Project', value: str(d.projectName) }, { label: 'Present', value: String(objs(d.rows).filter((r) => str(r.presence) === 'present').length) }], link: `prj_projects/${str(d.projectId)}` });
+    },
+};
+/** People that a contractor asks to bring on site. */
+const prjLaborPeople: Adapter = {
+    key: 'prj.labor_people', module: 'Projects', label: 'People on site', ...PRJ_LINK,
+    collection: (org) => `${root(org)}/prj_labor_contractors`, statuses: ['active'],
+    routes: /^org\.prj\.labor\.(workers|contractor)/,
+    ref: (_id, d) => str(d.contractorId), title: (_id, d) => `People of ${str(d.name)} for ${str(d.projectName)}`,
+    by: () => '',
+    async stage(env, _id, d) {
+        const waiting = Number(d.waiting) || 0; if (!waiting) return null; const proj = await getDoc(`${root(env.orgId)}/prj_projects/${str(d.projectId)}`); if (!proj) return null;
+        return stage(`ask|${str(d.waitingAt)}`, `Decide who comes on site: ${waiting} ${waiting === 1 ? 'person waits' : 'people wait'}`, confirmsLabor(env, str(o(proj.data.manager).uid), str(d.nodeId)), { details: [{ label: 'Project', value: str(d.projectName) }], link: `prj_projects/${str(d.projectId)}` });
+    },
+};
 /** Scopes: the project manager and the sponsor each confirm, and again when the price goes up. */
 const prjScopes: Adapter = {
     key: 'prj.scope', module: 'Projects', label: 'Project scope', ...PRJ_LINK,
@@ -1235,7 +1274,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, stockTransfers, productionOrders, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjScopes, prjPhases, prjMilestones, prjGroups, prjPackages, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjLabor, prjLaborDays, prjLaborPeople, prjScopes, prjPhases, prjMilestones, prjGroups, prjPackages, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };
