@@ -116,7 +116,7 @@ export function divide(prior: Budget, levels: Level[], id: string, rows: Array<{
 export interface ProjectRef { key: string; nodeId: string; ideaId: string; projectId: string; name: string; currency: string }
 const allocOf = (b: Budget, p: ProjectRef): Alloc => (b.allocs[p.key] ??= { nodeId: p.nodeId, ideaId: p.ideaId, projectId: p.projectId, name: p.name, currency: p.currency, quarters: [0, 0, 0, 0], ahead: 0, carriedIn: 0, carriedOut: 0, returned: 0, refs: [] });
 /** Budget for a project in this year. Money held for its idea is used first. */
-export function allocate(prior: Budget, levels: Level[], p: ProjectRef, quarters: number[], ref: string, phases?: Record<string, number>): Budget {
+export function allocate(prior: Budget, levels: Level[], p: ProjectRef, quarters: number[], ref: string, phases?: Record<string, number>, /** A first look: whether the money is there is decided by the approver. */ look = false): Budget {
     const b = copy(prior), level = levels.find((l) => l.id === p.nodeId) ?? fail('Choose a level of the organization.');
     if (upward(levels, p.nodeId).some((id) => levels.find((l) => l.id === id)?.inactive)) fail(`${level.name} is in an inactive part of the organization.`);
     if (quarters.length !== 4) fail('Enter the four quarters.');
@@ -131,6 +131,14 @@ export function allocate(prior: Budget, levels: Level[], p: ProjectRef, quarters
     a.quarters = a.quarters.map((q, i) => r2(q + add[i])); a.refs = [...a.refs, ref];
     let need = inBudget(b, sum(add), p.currency);
     for (const [k, h] of Object.entries(b.holds)) if (p.ideaId && h.ideaId === p.ideaId && h.nodeId === p.nodeId && need > 0) { const use = Math.min(need, h.amount); need = r2(need - use); h.amount = r2(h.amount - use); if (h.amount <= near) delete b.holds[k]; }
+    return look ? b : check(b, levels);
+}
+/** A given budget reviewed: the new amount of each phase in this year. Less comes from the latest quarters, more goes to the quarters from now on. */
+export function revise(prior: Budget, levels: Level[], key: string, phases: Record<string, number>, quarter: number, ref: string): Budget {
+    const b = copy(prior), a = b.allocs[key] ?? fail('This project has no budget in this year.'), clean = Object.fromEntries(Object.entries(phases).map(([id, v]) => { if (!/^F\d{1,3}$/.test(id)) fail('Choose a project phase.'); return [id, money(v, 'Phase')]; })), change = r2(sum(Object.values(clean)) - netOf(a));
+    if (change < 0) take(a, -change);
+    if (change > 0) { const from = Math.max(1, Math.min(4, quarter)), n = 5 - from, part = Math.floor((change * 100) / n) / 100; for (let i = from; i <= 4; i++) a.quarters[i - 1] = r2(a.quarters[i - 1] + (i === 4 ? r2(change - part * (n - 1)) : part)); }
+    a.phases = clean; a.refs = [...a.refs, ref];
     return check(b, levels);
 }
 /** The number of a project replaces that of its idea once it opens. */
@@ -219,12 +227,13 @@ export function closeYear(prior: Budget, following: Budget, levels: Level[], row
 
 // ----- Requests: each kind has its own number and its own path -----
 
-export type Kind = 'total' | 'division' | 'allocation' | 'shift' | 'early' | 'unbudgeted' | 'acquisition' | 'disposal' | 'close';
+export type Kind = 'total' | 'division' | 'allocation' | 'review' | 'shift' | 'early' | 'unbudgeted' | 'acquisition' | 'disposal' | 'close';
 export type StepKey = 'budget' | 'giver' | 'need' | 'head' | 'assets' | 'finance' | 'level';
 export const KINDS: Record<Kind, { label: string; prefix: string; steps: StepKey[]; hint: string }> = {
     total: { label: 'Yearly budget', prefix: 'BUD', steps: ['finance', 'level'], hint: 'Set or change the budget of a year' },
     division: { label: 'Division', prefix: 'DIV', steps: ['finance', 'level'], hint: 'Divide a budget over the levels below' },
-    allocation: { label: 'Request project budget', prefix: 'ALC', steps: ['budget', 'level'], hint: 'Fund approved projects across years and phases' },
+    allocation: { label: 'Request project budget', prefix: 'ALC', steps: ['budget', 'level'], hint: 'The whole budget of an approved project, by phase' },
+    review: { label: 'Budget review', prefix: 'RVB', steps: ['level'], hint: 'Change a budget that is given and not ordered yet' },
     shift: { label: 'Budget shift', prefix: 'SHF', steps: ['giver', 'finance', 'level'], hint: 'Move money between levels or projects' },
     early: { label: 'Early release', prefix: 'ERL', steps: ['finance', 'level'], hint: 'Use money before its quarter, year or project approval' },
     unbudgeted: { label: 'Not budgeted', prefix: 'NBR', steps: ['need', 'finance', 'level'], hint: 'Money that was not planned, such as an emergency' },
@@ -233,5 +242,5 @@ export const KINDS: Record<Kind, { label: string; prefix: string; steps: StepKey
     close: { label: 'Year close', prefix: 'YCL', steps: ['finance', 'level'], hint: 'Close a year and move what continues' },
 };
 export const STEP_LABEL: Record<StepKey, string> = { budget: 'Budget manager', giver: 'Owner of the money', need: 'Sponsor', head: 'Department head', assets: 'Asset team', finance: 'Finance', level: 'Approval' };
-export const REF = /^(BUD|DIV|ALC|SHF|ERL|NBR|ACR|DSR|YCL)_\d{4}_\d{6}$/;
+export const REF = /^(BUD|DIV|ALC|RVB|SHF|ERL|NBR|ACR|DSR|YCL)_\d{4}_\d{6}$/;
 export const EARLY = { quarter: 'A later quarter of this year', year: 'Money of next year', work: 'Early work before the project is approved' } as const;

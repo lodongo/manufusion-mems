@@ -29,13 +29,13 @@ export default function BudgetAsk({ h, kind, about, onYear, onTest }: { onYear: 
     const prior = useLoad(() => (REF.test(about) ? budgetCall<{ request: { id: string; why: string; data: Obj; fy: number; test: boolean } }>('get', { id: about }) : Promise.resolve(null)), [about]);
     const again = prior.data?.request.id === about ? prior.data.request : null;
     useEffect(() => { if (again && h.testMode && again.test !== h.test) onTest(again.test); }, [again?.id, again?.test, h.testMode, h.test]);
-    if (!kind || !(kind in KINDS)) return <Choose h={h} />;
+    if (!kind || !(kind in KINDS) || kind === 'review') return <Choose h={h} />;
     if (REF.test(about) && !again) return prior.error ? <Screen title='Budget request' onBack={() => navigate(BUDGET)}><Alert tone='error'>{prior.error}</Alert></Screen> : <Spinner />;
     if (again && again.test !== h.test) return h.testMode ? <Spinner /> : <Screen title='Budget request' onBack={() => navigate(BUDGET)}><Alert tone='error'>Test mode must be active to change this test request.</Alert></Screen>;
     return <Form key={h.fy} onYear={onYear} h={h} kind={kind} about={REF.test(about) ? '' : about} again={again} />;
 }
 function Choose({ h }: { h: Home }) {
-    const mine = (Object.keys(KINDS) as Kind[]).filter((k) => (k === 'division' ? h.can.divide && !!h.budget : ['total', 'close'].includes(k) ? h.can.manage && (k === 'total' || !!h.budget) : k === 'disposal' ? h.can.assets : true));
+    const mine = (Object.keys(KINDS) as Kind[]).filter((k) => (k === 'review' ? false : k === 'division' ? h.can.divide && !!h.budget : ['total', 'close'].includes(k) ? h.can.manage && (k === 'total' || !!h.budget) : k === 'disposal' ? h.can.assets : true));
     return <Screen title='What do you need?' onBack={() => navigate(BUDGET)}><ul className='grid gap-2 sm:grid-cols-2'>{mine.map((k) => { const Icon = KIND_ICON[k]; return <li key={k}><button type='button' onClick={() => navigate(`${BUDGET}/ask-${k}`)} className='flex min-h-16 w-full items-center gap-3 rounded-2xl border border-line bg-panel p-3 text-left active:border-brand'><span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand'><Icon className='h-5 w-5' /></span><span className='min-w-0 flex-1'><span className='block text-sm font-semibold text-ink'>{KINDS[k].label}</span><span className='block text-xs text-soft'>{KINDS[k].hint}</span></span><ChevronRight className='h-4 w-4 shrink-0 text-muted' /></button></li>; })}</ul></Screen>;
 }
 
@@ -44,7 +44,7 @@ function Form({ h, kind, about, again, onYear }: { onYear: (fy: number) => void;
     const [made, setMade] = useState<Made>({ data: again?.data ?? {}, gaps: ['Complete the form.'] }), [why, setWhy] = useState(again?.why ?? ''), [sure, setSure] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), [tried, setTried] = useState(false), [files, setFiles] = useState<Kept[]>([]);
     const gaps = [...made.gaps, why.trim().length < 10 ? 'Say why, in at least 10 characters.' : '', !sure ? 'Confirm the figures.' : ''].filter(Boolean), props: Part = { h, about, data: again?.data ?? {}, onChange: setMade, onYear, again: !!again };
     const send = async () => { setTried(true); if (gaps.length) return; setBusy(true); setProblem(''); try { const x = await budgetCall<{ id: string }>('request', { id: again?.id ?? '', kind, fy: again?.fy ?? h.fy, data: made.data, why, files: files.map((f) => f.id), confirm: true, test: h.test }); navigate(`${BUDGET}/${x.id}`); } catch (e) { setProblem(messageOf(e)); setBusy(false); } };
-    const Body = { total: Total, division: Division, allocation: BudgetAllocation, shift: Shift, early: Early, unbudgeted: Unbudgeted, acquisition: Acquisition, disposal: Disposal, close: Close }[kind];
+    const Body = { total: Total, division: Division, allocation: BudgetAllocation, review: BudgetAllocation, shift: Shift, early: Early, unbudgeted: Unbudgeted, acquisition: Acquisition, disposal: Disposal, close: Close }[kind];
     return (
         <Screen title={KINDS[kind].label} eyebrow={again?.id} subtitle={h.label} onBack={() => navigate(`${BUDGET}/${again?.id ?? 'ask'}`)} actions={<Button busy={busy} onClick={() => void send()}>Send</Button>}>
             {h.testMode && <Alert tone='info'>{(again?.test ?? h.test) ? 'Test budget: you can complete the approval steps yourself.' : 'Real budget: the usual approval rules apply.'}</Alert>}

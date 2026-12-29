@@ -59,7 +59,7 @@ const checksOf = (p: Obj) => phasesFor(asMethod(p.method));
 export function planIn(p: Obj, lists: Parameters<typeof planOf>[1]): { plan: Plan; approved: boolean; written: boolean } { const w = isObj(p.plan); return { plan: w ? readPlan(p.plan) : planOf(p, lists, checksOf(p)), approved: w || p.planNeeded !== true, written: w }; }
 /** Milestones are known to purchases by their number; a purchase below a milestone belongs to it. */
 const costBy = costByWbs;
-const homeOf = (p: Plan) => (wbs: string, phase: string) => { const c = costBy(p, wbs); return `${c?.id ?? ''}|${c && phase && partOf(c, phase) ? phase : c?.parts[0]?.phase ?? ''}`; };
+export const homeOf = (p: Plan) => (wbs: string, phase: string) => { const c = costBy(p, wbs); return `${c?.id ?? ''}|${c && phase && partOf(c, phase) ? phase : c?.parts[0]?.phase ?? ''}`; };
 
 // ----- Who -----
 
