@@ -1,3 +1,4 @@
+import { laborAsk, laborQuote } from './prjWork';
 import { takeLock } from './recordLock';
 import { portalLinkLives } from './supplierPortal';
 import { isTest, mailSubject, mailTo, solo } from './testRecords';
@@ -200,6 +201,7 @@ export const supplierQuoteRoutes = {
                 // Only what the supplier needs to price: never budgets, cost centers, last prices or other suppliers.
                 conduct: isTest(d) || signedNow((await getDoc(`${conductPath(x.orgId)}/${x.vendorId}`))?.data) ? null : CONDUCT, declined: str(objs(d.invites).find((i) => str(i.vendorId) === x.vendorId)?.status) === 'declined',
                 lines: objs(d.lines).map((l) => ({ no: Number(l.no), item: str(l.itemName) || str(l.requirement), description: str(l.requirement), quantity: Number(l.quantity) || 0, unit: str(l.unit), dateRequired: str(l.dateRequired), service: str(l.type) === 'service', full: str(l.partRule) === 'none' })),
+                labor: await laborAsk(x.orgId, d),
                 quote: saved ? { ...saved, attachments: objs(saved.attachments).map((a) => ({ id: str(a.id), name: str(a.name) })) } : null,
             };
         }),
@@ -239,6 +241,7 @@ export const supplierQuoteRoutes = {
                 const cur = str(body.currency).toUpperCase();
                 const fx = cur === orgCurrency ? 1 : (rates.list.some((c) => c.code === cur) ? rates.rate(cur) : null);
                 const read = await readQuote({ org: x.org }, { ...body, fxRate: fx }, d, x.vendor, prior ?? undefined);
+                const labor = await laborQuote(x.orgId, d, body.labor, objs(read.lines)); if (labor.length) read.labor = labor;
                 const dir = `${casesPath(x.orgId)}/${x.caseId}`, at = nowIso();
                 const key = sealed ? await sealKey(x.orgId, x.caseId, true) : null;
                 // Documents: keep the ones still listed, add the new ones.

@@ -54,7 +54,7 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
         <SubTabs value={tab} tabs={tabs} onChange={(t) => { setScope(''); setTab(t); }} />
         {tab === 'home' && <OneDashboard d={d} onTab={(t) => setTab((t === 'sprints' && d.method === 'phases' ? 'plan' : t === 'wbs' ? 'plan' : t) as Tab)} />}
         {tab === 'mine' && <MyActions projectId={p.id} onPlan={(scope) => { setScope(scope ?? ''); setTab('plan'); }} />}
-        {tab === 'labor' && <Labor projectId={p.id} />}
+        {tab === 'labor' && <Labor projectId={p.id} onPlan={(s) => { setScope(s); setTab('plan'); }} />}
         {tab === 'engagement' && <Engagement projectId={p.id} />}
         {tab === 'plan' && <PhasePlan projectId={p.id} startScope={scope} onChanged={reload} />}
         {tab === 'funding' && <ProjectFunding d={d} />}

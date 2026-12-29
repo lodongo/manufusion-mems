@@ -1,3 +1,4 @@
+import { estimate, readLabor, type LaborModel } from './laborModel';
 /** A project's purchasing scopes and their estimates. Shared by the screen and server. */
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => v && typeof v === 'object' && !Array.isArray(v) ? v as Obj : {};
@@ -19,6 +20,7 @@ export interface ScopeLine {
     /** Labor is estimated for a material, asset or service in this scope. */ parentId: string; /** Several of them, with the part of the labor cost each one takes. Missing: `parentId` takes all of it. */ serves?: LaborShare[]; /** People of this specialization. Missing: one. Hours are for each of them. */ people?: number; specialization: string; baseRate: number; overtimeFactor: number; doubleFactor: number;
     normalHours: number; overtimeHours: number; doubleHours: number;
     /** The lines of a labor entry, each a specialization with its own cost. Missing: an entry from before, which is one line itself. */ parts?: LaborPart[];
+    /** The labor plan of this entry: calendar, shifts, rates and crews. Its cost is the cost of the entry. */ labor?: LaborModel;
     /** Taxes of Finance that apply. Missing: not answered yet. Empty: none applies. */ taxes?: LineTax[];
     /** Prices are typed in this currency and carried at this rate to the currency of the project. Missing: the currency of the project. */ currency?: string; fx?: number; fxAt?: string;
 }
@@ -48,7 +50,7 @@ export function readScope(v: unknown): ScopeDetails | undefined {
     const lines = (Array.isArray(s.lines) ? s.lines : []).slice(0, 100).map((raw): ScopeLine => {
         const l = read(raw), parts = obj(raw).parts; if (l.kind !== 'labor' || !Array.isArray(parts)) return l;
         // The entry itself carries no cost once it has lines.
-        const ids = new Set<string>(); return { ...blankScopeLine('labor', l.id), name: l.name, note: l.note, parentId: l.parentId, ...(l.serves ? { serves: l.serves } : {}), category: l.category, categoryName: l.categoryName, subcategory: l.subcategory, subcategoryName: l.subcategoryName, parts: parts.slice(0, 30).map((x) => partOf(read({ ...obj(x), kind: 'labor' }), text(obj(x).id, 8))).filter((x) => /^C\d{1,3}$/.test(x.id) && !ids.has(x.id) && !!ids.add(x.id)) };
+        const ids = new Set<string>(); return { ...blankScopeLine('labor', l.id), name: l.name, note: l.note, parentId: l.parentId, ...(l.serves ? { serves: l.serves } : {}), category: l.category, categoryName: l.categoryName, subcategory: l.subcategory, subcategoryName: l.subcategoryName, parts: parts.slice(0, 30).map((x) => partOf(read({ ...obj(x), kind: 'labor' }), text(obj(x).id, 8))).filter((x) => /^C\d{1,3}$/.test(x.id) && !ids.has(x.id) && !!ids.add(x.id)), ...(obj(raw).labor ? { labor: readLabor(obj(raw).labor) } : {}) };
     }).filter((l) => /^L\d{1,4}$/.test(l.id) && !seen.has(l.id) && !!seen.add(l.id));
     const taxIds = new Set<string>(), taxes = (Array.isArray(s.taxes) ? s.taxes : []).slice(0, 15).map((raw): ScopeTax => { const t = obj(raw); return { id: text(t.id, 12), name: text(t.name, 120), basis: t.basis === 'percent' ? 'percent' : 'amount', value: num(t.value, t.basis === 'percent' ? 100 : 1e13) }; }).filter((t) => /^X\d{1,4}$/.test(t.id) && !taxIds.has(t.id) && !!taxIds.add(t.id));
     return { estimate: s.estimate === 'detailed' ? 'detailed' : 'original', lines, ...(taxes.length ? { taxes } : {}) };
@@ -127,4 +129,9 @@ export function samePurchaseScope(a: Array<Record<string, unknown>>, b: Array<Re
     };
     const left = key(a), right = key(b);
     return left !== false && right !== false && left === right;
+}
+/** The lines that a labor plan makes: one for each specialization that comes, with its part of the cost. Taxes and notes stay. */
+export function partsOfPlan(m: LaborModel, had: LaborPart[] = []): LaborPart[] {
+    const taxes = had.find((x) => x.taxes)?.taxes;
+    return estimate(m).trades.filter((t) => t.sum.total > 0).slice(0, 30).map((t) => { const id = `C${t.id.slice(1)}`, old = had.find((x) => x.id === id); return { ...partOf(blankScopeLine('labor', 'L1'), id), specialization: t.name, mode: 'fixed' as const, quantity: 1, unitPrice: money(t.sum.total), people: Math.max(1, t.people), note: old?.note ?? '', ...(old?.taxes ?? taxes ? { taxes: old?.taxes ?? taxes } : {}) }; });
 }

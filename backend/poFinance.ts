@@ -279,6 +279,9 @@ export const poFinanceRoutes = {
                     return { no: g.no, itemName: str(l.itemName), unit: str(l.unit), qty: g.qty, unitPrice: Number(l.netUnitPrice) || 0, amount: value, what: g.what, costCenterId: ccOf(l) };
                 });
                 amount = round(amount);
+                // Labor on site is paid from confirmed attendance only.
+                const { laborCap, capText } = await import('./prjWork'), cap = await laborCap(ctx.orgId, doc.id), claimed = receipts.filter((r) => ['submitted', 'accepted'].includes(str(r.status))).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+                if (cap && claimed + amount > cap.cap + 0.01) throw new HttpError(409, `${capText(cap, str(d.currency))} ${fmt(round(claimed))} was recorded before.`);
                 const seq = (Number(d.receiptSeq) || 0) + 1;
                 const rid = `${doc.id}_S${seq}`;
                 const stored = await storeFiles(ctx, doc.id, filesIn, rid);

@@ -290,6 +290,8 @@ export function scopeWaits(x: Loaded, docs: Array<Doc | null>, scopes: ScopeDocs
 /** Whether the purchases under a milestone all passed its step. */
 export const projectFactsReach = (plan: Plan, buys: Purchase[]) => { const home = homeOf(plan); return (k: Plan['controls'][number]) => { const here = buys.filter((b) => home(b.milestone, b.phase).split('|')[1] === k.phase); return here.length > 0 && here.every((b) => b.reached > STEP_KEYS.indexOf(k.step as never)); }; };
 
+/** What the browser sent, or a plain message about what is wrong with it. */
+const heard = <T>(fn: () => T): T => { try { return fn(); } catch (e) { return bad(e); } };
 export const prjPlanRoutes = {
     'POST /api/org/prj/plan/get': [
         orgRoute('org.prj.plan.get', 'PRJ.idea', async (ctx) => {
@@ -330,7 +332,7 @@ export const prjPlanRoutes = {
             const rt = await rights(ctx, x.p); if (phase ? !x.mine.includes(phase) && !x.alone : !x.isLead && !(ctx.testMode === true && rt.manage)) throw new HttpError(403, phase ? 'Only the person responsible for this phase changes it.' : 'Only the project manager writes the plan.');
             if (str(x.p.status) !== 'active') throw new HttpError(409, 'The project is not active.');
             if (OPEN.includes(s)) throw new HttpError(409, 'This plan is with its approver. Take it back first.');
-            const said = readPlan(ctx.body.plan), had = prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : null, scopes = await scopeDocs(ctx.orgId, x.doc.id), known = x.written ? [x.plan, ...(had ? [had] : [])] : [had ?? x.plan], stay = keepScopes(ctx, said, known); let next = rollUp(scheduled(stay.plan, phase)); if (phase && JSON.stringify(next.workSetup ?? null) !== JSON.stringify(x.plan.workSetup ?? null)) throw new HttpError(403, 'Only the project manager changes the project setup.'); try { settlePlan(x.lists.lists, next, x.plan, prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : undefined); } catch (e) { return bad(e); }
+            const said = heard(() => readPlan(ctx.body.plan)), had = prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : null, scopes = await scopeDocs(ctx.orgId, x.doc.id), known = x.written ? [x.plan, ...(had ? [had] : [])] : [had ?? x.plan], stay = keepScopes(ctx, said, known); let next = rollUp(scheduled(stay.plan, phase)); if (phase && JSON.stringify(next.workSetup ?? null) !== JSON.stringify(x.plan.workSetup ?? null)) throw new HttpError(403, 'Only the project manager changes the project setup.'); try { settlePlan(x.lists.lists, next, x.plan, prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : undefined); } catch (e) { return bad(e); }
             const touched = x.written ? closedTouched(x.plan, next) || acceptedTouched(x.plan, next) || (phase ? outsidePhase(x.plan, next, phase) : '') : ''; if (touched) throw new HttpError(409, touched);
             if (stay.disabled.length) { const buys = await purchases(ctx.orgId, str(x.p.currency), (id) => id === x.doc.id, isTest(x.p)); for (const i of stay.disabled) { const b = buys.filter((y) => y.items.includes(i.id)); if (b.length) throw new HttpError(409, `${scopeCode(x.doc.id, i.id)} ${i.name} has purchases: ${b.slice(0, 4).map((y) => y.ref || y.title).join(', ')}. Cancel them before you disable it.`); } }
             await checkCatalogue(next, known); await checkMoney(ctx, x.p, next, known); if (!phase) try { next = withScopeWork(next, confirmedIds(scopes, next).filter((id) => known.some((y) => y.items.some((i) => i.id === id))), x.written ? x.plan : had ?? undefined); } catch (e) { return bad(e); }
@@ -347,7 +349,7 @@ export const prjPlanRoutes = {
         orgRoute('org.prj.plan.check', 'PRJ.idea', async (ctx) => {
             await rateLimit('prj-plan-check', ctx.uid, 600, 3600);
             const x = await open(ctx, ctx.body.id), phase = str(ctx.body.phase), rt = await rights(ctx, x.p); if (phase ? !x.mine.includes(phase) && !x.alone : !x.isLead && !(ctx.testMode === true && rt.manage)) throw new HttpError(403, 'Only the project manager or the person responsible for the phase changes a scope.');
-            const prior = await getDoc(planPath(ctx.orgId, phase ? `${x.doc.id}__${phase}` : x.doc.id)), had = prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : null, known = x.written ? [x.plan, ...(had ? [had] : [])] : [had ?? x.plan], next = readPlan({ phases: [...x.plan.phases, ...(had?.phases ?? [])], items: [ctx.body.item] });
+            const prior = await getDoc(planPath(ctx.orgId, phase ? `${x.doc.id}__${phase}` : x.doc.id)), had = prior && isObj(prior.data.plan) ? readPlan(prior.data.plan) : null, known = x.written ? [x.plan, ...(had ? [had] : [])] : [had ?? x.plan], next = heard(() => readPlan({ phases: [...x.plan.phases, ...(had?.phases ?? [])], items: [ctx.body.item] }));
             await checkCatalogue(next, known); await checkMoney(ctx, x.p, next, known); return { ok: true };
         }),
     ],

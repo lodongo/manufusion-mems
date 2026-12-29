@@ -51,10 +51,17 @@ export type AllowancePer = keyof typeof ALLOWANCE_PER;
 export interface Allowance { id: string; kind: AllowanceKind; name: string; per: AllowancePer; amount: number; qty: number; least: number; trades: string[]; shifts: string[] }
 export interface Limits { day: number; week: number; /** Hours of rest between two shifts. */ rest: number }
 export interface Crew { id: string; name: string; trade: string; shift: string; people: number; start: string; end: string; /** Contractor of this project. */ contractor: string; /** Scope that it works for. */ scope: string; /** Overtime planned on each working day. */ extra: number; /** Also works on rest days and on public holidays. */ rest: boolean; holidays: boolean; /** Share of the people expected on a normal day. */ present: number }
+/** A reason why people wait or do work again, with the part of the rate that is still paid. */
+export const STOP_WHO = { us: 'Our delay', supplier: "Supplier's own", nobody: 'Nobody, such as weather' } as const;
+export type StopWho = keyof typeof STOP_WHO;
+export interface StopReason { id: string; name: string; who: StopWho; pct: number }
+/** Minutes around a shift in which people can sign in and out: before its reporting time, after its start, and after its end. */
+export interface Gate { early: number; late: number; out: number }
 export interface LaborModel {
     start: string; end: string; week: WeekDayRule[]; special: SpecialDay[]; shifts: Shift[]; trigger: Trigger; /** Normal hours of a week, for a weekly trigger. */ weekHours: number; overtime: OvertimeType[];
     least: { hours: number; per: 'day' | 'week' }; limits: Limits; trades: Trade[]; allowances: Allowance[]; crews: Crew[]; /** Margin of the contractors and reserve, on labor and allowances. */ marginPct: number; reservePct: number;
-    /** Days back that a contractor can still enter. */ backDays: number;
+    /** Days back that a contractor can still ask for a correction. */ backDays: number;
+    stops: StopReason[]; /** Part of a usual day that a day of travel or mobilization pays. */ travelPct: number; gate: Gate;
 }
 const day = (kind: DayKind, hours: number, type = ''): WeekDayRule => ({ kind, hours, min: 0, type });
 export const DEFAULT_LABOR: LaborModel = {
@@ -62,6 +69,8 @@ export const DEFAULT_LABOR: LaborModel = {
     shifts: [{ id: 'S1', name: 'Day', start: '08:00', end: '17:00', breakMin: 60, reportMin: 15, reportPaid: false, graceMin: 10, minHours: 0, days: [1, 2, 3, 4, 5, 6] }],
     trigger: 'both', weekHours: 44, overtime: [{ code: 'OT1', name: 'Overtime', when: 'hours', after: 0, from: '', to: '', how: 'factor', value: 1.5 }, { code: 'REST', name: 'Rest day', when: 'day', after: 0, from: '', to: '', how: 'factor', value: 2 }, { code: 'HOL', name: 'Public holiday', when: 'day', after: 0, from: '', to: '', how: 'factor', value: 2 }],
     least: { hours: 0, per: 'day' }, limits: { day: 12, week: 60, rest: 11 }, trades: [], allowances: [], crews: [], marginPct: 0, reservePct: 0, backDays: 2,
+    stops: [{ id: 'R1', name: 'Waiting for us: material, drawing, permit', who: 'us', pct: 100 }, { id: 'R2', name: 'Weather', who: 'nobody', pct: 50 }, { id: 'R3', name: "Supplier's own delay", who: 'supplier', pct: 0 }, { id: 'R4', name: 'Rework of own mistakes', who: 'supplier', pct: 0 }],
+    travelPct: 100, gate: { early: 30, late: 60, out: 60 },
 };
 const ids = (v: unknown, known: string[]) => [...new Set((Array.isArray(v) ? v : []).map((x) => txt(x, 12)))].filter((x) => known.includes(x));
 const pick = <T extends object>(v: unknown, of: T, what: string): keyof T => { const k = String(v ?? ''); if (!Object.prototype.hasOwnProperty.call(of, k)) fail(`${what}.`); return k as keyof T; };
@@ -101,11 +110,12 @@ export function readLabor(raw: unknown): LaborModel {
         const people = Number(x.people); if (!Number.isInteger(people) || people < 1 || people > 5000) fail(`${at}: enter 1 to 5,000 people.`);
         return { id: uniq(txt(x.id, 6), at), name, trade, shift, people, start: a, end: b, contractor: txt(x.contractor, 60), scope: txt(x.scope, 20), extra: num(x.extra, `${at}, overtime a day`, 0, 16), rest: x.rest === true, holidays: x.holidays === true, present: x.present === undefined ? 100 : num(x.present, `${at}, people present`, 1, 100) };
     });
+    const gate = obj(o.gate ?? D.gate), stops = arr(o.stops ?? D.stops).slice(0, 30).map((x, i): StopReason => { const name = txt(x.name, 80); if (name.length < 3) fail(`Reason ${i + 1} for standby: enter a name.`); return { id: uniq(txt(x.id, 6) || `R${i + 1}`, name), name, who: pick(x.who, STOP_WHO, `${name}: choose who causes it`), pct: num(x.pct, `${name}, part of the rate`, 0, 100) }; });
     const least = obj(o.least ?? D.least), limits = obj(o.limits ?? D.limits), L = { day: num(limits.day, 'Longest working day', 1, 24), week: num(limits.week, 'Longest working week', 1, 168), rest: num(limits.rest, 'Rest between shifts', 0, 24) };
     if (L.week < L.day) fail('Limits: the hours of a week cannot be less than those of a day.');
     if (week.some((d) => d.hours > L.day)) fail(`Calendar: a day has more normal hours than the longest working day of ${L.day}.`);
     const trigger = pick(o.trigger ?? D.trigger, TRIGGER, 'Overtime: choose what starts it');
-    return { start, end, week, special, shifts, trigger, weekHours: num(o.weekHours ?? D.weekHours, 'Normal hours of a week', trigger === 'day' ? 0 : 1, 168), overtime, least: { hours: num(least.hours, 'Least hours paid', 0, least.per === 'week' ? 168 : 24), per: least.per === 'week' ? 'week' : 'day' }, limits: L, trades, allowances, crews, marginPct: num(o.marginPct, 'Contractor margin', 0, 100), reservePct: num(o.reservePct, 'Reserve', 0, 100), backDays: Math.round(num(o.backDays ?? D.backDays, 'Days back for attendance', 0, 31)) };
+    return { start, end, week, special, shifts, trigger, weekHours: num(o.weekHours ?? D.weekHours, 'Normal hours of a week', trigger === 'day' ? 0 : 1, 168), overtime, least: { hours: num(least.hours, 'Least hours paid', 0, least.per === 'week' ? 168 : 24), per: least.per === 'week' ? 'week' : 'day' }, limits: L, trades, allowances, crews, marginPct: num(o.marginPct, 'Contractor margin', 0, 100), reservePct: num(o.reservePct, 'Reserve', 0, 100), backDays: Math.round(num(o.backDays ?? D.backDays, 'Days back for corrections', 0, 31)), stops, travelPct: num(o.travelPct ?? D.travelPct, 'Pay of a travel day', 0, 200), gate: { early: Math.round(num(gate.early, 'Sign-in before the shift', 0, 240)), late: Math.round(num(gate.late, 'Sign-in after the start', 0, 480)), out: Math.round(num(gate.out, 'Sign-out after the end', 0, 480)) } };
 }
 /** What still stops a model from being approved. */
 export function laborGaps(m: LaborModel): string[] {
@@ -139,14 +149,16 @@ const clockOf = (n: number) => { const t = ((Math.round(n) % 1440) + 1440) % 144
 // ----- One person, day by day -----
 
 /** Work of one person on one day. A shift over midnight belongs to the day it starts. */
-export interface Worked { date: string; shift: string; start: string; end: string; breakMin: number; /** Real kilometres or trips, by allowance. */ qty?: Record<string, number> }
-export interface PaidDay { date: string; hours: number; normal: number; /** Hours by overtime type. */ over: Record<string, number>; /** Hours paid and not worked: least hours and paid holidays. */ idle: number; labor: number; overtime: number; allowances: Record<string, number>; extra: number; total: number; notes: string[] }
+export interface Worked { date: string; shift: string; start: string; end: string; breakMin: number; /** Real kilometres or trips, by allowance. */ qty?: Record<string, number>; /** Overtime hours that somebody approved. Missing: every hour counts, as in a plan. */ approved?: number; /** Hours of standby or rework in this shift, by reason. */ stops?: Array<{ id: string; hours: number }>; /** A day of travel or mobilization. */ travel?: boolean }
+export interface PaidDay { date: string; hours: number; normal: number; /** Hours by overtime type. */ over: Record<string, number>; /** Hours paid and not worked: least hours and paid holidays. */ idle: number; labor: number; overtime: number; allowances: Record<string, number>; extra: number; total: number; notes: string[]; /** Overtime worked without an approval: shown, not paid. */ unpaid?: number; /** Hours of standby and rework. */ stopped?: number }
 const span = (w: Worked): [number, number] => { const a = (Date.parse(`${w.date}T00:00:00Z`) / 60_000) + mins(w.start), n = mins(w.end) - mins(w.start); return [a, a + (n > 0 ? n : n + 1440)]; };
 /** Normal hours of a usual week. Weekly and monthly rates are divided by it. */
 export const usualWeek = (m: LaborModel) => (m.trigger !== 'day' && m.weekHours > 0 ? m.weekHours : m.week.reduce((s, d) => s + d.hours, 0));
 export const usualDay = (m: LaborModel) => Math.max(...m.week.map((d) => d.hours), 1);
 export const hourRate = (m: LaborModel, t: Trade) => (t.by === 'hour' ? t.rate : t.by === 'day' ? t.rate / usualDay(m) : t.by === 'week' ? t.rate / usualWeek(m) : t.rate / ((usualWeek(m) * 52) / 12));
 export const overRate = (m: LaborModel, t: Trade, code: string) => { const o = m.overtime.find((x) => x.code === code), n = hourRate(m, t); return !o ? n : t.over[code] || (o.how === 'factor' ? n * o.value : o.how === 'add' ? n + o.value : o.value); };
+/** Minutes of a shift that are normal on a day: none on a day of rest, fewer on a half day. */
+export function normalMinutes(m: LaborModel, s: Shift | undefined, i: DayInfo): number { if (!s || !works(i) || !(s.days.includes(weekDay(i.date)) || specialOf(m, i.date))) return 0; const whole = Math.round(shiftHours(s) * 60); return i.kind === 'half' ? Math.min(whole, i.hours * 60) : whole; }
 const inWindow = (t: number, a: number, b: number) => (a < b ? t >= a && t < b : t >= a || t < b);
 /** Nights in a row between two days of work that still count as away from home. */
 const AWAY = 4;
@@ -158,9 +170,13 @@ export function payDays(m: LaborModel, t: Trade, days: Worked[], within: { start
     const out: PaidDay[] = [], base = hourRate(m, t), list = [...days].sort((a, b) => span(a)[0] - span(b)[0]), dayUsed = new Map<string, number>(), overUsed = new Map<string, number>(), weekNormal = new Map<string, number>(), rows = new Map<string, PaidDay>();
     const tiers = m.overtime.filter((x) => x.when === 'hours').sort((a, b) => a.after - b.after), windows = m.overtime.filter((x) => x.when === 'window'), rate = new Map(m.overtime.map((x) => [x.code, overRate(m, t, x.code)]));
     const blank = (date: string): PaidDay => ({ date, hours: 0, normal: 0, over: {}, idle: 0, labor: 0, overtime: 0, allowances: {}, extra: 0, total: 0, notes: [] }), rowOf = (date: string) => { let x = rows.get(date); if (!x) { x = blank(date); rows.set(date, x); out.push(x); } return x; };
-    let lastEnd = -Infinity;
+    let lastEnd = -Infinity; const away = new Set<string>();
     for (const w of list) {
-        const info = dayInfo(m, w.date), row = rowOf(w.date), wk = mondayOf(w.date), [a0, b] = span(w), s = m.shifts.find((x) => x.id === w.shift), a = a0, len = b - a - w.breakMin; if (len <= 0) continue;
+        const info = dayInfo(m, w.date), row = rowOf(w.date), wk = mondayOf(w.date), s = m.shifts.find((x) => x.id === w.shift);
+        if (w.travel) { const h = (usualDay(m) * m.travelPct) / 100; row.idle += h; row.labor += h * base; row.notes.push('Travel or mobilization'); away.add(w.date); continue; }
+        const [a0, b0] = span(w), a = a0; let b = b0, len = b - a - w.breakMin; if (len <= 0) continue;
+        // Without an approval the day ends for pay where its normal hours end.
+        if (w.approved !== undefined) { const top = normalMinutes(m, s, info) + Math.round(w.approved * 60); if (len > top) { if (len - top > 15) row.unpaid = (row.unpaid ?? 0) + (len - top) / 60; if (len - top > 15) row.notes.push(`${r2((len - top) / 60)} hours of overtime not approved`); len = Math.max(0, top); b = a + len + w.breakMin; if (!len) continue; } }
         if (m.limits.rest > 0 && a - lastEnd < m.limits.rest * 60 && a - lastEnd >= 0) row.notes.push(`Less than ${m.limits.rest} hours of rest before this shift`); lastEnd = Math.max(lastEnd, b);
         // The break is taken in the middle of the shift.
         const half = Math.floor(len / 2), parts: Array<[number, number]> = w.breakMin > 0 ? [[a, a + half], [a + half + w.breakMin, b]] : [[a, b]];
@@ -179,6 +195,7 @@ export function payDays(m: LaborModel, t: Trade, days: Worked[], within: { start
         }
         if (s?.reportPaid && s.reportMin > 0) { row.idle += s.reportMin / 60; row.labor += (s.reportMin / 60) * base; }
         const least = Math.max(info.min, s?.minHours ?? 0, t.minHours, m.least.per === 'day' ? m.least.hours : 0); if (row.hours + 1e-9 < least) { const top = least - row.hours; row.idle += top; row.labor += top * base; row.notes.push(`Paid for the least of ${least} hours`); }
+        for (const x of w.stops ?? []) { const why = m.stops.find((y) => y.id === x.id), h = Math.min(x.hours, row.hours - (row.stopped ?? 0)); if (!why || !(h > 0)) continue; const cut = h * base * (1 - why.pct / 100), here = Math.min(cut, row.labor); row.labor -= here; row.overtime = Math.max(0, row.overtime - (cut - here)); row.stopped = (row.stopped ?? 0) + h; row.notes.push(`${r2(h)} hours: ${why.name}, paid ${why.pct}%`); }
         if (row.hours > m.limits.day + 1e-9) row.notes.push(`${r2(row.hours)} hours, more than ${m.limits.day} in a day`);
     }
     const weeks = new Map<string, PaidDay[]>(); for (const x of rows.values()) if (x.hours > 0) weeks.set(mondayOf(x.date), [...(weeks.get(mondayOf(x.date)) ?? []), x]);
@@ -189,7 +206,7 @@ export function payDays(m: LaborModel, t: Trade, days: Worked[], within: { start
         if (m.least.per === 'week' && m.least.hours > 0) { let all = 0, mine = 0; for (let i = 0; i < 7; i++) { const d = addDays(wk, i), n = m.week[weekDay(d)].hours; all += n; if (d >= within.start && d <= within.end) mine += n; } const least = all > 0 ? (m.least.hours * mine) / all : m.least.hours, paid = hours + [...rows.values()].filter((x) => mondayOf(x.date) === wk).reduce((s, x) => s + x.idle, 0); if (paid + 1e-9 < least) { last.idle += least - paid; last.labor += (least - paid) * base; last.notes.push(`Paid for the least of ${r2(least)} hours in the week`); } }
     }
     // Allowances: once for each day, night, week, month or person, whatever the number of shifts of the day.
-    const byDate = [...rows.values()].filter((x) => x.hours > 0).sort((x, y) => x.date.localeCompare(y.date)), shiftsOf = (d: string) => list.filter((w) => w.date === d);
+    const byDate = [...rows.values()].filter((x) => x.hours > 0 || away.has(x.date)).sort((x, y) => x.date.localeCompare(y.date)), shiftsOf = (d: string) => list.filter((w) => w.date === d);
     for (const al of m.allowances) {
         if (al.trades.length && !al.trades.includes(t.id)) continue; const seen = new Set<string>(), give = (x: PaidDay, n: number) => { if (n > 0) x.allowances[al.id] = (x.allowances[al.id] ?? 0) + n * al.amount; }; let before = '';
         for (const x of byDate) {
@@ -251,9 +268,9 @@ export function simulate(m: LaborModel, k: Knobs): LaborModel {
 
 // ----- Attendance -----
 
-export const PRESENCE = { present: 'Present', absent: 'Absent', sick: 'Sick', leave: 'Leave' } as const;
+export const PRESENCE = { present: 'Present', travel: 'Travel', absent: 'Absent', sick: 'Sick', leave: 'Leave' } as const;
 export type Presence = keyof typeof PRESENCE;
-export interface AttendanceRow { worker: string; name: string; trade: string; shift: string; scope: string; presence: Presence; start: string; end: string; breakMin: number; qty: Record<string, number>; note: string }
+export interface AttendanceRow { worker: string; name: string; trade: string; shift: string; scope: string; presence: Presence; start: string; end: string; breakMin: number; qty: Record<string, number>; note: string; approved?: number; stops?: Array<{ id: string; hours: number }> }
 export interface AllowedWorker { id: string; name: string; trade: string; shift: string; scope: string; from: string; to: string }
 /** Reads a day that a contractor sent. Only people allowed on site on that day can be on it. */
 export function readDay(raw: unknown, m: LaborModel, date: string, allowed: AllowedWorker[], sending: boolean): AttendanceRow[] {
@@ -278,7 +295,7 @@ export interface PaidRow extends PaidDay { contractor: string; worker: string; n
 /** Every day of attendance as money. A person with two days sheets, also of two contractors, is paid as one person. */
 export function actualCost(versions: Version[], sheets: DaySheet[], workers: Array<{ id: string; from: string; to: string; person: string }>): PaidRow[] {
     type Item = Worked & { row: AttendanceRow; sheet: DaySheet }; const groups = new Map<string, Item[]>(), out: PaidRow[] = [], last = sheets.map((s) => s.date).sort().pop() ?? '';
-    for (const s of sheets) for (const r of s.rows) { if (r.presence !== 'present' || !r.end) continue; const v = versionOn(versions, s.date); if (!v) continue; const w = workers.find((x) => x.id === r.worker), k = `${w?.person || r.worker}|${r.trade}|${v.rev}`; groups.set(k, [...(groups.get(k) ?? []), { date: s.date, shift: r.shift, start: r.start, end: r.end, breakMin: r.breakMin, qty: r.qty, row: r, sheet: s }]); }
+    for (const s of sheets) for (const r of s.rows) { const travel = r.presence === 'travel'; if (!travel && (r.presence !== 'present' || !r.end)) continue; const v = versionOn(versions, s.date); if (!v) continue; const w = workers.find((x) => x.id === r.worker), k = `${w?.person || r.worker}|${r.trade}|${v.rev}`; groups.set(k, [...(groups.get(k) ?? []), { date: s.date, shift: r.shift, start: r.start, end: r.end, breakMin: r.breakMin, qty: r.qty, row: r, sheet: s, travel, ...(r.approved !== undefined ? { approved: r.approved } : {}), ...(r.stops?.length ? { stops: r.stops } : {}) }]); }
     for (const [k, list] of groups) {
         const v = versions.find((x) => x.rev === Number(k.split('|').pop()))!, m = v.model, t = m.trades.find((x) => x.id === list[0].row.trade); if (!t) continue; const w = workers.find((x) => x.id === list[0].row.worker), names = Object.fromEntries(m.allowances.map((a) => [a.id, a.name])), overs = Object.fromEntries(m.overtime.map((x) => [x.code, x.name]));
         const start = [w?.from ?? '', v.from].sort().pop() || list[0].date, end = w?.to && w.to < last ? w.to : last;
@@ -288,3 +305,48 @@ export function actualCost(versions: Version[], sheets: DaySheet[], workers: Arr
 }
 /** Who a person is, whatever the spelling: the document number when there is one, else the name. */
 export const personKey = (name: string, badge: string) => (badge.replace(/[^\p{L}\p{N}]/gu, '') || name.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '')).toLowerCase();
+
+// ----- The plan of one labor line, and the terms of its supplier -----
+
+/** The overtime that the approved plan already holds for a day, so that nobody asks for it again. */
+export function plannedExtra(m: LaborModel, trade: string, shift: string, date: string): number {
+    const i = dayInfo(m, date), s = m.shifts.find((x) => x.id === shift), l = m.crews.filter((c) => c.trade === trade && c.shift === shift && comes(m, c, i)); if (!l.length || !s) return 0;
+    // A crew that is planned on a day of rest works its whole shift there.
+    return Math.max(...l.map((c) => (works(i) ? (i.kind === 'half' ? 0 : c.extra) : shiftHours(s) + c.extra)));
+}
+/** What a supplier is asked to price: the days, shifts and people, never our rates, amounts, margin or reserve. */
+export const askOf = (m: LaborModel): LaborModel => ({ ...m, trades: m.trades.map((t) => ({ ...t, rate: 0, over: {} })), allowances: m.allowances.map((a) => ({ ...a, amount: 0 })), marginPct: 0, reservePct: 0 });
+export interface LaborAnswer { trades: Array<{ id: string; by: string; rate: number; minHours: number }>; overtime: Array<{ code: string; how: string; value: number }>; allowances: Array<{ id: string; per: string; amount: number }>; crews: Array<{ id: string; people: number; start: string; end: string; extra: number }>; note: string }
+/** The terms of a supplier: what was asked, with its people, rates and amounts. An allowance without an amount is in its rates. */
+export function quotedModel(ask: LaborModel, raw: unknown): LaborModel {
+    const a = obj(raw), of = (k: string, id: string, by = 'id') => obj(arr(a[k]).find((x) => x[by] === id)), model = readLabor({ ...ask, marginPct: 0, reservePct: 0, overtime: ask.overtime.map((x) => { const y = of('overtime', x.code, 'code'); return { ...x, how: y.how ?? x.how, value: y.value ?? x.value }; }), trades: ask.trades.map((x) => { const y = of('trades', x.id); return { ...x, over: {}, by: y.by ?? x.by, rate: y.rate ?? 0, minHours: y.minHours ?? x.minHours }; }), allowances: ask.allowances.flatMap((x) => { const y = of('allowances', x.id); return Number(y.amount) > 0 ? [{ ...x, per: y.per ?? x.per, amount: y.amount }] : []; }), crews: ask.crews.map((x) => { const y = of('crews', x.id); return { ...x, people: y.people ?? x.people, start: y.start || x.start, end: y.end || x.end, extra: y.extra ?? x.extra }; }) });
+    for (const t of model.trades) if (model.crews.some((c) => c.trade === t.id) && !(t.rate > 0)) fail(`${t.name}: enter the rate.`);
+    return model;
+}
+export const answerOf = (m: LaborModel): LaborAnswer => ({ trades: m.trades.map(({ id, by, rate, minHours }) => ({ id, by, rate, minHours })), overtime: m.overtime.map(({ code, how, value }) => ({ code, how, value })), allowances: m.allowances.map(({ id, per, amount }) => ({ id, per, amount })), crews: m.crews.map(({ id, people, start, end, extra }) => ({ id, people, start, end, extra })), note: '' });
+
+// ----- The gate: time and place -----
+
+export interface Place { name: string; lat: number; lng: number; radius: number; tz: string }
+export function readPlace(raw: unknown): Place | null {
+    if (!raw || typeof raw !== 'object') return null; const o = obj(raw), name = txt(o.name, 80), lat = Number(o.lat), lng = Number(o.lng), radius = Math.round(Number(o.radius)), tz = txt(o.tz, 60);
+    if (name.length < 2) fail('Place: enter a name.'); if (o.lat === '' || o.lng === '' || o.lat === null || o.lng === null || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) fail('Place: enter its position.'); if (!(radius >= 50 && radius <= 1000)) fail('Place: the radius is 50 to 1,000 m.');
+    try { new Intl.DateTimeFormat('en', { timeZone: tz || 'x' }); } catch { fail('Place: choose its time zone.'); } return { name, lat, lng, radius, tz };
+}
+/** Metres between two points on the earth. */
+export function metresBetween(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number { const r = Math.PI / 180, x = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lng - a.lng) * r) / 2) ** 2; return 12_742_000 * Math.asin(Math.min(1, Math.sqrt(x))); }
+/** Empty when a phone is at the place. A position that is not exact is not accepted, and helps by 50 m at most. */
+export function placeGap(p: Place, at: { lat: number; lng: number; accuracy: number }): { why: string; metres: number } {
+    const metres = Math.round(metresBetween(p, at)); if (!(at.accuracy > 0) || at.accuracy > 200) return { why: 'The position of your phone is not exact enough. Go outside, wait a moment and try again.', metres };
+    return { why: metres > p.radius + Math.min(at.accuracy, 50) ? `You are about ${metres.toLocaleString('en-US')} m from ${p.name}.` : '', metres };
+}
+/** The date and the minute of the day at a place. */
+export function clockAt(tz: string, at: number): { date: string; min: number; time: string } { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(at)).map((x) => [x.type, x.value])); return { date: `${p.year}-${p.month}-${p.day}`, min: Number(p.hour) * 60 + Number(p.minute), time: `${p.hour}:${p.minute}` }; }
+export interface Window { date: string; from: number; to: number; /** Last minute to sign out. All are minutes from the start of `date`. */ out: number; start: string; end: string }
+/** When people of a shift sign in and out on a day. `approved`: overtime hours that somebody approved. */
+export function windowOf(m: LaborModel, shift: string, date: string, approved: number): Window | null {
+    const s = m.shifts.find((x) => x.id === shift); if (!s) return null; const normal = normalMinutes(m, s, dayInfo(m, date)); if (normal + approved * 60 <= 0) return null;
+    const start = mins(s.start), n = mins(s.end) - start, len = n > 0 ? n : n + 1440; return { date, from: start - s.reportMin - m.gate.early, to: start + Math.max(m.gate.late, s.graceMin), out: start + (normal > 0 ? len : 0) + Math.round(approved * 60) + (normal > 0 ? 0 : s.breakMin) + m.gate.out, start: s.start, end: clockOf(start + len) };
+}
+export const minuteOn = (date: string, c: { date: string; min: number }) => daysBetween(date, c.date) * 1440 + c.min;
+export const clockText = (n: number) => clockOf(n);
