@@ -6,6 +6,8 @@ import { Segmented, messageOf } from '../../components/screen';
 import Sheet from '../../components/Sheet';
 import { FOLLOW, STAGES, categoriesOf, entriesOf, entryOf, type Entry, type Stage } from '../../shared/projectItems';
 import { marksOf, type Plan } from '../../shared/projectPlan';
+import { estimated } from '../../shared/planGuess';
+import { usePast } from './Estimate';
 import { adopt, readyList, sizeOf } from '../../shared/planReady';
 import { How } from './Follow';
 import { plural, type Data } from './PhasePlan';
@@ -28,7 +30,7 @@ export default function AddMilestones({ d, p, scope, phase: near, category, onCl
     const cats = categoriesOf(lists.controls).filter((c) => c.attrs.stage).map((c) => ({ c, l: entriesOf(lists.controls, c.code).filter((e) => !e.attrs.check && near2(e) && (!find || `${c.name} ${e.name} ${e.description} ${(acts.get(e.code) ?? []).map((a) => a.name).join(' ')}`.toLowerCase().includes(find))) })).filter((x) => x.l.length || (!find && x.c.local));
     const take = (l: Entry[], on: boolean) => { const free = l.filter((e) => !there.has(e.code)); setMarks((s) => flip(s, free.map((e) => e.code), on)); setWork((s) => flip(s, free.flatMap((e) => (acts.get(e.code) ?? []).filter((a) => !a.attrs.work).map((a) => a.code)), on)); };
     const chosen = [...marks].filter((m) => !there.has(m)), more = [...there].filter((m) => !shut.has(m) && acts.get(m)?.some((a) => work.has(a.code) && !a.attrs.work && !has.has(`${m} ${a.code}`))), works = [...work].filter((w) => [...chosen, ...more].some((m) => acts.get(m)?.some((a) => a.code === w)));
-    const accept = () => { try { onDone(adopt(p, item, lists, { marks: [...chosen, ...more], without: [], phases: {}, size: p.smart?.size ?? sizeOf(d.size), exact: { work: [...works, ...chosen.flatMap((m) => (acts.get(m) ?? []).filter((a) => a.attrs.work).map((a) => a.code))], phase } }, d.today)); } catch (e) { setProblem(messageOf(e)); } };
+    const past = usePast(d.id), accept = () => { try { onDone(estimated(p, adopt(p, item, lists, { marks: [...chosen, ...more], without: [], phases: {}, size: p.smart?.size ?? sizeOf(d.size), exact: { work: [...works, ...chosen.flatMap((m) => (acts.get(m) ?? []).filter((a) => a.attrs.work).map((a) => a.code))], phase } }, d.today), lists, past)); } catch (e) { setProblem(messageOf(e)); } };
     const added = (kind: Kind, e: Entry[], into: string) => { setExtra((x) => ({ controls: [...x.controls, ...(kind === 'activity' ? [] : e)], activities: [...x.activities, ...(kind === 'activity' ? e : [])] })); const last = e[e.length - 1]; setOpen((s) => flip(s, kind === 'category' ? [last.code] : [into], true)); if (kind === 'milestone') setMarks((s) => flip(s, [last.code], true)); if (kind === 'activity') { setWork((s) => flip(s, [last.code], true)); setMarks((s) => flip(s, there.has(into) ? [] : [into], true)); } setOwn(null); };
     const Add = ({ kind, into, text }: { kind: Kind; into: string; text: string }) => <button type='button' onClick={() => setOwn({ kind, into })} className='flex min-h-11 items-center gap-2 pl-3 text-sm font-semibold text-brand'><Plus aria-hidden className='h-4 w-4' />{text}</button>;
     return <><Sheet title='Add milestones' onClose={onClose} footer={<div className='w-full space-y-2'>{problem && <Alert tone='error'>{problem}</Alert>}<Button className='w-full' disabled={(!chosen.length && !more.length) || !phase} onClick={accept}>Add {plural(chosen.length, 'milestone')}, {plural(works.length, 'activity', 'activities')}</Button></div>}>
