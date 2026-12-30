@@ -32,13 +32,23 @@ const r3 = (n: number) => Math.round(n * 1000) / 1000;
 const LOG = /^PRJ_\d{4}_\d{6}__E[a-z0-9]{8,40}$/;
 export const LOG_ID = LOG;
 export const proofPath = (orgId: string, id: string) => `organizations/${orgId}/prj_proofs/${id}`;
-export interface LogRow { id: string; name: string; /** Done with this entry. */ qty: number; /** The whole work. */ total: number; unit: string; /** Percent that was recorded before the first entry. */ had: number; phase: string }
+export interface LogRow { id: string; name: string; /** Done with this entry. */ qty: number; /** The whole work. */ total: number; unit: string; /** Percent that was recorded before the first entry. */ had: number; phase: string; /** The activity of the lists, and the days it was planned to take. */ code?: string; plan?: number }
 export interface Log { id: string; kind: ProofKey; status: 'waiting' | 'confirmed' | 'returned' | 'withdrawn' | 'reopened'; date: string; note: string; rows: LogRow[]; files: Array<{ id: string; name: string }>; by: string; byName: string; at: string; decidedByName: string; decidedAt: string; why: string }
 export function readLog(d: Doc): Log {
     const x = d.data, w = o(x.decided);
-    return { id: d.id, kind: str(x.kind) === 'doc' ? 'doc' : 'site', status: str(x.status) as Log['status'], date: str(x.date), note: str(x.note), rows: objs(x.rows).map((r) => ({ id: str(r.id), name: str(r.name), qty: Number(r.qty) || 0, total: Number(r.total) || 0, unit: str(r.unit), had: Number(r.had) || 0, phase: str(r.phase) })), files: objs(x.files).map((f) => ({ id: str(f.id), name: str(f.name) })), by: str(x.by), byName: str(x.byName), at: str(x.at), decidedByName: str(w.byName), decidedAt: str(w.at), why: str(w.note) };
+    return { id: d.id, kind: str(x.kind) === 'doc' ? 'doc' : 'site', status: str(x.status) as Log['status'], date: str(x.date), note: str(x.note), rows: objs(x.rows).map((r) => ({ id: str(r.id), name: str(r.name), qty: Number(r.qty) || 0, total: Number(r.total) || 0, unit: str(r.unit), had: Number(r.had) || 0, phase: str(r.phase), ...(str(r.code) ? { code: str(r.code), plan: Number(r.plan) || 0 } : {}) })), files: objs(x.files).map((f) => ({ id: str(f.id), name: str(f.name) })), by: str(x.by), byName: str(x.byName), at: str(x.at), decidedByName: str(w.byName), decidedAt: str(w.at), why: str(w.note) };
 }
 export const logsOf = async (orgId: string, project: string): Promise<Log[]> => (await of(orgId, 'prj_proofs', 'projectId', project)).map(readLog).sort((a, b) => b.at.localeCompare(a.at));
+
+/** What finished site work teaches: the days with a confirmed entry against the days that were planned, by activity of the lists. No project is named. */
+export function learned(logs: Array<Log & { project: string }>): Record<string, { ratio: number; n: number }> {
+    const jobs = new Map<string, { code: string; plan: number; total: number; done: number; had: number; days: Set<string> }>(), by = new Map<string, number[]>(), out: Record<string, { ratio: number; n: number }> = {};
+    for (const l of [...logs].sort((a, b) => a.at.localeCompare(b.at))) if (l.kind === 'site' && l.status === 'confirmed') for (const r of l.rows) if (r.code && r.plan) { const k = `${l.project}|${r.id}`, j = jobs.get(k) ?? { code: r.code, plan: r.plan, total: 0, done: 0, had: r.had, days: new Set<string>() }; j.total = r.total; j.done += r.qty; j.days.add(l.date); jobs.set(k, j); }
+    // Only whole jobs that were followed from their start.
+    for (const j of jobs.values()) if (!j.had && j.total > 0 && j.done >= j.total - 0.0005) by.set(j.code, [...(by.get(j.code) ?? []), j.days.size / j.plan]);
+    for (const [code, l] of by) { const s = l.sort((a, b) => a - b), m = s.length >> 1; out[code] = { ratio: Math.round((s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) * 100) / 100, n: s.length }; }
+    return out;
+}
 
 export interface Sum { kind: ProofKey; total: number; unit: string; done: number; waiting: number; had: number }
 /** Quantities by milestone or activity. The newest confirmed entry says how much the whole work is. */
@@ -74,6 +84,12 @@ const planLive = (x: Open) => { if (!x.written) throw new HttpError(409, 'Approv
 const say = (l: { rows: LogRow[]; kind: string }) => l.rows.map((r) => (l.kind === 'doc' ? r.name : `${r.name}: ${r.qty} of ${r.total} ${r.unit}`)).join('; ').slice(0, 500);
 
 export const prjProofRoutes = {
+    'POST /api/org/prj/plan/past': [
+        orgRoute('org.prj.plan.past', 'PRJ.idea', async (ctx) => {
+            await rateLimit('prj-plan-past', ctx.uid, 300, 3600); const x = await openPlan(ctx, ctx.body.id), test = isTest(x.p);
+            return { past: learned((await of(ctx.orgId, 'prj_proofs', 'status', 'confirmed')).filter((d) => isTest(d.data) === test).map((d) => ({ ...readLog(d), project: str(d.data.projectId) }))) };
+        }),
+    ],
     'POST /api/org/prj/proof/list': [
         orgRoute('org.prj.proof.list', 'PRJ.idea', async (ctx) => {
             const x = await openPlan(ctx, ctx.body.id), [logs, r] = await Promise.all([logsOf(ctx.orgId, x.doc.id), rolesOf(ctx, x)]), live = x.written && str(x.p.status) === 'active';
@@ -101,7 +117,7 @@ export const prjProofRoutes = {
                 if (had?.total && (Math.abs(had.total - total) > 0.0005 || had.unit !== unit) && note.length < 10) throw new HttpError(400, `${name}: the whole quantity was ${had.total} ${had.unit}. Say in the note why it changed.`);
                 if (had?.waiting && had.unit !== unit) throw new HttpError(409, `${name}: an entry in ${had.unit} still waits.`);
                 if (taken + qty > total + 0.0005) throw new HttpError(409, `${name}: ${r3(Math.max(0, total - taken))} ${unit} are left.`);
-                return { id, name, qty, total, unit, had: before, phase: m.phase };
+                return { id, name, qty, total, unit, had: before, phase: m.phase, ...(a?.code ? { code: a.code, plan: a.days ?? 0 } : {}) };
             });
             if (!files.length) throw new HttpError(400, kind === 'site' ? 'Add at least one photo.' : 'Attach the document.');
             const id = `${x.doc.id}__E${Date.now().toString(36)}${randomId(5)}`, named: Array<{ id: string; name: string }> = []; for (const f of files) named.push({ id: f, name: await fileFor(ctx, f, [id]) });

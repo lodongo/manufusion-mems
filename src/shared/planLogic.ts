@@ -63,7 +63,7 @@ export function linksOf(p: Plan): Links {
 
 export interface Span { start: string; end: string; /** The last day with its reserve: what follows starts after it. */ hold: string }
 export interface PhaseFit { id: string; name: string; start: string; end: string; /** The last day of its work. */ last: string; /** The last day work may use, so that the reserve stays free. */ limit: string; /** Days the work ends after that day. */ over: number; /** Days the work ends after the phase itself. */ late: number; /** Percent of the days up to the limit that the work takes. */ used: number; /** Days kept free at its end. */ reserve: number; free: number }
-export interface Laid { work: Map<string, Span>; marks: Map<string, Span>; phases: PhaseFit[]; finish: string }
+export interface Laid { work: Map<string, Span>; marks: Map<string, Span>; phases: PhaseFit[]; finish: string; /** The first day one milestone leaves free for another that waits for it. */ ties: Array<{ from: string; to: string; at: string }> }
 export interface How { /** Only the work of this phase moves. */ only?: string; /** Says where things really stand on this day, against the plan. */ today?: string; /** Without the reserve of risky activities. */ bare?: boolean }
 
 const full = (a: Activity) => a.parts.length > 0 && a.parts.every((q) => q.progress >= 100), begun = (a: Activity) => a.parts.some((q) => q.progress > 0);
@@ -84,17 +84,19 @@ export function lay(p: Plan, how: How = {}): Laid {
         const spare = !rule.risk || how.bare || today || full(a) || !a.risk ? 0 : Math.ceil((len * a.risk) / 100), h = spare ? (a.every ? e + spare : cal.add(e + 1, spare)) : e, x = { s, e, h };
         aEnd.set(a.id, x); work.set(a.id, { start: iso(s), end: iso(e), hold: iso(h) }); return x;
     };
+    /** Starts while part of the work before it is still open, and never ends before that work does. */
+    const partly = (b: { s: number; e: number; h: number }, a: Activity, floor: number) => { const len = Math.max(1, a.days || 1), waits = Math.max(0, ...a.after.filter((x) => aEnd.get(x) !== b).map((x) => (aEnd.get(x)?.h ?? -1) + 1)); let s = Math.max(b.s + Math.ceil(((b.e - b.s + 1) * (100 - (a.lap ?? 0))) / 100), floor + 1 > b.s ? Math.min(floor + 1, b.h + 1) : 0, waits, 1); for (let n = 0; n < 400 && s <= b.h && (a.every ? s + len - 1 : cal.add(s, len)) < b.e; n++) s++; return s; };
     /** The activities of one milestone, first to last. */
     const chain = (l: Activity[], from: number, keep: boolean): { s: number; e: number; h: number } | null => {
-        let prev: { s: number; e: number; h: number } | null = null, high = from - 1, out: { s: number; e: number; h: number } | null = null;
-        for (const a of l) { const waits = a.overlap ? 0 : Math.max(0, ...a.after.map((x) => (aEnd.get(x)?.h ?? -1) + 1)), x: { s: number; e: number; h: number } = put(a, a.overlap && prev ? (prev as { s: number }).s : Math.max(high + 1, waits), keep); prev = x; high = Math.max(high, x.h); out = out ? { s: Math.min(out.s, x.s), e: Math.max(out.e, x.e), h: Math.max(out.h, x.h) } : x; }
+        let prev: { s: number; e: number; h: number } | null = null, high = from - 1, floor = from - 1, out: { s: number; e: number; h: number } | null = null;
+        for (const a of l) { const waits = a.overlap ? 0 : Math.max(0, ...a.after.map((x) => (aEnd.get(x)?.h ?? -1) + 1)), part = !a.overlap && prev && a.lap ? partly(prev as { s: number; e: number; h: number }, a, floor) : 0, x: { s: number; e: number; h: number } = put(a, a.overlap && prev ? (prev as { s: number }).s : part || Math.max(high + 1, waits), keep); floor = a.overlap ? floor : high; prev = x; high = Math.max(high, x.h); out = out ? { s: Math.min(out.s, x.s), e: Math.max(out.e, x.e), h: Math.max(out.h, x.h) } : x; }
         return out;
     };
-    const byId = new Map(p.controls.map((k) => [k.id, k]));
+    const byId = new Map(p.controls.map((k) => [k.id, k])), ties: Laid['ties'] = [];
     const mark = (k: Control, x: { s: number; e: number; h: number }, counts: boolean) => { ends.set(k.id, x); marks.set(k.id, { start: iso(x.s), end: iso(x.e), hold: iso(x.h) }); if (counts) last.set(k.phase, Math.max(last.get(k.phase) ?? 0, x.e)); };
     for (const id of links.order) {
         const k = byId.get(id)!, f = phase.get(k.phase); if (!f?.start) continue; const keep = still(f), l = by.get(id) ?? [], lap = Math.max(0, Math.min(100, k.lap ?? 0)); let from = num(f.start), after = false;
-        for (const b of links.before.get(id) ?? []) { const x = ends.get(b.id); if (!x) continue; const free = lap > 0 && !b.hard, to = free ? (b.chain || !links.before.get(id)!.some((y) => y.chain) ? x.s + Math.ceil(((x.e - x.s + 1) * (100 - lap)) / 100) : lap >= 100 && links.stage.get(b.id) === links.stage.get(id) ? 0 : x.h + 1) : x.h + 1; if (to > from) from = to; if (doneMark(byId.get(b.id)!)) after = true; }
+        for (const b of links.before.get(id) ?? []) { const x = ends.get(b.id); if (!x) continue; const free = lap > 0 && !b.hard, to = free ? (b.chain || !links.before.get(id)!.some((y) => y.chain) ? x.s + Math.ceil(((x.e - x.s + 1) * (100 - lap)) / 100) : lap >= 100 && links.stage.get(b.id) === links.stage.get(id) ? 0 : x.h + 1) : x.h + 1; if (to > 0) ties.push({ from: b.id, to: id, at: iso(to) }); if (to > from) from = to; if (doneMark(byId.get(b.id)!)) after = true; }
         if (today && after && (links.before.get(id) ?? []).every((b) => doneMark(byId.get(b.id)!))) early.add(id);
         if (k.done && k.date) { const e = today ? num(k.done.at.slice(0, 10)) : num(k.date), x = chain(l, from, true); mark(k, { s: Math.min(x?.s ?? e, e), e, h: e }, true); continue; }
         const x = chain(l, from, keep), len = k.days ?? 0;
@@ -116,7 +118,7 @@ export function lay(p: Plan, how: How = {}): Laid {
         if (!f.start) return []; const s = num(f.start), e = f.end ? num(f.end) : last.get(f.id) ?? s, spare = Math.floor(((e - s + 1) * rule.phase) / 100) + (f.id === lastId && whole && stop ? Math.max(0, Math.floor(((num(stop) - num(whole) + 1) * rule.end) / 100) - Math.max(0, num(stop) - e)) : 0), limit = Math.max(s, e - spare), l = last.get(f.id) ?? s - 1;
         return [{ id: f.id, name: f.name, start: f.start, end: iso(e), last: iso(Math.max(l, s)), limit: iso(limit), over: Math.max(0, l - limit), late: Math.max(0, l - e), used: Math.max(0, Math.round(((l - s + 1) / Math.max(1, limit - s + 1)) * 100)), reserve: spare, free: Math.max(0, e - Math.max(l, s - 1)) }];
     }).sort((a, b) => a.start.localeCompare(b.start));
-    return { work, marks, phases, finish: phases.map((f) => f.last).sort().pop() ?? '' };
+    return { work, marks, phases, finish: phases.map((f) => f.last).sort().pop() ?? '', ties };
 }
 /** The plan with the dates of its logic. Phases keep their start and end; what does not fit is said, never hidden. */
 export function logicDates(p: Plan, only = ''): Plan {

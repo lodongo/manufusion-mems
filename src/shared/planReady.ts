@@ -35,7 +35,7 @@ export function readyList(p: Plan, i: PlanItem, lists: PickLists, size: Size, pr
     }
     return [...groups].sort((a, b) => stageRank(a[0]) - stageRank(b[0])).map(([stage, marks]) => ({ stage, name: STAGES[stage], marks: marks.sort((a, b) => a.seq - b.seq || a.code.localeCompare(b.code)) }));
 }
-export interface Choice { /** Milestones to take. */ marks: string[]; /** Activities left out. */ without: string[]; /** The phase of each stage. */ phases: Partial<Record<Stage, string>>; size: Size; /** Chosen from the whole list: exactly these activities, in this phase. The ready list keeps waiting. */ exact?: { work: string[]; phase: string } }
+export interface Choice { /** Milestones to take. */ marks: string[]; /** Activities left out. */ without: string[]; /** The phase of each stage. */ phases: Partial<Record<Stage, string>>; size: Size; /** Chosen from the whole list: exactly these activities, in this phase. The ready list keeps waiting. */ exact?: { work: string[]; phase: string }; /** Only to estimate: with the work that a confirmed scope brings later, and without a limit. */ draft?: boolean }
 
 /** The phase each stage would go to: where the scope already has that stage, or the nearest one before it. */
 export function stagePhases(p: Plan, i: PlanItem): Record<Stage, string> {
@@ -74,13 +74,15 @@ export function adopt(plan: Plan, id: string, lists: PickLists, choice: Choice, 
     for (const k of taken) for (const e of by.get(k.code) ?? []) {
         if (choice.exact ? !choice.exact.work.includes(e.code) : !all.get(k.code)?.work.some((w) => w.code === e.code) || choice.without.includes(e.code)) continue; const x = e.attrs, extra = { overlap: x.side === '1', ...(x.every === '1' ? { every: true } : {}), ...(x.fixed === '1' ? { fixed: true } : {}), ...(Number(x.risk) ? { risk: Number(x.risk) } : {}) }, seq = Number(x.seq) || 0;
         if (x.work) {
-            const old = acts.find((a) => a.auto === `${id}:${x.work}` || (a.auto?.startsWith(`${id}:${x.work}:`) && a.parts[0]?.phase === k.phase)); if (!old || old.parts.some((q) => q.progress > 0) || p.controls.find((c) => c.id === old.milestone)?.done) continue;
+            const old = acts.find((a) => a.auto === `${id}:${x.work}` || (a.auto?.startsWith(`${id}:${x.work}:`) && a.parts[0]?.phase === k.phase)); if (!old && choice.draft && !k.done) { const a: Activity = { id: `T-${String(++tn).padStart(3, '0')}`, milestone: '', code: e.code, name: e.name, note: '', owner: null, after: [], parts: [], days: Number(x.days) || 1, ...extra }; acts = [...acts, mapTo(p, a, k.id)]; pos.set(a.id, seq); continue; }
+            if (!old || old.parts.some((q) => q.progress > 0) || p.controls.find((c) => c.id === old.milestone)?.done) continue;
             acts = acts.map((a) => (a === old ? { ...mapTo(p, a, k.id), ...extra, code: e.code, after: [] } : a)); pos.set(old.id, seq); continue;
         }
         const old = acts.find((a) => a.milestone === k.id && a.code === e.code); if (old) { pos.set(old.id, seq); continue; } if (k.done) continue;
         const a: Activity = { id: `T-${String(++tn).padStart(3, '0')}`, milestone: '', code: e.code, name: e.name, note: '', owner: null, after: [], parts: [], days: Number(x.days) || 1, ...extra }; acts = [...acts, mapTo(p, a, k.id)]; pos.set(a.id, seq);
     }
     for (const k of taken) { const at = acts.flatMap((a, n) => (a.milestone === k.id ? [n] : [])), l = at.map((n) => acts[n]).sort((x, y) => (pos.get(x.id) ?? 1e6) - (pos.get(y.id) ?? 1e6)), next = [...acts]; at.forEach((n, j) => { next[n] = l[j]; }); acts = next; }
+    if (choice.draft) return { ...p, activities: acts };
     if (acts.length > MAX.activities || p.controls.length > MAX.controls) throw new Error(`The plan would have ${acts.length} activities and ${p.controls.length} milestones. It holds ${MAX.activities} and ${MAX.controls}. Take the short list, or leave some out.`);
     const next = rollUp(logicDates({ ...p, activities: acts, items: p.items.map((x) => (x.id === id ? { ...x, ...(choice.exact ? {} : { adopted: today }), ...(own.length || !out.length ? {} : { shares: firstShares(sorted) }) } : x)) }));
     if (sizeOfPlan(next) > ROOM) throw new Error('With this list the plan becomes too large to keep. Take the short list, or leave some out.');
