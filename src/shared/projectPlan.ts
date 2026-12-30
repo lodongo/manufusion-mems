@@ -395,33 +395,36 @@ export function settlePlan(lists: Lists, p: Plan, had: Plan, previousDraft?: Pla
 // ----- Checks -----
 
 /** Everything that must be right before a plan is sent. */
-export function planGaps(p: Plan, x: { startMonth: number }): string[] {
-    const fit = p.smart ? lay(p) : null, out: string[] = [], name = (id: string) => p.phases.find((f) => f.id === id)?.name || 'phase', inside = (a: string, b: string, f: Phase) => a >= f.start && b <= f.end && b >= a;
-    if (!p.phases.length) out.push('Add at least one phase');
-    if (!(planTotal(p) > 0)) out.push('Add the scopes with their cost, shared over their milestones');
-    if (p.check?.length) out.push(`Check ${p.check.length === 1 ? 'one item' : `${p.check.length} items`} that moved to the new structure`);
+/** Something still missing, and the exact place where it is put right. */
+export interface Gap { text: string; at: 'newPhase' | 'scopes' | 'checks' | 'phase' | 'phasePage' | 'time' | 'mark' | 'activity' | 'scope' | 'scopeMarks' | 'scopePhases' | 'approve'; id: string; /** The field on that page. */ spot?: 'owner' | 'share' }
+export function planGapList(p: Plan): Gap[] {
+    const fit = p.smart ? lay(p) : null, out: Gap[] = [], name = (id: string) => p.phases.find((f) => f.id === id)?.name || 'phase', inside = (a: string, b: string, f: Phase) => a >= f.start && b <= f.end && b >= a;
+    if (!p.phases.length) out.push({ text: 'Add at least one phase', at: 'newPhase', id: '' });
+    if (!(planTotal(p) > 0)) out.push({ text: 'Add the scopes with their cost, shared over their milestones', at: 'scopes', id: '' });
+    if (p.check?.length) out.push({ text: `Check ${p.check.length === 1 ? 'one item' : `${p.check.length} items`} that moved to the new structure`, at: 'checks', id: '' });
     for (const f of p.phases) {
-        const at = f.name || 'A phase';
-        if (f.name.length < 3) out.push(`${at}: a name`);
-        if (!f.start || !f.end || f.end < f.start) out.push(`${at}: a start and a later end`);
-        if (p.workSetup?.start && p.workSetup.end && (f.start < p.workSetup.start || f.end > p.workSetup.end)) out.push(`${at}: dates within the project start and stop`);
-        if (!f.owner) out.push(`${at}: the person responsible`);
+        const at = f.name || 'A phase', say = (text: string, spot?: Gap['spot']) => { out.push({ text: `${at}: ${text}`, at: 'phase', id: f.id, ...(spot ? { spot } : {}) }); };
+        if (f.name.length < 3) say('a name');
+        if (!f.start || !f.end || f.end < f.start) say('a start and a later end');
+        if (p.workSetup?.start && p.workSetup.end && (f.start < p.workSetup.start || f.end > p.workSetup.end)) say('dates within the project start and stop');
+        if (!f.owner) say('the person responsible', 'owner');
         const money = phaseMoney(p, f.id), typed = f.yearsTyped ? sum(Object.values(f.years)) : money;
-        if (!same(typed, money)) out.push(`${at}: the years add up to ${fmt(typed)} and the phase has ${fmt(money)}`);
-        if (!p.controls.some((k) => k.phase === f.id)) out.push(`${at}: at least one milestone or check`);
-        if (p.smart) { const x = fit!.phases.find((y) => y.id === f.id); if (x && x.late > 0 && f.status !== 'closed') out.push(`${at}: its work ends ${x.late === 1 ? 'one day' : `${x.late} days`} after the phase. Choose in Optimize plan how it fits`); } else for (const k of p.controls.filter((y) => y.phase === f.id && y.date && !(y.date >= f.start && y.date <= f.end))) out.push(`${k.name}: a date inside ${at}`);
+        if (!same(typed, money)) say(`the years add up to ${fmt(typed)} and the phase has ${fmt(money)}`);
+        if (!p.controls.some((k) => k.phase === f.id)) out.push({ text: `${at}: at least one milestone or check`, at: 'phasePage', id: f.id });
+        if (p.smart) { const x = fit!.phases.find((y) => y.id === f.id); if (x && x.late > 0 && f.status !== 'closed') out.push({ text: `${at}: its work ends ${x.late === 1 ? 'one day' : `${x.late} days`} after the phase. Choose how it fits`, at: 'time', id: f.id }); } else for (const k of p.controls.filter((y) => y.phase === f.id && y.date && !(y.date >= f.start && y.date <= f.end))) out.push({ text: `${k.name}: a date inside ${at}`, at: 'mark', id: k.id });
     }
     for (const a of p.activities) {
-        if (a.name.length < 3) out.push('A name for every activity');
+        if (a.name.length < 3) out.push({ text: `${a.id}: a name`, at: 'activity', id: a.id });
         const k = p.controls.find((y) => y.id === a.milestone);
         if (!k && !a.parts.length) continue;
-        if (!p.smart) for (const q of a.parts) { const f = p.phases.find((y) => y.id === q.phase)!; if (!(q.start && q.end && inside(q.start, q.end, f))) out.push(`${a.name}: dates inside ${name(q.phase)}`); }
-        if (!k || !a.parts.some((q) => q.phase === k.phase)) out.push(`${a.name}: a milestone of its phase`);
-        for (const b of a.after) { const y = p.activities.find((z) => z.id === b), end = y?.parts.map((q) => q.end).sort().pop() ?? '', start = a.parts.map((q) => q.start).sort()[0] ?? ''; if (!p.smart && !a.overlap && end && start && start <= end) out.push(`${a.name} starts before ${y!.name} ends`); }
+        if (!p.smart) for (const q of a.parts) { const f = p.phases.find((y) => y.id === q.phase)!; if (!(q.start && q.end && inside(q.start, q.end, f))) out.push({ text: `${a.name}: dates inside ${name(q.phase)}`, at: 'activity', id: a.id }); }
+        if (!k || !a.parts.some((q) => q.phase === k.phase)) out.push({ text: `${a.name}: a milestone of its phase`, at: 'activity', id: a.id });
+        for (const b of a.after) { const y = p.activities.find((z) => z.id === b), end = y?.parts.map((q) => q.end).sort().pop() ?? '', start = a.parts.map((q) => q.start).sort()[0] ?? ''; if (!p.smart && !a.overlap && end && start && start <= end) out.push({ text: `${a.name} starts before ${y!.name} ends`, at: 'activity', id: a.id }); }
     }
-    for (const i of p.items) { if (i.off) continue; if (i.name.length < 3) out.push('A name for every scope'); if (itemMoney(i) > 0) { if (!i.owner) out.push(`${i.name}: the person responsible`); const at = `${i.name}:`; if (!i.phases?.length) out.push(`${at} at least one phase`); if (!p.controls.some((k) => k.scope === i.id)) out.push(`${at} at least one milestone`); else for (const l of lineAmounts(i)) if (l.amount > 0 && !same(rowTotal(shareRow(i, l.id)), 100)) { out.push(`${at} share ${l.id === '*' ? 'its cost' : l.name} over the milestones, 100% in all (now ${fmt(rowTotal(shareRow(i, l.id)))}%)`); } } if (i.scope?.estimate === 'detailed') { for (const l of i.scope.lines.filter((l) => l.kind === 'labor' && !laborTarget(l, i.scope!.lines))) out.push(`${i.name}: attach ${l.name || 'labor'} to a requirement`); if ((i.scope.taxes ?? []).some((t) => !t.name || !(t.value > 0))) out.push(`${i.name}: complete the tax estimates`); if (scopeBreakdown(i.scope).taxes > 0 && !(scopeBreakdown(i.scope).subtotal > 0)) out.push(`${i.name}: add a cost before estimating taxes`); } }
-    void x; return Array.from(new Set(out));
+    for (const i of p.items) { if (i.off) continue; const cost = (text: string) => { out.push({ text, at: 'scope', id: i.id }); }, marks = (text: string, spot?: Gap['spot']) => { out.push({ text, at: 'scopeMarks', id: i.id, ...(spot ? { spot } : {}) }); }; if (i.name.length < 3) cost(`${i.id}: a name for the scope`); if (itemMoney(i) > 0) { if (!i.owner) marks(`${i.name}: the person responsible`, 'owner'); const at = `${i.name}:`; if (!i.phases?.length) out.push({ text: `${at} at least one phase`, at: 'scopePhases', id: i.id }); if (!p.controls.some((k) => k.scope === i.id)) marks(`${at} at least one milestone`); else for (const l of lineAmounts(i)) if (l.amount > 0 && !same(rowTotal(shareRow(i, l.id)), 100)) { marks(`${at} share ${l.id === '*' ? 'its cost' : l.name} over the milestones, 100% in all (now ${fmt(rowTotal(shareRow(i, l.id)))}%)`, 'share'); } } if (i.scope?.estimate === 'detailed') { for (const l of i.scope.lines.filter((l) => l.kind === 'labor' && !laborTarget(l, i.scope!.lines))) cost(`${i.name}: attach ${l.name || 'labor'} to a requirement`); if ((i.scope.taxes ?? []).some((t) => !t.name || !(t.value > 0))) cost(`${i.name}: complete the tax estimates`); if (scopeBreakdown(i.scope).taxes > 0 && !(scopeBreakdown(i.scope).subtotal > 0)) cost(`${i.name}: add a cost before estimating taxes`); } }
+    return [...new Map(out.map((g) => [g.text, g])).values()];
 }
+export const planGaps = (p: Plan, _x?: { startMonth: number }): string[] => { void _x; return planGapList(p).map((g) => g.text); };
 /** Allowed, but worth knowing. */
 export function planNotes(p: Plan): string[] {
     const out: string[] = [], l = p.phases.filter((f) => f.start && f.end);

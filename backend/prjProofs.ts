@@ -83,11 +83,13 @@ async function put(ctx: OrgContext, x: Open, id: string, prior: Doc | null, patc
 const planLive = (x: Open) => { if (!x.written) throw new HttpError(409, 'Approve the plan of phases first.'); if (str(x.p.status) !== 'active') throw new HttpError(409, 'The project is not active.'); };
 const say = (l: { rows: LogRow[]; kind: string }) => l.rows.map((r) => (l.kind === 'doc' ? r.name : `${r.name}: ${r.qty} of ${r.total} ${r.unit}`)).join('; ').slice(0, 500);
 
+/** How long finished work of this organization really took. */
+export const pastOf = async (orgId: string, test: boolean) => learned((await of(orgId, 'prj_proofs', 'status', 'confirmed')).filter((d) => isTest(d.data) === test).map((d) => ({ ...readLog(d), project: str(d.data.projectId) })));
 export const prjProofRoutes = {
     'POST /api/org/prj/plan/past': [
         orgRoute('org.prj.plan.past', 'PRJ.idea', async (ctx) => {
-            await rateLimit('prj-plan-past', ctx.uid, 300, 3600); const x = await openPlan(ctx, ctx.body.id), test = isTest(x.p);
-            return { past: learned((await of(ctx.orgId, 'prj_proofs', 'status', 'confirmed')).filter((d) => isTest(d.data) === test).map((d) => ({ ...readLog(d), project: str(d.data.projectId) }))) };
+            await rateLimit('prj-plan-past', ctx.uid, 300, 3600); const x = await openPlan(ctx, ctx.body.id);
+            return { past: await pastOf(ctx.orgId, isTest(x.p)) };
         }),
     ],
     'POST /api/org/prj/proof/list': [

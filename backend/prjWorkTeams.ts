@@ -5,6 +5,7 @@ import { audit } from './audit';
 import { nameOfUser, reason } from './prjIdeas';
 import { entriesOf, entryActions, newAction, projectBudget, rights } from './prj';
 import { planNow, type PlanNow } from './prjLaborPlan';
+import { scopeDocs, statusOf } from './prjScopes';
 import { closureOf, progressOf, type LogRow, type PersonAction, type PersonActivity } from '../src/shared/laborPeople';
 import { linkOf, newToken, publicBase, same, sha } from './supplierAccess';
 import { all, at, barred, buyer, contractAt, endLink, line, manAt, linesNow, manOf, may, of, open, placeOf, put, setupOf, today, unitOf, versionsOf, type Man, type Open } from './prjWork';
@@ -85,6 +86,19 @@ export const prjWorkTeamRoutes = {
                 actions: own.map((e) => ({ ...plain(e), owner: team.get(str(e.data.owner)) || str(e.data.ownerName) || 'Someone of the organization', evidence: str(e.data.evidence), description: str(e.data.description), can: entryActions(ctx, x.p, e, rt).actions.filter((a) => a.key).map((a) => ({ key: a.key, label: a.label, override: a.override })) })).sort((a, b) => a.due.localeCompare(b.due)),
                 man: { ...man, title: titleOf(man, m), ownTitle: man.title }, contract: c.id, company: str(c.data.name), buyer: buyer(ctx.org), project: str(x.p.name), lineName: str(c.data.lineName), number: passNo(c, man), trade: m?.trades.find((t) => t.id === man.trade)?.name ?? '', shift: m?.shifts.find((s) => s.id === man.shift)?.name ?? '', seat: m ? seatsOf(m).find((s) => s.id === man.seat)?.name ?? '' : '', picture: str(face?.data.data), papers: setup.papers, today: date, rights: x.rt, currency: str(c.data.currency), ...standing(man, setup.papers, c.data, date), ...stateOf(day, man, m, date), calendar: cal, money, model: money ? one : null,
                 pass: str(pass.token) ? { url: `${publicBase()}#/badge/${str(pass.token)}`, token: str(pass.token), no: n(pass.no), at: str(pass.at), byName: str(pass.byName), reason: str(pass.reason), scans: objs(pass.scans).slice(-20).reverse().map((s) => ({ at: str(s.at), name: str(s.name), ok: s.ok === true })) } : null, history: objs(doc.data.history).slice(-30).reverse().map((h) => ({ at: str(h.at), byName: str(h.byName), action: str(h.action), note: str(h.note) })),
+            };
+        }),
+    ],
+    // A planned place before anybody has it: its days, its money, the work it falls on, and what is needed until it has a name.
+    'POST /api/org/prj/work/seat': [
+        orgRoute('org.prj.work.seat', 'PRJ.view', async (ctx) => {
+            const x = await open(ctx, ctx.body.id); sees(x); const c = str(ctx.body.contract) ? await contractAt(ctx, x, ctx.body.contract) : null, now = await planNow(ctx.orgId, x.doc), l = linesNow(x.doc.id, now).find((y) => (c ? y.scope === str(c.data.scope) && y.line === str(c.data.line) : y.scope === str(ctx.body.scope) && y.line === str(ctx.body.line))), versions: Version[] = c ? await versionsOf(ctx.orgId, c.id) : l ? [{ rev: 1, from: l.model.start, model: l.model }] : [], date = today(), m = versionOn(versions, date)?.model, seat = m ? seatsOf(m).find((s) => s.id === str(ctx.body.seat)) : undefined; if (!m || !seat) throw new HttpError(404, 'This place is not planned any more. Reload the page.');
+            const [set, scopes] = await Promise.all([getDoc(at(ctx.orgId, 'prj_labor', x.doc.id)), scopeDocs(ctx.orgId, x.doc.id)]), to = c ? str(c.data.to) : '', scope = c ? str(c.data.scope) : str(ctx.body.scope), man = manOf({ id: '', updateTime: '', data: { workerId: '', trade: seat.trade, shift: seat.shift, stay: seat.stay, seat: seat.id, from: seat.start, to: seat.end } as Fields }), one = onePerson(m, man, to), shift = m.shifts.find((s) => s.id === seat.shift), live = !!l && l.state !== 'draft', sure = !!l && (!!c || statusOf(scopes, l.item, live ? l.item : undefined, now.approved?.rev) === 'confirmed');
+            return {
+                seat, man: { ...man, name: seat.name, title: seat.tradeName }, contract: c?.id ?? '', company: c ? str(c.data.name) : '', project: str(x.p.name), lineName: c ? str(c.data.lineName) : l?.name ?? '', scope, scopeName: l?.scopeName ?? '', trade: seat.tradeName, shift: shift ? `${shift.name}, ${shift.start} to ${shift.end}` : '', papers: setupOf(set?.data, x.p).papers, today: date, rights: x.rt, currency: str(c?.data.currency) || str(x.p.currency), state: 'none',
+                calendar: calendarOf(versions, man, to, [], '0000-00-00'), money: x.rt.money ? moneyOf([], versions, man, to, date) : null, model: x.rt.money ? one : null,
+                activities: activitiesOf(now).filter((a) => a.scopeId === scope && (!a.end || a.end >= seat.start) && (!a.start || !seat.end || a.start <= seat.end)).slice(0, 300),
+                steps: [{ key: 'scope', text: 'The project manager and the sponsor confirm the scope', done: sure }, { key: 'plan', text: 'The phase plan with this labor is approved', done: live }, { key: 'contract', text: 'The contractor starts on this labor line', done: !!c && str(c.data.status) === 'active' }, { key: 'name', text: 'The place gets a name', done: false }],
             };
         }),
     ],

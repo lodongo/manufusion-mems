@@ -69,3 +69,8 @@ test('an item split by percentage pays each phase its part, to the cent', async 
     assert.deepEqual(out.map((x) => [x.phase, x.amount]), [['F1', 33.33], ['F2', 66.68]]);
     assert.deepEqual(sharesOf({ ...item, alloc: 'line' }, { wbs: '2', phase: 'F2' }), [{ wbs: '2', phase: 'F2', pct: 100 }]);
 });
+
+test('what is missing names the place where it is put right', async () => {
+    const { planGapList } = await import('../../src/shared/projectPlan.ts'), p = scoped(); p.phases[0].owner = null; for (const i of p.items) i.owner = null; const l = planGapList(p);
+    assert.deepEqual(l.map((g) => g.text), planGaps(p, { startMonth: 1 })); assert.deepEqual(l.filter((g) => g.at === 'phase' && g.spot === 'owner').map((g) => g.id).includes('F1'), true); assert.ok(l.some((g) => g.at === 'scopeMarks' && g.spot === 'owner' && p.items.some((i) => i.id === g.id)));
+});
