@@ -95,6 +95,8 @@ export function scopeBreakdown(s: ScopeDetails) {
     const subtotal = money(sums.material + sums.asset + sums.service + sums.labor), taxes = money((s.taxes ?? []).reduce((sum, t) => sum + scopeTaxMoney(t, subtotal), 0) + s.lines.reduce((sum, l) => sum + lineTaxMoney(l, s.lines), 0));
     return { ...sums, subtotal, taxes, total: money(subtotal + taxes) };
 }
+/** Labor of a scope with its taxes. */
+export const scopeLabor = (s: ScopeDetails) => money(s.lines.filter((l) => l.kind === 'labor').reduce((n, l) => n + lineTotal(l, s.lines), 0));
 export const scopeTotal = (s: ScopeDetails) => scopeBreakdown(s).total;
 /** What a labor line is for, with the part of its cost each one takes. */
 export const laborShares = (l: ScopeLine): LaborShare[] => (l.kind !== 'labor' ? [] : l.serves ?? (l.parentId ? [{ id: l.parentId, pct: 100 }] : []));

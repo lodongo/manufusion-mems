@@ -21,6 +21,7 @@ import SupplierQuotePage from './apply/SupplierQuotePage';
 import SupplierDeskPage from './apply/SupplierDeskPage';
 import SupplierPortal from './apply/SupplierPortal';
 import WorkPage from './apply/WorkPage';
+import BadgePage from './apply/BadgePage';
 import CopyCheckPage from './apply/CopyCheckPage';
 import TendersPage from './apply/TendersPage';
 import OrgHomePage from './org/OrgHomePage';
@@ -244,6 +245,8 @@ function App() {
         if (/^supplier-portal\/[a-z0-9]{20}$/.test(route)) return <SupplierPortal key={route} portal={route.slice('supplier-portal/'.length)} />;
         // A supplier registers its people, and a specialist signs in on site with a phone.
         if (/^work\/[A-Za-z0-9_-]{43}$/.test(route)) return <WorkPage key={route} token={route.slice('work/'.length)} />;
+        // The QR code of an access badge; the gate code decides what is shown.
+        if (/^badge\/[A-Za-z0-9_-]{43}$/.test(route)) return <BadgePage key={route} token={route.slice('badge/'.length)} />;
         if (/^supplier\/[A-Za-z0-9_-]{43}$/.test(route)) return <SupplierDeskPage token={route.slice('supplier/'.length)} />;
         // Tenders and their results, open to everyone.
         if (/^tenders\/[a-z0-9]{20}(\/TND_\d{8})?$/.test(route)) return <TendersPage path={route.slice('tenders/'.length)} />;

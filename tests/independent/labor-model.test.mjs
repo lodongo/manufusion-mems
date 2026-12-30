@@ -49,3 +49,15 @@ test('overtime and least hours have one place, and what a supplier agreed is nev
     assert.deepEqual(one({ ...had, trades: [{ ...trade, over: { OT1: 950 }, minHours: 5 }] }, had), [{}, 0]);
     assert.deepEqual(one({ ...had, trades: [{ ...trade, over: {}, minHours: 0 }] }, had), [{}, 0]);
 });
+
+test('residents and non-residents get their own allowances, and days follow the calendar', async () => {
+    const { daysOf, excess, mostExtra, onePerson, seatsOf, withDays } = await import('../../src/shared/laborModel.ts');
+    const m = base({ allowances: [{ id: 'A1', kind: 'hotel', per: 'day', amount: 50, who: 'visitor' }, { id: 'A2', kind: 'mileage', per: 'day', amount: 10, who: 'resident' }], crews: [crew({ people: 3, hosted: [2, 9] }), crew({ id: 'C2', people: 1 })] }), days = daysOf(m, m.crews[0]);
+    assert.deepEqual(m.crews[0].hosted, [2], 'a number that does not exist is dropped'); assert.deepEqual(seatsOf(m).map((s) => [s.id, s.name, s.stay]), [['C1-1', 'Welder 1', 'resident'], ['C1-2', 'Welder 2', 'visitor'], ['C1-3', 'Welder 3', 'resident'], ['C2-1', 'Welder 4', 'resident']]);
+    assert.deepEqual(estimate({ ...m, crews: [m.crews[0]] }).sum.allowances, { A1: 50 * days.length, A2: 2 * 10 * days.length });
+    assert.deepEqual(payDays(m, T(m), [w('2027-01-04', '08:00', '17:00', 60, { stay: 'visitor' })], all)[0].allowances, { A1: 50 }); assert.deepEqual(payDays(m, T(m), [w('2027-01-04')], all)[0].allowances, {});
+    const c = withDays(m, m.crews[1], ['2027-01-05', '2027-01-10', '2027-01-07', '2027-03-01']); assert.deepEqual([c.start, c.end, c.on, c.off, daysOf(m, c)], ['2027-01-05', '2027-01-10', ['2027-01-10'], ['2027-01-06', '2027-01-08', '2027-01-09'], ['2027-01-05', '2027-01-07', '2027-01-10']]);
+    assert.deepEqual(readLabor({ ...m, crews: [c] }).crews[0].on, ['2027-01-10']); assert.equal(estimate({ ...m, crews: [c] }).crews[0].days, 3); assert.equal(daysOf(m, withDays(m, m.crews[1], [])).length, 0); assert.match(excess({ ...m, crews: [withDays(m, m.crews[1], [])] }), /at least one/);
+    assert.equal(excess(m), ''); assert.match(excess({ ...m, crews: [crew({ extra: 5 })] }), /13 hours in a day/); assert.equal(excess({ ...m, crews: [crew({ extra: 5 })] }, { ...m, crews: [crew({ extra: 5 })] }), '', 'what was there before is not refused'); const top = mostExtra(m, crew()); assert.equal(top, 3); assert.match(excess({ ...m, crews: [crew({ extra: 3.5 })] }), /rest|week/);
+    assert.deepEqual(onePerson(m, { trade: 'T1', shift: 'S1', seat: 'C1-2', stay: 'visitor', from: '2027-01-06', to: '' }).crews.map((x) => [x.people, x.start, x.end, x.hosted]), [[1, '2027-01-06', '2027-01-10', [1]]]); assert.equal(onePerson(m, { trade: 'T1', shift: 'S1', from: '2027-01-04', to: '' }).crews.length, 1, 'two lines on one day are one person');
+});

@@ -8,7 +8,7 @@ import { currenciesFor } from './currencyView';
 import { purchaseTaxes } from './taxes';
 import type { TaxOption } from '../src/shared/taxTypes';
 import { firstMoney, itemMoney, itemQty, oldBudgetKey, scopeBudgetKey, type Plan, type PlanItem } from '../src/shared/projectPlan';
-import { laborGaps, oneRule } from '../src/shared/laborModel';
+import { excess, laborGaps, oneRule } from '../src/shared/laborModel';
 import { costLines, partsOfPlan, scopeLineMoney, type LaborPart, type ScopeLine } from '../src/shared/projectScopes';
 import { maxLineNumber, scopeLineChanges, type LineChange } from '../src/shared/scopeLineHistory';
 import { initialOf, scopeCode, scopeCostIncreased, scopeFigures, scopeStatus, type ScopeFigures, type ScopeRecord, type ScopeSign, type ScopeStatus } from '../src/shared/scopeControl';
@@ -185,7 +185,7 @@ export async function checkMoney(ctx: OrgContext, p: Obj, next: Plan, before: Pl
         if (s.taxes?.some((x) => !old.some((y) => y.scope?.taxes?.some((z) => JSON.stringify(z) === JSON.stringify(x))))) throw new HttpError(400, `${i.name}: choose the taxes on each line, from the taxes of Finance.`);
         for (const l of s.lines) {
             // The cost of a labor plan is worked out here, whatever the browser sent.
-            if (l.labor && !old.some((y) => y.scope?.lines.some((x) => x.id === l.id && JSON.stringify(x.labor) === JSON.stringify(l.labor)))) l.labor = oneRule(l.labor);
+            if (l.labor && !old.some((y) => y.scope?.lines.some((x) => x.id === l.id && JSON.stringify(x.labor) === JSON.stringify(l.labor)))) { l.labor = oneRule(l.labor); const over = excess(l.labor); if (over) throw new HttpError(400, `${i.name}, ${l.name || 'labor'}, ${over}`); }
             if (l.labor) { const gaps = laborGaps(l.labor); if (gaps.length) throw new HttpError(400, `${i.name}, ${l.name || 'labor'}: ${gaps.join(' ')}`); if (JSON.stringify(l.labor).length > 60_000) throw new HttpError(400, `${l.name}: this labor plan is too long. Use fewer crews or special days.`); l.parts = partsOfPlan(l.labor, l.parts); }
             const was = old.flatMap((y) => y.scope?.lines.filter((x) => x.id === l.id) ?? []), no = (m: string) => new HttpError(400, `${i.name}, ${l.name || 'new line'}: ${m}`); if (was.some((x) => JSON.stringify(x) === JSON.stringify(l))) continue;
             if (l.kind === 'labor' && l.name.length < 3) throw no('enter the labor name.');

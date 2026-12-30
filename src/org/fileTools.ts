@@ -71,3 +71,16 @@ export async function openStored(path: string, body: Record<string, unknown>) {
     const f = await callBackend<{ name: string; type: string; data: string }>(path, body);
     downloadDataUrl(f.data, f.name);
 }
+
+/** A face for a badge: the middle of a photo as a square, large for the badge and small for lists. */
+export async function facePhoto(file: File): Promise<{ small: string; big: string }> {
+    const url = URL.createObjectURL(file);
+    try {
+        const img = await new Promise<HTMLImageElement>((resolve, reject) => { const el = new Image(); el.onload = () => resolve(el); el.onerror = () => reject(new Error('This photo could not be opened. Choose a JPEG or PNG.')); el.src = url; });
+        const side = Math.min(img.naturalWidth, img.naturalHeight), left = (img.naturalWidth - side) / 2, top = (img.naturalHeight - side) / 4;
+        const square = (size: number, quality: number) => { const canvas = document.createElement('canvas'); canvas.width = canvas.height = size; const g = canvas.getContext('2d'); if (!g) throw new Error('This browser could not prepare the photo.'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, size, size); g.drawImage(img, left, top, side, side, 0, 0, size, size); return canvas.toDataURL('image/jpeg', quality); };
+        return { small: square(96, 0.6), big: square(480, 0.8) };
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+}
