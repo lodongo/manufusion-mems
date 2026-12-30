@@ -1,3 +1,4 @@
+import PersonPick from './PersonPick';
 import { useMemo, useState, type ReactNode } from 'react';
 import { CheckCircle2, Circle, Plus } from 'lucide-react';
 import { Alert, Field, SelectField } from '../../components/ui';
@@ -29,6 +30,7 @@ export function show(f: FieldSpec | undefined, v: unknown, ref: Reference, d: De
         case 'bool': return v ? 'Yes' : 'No';
         case 'list': return labelOf(ref.lists[f.list!], String(v));
         case 'choice': return f.choices?.find(([k]) => k === v)?.[1] ?? String(v);
+        case 'user': return d.users.find((x) => x.id === v)?.name ?? String(v);
         case 'vendor': return ref.vendors.find((x) => x.id === v)?.name ?? String(v);
         case 'contract': { const c = d.contracts.find((x) => x.code === v); return c ? `${c.code} · ${c.title}` : String(v); }
         case 'wbs': { const w = d.project.wbs.find((x) => x.code === v); return w ? `${w.code} ${w.name}` : String(v); }
@@ -49,6 +51,7 @@ export function FieldInput({ f, value, onChange, rd, d, id }: { f: FieldSpec; va
         case 'bool': return <label className='flex min-h-11 items-center gap-2 text-sm text-ink'><input type='checkbox' checked={value === true} onChange={(e) => onChange(e.target.checked)} />{f.label}</label>;
         case 'choice': return select(f.choices ?? []);
         case 'list': return select(usable(ref.lists[f.list!] ?? []).map((x) => [x.code, `${x.code} · ${x.label}`]));
+        case 'user': return <PersonPick id={id} label={label} value={v.replace(/^\+/, '')} users={d.users} members={d.members} hint={f.hint} onPick={(u) => onChange(u ? `${u.outside ? '+' : ''}${u.uid}` : '')} />;
         case 'vendor': return select(ref.vendors.map((x) => [x.id, x.name]));
         case 'contract': return select(d.contracts.filter((c) => !['rejected'].includes(c.status)).map((c) => [c.code, `${c.code} · ${c.title}`]));
         case 'wbs': return select(d.project.wbs.map((w) => [w.code, `${w.code} ${w.name}`]));

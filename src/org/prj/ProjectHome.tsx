@@ -1,3 +1,4 @@
+import PersonPick from './PersonPick';
 import { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Check, ChevronRight, CircleDollarSign, Clock, HardHat, ShieldCheck, Target } from 'lucide-react';
 import { navigate } from '../../lib/route';
@@ -62,7 +63,7 @@ export function ProjectFunding({ d }: { d: Detail }) {
 type Show = 'board' | 'backlog' | 'sprints';
 export function Sprints({ d, reload }: { d: Detail; reload: () => void }) {
     const [a, setA] = useState<Agile>(d.agile), [show, setShow] = useState<Show>('board'), [item, setItem] = useState<WorkItem | null>(null), [sprint, setSprint] = useState<Sprint | null>(null), [problem, setProblem] = useState(''), [busy, setBusy] = useState(false), confirm = useConfirm();
-    const v = sprintView(a, todayIso()), may = (d.rights.onTeam && d.project.status === 'active') || d.can.editPlan.ok, own = v.active ? a.items.filter((x) => x.sprint === v.active!.no) : [], name = (u: string) => d.users.find((x) => x.id === u)?.name ?? '';
+    const v = sprintView(a, todayIso()), may = (d.rights.onTeam && d.project.status === 'active') || d.can.editPlan.ok, own = v.active ? a.items.filter((x) => x.sprint === v.active!.no) : [], name = (u: string) => d.users.find((x) => x.id === u.replace(/^\+/, ''))?.name ?? '';
     // Each change is saved at once, so that a board on a phone never loses a move.
     const save = async (next: Agile) => { setBusy(true); setProblem(''); try { await prjCall('save', { id: d.project.id, what: 'sprints', agile: next }); setA(next); setItem(null); setSprint(null); reload(); } catch (e) { setProblem(messageOf(e)); } finally { setBusy(false); } };
     const put = (x: WorkItem) => save({ ...a, items: a.items.some((y) => y.id === x.id) ? a.items.map((y) => (y.id === x.id ? x : y)) : [...a.items, x] }), nextId = `W-${Math.max(0, ...a.items.map((x) => Number(x.id.slice(2)) || 0)) + 1}`, blank: WorkItem = { id: nextId, title: '', points: 3, status: 'todo', sprint: show === 'board' ? v.active?.no ?? 0 : 0, owner: '', accept: '', doneAt: '' };
@@ -79,7 +80,7 @@ export function Sprints({ d, reload }: { d: Detail; reload: () => void }) {
             <div><p className='mb-1 text-sm text-soft'>Size</p><div role='radiogroup' aria-label='Size' className='grid grid-cols-6 gap-1'>{POINTS.map((n) => <button key={n} type='button' role='radio' aria-checked={item.points === n} onClick={() => setItem({ ...item, points: n })} className={`h-11 rounded-lg border text-sm font-semibold ${item.points === n ? 'border-brand bg-brand text-onbrand' : 'border-line text-ink'}`}>{n}</button>)}</div></div>
             <Segmented label='Status' value={item.status} onChange={(status) => setItem({ ...item, status })} options={(Object.keys(ITEM_STATUS) as ItemStatus[]).map((s) => ({ value: s, label: ITEM_STATUS[s] }))} />
             <SelectField label='Sprint' value={String(item.sprint)} onChange={(e) => setItem({ ...item, sprint: Number(e.target.value) })}><option value='0'>Later</option>{a.sprints.filter((s) => s.status !== 'closed' || s.no === item.sprint).map((s) => <option key={s.no} value={s.no}>{s.no}. {s.goal}</option>)}</SelectField>
-            <SelectField label='Who?' value={item.owner} onChange={(e) => setItem({ ...item, owner: e.target.value })}><option value=''>Not decided</option>{d.users.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</SelectField>
+            <PersonPick label='Who?' value={item.owner.replace(/^\+/, '')} users={d.users} members={d.members} empty='Not decided' onPick={(u) => setItem({ ...item, owner: u ? `${u.outside ? '+' : ''}${u.uid}` : '' })} />
             <TextArea label='It is done when' rows={2} value={item.accept} maxLength={600} onChange={(e) => setItem({ ...item, accept: e.target.value })} />
         </Sheet>}
         {sprint && <Sheet title={`Sprint ${sprint.no}`} onClose={() => setSprint(null)} footer={may && a.sprints.find((s) => s.no === sprint.no)?.status !== 'closed' ? <Button className='flex-1' busy={busy} onClick={() => void save({ ...a, sprints: a.sprints.some((s) => s.no === sprint.no) ? a.sprints.map((s) => (s.no === sprint.no ? sprint : s)) : [...a.sprints, sprint] })}>Save</Button> : undefined}>

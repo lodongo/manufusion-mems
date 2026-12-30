@@ -1,5 +1,5 @@
 import { attrsOf, categoriesOf, entriesOf, entryOf, STAGES, type Entry, type Lists, type Stage } from './projectItems';
-import { MAX, ROOM, sizeOfPlan, mapTo, marksOf, r2, rollUp, scopeMark, type Activity, type Control, type Plan, type PlanItem } from './projectPlan';
+import { firstShares, MAX, ROOM, sizeOfPlan, mapTo, marksOf, r2, rollUp, scopeMark, type Activity, type Control, type Plan, type PlanItem } from './projectPlan';
 import { SMART, logicDates, stageOf, stageRank, type Smart } from './planLogic';
 import { SCOPE_WORK, kindsOf, workOf } from './scopeControl';
 
@@ -35,7 +35,7 @@ export function readyList(p: Plan, i: PlanItem, lists: PickLists, size: Size, pr
     }
     return [...groups].sort((a, b) => stageRank(a[0]) - stageRank(b[0])).map(([stage, marks]) => ({ stage, name: STAGES[stage], marks: marks.sort((a, b) => a.seq - b.seq || a.code.localeCompare(b.code)) }));
 }
-export interface Choice { /** Milestones to take. */ marks: string[]; /** Activities left out. */ without: string[]; /** The phase of each stage. */ phases: Partial<Record<Stage, string>>; size: Size }
+export interface Choice { /** Milestones to take. */ marks: string[]; /** Activities left out. */ without: string[]; /** The phase of each stage. */ phases: Partial<Record<Stage, string>>; size: Size; /** Chosen from the whole list: exactly these activities, in this phase. The ready list keeps waiting. */ exact?: { work: string[]; phase: string } }
 
 /** The phase each stage would go to: where the scope already has that stage, or the nearest one before it. */
 export function stagePhases(p: Plan, i: PlanItem): Record<Stage, string> {
@@ -58,7 +58,7 @@ export function adopt(plan: Plan, id: string, lists: PickLists, choice: Choice, 
     for (const code of choice.marks) {
         const e = entryOf(lists.controls, code), a = attrsOf(lists.controls, code), stage = (all.get(code)?.stage ?? a.stage) as Stage; if (!e?.category || !e.active || !stage) continue;
         const had = own.find((k) => k.code === code); if (had) { taken.push(had); continue; }
-        const phase = choice.phases[stage] || usual[stage]; if (!phase || !i.phases?.includes(phase)) continue;
+        const phase = choice.exact?.phase || choice.phases[stage] || usual[stage]; if (!phase || !i.phases?.includes(phase)) continue;
         const k: Control = { ...scopeMark(lists as Lists, id, { code }, phase, `K${++kn}`), stage, ...(Number(a.lap) ? { lap: Number(a.lap) } : {}) }; out.push(k); taken.push(k);
     }
     // In the order of the work; an own milestone stays behind the one it followed.
@@ -72,7 +72,7 @@ export function adopt(plan: Plan, id: string, lists: PickLists, choice: Choice, 
     // The activities, in their order; work that is there by itself moves to its milestone.
     let acts = p.activities; const pos = new Map<string, number>();
     for (const k of taken) for (const e of by.get(k.code) ?? []) {
-        if (!all.get(k.code)?.work.some((w) => w.code === e.code) || choice.without.includes(e.code)) continue; const x = e.attrs, extra = { overlap: x.side === '1', ...(x.every === '1' ? { every: true } : {}), ...(x.fixed === '1' ? { fixed: true } : {}), ...(Number(x.risk) ? { risk: Number(x.risk) } : {}) }, seq = Number(x.seq) || 0;
+        if (choice.exact ? !choice.exact.work.includes(e.code) : !all.get(k.code)?.work.some((w) => w.code === e.code) || choice.without.includes(e.code)) continue; const x = e.attrs, extra = { overlap: x.side === '1', ...(x.every === '1' ? { every: true } : {}), ...(x.fixed === '1' ? { fixed: true } : {}), ...(Number(x.risk) ? { risk: Number(x.risk) } : {}) }, seq = Number(x.seq) || 0;
         if (x.work) {
             const old = acts.find((a) => a.auto === `${id}:${x.work}` || (a.auto?.startsWith(`${id}:${x.work}:`) && a.parts[0]?.phase === k.phase)); if (!old || old.parts.some((q) => q.progress > 0) || p.controls.find((c) => c.id === old.milestone)?.done) continue;
             acts = acts.map((a) => (a === old ? { ...mapTo(p, a, k.id), ...extra, code: e.code, after: [] } : a)); pos.set(old.id, seq); continue;
@@ -82,10 +82,19 @@ export function adopt(plan: Plan, id: string, lists: PickLists, choice: Choice, 
     }
     for (const k of taken) { const at = acts.flatMap((a, n) => (a.milestone === k.id ? [n] : [])), l = at.map((n) => acts[n]).sort((x, y) => (pos.get(x.id) ?? 1e6) - (pos.get(y.id) ?? 1e6)), next = [...acts]; at.forEach((n, j) => { next[n] = l[j]; }); acts = next; }
     if (acts.length > MAX.activities || p.controls.length > MAX.controls) throw new Error(`The plan would have ${acts.length} activities and ${p.controls.length} milestones. It holds ${MAX.activities} and ${MAX.controls}. Take the short list, or leave some out.`);
-    const next = rollUp(logicDates({ ...p, activities: acts, items: p.items.map((x) => (x.id === id ? { ...x, adopted: today } : x)) }));
+    const next = rollUp(logicDates({ ...p, activities: acts, items: p.items.map((x) => (x.id === id ? { ...x, ...(choice.exact ? {} : { adopted: today }), ...(own.length || !out.length ? {} : { shares: firstShares(sorted) }) } : x)) }));
     if (sizeOfPlan(next) > ROOM) throw new Error('With this list the plan becomes too large to keep. Take the short list, or leave some out.');
     return next;
 }
 /** Scopes whose ready list waits: confirmed, in use, and not accepted yet. */
 export const waiting = (p: Plan, confirmed: (id: string) => boolean): PlanItem[] => p.items.filter((i) => !i.off && !i.adopted && !!i.phases?.length && confirmed(i.id));
 export const share = (part: number, whole: number) => (whole > 0 ? r2((part / whole) * 100) : 0);
+
+/** Puts milestones, with their activities, in another phase. What cannot move is named and stays. */
+export function moveMarks(p: Plan, ids: string[], phase: string, fixed: (kind: 'phase' | 'mark' | 'work', id: string) => string): { plan: Plan; moved: number; stay: string[] } {
+    const f = p.phases.find((x) => x.id === phase), stay: string[] = [], go = new Set<string>(); if (!f || f.status === 'closed') return { plan: p, moved: 0, stay: [f ? `${f.name} is closed.` : 'Choose a phase.'] };
+    for (const id of ids) { const k = p.controls.find((x) => x.id === id); if (!k?.scope || k.phase === phase) continue; const why = k.done ? `${k.name} is reached.` : k.sent ? `${k.name} is reported.` : fixed('phase', k.phase) || fixed('mark', id) || (k.split && p.controls.some((x) => x !== k && x.scope === k.scope && x.split === k.split && x.phase === phase) ? `${k.split} is in ${f.name} already.` : ''); if (why) stay.push(why); else go.add(id); }
+    if (!go.size) return { plan: p, moved: 0, stay };
+    const controls = p.controls.map((k) => (go.has(k.id) ? { ...k, phase, date: '' } : k)), touched = new Set(controls.filter((k) => go.has(k.id)).map((k) => k.scope));
+    return { plan: { ...p, controls, activities: p.activities.map((a) => (go.has(a.milestone) ? { ...a, parts: a.parts.map((q) => ({ ...q, phase, start: '', end: '' })) } : a)), items: p.items.map((i) => (touched.has(i.id) ? { ...i, phases: p.phases.map((x) => x.id).filter((x) => controls.some((k) => k.scope === i.id && k.phase === x)) } : i)) }, moved: go.size, stay };
+}

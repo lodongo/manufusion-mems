@@ -1,3 +1,4 @@
+import { useLive } from './Follow';
 import { useState } from 'react';
 import { CalendarClock, CheckCircle2, ChevronRight, Clock3, ShoppingCart } from 'lucide-react';
 import { Alert } from '../../components/ui';
@@ -17,7 +18,8 @@ export const waited = (h: number) => (h < 1 ? 'under 1 hour' : h < 48 ? `${Math.
 const plural = (n: number, s: string) => `${n} ${s}${n === 1 ? '' : 's'}`, ICON = { scope: ShoppingCart, step: CheckCircle2, work: CalendarClock } as const;
 
 export default function MyActions({ projectId, onPlan }: { projectId: string; onPlan: (scope?: string) => void }) {
-    const { data: d, error } = useLoad(() => prjCall<Data>('my-actions/list', { id: projectId }), [projectId]), [show, setShow] = useState<Show>('all'), [more, setMore] = useState(40);
+    const { data: d, error, reload } = useLoad(() => prjCall<Data>('my-actions/list', { id: projectId }), [projectId]), [show, setShow] = useState<Show>('all'), [more, setMore] = useState(40);
+    useLive(reload, 30);
     if (error && !d) return <Alert tone='error'>{error}</Alert>;
     if (!d) return <Spinner />;
     const all = d.actions, late = all.filter((x) => x.late), fits = (x: Action, k: Show) => k === 'all' || (k === 'late' ? x.late : x.kind === k), list = all.filter((x) => fits(x, show)), share = pctOf(late.length, all.length) ?? 0;

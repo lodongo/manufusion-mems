@@ -10,12 +10,12 @@ K01-06 | Commissioning complete | Inspections passed and no serious open point |
 K01-07 | Handover complete | Taken over with asset records | check=handover start=1
 K01-08 | Close-out complete | Final acceptance, payments and lessons | check=closeout start=1
 # K02 | Planning and design | Decisions before buying | stage=decide fit=asset,material,service level=2
-K02-01 | Business case approved | The project and its budget are approved | level=3
-K02-02 | Phase plan approved | Phases, milestones, dates and money are approved | level=3 seq=1
-K02-03 | Scope frozen | Later changes need a change request | level=1 seq=3 lap=20
+K02-01 | Business case approved | The project and its budget are approved | level=3 track=case_ok
+K02-02 | Phase plan approved | Phases, milestones, dates and money are approved | level=3 seq=1 track=plan_ok
+K02-03 | Scope frozen | Later changes need a change request | level=1 seq=3 lap=20 track=scope_ok
 K02-04 | Layout approved | Users, safety and maintenance agree | level=2 stage=design fit=asset,service seq=1
 K02-05 | Design approved | Drawings are released for buying and building | level=2 stage=design fit=service seq=2
-K02-06 | Specification approved | Technical reviewers accept the specification | level=1 stage=design seq=3 lap=30
+K02-06 | Specification approved | Technical reviewers accept the specification | level=1 stage=design seq=3 lap=30 track=spec
 K02-07 | Permits received | All permits needed for the next work are here | level=3 stage=design fit=service seq=4
 K02-08 | Risk review held | Risks and answers are reviewed | level=1 seq=2
 K02-09 | Make or buy decided | Own workshop, supplier or rental | level=2 fit=asset seq=4 stage=decide
@@ -26,11 +26,11 @@ K03-01 | Purchase requirement ready | Written with items and budget | step=need 
 K03-02 | Requirement approved | Approved along the chart of authority | step=need_ok start=1 level=1 seq=2
 K03-03 | RFP or RFQ sent | Suppliers have the request | step=rfp start=1 level=1 seq=3
 K03-04 | Offers received | Enough offers are in | step=offers start=1 level=1 seq=6
-K03-05 | Technical evaluation done | Offers scored on technical points | level=1 seq=7 fit=asset,service
-K03-06 | Commercial evaluation done | Prices and terms compared | level=2 seq=8 lap=30
+K03-05 | Technical evaluation done | Offers scored on technical points | level=1 seq=7 fit=asset,service track=award
+K03-06 | Commercial evaluation done | Prices and terms compared | level=2 seq=8 lap=30 track=award
 K03-07 | Award recommended and approved | The supplier is chosen and approved | step=award start=1 level=1 seq=9
 K03-08 | Site visit for bidders | Bidders saw the place | level=3 seq=4 fit=service
-K03-09 | Clarifications answered | All questions of bidders answered | level=2 seq=5
+K03-09 | Clarifications answered | All questions of bidders answered | level=2 seq=5 track=offers
 K03-10 | Market checked | Who can supply it, and at what price | level=3 fit=asset,service seq=2.5
 K03-11 | Factory visit before award held | The supplier can do what it says | level=3 fit=asset seq=8.5
 # K04 | Contract and order | From the choice to the order | stage=order fit=asset,material,service level=1
@@ -41,7 +41,7 @@ K04-04 | PO accepted by the supplier | The supplier confirmed the order | step=a
 K04-05 | Performance security received | Bond or guarantee is held | level=2 seq=5 fit=service
 K04-06 | Advance payment security received | Guarantee for the advance is held | level=2 seq=6 fit=asset
 K04-07 | Insurance received | Contractor insurance is valid | level=2 seq=7 fit=service
-K04-08 | Contract signed | Both parties signed | level=2 seq=8 fit=asset,service
+K04-08 | Contract signed | Both parties signed | level=2 seq=8 fit=asset,service track=accepted
 K04-09 | Letter of credit open | The bank pays when the documents are right | level=3 fit=asset seq=9
 # K05 | Making and delivery | From the order to the site | stage=ship fit=asset,material level=1
 K05-01 | Drawings of the supplier approved | Production may start | level=2 stage=make fit=asset seq=1
@@ -50,12 +50,12 @@ K05-03 | Inspection at the supplier passed | Tested before shipping | scope=asse
 K05-04 | Shipped | Goods left the supplier | level=1 seq=1 stage=ship
 K05-05 | Customs cleared | Goods are free to move | level=1 seq=3 fit=asset
 K05-06 | Delivered to site | Goods or services received | step=delivered start=1 scope=asset,material,service level=1 seq=5
-K05-07 | Inspection on arrival passed | Checked for damage and quality | scope=material level=1 seq=6 fit=asset,material
-K05-08 | Asset records created | Every asset has its record | level=1 stage=handover fit=asset seq=9
+K05-07 | Inspection on arrival passed | Checked for damage and quality | scope=material level=1 seq=6 fit=asset,material track=inspected
+K05-08 | Asset records created | Every asset has its record | level=1 stage=handover fit=asset seq=9 track=assets
 K05-09 | Main transport arrived | By sea, air, road or rail to the port or border | level=1 fit=asset seq=2
 K05-10 | Stored and preserved | Safe and dry until it is installed | level=2 fit=asset,material seq=7
 # K06 | Money | Budget, invoices and payment | stage=pay fit=asset,material,service level=1
-K06-01 | Budget allocated | The yearly budget of the phase is given | level=2 stage=decide seq=1
+K06-01 | Budget allocated | The yearly budget of the phase is given | level=2 stage=decide seq=1 track=budget
 K06-02 | Funding arranged | Loan, lease or grant is signed | level=3 stage=decide seq=2 fit=asset
 K06-03 | Early release approved | Money of a later period may be used now | level=3 stage=decide seq=3
 K06-04 | Advance paid | First payment to the supplier | level=2 stage=order seq=9 fit=asset,service
@@ -122,12 +122,12 @@ K12-01 | Benefits measured | First results compared with the plan | level=3 seq=
 K12-02 | Post project review held | Lessons are recorded | level=2 seq=8
 K12-03 | Benefits confirmed | Finance confirms the result | level=3 seq=9
 # K13 | Labor and mobilization | People of contractors, from the plan to the site | stage=site fit=labor,service level=1
-K13-01 | Labor plan approved | Specializations, shifts, rates and the labor limit are agreed | level=1 fit=labor stage=source seq=9.5
-K13-02 | Contractor team named | Every planned place has a person | level=1 fit=labor seq=2
-K13-03 | Contractor mobilized | People, tools and vehicles are on site | level=1 fit=labor,service seq=3
-K13-04 | Attendance and overtime under control | Hours are confirmed every day | level=1 fit=labor stage=install seq=8
+K13-01 | Labor plan approved | Specializations, shifts, rates and the labor limit are agreed | level=1 fit=labor stage=source seq=9.5 track=scope_ok
+K13-02 | Contractor team named | Every planned place has a person | level=1 fit=labor seq=2 track=team
+K13-03 | Contractor mobilized | People, tools and vehicles are on site | level=1 fit=labor,service seq=3 track=onsite
+K13-04 | Attendance and overtime under control | Hours are confirmed every day | level=1 fit=labor stage=install seq=8 track=hours
 K13-05 | Contractor demobilized | Area clean, badges back, nothing left behind | level=1 fit=labor stage=handover seq=9
-K13-06 | Timesheets signed off | The last hours are agreed | level=1 fit=labor stage=handover seq=10
+K13-06 | Timesheets signed off | The last hours are agreed | level=1 fit=labor stage=handover seq=10 track=sheets
 K13-07 | Contractor performance rated | Safety, quality, time and people | level=2 fit=labor,service stage=close seq=7
 # K14 | Materials and stores | From the order to the last bolt | stage=ship fit=material level=1
 K14-01 | Materials ready for pickup | Made or taken from the supplier's stock | level=1 fit=material stage=make seq=1

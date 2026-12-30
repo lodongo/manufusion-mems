@@ -1,3 +1,4 @@
+import { useLive } from './Follow';
 import { useState } from 'react';
 import { CheckCircle2, Circle } from 'lucide-react';
 import { Alert, Field, SelectField } from '../../components/ui';
@@ -33,9 +34,11 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
     const [baseline, setBaseline] = useState('');
     const { data, error, loading, reload } = useLoad(() => loadProject(id, baseline), [id, baseline]);
     const [tab, setTab] = useState<Tab>('home'), [scope, setScope] = useState(''), view = useProjectMoney(data?.project.currency ?? '');
+    // The page of the plan looks by itself.
+    useLive(reload, 30, !!data && data.project.status === 'active' && tab !== 'plan');
     useProjectHistory(data ? `${data.project.id} · ${data.project.name}` : '', data?.project.history.slice().reverse().map((h) => ({ ...h, action: `${h.version ? `v${h.version} · ` : ''}${h.action}` })));
     if (loading && !data) return <Spinner />;
-    if (error || !data) return <Alert tone='error'>{error || 'Could not load the project.'}</Alert>;
+    if (!data) return <Alert tone='error'>{error || 'Could not load the project.'}</Alert>;
     const d = data, p = d.project;
     const count = (types: string[]) => d.entries.filter((e) => types.includes(e.type)).length;
     const tabs: Array<{ key: Tab; label: string }> = [

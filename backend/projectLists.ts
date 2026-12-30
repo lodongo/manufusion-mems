@@ -145,6 +145,27 @@ export const listAdmin = {
     },
 };
 
+/** An entry of the organization itself, checked against the lists as they are. Own codes carry an X, so they can never meet a code of MEMS. */
+function ownEntry(now: OrgLists, n: ListName, raw: Obj): { entry: Entry; list: Entry[]; had: boolean } {
+    const code = str(raw.code), had = now.own[n].find((x) => x.code === code), e = cleanEntry(n, raw), category = had ? had.category : str(raw.category);
+    if (code && !had) throw new HttpError(404, 'Only entries of your organization can be changed here.');
+    if (!had && category && !now.lists[n].some((x) => x.code === category && !x.category)) throw new HttpError(400, 'Choose the category.');
+    if (now.own[n].length >= 600 && !had) throw new HttpError(400, 'Keep up to 600 own entries in a list.');
+    if (n === 'activities' && e.attrs.mark && e.attrs.mark.split(',').some((m) => !now.lists.controls.some((x) => x.code === m && x.category))) throw new HttpError(400, 'Choose a milestone from the list.');
+    const free = (k: number): string => { const c = category ? `${category}-X${String(k).padStart(2, '0')}` : `${LISTS[n].prefix}X${String(k).padStart(2, '0')}`; return now.own[n].some((x) => x.code === c) ? free(k + 1) : c; }, entry: Entry = { ...e, code: had?.code ?? free(1), category, local: true };
+    twice(now.lists[n], entry); return { entry, list: [...now.own[n].filter((x) => x.code !== entry.code), entry], had: !!had };
+}
+/** Adds a milestone category, milestone, activity group or activity that every project of the organization can use from then on. */
+export async function addOwn(ctx: OrgContext, n: 'controls' | 'activities', raw: Obj, project: string): Promise<Entry> {
+    for (let i = 0; i < 5; i++) {
+        const prior = await getDoc(orgListsPath(ctx.orgId)), now = await listsFor(ctx.orgId), version = Number(prior?.data.version) || 0; if (now.version !== version) continue;
+        const x = ownEntry(now, n, { ...raw, code: '' }), what = `${x.entry.code} ${x.entry.name} added`, note = `From ${project}`, next = { off: now.off, own: { ...now.own, [n]: x.list }, rules: now.rules, must: now.must, version: version + 1, at: nowIso(), by: ctx.uid, byName: nameOfUser(ctx.me), what, note } as unknown as Fields;
+        if (!(await writeDoc(orgListsPath(ctx.orgId), next, prior ? { updateTime: prior.updateTime } : { exists: false }))) continue;
+        await writeDoc(`${orgListsPath(ctx.orgId)}/versions/${version + 1}`, next, { exists: false }); await record(ctx, 'org.prj.lists.own', what, note); return x.entry;
+    }
+    throw new HttpError(409, 'Someone else changed these lists. Try again.');
+}
+
 export const projectListRoutes = {
     'POST /api/admin/projects/lists/get': [staff('admin.projects.lists.get', 'read', async (ctx) => listAdmin.get(ctx))],
     'POST /api/admin/projects/lists/history': [staff('admin.projects.lists.history', 'read', async (ctx) => listAdmin.history(ctx))],
@@ -186,13 +207,7 @@ export const projectListRoutes = {
                     const code = str(b.code), e = now.lists[n].find((x) => x.code === code); if (!e || e.local) throw new HttpError(404, 'This entry was not found.');
                     data.off = { ...now.off, [n]: b.on === true ? now.off[n].filter((x) => x !== code) : Array.from(new Set([...now.off[n], code])) }; what = `${e.name} switched ${b.on === true ? 'on' : 'off'}`;
                 } else if (act === 'own') {
-                    const raw = o(b.entry), code = str(raw.code), had = now.own[n].find((x) => x.code === code), e = cleanEntry(n, raw), category = had ? had.category : str(raw.category);
-                    if (code && !had) throw new HttpError(404, 'Only entries of your organization can be changed here.');
-                    if (!had && category && !now.lists[n].some((x) => x.code === category && !x.category)) throw new HttpError(400, 'Choose the category.');
-                    if (now.own[n].length >= 300 && !had) throw new HttpError(400, 'Keep up to 300 own entries in a list.');
-                    // Own codes carry an X, so they can never meet a code of MEMS.
-                    const free = (k: number): string => { const c = category ? `${category}-X${String(k).padStart(2, '0')}` : `${LISTS[n].prefix}X${String(k).padStart(2, '0')}`; return now.own[n].some((x) => x.code === c) ? free(k + 1) : c; }, next: Entry = { ...e, code: had?.code ?? free(1), category, local: true };
-                    twice(now.lists[n], next); data.own = { ...now.own, [n]: [...now.own[n].filter((x) => x.code !== next.code), next] }; what = `${next.code} ${next.name} ${had ? 'changed' : 'added'}`;
+                    const x = ownEntry(now, n, o(b.entry)); data.own = { ...now.own, [n]: x.list }; what = `${x.entry.code} ${x.entry.name} ${x.had ? 'changed' : 'added'}`;
                 } else throw new HttpError(400, 'Unknown action.');
                 }
             }

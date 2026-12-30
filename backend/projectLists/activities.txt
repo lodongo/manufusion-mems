@@ -373,7 +373,7 @@ A17-04 | Set up maintenance plans | In MEMS | mark=K10-05 seq=1 days=2
 A17-05 | Walk through with the owner | List open points | mark=K10-06 seq=3 days=1
 A17-06 | Sign handover | Owner accepts | mark=K10-06 seq=4 days=1
 A17-07 | Register and capitalize assets | For asset records created | mark=K05-08 seq=1 days=2 work=record
-A17-08 | Fix asset tags and take photos | For asset records created | mark=K05-08 seq=2 days=1
+A17-08 | Fix asset tags and take photos | For asset records created | mark=K05-08 seq=2 days=1 track=assets
 A17-09 | Set location, owner and criticality | For asset records created | mark=K05-08 seq=3 days=1 side=1
 A17-10 | Train users and maintenance | For operators trained | mark=K10-01 seq=1 days=3 work=train
 A17-11 | Practise the main repairs and settings | For maintenance trained | mark=K10-02 seq=2 days=2 side=1 level=2
@@ -455,9 +455,9 @@ A25-06 | Evaluate offers | Technical and price | mark=K03-05 seq=2 days=4
 A25-07 | Negotiate | Price, delivery and terms | mark=K03-06 seq=3 days=3
 A25-08 | Get award approval | Along the chart of authority | mark=K03-07 seq=2 days=3
 A25-09 | Write and send the order | With all documents | mark=K04-01 seq=1 days=2 work=po
-A25-10 | Follow delivery | Dates and problems | mark=K05-02 seq=4 days=2 side=1
+A25-10 | Follow delivery | Dates and problems | mark=K05-02 seq=4 days=2 side=1 track=delivered
 A25-11 | Set quantities, dates and delivery place | For purchase requirement ready | mark=K03-01 seq=1 days=1
-A25-12 | Confirm the budget and the cost milestone | For purchase requirement ready | mark=K03-01 seq=2 days=1 side=1
+A25-12 | Confirm the budget and the cost milestone | For purchase requirement ready | mark=K03-01 seq=2 days=1 side=1 track=need_ok
 A25-13 | Follow the requirement through its approval | For requirement approved | mark=K03-02 seq=1 days=3
 A25-14 | Choose the suppliers to invite | For RFP or RFQ sent | mark=K03-03 seq=2 days=2 side=1
 A25-15 | Check that invited suppliers are approved | For RFP or RFQ sent | mark=K03-03 seq=3 days=1
@@ -482,7 +482,7 @@ A25-33 | Check price, delivery, warranty and penalties | For contract or order w
 A25-34 | Follow the order through its approval | For PO approved | mark=K04-02 seq=1 days=3
 A25-35 | Send the order and keep the proof | For PO sent to the supplier | mark=K04-03 seq=1 days=1
 A25-36 | Supplier confirms price, date and terms | For PO accepted by the supplier | mark=K04-04 seq=1 days=3 every=1 fixed=1
-A25-37 | Record the confirmed delivery date | For PO accepted by the supplier | mark=K04-04 seq=2 days=1
+A25-37 | Record the confirmed delivery date | For PO accepted by the supplier | mark=K04-04 seq=2 days=1 track=accepted
 A25-38 | Ask for the performance security | For performance security received | mark=K04-05 seq=1 days=1
 A25-39 | Check the bank and the wording | For performance security received | mark=K04-05 seq=2 days=2
 A25-40 | Check the guarantee for the advance | For advance payment security received | mark=K04-06 seq=1 days=2
@@ -505,7 +505,7 @@ A26-10 | Ask for early release with the reason | For early release approved | ma
 A26-11 | Receive the advance invoice and guarantee | For advance paid | mark=K06-04 seq=1 days=2
 A26-12 | Pay the advance | For advance paid | mark=K06-04 seq=2 days=3
 A26-13 | Check invoices and payment | For invoice received | mark=K06-05 seq=1 days=3 work=pay
-A26-14 | Match invoice, order and receipt | For invoice received | mark=K06-05 seq=3 days=1 side=1
+A26-14 | Match invoice, order and receipt | For invoice received | mark=K06-05 seq=3 days=1 side=1 track=invoiced
 A26-15 | Send the proof of payment and tax certificates | For payment made | mark=K06-07 seq=2 days=1
 A26-16 | Wait for the end of the defects period | For retention released | mark=K06-08 seq=1 days=180 every=1 fixed=1
 A26-17 | Final inspection and release of the retention | For retention released | mark=K06-08 seq=2 days=3
@@ -551,7 +551,7 @@ A28-19 | Rate and discuss with the contractor | For contractor performance rated
 # A29 | Materials and stores | Receive, test, keep and issue
 A29-01 | Inspect and accept delivery | For inspection on arrival passed | mark=K05-07 seq=1 days=2 fit=asset work=deliver
 A29-02 | Receive and inspect materials | For inspection on arrival passed | mark=K05-07 seq=2 days=2 fit=material work=receive
-A29-03 | Compare quantity and quality with the order | For inspection on arrival passed | mark=K05-07 seq=3 days=1 side=1
+A29-03 | Compare quantity and quality with the order | For inspection on arrival passed | mark=K05-07 seq=3 days=1 side=1 track=inspected
 A29-04 | Goods travel by the main transport | For main transport arrived | mark=K05-09 seq=1 days=35 every=1 fixed=1 risk=20
 A29-05 | Follow the position and the arrival date | For main transport arrived | mark=K05-09 seq=2 days=1 side=1
 A29-06 | Warn the site when the date changes | For main transport arrived | mark=K05-09 seq=3 days=1 side=1 level=2
