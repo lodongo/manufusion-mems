@@ -3,12 +3,14 @@ import { HttpError, getDoc, isObj, nowIso, rateLimit, str, writeDoc, type Doc, t
 import { orgRoute, publicRoute, type OrgContext } from './guards';
 import { audit } from './audit';
 import { nameOfUser, reason } from './prjIdeas';
-import { projectBudget } from './prj';
+import { entriesOf, entryActions, newAction, projectBudget, rights } from './prj';
+import { planNow, type PlanNow } from './prjLaborPlan';
+import { closureOf, progressOf, type LogRow, type PersonAction, type PersonActivity } from '../src/shared/laborPeople';
 import { linkOf, newToken, publicBase, same, sha } from './supplierAccess';
-import { all, at, barred, buyer, contractAt, endLink, line, manAt, manOf, may, of, open, placeOf, planLines, put, setupOf, today, unitOf, versionsOf, type Man, type Open } from './prjWork';
+import { all, at, barred, buyer, contractAt, endLink, line, manAt, linesNow, manOf, may, of, open, placeOf, put, setupOf, today, unitOf, versionsOf, type Man, type Open } from './prjWork';
 import { paidRows } from './prjLaborReport';
 import { addDays, clockAt, comes, dayInfo, onePerson, payDays, plannedDays, r2, seatsOf, versionOn, type LaborModel, type Place, type Version } from '../src/shared/laborModel';
-import { readPlan, type Plan } from '../src/shared/projectPlan';
+import type { Plan } from '../src/shared/projectPlan';
 import { scopeLabor } from '../src/shared/projectScopes';
 
 // ---------------------------------------------------------------------------
@@ -32,7 +34,7 @@ const n = (v: unknown) => Number(v) || 0, LINKS = 'work_links', fmt = (v: number
 const laborOf = (p: Plan) => r2(p.items.filter((i) => !i.off && i.scope).reduce((s, i) => s + scopeLabor(i.scope!), 0));
 export interface LaborLimit { pct: number; budget: number; allowed: number; labor: number }
 export async function limitOf(orgId: string, project: Doc): Promise<LaborLimit> {
-    const set = await getDoc(at(orgId, 'prj_labor', project.id)), pct = n(set?.data.laborPct), budget = r2((await projectBudget(orgId, project)).working); return { pct, budget, allowed: r2((budget * pct) / 100), labor: isObj(project.data.plan) ? laborOf(readPlan(project.data.plan)) : 0 };
+    const set = await getDoc(at(orgId, 'prj_labor', project.id)), pct = n(set?.data.laborPct), budget = r2((await projectBudget(orgId, project)).working); return { pct, budget, allowed: r2((budget * pct) / 100), labor: await planNow(orgId, project).then((x) => (x.plan ? laborOf(x.plan) : 0)) };
 }
 /** Labor over its part of the budget is refused. What was over it before may stay or become less, never more. */
 export async function checkLaborLimit(ctx: OrgContext, project: Doc, next: Plan, before: Plan[]): Promise<void> {
@@ -60,27 +62,52 @@ export const prjWorkTeamRoutes = {
     // Everyone that contractors bring, with their standing and today, and the planned places that have no name yet.
     'POST /api/org/prj/work/teams': [
         orgRoute('org.prj.work.teams', 'PRJ.view', async (ctx) => {
-            const x = await open(ctx, ctx.body.id); sees(x); const id = x.doc.id, [[cons, days, people], set] = await Promise.all([all(ctx.orgId, id), getDoc(at(ctx.orgId, 'prj_labor', id))]), setup = setupOf(set?.data, x.p), lines = planLines(id, x.p);
+            const x = await open(ctx, ctx.body.id); sees(x); const id = x.doc.id, [[cons, days, people], set, now, entries] = await Promise.all([all(ctx.orgId, id), getDoc(at(ctx.orgId, 'prj_labor', id)), planNow(ctx.orgId, x.doc), entriesOf(ctx.orgId, id)]), setup = setupOf(set?.data, x.p), lines = linesNow(id, now), acts = activitiesOf(now);
             const teams = await Promise.all(cons.map(async (c) => {
                 const m = versionOn(await versionsOf(ctx.orgId, c.id), today())?.model, date = dayAt(placeOf(c.data, setup)), day = days.find((d) => d.id === `${c.id}__${date}`)?.data, men = people.filter((p) => str(p.data.contractId) === c.id).map((p) => ({ p, man: manOf(p) })), taken = new Set(men.filter(({ man }) => ['asked', 'allowed', 'restricted'].includes(man.status)).map(({ man }) => man.seat));
                 return { contract: c.id, company: str(c.data.name), scope: str(c.data.scope), line: str(c.data.line), lineName: str(c.data.lineName), active: str(c.data.status) === 'active',
-                    people: men.map(({ p, man }) => ({ id: man.id, name: man.name, title: titleOf(man, m), company: man.firm || str(c.data.name), thumb: man.thumb, stay: man.stay, plate: man.plate, status: man.status, pass: !!str(o(p.data.pass).token), ...standing(man, setup.papers, c.data, date), ...stateOf(day, man, m, date) })).sort((a, b) => a.name.localeCompare(b.name)),
+                    people: men.map(({ p, man }) => ({ id: man.id, name: man.name, title: titleOf(man, m), company: man.firm || str(c.data.name), thumb: man.thumb, stay: man.stay, plate: man.plate, status: man.status, pass: !!str(o(p.data.pass).token), actions: closureOf(actionsOf(entries, p.id).map(plain), date), progress: progressOf(acts.filter((a) => man.activities.includes(a.id)), date), ...standing(man, setup.papers, c.data, date), ...stateOf(day, man, m, date) })).sort((a, b) => a.name.localeCompare(b.name)),
                     seats: m && str(c.data.status) === 'active' ? seatsOf(m).filter((s) => !taken.has(s.id)).slice(0, 500) : [], trades: m?.trades.map(({ id: k, name }) => ({ id: k, name })) ?? [], shifts: m?.shifts.map(({ id: k, name }) => ({ id: k, name })) ?? [] };
             }));
             // A labor line without a contractor shows the people it plans.
-            const planned = lines.filter((l) => !cons.some((c) => str(c.data.scope) === l.scope && str(c.data.line) === l.line)).map((l) => ({ contract: '', company: '', scope: l.scope, line: l.line, lineName: l.name, active: false, people: [], seats: seatsOf(l.model).slice(0, 500), trades: [], shifts: [] }));
+            const planned = lines.filter((l) => !cons.some((c) => str(c.data.scope) === l.scope && str(c.data.line) === l.line)).map((l) => ({ contract: '', company: '', scope: l.scope, line: l.line, lineName: l.name, draft: l.state === 'draft', active: false, people: [], seats: seatsOf(l.model).slice(0, 500), trades: [], shifts: [] }));
             return { teams: [...teams, ...planned], rights: x.rt, papers: setup.papers, today: today(), gate: x.rt.confirm ? gateView(set?.data) : null, test: x.p.testRecord === true };
         }),
     ],
     'POST /api/org/prj/work/person': [
         orgRoute('org.prj.work.person', 'PRJ.view', async (ctx) => {
-            const x = await open(ctx, ctx.body.id); sees(x); const c = await contractAt(ctx, x, ctx.body.contract), doc = await manAt(ctx, c, ctx.body.worker), man = manOf(doc), [versions, days, extra, set, face] = await Promise.all([versionsOf(ctx.orgId, c.id), of(ctx.orgId, 'prj_work_days', 'contractId', c.id), of(ctx.orgId, 'prj_work_overtime', 'contractId', c.id), getDoc(at(ctx.orgId, 'prj_labor', x.doc.id)), str(doc.data.photo) ? getDoc(at(ctx.orgId, 'prj_work_files', str(doc.data.photo))) : null]);
+            const x = await open(ctx, ctx.body.id); sees(x); const c = await contractAt(ctx, x, ctx.body.contract), doc = await manAt(ctx, c, ctx.body.worker), man = manOf(doc), [versions, days, extra, set, face, now, entries, rt] = await Promise.all([versionsOf(ctx.orgId, c.id), of(ctx.orgId, 'prj_work_days', 'contractId', c.id), of(ctx.orgId, 'prj_work_overtime', 'contractId', c.id), getDoc(at(ctx.orgId, 'prj_labor', x.doc.id)), str(doc.data.photo) ? getDoc(at(ctx.orgId, 'prj_work_files', str(doc.data.photo))) : null, planNow(ctx.orgId, x.doc), entriesOf(ctx.orgId, x.doc.id), rights(ctx, x.p)]);
             const setup = setupOf(set?.data, x.p), date = dayAt(placeOf(c.data, setup)), m = versionOn(versions, date)?.model, day = days.find((d) => str(d.data.date) === date)?.data, mine = days.map((d): Doc => ({ ...d, data: { ...d.data, rows: objs(d.data.rows).filter((r) => str(r.worker) === man.id) } as Fields })).filter((d) => objs(d.data.rows).length), unit = await unitOf(ctx.orgId, c, mine, [doc], extra, versions), paid = paidRows(unit), one = m ? onePerson(m, man, str(c.data.to)) : null;
-            const cal = calendarOf(versions, man, str(c.data.to), mine, date), money = x.rt.money && one ? moneyOf(paid, versions, man, str(c.data.to), date) : null, pass = o(doc.data.pass);
+            const cal = calendarOf(versions, man, str(c.data.to), mine, date), money = x.rt.money && one ? moneyOf(paid, versions, man, str(c.data.to), date) : null, pass = o(doc.data.pass), acts = activitiesOf(now), own = actionsOf(entries, doc.id);
+            const team = new Map([x.p.manager, x.p.sponsor, ...objs(x.p.team), { uid: ctx.uid, name: nameOfUser(ctx.me) }].map(o).filter((u) => str(u.uid)).map((u) => [str(u.uid), str(u.name)]));
             return {
+                log: logOf(c, [doc], days), activities: acts.filter((a) => man.activities.includes(a.id)), choices: acts.map((a) => ({ id: a.id, name: a.name, scope: a.scope, mine: a.scopeId === str(c.data.scope) })), owners: [...team].map(([k, name]) => ({ id: k, name })),
+                actions: own.map((e) => ({ ...plain(e), owner: team.get(str(e.data.owner)) || str(e.data.ownerName) || 'Someone of the organization', evidence: str(e.data.evidence), description: str(e.data.description), can: entryActions(ctx, x.p, e, rt).actions.filter((a) => a.key).map((a) => ({ key: a.key, label: a.label, override: a.override })) })).sort((a, b) => a.due.localeCompare(b.due)),
                 man: { ...man, title: titleOf(man, m), ownTitle: man.title }, contract: c.id, company: str(c.data.name), buyer: buyer(ctx.org), project: str(x.p.name), lineName: str(c.data.lineName), number: passNo(c, man), trade: m?.trades.find((t) => t.id === man.trade)?.name ?? '', shift: m?.shifts.find((s) => s.id === man.shift)?.name ?? '', seat: m ? seatsOf(m).find((s) => s.id === man.seat)?.name ?? '' : '', picture: str(face?.data.data), papers: setup.papers, today: date, rights: x.rt, currency: str(c.data.currency), ...standing(man, setup.papers, c.data, date), ...stateOf(day, man, m, date), calendar: cal, money, model: money ? one : null,
                 pass: str(pass.token) ? { url: `${publicBase()}#/badge/${str(pass.token)}`, token: str(pass.token), no: n(pass.no), at: str(pass.at), byName: str(pass.byName), reason: str(pass.reason), scans: objs(pass.scans).slice(-20).reverse().map((s) => ({ at: str(s.at), name: str(s.name), ok: s.ok === true })) } : null, history: objs(doc.data.history).slice(-30).reverse().map((h) => ({ at: str(h.at), byName: str(h.byName), action: str(h.action), note: str(h.note) })),
             };
+        }),
+    ],
+    // Every entry, exit, correction, stop and badge scan of a period, for one labor line or the whole project.
+    'POST /api/org/prj/work/log': [
+        orgRoute('org.prj.work.log', 'PRJ.view', async (ctx) => {
+            const x = await open(ctx, ctx.body.id); sees(x); const from = str(ctx.body.from), to = str(ctx.body.to), day = /^\d{4}-\d{2}-\d{2}$/; if (!day.test(from) || !day.test(to) || from > to || addDays(from, 366) < to) throw new HttpError(400, 'Choose a period of one year at most.');
+            const [cons, days, people] = await all(ctx.orgId, x.doc.id), rows = cons.filter((c) => !str(ctx.body.scope) || (str(c.data.scope) === str(ctx.body.scope) && str(c.data.line) === str(ctx.body.line))).flatMap((c) => logOf(c, people.filter((p) => str(p.data.contractId) === c.id), days.filter((d) => str(d.data.contractId) === c.id))).filter((r) => r.date >= from && r.date <= to).sort((a, b) => b.at.localeCompare(a.at)); return { rows: rows.slice(0, 5000), more: rows.length > 5000 };
+        }),
+    ],
+    // The activities of the plan that a person works on.
+    'POST /api/org/prj/work/tag': [
+        orgRoute('org.prj.work.tag', 'PRJ.view', async (ctx) => {
+            await rateLimit('prj-work', ctx.uid, 900, 3600); const x = await open(ctx, ctx.body.id); may(x, x.rt.site || x.rt.edit, 'The project team or the site supervisor does this.'); const c = await contractAt(ctx, x, ctx.body.contract), doc = await manAt(ctx, c, ctx.body.worker), known = activitiesOf(await planNow(ctx.orgId, x.doc)), had = manOf(doc).activities, ids = [...new Set(Array.isArray(ctx.body.activities) ? ctx.body.activities.map(str) : [])];
+            if (ids.length > 60) throw new HttpError(400, 'Choose 60 activities at most.'); if (ids.some((i) => !known.some((a) => a.id === i))) throw new HttpError(400, 'An activity is not in the plan any more. Reload the page.'); if (JSON.stringify([...ids].sort()) === JSON.stringify([...had].sort())) throw new HttpError(400, 'Nothing has changed.');
+            const names = (l: string[]) => l.map((i) => known.find((a) => a.id === i)?.name ?? i).join(', ') || 'none'; await put(ctx, 'prj_work_people', doc.id, doc, { ...doc.data, activities: ids }, 'activities tagged', x.doc.id, `${str(doc.data.name)}: ${names(had)} to ${names(ids)}`); return { ok: true };
+        }),
+    ],
+    // An action for a person of a contractor. It lives in the action register of the project and is closed there or here.
+    'POST /api/org/prj/work/action': [
+        orgRoute('org.prj.work.action', 'PRJ.view', async (ctx) => {
+            await rateLimit('prj-work', ctx.uid, 900, 3600); const x = await open(ctx, ctx.body.id); may(x, x.rt.site || x.rt.edit, 'The project team or the site supervisor does this.'); const c = await contractAt(ctx, x, ctx.body.contract), doc = await manAt(ctx, c, ctx.body.worker); if (!['allowed', 'restricted'].includes(str(doc.data.status))) throw new HttpError(409, 'Only people who work here get actions.');
+            const code = await newAction(ctx, x.doc, ctx.body.action, { worker: doc.id, workerName: str(doc.data.name), company: str(doc.data.firm) || str(c.data.name) }); return { ok: true, code };
         }),
     ],
     // The badge: one QR that stays the same until someone replaces it, with the reason.
@@ -110,6 +137,25 @@ export const prjWorkTeamRoutes = {
         const session = randomBytes(32).toString('base64url'); await writeDoc(`${LINKS}/${sha(session)}`, { kind: 'gate', orgId: x.orgId, projectId: x.project.id, name, salt: str(g.salt), status: 'active', until: new Date(Date.now() + 12 * 3_600_000).toISOString(), createdAt: nowIso() } as Fields, { exists: false }); return { session, view: await view(x, name, meta) };
     })],
 };
+type Entries = Awaited<ReturnType<typeof entriesOf>>;
+const actionsOf = (all: Entries, person: string) => all.filter((e) => e.type === 'action' && str(e.data.worker) === person);
+const plain = (e: Entries[number]): PersonAction => { const last = (k: string) => str(objs(e.history).filter((h) => str(h.action) === k).pop()?.at); return { code: e.code, title: str(e.data.title), category: str(e.data.category), priority: str(e.data.priority), due: str(e.data.due), status: e.status, owner: str(e.data.owner), doneAt: ['done', 'verified'].includes(e.status) ? last('complete') : '', closedAt: e.status === 'verified' ? last('verify') : '' }; };
+/** The activities of the plan, with the scope they belong to. Before the plan is in force nothing has progressed. */
+function activitiesOf(now: PlanNow): Array<PersonActivity & { scopeId: string }> {
+    const p = now.plan; return (p?.activities ?? []).map((a) => { const k = p!.controls.find((y) => y.id === a.milestone), i = p!.items.find((y) => y.id === k?.scope), all = a.parts.reduce((s, q) => s + span(q), 0); return { id: a.id, name: a.name, scope: i?.name ?? '', scopeId: i?.id ?? '', milestone: k?.name ?? '', start: a.parts.map((q) => q.start).filter(Boolean).sort()[0] ?? '', end: a.parts.map((q) => q.end).filter(Boolean).sort().pop() ?? '', progress: all ? Math.round(a.parts.reduce((s, q) => s + q.progress * span(q), 0) / all) : 0 }; });
+}
+const span = (q: { start: string; end: string }) => (q.start && q.end ? Math.max(1, Math.round((Date.parse(q.end) - Date.parse(q.start)) / 86_400_000) + 1) : 1);
+/** What happened at the gate, from the marks of each day, the stops and the scans. */
+function logOf(c: Doc, people: Doc[], days: Doc[]): LogRow[] {
+    const out: LogRow[] = [], who = new Map(people.map((p) => [str(p.data.workerId), p])), row = (p: Doc, x: Partial<LogRow> & Pick<LogRow, 'at' | 'date' | 'what'>) => out.push({ id: `${p.id}|${x.at}|${x.what}|${out.length}`, name: str(p.data.name), worker: str(p.data.workerId), contract: c.id, company: str(p.data.firm) || str(c.data.name), time: '', how: '', by: '', metres: null, note: '', ok: true, ...x });
+    for (const d of days) {
+        const date = str(d.data.date);
+        for (const r of objs(d.data.rows)) { const p = who.get(str(r.worker)); if (p) for (const m of objs(r.marks)) { const w = str(m.what), phone = w === 'signed in' || w === 'signed out', what = w === 'signed in' ? 'in' : w === 'signed out' ? 'out' : /^signed in by/.test(w) ? 'entered' : 'corrected'; row(p, { at: str(m.at), date, what, time: phone ? (what === 'in' ? str(r.start) : str(r.end)) : [str(m.start), str(m.end)].filter(Boolean).join(' to '), how: phone ? 'Phone, fingerprint or face' : 'Site supervisor or project', by: phone ? '' : str(m.byName), metres: m.metres === undefined ? null : n(m.metres), note: str(m.reason) }); } }
+        for (const b of objs(d.data.blocked)) { const p = who.get(str(b.worker)); if (p) row(p, { at: str(b.at), date, what: 'stopped', time: str(b.time), how: 'Phone, fingerprint or face', metres: b.metres === undefined ? null : n(b.metres), note: str(b.why), ok: false }); }
+    }
+    for (const p of people) for (const s of objs(o(p.data.pass).scans)) row(p, { at: str(s.at), date: str(s.at).slice(0, 10), what: 'scan', how: 'Badge', by: str(s.name), note: s.ok === true ? 'Approved' : 'Restricted', ok: s.ok === true });
+    return out.sort((a, b) => b.at.localeCompare(a.at));
+}
 const WHY = ['Security', 'Lost or stolen', 'Damaged', 'Details changed'];
 interface Scan { orgId: string; org: Doc; link: Doc; project: Doc; c: Doc; doc: Doc; set: Doc | null }
 async function badge(body: Obj, meta: RequestMeta): Promise<Scan> {
