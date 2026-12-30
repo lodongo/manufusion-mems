@@ -196,7 +196,7 @@ export function scoreCheck(ctx: OrgContext, e: { status: string; createdBy: stri
 
 interface ActionFlag { key: string; label: string; override: boolean; why?: string }
 /** The actions this person may take on an entry now. */
-function entryActions(ctx: OrgContext, p: Obj, e: Entry, rt: Rights): { edit: boolean; editOverride: boolean; actions: ActionFlag[] } {
+export function entryActions(ctx: OrgContext, p: Obj, e: Entry, rt: Rights): { edit: boolean; editOverride: boolean; actions: ActionFlag[] } {
     const spec = SPEC_BY_TYPE[e.type];
     const out: ActionFlag[] = [];
     const live = LIVE.includes(str(p.status));
@@ -238,6 +238,12 @@ async function writeEntry(ctx: OrgContext, pid: string, e: Entry, prior: (Entry 
     const ok = prior ? await writeDoc(entPath(ctx.orgId, pid, e.code), data, { updateTime: prior.updateTime }) : await writeDoc(entPath(ctx.orgId, pid, e.code), data, { exists: false });
     if (!ok) throw new HttpError(409, 'Someone else changed this entry. Reload and try again.');
     await record(ctx, `entry.${action}`, `${pid} ${e.code}`, note, override);
+}
+/** An action of the register that somebody of a contractor carries out. Its owner in the organization follows it, and someone else checks it. */
+export async function newAction(ctx: OrgContext, doc: Doc, raw: unknown, about: { worker: string; workerName: string; company: string }): Promise<string> {
+    if (!LIVE.includes(str(doc.data.status))) throw new HttpError(409, 'Entries are recorded while the project is live.'); const spec = SPEC_BY_TYPE.action!, [lists, all] = await Promise.all([prjLists(), entriesOf(ctx.orgId, doc.id)]); let data: Obj; try { data = cleanEntry(spec, raw, await lookups(ctx, doc.data, all, lists)); } catch (e) { return bad(e); }
+    if (str(data.due) < nowIso().slice(0, 10)) throw new HttpError(400, 'Due: choose today or later.'); const now = nowIso(), code = await newCode(ctx.orgId, doc.id, spec.prefix), who = `For ${about.workerName}, ${about.company}`;
+    await writeEntry(ctx, doc.id, { id: '', projectId: doc.id, type: 'action', code, status: spec.initial, data: { ...data, ...about, description: [`${who}.`, str(data.description)].filter(Boolean).join(' ') }, createdBy: ctx.uid, createdByName: nameOf(ctx), createdAt: now, updatedBy: ctx.uid, updatedAt: now, approval: null }, null, 'created', `Action. ${who}`); return code;
 }
 const amountOf = (spec: RegisterSpec | null, e: Entry, all: Entry[], lists: PrjLists, weights: Record<string, number>) => {
     const key = spec?.amount ?? 'amount';
