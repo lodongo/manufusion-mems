@@ -1,38 +1,42 @@
 import { useEffect, useState } from 'react';
-import { CalendarDays, FileCheck2, Layers, LocateFixed, MapPin, Plus, Trash2 } from 'lucide-react';
+import { CalendarDays, FileCheck2, Gauge, Layers, LocateFixed, MapPin, Plus, Trash2 } from 'lucide-react';
 import { Alert, Field } from '../../components/ui';
 import Sheet from '../../components/Sheet';
 import { Button, Spinner, useLoad } from '../../admin/kit';
-import { messageOf } from '../../components/screen';
+import { Segmented, messageOf } from '../../components/screen';
 import { scoreFill } from '../../shared/score';
 import type { LaborModel, Place } from '../../shared/laborModel';
 import { Section } from '../PoExtras';
 import { Box, IconBtn, Menu, Row, plural } from './PhasePlan';
 import LaborCosts, { Meter, Tallies } from './LaborCosts';
 import LaborLine from './LaborLine';
+import LaborTeams from './LaborTeams';
 import LaborPlanEditor from './LaborPlanEditor';
-import { amount, overScore, share, workCall, type Paper, type Report, type Rights, type Supplier } from './laborKit';
+import { EditSheet, LimitBar, Num, amount, overScore, share, workCall, type LaborLimit, type Paper, type Report, type Rights, type Supplier } from './laborKit';
 
 // Labor of a project: every labor line of its scopes, each with its own plan, suppliers, people and live cost.
 
 interface Line { scope: string; line: string; name: string; scopeName: string; code: string; amount: number; targets: string[]; start: string; end: string; ready: boolean; suppliers: Supplier[]; report: Report | null; todo: { people: number; days: number; overtime: number; fixes: number } }
-interface Data { id: string; name: string; currency: string; today: string; test: boolean; rights: Rights; setup: { model: LaborModel; place: Place | null; papers: Paper[] }; lines: Line[]; unplanned: Array<{ scope: string; line: string; name: string; scopeName: string; amount: number }>; scopeLabor: number; report: Report | null }
+interface Data { id: string; name: string; currency: string; today: string; test: boolean; rights: Rights; setup: { model: LaborModel; place: Place | null; papers: Paper[] }; lines: Line[]; unplanned: Array<{ scope: string; line: string; name: string; scopeName: string; amount: number }>; scopeLabor: number; report: Report | null; limit: LaborLimit | null }
 export default function Labor({ projectId, onPlan }: { projectId: string; onPlan: (scope: string) => void }) {
-    const { data: d, error, reload } = useLoad(() => workCall<Data>('get', { id: projectId }), [projectId]), [open, setOpen] = useState<{ scope: string; line: string } | null>(null), [edit, setEdit] = useState<'place' | 'papers' | 'template' | null>(null);
+    const { data: d, error, reload } = useLoad(() => workCall<Data>('get', { id: projectId }), [projectId]), [open, setOpen] = useState<{ scope: string; line: string } | null>(null), [edit, setEdit] = useState<'place' | 'papers' | 'template' | 'limit' | null>(null), [tab, setTab] = useState<'lines' | 'teams'>('lines');
     // Live while the page is in view.
     useEffect(() => { const t = window.setInterval(() => { if (document.visibilityState === 'visible') reload(); }, 60_000); return () => window.clearInterval(t); }, [projectId]);
     if (error && !d) return <Alert tone='error'>{error}</Alert>; if (!d) return <Spinner />;
     if (open) return <LaborLine key={`${open.scope}|${open.line}`} projectId={projectId} at={open} onBack={() => { setOpen(null); reload(); }} onPlan={() => onPlan(open.scope)} />;
     const f = (n: number) => amount(n, d.currency), can = d.rights.edit, r = d.report, todo = (l: Line) => l.todo.people + l.todo.days + l.todo.overtime + l.todo.fixes, need = !d.setup.place && d.lines.some((l) => l.suppliers.length);
     const save = async (b: Record<string, unknown>) => { await workCall('setup', { id: d.id, ...b }); setEdit(null); reload(); };
-    return <div className='space-y-4'>
-        <div className='flex items-center gap-2'><p className='min-w-0 flex-1 text-sm text-soft'>{plural(d.lines.length, 'labor line')}{d.setup.place ? `, ${d.setup.place.name} ${d.setup.place.radius} m` : ''}</p>{can && <Menu label='Labor setup' title='Labor setup' items={[{ label: 'Place where people sign in', icon: MapPin, run: () => setEdit('place') }, { label: 'Safety papers', icon: FileCheck2, run: () => setEdit('papers') }, { label: 'Template for new labor plans', icon: Layers, run: () => setEdit('template') }]} />}</div>
+    const setLimit = d.rights.limit ? () => setEdit('limit') : undefined, tabs = <Segmented label='Parts of labor' value={tab} onChange={setTab} options={[{ value: 'lines', label: 'Labor lines', count: d.lines.length }, { value: 'teams', label: 'Contractor teams' }]} />;
+    if (tab === 'teams') return <div className='space-y-4'>{tabs}<LaborTeams projectId={projectId} onChanged={reload} /></div>;
+    return <div className='space-y-4'>{tabs}<LimitBar limit={d.limit} now={d.limit?.labor ?? 0} money={f} onSet={setLimit} />
+        <div className='flex items-center gap-2'><p className='min-w-0 flex-1 text-sm text-soft'>{plural(d.lines.length, 'labor line')}{d.setup.place ? `, ${d.setup.place.name} ${d.setup.place.radius} m` : ''}</p>{(can || setLimit) && <Menu label='Labor setup' title='Labor setup' items={[...(can ? [{ label: 'Place where people sign in', icon: MapPin, run: () => setEdit('place') }, { label: 'Safety papers', icon: FileCheck2, run: () => setEdit('papers') }, { label: 'Template for new labor plans', icon: Layers, run: () => setEdit('template') }] : []), { label: 'Labor limit, % of the budget', icon: Gauge, run: () => setEdit('limit'), off: setLimit ? undefined : 'The sponsor, or whoever sets the labor limit, does this.' }]} />}</div>
         {need && <Alert tone='warn'>Set the place of the project, so that people can sign in there.</Alert>}{need && can && <Button className='w-full' onClick={() => setEdit('place')}><MapPin className='h-4 w-4' /> Set the place</Button>}
         {d.lines.length > 0 && <Box><ul className='divide-y divide-line'>{d.lines.map((l) => { const n = todo(l), used = Math.max(0, ...l.suppliers.map((s) => s.used)), late = l.report ? overScore(l.report.actual, l.report.planToDate) : 100, words = [l.scopeName, l.suppliers.length ? l.suppliers.map((s) => s.name).join(', ') : l.ready ? 'No supplier yet' : 'Scope not confirmed yet'].join(', '); return <li key={`${l.scope}|${l.line}`}><Row colour={l.report ? scoreFill(late) : '#64748b'} name={l.name} sub={words} right={d.rights.money ? f(l.report ? l.report.actual : l.amount) : ''} share={d.rights.money ? (l.report ? `${share(l.report.actual, l.amount)}% of ${f(l.amount)}` : 'planned') : ''} warn={[used >= 80 ? `${used}% of the order used` : '', n ? `${n} to decide` : ''].filter(Boolean).join(', ')} onOpen={() => setOpen(l)} /></li>; })}</ul></Box>}
         {d.unplanned.length > 0 && <section className='space-y-1.5'><h3 className='text-sm font-semibold text-ink'>Labor without a plan <span className='font-normal text-soft'>({d.unplanned.length})</span></h3><Box><ul className='divide-y divide-line'>{d.unplanned.map((l) => <li key={`${l.scope}|${l.line}`}><Row name={l.name} sub={l.scopeName} right={d.rights.money ? f(l.amount) : ''} share='estimate' onOpen={() => onPlan(l.scope)} /></li>)}</ul></Box></section>}
         {!d.lines.length && !d.unplanned.length && <Alert tone='info'>Add labor in a scope first. Each labor line then has its own plan here.</Alert>}{!d.lines.length && !d.unplanned.length && <Button variant='secondary' className='w-full' onClick={() => onPlan('')}><CalendarDays className='h-4 w-4' /> Open the phase plan</Button>}
         {r && <><h2 className='pt-2 text-base font-semibold text-ink'>Whole project</h2><LaborCosts r={r} money={f} currency={d.currency} line={d.lines.filter((l) => l.suppliers.length).reduce((s, l) => s + l.amount, 0)}>{d.scopeLabor > 0 && <Section title='Against all labor of the project'><Meter label='Real cost so far' now={r.actual} plan={d.scopeLabor} money={f} against='for labor in the scopes' /></Section>}{r.scopes.length > 1 && <Tallies title='By scope' l={r.scopes} whole={r.actual} money={f} name={(k) => d.lines.find((l) => l.scope === k)?.scopeName ?? k} />}<Tallies title='By labor line' l={r.lines} whole={r.actual} money={f} name={(k) => d.lines.find((l) => `${l.scope}|${l.line}` === k)?.name ?? 'Earlier labor line'} /></LaborCosts></>}
         {edit === 'place' && <PlaceSheet title='Place of the project' value={d.setup.place} onClose={() => setEdit(null)} onSave={(place) => save({ place })} />}{edit === 'papers' && <PapersSheet value={d.setup.papers} onClose={() => setEdit(null)} onSave={(papers) => save({ papers })} />}
+        {edit === 'limit' && d.limit && <EditSheet title='Labor limit' can save='Save' value={{ laborPct: d.limit.pct, note: '' }} onClose={() => setEdit(null)} onSave={async (x) => { if (x.note.trim().length < 10) return 'Give the reason, in at least 10 characters.'; await save({ laborPct: x.laborPct || null, note: x.note }); return ''; }} form={(x, put) => <><p className='text-sm text-soft'>Labor with its taxes, in all scopes, cannot be planned above this part of the project budget of {f(d.limit!.budget)}.</p><Num label='Part of the budget for labor, %' hint='Empty for no limit' value={x.laborPct} max={100} onChange={(laborPct) => put({ laborPct })} />{x.laborPct > 0 && <p className='text-sm font-semibold tabular-nums text-ink'>{f((d.limit!.budget * x.laborPct) / 100)} allowed. Labor now: {f(d.limit!.labor)} ({share(d.limit!.labor, d.limit!.budget)}% of the budget)</p>}<Field label='Reason' maxLength={400} value={x.note} onChange={(e) => put({ note: e.target.value })} /></>} />}
         {edit === 'template' && <LaborPlanEditor template title='Template for labor plans' save='Save' model={d.setup.model} currency={d.currency} can={can} today={d.today} onClose={() => setEdit(null)} onSave={(model) => save({ model })} />}
     </div>;
 }

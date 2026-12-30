@@ -1,16 +1,16 @@
-import { actualCost, addDays, addTo, estimate, noSum, personKey, plannedExtra, r2, versionOn, type AttendanceRow, type DaySheet, type PaidRow, type Sum, type Version } from '../src/shared/laborModel';
+import { actualCost, addDays, addTo, estimate, noSum, personKey, plannedExtra, r2, versionOn, type AttendanceRow, type DaySheet, type PaidRow, type Stay, type Sum, type Version } from '../src/shared/laborModel';
 
 // ----- The live cost of labor: one line, one scope or the whole project, in the currency of the project -----
 
 export interface Extra { date: string; hours: number; people: string[] }
 /** One supplier on one labor line, with everything that its cost needs. `fx` carries its currency to that of the project. */
-export interface Unit { id: string; name: string; scope: string; line: string; fx: number; from: string; to: string; versions: Version[]; sheets: DaySheet[]; people: Array<{ id: string; name: string; badge: string; from: string; to: string }>; extra: Extra[] }
+export interface Unit { id: string; name: string; scope: string; line: string; fx: number; from: string; to: string; versions: Version[]; sheets: DaySheet[]; people: Array<{ id: string; name: string; badge: string; from: string; to: string; stay?: Stay }>; extra: Extra[] }
 export interface Tally { key: string; name: string; people: number; hours: number; overtime: number; allowances: number; cost: number; waiting: number }
 
 /** The rows of a supplier with the overtime that somebody approved: in the plan, or for that day. */
 export function paidRows(u: Unit): PaidRow[] {
     const sheets = u.sheets.map((s) => { const m = versionOn(u.versions, s.date)?.model; return m ? { ...s, contractor: u.id, rows: s.rows.map((r): AttendanceRow => ({ ...r, approved: approvedOn(u, m, s.date, r) })) } : s; });
-    return actualCost(u.versions, sheets, u.people.map((p) => ({ id: p.id, from: p.from, to: p.to, person: personKey(p.name, p.badge) })));
+    return actualCost(u.versions, sheets, u.people.map((p) => ({ id: p.id, from: p.from, to: p.to, person: personKey(p.name, p.badge), ...(p.stay ? { stay: p.stay } : {}) })));
 }
 export const approvedOn = (u: Pick<Unit, 'extra'>, m: Version['model'], date: string, r: { worker: string; trade: string; shift: string }) => plannedExtra(m, r.trade, r.shift, date) + u.extra.filter((x) => x.date === date && (!x.people.length || x.people.includes(r.worker))).reduce((s, x) => s + x.hours, 0);
 export const spentOf = (rows: PaidRow[]) => ({ all: r2(rows.reduce((s, r) => s + r.cost, 0)), confirmed: r2(rows.filter((r) => r.confirmed).reduce((s, r) => s + r.cost, 0)) });
