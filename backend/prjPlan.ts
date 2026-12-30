@@ -28,7 +28,7 @@ import { asMethod, phasesFor } from '../src/shared/projectMethod';
 import { ITEM_KIND } from '../src/shared/projectItems';
 import { yearLabel, yearOf } from '../src/shared/projectBudget';
 import { followProject, knownOf } from './prjFollow';
-import { logsOf, sumsOf, type Log } from './prjProofs';
+import { approvePhases, logsOf, sumsOf, type Log } from './prjProofs';
 import { standings, TRACK, type Standing } from '../src/shared/planTrack';
 import { firstOf } from '../src/shared/planLogic';
 import { ROOM, acceptedTouched, lean, sizeOfPlan, carry, changeOf, closedTouched, costByWbs, marksOf, itemMoney, milestoneProgress, mustFor, nextCheck, outsidePhase, partOf, phaseMoney, planDiff, planGaps, planNotes, phaseProgress, planOf, plannedProgress, planProgress, planTotal, readPlan, rollUp, scheduled, scopePurchases, splitOf, strangers, settlePlan, tasksOf, yearsOf, type Change, type Owner, type Phase, type Plan, type PlanItem } from '../src/shared/projectPlan';
@@ -320,7 +320,7 @@ export const prjPlanRoutes = {
                 return item ? [[id, item]] : [];
             }));
             return {
-                track, at: nowIso(), members: membersOf(p), sums: sumsOf(logs), logsWait: logs.filter((l) => l.status === 'waiting').length,
+                track, approvePhases: await approvePhases(ctx, x), at: nowIso(), members: membersOf(p), sums: sumsOf(logs), logsWait: logs.filter((l) => l.status === 'waiting').length,
                 taxes: tax.options, taxEntity: tax.entity, currencies, scopeStates, approvedScopes, scopeGaps: unconfirmed(x, base, scopes), managerName: str(o(p.manager).name), sponsorName: str(o(p.sponsor).name),
                 id: doc.id, name: str(p.name), currency: str(p.currency), status: str(p.status), kind: str(p.kind), size: str(p.size), test: isTest(p), plan: x.plan, approved: x.approved, written: x.written, drafts, scopeRevisions: scopeRevisions(docs, x.plan, x.written, older), own: own?.id ?? '', money: m, rooms: roomsOf(x.plan, used), buys, startMonth: rules.startMonth,
                 years: funding.years.map((y) => ({ fy: y.fy, label: y.label, net: y.net, ahead: y.ahead })), funded: funding.funded, today: day(),

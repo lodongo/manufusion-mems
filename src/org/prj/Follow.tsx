@@ -13,8 +13,8 @@ import type { Sum } from './SiteLog';
 // What MEMS follows by itself: the sign on every row, where the figure comes from, and the purchase behind it.
 
 const day = (d: string) => (d ? new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: '2-digit' }) : '');
-/** Lightning: from the records. Board: from the site log or a document. Hand: recorded by people. */
-export const How = ({ auto, human }: { auto: boolean; human?: boolean }) => { const Icon = !auto ? Hand : human ? ClipboardCheck : Zap, text = !auto ? 'Recorded by hand' : human ? 'Closes from the site log or a document' : 'Closes from the records'; return <span role='img' aria-label={text} title={text} className='ml-1.5 inline-flex align-[-2px]' style={{ color: auto ? REF_INK : undefined }}><Icon aria-hidden className={`h-3.5 w-3.5 ${auto ? '' : 'text-muted'}`} /></span>; };
+/** Lightning: from the records. Board: from the site log or an approval. Hand: recorded by people. */
+export const How = ({ auto, human }: { auto: boolean; human?: boolean }) => { const Icon = !auto ? Hand : human ? ClipboardCheck : Zap, text = !auto ? 'Recorded by hand' : human ? 'Closes from the site log or an approval' : 'Closes from the records'; return <span role='img' aria-label={text} title={text} className='ml-1.5 inline-flex align-[-2px]' style={{ color: auto ? REF_INK : undefined }}><Icon aria-hidden className={`h-3.5 w-3.5 ${auto ? '' : 'text-muted'}`} /></span>; };
 
 /** Looks again every few seconds while the page is in view, and at once when the person comes back to it. */
 export function useLive(look: () => void, seconds = 20, on = true) {
@@ -26,7 +26,7 @@ export function FollowPanel({ s, buys, currency, sum }: { s: Standing; buys: Buy
     const [open, setOpen] = useState<Buy | null>(null), own = buys.filter((b) => s.buys.includes(b.id)), purchase = s.key !== 'work' && s.key in Object.fromEntries(TRAIL.map((k) => [k, 1]));
     return <section className='space-y-2 rounded-xl border border-line bg-panel p-3'><div className='flex items-start justify-between gap-3 text-sm'><span className='min-w-0 text-ink'><How auto human={s.human} /> <span className='font-semibold'>{s.key === 'work' ? 'From its activities' : TRACK[s.key]}</span></span><span className='shrink-0 font-semibold tabular-nums' style={{ color: scoreInk(s.pct) }}>{s.pct}%</span></div>
         <div className='h-2 overflow-hidden rounded-full bg-line'><div className='h-full rounded-full' style={{ width: `${s.pct}%`, background: scoreFill(s.pct) }} /></div>
-        {sum && sum.kind === 'site' && <p className='text-xs tabular-nums text-soft'>{sum.done} of {sum.total} {sum.unit} confirmed{sum.waiting ? `, ${sum.waiting} to confirm` : ''}{sum.had ? `, after ${sum.had}% recorded before` : ''}</p>}{sum && sum.kind === 'doc' && sum.waiting > 0 && <p className='text-xs text-soft'>Sent, waits for its approval</p>}
+        {sum && sum.kind === 'site' && <p className='text-xs tabular-nums text-soft'>{sum.done} of {sum.total} {sum.unit} confirmed{sum.waiting ? `, ${sum.waiting} to confirm` : ''}{sum.had ? `, after ${sum.had}% recorded before` : ''}</p>}
         {s.at && <p className='text-xs text-soft'>Reached {day(s.at)}</p>}{!own.length && purchase && <p className='text-sm text-soft'>Nothing is requested for this scope yet.</p>}
         {own.length > 0 && <ul className='divide-y divide-line'>{own.map((b) => <BuyRow key={b.id} b={b} at={s.key === 'work' ? undefined : (s.key as FactKey)} onOpen={() => setOpen(b)} />)}</ul>}{open && <BuySheet b={open} currency={currency} onClose={() => setOpen(null)} />}</section>;
 }
