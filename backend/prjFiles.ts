@@ -37,6 +37,8 @@ async function rights(ctx: OrgContext, owner: string): Promise<{ edit: boolean; 
     if (IDEA_ID.test(owner)) { const d = (await load(ctx, owner)).data, s = str(d.status), alone = solo(ctx, d), edit = (s === 'draft' && str(d.createdBy) === ctx.uid) || (s === 'case' && (str(o(d.owner).uid) === ctx.uid || alone)); return { edit, add: edit || !!ideaTurn(ctx, d, await hereOf(ctx, d)).turn }; }
     if (REF.test(owner)) { const { loadReq, budgetTurn, stepHere } = await import('./prjBudget'), d = (await loadReq(ctx, owner)).data, edit = str(d.createdBy) === ctx.uid && str(d.status) === 'returned'; return { edit, add: edit || budgetTurn(ctx, d, await stepHere(ctx, d)).ok }; }
     if (PRQ.test(owner)) { const { openRequest, mayCollect } = await import('./prjQuotes'), d = (await openRequest(ctx, owner)).data, edit = str(d.status) === 'open' && ((await mayCollect(ctx, d)) || solo(ctx, d)); return { edit, add: edit }; }
+    // Photos and documents of a site log: whoever sees the project opens them, and nobody changes them after sending.
+    { const { LOG_ID } = await import('./prjProofs'); if (LOG_ID.test(owner)) { await (await import('./prjPlan')).openPlan(ctx, owner.split('__')[0]); return { edit: false, add: false }; } }
     throw new HttpError(404, 'This request was not found.');
 }
 const view = (f: Doc) => { const d = f.data; return { id: f.id, owner: str(d.owner), name: str(d.name), mime: str(d.mime), size: Number(d.size) || 0, note: str(d.note), at: str(d.at), by: str(d.by), byName: str(d.byName), status: str(d.status), replaces: str(d.replaces), why: str(d.why) }; };

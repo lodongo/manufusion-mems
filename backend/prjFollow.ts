@@ -6,6 +6,8 @@ import { purchases } from './prjTrail';
 import { fundingOf } from './prjBudget';
 import { confirmedIds, scopeDocs } from './prjScopes';
 import { of } from './prjWork';
+import { entriesOf } from './prj';
+import { logsOf, proofFacts } from './prjProofs';
 import { readPlan, type Plan } from '../src/shared/projectPlan';
 import { BY, followed, standings, type Fact, type Known, type Standing } from '../src/shared/planTrack';
 import { daysOf } from '../src/shared/laborModel';
@@ -22,10 +24,16 @@ const objs = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isObj) : []);
 const yes = (at = ''): Fact => ({ pct: 100, at }), no: Fact = { pct: 0, at: '' };
 type Buys = Awaited<ReturnType<typeof purchases>>;
 
+/** What the registers of the project say. Without any open point on record there is no answer here, and the signed list counts. */
+type Entry = { type: string; status: string; createdAt?: string; updatedAt?: string; data: Obj };
+export function registerFacts(all: Entry[], allowed: number): Known['project'] {
+    const l = (type: string, pick: (e: Entry) => boolean = () => true) => all.filter((e) => e.type === type && !['cancelled', 'rejected', 'void'].includes(e.status) && pick(e)), any = (x: Entry[]) => (x.length ? yes(x.map((e) => str(e.data.date) || str(e.data.periodEnd) || str(e.createdAt)).sort()[0] ?? '') : no), punch = l('punch'), shut = punch.filter((e) => e.status === 'closed').length, heard = l('training', (e) => str(e.data.kind) === 'induction'), n = heard.reduce((s, e) => s + (Number(e.data.attendees) || 0), 0);
+    return { risk: any(l('raid')), report: any(l('report')), lessons: any(l('lesson', (e) => e.status === 'endorsed')), drill: any(l('training', (e) => str(e.data.kind) === 'drill')), induction: !heard.length ? no : n >= allowed ? any(heard) : { pct: Math.min(99, Math.floor((n / allowed) * 100)), at: '' }, ...(punch.length ? { punch: shut === punch.length ? yes(punch.map((e) => str(e.updatedAt)).sort().pop() ?? '') : { pct: Math.min(99, Math.floor((shut / punch.length) * 100)), at: '' } } : {}) };
+}
 /** What is known of a project without a purchase. A scope without labor has no labor source, and people record it. */
 export async function knownOf(orgId: string, doc: Doc, plan: Plan, written: boolean): Promise<Known> {
-    const [scopes, funding, contracts, people, days] = await Promise.all([scopeDocs(orgId, doc.id), fundingOf(orgId, doc), of(orgId, 'prj_work_contracts', 'projectId', doc.id), of(orgId, 'prj_work_people', 'projectId', doc.id), of(orgId, 'prj_work_days', 'projectId', doc.id)]);
-    const sure = new Set(confirmedIds(scopes, plan)), today = nowIso().slice(0, 10), out: Known = { project: { plan_ok: written ? yes(str(o(doc.data.plan).approvedAt)) : no, case_ok: doc.data.planNeeded === true || str(o(doc.data.source).kind) === 'idea' ? yes(str(doc.data.createdAt)) : no, budget: funding.funded ? yes() : no }, scopes: {} };
+    const [logs, entries, scopes, funding, contracts, people, days] = await Promise.all([logsOf(orgId, doc.id), entriesOf(orgId, doc.id), scopeDocs(orgId, doc.id), fundingOf(orgId, doc), of(orgId, 'prj_work_contracts', 'projectId', doc.id), of(orgId, 'prj_work_people', 'projectId', doc.id), of(orgId, 'prj_work_days', 'projectId', doc.id)]);
+    const sure = new Set(confirmedIds(scopes, plan)), today = nowIso().slice(0, 10), out: Known = { project: { plan_ok: written ? yes(str(o(doc.data.plan).approvedAt)) : no, case_ok: doc.data.planNeeded === true || str(o(doc.data.source).kind) === 'idea' ? yes(str(doc.data.createdAt)) : no, budget: funding.funded ? yes() : no, ...registerFacts(entries as unknown as Entry[], people.filter((p) => str(p.data.status) === 'allowed').length) }, scopes: {}, proof: proofFacts(logs) };
     for (const i of plan.items) {
         const labor = (i.scope?.lines ?? []).flatMap((l) => (l.labor ? [l.labor] : [])), mine = contracts.filter((c) => str(c.data.scope) === i.id), row: Known['scopes'][string] = { scope_ok: sure.has(i.id) ? yes(str(scopes.get(i.id)?.data.updatedAt)) : no };
         if (labor.length || mine.length) {

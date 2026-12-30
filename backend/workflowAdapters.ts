@@ -933,6 +933,33 @@ const prjMilestones: Adapter = {
         return onPlan(id)(`accept|${l.map((k) => `${k.id}@${k.sent!.at}`).join(',')}`.slice(0, 900), `Accept or return: ${l.map((k) => `${k.name} of ${plan.items.find((i) => i.id === k.scope)?.name ?? ''}`).join('; ')}`.slice(0, 400), only(env, ...new Set(l.map((k) => markTurn(d, k).uid))), { details: [{ label: 'Project', value: `${id} ${str(d.name)}` }] });
     },
 };
+/** A milestone that closed from the site log or a document: its money waits for one person. */
+const prjMilestoneMoney: Adapter = {
+    key: 'prj.milestone_money', module: 'Projects', label: 'Money of a milestone', ...PRJ_LINK,
+    collection: (org) => `${root(org)}/prj_projects`, statuses: ['active'], live: (d) => str(d.status) === 'active' && isObj(d.plan),
+    routes: /^org\.prj\.(plan|proof)/,
+    ref: (id) => id, title: (id, d) => `Milestones of ${id} · ${str(d.name)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const { readPlan } = await import('../src/shared/projectPlan'), plan = readPlan(d.plan), l = plan.controls.filter((k) => k.done?.hold); if (!l.length) return null;
+        const { payTurn } = await import('./prjPlan'), { logsOf } = await import('./prjProofs'), logs = await logsOf(env.orgId, id);
+        return onPlan(id)(`money|${l.map((k) => `${k.id}@${k.done!.at}`).join(',')}`.slice(0, 900), `Accept the work and release its money: ${l.map((k) => k.name).join('; ')}`.slice(0, 400), only(env, ...new Set(l.map((k) => payTurn(d, plan, k, logs).uid))), { details: [{ label: 'Project', value: `${id} ${str(d.name)}` }] });
+    },
+};
+/** The daily site log and the documents: a second person confirms, or the first one corrects. */
+const prjProofs: Adapter = {
+    key: 'prj.proof', module: 'Projects', label: 'Site log or document', ...PRJ_LINK,
+    collection: (org) => `${root(org)}/prj_proofs`, statuses: ['waiting', 'returned'],
+    routes: /^org\.prj\.proof/,
+    ref: (_id, d) => str(d.date), title: (_id, d) => `${str(d.kind) === 'doc' ? 'Document' : 'Site log'}, ${str(d.projectName)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const p = await getDoc(`${root(env.orgId)}/prj_projects/${str(d.projectId)}`); if (!p || str(p.data.status) !== 'active') return null;
+        const at = onPlan(p.id), names = objs(d.rows).map((r) => str(r.name)), what = `${names.slice(0, 3).join(', ')}${names.length > 3 ? ` and ${names.length - 3} more` : ''}`, details = [{ label: 'Project', value: str(d.projectName) }, { label: 'Entered by', value: str(d.byName) }];
+        if (str(d.status) === 'returned') return at(`returned|${short(str(o(d.decided).note))}`, `Enter it again: ${what}`, only(env, str(d.by)), { details });
+        return at(`waiting|${id}`, `${str(d.kind) === 'doc' ? 'Approve the document' : 'Confirm the work done'}: ${what}`, labors(env, str(o(p.data.manager).uid) === str(d.by) ? str(o(p.data.sponsor).uid) : str(o(p.data.manager).uid), str(d.nodeId), 'PRJ.work.confirm', [str(d.by)]), { details });
+    },
+};
 /** Phases: the person responsible and the manager answer, and the sponsor closes. */
 const prjPhases: Adapter = {
     key: 'prj.phase', module: 'Projects', label: 'Project phase', ...PRJ_LINK,
@@ -1274,7 +1301,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, stockTransfers, productionOrders, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjWorkContracts, prjWorkDays, prjWorkOvertime, prjScopes, prjPhases, prjMilestones, prjGroups, prjPackages, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjWorkContracts, prjWorkDays, prjWorkOvertime, prjScopes, prjPhases, prjMilestones, prjMilestoneMoney, prjProofs, prjGroups, prjPackages, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

@@ -12,7 +12,13 @@ export interface FileRow { id: string; name: string; size: number; byName: strin
 export interface Kept { id: string; name: string }
 const ACCEPT = 'application/pdf,image/jpeg,image/png,image/webp,.docx,.xlsx', TYPE: Record<string, string> = { docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
 const size = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1000))} KB`), call = <T,>(path: string, body: Record<string, unknown>) => callBackend<T>(`/api/org/prj/files/${path}`, body);
-export async function sendFile(f: File, owner: string, replaces = ''): Promise<Kept> {
+/** Photos of a phone are larger than needed. They are made smaller before they are sent. */
+async function smaller(f: File): Promise<File> {
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size < 1_500_000) return f;
+    try { const b = await createImageBitmap(f), k = Math.min(1, 2000 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); c.getContext('2d')!.drawImage(b, 0, 0, c.width, c.height); b.close(); const out = await new Promise<Blob | null>((ok) => c.toBlob(ok, 'image/jpeg', 0.85)); return out && out.size < f.size ? new File([out], `${f.name.replace(/\.[^.]+$/, '')}.jpg`, { type: 'image/jpeg' }) : f; } catch { return f; }
+}
+export async function sendFile(raw: File, owner: string, replaces = ''): Promise<Kept> {
+    const f = await smaller(raw);
     if (f.size > 8_000_000) throw new Error('This file is too large. The limit is 8 MB.');
     const data = await new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] ?? ''); r.onerror = () => no(new Error('The file could not be read.')); r.readAsDataURL(f); });
     return call<Kept>('upload', { owner, replaces, name: f.name, mime: f.type || TYPE[f.name.split('.').pop()?.toLowerCase() ?? ''] || '', data });
