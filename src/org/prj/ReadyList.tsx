@@ -1,0 +1,30 @@
+import { useMemo, useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
+import { Alert, SelectField } from '../../components/ui';
+import { Button } from '../../admin/kit';
+import { Segmented, messageOf } from '../../components/screen';
+import Sheet from '../../components/Sheet';
+import { SIZE_NAME, adopt, readyList, sizeOf, stagePhases, type Size } from '../../shared/planReady';
+import type { Stage } from '../../shared/projectItems';
+import type { Plan, PlanItem } from '../../shared/projectPlan';
+import { plural, type Data } from './PhasePlan';
+
+const Tick = ({ on, part, label, disabled, onChange }: { on: boolean; part?: boolean; label: string; disabled?: boolean; onChange: () => void }) => <label className='flex h-11 w-11 shrink-0 items-center justify-center'><input type='checkbox' aria-label={label} className='h-5 w-5' checked={on} disabled={disabled} ref={(e) => { if (e) e.indeterminate = !!part && !on; }} onChange={onChange} /></label>;
+
+/** The milestones and activities that belong to a scope, chosen already. What is not needed is taken out, then it is accepted once. */
+export default function ReadyList({ d, p, item, onClose, onDone }: { d: Data; p: Plan; item: PlanItem; onClose: () => void; onDone: (p: Plan) => void }) {
+    const [size, setSize] = useState<Size>(p.smart?.size ?? sizeOf(d.size)), groups = useMemo(() => readyList(p, item, d.lists, size, d.name), [p, item, d.lists, size, d.name]), [off, setOff] = useState<Set<string>>(new Set()), [on, setOn] = useState<Set<string>>(new Set()), [without, setWithout] = useState<Set<string>>(new Set()), [open, setOpen] = useState<Set<string>>(new Set()), [homes, setHomes] = useState<Partial<Record<Stage, string>>>({}), [problem, setProblem] = useState('');
+    const usual = useMemo(() => stagePhases(p, item), [p, item]), phases = p.phases.filter((f) => item.phases?.includes(f.id) && f.status !== 'closed'), all = groups.flatMap((g) => g.marks), takes = (m: (typeof all)[number]) => m.there || (m.on ? !off.has(m.code) : on.has(m.code)), chosen = all.filter(takes), works = chosen.flatMap((m) => m.work.filter((w) => !w.there && !w.auto && !without.has(w.code))), fresh = chosen.filter((m) => !m.there);
+    const flip = (s: Set<string>, k: string) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; }, set = (m: (typeof all)[number], to: boolean) => { if (m.on) setOff((s) => { const n = new Set(s); if (to) n.delete(m.code); else n.add(m.code); return n; }); else setOn((s) => { const n = new Set(s); if (to) n.add(m.code); else n.delete(m.code); return n; }); };
+    const accept = () => { try { onDone(adopt(p, item.id, d.lists, { marks: chosen.map((m) => m.code), without: [...without], phases: homes, size }, d.today)); } catch (e) { setProblem(messageOf(e)); } };
+    return <Sheet title={`Ready list: ${item.name}`} onClose={onClose} footer={<Button className='w-full' disabled={!chosen.length || (!fresh.length && !works.length && !!item.adopted)} onClick={accept}>Accept {plural(fresh.length, 'milestone')}, {plural(works.length, 'activity', 'activities')}</Button>}>
+        {problem && <Alert tone='error'>{problem}</Alert>}{!phases.length && <Alert tone='warn'>Put this scope in a phase first.</Alert>}
+        <Segmented label='Detail' value={String(size)} onChange={(v) => setSize(Number(v) as Size)} options={([1, 2, 3] as const).map((x) => ({ value: String(x), label: SIZE_NAME[x] }))} />
+        <ul className='divide-y divide-line'>{groups.map((g) => { const seen = open.has(g.stage), mine = g.marks.filter(takes); return <li key={g.stage}>
+            <div className='flex items-center'><Tick label={g.name} on={mine.length === g.marks.length} part={mine.length > 0} disabled={g.marks.every((m) => m.there)} onChange={() => g.marks.forEach((m) => { if (!m.there) set(m, mine.length !== g.marks.length); })} /><button type='button' aria-expanded={seen} onClick={() => setOpen(flip(open, g.stage))} className='flex min-h-12 min-w-0 flex-1 items-center justify-between gap-2 text-left'><span className='min-w-0'><span className='block text-sm font-semibold text-ink'>{g.name}</span><span className='block text-xs tabular-nums text-soft'>{mine.length} of {plural(g.marks.length, 'milestone')}</span></span>{seen ? <ChevronUp aria-hidden className='h-5 w-5 text-soft' /> : <ChevronDown aria-hidden className='h-5 w-5 text-soft' />}</button></div>
+            {seen && <div className='space-y-1 pb-2 pl-3'>{phases.length > 1 && <SelectField label='Phase' value={homes[g.stage] ?? usual[g.stage]} onChange={(e) => setHomes({ ...homes, [g.stage]: e.target.value })}>{phases.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}</SelectField>}
+                <ul>{g.marks.map((m) => { const wide = open.has(m.code), yes = takes(m); return <li key={m.code}><div className='flex items-center'><Tick label={m.name} on={yes} disabled={m.there} onChange={() => set(m, !yes)} /><button type='button' aria-expanded={wide} onClick={() => setOpen(flip(open, m.code))} className={`min-h-11 min-w-0 flex-1 py-1 text-left text-sm ${yes ? 'text-ink' : 'text-muted'}`}><span className='block break-words'>{m.name}</span><span className='block text-xs text-soft'>{[m.there ? 'In the plan' : '', m.days ? plural(Math.round(m.days), 'day') : '', plural(m.work.length, 'activity', 'activities')].filter(Boolean).join(', ')}</span></button></div>
+                    {wide && <ul className='border-l border-line pl-1'>{m.work.map((w) => { const done = w.there || !!w.auto; return <li key={w.code} className='flex items-center'><Tick label={w.name} on={yes && (done || !without.has(w.code))} disabled={done || !yes} onChange={() => setWithout(flip(without, w.code))} /><span className='min-w-0 flex-1 py-1 text-sm text-ink'><span className='block break-words'>{w.name}</span><span className='block text-xs text-soft'>{[plural(w.days, 'day'), w.every ? 'every day counts' : '', w.fixed ? 'cannot be shorter' : '', w.there ? 'in the plan' : w.auto ? 'comes with the scope' : ''].filter(Boolean).join(', ')}</span></span></li>; })}</ul>}</li>; })}</ul></div>}
+        </li>; })}</ul>
+    </Sheet>;
+}

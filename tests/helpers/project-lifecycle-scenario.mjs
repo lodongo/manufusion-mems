@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { adopt, readyList } from '../../src/shared/planReady.ts';
+import { lay, tryWay } from '../../src/shared/planLogic.ts';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { seed, snapshot, listDocs } from './maintenance-fixture.ts';
@@ -431,6 +433,12 @@ await assert.rejects(() => cost('prepare', 'FIN', { note: text, rows: view.costs
   assert.deepEqual([PL().rev, PL().phases.length, steps0('I60').map((k) => [k.phase, PL().costs.find((c) => c.mark === k.id).total]), PL().phases[1].owner.status, (await projectRooms(org, pid)).working], [3, 2, [['F1', 100_000], ['F2', 150_000]], 'asked', 1_180_000]);
   // The same total with a part moved to the other phase: the sponsor decides.
   { const x = structuredClone(PL()); x.items.find((i) => i.id === 'I60').shares = { '*': { K601: 50, K602: 50 } }; assert.equal((await pl('save', 'OWNER', { id: pid, plan: x })).needs.level, 'sponsor'); }
+  // The ready list of a confirmed scope, accepted once, saved with dates from the logic of the work, and made to fit.
+  { const { readPlan, scheduled } = await import('../../src/shared/projectPlan.ts'), g = await pl('get', 'OWNER', { id: pid }), all = readyList(g.plan, g.plan.items.find((x) => x.id === 'I60'), g.lists, 1).flatMap((x) => x.marks), x = adopt(structuredClone(g.plan), 'I60', g.lists, { marks: all.filter((m) => m.on).map((m) => m.code), without: [], phases: {}, size: 1 }, d(0)); { const w = lay(x), f = x.phases.find((y) => y.id === 'F1'); f.end = d(Math.round((Date.parse(w.phases.find((y) => y.id === 'F1').last) - Date.parse(d(0))) / 86_400_000) - 20); } const r1 = await pl('save', 'OWNER', { id: pid, plan: x }), kept = get('prj_plans/' + pid).plan;
+    assert.ok(kept.smart && kept.items.find((y) => y.id === 'I60').adopted && kept.activities.length > g.plan.activities.length + 30); assert.ok(!('owner' in kept.activities.at(-1)), 'empty fields are not stored'); assert.ok(r1.gaps.some((y) => /Choose in Optimize plan/.test(y))); assert.match(get('prj_plans/' + pid).history.at(-1).note, /Added milestone/);
+    const back = readPlan(kept), money = (p) => p.costs.reduce((t, c) => t + c.total, 0); assert.equal(money(back), money(g.plan), 'the money stays'); assert.deepEqual(scheduled(back).activities.map((a) => a.parts), back.activities.map((a) => a.parts));
+    const longer = tryWay(back, 'longer'); assert.equal(longer.over, 0); const r2 = await pl('save', 'OWNER', { id: pid, plan: longer.plan }); assert.ok(!r2.gaps.some((y) => /Optimize plan/.test(y))); assert.equal(r2.needs.level, 'sponsor');
+    assert.ok(Array.isArray((await pl('lead', 'OWNER', { id: pid })).leads)); assert.equal((await pl('get', 'OWNER', { id: pid, lists: false })).lists, null); await assert.rejects(() => pl('save', 'CLERK', { id: pid, plan: x }), /not found|project manager/); await pl('save', 'OWNER', { id: pid, plan: structuredClone(PL()) }); }
   // A person responsible for a phase finds it and accepts it without any right to projects.
   { const { rows } = await call('prj/requests/list', 'CAT', {}), row = rows.find((x) => x.source === 'phase'); assert.deepEqual([row.turn, row.link], [true, 'prj_ideas/' + pid]); assert.equal((await pl('get', 'CAT', { id: pid })).answer.F2.mine, true); assert.ok(await pl('get', 'BEN', { id: pid }), 'the person responsible for a scope opens the plan'); await assert.rejects(() => pl('get', 'BUYER', { id: pid })); }
   // An order above the money of its milestone waits, and an item without a group is asked for.
