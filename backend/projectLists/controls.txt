@@ -13,14 +13,14 @@ K01-08 | Close-out complete | Final acceptance, payments and lessons | check=clo
 K02-01 | Business case approved | The project and its budget are approved | level=3 track=case_ok
 K02-02 | Phase plan approved | Phases, milestones, dates and money are approved | level=3 seq=1 track=plan_ok
 K02-03 | Scope frozen | Later changes need a change request | level=1 seq=3 lap=20 track=scope_ok
-K02-04 | Layout approved | Users, safety and maintenance agree | level=2 stage=design fit=asset,service seq=1
-K02-05 | Design approved | Drawings are released for buying and building | level=2 stage=design fit=service seq=2
+K02-04 | Layout approved | Users, safety and maintenance agree | level=2 stage=design fit=asset,service seq=1 track=doc
+K02-05 | Design approved | Drawings are released for buying and building | level=2 stage=design fit=service seq=2 track=doc
 K02-06 | Specification approved | Technical reviewers accept the specification | level=1 stage=design seq=3 lap=30 track=spec
-K02-07 | Permits received | All permits needed for the next work are here | level=3 stage=design fit=service seq=4
-K02-08 | Risk review held | Risks and answers are reviewed | level=1 seq=2
-K02-09 | Make or buy decided | Own workshop, supplier or rental | level=2 fit=asset seq=4 stage=decide
-K02-10 | Standard parts and brands agreed | Fewer kinds of spare parts | level=3 fit=asset stage=design seq=5
-K02-11 | Value review held | Same function for less money | level=3 fit=service stage=design seq=6
+K02-07 | Permits received | All permits needed for the next work are here | level=3 stage=design fit=service seq=4 track=doc
+K02-08 | Risk review held | Risks and answers are reviewed | level=1 seq=2 track=risk
+K02-09 | Make or buy decided | Own workshop, supplier or rental | level=2 fit=asset seq=4 stage=decide track=doc
+K02-10 | Standard parts and brands agreed | Fewer kinds of spare parts | level=3 fit=asset stage=design seq=5 track=doc
+K02-11 | Value review held | Same function for less money | level=3 fit=service stage=design seq=6 track=doc
 # K03 | Sourcing | From the need to the chosen supplier | stage=source fit=asset,material,service level=1
 K03-01 | Purchase requirement ready | Written with items and budget | step=need level=1 seq=1
 K03-02 | Requirement approved | Approved along the chart of authority | step=need_ok start=1 level=1 seq=2
@@ -29,43 +29,43 @@ K03-04 | Offers received | Enough offers are in | step=offers start=1 level=1 se
 K03-05 | Technical evaluation done | Offers scored on technical points | level=1 seq=7 fit=asset,service track=award
 K03-06 | Commercial evaluation done | Prices and terms compared | level=2 seq=8 lap=30 track=award
 K03-07 | Award recommended and approved | The supplier is chosen and approved | step=award start=1 level=1 seq=9
-K03-08 | Site visit for bidders | Bidders saw the place | level=3 seq=4 fit=service
+K03-08 | Site visit for bidders | Bidders saw the place | level=3 seq=4 fit=service track=doc
 K03-09 | Clarifications answered | All questions of bidders answered | level=2 seq=5 track=offers
-K03-10 | Market checked | Who can supply it, and at what price | level=3 fit=asset,service seq=2.5
-K03-11 | Factory visit before award held | The supplier can do what it says | level=3 fit=asset seq=8.5
+K03-10 | Market checked | Who can supply it, and at what price | level=3 fit=asset,service seq=2.5 track=doc
+K03-11 | Factory visit before award held | The supplier can do what it says | level=3 fit=asset seq=8.5 track=doc
 # K04 | Contract and order | From the choice to the order | stage=order fit=asset,material,service level=1
 K04-01 | Contract or order written | The order is prepared | step=po level=1 seq=1
 K04-02 | PO approved | Approved along the chart of authority | step=po_ok start=1 level=1 seq=2
 K04-03 | PO sent to the supplier | The supplier has the order | step=sent start=1 level=1 seq=3
 K04-04 | PO accepted by the supplier | The supplier confirmed the order | step=accepted scope=asset,material,service level=1 seq=4
-K04-05 | Performance security received | Bond or guarantee is held | level=2 seq=5 fit=service
-K04-06 | Advance payment security received | Guarantee for the advance is held | level=2 seq=6 fit=asset
-K04-07 | Insurance received | Contractor insurance is valid | level=2 seq=7 fit=service
+K04-05 | Performance security received | Bond or guarantee is held | level=2 seq=5 fit=service track=doc
+K04-06 | Advance payment security received | Guarantee for the advance is held | level=2 seq=6 fit=asset track=doc
+K04-07 | Insurance received | Contractor insurance is valid | level=2 seq=7 fit=service track=doc
 K04-08 | Contract signed | Both parties signed | level=2 seq=8 fit=asset,service track=accepted
-K04-09 | Letter of credit open | The bank pays when the documents are right | level=3 fit=asset seq=9
+K04-09 | Letter of credit open | The bank pays when the documents are right | level=3 fit=asset seq=9 track=doc
 # K05 | Making and delivery | From the order to the site | stage=ship fit=asset,material level=1
-K05-01 | Drawings of the supplier approved | Production may start | level=2 stage=make fit=asset seq=1
-K05-02 | Production started at the supplier | Main parts are in production | level=1 stage=make fit=asset seq=2
-K05-03 | Inspection at the supplier passed | Tested before shipping | scope=asset level=2 stage=make fit=asset seq=3
-K05-04 | Shipped | Goods left the supplier | level=1 seq=1 stage=ship
-K05-05 | Customs cleared | Goods are free to move | level=1 seq=3 fit=asset
+K05-01 | Drawings of the supplier approved | Production may start | level=2 stage=make fit=asset seq=1 track=doc
+K05-02 | Production started at the supplier | Main parts are in production | level=1 stage=make fit=asset seq=2 track=doc
+K05-03 | Inspection at the supplier passed | Tested before shipping | scope=asset level=2 stage=make fit=asset seq=3 track=doc
+K05-04 | Shipped | Goods left the supplier | level=1 seq=1 stage=ship track=doc
+K05-05 | Customs cleared | Goods are free to move | level=1 seq=3 fit=asset track=doc
 K05-06 | Delivered to site | Goods or services received | step=delivered start=1 scope=asset,material,service level=1 seq=5
 K05-07 | Inspection on arrival passed | Checked for damage and quality | scope=material level=1 seq=6 fit=asset,material track=inspected
 K05-08 | Asset records created | Every asset has its record | level=1 stage=handover fit=asset seq=9 track=assets
-K05-09 | Main transport arrived | By sea, air, road or rail to the port or border | level=1 fit=asset seq=2
+K05-09 | Main transport arrived | By sea, air, road or rail to the port or border | level=1 fit=asset seq=2 track=doc
 K05-10 | Stored and preserved | Safe and dry until it is installed | level=2 fit=asset,material seq=7
 # K06 | Money | Budget, invoices and payment | stage=pay fit=asset,material,service level=1
 K06-01 | Budget allocated | The yearly budget of the phase is given | level=2 stage=decide seq=1 track=budget
-K06-02 | Funding arranged | Loan, lease or grant is signed | level=3 stage=decide seq=2 fit=asset
-K06-03 | Early release approved | Money of a later period may be used now | level=3 stage=decide seq=3
-K06-04 | Advance paid | First payment to the supplier | level=2 stage=order seq=9 fit=asset,service
+K06-02 | Funding arranged | Loan, lease or grant is signed | level=3 stage=decide seq=2 fit=asset track=doc
+K06-03 | Early release approved | Money of a later period may be used now | level=3 stage=decide seq=3 track=doc
+K06-04 | Advance paid | First payment to the supplier | level=2 stage=order seq=9 fit=asset,service track=doc
 K06-05 | Invoice received | The supplier sent the invoice | step=invoiced start=1 level=1 seq=1
 K06-06 | Invoice approved | Approved for payment | step=invoice_ok level=1 seq=2
 K06-07 | Payment made | The supplier is paid | step=paid start=1 level=1 seq=3
-K06-08 | Retention released | Money kept back is paid | level=3 seq=8 fit=service stage=close
-K06-09 | Costs added to the assets | Finance capitalized the costs | level=2 seq=5 fit=asset stage=close
-K06-10 | Phase costs closed | No open orders or invoices are left | level=2 seq=6 stage=close
-K06-11 | Price changes settled | Variations, currency and index | level=3 fit=service seq=4
+K06-08 | Retention released | Money kept back is paid | level=3 seq=8 fit=service stage=close track=doc
+K06-09 | Costs added to the assets | Finance capitalized the costs | level=2 seq=5 fit=asset stage=close track=capital
+K06-10 | Phase costs closed | No open orders or invoices are left | level=2 seq=6 stage=close track=paid
+K06-11 | Price changes settled | Variations, currency and index | level=3 fit=service seq=4 track=doc
 # K07 | Building and installation | Progress at the site | stage=install fit=asset level=2
 K07-01 | Site handed to the contractor | Work may start | level=1 stage=site fit=service seq=1
 K07-02 | Foundations ready | Tested and released for equipment | level=2 stage=build seq=1 words=foundation,base,plinth,machine,equipment,tank,generator,transformer
@@ -76,51 +76,53 @@ K07-06 | Equipment in position | Placed, leveled and fixed | level=1 stage=insta
 K07-07 | Installation complete | Ready for checks | scope=asset level=1 stage=install seq=5
 K07-08 | Shutdown started | Production handed over the area | level=2 stage=site seq=8 words=shutdown,replace,overhaul,tie,line,existing
 K07-09 | Shutdown ended | Production has the area back | level=2 stage=test seq=9 words=shutdown,replace,overhaul,tie,line,existing
-K07-10 | Mechanical completion signed | Everything is in place and checked | level=2 fit=asset stage=install seq=6
+K07-10 | Mechanical completion signed | Everything is in place and checked | level=2 fit=asset stage=install seq=6 track=doc
 # K08 | Testing and start-up | From checks to full output | stage=test fit=asset level=1
 K08-01 | Safety check passed | Released for energy and movement | level=1 seq=1
 K08-02 | Cold test passed | Runs without product | level=1 seq=2
 K08-03 | First product made | First product under real conditions | level=2 seq=3
-K08-04 | Performance test passed | Capacity, quality and consumption proven | scope=asset level=1 seq=4
-K08-05 | Validation accepted | Documented proof accepted | level=3 seq=5 words=food,drink,beverage,pharma,medicine,bottling,dairy
+K08-04 | Performance test passed | Capacity, quality and consumption proven | scope=asset level=1 seq=4 track=doc
+K08-05 | Validation accepted | Documented proof accepted | level=3 seq=5 words=food,drink,beverage,pharma,medicine,bottling,dairy track=doc
 K08-06 | Ramp-up reached | Planned output is reached | level=2 seq=6 stage=handover
-K08-07 | In service | Used every day by its owner | level=1 seq=7 stage=handover
+K08-07 | In service | Used every day by its owner | level=1 seq=7 stage=handover track=doc
 K08-08 | Instruments calibrated | Readings can be trusted | level=2 fit=asset seq=1.5
+K08-09 | Speed and quality tuned | Step by step to the promised output | level=2 fit=asset seq=3.5
 # K09 | Safety and law | Points that must not be missed | stage=site fit=service,labor level=1
-K09-01 | Safety plan approved | Risks of the works are controlled | level=1 seq=1
-K09-02 | Site induction done | Everyone was instructed | level=1 seq=3
-K09-03 | Fire authority approval | Fire systems accepted | level=2 stage=test seq=1 words=fire,sprinkler,alarm,building,warehouse
-K09-04 | Environmental approval | Conditions are met | level=3 stage=design seq=2 words=environment,waste,emission,boiler,effluent,water,mine,quarry,energy
-K09-05 | Pressure and lifting certificates received | Statutory inspections passed | level=2 stage=test seq=3 words=pressure,boiler,vessel,compressor,crane,hoist,lift,elevator,receiver
-K09-06 | Food safety release | Area and equipment released for product | level=2 stage=test seq=4 words=food,drink,beverage,bottling,dairy,kitchen,bakery
-K09-07 | Occupation permit received | The building may be used | level=2 stage=handover seq=5 words=building,warehouse,hall,office,house
+K09-01 | Safety plan approved | Risks of the works are controlled | level=1 seq=1 track=doc
+K09-02 | Site induction done | Everyone was instructed | level=1 seq=3 track=induction
+K09-03 | Fire authority approval | Fire systems accepted | level=2 stage=test seq=1 words=fire,sprinkler,alarm,building,warehouse track=doc
+K09-04 | Environmental approval | Conditions are met | level=3 stage=design seq=2 words=environment,waste,emission,boiler,effluent,water,mine,quarry,energy track=doc
+K09-05 | Pressure and lifting certificates received | Statutory inspections passed | level=2 stage=test seq=3 words=pressure,boiler,vessel,compressor,crane,hoist,lift,elevator,receiver track=doc
+K09-06 | Food safety release | Area and equipment released for product | level=2 stage=test seq=4 words=food,drink,beverage,bottling,dairy,kitchen,bakery track=doc
+K09-07 | Occupation permit received | The building may be used | level=2 stage=handover seq=5 words=building,warehouse,hall,office,house track=doc
 K09-08 | Permit to work running | No risky job starts without its permit | level=1 fit=service,labor seq=4 stage=site
-K09-09 | Emergency drill passed | People know what to do | level=3 fit=service seq=5 stage=site
+K09-09 | Emergency drill passed | People know what to do | level=3 fit=service seq=5 stage=site track=drill
 # K10 | People and handover | Ready to use and care for | stage=handover fit=asset level=1
-K10-01 | Operators trained | Skills checked and recorded | level=1 seq=1
-K10-02 | Maintenance trained | Team can care for it | level=1 seq=2 lap=80
-K10-03 | Spare parts in store | First spare parts are in stock | level=2 seq=3 lap=80
-K10-04 | Manuals and drawings received | Documents filed | level=1 seq=4 lap=80
-K10-05 | Maintenance plan active | Plans are running | level=2 seq=5 lap=50
-K10-06 | Open points closed | No open point is left | scope=asset,service level=1 seq=6 fit=asset,service
-K10-07 | Warranty started | Date is agreed and recorded | level=2 seq=7
-K10-08 | Warranty ended | Last claims are settled | level=3 seq=8 stage=close
+K10-01 | Operators trained | Skills checked and recorded | level=1 seq=1 track=doc
+K10-02 | Maintenance trained | Team can care for it | level=1 seq=2 lap=80 track=doc
+K10-03 | Spare parts in store | First spare parts are in stock | level=2 seq=3 lap=80 track=doc
+K10-04 | Manuals and drawings received | Documents filed | level=1 seq=4 lap=80 track=doc
+K10-05 | Maintenance plan active | Plans are running | level=2 seq=5 lap=50 track=doc
+K10-06 | Open points closed | No open point is left | scope=asset,service level=1 seq=6 fit=asset,service track=punch
+K10-07 | Warranty started | Date is agreed and recorded | level=2 seq=7 track=doc
+K10-08 | Warranty ended | Last claims are settled | level=3 seq=8 stage=close track=doc
+K10-09 | Operating instructions at the machine | One page, with pictures | level=2 fit=asset stage=handover seq=1.5
 # K11 | Digital | For software and data | stage=install fit=asset,service level=1 words=software,system,digital,erp,data,app,website,network,server,license,cloud,scada,mes
-K11-01 | Requirements signed off | Users agree on what is needed | level=1 stage=design seq=1
-K11-02 | Prototype accepted | Users saw and accepted it | level=2 stage=design seq=2
+K11-01 | Requirements signed off | Users agree on what is needed | level=1 stage=design seq=1 track=doc
+K11-02 | Prototype accepted | Users saw and accepted it | level=2 stage=design seq=2 track=doc
 K11-03 | Interfaces tested | Systems exchange data correctly | level=2 seq=4
-K11-04 | Security test passed | No serious weakness is open | level=1 stage=test seq=1
+K11-04 | Security test passed | No serious weakness is open | level=1 stage=test seq=1 track=doc
 K11-05 | Data loaded and checked | Owners confirm the data | level=1 seq=5
-K11-06 | User acceptance passed | Users accept the system | level=1 stage=test seq=2
-K11-07 | Go-live approved | The decision to start is taken | level=1 stage=test seq=4
-K11-08 | Stable operation | No serious fault since the start | level=2 stage=handover seq=1
+K11-06 | User acceptance passed | Users accept the system | level=1 stage=test seq=2 track=doc
+K11-07 | Go-live approved | The decision to start is taken | level=1 stage=test seq=4 track=doc
+K11-08 | Stable operation | No serious fault since the start | level=2 stage=handover seq=1 track=doc
 K11-09 | Software configured | Set up as agreed, version by version | level=1 fit=service,asset seq=1
-K11-10 | Licences and hosting active | Paid, assigned and backed up | level=2 fit=service,asset seq=2 stage=order
-K11-11 | Performance under load proven | Fast enough on the busiest day | level=3 fit=service,asset stage=test seq=1.5
+K11-10 | Licences and hosting active | Paid, assigned and backed up | level=2 fit=service,asset seq=2 stage=order track=doc
+K11-11 | Performance under load proven | Fast enough on the busiest day | level=3 fit=service,asset stage=test seq=1.5 track=doc
 # K12 | Results | Did it bring what was promised | stage=close fit=asset,service level=3
-K12-01 | Benefits measured | First results compared with the plan | level=3 seq=7
-K12-02 | Post project review held | Lessons are recorded | level=2 seq=8
-K12-03 | Benefits confirmed | Finance confirms the result | level=3 seq=9
+K12-01 | Benefits measured | First results compared with the plan | level=3 seq=7 track=doc
+K12-02 | Post project review held | Lessons are recorded | level=2 seq=8 track=lessons
+K12-03 | Benefits confirmed | Finance confirms the result | level=3 seq=9 track=doc
 # K13 | Labor and mobilization | People of contractors, from the plan to the site | stage=site fit=labor,service level=1
 K13-01 | Labor plan approved | Specializations, shifts, rates and the labor limit are agreed | level=1 fit=labor stage=source seq=9.5 track=scope_ok
 K13-02 | Contractor team named | Every planned place has a person | level=1 fit=labor seq=2 track=team
@@ -128,19 +130,19 @@ K13-03 | Contractor mobilized | People, tools and vehicles are on site | level=1
 K13-04 | Attendance and overtime under control | Hours are confirmed every day | level=1 fit=labor stage=install seq=8 track=hours
 K13-05 | Contractor demobilized | Area clean, badges back, nothing left behind | level=1 fit=labor stage=handover seq=9
 K13-06 | Timesheets signed off | The last hours are agreed | level=1 fit=labor stage=handover seq=10 track=sheets
-K13-07 | Contractor performance rated | Safety, quality, time and people | level=2 fit=labor,service stage=close seq=7
+K13-07 | Contractor performance rated | Safety, quality, time and people | level=2 fit=labor,service stage=close seq=7 track=doc
 # K14 | Materials and stores | From the order to the last bolt | stage=ship fit=material level=1
-K14-01 | Materials ready for pickup | Made or taken from the supplier's stock | level=1 fit=material stage=make seq=1
-K14-02 | Material tests passed | Strength, grade and size are right | level=2 fit=material seq=8
+K14-01 | Materials ready for pickup | Made or taken from the supplier's stock | level=1 fit=material stage=make seq=1 track=doc
+K14-02 | Material tests passed | Strength, grade and size are right | level=2 fit=material seq=8 track=doc
 K14-03 | Materials issued to the work | The right part at the right place | level=1 fit=material stage=install seq=1
 K14-04 | Materials reconciled | Bought, used, returned and lost | level=1 fit=material stage=handover seq=3
 # K15 | Import and trade compliance | Goods that cross a border | stage=ship fit=asset,material level=2 words=import,overseas,foreign,shipping,abroad,customs
-K15-01 | Import licence and exemption granted | Duty relief and permits before shipping | level=2 fit=asset,material stage=make seq=2 lap=100
-K15-02 | Conformity before shipping proven | Certificate of conformity from the inspection body | level=2 fit=asset,material stage=make seq=4
-K15-03 | Transport insured | From door to door | level=2 fit=asset,material stage=ship seq=0.5
-K15-04 | Empty containers returned | Before demurrage is charged | level=3 fit=asset,material stage=ship seq=8
+K15-01 | Import licence and exemption granted | Duty relief and permits before shipping | level=2 fit=asset,material stage=make seq=2 lap=100 track=doc
+K15-02 | Conformity before shipping proven | Certificate of conformity from the inspection body | level=2 fit=asset,material stage=make seq=4 track=doc
+K15-03 | Transport insured | From door to door | level=2 fit=asset,material stage=ship seq=0.5 track=doc
+K15-04 | Empty containers returned | Before demurrage is charged | level=3 fit=asset,material stage=ship seq=8 track=doc
 # K16 | Ground and civil works | Everything below the floor | stage=build fit=service level=2 words=civil,ground,foundation,earthwork,road,drain,concrete,building,warehouse,hall,yard,pit,pile
-K16-01 | Ground survey complete | Soil, water, levels and buried services | level=1 fit=service stage=design seq=1
+K16-01 | Ground survey complete | Soil, water, levels and buried services | level=1 fit=service stage=design seq=1 track=doc
 K16-02 | Site cleared and level | Ready to set out | level=1 fit=service stage=site seq=5
 K16-03 | Dewatering working | The pit stays dry | level=3 fit=service stage=site seq=6
 K16-04 | Piling and ground improvement complete | Weak ground carries the load | level=3 fit=service stage=site seq=7
@@ -148,11 +150,16 @@ K16-05 | Footings and ground beams poured | The building has its base | level=1 
 K16-06 | Buried pipes and ducts laid | Before the floor closes them | level=2 fit=service stage=build seq=3
 K16-07 | Floor slab ready | Level, joints and load as designed | level=1 fit=service stage=build seq=4
 K16-08 | Roads and yard complete | Trucks and people move safely | level=3 fit=service stage=build seq=8
+K16-09 | Setting out checked | Lines and levels before the first cut | level=1 fit=service stage=build seq=0.5
+K16-10 | Excavation ready | Safe sides, dry and to depth | level=1 fit=service stage=build seq=1
+K16-11 | Steel fixed and forms closed | Checked before the concrete | level=1 fit=service stage=build seq=1.5
+K16-12 | Concrete strength proven | Cubes tested, forms off | level=1 fit=service stage=build seq=2.5
+K16-13 | Backfill and compaction complete | In layers, each one tested | level=2 fit=service stage=build seq=3.5
 # K17 | Structure and envelope | What stands and what keeps the weather out | stage=build fit=service level=2 words=building,warehouse,hall,steel,structure,roof,shed,mezzanine,platform
-K17-01 | Steel fabricated | Cut, welded, tested and painted | level=1 fit=service stage=make seq=1
+K17-01 | Steel fabricated | Cut, welded, tested and painted | level=1 fit=service stage=make seq=1 track=doc
 K17-02 | Frame erected | Plumb, bolted and braced | level=1 fit=service stage=build seq=5
 K17-03 | Roof and walls closed | Work inside can go on in any weather | level=1 fit=service stage=build seq=6
-K17-04 | Structure certified | An engineer signs that it is safe | level=2 fit=service stage=test seq=1
+K17-04 | Structure certified | An engineer signs that it is safe | level=2 fit=service stage=test seq=1 track=doc
 # K18 | Building finishes and services | From shell to a place people can use | stage=build fit=service level=2 words=building,office,canteen,toilet,finish,warehouse,house,renovation,paint
 K18-01 | Partitions and ceilings complete | Rooms take shape | level=2 fit=service stage=build seq=10
 K18-02 | Floors and wall finishes complete | Tiles, paint and coatings | level=2 fit=service stage=build seq=11
@@ -160,126 +167,171 @@ K18-03 | Plumbing and sanitary working | Water in, waste out, no leaks | level=2
 K18-04 | Ventilation and air conditioning working | Air, temperature and humidity as designed | level=2 fit=service stage=build seq=13 lap=60
 K18-05 | Building snag list closed | Nothing is left to repair | level=1 fit=service stage=test seq=5
 # K19 | Electrical works | Power from the network to the machine | stage=install fit=asset,service level=2 words=electric,power,cable,panel,transformer,generator,motor,lighting,ups,substation,machine,switchgear
-K19-01 | Electrical design approved | Loads, protection and single line diagram | level=1 fit=asset,service stage=design seq=4
-K19-02 | Grid connection agreed | With the power company | level=2 fit=service stage=site seq=8
-K19-03 | Boards and panels accepted at the factory | Tested before they travel | level=2 fit=asset stage=make seq=3
+K19-01 | Electrical design approved | Loads, protection and single line diagram | level=1 fit=asset,service stage=design seq=4 track=doc
+K19-02 | Grid connection agreed | With the power company | level=2 fit=service stage=site seq=8 track=doc
+K19-03 | Boards and panels accepted at the factory | Tested before they travel | level=2 fit=asset stage=make seq=3 track=doc
 K19-04 | Cable routes ready | Trays, ducts and supports | level=1 fit=asset,service seq=1
 K19-05 | Cables pulled and terminated | Marked at both ends | level=1 fit=asset,service seq=2
 K19-06 | Boards energized | Protection set and proven | level=1 fit=asset,service seq=3
 K19-07 | Earthing and lightning protection proven | Measured, not assumed | level=2 fit=asset,service seq=4 lap=80
 K19-08 | Lighting and emergency lighting working | Light levels measured | level=3 fit=service seq=5 lap=80
+K19-09 | Main cables tested | Before they carry load | level=1 fit=asset,service seq=2.5
+K19-10 | Sockets, small power and controls connected | Every point tested | level=2 fit=asset,service seq=2.7
 # K20 | Mechanical and piping works | Pipes, valves, supports and insulation | stage=install fit=asset,material,service level=2 words=pipe,piping,mechanical,valve,pump,tank,steam,water,air,filler,line,machine,vessel
-K20-01 | Piping drawings released | Routes, sizes and material | level=1 fit=asset,material,service stage=design seq=5
+K20-01 | Piping drawings released | Routes, sizes and material | level=1 fit=asset,material,service stage=design seq=5 track=doc
 K20-02 | Pipes prefabricated | Made in the workshop, not on the ladder | level=2 fit=asset,material,service seq=1
 K20-03 | Pipes installed | Supported, sloped and connected | level=1 fit=asset,material,service seq=2
 K20-04 | Pressure test passed | Tight at test pressure | level=1 fit=asset,material,service seq=3
 K20-05 | Lines clean and ready | Flushed, dried and marked | level=1 fit=asset,material,service seq=4
 K20-06 | Insulation and paint complete | After the test, never before | level=3 fit=asset,material,service seq=5
+K20-07 | Supports and routes ready | Before the first pipe is lifted | level=1 fit=asset,material,service seq=1.5
+K20-08 | Pumps, valves and tanks connected | No stress on the flanges | level=1 fit=asset,service seq=2.5
 # K21 | Automation and control | Signals, programs and screens | stage=install fit=asset,service level=2 words=automation,control,plc,scada,sensor,instrument,robot,drive,machine,line,filler,packaging
-K21-01 | Functional description signed | What it does, step by step, also when it fails | level=1 fit=asset,service stage=design seq=6
-K21-02 | Program tested in the office | Simulated before it meets the machine | level=2 fit=asset,service stage=make seq=2
+K21-01 | Functional description signed | What it does, step by step, also when it fails | level=1 fit=asset,service stage=design seq=6 track=doc
+K21-02 | Program tested in the office | Simulated before it meets the machine | level=2 fit=asset,service stage=make seq=2 track=doc
 K21-03 | Instruments installed and calibrated | Every signal is true | level=1 fit=asset,service seq=6
 K21-04 | Automatic sequence proven | Runs alone, stops safely | level=1 fit=asset,service stage=test seq=2.5
 K21-05 | Control system secured | Access, updates and backup | level=2 fit=asset,service stage=test seq=3.5
 # K22 | Production line integration | Many machines, one line | stage=test fit=asset level=2 words=line,filler,packaging,bottling,conveyor,labeller,palletizer,production,packing
-K22-01 | Line design balanced | Speeds, buffers and the slowest machine | level=1 fit=asset stage=design seq=2.5
-K22-02 | Machine interfaces agreed | Heights, signals and data between suppliers | level=1 fit=asset stage=design seq=6.5
+K22-01 | Line design balanced | Speeds, buffers and the slowest machine | level=1 fit=asset stage=design seq=2.5 track=doc
+K22-02 | Machine interfaces agreed | Heights, signals and data between suppliers | level=1 fit=asset stage=design seq=6.5 track=doc
 K22-03 | Conveyors and transfers working | Product moves without damage | level=1 fit=asset stage=install seq=4
 K22-04 | Whole line runs without product | All machines start, stop and wait for each other | level=1 fit=asset seq=2.2
 K22-05 | Whole line runs with product | First sellable packs | level=1 fit=asset seq=3.2
 K22-06 | Changeover time proven | From the last good pack to the next good pack | level=3 fit=asset seq=4.5
-K22-07 | Line efficiency reached | Availability, speed and quality | level=2 fit=asset stage=handover seq=6.5
+K22-07 | Line efficiency reached | Availability, speed and quality | level=2 fit=asset stage=handover seq=6.5 track=doc
 # K23 | Utilities and process supply | Water, air, steam, cold, gas and fuel | stage=install fit=asset,service level=2 words=utility,boiler,chiller,compressor,compressed,steam,water,refrigeration,cooling,gas,fuel,borehole,pump
-K23-01 | Demand worked out | Now, at peak and in ten years | level=1 fit=asset,service stage=design seq=1.5
+K23-01 | Demand worked out | Now, at peak and in ten years | level=1 fit=asset,service stage=design seq=1.5 track=doc
 K23-02 | Utility equipment in position | Set, leveled and connected | level=1 fit=asset,service seq=1
 K23-03 | Supply lines connected | From the plant room to the user | level=1 fit=asset,service seq=3
 K23-04 | Utility started | Safe start under supervision | level=1 fit=asset,service stage=test seq=1.2
-K23-05 | Water quality accepted | Laboratory confirms it | level=2 fit=asset,service stage=test seq=1.6 words=water,borehole,treatment,boiler,cooling
-K23-06 | Utility efficiency proven | Energy for each unit supplied | level=3 fit=asset,service stage=test seq=4.2
+K23-05 | Water quality accepted | Laboratory confirms it | level=2 fit=asset,service stage=test seq=1.6 words=water,borehole,treatment,boiler,cooling track=doc
+K23-06 | Utility efficiency proven | Energy for each unit supplied | level=3 fit=asset,service stage=test seq=4.2 track=doc
 # K24 | Solar, storage and backup power | Own power, day and night | stage=install fit=asset,service level=1 words=solar,photovoltaic,pv,battery,inverter,ups,generator,wind,storage
-K24-01 | Energy profile known | Load by hour, day and season | level=1 fit=asset,service stage=design seq=1.2
-K24-02 | Yield and saving worked out | Sun, shade, losses and money | level=2 fit=asset,service stage=design seq=1.4
-K24-03 | Roof or ground accepted | It carries the load for the full life | level=1 fit=asset,service stage=design seq=2.1
-K24-04 | Power company approves the connection | Export, meter and protection | level=1 fit=asset,service stage=site seq=8.5
+K24-01 | Energy profile known | Load by hour, day and season | level=1 fit=asset,service stage=design seq=1.2 track=doc
+K24-02 | Yield and saving worked out | Sun, shade, losses and money | level=2 fit=asset,service stage=design seq=1.4 track=doc
+K24-03 | Roof or ground accepted | It carries the load for the full life | level=1 fit=asset,service stage=design seq=2.1 track=doc
+K24-04 | Power company approves the connection | Export, meter and protection | level=1 fit=asset,service stage=site seq=8.5 track=doc
 K24-05 | Supports and panels fixed | Straight, tight and sealed | level=1 fit=asset,service seq=1.2
 K24-06 | Inverters and batteries installed | Cool, dry, protected and marked | level=1 fit=asset,service seq=1.4
 K24-07 | Backup changeover proven | Power fails, the load stays on | level=1 fit=asset,service stage=test seq=2.1
-K24-08 | First month of yield confirmed | Real against simulated | level=2 fit=asset,service stage=handover seq=6.2
+K24-08 | First month of yield confirmed | Real against simulated | level=2 fit=asset,service stage=handover seq=6.2 track=doc
+K24-09 | Structure and anchors tested | Pull tests before the panels | level=1 fit=asset,service seq=1.1
+K24-10 | Direct current cabling complete | Polarity, clips and protection | level=1 fit=asset,service seq=1.3
+K24-11 | Alternating current side connected | From the inverter to the main board | level=1 fit=asset,service seq=1.5
+K24-12 | Monitoring online | Seen from anywhere, with alarms | level=2 fit=asset,service stage=test seq=2.3
+K24-13 | System started and synchronized | First energy to the building | level=1 fit=asset,service stage=test seq=2
 # K25 | Fire, safety and security systems | Find it, stop it, get out | stage=install fit=asset,material,service level=2 words=fire,safety,alarm,sprinkler,cctv,camera,security,access,guard,extinguisher,hydrant
-K25-01 | Safety study complete | Hazards, zones and escape routes | level=1 fit=asset,material,service stage=design seq=1.1
+K25-01 | Safety study complete | Hazards, zones and escape routes | level=1 fit=asset,material,service stage=design seq=1.1 track=doc
 K25-02 | Systems installed | Detectors, pumps, cameras and doors | level=1 fit=asset,material,service seq=4.1
 K25-03 | Systems tested together | Alarm, doors, fans and lifts act as one | level=1 fit=asset,material,service stage=test seq=1.8
-K25-04 | People know the system | Wardens, guards and shift leaders | level=2 fit=asset,material,service stage=handover seq=1.5
+K25-04 | People know the system | Wardens, guards and shift leaders | level=2 fit=asset,material,service stage=handover seq=1.5 track=doc
 # K26 | Environment, water and waste | Clean water out, less waste, less noise | stage=install fit=asset,service level=2 words=environment,waste,effluent,wastewater,sewage,emission,dust,noise,recycling,biogas
-K26-01 | Baseline measured | Water, air, noise and waste before the project | level=1 fit=asset,service stage=design seq=1.1
-K26-02 | Treatment process chosen | Proven on the real effluent | level=1 fit=asset,service stage=design seq=2.2
+K26-01 | Baseline measured | Water, air, noise and waste before the project | level=1 fit=asset,service stage=design seq=1.1 track=doc
+K26-02 | Treatment process chosen | Proven on the real effluent | level=1 fit=asset,service stage=design seq=2.2 track=doc
 K26-03 | Treatment plant built | Tanks, pumps, blowers and controls | level=1 fit=asset,service seq=1.6
-K26-04 | Discharge within limits | Three good samples in a row | level=1 fit=asset,service stage=test seq=4.6
+K26-04 | Discharge within limits | Three good samples in a row | level=1 fit=asset,service stage=test seq=4.6 track=doc
 K26-05 | Construction waste handled | Sorted, weighed and proven | level=2 fit=service seq=9 lap=90
 K26-06 | Land restored | Green again | level=3 fit=service stage=handover seq=8
 # K27 | Networks and IT equipment | Cables, servers and connection | stage=install fit=asset,material,service level=2 words=network,server,wifi,computer,datacentre,data,internet,fibre,telephone
-K27-01 | Network design approved | Zones, addresses and capacity | level=1 fit=asset,service stage=design seq=2.3
-K27-02 | Cabling certified | Every point measured | level=1 fit=asset,service seq=1.1
+K27-01 | Network design approved | Zones, addresses and capacity | level=1 fit=asset,service stage=design seq=2.3 track=doc
+K27-02 | Cabling certified | Every point measured | level=1 fit=asset,service seq=1.1 track=doc
 K27-03 | Equipment configured and hardened | Updated, locked and logged | level=1 fit=asset,service seq=1.3
 K27-04 | Failover proven | One part fails, work goes on | level=2 fit=asset,service stage=test seq=1.1
 # K28 | Certification and compliance | Proof for customers and authorities | stage=test fit=service level=2 words=certification,iso,audit,compliance,haccp,gmp,halal,standard,accreditation,license
-K28-01 | Gaps known | What is missing against the standard | level=1 fit=service stage=design seq=1.3
-K28-02 | Procedures in use | Written, trained and followed | level=1 fit=service stage=install seq=1.7
-K28-03 | Internal audit passed | Own auditors, not from the same area | level=1 fit=service seq=1
-K28-04 | Certificate received | The outside auditor is satisfied | level=1 fit=service seq=2
+K28-01 | Gaps known | What is missing against the standard | level=1 fit=service stage=design seq=1.3 track=doc
+K28-02 | Procedures in use | Written, trained and followed | level=1 fit=service stage=install seq=1.7 track=doc
+K28-03 | Internal audit passed | Own auditors, not from the same area | level=1 fit=service seq=1 track=doc
+K28-04 | Certificate received | The outside auditor is satisfied | level=1 fit=service seq=2 track=doc
 # K29 | Replacement and removal | Take out the old without stopping the business | stage=site fit=asset,service level=2 words=replace,replacement,remove,removal,overhaul,dismantle,scrap,old,upgrade,retrofit
-K29-01 | Cut-over plan agreed | Hour by hour, with a way back | level=1 fit=asset,service stage=design seq=6.8
+K29-01 | Cut-over plan agreed | Hour by hour, with a way back | level=1 fit=asset,service stage=design seq=6.8 track=doc
 K29-02 | Old equipment isolated | No energy, no product, no risk | level=1 fit=asset,service seq=9
 K29-03 | Old equipment removed | Area empty and repaired | level=1 fit=asset,service seq=9.5
-K29-04 | Old equipment sold or scrapped | With approval and proof | level=2 fit=asset,service stage=close seq=5.5
+K29-04 | Old equipment sold or scrapped | With approval and proof | level=2 fit=asset,service stage=close seq=5.5 track=doc
 # K30 | Overhaul and major repair | Open, measure, repair, prove | stage=install fit=asset,material,service level=2 words=overhaul,repair,refurbish,rebuild,rewind,reline
-K30-01 | Condition known | Measured before it is opened | level=1 fit=asset,service stage=design seq=1.6
+K30-01 | Condition known | Measured before it is opened | level=1 fit=asset,service stage=design seq=1.6 track=doc
 K30-02 | Opened and inspected | The real work list | level=1 fit=asset,service seq=1.1
 K30-03 | Repaired and assembled | To the size the maker asks for | level=1 fit=asset,service seq=1.2
 K30-04 | Ready to run | Aligned, filled and turned by hand | level=1 fit=asset,service stage=test seq=1.3
 # K31 | Vehicles, cranes and lifting | Moving goods and people | stage=test fit=asset level=2 words=vehicle,truck,forklift,crane,hoist,lift,elevator,trailer,car
-K31-01 | Vehicle inspected and registered | Plates, insurance and tracker | level=1 fit=asset seq=1.4 words=vehicle,truck,car,trailer
+K31-01 | Vehicle inspected and registered | Plates, insurance and tracker | level=1 fit=asset seq=1.4 words=vehicle,truck,car,trailer track=doc
 K31-02 | Runway and supports accepted | Straight, level and strong | level=1 fit=asset stage=install seq=1.3 words=crane,hoist,lift,elevator
-K31-03 | Load test passed | With the inspector present | level=1 fit=asset seq=1.5 words=crane,hoist,lift,elevator,forklift
-K31-04 | Drivers licensed | Only trained people drive | level=1 fit=asset stage=handover seq=1.2
+K31-03 | Load test passed | With the inspector present | level=1 fit=asset seq=1.5 words=crane,hoist,lift,elevator,forklift track=doc
+K31-04 | Drivers licensed | Only trained people drive | level=1 fit=asset stage=handover seq=1.2 track=doc
 # K32 | Land and property | The right to build and to use | stage=decide fit=service level=2 words=land,property,lease,plot,rent,acquisition
-K32-01 | Title checked | No other claim on it | level=1 fit=service seq=4
-K32-02 | Land secured | Bought or leased, and registered | level=1 fit=service seq=5
+K32-01 | Title checked | No other claim on it | level=1 fit=service seq=4 track=doc
+K32-02 | Land secured | Bought or leased, and registered | level=1 fit=service seq=5 track=doc
 # K33 | Furniture, moving and occupation | People can work there | stage=handover fit=asset,material,service level=2 words=furniture,office,moving,relocation,fitout
 K33-01 | Furniture and equipment placed | Chairs, desks, screens and signs | level=1 fit=asset,material stage=install seq=5.5
 K33-02 | People moved | In one weekend, without losing a file | level=1 fit=service seq=6
 # K34 | New product and packaging | From the idea to the shelf | stage=design fit=service,material level=2 words=product,recipe,launch,brand,flavour,prototype
-K34-01 | Recipe or design approved | Tasted, tested and priced | level=1 fit=service,material seq=2
-K34-02 | Shelf life proven | Safe until the last day | level=1 fit=service,material seq=3
-K34-03 | Packaging and artwork approved | Correct text, code and colors | level=1 fit=service,material seq=4 lap=80
+K34-01 | Recipe or design approved | Tasted, tested and priced | level=1 fit=service,material seq=2 track=doc
+K34-02 | Shelf life proven | Safe until the last day | level=1 fit=service,material seq=3 track=doc
+K34-03 | Packaging and artwork approved | Correct text, code and colors | level=1 fit=service,material seq=4 lap=80 track=doc
 K34-04 | Plant trial passed | On the real line, at real speed | level=1 fit=service,material stage=test seq=3.4
-K34-05 | Product registered | The authority allows the sale | level=1 fit=service,material stage=test seq=5
-K34-06 | Launched | In stock before it is advertised | level=2 fit=service,material stage=handover seq=7
+K34-05 | Product registered | The authority allows the sale | level=1 fit=service,material stage=test seq=5 track=doc
+K34-06 | Launched | In stock before it is advertised | level=2 fit=service,material stage=handover seq=7 track=doc
 # K35 | Process improvement | Find the cause, change it, keep it | stage=install fit=service level=2 words=improvement,lean,process,study,pilot,optimization
-K35-01 | Present state measured | Facts, not opinions | level=1 fit=service stage=design seq=1.7
-K35-02 | Better way agreed | With the people who do the work | level=1 fit=service stage=design seq=2.7
+K35-01 | Present state measured | Facts, not opinions | level=1 fit=service stage=design seq=1.7 track=doc
+K35-02 | Better way agreed | With the people who do the work | level=1 fit=service stage=design seq=2.7 track=doc
 K35-03 | Pilot successful | Small, measured and safe | level=1 fit=service seq=1.8
 K35-04 | Rolled out | Everywhere, with standards | level=1 fit=service seq=1.9
 # K36 | Farm, herd and planting | Living assets need their season | stage=install fit=asset,material,service level=2 words=farm,crop,livestock,cattle,poultry,orchard,irrigation,forest,greenhouse,fish
-K36-01 | Soil and water suitable | Tested by a laboratory | level=1 fit=asset,service stage=design seq=1.8
+K36-01 | Soil and water suitable | Tested by a laboratory | level=1 fit=asset,service stage=design seq=1.8 track=doc
 K36-02 | Land prepared and irrigated | Before the season starts | level=1 fit=service,asset stage=build seq=2.5
 K36-03 | Planted or stocked | Healthy and on time | level=1 fit=material,asset seq=1.4
 K36-04 | First harvest or production | The herd or crop gives | level=2 fit=material,asset stage=handover seq=6.6
 # K37 | Mining, quarry and heavy plant | Large, heavy and far away | stage=install fit=asset,service level=2 words=mine,mining,quarry,crusher,mill,kiln,conveyor,excavator,cement
-K37-01 | Mining or blasting permit received | Before the first stone moves | level=1 fit=service stage=design seq=4.4
-K37-02 | Heavy transport route approved | Bridges, bends and police escort | level=2 fit=asset stage=ship seq=2.5
+K37-01 | Mining or blasting permit received | Before the first stone moves | level=1 fit=service stage=design seq=4.4 track=doc
+K37-02 | Heavy transport route approved | Bridges, bends and police escort | level=2 fit=asset stage=ship seq=2.5 track=doc
 K37-03 | Heavy lift complete | Lift plan followed to the letter | level=1 fit=asset seq=1.1
 K37-04 | Wear parts and lubrication ready | Before dust and load | level=2 fit=asset stage=test seq=1.1
 # K38 | Laboratory and medical equipment | Exact, clean and traceable | stage=test fit=asset level=2 words=laboratory,medical,hospital,clinic,analyser,pharma,sterile,cleanroom
-K38-01 | Room conditions proven | Temperature, humidity, air and power | level=1 fit=asset seq=1.1
-K38-02 | Installation qualified | Everything as ordered and documented | level=1 fit=asset seq=1.6
-K38-03 | Operation qualified | Works over its whole range | level=1 fit=asset seq=2.6
-K38-04 | Performance qualified | Three good runs with real samples | level=1 fit=asset seq=4.3
+K38-01 | Room conditions proven | Temperature, humidity, air and power | level=1 fit=asset seq=1.1 track=doc
+K38-02 | Installation qualified | Everything as ordered and documented | level=1 fit=asset seq=1.6 track=doc
+K38-03 | Operation qualified | Works over its whole range | level=1 fit=asset seq=2.6 track=doc
+K38-04 | Performance qualified | Three good runs with real samples | level=1 fit=asset seq=4.3 track=doc
 # K39 | Stakeholders and communication | Nobody is surprised | stage=decide fit=service level=3 words=community,stakeholder,public,resettlement,communication
 K39-01 | People affected informed | Neighbours, staff and union | level=2 fit=service seq=6
 K39-02 | Complaint channel open | Heard and answered in days | level=3 fit=service seq=7
 # K40 | Project control | Time, money, risk and change | stage=install fit=service level=3 words=project,management,supervision,consultant,engineering
-K40-01 | Reporting running | Same facts every week | level=2 fit=service stage=order seq=11
+K40-01 | Reporting running | Same facts every week | level=2 fit=service stage=order seq=11 track=report
 K40-02 | Works supervised | Quality seen while it can still be corrected | level=1 fit=service seq=7.5
 K40-03 | Changes under control | No work without an approved change | level=1 fit=service seq=7.8
-K40-04 | Claims and disputes settled | In writing, with proof | level=3 fit=service stage=close seq=5.8
+K40-04 | Claims and disputes settled | In writing, with proof | level=3 fit=service stage=close seq=5.8 track=doc
+# K41 | Site entry | People, tools, vehicles and goods come in safely | stage=site fit=service,asset,labor level=1
+K41-01 | Access agreed with the site owner | Hours, gates, routes and rules in writing | level=1 fit=service,asset,labor seq=0.5 track=doc
+K41-02 | Gate and security ready | Nobody and nothing enters unseen | level=1 fit=service,labor seq=0.6
+K41-03 | Site camp and stores ready | Offices, toilets, water and lockable stores | level=2 fit=service seq=0.7
+K41-04 | Temporary services working | Power, water, light and data for the works | level=2 fit=service seq=0.8
+K41-05 | People cleared to enter | Papers, induction and badge before the first step | level=1 fit=labor,service seq=1.1
+K41-06 | Tools and vehicles checked in | Safe, listed and allowed | level=1 fit=labor,service,asset seq=1.2
+K41-07 | Work areas set up | Fenced, marked and handed over | level=1 fit=service,asset seq=1.3
+K41-08 | Emergency readiness proven | Help comes in minutes | level=1 fit=service,labor seq=1.4
+K41-09 | Delivery plan of the site agreed | What arrives when, and where it goes | level=2 fit=asset,material seq=1.5 track=doc
+# K42 | Unloading, rigging and moving in | Machines from the truck to their base | stage=install fit=asset level=1
+K42-01 | Route into the building ready | Wide, high, strong and free | level=1 fit=asset seq=0.2 stage=site
+K42-02 | Lift and rigging plan approved | Weights, centers, slings and ground | level=1 fit=asset seq=0.3 stage=site track=doc
+K42-03 | Machines unloaded | From the truck without damage | level=1 fit=asset seq=0.4
+K42-04 | Machines moved in | Through the opening to their place | level=1 fit=asset seq=0.5
+K42-05 | Machines on their base | Placed, supported and safe | level=1 fit=asset seq=0.6
+K42-06 | Openings and floors closed again | As it was before, or better | level=2 fit=asset seq=5.5
+# K43 | Mechanical assembly | From placed machines to one that can turn | stage=install fit=asset level=1
+K43-01 | Anchored and grouted | Fixed for its whole life | level=1 fit=asset seq=2
+K43-02 | Leveled and aligned | Measured and written down | level=1 fit=asset seq=2.2
+K43-03 | Frames, guards and platforms fitted | Safe to reach, safe to touch | level=1 fit=asset seq=2.4
+K43-04 | Drives and moving parts fitted | Motors, gearboxes, belts and chains | level=1 fit=asset seq=2.6
+K43-05 | Air, hydraulic and lubrication lines fitted | Clean, tight and marked | level=2 fit=asset seq=2.8
+K43-06 | Format parts and tools in place | For every size that is made | level=2 fit=asset seq=3
+# K44 | Checks before the start | Everything proven without product and without risk | stage=test fit=asset,service level=1 words=machine,equipment,line,filler,pump,panel,motor,plant,conveyor,compressor,boiler,solar,generator,inverter,chiller,electric
+K44-01 | Mechanical checks complete | Bolts, oil, rotation and guards | level=1 fit=asset,service seq=0.2
+K44-02 | Electrical checks complete | Measured before the power comes | level=1 fit=asset,service seq=0.3
+K44-03 | Signals and loops checked | From the sensor to the screen and back | level=1 fit=asset,service seq=0.4
+K44-04 | Safety functions proven | Every stop stops | level=1 fit=asset,service seq=0.5
+K44-05 | Release to start signed | All owners agree in writing | level=1 fit=asset,service seq=0.6 track=doc
+# K45 | Daily execution control | Plan, check and correct while the work runs | stage=install fit=service,asset,labor level=1
+K45-01 | Work planned and briefed every day | Everybody knows today's job and its danger | level=1 fit=service,asset,labor seq=9
+K45-02 | Quality checked at every stage | Before the next crew covers it | level=1 fit=service,asset seq=9.2
+K45-03 | Materials and tools under control | Nothing waits, nothing disappears | level=2 fit=service,asset,labor seq=9.4
+K45-04 | Site clean and safe every day | Order is half of safety | level=1 fit=service,asset,labor seq=9.6
+K45-05 | Changes recorded on the drawings | As built, not as planned | level=2 fit=service,asset seq=9.8
