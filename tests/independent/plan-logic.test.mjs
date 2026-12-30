@@ -53,7 +53,7 @@ test('office work counts working days and holidays, shipping counts every day', 
 });
 test('three ways: side by side and faster keep the phase, longer moves its end, fixed times stay', () => {
     const base = taken(make('Warehouse building', ['service', 'labor'], ['F1', 'F2'], '2028-12-31')), p = scheduled({ ...base, phases: [{ ...base.phases[0], end: '2027-06-30' }, { ...base.phases[1], start: '2027-07-01', end: '2027-12-31' }] }), tight = lay(p).phases.reduce((s, f) => s + f.over, 0); assert.ok(tight > 0);
-    assert.ok(planGaps(p, { startMonth: 1 }).some((g) => /Optimize plan/.test(g)));
+    assert.ok(planGaps(p, { startMonth: 1 }).some((g) => /Choose how it fits/.test(g)));
     const [a, b, c] = ['overlap', 'shrink', 'longer'].map((w) => tryWay(p, w)); assert.ok(a.over < tight && b.over < tight); assert.equal(c.over, 0); assert.deepEqual([a, b].map((x) => x.plan.phases.map((f) => f.end)), [p.phases, p.phases].map((l) => l.map((f) => f.end)));
     assert.ok(c.plan.phases[0].end > p.phases[0].end && c.plan.phases[1].start > c.plan.phases[0].end); assert.ok(b.plan.activities.every((x, n) => !x.fixed || x.days === p.activities[n].days)); assert.equal(changeOf(p, c.plan, 1e9).level, 'sponsor');
     const kept = { ...p, controls: p.controls.map((k) => ({ ...k, firm: true })) }; assert.equal(tryWay(kept, 'shrink').changed, 0); assert.equal(tryWay(kept, 'overlap').changed, 0);

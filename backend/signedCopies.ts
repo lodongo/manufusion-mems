@@ -8,7 +8,7 @@ import { storage } from './platform/sdk';
 import { can } from './procurementSetup';
 import { cleanText, nameOfUser } from './purchaseOrders';
 import { cleanCode, linkOf, needSession, newToken, openSession, publicBase, readable, sha } from './supplierAccess';
-import { paperPdf, type Paper } from './paperPdf';
+import { paperPdf, type Paper, type Stamp } from './paperPdf';
 import { COPY_KINDS, liveState, readPaper, supplierPaper } from './signedCopyContent';
 
 // ---------------------------------------------------------------------------
@@ -56,17 +56,17 @@ function localTime(at: string, zone = ''): string {
 }
 export interface Issued { printId: string; code: string; name: string; data: string; state: string; mark: string }
 /** Signs, stores and registers one copy. Nothing is handed out unless the file and its register entry are both stored. */
-export async function issueCopy(who: Printer, kind: string, recordId: string, paper: Paper): Promise<Issued> {
+export async function issueCopy(who: Printer, kind: string, recordId: string, paper: Paper, /** A document with its own pages. Its content is what the signature covers. */ own?: { content: unknown; draw: (st: Stamp) => Promise<Buffer> }): Promise<Issued> {
     const base = publicBase();
     if (!base) throw new HttpError(409, 'The public address of MEMS is not configured on the server, so a copy cannot carry its check link.');
     const key = await signingKey(who.orgId), raw = readable(12), printId = `MC-${raw.slice(0, 4)}-${raw.slice(4, 8)}-${raw.slice(8)}`;
-    const link = newToken(), access = codeOf(link.id), printedAt = nowIso(), contentHash = sha(JSON.stringify(paper));
+    const link = newToken(), access = codeOf(link.id), printedAt = nowIso(), contentHash = sha(JSON.stringify(own ? [paper, own.content] : paper)), stamp = async (signature: string): Promise<Stamp> => ({ orgName: orgName(who.org), logo: await logoDataUrl(who.org), printId, printedBy: who.name, printedAt, printedLocal: localTime(printedAt, who.timeZone), fingerprint: contentHash, signature, url: `${base}#/copy/${link.token}` });
     const entry: Obj = {
         printId, orgId: who.orgId, kind, recordId, number: paper.number, kindLabel: paper.kindLabel, title: paper.title, party: paper.party, state: paper.state, mark: paper.mark, statusLabel: paper.statusLabel,
         finalBy: paper.finalApproval?.name ?? '', finalRole: paper.finalApproval?.role ?? '', finalAt: paper.finalApproval?.at ?? '', printedByUid: who.uid, printedBy: who.name, printedAt, contentHash, linkId: link.id, status: 'valid',
     };
     entry.signature = sign(null, Buffer.from(statement(entry)), createPrivateKey(str(key.privateKey))).toString('base64');
-    const pdf = await paperPdf(paper, { orgName: orgName(who.org), logo: await logoDataUrl(who.org), printId, printedBy: who.name, printedAt, printedLocal: localTime(printedAt, who.timeZone), fingerprint: contentHash, signature: str(entry.signature), url: `${base}#/copy/${link.token}` });
+    const st = await stamp(str(entry.signature)), pdf = own ? await own.draw(st) : await paperPdf(paper, st);
     entry.fileHash = sha(pdf); entry.bytes = pdf.length;
     const [stored] = await storage.writeImmutable([{ path: filePath(who.orgId, printId), content: pdf.toString('base64'), contentType: 'application/pdf' }]);
     if (!stored) throw new HttpError(503, 'The signed copy could not be stored, so nothing was issued. Try again in a moment.');

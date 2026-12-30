@@ -357,6 +357,13 @@ async function controlDef(kind: string): Promise<KindDef | null> {
     };
 }
 /** Kind of document -> the name shown to people. */
+// Printed from the project itself (prjPlanPaper.ts), with the rights of the project.
+DEFS.project_plan = {
+    label: 'Project plan', path: (org, id) => `${root(org)}/prj_projects/${id}`,
+    judge: (d) => (d.testRecord === true ? { state: 'pending', mark: 'TEST: not a real project' } : ['cancelled', 'rejected'].includes(str(d.status)) ? { state: 'void', mark: 'Project stopped' } : isObj(d.plan) ? FINAL : { state: 'pending', mark: 'Draft, not approved' }),
+    status: async (d) => (['cancelled', 'rejected'].includes(str(d.status)) ? 'Project stopped' : isObj(d.plan) ? `In force, version ${Number(o(d.plan).rev) || 1}` : 'Not in force'),
+    read: async () => { throw new HttpError(409, 'Open the phase plan of the project to download it.'); },
+};
 export const COPY_KINDS: Record<string, string> = {
     ...Object.fromEntries(Object.entries(DEFS).map(([k, d]) => [k, d.label])),
     emergency: 'Emergency purchase', budget: 'Budget request', inspection: 'Goods inspection', unit: 'Unit conversion', return: 'Return to supplier', credit: 'Supplier credit note', advance: 'Supplier advance', voucher: 'Petty cash request', topup: 'Petty cash top-up',

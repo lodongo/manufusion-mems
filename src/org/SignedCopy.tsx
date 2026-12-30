@@ -21,7 +21,7 @@ const pdfBlob = (data: string) => {
 };
 export const savePdf = async (data: string, name: string): Promise<void> => { await saveReportFile(pdfBlob(data), name); };
 /** For browsers that ignore a download: shows the file so it can be kept or shared from there. */
-const openPdf = (data: string) => { const url = URL.createObjectURL(pdfBlob(data)); window.open(url, '_blank', 'noopener'); setTimeout(() => URL.revokeObjectURL(url), 5 * 60_000); };
+export const openPdf = (data: string) => { const url = URL.createObjectURL(pdfBlob(data)); window.open(url, '_blank', 'noopener'); setTimeout(() => URL.revokeObjectURL(url), 5 * 60_000); };
 export function CopyText({ value, label }: { value: string; label: string }) {
     const [done, setDone] = useState(false);
     return <Button variant='secondary' aria-label={label} onClick={() => void navigator.clipboard?.writeText(value).then(() => { setDone(true); setTimeout(() => setDone(false), 2000); }).catch(() => undefined)}><Copy className='h-4 w-4' /> {done ? 'Copied' : 'Copy'}</Button>;

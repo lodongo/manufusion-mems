@@ -59,7 +59,7 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
         {tab === 'mine' && <MyActions projectId={p.id} onPlan={(scope) => { setScope(scope ?? ''); setTab('plan'); }} />}
         {tab === 'labor' && <Labor projectId={p.id} onPlan={(s) => { setScope(s); setTab('plan'); }} />}
         {tab === 'engagement' && <Engagement projectId={p.id} />}
-        {tab === 'plan' && <PhasePlan projectId={p.id} startScope={scope} onChanged={reload} />}
+        {tab === 'plan' && <PhasePlan projectId={p.id} startScope={scope} onChanged={reload} onTab={(t) => setTab(t as Tab)} />}
         {tab === 'funding' && <ProjectFunding d={d} />}
         {tab === 'money' && <ProjectMoney projectId={p.id} />}
         {tab === 'sprints' && <Sprints d={d} reload={reload} />}
