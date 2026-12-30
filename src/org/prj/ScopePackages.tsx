@@ -44,11 +44,11 @@ export function SpecEditor({ rows, onChange }: { rows: SpecRow[]; onChange: (r: 
     </div>;
 }
 
-export default function ScopePackages({ projectId, onChanged, focusScope }: { projectId: string; onChanged: () => void; focusScope?: string }) {
-    const { data: loaded, error, reload } = useLoad(() => call<Data>('packages/get', { id: projectId }), [projectId]), [open, setOpen] = useState<string | 'new' | ''>(''), [asking, setAsking] = useState<Asset | 'new' | null>(null), [notice, setNotice] = useState('');
+export default function ScopePackages({ projectId, onChanged, onScope }: { projectId: string; onChanged: () => void; /** Opens a scope of the plan. */ onScope: (scope: string) => void }) {
+    const { data: d, error, reload } = useLoad(() => call<Data>('packages/get', { id: projectId }), [projectId]), [open, setOpen] = useState<string | 'new' | ''>(''), [asking, setAsking] = useState<Asset | 'new' | null>(null), [notice, setNotice] = useState('');
     if (error) return <Alert tone='error'>{error}</Alert>;
-    if (!loaded) return <Spinner />;
-    const d = focusScope ? { ...loaded, planItems: loaded.planItems.filter((i) => i.id === focusScope) } : loaded;
+    if (!d) return <Spinner />;
+    const scopes = [...new Map(d.planItems.map((i) => [i.id, i])).values()];
     const done = (m: string) => { setNotice(m); setAsking(null); reload(); onChanged(); };
     if (open === 'new') return <Editor d={d} projectId={projectId} onClose={(id) => { if (id) { setOpen(id); done('Saved.'); } else setOpen(''); }} />;
     const k = d.packages.find((x) => x.id === open);
@@ -56,16 +56,16 @@ export default function ScopePackages({ projectId, onChanged, focusScope }: { pr
     return (
         <div className='space-y-3'>
             {notice && <Alert tone='success'>{notice}</Alert>}
-            {focusScope && <Alert tone='info'>Project requests are listed below. In a request, choose the kind and category, then take the lines of this scope. Take all of them for one purchase, or only some to buy the rest separately. Only lines in the approved plan are offered.</Alert>}
             <div className='grid grid-cols-2 gap-2'>{[['Still free', d.available], ['Contingency left', d.contingencyLeft]].map(([l, v]) => <div key={l} className='rounded-xl border border-line bg-panel p-3'><p className='text-xs text-muted'>{l}</p><p className='break-words text-sm font-semibold text-ink'>{money(v as number, d.currency)}</p></div>)}</div>
             {d.astOn && <Section title='1. Assets the project needs' right={d.can.write ? <Button variant='secondary' onClick={() => setAsking('new')}><Plus className='h-4 w-4' /> Asset</Button> : undefined}>
                 {!d.requests.length && <p className='text-sm text-soft'>None yet. The asset team plans each one with its technical specification.</p>}
                 <ul className='divide-y divide-line'>{d.requests.map((a) => <li key={a.id}><button type='button' className='flex min-h-11 w-full items-center justify-between gap-3 py-2 text-left' onClick={() => setAsking(a)}><span className='min-w-0'><span className='block text-sm font-semibold text-ink'>{a.quantity} × {a.name}</span><span className='block text-xs text-muted'>{a.tags.join(', ') || a.categoryName}</span></span><AssetStatus s={a.status} /></button></li>)}</ul>
             </Section>}
-            <Section title='2. Request for proposal' right={d.can.write ? <Button onClick={() => setOpen('new')}><Plus className='h-4 w-4' /> Request</Button> : undefined}>
+            {scopes.length > 0 && <Section title='2. Request for proposal, one for each scope'><ul className='divide-y divide-line'>{scopes.map((i) => <li key={i.id}><button type='button' className='flex min-h-12 w-full items-center justify-between gap-3 py-2 text-left text-sm' onClick={() => onScope(i.id)}><span className='min-w-0 break-words font-semibold text-ink'>{i.scopeName}</span><span className='shrink-0 text-xs text-muted'>{money(d.planItems.filter((x) => x.id === i.id).reduce((t, x) => t + x.budget, 0), d.currency)}</span></button></li>)}</ul></Section>}
+            {(d.packages.length > 0 || !d.phases.length) && <Section title={scopes.length ? '3. Earlier requests' : '2. Request for proposal'} right={d.can.write && !d.phases.length ? <Button onClick={() => setOpen('new')}><Plus className='h-4 w-4' /> Request</Button> : undefined}>
                 {!d.packages.length && <p className='text-sm text-soft'>None yet. One request holds every item, and goes to Procurement as one process. Each item gets its own order.</p>}
                 <ul className='divide-y divide-line'>{d.packages.map((x) => <li key={x.id}><button type='button' className='flex min-h-11 w-full items-center justify-between gap-3 py-2 text-left' onClick={() => { setNotice(''); setOpen(x.id); }}><span className='min-w-0'><span className='block text-sm font-semibold text-ink'>{x.title}</span><span className='block text-xs text-muted'>{lotCount(x.lots.length)}, {money(x.total, d.currency)}</span></span><Badge tone={PACKAGE_STATUS[x.status][1]}>{x.turn ? 'Waits for you' : x.statusLabel}</Badge></button></li>)}</ul>
-            </Section>
+            </Section>}
             {asking && <AssetSheet a={asking === 'new' ? null : asking} projectId={projectId} write={d.can.write} onClose={() => setAsking(null)} onDone={done} />}
         </div>
     );

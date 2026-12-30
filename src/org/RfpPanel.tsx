@@ -16,7 +16,7 @@ import type { Criterion, RfpRules } from '../shared/rfp';
 const API = '/api/org/procurement';
 type Ask = ReturnType<typeof useConfirm>['ask'];
 export interface RfpView {
-    why: string[]; criteria: Criterion[]; techWeight: number; passMark: number; questionDays: number; stage: 'technical' | 'scoring' | 'price'; openedAt: string; doneAt: string;
+    why: string[]; criteria: Criterion[]; techWeight: number; passMark: number; questionDays: number; /** Written by a project and scored by MEMS. */ byMems?: boolean; days?: number; stage: 'technical' | 'scoring' | 'price'; openedAt: string; doneAt: string;
     offers: Array<{ vendorId: string; vendorName: string; answers: Record<string, string>; files: Array<{ id: string; name: string }>; receivedAt: string }>; results: Array<{ vendorId: string; vendorName: string; score: number; passed: boolean }>;
     scoredBy: Array<{ name: string; at: string }>; mine: { marks: Record<string, Record<string, number>>; notes: Record<string, string> } | null; scores: Array<{ name: string; marks: Record<string, Record<string, number>>; notes: Record<string, string> }>; needed: number; unopened: Array<{ vendorId: string; vendorName: string }>;
     can: { score: boolean; finish: boolean; clarify: boolean };

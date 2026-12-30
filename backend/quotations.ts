@@ -5,6 +5,8 @@ import { COMPETITION, competitionFor, orderedValue, relatedSpend } from './compe
 import { buyersOf, conflictedIn, judgesOf } from './purchaseHands';
 import { needClear, standing } from './supplierScreening';
 import { envelopeOf, planRfp, techScoreOf } from './rfp';
+import { startAgreement } from './sourcing';
+import type { Brief } from '../src/shared/scopeRfp';
 import { combinedScore } from '../src/shared/rfp';
 import { conductScores } from './supplierConduct';
 import { rebook, settle } from './purchaseBudget';
@@ -244,6 +246,8 @@ async function assure(orgId: string, quotes: Obj[], vendors: Map<string, Doc>, t
     }
     return out;
 }
+/** A new supplier may make an offer for a scope proposal with its basic details. Its papers, bank account, screening and approval come before any order. */
+export const prospectFor = (d: Obj, v: Doc | null | undefined) => isObj(o(d.rfp).brief) && !!v && ['draft', 'pending', 'pending_approval', 'returned'].includes(str(v.data.status)) && !!str(o(v.data.onboarding).email);
 /** Scores the quotes with the configured metrics. Only complete, valid, fully covering quotes are ranked. */
 function analyse(c: Obj, quotes: Obj[], vendors: Map<string, Doc>, cfg: EvalConfig, classCount: number, orgCurrency: string, assured: Assured, authority: Authority): Ranked[] {
     const caseLines = objs(c.lines);
@@ -259,9 +263,9 @@ function analyse(c: Obj, quotes: Obj[], vendors: Map<string, Doc>, cfg: EvalConf
         if (missingItems.length) flags.push(`Covers ${caseLines.length - missingItems.length} of ${caseLines.length} items`);
         if (str(q.validUntil) && str(q.validUntil) < t) flags.push(`Validity ended ${str(q.validUntil)}`);
         if (str(o(q.tech).preference) === 'not_acceptable') flags.push('Technical team does not accept this quote');
-        if (!v || str(v.data.status) !== 'approved') flags.push('Vendor is not an approved vendor');
-        const a = assured.get(str(q.vendorId));
-        if (a?.blocked) flags.push(a.blocked);
+        if (!v || (str(v.data.status) !== 'approved' && !prospectFor(c, v))) flags.push('Vendor is not an approved vendor');
+        const a = assured.get(str(q.vendorId)), joining = prospectFor(c, v);
+        if (a?.blocked && !joining) flags.push(a.blocked);
         const tot = totalsOf(q, orgCurrency);
         return { q, v, tot, flags, eligible: flags.length === 0 && tot.base !== null };
     });
@@ -468,6 +472,8 @@ const estimateOf = (d: Obj, typed: number | null = num(o(d.review).estimateTotal
     return best > 0 ? round(best) : null;
 };
 
+/** Too few offers came in for a scope proposal and none is opened yet: suppliers may get more time. */
+const moreTime = async (orgId: string, d: Obj) => { const b = o(d.rfp).brief as unknown as Brief | undefined; return !!b && !str(o(d.rfp).techOpenedAt) && (await listDocs(`${casesPath(orgId)}/${str(d.number)}/technical`)).length < b.minOffers; };
 /** Sign-offs that still count: made on the current quotes, with no conflict of interest declared. */
 const validSigns = (d: Obj) => objs(d.signs).filter((s) => Number(s.rev) === (Number(d.rev) || 0) && str(s.conflict) === 'none');
 
@@ -507,6 +513,8 @@ function row(d: Obj, id: string) {
     };
 }
 
+/** The brief of a scope proposal, as its approvals left it, with the shares the two envelopes need. */
+const briefStart = (r: Obj): Obj => { if (!isObj(r.brief)) return {}; const b = r.brief as unknown as Brief; return { brief: r.brief, asks: r.asks, rfpId: str(r.rfpId), techWeight: b.weights.technical + b.weights.supplier, passMark: b.passMark, questionDays: Math.max(1, Math.min(3, Math.floor(b.days / 5))) }; };
 /** Snapshot of the items taken from the requirement, so the case still reads the same if the requirement is later changed. */
 function snapshotLine(l: Obj): Obj {
     return {
@@ -529,6 +537,7 @@ function snapshotLine(l: Obj): Obj {
         urgency: str(l.urgency),
         critical: l.critical === true,
         investment: o(l.investment),
+        ...(str(l.askKey) ? { askKey: str(l.askKey) } : {}),
         budget: typeof l.budget === 'number' ? l.budget : null,
         costCenterCode: str(l.costCenterCode),
         costCenterName: str(l.costCenterName),
@@ -650,10 +659,10 @@ function rfpView(ctx: OrgContext, d: Obj) {
     if (!objs(r.criteria).length) return null;
     const done = !!str(r.techDoneAt), mine = objs(r.scores).find((x) => str(x.uid) === ctx.uid) ?? null, stage = envelopeOf(d);
     return {
-        why: Array.isArray(r.why) ? r.why.map(str) : [], criteria: objs(r.criteria), techWeight: Number(r.techWeight) || 0, passMark: Number(r.passMark) || 0, questionDays: Number(r.questionDays) || 0, stage, openedAt: str(r.techOpenedAt), doneAt: str(r.techDoneAt),
+        why: Array.isArray(r.why) ? r.why.map(str) : [], criteria: objs(r.criteria), techWeight: Number(r.techWeight) || 0, passMark: Number(r.passMark) || 0, questionDays: Number(r.questionDays) || 0, stage, byMems: isObj(r.brief), days: Number(o(r.brief).days) || 0, openedAt: str(r.techOpenedAt), doneAt: str(r.techDoneAt),
         offers: objs(r.offers), results: done ? objs(r.results) : [], scoredBy: objs(r.scores).map((x) => ({ name: str(x.name), at: str(x.at) })), mine: mine ? { marks: o(mine.marks), notes: o(mine.notes) } : null, scores: done ? objs(r.scores).map((x) => ({ name: str(x.name), marks: o(x.marks), notes: o(x.notes) })) : [],
         needed: Math.max(2, Number(o(d.review).minEvaluators) || 0), unopened: objs(r.unopened),
-        can: { score: str(d.status) === 'sourcing' && stage === 'scoring' && can(ctx, 'PRC.quotes.evaluate') && !conflicted(d, ctx.uid) && (ctx.testMode === true || ![str(d.createdBy), str(o(d.review).reviewedBy)].includes(ctx.uid)), finish: str(d.status) === 'sourcing' && stage === 'scoring' && can(ctx, 'PRC.quotes.manage'), clarify: str(d.status) === 'sourcing' && stage === 'scoring' && (can(ctx, 'PRC.quotes.manage') || can(ctx, 'PRC.quotes.evaluate')) },
+        can: { score: !isObj(r.brief) && str(d.status) === 'sourcing' && stage === 'scoring' && can(ctx, 'PRC.quotes.evaluate') && !conflicted(d, ctx.uid) && (ctx.testMode === true || ![str(d.createdBy), str(o(d.review).reviewedBy)].includes(ctx.uid)), finish: str(d.status) === 'sourcing' && stage === 'scoring' && can(ctx, 'PRC.quotes.manage'), clarify: str(d.status) === 'sourcing' && stage === 'scoring' && (can(ctx, 'PRC.quotes.manage') || can(ctx, 'PRC.quotes.evaluate')) },
     };
 }
 
@@ -750,7 +759,8 @@ export const quotationRoutes = {
                 // A project gives its suppliers the same specification and drawings.
                 ...(str(req.data.packageLot) ? { documents: objs(req.data.attachments).map((a) => ({ id: str(a.id), name: str(a.name) })) } : {}),
                 // The project wrote the criteria of its proposal with the technical specification.
-                ...(objs(o(req.data.rfpDraft).criteria).length ? { rfp: { criteria: o(req.data.rfpDraft).criteria, why: ['The project asks for a full proposal'] } } : {}),
+                ...(objs(o(req.data.rfpDraft).criteria).length ? { rfp: { criteria: o(req.data.rfpDraft).criteria, why: ['The project asks for a full proposal'], ...briefStart(o(req.data.rfpDraft)) } } : {}),
+                ...(objs(o(req.data.rfpDraft).files).length ? { drawings: o(req.data.rfpDraft).files } : {}),
                 invites: [],
                 quotes: [],
                 signs: [],
@@ -928,7 +938,12 @@ export const quotationRoutes = {
                 const prevClosing = str(o(d.review).closingAt);
                 const moved = closingAt !== prevClosing;
                 if (closingAt && moved && given <= Date.now()) throw new HttpError(400, 'The closing time cannot be in the past.');
-                if (moved && prevClosing && closingPassed(d) && (objs(d.quotes).length || (await listDocs(`${casesPath(ctx.orgId)}/${str(d.number)}/sealed`)).length)) throw new HttpError(409, 'Quotations have closed and some were received, so the closing time cannot be moved.');
+                if (moved && prevClosing && closingPassed(d) && !(await moreTime(ctx.orgId, d)) && (objs(d.quotes).length || (await listDocs(`${casesPath(ctx.orgId)}/${str(d.number)}/sealed`)).length)) throw new HttpError(409, 'Quotations have closed and some were received, so the closing time cannot be moved.');
+                const brief = o(rfp).brief as unknown as Brief | undefined, sentAt = objs(d.invites).map((i) => str(i.linkSentAt)).filter(Boolean).sort()[0];
+                if (brief && moved) {
+                    if (sentAt && prevClosing && given < Date.parse(prevClosing)) throw new HttpError(409, 'Suppliers already have the request, so its closing time can only move later.');
+                    if (!prevClosing && !(given >= Date.now() + brief.days * 86_400_000 - 43_200_000) && !(solo(ctx, d) && bypass(ctx, 'prc.sourcing.days'))) throw new HttpError(400, `The project gives suppliers ${brief.days} days to answer. Choose a closing time on or after ${new Date(Date.now() + brief.days * 86_400_000).toISOString().slice(0, 10)}.`);
+                }
                 // Prices are sealed at the value set in the chart of authority and for every tender. Once sealed, always sealed.
                 if (rfp && objs(d.quotes).length && o(d.review).sealed !== true) throw new HttpError(409, 'Quotations were already recorded openly, so the two-envelope process cannot start. Cancel and source again.');
                 const sealed = o(d.review).sealed === true || !!rfp || (!objs(d.quotes).length && (sug.requires.sealed || ['rft', 'open_tender'].includes(mode)));
@@ -962,7 +977,7 @@ export const quotationRoutes = {
             if (q.length < 2) return { items: [] };
             const caseKeys = objs(doc.data.lines).map(lineKeyOf);
             const items = (await listDocs(vendorsPath(ctx.orgId)))
-                .filter((v) => str(v.data.status) === 'approved' && `${str(v.data.number)} ${str(v.data.legalName)} ${str(v.data.tradeName)}`.toLowerCase().includes(q))
+                .filter((v) => (str(v.data.status) === 'approved' || prospectFor(doc.data, v)) && `${str(v.data.number)} ${str(v.data.legalName)} ${str(v.data.tradeName)}`.toLowerCase().includes(q))
                 .slice(0, 30)
                 .map((v) => {
                     const scopes = objs(v.data.scopes);
@@ -981,8 +996,9 @@ export const quotationRoutes = {
                 if (!vendor) throw new HttpError(404, 'Vendor not found.');
                 needRealSupplier(d, vendor.data);
                 if (closingPassed(d)) throw new HttpError(409, 'Quotations have closed.');
-                if (str(vendor.data.status) !== 'approved') throw new HttpError(409, 'Only approved vendors can be invited.');
-                await needClear(ctx.orgId, vendor);
+                const joining = prospectFor(d, vendor);
+                if (str(vendor.data.status) !== 'approved' && !joining) throw new HttpError(409, 'Only approved vendors can be invited.');
+                if (!joining) await needClear(ctx.orgId, vendor);
                 const invites = objs(d.invites);
                 if (invites.some((i) => str(i.vendorId) === vendor.id)) throw new HttpError(409, 'That vendor is already invited.');
                 if (invites.length >= MAX_INVITES) throw new HttpError(400, `Invite up to ${MAX_INVITES} vendors.`);
@@ -1187,7 +1203,8 @@ export const quotationRoutes = {
                 if (validSigns(d).length < minSigns && !(validSigns(d).length >= 1 && bypass(ctx, 'prc.quotes.min_evaluators'))) throw new HttpError(409, `${minSigns} evaluator sign-off(s) are needed on the current quotes and ${validSigns(d).length} are valid. A sign-off lapses when a quote changes.`);
                 const waiver = gaps.length ? await buildWaiver(ctx, d, award, shortfall, need) : null;
                 const rec = { quoteId: chosen.quoteId, vendorId: chosen.vendorId, vendorName: chosen.vendorName, total: chosen.total, base: chosen.base, score: chosen.score, rank: chosen.rank, reason, shortfallReason: gaps.length ? shortfall : '', waiver, by: ctx.uid, byName: nameOfUser(ctx.me), at: nowIso(), evaluationVersion: cfg.version, authorityVersion: authority.version, ranking: ranked.map((r) => ({ vendorName: r.vendorName, total: r.total, base: r.base, score: r.score, rank: r.rank, flags: r.flags })) };
-                return { patch: { status: 'recommended', recommendation: rec }, event: 'recommended', note: `${chosen.vendorName}, ${chosen.total.toLocaleString()}, score ${chosen.score}${reason ? `. ${reason}` : ''}${waiver ? `. ${gaps.join('; ')}: exception sent for approval (${waiver.steps.map((x) => x.level).join(', ') || 'one approver'}). ${shortfall}` : ''}`.slice(0, 380), label: `Recommended: ${chosen.vendorName}${waiver ? ' (fewer quotes: waiver pending)' : ''}` };
+                if (str(o(d.nego).status) === 'open' && Date.parse(str(o(d.nego).until)) > Date.now()) throw new HttpError(409, 'A negotiation round is open. Wait for the answer or close it.');
+                return { patch: { status: 'recommended', recommendation: rec, ...startAgreement(d, objs(d.quotes).find((q) => str(q.id) === chosen.quoteId)!) }, event: 'recommended', note: `${chosen.vendorName}, ${chosen.total.toLocaleString()}, score ${chosen.score}${reason ? `. ${reason}` : ''}${waiver ? `. ${gaps.join('; ')}: exception sent for approval (${waiver.steps.map((x) => x.level).join(', ') || 'one approver'}). ${shortfall}` : ''}`.slice(0, 380), label: `Recommended: ${chosen.vendorName}${waiver ? ' (fewer quotes: waiver pending)' : ''}` };
             })
         ),
     ],

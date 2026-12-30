@@ -1,3 +1,4 @@
+import { supplierTask } from './sourcing';
 import { HttpError, deleteDoc, getDoc, isObj, listDocs, nowIso, rateLimit, str, writeDoc, type Doc, type RequestMeta } from './core';
 import { orgRoute, publicRoute, type OrgContext } from './guards';
 import { audit } from './audit';
@@ -94,6 +95,8 @@ export async function workOf(orgId: string, vendor: Doc, test: boolean): Promise
         const parts = objs(d.lines).map((l) => str(l.itemName) || str(l.requirement));
         const asked = s === 'sourcing' && closed && Object.keys(o(d.rfp)).length > 0 && await (async () => { const { messagesOf, waitingFor } = await import('./rfp'); return waitingFor(await messagesOf(orgId, c.id), id); })();
         add('quote', c.id, `${parts[0] ?? ''}${parts.length > 1 ? ` and ${parts.length - 1} more` : ''}`, asked ? 'The buyer asks a question' : status, str(inv.linkSentAt) || str(inv.invitedAt), { due: open ? str(review.closingAt) : '', todo: asked ? 'Answer the question' : open && !quoted && str(inv.status) !== 'declined' ? 'Send your quotation' : '', opens: open || asked ? 'quote' : '' });
+        const task = supplierTask(d, id);
+        if (task) { const last = rows[rows.length - 1]; Object.assign(last, { status: task === 'agree' ? 'Your offer was chosen' : 'The buyer wants to negotiate', todo: task === 'agree' ? 'Check and sign the scope agreement' : 'Answer the negotiation', due: task === 'negotiate' ? str(o(d.nego).until) : '', opens: 'quote' }); }
         const check = o(d.priceCheck);
         if (s === 'recommended' && won && str(check.status) === 'asked') add('price', c.id, `Keep your prices until ${str(check.wish)}`, 'Waiting for your answer', str(check.askedAt), { due: str(check.endedOn), todo: 'Confirm your prices', opens: 'price' });
     }

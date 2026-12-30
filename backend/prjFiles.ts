@@ -39,10 +39,14 @@ async function rights(ctx: OrgContext, owner: string): Promise<{ edit: boolean; 
     if (PRQ.test(owner)) { const { openRequest, mayCollect } = await import('./prjQuotes'), d = (await openRequest(ctx, owner)).data, edit = str(d.status) === 'open' && ((await mayCollect(ctx, d)) || solo(ctx, d)); return { edit, add: edit }; }
     // Photos and documents of a site log: whoever sees the project opens them, and nobody changes them after sending.
     { const { LOG_ID } = await import('./prjProofs'); if (LOG_ID.test(owner)) { await (await import('./prjPlan')).openPlan(ctx, owner.split('__')[0]); return { edit: false, add: false }; } }
+    // Drawings of a scope proposal, and what is signed for it later.
+    { const { RFP_ID, rfpFiles } = await import('./prjScopeRfp'); if (RFP_ID.test(owner)) return rfpFiles(ctx, owner); }
     throw new HttpError(404, 'This request was not found.');
 }
 const view = (f: Doc) => { const d = f.data; return { id: f.id, owner: str(d.owner), name: str(d.name), mime: str(d.mime), size: Number(d.size) || 0, note: str(d.note), at: str(d.at), by: str(d.by), byName: str(d.byName), status: str(d.status), replaces: str(d.replaces), why: str(d.why) }; };
 export async function filesOf(orgId: string, owner: string) { return (await listDocs(`organizations/${orgId}/prj_files`)).filter((f) => str(f.data.owner) === owner).map(view).sort((a, b) => a.at.localeCompare(b.at)); }
+/** The bytes of a file for a document that MEMS sends on. */
+export async function readFile(orgId: string, id: string): Promise<{ name: string; type: string; url: string } | null> { const f = ID.test(id) ? await getDoc(at(orgId, id)) : null; if (!f || str(f.data.status) !== 'live') return null; const [link] = await storage.url([str(f.data.path)]); return link?.url ? { name: str(f.data.name), type: str(f.data.mime), url: link.url } : null; }
 /** Joins files that were uploaded before the request had its number. Only files of the same person, once. */
 export async function bindFiles(ctx: OrgContext, ids: unknown, owner: string): Promise<void> {
     for (const id of (Array.isArray(ids) ? ids.map(str) : []).slice(0, 20)) {

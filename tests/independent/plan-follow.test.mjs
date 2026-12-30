@@ -16,7 +16,7 @@ const buy = (id, line, kind, facts, qty = 2) => ({ id, phase: 'F1', items: ['I1'
 
 test('an order moves its milestone by itself, and a line nobody asked for holds it back', () => {
     const p = base(), one = standings(p, lists, [buy('A', 'L1', 'asset', all('po_ok'))], known); assert.equal(one.K1.pct, 75); assert.equal(one.K2.pct, 0); assert.deepEqual([one.K3.key, one.K3.pct, one.K3.human], ['work', 0, true], 'installation follows the site log');
-    const two = standings(p, lists, [buy('A', 'L1', 'asset', all('po_ok')), buy('B', 'L2', 'material', all('po_ok'))], known); assert.equal(two.K1.pct, 100); assert.deepEqual(two.K1.buys, ['A', 'B']); assert.equal(two.K1.at, '2027-02-07');
+    const two = standings(p, lists, [buy('A', 'L1', 'asset', all('po_ok')), buy('B', 'L2', 'material', all('po_ok'))], known); assert.equal(two.K1.pct, 100); assert.deepEqual(two.K1.buys, ['A', 'B']); assert.equal(two.K1.at, '2027-02-11');
     assert.equal(standings(p, lists, [buy('A', 'L1', 'asset', all('po_ok'), 1), buy('B', 'L2', 'material', all('po_ok'))], known).K1.pct, 62.5, 'half the quantity is half the line');
 });
 test('received is what the receipt says, not the step the order waits at', () => {
@@ -24,7 +24,7 @@ test('received is what the receipt says, not the step the order waits at', () =>
     const work = p.activities.find((a) => a.auto === 'I1:deliver'); assert.equal(x[work.id].key, 'inspected'); assert.ok(x[work.id].pct < 100);
 });
 test('the plan follows, opens again when an order is cancelled, and keeps what people accepted and closed', () => {
-    const p = base(), on = standings(p, lists, [buy('A', 'L1', 'asset', all('po_ok')), buy('B', 'L2', 'material', all('po_ok'))], known), a = followed(p, on, '2027-02-20T00:00:00Z'), k = a.plan.controls.find((x) => x.id === 'K1'); assert.deepEqual([k.done.by, k.done.at], ['mems', '2027-02-07']); assert.equal(a.plan.controls.find((x) => x.id === 'K3').done, null);
+    const p = base(), on = standings(p, lists, [buy('A', 'L1', 'asset', all('po_ok')), buy('B', 'L2', 'material', all('po_ok'))], known), a = followed(p, on, '2027-02-20T00:00:00Z'), k = a.plan.controls.find((x) => x.id === 'K1'); assert.deepEqual([k.done.by, k.done.at], ['mems', '2027-02-11']); assert.equal(a.plan.controls.find((x) => x.id === 'K3').done, null);
     assert.equal(followed(a.plan, on, '').changes.length, 0, 'nothing to write twice'); const off = standings(a.plan, lists, [buy('B', 'L2', 'material', all('po_ok'))], known); assert.equal(followed(a.plan, off, '').plan.controls.find((x) => x.id === 'K1').done, null);
     const person = { ...p, controls: p.controls.map((x) => (x.id === 'K1' ? { ...x, done: { at: '2027-01-05', by: 'U1', byName: 'A', note: '' } } : x)) }; assert.equal(followed(person, off, '').plan.controls[0].done.by, 'U1'); const shut = { ...p, phases: p.phases.map((f) => ({ ...f, status: 'closed' })) }; assert.equal(followed(shut, on, '').changes.length, 0);
 });

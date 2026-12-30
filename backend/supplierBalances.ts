@@ -1,6 +1,6 @@
 import { testMark } from './testRecords';
 import { needClear } from './supplierScreening';
-import { HttpError, getDoc, listDocs, nowIso, str, writeDoc, type Doc } from './core';
+import { HttpError, getDoc, isObj, listDocs, nowIso, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
 import { bypass } from './testModeCore';
 import { record } from './org';
@@ -106,6 +106,8 @@ async function expectedCredit(orgId: string, ret: Obj) {
     return { po, ...expectedFor(goods, Number(d.total) || 0, chargesTotal(live), recoverableTax(live)) };
 }
 
+/** A project scope pays no more than the down payment both signed. */
+const capOf = (d: Obj, max: number) => (isObj(d.agreement) ? Math.min(max, Number(o(d.agreement).advancePct) || 0) : max);
 export const supplierBalanceRoutes = {
     // ===== Advances =====
     'POST /api/org/fin/ap/advances/options': [
@@ -115,7 +117,7 @@ export const supplierBalanceRoutes = {
             const rules = await rulesForLines(ctx.orgId, objs(po.data.lines));
             const total = Number(po.data.grandTotal) || Number(po.data.total) || 0;
             const taken = r2((await advancesOfOrder(ctx.orgId, baseOf(po.id))).filter((x) => ['pending_approval', 'approved', 'paid'].includes(str(x.data.status))).reduce((s, x) => s + (Number(x.data.amount) || 0), 0));
-            return { poId: po.id, vendorName: str(po.data.vendorName), currency: str(po.data.currency), total, maxPct: rules.limits.maxAdvancePct, left: Math.max(0, r2((total * rules.limits.maxAdvancePct) / 100 - taken)), publicEntity: rules.entities.some((e) => e.profile === 'public'), securities: Object.entries(SECURITY).map(([value, label]) => ({ value, label })) };
+            return { poId: po.id, vendorName: str(po.data.vendorName), currency: str(po.data.currency), total, maxPct: capOf(po.data, rules.limits.maxAdvancePct), left: Math.max(0, r2((total * capOf(po.data, rules.limits.maxAdvancePct)) / 100 - taken)), scope: isObj(po.data.agreement), accepted: !!str(o(po.data.ack).at), publicEntity: rules.entities.some((e) => e.profile === 'public'), securities: Object.entries(SECURITY).map(([value, label]) => ({ value, label })) };
         }),
     ],
     'POST /api/org/fin/ap/advances/request': [
@@ -130,6 +132,7 @@ export const supplierBalanceRoutes = {
             if (!(secAmount >= amount)) throw new HttpError(400, 'The security must cover the whole advance.');
             if (!ctx.body.file) throw new HttpError(400, 'Attach the security document.');
             const file = cleanFile({ ...o(ctx.body.file), kind: 'advance_security' }, ['advance_security']);
+            const invRef = oneLine(ctx.body.invoiceRef, 60), invDate = str(ctx.body.invoiceDate), invFile = ctx.body.invoiceFile ? cleanFile({ ...o(ctx.body.invoiceFile), kind: 'advance_invoice' }, ['advance_invoice']) : null;
             const po = await openableOrder(ctx, str(ctx.body.poId));
             return withLock(ctx.orgId, `advance_${baseOf(po.id)}`, async () => {
                 const d = po.data;
@@ -140,18 +143,23 @@ export const supplierBalanceRoutes = {
                 if (rules.entities.some((e) => e.profile === 'public') && ctx.body.exceptional !== true) throw new HttpError(400, 'A public entity pays an advance only in an exceptional case. Confirm that this is one and explain it.');
                 const total = Number(d.grandTotal) || Number(d.total) || 0;
                 const taken = r2((await advancesOfOrder(ctx.orgId, baseOf(po.id))).filter((x) => ['pending_approval', 'approved', 'paid'].includes(str(x.data.status))).reduce((s, x) => s + (Number(x.data.amount) || 0), 0));
-                const cap = r2((total * rules.limits.maxAdvancePct) / 100);
-                if (r2(taken + amount) > cap + 0.005) throw new HttpError(409, `Advances on an order stay within ${rules.limits.maxAdvancePct}% (${str(d.currency)} ${fmt(cap)}). ${fmt(Math.max(0, r2(cap - taken)))} is left.`);
+                const most = capOf(d, rules.limits.maxAdvancePct), cap = r2((total * most) / 100);
+                if (isObj(d.agreement)) {
+                    if (!str(o(d.ack).at)) throw new HttpError(409, 'The supplier accepts the order before a down payment is asked.');
+                    if (secKind !== 'bank_guarantee') throw new HttpError(400, 'A project scope takes a bank guarantee for the down payment.');
+                    if (invRef.length < 2 || !DATE.test(invDate) || invDate > day() || !invFile) throw new HttpError(400, "Enter the number and date of the supplier's advance invoice and attach it.");
+                }
+                if (r2(taken + amount) > cap + 0.005) throw new HttpError(409, `Advances on this order stay within ${most}% (${str(d.currency)} ${fmt(cap)}). ${fmt(Math.max(0, r2(cap - taken)))} is left.`);
                 const units = await unitsOf(ctx.orgId);
                 const les = Array.from(new Set(objs(d.lines).map((l) => leOf(units, ccOf(l))?.id ?? '').filter(Boolean)));
                 if (les.length !== 1) throw new HttpError(409, 'An advance needs an order of one legal entity.');
                 const base = await toOrgCurrency(ctx, amount, str(d.currency));
                 const approval = await startApproval(ctx, base, les[0]);
-                const files = await storeFiles(ctx, po.id, [file], secRef);
+                const files = await storeFiles(ctx, po.id, invFile ? [file, invFile] : [file], secRef);
                 const id = await saveNew(ctx, 'advance', {
                     status: 'pending_approval', approval, title: `Advance on ${po.id}`, poId: po.id, poBase: baseOf(po.id), vendorId: str(d.vendorId), vendorName: str(d.vendorName), currency: str(d.currency), amount, amountBase: base, legalEntityId: les[0], reason, files, balance: 0, usedBase: 0, applied: [],
-                    security: { kind: secKind, ref: secRef, issuer: secIssuer, expiry: secExpiry, amount: secAmount }, conflictUids: [ownerOf(d)],
-                    facts: [{ label: 'Order value', value: `${str(d.currency)} ${fmt(total)}` }, { label: 'Share of the order', value: `${Math.round((amount / total) * 1000) / 10}% (limit ${rules.limits.maxAdvancePct}%)` }, { label: 'Security', value: `${SECURITY[secKind]} ${secRef}, ${secIssuer}` }, { label: 'Security covers', value: `${str(d.currency)} ${fmt(secAmount)} until ${secExpiry}` }],
+                    security: { kind: secKind, ref: secRef, issuer: secIssuer, expiry: secExpiry, amount: secAmount }, invoice: invRef ? { ref: invRef, date: invDate } : null, conflictUids: [ownerOf(d)],
+                    facts: [{ label: 'Order value', value: `${str(d.currency)} ${fmt(total)}` }, { label: 'Share of the order', value: `${Math.round((amount / total) * 1000) / 10}% (limit ${most}%)` }, ...(invRef ? [{ label: 'Advance invoice', value: `${invRef}, ${invDate}` }] : []), { label: 'Security', value: `${SECURITY[secKind]} ${secRef}, ${secIssuer}` }, { label: 'Security covers', value: `${str(d.currency)} ${fmt(secAmount)} until ${secExpiry}` }],
                 }, `${str(d.vendorName)} ${str(d.currency)} ${fmt(amount)} on ${po.id}. ${reason}`);
                 return { ok: true, id };
             });

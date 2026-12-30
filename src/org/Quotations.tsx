@@ -1,5 +1,6 @@
 import type { LaborModel } from '../shared/laborModel';
 import { PurchaseStrip } from './PurchaseSteps';
+import { BuyerSourcing } from './Sourcing';
 import { CriteriaEditor, OffersPanel, QuestionsPanel, type RfpView } from './RfpPanel';
 import { useMemo, useState } from 'react';
 import { Check, ChevronDown, ChevronRight, Download, Paperclip, Pencil, Plus, Trash2, X, Lock } from 'lucide-react';
@@ -818,7 +819,7 @@ function Case({ id }: { id: string }) {
     const tabs: Array<{ value: Tab; label: string; count?: number }> = [
         { value: 'review', label: 'Plan' },
         { value: 'vendors', label: 'Suppliers', count: c.invited },
-        ...(c.rfp && c.rfp.stage !== 'technical' ? [{ value: 'offers' as Tab, label: 'Technical offers', count: c.rfp.offers.length }] : []),
+        ...(c.rfp && c.rfp.stage !== 'technical' ? [{ value: 'offers' as Tab, label: c.rfp.byMems ? 'Scores' : 'Technical offers', count: c.rfp.offers.length }] : []),
         { value: 'analysis', label: 'Decide', count: c.received },
         { value: 'history', label: 'History' },
     ];
@@ -842,7 +843,7 @@ function Case({ id }: { id: string }) {
                 <div className='flex flex-wrap items-center gap-2'>
                     <Badge tone={tone(c.status)}>{c.statusLabel}</Badge>
                     {c.modeLabel && <Badge tone='muted'>{c.modeLabel}</Badge>}
-                    {c.rfp && <Badge tone='brand'>Two envelopes</Badge>}
+                    {c.rfp && <Badge tone='brand'>{c.rfp.byMems ? 'Project scope' : 'Two envelopes'}</Badge>}
                     <TestPurchase id={c.id} test={c.test} offer={c.testSwitch} onDone={reload} />
                 </div>
                 <div className='grid grid-cols-3 gap-2 text-center'>
@@ -866,7 +867,8 @@ function Case({ id }: { id: string }) {
             <SealCard c={c} confirm={guard} />
             {tab === 'review' && <ReviewTab c={c} o={o} confirm={guard} />}
             {tab === 'vendors' && <VendorsTab c={c} confirm={guard} onRecord={(v) => { setTab('vendors'); setEditing(v); }} />}
-            {tab === 'offers' && c.rfp && <OffersPanel key={c.updatedAt} id={c.id} rfp={c.rfp} ask={confirm.ask} onDone={(m) => { setNotice(m); reload(); }} />}
+            {c.rfp?.byMems && ['vendors', 'offers', 'analysis'].includes(tab) && <BuyerSourcing id={c.id} stamp={c.updatedAt} part={tab as 'vendors'} onDone={(m) => { if (m) setNotice(m); reload(); }} />}
+            {tab === 'offers' && c.rfp && !c.rfp.byMems && <OffersPanel key={c.updatedAt} id={c.id} rfp={c.rfp} ask={confirm.ask} onDone={(m) => { setNotice(m); reload(); }} />}
             {tab === 'vendors' && c.quotes.length > 0 && <QuotesTab c={c} run={run} confirm={guard} onEdit={(v) => setEditing(v)} setProblem={setProblem} />}
             {tab === 'vendors' && c.invited > 0 && c.status !== 'reviewing' && <QuestionsPanel id={c.id} rfp={c.rfp} open={c.status === 'sourcing' && !c.sealed.closed} />}
             {tab === 'analysis' && <AnalysisTab c={c} o={o} confirm={guard} run={run} setProblem={setProblem} />}
@@ -942,7 +944,7 @@ function ReviewTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confirm
     const [estimate, setEstimate] = useState(s(c.review.estimateTotal ?? ''));
     const [deviation, setDeviation] = useState(c.review.deviationReason ?? '');
     const localOf = (iso: string) => { const t = new Date(iso); return Number.isFinite(t.getTime()) ? new Date(t.getTime() - t.getTimezoneOffset() * 60_000).toISOString().slice(0, 16) : ''; };
-    const [closing, setClosing] = useState(localOf(c.sealed.closingAt));
+    const [closing, setClosing] = useState(localOf(c.sealed.closingAt || (c.rfp?.byMems && c.rfp.days ? new Date(Date.now() + c.rfp.days * 86_400_000 + 600_000).toISOString() : '')));
     const [full, setFull] = useState(false);
     const [critical, setCritical] = useState(c.lines.some((l) => (l as { critical?: boolean }).critical === true));
     const [criteria, setCriteria] = useState(c.rfp?.criteria ?? null);
@@ -967,7 +969,7 @@ function ReviewTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confirm
                 confirmLabel: 'Save review',
             },
             async () => {
-                await callBackend(`${API}/review`, { id: c.id, mode, note, estimateTotal: estimate, deviationReason: deviation, closingDate: closingIso.slice(0, 10), closingAt: closingIso, fullRfp: full, critical, ...(criteria ? { criteria } : {}) });
+                await callBackend(`${API}/review`, { id: c.id, mode, note, estimateTotal: estimate, deviationReason: deviation, closingDate: closingIso.slice(0, 10), closingAt: closingIso, fullRfp: full, critical, ...(criteria && !c.rfp?.byMems ? { criteria } : {}) });
             }
         );
 
@@ -1009,10 +1011,10 @@ function ReviewTab({ c, o, confirm }: { c: CaseOut; o: Options; confirm: Confirm
                             mode !== '' && (
                                 <>
                                     <Field id='rv-est' label={`Estimated value (${c.currency})${budgetSum > 0 ? '' : ' *'}`} type='number' inputMode='decimal' min='0' step='any' value={estimate} onChange={(e) => setEstimate(e.target.value)} hint={budgetSum > 0 ? `Left empty, the budgets on the items are used: ${money(budgetSum, c.currency)}` : 'No budget was given on the items, so enter the estimate.'} />
-                                    <Field id='rv-close' label='Quotations close on' type='datetime-local' min={`${today}T00:00`} hint='Suppliers can send and change their quotation until then. It is required when prices are sealed.' value={closing} error={closingErr} onChange={(e) => setClosing(e.target.value)} />
-                                    {c.rfp ? <Alert tone='info'>Full process: {c.rfp.why.join('. ')}. Technical offers open and are scored before any price.</Alert> : <div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='Full proposal process' checked={full} onChange={setFull} /><span>Score technical offers before any price opens. MEMS asks for this by itself when your rules need it.</span></div>}
+                                    <Field id='rv-close' label='Quotations close on' type='datetime-local' min={`${today}T00:00`} hint={c.rfp?.byMems ? `The project gives suppliers ${c.rfp.days} days.` : 'Suppliers can send and change their quotation until then. It is required when prices are sealed.'} value={closing} error={closingErr} onChange={(e) => setClosing(e.target.value)} />
+                                    {c.rfp ? <Alert tone='info'>{c.rfp.byMems ? `Approved request of the project. MEMS scores the answers before any price opens: pass mark ${c.rfp.passMark}%.` : `Full process: ${c.rfp.why.join('. ')}. Technical offers open and are scored before any price.`}</Alert> : <div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='Full proposal process' checked={full} onChange={setFull} /><span>Score technical offers before any price opens. MEMS asks for this by itself when your rules need it.</span></div>}
                                     {!c.rfp && c.lines.some((l) => (l as { type?: string }).type === 'asset') && <div className='flex min-h-11 items-center gap-3 text-sm text-ink'><Toggle label='Critical asset' checked={critical} onChange={setCritical} /><span>A critical asset is bought</span></div>}
-                                    {criteria && c.rfp?.stage === 'technical' && <CriteriaEditor value={criteria} onChange={setCriteria} />}
+                                    {criteria && c.rfp?.stage === 'technical' && !c.rfp.byMems && <CriteriaEditor value={criteria} onChange={setCriteria} />}
                                     <TextArea label='Notes on the review' id='rv-note2' value={note} maxLength={600} rows={2} onChange={(e) => setNote(e.target.value)}/>
                                     <TextArea label='Reason for choosing less competition than the chart asks for, or for single source' id='rv-dev' value={deviation} maxLength={600} rows={2} onChange={(e) => setDeviation(e.target.value)}/>
                                 </>
@@ -1091,7 +1093,7 @@ function VendorsTab({ c, confirm, onRecord }: { c: CaseOut; confirm: Confirm; on
             {c.status === 'reviewing' || c.status === 'researching' || c.status === 'consulting' ? <Alert tone='warn'>Decide how this is bought under Plan before inviting suppliers.</Alert> : null}
             {c.can.invite && (
                 <section className='space-y-2 rounded-2xl border border-line bg-panel p-3'>
-                    <h2 className='text-sm font-semibold text-ink'>Invite an approved vendor</h2>
+                    <div className='flex items-center justify-between gap-2'><h2 className='text-sm font-semibold text-ink'>{c.rfp?.byMems ? 'Invite a supplier' : 'Invite an approved vendor'}</h2>{c.rfp?.byMems && <Button variant='secondary' onClick={() => navigate('organization_home/procurement_vendors/invite')}><Plus className='h-4 w-4' /> New supplier</Button>}</div>
                     <SearchField label='Search vendors' value={q} onChange={(e) => void search(e.target.value)} placeholder='Vendor name or number' />
                     {err && <Alert tone='error'>{err}</Alert>}
                     {searching && <Spinner />}

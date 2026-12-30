@@ -33,10 +33,11 @@ const LOG = /^PRJ_\d{4}_\d{6}__E[a-z0-9]{8,40}$/;
 export const LOG_ID = LOG;
 export const proofPath = (orgId: string, id: string) => `organizations/${orgId}/prj_proofs/${id}`;
 export interface LogRow { id: string; name: string; /** Done with this entry. */ qty: number; /** The whole work. */ total: number; unit: string; /** Percent that was recorded before the first entry. */ had: number; phase: string; /** The activity of the lists, and the days it was planned to take. */ code?: string; plan?: number }
-export interface Log { id: string; kind: ProofKey; status: 'waiting' | 'confirmed' | 'returned' | 'withdrawn' | 'reopened'; date: string; note: string; rows: LogRow[]; files: Array<{ id: string; name: string }>; by: string; byName: string; at: string; decidedByName: string; decidedAt: string; why: string }
+export interface Paper { way: 'document' | 'acceptance'; no: string; date: string; issuer: string; amount: number; currency: string; expiry: string }
+export interface Log { id: string; kind: ProofKey; status: 'waiting' | 'confirmed' | 'returned' | 'withdrawn' | 'reopened'; date: string; note: string; rows: LogRow[]; files: Array<{ id: string; name: string }>; /** Core particulars of a document, or an acceptance in words. */ paper?: Paper; by: string; byName: string; at: string; decidedByName: string; decidedAt: string; why: string }
 export function readLog(d: Doc): Log {
     const x = d.data, w = o(x.decided);
-    return { id: d.id, kind: str(x.kind) === 'doc' ? 'doc' : 'site', status: str(x.status) as Log['status'], date: str(x.date), note: str(x.note), rows: objs(x.rows).map((r) => ({ id: str(r.id), name: str(r.name), qty: Number(r.qty) || 0, total: Number(r.total) || 0, unit: str(r.unit), had: Number(r.had) || 0, phase: str(r.phase), ...(str(r.code) ? { code: str(r.code), plan: Number(r.plan) || 0 } : {}) })), files: objs(x.files).map((f) => ({ id: str(f.id), name: str(f.name) })), by: str(x.by), byName: str(x.byName), at: str(x.at), decidedByName: str(w.byName), decidedAt: str(w.at), why: str(w.note) };
+    return { id: d.id, kind: str(x.kind) === 'doc' ? 'doc' : 'site', status: str(x.status) as Log['status'], date: str(x.date), note: str(x.note), rows: objs(x.rows).map((r) => ({ id: str(r.id), name: str(r.name), qty: Number(r.qty) || 0, total: Number(r.total) || 0, unit: str(r.unit), had: Number(r.had) || 0, phase: str(r.phase), ...(str(r.code) ? { code: str(r.code), plan: Number(r.plan) || 0 } : {}) })), files: objs(x.files).map((f) => ({ id: str(f.id), name: str(f.name) })), ...(isObj(x.paper) ? { paper: x.paper as unknown as Paper } : {}), by: str(x.by), byName: str(x.byName), at: str(x.at), decidedByName: str(w.byName), decidedAt: str(w.at), why: str(w.note) };
 }
 export const logsOf = async (orgId: string, project: string): Promise<Log[]> => (await of(orgId, 'prj_proofs', 'projectId', project)).map(readLog).sort((a, b) => b.at.localeCompare(a.at));
 
@@ -83,6 +84,15 @@ async function put(ctx: OrgContext, x: Open, id: string, prior: Doc | null, patc
 const planLive = (x: Open) => { if (!x.written) throw new HttpError(409, 'Approve the plan of phases first.'); if (str(x.p.status) !== 'active') throw new HttpError(409, 'The project is not active.'); };
 const say = (l: { rows: LogRow[]; kind: string }) => l.rows.map((r) => (l.kind === 'doc' ? r.name : `${r.name}: ${r.qty} of ${r.total} ${r.unit}`)).join('; ').slice(0, 500);
 
+/** A document is filed once with its core particulars; where no document exists, the acceptance is written out. */
+function readPaper(raw: unknown, note: string, files: number, today: string): Fields {
+    const p = isObj(raw) ? raw : {}, way = str(p.way) === 'acceptance' ? 'acceptance' : 'document', DATE = /^\d{4}-\d{2}-\d{2}$/, t = (v: unknown, n: number) => str(v).replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, n);
+    if (way === 'acceptance') { if (note.length < 10) throw new HttpError(400, 'Say what you accept or acknowledge, in at least 10 characters.'); return { way, no: '', date: today, issuer: '', amount: 0, currency: '', expiry: '' }; }
+    const no = t(p.no, 60), date = str(p.date), issuer = t(p.issuer, 120), expiry = str(p.expiry), amount = str(p.amount) === '' ? 0 : Number(p.amount);
+    if (!files) throw new HttpError(400, 'Attach the document.'); if (no.length < 2) throw new HttpError(400, 'Enter the number of the document.'); if (!DATE.test(date) || date > today) throw new HttpError(400, 'Enter the date of the document. It cannot be in the future.'); if (issuer.length < 2) throw new HttpError(400, 'Enter who issued the document.');
+    if (!Number.isFinite(amount) || amount < 0 || amount > 1e13) throw new HttpError(400, 'Enter an amount, or leave it empty.'); if (expiry && (!DATE.test(expiry) || expiry < date)) throw new HttpError(400, 'The document expires after its date.');
+    return { way, no, date, issuer, amount, currency: /^[A-Z]{3}$/.test(str(p.currency)) ? str(p.currency) : '', expiry };
+}
 /** How long finished work of this organization really took. */
 export const pastOf = async (orgId: string, test: boolean) => learned((await of(orgId, 'prj_proofs', 'status', 'confirmed')).filter((d) => isTest(d.data) === test).map((d) => ({ ...readLog(d), project: str(d.data.projectId) })));
 export const prjProofRoutes = {
@@ -121,10 +131,11 @@ export const prjProofRoutes = {
                 if (taken + qty > total + 0.0005) throw new HttpError(409, `${name}: ${r3(Math.max(0, total - taken))} ${unit} are left.`);
                 return { id, name, qty, total, unit, had: before, phase: m.phase, ...(a?.code ? { code: a.code, plan: a.days ?? 0 } : {}) };
             });
-            if (!files.length) throw new HttpError(400, kind === 'site' ? 'Add at least one photo.' : 'Attach the document.');
-            const id = `${x.doc.id}__E${Date.now().toString(36)}${randomId(5)}`, named: Array<{ id: string; name: string }> = []; for (const f of files) named.push({ id: f, name: await fileFor(ctx, f, [id]) });
+            const paper = kind === 'doc' ? readPaper(b.paper, note, files.length, today) : null;
+            if (!files.length && paper?.way !== 'acceptance') throw new HttpError(400, kind === 'site' ? 'Add at least one photo.' : 'Attach the document.');
+            const id = `${x.doc.id}__E${Date.now().toString(36)}${randomId(5)}`, named: Array<{ id: string; name: string }> = []; for (const f of files) named.push({ id: f, name: await fileFor(ctx, f, [id, ...logs.map((l) => l.id)]) });
             if (kind === 'site' && !(await Promise.all(files.map((f) => getDoc(`organizations/${ctx.orgId}/prj_files/${f}`)))).some((f) => str(f?.data.mime).startsWith('image/'))) throw new HttpError(400, 'Add at least one photo.');
-            await put(ctx, x, id, null, { projectId: x.doc.id, projectName: str(x.p.name), nodeId: str(x.p.nodeId), kind, date, note, rows, files: named, status: 'waiting', decided: null, by: ctx.uid, byName: nameOfUser(ctx.me), at: nowIso(), ...testMark(ctx, false, x.p) }, kind === 'site' ? 'site log sent' : 'document sent', say({ rows, kind }));
+            await put(ctx, x, id, null, { projectId: x.doc.id, projectName: str(x.p.name), nodeId: str(x.p.nodeId), kind, date, note, rows, files: named, ...(paper ? { paper } : {}), status: 'waiting', decided: null, by: ctx.uid, byName: nameOfUser(ctx.me), at: nowIso(), ...testMark(ctx, false, x.p) }, kind === 'site' ? 'site log sent' : 'document sent', say({ rows, kind }));
             // The corrected entry takes the place of the one that came back.
             const old = str(b.from), was = LOG.test(old) && old.startsWith(`${x.doc.id}__`) ? await getDoc(proofPath(ctx.orgId, old)) : null; if (was && str(was.data.status) === 'returned' && str(was.data.by) === ctx.uid) await put(ctx, x, old, was, { status: 'withdrawn' }, 'entered again', id);
             await followProject(ctx.orgId, x.doc); return { ok: true, id };

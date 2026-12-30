@@ -235,7 +235,7 @@ export const poFinanceRoutes = {
             const rqs = new Map((await Promise.all(rqIds.map((i) => getDoc(`${reqsPath(ctx.orgId)}/${i}`)))).filter((x): x is Doc => !!x).map((x) => [x.id, x]));
             const { lineRules } = await import('./unitRules'), ruleOf = await lineRules(ctx.orgId, objs(doc.data.lines));
             return mutate(ctx, 'po', doc.id, 'service.render', async (d) => {
-                if ((str(d.poType) || poTypeOf(objs(d.lines))) !== 'service') throw new HttpError(409, 'This is not an order for services.');
+                if (!['service', 'mixed'].includes(str(d.poType) || poTypeOf(objs(d.lines)))) throw new HttpError(409, 'This is not an order for services.');
                 if (!DELIVERING.includes(str(d.status))) throw new HttpError(409, 'Services can only be recorded on an approved order.');
                 if ((await versionsOf(ctx.orgId, baseOf(doc.id))).some((p) => p.id !== doc.id && str(p.data.status) === 'pending_approval')) throw new HttpError(409, 'An amendment of this order is in approval. Services wait for its decision.');
                 if (periodFrom < str(d.approvedAt).slice(0, 10)) throw new HttpError(400, 'The service cannot start before the order was approved.');
@@ -247,6 +247,7 @@ export const poFinanceRoutes = {
                 const lines = given.map((g) => {
                     const l = objs(d.lines).find((x) => Number(x.no) === g.no);
                     if (!l) throw new HttpError(400, 'A line does not exist on this order.');
+                    if (str(d.poType) === 'mixed' && str(l.type) !== 'service') throw new HttpError(400, `Line ${g.no} is received as a delivery.`);
                     if ((str(rqs.get(str(l.requisitionId))?.data.requesterUid) || str(o(d.emergency).declaredBy)) !== ctx.uid && !bypass(ctx, 'prc.service.requester_records')) throw new HttpError(403, `Line ${g.no} was asked for by someone else.`);
                     const pending = receipts.filter((r) => str(r.status) === 'submitted').reduce((s, r) => s + (objs(r.lines).find((x) => Number(x.no) === g.no) ? Number(objs(r.lines).find((x) => Number(x.no) === g.no)!.qty) || 0 : 0), 0);
                     const left = round(outstanding(l) - pending, 4);
