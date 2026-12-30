@@ -216,15 +216,15 @@ export function ReturnForm({ poId, deliveryId, onDone }: { poId: string; deliver
 }
 
 export function AdvanceForm({ poId, onDone }: { poId: string; onDone: (id: string, m: string) => void }) {
-    const { data: o, error, loading } = useLoad(() => callBackend<{ vendorName: string; currency: string; total: number; maxPct: number; left: number; publicEntity: boolean; securities: Array<{ value: string; label: string }> }>(`${AP}/advances/options`, { poId }), [poId]);
-    const [f, setF] = useState({ amount: '', securityKind: '', securityRef: '', securityIssuer: '', securityExpiry: '', securityAmount: '' });
-    const [file, setFile] = useState<Upload | null>(null);
+    const { data: o, error, loading } = useLoad(() => callBackend<{ vendorName: string; currency: string; total: number; maxPct: number; left: number; scope?: boolean; accepted?: boolean; publicEntity: boolean; securities: Array<{ value: string; label: string }> }>(`${AP}/advances/options`, { poId }), [poId]);
+    const [f, setF] = useState({ amount: '', securityKind: '', securityRef: '', securityIssuer: '', securityExpiry: '', securityAmount: '', invoiceRef: '', invoiceDate: '' });
+    const [file, setFile] = useState<Upload | null>(null), [bill, setBill] = useState<Upload | null>(null);
     const [problem, setProblem] = useState('');
     const confirm = useConfirm();
     if (loading && !o) return <Spinner />;
     if (error || !o) return <Alert tone='error'>{error}</Alert>;
     const set = (p: Partial<typeof f>) => setF({ ...f, ...p });
-    const missing = [!num(f.amount) || num(f.amount) > o.left ? `An amount up to ${money(o.left, o.currency)}` : '', !f.securityKind || f.securityRef.trim().length < 3 || f.securityIssuer.trim().length < 3 ? 'Kind, number and issuer of the security' : '', f.securityExpiry <= todayIso() ? 'A security that is still valid' : '', num(f.securityAmount) < num(f.amount) || !num(f.securityAmount) ? 'Security for the whole advance' : '', !file ? 'The security document' : ''].filter(Boolean);
+    const missing = [o.scope && !o.accepted ? 'The supplier accepts the order first' : '', o.scope && (f.invoiceRef.trim().length < 2 || !f.invoiceDate || !bill) ? 'The advance invoice: number, date and file' : '', !num(f.amount) || num(f.amount) > o.left ? `An amount up to ${money(o.left, o.currency)}` : '', !f.securityKind || f.securityRef.trim().length < 3 || f.securityIssuer.trim().length < 3 ? 'Kind, number and issuer of the security' : '', f.securityExpiry <= todayIso() ? 'A security that is still valid' : '', num(f.securityAmount) < num(f.amount) || !num(f.securityAmount) ? 'Security for the whole advance' : '', !file ? 'The security document' : ''].filter(Boolean);
     return (
         <div className='space-y-3'>
             {problem && <Alert tone='error'>{problem}</Alert>}
@@ -237,9 +237,10 @@ export function AdvanceForm({ poId, onDone }: { poId: string; onDone: (id: strin
                 <Field label='Valid until *' type='date' min={todayIso()} value={f.securityExpiry} onChange={(e) => set({ securityExpiry: e.target.value })} />
                 <Field label={`Security covers (${o.currency}) *`} inputMode='decimal' value={f.securityAmount} onChange={(e) => set({ securityAmount: digits(e.target.value) })} />
             </div>
-            <FilePick label='Security document *' value={file} onPick={setFile} onError={setProblem} />
+            <FilePick label={o.scope ? 'Bank guarantee *' : 'Security document *'} value={file} onPick={setFile} onError={setProblem} />
+            {o.scope && <><div className='grid grid-cols-2 gap-3'><Field label='Advance invoice number *' value={f.invoiceRef} maxLength={60} onChange={(e) => set({ invoiceRef: e.target.value })} /><Field label='Invoice date *' type='date' max={todayIso()} value={f.invoiceDate} onChange={(e) => set({ invoiceDate: e.target.value })} /></div><FilePick label='Advance invoice *' value={bill} onPick={setBill} onError={setProblem} /></>}
             <Missing items={missing} />
-            <Button className='w-full sm:w-auto' disabled={!!missing.length} onClick={() => confirm.ask({ title: 'Ask for the advance', message: `${money(num(f.amount), o.currency)} to ${o.vendorName}.`, confirmLabel: 'Send for approval', reason: { label: 'Why does the supplier need it?', minLength: 20 }, ...(o.publicEntity ? { acknowledge: 'This is an exceptional case that the law allows for a public entity.' } : {}) }, async (reason) => { const x = await callBackend<{ id: string }>(`${AP}/advances/request`, { poId, ...f, amount: num(f.amount), securityAmount: num(f.securityAmount), reason, exceptional: o.publicEntity, file }); onDone(x.id, `${x.id} sent for approval.`); })}>Ask for the advance</Button>
+            <Button className='w-full sm:w-auto' disabled={!!missing.length} onClick={() => confirm.ask({ title: 'Ask for the advance', message: `${money(num(f.amount), o.currency)} to ${o.vendorName}.`, confirmLabel: 'Send for approval', reason: { label: 'Why does the supplier need it?', minLength: 20 }, ...(o.publicEntity ? { acknowledge: 'This is an exceptional case that the law allows for a public entity.' } : {}) }, async (reason) => { const x = await callBackend<{ id: string }>(`${AP}/advances/request`, { poId, ...f, amount: num(f.amount), securityAmount: num(f.securityAmount), reason, exceptional: o.publicEntity, file, ...(o.scope ? { invoiceFile: bill } : {}) }); onDone(x.id, `${x.id} sent for approval.`); })}>Ask for the advance</Button>
             {confirm.sheet}
         </div>
     );

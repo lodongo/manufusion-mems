@@ -848,6 +848,21 @@ const prjPackages: Adapter = {
         return stage(`${s}|${str(d.submittedAt)}`, s === 'technical_review' ? 'Review the specifications and proposal drafts' : s === 'releasing' ? 'Finish sending the package to Procurement' : 'Release the package to Procurement', rule(env, async (p) => !!packageTurn(p.ctx, d, proj.data, await env.at(p, 'PRJ.technical', str(proj.data.nodeId))).turn), { details });
     },
 };
+const prjRfps: Adapter = {
+    key: 'prj.rfp', module: 'Projects', label: 'Request for proposal of a scope', ...PRJ_LINK,
+    collection: (org) => `${root(org)}/prj_rfps`, statuses: ['draft', 'technical', 'manager', 'sponsor', 'authority', 'sending'],
+    routes: /^org\.prj\.rfp/,
+    ref: (id) => id.split('__').slice(0, 2).join(' '), title: (_id, d) => `${str(d.projectName)}: ${str(d.scopeName)}`,
+    by: lastBy,
+    async stage(env, id, d) {
+        const s = str(d.status), proj = await getDoc(`${root(env.orgId)}/prj_projects/${str(d.projectId)}`); void id;
+        if (!proj || str(proj.data.status) !== 'active' || (s === 'draft' && !str(d.returnReason))) return null;
+        const details = [{ label: 'Project', value: `${proj.id} ${str(proj.data.name)}` }, { label: 'Scope', value: str(d.scopeName) }, ...(Number(d.value) ? [{ label: 'Value', value: `${str(proj.data.currency)} ${Number(d.value).toLocaleString('en-US')}` }] : [])];
+        if (s === 'draft') return stage(`returned|${short(str(d.returnReason))}`, 'Correct the returned request for proposal', only(env, str(d.submittedBy), str(d.createdBy)), { details });
+        const { rfpTurn } = await import('./prjScopeRfp'), x = pendingStep(d.steps);
+        return stage(`${s}|${str(d.submittedAt)}|${str(x?.level)}`, { technical: 'Review the questions and targets of the request', manager: 'Confirm the request for proposal', sponsor: 'Approve the request for proposal', authority: `Approve the request at level ${str(x?.level)} (${str(x?.positionTitle)})`, sending: 'Send the approved request to Procurement' }[s] ?? 'Decide', rule(env, async (p) => !!rfpTurn(p.ctx, d, proj.data, { technical: await env.at(p, 'PRJ.technical', str(proj.data.nodeId)), approve: await env.at(p, 'PRJ.approve', str(proj.data.nodeId)) }).turn), { details });
+    },
+};
 /** The phase plan opens on its own page, also for a person who only holds a phase. */
 const onPlan = (id: string) => (...x: Parameters<typeof stage>): Stage => ({ ...stage(...x), link: `prj_ideas/${id}`, linkLabel: 'Projects › Phase plan' });
 const prjPlans: Adapter = {
@@ -1301,7 +1316,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, stockTransfers, productionOrders, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjWorkContracts, prjWorkDays, prjWorkOvertime, prjScopes, prjPhases, prjMilestones, prjMilestoneMoney, prjProofs, prjGroups, prjPackages, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjWorkContracts, prjWorkDays, prjWorkOvertime, prjScopes, prjPhases, prjMilestones, prjMilestoneMoney, prjProofs, prjGroups, prjPackages, prjRfps, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

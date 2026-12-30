@@ -67,7 +67,7 @@ export default function ProjectView({ id, refData, onClose }: { id: string; refD
         {tab === 'charter' && <><Charter refData={refData} d={d} reload={reload} /><MethodCard key={d.method} d={d} reload={reload} /></>}
         {tab === 'schedule' && <SchedulePanel refData={refData} d={d} reload={reload} baseline={baseline} setBaseline={setBaseline} />}
         {tab === 'actions' && <RegisterGroup key='actions' types={['action']} refData={refData} d={d} reload={reload} />}
-        {tab === 'scope' && <ScopePackages projectId={p.id} onChanged={reload} />}
+        {tab === 'scope' && <ScopePackages projectId={p.id} onChanged={reload} onScope={(s) => { setScope(s); setTab('plan'); }} />}
         {tab === 'assetcosts' && <AssetCosts projectId={p.id} />}
         {tab === 'tenders' && <Packages refData={refData} d={d} reload={reload} />}
         {(['commercial', 'hse', 'quality', 'legal', 'control', 'closeout'] as const).includes(tab as 'hse') && <RegisterGroup key={tab} types={GROUP_TYPES(tab).filter((t) => t !== 'action')} refData={refData} d={d} reload={reload} intro={tab === 'hse' ? <HseStrip d={d} /> : tab === 'quality' ? <QualityStrip d={d} /> : undefined} />}

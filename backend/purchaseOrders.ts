@@ -7,6 +7,7 @@ import { testSwitch } from './testPurchase';
 import { stampOf, withKinds } from './purchaseKinds';
 import { classOf } from '../src/shared/purchaseKinds';
 import { needClear, needClearId, needDeliverable } from './supplierScreening';
+import { agreementNote, needAgreed } from './sourcing';
 import { needConduct } from './supplierConduct';
 import { orderReserve, settle } from './purchaseBudget';
 import { needNoComplaint } from './publicTenders';
@@ -117,7 +118,9 @@ export const RQ_STATUS: Record<string, string> = {
 };
 export const PLACED = ['open', 'sent', 'partial', 'full'];
 export const DELIVERING = ['open', 'sent', 'partial'];
-export const TYPE_LABEL: Record<string, string> = { material: 'Materials', service: 'Services', asset: 'Assets' };
+export const TYPE_LABEL: Record<string, string> = { material: 'Materials', service: 'Services', asset: 'Assets', mixed: 'Project scope' };
+/** One supplier delivers a whole project scope on one order, whatever kinds of items it holds. */
+export const wholeScope = (lines: Obj[]) => lines.length > 0 && lines.every((l) => o(l.investment).rfp === true && str(o(l.investment).package) === str(o(lines[0].investment).package));
 
 // ----- Rates, prices and items -----
 
@@ -697,9 +700,9 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
     // ----- Procurement standards -----
     const kinds = Array.from(new Set(lines.map((l) => str(l.type))));
     const cats = Array.from(new Set(lines.map((l) => str(l.categoryCode))));
-    add('Procurement', 'type.category', 'One category per order', cats.length <= 1 ? 'pass' : 'fail', cats.length <= 1 ? `Every line is in ${str(lines[0]?.categoryName) || cats[0] || 'the same category'}.` : `An order holds one category. This one has ${Array.from(new Set(lines.map((l) => str(l.categoryName) || str(l.categoryCode)))).join(', ')}. Remove the requisitions of the other categories and order them separately.`);
+    add('Procurement', 'type.category', 'One category per order', cats.length <= 1 || wholeScope(lines) ? 'pass' : 'fail', wholeScope(lines) && cats.length > 1 ? 'One order for a whole project scope.' : cats.length <= 1 ? `Every line is in ${str(lines[0]?.categoryName) || cats[0] || 'the same category'}.` : `An order holds one category. This one has ${Array.from(new Set(lines.map((l) => str(l.categoryName) || str(l.categoryCode)))).join(', ')}. Remove the requisitions of the other categories and order them separately.`);
     add('Cost', 'cost.overheads', 'Taxes and charges', 'info', charges.length ? `${charges.map((c) => `${str(c.label)} ${fmt(Number(c.amount) || 0)}`).join('; ')}: ${currency} ${fmt(overheads)} on goods of ${currency} ${fmt(total)}${grossGoods > total ? ` (${currency} ${fmt(grossGoods)} before discounts)` : ''}. Approved amount ${currency} ${fmt(grandTotal)}.` : `No taxes or charges were quoted. Approved amount ${currency} ${fmt(grandTotal)}${grossGoods > total ? ` after discounts (${currency} ${fmt(grossGoods)} before)` : ''}.`);
-    add('Procurement', 'type.pure', 'One kind of purchase per order', kinds.length === 1 && TYPE_LABEL[kinds[0]] ? 'pass' : 'fail', kinds.length === 1 && TYPE_LABEL[kinds[0]] ? `The whole order is ${TYPE_LABEL[kinds[0]].toLowerCase()}.` : `An order is entirely materials, entirely services or entirely assets. This one mixes ${kinds.map((k) => TYPE_LABEL[k] ?? (k || 'unknown')).join(', ')}. Drop the lines of the other kind and order them separately.`);
+    add('Procurement', 'type.pure', 'One kind of purchase per order', (kinds.length === 1 && TYPE_LABEL[kinds[0]]) || wholeScope(lines) ? 'pass' : 'fail', wholeScope(lines) && kinds.length > 1 ? 'One order for a whole project scope.' : kinds.length === 1 && TYPE_LABEL[kinds[0]] ? `The whole order is ${TYPE_LABEL[kinds[0]].toLowerCase()}.` : `An order is entirely materials, entirely services or entirely assets. This one mixes ${kinds.map((k) => TYPE_LABEL[k] ?? (k || 'unknown')).join(', ')}. Drop the lines of the other kind and order them separately.`);
     const noCc = lines.filter((l) => !ccOf(l) || !str(l.glCode) || !units.get(ccOf(l)) || units.get(ccOf(l))!.status === 'inactive');
     add('Procurement', 'cost.centers', 'Cost center and GL account on every line', noCc.length ? 'fail' : 'pass', noCc.length ? `Line ${noCc.map((l) => l.no).join(', ')} has no active cost center or no GL account, so the cost cannot be charged.` : 'Every line is charged to an active cost center and a GL account.');
     const overQty = lines.filter((l) => Number(l.reqQuantity) > 0 && Number(l.quantity) > Number(l.reqQuantity) + 1e-9);
@@ -1067,6 +1070,7 @@ export async function recordDelivery(ctx: OrgContext, doc: Doc, body: Obj, via: 
         converted.set(g.no, { deliveredQty: g.deliveredQty, deliveredUnit: g.deliveredUnit, orderedUnit: str(l.unit), factor: c.factor, source: c.source });
     }
     if (!given.length) throw new HttpError(400, 'Enter the quantity received for at least one line.');
+    if (given.some((g) => str(objs(doc.data.lines).find((l) => Number(l.no) === g.no)?.type) === 'service')) throw new HttpError(409, 'A service line is recorded by the person who asked for it and accepted by the cost center owner, not as a delivery.');
     if (onlyLines && given.some((g) => !onlyLines.has(g.no))) throw new HttpError(403, 'A line is not received through a warehouse you work in.');
     if (given.some((g) => !Number.isFinite(g.qty) || g.qty > 1e9)) throw new HttpError(400, 'Enter valid quantities.');
     if (objs(doc.data.lines).some((l) => given.some((g) => g.no === Number(l.no)) && str(l.materialNamedBy) === ctx.uid) && !bypass(ctx, 'prc.po.receiver_independence')) throw new HttpError(403, 'You named the material of a line, so someone else must receive it.');
@@ -1347,6 +1351,7 @@ export const purchaseOrderRoutes = {
                     .filter((c) => str(c.data.status) === 'recommended' && !waiverBlock(c.data) && covers(scope, objs(c.data.lines)))
                     .map((c) => {
                         const kinds = Array.from(new Set(objs(c.data.lines).map((l) => str(l.type))));
+                        if (wholeScope(objs(c.data.lines))) return { c, open: agreementNote(c.data) && !taken.has(c.id) ? [kinds.length > 1 ? 'mixed' : kinds[0]] : [] };
                         const open = kinds.filter((k) => Array.from(new Set(objs(c.data.lines).filter((l) => str(l.type) === k).map((l) => (str(o(l.investment).package) ? Number(o(l.investment).lot) || 0 : 0)))).some((item) => !docs.some((r) => str(r.data.quotationId) === c.id && str(r.data.poType) === k && str(r.data.status) !== 'cancelled' && (!item || Number(r.data.itemNo) === item))) && !(taken.has(c.id) && !docs.some((r) => str(r.data.quotationId) === c.id && str(r.data.poType))));
                         return { c, open };
                     })
@@ -1427,6 +1432,7 @@ export const purchaseOrderRoutes = {
                 if (!Number.isFinite(told)) throw new HttpError(409, 'Tell every supplier that quoted about the outcome first (Quotations, Analysis).');
                 if (Date.now() < told + wait * 86_400_000 && !(solo(ctx, d) && bypass(ctx, 'prc.quotes.standstill'))) throw new HttpError(409, `The law asks for ${wait} days between the award notice and the contract. This purchase can continue on ${new Date(told + wait * 86_400_000).toISOString().slice(0, 10)}.`);
             }
+            await needAgreed(ctx, d);
             const rec = o(d.recommendation);
             const quote = objs(d.quotes).find((q) => str(q.id) === str(rec.quoteId));
             if (!quote) throw new HttpError(409, 'The recommended quote could not be found.');
@@ -1446,7 +1452,8 @@ export const purchaseOrderRoutes = {
             // One requisition for each kind of purchase and category: an order is one kind and one category.
             // Each item of a project request for proposal has its own order, so also its own requisition.
             const itemOf = (l: Obj) => (str(o(l.investment).package) ? Number(o(l.investment).lot) || 0 : 0);
-            const groupsOf = Array.from(new Set(caseLines.map((l) => `${str(l.type)}|${str(l.categoryCode)}|${itemOf(l)}`)));
+            const whole = wholeScope(caseLines), wholeKind = kinds.length > 1 ? 'mixed' : kinds[0], signed = agreementNote(d);
+            const groupsOf = whole ? [`${wholeKind}||1`] : Array.from(new Set(caseLines.map((l) => `${str(l.type)}|${str(l.categoryCode)}|${itemOf(l)}`)));
             const todoGroups = groupsOf.filter((g) => {
                 const [k, c, item] = g.split('|');
                 return !existing.some((r) => str(r.data.quotationId) === qid && str(r.data.status) !== 'cancelled' && (!str(r.data.poType) || (str(r.data.poType) === k && (!str(r.data.categoryCode) || str(r.data.categoryCode) === c) && (!Number(item) || Number(r.data.itemNo) === Number(item)))));
@@ -1463,7 +1470,7 @@ export const purchaseOrderRoutes = {
             const allGoods = goodsOf(caseLines) || 1;
             for (const group of todoGroups) {
                 const [kind, categoryCode, item] = group.split('|');
-                const mine = caseLines.filter((l) => str(l.type) === kind && str(l.categoryCode) === categoryCode && itemOf(l) === Number(item));
+                const mine = whole ? caseLines : caseLines.filter((l) => str(l.type) === kind && str(l.categoryCode) === categoryCode && itemOf(l) === Number(item));
                 const lines = mine.map((cl) => {
                     const ql = objs(quote.lines).find((x) => Number(x.no) === Number(cl.no) && x.bid !== false);
                     const net = netPrice(ql, quote);
@@ -1502,7 +1509,8 @@ export const purchaseOrderRoutes = {
                     status: 'draft',
                     poType: kind,
                     categoryCode,
-                    categoryName: str(mine[0]?.categoryName),
+                    categoryName: whole ? str(o(mine[0]?.investment).name) : str(mine[0]?.categoryName),
+                    ...(signed ? { agreement: signed } : {}),
                     ...(Number(item) ? { itemNo: Number(item), itemName: str(o(mine[0]?.investment).name) } : {}),
                     charges,
                     chargesTotal: chargesTotal(charges),
@@ -1868,8 +1876,8 @@ export const purchaseOrderRoutes = {
                     amend: mgr && ['open', 'sent', 'partial'].includes(status) && !newerInForce && !objs(d.receipts).some((r) => str(r.status) === 'submitted'),
                     reassign: (acc.owner || can(ctx, 'PRC.po.reassign')) && inForce(status) && !newerInForce,
                     acknowledge: acc.owner && can(ctx, 'PRC.po.manage') && ['sent', 'partial'].includes(status) && !str(ack.at),
-                    renderService: poType === 'service' && DELIVERING.includes(status) && acc.requester && !locked,
-                    acceptService: poType === 'service' && DELIVERING.includes(status) && acc.ccOwner && can(ctx, 'PRC.service.accept') && !locked,
+                    renderService: (poType === 'service' || poType === 'mixed') && DELIVERING.includes(status) && acc.requester && !locked,
+                    acceptService: (poType === 'service' || poType === 'mixed') && DELIVERING.includes(status) && acc.ccOwner && can(ctx, 'PRC.service.accept') && !locked,
                     budget: mgr && editable(d) && val.budgetGap === true,
                     advance: can(ctx, 'PRC.advance.request') && ['open', 'sent'].includes(status) && !str(o(d.emergency).id),
                     returnGoods: can(ctx, 'PRC.return.request') && poType !== 'service' && deliveries.some((x) => str(x.status) !== 'reversed'),
@@ -1950,8 +1958,9 @@ export const purchaseOrderRoutes = {
                         paymentTermsLabel: str(rq.paymentTermsLabel),
                         groupKey: str(rq.groupKey),
                         groupLabel: str(rq.groupLabel),
-                        contractRef: '',
-                        notes: '',
+                        contractRef: str(o(rq.agreement).ref),
+                        ...(isObj(rq.agreement) ? { agreement: rq.agreement } : {}),
+                        notes: isObj(rq.agreement) ? `The scope agreement ${str(o(rq.agreement).ref)} is part of this order. It was signed line by line by ${str(o(o(rq.agreement).buyer).name)} on ${str(o(o(rq.agreement).buyer).at).slice(0, 10)} and by ${str(o(o(rq.agreement).supplier).name)} on ${str(o(o(rq.agreement).supplier).at).slice(0, 10)}.` : '',
                         lines,
                         total: sumTotal(lines),
                         charges: chargesFromRq(rq, rqId),
@@ -2052,7 +2061,7 @@ export const purchaseOrderRoutes = {
             const vendorId = str(ctx.body.vendorId);
             if (!/^[A-Za-z0-9_-]{1,40}$/.test(vendorId)) throw new HttpError(400, 'Choose the vendor.');
             const kind = str(ctx.body.poType);
-            if (!TYPE_LABEL[kind]) throw new HttpError(400, 'Choose materials, services or assets.');
+            if (!TYPE_LABEL[kind] || kind === 'mixed') throw new HttpError(400, 'Choose materials, services or assets.');
             const currency = str(ctx.body.currency).toUpperCase();
             if (!/^[A-Z]{3}$/.test(currency)) throw new HttpError(400, 'Choose the currency.');
             const currencyMaster = await getDoc('reference/currencies');
@@ -2778,7 +2787,7 @@ async function releaseRequisitions(ctx: OrgContext, po: Obj, poId: string, why: 
 /** A requisition matches an order when vendor, currency, payment terms, buyer group and categories agree. */
 function matches(po: Obj, rq: Obj, keys: string[]): boolean {
     if (isTest(po) !== isTest(rq)) return false;
-    if (!samePurchaseScope(objs(po.lines), objs(rq.lines))) return false;
+    if (!samePurchaseScope(objs(po.lines), objs(rq.lines)) || wholeScope(objs(po.lines)) || wholeScope(objs(rq.lines))) return false;
     const pt = str(po.poType) || poTypeOf(objs(po.lines));
     if (pt && str(rq.poType) && pt !== str(rq.poType)) return false;
     // One category per order: the requisition is in one category, the same as the order's.

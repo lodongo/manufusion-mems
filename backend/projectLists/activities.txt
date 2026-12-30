@@ -558,6 +558,17 @@ A25-42 | Legal check of the contract | For contract signed | mark=K04-08 seq=1 d
 A25-43 | Agree the last open points | For contract signed | mark=K04-08 seq=2 days=2
 A25-44 | Both parties sign | For contract signed | mark=K04-08 seq=3 days=2
 A25-45 | Check the documents the bank asks for | For letter of credit open | mark=K04-09 seq=2 days=1
+A25-46 | Write the questions and targets | For request for proposal approved | mark=K03-12 seq=1 days=3
+A25-47 | Set weights, pass mark and days to answer | For request for proposal approved | mark=K03-12 seq=2 days=1
+A25-48 | Approve the request | For request for proposal approved | mark=K03-12 seq=3 days=4
+A25-49 | Ask bidders if they will offer | For bidders say if they will offer | mark=K03-13 seq=1 days=2
+A25-50 | Hold the rounds with the best bidder | For negotiation closed | mark=K03-14 seq=1 days=5
+A25-51 | Confirm the final offer | For negotiation closed | mark=K03-14 seq=2 days=1
+A25-52 | Go through the scope line by line | For scope agreement signed | mark=K04-10 seq=1 days=3
+A25-53 | Sign the scope agreement | For scope agreement signed | mark=K04-10 seq=2 days=1
+A25-54 | Hold the kick-off with the supplier | For kick-off held with the supplier | mark=K04-11 seq=1 days=1
+A25-55 | Check papers, bank account and insurance | For supplier ready to start | mark=K04-12 seq=1 days=3
+A25-56 | Hold the safety induction | For supplier ready to start | mark=K04-12 seq=2 days=1
 # A26 | Finance | Money of the phase
 A26-01 | Ask for budget | For the year of the phase | mark=K06-01 seq=1 days=5
 A26-02 | Arrange funding | Loan, lease or grant | mark=K06-02 seq=1 days=20 every=1 fixed=1

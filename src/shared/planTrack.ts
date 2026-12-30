@@ -8,12 +8,15 @@ import { kindsOf } from './scopeControl';
 /** The part of the work that a source stands for, in plain words. */
 export const TRACK = FOLLOW;
 export type TrackKey = keyof typeof FOLLOW;
-export type FactKey = BuyStep | 'spec' | 'inspected' | 'assets' | 'capital';
+export type FactKey = BuyStep | 'spec' | 'inspected' | 'assets' | 'capital' | SourceKey;
+/** Read from the request for proposal of a scope and what followed it. */
+export const SOURCING = ['visit', 'scored', 'nego', 'aligned', 'adv_sec', 'adv_paid', 'kickoff', 'insured', 'inducted', 'onboard'] as const;
+export type SourceKey = (typeof SOURCING)[number];
 /** People enter these once and a second person confirms them. MEMS works out the rest. */
 export type ProofKey = 'site' | 'doc';
 export const isProof = (key: string): key is ProofKey => key === 'site' || key === 'doc';
 /** The steps shown when an order is opened, first to last. */
-export const TRAIL: FactKey[] = ['need', 'need_ok', 'rfp', 'offers', 'award', 'po', 'po_ok', 'sent', 'accepted', 'delivered', 'inspected', 'invoiced', 'invoice_ok', 'paid'];
+export const TRAIL: FactKey[] = ['need', 'need_ok', 'rfp', 'visit', 'offers', 'scored', 'nego', 'award', 'aligned', 'po', 'po_ok', 'sent', 'accepted', 'adv_sec', 'adv_paid', 'onboard', 'delivered', 'inspected', 'invoiced', 'invoice_ok', 'paid'];
 export interface Fact { pct: number; at: string }
 export interface Cover { item: string; line: string; kind: string; qty: number }
 /** A purchase with what its own records say. */
@@ -25,7 +28,7 @@ export interface Standing { key: TrackKey | 'work'; pct: number; at: string; /**
 /** The automatic work of a confirmed scope that a record follows. */
 const WORK: Record<string, TrackKey> = { need: 'need', pr: 'need_ok', po: 'po', align: 'scope_ok', start: 'onsite', deliver: 'inspected', receive: 'inspected', service: 'delivered', labor: 'hours', spend: 'hours', accept: 'delivered', record: 'assets', sheets: 'sheets', pay: 'paid', install: 'site', issue: 'site', test: 'site', train: 'doc', balance: 'doc', close: 'doc' };
 const KIND_OF_WORK: Record<string, string> = { deliver: 'asset', receive: 'material', service: 'service', accept: 'service', record: 'asset' };
-const BUYS = new Set<string>([...Object.keys(BUY_STEPS), 'spec', 'inspected', 'assets', 'capital']);
+const BUYS = new Set<string>([...Object.keys(BUY_STEPS), 'spec', 'inspected', 'assets', 'capital', ...SOURCING]);
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
 /** One step of one scope, over all it buys. A line nobody asked for yet counts as nothing, and so does a scope without lines. */
@@ -34,7 +37,7 @@ export function buyFact(i: PlanItem, key: FactKey, buys: Followed[], kind = '', 
     let weight = 0, sum = 0, at = ''; const used = new Set<string>();
     for (const l of lines) {
         const w = Math.max(l.budget, 0.01); weight += w; let qty = 0, got = 0, all100 = true;
-        for (const b of own) { const c = b.cover.filter((x) => x.item === i.id && (!priced.length || (x.line ? x.line === l.line : !x.kind || x.kind === l.kind))); if (!c.length) continue; const q = c.reduce((s, x) => s + x.qty, 0) || 1, f = b.facts[key]; used.add(b.id); qty += q; got += q * (f?.pct ?? 0); if ((f?.pct ?? 0) < 100) all100 = false; else if (f && f.at > at) at = f.at; }
+        for (const b of own) { const c = b.cover.filter((x) => x.item === i.id && (!priced.length || (x.line ? x.line === l.line : !x.kind || x.kind === l.kind))); if (!c.length) continue; const q = c.reduce((s, x) => s + x.qty, 0) || 1, /** A purchase without a scope proposal has no such step: it counts once the supplier accepted the order. */ f = b.facts[key] ?? ((SOURCING as readonly string[]).includes(key) ? b.facts.accepted : undefined); used.add(b.id); qty += q; got += q * (f?.pct ?? 0); if ((f?.pct ?? 0) < 100) all100 = false; else if (f && f.at > at) at = f.at; }
         if (!qty) continue; const need = phase ? qty : Math.max(l.qty || 0, 0); sum += w * (need > qty + 0.0005 ? got / need : all100 ? 100 : Math.min(99, got / qty));
     }
     const pct = sum / weight >= 99.999 ? 100 : Math.min(99, r1(sum / weight)); return { key, pct, at: pct >= 100 ? at : '', buys: [...used] };

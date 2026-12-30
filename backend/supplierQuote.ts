@@ -1,6 +1,8 @@
 import { laborAsk, laborQuote } from './prjWork';
 import { takeLock } from './recordLock';
 import { portalLinkLives } from './supplierPortal';
+import { briefOf, fewGate, scoreOffers, supplierSide, supplierTask } from './sourcing';
+import { PAST, readAnswers, type Brief } from '../src/shared/scopeRfp';
 import { isTest, mailSubject, mailTo, solo } from './testRecords';
 import { CONDUCT } from '../src/shared/supplierConduct';
 import { conductPath, signCode, signedNow } from './supplierConduct';
@@ -14,7 +16,7 @@ import { metaList, vendorsPath } from './vendors';
 import { CHARGE_TYPES } from '../src/shared/procurementCharges';
 import { getAuthority } from './procurementPolicy';
 import { entityOfLines } from './procurementRules';
-import { caseLimits, casesPath, change, closingPassed, entryRule, gapsOf, isSealed, latestRates, readQuote } from './quotations';
+import { caseLimits, casesPath, change, closingPassed, entryRule, gapsOf, isSealed, latestRates, prospectFor, readQuote } from './quotations';
 import { esc, secret } from './purchaseOrders';
 import { ask, envelopeOf, forSupplier, messagesOf, passedOf, questionsOpen, reply, technicalPath, waitingFor } from './rfp';
 
@@ -91,7 +93,7 @@ const validityAsked = async (orgId: string) => { const v = (await getDoc(`organi
 
 // ----- The supplier's side -----
 
-interface Open { id: string; link: Doc; orgId: string; caseId: string; vendorId: string; org: Doc; kase: Doc; vendor: Doc }
+export interface Open { id: string; link: Doc; orgId: string; caseId: string; vendorId: string; org: Doc; kase: Doc; vendor: Doc }
 async function openLink(token: unknown, meta: RequestMeta): Promise<Open> {
     await rateLimit('supplier-quote', meta.ip, 120, 600);
     const t = str(token);
@@ -100,14 +102,14 @@ async function openLink(token: unknown, meta: RequestMeta): Promise<Open> {
     if (!link || str(link.data.status) !== 'active') throw new HttpError(404, DEAD);
     const orgId = str(link.data.orgId), caseId = str(link.data.caseId), vendorId = str(link.data.vendorId);
     const [org, kase, vendor] = await Promise.all([getDoc(`organizations/${orgId}`), getDoc(`${casesPath(orgId)}/${caseId}`), getDoc(`${vendorsPath(orgId)}/${vendorId}`)]);
-    if (!org || !kase || !vendor || !['active', ''].includes(str(org.data.status) || 'active') || str(kase.data.status) !== 'sourcing' || str(vendor.data.status) !== 'approved' || !objs(kase.data.invites).some((i) => str(i.vendorId) === vendorId && (str(i.linkId) === id || str(link.data.access))) || (str(link.data.access) && !(await portalLinkLives(link.data)))) throw new HttpError(404, DEAD);
+    if (!org || !kase || !vendor || !['active', ''].includes(str(org.data.status) || 'active') || (str(kase.data.status) !== 'sourcing' && !supplierTask(kase.data, vendorId) && !(str(kase.data.status) === 'recommended' && isObj(kase.data.agreement) && str(o(kase.data.recommendation).vendorId) === vendorId)) || (str(vendor.data.status) !== 'approved' && !prospectFor(kase.data, vendor)) || !objs(kase.data.invites).some((i) => str(i.vendorId) === vendorId && (str(i.linkId) === id || str(link.data.access))) || (str(link.data.access) && !(await portalLinkLives(link.data)))) throw new HttpError(404, DEAD);
     return { id, link, orgId, caseId, vendorId, org, kase, vendor };
 }
 const orgName = (org: Doc) => str(o(org.data.branding).displayName) || str(org.data.name) || str(org.data.legalName) || 'The buyer';
-async function log(x: Open, meta: RequestMeta, action: string, details: string, outcome: 'success' | 'failure' | 'denied' = 'success') {
+export async function log(x: Open, meta: RequestMeta, action: string, details: string, outcome: 'success' | 'failure' | 'denied' = 'success') {
     await audit([{ category: 'procurement', action: `supplier.quote.${action}`, outcome, orgId: x.orgId, meta, actor: { uid: `supplier:${x.vendorId}`, email: str(o(x.vendor.data.contact).email) }, target: { type: 'quotation', id: x.caseId, label: str(x.vendor.data.legalName) }, details: details.slice(0, 400) }]);
 }
-async function session(body: Obj, meta: RequestMeta): Promise<Open> {
+export async function session(body: Obj, meta: RequestMeta): Promise<Open> {
     const x = await openLink(body.token, meta);
     const s = o(x.link.data.session);
     if (!same(str(s.hash), hash(str(body.session))) || !(Date.parse(str(s.until)) > Date.now())) throw new HttpError(401, 'Your session has ended. Ask for a new code to continue.');
@@ -118,7 +120,7 @@ async function notClosed(x: Open, meta: RequestMeta) {
     await log(x, meta, 'late', 'A quotation was refused after closing', 'denied');
     throw new HttpError(409, 'Quotations have closed. Late quotations are not accepted.');
 }
-async function lockCase<T>(orgId: string, id: string, fn: () => Promise<T>): Promise<T> {
+export async function lockCase<T>(orgId: string, id: string, fn: () => Promise<T>): Promise<T> {
     for (let i = 0; i < 5; i++) {
         const release = await takeLock(`organizations/${orgId}/procurement_quotation_locks/${id}`, 'supplier');
         if (release) try { return await fn(); } finally { await release(); }
@@ -147,14 +149,14 @@ export const supplierQuoteRoutes = {
             const x = await openLink(body.token, meta);
             const review = o(x.kase.data.review);
             await log(x, meta, 'open', 'Link opened');
-            return { buyer: orgName(x.org), supplier: str(x.vendor.data.legalName), number: str(x.kase.data.number), email: maskEmail(str(x.link.data.to) || mailTo(x.kase.data, str(o(x.vendor.data.contact).email))), closingAt: str(review.closingAt), closed: closingPassed(x.kase.data), clarify: waitingFor(await messagesOf(x.orgId, x.caseId), x.vendorId) };
+            return { buyer: orgName(x.org), supplier: str(x.vendor.data.legalName), number: str(x.kase.data.number), email: maskEmail(str(x.link.data.to) || mailTo(x.kase.data, str(o(x.vendor.data.contact).email))), closingAt: str(review.closingAt), closed: closingPassed(x.kase.data), clarify: waitingFor(await messagesOf(x.orgId, x.caseId), x.vendorId) || !!supplierTask(x.kase.data, x.vendorId) };
         }),
     ],
     'POST /api/supplier/quote/code': [
         publicRoute(async (body, meta) => {
             const x = await openLink(body.token, meta);
             // After closing a supplier signs in only to answer a clarification.
-            if (closingPassed(x.kase.data) && !waitingFor(await messagesOf(x.orgId, x.caseId), x.vendorId)) await notClosed(x, meta);
+            if (closingPassed(x.kase.data) && !supplierTask(x.kase.data, x.vendorId) && !waitingFor(await messagesOf(x.orgId, x.caseId), x.vendorId)) await notClosed(x, meta);
             await rateLimit('supplier-quote-code', x.id, 6, 3600);
             const to = str(x.link.data.to) || mailTo(x.kase.data, str(o(x.vendor.data.contact).email));
             if (!to) throw new HttpError(409, 'No email address is on record. Contact the buyer.');
@@ -194,7 +196,8 @@ export const supplierQuoteRoutes = {
                 buyer: orgName(x.org), supplier: str(x.vendor.data.legalName), number: str(d.number), closingAt: str(review.closingAt), closed: closingPassed(d), sealed: review.sealed === true,
                 currencies: rates.list.length ? rates.list : [{ code: str(x.org.data.currencyCode), name: '' }], currency: str(x.vendor.data.currencyCode) || str(x.org.data.currencyCode), validityDays: await validityAsked(x.orgId),
                 paymentTerms: terms.map((t) => ({ code: t.code, label: t.label })), incoterms: incoterms.map((t) => ({ code: t.code, label: t.label })), chargeTypes: CHARGE_TYPES, maxFiles: MAX_FILES,
-                documents: objs(d.documents).map((x) => ({ id: str(x.id), name: str(x.name) })),
+                documents: [...objs(d.documents), ...objs(d.drawings)].map((x) => ({ id: str(x.id), name: str(x.name) })),
+                scope: isObj(o(d.rfp).brief) ? { ...supplierSide(d, x.vendorId), brief: { weights: o(o(d.rfp).brief).weights, passMark: o(o(d.rfp).brief).passMark, questions: objs(o(o(d.rfp).brief).questions).filter((q) => str(q.id) !== PAST) }, items: objs(o(d.rfp).asks).map((a) => ({ key: str(a.key), name: str(a.name), attributes: objs(a.attributes) })) } : null,
                 messages: forSupplier(await messagesOf(x.orgId, x.caseId), x.vendorId), questionsUntil: new Date((Date.parse(str(review.closingAt)) || 0) - (Number(o(d.rfp).questionDays) || 0) * 86_400_000).toISOString(),
                 documentNeeded: (await getAuthority(x.orgId, await entityOfLines(x.orgId, objs(d.lines)))).sourcing[0]?.document === true,
                 rfp: objs(o(d.rfp).criteria).length ? { criteria: objs(o(d.rfp).criteria).map((c) => ({ code: str(c.code), label: str(c.label), weight: Number(c.weight) || 0 })), techWeight: Number(o(d.rfp).techWeight) || 0, passMark: Number(o(d.rfp).passMark) || 0, technical: await technicalOf(x) } : null,
@@ -211,6 +214,8 @@ export const supplierQuoteRoutes = {
         publicRoute(async (body, meta) => {
             const x = await session(body, meta), f = objs(x.kase.data.documents).find((y) => str(y.id) === str(body.documentId));
             await rateLimit('supplier-quote-document', x.id, 120, 3600);
+            const drawing = f ? null : objs(x.kase.data.drawings).find((y) => str(y.id) === str(body.documentId));
+            if (drawing) { const y = await (await import('./prjFiles')).readFile(x.orgId, str(drawing.id)); if (!y) throw new HttpError(404, 'Document not found.'); await log(x, meta, 'document', `Opened ${y.name}`); return y; }
             const file = f ? await getDoc(`organizations/${x.orgId}/procurement_requirements/${str(x.kase.data.requirementId)}/attachments/${str(f.id)}`) : null;
             if (!file) throw new HttpError(404, 'Document not found.');
             await log(x, meta, 'document', `Opened ${str(file.data.name)}`);
@@ -264,7 +269,9 @@ export const supplierQuoteRoutes = {
                 if (criteria.length) {
                     const t = o(body.technical), old = boxT ? (JSON.parse(unseal(key!, boxT.data, `${x.caseId}|technical|${x.vendorId}`)) as Obj) : {}, answers: Obj = {};
                     if (t.noPrices !== true) throw new HttpError(400, 'Confirm that the technical part mentions no price.');
-                    for (const c of criteria) { const a = str(o(t.answers)[str(c.code)]).replace(/\r\n/g, '\n').trim().slice(0, 4000); if (a.length < 20) throw new HttpError(400, `Technical part, ${str(c.label)}: answer in at least 20 characters.`); answers[str(c.code)] = a; }
+                    const brief = isObj(o(d.rfp).brief) ? (o(d.rfp).brief as unknown as Brief) : null, kept = new Set((Array.isArray(t.keepFiles) ? t.keepFiles : []).map(str));
+                    if (brief) { const r = readAnswers(brief, t.answers, objs(t.files).length > 0 || objs(old.files).some((a) => kept.has(str(a.id)))); if (r.gaps.length) throw new HttpError(400, `Technical part, still needed: ${r.gaps.slice(0, 6).join('; ')}${r.gaps.length > 6 ? ` and ${r.gaps.length - 6} more` : ''}.`); Object.assign(answers, r.answers); }
+                    else for (const c of criteria) { const a = str(o(t.answers)[str(c.code)]).replace(/\r\n/g, '\n').trim().slice(0, 4000); if (a.length < 20) throw new HttpError(400, `Technical part, ${str(c.label)}: answer in at least 20 characters.`); answers[str(c.code)] = a; }
                     const keepT = new Set((Array.isArray(t.keepFiles) ? t.keepFiles : []).map(str));
                     technical = { answers, files: await store(objs(old.files).filter((a) => keepT.has(str(a.id))), objs(t.files)) };
                 }
@@ -343,7 +350,7 @@ export const supplierQuoteRoutes = {
                 if (closingPassed(d)) throw new HttpError(409, 'Quotations have closed.');
                 const inv = objs(d.invites).find((i) => str(i.vendorId) === vendorId);
                 const vendor = inv ? await getDoc(`${vendorsPath(ctx.orgId)}/${vendorId}`) : null;
-                if (!inv || !vendor || str(vendor.data.status) !== 'approved') throw new HttpError(409, 'Invite an approved supplier first.');
+                if (!inv || !vendor || (str(vendor.data.status) !== 'approved' && !prospectFor(d, vendor))) throw new HttpError(409, 'Invite an approved supplier first.');
                 const to = mailTo(d, str(o(vendor.data.contact).email));
                 if (!to) throw new HttpError(409, 'The supplier has no contact email on record.');
                 const at = nowIso();
@@ -371,7 +378,7 @@ export const supplierQuoteRoutes = {
                 if (!solo(ctx, d)) throw new HttpError(403, 'Only a test purchase can be answered for the supplier, by the organization super admin while test mode is on.');
                 if (str(d.status) !== 'sourcing' || !str(o(d.review).closingAt)) throw new HttpError(409, 'Set the closing date and time first (Review).');
                 const inv = objs(d.invites).find((i) => str(i.vendorId) === vendorId), vendor = inv ? await getDoc(`${vendorsPath(ctx.orgId)}/${vendorId}`) : null;
-                if (!inv || str(vendor?.data.status) !== 'approved') throw new HttpError(409, 'Invite an approved supplier first.');
+                if (!inv || (str(vendor?.data.status) !== 'approved' && !prospectFor(d, vendor))) throw new HttpError(409, 'Invite an approved supplier first.');
                 bypass(ctx, 'prc.quotes.supplier_side');
                 const at = nowIso();
                 await writeDoc(linkPath(id), { orgId: ctx.orgId, caseId, vendorId, status: 'active', createdBy: ctx.uid, createdAt: at, closingAt: str(o(d.review).closingAt), showCode: true, code: { hash: hash(`${id}|${code}`), until: new Date(Date.now() + CODE_MINUTES * 60_000).toISOString(), tries: 0 } }, { exists: false });
@@ -392,6 +399,8 @@ export const supplierQuoteRoutes = {
                 if (!closingPassed(d)) throw new HttpError(409, 'Sealed prices stay sealed until the closing time.');
                 const envelope = envelopeOf(d);
                 if (envelope === 'scoring') throw new HttpError(409, 'The prices stay sealed until the technical offers are scored.');
+                const few = envelope === 'technical' ? fewGate(d, (await listDocs(`${casesPath(ctx.orgId)}/${caseId}/technical`)).length) : '';
+                if (few) throw new HttpError(409, few);
                 const unanswered = envelope === 'technical' ? await questionsOpen(ctx.orgId, caseId) : 0;
                 if (unanswered) throw new HttpError(409, `${unanswered} supplier question(s) have no answer yet (Quotations, Questions).`);
                 if (ctx.body.confirm !== true) throw new HttpError(400, 'Confirm that you attend this opening and have no interest in any supplier.');
@@ -425,6 +434,11 @@ export const supplierQuoteRoutes = {
                         const t = JSON.parse(plain) as Obj;
                         await openFiles(key, b.id, objs(t.files));
                         offers.push({ vendorId: b.id, vendorName: str(t.vendorName), answers: o(t.answers), files: objs(t.files), receivedAt: str(b.data.at), digest: str(b.data.digest) });
+                    }
+                    // A scope proposal has only measured answers, so MEMS scores it the moment it opens. Nobody types a mark.
+                    if (briefOf(d)) {
+                        const found = (await Promise.all(offers.map((x) => getDoc(`${vendorsPath(ctx.orgId)}/${str(x.vendorId)}`)))).filter((v): v is Doc => !!v), results = scoreOffers(d, offers, new Map(found.map((v) => [v.id, v]))), good = results.filter((x) => x.passed === true).length;
+                        return { patch: { rfp: { ...o(d.rfp), offers, results, techOpenedAt: at, techOpenedBy: next, ...(good ? { techDoneAt: at, techDoneBy: 'mems' } : {}) }, opening: { confirmations: [] } }, event: 'technical envelopes opened and scored by MEMS', note: results.map((x) => `${str(x.vendorName)} ${Number(x.score)}${x.passed ? '' : ' (not passed)'}`).join('; ').slice(0, 380), label: 'Technical envelopes opened and scored', result: { opened: true, count: offers.length } };
                     }
                     return { patch: { rfp: { ...o(d.rfp), offers, techOpenedAt: at, techOpenedBy: next }, opening: { confirmations: [] } }, event: 'technical envelopes opened', note: `${offers.length} offer(s), opened by ${next.map((x) => str((x as Obj).name)).join(' and ')}. Prices stay sealed`, label: 'Technical envelopes opened', result: { opened: true, count: offers.length } };
                 }

@@ -47,11 +47,11 @@ const reason = (b: Obj, what: string) => { const r = str(b.note).trim(); if (r.l
 const sure = (b: Obj, what: string) => { if (b.confirm !== true) throw new HttpError(400, `Confirm that ${what}.`); };
 const text = (v: unknown, n: number) => str(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, n);
 const needAst = (ctx: OrgContext) => { if (o(ctx.org.data.modules).AST !== true) throw new HttpError(409, 'Asset Management is not enabled for your organization.'); };
-const byProject = async (orgId: string, coll: string, pid: string) => runQuery({ from: [{ collectionId: coll }], where: fieldEq('projectId', pid) }, root(orgId));
+export const byProject = async (orgId: string, coll: string, pid: string) => runQuery({ from: [{ collectionId: coll }], where: fieldEq('projectId', pid) }, root(orgId));
 
 // ----- The project and the people -----
 
-async function project(ctx: OrgContext, id: unknown, ...also: string[]): Promise<Doc> {
+export async function project(ctx: OrgContext, id: unknown, ...also: string[]): Promise<Doc> {
     requireProjects(ctx);
     const pid = str(id), doc = PID.test(pid) ? await getDoc(`${root(ctx.orgId)}/prj_projects/${pid}`) : null;
     if (!doc) throw new HttpError(404, 'Project not found.');
@@ -88,7 +88,7 @@ const total = (k: Obj) => r2(lotsOf(k).reduce((s, l) => s + lotBudget(l), 0));
 
 // ----- Money: what the project can still commit, and the contingency its sponsor may release -----
 
-async function money(ctx: OrgContext, proj: Doc): Promise<{ available: number; funded: number; hasBudget: boolean; contingencyLeft: number }> {
+export async function money(ctx: OrgContext, proj: Doc): Promise<{ available: number; funded: number; hasBudget: boolean; contingencyLeft: number }> {
     const { projectRooms, projectBudget } = await import('./prj'), rooms = await projectRooms(ctx.orgId, proj.id);
     return { available: rooms?.working ?? 0, funded: rooms?.funded ?? 0, hasBudget: rooms?.hasBudget ?? false, contingencyLeft: Math.max(0, (await projectBudget(ctx.orgId, proj)).contingencyLeft) };
 }
@@ -460,7 +460,7 @@ export const prjPackageRoutes = {
 };
 
 /** What the plan of the project offers a lot: its phases, and the items each milestone still has to buy. */
-async function planned(ctx: OrgContext, proj: Doc): Promise<Obj> {
+export async function planned(ctx: OrgContext, proj: Doc): Promise<Obj> {
     if (!isObj(proj.data.plan)) return { phases: [], planItems: [], planNeeded: proj.data.planNeeded === true };
     const { purchases, usedMoney } = await import('./prjTrail'), { roomsOf } = await import('./prjPlan'), plan = readPlan(proj.data.plan), list = await purchases(ctx.orgId, str(proj.data.currency), (id) => id === proj.id, isTest(proj.data)), used = usedMoney(list, (w, f) => { const c = costByWbs(plan, w); return `${c?.id ?? ''}|${c?.parts[0]?.phase || f || plan.phases[0]?.id}`; }), rooms = roomsOf(plan, used);
     // One entry for each line of a scope, with the milestones that pay it.
@@ -475,7 +475,7 @@ const sharesFor = (plan: Plan, line: Obj): Share[] => { const i = plan.items.fin
 /** How a planned line is offered now: whole, or phase by phase. */
 const partsOf = (plan: Plan | null, line: Obj) => { const i = plan?.items.find((x) => x.id === str(line.planItem)), l = i && scopePurchases(i).find((x) => x.line === str(line.planLine)); return plan && i && l ? purchaseParts(plan, i, l) : []; };
 /** Every item is bought from the money and the purchase lines of the milestones and phases that pay for it. */
-async function planCheck(ctx: OrgContext, proj: Doc, k: Obj): Promise<void> { await (await import('./prjPlan')).needPlan(ctx.orgId, str(proj.data.currency), proj, lotsOf(k).filter((l) => !l.requirementId).flatMap((l) => byPhase(l.lines.map((x) => paid(l, x, isObj(proj.data.plan) ? readPlan(proj.data.plan) : null)), (x) => Number(x.budget) || 0).map((q) => ({ ...q, name: l.name })))); }
+export async function planCheck(ctx: OrgContext, proj: Doc, k: Obj): Promise<void> { await (await import('./prjPlan')).needPlan(ctx.orgId, str(proj.data.currency), proj, lotsOf(k).filter((l) => !l.requirementId).flatMap((l) => byPhase(l.lines.map((x) => paid(l, x, isObj(proj.data.plan) ? readPlan(proj.data.plan) : null)), (x) => Number(x.budget) || 0).map((q) => ({ ...q, name: l.name })))); }
 async function activeCategories(): Promise<Array<{ code: string; name: string }>> {
     try { const d = await (await import('./assets')).activeDictionary(); return d.categories.map((c) => ({ code: str(c.code), name: str(c.name) })).filter((c) => c.code).sort((a, b) => a.name.localeCompare(b.name)); } catch { return []; }
 }

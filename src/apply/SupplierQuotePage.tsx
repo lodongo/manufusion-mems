@@ -1,6 +1,8 @@
 import LaborTerms, { laborTotal, startLabor, type LaborAsk, type LaborSaid } from './LaborTerms';
 import type { LaborModel } from '../shared/laborModel';
 import { useEffect, useMemo, useState } from 'react';
+import { AgreeForm, Engage, NegotiateForm, ScopeQuestions, openQuestions, type ScopeSide } from './ScopeOffer';
+import type { Answers } from '../shared/scopeRfp';
 import { CheckCircle2, Lock, Plus, ShieldCheck, Trash2 } from 'lucide-react';
 import { publicPost } from '../lib/backend';
 import { Alert, Field, SelectField, TextArea } from '../components/ui';
@@ -25,7 +27,7 @@ interface Opt { code: string; label: string }
 interface QLine { no: number; bid?: boolean; unitPrice?: number; quantity?: number; leadTimeDays?: number | null; compliance?: string; note?: string }
 interface Saved { labor?: Array<{ key: string; model: LaborModel; note: string }>; ref: string; date: string; validUntil: string; currency: string; paymentTermsCode: string; incotermCode: string; leadTimeDays: number | null; warrantyMonths: number | null; vatIncluded: boolean | null; notes: string; charges: Array<{ code: string; basis: string; value: number; note: string }>; lines: QLine[]; attachments: Array<{ id: string; name: string }>; submission: number }
 interface Msg { id: string; kind: string; text: string; at: string; answer: string; answeredAt: string; mine: boolean }
-interface Loaded { labor?: LaborAsk[]; documents?: Array<{ id: string; name: string }>; documentNeeded?: boolean; messages: Msg[]; questionsUntil: string; rfp: { criteria: Array<{ code: string; label: string; weight: number }>; techWeight: number; passMark: number; technical: { answers: Record<string, string>; files: Array<{ id: string; name: string }> } | null } | null; conduct?: Array<{ title: string; text: string }> | null; declined?: boolean; validityDays?: number; buyer: string; supplier: string; number: string; closingAt: string; closed: boolean; sealed: boolean; currencies: Array<{ code: string; name: string }>; currency: string; paymentTerms: Opt[]; incoterms: Opt[]; chargeTypes: Array<{ code: string; label: string; kind: string }>; maxFiles: number; lines: Array<{ no: number; item: string; description: string; quantity: number; unit: string; dateRequired: string; full?: boolean }>; quote: Saved | null }
+interface Loaded { /** A project scope with structured questions. */ scope?: ScopeSide | null; labor?: LaborAsk[]; documents?: Array<{ id: string; name: string }>; documentNeeded?: boolean; messages: Msg[]; questionsUntil: string; rfp: { criteria: Array<{ code: string; label: string; weight: number }>; techWeight: number; passMark: number; technical: { answers: Record<string, unknown>; files: Array<{ id: string; name: string }> } | null } | null; conduct?: Array<{ title: string; text: string }> | null; declined?: boolean; validityDays?: number; buyer: string; supplier: string; number: string; closingAt: string; closed: boolean; sealed: boolean; currencies: Array<{ code: string; name: string }>; currency: string; paymentTerms: Opt[]; incoterms: Opt[]; chargeTypes: Array<{ code: string; label: string; kind: string }>; maxFiles: number; lines: Array<{ no: number; item: string; description: string; quantity: number; unit: string; dateRequired: string; full?: boolean }>; quote: Saved | null }
 
 function Closing({ at }: { at: string }) {
     const [, tick] = useState(0);
@@ -66,7 +68,7 @@ function Questions({ d, token, session }: { d: Loaded; token: string; session: s
     );
 }
 
-function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: string; session: string; onSaved: (r: { submission: number; receipt: string; at: string }) => void; onExpired: () => void }) {
+function Form({ d, token, session, reload, onSaved, onExpired }: { reload: () => Promise<void>; d: Loaded; token: string; session: string; onSaved: (r: { submission: number; receipt: string; at: string }) => void; onExpired: () => void }) {
     const q = d.quote;
     // The buyer asks for prices that outlast its approval; a shorter date is accepted but shown.
     const holdUntil = new Date(Math.max(Date.now(), Date.parse(d.closingAt) || 0) + (d.validityDays ?? 0) * 86_400_000).toISOString().slice(0, 10);
@@ -76,7 +78,8 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
     const [charges, setCharges] = useState((q?.charges ?? []).map((c) => ({ code: c.code, basis: c.basis, value: String(c.value), note: c.note ?? '' })));
     const [keep, setKeep] = useState((q?.attachments ?? []).map((a) => a.id));
     const [files, setFiles] = useState<Array<Upload | null>>([null]);
-    const [tech, setTech] = useState<Record<string, string>>(() => ({ ...(d.rfp?.technical?.answers ?? {}) }));
+    const [tech, setTech] = useState<Record<string, string>>(() => (d.scope ? {} : ({ ...(d.rfp?.technical?.answers ?? {}) } as Record<string, string>)));
+    const [said, setSaid] = useState<Answers>(() => (d.scope ? ({ ...(d.rfp?.technical?.answers ?? {}) } as unknown as Answers) : {}));
     const [techKeep, setTechKeep] = useState((d.rfp?.technical?.files ?? []).map((a) => a.id));
     const [techFiles, setTechFiles] = useState<Array<Upload | null>>([null]);
     const [noPrices, setNoPrices] = useState(false);
@@ -95,7 +98,7 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
     const work = (d.labor ?? []).filter((a) => lines.some((l) => l.bid && a.nos.includes(l.no))), laborGap = work.map((a) => { const { total, problem } = laborTotal(a, labor.find((x) => x.key === a.key)!), price = lines.filter((l) => l.bid && a.nos.includes(l.no)).reduce((s, l) => s + num(l.quantity) * num(l.unitPrice), 0); return problem || (total > price + 0.01 ? `${a.name}: the labor is more than the price of its items` : ''); }).filter(Boolean);
     const missing = [
         ...laborGap,
-        d.rfp && d.rfp.criteria.some((c) => (tech[c.code] ?? '').trim().length < 20) ? 'Every technical answer (20 characters or more)' : '', d.rfp && !noPrices ? 'Your confirmation that the technical part has no price' : '',
+        ...(d.scope ? ((l) => (l.length > 3 ? [`${l.length} answers of the technical part`] : l))(openQuestions(d.scope, said, techKeep.length + techFiles.filter(Boolean).length > 0)) : []), d.scope && lines.some((l) => !l.bid) ? 'A price for every item: the scope has one supplier' : '', d.rfp && !d.scope && d.rfp.criteria.some((c) => (tech[c.code] ?? '').trim().length < 20) ? 'Every technical answer (20 characters or more)' : '', d.rfp && !noPrices ? 'Your confirmation that the technical part has no price' : '',
         !f.ref.trim() ? 'Your quotation number' : '', !f.date || f.date > today() ? 'Quotation date' : '', !f.validUntil || f.validUntil < f.date ? 'Valid until' : '', !f.paymentTermsCode ? 'Payment terms' : '', f.leadTimeDays === '' ? 'Delivery time' : '',
         !lines.some((l) => l.bid) ? 'A price for at least one item' : '', lines.some((l) => l.bid && (!num(l.unitPrice) || !num(l.quantity))) ? 'Price and quantity of every item you quote' : '', charges.some((c) => !c.code || !num(c.value)) ? 'Kind and amount of every tax or charge' : '',
         f.vat === 'yes' && charges.some((c) => c.code === 'VAT') ? 'VAT only once: it is already in your prices' : '', d.documentNeeded && !keep.length && !given.length ? 'Your quotation document' : '',
@@ -105,7 +108,7 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
     const save = async () => {
         setBusy(true); setProblem('');
         try {
-            onSaved(await publicPost(`${API}/save`, { token, session, ...f, vatIncluded: f.vat === '' ? null : f.vat === 'yes', leadTimeDays: num(f.leadTimeDays), warrantyMonths: f.warrantyMonths ? num(f.warrantyMonths) : null, accurate: true, conduct: agree, signer, ...(d.rfp ? { technical: { answers: tech, keepFiles: techKeep, files: techFiles.filter((x): x is Upload => !!x), noPrices } } : {}), keepFiles: keep, files: given, charges: charges.map((c) => ({ ...c, value: num(c.value) })), labor, lines: lines.map((l) => (l.bid ? { ...l, unitPrice: num(l.unitPrice), quantity: num(l.quantity) } : { no: l.no, bid: false })) }));
+            onSaved(await publicPost(`${API}/save`, { token, session, ...f, vatIncluded: f.vat === '' ? null : f.vat === 'yes', leadTimeDays: num(f.leadTimeDays), warrantyMonths: f.warrantyMonths ? num(f.warrantyMonths) : null, accurate: true, conduct: agree, signer, ...(d.rfp ? { technical: { answers: d.scope ? said : tech, keepFiles: techKeep, files: techFiles.filter((x): x is Upload => !!x), noPrices } } : {}), keepFiles: keep, files: given, charges: charges.map((c) => ({ ...c, value: num(c.value) })), labor, lines: lines.map((l) => (l.bid ? { ...l, unitPrice: num(l.unitPrice), quantity: num(l.quantity) } : { no: l.no, bid: false })) }));
         } catch (e) {
             const m = messageOf(e);
             if (/session has ended/i.test(m)) onExpired(); else setProblem(m);
@@ -119,12 +122,14 @@ function Form({ d, token, session, onSaved, onExpired }: { d: Loaded; token: str
                 <div className='mx-auto max-w-3xl space-y-4 p-4'>
                     {d.sealed && <Alert tone='info'>Your prices are locked. Nobody at {d.buyer} can see them until quotations close and authorized people open them together.</Alert>}
                     {q && <Alert tone='success'>Submission {q.submission} is received. You can change it until closing.</Alert>}
-                    {!!d.documents?.length && <section className='space-y-1 rounded-2xl border border-line bg-panel p-4'><h2 className='text-sm font-semibold text-ink'>Scope and specification</h2>{d.documents.map((x) => <button key={x.id} type='button' className='block min-h-11 w-full break-words text-left text-sm text-brand' onClick={() => void publicPost<{ name: string; data: string }>(`${API}/document`, { token, session, documentId: x.id }).then((f) => { const a = document.createElement('a'); a.href = f.data; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }).catch((e) => setProblem(messageOf(e)))}>{x.name}</button>)}</section>}
+                    {!!d.documents?.length && <section className='space-y-1 rounded-2xl border border-line bg-panel p-4'><h2 className='text-sm font-semibold text-ink'>Scope and specification</h2>{d.documents.map((x) => <button key={x.id} type='button' className='block min-h-11 w-full break-words text-left text-sm text-brand' onClick={() => void publicPost<{ name: string; data?: string; url?: string }>(`${API}/document`, { token, session, documentId: x.id }).then((f) => { const a = document.createElement('a'); a.href = f.data ?? f.url ?? ''; if (f.url) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }).catch((e) => setProblem(messageOf(e)))}>{x.name}</button>)}</section>}
+                    {d.scope?.engage && <Engage s={d.scope} token={token} session={session} reload={reload} />}
                     <Questions d={d} token={token} session={session} />
                     {d.rfp && <section className='space-y-3 rounded-2xl border border-line bg-panel p-4'>
                         <h2 className='text-sm font-semibold text-ink'>1. Technical offer</h2>
-                        <p className='text-sm text-soft'>{d.buyer} reads and scores this part first. Prices of offers below {d.rfp.passMark} of 100 are never opened. Technical {d.rfp.techWeight}%, price {100 - d.rfp.techWeight}%.</p>
-                        {d.rfp.criteria.map((c) => <TextArea key={c.code} label={`${c.label} (${c.weight}) *`} rows={4} maxLength={4000} value={tech[c.code] ?? ''} onChange={(e) => setTech({ ...tech, [c.code]: e.target.value })} />)}
+                        <p className='text-sm text-soft'>{d.buyer} {d.scope ? 'scores your answers by how close they come to what is asked' : 'reads and scores this part first'}. Prices of offers below {d.rfp.passMark} of 100 are never opened. {d.scope ? `Technical ${d.scope.brief.weights.technical}%, your company ${d.scope.brief.weights.supplier}%, price ${d.scope.brief.weights.price}%.` : `Technical ${d.rfp.techWeight}%, price ${100 - d.rfp.techWeight}%.`}</p>
+                        {d.scope && <ScopeQuestions s={d.scope} value={said} onChange={setSaid} />}
+                        {!d.scope && d.rfp.criteria.map((c) => <TextArea key={c.code} label={`${c.label} (${c.weight}) *`} rows={4} maxLength={4000} value={tech[c.code] ?? ''} onChange={(e) => setTech({ ...tech, [c.code]: e.target.value })} />)}
                         {(d.rfp.technical?.files ?? []).filter((a) => techKeep.includes(a.id)).map((a) => <div key={a.id} className='flex items-center justify-between text-sm text-ink'><span className='min-w-0 truncate'>{a.name}</span><button type='button' aria-label={`Remove ${a.name}`} onClick={() => setTechKeep(techKeep.filter((x) => x !== a.id))} className='flex h-11 w-11 items-center justify-center text-muted'><Trash2 className='h-4 w-4' /></button></div>)}
                         {techFiles.map((x, i) => <FilePick key={i} label={`Technical document ${i + 1}, no prices`} value={x} onPick={(u) => setTechFiles(techFiles.map((y, k) => (k === i ? u : y)))} onError={setProblem} />)}
                         {techFiles.length + techKeep.length < d.maxFiles && <Button variant='secondary' onClick={() => setTechFiles([...techFiles, null])}><Plus className='h-4 w-4' /> Another document</Button>}
@@ -242,8 +247,9 @@ export default function SupplierQuotePage({ token }: { token: string }) {
                     <Button className='w-full' onClick={() => void act(async () => { await load(session); setReceipt(null); })}>Look at it again</Button>
                 </main>
             ) : data && session ? (
-                data.closed ? <main className='mx-auto w-full max-w-md flex-1 space-y-4 overflow-y-auto p-6'><Questions d={data} token={token} session={session} /><Alert tone='warn'>Quotations have closed.{data.quote ? ` Your submission ${data.quote.submission} was received.` : ''}</Alert></main>
-                    : <Form key={data.quote?.submission ?? 0} d={data} token={token} session={session} onSaved={setReceipt} onExpired={() => { setSession(''); setData(null); setSent(false); setCode(''); setError('Your session has ended. Ask for a new code; your last submission is safe.'); }} />
+                data.scope?.task === 'negotiate' && data.scope.nego ? <NegotiateForm key={data.scope.nego.round} s={data.scope} token={token} session={session} reload={() => load(session)} /> : data.scope?.task === 'agree' && data.scope.agreement ? <AgreeForm s={data.scope} token={token} session={session} reload={() => load(session)} />
+                    : data.closed ? <main className='mx-auto w-full max-w-md flex-1 space-y-4 overflow-y-auto p-6'><Questions d={data} token={token} session={session} /><Alert tone='warn'>Quotations have closed.{data.quote ? ` Your submission ${data.quote.submission} was received.` : ''}</Alert>{data.scope?.agreement?.supplier && <Alert tone='success'>The scope agreement is signed by both sides.</Alert>}</main>
+                    : <Form key={data.quote?.submission ?? 0} reload={() => load(session)} d={data} token={token} session={session} onSaved={setReceipt} onExpired={() => { setSession(''); setData(null); setSent(false); setCode(''); setError('Your session has ended. Ask for a new code; your last submission is safe.'); }} />
             ) : (
                 <main className='mx-auto w-full max-w-md flex-1 space-y-4 overflow-y-auto p-6'>
                     {error && <Alert tone='error'>{error}</Alert>}

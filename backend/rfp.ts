@@ -51,6 +51,8 @@ export async function planRfp(orgId: string, d: Obj, leId: string, estimate: num
     if (!why.length) why.push(...(Array.isArray(had.why) ? had.why.map(str) : []));
     if (['direct', 'rfq'].includes(mode)) throw new HttpError(400, `This purchase needs the full proposal process: ${why.join('; ')}. Choose a request for proposal, a tender or an open tender.`);
     if (str(had.techOpenedAt)) return had;
+    // The project fixed the questions and the weights with its approvals, so the buyer changes neither.
+    if (isObj(had.brief)) return had;
     let criteria: Criterion[] = objs(had.criteria).length ? (had.criteria as unknown as Criterion[]) : rules.criteria;
     if (Array.isArray(body.criteria)) {
         const sent = objs(d.invites).some((i) => str(i.linkId));
@@ -95,7 +97,7 @@ export async function reply(orgId: string, id: string, vendorId: string, message
     if (answer.length < 5) throw new HttpError(400, 'Write your answer.');
     if (!(await writeDoc(path, { ...m.data, answer, answeredAt: nowIso() }, { updateTime: m.updateTime }))) throw new HttpError(409, 'Try again in a moment.');
 }
-async function tell(orgId: string, d: Obj, vendorIds: string[], subject: string, body: string): Promise<number> {
+export async function tell(orgId: string, d: Obj, vendorIds: string[], subject: string, body: string): Promise<number> {
     const { sendSupplierEmail } = await import('./supplierQuote');
     let sent = 0;
     for (const v of vendorIds) {
@@ -194,6 +196,7 @@ export const rfpRoutes = {
             const { change } = await import('./quotations');
             return change(ctx, ctx.body, 'rfp.score', false, async (d) => {
                 requireRfp(d);
+                if (isObj(o(d.rfp).brief)) throw new HttpError(409, 'MEMS scores these offers from their answers.');
                 if (str(d.status) !== 'sourcing' || envelopeOf(d) !== 'scoring') throw new HttpError(409, 'Technical offers are scored after their envelopes open and before the prices do.');
                 if (objs(d.conflicts).some((x) => str(x.uid) === ctx.uid) && !(solo(ctx, d) && bypass(ctx, 'prc.quotes.conflict'))) throw new HttpError(403, 'You declared a conflict of interest on this purchase, so you no longer take part in it.');
                 if ([str(d.createdBy), str(o(d.review).reviewedBy)].includes(ctx.uid) && !bypass(ctx, 'prc.rfp.scorer_independence')) throw new HttpError(403, 'You run this purchase, so other people score the offers.');
