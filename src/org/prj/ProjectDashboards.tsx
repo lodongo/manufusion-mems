@@ -1,3 +1,4 @@
+import { useLive } from './Follow';
 import { useMemo, useState, type ReactNode } from 'react';
 import { AlertTriangle, ChevronLeft, ChevronRight, Download, MapPin } from 'lucide-react';
 import { navigate } from '../../lib/route';
@@ -132,6 +133,7 @@ const Checks = ({ steps, onOpen, one }: { steps: StepRow[]; onOpen: (id: string)
 let lastSection = '', lastTab: Tab = 'overview';
 export function PortfolioDashboard({ refData, onOpen }: { refData: Reference; onOpen: (id: string) => void }) {
     const seen = useViewCurrency(), q = useLoad(() => prjCall<Portfolio>('portfolio', { ...seen }), [seen.viewCurrency, seen.rateBasis]), sq = useLoad(() => prjCall<StepsData>('steps', { ...seen }), [seen.viewCurrency, seen.rateBasis]), [section, setSection] = useState(lastSection), [tab, setTab] = useState<Tab>(lastTab), cur = q.data?.view.currency ?? refData.currency;
+    useLive(() => { q.reload(); sq.reload(); }, 60);
     const cols = useMemo<Array<Column<Portfolio['projects'][number]>>>(() => [
         { key: 'name', label: 'Name', value: (r) => r.name, render: (r) => <span className='font-semibold text-ink'>{r.name}</span> }, { key: 'id', label: 'Project', value: (r) => r.id, className: 'font-mono whitespace-nowrap' }, { key: 'phase', label: 'Step', value: (r) => phaseName(refData, r.phase) },
         { key: 'allocated', label: `Allocated (${cur})`, type: 'number', value: (r) => r.allocated, render: (r) => money(r.allocated, r.currency || cur, true) }, { key: 'health', label: 'Health', type: 'number', value: (r) => r.health, render: (r) => (r.health === null ? '—' : <span className={r.health >= 80 ? '' : r.health >= 60 ? 'text-amber-700' : 'text-danger'}>{r.health}</span>) }, { key: 'percent', label: '% complete', type: 'number', value: (r) => r.percent },
@@ -174,6 +176,7 @@ function Progress({ s, one, onOpen, children }: { s: StepsData; one?: boolean; o
 
 export function OneDashboard({ d, onTab, start }: { d: Detail; onTab: (t: string) => void; start?: Tab }) {
     const [tab, setTab] = useState<Tab>(start ?? 'overview'), seen = useViewCurrency(), q = useLoad(() => prjCall<StepsData>('steps', { id: d.project.id, ...seen }), [d.project.id, d.project.version, seen.viewCurrency, seen.rateBasis]), s = q.data, cur = s?.view.currency ?? d.project.currency, to = (t: string) => { const m: Record<string, Tab> = { progress: 'progress', cost: 'costs', closure: 'risks', risk: 'risks' }; if (m[t]) setTab(m[t]); else onTab(t); }, plan = () => onTab('plan');
+    useLive(q.reload, 30);
     return <div className='space-y-3'><div className='sticky top-0 z-10 bg-page pb-2'><Segmented label='Dashboard' value={tab} onChange={setTab} options={TABS} /></div>
         {tab === 'overview' && <><ProjectHome d={d} onTab={to} />{s && <div className='grid gap-3 lg:grid-cols-2'><Section title='Steps to close'><Checks one steps={s.steps} onOpen={() => onTab('overview')} /></Section><Section title='Purchases on their way'><BuyingSteps one buys={s.buys} onOpen={plan} /></Section></div>}</>}
         {tab !== 'overview' && tab !== 'risks' && !s && (q.error ? <Alert tone='error'>{q.error}</Alert> : <Spinner />)}

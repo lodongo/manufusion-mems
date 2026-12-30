@@ -57,7 +57,7 @@ export interface Detail {
     compliance: { permitsPending: number; permitsRefused: number; expired: string[]; expiring: string[]; disputesOpen: number };
     contracts: Array<{ code: string; title: string; vendor: string; status: string; parent: string; sum: number; revisedSum: number; variations: number; eotDays: number; revisedCompletion: string; grossCertified: number; netCertified: number; paid: number; retentionHeld: number; claimsOpen: number }>;
     benefits: null | Array<{ code: string; description: string; status: string; target: number | null; actual: number | null; unit: string }>;
-    users: Array<{ id: string; name: string }>; myUid: string; testMode: boolean;
+    users: Array<{ id: string; name: string }>; members: string[]; myUid: string; testMode: boolean;
     kpi: { groups: KpiGroup[]; health: number | null; progress: Progress; risk: RiskBreakdown; nearMiss: NearMiss };
     closure: ClosureRow[]; cost: CostView;
 }

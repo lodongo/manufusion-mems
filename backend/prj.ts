@@ -224,7 +224,7 @@ export function entryActions(ctx: OrgContext, p: Obj, e: Entry, rt: Rights): { e
 }
 
 async function lookups(ctx: OrgContext, p: Obj, all: Entry[], lists: PrjLists): Promise<Lookups> {
-    return { lists, wbs: new Set(objs(p.wbs).map((w) => str(w.code))), contracts: new Map(all.filter((e) => e.type === 'contract' && e.status !== 'rejected').map((e) => [e.code, e])), entries: new Map(all.map((e) => [e.code, e])), vendors: await vendorsMap(ctx.orgId),
+    return { lists, wbs: new Set(objs(p.wbs).map((w) => str(w.code))), contracts: new Map(all.filter((e) => e.type === 'contract' && e.status !== 'rejected').map((e) => [e.code, e])), entries: new Map(all.map((e) => [e.code, e])), vendors: await vendorsMap(ctx.orgId), members: new Set([str(o(p.sponsor).uid), str(o(p.manager).uid), ...objs(p.team).map((t) => str(t.uid)), ...all.map((e) => str(e.data.owner))].filter(Boolean)),
         users: new Map((await orgUsers(ctx.orgId)).filter((u) => str(u.data.status) !== 'disabled').map((u) => [u.id, `${str(u.data.firstName)} ${str(u.data.lastName)}`.trim() || str(u.data.email)])) };
 }
 async function newCode(orgId: string, pid: string, prefix: string) {
@@ -451,6 +451,7 @@ async function projectView(ctx: OrgContext, doc: Doc, baselineCode = '') {
         closure: closureStats(all, t), cost: costView(d, all, t),
         benefits: promised ? bens.map((b) => ({ code: str(b.code), description: str(b.description), status: str(b.status), target: b.target, actual: b.actual, unit: str(b.unit) })) : null,
         contracts: all.filter((e) => e.type === 'contract').map((c) => ({ ...contractView(c, all), title: str(c.data.title), vendor: str(c.data.vendor), status: c.status, parent: str(c.data.parent) })),
+        members: [...new Set([str(o(d.sponsor).uid), str(o(d.manager).uid), ...objs(d.team).map((x) => str(x.uid))].filter(Boolean))],
         users: users.filter((u) => str(u.data.status) !== 'disabled').map((u) => ({ id: u.id, name: `${str(u.data.firstName)} ${str(u.data.lastName)}`.trim() || str(u.data.email) })),
     };
 }
@@ -578,8 +579,9 @@ export const prjRoutes = {
     'POST /api/org/prj/get': [
         orgRoute('org.prj.get', 'PRJ.view', async (ctx) => {
             requirePrj(ctx);
-            const { doc } = await loadProject(ctx, str(ctx.body.id));
-            if (!(await canSee(ctx, doc.data))) throw new HttpError(404, 'Project not found in your scope.');
+            const { doc: found } = await loadProject(ctx, str(ctx.body.id));
+            if (!(await canSee(ctx, found.data))) throw new HttpError(404, 'Project not found in your scope.');
+            const { doc } = await (await import('./prjFollow')).followProject(ctx.orgId, found);
             return projectView(ctx, doc, str(ctx.body.baseline));
         }),
     ],
@@ -727,7 +729,8 @@ export const prjRoutes = {
                 if (!view.can.editPlan.ok && !(view.rights.onTeam && str(d.status) === 'active')) throw new HttpError(403, 'The project team keeps the work items and the sprints.');
                 override = !view.rights.onTeam && view.can.editPlan.override;
                 if (asMethod(d.method) === 'phases') throw new HttpError(409, 'This project runs in phases. Change its method first.');
-                let agile; try { agile = cleanAgile(ctx.body.agile, readAgile(d.agile), today()); } catch (e) { return bad(e); }
+                const had = readAgile(d.agile), team = new Set([str(o(d.sponsor).uid), str(o(d.manager).uid), ...objs(d.team).map((t) => str(t.uid)), ...had.items.map((x) => x.owner), ctx.uid]), sent = o(ctx.body.agile), items = objs(sent.items).map((x) => { const w = str(x.owner), uid = w.replace(/^\+/, ''); if (uid && w === uid && !team.has(uid)) throw new HttpError(409, 'Work goes to the project team. Press Include everyone to choose someone else.'); return { ...x, owner: uid }; });
+                let agile; try { agile = cleanAgile({ ...sent, items }, had, today()); } catch (e) { return bad(e); }
                 next = { ...d, agile: agile as unknown as Plain }; note = `${agile.items.length} items, ${agile.sprints.length} sprints`;
             } else if (what === 'method') {
                 if (!view.can.editPlan.ok) throw new HttpError(403, 'Only the project manager changes the method.');

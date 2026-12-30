@@ -482,6 +482,8 @@ const JOBS: Job[] = [
     {id:'mnt.pm-generation',due:async()=>true,run:(_mode,deadline)=>sweepPmGeneration(Math.min(deadline,Date.now()+15000))},
     // Codes of the day for people on site, and reminders to sign out.
     { id: 'prj.work-codes', due: async () => true, run: async (_mode, deadline) => (await import('./prjWorkSite')).sweepWork(Math.min(deadline, Date.now() + 25_000)) },
+    // Plans of projects take their progress from orders, receipts, invoices and days on site.
+    { id: 'prj.follow-records', due: async (at) => (await import('./prjFollow')).followDue(at), run: async (_mode, deadline) => (await import('./prjFollow')).sweepFollow(Math.min(deadline, Date.now() + 40_000)) },
     {
         id: JOB_ID,
         due: async (at) => automationDue(settingsOf(await getDoc('system/fx_config')), str((await getDoc(STATE))?.data.lastCompletedAt), at),
