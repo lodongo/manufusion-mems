@@ -48,18 +48,33 @@ export type CheckKey = keyof typeof CHECKS;
 export const KINDS_OF = { equipment: 'New equipment', replace: 'Replace or overhaul', building: 'Building and site', safety: 'Safety, health or law', digital: 'Software and data', product: 'New product or pack', energy: 'Energy and environment', improve: 'Improve a process' } as const;
 export const ITEM_KIND = { asset: 'Asset', material: 'Material', service: 'Service or works' } as const;
 export type ItemKind = keyof typeof ITEM_KIND;
+/** The stages every work passes, in their order. What must be over before a stage starts is in planLogic. */
+export const STAGES = { decide: 'Decide', design: 'Design', source: 'Find the supplier', order: 'Order', make: 'Make', ship: 'Transport', site: 'Prepare the site', build: 'Build', install: 'Install', test: 'Test', handover: 'Hand over', pay: 'Pay', close: 'Close' } as const;
+export type Stage = keyof typeof STAGES;
+export const LEVELS = { 1: 'Every project', 2: 'Medium and large projects', 3: 'Large projects' } as const;
+const FIT = { asset: 'Assets', material: 'Materials', service: 'Services or works', labor: 'Labor' } as const, YES = { 1: 'Yes', 0: 'No' } as const;
+export const WORK_KEYS = { need: 'Requirement', pr: 'Purchase requisition', po: 'Purchase order', align: 'Labor model', start: 'Start of services', deliver: 'Delivery of assets', receive: 'Receipt of materials', install: 'Installation', issue: 'Issue of materials', service: 'Service delivery', labor: 'Labor progress', spend: 'Labor spend', test: 'Commissioning', train: 'Training', record: 'Asset records', balance: 'Material balance', accept: 'Service acceptance', sheets: 'Timesheets', pay: 'Invoices and payment', close: 'Closing' } as const;
+/** `num`: a number within limits. `link`: codes of another list. `words`: words separated by commas. */
+export interface AttrRule { key: string; label: string; values: Record<string, string>; many?: boolean; num?: [number, number]; link?: ListName; words?: boolean }
 /** The settings each list knows, with their allowed values. */
-export const ATTRS: Record<ListName, Array<{ key: string; label: string; values: Record<string, string>; many?: boolean }>> = {
+export const ATTRS: Record<ListName, AttrRule[]> = {
     needs: [{ key: 'effect', label: 'Usual money effect', values: EFFECT }, { key: 'aspect', label: 'Counts as', values: { money: 'Money', capacity: 'Capacity', ...ASPECT } }, { key: 'benefit', label: 'Benefit', values: { OUT: 'More output', SAVE: 'Lower running cost', ENER: 'Less energy or water', WASTE: 'Less waste or rework', UP: 'Fewer stops', SAFE: 'Fewer injuries', QUAL: 'Fewer complaints or defects', TIME: 'Faster work', SELL: 'New sales', RULE: 'Legal duty met', PEOPLE: 'Better working conditions' } }, { key: 'driver', label: 'Reason', values: { OLD: 'End of life', CAP: 'Capacity', DOWN: 'Stops or breakdowns', QUAL: 'Quality', SAFE: 'Danger to people', LAW: 'Law or permit', ENV: 'Environment', COST: 'Running costs', CUST: 'Customers', DIG: 'Data and control' } }],
     proposals: [{ key: 'set', label: 'Scope lines it starts with', values: SETS }, { key: 'asset', label: 'Has an asset', values: { 1: 'Yes', 0: 'No' } }],
     scope: [{ key: 'repeat', label: 'How often', values: { 0: 'Once', 1: 'Every year' } }, { key: 'part', label: 'Part of the project', values: PARTS }, { key: 'run', label: 'Yearly cost of', values: RUN }, { key: 'expense', label: 'In the accounts', values: { 0: 'Part of the asset', 1: 'Expense' } }, { key: 'in', label: 'Starts with', values: SETS, many: true }],
     costs: [{ key: 'item', label: 'Mostly bought as', values: ITEM_KIND }, { key: 'takes', label: 'Takes these scope lines', values: PARTS, many: true }, { key: 'for', label: 'Usual in', values: KINDS_OF, many: true }],
-    controls: [{ key: 'step', label: 'Followed from the purchase', values: BUY_STEPS }, { key: 'check', label: 'Closed with the checks of', values: CHECKS }, { key: 'start', label: 'Check in every new phase', values: { 1: 'Yes', 0: 'No' } }, { key: 'scope', label: 'Suggested in new scopes of', values: { asset: 'Assets', material: 'Materials', service: 'Services or works' }, many: true }],
-    activities: [],
+    controls: [{ key: 'step', label: 'Followed from the purchase', values: BUY_STEPS }, { key: 'check', label: 'Closed with the checks of', values: CHECKS }, { key: 'start', label: 'Check in every new phase', values: { 1: 'Yes', 0: 'No' } }, { key: 'scope', label: 'Suggested in new scopes of', values: { asset: 'Assets', material: 'Materials', service: 'Services or works' }, many: true },
+        { key: 'stage', label: 'Stage', values: STAGES }, { key: 'seq', label: 'Order in its stage', values: {}, num: [0, 99] }, { key: 'lap', label: 'May overlap what comes before it, %', values: {}, num: [0, 100] }, { key: 'level', label: 'In the ready list of', values: LEVELS }, { key: 'fit', label: 'In the ready list for scopes of', values: FIT, many: true }, { key: 'words', label: 'Only for scopes that mention one of these words', values: {}, words: true }],
+    activities: [{ key: 'mark', label: 'Milestones it belongs to', values: {}, link: 'controls', many: true }, { key: 'seq', label: 'Order in its milestone', values: {}, num: [0, 99] }, { key: 'days', label: 'Usual days', values: {}, num: [0, 1500] }, { key: 'every', label: 'Counts every day, also rest days', values: YES }, { key: 'fixed', label: 'Cannot be made shorter', values: YES }, { key: 'risk', label: 'Time kept in reserve, %', values: {}, num: [0, 200] }, { key: 'side', label: 'Runs alongside the one before it', values: YES }, { key: 'level', label: 'In the ready list of', values: LEVELS }, { key: 'fit', label: 'Only for scopes of', values: FIT, many: true }, { key: 'work', label: 'Done with this automatic work', values: WORK_KEYS }],
 };
 export function cleanAttrs(list: ListName, raw: unknown): Record<string, string> {
     const o = obj(raw), out: Record<string, string> = {};
-    for (const a of ATTRS[list]) { const v = txt(o[a.key], 120); if (!v) continue; const parts = a.many ? v.split(',').map((x) => x.trim()).filter(Boolean) : [v]; if (parts.some((x) => !own(a.values, x))) fail(`${a.label}: choose from the list.`); out[a.key] = parts.join(','); }
+    for (const a of ATTRS[list]) {
+        const v = txt(o[a.key], a.words ? 400 : 120); if (!v) continue;
+        if (a.num) { const n = Number(v); if (!Number.isFinite(n) || n < a.num[0] || n > a.num[1]) fail(`${a.label}: a number from ${a.num[0]} to ${a.num[1]}.`); out[a.key] = String(Math.round(n * 100) / 100); continue; }
+        if (a.words) { const l = [...new Set(v.toLowerCase().split(',').map((x) => x.trim()).filter(Boolean))]; if (l.some((x) => !/^[\p{L}\p{N}-]{2,30}$/u.test(x))) fail(`${a.label}: single words, separated by commas.`); out[a.key] = l.join(','); continue; }
+        if (a.link) { const l = [...new Set(v.toUpperCase().split(',').map((x) => x.trim()).filter(Boolean))], p = LISTS[a.link].prefix; if (l.some((x) => !new RegExp(`^${p}\\d{2}-\\d{2}$`).test(x))) fail(`${a.label}: codes like ${p}05-02.`); out[a.key] = l.join(','); continue; }
+        const parts = a.many ? v.split(',').map((x) => x.trim()).filter(Boolean) : [v]; if (parts.some((x) => !own(a.values, x))) fail(`${a.label}: choose from the list.`); out[a.key] = parts.join(',');
+    }
     return out;
 }
 /** Reads a list file: `# code | name | description | settings` for a category, the same without # for an entry. */

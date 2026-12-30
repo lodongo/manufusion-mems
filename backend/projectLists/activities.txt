@@ -1,51 +1,116 @@
 ; Project list "activities". One entry a line: code | name | description | settings. A line with # is a category.
 ; Edit it here, or in MEMS Admin. Add new entries at the end of their category. Never reuse or renumber a code.
 # A01 | Studies, design and approvals | Work on studies, drawings and permits
-A01-01 | Collect data and measure on site | Facts for the design
-A01-02 | Survey ground and structures | Soil, levels and strength
-A01-03 | Prepare options and layout | Compare ways to do it
-A01-04 | Calculate and draw | Detailed drawings
-A01-05 | Review design with users | Production, maintenance, safety and quality
-A01-06 | Prepare specifications | What suppliers must offer
-A01-07 | Apply for permits | Forms, fees and follow-up
-A01-08 | Correct and release drawings | Final version for building
+A01-01 | Collect data and measure on site | Facts for the design | mark=K02-04 seq=1 days=3
+A01-02 | Survey ground and structures | Soil, levels and strength | mark=K16-01 seq=1 days=5
+A01-03 | Prepare options and layout | Compare ways to do it | mark=K02-04 seq=2 days=5
+A01-04 | Calculate and draw | Detailed drawings | mark=K02-05 seq=1 days=15
+A01-05 | Review design with users | Production, maintenance, safety and quality | mark=K02-05 seq=2 days=3
+A01-06 | Prepare specifications | What suppliers must offer | mark=K02-06 seq=1 days=4
+A01-07 | Apply for permits | Forms, fees and follow-up | mark=K02-07 seq=1 days=5
+A01-08 | Correct and release drawings | Final version for building | mark=K02-05 seq=4 days=3
 # A02 | Project management | Lead and control the work
-A02-01 | Hold kick-off meeting | Team, targets and rules
-A02-02 | Prepare the schedule | Dates, order and people
-A02-03 | Hold progress meetings | Status, problems and decisions
-A02-04 | Report progress and cost | To sponsor and committee
-A02-05 | Review risks | Update risks and answers
-A02-06 | Control changes | Check, approve and record changes
-A02-07 | Supervise the works | Daily control at the site
-A02-08 | Keep project documents | Filing and versions
+A02-01 | Hold kick-off meeting | Team, targets and rules | mark=K02-02 seq=1 days=1
+A02-02 | Prepare the schedule | Dates, order and people | mark=K02-02 seq=2 days=3
+A02-03 | Hold progress meetings | Status, problems and decisions | mark=K40-02 seq=1 days=10 side=1
+A02-04 | Report progress and cost | To sponsor and committee | mark=K40-01 seq=1 days=2
+A02-05 | Review risks | Update risks and answers | mark=K02-08 seq=1 days=2
+A02-06 | Control changes | Check, approve and record changes | mark=K40-03 seq=1 days=5
+A02-07 | Supervise the works | Daily control at the site | mark=K40-02 seq=2 days=10 side=1
+A02-08 | Keep project documents | Filing and versions | mark=K40-01 seq=2 days=1 side=1
+A02-09 | Agree answers and who owns each risk | For risk review held | mark=K02-08 seq=2 days=2
+A02-10 | Set the reserve for money and time | For risk review held | mark=K02-08 seq=3 days=1
+A02-11 | Agree what is outside the scope | For scope frozen | mark=K02-03 seq=2 days=1 side=1
+A02-12 | Check the need with users and maintenance | For scope frozen | mark=K02-03 seq=3 days=2
+A02-13 | Sign the scope | For scope frozen | mark=K02-03 seq=4 days=1
+A02-14 | Agree roles, reporting and meetings | For phase plan approved | mark=K02-02 seq=3 days=1 side=1
+A02-15 | Check space for operation, cleaning and maintenance | For layout approved | mark=K02-04 seq=3 days=2
+A02-16 | Check routes for people, forklifts and escape | For layout approved | mark=K02-04 seq=4 days=1 side=1
+A02-17 | Sign the layout | For layout approved | mark=K02-04 seq=5 days=1
+A02-18 | Check clashes between trades | For design approved | mark=K02-05 seq=3 days=2
+A02-19 | List standards and certificates that apply | For specification approved | mark=K02-06 seq=2 days=1 side=1
+A02-20 | Set acceptance tests and limits | For specification approved | mark=K02-06 seq=3 days=2
+A02-21 | Technical reviewer accepts the specification | For specification approved | mark=K02-06 seq=4 days=2
+A02-22 | Answer questions of the authority | For permits received | mark=K02-07 seq=2 days=5
+A02-23 | Wait for the permit | For permits received | mark=K02-07 seq=3 days=30 every=1 fixed=1 risk=20
+A02-24 | File permits and conditions | For permits received | mark=K02-07 seq=4 days=1
+A02-25 | List the ways to get it | For make or buy decided | mark=K02-09 seq=1 days=2
+A02-26 | Compare cost, time and risk | For make or buy decided | mark=K02-09 seq=2 days=2
+A02-27 | Record the decision | For make or buy decided | mark=K02-09 seq=3 days=1
+A02-28 | List what the site uses today | For standard parts and brands agreed | mark=K02-10 seq=1 days=2
+A02-29 | Agree brands with maintenance | For standard parts and brands agreed | mark=K02-10 seq=2 days=2
+A02-30 | Find costly items without value | For value review held | mark=K02-11 seq=1 days=2
+A02-31 | Agree changes with the users | For value review held | mark=K02-11 seq=2 days=2
+A02-32 | Compare with the business case | For benefits measured | mark=K12-01 seq=2 days=2
+A02-33 | Collect lessons from everyone | For post project review held | mark=K12-02 seq=1 days=2
+A02-34 | Hold the review and share it | For post project review held | mark=K12-02 seq=2 days=1
+A02-35 | Finance checks the gains | For benefits confirmed | mark=K12-03 seq=1 days=3
+A02-36 | Inspect and record each stage | For works supervised | mark=K40-02 seq=3 days=5 side=1
+A02-37 | Collect notices and proof | For claims and disputes settled | mark=K40-04 seq=1 days=3
+A02-38 | Negotiate and sign | For claims and disputes settled | mark=K40-04 seq=2 days=7
 # A03 | Site access | Give access to people, vehicles and cranes
-A03-01 | Build access road | Temporary or permanent
-A03-02 | Put up fence and gate | Close the site
-A03-03 | Set traffic routes and signs | Separate people and vehicles
-A03-04 | Put up scaffolding | Erect, inspect and tag
+A03-01 | Build access road | Temporary or permanent | mark=K16-02 seq=9 days=10 level=3
+A03-02 | Put up fence and gate | Close the site | mark=K16-02 seq=8 days=4 level=2
+A03-03 | Set traffic routes and signs | Separate people and vehicles | mark=K09-02 seq=6 days=1 level=2
+A03-04 | Put up scaffolding | Erect, inspect and tag | mark=K17-02 seq=0.5 days=3 level=2
 A03-05 | Prepare crane positions | Check ground and radius
-A03-06 | Make openings | Walls, floors or roof
-A03-07 | Issue passes | Contractors and visitors
+A03-06 | Make openings | Walls, floors or roof | mark=K07-06 seq=0.5 days=2 level=3
+A03-07 | Issue passes | Contractors and visitors | mark=K09-02 seq=2 days=1
 # A04 | Site preparation | Work before building or installation
-A04-01 | Clear the area | Remove goods, machines and waste
-A04-02 | Demolish old structures | Break and carry away
-A04-03 | Excavate and level | Cut, fill and compact
-A04-04 | Move cables and pipes | Relocate present services
-A04-05 | Pump and drain water | Keep it dry
-A04-06 | Set up site camp | Offices, toilets and store
-A04-07 | Connect temporary power and water | For the contractor
-A04-08 | Protect present equipment | Covers and partitions
+A04-01 | Clear the area | Remove goods, machines and waste | mark=K16-02 seq=1 days=3
+A04-02 | Demolish old structures | Break and carry away | mark=K16-02 seq=2 days=5 level=2
+A04-03 | Excavate and level | Cut, fill and compact | mark=K16-02 seq=3 days=7
+A04-04 | Move cables and pipes | Relocate present services | mark=K16-02 seq=4 days=5 level=2
+A04-05 | Pump and drain water | Keep it dry | mark=K16-03 seq=1 days=5
+A04-06 | Set up site camp | Offices, toilets and store | mark=K07-01 seq=4 days=3 level=2
+A04-07 | Connect temporary power and water | For the contractor | mark=K07-01 seq=5 days=2 level=2
+A04-08 | Protect present equipment | Covers and partitions | mark=K07-01 seq=6 days=1 level=2
+A04-09 | Drill, sample and test the soil | For ground survey complete | mark=K16-01 seq=2 days=10 every=1 fixed=1
+A04-10 | Trace buried cables and pipes | For ground survey complete | mark=K16-01 seq=3 days=2 side=1
+A04-11 | Install test pile and load it | For piling and ground improvement complete | mark=K16-04 seq=1 days=7
+A04-12 | Install piles or stone columns | For piling and ground improvement complete | mark=K16-04 seq=2 days=14
+A04-13 | Test and accept | For piling and ground improvement complete | mark=K16-04 seq=3 days=3
+A04-14 | Excavate footings | For footings and ground beams poured | mark=K16-05 seq=1 days=4
+A04-15 | Place steel, formwork and anchor bolts | For footings and ground beams poured | mark=K16-05 seq=2 days=5
+A04-16 | Pour concrete | For footings and ground beams poured | mark=K16-05 seq=3 days=2
+A04-17 | Cure concrete | For footings and ground beams poured | mark=K16-05 seq=4 days=14 every=1 fixed=1
+A04-18 | Lay drains, ducts and earthing | For buried pipes and ducts laid | mark=K16-06 seq=1 days=6
+A04-19 | Test and record before covering | For buried pipes and ducts laid | mark=K16-06 seq=2 days=1
+A04-20 | Compact, place membrane and steel | For floor slab ready | mark=K16-07 seq=1 days=4
+A04-21 | Pour and finish | For floor slab ready | mark=K16-07 seq=2 days=2
+A04-22 | Cure and cut joints | For floor slab ready | mark=K16-07 seq=3 days=14 every=1 fixed=1
+A04-23 | Build layers and kerbs | For roads and yard complete | mark=K16-08 seq=1 days=8
+A04-24 | Lay asphalt, concrete or blocks | For roads and yard complete | mark=K16-08 seq=2 days=5
+A04-25 | Mark lanes and put up signs | For roads and yard complete | mark=K16-08 seq=3 days=2
 # A05 | Structures and buildings | Build and repair
-A05-01 | Set out foundations | Lines, levels and bolts
-A05-02 | Place reinforcement and formwork | Before pouring
-A05-03 | Pour and cure concrete | With test samples
-A05-04 | Fabricate steel | In the workshop
-A05-05 | Erect steel | Lift, bolt and align
-A05-06 | Lay roof and cladding | Make it weather tight
-A05-07 | Build walls and partitions | Blocks, panels and doors
+A05-01 | Set out foundations | Lines, levels and bolts | mark=K07-02 seq=1 days=2
+A05-02 | Place reinforcement and formwork | Before pouring | mark=K07-02 seq=2 days=4
+A05-03 | Pour and cure concrete | With test samples | mark=K07-02 seq=3 days=14 every=1 fixed=1
+A05-04 | Fabricate steel | In the workshop | mark=K17-01 seq=1 days=20 every=1 fixed=1 risk=10
+A05-05 | Erect steel | Lift, bolt and align | mark=K17-02 seq=2 days=8
+A05-06 | Lay roof and cladding | Make it weather tight | mark=K07-03 seq=1 days=10
+A05-07 | Build walls and partitions | Blocks, panels and doors | mark=K18-01 seq=1 days=8
 A05-08 | Lay floors | Finish, slope and joints
 A05-09 | Paint and finish | Inside and outside
-A05-10 | Grout equipment bases | After leveling
+A05-10 | Grout equipment bases | After leveling | mark=K07-02 seq=6 days=1
+A05-11 | Check welds and paint | For steel fabricated | mark=K17-01 seq=2 days=2
+A05-12 | Prepare crane and access | For frame erected | mark=K17-02 seq=1 days=1
+A05-13 | Tighten bolts and grout bases | For frame erected | mark=K17-02 seq=3 days=2
+A05-14 | Lay roof sheets, gutters and lights | For roof and walls closed | mark=K17-03 seq=1 days=7
+A05-15 | Fit wall cladding, doors and windows | For roof and walls closed | mark=K17-03 seq=2 days=7
+A05-16 | Test with water | For roof and walls closed | mark=K17-03 seq=3 days=1
+A05-17 | Collect test results and drawings | For structure certified | mark=K17-04 seq=1 days=2
+A05-18 | Inspection by the structural engineer | For structure certified | mark=K17-04 seq=2 days=2
+A05-19 | Install ceilings and insulation | For partitions and ceilings complete | mark=K18-01 seq=2 days=5
+A05-20 | Prepare surfaces | For floors and wall finishes complete | mark=K18-02 seq=1 days=2
+A05-21 | Lay floors and tiles | For floors and wall finishes complete | mark=K18-02 seq=2 days=7
+A05-22 | Paint and coat | For floors and wall finishes complete | mark=K18-02 seq=3 days=6
+A05-23 | Install pipes and fittings | For plumbing and sanitary working | mark=K18-03 seq=1 days=6
+A05-24 | Pressure test and flush | For plumbing and sanitary working | mark=K18-03 seq=2 days=1
+A05-25 | Install units, ducts and controls | For ventilation and air conditioning working | mark=K18-04 seq=1 days=8
+A05-26 | Balance air flows | For ventilation and air conditioning working | mark=K18-04 seq=2 days=2
+A05-27 | Walk through room by room | For building snag list closed | mark=K18-05 seq=1 days=2
+A05-28 | Repair and check again | For building snag list closed | mark=K18-05 seq=2 days=5
 # A06 | Equipment and machinery | Get the right equipment
 A06-01 | Agree technical details with the supplier | Final data sheet
 A06-02 | Approve supplier drawings | Before production
@@ -55,160 +120,511 @@ A06-05 | Receive and check equipment | Damage and completeness
 A06-06 | Store and preserve equipment | Until installation
 A06-07 | Label and register equipment | Tags and records
 # A07 | Mechanical and piping | Pipes, tanks and supports
-A07-01 | Prefabricate pipes | In the workshop
-A07-02 | Install supports | Racks and brackets
-A07-03 | Install pipes and valves | Fit and weld
-A07-04 | Test welds | Visual and other tests
-A07-05 | Pressure test lines | With certificate
-A07-06 | Clean and flush lines | Before use
-A07-07 | Insulate and paint | After the tests
-A07-08 | Mark pipes | Colors and direction
+A07-01 | Prefabricate pipes | In the workshop | mark=K20-02 seq=1 days=6
+A07-02 | Install supports | Racks and brackets | mark=K20-03 seq=1 days=3
+A07-03 | Install pipes and valves | Fit and weld | mark=K20-03 seq=2 days=7
+A07-04 | Test welds | Visual and other tests | mark=K20-03 seq=3 days=2
+A07-05 | Pressure test lines | With certificate | mark=K20-04 seq=1 days=2
+A07-06 | Clean and flush lines | Before use | mark=K20-05 seq=1 days=2
+A07-07 | Insulate and paint | After the tests | mark=K20-06 seq=1 days=5
+A07-08 | Mark pipes | Colors and direction | mark=K20-05 seq=2 days=1
+A07-09 | Draw process and instrument diagram | For piping drawings released | mark=K20-01 seq=1 days=5
+A07-10 | Draw routes and supports | For piping drawings released | mark=K20-01 seq=2 days=5
+A07-11 | List pipes, valves and fittings | For piping drawings released | mark=K20-01 seq=3 days=1
+A07-12 | Mark and pack by line | For pipes prefabricated | mark=K20-02 seq=2 days=1
+A07-13 | Repair leaks and test again | For pressure test passed | mark=K20-04 seq=2 days=2 level=2
 # A08 | Electrical | Cables, boards and lighting
-A08-01 | Install cable trays | Routes and supports
-A08-02 | Pull cables | Power and control
-A08-03 | Install boards and panels | Fix and connect
-A08-04 | Connect motors and equipment | Terminations
-A08-05 | Install lighting and sockets | Work areas and outside
-A08-06 | Install earthing | Bond and measure
-A08-07 | Test insulation and protection | With records
-A08-08 | Switch on power | With permit
+A08-01 | Install cable trays | Routes and supports | mark=K19-04 seq=1 days=5
+A08-02 | Pull cables | Power and control | mark=K19-05 seq=1 days=5
+A08-03 | Install boards and panels | Fix and connect | mark=K19-06 seq=1 days=4
+A08-04 | Connect motors and equipment | Terminations | mark=K19-05 seq=2 days=4
+A08-05 | Install lighting and sockets | Work areas and outside | mark=K19-08 seq=1 days=4
+A08-06 | Install earthing | Bond and measure | mark=K19-07 seq=1 days=3
+A08-07 | Test insulation and protection | With records | mark=K07-04 seq=1 days=2
+A08-08 | Switch on power | With permit | mark=K07-04 seq=2 days=1
+A08-09 | List loads and future reserve | For electrical design approved | mark=K19-01 seq=1 days=2
+A08-10 | Draw the single line diagram | For electrical design approved | mark=K19-01 seq=2 days=3
+A08-11 | Work out short circuit, voltage drop and protection | For electrical design approved | mark=K19-01 seq=3 days=3
+A08-12 | Apply with the load and the place | For grid connection agreed | mark=K19-02 seq=1 days=2
+A08-13 | Offer and payment | For grid connection agreed | mark=K19-02 seq=2 days=10 every=1 fixed=1
+A08-14 | Power company builds its part | For grid connection agreed | mark=K19-02 seq=3 days=45 every=1 fixed=1 risk=30
+A08-15 | Check wiring and labels | For boards and panels accepted at the factory | mark=K19-03 seq=1 days=1
+A08-16 | Test insulation, functions and interlocks | For boards and panels accepted at the factory | mark=K19-03 seq=2 days=2
+A08-17 | Seal openings against fire | For cable routes ready | mark=K19-04 seq=2 days=1 level=2
+A08-18 | Label cables and terminals | For cables pulled and terminated | mark=K19-05 seq=3 days=1 side=1
+A08-19 | Set and test protection | For boards energized | mark=K19-06 seq=2 days=2
+A08-20 | Energize step by step under permit | For boards energized | mark=K19-06 seq=3 days=1
+A08-21 | Measure earth resistance | For earthing and lightning protection proven | mark=K19-07 seq=2 days=1
+A08-22 | Test emergency lights for their full time | For lighting and emergency lighting working | mark=K19-08 seq=2 days=1
 # A09 | Automation, control and digital | Build, connect and load
-A09-01 | Write functional description | How it must work
-A09-02 | Program controllers | Logic and safety
-A09-03 | Build operator screens | Displays and alarms
-A09-04 | Install and calibrate instruments | Loop checks
-A09-05 | Set up servers and network | Hardware and access
-A09-06 | Configure software | Settings and roles
-A09-07 | Build and test interfaces | Between systems
-A09-08 | Clean and load data | With owner checks
-A09-09 | Test security | Access and weaknesses
-A09-10 | Test with users | Real cases
+A09-01 | Write functional description | How it must work | mark=K21-01 seq=1 days=6
+A09-02 | Program controllers | Logic and safety | mark=K21-02 seq=1 days=12
+A09-03 | Build operator screens | Displays and alarms | mark=K21-02 seq=2 days=6 side=1
+A09-04 | Install and calibrate instruments | Loop checks | mark=K21-03 seq=1 days=4
+A09-05 | Set up servers and network | Hardware and access | mark=K11-09 seq=1 days=3
+A09-06 | Configure software | Settings and roles | mark=K11-09 seq=2 days=10
+A09-07 | Build and test interfaces | Between systems | mark=K11-03 seq=1 days=8
+A09-08 | Clean and load data | With owner checks | mark=K11-05 seq=1 days=8
+A09-09 | Test security | Access and weaknesses | mark=K11-04 seq=1 days=4
+A09-10 | Test with users | Real cases | mark=K11-06 seq=2 days=5
+A09-11 | Interview users and write the requirements | For requirements signed off | mark=K11-01 seq=1 days=8
+A09-12 | Rank them: must, should, could | For requirements signed off | mark=K11-01 seq=2 days=2
+A09-13 | Sign them off | For requirements signed off | mark=K11-01 seq=3 days=1
+A09-14 | Build a first version of the screens | For prototype accepted | mark=K11-02 seq=1 days=8
+A09-15 | Show it and collect comments | For prototype accepted | mark=K11-02 seq=2 days=2
+A09-16 | Test errors and lost connections | For interfaces tested | mark=K11-03 seq=2 days=2
+A09-17 | Correct weaknesses and test again | For security test passed | mark=K11-04 seq=2 days=3
+A09-18 | Check roles and separation of duties | For security test passed | mark=K11-04 seq=3 days=1 side=1
+A09-19 | Trial load and compare totals | For data loaded and checked | mark=K11-05 seq=2 days=3
+A09-20 | Owners sign the data | For data loaded and checked | mark=K11-05 seq=3 days=1
+A09-21 | Write test cases with the users | For user acceptance passed | mark=K11-06 seq=1 days=3
+A09-22 | Correct and test again | For user acceptance passed | mark=K11-06 seq=3 days=5
+A09-23 | Prepare the way back if it fails | For go-live approved | mark=K11-07 seq=1 days=1
+A09-24 | Decide to start with all owners | For go-live approved | mark=K11-07 seq=2 days=1
+A09-25 | Switch over | For go-live approved | mark=K11-07 seq=3 days=2
+A09-26 | Help users on the floor | For stable operation | mark=K11-08 seq=1 days=10
+A09-27 | Daily check of faults and speed | For stable operation | mark=K11-08 seq=2 days=10 side=1
+A09-28 | Set up roles, approvals and audit log | For software configured | mark=K11-09 seq=3 days=2
+A09-29 | Release each version to the test system | For software configured | mark=K11-09 seq=4 days=1
+A09-30 | Count users and choose the licence | For licences and hosting active | mark=K11-10 seq=1 days=1
+A09-31 | Check where data is stored | For licences and hosting active | mark=K11-10 seq=2 days=1
+A09-32 | Set up backup and test a restore | For licences and hosting active | mark=K11-10 seq=3 days=2
+A09-33 | Simulate the busiest hour | For performance under load proven | mark=K11-11 seq=1 days=2
+A09-34 | Tune and repeat | For performance under load proven | mark=K11-11 seq=2 days=3
+A09-35 | Agree alarms, interlocks and safe states | For functional description signed | mark=K21-01 seq=2 days=2
+A09-36 | Simulate and correct | For program tested in the office | mark=K21-02 seq=3 days=4
+A09-37 | Check every signal from field to screen | For instruments installed and calibrated | mark=K21-03 seq=2 days=3
+A09-38 | Run each step by hand | For automatic sequence proven | mark=K21-04 seq=1 days=2
+A09-39 | Run the whole sequence | For automatic sequence proven | mark=K21-04 seq=2 days=2
+A09-40 | Save the final program with its version | For automatic sequence proven | mark=K21-04 seq=3 days=1
+A09-41 | Set users, passwords and remote access | For control system secured | mark=K21-05 seq=1 days=1
+A09-42 | Separate machine and office networks | For control system secured | mark=K21-05 seq=2 days=1
+A09-43 | Back up and test a restore | For control system secured | mark=K21-05 seq=3 days=1
+A09-44 | Survey signal and routes | For network design approved | mark=K27-01 seq=1 days=2
+A09-45 | Draw network and address plan | For network design approved | mark=K27-01 seq=2 days=2
+A09-46 | Install cabinets and cables | For cabling certified | mark=K27-02 seq=1 days=6
+A09-47 | Measure and certify | For cabling certified | mark=K27-02 seq=2 days=1
+A09-48 | Install and update equipment | For equipment configured and hardened | mark=K27-03 seq=1 days=3
+A09-49 | Set rules, users and logging | For equipment configured and hardened | mark=K27-03 seq=2 days=2
+A09-50 | Pull a cable and a power supply | For failover proven | mark=K27-04 seq=1 days=1
+A09-51 | Restore from backup | For failover proven | mark=K27-04 seq=2 days=1
 # A10 | Utilities | Water, air, steam, cooling and energy
-A10-01 | Install main utility equipment | Compressors, boilers, chillers
-A10-02 | Lay supply lines | To each user
-A10-03 | Connect to the public network | With the provider
-A10-04 | Balance and set flows | Pressure and temperature
-A10-05 | Treat and test water | Quality results
+A10-01 | Install main utility equipment | Compressors, boilers, chillers | mark=K23-02 seq=1 days=5
+A10-02 | Lay supply lines | To each user | mark=K23-03 seq=1 days=7
+A10-03 | Connect to the public network | With the provider | mark=K23-03 seq=2 days=10 every=1 fixed=1 level=2
+A10-04 | Balance and set flows | Pressure and temperature | mark=K23-04 seq=2 days=2
+A10-05 | Treat and test water | Quality results | mark=K23-05 seq=1 days=3
 A10-06 | Install solar or storage | Panels, inverters and batteries
-A10-07 | Start up utilities | Before the process
+A10-07 | Start up utilities | Before the process | mark=K23-04 seq=1 days=2
+A10-08 | Measure present use and peaks | For demand worked out | mark=K23-01 seq=1 days=5
+A10-09 | Work out demand and reserve | For demand worked out | mark=K23-01 seq=2 days=2
+A10-10 | Install vents, drains and safety valves | For utility equipment in position | mark=K23-02 seq=2 days=2
+A10-11 | Laboratory results | For water quality accepted | mark=K23-05 seq=2 days=5 every=1 fixed=1
+A10-12 | Meter input and output for one week | For utility efficiency proven | mark=K23-06 seq=1 days=7 every=1 fixed=1
+A10-13 | Compare with the guarantee | For utility efficiency proven | mark=K23-06 seq=2 days=1
+A10-14 | Log the load | For energy profile known | mark=K24-01 seq=1 days=14 every=1 fixed=1
+A10-15 | Choose size, storage and backup time | For energy profile known | mark=K24-01 seq=2 days=2
+A10-16 | Check shade and direction | For yield and saving worked out | mark=K24-02 seq=1 days=1
+A10-17 | Simulate yearly yield | For yield and saving worked out | mark=K24-02 seq=2 days=2
+A10-18 | Work out saving and payback | For yield and saving worked out | mark=K24-02 seq=3 days=1
+A10-19 | Check strength and roof condition | For roof or ground accepted | mark=K24-03 seq=1 days=3
+A10-20 | Agree fixing without leaks | For roof or ground accepted | mark=K24-03 seq=2 days=1
+A10-21 | Apply with the single line diagram | For power company approves the connection | mark=K24-04 seq=1 days=2
+A10-22 | Approval and meter agreement | For power company approves the connection | mark=K24-04 seq=2 days=30 every=1 fixed=1 risk=30
+A10-23 | Install supports | For supports and panels fixed | mark=K24-05 seq=1 days=5
+A10-24 | Install panels | For supports and panels fixed | mark=K24-05 seq=2 days=5
+A10-25 | Measure each string | For supports and panels fixed | mark=K24-05 seq=3 days=1
+A10-26 | Install inverters, batteries and protection | For inverters and batteries installed | mark=K24-06 seq=1 days=4
+A10-27 | Install fire protection of the battery room | For inverters and batteries installed | mark=K24-06 seq=2 days=2 level=2
+A10-28 | Cut the main supply on purpose | For backup changeover proven | mark=K24-07 seq=1 days=1
+A10-29 | Measure changeover and backup time | For backup changeover proven | mark=K24-07 seq=2 days=1 side=1
+A10-30 | Log yield for one month | For first month of yield confirmed | mark=K24-08 seq=1 days=30 every=1 fixed=1
+A10-31 | Correct faults and set alarms | For first month of yield confirmed | mark=K24-08 seq=2 days=2
 # A11 | Safety | Protect people
-A11-01 | Prepare safety plan and risk assessment | For the works
-A11-02 | Hold site induction | Everyone on site
-A11-03 | Issue permits to work | Hot work, height and confined space
-A11-04 | Install guards and devices | On machines
-A11-05 | Install fire systems | Detection and fighting
-A11-06 | Inspect the site | Daily or weekly
-A11-07 | Hold toolbox talks | Before the shift
-A11-08 | Hold emergency drill | With records
-A11-09 | Close safety findings | With evidence
+A11-01 | Prepare safety plan and risk assessment | For the works | mark=K09-01 seq=1 days=3
+A11-02 | Hold site induction | Everyone on site | mark=K09-02 seq=1 days=1
+A11-03 | Issue permits to work | Hot work, height and confined space | mark=K09-08 seq=1 days=1
+A11-04 | Install guards and devices | On machines | mark=K08-01 seq=4 days=2 level=2
+A11-05 | Install fire systems | Detection and fighting | mark=K09-03 seq=1 days=10
+A11-06 | Inspect the site | Daily or weekly | mark=K09-08 seq=3 days=5 side=1
+A11-07 | Hold toolbox talks | Before the shift | mark=K09-08 seq=2 days=5 side=1
+A11-08 | Hold emergency drill | With records | mark=K09-09 seq=1 days=1
+A11-09 | Close safety findings | With evidence | mark=K09-08 seq=4 days=3 level=2
+A11-10 | Agree emergency contacts and first aid | For safety plan approved | mark=K09-01 seq=2 days=1 side=1
+A11-11 | Approve the method statements | For safety plan approved | mark=K09-01 seq=3 days=2
+A11-12 | Check medical fitness and certificates | For site induction done | mark=K09-02 seq=3 days=1 side=1
+A11-13 | Test pumps, alarms and exits | For fire authority approval | mark=K09-03 seq=2 days=2
+A11-14 | Inspection by the fire authority | For fire authority approval | mark=K09-03 seq=3 days=10 every=1 fixed=1 risk=30
+A11-15 | Prepare the environmental study | For environmental approval | mark=K09-04 seq=1 days=20
+A11-16 | Public notice and comments | For environmental approval | mark=K09-04 seq=2 days=21 every=1 fixed=1
+A11-17 | Authority decides | For environmental approval | mark=K09-04 seq=3 days=30 every=1 fixed=1 risk=30
+A11-18 | Book the inspection body | For pressure and lifting certificates received | mark=K09-05 seq=1 days=3
+A11-19 | Inspection and load or pressure test | For pressure and lifting certificates received | mark=K09-05 seq=2 days=2 every=1 fixed=1
+A11-20 | File the certificates | For pressure and lifting certificates received | mark=K09-05 seq=3 days=1
+A11-21 | Clean and sanitize | For food safety release | mark=K09-06 seq=1 days=2
+A11-22 | Take swabs and wait for the laboratory | For food safety release | mark=K09-06 seq=2 days=5 every=1 fixed=1
+A11-23 | Quality signs the release | For food safety release | mark=K09-06 seq=3 days=1
+A11-24 | Ask for the final inspection | For occupation permit received | mark=K09-07 seq=1 days=3
+A11-25 | Authority inspects and issues the permit | For occupation permit received | mark=K09-07 seq=2 days=21 every=1 fixed=1 risk=30
+A11-26 | Correct what went wrong | For emergency drill passed | mark=K09-09 seq=2 days=2
+A11-27 | Walk through and list hazards | For safety study complete | mark=K25-01 seq=1 days=2
+A11-28 | Draw zones, exits and equipment | For safety study complete | mark=K25-01 seq=2 days=3
+A11-29 | Install pipes, cables and devices | For systems installed | mark=K25-02 seq=1 days=8
+A11-30 | Label and draw as installed | For systems installed | mark=K25-02 seq=2 days=1
+A11-31 | Test every device | For systems tested together | mark=K25-03 seq=1 days=2
+A11-32 | Test cause and effect | For systems tested together | mark=K25-03 seq=2 days=1
+A11-33 | Train wardens and guards | For people know the system | mark=K25-04 seq=1 days=1
+A11-34 | Hold a drill with the new system | For people know the system | mark=K25-04 seq=2 days=1
 # A12 | Environment and waste | Control the effect of the works
-A12-01 | Sort and remove waste | With records
-A12-02 | Control dust and noise | During the works
-A12-03 | Prevent spills | Trays, bunds and kits
-A12-04 | Measure emissions | Air, water and noise
-A12-05 | Plant and landscape | After the works
+A12-01 | Sort and remove waste | With records | mark=K26-05 seq=1 days=5
+A12-02 | Control dust and noise | During the works | mark=K26-05 seq=2 days=5 side=1
+A12-03 | Prevent spills | Trays, bunds and kits | mark=K26-05 seq=3 days=2 side=1
+A12-04 | Measure emissions | Air, water and noise | mark=K26-01 seq=1 days=5
+A12-05 | Plant and landscape | After the works | mark=K26-06 seq=1 days=5
+A12-06 | Report against the limits | For baseline measured | mark=K26-01 seq=2 days=2
+A12-07 | Test in the laboratory or pilot | For treatment process chosen | mark=K26-02 seq=1 days=14 every=1 fixed=1
+A12-08 | Choose process and size | For treatment process chosen | mark=K26-02 seq=2 days=2
+A12-09 | Build tanks and channels | For treatment plant built | mark=K26-03 seq=1 days=15
+A12-10 | Install equipment | For treatment plant built | mark=K26-03 seq=2 days=8
+A12-11 | Start and grow the biology | For discharge within limits | mark=K26-04 seq=1 days=21 every=1 fixed=1
+A12-12 | Sample and test | For discharge within limits | mark=K26-04 seq=2 days=7 every=1 fixed=1
 # A13 | Transport and import | Move the goods
-A13-01 | Book freight | Sea, air or road
-A13-02 | Prepare import documents | Origin, invoices and permits
-A13-03 | Clear customs | With the agent
-A13-04 | Transport to site | Routes and escort
-A13-05 | Unload and place in store | With lifting plan
-A13-06 | Claim transport damage | With photos and insurer
+A13-01 | Book freight | Sea, air or road | mark=K05-04 seq=1 days=3
+A13-02 | Prepare import documents | Origin, invoices and permits | mark=K05-05 seq=1 days=3
+A13-03 | Clear customs | With the agent | mark=K05-05 seq=2 days=5 every=1 fixed=1 risk=40
+A13-04 | Transport to site | Routes and escort | mark=K05-06 seq=1 days=2 every=1 fixed=1
+A13-05 | Unload and place in store | With lifting plan | mark=K05-06 seq=3 days=1
+A13-06 | Claim transport damage | With photos and insurer | mark=K05-07 seq=4 days=3 level=3
+A13-07 | Pack, mark and photograph the goods | For shipped | mark=K05-04 seq=2 days=2 every=1 fixed=1
+A13-08 | Load and hand over to the carrier | For shipped | mark=K05-04 seq=3 days=1 every=1 fixed=1
+A13-09 | Pay duties and taxes | For customs cleared | mark=K05-05 seq=3 days=2
+A13-10 | Plan the unloading place, crane and people | For delivered to site | mark=K05-06 seq=2 days=1 side=1
+A13-11 | Find the tariff code and the duties | For import licence and exemption granted | mark=K15-01 seq=1 days=1
+A13-12 | Apply for licence and exemption | For import licence and exemption granted | mark=K15-01 seq=2 days=3
+A13-13 | Authority decides | For import licence and exemption granted | mark=K15-01 seq=3 days=21 every=1 fixed=1 risk=30
+A13-14 | Book the inspection body | For conformity before shipping proven | mark=K15-02 seq=1 days=2
+A13-15 | Inspection and certificate | For conformity before shipping proven | mark=K15-02 seq=2 days=7 every=1 fixed=1
+A13-16 | Choose cover and value | For transport insured | mark=K15-03 seq=1 days=1
+A13-17 | Receive the policy | For transport insured | mark=K15-03 seq=2 days=2 every=1 fixed=1
+A13-18 | Unload within the free days | For empty containers returned | mark=K15-04 seq=1 days=2
+A13-19 | Return and get the receipt | For empty containers returned | mark=K15-04 seq=2 days=1
 # A14 | Installation | Put it in place
-A14-01 | Mark positions | On the floor
-A14-02 | Move and place equipment | Lift and skate
-A14-03 | Level and align | With records
-A14-04 | Assemble | Parts and guards
-A14-05 | Connect utilities | Air, water, steam and drains
-A14-06 | Connect control cables | Signals and networks
-A14-07 | Check installation | Against drawings
-A14-08 | Close open points | From the list
+A14-01 | Mark positions | On the floor | mark=K07-06 seq=2 days=1
+A14-02 | Move and place equipment | Lift and skate | mark=K07-06 seq=4 days=3
+A14-03 | Level and align | With records | mark=K07-06 seq=5 days=2
+A14-04 | Assemble | Parts and guards | mark=K07-07 seq=1 days=5
+A14-05 | Connect utilities | Air, water, steam and drains | mark=K07-05 seq=1 days=4
+A14-06 | Connect control cables | Signals and networks | mark=K07-07 seq=2 days=3 side=1
+A14-07 | Check installation | Against drawings | mark=K07-07 seq=3 days=2
+A14-08 | Close open points | From the list | mark=K07-07 seq=4 days=3
+A14-09 | Agree the start of services | For site handed to the contractor | mark=K07-01 seq=1 days=2 fit=service work=start
+A14-10 | Hand over the area with photos and limits | For site handed to the contractor | mark=K07-01 seq=2 days=1
+A14-11 | Agree storage, power, water and access | For site handed to the contractor | mark=K07-01 seq=3 days=1 side=1
+A14-12 | Check level, bolts and strength | For foundations ready | mark=K07-02 seq=4 days=1
+A14-13 | Close walls, doors and openings | For building weather tight | mark=K07-03 seq=2 days=5
+A14-14 | Flush, test and release each utility | For utilities available | mark=K07-05 seq=2 days=2
+A14-15 | Install assets | For equipment in position | mark=K07-06 seq=1 days=10 work=install
+A14-16 | Plan the lift and check the crane | For equipment in position | mark=K07-06 seq=3 days=1 side=1
+A14-17 | Agree the hours of the stop with production | For shutdown started | mark=K07-08 seq=2 days=2
+A14-18 | Isolate, lock and make safe | For shutdown started | mark=K07-08 seq=3 days=1
+A14-19 | Clean and release the area | For shutdown ended | mark=K07-09 seq=1 days=1
+A14-20 | Give the area back to production | For shutdown ended | mark=K07-09 seq=2 days=1
+A14-21 | Walk down with a punch list | For mechanical completion signed | mark=K07-10 seq=1 days=2
+A14-22 | Sort points into before and after start | For mechanical completion signed | mark=K07-10 seq=2 days=1
+A14-23 | Sign the certificate | For mechanical completion signed | mark=K07-10 seq=3 days=1
 # A15 | Testing and start-up | Prove that it works
-A15-01 | Prepare test protocols | Steps and limits
-A15-02 | Check signals and rotation | Point by point
-A15-03 | Test emergency stops and interlocks | Every device
-A15-04 | Run without product | Stable and safe
-A15-05 | Run with product | Adjust settings
-A15-06 | Run performance test | Measure over time
-A15-07 | Calibrate instruments | With certificates
-A15-08 | Validate and document | Reports and approval
-A15-09 | Support first production | On each shift
+A15-01 | Prepare test protocols | Steps and limits | mark=K08-01 seq=1 days=2
+A15-02 | Check signals and rotation | Point by point | mark=K08-01 seq=3 days=2
+A15-03 | Test emergency stops and interlocks | Every device | mark=K08-01 seq=2 days=1
+A15-04 | Run without product | Stable and safe | mark=K08-02 seq=2 days=2
+A15-05 | Run with product | Adjust settings | mark=K08-03 seq=1 days=3
+A15-06 | Run performance test | Measure over time | mark=K08-04 seq=1 days=3
+A15-07 | Calibrate instruments | With certificates | mark=K08-08 seq=1 days=2
+A15-08 | Validate and document | Reports and approval | mark=K08-05 seq=1 days=10
+A15-09 | Support first production | On each shift | mark=K08-06 seq=1 days=10
+A15-10 | Test and commission assets | For cold test passed | mark=K08-02 seq=1 days=5 work=test
+A15-11 | Measure vibration, noise, heat and current | For cold test passed | mark=K08-02 seq=3 days=1 side=1
+A15-12 | Adjust to product, speed and format | For first product made | mark=K08-03 seq=2 days=3
+A15-13 | Measure output, quality, energy and losses | For performance test passed | mark=K08-04 seq=2 days=2 side=1
+A15-14 | Repeat after corrections | For performance test passed | mark=K08-04 seq=3 days=3 level=3
+A15-15 | Sign the performance report | For performance test passed | mark=K08-04 seq=4 days=1
+A15-16 | Quality releases the equipment | For validation accepted | mark=K08-05 seq=2 days=2
+A15-17 | Follow output and stops each day | For ramp-up reached | mark=K08-06 seq=2 days=10 side=1
+A15-18 | The owner accepts it for daily use | For in service | mark=K08-07 seq=1 days=1
+A15-19 | File the calibration certificates | For instruments calibrated | mark=K08-08 seq=2 days=1
+A15-20 | Measure for one week | For room conditions proven | mark=K38-01 seq=1 days=7 every=1 fixed=1
+A15-21 | Check serial numbers, papers and connections | For installation qualified | mark=K38-02 seq=1 days=2
+A15-22 | Test limits and alarms | For operation qualified | mark=K38-03 seq=1 days=3
+A15-23 | Run three batches | For performance qualified | mark=K38-04 seq=1 days=7
+A15-24 | Quality approves the report | For performance qualified | mark=K38-04 seq=2 days=2
 # A16 | People and training | Make people ready
-A16-01 | Assess skills | What is missing
-A16-02 | Prepare training material | In the language of the team
-A16-03 | Train operators | Class and machine
-A16-04 | Train maintenance | Faults and care
-A16-05 | Check skills | Practical test
+A16-01 | Assess skills | What is missing | mark=K10-01 seq=0.5 days=2 level=3
+A16-02 | Prepare training material | In the language of the team | mark=K10-01 seq=2 days=3 level=2
+A16-03 | Train operators | Class and machine | mark=K10-01 seq=3 days=3
+A16-04 | Train maintenance | Faults and care | mark=K10-02 seq=1 days=3
+A16-05 | Check skills | Practical test | mark=K10-01 seq=4 days=1
 A16-06 | Recruit people | Before the start
-A16-07 | Inform affected teams | What changes and when
+A16-07 | Inform affected teams | What changes and when | mark=K39-01 seq=1 days=2
 # A17 | Documents and handover | Leave it in order
-A17-01 | Collect manuals and drawings | From suppliers
-A17-02 | Update drawings | As built
-A17-03 | Write work instructions | With pictures
-A17-04 | Set up maintenance plans | In MEMS
-A17-05 | Walk through with the owner | List open points
-A17-06 | Sign handover | Owner accepts
+A17-01 | Collect manuals and drawings | From suppliers | mark=K10-04 seq=1 days=3
+A17-02 | Update drawings | As built | mark=K10-04 seq=2 days=4
+A17-03 | Write work instructions | With pictures | mark=K10-05 seq=2 days=3 side=1
+A17-04 | Set up maintenance plans | In MEMS | mark=K10-05 seq=1 days=2
+A17-05 | Walk through with the owner | List open points | mark=K10-06 seq=3 days=1
+A17-06 | Sign handover | Owner accepts | mark=K10-06 seq=4 days=1
+A17-07 | Register and capitalize assets | For asset records created | mark=K05-08 seq=1 days=2 work=record
+A17-08 | Fix asset tags and take photos | For asset records created | mark=K05-08 seq=2 days=1
+A17-09 | Set location, owner and criticality | For asset records created | mark=K05-08 seq=3 days=1 side=1
+A17-10 | Train users and maintenance | For operators trained | mark=K10-01 seq=1 days=3 work=train
+A17-11 | Practise the main repairs and settings | For maintenance trained | mark=K10-02 seq=2 days=2 side=1 level=2
+A17-12 | Suppliers deliver the spare parts | For spare parts in store | mark=K10-03 seq=4 days=30 every=1 fixed=1
+A17-13 | File in the document register | For manuals and drawings received | mark=K10-04 seq=3 days=1
+A17-14 | Load tasks, intervals and parts | For maintenance plan active | mark=K10-05 seq=3 days=2
+A17-15 | Hand over and close | For open points closed | mark=K10-06 seq=1 days=2 work=close
+A17-16 | Accept completed services | For open points closed | mark=K10-06 seq=2 days=2 fit=service work=accept
+A17-17 | Agree and record the start date | For warranty started | mark=K10-07 seq=1 days=1
+A17-18 | Give users the way to claim | For warranty started | mark=K10-07 seq=2 days=1
+A17-19 | Collect faults before the end | For warranty ended | mark=K10-08 seq=1 days=3
+A17-20 | Final warranty inspection | For warranty ended | mark=K10-08 seq=2 days=2
 # A18 | Spare parts and support | Keep it running
-A18-01 | Choose spare parts | By risk and delivery time
-A18-02 | Create material records | In MEMS
-A18-03 | Order spare parts | Before the start
-A18-04 | Store and label spare parts | With locations
-A18-05 | Agree service contract | Response and price
+A18-01 | Choose spare parts | By risk and delivery time | mark=K10-03 seq=1 days=2
+A18-02 | Create material records | In MEMS | mark=K10-03 seq=2 days=1
+A18-03 | Order spare parts | Before the start | mark=K10-03 seq=3 days=2
+A18-04 | Store and label spare parts | With locations | mark=K10-03 seq=5 days=1
+A18-05 | Agree service contract | Response and price | mark=K10-05 seq=5 days=5 level=3
 # A19 | Old equipment | Take out and finish
-A19-01 | Stop and isolate old equipment | Locks and tags
-A19-02 | Drain and clean | Fluids and product
-A19-03 | Dismantle | Mark parts to keep
-A19-04 | Sell or dispose | With approval and certificate
-A19-05 | Repair the area | Floors, walls and services
-A19-06 | Update asset records | Retired or moved
+A19-01 | Stop and isolate old equipment | Locks and tags | mark=K29-02 seq=1 days=1
+A19-02 | Drain and clean | Fluids and product | mark=K29-02 seq=2 days=1
+A19-03 | Dismantle | Mark parts to keep | mark=K29-03 seq=1 days=4
+A19-04 | Sell or dispose | With approval and certificate | mark=K29-04 seq=1 days=10
+A19-05 | Repair the area | Floors, walls and services | mark=K29-03 seq=2 days=3
+A19-06 | Update asset records | Retired or moved | mark=K29-04 seq=2 days=1
+A19-07 | Write the plan hour by hour | For cut-over plan agreed | mark=K29-01 seq=2 days=2
+A19-08 | Agree the point of no return | For cut-over plan agreed | mark=K29-01 seq=3 days=1
 # A20 | Land, property and furniture | Places and rooms
-A20-01 | Check title and rights | Before buying
-A20-02 | Negotiate and sign | Price and terms
-A20-03 | Order and place furniture | By plan
-A20-04 | Install security systems | Cameras and access
-A20-05 | Move people and offices | With minimum stop
+A20-01 | Check title and rights | Before buying | mark=K32-01 seq=1 days=5
+A20-02 | Negotiate and sign | Price and terms | mark=K32-02 seq=2 days=10
+A20-03 | Order and place furniture | By plan | mark=K33-01 seq=1 days=10 every=1 fixed=1
+A20-04 | Install security systems | Cameras and access | mark=K25-02 seq=5 days=5 level=3
+A20-05 | Move people and offices | With minimum stop | mark=K33-02 seq=1 days=3
+A20-06 | Check zoning, water and road access | For title checked | mark=K32-01 seq=2 days=3
+A20-07 | Value the property | For land secured | mark=K32-02 seq=1 days=5
+A20-08 | Register | For land secured | mark=K32-02 seq=3 days=21 every=1 fixed=1 risk=30
+A20-09 | Place and connect | For furniture and equipment placed | mark=K33-01 seq=2 days=3
+A20-10 | Help people on the first day | For people moved | mark=K33-02 seq=2 days=1
 # A21 | Product and market | New product
-A21-01 | Develop recipe and samples | Small batches
-A21-02 | Test shelf life and quality | Laboratory
-A21-03 | Design packaging | With legal text
-A21-04 | Run plant trial | On the real line
-A21-05 | Register the product | With authorities
-A21-06 | Prepare launch | Stock and sales material
+A21-01 | Develop recipe and samples | Small batches | mark=K34-01 seq=1 days=15
+A21-02 | Test shelf life and quality | Laboratory | mark=K34-02 seq=1 days=60 every=1 fixed=1
+A21-03 | Design packaging | With legal text | mark=K34-03 seq=1 days=10
+A21-04 | Run plant trial | On the real line | mark=K34-04 seq=1 days=3
+A21-05 | Register the product | With authorities | mark=K34-05 seq=1 days=5
+A21-06 | Prepare launch | Stock and sales material | mark=K34-06 seq=1 days=10
+A21-07 | Work out cost and price | For recipe or design approved | mark=K34-01 seq=2 days=2
+A21-08 | Legal check of the label | For packaging and artwork approved | mark=K34-03 seq=2 days=2
+A21-09 | Scan test of the barcode | For packaging and artwork approved | mark=K34-03 seq=3 days=1
+A21-10 | Judge samples | For plant trial passed | mark=K34-04 seq=2 days=2
+A21-11 | Authority decides | For product registered | mark=K34-05 seq=2 days=45 every=1 fixed=1 risk=30
+A21-12 | Build first stock | For launched | mark=K34-06 seq=2 days=7
 # A22 | Research and improvement | Better way of working
-A22-01 | Map the present process | Times and losses
-A22-02 | Find root causes | With the team
-A22-03 | Design the new process | Steps and standards
-A22-04 | Run the pilot | One area
-A22-05 | Measure results | Before and after
-A22-06 | Roll out | All areas
+A22-01 | Map the present process | Times and losses | mark=K35-01 seq=1 days=3
+A22-02 | Find root causes | With the team | mark=K35-01 seq=2 days=3
+A22-03 | Design the new process | Steps and standards | mark=K35-02 seq=1 days=5
+A22-04 | Run the pilot | One area | mark=K35-03 seq=1 days=15
+A22-05 | Measure results | Before and after | mark=K12-01 seq=1 days=5
+A22-06 | Roll out | All areas | mark=K35-04 seq=1 days=15
+A22-07 | Audit after one month | For rolled out | mark=K35-04 seq=2 days=2 level=2
 # A23 | Agriculture and living assets | Farm and field
-A23-01 | Prepare land | Clear, plow and shape
-A23-02 | Test soil and water | Laboratory
-A23-03 | Install irrigation | Pumps and lines
-A23-04 | Plant | Seeds, seedlings or trees
-A23-05 | Buy and settle animals | Health checks
-A23-06 | Care until first harvest | Feed, water and protection
+A23-01 | Prepare land | Clear, plow and shape | mark=K36-02 seq=1 days=10
+A23-02 | Test soil and water | Laboratory | mark=K36-01 seq=1 days=10 every=1 fixed=1
+A23-03 | Install irrigation | Pumps and lines | mark=K36-02 seq=2 days=10
+A23-04 | Plant | Seeds, seedlings or trees | mark=K36-03 seq=1 days=7
+A23-05 | Buy and settle animals | Health checks | mark=K36-03 seq=2 days=10 level=2
+A23-06 | Care until first harvest | Feed, water and protection | mark=K36-04 seq=1 days=90 every=1 fixed=1
 # A24 | Money and risk | Cover costs and risks
-A24-01 | Open letter of credit or guarantee | With the bank
-A24-02 | Build stock before the stop | Agreed with sales
-A24-03 | Arrange interim production | Other line or partner
-A24-04 | Follow cash flow | Plan and real
+A24-01 | Open letter of credit or guarantee | With the bank | mark=K04-09 seq=1 days=7 every=1 fixed=1
+A24-02 | Build stock before the stop | Agreed with sales | mark=K07-08 seq=1 days=10 level=3
+A24-03 | Arrange interim production | Other line or partner | mark=K29-01 seq=1 days=5 level=3
+A24-04 | Follow cash flow | Plan and real | mark=K06-10 seq=0.5 days=2 level=3
 # A25 | Procurement | Buy what the phase needs
-A25-01 | Write purchase requirement | Items, budget and dates
-A25-02 | Prepare RFP or RFQ | Scope, criteria and terms
-A25-03 | Invite suppliers | Enough for competition
-A25-04 | Hold site visit for bidders | With minutes
-A25-05 | Answer questions | Same answer to all
-A25-06 | Evaluate offers | Technical and price
-A25-07 | Negotiate | Price, delivery and terms
-A25-08 | Get award approval | Along the chart of authority
-A25-09 | Write and send the order | With all documents
-A25-10 | Follow delivery | Dates and problems
+A25-01 | Write purchase requirement | Items, budget and dates | mark=K02-03 seq=1 days=3 work=need
+A25-02 | Prepare RFP or RFQ | Scope, criteria and terms | mark=K03-03 seq=1 days=3 work=pr
+A25-03 | Invite suppliers | Enough for competition | mark=K03-03 seq=4 days=1
+A25-04 | Hold site visit for bidders | With minutes | mark=K03-08 seq=1 days=1
+A25-05 | Answer questions | Same answer to all | mark=K03-09 seq=1 days=3
+A25-06 | Evaluate offers | Technical and price | mark=K03-05 seq=2 days=4
+A25-07 | Negotiate | Price, delivery and terms | mark=K03-06 seq=3 days=3
+A25-08 | Get award approval | Along the chart of authority | mark=K03-07 seq=2 days=3
+A25-09 | Write and send the order | With all documents | mark=K04-01 seq=1 days=2 work=po
+A25-10 | Follow delivery | Dates and problems | mark=K05-02 seq=4 days=2 side=1
+A25-11 | Set quantities, dates and delivery place | For purchase requirement ready | mark=K03-01 seq=1 days=1
+A25-12 | Confirm the budget and the cost milestone | For purchase requirement ready | mark=K03-01 seq=2 days=1 side=1
+A25-13 | Follow the requirement through its approval | For requirement approved | mark=K03-02 seq=1 days=3
+A25-14 | Choose the suppliers to invite | For RFP or RFQ sent | mark=K03-03 seq=2 days=2 side=1
+A25-15 | Check that invited suppliers are approved | For RFP or RFQ sent | mark=K03-03 seq=3 days=1
+A25-16 | Record questions from the visit | For site visit for bidders | mark=K03-08 seq=2 days=1
+A25-17 | Send every answer to all bidders | For clarifications answered | mark=K03-09 seq=2 days=1
+A25-18 | Suppliers prepare their offers | For offers received | mark=K03-04 seq=1 days=14 every=1 fixed=1
+A25-19 | Open the offers with witnesses | For offers received | mark=K03-04 seq=2 days=1
+A25-20 | Check that offers are complete | For technical evaluation done | mark=K03-05 seq=1 days=1
+A25-21 | Check references of the best bidders | For technical evaluation done | mark=K03-05 seq=3 days=3 side=1 level=2
+A25-22 | Declare conflicts of interest | For technical evaluation done | mark=K03-05 seq=4 days=1 side=1
+A25-23 | Compare prices, taxes, delivery and terms | For commercial evaluation done | mark=K03-06 seq=1 days=2
+A25-24 | Work out the total cost over the years of use | For commercial evaluation done | mark=K03-06 seq=2 days=2
+A25-25 | Write the award recommendation | For award recommended and approved | mark=K03-07 seq=1 days=2
+A25-26 | Tell the bidders who were not chosen | For award recommended and approved | mark=K03-07 seq=3 days=1 level=3
+A25-27 | Search suppliers near and abroad | For market checked | mark=K03-10 seq=1 days=3
+A25-28 | Ask for information and indicative prices | For market checked | mark=K03-10 seq=2 days=7 every=1 fixed=1
+A25-29 | Shortlist suppliers | For market checked | mark=K03-10 seq=3 days=1
+A25-30 | Agree the visit and the questions | For factory visit before award held | mark=K03-11 seq=1 days=1
+A25-31 | Travel and visit the factory | For factory visit before award held | mark=K03-11 seq=2 days=4 every=1 fixed=1
+A25-32 | Report on capacity, quality and finance | For factory visit before award held | mark=K03-11 seq=3 days=2
+A25-33 | Check price, delivery, warranty and penalties | For contract or order written | mark=K04-01 seq=2 days=1
+A25-34 | Follow the order through its approval | For PO approved | mark=K04-02 seq=1 days=3
+A25-35 | Send the order and keep the proof | For PO sent to the supplier | mark=K04-03 seq=1 days=1
+A25-36 | Supplier confirms price, date and terms | For PO accepted by the supplier | mark=K04-04 seq=1 days=3 every=1 fixed=1
+A25-37 | Record the confirmed delivery date | For PO accepted by the supplier | mark=K04-04 seq=2 days=1
+A25-38 | Ask for the performance security | For performance security received | mark=K04-05 seq=1 days=1
+A25-39 | Check the bank and the wording | For performance security received | mark=K04-05 seq=2 days=2
+A25-40 | Check the guarantee for the advance | For advance payment security received | mark=K04-06 seq=1 days=2
+A25-41 | Check cover, period and insured names | For insurance received | mark=K04-07 seq=1 days=2
+A25-42 | Legal check of the contract | For contract signed | mark=K04-08 seq=1 days=3
+A25-43 | Agree the last open points | For contract signed | mark=K04-08 seq=2 days=2
+A25-44 | Both parties sign | For contract signed | mark=K04-08 seq=3 days=2
+A25-45 | Check the documents the bank asks for | For letter of credit open | mark=K04-09 seq=2 days=1
 # A26 | Finance | Money of the phase
-A26-01 | Ask for budget | For the year of the phase
-A26-02 | Arrange funding | Loan, lease or grant
-A26-03 | Check invoices | Against order and receipt
-A26-04 | Get invoice approval | Along the chart of authority
-A26-05 | Pay suppliers | On the agreed date
-A26-06 | Capitalize costs | Asset records and values
-A26-07 | Close phase costs | No open orders left
+A26-01 | Ask for budget | For the year of the phase | mark=K06-01 seq=1 days=5
+A26-02 | Arrange funding | Loan, lease or grant | mark=K06-02 seq=1 days=20 every=1 fixed=1
+A26-03 | Check invoices | Against order and receipt | mark=K06-05 seq=2 days=2
+A26-04 | Get invoice approval | Along the chart of authority | mark=K06-06 seq=1 days=3
+A26-05 | Pay suppliers | On the agreed date | mark=K06-07 seq=1 days=3
+A26-06 | Capitalize costs | Asset records and values | mark=K06-09 seq=1 days=2
+A26-07 | Close phase costs | No open orders left | mark=K06-10 seq=2 days=2
+A26-08 | Finance confirms the money of the year | For budget allocated | mark=K06-01 seq=2 days=2
+A26-09 | Sign the loan, lease or grant | For funding arranged | mark=K06-02 seq=2 days=3
+A26-10 | Ask for early release with the reason | For early release approved | mark=K06-03 seq=1 days=2
+A26-11 | Receive the advance invoice and guarantee | For advance paid | mark=K06-04 seq=1 days=2
+A26-12 | Pay the advance | For advance paid | mark=K06-04 seq=2 days=3
+A26-13 | Check invoices and payment | For invoice received | mark=K06-05 seq=1 days=3 work=pay
+A26-14 | Match invoice, order and receipt | For invoice received | mark=K06-05 seq=3 days=1 side=1
+A26-15 | Send the proof of payment and tax certificates | For payment made | mark=K06-07 seq=2 days=1
+A26-16 | Wait for the end of the defects period | For retention released | mark=K06-08 seq=1 days=180 every=1 fixed=1
+A26-17 | Final inspection and release of the retention | For retention released | mark=K06-08 seq=2 days=3
+A26-18 | Check the useful life and the start of depreciation | For costs added to the assets | mark=K06-09 seq=2 days=1
+A26-19 | Close open orders and accruals | For phase costs closed | mark=K06-10 seq=1 days=2
+A26-20 | Compare the final cost with the budget | For phase costs closed | mark=K06-10 seq=3 days=1
+A26-21 | Collect variations with their proof | For price changes settled | mark=K06-11 seq=1 days=3
+A26-22 | Agree quantities and prices | For price changes settled | mark=K06-11 seq=2 days=3
+# A27 | Making and factory tests | What the supplier does before shipping
+A27-01 | Supplier sends drawings and data sheets | For drawings of the supplier approved | mark=K05-01 seq=1 days=14 every=1 fixed=1
+A27-02 | Check drawings against the specification | For drawings of the supplier approved | mark=K05-01 seq=2 days=4
+A27-03 | Return comments and get the corrected set | For drawings of the supplier approved | mark=K05-01 seq=3 days=5 every=1 fixed=1
+A27-04 | Release for production | For drawings of the supplier approved | mark=K05-01 seq=4 days=1
+A27-05 | Supplier buys raw material and parts | For production started at the supplier | mark=K05-02 seq=1 days=21 every=1 fixed=1 risk=15
+A27-06 | Supplier makes the main parts | For production started at the supplier | mark=K05-02 seq=2 days=30 every=1 fixed=1 risk=15
+A27-07 | Supplier assembles | For production started at the supplier | mark=K05-02 seq=3 days=14 every=1 fixed=1
+A27-08 | Visit or call for a progress check | For production started at the supplier | mark=K05-02 seq=5 days=1 side=1 level=2
+A27-09 | Agree the test plan with the supplier | For inspection at the supplier passed | mark=K05-03 seq=1 days=2
+A27-10 | Supplier tests alone and sends the results | For inspection at the supplier passed | mark=K05-03 seq=2 days=3 every=1 fixed=1
+A27-11 | Witness the factory acceptance test | For inspection at the supplier passed | mark=K05-03 seq=3 days=3 every=1 fixed=1
+A27-12 | Close findings before shipping | For inspection at the supplier passed | mark=K05-03 seq=4 days=5 every=1 fixed=1
+A27-13 | Sign the release for shipping | For inspection at the supplier passed | mark=K05-03 seq=5 days=1
+# A28 | Labor and contractors | People from the plan to the last timesheet
+A28-01 | Align the labor model | For labor plan approved | mark=K13-01 seq=1 days=3 fit=labor work=align
+A28-02 | Check hours against the longest day and week | For labor plan approved | mark=K13-01 seq=2 days=1 side=1
+A28-03 | Check the cost against the labor limit | For labor plan approved | mark=K13-01 seq=3 days=1 side=1
+A28-04 | Contractor registers its people | For contractor team named | mark=K13-02 seq=1 days=3
+A28-05 | Check skills and safety papers | For contractor team named | mark=K13-02 seq=2 days=2
+A28-06 | Approve people and issue badges | For contractor team named | mark=K13-02 seq=3 days=1
+A28-07 | Travel and settle non-residents | For contractor mobilized | mark=K13-03 seq=1 days=2 every=1 fixed=1 level=2
+A28-08 | Bring and inspect tools and vehicles | For contractor mobilized | mark=K13-03 seq=2 days=1
+A28-09 | Hold the start meeting on site | For contractor mobilized | mark=K13-03 seq=3 days=1
+A28-10 | Monitor labor and progress | For attendance and overtime under control | mark=K13-04 seq=1 days=10 fit=labor work=labor
+A28-11 | Track labor spend | For attendance and overtime under control | mark=K13-04 seq=2 days=10 side=1 fit=labor work=spend
+A28-12 | Approve overtime before it is worked | For attendance and overtime under control | mark=K13-04 seq=3 days=10 side=1
+A28-13 | Monitor service delivery | For attendance and overtime under control | mark=K13-04 seq=4 days=10 side=1 fit=service work=service
+A28-14 | Remove tools, waste and site camp | For contractor demobilized | mark=K13-05 seq=1 days=2
+A28-15 | Take back badges and passes | For contractor demobilized | mark=K13-05 seq=2 days=1
+A28-16 | Final sign-off of timesheets | For timesheets signed off | mark=K13-06 seq=1 days=2 fit=labor work=sheets
+A28-17 | Settle deductions and extra work | For timesheets signed off | mark=K13-06 seq=2 days=2
+A28-18 | Collect facts from the site | For contractor performance rated | mark=K13-07 seq=1 days=1
+A28-19 | Rate and discuss with the contractor | For contractor performance rated | mark=K13-07 seq=2 days=1
+# A29 | Materials and stores | Receive, test, keep and issue
+A29-01 | Inspect and accept delivery | For inspection on arrival passed | mark=K05-07 seq=1 days=2 fit=asset work=deliver
+A29-02 | Receive and inspect materials | For inspection on arrival passed | mark=K05-07 seq=2 days=2 fit=material work=receive
+A29-03 | Compare quantity and quality with the order | For inspection on arrival passed | mark=K05-07 seq=3 days=1 side=1
+A29-04 | Goods travel by the main transport | For main transport arrived | mark=K05-09 seq=1 days=35 every=1 fixed=1 risk=20
+A29-05 | Follow the position and the arrival date | For main transport arrived | mark=K05-09 seq=2 days=1 side=1
+A29-06 | Warn the site when the date changes | For main transport arrived | mark=K05-09 seq=3 days=1 side=1 level=2
+A29-07 | Store by kind and mark the place | For stored and preserved | mark=K05-10 seq=1 days=1
+A29-08 | Protect against rust, dust and rain | For stored and preserved | mark=K05-10 seq=2 days=1 side=1
+A29-09 | Turn shafts and check preservation each week | For stored and preserved | mark=K05-10 seq=3 days=5 level=3 fit=asset
+A29-10 | Store and issue materials | For stored and preserved | mark=K05-10 seq=4 days=5 fit=material work=issue
+A29-11 | Supplier makes or picks the goods | For materials ready for pickup | mark=K14-01 seq=1 days=14 every=1 fixed=1 risk=15
+A29-12 | Check samples or certificates | For materials ready for pickup | mark=K14-01 seq=2 days=2 level=2
+A29-13 | Take samples | For material tests passed | mark=K14-02 seq=1 days=1
+A29-14 | Laboratory tests | For material tests passed | mark=K14-02 seq=2 days=7 every=1 fixed=1
+A29-15 | Release or reject the batch | For material tests passed | mark=K14-02 seq=3 days=1
+A29-16 | Pick by activity and issue with signature | For materials issued to the work | mark=K14-03 seq=1 days=3
+A29-17 | Return what is left over | For materials issued to the work | mark=K14-03 seq=2 days=1
+A29-18 | Reconcile materials used | For materials reconciled | mark=K14-04 seq=1 days=2 fit=material work=balance
+A29-19 | Decide on surplus and scrap | For materials reconciled | mark=K14-04 seq=2 days=1
+# A30 | Line integration | Make many machines work as one
+A30-01 | Set speed of each machine around the slowest | For line design balanced | mark=K22-01 seq=1 days=2
+A30-02 | Size conveyors and buffers | For line design balanced | mark=K22-01 seq=2 days=2
+A30-03 | Simulate stops and changeovers | For line design balanced | mark=K22-01 seq=3 days=3
+A30-04 | List every connection between suppliers | For machine interfaces agreed | mark=K22-02 seq=1 days=2
+A30-05 | Agree who delivers what | For machine interfaces agreed | mark=K22-02 seq=2 days=2
+A30-06 | Install conveyors, guides and guards | For conveyors and transfers working | mark=K22-03 seq=1 days=6
+A30-07 | Adjust transfers with real packs | For conveyors and transfers working | mark=K22-03 seq=2 days=2
+A30-08 | Test start, stop and jam signals | For whole line runs without product | mark=K22-04 seq=1 days=2
+A30-09 | Run at rising speed | For whole line runs without product | mark=K22-04 seq=2 days=2
+A30-10 | Run each format and size | For whole line runs with product | mark=K22-05 seq=1 days=4
+A30-11 | Tune reject and inspection systems | For whole line runs with product | mark=K22-05 seq=2 days=2
+A30-12 | Train the crew on the changeover | For changeover time proven | mark=K22-06 seq=1 days=2
+A30-13 | Time three changeovers | For changeover time proven | mark=K22-06 seq=2 days=2
+A30-14 | Remove the biggest stops every day | For line efficiency reached | mark=K22-07 seq=1 days=15
+A30-15 | Confirm the target over one week | For line efficiency reached | mark=K22-07 seq=2 days=7 every=1 fixed=1
+# A31 | Certification | Proof for customers and authorities
+A31-01 | Compare practice with every clause | For gaps known | mark=K28-01 seq=1 days=5
+A31-02 | Plan the corrections | For gaps known | mark=K28-01 seq=2 days=2
+A31-03 | Write or correct procedures | For procedures in use | mark=K28-02 seq=1 days=15
+A31-04 | Train and keep records | For procedures in use | mark=K28-02 seq=2 days=10
+A31-05 | Audit all areas | For internal audit passed | mark=K28-03 seq=1 days=3
+A31-06 | Correct the findings | For internal audit passed | mark=K28-03 seq=2 days=10
+A31-07 | Management review | For internal audit passed | mark=K28-03 seq=3 days=1
+A31-08 | Outside audit, first stage | For certificate received | mark=K28-04 seq=1 days=2 every=1 fixed=1
+A31-09 | Close findings | For certificate received | mark=K28-04 seq=2 days=10
+A31-10 | Outside audit, second stage | For certificate received | mark=K28-04 seq=3 days=3 every=1 fixed=1
+A31-11 | Wait for the certificate | For certificate received | mark=K28-04 seq=4 days=21 every=1 fixed=1
+# A32 | Vehicles, lifting and heavy plant | Move and lift safely
+A32-01 | Inspect against the order | For vehicle inspected and registered | mark=K31-01 seq=1 days=1
+A32-02 | Register and insure | For vehicle inspected and registered | mark=K31-01 seq=2 days=5 every=1 fixed=1
+A32-03 | Install tracker and markings | For vehicle inspected and registered | mark=K31-01 seq=3 days=1
+A32-04 | Install runway or shaft equipment | For runway and supports accepted | mark=K31-02 seq=1 days=6
+A32-05 | Measure and accept | For runway and supports accepted | mark=K31-02 seq=2 days=1
+A32-06 | Test with overload | For load test passed | mark=K31-03 seq=1 days=1 every=1 fixed=1
+A32-07 | Receive the certificate | For load test passed | mark=K31-03 seq=2 days=3 every=1 fixed=1
+A32-08 | Train and test drivers | For drivers licensed | mark=K31-04 seq=1 days=3
+A32-09 | Issue permits | For drivers licensed | mark=K31-04 seq=2 days=1
+A32-10 | Apply with plan and restoration | For mining or blasting permit received | mark=K37-01 seq=1 days=5
+A32-11 | Authority decides | For mining or blasting permit received | mark=K37-01 seq=2 days=60 every=1 fixed=1 risk=30
+A32-12 | Survey the route | For heavy transport route approved | mark=K37-02 seq=1 days=3
+A32-13 | Get permits and escort | For heavy transport route approved | mark=K37-02 seq=2 days=14 every=1 fixed=1
+A32-14 | Approve the lift plan | For heavy lift complete | mark=K37-03 seq=1 days=2
+A32-15 | Assemble crane and test | For heavy lift complete | mark=K37-03 seq=2 days=2
+A32-16 | Lift and secure | For heavy lift complete | mark=K37-03 seq=3 days=1
+A32-17 | Fit wear parts and fill lubricants | For wear parts and lubrication ready | mark=K37-04 seq=1 days=2
+A32-18 | Run in under partial load | For wear parts and lubrication ready | mark=K37-04 seq=2 days=3
+# A33 | Overhaul and repair | Open, measure, repair and prove
+A33-01 | Measure vibration, wear and leaks | For condition known | mark=K30-01 seq=1 days=2
+A33-02 | List parts to order early | For condition known | mark=K30-01 seq=2 days=2
+A33-03 | Dismantle, clean and mark | For opened and inspected | mark=K30-02 seq=1 days=3
+A33-04 | Measure wear and decide each part | For opened and inspected | mark=K30-02 seq=2 days=2
+A33-05 | Agree extra work and cost | For opened and inspected | mark=K30-02 seq=3 days=1
+A33-06 | Repair or replace parts | For repaired and assembled | mark=K30-03 seq=1 days=8
+A33-07 | Assemble with torque and gap records | For repaired and assembled | mark=K30-03 seq=2 days=4
+A33-08 | Align, fill and check | For ready to run | mark=K30-04 seq=1 days=1
+A33-09 | Trial run and compare with before | For ready to run | mark=K30-04 seq=2 days=1
+# A34 | People around the project | Neighbours, staff and authorities
+A34-01 | Collect worries and answer them | For people affected informed | mark=K39-01 seq=2 days=5
+A34-02 | Name who answers and in how many days | For complaint channel open | mark=K39-02 seq=1 days=1
