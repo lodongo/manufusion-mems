@@ -30,11 +30,13 @@ test('baseline allows no evidence; later submission requires evidence for every 
  assert.throws(()=>validateMaturitySubmission(program,[...answers,answers[0]],true),/duplicate/i);
  assert.throws(()=>validateMaturitySubmission(program,[{...answers[0],score:6},...answers.slice(1)],true),/level/i);
 });
+// One criterion in each of the first five themes, so that the weights of the themes are easy to follow.
+const five={...program,criteria:program.criteria.slice(0,5)};
 test('not applicable requires a reason and is excluded; equal theme weighting and missing coverage remain visible',()=>{
- const answers=program.criteria.map((c,i)=>i===0?{...answer(c.code),status:'na' as const,score:null,naReason:'Not applicable to this scope'}:answer(c.code,i===1?1:5));
- const scored=validateMaturitySubmission(program,answers,true);assert.equal(scored.score,4);assert.equal(scored.index,80);assert.equal(scored.completed,5);
- assert.throws(()=>validateMaturitySubmission(program,[{...answers[0],naReason:''},...answers.slice(1)],true),/reason/i);
- assert.equal(maturityScore(program,answers.slice(0,4)).complete,false);
+ const answers=five.criteria.map((c,i)=>i===0?{...answer(c.code),status:'na' as const,score:null,naReason:'Not applicable to this scope'}:answer(c.code,i===1?1:5));
+ const scored=validateMaturitySubmission(five,answers,true);assert.equal(scored.score,4);assert.equal(scored.index,80);assert.equal(scored.completed,5);
+ assert.throws(()=>validateMaturitySubmission(five,[{...answers[0],naReason:''},...answers.slice(1)],true),/reason/i);
+ assert.equal(maturityScore(five,answers.slice(0,4)).complete,false);
 });
 test('all requested frequencies respect the anchor date and leap years',()=>{
  assert.equal(nextMaturityDate('2026-01-31','weekly',1),'2026-02-07');
@@ -71,15 +73,15 @@ test('site permissions and independent verification remain enforced outside test
  assert.deepEqual(testContext.bypassed,['maturity.baseline.independent_verifier']);
 });
 test('a section gets the shared criteria and those of its type',()=>{
- const own={...program,criteria:program.criteria.map((c,i)=>i===0?{...c,sectionTypes:['PRC']}:c)};
+ const own={...program,criteria:five.criteria.map((c,i)=>i===0?{...c,sectionTypes:['PRC']}:c)};
  assert.equal(programForSection(own,'PRC').criteria.length,5);assert.equal(programForSection(own,'MFG').criteria.length,4);
  const kept=parseMaturityCatalog({...catalog,programs:[own]}).programs[0];assert.deepEqual(kept.criteria[0].sectionTypes,['PRC']);assert.ok(kept.themes[0].description);
  assert.ok(catalog.programs.every(p=>p.themes.every(t=>t.description)));
 });
 test('copied answers are proposals: they never score until they are confirmed',()=>{
- const merged=mergeResults(program,[answer(program.criteria[0].code,4)],program.criteria.map(c=>answer(c.code,5)));
+ const merged=mergeResults(five,[answer(program.criteria[0].code,4)],five.criteria.map(c=>answer(c.code,5)));
  assert.equal(merged.length,5);assert.equal(scoredResults(merged).length,1);assert.equal(merged[1].self?.score,5);assert.equal(merged[1].copied,true);
- assert.equal(maturityScore(program,scoredResults(merged)).score,4);
+ assert.equal(maturityScore(five,scoredResults(merged)).score,4);
 });
 test('the next date is the first planned one after the closed assessment',()=>{
  assert.equal(dateAfter('2026-01-31','monthly',''),'2026-01-31');assert.equal(dateAfter('2026-01-31','monthly','2026-01-31'),'2026-02-28');assert.equal(dateAfter('2026-01-31','quarterly','2026-12-30'),'2027-01-31');

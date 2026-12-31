@@ -6,7 +6,6 @@ import Sheet from '../components/Sheet';
 import StepNav from '../components/StepNav';
 import { Screen, messageOf } from '../components/screen';
 import { Alert, Field, SelectField } from '../components/ui';
-import { missingKeys } from '../shared/maturityPeople';
 import { DEFAULT_KPI, FREQUENCY, frequencyIn, nextDue } from '../shared/maturityPlan';
 import { SOURCES, TYPE_CODE, type SectionType, type Source } from '../shared/maturity';
 import { Badge, EmptyState, Hero, SITE_MARK, SelectAll, Tick, Tile, programMark, tint, tintInk, typeMark, percent, byDepartment, placeName, Facts, OpenRow, ScorePill, Section as Panel, SwitchRow, day, go, leave, panel, post, typeName, useBulk, useDirty, type Dashboard, type Program, type Row, type Section, type Site } from './maturityUi';
@@ -157,7 +156,7 @@ export function CreatePage({ data, reload, sectionId = '' }: Props & { sectionId
     const [section, setSection] = useState(() => (places.some((p) => p.id === sectionId) ? sectionId : places.length === 1 ? places[0].id : '')), place = places.find((p) => p.id === section);
     const [code, setCode] = useState(() => next(place)), setup = place?.programs[code], [source, setSource] = useState<Source>('new'), [begin, setBegin] = useState(true), [checked, setChecked] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState('');
     const possible: Record<Source, string> = { new: '', last: setup?.latest ? '' : 'No archived assessment yet.', current: setup?.openRunId ? '' : 'No assessment is open now.', review: setup?.review ? '' : 'No reviewed assessment yet.' };
-    const opens = String(setup?.opensOn ?? ''), early = opens > data.today && !data.testMode, staffed = !!setup && (['champion', 'assessee'] as const).every((r) => !missingKeys(setup.teams[r], r, data.rules)), canBegin = !!setup && !setup.openRunId && staffed && !early;
+    const opens = String(setup?.opensOn ?? ''), early = opens > data.today && !data.testMode, canBegin = !!setup && !setup.openRunId && !early;
     useEffect(() => { if (possible[source]) setSource('new'); }, [section, code]);
     const errors = { section: section ? undefined : 'Choose a cost center.', code: code && setup ? undefined : 'Choose a program.' };
     async function save() {
@@ -173,7 +172,7 @@ export function CreatePage({ data, reload, sectionId = '' }: Props & { sectionId
                 {setup && <div className='rounded-xl border border-line bg-page p-3'><p className='text-xs text-muted'>From the calendar and the KPI</p><p className='mt-0.5 text-sm font-semibold text-ink'>Due {day(setup.nextDate)}</p><p className='text-xs text-soft'>Opens {day(opens)} · target {setup.target}/5 · {Math.round(setup.target * 20)}%</p></div>}
             </div></Panel>
             <Panel title='Start from' note='Copied answers are only a proposal. The cost center or the assessor confirms each one.'><div role='radiogroup' aria-label='Start from' className='grid gap-2 sm:grid-cols-2'>{(Object.keys(SOURCES) as Source[]).map((k) => <button key={k} type='button' role='radio' aria-checked={source === k} disabled={!!possible[k]} onClick={() => setSource(k)} className={`min-h-16 rounded-xl border p-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50 ${source === k ? 'border-brand bg-brand/10' : 'border-line bg-panel'}`}><span className='block text-sm font-semibold text-ink'>{SOURCES[k][0]}</span><span className='mt-0.5 block text-xs text-muted'>{possible[k] || SOURCES[k][1]}</span></button>)}</div></Panel>
-            {setup && (canBegin ? <SwitchRow label='Start it now' hint='The cost center can answer straight away. When off, it stays Created.' checked={begin} onChange={setBegin} /> : <Alert tone='info'>{early && staffed && !setup.openRunId ? `It stays Created and can start from ${day(opens)}.` : staffed ? 'An assessment of this program is still open, so this one stays Created until that one is archived.' : 'It stays Created until this program has its champion and program owner here. Appoint them under People.'}</Alert>)}
+            {setup && (canBegin ? <SwitchRow label='Start it now' hint='The program owner can answer straight away. When off, it starts by itself.' checked={begin} onChange={setBegin} /> : <Alert tone='info'>{setup.openRunId ? 'An assessment of this program is still open. This one starts once that one is closed.' : `It starts by itself on ${day(opens)}.`}</Alert>)}
         </>}
     </Screen>;
 }

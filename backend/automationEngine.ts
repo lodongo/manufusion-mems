@@ -501,6 +501,8 @@ const JOBS: Job[] = [
     // Codes of the day for people on site, and reminders to sign out.
     { id: 'prj.work-codes', due: async () => true, run: async (_mode, deadline) => (await import('./prjWorkSite')).sweepWork(Math.min(deadline, Date.now() + 25_000)) },
     // Plans of projects take their progress from orders, receipts, invoices and days on site.
+    // Maturity assessments create, start and lock themselves by the calendar.
+    { id: 'mat.rounds', due: async () => true, run: async (_mode, deadline) => (await import('./maturity')).sweepMaturity(Math.min(deadline, Date.now() + 30_000)) },
     { id: 'prj.follow-records', due: async (at) => (await import('./prjFollow')).followDue(at), run: async (_mode, deadline) => (await import('./prjFollow')).sweepFollow(Math.min(deadline, Date.now() + 40_000)) },
     {
         id: JOB_ID,

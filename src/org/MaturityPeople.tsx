@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowRightLeft, ChevronDown, Copy, GitBranch, SlidersHorizontal, Table2, Undo2, UserPlus } from 'lucide-react';
+import { CalendarClock, ArrowRightLeft, ChevronDown, Copy, GitBranch, SlidersHorizontal, Table2, Undo2, UserPlus } from 'lucide-react';
 import { Button, useLoad } from '../admin/kit';
 import MultiSelectField from '../components/MultiSelectField';
 import RichTable, { type Column } from '../components/RichTable';
@@ -208,8 +208,14 @@ function ProgramPeopleSheet({ data, reload, section, site, codes, onClose }: Pro
         {wrong.length > 0 && <Alert tone='warn'><ul className='space-y-1'>{wrong.map((i) => <li key={i.key}>{staff.options.find((o) => o.value === i.uid)?.label ?? data.names[i.uid] ?? 'This person'} {i.text}</li>)}</ul></Alert>}
     </Sheet>;
 }
+/** The sponsor names a program owner for a week while nobody is appointed. No backup, and not the same person again at once. */
+function WeekOwnerSheet({ section, code, name, onClose, onDone }: { section: Section; code: string; name: string; onClose: () => void; onDone: () => void }) {
+    const staff = usePeople(), [uid, setUid] = useState(''), [checked, setChecked] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState('');
+    async function save() { setChecked(true); if (!uid) return; setBusy(true); setProblem(''); try { await post('owner/week', { sectionId: section.id, programCode: code, uid }); onDone(); } catch (e) { setProblem(messageOf(e)); setBusy(false); } }
+    return <Sheet title='Program owner for a week' onClose={onClose} footer={<><Button variant='secondary' className='flex-1' disabled={busy} onClick={onClose}>Cancel</Button><Button className='flex-1' busy={busy} disabled={!staff.ready} onClick={() => void save()}>Name</Button></>}>{(problem || staff.error) && <Alert tone='error'>{problem || staff.error}</Alert>}<p className='text-sm text-muted'>{name}, for 7 days from today, without a backup. The same person can be named again 2 weeks after that week.</p><SelectField label='Person' required value={uid} disabled={!staff.ready} error={checked && !uid ? 'Choose a person.' : undefined} onChange={(e) => setUid(e.target.value)}><option value=''>Choose a person</option>{staff.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</SelectField></Sheet>;
+}
 export function SectionPeoplePage({ data, reload, section, site }: Props & { section: Section; site: Site }) {
-    const programs = programsOf(section), rules = data.rules, edit = site.canConfigure && !!rules, [picked, setPicked] = useState<string[]>([]), [open, setOpen] = useState<string[] | null>(null), [hand, setHand] = useState<HandoverOf | null>(null), [notice, setNotice] = useState('');
+    const programs = programsOf(section), rules = data.rules, edit = site.canConfigure && !!rules, [picked, setPicked] = useState<string[]>([]), [open, setOpen] = useState<string[] | null>(null), [hand, setHand] = useState<HandoverOf | null>(null), [notice, setNotice] = useState(''), [week, setWeek] = useState('');
     const n = count(sectionTeams(section), rules);
     return <Screen title={placeName(section)} subtitle={`${site.name} · People`} onBack={() => go('site_people', site.id)} actions={edit && picked.length ? <Button onClick={() => setOpen(picked)}><UserPlus aria-hidden className='h-4 w-4' />Appoint in {picked.length}</Button> : undefined} toolbar={edit && programs.length > 1 ? <SelectAll chosen={picked.length} total={programs.length} onChange={(on) => setPicked(on ? programs.map(([k]) => k) : [])} /> : undefined}>
         {notice && <Alert tone='success'>{notice}</Alert>}
@@ -217,8 +223,10 @@ export function SectionPeoplePage({ data, reload, section, site }: Props & { sec
         <Hero mark={PEOPLE_MARK} title='Places filled' part={n.key + n.backup} whole={n.keyNeed + n.backupNeed} unit='key people and backups' />
         <div className='grid items-start gap-3 lg:grid-cols-2'>{programs.map(([code, p]) => <Panel key={code} title={data.programs.find((x) => x.code === code)?.name ?? code} mark={programMark(code)} right={edit && programs.length > 1 ? <Tick label={`Select ${data.programs.find((x) => x.code === code)?.name ?? code}`} checked={picked.includes(code)} onChange={(v) => setPicked((l) => (v ? [...l, code] : l.filter((x) => x !== code)))} /> : undefined}>
             <div className='divide-y divide-line'>{PROGRAM_ROLES.map((role) => <TeamView key={role} of={{ role, id: section.id, code, team: p.teams[role], place: placeName(section) }} data={data} may={mayHand(data, site, role)} reload={reload} onHandover={setHand} />)}</div>
+            {!p.teams.assessee.keys.length && (() => { const w = (p.weekOwners ?? []).find((o: Row) => o.startsOn <= data.today && data.today <= o.endsOn); return w ? <p className='flex items-center gap-2 text-sm text-soft'><CalendarClock aria-hidden className='h-4 w-4' />{people(data.names, [w.uid])} is program owner until {day(w.endsOn)}, named by the sponsor.</p> : site.sponsor ? <Button variant='secondary' className='w-full' onClick={() => setWeek(code)}><CalendarClock aria-hidden className='h-4 w-4' />Name an owner for a week</Button> : <p className='text-xs text-muted'>Until someone is appointed, the champion or the site coordinator answers.</p>; })()}
             {edit && <Button variant='secondary' className='w-full' onClick={() => setOpen([code])}><UserPlus aria-hidden className='h-4 w-4' />Appoint people</Button>}
         </Panel>)}</div>
+        {week && <WeekOwnerSheet section={section} code={week} name={data.programs.find((x) => x.code === week)?.name ?? week} onClose={() => setWeek('')} onDone={() => { setWeek(''); setNotice('Named for a week.'); reload(); }} />}
         {open && rules && <ProgramPeopleSheet key={open.join()} data={data} reload={() => { setPicked([]); setNotice('Saved.'); reload(); }} section={section} site={site} codes={open} onClose={() => setOpen(null)} />}
         {hand && <HandoverSheet of={hand} names={data.names} today={data.today} may={mayHand(data, site, hand.role)} onClose={() => setHand(null)} onDone={() => { setHand(null); setNotice('Handed over.'); reload(); }} />}
     </Screen>;

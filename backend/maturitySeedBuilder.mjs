@@ -49,11 +49,22 @@ const examples = {
  'RSK':[[2,'Applicable obligations are identified and reviewed','How does the site maintain and review the obligations relevant to its activities?','Obligations register, owners, review dates and follow-up records.']],
  'CUS':[[6,'Customer feedback is recorded and resolved','How are internal or external customer concerns recorded, assigned and resolved?','Feedback records, assigned actions, responses and closure checks.']],
 };
+// Light first-stage examples for every 5S theme, to show how a complete assessment feels. The full library comes separately.
+examples['5S'].push(
+ [1,'A sorting rule is agreed','Has the team agreed what stays in the area, what goes, and who decides?','A photo of the rule or of the review area.','ESTABLISH'],
+ [2,'Places are marked','Are the places for tools and materials marked, so that a missing item is seen?','Photos of marked places.','ESTABLISH'],
+ [3,'A cleaning plan exists','Is it written down what is cleaned, how often and by whom?','The plan, with a photo of the area.','ESTABLISH'],
+ [6,'Leaders look at the area','Do leaders visit the area and talk about its condition?','A photo or record of a recent visit.','ESTABLISH'],
+ [7,'People know the basics','Were the people of the area shown what 5S asks of them?','An attendance record or a photo of the briefing.','ESTABLISH'],
+ [4,'One standard is on display','Is a picture of the good condition shown where the work is done?','A photo of the standard in place.','ESTABLISH'],
+ [5,'Checks are planned','Is it agreed when the area is checked and by whom?','The check plan.','ESTABLISH'],
+ [8,'Findings are followed up','Do findings of the last assessment have a person and a date?','Improvement actions in MEMS.','ESTABLISH'],
+);
 const programs=definitions.map(([code,name])=>{
  const themes=themeText[code].map(([label,description],i)=>({code:`MAT-THM-${code}-${String(i+1).padStart(2,'0')}`,name:label,description}));
- const criteria=(examples[code]||[]).map(([themeNo,title,question,evidence],i)=>({
+ const criteria=(examples[code]||[]).map(([themeNo,title,question,evidence,stage='EMBED'],i)=>({
   code:`MAT-CRI-${code}-${String(themeNo).padStart(2,'0')}-${String(i+1).padStart(3,'0')}`,
-  themeCode:themes[themeNo-1].code,stage:'EMBED',title,question,
+  themeCode:themes[themeNo-1].code,stage,title,question,
   guidance:'Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.',
   evidenceExamples:evidence,visualGuidance:'Use a relevant approved photograph, diagram or document example where it helps the assessor.',
   references:[],levels:[
@@ -66,4 +77,4 @@ const programs=definitions.map(([code,name])=>{
  }));
  return {code:`MAT-PRG-${code}`,name,contentStatus:'starter',stages,themes,criteria};
 });
-writeFileSync(new URL('./maturityCatalog.json',import.meta.url),JSON.stringify({formatVersion:1,version:'0.2.0-starter',replaces:['0.1.0-starter'],status:'starter',description:'Agreed program and theme structure with limited example criteria. Further criteria and source review are required.',programs},null,2)+'\n');
+writeFileSync(new URL('./maturityCatalog.json',import.meta.url),JSON.stringify({formatVersion:1,version:'0.3.0-starter',replaces:['0.1.0-starter','0.2.0-starter'],status:'starter',description:'Agreed program and theme structure with limited example criteria. Further criteria and source review are required.',programs},null,2)+'\n');

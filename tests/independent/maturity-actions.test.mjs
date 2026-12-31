@@ -13,18 +13,17 @@ const run = (x) => ({ siteId: 'A', sectionId: 'P', sectionName: 'Packing', progr
 const steps = async (a, d, id = 'R') => Object.fromEntries(await Promise.all((await a.stages(env, id, d)).map(async (s) => [s.key.split('|')[0], (await s.eligible()).map((p) => p.uid)])));
 
 test('each step of an assessment reaches the person who was appointed for it', async () => {
-    assert.deepEqual(await steps(RUNS, run({ status: 'created' })), { start: ['site'] });
-    assert.deepEqual(await steps(RUNS, run({ status: 'created', scheduledDate: '2099-01-01' })), {});
+    assert.deepEqual(await steps(RUNS, run({ status: 'created' })), {}, 'it starts by itself');
     assert.deepEqual(await steps(RUNS, run({})), { answer: ['a1', 'a2'], assign: ['org'] });
     assert.deepEqual(await steps(RUNS, run({ scheduledDate: '2099-01-01' })), { answer: ['a1', 'a2'] }, 'the assessor is asked for only when it is due');
-    assert.deepEqual(await steps(RUNS, run({ assessor: 'as', moderator: 'mo' })), { answer: ['a1', 'a2'], score: ['as'] });
+    assert.deepEqual(await steps(RUNS, run({ assessor: 'as', moderator: 'mo', lockedAt: 't' })), { score: ['as'] }, 'the assessor works on submitted answers');
     assert.deepEqual(await steps(RUNS, run({ status: 'under_review', assessor: 'as', moderator: 'mo' })), { review: ['mo'] });
-    const back = (await RUNS.stages(env, 'R', run({ assessor: 'as', moderator: 'mo', returnedAt: 't', reviewNote: 'Add photos' }))).find((s) => s.key === 'returned|t');
+    const back = (await RUNS.stages(env, 'R', run({ assessor: 'as', moderator: 'mo', lockedAt: 't', returnedAt: 't', reviewNote: 'Add photos' }))).find((s) => s.key === 'returned|t');
     assert.ok(back.details.some((x) => x.value === 'Add photos'));
 });
-test('the site coordinator is asked to create the next assessment when it is planned', async () => {
+test('the site coordinator is asked for missing people', async () => {
     const section = (p) => ({ siteId: 'A', name: 'Packing', included: true, assessees: ['a1'], programs: { X: { included: true, champion: 'champ', ...p } } });
-    assert.deepEqual(await steps(PLANS, section({})), { create: ['site'] }); assert.deepEqual(await steps(PLANS, section({ openRunId: 'R' })), {}); assert.deepEqual(await steps(PLANS, section({ latest: { scheduledDate: '2098-01-01' } })), {});
+    assert.deepEqual(await steps(PLANS, section({})), {}); assert.deepEqual(await steps(PLANS, section({ latest: { scheduledDate: '2098-01-01' } })), {});
     assert.deepEqual(await steps(PLANS, section({ latest: { scheduledDate: '2098-01-01' }, champion: '' })), { people: ['site'] });
 });
 test('actions go to the owner, then to an independent verifier; sponsors hear only about late ones', async () => {

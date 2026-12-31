@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { CalendarDays, CalendarPlus, Check, ChevronLeft, ChevronRight, Clock, Pencil, Target } from 'lucide-react';
-import { Button } from '../admin/kit';
+import { bindingFor, METRICS, metricOf, readBinding, type MetricKey } from '../shared/maturityAssess';
+import { CalendarDays, CalendarPlus, Check, ChevronLeft, ChevronRight, Clock, Pencil, Target, Zap } from 'lucide-react';
+import { Button, useLoad } from '../admin/kit';
 import Sheet from '../components/Sheet';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
 import { Alert, Field, SelectField, TextArea } from '../components/ui';
@@ -62,7 +63,7 @@ export function CalendarSetup({ data, reload, site }: Props & { site?: Site }) {
     return <Screen title={site ? `Timing of ${site.name}` : 'Assessment calendar'} subtitle={site ? 'Needs approval' : 'For the whole organization'} onBack={() => void leave(dirty && !!saved).then((ok) => { if (ok) leaveTo(); })} actions={allowed && !pending ? <Button busy={busy} disabled={!dirty} onClick={save}>{site ? 'Send' : 'Save'}</Button> : undefined}>
         {problem && <Alert tone='error'>{problem}</Alert>}
         {!allowed ? <Alert tone='info'>You cannot change this calendar.</Alert> : pending ? <Alert tone='info'>A change already waits for approval. Withdraw it under Requests to send another one.</Alert> : <>
-            {site ? <Alert tone='info'>The organization coordinator approves it. The current timing stays until then.</Alert> : saved && <Alert tone='info'>A change moves every coming due date. Assessments that are already created keep theirs.</Alert>}
+            {site ? <Alert tone='info'>The organization coordinator approves it. The current timing stays until then.</Alert> : saved && <Alert tone='info'>A change moves every coming due date, also of assessments that are created but not started. Started ones keep theirs.</Alert>}
             <Panel title='Dates and times' mark={[214, Clock]}><div className='grid gap-3 sm:grid-cols-2'>
                 <Field label={site ? 'Start date of this site' : 'Universal start date'} type='date' required value={form.startDate} error={checked ? errors.start : undefined} hint='The first due date. All later ones count from it.' onChange={(e) => set({ startDate: e.target.value })} />
                 <Field label='Due by' type='time' required value={form.time} error={checked ? errors.time : undefined} hint={`Time zone ${data.zone}`} onChange={(e) => set({ time: e.target.value.slice(0, 5) })} />
@@ -98,7 +99,38 @@ function KpiSheet({ data, code, value, place, reset, onSave, onClose }: { data: 
         {reset && <Button variant='secondary' disabled={busy} onClick={() => void save(null)}>Ask to follow the level above again</Button>}
     </Sheet>;
 }
-export function KpiPage({ data, reload }: Props) {
+/** Targets of the figures that MEMS measures by itself, for a site or one cost center. The site coordinator sets them. */
+function FigureTargets({ data, reload }: Props) {
+    const programs = enabled(data), [siteId, setSite] = useState(data.sites.find((s) => s.canConfigure)?.id ?? data.sites[0]?.id ?? ''), [sectionId, setSection] = useState(''), [code, setCode] = useState(programs[0]?.code ?? ''), [open, setOpen] = useState<Row | null>(null), [linkedOnly, setLinked] = useState(true), list = useLoad(() => (code ? post<{ criteria: Row[] }>('criteria', { programCode: code }) : Promise.resolve({ criteria: [] })), [code]);
+    const site = data.sites.find((s) => s.id === siteId), section = site?.sections.find((s) => s.id === sectionId), rows = (list.data?.criteria ?? []).map((c): Row => ({ ...c, binding: bindingFor(site, section, c.code) })), shown = linkedOnly ? rows.filter((r) => r.binding) : rows, text = { section: 'Target of the cost center', site: 'Target of the site', standard: 'Automatic, standard target' } as Record<string, string>;
+    if (!site) return <EmptyState title='No site yet'>Add cost centers to a site first.</EmptyState>;
+    return <>
+        <Panel title='Measured by MEMS' mark={[214, Zap]} note='A linked criterion gets its level from records. The program owner confirms it with a tap, and cannot go above it.'><div className='grid gap-3 sm:grid-cols-3'><SelectField label='Site' value={siteId} onChange={(e) => { setSite(e.target.value); setSection(''); }}>{data.sites.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</SelectField><SelectField label='Cost center' value={sectionId} onChange={(e) => setSection(e.target.value)}><option value=''>All cost centers</option>{site.sections.filter((s) => s.included).map((s) => <option key={s.id} value={s.id}>{placeName(s)}</option>)}</SelectField><SelectField label='Program' value={code} onChange={(e) => setCode(e.target.value)}>{programs.map((p) => <option key={p.code} value={p.code}>{p.name}</option>)}</SelectField></div></Panel>
+        {!site.canConfigure && <Alert tone='info'>Only the site coordinator can change these targets.</Alert>}
+        <SwitchRow label='Only linked criteria' hint={`${rows.filter((r) => r.binding).length} of ${rows.length} are linked · ${percent(rows.filter((r) => r.binding).length, rows.length)}%`} checked={linkedOnly} onChange={setLinked} />
+        {list.error && <Alert tone='error'>{list.error}</Alert>}
+        {shown.length ? <div className='grid items-start gap-3 lg:grid-cols-2'>{shown.map((r) => { const b = r.binding, m = metricOf(b?.metric); return <Panel key={r.code} title={r.title} note={r.theme} right={site.canConfigure ? <Button variant='secondary' onClick={() => setOpen(r)}><Pencil aria-hidden className='h-4 w-4' />{b ? 'Change' : 'Link'}</Button> : undefined}>{m ? <><p className='text-sm font-medium text-ink'>{m.name}</p><ol className='grid grid-cols-4 gap-1 text-center text-xs'>{(b.levels as number[]).map((t, i) => <li key={i} className='rounded-lg border border-line bg-page px-1 py-1.5'><span className='block font-semibold'>Level {i + 2}</span><span className='tabular-nums'>{b.better === 'above' ? '≥' : '≤'} {t}{m.unit === '%' ? '%' : m.unit === 'hours' ? ' h' : ''}</span></li>)}</ol><p className='text-xs text-muted'>{text[b.source]}</p></> : <p className='text-sm text-muted'>Not linked.</p>}</Panel>; })}</div> : <EmptyState title='Nothing linked here'>Show all criteria to link one to a figure.</EmptyState>}
+        {open && <FigureSheet row={open} site={site} sectionId={sectionId} place={section ? placeName(section) : site.name} onClose={() => setOpen(null)} onDone={() => { setOpen(null); reload(); }} />}
+    </>;
+}
+function FigureSheet({ row, site, sectionId, place, onClose, onDone }: { row: Row; site: Site; sectionId: string; place: string; onClose: () => void; onDone: () => void }) {
+    const b = row.binding, [metric, setMetric] = useState<MetricKey>(b?.metric ?? 'action_on_time'), m = metricOf(metric)!, [better, setBetter] = useState<'above' | 'below'>(b?.better ?? m.better), [levels, setLevels] = useState<string[]>((b?.levels ?? m.levels).map(String)), [checked, setChecked] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState('');
+    const value = readBinding({ metric, better, levels: levels.map((l) => (l.trim() ? Number(l.replace(',', '.')) : NaN)) }), own = b && b.source === (sectionId ? 'section' : 'site');
+    async function save(how: 'set' | 'off' | 'follow') { setChecked(true); if (how === 'set' && !value) return; setBusy(true); setProblem(''); try { await post('metric/save', { siteId: site.id, sectionId, criterionCode: row.code, how, binding: value }); onDone(); } catch (e) { setProblem(messageOf(e)); setBusy(false); } }
+    return <Sheet title={row.title} onClose={onClose} footer={<><Button variant='secondary' className='flex-1' disabled={busy} onClick={onClose}>Cancel</Button><Button className='flex-1' busy={busy} onClick={() => void save('set')}>Save</Button></>}>
+        {problem && <Alert tone='error'>{problem}</Alert>}<p className='text-sm text-muted'>For {place}. It counts at once, and the change is recorded.</p>
+        <SelectField label='Figure' required value={metric} hint={m.what} onChange={(e) => { const n = metricOf(e.target.value)!; setMetric(n.key); setBetter(n.better); setLevels(n.levels.map(String)); }}>{METRICS.map((x) => <option key={x.key} value={x.key}>{x.name}</option>)}</SelectField>
+        <SelectField label='Good is' required value={better} onChange={(e) => { setBetter(e.target.value as 'above'); setLevels([...levels].reverse()); }}><option value='above'>Above the target</option><option value='below'>Below the target</option></SelectField>
+        <div className='grid grid-cols-2 gap-3 sm:grid-cols-4'>{levels.map((l, i) => <Field key={i} label={`Level ${i + 2}`} type='number' inputMode='decimal' min={0} required value={l} hint={`${better === 'above' ? 'At least' : 'At most'}${m.unit === '%' ? ', %' : m.unit === 'hours' ? ', hours' : ''}`} onChange={(e) => setLevels(levels.map((x, n) => (n === i ? e.target.value : x)))} />)}</div>
+        {checked && !value && <Alert tone='error'>Give all four targets. Each level is at least as strict as the one before.</Alert>}
+        <div className='flex flex-wrap gap-2'>{b && <Button variant='secondary' disabled={busy} onClick={() => void save('off')}>End this link here</Button>}{(own || !b) && <Button variant='secondary' disabled={busy} onClick={() => void save('follow')}>Follow the level above</Button>}</div>
+    </Sheet>;
+}
+export function KpiPage(props: Props) {
+    const [view, setView] = useState<'kpi' | 'figures'>('kpi');
+    return <><Segmented label='Targets' value={view} onChange={setView} options={[{ value: 'kpi', label: 'KPIs' }, { value: 'figures', label: 'Measured figures' }]} />{view === 'kpi' ? <Kpis {...props} /> : <FigureTargets {...props} />}</>;
+}
+function Kpis({ data, reload }: Props) {
     const [siteId, setSite] = useState(''), [sectionId, setSection] = useState(''), [open, setOpen] = useState(''), [notice, setNotice] = useState(''), site = data.sites.find((s) => s.id === siteId), section = site?.sections.find((s) => s.id === sectionId), x = useMemo(() => readInsight(data), [data]);
     const node = section?.id ?? site?.id ?? x.root, place = section ? `${placeName(section)}, ${site!.name}` : site?.name ?? '', edit = site ? site.canConfigure : data.me.coordinator, codes = enabled(data).filter((p) => !section || section.programs[p.code]?.included);
     // The KPI that this level sets or follows. A level below it may still have its own.
