@@ -963,17 +963,17 @@ const prjMilestoneMoney: Adapter = {
 };
 /** The daily site log and the documents: a second person confirms, or the first one corrects. */
 const prjProofs: Adapter = {
-    key: 'prj.proof', module: 'Projects', label: 'Site log', ...PRJ_LINK,
+    key: 'prj.proof', module: 'Projects', label: 'Site log or document', ...PRJ_LINK,
     collection: (org) => `${root(org)}/prj_proofs`, statuses: ['waiting', 'returned'],
     routes: /^org\.prj\.proof/,
-    ref: (_id, d) => str(d.date), title: (_id, d) => `${str(d.kind) === 'doc' ? 'Approval' : 'Site log'}, ${str(d.projectName)}`,
+    ref: (_id, d) => str(d.date), title: (_id, d) => `${str(d.kind) === 'doc' ? 'Approval' : str(d.kind) === 'paper' ? 'Document' : 'Site log'}, ${str(d.projectName)}`,
     by: lastBy,
     async stage(env, id, d) {
         const p = await getDoc(`${root(env.orgId)}/prj_projects/${str(d.projectId)}`); if (!p || str(p.data.status) !== 'active') return null;
         const at = onPlan(p.id), names = objs(d.rows).map((r) => str(r.name)), what = `${names.slice(0, 3).join(', ')}${names.length > 3 ? ` and ${names.length - 3} more` : ''}`, details = [{ label: 'Project', value: str(d.projectName) }, { label: 'Entered by', value: str(d.byName) }];
         if (str(d.kind) === 'doc' && str(d.status) === 'returned') return null;
         if (str(d.status) === 'returned') return at(`returned|${short(str(o(d.decided).note))}`, `Enter it again: ${what}`, only(env, str(d.by)), { details });
-        return at(`waiting|${id}`, `${str(d.kind) === 'doc' ? 'Approve' : 'Confirm the work done'}: ${what}`, labors(env, str(o(p.data.manager).uid) === str(d.by) ? str(o(p.data.sponsor).uid) : str(o(p.data.manager).uid), str(d.nodeId), 'PRJ.work.confirm', [str(d.by)]), { details });
+        return at(`waiting|${id}`, `${str(d.kind) === 'doc' ? 'Approve' : str(d.kind) === 'paper' ? 'Approve the document' : 'Confirm the work done'}: ${what}`, labors(env, str(o(p.data.manager).uid) === str(d.by) ? str(o(p.data.sponsor).uid) : str(o(p.data.manager).uid), str(d.nodeId), 'PRJ.work.confirm', [str(d.by)]), { details });
     },
 };
 /** Phases: the person responsible and the manager answer, and the sponsor closes. */

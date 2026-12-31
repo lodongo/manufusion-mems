@@ -12,9 +12,12 @@ export type FactKey = BuyStep | 'spec' | 'inspected' | 'assets' | 'capital' | So
 /** Read from the request for proposal of a scope and what followed it. */
 export const SOURCING = ['visit', 'scored', 'nego', 'aligned', 'adv_sec', 'adv_paid', 'kickoff', 'insured', 'inducted', 'onboard'] as const;
 export type SourceKey = (typeof SOURCING)[number];
-/** People enter these once and a second person confirms them. MEMS works out the rest. */
-export type ProofKey = 'site' | 'doc';
-export const isProof = (key: string): key is ProofKey => key === 'site' || key === 'doc';
+/** Entered by people: the site log and documents, which a second person confirms, and `doc`, which one approval closes. */
+export type ProofKey = 'site' | 'doc' | 'paper';
+export const isProof = (key: string): key is ProofKey => key === 'site' || key === 'doc' || key === 'paper';
+/** Nobody is asked for what a supplier has to give before that supplier is there. */
+export const WAITS = { offers: 'Opens when the offers are in', accepted: 'Opens when the supplier accepts the order', onboard: 'Opens when the supplier is onboarded' } as const;
+export type WaitKey = keyof typeof WAITS;
 /** The steps shown when an order is opened, first to last. */
 export const TRAIL: FactKey[] = ['need', 'need_ok', 'rfp', 'visit', 'offers', 'scored', 'nego', 'award', 'aligned', 'po', 'po_ok', 'sent', 'accepted', 'adv_sec', 'adv_paid', 'onboard', 'delivered', 'inspected', 'invoiced', 'invoice_ok', 'paid'];
 export interface Fact { pct: number; at: string }
@@ -23,10 +26,10 @@ export interface Cover { item: string; line: string; kind: string; qty: number }
 export interface Followed { milestone?: string; split?: Array<{ milestone: string }>; id: string; phase: string; items: string[]; cover: Cover[]; facts: Partial<Record<FactKey, Fact>>; amount: number }
 /** What is known without a purchase. `scopes` is by scope; a key that is missing has no source, so people record it. */
 export interface Known { project: Partial<Record<TrackKey, Fact>>; scopes: Record<string, Partial<Record<TrackKey, Fact>>>; /** Site logs and documents, by milestone or activity. */ proof?: Record<string, Fact> }
-export interface Standing { key: TrackKey | 'work'; pct: number; at: string; /** Purchases it was read from. */ buys: string[]; /** Rests on what people entered, so its money waits for the project manager. */ human?: true }
+export interface Standing { key: TrackKey | 'work'; pct: number; at: string; /** Purchases it was read from. */ buys: string[]; /** Rests on what people entered, so its money waits for the project manager. */ human?: true; /** Not asked for yet. */ wait?: WaitKey; /** What a document also has to say. */ need?: string[] }
 
 /** The automatic work of a confirmed scope that a record follows. */
-const WORK: Record<string, TrackKey> = { need: 'need', pr: 'need_ok', po: 'po', align: 'scope_ok', start: 'onsite', deliver: 'inspected', receive: 'inspected', service: 'delivered', labor: 'hours', spend: 'hours', accept: 'delivered', record: 'assets', sheets: 'sheets', pay: 'paid', install: 'site', issue: 'site', test: 'site', train: 'doc', balance: 'doc', close: 'doc' };
+const WORK: Record<string, TrackKey> = { need: 'need', pr: 'need_ok', po: 'po', align: 'scope_ok', start: 'onsite', deliver: 'inspected', receive: 'inspected', service: 'delivered', labor: 'hours', spend: 'hours', accept: 'delivered', record: 'assets', sheets: 'sheets', pay: 'paid', install: 'site', issue: 'site', test: 'site', train: 'paper', balance: 'doc', close: 'doc' };
 const KIND_OF_WORK: Record<string, string> = { deliver: 'asset', receive: 'material', service: 'service', accept: 'service', record: 'asset' };
 const BUYS = new Set<string>([...Object.keys(BUY_STEPS), 'spec', 'inspected', 'assets', 'capital', ...SOURCING]);
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -42,6 +45,8 @@ export function buyFact(i: PlanItem, key: FactKey, buys: Followed[], kind = '', 
     }
     const pct = sum / weight >= 99.999 ? 100 : Math.min(99, r1(sum / weight)); return { key, pct, at: pct >= 100 ? at : '', buys: [...used] };
 }
+/** A supplier of this scope has come this far. Purchases without a scope proposal count once the order is accepted. */
+const reached = (i: PlanItem, key: WaitKey, buys: Followed[]) => buys.some((b) => b.items.includes(i.id) && (b.facts[key] ?? (key === 'onboard' ? b.facts.accepted : undefined) ?? { pct: 0 }).pct >= 100);
 type TrackLists = Pick<Lists, 'controls' | 'activities'>;
 const keyOf = (l: Lists['controls'], code: string): TrackKey | '' => { if (!code) return ''; const a = attrsOf(l, code), k = a.track || a.step || ''; return k in TRACK ? (k as TrackKey) : ''; };
 export const markKey = (lists: TrackLists, k: Control) => (k.scope && !k.check ? keyOf(lists.controls, k.code) : '');
@@ -53,6 +58,10 @@ export function standings(p: Plan, lists: TrackLists, list: Followed[], known: K
     const buys = list.map((b): Followed => { if (b.items.length && b.cover.length) return b; const items = b.items.length ? b.items : [...new Set((b.split?.length ? b.split : [{ milestone: b.milestone ?? '' }]).flatMap((q) => { const c = costByWbs(p, q.milestone), k = c && p.controls.find((x) => x.id === c.mark); return k?.scope ? [k.scope] : []; }))]; return { ...b, items, cover: items.map((item) => ({ item, line: '', kind: '', qty: 1e9 })) }; });
     const out: Record<string, Standing> = {}, memo = new Map<string, Standing | null>(), scope = new Map(p.items.map((i) => [i.id, i])), own = new Map<string, Activity[]>(); for (const a of p.activities) own.set(a.milestone, [...(own.get(a.milestone) ?? []), a]);
     const proof = (id: string, key: ProofKey, had: number): Standing => { const f = known.proof?.[id]; return { key, pct: f ? f.pct : had, at: f?.at ?? '', buys: [], human: true }; }, gone = (a: Activity) => a.parts[0]?.progress ?? 0;
+    const asks = (s: Standing | null, i: PlanItem | undefined, l: Lists['controls'], code: string, by: string): Standing | null => {
+        if (!s || (s.key !== 'doc' && s.key !== 'paper') || s.pct > 0) return s; const at = code ? attrsOf(l, code) : {}, wait = (at.wait || by) as WaitKey, need = (at.need ?? '').split(',').filter(Boolean);
+        return { ...s, ...(need.length ? { need } : {}), ...(wait in WAITS && i && scopePurchases(i).length && !reached(i, wait, buys) ? { wait } : {}) };
+    };
     const read = (key: TrackKey, i: PlanItem | undefined, kind: string, phase: string, id: string, had: number): Standing | null => {
         if (isProof(key)) return i?.off ? null : proof(id, key, had); if (key === 'along') return null;
         // Without a single open point on record, the signed list is the proof.
@@ -61,8 +70,8 @@ export function standings(p: Plan, lists: TrackLists, list: Followed[], known: K
         if (!i || i.off) return null; const part = i.buy === 'each' && (i.phases?.length ?? 0) > 1 ? phase : '', m = `${i.id}|${key}|${kind}|${part}`; if (!memo.has(m)) memo.set(m, buyFact(i, key as FactKey, buys, kind && (kindsOf(i) as string[]).includes(kind) ? kind : '', part)); return memo.get(m)!;
     };
     for (const k of p.controls) {
-        const i = k.scope ? scope.get(k.scope) : undefined, key = markKey(lists, k), mine = key ? read(key, i, '', k.phase, k.id, k.done ? 100 : 0) : null, l = own.get(k.id) ?? []; if (mine) out[k.id] = mine;
-        for (const a of l) { const w = a.auto?.split(':')[1] ?? '', at = workKey(lists, a), done = mine && mine.pct >= 100 && !known.proof?.[a.id] ? mine : null, s = (at && at !== 'along' && (isProof(at) && done ? done : read(at, i, KIND_OF_WORK[w] ?? '', k.phase, a.id, gone(a)))) || (mine && at !== 'along' ? (isProof(mine.key) && !known.proof?.[k.id] && !k.done ? { ...mine, pct: gone(a) } : mine) : null); if (s) out[a.id] = s; }
+        const i = k.scope ? scope.get(k.scope) : undefined, key = markKey(lists, k), from = k.code ? attrsOf(lists.controls, k.code).wait ?? '' : '', mine = asks(key ? read(key, i, '', k.phase, k.id, k.done ? 100 : 0) : null, i, lists.controls, k.code, ''), l = own.get(k.id) ?? []; if (mine) out[k.id] = mine;
+        for (const a of l) { const w = a.auto?.split(':')[1] ?? '', at = workKey(lists, a), done = mine && mine.pct >= 100 && !known.proof?.[a.id] ? mine : null, s = (at && at !== 'along' && (isProof(at) && done ? done : read(at, i, KIND_OF_WORK[w] ?? '', k.phase, a.id, gone(a)))) || (mine && at !== 'along' ? (isProof(mine.key) && !known.proof?.[k.id] && !k.done ? { ...mine, pct: gone(a) } : mine) : null), x = asks(s, i, lists.activities, a.code, from || (w === 'train' || w === 'close' ? 'onboard' : '')); if (x) out[a.id] = x; }
     }
     // Work that runs beside the others, such as the daily briefing, is as far as the site work of its scope.
     const beside = (a: Activity) => workKey(lists, a) === 'along', field = new Map<string, Standing>();
