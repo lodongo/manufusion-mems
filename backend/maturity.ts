@@ -29,7 +29,7 @@ import {publishedMaturityCatalog} from './maturityMaster';
 import {measuresFor} from './maturityMetrics';
 import {holdsCoordination,maturityCoordinators,type MaturityRole} from './maturityAccess';
 import {maturityScore,nextMaturityDate,parseMaturityCatalog,programForSection,scoredResults,validateMaturitySubmission,withoutReferences,type MaturityProgram,type MaturityResult} from './maturityCore';
-import {memberId,readPrefs,verdictOf,waitingOf,type Consult} from '../src/shared/maturityTeam';
+import {GRACE_HOURS,graceOf,hasMoved,memberId,readPrefs,verdictOf,waitingOf,type Consult} from '../src/shared/maturityTeam';
 import {percentOf,SECTION_TYPES,SOURCES,TYPE_CODE,type SectionType,type Source} from '../src/shared/maturity';
 import {bindingFor,evidenceKeys,lacks,proofFlags,measuredLevel,metricOf,readBinding,MAX_SNAPSHOTS,WEEK_OWNER_DAYS,WEEK_OWNER_PAUSE,type Binding} from '../src/shared/maturityAssess';
 import {ABOVE,acting,actingIn,weekOwners,everyone,isOpenHandover,issuesOf,newIssues,postsOf,readRules,roleInfo,teamOf,type Handover,type People,type PeopleRules,type Team,type TeamRole} from '../src/shared/maturityPeople';
@@ -225,6 +225,8 @@ export function openProgram(c:{org?:Doc|null},program:MaturityProgram,section:Pi
  const opened=[...strings(setup.stages,30),...whole.stages.filter(s=>whole.criteria.some(x=>x.stage===s.code&&level(x.code)!==null)).map(s=>s.code)],stages=stagesOf(whole,gateOf(settings?.data),opened,level),open=new Set(stages.filter(s=>s.open).map(s=>s.code));
  return {program:{...whole,criteria:whole.criteria.filter(x=>open.has(x.stage))},stages};
 }
+/** After the due time only the proposals of the team can still be decided. */
+export function mustNotBeLate(run:Doc){if(graceOf(run.data as Row))throw new HttpError(409,'The due time has passed. Only what your team proposed can still be confirmed.');}
 /** The next assessment of a program here, from the calendar and the KPI. It starts from the last result, without its plans. */
 function nextRun(c:OrgContext,x:{program:MaturityProgram},section:Doc,code:string,settings:Doc|null,site:Doc|null,last:MaturityResult[],after='',kind:Source='last'):{id:string;data:Row}|null{
  const {calendar}=calendarFor(settings?.data,site?.data),setup=programSetup(section,code);if(!calendar)return null;const {program,stages}=openProgram(c,x.program,section,setup,settings,last);if(!program.criteria.length)return null;
@@ -239,7 +241,10 @@ async function advanceSection(c:OrgContext,id:string,x:{settings:Doc|null;site:D
  for(const [code,v] of Object.entries(programs)){
   const setup=obj(v),known=x.programs.find(code);if(setup.included!==true||!known||!x.enabled.has(code)||!calendarFor(x.settings?.data,x.site?.data).calendar)continue;
   const [open,made]=await Promise.all([setup.openRunId?getDoc(`${runs(c)}/${str(setup.openRunId)}`):null,setup.createdRunId?getDoc(`${runs(c)}/${str(setup.createdRunId)}`):null]);
-  if(open&&open.data.status==='active'&&!open.data.lockedAt&&str(open.data.dueAt)&&str(open.data.dueAt)<=now){writes.push({path:`${runs(c)}/${open.id}`,data:{...open.data,lockedAt:now,lockedBy:'',lockedLate:true,updatedAt:now},precondition:{updateTime:open.updateTime}});notes.push(['lock',open.id,'Locked by itself at the due time']);}
+  if(open&&open.data.status==='active'&&!open.data.lockedAt&&str(open.data.dueAt)&&str(open.data.dueAt)<=now&&!(str(open.data.graceUntil)>now&&Number(open.data.teamWaits)>0)){
+   // What the team proposed in time may still be confirmed for a day. Nothing else can change then.
+   if(Number(open.data.teamWaits)>0&&!str(open.data.graceUntil)){writes.push({path:`${runs(c)}/${open.id}`,data:{...open.data,graceUntil:new Date(Date.parse(now)+GRACE_HOURS*3_600_000).toISOString(),updatedAt:now},precondition:{updateTime:open.updateTime}});notes.push(['grace',open.id,`${Number(open.data.teamWaits)} answers of the team wait. The owner has ${GRACE_HOURS} hours more to confirm them`]);}
+   else writes.push({path:`${runs(c)}/${open.id}`,data:{...open.data,lockedAt:now,lockedBy:'',lockedLate:true,updatedAt:now},precondition:{updateTime:open.updateTime}});if(!notes.some(n=>n[0]==='grace'&&n[1]===open.id))notes.push(['lock',open.id,'Locked by itself at the due time']);}
   let run=made?{id:made.id,data:{...made.data} as Row,updateTime:made.updateTime as string|undefined}:null;
   if(!run&&!open){const next=nextRun(c,known,section,code,x.settings,x.site,await lastResults(c,setup));if(next){run={...next,updateTime:undefined};programs[code]={...setup,createdRunId:next.id};notes.push(['create',next.id,`${known.program.name}, ${str(section.data.name)}, by itself`]);}}
   if(!run)continue;
@@ -252,9 +257,19 @@ async function advanceSection(c:OrgContext,id:string,x:{settings:Doc|null;site:D
  if(!writes.length)return 0;if(JSON.stringify(programs)!==JSON.stringify(section.data.programs))writes.push({path:`${sections(c)}/${id}`,data:{...section.data,programs,updatedAt:now},precondition:{updateTime:section.updateTime}});
  if(!await commitChecked(writes))return 0;for(const [action,run,text] of notes)await log(c,action,run,text);return writes.length;
 }
+/** Where a person works now. */
+export const placesOf=(d:Doc|null)=>(Array.isArray(d?.data.assignments)?d!.data.assignments as Row[]:[]).map(a=>str(obj(a).nodeId)).filter(Boolean);
+/** A membership ends when the person moves or leaves. The owner hears about it and can ask someone else. */
+async function moveMembers(c:OrgContext){let n=0;for(const d of await listDocs(`${root(c)}/maturity_team`)){
+  if(d.data.status!=='accepted')continue;const user=await getDoc(`users/${str(d.data.uid)}`),gone=!activeUser(user,c.orgId),now=placesOf(user);
+  if(!gone&&!Array.isArray(d.data.home)){await writeDoc(`${root(c)}/maturity_team/${d.id}`,{...d.data,home:now},{updateTime:d.updateTime});continue;}
+  if(!gone&&!hasMoved(strings(d.data.home,50),now))continue;const reason=gone?'No longer active in MEMS':'Moved to another place';
+  if(!await writeDoc(`${root(c)}/maturity_team/${d.id}`,{...d.data,status:'moved',reason,endedAt:nowIso(),endedBy:''},{updateTime:d.updateTime}))continue;await refreshPeople(c,[d.data.uid]);await log(c,'team.moved',d.id,`${str(d.data.uid)} left the team by itself. ${reason}`);n++;
+ }return n;}
 export async function advance(c:OrgContext,deadline:number,only=''){
  const [settings,siteDocs,sectionDocs,adopted]=await Promise.all([getDoc(settingsPath(c)),listDocs(sites(c)),listDocs(sections(c)),listDocs(adoptions(c))]);if(!readCalendar(settings?.data.calendar))return 0;
  const programs=await availablePrograms(c),enabled=new Set(adopted.filter(d=>d.data.enabled===true).map(d=>d.id)),siteBy=new Map(siteDocs.map(d=>[d.id,d]));let changed=0;
+ if(!only)changed+=await moveMembers(c);
  for(const s of sectionDocs){if((only&&s.id!==only)||Date.now()>deadline)continue;changed+=await advanceSection(c,s.id,{settings,site:siteBy.get(str(s.data.siteId))??null,programs,enabled});}
  return changed;
 }
@@ -599,7 +614,7 @@ export const maturityRoutes={
    changes:changes.map(d=>({id:d.id,...d.data}) as Row).sort((a,b)=>str(b.at).localeCompare(str(a.at))).slice(0,150),nextDate:planFor(settings?.data,site?.data,setup,code,str(run.data.scheduledDate)).nextDate,weekOwner:weekOwners(setup).find(w=>w.startsOn<=todayOf(c)&&todayOf(c)<=w.endsOn)??null,
    names:await (async()=>{const names=await namesOf(c,[members,members0.map(m=>m.uid),consults.flatMap(t=>[t.to,t.by]),current.flatMap(r=>[...(waitingOf(r as unknown as Row)?.by??[]),...(obj((r as unknown as Row).team).by??[])]),who.all,ideas.flatMap(i=>[i.by,i.decidedBy]),run.data.contributors,changes.map(d=>d.data.by),weekOwners(setup).map(w=>w.uid),actingIn(setup,'assessee',section.data,todayOf(c)),['lockedBy','createdBy','startedBy','submittedBy','reviewedBy','archivedBy'].map(k=>run.data[k])]);return visitor&&c.body.names!==true?rolesInstead(names,teams,strings(run.data.contributors,500),c.uid):names;})(),
    standIn:duties.includes('stand_in'),
-   permissions:{propose:status==='active'&&!locked&&(!!mine||test),lead:status==='active'&&(!!answering||test),answer:status==='active'&&!locked&&(!!answering||test),score:status==='active'&&(locked||test)&&(!!scoringAs||test),moderate:status==='under_review'&&(!!moderatingAs||test),start:status==='created'&&siteLead&&(str(run.data.opensOn)<=todayOf(c)||test),delete:['created','active'].includes(status)&&siteLead,assign:['active','under_review'].includes(status)&&coordinator&&(due||locked||test),actions:status!=='created'&&(siteLead||!!champion||!!scoringAs||!!answering),snapshot:status==='active'&&(!!answering||!!scoringAs||siteLead),
+   permissions:{propose:status==='active'&&!locked&&!graceOf(run.data as Row)&&(!!mine||test),lead:status==='active'&&(!!answering||test),answer:status==='active'&&!locked&&(!!answering||test),score:status==='active'&&(locked||test)&&(!!scoringAs||test),moderate:status==='under_review'&&(!!moderatingAs||test),start:status==='created'&&siteLead&&(str(run.data.opensOn)<=todayOf(c)||test),delete:['created','active'].includes(status)&&siteLead,assign:['active','under_review'].includes(status)&&coordinator&&(due||locked||test),actions:status!=='created'&&(siteLead||!!champion||!!scoringAs||!!answering),snapshot:status==='active'&&(!!answering||!!scoringAs||siteLead),
     // Whose handover this person may arrange: their own, or that of the roles they appoint.
     appoints:{coordinator,site:siteLead}},testMode:test};
  })],
@@ -610,7 +625,7 @@ export const maturityRoutes={
  'POST /api/org/maturity/result':[orgRoute('org.maturity.result','MAT.view',async c=>{
   const {run,section}=await runFor(c,c.body.id),scoring=c.body.as==='assessor',code=str(run.data.programCode);if(run.data.status!=='active')throw new HttpError(409,'This assessment is not open for answers.');
   if(scoring){must(c,!!run.data.lockedAt,'before_lock','The program owner submits first. After that you can score.');await mustDo(c,'assessor','MAT.assess','assessor','Only the assigned assessor can score.',section,run);independent(c,strings(run.data.contributors,500),'maturity.score.independent');}
-  else{if(run.data.lockedAt)throw new HttpError(409,'The answers are locked. The assessor works on them now.');await mustDo(c,'assessee','MAT.respond','assessee','Only a program owner of this program in this cost center can answer.',section,run);}
+  else{if(run.data.lockedAt)throw new HttpError(409,'The answers are locked. The assessor works on them now.');mustNotBeLate(run);await mustDo(c,'assessee','MAT.respond','assessee','Only a program owner of this program in this cost center can answer.',section,run);}
   const criterion=criterionOf(run,c.body.criterionCode),criterionCode=criterion.code,path=`${runs(c)}/${run.id}/results/${criterionCode}`,[old,rows,site]=await Promise.all([getDoc(path),listDocs(`${runs(c)}/${run.id}/results`),getDoc(`${sites(c)}/${str(run.data.siteId)}`)]),key=text(c.body.key,60,'Key');
   // A phone that was offline may send the same answer twice.
   if(old&&key&&old.data.key===key)return {ok:true,v:Number(old.data.v)||0,result:old.data,progress:progressOf(programFrom(run),rows.map(d=>d.data as Row))};
@@ -638,7 +653,7 @@ export const maturityRoutes={
  })],
  // Planning a level always comes with an action, and its person gets it in To-do, email, chat and calendar.
  'POST /api/org/maturity/plan':[orgRoute('org.maturity.plan','MAT.view',async c=>{
-  const {run,section}=await runFor(c,c.body.id),code=str(run.data.programCode);if(run.data.status!=='active')throw new HttpError(409,'This assessment is not open for answers.');if(run.data.lockedAt)throw new HttpError(409,'The answers are locked. Plans are made before that.');await mustDo(c,'assessee','MAT.respond','assessee','Only a program owner of this program in this cost center can plan.',section,run);
+  const {run,section}=await runFor(c,c.body.id),code=str(run.data.programCode);if(run.data.status!=='active')throw new HttpError(409,'This assessment is not open for answers.');if(run.data.lockedAt)throw new HttpError(409,'The answers are locked. Plans are made before that.');mustNotBeLate(run);await mustDo(c,'assessee','MAT.respond','assessee','Only a program owner of this program in this cost center can plan.',section,run);
   const criterion=criterionOf(run,c.body.criterionCode),path=`${runs(c)}/${run.id}/results/${criterion.code}`,[old,rows,settings,site]=await Promise.all([getDoc(path),listDocs(`${runs(c)}/${run.id}/results`),getDoc(settingsPath(c)),getDoc(`${sites(c)}/${str(run.data.siteId)}`)]);
   let was=old?.data as Row|undefined;if(!was){const copied=(await snapshotOf(c,run.data.source))?.results.find(r=>r.criterionCode===criterion.code);was=copied?asCopied(copied):{};}
   const level=Number(c.body.level),clear=level===0,now=nowIso(),writes:Writes=[];let action='';
@@ -667,7 +682,7 @@ export const maturityRoutes={
   const program=programFrom(run),rows=await resultsOf(c,run,program),by=new Map(rows.map(r=>[r.criterionCode,r])),open=program.criteria.filter(x=>lacks(by.get(x.code),true).length);if(open.length)throw new HttpError(400,`${open.length} of ${program.criteria.length} criteria still need a level or proof: ${open.slice(0,3).map(x=>x.title).join('; ')}.`);const waits=rows.filter(r=>waitingOf(r as unknown as Row)).length;if(waits)throw new HttpError(400,`${waits} ${waits===1?'answer':'answers'} of your team still ${waits===1?'waits':'wait'} for you. Confirm or send back first.`);
   // Advice blocks nothing. Going on against it needs a reason, which the assessor reads.
   const against=(await listDocs(`${root(c)}/maturity_consults`)).filter(d=>d.data.runId===run.id&&d.data.status==='answered'&&verdictOf(d.data as unknown as Consult)==='disapprove');if(against.length)throw new HttpError(400,`${against.length} ${against.length===1?'person disapproves':'people disapprove'} of a criterion: ${against.slice(0,3).map(d=>str(d.data.criterionTitle)).join('; ')}. Make it an action, or close the talk with your reason.`);
-  if(!await writeDoc(`${runs(c)}/${run.id}`,{...run.data,lockedAt:nowIso(),lockedBy:c.uid,lockedLate:false,updatedAt:nowIso()},{updateTime:run.updateTime}))throw changed('The assessment');await Promise.all([touch(c,run.id,{progress:progressOf(program,rows)}),log(c,'lock',run.id,`${rows.length} answers`)]);return {ok:true};
+  if(!await writeDoc(`${runs(c)}/${run.id}`,{...run.data,lockedAt:nowIso(),lockedBy:c.uid,lockedLate:!!graceOf(run.data as Row),updatedAt:nowIso()},{updateTime:run.updateTime}))throw changed('The assessment');await Promise.all([touch(c,run.id,{progress:progressOf(program,rows)}),log(c,'lock',run.id,`${rows.length} answers`)]);return {ok:true};
  })],
  'POST /api/org/maturity/snapshot/take':[orgRoute('org.maturity.snapshot.take','MAT.view',async c=>{
   const {run,section}=await runFor(c,c.body.id),code=str(run.data.programCode);if(run.data.status!=='active')throw new HttpError(409,'Snapshots are taken while the assessment is active.');must(c,!!(await duty(c,'assessee',section,code,run))||!!(await duty(c,'assessor',section,code,run))||leads(c,await getDoc(`${sites(c)}/${str(run.data.siteId)}`)),'snapshot','Only the program owner, the assessor or a site coordinator can take a snapshot.');
@@ -710,12 +725,18 @@ export const maturityRoutes={
   const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='active'&&!(c.body.consultId&&run.data.status==='under_review'))throw new HttpError(409,'Files can be added while the assessment is active.');const talk=str(c.body.consultId)?await getDoc(`${root(c)}/maturity_consults/${safeId(c.body.consultId)}`):null,talks=!!talk&&talk.data.runId===run.id&&talk.data.status!=='closed'&&talk.data.to===c.uid;must(c,talks||(!run.data.lockedAt&&(!!(await duty(c,'assessee',section,str(run.data.programCode),run))||!!(await teamIn(c,section.id,str(run.data.programCode)))))||!!(await duty(c,'assessor',section,str(run.data.programCode),run)),'evidence','Only the program owner, the team, the assessor or the person who was asked for advice can add files.');
   await rateLimit('maturity-attachment',c.uid,200,3600);const content=str(c.body.content),mime=str(c.body.mime),name=text(c.body.name,180,'File name',true);if(!content||content.length>11_000_000||!/^[A-Za-z0-9+/=]+$/.test(content))throw new HttpError(400,'Upload a PDF, JPEG or PNG under 8 MB.');const bytes=Buffer.from(content,'base64');if(bytes.length<5||bytes.length>8_000_000||!((mime==='application/pdf'&&bytes.subarray(0,4).toString('ascii')==='%PDF')||(mime==='image/jpeg'&&bytes[0]===255&&bytes[1]===216)||(mime==='image/png'&&bytes.subarray(0,4).equals(Buffer.from([137,80,78,71])))))throw new HttpError(400,'Upload a PDF, JPEG or PNG under 8 MB.');
   if(bytes.length>500_000)throw new HttpError(400,'A photo or file is at most 450 KB. The app makes photos smaller by itself.');const id=randomId(),ext=mime==='application/pdf'?'pdf':mime==='image/png'?'png':'jpg',path=`${root(c)}/maturity_files/${run.id}/${id}.${ext}`;if(!(await storage.write([{path,content,contentType:mime}]))[0])throw new HttpError(503,'The file could not be stored.');
+  // A drawing keeps the fingerprint and the day of the photo below it, so a used photo is still recognized.
+  const below=str(c.body.drawnFrom)?await getDoc(`${files(c)}/${safeId(c.body.drawnFrom)}`):null;if(str(c.body.drawnFrom)&&(!below||below.data.runId!==run.id))throw new HttpError(400,'The photo below this drawing was not found.');if(below)Object.assign(c.body,{origin:str(below.data.origin)||str(below.data.hash),takenAt:below.data.takenAt});
   const origin=/^[a-f0-9]{64}$/.test(str(c.body.origin))?str(c.body.origin):'',when=Date.parse(str(c.body.takenAt)),takenAt=Number.isFinite(when)&&when<=Date.now()+86_400_000&&when>Date.UTC(2000,0,1)?new Date(when).toISOString():'';
   // The same picture is found again by its fingerprint, also when the phone made it smaller.
-  await writeDoc(`${files(c)}/${id}`,{runId:run.id,siteId:run.data.siteId,sectionId:section.id,name,mime,path,hash:createHash('sha256').update(bytes).digest('hex'),origin,takenAt,uploadedBy:c.uid,uploadedAt:nowIso()},{exists:false});await log(c,'attachment.upload',run.id,name);return {id,name};
+  await writeDoc(`${files(c)}/${id}`,{runId:run.id,siteId:run.data.siteId,sectionId:section.id,name,mime,path,hash:createHash('sha256').update(bytes).digest('hex'),origin,takenAt,...(below?{drawnFrom:below.id}:{}),uploadedBy:c.uid,uploadedAt:nowIso()},{exists:false});await log(c,'attachment.upload',run.id,below?`${name}, a drawing on ${str(below.data.name)}`:name);return {id,name};
  })],
  'POST /api/org/maturity/attachment/open':[orgRoute('org.maturity.attachment.open','MAT.view',async c=>{
-  const d=await getDoc(`${files(c)}/${safeId(c.body.id)}`);if(!d||!d.data.sectionId)throw new HttpError(404,'File not found.');await visible(c,safeId(d.data.sectionId));const path=str(d.data.path),prefix=`${root(c)}/maturity_files/${safeId(d.data.runId)}/`;if(!path.startsWith(prefix))throw new HttpError(403,'File is unavailable.');const {run,section}=await runFor(c,d.data.runId);if(await visits(c,run,section))await log(c,'attachment.view',run.id,`A visitor opened ${str(d.data.name)}`);const [link]=await storage.url([path]);if(!link?.url)throw new HttpError(503,'The file could not be opened.');return {url:link.url};
+  const d=await getDoc(`${files(c)}/${safeId(c.body.id)}`);if(!d||!d.data.sectionId)throw new HttpError(404,'File not found.');await visible(c,safeId(d.data.sectionId));const path=str(d.data.path),prefix=`${root(c)}/maturity_files/${safeId(d.data.runId)}/`;if(!path.startsWith(prefix))throw new HttpError(403,'File is unavailable.');const {run,section}=await runFor(c,d.data.runId);if(await visits(c,run,section))await log(c,'attachment.view',run.id,`A visitor opened ${str(d.data.name)}`);const [link]=await storage.url([path]);if(!link?.url)throw new HttpError(503,'The file could not be opened.');
+  // A tap on the photo, not the small picture in a list: only this counts as having looked at it.
+  if(c.body.seen===true&&run.data.status==='active'&&!run.data.lockedAt){const at=`${runs(c)}/${run.id}/seen/${c.uid}`,old=await getDoc(at),list=strings(old?.data.files,500);if(!list.includes(d.id))await writeDoc(at,{files:[...list,d.id].slice(-500),updatedAt:nowIso()});}
+  if(c.body.bytes===true){if(!str(d.data.mime).startsWith('image/'))throw new HttpError(400,'You can draw on photos only.');const got=await fetch(link.url);if(!got.ok)throw new HttpError(503,'The photo could not be opened.');return {url:link.url,mime:d.data.mime,content:Buffer.from(await got.arrayBuffer()).toString('base64')};}
+  return {url:link.url};
  })],
 
  // The criteria behind closed or running assessments, for reports and downloads. Each one is checked against the reader's places.

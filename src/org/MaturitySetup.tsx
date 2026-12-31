@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Copy, CopyCheck, ListPlus, Plus, Trash2 } from 'lucide-react';
+import { Copy, CopyCheck, ListPlus, Plus, Trash2, QrCode } from 'lucide-react';
+import CodesSheet from './MaturityCodes';
 import { Button, useLoad } from '../admin/kit';
 import MultiSelectField from '../components/MultiSelectField';
 import Sheet from '../components/Sheet';
@@ -89,7 +90,7 @@ function CopySheet({ data, reload, site, chosen, from, onClose, onDone }: Props 
 }
 
 export function SitePage({ data, reload, site }: Props & { site: Site }) {
-    const [picked, setPicked] = useState<string[]>([]), [copy, setCopy] = useState<{ ids: string[]; from?: string } | null>(null), [notice, setNotice] = useState('');
+    const [picked, setPicked] = useState<string[]>([]), [copy, setCopy] = useState<{ ids: string[]; from?: string } | null>(null), [notice, setNotice] = useState(''), [codes, setCodes] = useState(false);
     const all = site.sections, done = all.filter((s) => s.configured), left = all.filter((s) => !s.configured), sources = setupSources(data, site), edit = site.canConfigure, earlier = sources.find((x) => x.key.startsWith('d:'));
     const row = (s: Section) => { const n = Object.values(s.programs).filter((p) => p.included).length; return <OpenRow key={s.id} mark={typeMark(s.type)} off={!s.configured} tick={edit ? <Tick label={`Select ${placeName(s)}`} checked={picked.includes(s.id)} onChange={(v) => setPicked((l) => (v ? [...l, s.id] : l.filter((x) => x !== s.id)))} /> : undefined} title={placeName(s)} detail={s.configured ? `${typeName(data.sectionTypes, s.type)} · ${n} ${n === 1 ? 'program' : 'programs'}` : 'Not configured'} right={s.configured ? <Badge tone={s.included ? 'brand' : 'muted'}>{s.included ? 'Assessed' : 'Not assessed'}</Badge> : undefined} onClick={() => go('section', s.id)} />; };
     const grouped = (list: Section[]) => byDepartment(list).map((d) => <div key={d.name}>{d.name && <h3 className='mt-1 inline-flex rounded-full px-2.5 py-1 text-xs font-semibold' style={{ background: tint(SITE_MARK[0], 14), color: tintInk(SITE_MARK[0]) }}>{d.name}</h3>}<ul className='divide-y divide-line'>{d.list.map(row)}</ul></div>);
@@ -100,7 +101,8 @@ export function SitePage({ data, reload, site }: Props & { site: Site }) {
             {edit && left.length > 0 && sources.length > 0 && <Button className='w-full sm:w-auto' onClick={() => setCopy({ ids: left.map((s) => s.id), from: earlier?.key })}><CopyCheck aria-hidden className='h-4 w-4' />{(earlier ? `Adopt ${earlier.label.split(',')[0]} for ` : 'Copy a set-up to ') + (left.length === 1 ? 'the last one' : `all ${left.length}`)}</Button>}
         </Hero>
         {left.length > 0 && <Panel title={`To configure (${left.length})`}>{grouped(left)}</Panel>}
-        <Panel title={`Configured cost centers (${done.length} of ${all.length})`} note='Each cost center marked as assessed gets its own assessments and score.'>{done.length ? grouped(done) : <EmptyState title='None yet'>Open a cost center and give it its type and programs.</EmptyState>}</Panel>
+        <Panel title={`Configured cost centers (${done.length} of ${all.length})`} note='Each cost center marked as assessed gets its own assessments and score.'>{done.length ? grouped(done) : <EmptyState title='None yet'>Open a cost center and give it its type and programs.</EmptyState>}{edit && done.length > 0 && <Button variant='secondary' onClick={() => setCodes(true)}><QrCode aria-hidden className='h-4 w-4' />QR codes for {picked.length ? `${picked.length} chosen` : 'the walls'}</Button>}</Panel>
+        {codes && <CodesSheet siteId={site.id} ids={picked} onClose={() => setCodes(false)} />}
         {copy && <CopySheet data={data} reload={reload} site={site} chosen={copy.ids} from={copy.from} onClose={() => setCopy(null)} onDone={(n) => { setCopy(null); setPicked([]); setNotice(`${n} ${n === 1 ? 'cost center is' : 'cost centers are'} configured. Appoint the people under People.`); }} />}
     </Screen>;
 }

@@ -15,7 +15,7 @@ import { Badge, EmptyState, EvidenceRecord, Facts, OpenRow, Section as Panel, Sc
 
 type Kpi = { code: string; name: string; unit: string; dir: string; target: string; amber: string; how: string; about: string; value: number | null; light: 'green' | 'amber' | 'red' | ''; of: number; note: string; roles: string[]; agreement?: { state: string; note?: string; reason?: string } };
 type AreaRow = { sectionId: string; name: string; siteName: string; programCode: string; programName: string; role: string; score: number | null; own: boolean; target: number | null; before: number | null; runId: string; due: string; status: string; trend: number[] };
-type Mine = { today: string; roles: string[]; kpis: Kpi[]; areas: AreaRow[]; reviews: Row[]; actions: Row[]; suggestions: Row[]; teams: Member[]; advice: Consult[]; names: Record<string, string> };
+type Mine = { today: string; roles: string[]; kpis: Kpi[]; areas: AreaRow[]; reviews: Row[]; actions: Row[]; suggestions: Row[]; teams: Member[]; left?: Member[]; advice: Consult[]; names: Record<string, string> };
 const ROLE: Record<string, string> = { coordinator: 'Organization coordinator', site: 'Site coordinator', sponsor: 'Program sponsor', champion: 'Champion', owner: 'Program owner', team: 'Team of the program owner', assessor: 'Assessor', moderator: 'Moderator', assurer: 'Assurance reviewer' };
 const LIGHT = { green: 100, amber: 50, red: 0, '': null } as const;
 
@@ -46,9 +46,9 @@ function Objections() {
 export function MyMaturity() {
     const { data, error, reload } = useLoad(() => post<Mine>('my'), []); if (error) return <Alert tone='error'>{error}</Alert>; if (!data) return <Spinner />;
     const open = data.reviews.filter((r) => r.status === 'open'), done = data.reviews.filter((r) => r.status === 'done'), green = data.kpis.filter((k) => k.light === 'green').length, rated = data.kpis.filter((k) => k.light).length;
-    if (!data.roles.length && !data.actions.length && !data.suggestions.length && !data.reviews.length && !data.teams.length && !data.advice.length) return <><Objections /><EmptyState title='No maturity role yet'>You can open every assessment and leave suggestions. Your own KPIs appear here once you are appointed.</EmptyState></>;
+    if (!data.roles.length && !data.actions.length && !data.suggestions.length && !data.reviews.length && !data.teams.length && !data.left?.length && !data.advice.length) return <><Objections /><EmptyState title='No maturity role yet'>You can open every assessment and leave suggestions. Your own KPIs appear here once you are appointed.</EmptyState></>;
     return <>
-        <MyTeams teams={data.teams} names={data.names} reload={reload} />
+        <MyTeams teams={data.teams} left={data.left} names={data.names} reload={reload} />
         {data.advice.length > 0 && <Panel title={`Advice (${data.advice.length})`} mark={[200, MessageCircleQuestion]}><ul className='divide-y divide-line'>{data.advice.map((c) => <OpenRow key={c.id} mark={programMark(c.programCode)} title={c.criterionTitle} detail={`${data.names[c.by] ?? 'The program owner'} · ${c.sectionName} · by ${day(c.dueDate)}`} right={<Badge tone={c.status !== 'open' ? 'info' : isLate(c.dueDate, true) ? 'danger' : 'warn'}>{c.status !== 'open' ? 'Answered' : isLate(c.dueDate, true) ? 'Overdue' : 'Your view'}</Badge>} onClick={() => go('consult', c.id)} />)}</ul></Panel>}
         {data.kpis.length > 0 && <AgreementCard kpis={data.kpis} reload={reload} />}
         <Objections />

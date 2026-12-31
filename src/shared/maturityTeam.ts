@@ -3,8 +3,16 @@
 
 type Row = Record<string, any>;
 export const TEAM_MAX = 6;
-export type MemberStatus = 'asked' | 'accepted' | 'declined' | 'ended';
+export type MemberStatus = 'asked' | 'accepted' | 'declined' | 'ended' | 'moved';
 export interface Member { id: string; uid: string; sectionId: string; siteId: string; programCode: string; programName: string; sectionName: string; siteName: string; status: MemberStatus; by: string; at: string; /** Themes this person looks after. None means all. */ themes: string[]; duty: string; reason?: string; answeredAt?: string; endedAt?: string; endedBy?: string }
+/** After the due time, the owner has this long to confirm what the team proposed before. */
+export const GRACE_HOURS = 24;
+/** Until when only the team's work can still be confirmed. Empty when the answers are open or locked. */
+export const graceOf = (run: Row): string => (run.status === 'active' && !run.lockedAt ? String(run.graceUntil ?? '') : '');
+/** A person moved when none of the places from the day of joining is left. */
+export const hasMoved = (home: string[], now: string[]): boolean => home.length > 0 && !home.some((h) => now.includes(h));
+/** The files that a proposal adds. The owner opens them before everything is confirmed at once. */
+export const newFiles = (r: Row | undefined): Array<{ id: string; name: string }> => { const p = waitingOf(r), had = new Set((r?.attachments ?? []).map((a: Row) => a.id)); return p ? p.attachments.filter((a) => !had.has(a.id)) : []; };
 export const memberId = (sectionId: string, code: string, uid: string) => `${sectionId}__${code}__${uid}`;
 /** What waits for the owner on one criterion. */
 export interface Proposal { state: 'waiting' | 'returned'; status: string; score: number | null; naReason: string; reason: string; attachments: Array<{ id: string; name: string }>; links: Array<{ type: string; id: string }>; checks: string[]; notes: Array<{ id: string; text: string; by: string; at: string }>; what: string[]; by: string[]; at: string; answer?: string }

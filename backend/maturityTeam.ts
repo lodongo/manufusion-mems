@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------------
 import { commitChecked, getDoc, HttpError, listDocs, nowIso, randomId, rateLimit, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
-import { actions, answersFor, asCopied, availablePrograms, changed, criterionOf, dateOf, duty, employees, evidence, figureFor, isEarlier, leads, log, must, mustDo, namesOf, obj, programFrom, programSetup, progressOf, refreshPeople, root, runFor, runs, runTeam, safeId, sections, sites, siteTeam, snapshotOf, strings, teamDocs, teamIn, text, todayOf, touch, visits, type Writes } from './maturity';
+import { actions, answersFor, asCopied, availablePrograms, changed, criterionOf, dateOf, duty, employees, evidence, figureFor, isEarlier, leads, log, must, mustDo, mustNotBeLate, placesOf, namesOf, obj, programFrom, programSetup, progressOf, refreshPeople, root, runFor, runs, runTeam, safeId, sections, sites, siteTeam, snapshotOf, strings, teamDocs, teamIn, text, todayOf, touch, visits, type Writes } from './maturity';
 import { colleagues, newAction } from './maturityMore';
 import { maturityCoordinators } from './maturityAccess';
 import { noteActivity } from './maturityEvents';
@@ -16,7 +16,7 @@ import type { MaturityResult } from './maturityCore';
 import { evidenceKeys } from '../src/shared/maturityAssess';
 import { everyone } from '../src/shared/maturityPeople';
 import { addDays, isDay } from '../src/shared/maturityPlan';
-import { memberId, needsReason, readPrefs, TEAM_MAX, VERDICTS, waitingOf, type Consult, type ConsultMessage, type Proposal, type Verdict } from '../src/shared/maturityTeam';
+import { memberId, needsReason, newFiles, readPrefs, TEAM_MAX, VERDICTS, waitingOf, type Consult, type ConsultMessage, type Proposal, type Verdict } from '../src/shared/maturityTeam';
 
 type Row = Record<string, any>;
 const consults = (c: { orgId: string }) => `${root(c)}/maturity_consults`;
@@ -42,8 +42,9 @@ async function saved(c: OrgContext, x: Awaited<ReturnType<typeof openCriterion>>
 const NEW = (was: Row, x: { status: string; score: number | null }) => { const own = was.copied === true ? {} : obj(was.self); return !!x.status && (x.status !== own.status || x.score !== (own.score ?? null)); };
 
 /** What the owner decides on one proposal: confirm it as it is or with another level, or send it back. */
-async function decide(c: OrgContext, code: string, keep: boolean, input: Row) {
+async function decide(c: OrgContext, code: string, keep: boolean, input: Row, all = false) {
     const x = await openCriterion(c, code); await mustDo(c, 'assessee', 'MAT.respond', 'assessee', 'Only the program owner confirms what the team proposes.', x.section, x.run); const p = waitingOf(x.was); if (!p) throw new HttpError(409, 'Nothing waits for you here any more.');
+    const seen = strings((await getDoc(`${runs(c)}/${x.run.id}/seen/${c.uid}`))?.data.files, 500), unseen = newFiles(x.was).filter((f) => !seen.includes(f.id)).length; if (all && unseen) must(c, false, 'team.unseen', `${unseen} ${unseen === 1 ? 'file was' : 'files were'} not opened yet.`);
     const now = nowIso(), reason = text(input.reason, 1000, 'Reason', !keep), base = { ...x.was, criterionCode: x.criterion.code, v: (Number(x.was.v) || 0) + 1 };
     if (!keep) { const result = { ...base, pending: { ...p, state: 'returned', answer: reason } }; const r = await saved(c, x, result, [{ as: 'owner', from: said(p), to: null, what: ['sent back to the team'], reason, team: p.by }]); await log(c, 'team.decide', x.run.id, `${x.criterion.code}: sent back to ${p.by.join(', ')}. ${reason}`); return { ...r, result }; }
     const status = str(input.status) || p.status, score = status === 'na' ? null : input.score === undefined || input.score === null ? p.score : Number(input.score), moves = p.what.includes('level') || (input.score !== undefined && input.score !== null), other = moves && (status !== p.status || score !== p.score);
@@ -51,10 +52,10 @@ async function decide(c: OrgContext, code: string, keep: boolean, input: Row) {
     const figure = await figureFor(c, x.run, x.section, x.site, x.criterion.code, ''); if (moves && status === 'assessed' && figure?.level && score! > figure.level) must(c, false, 'above_measured', `MEMS measured level ${figure.level} here. Only the assessor can go above it.`);
     const own = x.was.copied === true ? null : x.was.self ?? null, self = moves ? { status, score, naReason: status === 'na' ? p.naReason : '', reason: reason || p.reason, by: c.uid, at: now, team: p.by } : own, plan = obj(x.was.plan), had = new Set(evidenceKeys(x.was)), mine = p.by.at(-1) ?? c.uid, before = typeof own?.score === 'number' ? own.score : x.start;
     const result: Row = { ...base, attachments: p.attachments, links: p.links, checks: p.checks, notes: [...(x.was.notes ?? []), ...p.notes].slice(-40), added: x.was.added === true || p.what.includes('proof'), self, copied: moves ? false : x.was.copied === true, status: '', score: null, plan: plan.level && !(moves && score !== null && score >= Number(plan.level)) ? plan : null, metric: figure ? { ...figure, confirmed: !!self?.status && figure.value !== null } : x.was.metric ?? null, pending: null, team: { by: p.by, at: p.at, confirmedBy: c.uid, confirmedAt: now, before: own, moved: moves } };
-    const r = await saved(c, x, result, [{ as: 'owner', from: said(own ?? {}), to: said(self ?? {}), what: [other ? 'confirmed with another level' : 'confirmed'], reason, team: p.by }]);
+    const r = await saved(c, x, result, [{ as: 'owner', from: said(own ?? {}), to: said(self ?? {}), what: [other ? 'confirmed with another level' : 'confirmed', ...(unseen ? [`${unseen} ${unseen === 1 ? 'file' : 'files'} not opened`] : [])], reason, team: p.by }]);
     // The work counts for the person who did it.
     await noteActivity(c.orgId, mine, { sectionId: x.section.id, programCode: x.program, total: Number(x.run.data.criterionCount) || 0 }, [...(moves && typeof score === 'number' && score !== before ? [{ k: 'level' as const, c: x.criterion.code, f: before, o: score }] : []), ...evidenceKeys(result).filter((k) => !had.has(k)).map(() => ({ k: 'proof' as const, c: x.criterion.code }))]);
-    await log(c, 'team.decide', x.run.id, `${x.criterion.code}: confirmed what ${p.by.join(', ')} proposed${other ? `, with level ${String(said(self ?? {}))}` : ''}${reason ? `. ${reason}` : ''}`); return { ...r, result };
+    await log(c, 'team.decide', x.run.id, `${x.criterion.code}: confirmed what ${p.by.join(', ')} proposed${other ? `, with level ${String(said(self ?? {}))}` : ''}${unseen ? `, ${unseen} files not opened` : ''}${reason ? `. ${reason}` : ''}`); return { ...r, result };
 }
 
 /** Whom an owner can ask: sponsors and coordinators, and everyone who was an assessor before. Never the people who score this one. */
@@ -83,7 +84,7 @@ export const maturityTeamRoutes = {
     })],
     'POST /api/org/maturity/team/answer': [orgRoute('org.maturity.team.answer', 'MAT.view', async (c) => {
         const { d, section } = await mustMember(c), yes = c.body.accept === true, reason = text(c.body.reason, 500, 'Reason', !yes); if (d.data.uid !== c.uid) throw new HttpError(403, 'Only the person who was asked can answer.'); if (d.data.status !== 'asked') throw new HttpError(409, 'This request was answered already.');
-        if (!await writeDoc(`${root(c)}/maturity_team/${d.id}`, { ...d.data, status: yes ? 'accepted' : 'declined', reason, answeredAt: nowIso() }, { updateTime: d.updateTime })) throw changed('The request'); await refreshPeople(c, [c.uid]); await touch(c, str(programSetup(section, str(d.data.programCode)).openRunId) || 'main'); await log(c, 'team.answer', d.id, yes ? 'Accepted' : `Declined. ${reason}`); return { ok: true };
+        if (!await writeDoc(`${root(c)}/maturity_team/${d.id}`, { ...d.data, status: yes ? 'accepted' : 'declined', reason, answeredAt: nowIso(), ...(yes ? { home: placesOf(await getDoc(`users/${c.uid}`)) } : {}) }, { updateTime: d.updateTime })) throw changed('The request'); await refreshPeople(c, [c.uid]); await touch(c, str(programSetup(section, str(d.data.programCode)).openRunId) || 'main'); await log(c, 'team.answer', d.id, yes ? 'Accepted' : `Declined. ${reason}`); return { ok: true };
     })],
     'POST /api/org/maturity/team/change': [orgRoute('org.maturity.team.change', 'MAT.view', async (c) => {
         const { d, section } = await mustMember(c); await owns(c, section, str(d.data.programCode)); if (!['asked', 'accepted'].includes(str(d.data.status))) throw new HttpError(409, 'This person is no longer in the team.'); const next = { themes: strings(c.body.themes, 60), duty: text(c.body.duty, 300, 'Duty') };
@@ -94,9 +95,21 @@ export const maturityTeamRoutes = {
         if (!await writeDoc(`${root(c)}/maturity_team/${d.id}`, { ...d.data, status: 'ended', reason, endedAt: nowIso(), endedBy: c.uid }, { updateTime: d.updateTime })) throw changed('The team'); await refreshPeople(c, [d.data.uid]); await touch(c, str(programSetup(section, code).openRunId) || 'main'); await log(c, 'team.end', d.id, `${str(d.data.uid)} left the team. ${reason}`); return { ok: true };
     })],
 
+    // The owner has read that someone left the team by moving.
+    'POST /api/org/maturity/team/seen': [orgRoute('org.maturity.team.seen', 'MAT.view', async (c) => {
+        const { d, section } = await mustMember(c); await owns(c, section, str(d.data.programCode)); if (d.data.status !== 'moved') throw new HttpError(409, 'Nothing waits for you here any more.');
+        if (!await writeDoc(`${root(c)}/maturity_team/${d.id}`, { ...d.data, status: 'ended', seenBy: c.uid, seenAt: nowIso() }, { updateTime: d.updateTime })) throw changed('The team'); await log(c, 'team.seen', d.id, `Read that ${str(d.data.uid)} left the team`); return { ok: true };
+    })],
+    // Codes for the wall. A code holds only the address of a cost center; the server checks the rights of whoever opens it.
+    'POST /api/org/maturity/codes': [orgRoute('org.maturity.codes', 'MAT.view', async (c) => {
+        const site = await getDoc(`${sites(c)}/${safeId(c.body.siteId)}`); if (!site) throw new HttpError(404, 'Site not found.'); must(c, leads(c, site) || (await maturityCoordinators(c.orgId)).all.includes(c.uid), 'codes', 'Only the site coordinator or the organization coordinator prints codes.');
+        const only = strings(c.body.sectionIds, 300), list = (await listDocs(sections(c))).filter((s) => s.data.siteId === site.id && s.data.included === true && !isEarlier(s) && (!only.length || only.includes(s.id))).map((s) => ({ id: s.id, name: str(s.data.name), code: str(s.data.code), siteName: str(s.data.siteName) })).sort((a, b) => a.name.localeCompare(b.name)); if (!list.length) throw new HttpError(404, 'No cost center of this site takes part yet.');
+        await log(c, 'codes', site.id, `Codes for ${list.length} cost centers`); return { list };
+    })],
+
     // ----- What the team proposes -----
     'POST /api/org/maturity/team/propose': [orgRoute('org.maturity.team.propose', 'MAT.respond', async (c) => {
-        const x = await openCriterion(c), key = text(c.body.key, 60, 'Key'); must(c, !!(await teamIn(c, x.section.id, x.program)), 'team.member', 'Only a member of the team can propose this.');
+        const x = await openCriterion(c); mustNotBeLate(x.run); const key = text(c.body.key, 60, 'Key'); must(c, !!(await teamIn(c, x.section.id, x.program)), 'team.member', 'Only a member of the team can propose this.');
         const reply = (result: Row, more: Row = {}) => ({ ok: true, v: Number(result.v) || 0, result, ...more }); if (x.old && key && x.old.data.key === key) return reply(x.old.data); if ((Number(x.old?.data.v) || 0) !== (Number(c.body.v) || 0)) throw new HttpError(409, 'Someone else changed this criterion in the meantime.');
         const p = waitingOf(x.was), now = nowIso(), status = str(c.body.status), score = status === 'assessed' ? Number(c.body.score) : null, naReason = status === 'na' ? text(c.body.naReason, 1000, 'Not applicable reason', true) : '', reason = text(c.body.reason, 1000, 'Reason'); if (status && !['assessed', 'na'].includes(status)) throw new HttpError(400, 'Choose a maturity level or not applicable.'); if (score !== null && (!Number.isInteger(score) || score < 1 || score > 5)) throw new HttpError(400, 'Choose a maturity level from 1 to 5.');
         const level = NEW(x.was, { status, score }); if (level && score !== null && x.start !== null && score < x.start && !reason) throw new HttpError(400, `This is lower than level ${x.start} of the last assessment. Give the reason.`);
@@ -112,10 +125,10 @@ export const maturityTeamRoutes = {
     })],
     'POST /api/org/maturity/team/decide': [orgRoute('org.maturity.team.decide', 'MAT.view', async (c) => { const how = str(c.body.decision); if (!['confirm', 'return'].includes(how)) throw new HttpError(400, 'Confirm it, or send it back.'); const r = await decide(c, safeId(c.body.criterionCode), how === 'confirm', c.body); return { ok: true, v: r.result.v, result: r.result, progress: r.progress, rev: r.rev }; })],
     // Everything that waits, as it was proposed. What cannot be confirmed as it is stays, with the reason.
-    'POST /api/org/maturity/team/confirm-all': [orgRoute('org.maturity.team.confirm_all', 'MAT.view', async (c) => { const { run } = await runFor(c, c.body.id), rows = (await listDocs(`${runs(c)}/${run.id}/results`)).filter((d) => waitingOf(d.data as Row)), left: string[] = []; let done = 0; for (const d of rows) try { await decide(c, d.id, true, {}); done++; } catch (e) { if (!(e instanceof HttpError) || e.status === 403) throw e; left.push(`${d.id}: ${e.message}`); } return { done, left }; })],
+    'POST /api/org/maturity/team/confirm-all': [orgRoute('org.maturity.team.confirm_all', 'MAT.view', async (c) => { const { run } = await runFor(c, c.body.id), rows = (await listDocs(`${runs(c)}/${run.id}/results`)).filter((d) => waitingOf(d.data as Row)), left: string[] = []; let done = 0; for (const d of rows) try { await decide(c, d.id, true, {}, true); done++; } catch (e) { if (!(e instanceof HttpError) || (e.status === 403 && !/not opened/.test(e.message))) throw e; left.push(`${d.id}: ${e.message}`); } return { done, left }; })],
     // The owner takes a confirmation back. The level from before counts again; the proof and the notes stay.
     'POST /api/org/maturity/team/rescind': [orgRoute('org.maturity.team.rescind', 'MAT.view', async (c) => {
-        const x = await openCriterion(c); await mustDo(c, 'assessee', 'MAT.respond', 'assessee', 'Only the program owner can take a confirmation back.', x.section, x.run); const t = obj(x.was.team), reason = text(c.body.reason, 1000, 'Reason', true); if (!t.confirmedAt || !t.moved) throw new HttpError(409, 'There is no confirmed level of the team here.'); if (obj(x.was.self).at !== t.confirmedAt) throw new HttpError(409, 'The level was changed after that. Change it directly.');
+        const x = await openCriterion(c); mustNotBeLate(x.run); await mustDo(c, 'assessee', 'MAT.respond', 'assessee', 'Only the program owner can take a confirmation back.', x.section, x.run); const t = obj(x.was.team), reason = text(c.body.reason, 1000, 'Reason', true); if (!t.confirmedAt || !t.moved) throw new HttpError(409, 'There is no confirmed level of the team here.'); if (obj(x.was.self).at !== t.confirmedAt) throw new HttpError(409, 'The level was changed after that. Change it directly.');
         const result: Row = { ...x.was, self: t.before ?? null, copied: false, team: null, v: (Number(x.was.v) || 0) + 1 }, r = await saved(c, x, result, [{ as: 'owner', from: said(obj(x.was.self)), to: said(obj(t.before)), what: ['confirmation taken back'], reason, team: t.by }]); await log(c, 'team.rescind', x.run.id, `${x.criterion.code}: ${reason}`); return { ok: true, v: result.v, result, progress: r.progress, rev: r.rev };
     })],
 
