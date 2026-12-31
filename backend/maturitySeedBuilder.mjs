@@ -1,23 +1,24 @@
 // Builds the GitHub-maintained starter maturity catalog. The complete assessment
 // library is authored and reviewed separately; these examples are not certification criteria.
 import { writeFileSync } from 'node:fs';
+import themeText from './maturityThemes.mjs';
 
 const definitions = [
- ['5S','5S',['Sort','Set in Order','Shine and Inspect','Standardize','Sustain','Leadership and Ownership','People, Skills and Participation','Assessment and Improvement']],
- ['AC','Asset Care and Management',['Strategy and Governance','Asset Information and Hierarchy','Asset Criticality and Risk','Reliability and Failure Management','Preventive and Predictive Maintenance','Work Identification, Planning and Scheduling','Execution and Handover','Spares, Tools and External Services','Early Equipment Management','Asset Lifecycle, Renewal and Disposal','Performance and Cost','Skills, Safety and Technical Standards']],
- ['AM','Autonomous Maintenance',['Ownership, Roles and Safety','Initial Cleaning and Inspection','Contamination and Difficult-to-Access Areas','Basic Care Standards','Abnormalities and Defect Handling','Operator Skills and Competence','Autonomous Routines and Visual Controls','Operator–Maintainer Collaboration','Performance and Improvement']],
- ['TEA','Teamwork',['Shared Purpose and Objectives','Roles and Responsibilities','Communication and Handover','Cross-Functional Coordination','Trust, Respect and Inclusion','Participation and Decision-Making','Feedback and Conflict Resolution','Joint Problem-Solving, Recognition and Learning']],
- ['SUS','Sustainability',['Strategy and Governance','Energy and Resource Efficiency','Climate and Emissions','Water and Material Stewardship','Circularity and Lifecycle Thinking','Responsible Supply Chain','People and Community','Sustainable Investment and Resilience','Measurement, Reporting and Improvement']],
- ['OHS','Safety and Health',['Leadership and Worker Participation','Safety Responsibilities and Obligations','Hazard Identification and Risk Assessment','Operational and Critical Controls','Occupational Health and Ergonomics','Contractor and Site Transport Safety','Emergency Preparedness','Incident Reporting and Learning','Safety Skills and Awareness','Verification, Performance and Culture']],
- ['QMS','Quality',['Quality Leadership and Objectives','Requirements and Specifications','Supplier and Incoming Quality','Process Controls and Quality at Source','Inspection, Testing and Calibration','Nonconforming Outputs and Traceability','Food Safety and HACCP, Where Applicable','Corrective Action and Problem-Solving','Skills and Quality Culture','Measurement, Auditing and Improvement']],
- ['ENV','Environment',['Environmental Leadership and Obligations','Environmental Aspects and Impacts','Air Emissions','Water and Effluent','Waste Management','Materials and Pollution Prevention','Land and Biodiversity','Environmental Emergency Response','Monitoring and Reporting','Awareness and Improvement']],
- ['LDR','Leadership and Accountability',['Direction and Objectives','Roles and Accountability','Leadership Behaviours','Communication and Engagement','Resources and Decision-Making','Performance Review','Ethics and Integrity','Cross-Functional Leadership','Change and Improvement']],
- ['SKL','Skills and Capability Development',['Role and Skill Requirements','Skills Assessment','Development Planning','Learning and Training','Coaching and On-the-Job Development','Competence Verification','Skills Coverage and Deployment','Knowledge Retention','Training Effectiveness and Improvement']],
- ['CI','Continuous Improvement and Problem-Solving',['Improvement Leadership and Culture','Opportunity and Loss Identification','Employee Ideas and Participation','Prioritization','Problem Analysis and Root Cause','Improvement Planning and Execution','Effectiveness and Benefits','Standardization and Knowledge Sharing','Sustainment']],
- ['STW','Standard Work and Process Management',['Process Ownership and Mapping','Standards and Work Instructions','Controls Embedded in Work','Document and Change Control','Training and Access','Deployment and Handover','Adherence and Verification','Process Performance','Review and Improvement']],
- ['DAT','Digital and Data Capability',['Digital Direction and Governance','Data Ownership and Standards','Data Capture and Quality','Systems and Workflow Integration','Analytics and Decision-Making','Infrastructure and Connectivity','Information Security and Privacy','Industrial Automation and Operational Technology','Digital Skills and Adoption','Resilience, Innovation and Improvement']],
- ['RSK','Risk, Compliance and Resilience',['Risk Governance and Responsibilities','Legal and Other Obligations','Risk Identification','Evaluation and Prioritization','Controls and Assurance','Escalation and Response','Business Continuity','Third-Party Risk','Monitoring, Audit and Improvement']],
- ['CUS','Customer and Service Focus',['Customer and Service Requirements','Service Commitments','Communication and Handover','Delivery and Reliability','Internal Customer Support','Complaints and Feedback','Resolution and Learning','Service Performance','Relationship and Service Improvement']],
+ ['5S','5S'],
+ ['AC','Asset Care and Management'],
+ ['AM','Autonomous Maintenance'],
+ ['TEA','Teamwork'],
+ ['SUS','Sustainability'],
+ ['OHS','Safety and Health'],
+ ['QMS','Quality'],
+ ['ENV','Environment'],
+ ['LDR','Leadership and Accountability'],
+ ['SKL','Skills and Capability Development'],
+ ['CI','Continuous Improvement and Problem-Solving'],
+ ['STW','Standard Work and Process Management'],
+ ['DAT','Digital and Data Capability'],
+ ['RSK','Risk, Compliance and Resilience'],
+ ['CUS','Customer and Service Focus'],
 ];
 const stages = [
  {code:'ESTABLISH',name:'Establish'}, {code:'DEVELOP',name:'Develop'},
@@ -48,8 +49,8 @@ const examples = {
  'RSK':[[2,'Applicable obligations are identified and reviewed','How does the site maintain and review the obligations relevant to its activities?','Obligations register, owners, review dates and follow-up records.']],
  'CUS':[[6,'Customer feedback is recorded and resolved','How are internal or external customer concerns recorded, assigned and resolved?','Feedback records, assigned actions, responses and closure checks.']],
 };
-const programs=definitions.map(([code,name,names])=>{
- const themes=names.map((label,i)=>({code:`MAT-THM-${code}-${String(i+1).padStart(2,'0')}`,name:label}));
+const programs=definitions.map(([code,name])=>{
+ const themes=themeText[code].map(([label,description],i)=>({code:`MAT-THM-${code}-${String(i+1).padStart(2,'0')}`,name:label,description}));
  const criteria=(examples[code]||[]).map(([themeNo,title,question,evidence],i)=>({
   code:`MAT-CRI-${code}-${String(themeNo).padStart(2,'0')}-${String(i+1).padStart(3,'0')}`,
   themeCode:themes[themeNo-1].code,stage:'EMBED',title,question,
@@ -65,4 +66,4 @@ const programs=definitions.map(([code,name,names])=>{
  }));
  return {code:`MAT-PRG-${code}`,name,contentStatus:'starter',stages,themes,criteria};
 });
-writeFileSync(new URL('./maturityCatalog.json',import.meta.url),JSON.stringify({formatVersion:1,version:'0.1.0-starter',status:'starter',description:'Agreed program and theme structure with limited example criteria. Further criteria and source review are required.',programs},null,2)+'\n');
+writeFileSync(new URL('./maturityCatalog.json',import.meta.url),JSON.stringify({formatVersion:1,version:'0.2.0-starter',replaces:['0.1.0-starter'],status:'starter',description:'Agreed program and theme structure with limited example criteria. Further criteria and source review are required.',programs},null,2)+'\n');

@@ -177,7 +177,7 @@ export function expandPermissions(perms: string[]): string[] {
 // ---------------------------------------------------------------------------
 
 export interface Grant {
-    source: 'job';
+    source: 'job' | 'maturity';
     positionCode: string;
     nodeId: string;
     roleId: string;
@@ -284,6 +284,11 @@ export async function effectiveAccess(orgId: string, role: string, user: Doc, ad
     const modules = adoptedModules && typeof adoptedModules === 'object' && !Array.isArray(adoptedModules)
         ? adoptedModules as Record<string, unknown> : {};
     const hrSelfService = modules.HRM === true || modules.HRM === 'enabled';
+    // Maturity appointments give the rights of their role at the site, section or assessment they are for.
+    if (!expired && (modules.MAT === true || modules.MAT === 'enabled')) {
+        const { maturityGrants } = await import('./maturityAccess');
+        grants.push(...await maturityGrants(orgId, user, (await accessData(orgId)).roles));
+    }
     const permissions = Array.from(new Set([
         ...directPermissions, ...grants.flatMap((g) => g.permissions), ...workGroupMenuPermissions(workGroupPolicy),
         ...(hrSelfService ? ['HRM.shell.view'] : []),

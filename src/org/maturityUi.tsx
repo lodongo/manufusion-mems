@@ -6,6 +6,7 @@ import { useWorkspaceHeight } from '../components/useWorkspaceLayout';
 import { callBackend } from '../lib/backend';
 import { isHit, resolveRecord, type RecordCard } from '../lib/recordRefs';
 import { navigate } from '../lib/route';
+import { RUN_STATUS, type RunStatus, type SectionType } from '../shared/maturity';
 import { REF_FILL, REF_INK, scoreFill, scoreInk } from '../shared/score';
 
 // Shared pieces of the Organization Maturity screens: types, wording, status, score colours and evidence.
@@ -13,8 +14,10 @@ import { REF_FILL, REF_INK, scoreFill, scoreInk } from '../shared/score';
 export type Row = Record<string, any>;
 export type Link = { type: string; id: string };
 export type Attachment = { id: string; name: string };
-export type Program = { code: string; name: string; contentStatus: string; enabled: boolean; own?: boolean; criterionCount: number; themes: Row[]; stages: Row[] };
-export type Dashboard = { programs: Program[]; sites: Row[]; configurations: Row[]; assessments: Row[]; actions: Row[]; reports: Row[]; catalogVersion: string; catalogStatus: string; canConfigure: boolean; canAdopt: boolean; testMode: boolean };
+export type Program = { code: string; name: string; contentStatus: string; enabled: boolean; origin?: 'master' | 'adapted' | 'own'; criterionCount: number; sharedCount?: number; typeCounts?: Record<string, number>; themes: Row[]; stages: Row[] };
+export type Section = { id: string; name: string; siteId: string; siteName: string; configured: boolean; included: boolean; type: string; assessees: string[]; programs: Record<string, Row>; revision: string };
+export type Site = { id: string; name: string; path: string; coordinators: string[]; sponsors: string[]; revision: string; canConfigure: boolean; whole: boolean; sections: Section[] };
+export type Dashboard = { today: string; testMode: boolean; me: { uid: string; coordinator: boolean; superAdmin: boolean }; names: Record<string, string>; coordinators: string[]; settingsRevision: string; sectionTypes: SectionType[]; programs: Program[]; catalogStatus: string; sites: Site[]; runs: Row[]; actions: Row[]; reports: Row[]; legacy: Record<'assessments' | 'configurations' | 'actions' | 'files', number> | null };
 
 export const API = '/api/org/maturity/';
 export const post = <T,>(action: string, body: Row = {}) => callBackend<T>(API + action, body);
@@ -29,27 +32,24 @@ export const day = (value: unknown) => {
     return s && Number.isFinite(at.getTime()) ? at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : 'Not set';
 };
 export const percent = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 100) : 0);
+export const people = (names: Record<string, string>, uids: string[] | undefined, none = 'Nobody yet') => (uids?.length ? uids.map((u) => names[u] || 'Someone in your organization').join(', ') : none);
+export const typeName = (types: SectionType[], code: string) => types.find((t) => t.code === code)?.name ?? code;
 export const kindName = (kind: string) => (kind === 'baseline' ? 'Baseline' : 'Assessment');
 
 // ----- Status -----
 
-type Tone = 'brand' | 'muted' | 'danger' | 'warn';
+type Tone = 'brand' | 'muted' | 'danger' | 'warn' | 'info';
 export const isLate = (date: unknown, open: boolean) => open && !!date && String(date).slice(0, 10) < today();
-/** One wording and tone for each step of an assessment, used by lists, tables and the assessment itself. */
-export function runState(run: Row): { label: string; tone: Tone } {
-    if (run.status === 'closed') return { label: 'Closed', tone: 'brand' };
-    if (run.status === 'reviewed' || (run.status === 'submitted' && run.moderationRequired === false)) return { label: run.approvalRequired === false ? 'Ready to finish' : 'Waiting for approval', tone: 'warn' };
-    if (run.status === 'submitted') return { label: 'In review', tone: 'warn' };
-    if (run.reviewNote) return { label: 'Returned', tone: 'danger' };
-    if (run.kind !== 'baseline' && String(run.scheduledDate) > today() && !(run.contributors ?? []).length) return { label: 'Scheduled', tone: 'muted' };
-    return { label: 'In progress', tone: 'muted' };
-}
-export const runLate = (run: Row) => run.kind !== 'baseline' && isLate(run.scheduledDate, run.status !== 'closed');
+/** Each status has its own colour: created blue, active green, under review amber, archived grey. Red is only for overdue. */
+const RUN_TONE: Record<RunStatus, Tone> = { created: 'info', active: 'brand', under_review: 'warn', archived: 'muted' };
+export const runState = (run: Row): { label: string; tone: Tone } => ({ label: RUN_STATUS[run.status as RunStatus] ?? words(run.status), tone: RUN_TONE[run.status as RunStatus] ?? 'muted' });
+export const runLate = (run: Row) => isLate(run.scheduledDate, run.status !== 'archived');
 export const actionState = (a: Row): { label: string; tone: Tone } => (a.status === 'closed' ? { label: 'Closed', tone: 'brand' } : a.status === 'verification' ? { label: 'To verify', tone: 'warn' } : a.verificationNote ? { label: 'Returned', tone: 'danger' } : { label: 'Open', tone: 'muted' });
-const PILL: Record<Tone, number | null> = { brand: 100, warn: 50, danger: 0, muted: null };
+const PILL: Record<Tone, number | null> = { brand: 100, warn: 50, danger: 0, muted: null, info: null };
 /** Status label in the colours of the scores, mixed with the ink of the theme so that yellow stays readable on a light page. */
 export function Badge({ tone = 'muted', children }: { tone?: Tone; children: ReactNode }) {
     const n = PILL[tone];
+    if (tone === 'info') return <span className='inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium' style={{ color: REF_INK, background: `color-mix(in oklab, ${REF_FILL} 16%, transparent)` }}>{children}</span>;
     return <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${n === null ? 'bg-line text-soft' : ''}`} style={n === null ? undefined : { color: scoreInk(n), background: `color-mix(in oklab, ${scoreFill(n)} 16%, transparent)` }}>{children}</span>;
 }
 export function StatusBadge({ state, late }: { state: { label: string; tone: Tone }; late?: boolean }) {
