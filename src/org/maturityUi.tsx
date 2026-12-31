@@ -2,11 +2,13 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { BookOpenCheck, Boxes, Building2, Check, ChevronRight, ClipboardCheck, Cpu, Crown, Droplets, Factory, FileText, FlaskConical, FolderKanban, GraduationCap, Handshake, HardHat, HeartHandshake, Landmark, Layers, Leaf, Minus, Paperclip, Recycle, ShieldAlert, ShoppingCart, Sparkles, Sprout, TrendingUp, Truck, Users, UsersRound, Warehouse, Wrench, X, type LucideIcon } from 'lucide-react';
 import { Toggle } from '../admin/kit';
 import { appConfirm } from '../components/dialogs';
+import { messageOf } from '../components/screen';
 import { useWorkspaceHeight } from '../components/useWorkspaceLayout';
 import { callBackend } from '../lib/backend';
 import { isHit, resolveRecord, type RecordCard } from '../lib/recordRefs';
 import { navigate } from '../lib/route';
 import { RUN_STATUS, type RunStatus, type SectionType } from '../shared/maturity';
+import type { Issue, PeopleRules, Team } from '../shared/maturityPeople';
 import { REF_FILL, REF_INK, scoreFill, scoreInk } from '../shared/score';
 
 // Shared pieces of the Organization Maturity screens: types, wording, status, score colours and evidence.
@@ -16,9 +18,9 @@ export type Link = { type: string; id: string };
 export type Attachment = { id: string; name: string };
 export type Program = { code: string; name: string; contentStatus: string; enabled: boolean; origin?: 'master' | 'adapted' | 'own'; criterionCount: number; sharedCount?: number; typeCounts?: Record<string, number>; themes: Row[]; stages: Row[] };
 /** A cost center of the site, under the name and code that the organization uses. */
-export type Section = { id: string; name: string; code: string; department: string; takeOver: { name: string; type: string; assessees: string[]; programs: Record<string, Row> } | null; siteId: string; siteName: string; configured: boolean; included: boolean; type: string; assessees: string[]; programs: Record<string, Row>; revision: string };
-export type Site = { id: string; name: string; path: string; coordinators: string[]; sponsors: string[]; revision: string; canConfigure: boolean; whole: boolean; sections: Section[] };
-export type Dashboard = { today: string; testMode: boolean; me: { uid: string; coordinator: boolean; superAdmin: boolean }; names: Record<string, string>; coordinators: string[]; settingsRevision: string; sectionTypes: SectionType[]; programs: Program[]; catalogStatus: string; sites: Site[]; runs: Row[]; actions: Row[]; reports: Row[]; legacy: Record<'assessments' | 'configurations' | 'actions' | 'files', number> | null };
+export type Section = { id: string; name: string; code: string; department: string; takeOver: { name: string; type: string; assessees: string[]; programs: Record<string, Row> } | null; siteId: string; siteName: string; configured: boolean; included: boolean; type: string; programs: Record<string, Row>; revision: string };
+export type Site = { id: string; name: string; path: string; teams: { site: Team; sponsor: Team }; revision: string; canConfigure: boolean; whole: boolean; sections: Section[] };
+export type Dashboard = { today: string; testMode: boolean; me: { uid: string; coordinator: boolean; superAdmin: boolean }; names: Record<string, string>; coordinators: string[]; earlierCoordinators: string[]; rules: PeopleRules | null; issues: Issue[]; settingsRevision: string; sectionTypes: SectionType[]; programs: Program[]; catalogStatus: string; sites: Site[]; runs: Row[]; actions: Row[]; reports: Row[]; legacy: Record<'assessments' | 'configurations' | 'actions' | 'files', number> | null };
 
 export const API = '/api/org/maturity/';
 export const post = <T,>(action: string, body: Row = {}) => callBackend<T>(API + action, body);
@@ -191,4 +193,15 @@ export function ResultView({ result, onError, unsaved }: { result: Row; onError:
         {notes.map(([label, value]) => <div key={label}><p className='text-xs text-muted'>{label}</p><p className='mt-0.5 whitespace-pre-wrap break-words text-sm text-ink'>{value}</p></div>)}
         <EvidenceList links={result.links} attachments={result.attachments} unsaved={unsaved} onError={onError} />
     </div>;
+}
+
+// ----- Saving -----
+
+/** Warns before the page is closed with changes that are not saved. */
+export const useDirty = (dirty: boolean) => useEffect(() => { if (!dirty) return; const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; }; window.addEventListener('beforeunload', warn); return () => window.removeEventListener('beforeunload', warn); }, [dirty]);
+/** Saves one after the other, so that each cost center is checked and audited by itself; what fails stays chosen. */
+export function useBulk(run: (s: Section) => Promise<unknown>, reload: () => void) {
+    const [at, setAt] = useState(0), [busy, setBusy] = useState(false), [failed, setFailed] = useState<Record<string, string>>({});
+    async function start(list: Section[]) { setBusy(true); setFailed({}); const wrong: Record<string, string> = {}; for (const [i, s] of list.entries()) { setAt(i + 1); try { await run(s); } catch (e) { wrong[s.id] = messageOf(e); } } setFailed(wrong); setBusy(false); reload(); return Object.keys(wrong); }
+    return { at, busy, failed, start };
 }

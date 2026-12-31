@@ -6,27 +6,14 @@ import Sheet from '../components/Sheet';
 import StepNav from '../components/StepNav';
 import { Screen, messageOf } from '../components/screen';
 import { Alert, Field, SelectField } from '../components/ui';
+import { missingKeys } from '../shared/maturityPeople';
 import { SOURCES, TYPE_CODE, type SectionType, type Source } from '../shared/maturity';
-import { Badge, EmptyState, Hero, PEOPLE_MARK, SITE_MARK, SelectAll, Tick, Tile, programMark, tint, tintInk, typeMark, percent, byDepartment, placeName, FREQUENCIES, Facts, OpenRow, ScorePill, Section as Panel, SwitchRow, day, frequencyName, go, leave, panel, people, post, typeName, type Dashboard, type Program, type Row, type Section, type Site } from './maturityUi';
+import { Badge, EmptyState, Hero, SITE_MARK, SelectAll, Tick, Tile, programMark, tint, tintInk, typeMark, percent, byDepartment, placeName, FREQUENCIES, Facts, OpenRow, ScorePill, Section as Panel, SwitchRow, day, frequencyName, go, leave, panel, post, typeName, useBulk, useDirty, type Dashboard, type Program, type Row, type Section, type Site } from './maturityUi';
 
-// Two separate processes. Sections: which sections of a site are assessed, on which programs and when.
-// People: who coordinates, answers, leads and sponsors. Neither one asks for the other's fields.
+// Which cost centers of a site are assessed, on which programs and when. Appointing people is a process of its own
+// (MaturityPeople.tsx): neither one asks for the other's fields.
 
 type Props = { data: Dashboard; reload: () => void };
-const useDirty = (dirty: boolean) => useEffect(() => { if (!dirty) return; const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; }; window.addEventListener('beforeunload', warn); return () => window.removeEventListener('beforeunload', warn); }, [dirty]);
-const usePeople = () => { const x = useLoad(() => post<{ users: Row[] }>('people'), []); const options = useMemo(() => (x.data?.users ?? []).map((u) => ({ value: String(u.id), label: String(u.name), disabled: false })), [x.data]); return { options, ready: !!x.data, error: x.error }; };
-
-/** Appoints one or more people to one role. */
-function AppointSheet({ title, note, label, value, required, onSave, onClose }: { title: string; note: string; label: string; value: string[]; required?: boolean; onSave: (uids: string[]) => Promise<void>; onClose: () => void }) {
-    const [chosen, setChosen] = useState(value), [busy, setBusy] = useState(false), [problem, setProblem] = useState(''), staff = usePeople();
-    async function save() { if (required && !chosen.length) { setProblem('Choose at least one person.'); return; } setBusy(true); setProblem(''); try { await onSave(chosen); } catch (e) { setProblem(messageOf(e)); setBusy(false); } }
-    return <Sheet title={title} onClose={onClose} footer={<><Button variant='secondary' className='flex-1' disabled={busy} onClick={onClose}>Cancel</Button><Button className='flex-1' busy={busy} disabled={!staff.ready} onClick={() => void save()}>Save</Button></>}>
-        {(problem || staff.error) && <Alert tone='error'>{problem || staff.error}</Alert>}
-        <p className='text-sm text-muted'>{note}</p>
-        <MultiSelectField label={label} required={required} options={staff.options} value={chosen} disabled={!staff.ready} onChange={setChosen} />
-    </Sheet>;
-}
-const Person = ({ label, value, onChange }: { label: string; value: string; onChange?: () => void }) => <div className='flex min-h-14 items-center gap-3 py-2'><div className='min-w-0 flex-1'><p className='text-xs text-muted'>{label}</p><p className='mt-0.5 break-words text-sm text-ink'>{value}</p></div>{onChange && <Button variant='secondary' onClick={onChange}>Change</Button>}</div>;
 
 // ----- Sections: what is assessed -----
 
@@ -81,12 +68,6 @@ function setupSources(data: Dashboard, site: Site): SetupSource[] {
     for (const s of site.sections) if (s.takeOver) out.set('d:' + s.department, { key: 'd:' + s.department, label: `${s.takeOver.name}, earlier set-up`, type: s.takeOver.type, plans: on(Object.entries(s.takeOver.programs)) });
     for (const s of site.sections) if (s.configured) out.set(s.id, { key: s.id, label: placeName(s), type: s.type, plans: on(Object.entries(s.programs).filter(([, p]) => p.included)) });
     return [...out.values()].filter((x) => x.plans.length);
-}
-/** Saves one after the other, so that each cost center is checked and audited by itself; what fails stays chosen. */
-function useBulk(run: (s: Section) => Promise<unknown>, reload: () => void) {
-    const [at, setAt] = useState(0), [busy, setBusy] = useState(false), [failed, setFailed] = useState<Record<string, string>>({});
-    async function start(list: Section[]) { setBusy(true); setFailed({}); const wrong: Record<string, string> = {}; for (const [i, s] of list.entries()) { setAt(i + 1); try { await run(s); } catch (e) { wrong[s.id] = messageOf(e); } } setFailed(wrong); setBusy(false); reload(); return Object.keys(wrong); }
-    return { at, busy, failed, start };
 }
 function CopySheet({ data, reload, site, chosen, from, onClose, onDone }: Props & { site: Site; chosen: string[]; from?: string; onClose: () => void; onDone: (count: number) => void }) {
     const sources = setupSources(data, site), [key, setKey] = useState(from && sources.some((x) => x.key === from) ? from : sources[0]?.key ?? ''), source = sources.find((x) => x.key === key);
@@ -186,84 +167,6 @@ export function SectionPage({ data, reload, section, site }: Props & { section: 
     </Screen>;
 }
 
-// ----- People: who does what. A process of its own, with its own pages and its own saving -----
-
-const assessed = (site: Site) => site.sections.filter((s) => s.included);
-const programsOf = (s: Section) => Object.entries(s.programs).filter(([, p]) => p.included);
-/** People still to be appointed in a section: the assessees count as one, and each program needs its champion. */
-export const peopleMissing = (s: Section) => (s.assessees.length ? 0 : 1) + programsOf(s).filter(([, p]) => !p.champion).length;
-const Filled = ({ missing }: { missing: number }) => <Badge tone={missing ? 'warn' : 'brand'}>{missing ? `${missing} to appoint` : 'Complete'}</Badge>;
-
-export function PeopleHome({ data, reload }: Props) {
-    const [appoint, setAppoint] = useState(false);
-    return <>
-        <Panel title='Organization' mark={PEOPLE_MARK}>
-            <Person label='Organization coordinator' value={people(data.names, data.coordinators)} onChange={data.me.superAdmin ? () => setAppoint(true) : undefined} />
-            {!data.coordinators.length && <Alert tone='info'>{data.me.superAdmin ? 'Appoint the organization coordinator first. That person manages the programs and appoints a coordinator for each site.' : 'The organization super admin appoints the organization coordinator first.'}</Alert>}
-        </Panel>
-        <Panel title='Sites' note='Open a site to appoint its coordinators and sponsors, and the people of each cost center.'>
-            {data.sites.length ? <ul className='divide-y divide-line'>{data.sites.map((s) => <OpenRow key={s.id} mark={SITE_MARK} title={s.name} detail={`Coordinator: ${people(data.names, s.coordinators)}`} right={<Filled missing={(s.coordinators.length ? 0 : 1) + assessed(s).reduce((n, x) => n + peopleMissing(x), 0)} />} onClick={() => go('site_people', s.id)} />)}</ul> : <EmptyState title='No site with cost centers'>Add cost centers to a department of the site under Organization design.</EmptyState>}
-        </Panel>
-        {appoint && <AppointSheet title='Organization coordinator' label='Coordinators' required note='Manages the programs for all sites, appoints the site coordinators, and assigns the assessor and the moderator of each assessment.' value={data.coordinators} onClose={() => setAppoint(false)} onSave={async (coordinators) => { await post('coordinators/save', { coordinators, revision: data.settingsRevision }); setAppoint(false); reload(); }} />}
-    </>;
-}
-
-/** Appoints the people of one cost center in others too. A champion goes only to the programs that take part there. */
-function CopyPeopleSheet({ data, reload, site, chosen, onClose, onDone }: Props & { site: Site; chosen: string[]; onClose: () => void; onDone: (count: number) => void }) {
-    const list = assessed(site), sources = new Map<string, { label: string; assessees: string[]; champions: Record<string, string> }>();
-    for (const s of list) if (s.takeOver?.assessees.length) sources.set('d:' + s.department, { label: `${s.takeOver.name}, earlier set-up`, assessees: s.takeOver.assessees, champions: Object.fromEntries(Object.entries(s.takeOver.programs).map(([k, p]) => [k, String(p.champion ?? '')])) });
-    for (const s of list) if (s.assessees.length || programsOf(s).some(([, p]) => p.champion)) sources.set(s.id, { label: placeName(s), assessees: s.assessees, champions: Object.fromEntries(programsOf(s).map(([k, p]) => [k, String(p.champion ?? '')])) });
-    const [key, setKey] = useState([...sources.keys()].find((k) => !chosen.includes(k)) ?? [...sources.keys()][0] ?? ''), source = sources.get(key), [picked, setPicked] = useState(chosen), [assessees, setAssessees] = useState(true), [champions, setChampions] = useState(true);
-    const places = list.filter((s) => s.id !== key), targets = places.filter((s) => picked.includes(s.id));
-    const bulk = useBulk((s) => post('section/people', { sectionId: s.id, revision: s.revision, assessees: assessees && source ? source.assessees : s.assessees, champions: Object.fromEntries(programsOf(s).map(([k, p]) => [k, (champions && source?.champions[k]) || String(p.champion ?? '')])) }), reload);
-    async function save() { const left = await bulk.start(targets); if (left.length) setPicked(left); else onDone(targets.length); }
-    return <Sheet title='Copy people' onClose={onClose} footer={<><Button variant='secondary' className='flex-1' disabled={bulk.busy} onClick={onClose}>Cancel</Button><Button className='flex-1' disabled={bulk.busy || !source || !targets.length || (!assessees && !champions)} onClick={() => void save()}>{bulk.busy ? `Saving ${bulk.at} of ${targets.length}…` : `Appoint in ${targets.length}`}</Button></>}>
-        {Object.keys(bulk.failed).length > 0 && <Alert tone='error'>{Object.keys(bulk.failed).length} could not be saved. The reason is shown below. The others are done.</Alert>}
-        {sources.size ? <SelectField label='Copy from' required value={key} disabled={bulk.busy} hint={source ? `Assessees: ${people(data.names, source.assessees)}` : undefined} onChange={(e) => setKey(e.target.value)}>{[...sources].map(([k, x]) => <option key={k} value={k}>{x.label}</option>)}</SelectField> : <Alert tone='info'>Appoint the people of one cost center first. You can then copy them to the others.</Alert>}
-        <SwitchRow label='Assessees' hint='Replaces the assessees there.' checked={assessees} onChange={setAssessees} /><SwitchRow label='Champions' hint='Replaces the champion of each program that both have.' checked={champions} onChange={setChampions} />
-        <SelectAll chosen={targets.length} total={places.length} onChange={(all) => setPicked(all ? places.map((s) => s.id) : [])} />
-        <ul className='divide-y divide-line'>{places.map((s) => <li key={s.id} className='py-1'><div className='flex items-center'><Tick label={placeName(s)} checked={picked.includes(s.id)} disabled={bulk.busy} onChange={(v) => setPicked((l) => (v ? [...l, s.id] : l.filter((x) => x !== s.id)))} /><Tile mark={typeMark(s.type)} small /><p className='min-w-0 flex-1 break-words pl-3 text-sm font-semibold text-ink'>{placeName(s)}</p><Filled missing={peopleMissing(s)} /></div>{bulk.failed[s.id] && <p className='mems-error pb-2 pl-11 text-xs'>{bulk.failed[s.id]}</p>}</li>)}</ul>
-    </Sheet>;
-}
-
-export function SitePeoplePage({ data, reload, site }: Props & { site: Site }) {
-    const [picked, setPicked] = useState<string[]>([]), [copy, setCopy] = useState(false), [notice, setNotice] = useState('');
-    const [appoint, setAppoint] = useState<'coordinators' | 'sponsors' | ''>(''), list = assessed(site);
-    const complete = list.filter((s) => !peopleMissing(s)).length, edit = site.canConfigure;
-    return <Screen title={site.name} subtitle='People' onBack={() => go('people')} actions={edit && picked.length ? <Button onClick={() => setCopy(true)}><Copy aria-hidden className='h-4 w-4' />Copy to {picked.length}</Button> : undefined} toolbar={edit && list.length > 1 ? <SelectAll chosen={picked.length} total={list.length} onChange={(on) => setPicked(on ? list.map((s) => s.id) : [])} /> : undefined}>
-        {notice && <Alert tone='success'>{notice}</Alert>}
-        {list.length > 0 && <Hero mark={PEOPLE_MARK} title='People complete' part={complete} whole={list.length} unit='cost centers' />}
-        <Panel title='People of the site' mark={SITE_MARK}><div className='divide-y divide-line'>
-            <Person label='Site coordinators' value={people(data.names, site.coordinators)} onChange={data.me.coordinator ? () => setAppoint('coordinators') : undefined} />
-            <Person label='Program sponsors' value={people(data.names, site.sponsors)} onChange={site.canConfigure ? () => setAppoint('sponsors') : undefined} />
-        </div>{!site.coordinators.length && <Alert tone='info'>{data.me.coordinator ? 'Appoint a site coordinator, who then appoints the people of each cost center.' : 'The organization coordinator appoints a site coordinator first.'}</Alert>}</Panel>
-        <Panel title='People of the cost centers' note='Assessees answer for the cost center. Each program there has its own champion.'>
-            {list.length ? <ul className='divide-y divide-line'>{list.map((s) => <OpenRow key={s.id} mark={typeMark(s.type)} tick={edit && list.length > 1 ? <Tick label={`Select ${placeName(s)}`} checked={picked.includes(s.id)} onChange={(v) => setPicked((l) => (v ? [...l, s.id] : l.filter((x) => x !== s.id)))} /> : undefined} title={placeName(s)} detail={`${s.department ? s.department + ' · ' : ''}Assessees: ${people(data.names, s.assessees)}`} right={<Filled missing={peopleMissing(s)} />} onClick={() => go('section_people', s.id)} />)}</ul> : <EmptyState title='No cost center is assessed yet'>They appear here once they are configured under Cost centers.</EmptyState>}
-        </Panel>
-        {copy && <CopyPeopleSheet data={data} reload={reload} site={site} chosen={picked} onClose={() => setCopy(false)} onDone={(n) => { setCopy(false); setPicked([]); setNotice(`People appointed in ${n} ${n === 1 ? 'cost center' : 'cost centers'}.`); }} />}
-        {appoint && <AppointSheet key={appoint} title={appoint === 'coordinators' ? 'Site coordinators' : 'Program sponsors'} label={appoint === 'coordinators' ? 'Coordinators' : 'Sponsors'} note={appoint === 'coordinators' ? 'Configure the cost centers, appoint champions, assessees and sponsors, and create the assessments of this site.' : 'See the results of this site and are told about overdue improvement actions. They decide nothing.'} value={site[appoint]} onClose={() => setAppoint('')} onSave={async (uids) => { await post('site/save', { siteId: site.id, revision: site.revision, [appoint]: uids }); setAppoint(''); reload(); }} />}
-    </Screen>;
-}
-
-export function SectionPeoplePage({ data, reload, section, site }: Props & { section: Section; site: Site }) {
-    const programs = programsOf(section), staff = usePeople(), edit = site.canConfigure;
-    const saved = { assessees: section.assessees, champions: Object.fromEntries(programs.map(([code, p]) => [code, String(p.champion ?? '')])) as Record<string, string> }, from = !section.assessees.length && programs.every(([, p]) => !p.champion) && section.takeOver?.assessees.length ? section.takeOver : null;
-    const [form, setForm] = useState(() => (from ? { assessees: from.assessees, champions: Object.fromEntries(programs.map(([code]) => [code, String(from.programs[code]?.champion ?? '')])) as Record<string, string> } : saved));
-    const start = useRef(JSON.stringify(saved)), dirty = JSON.stringify(form) !== start.current, [busy, setBusy] = useState(false), [issue, setIssue] = useState(''); useDirty(dirty);
-    const choices = (uid: string) => <><option value=''>Nobody yet</option>{uid && !staff.options.some((o) => o.value === uid) && <option value={uid}>{data.names[uid] ?? 'No longer active'}</option>}{staff.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</>;
-    async function save() { setBusy(true); setIssue(''); try { await post('section/people', { sectionId: section.id, revision: section.revision, ...form }); reload(); go('site_people', site.id); } catch (e) { setIssue(messageOf(e)); setBusy(false); } }
-    return <Screen title={placeName(section)} subtitle={`${site.name} · People`} onBack={() => void leave(dirty).then((ok) => { if (ok) go('site_people', site.id); })} actions={edit ? <Button busy={busy} disabled={!dirty} onClick={() => void save()}>Save</Button> : undefined}>
-        {(issue || (edit && staff.error)) && <Alert tone='error'>{issue || staff.error}</Alert>}
-        {from && edit && <Alert tone='info'>Filled in from your earlier set-up of {from.name}. Nobody is appointed here until you save.</Alert>}
-        {!edit && <Alert tone='info'>Only the site coordinator can appoint these people.</Alert>}
-        <Panel title='Assessees' mark={PEOPLE_MARK} note='They answer the criteria of every program here and add the evidence.'>{edit ? <MultiSelectField label='People who answer' options={staff.options} value={form.assessees} disabled={!staff.ready} hint='At least one is needed before an assessment can start.' onChange={(assessees) => setForm((f) => ({ ...f, assessees }))} /> : <p className='text-sm'>{people(data.names, section.assessees)}</p>}</Panel>
-        <Panel title='Champions' note='One person leads each program in this cost center. The same person can lead several.'>
-            {edit && programs.length > 1 && <SelectField label='Same champion for all' value='' disabled={!staff.ready} hint='Fills in every program below. You can still change each one.' onChange={(e) => { const uid = e.target.value; if (uid) setForm((f) => ({ ...f, champions: Object.fromEntries(programs.map(([code]) => [code, uid])) })); }}><option value=''>Choose a person</option>{staff.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</SelectField>}
-            <div className='grid gap-3 sm:grid-cols-2'>{programs.map(([code]) => { const name = data.programs.find((p) => p.code === code)?.name ?? code; return edit ? <SelectField key={code} label={name} value={form.champions[code] ?? ''} disabled={!staff.ready} onChange={(e) => { const uid = e.target.value; setForm((f) => ({ ...f, champions: { ...f.champions, [code]: uid } })); }}>{choices(form.champions[code] ?? '')}</SelectField> : <Person key={code} label={name} value={people(data.names, form.champions[code] ? [form.champions[code]] : [])} />; })}</div>
-        </Panel>
-    </Screen>;
-}
-
 // ----- A new assessment -----
 
 export function CreatePage({ data, reload, sectionId = '' }: Props & { sectionId?: string }) {
@@ -273,7 +176,7 @@ export function CreatePage({ data, reload, sectionId = '' }: Props & { sectionId
     const [section, setSection] = useState(() => (places.some((p) => p.id === sectionId) ? sectionId : places.length === 1 ? places[0].id : '')), place = places.find((p) => p.id === section);
     const [code, setCode] = useState(() => next(place)), setup = place?.programs[code], [due, setDue] = useState(''), [source, setSource] = useState<Source>('new'), [begin, setBegin] = useState(true), [checked, setChecked] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState('');
     const possible: Record<Source, string> = { new: '', last: setup?.latest ? '' : 'No archived assessment yet.', current: setup?.openRunId ? '' : 'No assessment is open now.', review: setup?.review ? '' : 'No reviewed assessment yet.' };
-    const dueDate = due || String(setup?.nextDate ?? '') || data.today, staffed = !!setup?.champion && !!place?.assessees.length, canBegin = !!setup && !setup.openRunId && staffed;
+    const dueDate = due || String(setup?.nextDate ?? '') || data.today, staffed = !!setup && (['champion', 'assessee'] as const).every((r) => !missingKeys(setup.teams[r], r, data.rules)), canBegin = !!setup && !setup.openRunId && staffed;
     useEffect(() => { if (possible[source]) setSource('new'); }, [section, code]);
     const errors = { section: section ? undefined : 'Choose a cost center.', code: code && setup ? undefined : 'Choose a program.' };
     async function save() {
@@ -289,7 +192,7 @@ export function CreatePage({ data, reload, sectionId = '' }: Props & { sectionId
                 <Field label='Due date' type='date' required value={dueDate} hint='The assessor is assigned on this date.' onChange={(e) => setDue(e.target.value)} />
             </div></Panel>
             <Panel title='Start from' note='Copied answers are only a proposal. The cost center or the assessor confirms each one.'><div role='radiogroup' aria-label='Start from' className='grid gap-2 sm:grid-cols-2'>{(Object.keys(SOURCES) as Source[]).map((k) => <button key={k} type='button' role='radio' aria-checked={source === k} disabled={!!possible[k]} onClick={() => setSource(k)} className={`min-h-16 rounded-xl border p-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50 ${source === k ? 'border-brand bg-brand/10' : 'border-line bg-panel'}`}><span className='block text-sm font-semibold text-ink'>{SOURCES[k][0]}</span><span className='mt-0.5 block text-xs text-muted'>{possible[k] || SOURCES[k][1]}</span></button>)}</div></Panel>
-            {setup && (canBegin ? <SwitchRow label='Start it now' hint='The cost center can answer straight away. When off, it stays Created.' checked={begin} onChange={setBegin} /> : <Alert tone='info'>{staffed ? 'An assessment of this program is still open, so this one stays Created until that one is archived.' : 'It stays Created until this cost center has an assessee and a champion for this program. Appoint them under People.'}</Alert>)}
+            {setup && (canBegin ? <SwitchRow label='Start it now' hint='The cost center can answer straight away. When off, it stays Created.' checked={begin} onChange={setBegin} /> : <Alert tone='info'>{staffed ? 'An assessment of this program is still open, so this one stays Created until that one is archived.' : 'It stays Created until this program has its champion and assessee here. Appoint them under People.'}</Alert>)}
         </>}
     </Screen>;
 }

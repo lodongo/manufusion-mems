@@ -38,3 +38,12 @@ test('answering and reading never wait for delivery, and only reviews count as d
     assert.equal(kindOf({ adapter: 'mat.assessment', stageKey: 'start', label: 'Start the assessment', money: false }), 'work');
     assert.equal(kindOf({ adapter: 'mat.assessment', stageKey: 'review|t', label: 'Review the scores', money: false }), 'review');
 });
+test('a missing backup is asked for once the rules are set, and a backup gets the work only during a handover', async () => {
+    const { DEFAULT_RULES } = await import('../../src/shared/maturityPeople.ts'); seed(root + '/maturity_settings/main', { coordinators: ['org'], peopleRules: DEFAULT_RULES });
+    const team = (k, b, from) => ({ keys: [k], backups: b ? [b] : [], handovers: from ? [{ id: 'h', from: k, to: b, startsOn: from, endsOn: '2099-12-31' }] : [] }), later = { included: true, nextDate: '2099-01-01' };
+    const section = (champion) => ({ siteId: 'A', name: 'Packing', included: true, programs: { X: { ...later, teams: { champion, assessee: team('a1', 'a2') } } } });
+    assert.deepEqual(await steps(PLANS, section(team('champ', ''))), { backups: ['site'] }); assert.deepEqual(await steps(PLANS, section(team('champ', 'c2'))), {});
+    assert.deepEqual(await steps(by('mat.site'), { teams: { site: team('site', ''), sponsor: team('sponsor', '') } }), { site: ['org'], sponsor: ['site'] });
+    const teams = (from) => ({ status: 'under_review', teams: { assessor: team('as', 'as2'), moderator: team('mo', 'mo2', from) } });
+    assert.deepEqual(await steps(RUNS, run(teams('2099-01-01'))), { review: ['mo'] }); assert.deepEqual(await steps(RUNS, run(teams('2020-01-01'))), { review: ['mo2'] });
+});
