@@ -1,0 +1,92 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {maturityScore,nextMaturityDate,parseMaturityCatalog,validateMaturitySubmission,type MaturityResult} from './maturityCore';
+import {bypass,overrideActiveFor} from './testModeCore';
+import {canAt} from './access';
+import {archive,unpack,independent,nextSetup,maturityRoutes} from './maturity';
+import type {OrgContext} from './guards';
+import type {Doc} from './core';
+
+const catalog=parseMaturityCatalog(readFileSync(new URL('./maturityCatalog.json',import.meta.url),'utf8'));
+const program=catalog.programs.find(p=>p.code==='MAT-PRG-5S')!;
+const answer=(criterionCode:string,score=3):MaturityResult=>({criterionCode,status:'assessed',score,explanation:'',interview:'',finding:'',naReason:'',attachments:[],links:[],assessedBy:'person-a',assessedAt:'2026-12-31T00:00:00Z'});
+
+test('the fifteen independent pillars, distinct 5S themes, and truthful starter status are preserved',()=>{
+ assert.equal(catalog.programs.length,15);assert.equal(catalog.status,'starter');
+ assert.deepEqual(program.themes.slice(0,5).map(x=>x.name),['Sort','Set in Order','Shine and Inspect','Standardize','Sustain']);
+ assert.equal(new Set(catalog.programs.map(x=>x.code)).size,15);
+ assert.equal(catalog.programs.find(p=>p.code==='MAT-PRG-AC')?.themes[8].name,'Early Equipment Management');
+ assert.ok(catalog.programs.every(p=>p.stages.length===4&&p.criteria.every(c=>c.levels.length===5)));
+});
+test('baseline allows no evidence; later submission requires evidence for every assessed criterion',()=>{
+ const answers=program.criteria.map(c=>answer(c.code));
+ assert.equal(validateMaturitySubmission(program,answers,true).complete,true);
+ assert.throws(()=>validateMaturitySubmission(program,answers,false),/evidence/i);
+ const explained=answers.map((a,i)=>({...a,...(i===0?{links:[{type:'WO',id:'work-1'}]}:{explanation:'Observed and recorded'})}));
+ assert.equal(validateMaturitySubmission(program,explained,false).score,3);
+ assert.throws(()=>validateMaturitySubmission(program,answers.slice(1),true),/each criterion/i);
+ assert.throws(()=>validateMaturitySubmission(program,[...answers,answers[0]],true),/duplicate/i);
+ assert.throws(()=>validateMaturitySubmission(program,[{...answers[0],score:6},...answers.slice(1)],true),/level/i);
+});
+test('not applicable requires a reason and is excluded; equal theme weighting and missing coverage remain visible',()=>{
+ const answers=program.criteria.map((c,i)=>i===0?{...answer(c.code),status:'na' as const,score:null,naReason:'Not applicable to this scope'}:answer(c.code,i===1?1:5));
+ const scored=validateMaturitySubmission(program,answers,true);assert.equal(scored.score,4);assert.equal(scored.index,80);assert.equal(scored.completed,5);
+ assert.throws(()=>validateMaturitySubmission(program,[{...answers[0],naReason:''},...answers.slice(1)],true),/reason/i);
+ assert.equal(maturityScore(program,answers.slice(0,4)).complete,false);
+});
+test('all requested frequencies respect the anchor date and leap years',()=>{
+ assert.equal(nextMaturityDate('2026-01-31','weekly',1),'2026-02-07');
+ assert.equal(nextMaturityDate('2026-01-31','monthly',1),'2026-02-28');
+ assert.equal(nextMaturityDate('2026-01-31','monthly',2),'2026-03-31');
+ assert.equal(nextMaturityDate('2026-01-31','quarterly',1),'2026-04-30');
+ assert.equal(nextMaturityDate('2026-08-31','half_yearly',1),'2027-02-28');
+ assert.equal(nextMaturityDate('2024-02-29','yearly',4),'2028-02-29');
+ assert.throws(()=>nextMaturityDate('2026-02-30','monthly',1));
+});
+test('catalog round trip preserves additional authored guidance and rejects incomplete levels',()=>{
+ const copy=JSON.parse(JSON.stringify(catalog));copy.customRegister=[{code:'REF-1'}];copy.programs[0].criteria[0].extraGuidance='Site example';
+ const parsed=parseMaturityCatalog(copy) as any;assert.equal(parsed.customRegister[0].code,'REF-1');assert.equal(parsed.programs[0].criteria[0].extraGuidance,'Site example');
+ copy.programs[0].criteria[0].levels.pop();assert.throws(()=>parseMaturityCatalog(copy),/levels 1 through 5/i);
+});
+test('testing override remains tenant- and development-scoped, records every bypass',()=>{
+ const env=process.env.MEMS_ENVIRONMENT,live=process.env.MEMS_ALLOW_LIVE_DATA;
+ try{process.env.MEMS_ENVIRONMENT='development';delete process.env.MEMS_ALLOW_LIVE_DATA;
+  const state={enabled:true,orgIds:['site-org'],expiresAt:'2099-01-01T00:00:00Z',reason:'test',enabledBy:'admin',enabledByEmail:'',enabledAt:'',version:1};
+  assert.equal(overrideActiveFor(state,'site-org'),true);assert.equal(overrideActiveFor(state,'other-org'),false);
+  const ctx={testMode:true,bypassed:[] as string[]};assert.equal(bypass(ctx,'maturity.baseline.independent_verifier'),true);assert.deepEqual(ctx.bypassed,['maturity.baseline.independent_verifier']);
+  process.env.MEMS_ENVIRONMENT='production';assert.equal(overrideActiveFor(state,'site-org'),false);assert.equal(bypass({testMode:false},'x'),false);
+ }finally{if(env===undefined)delete process.env.MEMS_ENVIRONMENT;else process.env.MEMS_ENVIRONMENT=env;if(live===undefined)delete process.env.MEMS_ALLOW_LIVE_DATA;else process.env.MEMS_ALLOW_LIVE_DATA=live;}
+});
+test('site permissions and independent verification remain enforced outside test mode',()=>{
+ const ctx={uid:'author',role:'org_user',testMode:false,directPermissions:['MAT.view'],grants:[{nodeId:'site-a',permissions:['MAT.verify']}]} as unknown as OrgContext;
+ assert.equal(canAt(ctx,'MAT.view',['group','site-a'],new Set(['site-a'])),true);
+ assert.equal(canAt(ctx,'MAT.view',['group','site-b'],new Set(['site-a'])),false);
+ assert.equal(canAt(ctx,'MAT.verify',['group','site-a'],new Set(['site-a'])),true);
+ assert.equal(canAt(ctx,'MAT.verify',['group','site-b'],new Set(['site-a'])),false);
+ assert.throws(()=>independent(ctx,['author'],'maturity.baseline.independent_verifier'),/independent/i);
+ const testContext={...ctx,role:'org_super_admin',testMode:true,bypassed:[]} as unknown as OrgContext;
+ independent(testContext,['author'],'maturity.baseline.independent_verifier');
+ assert.deepEqual(testContext.bypassed,['maturity.baseline.independent_verifier']);
+});
+test('a staged schedule and program take effect for the next cycle without changing the previous program',()=>{
+ const revised={...program,name:'5S organization edition'};
+ const result=nextSetup({frequency:'monthly',anchorDate:'2026-01-31',catalogRevision:'old',masterRevision:'old-master',pendingSchedule:{frequency:'quarterly',anchorDate:'2027-01-31'},pendingProgramJson:JSON.stringify(revised),pendingMasterRevision:'new-master'},program,5);
+ assert.equal(result.data.frequency,'quarterly');assert.equal(result.data.cycleIndex,0);assert.equal(result.data.pendingSchedule,null);
+ assert.equal(nextMaturityDate(result.data.anchorDate,result.data.frequency,result.data.cycleIndex),'2027-01-31');
+ assert.equal(result.program.name,'5S organization edition');assert.notEqual(result.data.catalogRevision,'old');
+ assert.notEqual(program.name,result.program.name);assert.equal(result.data.masterRevision,'new-master');
+});
+test('maturity endpoints expose explicit authorization metadata',()=>{
+ for(const [route,handlers] of Object.entries(maturityRoutes))for(const handler of handlers){
+  assert.equal(handler.governanceMetadata.kind,'organization',route);
+  assert.ok(handler.governanceMetadata.permission,route);
+ }
+});
+test('a stored snapshot retains the program, original responses, evidence and assessment setup',()=>{
+ const answers=[{...answer(program.criteria[0].code),explanation:'Observed',links:[{type:'WO',id:'work-1'}]}];
+ const data=archive(program,answers,'submitted','person-a',{configuration:{siteId:'site-a',target:4},assessment:{status:'submitted'}});
+ const restored=unpack({data} as unknown as Doc) as any;
+ assert.equal(restored.configuration.target,4);assert.equal(restored.assessment.status,'submitted');
+ assert.equal(restored.results[0].links[0].id,'work-1');assert.equal(restored.program.code,program.code);
+});

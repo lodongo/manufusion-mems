@@ -233,6 +233,8 @@ import {libraryAdminRoutes} from './libraryAdminRoutes';
 import { MNT_PROGRAM_KEY } from './maintenanceClassificationMaster';
 import {maintenanceClassificationRoutes} from './maintenanceClassificationMaster';
 import { haccpAssessmentRoutes } from './haccpAssessment';
+import { maturityRoutes } from './maturity';
+import { maturityMasterRoutes } from './maturityMaster';
 import { stockTakeRoutes } from './stockTake';
 import { criticalityRoutes } from './criticality';
 import { forecastingRoutes } from './forecasting';
@@ -1885,6 +1887,8 @@ export const handler = router(recordWiredRoutes({
     ...libraryAdminRoutes,
     ...maintenanceClassificationRoutes,
     ...haccpAssessmentRoutes,
+    ...maturityRoutes,
+    ...maturityMasterRoutes,
     ...stockTakeRoutes,
     ...criticalityRoutes,
     ...forecastingRoutes,

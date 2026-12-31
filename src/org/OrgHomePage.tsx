@@ -51,6 +51,7 @@ const MntTaskValidation = lazy(() => import('./MntTaskValidation'));
 const SafConfiguration = lazy(() => import('./SafConfiguration'));
 const SafetyRiskAssessments = lazy(() => import('./SafetyRiskAssessments'));
 const HaccpMaturityAssessment = lazy(() => import('./HaccpMaturityAssessment'));
+const OrganizationMaturity = lazy(() => import('./OrganizationMaturity'));
 const LotoSetup = lazy(() => import('./LotoSetup'));
 const SafAdoption = lazy(() => import('./SafSetup').then(m=>({default:m.SafAdoption})));
 const SafPermits = lazy(() => import('./SafSetup').then(m=>({default:m.SafPermits})));
@@ -123,6 +124,7 @@ const ROUTE = 'organization_home';
 const toHome = (path = '') => navigate(path ? `${ROUTE}/${path}` : ROUTE);
 
 const MODULE_LINKS: Record<string, LinkItem[]> = {
+    MAT: [{label:'Maturity programs',path:'maturity',permission:'MAT.view',Icon:ClipboardCheck,hint:'Assess site maturity and follow improvement actions'},{label:'Setup',path:'maturity/setup',permission:'MAT.configure',Icon:Settings}],
     MFG: [{label:'Materials, BOMs & routings',path:'mfg_foundation',permission:'MFG.view'}],
     PLN: PLN_SUBMODULES.map((s) => ({ label: s.label, path: s.path, anyPermission: s.anyPermission, hint: s.hint })).concat({ label: 'Production orders', path: 'production_orders', anyPermission: ['PLN.orders.view'], hint: 'From the recipe to finished stock, with its cost' }),
     HRM: [
@@ -451,6 +453,8 @@ export default function OrgHomePage({
     else if (section === 'quick') content = <QuickWorkspace mode={id} id={sub} uid={session.user.uid} />;
     else if (section === 'mail') content = <OrgMail myEmail={session.user.email} initialId={id==='read'?sub:''} />;
     else if (showActivity) content = <MyActivity />;
+    else if (section === 'module' && activeModule?.module.code === 'MAT') content = <OrganizationMaturity uid={session.user.uid}/>;
+    else if (activeMenu?.module.code === 'MAT' && section === 'maturity') content = <OrganizationMaturity tab={id} selected={sub} uid={session.user.uid}/>;
     else if (section === 'module' && activeModule && activeModule.module.code==='HRM') content = <HrEmployeePortal uid={session.user.uid} origin='HR01' selfView />;
     // Adding employees lives in HR; reachable from Administration > Users even before the HR menu is adopted.
     else if (section === 'hr' && id === 'HR02' && sub === 'new' && hasPerm(data.permissions,'HRM.employees.manage')) content = <HrAddEmployee />;
