@@ -133,14 +133,14 @@ export function RulesPage({ data, reload }: Props) {
         </Panel>
         <Panel title='Programs for one person' mark={[262, SlidersHorizontal]} note='The most that one person can have as a key person.'>
             <NumberPick label='To champion in one cost center' value={form.championPrograms} disabled={!edit} onChange={(championPrograms) => set({ championPrograms })} />
-            <NumberPick label='To answer for as assessee in one cost center' value={form.assesseePrograms} disabled={!edit} onChange={(assesseePrograms) => set({ assesseePrograms })} />
+            <NumberPick label='To answer for as program owner in one cost center' value={form.assesseePrograms} disabled={!edit} onChange={(assesseePrograms) => set({ assesseePrograms })} />
             <NumberPick label='To assess in one period, anywhere' value={form.auditPrograms} disabled={!edit} onChange={(auditPrograms) => set({ auditPrograms })} />
             <SelectField label='Length of the period' required value={form.auditPeriod} disabled={!edit} hint='The due date of an assessment decides its period.' onChange={(e) => set({ auditPeriod: e.target.value as AuditPeriod })}>{Object.entries(AUDIT_PERIODS).map(([k, name]) => <option key={k} value={k}>{name}</option>)}</SelectField>
         </Panel>
         <div className='space-y-2'>
             <SwitchRow label='One assessment at a time' hint='An assessor submits one assessment before the next is assigned.' checked={form.oneAudit} disabled={!edit} onChange={(oneAudit) => set({ oneAudit })} />
-            <SwitchRow label='A higher role can act in a lower role' hint='For example, a site coordinator can also be a champion or an assessee of that site.' checked={form.higherInLower} disabled={!edit} onChange={(higherInLower) => set({ higherInLower })} />
-            <SwitchRow label='An assessee can assess another program' hint='Never the program that they answer for.' checked={form.auditeeAudits} disabled={!edit} onChange={(auditeeAudits) => set({ auditeeAudits })} />
+            <SwitchRow label='A higher role can act in a lower role' hint='For example, a site coordinator can also be a champion or a program owner of that site.' checked={form.higherInLower} disabled={!edit} onChange={(higherInLower) => set({ higherInLower })} />
+            <SwitchRow label='A program owner can assess another program' hint='Never the program that they answer for.' checked={form.auditeeAudits} disabled={!edit} onChange={(auditeeAudits) => set({ auditeeAudits })} />
         </div>
     </Screen>;
 }
@@ -169,7 +169,7 @@ function SiteTeamSheet({ data, reload, site, role, onClose }: Props & { site: Si
     async function save() { if (tooMany(value, role, rules)) return; setBusy(true); setProblem(''); try { await post('site/save', { siteId: site.id, revision: site.revision, teams: { [role]: value } }); onClose(); reload(); } catch (e) { setProblem(messageOf(e)); setBusy(false); } }
     return <Sheet title={roleInfo(role).many} onClose={onClose} footer={<><Button variant='secondary' className='flex-1' disabled={busy} onClick={onClose}>Cancel</Button><Button className='flex-1' busy={busy} disabled={!staff.ready} onClick={() => void save()}>Save</Button></>}>
         {(problem || staff.error) && <Alert tone='error'>{problem || staff.error}</Alert>}
-        <p className='text-sm text-muted'>{role === 'site' ? 'They configure the cost centers, appoint champions, assessees and sponsors, and create the assessments of this site.' : 'They see the results of this site and are told about overdue improvement actions. They decide nothing.'}</p>
+        <p className='text-sm text-muted'>{role === 'site' ? 'They configure the cost centers, appoint champions, program owners and sponsors, and create the assessments of this site.' : 'They see the results of this site and are told about overdue improvement actions. They decide nothing.'}</p>
         <TeamPick role={role} rules={rules} value={value} staff={staff} names={data.names} onChange={setValue} />
     </Sheet>;
 }
@@ -181,7 +181,7 @@ export function SitePeoplePage({ data, reload, site }: Props & { site: Site }) {
         {!rules && <Alert tone='info'>The organization coordinator sets the people rules first.</Alert>}
         {list.length > 0 && <Hero mark={PEOPLE_MARK} title='People and backups complete' part={complete} whole={list.length} unit='cost centers' />}
         <Panel title='People of the site' mark={SITE_MARK}><div className='divide-y divide-line'>{SITE_ROLES.map((role) => <TeamView key={role} of={{ role, id: site.id, team: site.teams[role], place: site.name }} data={data} may={mayHand(data, site, role)} reload={reload} onHandover={setHand} onChange={rules && (role === 'site' ? data.me.coordinator : site.canConfigure) ? () => setAppoint(role) : undefined} />)}</div></Panel>
-        <Panel title='People of the cost centers' note='Each program there has its own champions and assessees.'>
+        <Panel title='People of the cost centers' note='Each program there has its own champions and program owners.'>
             {list.length ? <ul className='divide-y divide-line'>{list.map((s) => { const n = count(sectionTeams(s), rules), part = n.key + n.backup, whole = n.keyNeed + n.backupNeed; return <OpenRow key={s.id} mark={typeMark(s.type)} tick={edit && list.length > 1 ? <Tick label={`Select ${placeName(s)}`} checked={picked.includes(s.id)} onChange={(v) => setPicked((l) => (v ? [...l, s.id] : l.filter((x) => x !== s.id)))} /> : undefined} title={placeName(s)} detail={`${s.department ? s.department + ' · ' : ''}${part} of ${whole} places filled · ${percent(part, whole)}%`} right={<Filled n={n} />} onClick={() => go('section_people', s.id)} />; })}</ul> : <EmptyState title='No cost center is assessed yet'>They appear here once they are configured under Cost centers.</EmptyState>}
         </Panel>
         {copy && rules && <CopyPeopleSheet data={data} reload={reload} site={site} chosen={picked} onClose={() => setCopy(false)} onDone={(n) => { setCopy(false); setPicked([]); setNotice(`People appointed in ${n} ${n === 1 ? 'cost center' : 'cost centers'}.`); }} />}

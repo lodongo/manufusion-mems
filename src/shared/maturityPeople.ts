@@ -11,7 +11,7 @@ export const TEAM_ROLES: Array<{ role: TeamRole; one: string; many: string; by: 
     { role: 'site', one: 'Site coordinator', many: 'Site coordinators', by: 'coordinator', per: 'site' },
     { role: 'sponsor', one: 'Program sponsor', many: 'Program sponsors', by: 'site', per: 'site' },
     { role: 'champion', one: 'Champion', many: 'Champions', by: 'site', per: 'program in a cost center' },
-    { role: 'assessee', one: 'Assessee', many: 'Assessees', by: 'site', per: 'program in a cost center' },
+    { role: 'assessee', one: 'Program owner', many: 'Program owners', by: 'site', per: 'program in a cost center' },
     { role: 'assessor', one: 'Assessor', many: 'Assessors', by: 'coordinator', per: 'assessment' },
     { role: 'moderator', one: 'Moderator', many: 'Moderators', by: 'coordinator', per: 'assessment' },
 ];
@@ -112,7 +112,7 @@ export function issuesOf(posts: Post[], rules: PeopleRules): Issue[] {
             if (LOWER[a.role]?.includes(b.role as TeamRole) && !rules.higherInLower && (a.role === 'coordinator' || (a.role === 'champion' ? section : site)))
                 put(uid, `higher|${a.role}|${b.role}|${b.sectionId || b.siteId}`, 1, [b], `is ${ROLE_WORD(a.role)} and cannot also be ${ROLE_WORD(b.role)}${where}. The rules do not let a higher role act in a lower one.`);
             if (b.role === 'assessor' && a.role === 'assessee' && (!rules.auditeeAudits || a.code === b.code))
-                put(uid, `auditee|${b.runId}`, 1, [b], rules.auditeeAudits ? `answers for the same program, so cannot assess it${where}.` : `is an assessee, so cannot be assessor${where}. The rules do not allow both.`);
+                put(uid, `auditee|${b.runId}`, 1, [b], rules.auditeeAudits ? `answers for the same program, so cannot assess it${where}.` : `is a program owner, so cannot be assessor${where}. The rules do not allow both.`);
             if (section && ((b.role === 'assessor' && a.role === 'champion' && a.code === b.code) || (b.role === 'moderator' && ['champion', 'assessee'].includes(a.role))))
                 put(uid, `independent|${b.role}|${b.runId}`, 1, [b], `is ${ROLE_WORD(a.role)} there, so cannot be ${ROLE_WORD(b.role)}${where}.`);
             if (a.role === 'assessor' && b.role === 'moderator' && a.runId === b.runId)

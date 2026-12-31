@@ -4,7 +4,8 @@ import {readFileSync} from 'node:fs';
 import {programForSection,scoredResults,maturityScore,nextMaturityDate,parseMaturityCatalog,validateMaturitySubmission,type MaturityResult} from './maturityCore';
 import {bypass,overrideActiveFor} from './testModeCore';
 import {canAt} from './access';
-import {archive,unpack,independent,maturityRoutes,previousCriterionAttachmentIds,mergeResults,dateAfter} from './maturity';
+import {archive,unpack,independent,maturityRoutes,previousCriterionAttachmentIds,mergeResults} from './maturity';
+import {dateAfter} from '../src/shared/maturityPlan';
 import type {OrgContext} from './guards';
 import type {Doc} from './core';
 

@@ -9,6 +9,7 @@ import { isHit, resolveRecord, type RecordCard } from '../lib/recordRefs';
 import { navigate } from '../lib/route';
 import { RUN_STATUS, type RunStatus, type SectionType } from '../shared/maturity';
 import type { Issue, PeopleRules, Team } from '../shared/maturityPeople';
+import type { Calendar, Kpi } from '../shared/maturityPlan';
 import { REF_FILL, REF_INK, scoreFill, scoreInk } from '../shared/score';
 
 // Shared pieces of the Organization Maturity screens: types, wording, status, score colours and evidence.
@@ -19,8 +20,8 @@ export type Attachment = { id: string; name: string };
 export type Program = { code: string; name: string; contentStatus: string; enabled: boolean; origin?: 'master' | 'adapted' | 'own'; criterionCount: number; sharedCount?: number; typeCounts?: Record<string, number>; themes: Row[]; stages: Row[] };
 /** A cost center of the site, under the name and code that the organization uses. */
 export type Section = { id: string; name: string; code: string; department: string; takeOver: { name: string; type: string; assessees: string[]; programs: Record<string, Row> } | null; siteId: string; siteName: string; configured: boolean; included: boolean; type: string; programs: Record<string, Row>; revision: string };
-export type Site = { id: string; name: string; path: string; teams: { site: Team; sponsor: Team }; revision: string; canConfigure: boolean; whole: boolean; sections: Section[] };
-export type Dashboard = { today: string; testMode: boolean; me: { uid: string; coordinator: boolean; superAdmin: boolean }; names: Record<string, string>; coordinators: string[]; earlierCoordinators: string[]; rules: PeopleRules | null; issues: Issue[]; settingsRevision: string; sectionTypes: SectionType[]; programs: Program[]; catalogStatus: string; sites: Site[]; runs: Row[]; actions: Row[]; reports: Row[]; legacy: Record<'assessments' | 'configurations' | 'actions' | 'files', number> | null };
+export type Site = { id: string; name: string; path: string; teams: { site: Team; sponsor: Team }; revision: string; canConfigure: boolean; whole: boolean; calendar: Calendar | null; own: boolean; kpis: Record<string, Kpi>; upper: Row[]; sections: Section[] };
+export type Dashboard = { today: string; now: string; zone: string; calendar: Calendar | null; siteCalendars: boolean; kpis: Record<string, Kpi>; requests: Row[]; testMode: boolean; me: { uid: string; coordinator: boolean; superAdmin: boolean }; names: Record<string, string>; coordinators: string[]; earlierCoordinators: string[]; rules: PeopleRules | null; issues: Issue[]; settingsRevision: string; sectionTypes: SectionType[]; programs: Program[]; catalogStatus: string; sites: Site[]; runs: Row[]; actions: Row[]; reports: Row[]; legacy: Record<'assessments' | 'configurations' | 'actions' | 'files', number> | null };
 
 export const API = '/api/org/maturity/';
 export const post = <T,>(action: string, body: Row = {}) => callBackend<T>(API + action, body);
@@ -83,7 +84,8 @@ export const isLate = (date: unknown, open: boolean) => open && !!date && String
 /** Each status has its own colour: created blue, active green, under review amber, archived grey. Red is only for overdue. */
 const RUN_TONE: Record<RunStatus, Tone> = { created: 'info', active: 'brand', under_review: 'warn', archived: 'muted' };
 export const runState = (run: Row): { label: string; tone: Tone } => ({ label: RUN_STATUS[run.status as RunStatus] ?? words(run.status), tone: RUN_TONE[run.status as RunStatus] ?? 'muted' });
-export const runLate = (run: Row) => isLate(run.scheduledDate, run.status !== 'archived');
+/** An assessment is late after its due date; once it is under review, after the last day of the review. */
+export const runLate = (run: Row) => isLate((run.status === 'under_review' && run.closesOn) || run.scheduledDate, run.status !== 'archived');
 export const actionState = (a: Row): { label: string; tone: Tone } => (a.status === 'closed' ? { label: 'Closed', tone: 'brand' } : a.status === 'verification' ? { label: 'To verify', tone: 'warn' } : a.verificationNote ? { label: 'Returned', tone: 'danger' } : { label: 'Open', tone: 'muted' });
 const PILL: Record<Tone, number | null> = { brand: 100, warn: 50, danger: 0, muted: null, info: null };
 /** Status label in the colours of the scores, mixed with the ink of the theme so that yellow stays readable on a light page. */

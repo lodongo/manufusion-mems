@@ -33,11 +33,14 @@ const ctx=async(uid,body,testMode=false)=>{const me=snapshot('users/'+uid),role=
 const call=async(name,uid,body={},testMode=false)=>{const route=maturityRoutes['POST /api/org/maturity/'+name][0],c=await ctx(uid,body,testMode),need=GATES[name];if(!need)throw new Error('No gate for '+name);if(c.role!=='org_super_admin'&&!c.permissions.includes(need))throw new Error('No permission '+need);return route(c);};
 const today=new Date(Date.now()+0).toISOString().slice(0,10);
 const section=async(uid,id)=>(await call('dashboard',uid)).sites.flatMap(s=>s.sections).find(x=>x.id===id);
-const saveSection=async(uid,id,extra={})=>call('section/save',uid,{sectionId:id,revision:(await section(uid,id))?.revision??'',type:'MFG',included:true,programs:[{code,frequency:'monthly',firstDate:today,target:3}],...extra});
+const saveSection=async(uid,id,extra={})=>call('section/save',uid,{sectionId:id,revision:(await section(uid,id))?.revision??'',type:'MFG',included:true,programs:[{code}],...extra});
 const team=(keys,backups=[])=>({keys:[keys].flat().filter(Boolean),backups:[backups].flat().filter(Boolean)});
 const appoint=async(uid,id,assessee='assessee',champion='champ',extra={},program=code)=>call('section/people',uid,{sectionId:id,revision:(await section(uid,id))?.revision??'',teams:{[program]:{champion:team(champion,extra.champion),assessee:team(assessee,extra.assessee)}}});
 const assign=(id,assessor,moderator,backups={})=>({id,teams:{assessor:team(assessor,backups.assessor),moderator:team(moderator,backups.moderator)}});
 const setRules=async(change={})=>call('rules/save','org',{revision:(await call('dashboard','org')).settingsRevision,rules:{...DEFAULT_RULES,...change}});
+const saveCalendar=async(uid,change={},siteCalendars=false)=>call('calendar/save',uid,{revision:(await call('dashboard','org')).settingsRevision,siteCalendars,calendar:{startDate:today,time:'17:00',opens:14,closes:7,programs:{[code]:'monthly'},...change}});
+/** Brings a prepared assessment to its due date. */
+const arrive=id=>{const d=snapshot(`${root}/maturity_runs/${id}`).data;seed(`${root}/maturity_runs/${id}`,{...d,scheduledDate:today,opensOn:today});};
 const saveSite=async(uid,teams)=>call('site/save',uid,{siteId:'SITEA',revision:(await call('dashboard',uid)).sites.find(s=>s.id==='SITEA').revision,teams});
 
 test('site, sections, appointments and one complete assessment',async()=>{
@@ -69,6 +72,9 @@ test('site, sections, appointments and one complete assessment',async()=>{
  // Managers see their site and can change nothing.
  assert.equal((await call('dashboard','manager')).sites[0].id,'SITEA');await assert.rejects(()=>saveSection('manager','PROD'),/No permission/);
 
+ // No assessment without the calendar; its start date is the first due date.
+ await assert.rejects(()=>call('create','site',{sectionId:'PROD',programCode:code,source:'new'}),/calendar first/i);
+ await assert.rejects(()=>saveCalendar('site'),/No permission/);await assert.rejects(()=>saveCalendar('org',{time:'25:00'}),/Check the start date/);await saveCalendar('org');
  await assert.rejects(()=>call('create','site',{sectionId:'PROD',programCode:code,source:'last',dueDate:today}),/no archived/i);
  const {id}=await call('create','site',{sectionId:'PROD',programCode:code,source:'new',dueDate:today});
  assert.equal(snapshot(`${root}/maturity_runs/${id}`).data.status,'created');
@@ -77,18 +83,18 @@ test('site, sections, appointments and one complete assessment',async()=>{
  // Configuring and appointing are separate: neither one changes what the other saved.
  await assert.rejects(()=>call('start','site',{id}),/champion/i);await assert.rejects(()=>appoint('manager','PROD'),/No permission/);
  await appoint('site','PROD');assert.equal((await section('site','PROD')).type,'MFG');
- await saveSection('site','PROD',{programs:[{code,frequency:'monthly',firstDate:today,target:4}]});
- const kept=await section('site','PROD');assert.deepEqual(kept.programs[code].teams.assessee.keys,['assessee']);assert.deepEqual(kept.programs[code].teams.champion.keys,['champ']);assert.equal(kept.programs[code].target,4);
+ await saveSection('site','PROD',{programs:[{code}]});
+ const kept=await section('site','PROD');assert.deepEqual(kept.programs[code].teams.assessee.keys,['assessee']);assert.deepEqual(kept.programs[code].teams.champion.keys,['champ']);assert.equal(kept.programs[code].target,2);assert.ok(kept.programs[code].nextDate>today,"the date after the prepared one");
  await assert.rejects(()=>answer('assessee','assessee',id,program.criteria[0].code),/not open/i);
  // It becomes active with a champion and an assessee; no assessor is needed yet.
  await call('start','site',{id});
  await assert.rejects(()=>appoint('site','PROD',''),/keeps a champion/i);
  for(const c of program.criteria)await answer('assessee','assessee',id,c.code);
  assert.equal((await call('assessment','assessee',{id})).score.completed,0,'an answer of the section is not a score');
- await assert.rejects(()=>answer('champ','assessee',id,program.criteria[0].code),/assessee/i);
+ await assert.rejects(()=>answer('champ','assessee',id,program.criteria[0].code),/program owner/i);
  await assert.rejects(()=>call('assign','site',assign(id,'assessor','moderator')),/No permission/);
  await assert.rejects(()=>call('assign','org',assign(id,'assessor','assessor')),/two different/i);
- await assert.rejects(()=>call('assign','org',assign(id,'assessee','moderator')),/cannot be an assessee/i);
+ await assert.rejects(()=>call('assign','org',assign(id,'assessee','moderator')),/cannot be a program owner/i);
  await assert.rejects(()=>call('assessment','assessor',{id}),/No permission/);
  await call('assign','org',assign(id,'assessor','moderator'));
  for(const c of program.criteria)await answer('assessor','assessor',id,c.code,{score:3});
@@ -109,7 +115,9 @@ test('site, sections, appointments and one complete assessment',async()=>{
  const department=(await call('dashboard','org')).reports.find(r=>r.nodeId==='D1'&&r.programCode===code);assert.equal(department.score,3.2);assert.equal(department.sectionCount,1);
 
  // From the last assessment: copied answers must be confirmed, and evidence is now needed.
- const next=await call('create','site',{sectionId:'PROD',programCode:code,source:'last',dueDate:today});await call('start','site',{id:next.id});
+ const next=await call('create','site',{sectionId:'PROD',programCode:code,source:'last',dueDate:today});
+ // The calendar gives the next date and the KPI the next target: a step of 0.3 above 3.2. It starts only once it opens.
+ const planned=snapshot(`${root}/maturity_runs/${next.id}`).data;assert.ok(planned.scheduledDate>today);assert.equal(planned.target,3.5);await assert.rejects(()=>call('start','site',{id:next.id}),/opens on/);arrive(next.id);await call('start','site',{id:next.id});
  const copy=await call('assessment','assessee',{id:next.id});assert.equal(copy.results[0].copied,true);assert.equal(copy.results.find(r=>r.criterionCode===program.criteria[0].code).self.score,4);assert.equal(copy.score.completed,0);
  await call('assign','org',assign(next.id,'assessor','moderator'));
  await assert.rejects(()=>call('submit','assessor',{id:next.id}),/each criterion/i);
@@ -163,7 +171,7 @@ test('test mode lets the super admin take every role, and records it',async()=>{
 });
 
 test('the people rules hold for every appointment, and what was there before them stays',async()=>{
- const other='MAT-PRG-AC',both=[code,other].map(x=>({code:x,frequency:'monthly',firstDate:today,target:3}));await call('adopt','org',{programCode:other,enabled:true});await saveSection('site','BUY',{type:'PRC',programs:both});
+ const other='MAT-PRG-AC',both=[code,other].map(x=>({code:x}));await call('adopt','org',{programCode:other,enabled:true});await saveSection('site','BUY',{type:'PRC',programs:both});
  // Numbers: one key person and one backup, one program for each person in a cost center, unless the rules say more.
  await assert.rejects(()=>appoint('site','BUY',['assessee','assessee2']),/allow 1 for each/i);await assert.rejects(()=>appoint('site','BUY','assessee','champ',{champion:'champ'}),/own backup/i);
  await appoint('site','BUY','assessee','champ',{champion:'champ2'});
@@ -183,7 +191,7 @@ test('an assessor keeps to the programs of the period, to one at a time, and to 
  await setRules({oneAudit:false});await call('assign','org',assign(one,'assessor','moderator'));await assert.rejects(()=>call('assign','org',assign(two,'assessor','moderator')),/assesses 2 programs in \d{4} Q\d/);
  // Every program of the period counts, a closed one too; the same program elsewhere does not.
  await setRules({oneAudit:false,auditPrograms:2});await assert.rejects(()=>call('assign','org',assign(two,'assessee','moderator')),/do not allow both/i);
- await setRules({oneAudit:false,auditeeAudits:true});await call('assign','org',assign(two,'assessee','moderator'));await assert.rejects(()=>call('assign','org',assign(one,'assessee','moderator')),/cannot be an assessee/i);
+ await setRules({oneAudit:false,auditeeAudits:true});await call('assign','org',assign(two,'assessee','moderator'));await assert.rejects(()=>call('assign','org',assign(one,'assessee','moderator')),/cannot be a program owner/i);
  await setRules({oneAudit:false,auditPrograms:2});await call('assign','org',assign(two,'assessor','moderator',{assessor:'outsider'}));
 });
 
@@ -199,4 +207,17 @@ test('a backup acts only during a handover, and then in place of the key person'
  await call('handover/save','assessor',over({startsOn:later}));await score('assessor');await assert.rejects(()=>score('outsider'),/No permission|assigned assessor|right here/i);
  // The same for a program of a cost center, arranged by the site coordinator.
  await call('handover/save','site',{role:'assessee',id:'BUY',programCode:'MAT-PRG-AC',from:'assessee2',to:'outsider',startsOn:today,endsOn:today,reason:'Training'}).catch(e=>assert.match(e.message,/one of the backups/i));
+});
+
+test('a site gets its own timing or KPI only when someone else approves it',async()=>{
+ const state=async()=>(await call('dashboard','org')).sites.find(s=>s.id==='SITEA'),timing={startDate:'2030-02-01',time:'09:00',opens:5,closes:5,programs:{[code]:'yearly'}},ask=(body)=>call('request/save','site',{siteId:'SITEA',reason:'Shutdown in January',...body});
+ await assert.rejects(()=>ask({kind:'calendar',proposal:timing}),/same for all sites/i);await saveCalendar('org',{},true);await assert.rejects(()=>ask({kind:'calendar',proposal:timing,reason:''}),/Reason/);await assert.rejects(()=>ask({kind:'calendar',proposal:{...timing,opens:99}}),/Check the start date/);
+ const {id}=await ask({kind:'calendar',proposal:timing});await assert.rejects(()=>ask({kind:'calendar',proposal:timing}),/already waiting/i);assert.equal((await state()).own,false);
+ await assert.rejects(()=>call('request/decide','site',{id,decision:'approve'}),/No permission/);await call('request/decide','org',{id,decision:'approve'});assert.equal((await state()).own,true);assert.equal((await state()).calendar.startDate,'2030-02-01');
+ // Turning site timing off brings everyone back to the one calendar.
+ await saveCalendar('org');assert.equal((await state()).own,false);
+ const kpi={first:1.5,step:0.5,goal:5},{id:k}=await ask({kind:'kpi',sectionId:'PROD',programCode:code,proposal:kpi});await assert.rejects(()=>call('request/decide','org',{id:k,decision:'return'}),/Note/);await call('request/decide','org',{id:k,decision:'approve'});
+ const prod=(await section('org','PROD')).programs[code];assert.equal(prod.kpi.source,'section');assert.equal(prod.target,3.7);assert.equal((await section('org','BUY')).programs[code].kpi.source,'standard');
+ const {id:w}=await ask({kind:'kpi',programCode:code,proposal:kpi});await call('request/withdraw','site',{id:w});await assert.rejects(()=>call('request/decide','org',{id:w,decision:'approve'}),/already decided/);
+ await call('kpi/save','org',{revision:(await call('dashboard','org')).settingsRevision,kpis:{[code]:{first:2,step:0.2,goal:4}}});assert.equal((await section('org','BUY')).programs[code].kpi.source,'organization');
 });
