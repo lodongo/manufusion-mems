@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { messageOf } from '../components/screen';
 import { forget, keep, kept, noSignal } from '../lib/outbox';
+import { waitingOf } from '../shared/maturityTeam';
 import type { Upload } from './fileTools';
 import { post, type Row } from './maturityUi';
 
@@ -9,7 +10,7 @@ import { post, type Row } from './maturityUi';
 
 /** What a person sets on one criterion. */
 export type Answer = { status: string; score: number | null; naReason: string; reason: string; attachments: Array<{ id: string; name: string }>; links: Array<{ type: string; id: string }>; marks: Record<string, { verdict: string; comment: string }>; metric: string; checks: string[] };
-type Op = { key: string; code: string; as: 'assessee' | 'assessor'; set?: Answer; note?: string; photo?: Upload; v?: number };
+type Op = { key: string; code: string; as: 'assessee' | 'team' | 'assessor'; set?: Answer; note?: string; photo?: Upload; v?: number };
 export type Waiting = { code: string; photo?: Upload; note?: string; key: string };
 export type Conflict = { code: string; op: Op };
 
@@ -37,7 +38,7 @@ export function useMaturitySync<T extends { results: Row[] }>(id: string, uid: s
                         queue([...rest(), { key: newKey(), code: op.code, as: op.as, set: { ...now, attachments: [...now.attachments, file] } }]); continue;
                     }
                     const saved = l.data?.results.find((r) => r.criterionCode === op.code), set = op.set ?? viewOf(saved, [], op.code, op.as);
-                    const r = await post<{ v: number; result: Row; rev?: string }>('result', { id, as: op.as, criterionCode: op.code, ...set, attachments: undefined, attachmentIds: set.attachments.map((a) => a.id), note: op.note ?? '', v: op.v ?? saved?.v ?? 0, key: op.key });
+                    const r = await post<{ v: number; result: Row; rev?: string }>(op.as === 'team' ? 'team/propose' : 'result', { id, as: op.as, criterionCode: op.code, ...set, attachments: undefined, attachmentIds: set.attachments.map((a) => a.id), note: op.note ?? '', v: op.v ?? saved?.v ?? 0, key: op.key });
                     replace(r.result, r.rev); queue(rest()); setOffline(false);
                 } catch (e) {
                     if (noSignal(e)) { setOffline(true); break; }
@@ -67,7 +68,7 @@ const newKey = () => `${Date.now().toString(36)}-${Math.random().toString(36).sl
 /** What a person sees on a criterion now: the saved answer with what is still waiting to be sent. */
 function viewOf(saved: Row | undefined, ops: Op[], code: string, as: Op['as']): Answer {
     for (let i = ops.length - 1; i >= 0; i--) { const s = ops[i].code === code && ops[i].as === as && ops[i].set; if (s) return s; }
-    const own = as === 'assessor' ? saved : saved?.copied ? undefined : saved?.self; return { status: own?.status ?? '', score: own?.score ?? null, naReason: own?.naReason ?? '', reason: own?.reason ?? '', attachments: saved?.attachments ?? [], links: saved?.links ?? [], marks: saved?.marks ?? {}, metric: saved?.metric && !saved.metric.auto ? saved.metric.key : '', checks: saved?.checks ?? [] };
+    const own = as === 'assessor' ? saved : saved?.copied ? undefined : saved?.self, p = as === 'team' ? waitingOf(saved) : null; if (p) return { status: p.status, score: p.score, naReason: p.naReason, reason: p.reason, attachments: p.attachments, links: p.links, marks: saved?.marks ?? {}, metric: '', checks: p.checks }; return { status: own?.status ?? '', score: own?.score ?? null, naReason: own?.naReason ?? '', reason: own?.reason ?? '', attachments: saved?.attachments ?? [], links: saved?.links ?? [], marks: saved?.marks ?? {}, metric: saved?.metric && !saved.metric.auto ? saved.metric.key : '', checks: saved?.checks ?? [] };
 }
 /** Listens for changes while the page is open and in front. The server answers as soon as something changed. */
 export function livePulse(ask: () => Row, hear: (r: { rev: string; people: Array<{ uid: string; name: string; criterion: string }> }) => void) {

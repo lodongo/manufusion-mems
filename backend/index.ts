@@ -235,6 +235,7 @@ import {maintenanceClassificationRoutes} from './maintenanceClassificationMaster
 import { haccpAssessmentRoutes } from './haccpAssessment';
 import { maturityRoutes } from './maturity';
 import { maturityMoreRoutes } from './maturityMore';
+import { maturityTeamRoutes } from './maturityTeam';
 import { siteContentRoutes } from './siteContent';
 import { maturityLeverRoutes } from './maturityLevers';
 import { maturityMasterRoutes } from './maturityMaster';
@@ -1895,6 +1896,7 @@ export const handler = router(recordWiredRoutes({
     ...maturityMoreRoutes,
     ...maturityLeverRoutes,
     ...siteContentRoutes,
+    ...maturityTeamRoutes,
     ...maturityMasterRoutes,
     ...moduleDocRoutes,
     ...stockTakeRoutes,

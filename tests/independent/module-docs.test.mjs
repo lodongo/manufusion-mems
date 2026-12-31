@@ -8,7 +8,7 @@ const { moduleDocRoutes } = await import('../../backend/moduleDocs.ts');
 const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 
 test('every server step and every page of Organization Maturity is documented', () => {
-    const steps = [...(read('backend/maturity.ts') + read('backend/maturityMore.ts') + read('backend/maturityLevers.ts')).matchAll(/'POST \/api\/org\/maturity\/([^']+)'/g)].map((m) => m[1]), covered = new Set(MATURITY_GUIDE.articles.flatMap((a) => a.covers ?? []));
+    const steps = [...(read('backend/maturity.ts') + read('backend/maturityMore.ts') + read('backend/maturityLevers.ts') + read('backend/maturityTeam.ts')).matchAll(/'POST \/api\/org\/maturity\/([^']+)'/g)].map((m) => m[1]), covered = new Set(MATURITY_GUIDE.articles.flatMap((a) => a.covers ?? []));
     assert.deepEqual(steps.filter((s) => !covered.has(s)), [], 'steps without an article'); assert.deepEqual([...covered].filter((s) => !steps.includes(s)), [], 'articles about steps that are gone');
     const pages = [...read('src/org/OrganizationMaturity.tsx').match(/const NAV = \[[\s\S]*?\];/)[0].matchAll(/key: '([^']+)'/g)].map((m) => m[1]).filter((k) => k !== 'documentation'), linked = new Set(MATURITY_GUIDE.articles.flatMap((a) => a.links ?? []).map((l) => l.path.split('/')[2]));
     assert.deepEqual(pages.filter((k) => !linked.has(k)), [], 'pages without a link');

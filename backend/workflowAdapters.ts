@@ -1348,7 +1348,7 @@ const maturityRuns: Adapter = {
     key: 'mat.assessment', ...MAT_LINK, label: 'Maturity assessment',
     collection: (org) => `${root(org)}/maturity_runs`, statuses: ['created', 'active', 'under_review'],
     // Saving one criterion is left to the sweep, so answering and scoring stay fast.
-    routes: /^org\.maturity\.(create|start|delete|assign|lock|submit|review|owner\.week|calendar\.save|section\.save|section\.appoint|site\.save|coordinators\.save|rules\.save|handover\.save|handover\.end)$/,
+    routes: /^org\.maturity\.(team\.(propose|decide|confirm_all)|create|start|delete|assign|lock|submit|review|owner\.week|calendar\.save|section\.save|section\.appoint|site\.save|coordinators\.save|rules\.save|handover\.save|handover\.end)$/,
     link: 'maturity/assessments', linkLabel: 'Organization Maturity › Assessments',
     ref: (id, d) => `${str(d.programName)} · ${str(d.sectionName)}`, title: (id, d) => `${str(d.programName)}: ${str(d.sectionName)}, ${str(d.siteName)}`,
     stage: async (env, id, d) => (await maturityRuns.stages!(env, id, d))[0] ?? null,
@@ -1364,6 +1364,7 @@ const maturityRuns: Adapter = {
         const section = o((await getDoc(`${root(env.orgId)}/maturity_sections/${str(d.sectionId)}`))?.data);
         // Nobody appointed: the next one above does it.
         const chain = () => matOwners(env, section, str(d.programCode), str(d.siteId));
+        if (!str(d.lockedAt) && Number(d.teamWaits) > 0) out.push(stage('team', 'Confirm what your team proposes', async () => env.uids(...await chain()), extra));
         if (!str(d.lockedAt)) out.push(stage('answer', 'Answer the criteria, add the proof and submit', async () => env.uids(...await chain()), extra));
         if ((due || str(d.lockedAt)) && (!assessors.length || !moderators.length)) out.push(assign());
         if (assessors.length && str(d.lockedAt)) out.push(returned ? stage(`returned|${returned}`, 'Correct the returned scores and submit them again', only(env, ...assessors), { ...extra, details: [...extra.details!, { label: 'Reason', value: str(d.reviewNote) }] }) : stage(`score|${assessors.join('+')}`, 'Finish the scores and submit them', only(env, ...assessors), extra));
@@ -1471,8 +1472,31 @@ const maturityAgreements: Adapter = {
     },
 };
 
+/** A program owner asks a colleague to join the team; the person accepts or declines. */
+const maturityTeams: Adapter = {
+    key: 'mat.team', ...MAT_LINK, label: 'Maturity team',
+    collection: (org) => `${root(org)}/maturity_team`, statuses: ['asked'],
+    routes: /^org\.maturity\.(team\.|section\.)/,
+    link: 'maturity/my', linkLabel: 'Organization Maturity › My maturity',
+    ref: (id, d) => `${str(d.programName)} · ${str(d.sectionName)}`, title: (id, d) => `Team for ${str(d.programName)}, ${str(d.sectionName)}, ${str(d.siteName)}`,
+    stage: async (env, id, d) => stage(`answer|${str(d.at)}`, 'Accept or decline the request to join the team', only(env, str(d.uid)), { owner: str(d.by), details: [{ label: 'Program', value: str(d.programName) }, { label: 'Cost center', value: str(d.sectionName) }, ...(str(d.duty) ? [{ label: 'Your duty', value: str(d.duty) }] : [])] }),
+};
+/** A question on one criterion waits for the person who was asked, and the answer waits for the program owner. */
+const maturityConsults: Adapter = {
+    key: 'mat.consult', ...MAT_LINK, label: 'Maturity advice',
+    collection: (org) => `${root(org)}/maturity_consults`, statuses: ['open', 'answered'],
+    routes: /^org\.maturity\.(consult\.|review$|section\.appoint$|handover\.)/,
+    link: 'maturity/assessments', linkLabel: 'Organization Maturity › Assessments',
+    ref: (id, d) => str(d.criterionCode) || id, title: (id, d) => `Advice on "${str(d.criterionTitle)}", ${str(d.programName)}, ${str(d.sectionName)}`,
+    stage: async (env, id, d) => {
+        const last = (Array.isArray(d.messages) ? d.messages.map(o) : []).at(-1) ?? {}, extra: Partial<Stage> = { link: `maturity/consult/${id}`, owner: str(d.by), details: [{ label: 'Criterion', value: str(d.criterionTitle) }, { label: str(d.status) === 'open' ? 'Question' : 'Answer', value: [({ approve: 'Approves.', disapprove: 'Disapproves.', comment: '' } as Record<string, string>)[str(last.verdict)] ?? '', str(last.text)].filter(Boolean).join(' ') }, ...(str(d.status) === 'open' ? [{ label: 'Answer by', value: str(d.dueDate) }] : [])] };
+        if (str(d.status) === 'open') return stage(`reply|${str(last.at)}`, 'Give your advice: approve, disapprove or comment', only(env, str(d.to)), extra);
+        const section = o((await getDoc(`${root(env.orgId)}/maturity_sections/${str(d.sectionId)}`))?.data); return stage(`decide|${str(last.at)}`, 'Make the advice an action, ask again or close it', async () => env.uids(...await matOwners(env, section, str(d.programCode), str(d.siteId))), extra);
+    },
+};
+
 export const ADAPTERS: Adapter[] = [
-    maturitySuggestions, maturityAssurance, maturityAgreements,
+    maturityTeams, maturityConsults, maturitySuggestions, maturityAssurance, maturityAgreements,
     requirements, requirementAccounts, requirementMaterials, orders, requisitions, vendors, screenings, supplierAccess, conduct, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, serviceTerms, serviceJobs, serviceHours, renewals, invited, supplierEvaluations,
     apDoc('fin.ap_invoice', 'ap_invoices', 'Supplier invoice', 'FIN.ap.approve'),
     apDoc('fin.ap_payment', 'ap_payments', 'Supplier payment', 'FIN.ap.payapprove'),
