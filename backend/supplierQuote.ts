@@ -2,7 +2,8 @@ import { laborAsk, laborQuote } from './prjWork';
 import { takeLock } from './recordLock';
 import { portalLinkLives } from './supplierPortal';
 import { briefOf, fewGate, scoreOffers, supplierSide, supplierTask } from './sourcing';
-import { PAST, readAnswers, type Brief } from '../src/shared/scopeRfp';
+import { PAST, readAnswers } from '../src/shared/scopeRfp';
+import { itemRef } from '../src/shared/rfpCodes';
 import { isTest, mailSubject, mailTo, solo } from './testRecords';
 import { CONDUCT } from '../src/shared/supplierConduct';
 import { conductPath, signCode, signedNow } from './supplierConduct';
@@ -197,7 +198,7 @@ export const supplierQuoteRoutes = {
                 currencies: rates.list.length ? rates.list : [{ code: str(x.org.data.currencyCode), name: '' }], currency: str(x.vendor.data.currencyCode) || str(x.org.data.currencyCode), validityDays: await validityAsked(x.orgId),
                 paymentTerms: terms.map((t) => ({ code: t.code, label: t.label })), incoterms: incoterms.map((t) => ({ code: t.code, label: t.label })), chargeTypes: CHARGE_TYPES, maxFiles: MAX_FILES,
                 documents: [...objs(d.documents), ...objs(d.drawings)].map((x) => ({ id: str(x.id), name: str(x.name) })),
-                scope: isObj(o(d.rfp).brief) ? { ...supplierSide(d, x.vendorId), brief: { weights: o(o(d.rfp).brief).weights, passMark: o(o(d.rfp).brief).passMark, questions: objs(o(o(d.rfp).brief).questions).filter((q) => str(q.id) !== PAST) }, items: objs(o(d.rfp).asks).map((a) => ({ key: str(a.key), name: str(a.name), attributes: objs(a.attributes) })) } : null,
+                scope: isObj(o(d.rfp).brief) ? { ...supplierSide(d, x.vendorId), brief: { weights: o(o(d.rfp).brief).weights, passMark: o(o(d.rfp).brief).passMark, questions: briefOf(d)!.questions.filter((q) => q.id !== PAST) }, items: objs(o(d.rfp).asks).map((a) => ({ key: str(a.key), ref: itemRef({ key: str(a.key), type: str(a.type) }), name: str(a.name), attributes: objs(a.attributes) })) } : null,
                 messages: forSupplier(await messagesOf(x.orgId, x.caseId), x.vendorId), questionsUntil: new Date((Date.parse(str(review.closingAt)) || 0) - (Number(o(d.rfp).questionDays) || 0) * 86_400_000).toISOString(),
                 documentNeeded: (await getAuthority(x.orgId, await entityOfLines(x.orgId, objs(d.lines)))).sourcing[0]?.document === true,
                 rfp: objs(o(d.rfp).criteria).length ? { criteria: objs(o(d.rfp).criteria).map((c) => ({ code: str(c.code), label: str(c.label), weight: Number(c.weight) || 0 })), techWeight: Number(o(d.rfp).techWeight) || 0, passMark: Number(o(d.rfp).passMark) || 0, technical: await technicalOf(x) } : null,
@@ -269,7 +270,7 @@ export const supplierQuoteRoutes = {
                 if (criteria.length) {
                     const t = o(body.technical), old = boxT ? (JSON.parse(unseal(key!, boxT.data, `${x.caseId}|technical|${x.vendorId}`)) as Obj) : {}, answers: Obj = {};
                     if (t.noPrices !== true) throw new HttpError(400, 'Confirm that the technical part mentions no price.');
-                    const brief = isObj(o(d.rfp).brief) ? (o(d.rfp).brief as unknown as Brief) : null, kept = new Set((Array.isArray(t.keepFiles) ? t.keepFiles : []).map(str));
+                    const brief = briefOf(d), kept = new Set((Array.isArray(t.keepFiles) ? t.keepFiles : []).map(str));
                     if (brief) { const r = readAnswers(brief, t.answers, objs(t.files).length > 0 || objs(old.files).some((a) => kept.has(str(a.id)))); if (r.gaps.length) throw new HttpError(400, `Technical part, still needed: ${r.gaps.slice(0, 6).join('; ')}${r.gaps.length > 6 ? ` and ${r.gaps.length - 6} more` : ''}.`); Object.assign(answers, r.answers); }
                     else for (const c of criteria) { const a = str(o(t.answers)[str(c.code)]).replace(/\r\n/g, '\n').trim().slice(0, 4000); if (a.length < 20) throw new HttpError(400, `Technical part, ${str(c.label)}: answer in at least 20 characters.`); answers[str(c.code)] = a; }
                     const keepT = new Set((Array.isArray(t.keepFiles) ? t.keepFiles : []).map(str));

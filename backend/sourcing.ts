@@ -9,7 +9,8 @@ import { casesPath, change, closingPassed, latestRates } from './quotations';
 import { messagesPath, passedOf, tell } from './rfp';
 import { lockCase, log, session, type Open } from './supplierQuote';
 import { ordersPath } from './purchaseOrders';
-import { PAST, scoreAnswers, type Answers, type Brief, type Score } from '../src/shared/scopeRfp';
+import { codify } from '../src/shared/rfpCodes';
+import { PAST, scoreAnswers, type Answers, type AskLine, type Brief, type Score } from '../src/shared/scopeRfp';
 import { agreed, agreementRows, goesOnSite, onboardSteps, quoteTotal, replyGaps, type Agreement, type Ask, type Reply, type Step } from '../src/shared/sourcing';
 import { readPlan, itemMoney } from '../src/shared/projectPlan';
 import { chargesTotal, rescaleCharges, type Charge } from '../src/shared/procurementCharges';
@@ -30,7 +31,7 @@ import { chargesTotal, rescaleCharges, type Charge } from '../src/shared/procure
 type Obj = Record<string, unknown>;
 const o = (v: unknown): Obj => (isObj(v) ? v : {}), objs = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isObj) : []), r2 = (n: number) => Math.round(n * 100) / 100, fmt = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 const text = (v: unknown, n: number) => str(v).replace(/\r\n/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, n), said = (b: Obj, what: string, min = 10) => { const r = text(b.note ?? b.reason, 1000); if (r.length < min) throw new HttpError(400, `${what}, in at least ${min} characters.`); return r; };
-export const briefOf = (d: Obj): Brief | null => (isObj(o(d.rfp).brief) ? (o(d.rfp).brief as unknown as Brief) : null);
+export const briefOf = (d: Obj): Brief | null => (isObj(o(d.rfp).brief) ? codify(o(d.rfp).brief as unknown as Brief, objs(o(d.rfp).asks) as unknown as AskLine[]) : null);
 const DAY = 86_400_000;
 
 // ----- Scoring -----
