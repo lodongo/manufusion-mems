@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, Building2, History, Layers, Plus, Star } from 'lucide-react';
+import { ArrowLeft, Building2, History, Layers, Plus, QrCode, Star } from 'lucide-react';
 import { Button } from '../admin/kit';
 import { Segmented } from '../components/screen';
 import { SearchField } from '../components/ui';
@@ -8,6 +8,7 @@ import { acting } from '../shared/maturityPeople';
 import { PREFS, type Prefs } from '../shared/maturityTeam';
 import { cellsOf, readInsight, summaryOn, type Cell } from '../shared/maturityInsight';
 import { scoreInk } from '../shared/score';
+import CodesSheet from './MaturityCodes';
 import { keepPrefs } from './maturityPrefs';
 import { Badge, EmptyState, OpenRow, Section as Panel, StatusBadge, Tile, byDepartment, day, go, percent, placeName, programMark, runLate, runState, typeMark, type Dashboard, type Row } from './maturityUi';
 
@@ -19,7 +20,7 @@ interface Pair { cell: Cell; runs: Row[]; now: Row | null; mine: string }
 const HUE: Record<string, string> = { owner: 'You answer', team: 'Your team', assessor: 'You score', moderator: 'You review' };
 
 export default function MaturityAssessments({ data, selected, creates }: { data: Dashboard; selected: string; creates: boolean }) {
-    const x = useMemo(() => readInsight(data), [data]), me = data.me.uid, [by, setBy] = useState<Prefs['by']>(data.prefs?.by ?? keepPrefs().by), [show, setShow] = useState<Show>('all'), [query, setQuery] = useState(''), [kind, first = '', second = ''] = selected.split('~');
+    const x = useMemo(() => readInsight(data), [data]), me = data.me.uid, [by, setBy] = useState<Prefs['by']>(data.prefs?.by ?? keepPrefs().by), [show, setShow] = useState<Show>('all'), [query, setQuery] = useState(''), [code, setCode] = useState(false), [kind, first = '', second = ''] = selected.split('~');
     const pairs = useMemo(() => {
         const runs = new Map<string, Row[]>(); for (const r of data.runs) { const k = `${r.sectionId}|${r.programCode}`; runs.set(k, [...(runs.get(k) ?? []), r]); } const sections = new Map(data.sites.flatMap((s) => s.sections.map((y) => [y.id, y] as const)));
         return x.cells.map((cell): Pair => {
@@ -43,6 +44,7 @@ export default function MaturityAssessments({ data, selected, creates }: { data:
     if (program || section) {
         const mine = list.filter((p) => (program ? p.cell.code === first : p.cell.sectionId === first)), shown = mine.filter((p) => found(program ? `${p.cell.name} ${p.cell.siteName}` : nameOf(p.cell.code))), earlier = shown.filter((p) => p.runs.length > 1);
         return <><div className='sticky top-0 z-10 space-y-2 bg-page pb-2'>{program ? head(program.name, 'Choose a cost center', programMark(first), '') : head(placeName(section!), 'Choose a program', typeMark(section!.type), '')}{search}{states}</div>{!shown.length ? nothing : program ? centers(shown, (p) => pairRow(p, p.cell.name, typeMark(data.sites.flatMap((s) => s.sections).find((s) => s.id === p.cell.sectionId)?.type ?? ''))) : <Panel title={section!.siteName}><ul className='divide-y divide-line'>{shown.map((p) => pairRow(p, nameOf(p.cell.code), programMark(p.cell.code)))}</ul></Panel>}
+            {section && data.sites.find((s) => s.id === section.siteId)?.canConfigure && <Button variant='secondary' onClick={() => setCode(true)}><QrCode aria-hidden className='h-4 w-4' />QR code for the wall</Button>}{code && section && <CodesSheet siteId={section.siteId} ids={[section.id]} onClose={() => setCode(false)} />}
             {earlier.length > 0 && <Panel title='Earlier assessments' mark={[214, History]}><ul className='divide-y divide-line'>{earlier.map((p) => <OpenRow key={p.cell.sectionId + p.cell.code} title={program ? p.cell.name : nameOf(p.cell.code)} detail={`${p.runs.length} in total`} onClick={() => go('assessments', `x~${p.cell.sectionId}~${p.cell.code}`)} />)}</ul></Panel>}</>;
     }
 

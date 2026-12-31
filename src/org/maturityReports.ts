@@ -57,3 +57,14 @@ export async function managementPdf(data: Dashboard, place: string, programs: st
     r.head('Improvement actions'); r.text(`${acts.length - open.length} of ${acts.length} closed. ${open.filter((a) => a.dueDate < t).length} overdue.`, SOFT); r.y += 2; if (open.length) r.table(['Action', 'Person', 'Cost center', 'Due'], open.slice(0, 25).map((a) => [a.title, data.names[a.owner] ?? '', a.sectionName, day(a.dueDate) + (a.dueDate < t ? ', overdue' : '')]));
     r.save(`maturity ${place} ${t}`);
 }
+
+/** Codes for the wall, two on each page, with the name in large letters. */
+export async function codesPdf(list: Array<{ id: string; name: string; code: string; siteName: string }>, link: (id: string) => string) {
+    const [{ jsPDF }, { default: QR }] = await Promise.all([import('jspdf'), import('qrcode')]), doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+    for (const [i, x] of list.entries()) {
+        if (i && i % 2 === 0) doc.addPage(); const top = i % 2 ? 148.5 : 0; if (i % 2) { doc.setDrawColor(200); doc.setLineDashPattern([2, 2], 0); doc.line(8, 148.5, 202, 148.5); doc.setLineDashPattern([], 0); }
+        doc.addImage(await QR.toDataURL(link(x.id), { errorCorrectionLevel: 'Q', margin: 1, width: 800 }), 'PNG', 14, top + 34, 82, 82); doc.setTextColor(...INK); doc.setFont('helvetica', 'bold'); doc.setFontSize(24); const lines = (doc.splitTextToSize(safe(x.name), 90) as string[]).slice(0, 3); doc.text(lines, 106, top + 48);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(12); doc.setTextColor(...SOFT); doc.text(safe([x.code, x.siteName].filter(Boolean).join(', ')), 106, top + 50 + lines.length * 10, { maxWidth: 90 }); doc.setFontSize(13); doc.setTextColor(...INK); doc.text(doc.splitTextToSize('Point the camera of your phone at the code to open the assessments of this area.', 90) as string[], 106, top + 66 + lines.length * 10);
+    }
+    downloadBlob(doc.output('blob'), 'QR codes of cost centers.pdf');
+}

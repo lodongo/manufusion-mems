@@ -1364,8 +1364,9 @@ const maturityRuns: Adapter = {
         const section = o((await getDoc(`${root(env.orgId)}/maturity_sections/${str(d.sectionId)}`))?.data);
         // Nobody appointed: the next one above does it.
         const chain = () => matOwners(env, section, str(d.programCode), str(d.siteId));
-        if (!str(d.lockedAt) && Number(d.teamWaits) > 0) out.push(stage('team', 'Confirm what your team proposes', async () => env.uids(...await chain()), extra));
-        if (!str(d.lockedAt)) out.push(stage('answer', 'Answer the criteria, add the proof and submit', async () => env.uids(...await chain()), extra));
+        const grace = str(d.lockedAt) ? '' : str(d.graceUntil);
+        if (!str(d.lockedAt) && Number(d.teamWaits) > 0) out.push(stage(grace ? 'team|last' : 'team', grace ? 'Last day: confirm what your team proposes, or it does not count' : 'Confirm what your team proposes', async () => env.uids(...await chain()), extra));
+        if (!str(d.lockedAt) && !grace) out.push(stage('answer', 'Answer the criteria, add the proof and submit', async () => env.uids(...await chain()), extra));
         if ((due || str(d.lockedAt)) && (!assessors.length || !moderators.length)) out.push(assign());
         if (assessors.length && str(d.lockedAt)) out.push(returned ? stage(`returned|${returned}`, 'Correct the returned scores and submit them again', only(env, ...assessors), { ...extra, details: [...extra.details!, { label: 'Reason', value: str(d.reviewNote) }] }) : stage(`score|${assessors.join('+')}`, 'Finish the scores and submit them', only(env, ...assessors), extra));
         return out;
@@ -1475,11 +1476,11 @@ const maturityAgreements: Adapter = {
 /** A program owner asks a colleague to join the team; the person accepts or declines. */
 const maturityTeams: Adapter = {
     key: 'mat.team', ...MAT_LINK, label: 'Maturity team',
-    collection: (org) => `${root(org)}/maturity_team`, statuses: ['asked'],
+    collection: (org) => `${root(org)}/maturity_team`, statuses: ['asked', 'moved'],
     routes: /^org\.maturity\.(team\.|section\.)/,
     link: 'maturity/my', linkLabel: 'Organization Maturity › My maturity',
     ref: (id, d) => `${str(d.programName)} · ${str(d.sectionName)}`, title: (id, d) => `Team for ${str(d.programName)}, ${str(d.sectionName)}, ${str(d.siteName)}`,
-    stage: async (env, id, d) => stage(`answer|${str(d.at)}`, 'Accept or decline the request to join the team', only(env, str(d.uid)), { owner: str(d.by), details: [{ label: 'Program', value: str(d.programName) }, { label: 'Cost center', value: str(d.sectionName) }, ...(str(d.duty) ? [{ label: 'Your duty', value: str(d.duty) }] : [])] }),
+    stage: async (env, id, d) => str(d.status) === 'moved' ? stage(`moved|${str(d.endedAt)}`, 'Someone left your team. Read it, and ask someone else if you need to', async () => env.uids(...await matOwners(env, o((await getDoc(`${root(env.orgId)}/maturity_sections/${str(d.sectionId)}`))?.data), str(d.programCode), str(d.siteId))), { details: [{ label: 'Program', value: str(d.programName) }, { label: 'Cost center', value: str(d.sectionName) }, { label: 'Reason', value: str(d.reason) }] }) : stage(`answer|${str(d.at)}`, 'Accept or decline the request to join the team', only(env, str(d.uid)), { owner: str(d.by), details: [{ label: 'Program', value: str(d.programName) }, { label: 'Cost center', value: str(d.sectionName) }, ...(str(d.duty) ? [{ label: 'Your duty', value: str(d.duty) }] : [])] }),
 };
 /** A question on one criterion waits for the person who was asked, and the answer waits for the program owner. */
 const maturityConsults: Adapter = {
