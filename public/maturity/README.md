@@ -1,0 +1,1 @@
+Photos for the guides of maturity criteria. Use `{program}/{name}.webp`, at most 1,200 px wide and 200 KB, taken by us or with a license that allows it. Name the file under `guide.photos` of the criterion in `backend/maturityCatalog.json`.

@@ -1342,6 +1342,8 @@ const matActing = async (env: Env, record: Obj, role: 'site' | 'sponsor' | 'cham
 const matSite = async (env: Env, id: string): Promise<Obj> => o((await getDoc(`${root(env.orgId)}/maturity_sites/${id}`))?.data);
 const matToday = async (env: Env) => (await import('./maturity')).todayOf(env);
 const addDay = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+/** The program owners of an area, or the next one above while nobody is appointed. */
+const matOwners = async (env: Env, section: Obj, code: string, siteId: string): Promise<string[]> => { const m = await matPeople(), today = await matToday(env); for (const role of ['assessee', 'champion'] as const) { const l = m.actingIn(o(o(section.programs)[code]), role, section, today); if (l.length) return l; } const l = await matActing(env, await matSite(env, siteId), 'site'); return l.length ? l : (await (await import('./maturityAccess')).maturityCoordinators(env.orgId)).all; };
 const maturityRuns: Adapter = {
     key: 'mat.assessment', ...MAT_LINK, label: 'Maturity assessment',
     collection: (org) => `${root(org)}/maturity_runs`, statuses: ['created', 'active', 'under_review'],
@@ -1361,7 +1363,7 @@ const maturityRuns: Adapter = {
         if (s === 'under_review') return [...out, moderators.length ? stage(`review|${str(d.submittedAt)}`, 'Review the scores, then close or return the assessment', only(env, ...moderators), extra) : assign()];
         const section = o((await getDoc(`${root(env.orgId)}/maturity_sections/${str(d.sectionId)}`))?.data);
         // Nobody appointed: the next one above does it.
-        const program = o(o(section.programs)[str(d.programCode)]), chain = async () => { for (const role of ['assessee', 'champion'] as const) { const l = m.actingIn(program, role, section, today); if (l.length) return l; } const l = await matActing(env, await matSite(env, str(d.siteId)), 'site'); return l.length ? l : (await (await import('./maturityAccess')).maturityCoordinators(env.orgId)).all; };
+        const chain = () => matOwners(env, section, str(d.programCode), str(d.siteId));
         if (!str(d.lockedAt)) out.push(stage('answer', 'Answer the criteria, add the proof and submit', async () => env.uids(...await chain()), extra));
         if ((due || str(d.lockedAt)) && (!assessors.length || !moderators.length)) out.push(assign());
         if (assessors.length && str(d.lockedAt)) out.push(returned ? stage(`returned|${returned}`, 'Correct the returned scores and submit them again', only(env, ...assessors), { ...extra, details: [...extra.details!, { label: 'Reason', value: str(d.reviewNote) }] }) : stage(`score|${assessors.join('+')}`, 'Finish the scores and submit them', only(env, ...assessors), extra));
@@ -1413,7 +1415,7 @@ const maturitySites: Adapter = {
 const maturityActions: Adapter = {
     key: 'mat.action', ...MAT_LINK, label: 'Improvement action',
     collection: (org) => `${root(org)}/maturity_actions`, statuses: ['open', 'verification'], live: (d) => !!str(d.sectionId),
-    routes: /^org\.maturity\.(plan$|action\.|handover\.|section\.appoint$|site\.save$)/,
+    routes: /^org\.maturity\.(plan$|suggestion\.decide$|action\.|handover\.|section\.appoint$|site\.save$)/,
     link: 'maturity/actions', linkLabel: 'Organization Maturity › Improvement actions',
     ref: (id, d) => str(d.criterionCode) || id, title: (id, d) => str(d.title).slice(0, 160),
     stage: async (env, id, d) => (await maturityActions.stages!(env, id, d))[0] ?? null,
@@ -1434,7 +1436,27 @@ const maturityActions: Adapter = {
     },
 };
 
+/** What a visitor proposes waits for the program owner, who makes it an action or declines it with a reason. */
+const maturitySuggestions: Adapter = {
+    key: 'mat.suggestion', ...MAT_LINK, label: 'Maturity suggestion',
+    collection: (org) => `${root(org)}/maturity_suggestions`, statuses: ['new'],
+    routes: /^org\.maturity\.(suggestion\.|section\.appoint$|handover\.)/,
+    link: 'maturity/assessments', linkLabel: 'Organization Maturity › Assessments',
+    ref: (id, d) => str(d.criterionCode) || id, title: (id, d) => `Suggestion for ${str(d.programName)}, ${str(d.sectionName)}: ${str(d.text).slice(0, 100)}`,
+    stage: async (env, id, d) => { const section = o((await getDoc(`${root(env.orgId)}/maturity_sections/${str(d.sectionId)}`))?.data); return stage('decide', 'Make it an action, or decline it with a reason', async () => env.uids(...await matOwners(env, section, str(d.programCode), str(d.siteId))), { link: `maturity/assessment/${str(d.runId)}`, owner: str(d.by), details: [{ label: 'Criterion', value: str(d.criterionTitle) }, { label: 'Suggestion', value: str(d.text) }] }); },
+};
+/** A closed assessment that was drawn for an independent second look. */
+const maturityAssurance: Adapter = {
+    key: 'mat.assurance', ...MAT_LINK, label: 'Maturity assurance review',
+    collection: (org) => `${root(org)}/maturity_assurance`, statuses: ['open'],
+    routes: /^org\.maturity\.(review$|assurance\.save$|setup\.save$)/,
+    link: 'maturity/my', linkLabel: 'Organization Maturity › My maturity',
+    ref: (id, d) => `${str(d.programName)} · ${str(d.sectionName)}`, title: (id, d) => `Assurance review: ${str(d.programName)}, ${str(d.sectionName)}, ${str(d.siteName)}`,
+    stage: async (env, id, d) => { const settings = o((await getDoc(`${root(env.orgId)}/maturity_settings/main`))?.data), never = Array.isArray(d.never) ? d.never.map(str) : [], list = (Array.isArray(settings.assurers) ? settings.assurers.map(str) : []).filter((u) => !never.includes(u)); return stage('review', 'Score the sample again, without seeing the levels', only(env, ...list), { link: `maturity/assurance/${id}`, details: [{ label: 'Due', value: str(d.dueDate) }] }); },
+};
+
 export const ADAPTERS: Adapter[] = [
+    maturitySuggestions, maturityAssurance,
     requirements, requirementAccounts, requirementMaterials, orders, requisitions, vendors, screenings, supplierAccess, conduct, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, serviceTerms, serviceJobs, serviceHours, renewals, invited, supplierEvaluations,
     apDoc('fin.ap_invoice', 'ap_invoices', 'Supplier invoice', 'FIN.ap.approve'),
     apDoc('fin.ap_payment', 'ap_payments', 'Supplier payment', 'FIN.ap.payapprove'),

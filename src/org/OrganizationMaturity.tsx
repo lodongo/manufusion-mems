@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { Activity, BookOpenText, BarChart3, CalendarDays, ClipboardList, GitBranch, Goal, Layers, Network, Plus, Target, Users } from 'lucide-react';
+import { Activity, BookOpenText, Flame, Settings2, UserRound, BarChart3, CalendarDays, ClipboardList, GitBranch, Goal, Layers, Network, Plus, Target, Users } from 'lucide-react';
 import { Button, Spinner, useLoad } from '../admin/kit';
 import RichTable, { type Column } from '../components/RichTable';
 import SubmoduleHeader from '../components/SubmoduleHeader';
@@ -10,6 +10,9 @@ import { ProgramEditor, ProgramPage, Programs } from './MaturityPrograms';
 import { ModuleArticle, ModuleDocs } from './ModuleDocs';
 import { CalendarPage, CalendarSetup, KpiPage, RequestPage, RequestsPage } from './MaturityCalendar';
 import MaturityDashboard from './MaturityDashboard';
+import { ManagementPage } from './MaturityActivity';
+import { AssurancePage, MyMaturity } from './MaturityMy';
+import { OrgSetup } from './MaturityOrgSetup';
 import { Hierarchy, PeopleHome, RulesPage, SectionPeoplePage, SitePeoplePage } from './MaturityPeople';
 import { CreatePage, SectionPage, SetupHome, SitePage, TypesPage } from './MaturitySetup';
 import { livePulse } from './useMaturitySync';
@@ -19,8 +22,8 @@ import { Badge, ScorePill, StatusBadge, Workspace, day, go, kindName, people, pe
 // Every entry opens on its own page; lists of records use the standard rich table.
 
 const NAV = [
-    { key: 'dashboard', label: 'Dashboard', Icon: Activity }, { key: 'calendar', label: 'Calendar', Icon: CalendarDays }, { key: 'kpis', label: 'KPIs', Icon: Goal }, { key: 'programs', label: 'Programs', Icon: Layers }, { key: 'assessments', label: 'Assessments', Icon: ClipboardList },
-    { key: 'actions', label: 'Improvement actions', Icon: Target }, { key: 'reports', label: 'Reports', Icon: BarChart3 }, { key: 'setup', label: 'Cost centers', Icon: Network }, { key: 'people', label: 'People', Icon: Users }, { key: 'hierarchy', label: 'Hierarchy', Icon: GitBranch }, { key: 'documentation', label: 'Documentation', Icon: BookOpenText },
+    { key: 'dashboard', label: 'Dashboard', Icon: Activity }, { key: 'my', label: 'My maturity', Icon: UserRound }, { key: 'activity', label: 'Activity', Icon: Flame }, { key: 'calendar', label: 'Calendar', Icon: CalendarDays }, { key: 'kpis', label: 'KPIs', Icon: Goal }, { key: 'programs', label: 'Programs', Icon: Layers }, { key: 'assessments', label: 'Assessments', Icon: ClipboardList },
+    { key: 'actions', label: 'Improvement actions', Icon: Target }, { key: 'reports', label: 'Reports', Icon: BarChart3 }, { key: 'setup', label: 'Cost centers', Icon: Network }, { key: 'organization', label: 'Organization set-up', Icon: Settings2 }, { key: 'people', label: 'People', Icon: Users }, { key: 'hierarchy', label: 'Hierarchy', Icon: GitBranch }, { key: 'documentation', label: 'Documentation', Icon: BookOpenText },
 ];
 const TABLE = 'min-h-0 flex-1';
 
@@ -29,6 +32,7 @@ export default function OrganizationMaturity({ tab = 'dashboard', selected = '',
     // Every change of a colleague shows by itself, at most every three seconds.
     const heard = useRef({ rev: '', timer: 0 }); useEffect(() => { if (tab === 'assessment') return; const h = heard.current, stop = livePulse(() => ({ id: 'main', rev: h.rev }), (r) => { if (r.rev === h.rev) return; const first = !h.rev; h.rev = r.rev; if (!first && !h.timer) h.timer = window.setTimeout(() => { h.timer = 0; reload(); }, 3000); }); return () => { stop(); window.clearTimeout(h.timer); h.timer = 0; }; }, [tab === 'assessment']);
     if (tab === 'assessment' && selected) return <MaturityAssessment key={selected} id={selected} uid={uid} onBack={() => { reload(); go('assessments'); }} />;
+    if (tab === 'assurance' && selected) return <AssurancePage key={selected} id={selected} />;
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'The maturity programs could not be loaded.'}</Alert>;
     const missing = (what: string) => <Alert tone='error'>{what} was not found or is outside your access.</Alert>, props = { data, reload };
@@ -37,6 +41,7 @@ export default function OrganizationMaturity({ tab = 'dashboard', selected = '',
     if (tab === 'calendar_setup') { const site = data.sites.find((s) => s.id === selected); return selected && !site ? missing('This site') : <CalendarSetup key={selected + data.settingsRevision} {...props} site={site} />; }
     if (tab === 'documentation' && selected) return <ModuleArticle module='MAT' id={selected} base='organization_home/maturity/documentation' />;
     if (tab === 'requests') { const request = data.requests.find((x) => x.id === selected); return !selected ? <RequestsPage data={data} /> : request ? <RequestPage key={selected} {...props} request={request} /> : missing('This request'); }
+    if (tab === 'organization') return <OrgSetup key={data.settingsRevision} {...props} />;
     if (tab === 'people_rules') return <RulesPage key={data.settingsRevision} {...props} />;
     if ((tab === 'site' || tab === 'site_people') && selected) { const site = data.sites.find((s) => s.id === selected), Page = tab === 'site' ? SitePage : SitePeoplePage; return site ? <Page key={tab + selected} {...props} site={site} /> : missing('This site'); }
     if ((tab === 'section' || tab === 'section_people') && selected) { const Page = tab === 'section' ? SectionPage : SectionPeoplePage; const site = data.sites.find((s) => s.sections.some((x) => x.id === selected)), section = site?.sections.find((x) => x.id === selected); return site && section && (tab === 'section' || section.included) ? <Page key={tab + selected + section.revision} {...props} site={site} section={section} /> : missing('This cost center'); }
@@ -47,6 +52,8 @@ export default function OrganizationMaturity({ tab = 'dashboard', selected = '',
     return <Workspace flush={['assessments', 'actions', 'reports', 'hierarchy'].includes(page.key)} header={<SubmoduleHeader title={page.key === 'dashboard' ? 'Organization Maturity' : page.label} Icon={page.Icon} contextKey='MAT' current={page.key} items={NAV} onSelect={(key) => go(key)} />}>
         {data.testMode && page.key === 'dashboard' && <p className='rounded-xl border-2 border-blue-500 bg-panel p-3 text-sm'>Test mode is on. You can take every role, and each override is audited.</p>}
         {page.key === 'dashboard' && <MaturityDashboard data={data} selected={tab === 'dashboard' ? selected : ''} creates={creates} />}
+        {page.key === 'my' && <MyMaturity />}
+        {page.key === 'activity' && <ManagementPage data={data} />}
         {page.key === 'calendar' && <CalendarPage data={data} />}
         {page.key === 'kpis' && <KpiPage {...props} />}
         {page.key === 'programs' && <Programs {...props} />}

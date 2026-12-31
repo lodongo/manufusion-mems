@@ -10,6 +10,8 @@
     "start": "node --import tsx backend/platform/server.ts",
     "check:web": "tsc --noEmit -p tsconfig.json",
     "check:backend": "tsc --noEmit -p tsconfig.backend.json",
+    "maturity:check": "tsx scripts/maturity-content.ts check",
+    "maturity:merge": "tsx scripts/maturity-content.ts merge",
     "check": "npm run check:web && npm run check:backend",
     "preview": "vite preview",
     "test:drkms": "node --import tsx --test backend/drkms*.test.ts backend/docSubmodules.test.ts backend/docRcaMethods.test.ts backend/docRcaEvidence.test.ts backend/docRcaTriggers.test.ts backend/docReviewSchedule.test.ts backend/drkmsScanner.test.ts",

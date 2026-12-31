@@ -104,7 +104,7 @@ function GuideOf({ uid, d, onClose }: { uid: string; d: FrameDuty; onClose: () =
 
 function Kpis({ frame, p, side, put }: { frame: Frame; p: Period; side: 'self' | 'rater' | ''; put: (x: Partial<Patch>) => void }) {
     const areas = Object.keys(AREAS_KPI).filter((a) => frame.kpis.some((k) => k.area === a));
-    return <div className='space-y-3'>{areas.map((a) => <section key={a} className={box}><h2 className='text-sm font-semibold text-ink'>{AREAS_KPI[a]}</h2><ul className='divide-y divide-line'>{frame.kpis.filter((k) => k.area === a).map((k) => <KpiRow key={k.code} k={k} r={p.kpis[k.code]} side={side} put={put} />)}</ul></section>)}</div>;
+    return <div className='space-y-3'>{areas.map((a) => <section key={a} className={box}><h2 className='text-sm font-semibold text-ink'>{AREAS_KPI[a]}</h2><ul className='divide-y divide-line'>{frame.kpis.filter((k) => k.area === a).map((k) => <KpiRow key={k.code} k={k} r={p.kpis[k.code]} side={k.code.startsWith('KPI-MAT-') ? '' : side} put={put} />)}</ul></section>)}</div>;
 }
 function KpiRow({ k, r, side, put }: { k: FrameKpi; r?: { self: number | null; actual: number | null; note: string }; side: 'self' | 'rater' | ''; put: (x: Partial<Patch>) => void }) {
     const now = side === 'self' ? r?.self : r?.actual, [text, setText] = useState(now === null || now === undefined ? '' : String(now)), bad = text.trim() !== '' && !Number.isFinite(Number(text.replace(',', '.'))), light = kpiLight(k, r);

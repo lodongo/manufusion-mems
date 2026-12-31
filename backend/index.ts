@@ -234,6 +234,7 @@ import { MNT_PROGRAM_KEY } from './maintenanceClassificationMaster';
 import {maintenanceClassificationRoutes} from './maintenanceClassificationMaster';
 import { haccpAssessmentRoutes } from './haccpAssessment';
 import { maturityRoutes } from './maturity';
+import { maturityMoreRoutes } from './maturityMore';
 import { maturityMasterRoutes } from './maturityMaster';
 import { moduleDocRoutes } from './moduleDocs';
 import { stockTakeRoutes } from './stockTake';
@@ -1889,6 +1890,7 @@ export const handler = router(recordWiredRoutes({
     ...maintenanceClassificationRoutes,
     ...haccpAssessmentRoutes,
     ...maturityRoutes,
+    ...maturityMoreRoutes,
     ...maturityMasterRoutes,
     ...moduleDocRoutes,
     ...stockTakeRoutes,

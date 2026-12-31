@@ -14,7 +14,7 @@ import { ROLE_TEMPLATES } from './permissionPolicy';
 
 export const MATURITY_ROLES = {
     coordinator: 'mat_org_coordinator', site: 'mat_site_coordinator', champion: 'mat_program_champion', assessee: 'mat_section_assessee',
-    assessor: 'mat_period_assessor', moderator: 'mat_period_moderator', sponsor: 'mat_program_sponsor', owner: '',
+    assessor: 'mat_period_assessor', moderator: 'mat_period_moderator', sponsor: 'mat_program_sponsor', assurer: 'mat_assurance_reviewer', owner: '',
 } as const;
 export type MaturityRole = keyof typeof MATURITY_ROLES;
 
@@ -29,17 +29,22 @@ export async function maturityCoordinators(orgId: string): Promise<{ all: string
 }
 
 const TTL = 60_000;
-const managers = new Map<string, { at: number; nodes: Array<{ id: string; path: string[]; role: string; uid: string }> }>();
+const managers = new Map<string, { at: number; tops: string[]; visitors: boolean; nodes: Array<{ id: string; path: string[]; role: string; uid: string }> }>();
 async function managedNodes(orgId: string) {
-    const hit = managers.get(orgId); if (hit && Date.now() - hit.at < TTL) return hit.nodes;
+    const hit = managers.get(orgId); if (hit && Date.now() - hit.at < TTL) return hit;
+    const settings = await getDoc(`organizations/${orgId}/maturity_settings/main`);
     const docs = await listDocs(`organizations/${orgId}/structure`), by = new Map(docs.map((d) => [d.id, d]));
     const path = (id: string) => { const out: string[] = []; for (let n = by.get(id), i = 0; n && i < 15; n = by.get(str(n.data.parentId)), i++) out.unshift(n.id); return out; };
     const nodes = docs.filter((d) => ['group', 'country', 'legal_entity', 'site', 'department', 'cost_center'].includes(str(d.data.level)) && str(d.data.status) !== 'inactive' && (str(d.data.managerRoleCode) || str(d.data.managerUid)))
         .map((d) => ({ id: d.id, path: path(d.id), role: str(d.data.managerRoleCode), uid: str(d.data.managerUid) }));
-    managers.set(orgId, { at: Date.now(), nodes });
-    return nodes;
+    // Visitors come with the first set-up of the module, unless the organization coordinator closed it for them.
+    const known = new Set(docs.map((d) => d.id)), found = { at: Date.now(), nodes, tops: docs.filter((d) => !known.has(str(d.data.parentId)) && str(d.data.status) !== 'inactive').map((d) => d.id), visitors: !!settings && settings.data.visitors !== false };
+    managers.set(orgId, found);
+    return found;
 }
 
+/** After the set-up changed, the next request reads it again. */
+export const forgetMaturityAccess = (orgId: string) => managers.delete(orgId);
 const active = (a: Record<string, unknown>, today: string) => { const type = str(a.type); return !type || type === 'primary' || (str(a.startsOn) <= today && str(a.endsOn) >= today); };
 export async function maturityGrants(orgId: string, user: Doc, roles: Map<string, { name: string; permissions: string[] }>): Promise<Grant[]> {
     const out: Grant[] = [], add = (nodeId: string, roleId: string, roleName: string, permissions: string[]) => { const only = permissions.filter((p) => p.startsWith('MAT.')); if (nodeId && only.length) out.push({ source: 'maturity', positionCode: '', nodeId, roleId, roleName, permissions: only }); };
@@ -53,7 +58,8 @@ export async function maturityGrants(orgId: string, user: Doc, roles: Map<string
         add(str(g.nodeId), `std_${role}`, live?.name ?? template?.name ?? role, live?.permissions ?? template?.permissions ?? []);
     }
     const held = (Array.isArray(user.data.assignments) ? user.data.assignments.filter(isObj) : []).filter((a) => active(a, new Date().toISOString().slice(0, 10)));
-    if (held.length || str(user.data.role)) for (const n of await managedNodes(orgId))
+    const around = await managedNodes(orgId); if (around.visitors && str(user.data.role) !== 'applicant') for (const id of around.tops) add(id, 'visitor', 'Maturity visitor', ['MAT.view']);
+    if (held.length || str(user.data.role)) for (const n of around.nodes)
         if (n.uid === user.id || (n.role && held.some((a) => str(a.positionCode) === n.role && (n.path.includes(str(a.nodeId)))))) add(n.id, 'manager', 'Manager of the unit', ['MAT.view']);
     return out;
 }

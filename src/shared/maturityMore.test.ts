@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { addEvent, effectOf, podium, startOf, NO_EFFECT, type Event } from './maturityActivity.ts';
+import { suggestedLevel } from './maturityChecklist.ts';
+import { metBy, readinessOf } from './maturityStandards.ts';
+import { DEFAULT_GATE, readGate, stagesOf } from './maturityStages.ts';
+import { checkCatalog, mergeCatalog, parseMaturityCatalog } from '../../backend/maturityCore.ts';
+
+test('a stage opens only when the program and every theme are good enough, and stays open', () => {
+    const p = { stages: [{ code: 'A', name: 'A' }, { code: 'X', name: 'Empty' }, { code: 'B', name: 'B' }], themes: [{ code: 't1', name: 'One' }, { code: 't2', name: 'Two' }], criteria: [['a1', 't1', 'A'], ['a2', 't2', 'A'], ['b1', 't1', 'B']].map(([code, themeCode, stage]) => ({ code, themeCode, stage })) };
+    const open = (l: Record<string, number>, opened: string[] = [], gate = DEFAULT_GATE) => stagesOf(p, gate, opened, (c) => l[c] ?? null).map((s) => s.open);
+    assert.deepEqual(open({}), [true, false]); assert.deepEqual(open({ a1: 5, a2: 4 }), [true, true]); assert.deepEqual(open({ a1: 5, a2: 3 }), [true, false]);
+    assert.deepEqual(open({ a1: 5, a2: 3 }, [], { on: true, program: 80, theme: 65 }), [true, false], 'one theme is too low'); assert.deepEqual(open({ a1: 1, a2: 1 }, ['B']), [true, true]); assert.deepEqual(open({}, [], { ...DEFAULT_GATE, on: false }), [true, true]);
+    assert.equal(readGate({ program: 60, theme: 70 }), null); assert.deepEqual(readGate({ program: 85, theme: 65 }), DEFAULT_GATE);
+});
+test('activity counts what changed in the end, and the month stops at the last closed assessment', () => {
+    const at = (m: number) => new Date(Date.UTC(2026, 11, 31, 10, m)).toISOString(), e = (m: number, f: number | null, o: number, u = 'a'): Event => ({ t: at(m), u, c: 'c1', k: 'level', f, o });
+    let l = addEvent([], e(0, 2, 3)); l = addEvent(l, e(1, 3, 4)); assert.equal(l.length, 1); assert.equal(l[0].f, 2); l = addEvent(l, e(2, 4, 2, 'b')); const area = { sectionId: 's', programCode: 'p', total: 10, events: l };
+    assert.equal(effectOf(area, at(0)).count, 0, 'back where it was'); const up = effectOf({ ...area, events: addEvent(l, e(30, 2, 5)) }, at(0)); assert.equal(up.raised, 1); assert.equal(up.impact, 0.3); assert.equal(up.people, 2);
+    assert.equal(startOf('month', '2026-12-31T00:00:00.000Z', '2026-12-20'), '2026-12-20'); assert.ok(startOf('month', '2026-12-31T00:00:00.000Z', '2026-01-20').startsWith('2026-12-01'));
+    const r = (id: string, count: number, impact: number) => ({ id, name: id, effect: { ...NO_EFFECT, count, impact } }), p = podium([r('a', 9, 0), r('b', 5, 0.4), r('c', 3, 0.1), r('d', 1, 0), r('e', 0, 0)]); assert.deepEqual([p.active, p.progress, p.quiet].map((x) => x.map((y) => y.id)), [['a', 'b', 'c'], ['b', 'c'], ['e', 'd']]);
+});
+test('the checklist suggests a level, and readiness never counts what was not assessed as met', () => {
+    const points = [2, 3, 3, 5].map((level, i) => ({ code: `P${i}`, text: '', action: '', level })); assert.deepEqual([[], ['P0'], ['P0', 'P1'], ['P0', 'P1', 'P2'], ['P0', 'P1', 'P2', 'P3'], ['P3']].map((d) => suggestedLevel(points, d)), [1, 2, 2, 3, 5, 1]); assert.equal(suggestedLevel([], []), null);
+    assert.deepEqual([1, 2, 3, 4, 5].map(metBy), [0, 33, 67, 100, 100]);
+    const [s] = readinessOf([{ code: 'S', name: 'S', publisher: 'P', kind: 'management_system', topic: 'T', url: '', clauses: ['4', '5'], checkedOn: '' }], [{ code: 'c', references: [{ standard: 'S', clause: '4.2', note: '' }] }], () => 5); assert.equal(s.ready, 50); assert.equal(s.met, 100); assert.deepEqual(s.weak, ['5']);
+});
+test('the catalog in GitHub is sound, and a file with new content goes in only when it fits', () => {
+    const now = parseMaturityCatalog(readFileSync(new URL('../../backend/maturityCatalog.json', import.meta.url), 'utf8')); assert.deepEqual(checkCatalog(now).errors, []); assert.ok(now.programs[0].criteria.every((c) => c.checklist!.length >= 3 && c.references.length && c.guide!.notes));
+    const five = now.programs[0], next = mergeCatalog(now, { ...now, standards: [], programs: [{ ...five, contentStatus: 'review' }] }); assert.equal(next.programs.length, now.programs.length); assert.equal(next.standards!.length, now.standards!.length); assert.notEqual(next.version, now.version); assert.match(checkCatalog(next).errors.join(), /no criterion in stage Develop/);
+    const twin = { ...five.criteria[0], code: 'NEW-1' }; assert.match(checkCatalog({ ...now, programs: [{ ...five, criteria: [...five.criteria, twin] }] }).errors.join(), /same title/);
+    const bad = (change: object) => () => parseMaturityCatalog({ ...now, programs: [{ ...five, criteria: [{ ...five.criteria[0], ...change }] }] }); assert.throws(bad({ links: [{ label: 'x', path: 'https://evil.example' }] }), /MEMS page/); assert.throws(bad({ industries: ['X'] }), /MEMS codes/); assert.throws(bad({ guide: { photos: [{ file: '../x.png', caption: 'x' }] } }), /public\/maturity/);
+});

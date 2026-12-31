@@ -1,2008 +1,3349 @@
 {
-  "formatVersion": 1,
-  "version": "0.3.0-starter",
-  "replaces": [
-    "0.1.0-starter",
-    "0.2.0-starter"
-  ],
-  "status": "starter",
-  "description": "Agreed program and theme structure with limited example criteria. Further criteria and source review are required.",
-  "programs": [
+ "formatVersion": 2,
+ "version": "0.4.0-starter",
+ "replaces": [
+  "0.1.0-starter",
+  "0.2.0-starter",
+  "0.3.0-starter"
+ ],
+ "status": "starter",
+ "description": "Program structure of themes, objectives and criteria. 5S shows a complete example; the other programs hold one starter criterion each.",
+ "standards": [
+  {
+   "code": "ISO-9001",
+   "name": "ISO 9001:2026",
+   "publisher": "International Organization for Standardization",
+   "kind": "management_system",
+   "topic": "Quality management",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "checkedOn": "2026-12-31"
+  },
+  {
+   "code": "ISO-14001",
+   "name": "ISO 14001:2026",
+   "publisher": "International Organization for Standardization",
+   "kind": "management_system",
+   "topic": "Environmental management",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "checkedOn": "2026-12-31"
+  },
+  {
+   "code": "ISO-45001",
+   "name": "ISO 45001:2018",
+   "publisher": "International Organization for Standardization",
+   "kind": "management_system",
+   "topic": "Health and safety at work",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "checkedOn": "2026-12-31"
+  },
+  {
+   "code": "ISO-55001",
+   "name": "ISO 55001:2024",
+   "publisher": "International Organization for Standardization",
+   "kind": "management_system",
+   "topic": "Asset management",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "checkedOn": "2026-12-31"
+  },
+  {
+   "code": "ISO-50001",
+   "name": "ISO 50001:2018",
+   "publisher": "International Organization for Standardization",
+   "kind": "management_system",
+   "topic": "Energy management",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "checkedOn": "2026-12-31"
+  },
+  {
+   "code": "ISO-22301",
+   "name": "ISO 22301:2019",
+   "publisher": "International Organization for Standardization",
+   "kind": "management_system",
+   "topic": "Business continuity",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "checkedOn": ""
+  },
+  {
+   "code": "ISO-27001",
+   "name": "ISO/IEC 27001:2022",
+   "publisher": "International Organization for Standardization",
+   "kind": "management_system",
+   "topic": "Information security",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "checkedOn": "2026-12-31"
+  },
+  {
+   "code": "ISO-37301",
+   "name": "ISO 37301:2021",
+   "publisher": "International Organization for Standardization",
+   "kind": "management_system",
+   "topic": "Compliance management",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "checkedOn": ""
+  },
+  {
+   "code": "ISO-37001",
+   "name": "ISO 37001:2025",
+   "publisher": "International Organization for Standardization",
+   "kind": "management_system",
+   "topic": "Prevention of bribery",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "checkedOn": "2026-12-25"
+  },
+  {
+   "code": "ISO-30401",
+   "name": "ISO 30401:2018",
+   "publisher": "International Organization for Standardization",
+   "kind": "management_system",
+   "topic": "Knowledge management",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "checkedOn": ""
+  },
+  {
+   "code": "ISO-22000",
+   "name": "ISO 22000:2018",
+   "publisher": "International Organization for Standardization",
+   "kind": "management_system",
+   "topic": "Food safety",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "checkedOn": "2026-12-31",
+   "industries": [
+    "IND-A",
+    "IND-C",
+    "IND-G",
+    "IND-I"
+   ]
+  },
+  {
+   "code": "ISO-31000",
+   "name": "ISO 31000:2018",
+   "publisher": "International Organization for Standardization",
+   "kind": "guidance",
+   "topic": "Risk management",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [],
+   "checkedOn": "2026-12-31"
+  },
+  {
+   "code": "ISO-9004",
+   "name": "ISO 9004:2018",
+   "publisher": "International Organization for Standardization",
+   "kind": "guidance",
+   "topic": "Lasting success of an organization",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [],
+   "checkedOn": "2026-12-31"
+  },
+  {
+   "code": "ISO-10002",
+   "name": "ISO 10002:2018",
+   "publisher": "International Organization for Standardization",
+   "kind": "guidance",
+   "topic": "Handling of complaints",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [],
+   "checkedOn": ""
+  },
+  {
+   "code": "ISO-10018",
+   "name": "ISO 10018:2020",
+   "publisher": "International Organization for Standardization",
+   "kind": "guidance",
+   "topic": "Involvement and competence of people",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [],
+   "checkedOn": ""
+  },
+  {
+   "code": "ISO-26000",
+   "name": "ISO 26000:2010",
+   "publisher": "International Organization for Standardization",
+   "kind": "guidance",
+   "topic": "Social responsibility",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [],
+   "checkedOn": ""
+  },
+  {
+   "code": "ISO-20400",
+   "name": "ISO 20400:2017",
+   "publisher": "International Organization for Standardization",
+   "kind": "guidance",
+   "topic": "Sustainable procurement",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [],
+   "checkedOn": "2026-12-25"
+  },
+  {
+   "code": "ISO-19011",
+   "name": "ISO 19011:2026",
+   "publisher": "International Organization for Standardization",
+   "kind": "guidance",
+   "topic": "Auditing of management systems",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [],
+   "checkedOn": "2026-12-31"
+  },
+  {
+   "code": "ISO-8000",
+   "name": "ISO 8000",
+   "publisher": "International Organization for Standardization",
+   "kind": "guidance",
+   "topic": "Data quality",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [],
+   "checkedOn": ""
+  },
+  {
+   "code": "ISO-14224",
+   "name": "ISO 14224:2016",
+   "publisher": "International Organization for Standardization",
+   "kind": "guidance",
+   "topic": "Reliability and maintenance data of equipment",
+   "url": "https://www.iso.org/standards.html",
+   "clauses": [],
+   "checkedOn": ""
+  },
+  {
+   "code": "ILO-OSH",
+   "name": "ILO-OSH 2001",
+   "publisher": "International Labour Organization",
+   "kind": "guidance",
+   "topic": "Safety and health management at work",
+   "url": "https://www.ilo.org/",
+   "clauses": [],
+   "checkedOn": ""
+  },
+  {
+   "code": "ILO-CORE",
+   "name": "ILO fundamental principles and rights at work",
+   "publisher": "International Labour Organization",
+   "kind": "guidance",
+   "topic": "Rights at work",
+   "url": "https://www.ilo.org/",
+   "clauses": [],
+   "checkedOn": ""
+  },
+  {
+   "code": "UN-SDG",
+   "name": "UN Sustainable Development Goals",
+   "publisher": "United Nations",
+   "kind": "guidance",
+   "topic": "Sustainable development",
+   "url": "https://sdgs.un.org/goals",
+   "clauses": [],
+   "checkedOn": ""
+  },
+  {
+   "code": "OECD-RBC",
+   "name": "OECD Guidelines for Multinational Enterprises, 2023",
+   "publisher": "OECD",
+   "kind": "guidance",
+   "topic": "Responsible business conduct",
+   "url": "https://www.oecd.org/",
+   "clauses": [],
+   "checkedOn": ""
+  },
+  {
+   "code": "GFMAM-AM",
+   "name": "GFMAM Asset Management Landscape",
+   "publisher": "Global Forum on Maintenance and Asset Management",
+   "kind": "industry",
+   "topic": "Asset management subjects",
+   "url": "https://gfmam.org/",
+   "clauses": [],
+   "checkedOn": ""
+  },
+  {
+   "code": "JIPM-TPM",
+   "name": "JIPM TPM method",
+   "publisher": "Japan Institute of Plant Maintenance",
+   "kind": "industry",
+   "topic": "Total productive maintenance",
+   "url": "https://www.jipm.or.jp/en/",
+   "clauses": [],
+   "checkedOn": ""
+  },
+  {
+   "code": "EFQM",
+   "name": "EFQM Model 2025",
+   "publisher": "EFQM",
+   "kind": "industry",
+   "topic": "Organizational excellence",
+   "url": "https://efqm.org/",
+   "clauses": [],
+   "checkedOn": ""
+  },
+  {
+   "code": "IATF-16949",
+   "name": "IATF 16949:2016",
+   "publisher": "International Automotive Task Force",
+   "kind": "sector",
+   "topic": "Quality in the automotive industry",
+   "url": "https://www.iatfglobaloversight.org/",
+   "clauses": [],
+   "checkedOn": "",
+   "industries": [
+    "IND-C"
+   ]
+  },
+  {
+   "code": "CODEX-GHP",
+   "name": "Codex CXC 1-1969",
+   "publisher": "Codex Alimentarius Commission",
+   "kind": "sector",
+   "topic": "Food hygiene",
+   "url": "https://www.fao.org/fao-who-codexalimentarius/",
+   "clauses": [],
+   "checkedOn": "",
+   "industries": [
+    "IND-A",
+    "IND-C",
+    "IND-G",
+    "IND-I"
+   ]
+  },
+  {
+   "code": "WHO-GMP",
+   "name": "WHO good manufacturing practices",
+   "publisher": "World Health Organization",
+   "kind": "sector",
+   "topic": "Manufacture of medicines",
+   "url": "https://www.who.int/",
+   "clauses": [],
+   "checkedOn": "",
+   "industries": [
+    "IND-C"
+   ]
+  }
+ ],
+ "workTypes": [
+  {
+   "code": "MFG",
+   "name": "Manufacturing",
+   "description": "Makes, fills or packs products."
+  },
+  {
+   "code": "MNT",
+   "name": "Maintenance and engineering",
+   "description": "Keeps equipment and buildings working."
+  },
+  {
+   "code": "QLT",
+   "name": "Quality",
+   "description": "Checks and assures products and processes."
+  },
+  {
+   "code": "PRC",
+   "name": "Procurement",
+   "description": "Buys goods and services."
+  },
+  {
+   "code": "WHS",
+   "name": "Warehousing and stores",
+   "description": "Receives, keeps and issues goods."
+  },
+  {
+   "code": "LOG",
+   "name": "Logistics and transport",
+   "description": "Moves goods and people."
+  },
+  {
+   "code": "PLN",
+   "name": "Planning",
+   "description": "Plans production, stock and capacity."
+  },
+  {
+   "code": "HSE",
+   "name": "Safety, health and environment",
+   "description": "Protects people and the environment."
+  },
+  {
+   "code": "UTL",
+   "name": "Utilities",
+   "description": "Supplies power, water, steam and air."
+  },
+  {
+   "code": "LAB",
+   "name": "Laboratory",
+   "description": "Tests samples and calibrates instruments."
+  },
+  {
+   "code": "PRJ",
+   "name": "Projects",
+   "description": "Builds, installs or changes something once."
+  },
+  {
+   "code": "SAL",
+   "name": "Sales and customer service",
+   "description": "Sells and serves customers."
+  },
+  {
+   "code": "HRM",
+   "name": "Human resources",
+   "description": "Recruits, develops and supports people."
+  },
+  {
+   "code": "FIN",
+   "name": "Finance",
+   "description": "Records, pays and controls money."
+  },
+  {
+   "code": "ICT",
+   "name": "Information technology",
+   "description": "Runs systems, networks and data."
+  },
+  {
+   "code": "ADM",
+   "name": "Administration",
+   "description": "Supports the office and its services."
+  }
+ ],
+ "programs": [
+  {
+   "code": "MAT-PRG-5S",
+   "name": "5S",
+   "contentStatus": "starter",
+   "stages": [
     {
-      "code": "MAT-PRG-5S",
-      "name": "5S",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-5S-01",
-          "name": "Sort",
-          "description": "Only what the work needs is kept in the area; the rest is tagged, moved or disposed of."
-        },
-        {
-          "code": "MAT-THM-5S-02",
-          "name": "Set in Order",
-          "description": "Every needed item has a marked place that suits the work and is easy to find and return to."
-        },
-        {
-          "code": "MAT-THM-5S-03",
-          "name": "Shine and Inspect",
-          "description": "Cleaning is planned, and is used to spot leaks, damage and other abnormalities."
-        },
-        {
-          "code": "MAT-THM-5S-04",
-          "name": "Standardize",
-          "description": "The agreed condition of the area is written, visual and the same on every shift."
-        },
-        {
-          "code": "MAT-THM-5S-05",
-          "name": "Sustain",
-          "description": "Good practice holds over time through habits, checks and follow-up."
-        },
-        {
-          "code": "MAT-THM-5S-06",
-          "name": "Leadership and Ownership",
-          "description": "Each area has an owner, and leaders visit, support and set the example."
-        },
-        {
-          "code": "MAT-THM-5S-07",
-          "name": "People, Skills and Participation",
-          "description": "Everyone in the area is trained in 5S and takes part in it."
-        },
-        {
-          "code": "MAT-THM-5S-08",
-          "name": "Assessment and Improvement",
-          "description": "5S is measured regularly, gaps are closed and good ideas are shared."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-5S-01-001",
-          "themeCode": "MAT-THM-5S-01",
-          "stage": "EMBED",
-          "title": "Unnecessary items are identified and removed",
-          "question": "How does the team distinguish necessary items and remove or control those that are not needed?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "A documented sorting rule and designated review area; dated review and disposition records.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: unnecessary items are identified and removed."
-            },
-            {
-              "level": 2,
-              "description": "Some people address unnecessary items are identified and removed, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for unnecessary items are identified and removed are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of unnecessary items are identified and removed is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for unnecessary items are identified and removed is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        },
-        {
-          "code": "MAT-CRI-5S-02-002",
-          "themeCode": "MAT-THM-5S-02",
-          "stage": "EMBED",
-          "title": "Needed items have a defined, visible place",
-          "question": "How does the team establish, identify and maintain locations for items needed for the work?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Agreed layout, location labels and observations of items in their designated places.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: needed items have a defined, visible place."
-            },
-            {
-              "level": 2,
-              "description": "Some people address needed items have a defined, visible place, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for needed items have a defined, visible place are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of needed items have a defined, visible place is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for needed items have a defined, visible place is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        },
-        {
-          "code": "MAT-CRI-5S-03-003",
-          "themeCode": "MAT-THM-5S-03",
-          "stage": "EMBED",
-          "title": "Cleaning includes checking for abnormalities",
-          "question": "How do people clean the workplace and identify abnormalities during routine care?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Cleaning standards, completed checks and reported abnormalities.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: cleaning includes checking for abnormalities."
-            },
-            {
-              "level": 2,
-              "description": "Some people address cleaning includes checking for abnormalities, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for cleaning includes checking for abnormalities are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of cleaning includes checking for abnormalities is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for cleaning includes checking for abnormalities is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        },
-        {
-          "code": "MAT-CRI-5S-04-004",
-          "themeCode": "MAT-THM-5S-04",
-          "stage": "EMBED",
-          "title": "Workplace standards are accessible and followed",
-          "question": "How are workplace standards documented, communicated and applied across relevant shifts?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Current workplace standards, briefings and observations across shifts.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: workplace standards are accessible and followed."
-            },
-            {
-              "level": 2,
-              "description": "Some people address workplace standards are accessible and followed, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for workplace standards are accessible and followed are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of workplace standards are accessible and followed is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for workplace standards are accessible and followed is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        },
-        {
-          "code": "MAT-CRI-5S-05-005",
-          "themeCode": "MAT-THM-5S-05",
-          "stage": "EMBED",
-          "title": "Workplace standards are sustained",
-          "question": "How does the team check whether agreed 5S practices are sustained and address recurring deterioration?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Assessment history, corrective actions and follow-up observations.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: workplace standards are sustained."
-            },
-            {
-              "level": 2,
-              "description": "Some people address workplace standards are sustained, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for workplace standards are sustained are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of workplace standards are sustained is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for workplace standards are sustained is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        },
-        {
-          "code": "MAT-CRI-5S-01-006",
-          "themeCode": "MAT-THM-5S-01",
-          "stage": "ESTABLISH",
-          "title": "A sorting rule is agreed",
-          "question": "Has the team agreed what stays in the area, what goes, and who decides?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "A photo of the rule or of the review area.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: a sorting rule is agreed."
-            },
-            {
-              "level": 2,
-              "description": "Some people address a sorting rule is agreed, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for a sorting rule is agreed are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of a sorting rule is agreed is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for a sorting rule is agreed is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        },
-        {
-          "code": "MAT-CRI-5S-02-007",
-          "themeCode": "MAT-THM-5S-02",
-          "stage": "ESTABLISH",
-          "title": "Places are marked",
-          "question": "Are the places for tools and materials marked, so that a missing item is seen?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Photos of marked places.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: places are marked."
-            },
-            {
-              "level": 2,
-              "description": "Some people address places are marked, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for places are marked are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of places are marked is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for places are marked is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        },
-        {
-          "code": "MAT-CRI-5S-03-008",
-          "themeCode": "MAT-THM-5S-03",
-          "stage": "ESTABLISH",
-          "title": "A cleaning plan exists",
-          "question": "Is it written down what is cleaned, how often and by whom?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "The plan, with a photo of the area.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: a cleaning plan exists."
-            },
-            {
-              "level": 2,
-              "description": "Some people address a cleaning plan exists, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for a cleaning plan exists are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of a cleaning plan exists is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for a cleaning plan exists is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        },
-        {
-          "code": "MAT-CRI-5S-06-009",
-          "themeCode": "MAT-THM-5S-06",
-          "stage": "ESTABLISH",
-          "title": "Leaders look at the area",
-          "question": "Do leaders visit the area and talk about its condition?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "A photo or record of a recent visit.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: leaders look at the area."
-            },
-            {
-              "level": 2,
-              "description": "Some people address leaders look at the area, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for leaders look at the area are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of leaders look at the area is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for leaders look at the area is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        },
-        {
-          "code": "MAT-CRI-5S-07-010",
-          "themeCode": "MAT-THM-5S-07",
-          "stage": "ESTABLISH",
-          "title": "People know the basics",
-          "question": "Were the people of the area shown what 5S asks of them?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "An attendance record or a photo of the briefing.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: people know the basics."
-            },
-            {
-              "level": 2,
-              "description": "Some people address people know the basics, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for people know the basics are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of people know the basics is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for people know the basics is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        },
-        {
-          "code": "MAT-CRI-5S-04-011",
-          "themeCode": "MAT-THM-5S-04",
-          "stage": "ESTABLISH",
-          "title": "One standard is on display",
-          "question": "Is a picture of the good condition shown where the work is done?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "A photo of the standard in place.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: one standard is on display."
-            },
-            {
-              "level": 2,
-              "description": "Some people address one standard is on display, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for one standard is on display are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of one standard is on display is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for one standard is on display is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        },
-        {
-          "code": "MAT-CRI-5S-05-012",
-          "themeCode": "MAT-THM-5S-05",
-          "stage": "ESTABLISH",
-          "title": "Checks are planned",
-          "question": "Is it agreed when the area is checked and by whom?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "The check plan.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: checks are planned."
-            },
-            {
-              "level": 2,
-              "description": "Some people address checks are planned, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for checks are planned are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of checks are planned is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for checks are planned is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        },
-        {
-          "code": "MAT-CRI-5S-08-013",
-          "themeCode": "MAT-THM-5S-08",
-          "stage": "ESTABLISH",
-          "title": "Findings are followed up",
-          "question": "Do findings of the last assessment have a person and a date?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Improvement actions in MEMS.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: findings are followed up."
-            },
-            {
-              "level": 2,
-              "description": "Some people address findings are followed up, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for findings are followed up are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of findings are followed up is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for findings are followed up is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
+     "code": "ESTABLISH",
+     "name": "Establish"
     },
     {
-      "code": "MAT-PRG-AC",
-      "name": "Asset Care and Management",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-AC-01",
-          "name": "Strategy and Governance",
-          "description": "An asset policy, objectives and clear decision rights support the business plan."
-        },
-        {
-          "code": "MAT-THM-AC-02",
-          "name": "Asset Information and Hierarchy",
-          "description": "The asset register and hierarchy are complete, correct and used for decisions."
-        },
-        {
-          "code": "MAT-THM-AC-03",
-          "name": "Asset Criticality and Risk",
-          "description": "Assets are ranked by the consequence and likelihood of failure, and care follows the rank."
-        },
-        {
-          "code": "MAT-THM-AC-04",
-          "name": "Reliability and Failure Management",
-          "description": "Failures are recorded, analyzed and prevented from coming back."
-        },
-        {
-          "code": "MAT-THM-AC-05",
-          "name": "Preventive and Predictive Maintenance",
-          "description": "The right tasks are done at the right interval, using condition data where it pays."
-        },
-        {
-          "code": "MAT-THM-AC-06",
-          "name": "Work Identification, Planning and Scheduling",
-          "description": "Work is identified early, planned with its resources and scheduled with operations."
-        },
-        {
-          "code": "MAT-THM-AC-07",
-          "name": "Execution and Handover",
-          "description": "Work is done safely and to standard, tested, recorded and handed back."
-        },
-        {
-          "code": "MAT-THM-AC-08",
-          "name": "Spares, Tools and External Services",
-          "description": "Parts, tools and contractors are available, controlled and fit for the work."
-        },
-        {
-          "code": "MAT-THM-AC-09",
-          "name": "Early Equipment Management",
-          "description": "Maintenance and operations shape new equipment, from specification to a stable start-up."
-        },
-        {
-          "code": "MAT-THM-AC-10",
-          "name": "Asset Lifecycle, Renewal and Disposal",
-          "description": "Renewal and disposal are planned on condition, risk and whole-life cost."
-        },
-        {
-          "code": "MAT-THM-AC-11",
-          "name": "Performance and Cost",
-          "description": "Availability, reliability and maintenance cost are measured, reviewed and improved."
-        },
-        {
-          "code": "MAT-THM-AC-12",
-          "name": "Skills, Safety and Technical Standards",
-          "description": "People are competent, and technical and safety standards are followed."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-AC-09-001",
-          "themeCode": "MAT-THM-AC-09",
-          "stage": "EMBED",
-          "title": "Maintainability is considered in equipment specifications",
-          "question": "How are maintenance and operations involved before applicable equipment specifications are finalized?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Approved specifications, review records, acceptance actions and lessons learned.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: maintainability is considered in equipment specifications."
-            },
-            {
-              "level": 2,
-              "description": "Some people address maintainability is considered in equipment specifications, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for maintainability is considered in equipment specifications are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of maintainability is considered in equipment specifications is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for maintainability is considered in equipment specifications is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
+     "code": "DEVELOP",
+     "name": "Develop"
     },
     {
-      "code": "MAT-PRG-AM",
-      "name": "Autonomous Maintenance",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-AM-01",
-          "name": "Ownership, Roles and Safety",
-          "description": "Operators own the basic care of their equipment, with clear limits and safe methods."
-        },
-        {
-          "code": "MAT-THM-AM-02",
-          "name": "Initial Cleaning and Inspection",
-          "description": "Equipment is brought back to its basic condition, and defects are found and tagged."
-        },
-        {
-          "code": "MAT-THM-AM-03",
-          "name": "Contamination and Hard-to-Reach Areas",
-          "description": "Sources of dirt are removed, and places that are hard to clean or inspect are made easy."
-        },
-        {
-          "code": "MAT-THM-AM-04",
-          "name": "Basic Care Standards",
-          "description": "Cleaning, lubrication, inspection and tightening follow short, visual standards."
-        },
-        {
-          "code": "MAT-THM-AM-05",
-          "name": "Abnormalities and Defect Handling",
-          "description": "Operators spot abnormalities, act on them or report them, and see the result."
-        },
-        {
-          "code": "MAT-THM-AM-06",
-          "name": "Operator Skills and Competence",
-          "description": "Operators understand their equipment, and their skills are confirmed."
-        },
-        {
-          "code": "MAT-THM-AM-07",
-          "name": "Autonomous Routines and Visual Controls",
-          "description": "Checks are part of the shift, and visual controls show normal and abnormal at a glance."
-        },
-        {
-          "code": "MAT-THM-AM-08",
-          "name": "Operator and Maintainer Collaboration",
-          "description": "Both teams share information, plan together and transfer skills."
-        },
-        {
-          "code": "MAT-THM-AM-09",
-          "name": "Performance and Improvement",
-          "description": "Stops, defects and losses are tracked and reduced by the operating team."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-AM-05-001",
-          "themeCode": "MAT-THM-AM-05",
-          "stage": "EMBED",
-          "title": "Equipment users identify and report abnormalities",
-          "question": "How do trained equipment users identify abnormalities and hand them to the appropriate team?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Inspection records, defect reports and response history.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: equipment users identify and report abnormalities."
-            },
-            {
-              "level": 2,
-              "description": "Some people address equipment users identify and report abnormalities, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for equipment users identify and report abnormalities are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of equipment users identify and report abnormalities is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for equipment users identify and report abnormalities is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
+     "code": "EMBED",
+     "name": "Embed"
     },
     {
-      "code": "MAT-PRG-TEA",
-      "name": "Teamwork",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-TEA-01",
-          "name": "Shared Purpose and Objectives",
-          "description": "The team knows its goals and how they support the site."
-        },
-        {
-          "code": "MAT-THM-TEA-02",
-          "name": "Roles and Responsibilities",
-          "description": "Everyone knows what they and others are responsible for."
-        },
-        {
-          "code": "MAT-THM-TEA-03",
-          "name": "Communication and Handover",
-          "description": "Information is shared on time, and shifts hand over open work, risks and changes."
-        },
-        {
-          "code": "MAT-THM-TEA-04",
-          "name": "Cross-Functional Coordination",
-          "description": "Teams plan and solve issues together across departments."
-        },
-        {
-          "code": "MAT-THM-TEA-05",
-          "name": "Trust, Respect and Inclusion",
-          "description": "People speak openly, are treated fairly and feel they belong."
-        },
-        {
-          "code": "MAT-THM-TEA-06",
-          "name": "Participation and Decision-Making",
-          "description": "People take part in decisions that affect their work."
-        },
-        {
-          "code": "MAT-THM-TEA-07",
-          "name": "Feedback and Conflict Resolution",
-          "description": "Feedback is regular, and conflicts are settled early and fairly."
-        },
-        {
-          "code": "MAT-THM-TEA-08",
-          "name": "Joint Problem-Solving, Recognition and Learning",
-          "description": "Teams solve problems together, recognize good work and share lessons."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-TEA-03-001",
-          "themeCode": "MAT-THM-TEA-03",
-          "stage": "EMBED",
-          "title": "Teams exchange essential handover information",
-          "question": "How do outgoing and incoming teams communicate open work, risks and changes?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Handover records, team interviews and examples of followed-up issues.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: teams exchange essential handover information."
-            },
-            {
-              "level": 2,
-              "description": "Some people address teams exchange essential handover information, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for teams exchange essential handover information are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of teams exchange essential handover information is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for teams exchange essential handover information is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "MAT-PRG-SUS",
-      "name": "Sustainability",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-SUS-01",
-          "name": "Strategy and Governance",
-          "description": "Sustainability goals have owners, resources and regular review."
-        },
-        {
-          "code": "MAT-THM-SUS-02",
-          "name": "Energy and Resource Efficiency",
-          "description": "Energy and other resources are measured, and use for each unit of output goes down."
-        },
-        {
-          "code": "MAT-THM-SUS-03",
-          "name": "Climate and Emissions",
-          "description": "Greenhouse gas emissions are known, targets are set and reductions are delivered."
-        },
-        {
-          "code": "MAT-THM-SUS-04",
-          "name": "Water and Material Stewardship",
-          "description": "Water and materials are used with care, with local scarcity in mind."
-        },
-        {
-          "code": "MAT-THM-SUS-05",
-          "name": "Circularity and Lifecycle Thinking",
-          "description": "Products and materials are reduced, reused and recycled across their life."
-        },
-        {
-          "code": "MAT-THM-SUS-06",
-          "name": "Responsible Supply Chain",
-          "description": "Suppliers are chosen and followed up on social and environmental conduct."
-        },
-        {
-          "code": "MAT-THM-SUS-07",
-          "name": "People and Community",
-          "description": "The site cares for its people and has a fair, open relationship with its neighbors."
-        },
-        {
-          "code": "MAT-THM-SUS-08",
-          "name": "Sustainable Investment and Resilience",
-          "description": "Investments weigh long-term impact, and the site prepares for climate and resource risks."
-        },
-        {
-          "code": "MAT-THM-SUS-09",
-          "name": "Measurement, Reporting and Improvement",
-          "description": "Results are reliable, reported openly and used to improve."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-SUS-02-001",
-          "themeCode": "MAT-THM-SUS-02",
-          "stage": "EMBED",
-          "title": "Energy performance is monitored and improved",
-          "question": "How does the site establish energy measures, review performance and act on material deviations?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Energy measures, review records and documented improvement actions.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: energy performance is monitored and improved."
-            },
-            {
-              "level": 2,
-              "description": "Some people address energy performance is monitored and improved, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for energy performance is monitored and improved are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of energy performance is monitored and improved is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for energy performance is monitored and improved is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "MAT-PRG-OHS",
-      "name": "Safety and Health",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-OHS-01",
-          "name": "Leadership and Worker Participation",
-          "description": "Leaders put safety first, and workers help to find risks and decide on controls."
-        },
-        {
-          "code": "MAT-THM-OHS-02",
-          "name": "Responsibilities and Legal Duties",
-          "description": "Safety duties and legal requirements are known, assigned and met."
-        },
-        {
-          "code": "MAT-THM-OHS-03",
-          "name": "Hazard Identification and Risk Assessment",
-          "description": "Hazards are identified before work starts, and risks are assessed and kept up to date."
-        },
-        {
-          "code": "MAT-THM-OHS-04",
-          "name": "Operational and Critical Controls",
-          "description": "Controls such as permits, isolation and guarding are in place and verified."
-        },
-        {
-          "code": "MAT-THM-OHS-05",
-          "name": "Occupational Health and Ergonomics",
-          "description": "Exposure, workload and posture are managed to protect long-term health."
-        },
-        {
-          "code": "MAT-THM-OHS-06",
-          "name": "Contractor and Site Transport Safety",
-          "description": "Contractors, visitors, vehicles and pedestrians are managed safely."
-        },
-        {
-          "code": "MAT-THM-OHS-07",
-          "name": "Emergency Preparedness",
-          "description": "People, equipment and plans are ready for emergencies and are tested in drills."
-        },
-        {
-          "code": "MAT-THM-OHS-08",
-          "name": "Incident Reporting and Learning",
-          "description": "Incidents and near misses are reported without fear, investigated and learned from."
-        },
-        {
-          "code": "MAT-THM-OHS-09",
-          "name": "Safety Skills and Awareness",
-          "description": "People are trained and confirmed competent for the risks of their work."
-        },
-        {
-          "code": "MAT-THM-OHS-10",
-          "name": "Verification, Performance and Culture",
-          "description": "Inspections and indicators show what works, and safe behavior is the norm."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-OHS-04-001",
-          "themeCode": "MAT-THM-OHS-04",
-          "stage": "EMBED",
-          "title": "Critical safety controls are verified",
-          "question": "How does the site identify and verify controls for its significant safety risks?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Risk assessments, control verification records and unresolved exceptions.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: critical safety controls are verified."
-            },
-            {
-              "level": 2,
-              "description": "Some people address critical safety controls are verified, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for critical safety controls are verified are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of critical safety controls are verified is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for critical safety controls are verified is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "MAT-PRG-QMS",
-      "name": "Quality",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-QMS-01",
-          "name": "Quality Leadership and Objectives",
-          "description": "Quality goals are clear, measured and supported by leaders."
-        },
-        {
-          "code": "MAT-THM-QMS-02",
-          "name": "Requirements and Specifications",
-          "description": "Customer, legal and product requirements are current and available where work is done."
-        },
-        {
-          "code": "MAT-THM-QMS-03",
-          "name": "Supplier and Incoming Quality",
-          "description": "Suppliers are approved, and incoming goods are checked according to risk."
-        },
-        {
-          "code": "MAT-THM-QMS-04",
-          "name": "Process Control and Quality at Source",
-          "description": "Processes run within limits, and people can stop and correct at the source."
-        },
-        {
-          "code": "MAT-THM-QMS-05",
-          "name": "Inspection, Testing and Calibration",
-          "description": "Checks are defined, instruments are calibrated and results can be trusted."
-        },
-        {
-          "code": "MAT-THM-QMS-06",
-          "name": "Nonconformity and Traceability",
-          "description": "Output that fails is contained and decided on, and products can be traced."
-        },
-        {
-          "code": "MAT-THM-QMS-07",
-          "name": "Food Safety and HACCP",
-          "description": "Food safety hazards are controlled wherever food or food contact material is handled."
-        },
-        {
-          "code": "MAT-THM-QMS-08",
-          "name": "Corrective Action and Problem-Solving",
-          "description": "Root causes are found and removed, and the result is checked."
-        },
-        {
-          "code": "MAT-THM-QMS-09",
-          "name": "Skills and Quality Culture",
-          "description": "People know how their work affects quality and speak up about problems."
-        },
-        {
-          "code": "MAT-THM-QMS-10",
-          "name": "Measurement, Auditing and Improvement",
-          "description": "Audits, complaints and quality costs drive improvement."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-QMS-04-001",
-          "themeCode": "MAT-THM-QMS-04",
-          "stage": "EMBED",
-          "title": "Quality requirements are controlled during work",
-          "question": "How do people know the applicable quality requirements and respond when output falls outside them?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Current specifications, checks and nonconformance records.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: quality requirements are controlled during work."
-            },
-            {
-              "level": 2,
-              "description": "Some people address quality requirements are controlled during work, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for quality requirements are controlled during work are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of quality requirements are controlled during work is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for quality requirements are controlled during work is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "MAT-PRG-ENV",
-      "name": "Environment",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-ENV-01",
-          "name": "Environmental Leadership and Obligations",
-          "description": "Permits, legal duties and commitments are known, assigned and met."
-        },
-        {
-          "code": "MAT-THM-ENV-02",
-          "name": "Environmental Aspects and Impacts",
-          "description": "Activities that affect the environment are identified and ranked."
-        },
-        {
-          "code": "MAT-THM-ENV-03",
-          "name": "Air Emissions",
-          "description": "Dust, fumes, gases and odor are controlled and measured."
-        },
-        {
-          "code": "MAT-THM-ENV-04",
-          "name": "Water and Effluent",
-          "description": "Water use and discharges are controlled, measured and within limits."
-        },
-        {
-          "code": "MAT-THM-ENV-05",
-          "name": "Waste Management",
-          "description": "Waste is reduced, separated, stored and disposed of legally."
-        },
-        {
-          "code": "MAT-THM-ENV-06",
-          "name": "Materials and Pollution Prevention",
-          "description": "Chemicals and fuels are stored and handled so that nothing leaks or spills."
-        },
-        {
-          "code": "MAT-THM-ENV-07",
-          "name": "Land and Biodiversity",
-          "description": "Soil, land and nature around the site are protected and restored."
-        },
-        {
-          "code": "MAT-THM-ENV-08",
-          "name": "Environmental Emergency Response",
-          "description": "Spills and releases are planned for, contained and reported."
-        },
-        {
-          "code": "MAT-THM-ENV-09",
-          "name": "Monitoring and Reporting",
-          "description": "Environmental data is reliable, reviewed and reported on time."
-        },
-        {
-          "code": "MAT-THM-ENV-10",
-          "name": "Awareness and Improvement",
-          "description": "People know their impact and help to reduce it."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-ENV-04-001",
-          "themeCode": "MAT-THM-ENV-04",
-          "stage": "EMBED",
-          "title": "Water and effluent controls are monitored",
-          "question": "How are applicable water and effluent controls monitored and exceptions addressed?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Applicable requirements, monitoring records and corrective actions.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: water and effluent controls are monitored."
-            },
-            {
-              "level": 2,
-              "description": "Some people address water and effluent controls are monitored, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for water and effluent controls are monitored are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of water and effluent controls are monitored is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for water and effluent controls are monitored is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "MAT-PRG-LDR",
-      "name": "Leadership and Accountability",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-LDR-01",
-          "name": "Direction and Objectives",
-          "description": "Leaders set a clear direction and turn it into goals for each team."
-        },
-        {
-          "code": "MAT-THM-LDR-02",
-          "name": "Roles and Accountability",
-          "description": "Decision rights and results have named owners."
-        },
-        {
-          "code": "MAT-THM-LDR-03",
-          "name": "Leadership Behaviors",
-          "description": "Leaders are present, listen, coach and do what they ask of others."
-        },
-        {
-          "code": "MAT-THM-LDR-04",
-          "name": "Communication and Engagement",
-          "description": "People hear what matters and are heard in return."
-        },
-        {
-          "code": "MAT-THM-LDR-05",
-          "name": "Resources and Decision-Making",
-          "description": "Decisions are timely, based on facts and backed with resources."
-        },
-        {
-          "code": "MAT-THM-LDR-06",
-          "name": "Performance Review",
-          "description": "Results are reviewed in a fixed rhythm, and agreed actions are closed."
-        },
-        {
-          "code": "MAT-THM-LDR-07",
-          "name": "Ethics and Integrity",
-          "description": "Rules of conduct are known, lived and enforced fairly."
-        },
-        {
-          "code": "MAT-THM-LDR-08",
-          "name": "Cross-Functional Leadership",
-          "description": "Leaders put the result of the site before that of their own department."
-        },
-        {
-          "code": "MAT-THM-LDR-09",
-          "name": "Change and Improvement",
-          "description": "Change is prepared, explained and followed through."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-LDR-06-001",
-          "themeCode": "MAT-THM-LDR-06",
-          "stage": "EMBED",
-          "title": "Leaders review commitments and follow-up",
-          "question": "How do leaders review performance, assign follow-up and check whether decisions are carried out?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Review minutes, decisions, assigned actions and follow-up records.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: leaders review commitments and follow-up."
-            },
-            {
-              "level": 2,
-              "description": "Some people address leaders review commitments and follow-up, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for leaders review commitments and follow-up are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of leaders review commitments and follow-up is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for leaders review commitments and follow-up is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "MAT-PRG-SKL",
-      "name": "Skills and Capability Development",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-SKL-01",
-          "name": "Role and Skill Requirements",
-          "description": "The skills that each role needs are defined and current."
-        },
-        {
-          "code": "MAT-THM-SKL-02",
-          "name": "Skills Assessment",
-          "description": "Skills are assessed fairly against the needs of the role."
-        },
-        {
-          "code": "MAT-THM-SKL-03",
-          "name": "Development Planning",
-          "description": "Gaps lead to agreed development plans with dates."
-        },
-        {
-          "code": "MAT-THM-SKL-04",
-          "name": "Learning and Training",
-          "description": "Training is relevant, available and given by competent people."
-        },
-        {
-          "code": "MAT-THM-SKL-05",
-          "name": "Coaching and On-the-Job Development",
-          "description": "People learn at work, with coaching and practice."
-        },
-        {
-          "code": "MAT-THM-SKL-06",
-          "name": "Competence Verification",
-          "description": "Competence is confirmed before a person works alone."
-        },
-        {
-          "code": "MAT-THM-SKL-07",
-          "name": "Skills Coverage and Deployment",
-          "description": "Every shift has the skills it needs, with cover for absence."
-        },
-        {
-          "code": "MAT-THM-SKL-08",
-          "name": "Knowledge Retention",
-          "description": "Key knowledge is recorded and passed on before people leave."
-        },
-        {
-          "code": "MAT-THM-SKL-09",
-          "name": "Training Effectiveness and Improvement",
-          "description": "The effect of training on performance is checked and improved."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-SKL-06-001",
-          "themeCode": "MAT-THM-SKL-06",
-          "stage": "EMBED",
-          "title": "Competence is verified against role requirements",
-          "question": "How is a person’s capability verified before they are assigned work requiring that competence?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Role requirements, verification records and authorized assignments.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: competence is verified against role requirements."
-            },
-            {
-              "level": 2,
-              "description": "Some people address competence is verified against role requirements, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for competence is verified against role requirements are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of competence is verified against role requirements is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for competence is verified against role requirements is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "MAT-PRG-CI",
-      "name": "Continuous Improvement and Problem-Solving",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-CI-01",
-          "name": "Improvement Leadership and Culture",
-          "description": "Leaders make time for improvement and welcome problems as chances to learn."
-        },
-        {
-          "code": "MAT-THM-CI-02",
-          "name": "Opportunity and Loss Identification",
-          "description": "Losses and opportunities are made visible with data."
-        },
-        {
-          "code": "MAT-THM-CI-03",
-          "name": "Employee Ideas and Participation",
-          "description": "People give ideas, get an answer and help to carry them out."
-        },
-        {
-          "code": "MAT-THM-CI-04",
-          "name": "Prioritization",
-          "description": "Effort goes to the few topics with the most value."
-        },
-        {
-          "code": "MAT-THM-CI-05",
-          "name": "Problem Analysis and Root Cause",
-          "description": "Causes are proven with evidence before solutions are chosen."
-        },
-        {
-          "code": "MAT-THM-CI-06",
-          "name": "Improvement Planning and Execution",
-          "description": "Improvements have an owner, a plan and a finish date."
-        },
-        {
-          "code": "MAT-THM-CI-07",
-          "name": "Effectiveness and Benefits",
-          "description": "Results are measured against the starting point and confirmed."
-        },
-        {
-          "code": "MAT-THM-CI-08",
-          "name": "Standardization and Knowledge Sharing",
-          "description": "Solutions become the new standard and are shared with other areas."
-        },
-        {
-          "code": "MAT-THM-CI-09",
-          "name": "Sustaining Results",
-          "description": "Gains are checked over time and do not slip back."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-CI-05-001",
-          "themeCode": "MAT-THM-CI-05",
-          "stage": "EMBED",
-          "title": "Recurring problems are analysed using evidence",
-          "question": "How do teams investigate recurring losses and test whether proposed causes are supported?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Problem records, analysis, supporting observations and agreed actions.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: recurring problems are analysed using evidence."
-            },
-            {
-              "level": 2,
-              "description": "Some people address recurring problems are analysed using evidence, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for recurring problems are analysed using evidence are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of recurring problems are analysed using evidence is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for recurring problems are analysed using evidence is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "MAT-PRG-STW",
-      "name": "Standard Work and Process Management",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-STW-01",
-          "name": "Process Ownership and Mapping",
-          "description": "Key processes are mapped and have an owner."
-        },
-        {
-          "code": "MAT-THM-STW-02",
-          "name": "Standards and Work Instructions",
-          "description": "The best known way of working is written clearly by those who use it."
-        },
-        {
-          "code": "MAT-THM-STW-03",
-          "name": "Controls Built into Work",
-          "description": "Checks and mistake-proofing are part of the work itself."
-        },
-        {
-          "code": "MAT-THM-STW-04",
-          "name": "Document and Change Control",
-          "description": "Only the current version is in use, and changes are approved."
-        },
-        {
-          "code": "MAT-THM-STW-05",
-          "name": "Training and Access",
-          "description": "People are trained on the standard and can find it where they work."
-        },
-        {
-          "code": "MAT-THM-STW-06",
-          "name": "Deployment and Handover",
-          "description": "New standards are introduced and handed over in a planned way."
-        },
-        {
-          "code": "MAT-THM-STW-07",
-          "name": "Adherence and Verification",
-          "description": "Work is observed against the standard, and gaps are understood."
-        },
-        {
-          "code": "MAT-THM-STW-08",
-          "name": "Process Performance",
-          "description": "Processes are measured for time, quality and cost."
-        },
-        {
-          "code": "MAT-THM-STW-09",
-          "name": "Review and Improvement",
-          "description": "Standards are reviewed and improved regularly."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-STW-07-001",
-          "themeCode": "MAT-THM-STW-07",
-          "stage": "EMBED",
-          "title": "People follow current work standards",
-          "question": "How does the organization make current standards available and check that work follows them?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Current standards, briefings and observations of work.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: people follow current work standards."
-            },
-            {
-              "level": 2,
-              "description": "Some people address people follow current work standards, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for people follow current work standards are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of people follow current work standards is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for people follow current work standards is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "MAT-PRG-DAT",
-      "name": "Digital and Data Capability",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-DAT-01",
-          "name": "Digital Direction and Governance",
-          "description": "Digital work follows business needs, with clear ownership and priorities."
-        },
-        {
-          "code": "MAT-THM-DAT-02",
-          "name": "Data Ownership and Standards",
-          "description": "Important data has an owner, a definition and one source."
-        },
-        {
-          "code": "MAT-THM-DAT-03",
-          "name": "Data Capture and Quality",
-          "description": "Data is captured once, on time and checked for errors."
-        },
-        {
-          "code": "MAT-THM-DAT-04",
-          "name": "Systems and Workflow Integration",
-          "description": "Systems work together, without double entry or paper steps."
-        },
-        {
-          "code": "MAT-THM-DAT-05",
-          "name": "Analytics and Decision-Making",
-          "description": "People use reports and analysis to decide and act."
-        },
-        {
-          "code": "MAT-THM-DAT-06",
-          "name": "Infrastructure and Connectivity",
-          "description": "Networks, devices and power are reliable where work is done."
-        },
-        {
-          "code": "MAT-THM-DAT-07",
-          "name": "Information Security and Privacy",
-          "description": "Access, backups and personal data are protected."
-        },
-        {
-          "code": "MAT-THM-DAT-08",
-          "name": "Industrial Automation and Operational Technology",
-          "description": "Control systems are maintained, secured and used well."
-        },
-        {
-          "code": "MAT-THM-DAT-09",
-          "name": "Digital Skills and Adoption",
-          "description": "People can use the tools and do use them."
-        },
-        {
-          "code": "MAT-THM-DAT-10",
-          "name": "Resilience, Innovation and Improvement",
-          "description": "Work can go on when systems fail, and new ideas are tested with care."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-DAT-03-001",
-          "themeCode": "MAT-THM-DAT-03",
-          "stage": "EMBED",
-          "title": "Important operational data has a defined owner",
-          "question": "How are ownership, completeness and correction of important operational data managed?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Data ownership, quality checks and issue correction records.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: important operational data has a defined owner."
-            },
-            {
-              "level": 2,
-              "description": "Some people address important operational data has a defined owner, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for important operational data has a defined owner are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of important operational data has a defined owner is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for important operational data has a defined owner is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "MAT-PRG-RSK",
-      "name": "Risk, Compliance and Resilience",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-RSK-01",
-          "name": "Risk Governance and Responsibilities",
-          "description": "Risk appetite, roles and reporting are clear."
-        },
-        {
-          "code": "MAT-THM-RSK-02",
-          "name": "Legal and Other Obligations",
-          "description": "Obligations are listed, assigned and checked."
-        },
-        {
-          "code": "MAT-THM-RSK-03",
-          "name": "Risk Identification",
-          "description": "Risks are identified across the business and kept up to date."
-        },
-        {
-          "code": "MAT-THM-RSK-04",
-          "name": "Evaluation and Prioritization",
-          "description": "Risks are rated in one way, and the largest are treated first."
-        },
-        {
-          "code": "MAT-THM-RSK-05",
-          "name": "Controls and Assurance",
-          "description": "Controls are defined, tested and corrected."
-        },
-        {
-          "code": "MAT-THM-RSK-06",
-          "name": "Escalation and Response",
-          "description": "Issues reach the right level fast, and the response is known."
-        },
-        {
-          "code": "MAT-THM-RSK-07",
-          "name": "Business Continuity",
-          "description": "Critical activities can continue or recover, and plans are tested."
-        },
-        {
-          "code": "MAT-THM-RSK-08",
-          "name": "Third-Party Risk",
-          "description": "Risks from suppliers, contractors and partners are managed."
-        },
-        {
-          "code": "MAT-THM-RSK-09",
-          "name": "Monitoring, Audit and Improvement",
-          "description": "Audits and reviews lead to actions that are closed."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-RSK-02-001",
-          "themeCode": "MAT-THM-RSK-02",
-          "stage": "EMBED",
-          "title": "Applicable obligations are identified and reviewed",
-          "question": "How does the site maintain and review the obligations relevant to its activities?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Obligations register, owners, review dates and follow-up records.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: applicable obligations are identified and reviewed."
-            },
-            {
-              "level": 2,
-              "description": "Some people address applicable obligations are identified and reviewed, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for applicable obligations are identified and reviewed are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of applicable obligations are identified and reviewed is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for applicable obligations are identified and reviewed is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "MAT-PRG-CUS",
-      "name": "Customer and Service Focus",
-      "contentStatus": "starter",
-      "stages": [
-        {
-          "code": "ESTABLISH",
-          "name": "Establish"
-        },
-        {
-          "code": "DEVELOP",
-          "name": "Develop"
-        },
-        {
-          "code": "EMBED",
-          "name": "Embed"
-        },
-        {
-          "code": "SUSTAIN",
-          "name": "Improve and Sustain"
-        }
-      ],
-      "themes": [
-        {
-          "code": "MAT-THM-CUS-01",
-          "name": "Customer and Service Requirements",
-          "description": "The needs of external and internal customers are known and agreed."
-        },
-        {
-          "code": "MAT-THM-CUS-02",
-          "name": "Service Commitments",
-          "description": "Service levels are realistic, shared and measured."
-        },
-        {
-          "code": "MAT-THM-CUS-03",
-          "name": "Communication and Handover",
-          "description": "Customers are kept informed, and nothing is lost between teams."
-        },
-        {
-          "code": "MAT-THM-CUS-04",
-          "name": "Delivery and Reliability",
-          "description": "Orders and services are complete, correct and on time."
-        },
-        {
-          "code": "MAT-THM-CUS-05",
-          "name": "Internal Customer Support",
-          "description": "Departments treat each other as customers and keep their promises."
-        },
-        {
-          "code": "MAT-THM-CUS-06",
-          "name": "Complaints and Feedback",
-          "description": "Complaints and feedback are easy to give, recorded and answered."
-        },
-        {
-          "code": "MAT-THM-CUS-07",
-          "name": "Resolution and Learning",
-          "description": "Issues are resolved for the customer, and their causes are removed."
-        },
-        {
-          "code": "MAT-THM-CUS-08",
-          "name": "Service Performance",
-          "description": "Service results and satisfaction are measured and reviewed."
-        },
-        {
-          "code": "MAT-THM-CUS-09",
-          "name": "Relationship and Service Improvement",
-          "description": "Relationships are built, and services improve with the customer."
-        }
-      ],
-      "criteria": [
-        {
-          "code": "MAT-CRI-CUS-06-001",
-          "themeCode": "MAT-THM-CUS-06",
-          "stage": "EMBED",
-          "title": "Customer feedback is recorded and resolved",
-          "question": "How are internal or external customer concerns recorded, assigned and resolved?",
-          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-          "evidenceExamples": "Feedback records, assigned actions, responses and closure checks.",
-          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-          "references": [],
-          "levels": [
-            {
-              "level": 1,
-              "description": "No defined or repeatable practice is established for: customer feedback is recorded and resolved."
-            },
-            {
-              "level": 2,
-              "description": "Some people address customer feedback is recorded and resolved, but practices and records are inconsistent."
-            },
-            {
-              "level": 3,
-              "description": "The requirements and responsibilities for customer feedback is recorded and resolved are defined and applied in the assessed scope."
-            },
-            {
-              "level": 4,
-              "description": "Application of customer feedback is recorded and resolved is checked, exceptions are tracked and results are reviewed."
-            },
-            {
-              "level": 5,
-              "description": "The practice for customer feedback is recorded and resolved is sustained and improved using evidence of its effectiveness."
-            }
-          ]
-        }
-      ]
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
     }
-  ]
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-5S-01",
+     "name": "Sort",
+     "description": "Only what the work needs is kept in the area; the rest is tagged, moved or disposed of."
+    },
+    {
+     "code": "MAT-THM-5S-02",
+     "name": "Set in Order",
+     "description": "Every needed item has a marked place that suits the work and is easy to find and return to."
+    },
+    {
+     "code": "MAT-THM-5S-03",
+     "name": "Shine and Inspect",
+     "description": "Cleaning is planned, and is used to spot leaks, damage and other abnormalities."
+    },
+    {
+     "code": "MAT-THM-5S-04",
+     "name": "Standardize",
+     "description": "The agreed condition of the area is written, visual and the same on every shift."
+    },
+    {
+     "code": "MAT-THM-5S-05",
+     "name": "Sustain",
+     "description": "Good practice holds over time through habits, checks and follow-up."
+    },
+    {
+     "code": "MAT-THM-5S-06",
+     "name": "Leadership and Ownership",
+     "description": "Each area has an owner, and leaders visit, support and set the example."
+    },
+    {
+     "code": "MAT-THM-5S-07",
+     "name": "People, Skills and Participation",
+     "description": "Everyone in the area is trained in 5S and takes part in it."
+    },
+    {
+     "code": "MAT-THM-5S-08",
+     "name": "Assessment and Improvement",
+     "description": "5S is measured regularly, gaps are closed and good ideas are shared."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-5S-01-001",
+     "themeCode": "MAT-THM-5S-01",
+     "stage": "EMBED",
+     "title": "Unnecessary items are identified and removed",
+     "question": "How does the team distinguish necessary items and remove or control those that are not needed?",
+     "guidance": "Walk through the whole area, also behind machines, on top of cupboards and in drawers. Ask of each item: who used it last, and when? Look at the dates on the tags.",
+     "evidenceExamples": "A documented sorting rule and designated review area; dated review and disposition records.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Suitable work environment"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Hazards removed at the source"
+      }
+     ],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Items that nobody needs lie between those that are used."
+      },
+      {
+       "level": 2,
+       "description": "Clearing out happens now and then, mostly before a visit."
+      },
+      {
+       "level": 3,
+       "description": "Every shift tags items that are not needed, and they leave the area within the agreed time."
+      },
+      {
+       "level": 4,
+       "description": "The review area is checked on fixed dates, and tags that are too old are followed up."
+      },
+      {
+       "level": 5,
+       "description": "Fewer items need a tag each month, because the reason they came in is removed."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-5S-01-01",
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "A tag or list exists for items that are not needed.",
+       "action": "Introduce a tag for items that are not needed"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "There is a marked review area with a named owner.",
+       "action": "Mark a review area and name its owner"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Tagged items are decided on within the agreed time.",
+       "action": "Decide on all tagged items and remove them"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "The review area is checked on fixed dates, with a record.",
+       "action": "Plan the checks of the review area"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The reasons why items pile up are removed.",
+       "action": "Find out why items pile up and remove the cause"
+      }
+     ],
+     "guide": {
+      "notes": "Walk through the whole area, also behind machines, on top of cupboards and in drawers. Ask of each item: who used it last, and when? Look at the dates on the tags.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     }
+    },
+    {
+     "code": "MAT-CRI-5S-02-002",
+     "themeCode": "MAT-THM-5S-02",
+     "stage": "EMBED",
+     "title": "Needed items have a defined, visible place",
+     "question": "How does the team establish, identify and maintain locations for items needed for the work?",
+     "guidance": "Choose five items in daily use and ask someone to fetch and return each one. It should take less than half a minute, without asking.",
+     "evidenceExamples": "Agreed layout, location labels and observations of items in their designated places.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Suitable infrastructure and work environment"
+      }
+     ],
+     "levels": [
+      {
+       "level": 1,
+       "description": "People search for tools and materials."
+      },
+      {
+       "level": 2,
+       "description": "Some places are marked, but items are often elsewhere."
+      },
+      {
+       "level": 3,
+       "description": "Every item in daily use has a marked place, and it is there or in use."
+      },
+      {
+       "level": 4,
+       "description": "Places are checked, and missing items are replaced or found on the same day."
+      },
+      {
+       "level": 5,
+       "description": "The team moves places closer to the work and shows the time saved."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-5S-02-01",
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "The most used tools have a fixed place.",
+       "action": "Give the most used tools a fixed place"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Places show what belongs there and how much.",
+       "action": "Label each place with item and quantity"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Everybody can fetch and return an item without asking.",
+       "action": "Test with a new person whether items can be found"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Missing items are seen and solved on the same day.",
+       "action": "Start a daily check for missing items"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The layout was improved from what the team measured.",
+       "action": "Measure walking and searching, and improve the layout"
+      }
+     ],
+     "guide": {
+      "notes": "Choose five items in daily use and ask someone to fetch and return each one. It should take less than half a minute, without asking.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     }
+    },
+    {
+     "code": "MAT-CRI-5S-03-003",
+     "themeCode": "MAT-THM-5S-03",
+     "stage": "EMBED",
+     "title": "Cleaning includes checking for abnormalities",
+     "question": "How do people clean the workplace and identify abnormalities during routine care?",
+     "guidance": "Look at places that are hard to reach. Ask a person who cleans what they found last week, and follow one finding to its solution.",
+     "evidenceExamples": "Cleaning standards, completed checks and reported abnormalities.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Upkeep of infrastructure"
+      },
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Care of assets in operation"
+      },
+      {
+       "standard": "JIPM-TPM",
+       "clause": "",
+       "note": "Cleaning as inspection"
+      }
+     ],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Cleaning is done only when dirt gets in the way."
+      },
+      {
+       "level": 2,
+       "description": "The area is cleaned, but leaks or damage found are not passed on."
+      },
+      {
+       "level": 3,
+       "description": "People check while they clean, and report what is wrong."
+      },
+      {
+       "level": 4,
+       "description": "Reports are followed up, and open ones are discussed with maintenance."
+      },
+      {
+       "level": 5,
+       "description": "Sources of dirt and damage are removed, so cleaning takes less time."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-5S-03-01",
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Cleaning tasks are shared out.",
+       "action": "Share out the cleaning tasks"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "The cleaning plan says what to check, such as leaks and loose parts.",
+       "action": "Add check points to the cleaning plan"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Findings become a work request in MEMS.",
+       "action": "Report open findings as work requests"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Open findings are discussed with maintenance every week.",
+       "action": "Plan a weekly talk with maintenance"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "Sources of dirt were removed.",
+       "action": "List the sources of dirt and remove the worst one"
+      }
+     ],
+     "guide": {
+      "notes": "Look at places that are hard to reach. Ask a person who cleans what they found last week, and follow one finding to its solution.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-04-004",
+     "themeCode": "MAT-THM-5S-04",
+     "stage": "EMBED",
+     "title": "Workplace standards are accessible and followed",
+     "question": "How are workplace standards documented, communicated and applied across relevant shifts?",
+     "guidance": "Compare what hangs on the wall with what you see. Ask one person of each shift to explain two points of the standard.",
+     "evidenceExamples": "Current workplace standards, briefings and observations across shifts.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Documented information that is current and available"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work under controlled conditions"
+      }
+     ],
+     "levels": [
+      {
+       "level": 1,
+       "description": "There is no agreed standard for the area."
+      },
+      {
+       "level": 2,
+       "description": "A standard exists, but not everyone knows it."
+      },
+      {
+       "level": 3,
+       "description": "The standard hangs in the area, is current, and all shifts work by it."
+      },
+      {
+       "level": 4,
+       "description": "Shifts are compared, and differences are corrected."
+      },
+      {
+       "level": 5,
+       "description": "The people of the area improve the standard themselves, and other areas use it."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-5S-04-01",
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "The standard is written down.",
+       "action": "Write down the standard of the area"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "It shows a date and who approved it.",
+       "action": "Add the date and the approval to the standard"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "People of each shift can explain it.",
+       "action": "Brief every shift on the standard"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Shifts are compared at least once a month.",
+       "action": "Compare the shifts and correct differences"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The standard was improved by the team in the last year.",
+       "action": "Review the standard with the team"
+      }
+     ],
+     "guide": {
+      "notes": "Compare what hangs on the wall with what you see. Ask one person of each shift to explain two points of the standard.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     }
+    },
+    {
+     "code": "MAT-CRI-5S-05-005",
+     "themeCode": "MAT-THM-5S-05",
+     "stage": "EMBED",
+     "title": "Workplace standards are sustained",
+     "question": "How does the team check whether agreed 5S practices are sustained and address recurring deterioration?",
+     "guidance": "Compare the photos of the last assessment with today. Look at actions that were closed: is the solution still there?",
+     "evidenceExamples": "Assessment history, corrective actions and follow-up observations.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "9",
+       "note": "Performance is checked"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "10",
+       "note": "Improvement and corrective action"
+      }
+     ],
+     "levels": [
+      {
+       "level": 1,
+       "description": "After a clean-up the area slides back within weeks."
+      },
+      {
+       "level": 2,
+       "description": "Checks take place, but not regularly."
+      },
+      {
+       "level": 3,
+       "description": "Checks follow a plan, and findings become actions with a person and a date."
+      },
+      {
+       "level": 4,
+       "description": "Results are shown in the area, and findings that come back are analysed."
+      },
+      {
+       "level": 5,
+       "description": "Good condition is a habit, and checks find little for several months."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-5S-05-01",
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "The area was checked in the last three months.",
+       "action": "Check the area now"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Findings are actions in MEMS with a person and a date.",
+       "action": "Turn open findings into actions"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "At least three in four actions are closed on time.",
+       "action": "Close the late actions"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Findings that come back are analysed.",
+       "action": "Analyse the finding that comes back most"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The score held or rose in the last three assessments.",
+       "action": "Plan how the score is held"
+      }
+     ],
+     "guide": {
+      "notes": "Compare the photos of the last assessment with today. Look at actions that were closed: is the solution still there?",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/actions",
+        "caption": "Improvement actions"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Improvement actions",
+       "path": "maturity/actions"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-01-006",
+     "themeCode": "MAT-THM-5S-01",
+     "stage": "ESTABLISH",
+     "title": "A sorting rule is agreed",
+     "question": "Has the team agreed what stays in the area, what goes, and who decides?",
+     "guidance": "A simple rule is enough, for example: used every day stays at the workplace, used every month goes to the store, not used for a year leaves.",
+     "evidenceExamples": "A photo of the rule or of the review area.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Suitable work environment"
+      }
+     ],
+     "levels": [
+      {
+       "level": 1,
+       "description": "There is no rule for what may stay in the area."
+      },
+      {
+       "level": 2,
+       "description": "People have a rule in mind, but each their own."
+      },
+      {
+       "level": 3,
+       "description": "The rule is written: what stays, what goes, and who decides."
+      },
+      {
+       "level": 4,
+       "description": "New items are checked against the rule before they enter."
+      },
+      {
+       "level": 5,
+       "description": "The rule is reviewed every year with the people of the area."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-5S-01-01",
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "The team talked about what belongs in the area.",
+       "action": "Discuss with the team what belongs in the area"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "The rule is written and hangs in the area.",
+       "action": "Write the sorting rule and display it"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "It names the person who decides.",
+       "action": "Name the person who decides"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "New items are checked against it.",
+       "action": "Check new items against the rule"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "It was reviewed in the last year.",
+       "action": "Review the sorting rule"
+      }
+     ],
+     "guide": {
+      "notes": "A simple rule is enough, for example: used every day stays at the workplace, used every month goes to the store, not used for a year leaves.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     }
+    },
+    {
+     "code": "MAT-CRI-5S-02-007",
+     "themeCode": "MAT-THM-5S-02",
+     "stage": "ESTABLISH",
+     "title": "Places are marked",
+     "question": "Are the places for tools and materials marked, so that a missing item is seen?",
+     "guidance": "Stand at the entrance and look for one minute. You should see where things belong and what is missing.",
+     "evidenceExamples": "Photos of marked places.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Safe movement in the workplace"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Suitable work environment"
+      }
+     ],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Nothing is marked."
+      },
+      {
+       "level": 2,
+       "description": "A few places are marked, or marks are worn."
+      },
+      {
+       "level": 3,
+       "description": "Tools, materials, walkways and waste have clear marks."
+      },
+      {
+       "level": 4,
+       "description": "Marks are checked and renewed on fixed dates."
+      },
+      {
+       "level": 5,
+       "description": "Marks follow one system on the whole site."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-5S-02-01",
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Walkways are marked.",
+       "action": "Mark the walkways"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Tools and materials have marked places.",
+       "action": "Mark the places of tools and materials"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "A missing item can be seen from a distance.",
+       "action": "Use shadow boards or outlines"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Worn marks are renewed on fixed dates.",
+       "action": "Plan the renewal of marks"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "Colors and labels are the same on the whole site.",
+       "action": "Agree one system of colors and labels"
+      }
+     ],
+     "guide": {
+      "notes": "Stand at the entrance and look for one minute. You should see where things belong and what is missing.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     }
+    },
+    {
+     "code": "MAT-CRI-5S-03-008",
+     "themeCode": "MAT-THM-5S-03",
+     "stage": "ESTABLISH",
+     "title": "A cleaning plan exists",
+     "question": "Is it written down what is cleaned, how often and by whom?",
+     "guidance": "Look at the plan and then at one task that should be done today. In food and medicine areas, also check the approved cleaning agents.",
+     "evidenceExamples": "The plan, with a photo of the area.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Suitable work environment"
+      },
+      {
+       "standard": "CODEX-GHP",
+       "clause": "",
+       "note": "Cleaning programmes in food areas"
+      }
+     ],
+     "levels": [
+      {
+       "level": 1,
+       "description": "There is no plan."
+      },
+      {
+       "level": 2,
+       "description": "People clean by habit, without a list."
+      },
+      {
+       "level": 3,
+       "description": "The plan says what, how often, how and by whom."
+      },
+      {
+       "level": 4,
+       "description": "Finished tasks are signed off, and missed ones are caught up."
+      },
+      {
+       "level": 5,
+       "description": "The plan is shortened where dirt no longer comes back."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-5S-03-01",
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "The areas to clean are listed.",
+       "action": "List the areas to clean"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Each task has a person and a rhythm.",
+       "action": "Add a person and a rhythm to each task"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Materials for cleaning are at hand.",
+       "action": "Provide the cleaning materials"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Finished tasks are signed off.",
+       "action": "Introduce signing off"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The plan was adjusted from experience.",
+       "action": "Review the cleaning plan with the team"
+      }
+     ],
+     "guide": {
+      "notes": "Look at the plan and then at one task that should be done today. In food and medicine areas, also check the approved cleaning agents.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     }
+    },
+    {
+     "code": "MAT-CRI-5S-06-009",
+     "themeCode": "MAT-THM-5S-06",
+     "stage": "ESTABLISH",
+     "title": "Leaders look at the area",
+     "question": "Do leaders visit the area and talk about its condition?",
+     "guidance": "Ask the people when a leader was last here and what came out of it. Their answer counts more than the record.",
+     "evidenceExamples": "A photo or record of a recent visit.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Leaders show commitment"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "5",
+       "note": "Leaders take part"
+      }
+     ],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Leaders are not seen in the area."
+      },
+      {
+       "level": 2,
+       "description": "They come when something went wrong."
+      },
+      {
+       "level": 3,
+       "description": "Leaders visit on agreed days and talk with the people."
+      },
+      {
+       "level": 4,
+       "description": "What was agreed on a visit is followed up at the next one."
+      },
+      {
+       "level": 5,
+       "description": "Leaders of other areas join, and learning is shared."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-5S-06-01",
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "A leader visited in the last month.",
+       "action": "Visit the area"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Visits are planned.",
+       "action": "Plan the visits for the next three months"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "The leader talks with the people about the condition.",
+       "action": "Talk with the people on each visit"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Agreed points are followed up.",
+       "action": "Follow up what was agreed"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "Leaders of other areas join.",
+       "action": "Invite the leader of another area"
+      }
+     ],
+     "guide": {
+      "notes": "Ask the people when a leader was last here and what came out of it. Their answer counts more than the record.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     }
+    },
+    {
+     "code": "MAT-CRI-5S-07-010",
+     "themeCode": "MAT-THM-5S-07",
+     "stage": "ESTABLISH",
+     "title": "People know the basics",
+     "question": "Were the people of the area shown what 5S asks of them?",
+     "guidance": "Ask three people what 5S means for their own work. Look for their own words, not for the five terms.",
+     "evidenceExamples": "An attendance record or a photo of the briefing.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Competence and awareness"
+      },
+      {
+       "standard": "ISO-10018",
+       "clause": "",
+       "note": "Involvement of people"
+      }
+     ],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Nobody was shown what 5S is."
+      },
+      {
+       "level": 2,
+       "description": "A few people were trained."
+      },
+      {
+       "level": 3,
+       "description": "Everyone in the area was shown the five steps and their own part."
+      },
+      {
+       "level": 4,
+       "description": "New people are trained in their first week, and knowledge is checked."
+      },
+      {
+       "level": 5,
+       "description": "People of the area train others."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-5S-07-01",
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Someone in the area knows 5S well.",
+       "action": "Train a first person"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Everyone was briefed, with a record.",
+       "action": "Brief everyone in the area"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Each person can name their own task.",
+       "action": "Agree a task with each person"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "New people are briefed in their first week.",
+       "action": "Add 5S to the introduction of new people"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "People of the area train others.",
+       "action": "Let the team train another area"
+      }
+     ],
+     "guide": {
+      "notes": "Ask three people what 5S means for their own work. Look for their own words, not for the five terms.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     }
+    },
+    {
+     "code": "MAT-CRI-5S-04-011",
+     "themeCode": "MAT-THM-5S-04",
+     "stage": "ESTABLISH",
+     "title": "One standard is on display",
+     "question": "Is a picture of the good condition shown where the work is done?",
+     "guidance": "Hold the photo next to the area. A person who has never been here should see what is different.",
+     "evidenceExamples": "A photo of the standard in place.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Documented information at the place of use"
+      }
+     ],
+     "levels": [
+      {
+       "level": 1,
+       "description": "No picture or description of the good condition is shown."
+      },
+      {
+       "level": 2,
+       "description": "There is one, but it is old or hidden."
+      },
+      {
+       "level": 3,
+       "description": "A current photo of the good condition hangs where the work is done."
+      },
+      {
+       "level": 4,
+       "description": "The area is compared with it every day."
+      },
+      {
+       "level": 5,
+       "description": "It is renewed after every improvement."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-5S-04-01",
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "There is a photo of the good condition.",
+       "action": "Take a photo of the good condition"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "It hangs where the work is done.",
+       "action": "Hang the photo at the workplace"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "It shows the area as it is today.",
+       "action": "Renew the photo"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "The area is compared with it daily.",
+       "action": "Add the comparison to the start of the shift"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "It was renewed after the last improvement.",
+       "action": "Renew the photo after each improvement"
+      }
+     ],
+     "guide": {
+      "notes": "Hold the photo next to the area. A person who has never been here should see what is different.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     }
+    },
+    {
+     "code": "MAT-CRI-5S-05-012",
+     "themeCode": "MAT-THM-5S-05",
+     "stage": "ESTABLISH",
+     "title": "Checks are planned",
+     "question": "Is it agreed when the area is checked and by whom?",
+     "guidance": "Look at the last three planned dates. Did the checks take place, and by whom?",
+     "evidenceExamples": "The check plan.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "9",
+       "note": "Checks at planned intervals"
+      }
+     ],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Nobody checks the area."
+      },
+      {
+       "level": 2,
+       "description": "It is checked when there is time."
+      },
+      {
+       "level": 3,
+       "description": "Dates and persons are fixed for the next three months."
+      },
+      {
+       "level": 4,
+       "description": "Checks take place as planned, at least nine out of ten."
+      },
+      {
+       "level": 5,
+       "description": "The rhythm follows the results: good areas less often, weak ones more."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-5S-05-01",
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Someone feels responsible for checks.",
+       "action": "Name a person for the checks"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Dates are in the calendar.",
+       "action": "Plan the checks in the calendar"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "It is clear what is checked.",
+       "action": "Use this assessment as the checklist"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Nine out of ten checks took place.",
+       "action": "Catch up the missed checks"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The rhythm follows the results.",
+       "action": "Adjust the rhythm to the results"
+      }
+     ],
+     "guide": {
+      "notes": "Look at the last three planned dates. Did the checks take place, and by whom?",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/calendar",
+        "caption": "Assessment calendar"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Assessment calendar",
+       "path": "maturity/calendar"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-08-013",
+     "themeCode": "MAT-THM-5S-08",
+     "stage": "ESTABLISH",
+     "title": "Findings are followed up",
+     "question": "Do findings of the last assessment have a person and a date?",
+     "guidance": "Take two findings of the last assessment and follow them to the end, on the floor.",
+     "evidenceExamples": "Improvement actions in MEMS.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "10",
+       "note": "Corrective action"
+      }
+     ],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Findings are talked about and forgotten."
+      },
+      {
+       "level": 2,
+       "description": "Some findings have a person, but no date."
+      },
+      {
+       "level": 3,
+       "description": "Every finding has an action with a person and a date."
+      },
+      {
+       "level": 4,
+       "description": "Late actions are discussed, and closed ones are verified by someone else."
+      },
+      {
+       "level": 5,
+       "description": "Solutions are shared with other areas."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-5S-08-01",
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Findings of the last assessment are written down.",
+       "action": "Write down the open findings"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Each has a person and a date in MEMS.",
+       "action": "Create an action for each finding"
+      },
+      {
+       "code": "P3",
+       "level": 4,
+       "text": "Closed actions are verified.",
+       "action": "Verify the closed actions"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "No action is more than a month late.",
+       "action": "Close or replan the late actions"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "A solution was shared with another area.",
+       "action": "Share one solution with another area"
+      }
+     ],
+     "guide": {
+      "notes": "Take two findings of the last assessment and follow them to the end, on the floor.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/actions",
+        "caption": "Improvement actions"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Improvement actions",
+       "path": "maturity/actions"
+      }
+     ]
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-5S-01-01",
+     "themeCode": "MAT-THM-5S-01",
+     "title": "Only what the work needs is in the area",
+     "description": "Only what the work needs is kept in the area; the rest is tagged, moved or disposed of."
+    },
+    {
+     "code": "MAT-OBJ-5S-02-01",
+     "themeCode": "MAT-THM-5S-02",
+     "title": "Everything has a place that anyone can find",
+     "description": "Every needed item has a marked place that suits the work and is easy to find and return to."
+    },
+    {
+     "code": "MAT-OBJ-5S-03-01",
+     "themeCode": "MAT-THM-5S-03",
+     "title": "The area is clean, and cleaning shows what is wrong",
+     "description": "Cleaning is planned, and is used to spot leaks, damage and other abnormalities."
+    },
+    {
+     "code": "MAT-OBJ-5S-04-01",
+     "themeCode": "MAT-THM-5S-04",
+     "title": "There is one known way to keep the area",
+     "description": "The agreed condition of the area is written, visual and the same on every shift."
+    },
+    {
+     "code": "MAT-OBJ-5S-05-01",
+     "themeCode": "MAT-THM-5S-05",
+     "title": "The good condition lasts",
+     "description": "Good practice holds over time through habits, checks and follow-up."
+    },
+    {
+     "code": "MAT-OBJ-5S-06-01",
+     "themeCode": "MAT-THM-5S-06",
+     "title": "Leaders carry 5S",
+     "description": "Each area has an owner, and leaders visit, support and set the example."
+    },
+    {
+     "code": "MAT-OBJ-5S-07-01",
+     "themeCode": "MAT-THM-5S-07",
+     "title": "People can and want to do 5S",
+     "description": "Everyone in the area is trained in 5S and takes part in it."
+    },
+    {
+     "code": "MAT-OBJ-5S-08-01",
+     "themeCode": "MAT-THM-5S-08",
+     "title": "What is found is solved",
+     "description": "5S is measured regularly, gaps are closed and good ideas are shared."
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-AC",
+   "name": "Asset Care and Management",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-AC-01",
+     "name": "Strategy and Governance",
+     "description": "An asset policy, objectives and clear decision rights support the business plan."
+    },
+    {
+     "code": "MAT-THM-AC-02",
+     "name": "Asset Information and Hierarchy",
+     "description": "The asset register and hierarchy are complete, correct and used for decisions."
+    },
+    {
+     "code": "MAT-THM-AC-03",
+     "name": "Asset Criticality and Risk",
+     "description": "Assets are ranked by the consequence and likelihood of failure, and care follows the rank."
+    },
+    {
+     "code": "MAT-THM-AC-04",
+     "name": "Reliability and Failure Management",
+     "description": "Failures are recorded, analyzed and prevented from coming back."
+    },
+    {
+     "code": "MAT-THM-AC-05",
+     "name": "Preventive and Predictive Maintenance",
+     "description": "The right tasks are done at the right interval, using condition data where it pays."
+    },
+    {
+     "code": "MAT-THM-AC-06",
+     "name": "Work Identification, Planning and Scheduling",
+     "description": "Work is identified early, planned with its resources and scheduled with operations."
+    },
+    {
+     "code": "MAT-THM-AC-07",
+     "name": "Execution and Handover",
+     "description": "Work is done safely and to standard, tested, recorded and handed back."
+    },
+    {
+     "code": "MAT-THM-AC-08",
+     "name": "Spares, Tools and External Services",
+     "description": "Parts, tools and contractors are available, controlled and fit for the work."
+    },
+    {
+     "code": "MAT-THM-AC-09",
+     "name": "Early Equipment Management",
+     "description": "Maintenance and operations shape new equipment, from specification to a stable start-up."
+    },
+    {
+     "code": "MAT-THM-AC-10",
+     "name": "Asset Lifecycle, Renewal and Disposal",
+     "description": "Renewal and disposal are planned on condition, risk and whole-life cost."
+    },
+    {
+     "code": "MAT-THM-AC-11",
+     "name": "Performance and Cost",
+     "description": "Availability, reliability and maintenance cost are measured, reviewed and improved."
+    },
+    {
+     "code": "MAT-THM-AC-12",
+     "name": "Skills, Safety and Technical Standards",
+     "description": "People are competent, and technical and safety standards are followed."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-AC-09-001",
+     "themeCode": "MAT-THM-AC-09",
+     "stage": "EMBED",
+     "title": "Maintainability is considered in equipment specifications",
+     "question": "How are maintenance and operations involved before applicable equipment specifications are finalized?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Approved specifications, review records, acceptance actions and lessons learned.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: maintainability is considered in equipment specifications."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-AC-09-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-AC-09-01",
+     "themeCode": "MAT-THM-AC-09",
+     "title": "Maintainability is considered in equipment specifications",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-AM",
+   "name": "Autonomous Maintenance",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-AM-01",
+     "name": "Ownership, Roles and Safety",
+     "description": "Operators own the basic care of their equipment, with clear limits and safe methods."
+    },
+    {
+     "code": "MAT-THM-AM-02",
+     "name": "Initial Cleaning and Inspection",
+     "description": "Equipment is brought back to its basic condition, and defects are found and tagged."
+    },
+    {
+     "code": "MAT-THM-AM-03",
+     "name": "Contamination and Hard-to-Reach Areas",
+     "description": "Sources of dirt are removed, and places that are hard to clean or inspect are made easy."
+    },
+    {
+     "code": "MAT-THM-AM-04",
+     "name": "Basic Care Standards",
+     "description": "Cleaning, lubrication, inspection and tightening follow short, visual standards."
+    },
+    {
+     "code": "MAT-THM-AM-05",
+     "name": "Abnormalities and Defect Handling",
+     "description": "Operators spot abnormalities, act on them or report them, and see the result."
+    },
+    {
+     "code": "MAT-THM-AM-06",
+     "name": "Operator Skills and Competence",
+     "description": "Operators understand their equipment, and their skills are confirmed."
+    },
+    {
+     "code": "MAT-THM-AM-07",
+     "name": "Autonomous Routines and Visual Controls",
+     "description": "Checks are part of the shift, and visual controls show normal and abnormal at a glance."
+    },
+    {
+     "code": "MAT-THM-AM-08",
+     "name": "Operator and Maintainer Collaboration",
+     "description": "Both teams share information, plan together and transfer skills."
+    },
+    {
+     "code": "MAT-THM-AM-09",
+     "name": "Performance and Improvement",
+     "description": "Stops, defects and losses are tracked and reduced by the operating team."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-AM-05-001",
+     "themeCode": "MAT-THM-AM-05",
+     "stage": "EMBED",
+     "title": "Equipment users identify and report abnormalities",
+     "question": "How do trained equipment users identify abnormalities and hand them to the appropriate team?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Inspection records, defect reports and response history.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: equipment users identify and report abnormalities."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-AM-05-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-AM-05-01",
+     "themeCode": "MAT-THM-AM-05",
+     "title": "Equipment users identify and report abnormalities",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-TEA",
+   "name": "Teamwork",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-TEA-01",
+     "name": "Shared Purpose and Objectives",
+     "description": "The team knows its goals and how they support the site."
+    },
+    {
+     "code": "MAT-THM-TEA-02",
+     "name": "Roles and Responsibilities",
+     "description": "Everyone knows what they and others are responsible for."
+    },
+    {
+     "code": "MAT-THM-TEA-03",
+     "name": "Communication and Handover",
+     "description": "Information is shared on time, and shifts hand over open work, risks and changes."
+    },
+    {
+     "code": "MAT-THM-TEA-04",
+     "name": "Cross-Functional Coordination",
+     "description": "Teams plan and solve issues together across departments."
+    },
+    {
+     "code": "MAT-THM-TEA-05",
+     "name": "Trust, Respect and Inclusion",
+     "description": "People speak openly, are treated fairly and feel they belong."
+    },
+    {
+     "code": "MAT-THM-TEA-06",
+     "name": "Participation and Decision-Making",
+     "description": "People take part in decisions that affect their work."
+    },
+    {
+     "code": "MAT-THM-TEA-07",
+     "name": "Feedback and Conflict Resolution",
+     "description": "Feedback is regular, and conflicts are settled early and fairly."
+    },
+    {
+     "code": "MAT-THM-TEA-08",
+     "name": "Joint Problem-Solving, Recognition and Learning",
+     "description": "Teams solve problems together, recognize good work and share lessons."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-TEA-03-001",
+     "themeCode": "MAT-THM-TEA-03",
+     "stage": "EMBED",
+     "title": "Teams exchange essential handover information",
+     "question": "How do outgoing and incoming teams communicate open work, risks and changes?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Handover records, team interviews and examples of followed-up issues.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: teams exchange essential handover information."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-TEA-03-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-TEA-03-01",
+     "themeCode": "MAT-THM-TEA-03",
+     "title": "Teams exchange essential handover information",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-SUS",
+   "name": "Sustainability",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-SUS-01",
+     "name": "Strategy and Governance",
+     "description": "Sustainability goals have owners, resources and regular review."
+    },
+    {
+     "code": "MAT-THM-SUS-02",
+     "name": "Energy and Resource Efficiency",
+     "description": "Energy and other resources are measured, and use for each unit of output goes down."
+    },
+    {
+     "code": "MAT-THM-SUS-03",
+     "name": "Climate and Emissions",
+     "description": "Greenhouse gas emissions are known, targets are set and reductions are delivered."
+    },
+    {
+     "code": "MAT-THM-SUS-04",
+     "name": "Water and Material Stewardship",
+     "description": "Water and materials are used with care, with local scarcity in mind."
+    },
+    {
+     "code": "MAT-THM-SUS-05",
+     "name": "Circularity and Lifecycle Thinking",
+     "description": "Products and materials are reduced, reused and recycled across their life."
+    },
+    {
+     "code": "MAT-THM-SUS-06",
+     "name": "Responsible Supply Chain",
+     "description": "Suppliers are chosen and followed up on social and environmental conduct."
+    },
+    {
+     "code": "MAT-THM-SUS-07",
+     "name": "People and Community",
+     "description": "The site cares for its people and has a fair, open relationship with its neighbors."
+    },
+    {
+     "code": "MAT-THM-SUS-08",
+     "name": "Sustainable Investment and Resilience",
+     "description": "Investments weigh long-term impact, and the site prepares for climate and resource risks."
+    },
+    {
+     "code": "MAT-THM-SUS-09",
+     "name": "Measurement, Reporting and Improvement",
+     "description": "Results are reliable, reported openly and used to improve."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-SUS-02-001",
+     "themeCode": "MAT-THM-SUS-02",
+     "stage": "EMBED",
+     "title": "Energy performance is monitored and improved",
+     "question": "How does the site establish energy measures, review performance and act on material deviations?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Energy measures, review records and documented improvement actions.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: energy performance is monitored and improved."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-SUS-02-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-SUS-02-01",
+     "themeCode": "MAT-THM-SUS-02",
+     "title": "Energy performance is monitored and improved",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-OHS",
+   "name": "Safety and Health",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-OHS-01",
+     "name": "Leadership and Worker Participation",
+     "description": "Leaders put safety first, and workers help to find risks and decide on controls."
+    },
+    {
+     "code": "MAT-THM-OHS-02",
+     "name": "Responsibilities and Legal Duties",
+     "description": "Safety duties and legal requirements are known, assigned and met."
+    },
+    {
+     "code": "MAT-THM-OHS-03",
+     "name": "Hazard Identification and Risk Assessment",
+     "description": "Hazards are identified before work starts, and risks are assessed and kept up to date."
+    },
+    {
+     "code": "MAT-THM-OHS-04",
+     "name": "Operational and Critical Controls",
+     "description": "Controls such as permits, isolation and guarding are in place and verified."
+    },
+    {
+     "code": "MAT-THM-OHS-05",
+     "name": "Occupational Health and Ergonomics",
+     "description": "Exposure, workload and posture are managed to protect long-term health."
+    },
+    {
+     "code": "MAT-THM-OHS-06",
+     "name": "Contractor and Site Transport Safety",
+     "description": "Contractors, visitors, vehicles and pedestrians are managed safely."
+    },
+    {
+     "code": "MAT-THM-OHS-07",
+     "name": "Emergency Preparedness",
+     "description": "People, equipment and plans are ready for emergencies and are tested in drills."
+    },
+    {
+     "code": "MAT-THM-OHS-08",
+     "name": "Incident Reporting and Learning",
+     "description": "Incidents and near misses are reported without fear, investigated and learned from."
+    },
+    {
+     "code": "MAT-THM-OHS-09",
+     "name": "Safety Skills and Awareness",
+     "description": "People are trained and confirmed competent for the risks of their work."
+    },
+    {
+     "code": "MAT-THM-OHS-10",
+     "name": "Verification, Performance and Culture",
+     "description": "Inspections and indicators show what works, and safe behavior is the norm."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-OHS-04-001",
+     "themeCode": "MAT-THM-OHS-04",
+     "stage": "EMBED",
+     "title": "Critical safety controls are verified",
+     "question": "How does the site identify and verify controls for its significant safety risks?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Risk assessments, control verification records and unresolved exceptions.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: critical safety controls are verified."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-OHS-04-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-OHS-04-01",
+     "themeCode": "MAT-THM-OHS-04",
+     "title": "Critical safety controls are verified",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-QMS",
+   "name": "Quality",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-QMS-01",
+     "name": "Quality Leadership and Objectives",
+     "description": "Quality goals are clear, measured and supported by leaders."
+    },
+    {
+     "code": "MAT-THM-QMS-02",
+     "name": "Requirements and Specifications",
+     "description": "Customer, legal and product requirements are current and available where work is done."
+    },
+    {
+     "code": "MAT-THM-QMS-03",
+     "name": "Supplier and Incoming Quality",
+     "description": "Suppliers are approved, and incoming goods are checked according to risk."
+    },
+    {
+     "code": "MAT-THM-QMS-04",
+     "name": "Process Control and Quality at Source",
+     "description": "Processes run within limits, and people can stop and correct at the source."
+    },
+    {
+     "code": "MAT-THM-QMS-05",
+     "name": "Inspection, Testing and Calibration",
+     "description": "Checks are defined, instruments are calibrated and results can be trusted."
+    },
+    {
+     "code": "MAT-THM-QMS-06",
+     "name": "Nonconformity and Traceability",
+     "description": "Output that fails is contained and decided on, and products can be traced."
+    },
+    {
+     "code": "MAT-THM-QMS-07",
+     "name": "Food Safety and HACCP",
+     "description": "Food safety hazards are controlled wherever food or food contact material is handled."
+    },
+    {
+     "code": "MAT-THM-QMS-08",
+     "name": "Corrective Action and Problem-Solving",
+     "description": "Root causes are found and removed, and the result is checked."
+    },
+    {
+     "code": "MAT-THM-QMS-09",
+     "name": "Skills and Quality Culture",
+     "description": "People know how their work affects quality and speak up about problems."
+    },
+    {
+     "code": "MAT-THM-QMS-10",
+     "name": "Measurement, Auditing and Improvement",
+     "description": "Audits, complaints and quality costs drive improvement."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-QMS-04-001",
+     "themeCode": "MAT-THM-QMS-04",
+     "stage": "EMBED",
+     "title": "Quality requirements are controlled during work",
+     "question": "How do people know the applicable quality requirements and respond when output falls outside them?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Current specifications, checks and nonconformance records.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: quality requirements are controlled during work."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-QMS-04-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-QMS-04-01",
+     "themeCode": "MAT-THM-QMS-04",
+     "title": "Quality requirements are controlled during work",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-ENV",
+   "name": "Environment",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-ENV-01",
+     "name": "Environmental Leadership and Obligations",
+     "description": "Permits, legal duties and commitments are known, assigned and met."
+    },
+    {
+     "code": "MAT-THM-ENV-02",
+     "name": "Environmental Aspects and Impacts",
+     "description": "Activities that affect the environment are identified and ranked."
+    },
+    {
+     "code": "MAT-THM-ENV-03",
+     "name": "Air Emissions",
+     "description": "Dust, fumes, gases and odor are controlled and measured."
+    },
+    {
+     "code": "MAT-THM-ENV-04",
+     "name": "Water and Effluent",
+     "description": "Water use and discharges are controlled, measured and within limits."
+    },
+    {
+     "code": "MAT-THM-ENV-05",
+     "name": "Waste Management",
+     "description": "Waste is reduced, separated, stored and disposed of legally."
+    },
+    {
+     "code": "MAT-THM-ENV-06",
+     "name": "Materials and Pollution Prevention",
+     "description": "Chemicals and fuels are stored and handled so that nothing leaks or spills."
+    },
+    {
+     "code": "MAT-THM-ENV-07",
+     "name": "Land and Biodiversity",
+     "description": "Soil, land and nature around the site are protected and restored."
+    },
+    {
+     "code": "MAT-THM-ENV-08",
+     "name": "Environmental Emergency Response",
+     "description": "Spills and releases are planned for, contained and reported."
+    },
+    {
+     "code": "MAT-THM-ENV-09",
+     "name": "Monitoring and Reporting",
+     "description": "Environmental data is reliable, reviewed and reported on time."
+    },
+    {
+     "code": "MAT-THM-ENV-10",
+     "name": "Awareness and Improvement",
+     "description": "People know their impact and help to reduce it."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-ENV-04-001",
+     "themeCode": "MAT-THM-ENV-04",
+     "stage": "EMBED",
+     "title": "Water and effluent controls are monitored",
+     "question": "How are applicable water and effluent controls monitored and exceptions addressed?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Applicable requirements, monitoring records and corrective actions.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: water and effluent controls are monitored."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-ENV-04-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-ENV-04-01",
+     "themeCode": "MAT-THM-ENV-04",
+     "title": "Water and effluent controls are monitored",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-LDR",
+   "name": "Leadership and Accountability",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-LDR-01",
+     "name": "Direction and Objectives",
+     "description": "Leaders set a clear direction and turn it into goals for each team."
+    },
+    {
+     "code": "MAT-THM-LDR-02",
+     "name": "Roles and Accountability",
+     "description": "Decision rights and results have named owners."
+    },
+    {
+     "code": "MAT-THM-LDR-03",
+     "name": "Leadership Behaviors",
+     "description": "Leaders are present, listen, coach and do what they ask of others."
+    },
+    {
+     "code": "MAT-THM-LDR-04",
+     "name": "Communication and Engagement",
+     "description": "People hear what matters and are heard in return."
+    },
+    {
+     "code": "MAT-THM-LDR-05",
+     "name": "Resources and Decision-Making",
+     "description": "Decisions are timely, based on facts and backed with resources."
+    },
+    {
+     "code": "MAT-THM-LDR-06",
+     "name": "Performance Review",
+     "description": "Results are reviewed in a fixed rhythm, and agreed actions are closed."
+    },
+    {
+     "code": "MAT-THM-LDR-07",
+     "name": "Ethics and Integrity",
+     "description": "Rules of conduct are known, lived and enforced fairly."
+    },
+    {
+     "code": "MAT-THM-LDR-08",
+     "name": "Cross-Functional Leadership",
+     "description": "Leaders put the result of the site before that of their own department."
+    },
+    {
+     "code": "MAT-THM-LDR-09",
+     "name": "Change and Improvement",
+     "description": "Change is prepared, explained and followed through."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-LDR-06-001",
+     "themeCode": "MAT-THM-LDR-06",
+     "stage": "EMBED",
+     "title": "Leaders review commitments and follow-up",
+     "question": "How do leaders review performance, assign follow-up and check whether decisions are carried out?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Review minutes, decisions, assigned actions and follow-up records.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: leaders review commitments and follow-up."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-LDR-06-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-LDR-06-01",
+     "themeCode": "MAT-THM-LDR-06",
+     "title": "Leaders review commitments and follow-up",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-SKL",
+   "name": "Skills and Capability Development",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-SKL-01",
+     "name": "Role and Skill Requirements",
+     "description": "The skills that each role needs are defined and current."
+    },
+    {
+     "code": "MAT-THM-SKL-02",
+     "name": "Skills Assessment",
+     "description": "Skills are assessed fairly against the needs of the role."
+    },
+    {
+     "code": "MAT-THM-SKL-03",
+     "name": "Development Planning",
+     "description": "Gaps lead to agreed development plans with dates."
+    },
+    {
+     "code": "MAT-THM-SKL-04",
+     "name": "Learning and Training",
+     "description": "Training is relevant, available and given by competent people."
+    },
+    {
+     "code": "MAT-THM-SKL-05",
+     "name": "Coaching and On-the-Job Development",
+     "description": "People learn at work, with coaching and practice."
+    },
+    {
+     "code": "MAT-THM-SKL-06",
+     "name": "Competence Verification",
+     "description": "Competence is confirmed before a person works alone."
+    },
+    {
+     "code": "MAT-THM-SKL-07",
+     "name": "Skills Coverage and Deployment",
+     "description": "Every shift has the skills it needs, with cover for absence."
+    },
+    {
+     "code": "MAT-THM-SKL-08",
+     "name": "Knowledge Retention",
+     "description": "Key knowledge is recorded and passed on before people leave."
+    },
+    {
+     "code": "MAT-THM-SKL-09",
+     "name": "Training Effectiveness and Improvement",
+     "description": "The effect of training on performance is checked and improved."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-SKL-06-001",
+     "themeCode": "MAT-THM-SKL-06",
+     "stage": "EMBED",
+     "title": "Competence is verified against role requirements",
+     "question": "How is a person’s capability verified before they are assigned work requiring that competence?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Role requirements, verification records and authorized assignments.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: competence is verified against role requirements."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-SKL-06-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-SKL-06-01",
+     "themeCode": "MAT-THM-SKL-06",
+     "title": "Competence is verified against role requirements",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-CI",
+   "name": "Continuous Improvement and Problem-Solving",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-CI-01",
+     "name": "Improvement Leadership and Culture",
+     "description": "Leaders make time for improvement and welcome problems as chances to learn."
+    },
+    {
+     "code": "MAT-THM-CI-02",
+     "name": "Opportunity and Loss Identification",
+     "description": "Losses and opportunities are made visible with data."
+    },
+    {
+     "code": "MAT-THM-CI-03",
+     "name": "Employee Ideas and Participation",
+     "description": "People give ideas, get an answer and help to carry them out."
+    },
+    {
+     "code": "MAT-THM-CI-04",
+     "name": "Prioritization",
+     "description": "Effort goes to the few topics with the most value."
+    },
+    {
+     "code": "MAT-THM-CI-05",
+     "name": "Problem Analysis and Root Cause",
+     "description": "Causes are proven with evidence before solutions are chosen."
+    },
+    {
+     "code": "MAT-THM-CI-06",
+     "name": "Improvement Planning and Execution",
+     "description": "Improvements have an owner, a plan and a finish date."
+    },
+    {
+     "code": "MAT-THM-CI-07",
+     "name": "Effectiveness and Benefits",
+     "description": "Results are measured against the starting point and confirmed."
+    },
+    {
+     "code": "MAT-THM-CI-08",
+     "name": "Standardization and Knowledge Sharing",
+     "description": "Solutions become the new standard and are shared with other areas."
+    },
+    {
+     "code": "MAT-THM-CI-09",
+     "name": "Sustaining Results",
+     "description": "Gains are checked over time and do not slip back."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-CI-05-001",
+     "themeCode": "MAT-THM-CI-05",
+     "stage": "EMBED",
+     "title": "Recurring problems are analysed using evidence",
+     "question": "How do teams investigate recurring losses and test whether proposed causes are supported?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Problem records, analysis, supporting observations and agreed actions.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: recurring problems are analysed using evidence."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-CI-05-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-CI-05-01",
+     "themeCode": "MAT-THM-CI-05",
+     "title": "Recurring problems are analysed using evidence",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-STW",
+   "name": "Standard Work and Process Management",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-STW-01",
+     "name": "Process Ownership and Mapping",
+     "description": "Key processes are mapped and have an owner."
+    },
+    {
+     "code": "MAT-THM-STW-02",
+     "name": "Standards and Work Instructions",
+     "description": "The best known way of working is written clearly by those who use it."
+    },
+    {
+     "code": "MAT-THM-STW-03",
+     "name": "Controls Built into Work",
+     "description": "Checks and mistake-proofing are part of the work itself."
+    },
+    {
+     "code": "MAT-THM-STW-04",
+     "name": "Document and Change Control",
+     "description": "Only the current version is in use, and changes are approved."
+    },
+    {
+     "code": "MAT-THM-STW-05",
+     "name": "Training and Access",
+     "description": "People are trained on the standard and can find it where they work."
+    },
+    {
+     "code": "MAT-THM-STW-06",
+     "name": "Deployment and Handover",
+     "description": "New standards are introduced and handed over in a planned way."
+    },
+    {
+     "code": "MAT-THM-STW-07",
+     "name": "Adherence and Verification",
+     "description": "Work is observed against the standard, and gaps are understood."
+    },
+    {
+     "code": "MAT-THM-STW-08",
+     "name": "Process Performance",
+     "description": "Processes are measured for time, quality and cost."
+    },
+    {
+     "code": "MAT-THM-STW-09",
+     "name": "Review and Improvement",
+     "description": "Standards are reviewed and improved regularly."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-STW-07-001",
+     "themeCode": "MAT-THM-STW-07",
+     "stage": "EMBED",
+     "title": "People follow current work standards",
+     "question": "How does the organization make current standards available and check that work follows them?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Current standards, briefings and observations of work.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: people follow current work standards."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-STW-07-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-STW-07-01",
+     "themeCode": "MAT-THM-STW-07",
+     "title": "People follow current work standards",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-DAT",
+   "name": "Digital and Data Capability",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-DAT-01",
+     "name": "Digital Direction and Governance",
+     "description": "Digital work follows business needs, with clear ownership and priorities."
+    },
+    {
+     "code": "MAT-THM-DAT-02",
+     "name": "Data Ownership and Standards",
+     "description": "Important data has an owner, a definition and one source."
+    },
+    {
+     "code": "MAT-THM-DAT-03",
+     "name": "Data Capture and Quality",
+     "description": "Data is captured once, on time and checked for errors."
+    },
+    {
+     "code": "MAT-THM-DAT-04",
+     "name": "Systems and Workflow Integration",
+     "description": "Systems work together, without double entry or paper steps."
+    },
+    {
+     "code": "MAT-THM-DAT-05",
+     "name": "Analytics and Decision-Making",
+     "description": "People use reports and analysis to decide and act."
+    },
+    {
+     "code": "MAT-THM-DAT-06",
+     "name": "Infrastructure and Connectivity",
+     "description": "Networks, devices and power are reliable where work is done."
+    },
+    {
+     "code": "MAT-THM-DAT-07",
+     "name": "Information Security and Privacy",
+     "description": "Access, backups and personal data are protected."
+    },
+    {
+     "code": "MAT-THM-DAT-08",
+     "name": "Industrial Automation and Operational Technology",
+     "description": "Control systems are maintained, secured and used well."
+    },
+    {
+     "code": "MAT-THM-DAT-09",
+     "name": "Digital Skills and Adoption",
+     "description": "People can use the tools and do use them."
+    },
+    {
+     "code": "MAT-THM-DAT-10",
+     "name": "Resilience, Innovation and Improvement",
+     "description": "Work can go on when systems fail, and new ideas are tested with care."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-DAT-03-001",
+     "themeCode": "MAT-THM-DAT-03",
+     "stage": "EMBED",
+     "title": "Important operational data has a defined owner",
+     "question": "How are ownership, completeness and correction of important operational data managed?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Data ownership, quality checks and issue correction records.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: important operational data has a defined owner."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-DAT-03-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-DAT-03-01",
+     "themeCode": "MAT-THM-DAT-03",
+     "title": "Important operational data has a defined owner",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-RSK",
+   "name": "Risk, Compliance and Resilience",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-RSK-01",
+     "name": "Risk Governance and Responsibilities",
+     "description": "Risk appetite, roles and reporting are clear."
+    },
+    {
+     "code": "MAT-THM-RSK-02",
+     "name": "Legal and Other Obligations",
+     "description": "Obligations are listed, assigned and checked."
+    },
+    {
+     "code": "MAT-THM-RSK-03",
+     "name": "Risk Identification",
+     "description": "Risks are identified across the business and kept up to date."
+    },
+    {
+     "code": "MAT-THM-RSK-04",
+     "name": "Evaluation and Prioritization",
+     "description": "Risks are rated in one way, and the largest are treated first."
+    },
+    {
+     "code": "MAT-THM-RSK-05",
+     "name": "Controls and Assurance",
+     "description": "Controls are defined, tested and corrected."
+    },
+    {
+     "code": "MAT-THM-RSK-06",
+     "name": "Escalation and Response",
+     "description": "Issues reach the right level fast, and the response is known."
+    },
+    {
+     "code": "MAT-THM-RSK-07",
+     "name": "Business Continuity",
+     "description": "Critical activities can continue or recover, and plans are tested."
+    },
+    {
+     "code": "MAT-THM-RSK-08",
+     "name": "Third-Party Risk",
+     "description": "Risks from suppliers, contractors and partners are managed."
+    },
+    {
+     "code": "MAT-THM-RSK-09",
+     "name": "Monitoring, Audit and Improvement",
+     "description": "Audits and reviews lead to actions that are closed."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-RSK-02-001",
+     "themeCode": "MAT-THM-RSK-02",
+     "stage": "EMBED",
+     "title": "Applicable obligations are identified and reviewed",
+     "question": "How does the site maintain and review the obligations relevant to its activities?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Obligations register, owners, review dates and follow-up records.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: applicable obligations are identified and reviewed."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-RSK-02-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-RSK-02-01",
+     "themeCode": "MAT-THM-RSK-02",
+     "title": "Applicable obligations are identified and reviewed",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "code": "MAT-PRG-CUS",
+   "name": "Customer and Service Focus",
+   "contentStatus": "starter",
+   "stages": [
+    {
+     "code": "ESTABLISH",
+     "name": "Establish"
+    },
+    {
+     "code": "DEVELOP",
+     "name": "Develop"
+    },
+    {
+     "code": "EMBED",
+     "name": "Embed"
+    },
+    {
+     "code": "SUSTAIN",
+     "name": "Improve and Sustain"
+    }
+   ],
+   "themes": [
+    {
+     "code": "MAT-THM-CUS-01",
+     "name": "Customer and Service Requirements",
+     "description": "The needs of external and internal customers are known and agreed."
+    },
+    {
+     "code": "MAT-THM-CUS-02",
+     "name": "Service Commitments",
+     "description": "Service levels are realistic, shared and measured."
+    },
+    {
+     "code": "MAT-THM-CUS-03",
+     "name": "Communication and Handover",
+     "description": "Customers are kept informed, and nothing is lost between teams."
+    },
+    {
+     "code": "MAT-THM-CUS-04",
+     "name": "Delivery and Reliability",
+     "description": "Orders and services are complete, correct and on time."
+    },
+    {
+     "code": "MAT-THM-CUS-05",
+     "name": "Internal Customer Support",
+     "description": "Departments treat each other as customers and keep their promises."
+    },
+    {
+     "code": "MAT-THM-CUS-06",
+     "name": "Complaints and Feedback",
+     "description": "Complaints and feedback are easy to give, recorded and answered."
+    },
+    {
+     "code": "MAT-THM-CUS-07",
+     "name": "Resolution and Learning",
+     "description": "Issues are resolved for the customer, and their causes are removed."
+    },
+    {
+     "code": "MAT-THM-CUS-08",
+     "name": "Service Performance",
+     "description": "Service results and satisfaction are measured and reviewed."
+    },
+    {
+     "code": "MAT-THM-CUS-09",
+     "name": "Relationship and Service Improvement",
+     "description": "Relationships are built, and services improve with the customer."
+    }
+   ],
+   "criteria": [
+    {
+     "code": "MAT-CRI-CUS-06-001",
+     "themeCode": "MAT-THM-CUS-06",
+     "stage": "EMBED",
+     "title": "Customer feedback is recorded and resolved",
+     "question": "How are internal or external customer concerns recorded, assigned and resolved?",
+     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+     "evidenceExamples": "Feedback records, assigned actions, responses and closure checks.",
+     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+     "references": [],
+     "levels": [
+      {
+       "level": 1,
+       "description": "Not in place: customer feedback is recorded and resolved."
+      },
+      {
+       "level": 2,
+       "description": "Done by some people or now and then, without an agreed way."
+      },
+      {
+       "level": 3,
+       "description": "Agreed, known and done by everyone it concerns."
+      },
+      {
+       "level": 4,
+       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+      },
+      {
+       "level": 5,
+       "description": "Improved from what is learned, with results that last."
+      }
+     ],
+     "objectiveCode": "MAT-OBJ-CUS-06-01"
+    }
+   ],
+   "objectives": [
+    {
+     "code": "MAT-OBJ-CUS-06-01",
+     "themeCode": "MAT-THM-CUS-06",
+     "title": "Customer feedback is recorded and resolved",
+     "description": ""
+    }
+   ]
+  }
+ ]
 }

@@ -1343,3 +1343,120 @@ parent|-
 how|Goals on schedule ÷ goals agreed
 about|Whether the plan of the organization, function, region or site is moving as agreed.
 v|Milestones on time|Milestones on time ÷ due|90%
+=MAT01|Maturity score against target
+area|MAT
+unit|%
+dir|hi
+target|100
+amber|85
+freq|month
+fn|MAT
+tiers|CHF DIR REG MGR SEC SUP SPC EXE
+parent|-
+how|Last closed score ÷ its target, at most 100%, averaged over the own programs
+about|Whether the own areas reach the level that was agreed. Before the first closed assessment, the own answers count.
+v|Score in points|Average score of the own programs, of 5|4
+=MAT02|Improvement actions closed on time
+area|MAT
+unit|%
+dir|hi
+target|95
+amber|80
+freq|month
+fn|MAT
+tiers|CHF DIR REG MGR SEC SUP SPC EXE
+parent|MAT01
+how|Actions closed by their date ÷ all actions due in the last 90 days
+about|Keeping what was planned in an assessment.
+v|Overdue actions|Open actions past their date|0
+=MAT03|Improvement activity
+area|MAT
+unit|per program
+dir|hi
+target|4
+amber|2
+freq|month
+fn|MAT
+tiers|CHF DIR REG MGR SEC SUP SPC EXE
+parent|MAT01
+how|Levels changed, proof, plans and closed actions in the last 30 days ÷ own programs
+about|Steady work between assessments. Taps back and forth do not count.
+v|Gain in score|Change of the score in the last 30 days, in points|0.1
+=MAT04|Own answers submitted on time
+area|MAT
+unit|%
+dir|hi
+target|100
+amber|90
+freq|quarter
+fn|MAT
+tiers|SEC SUP SPC EXE
+parent|MAT01
+how|Assessments submitted before the due time ÷ all that were due in the last 12 months
+about|Answers that lock by themselves at the due time are late.
+v|Late submissions|Count in the last 12 months|0
+=MAT05|Growth between assessments
+area|MAT
+unit|points of 5
+dir|hi
+target|0.3
+amber|0.1
+freq|quarter
+fn|MAT
+tiers|CHF DIR REG MGR SEC SUP SPC EXE
+parent|MAT01
+how|Last closed score less the one before, averaged over the own programs
+about|Whether the areas a person owns or assesses keep getting better.
+v|Programs that improved|Programs with a higher score ÷ all with two results|100%
+=MAT06|Assigned assessments finished on time
+area|MAT
+unit|%
+dir|hi
+target|100
+amber|90
+freq|quarter
+fn|MAT
+tiers|MGR SEC SUP SPC
+parent|MAT01
+how|Assessments scored by the end of the review ÷ all assigned in the last 12 months
+about|Assessors who finish in time keep the calendar.
+v|Average days to score|Days from the submitted answers to the submitted scores|5
+=MAT07|Reviews closed on time
+area|MAT
+unit|%
+dir|hi
+target|100
+amber|90
+freq|quarter
+fn|MAT
+tiers|MGR SEC SUP SPC
+parent|MAT06
+how|Assessments closed by the end of the review ÷ all to moderate in the last 12 months
+about|The next assessment only starts once this one is closed.
+v|Average days to close|Days from the submitted scores to closing|3
+=MAT08|Agreement with the assurance review
+area|MAT
+unit|%
+dir|hi
+target|80
+amber|60
+freq|quarter
+fn|MAT
+tiers|MGR SEC SUP SPC
+parent|MAT06
+how|Criteria with the same level ÷ criteria scored again by the assurance reviewer
+about|Whether two people would give the same level for the same proof.
+v|Average distance|Average distance in levels|0.2
+=MAT09|Assurance reviews finished on time
+area|MAT
+unit|%
+dir|hi
+target|100
+amber|90
+freq|quarter
+fn|MAT
+tiers|MGR SEC SUP SPC
+parent|MAT08
+how|Assurance reviews finished by their date ÷ all due in the last 12 months
+about|A late review helps the assessor less.
+v|Open reviews|Reviews that wait|0
