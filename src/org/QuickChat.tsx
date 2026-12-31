@@ -1,3 +1,5 @@
+import { refreshWaiting } from './workspace/waiting';
+import { useLook } from './workspace/look';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, BellOff, Check, Loader2, MessageSquarePlus, MoreVertical, Pin, Search, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -66,6 +68,7 @@ interface Props {
 }
 
 export default function QuickChat({ uid, roomId = '' }: Props) {
+    useLook();
     const { settings, save: saveSettings } = useChatSettings();
     const [people, setPeople] = useState<ChatPerson[]>([]);
     const [rooms, setRooms] = useState<ChatRoom[]>([]);
@@ -204,6 +207,7 @@ export default function QuickChat({ uid, roomId = '' }: Props) {
             if (active.kind === 'direct') return 'typing…';
             return (currentPeople.find((p) => p.uid === typingNow[0])?.name.split(' ')[0] || 'Someone') + ' is typing…';
         }
+        if (active.workflowRoom) return 'Answers at once';
         if (active.kind === 'group') {
             const names = active.members.map((m) => (m === uid ? 'You' : currentPeople.find((p) => p.uid === m)?.name.split(' ')[0] || 'Member'));
             return names.join(', ');
@@ -228,6 +232,12 @@ export default function QuickChat({ uid, roomId = '' }: Props) {
         };
         setThread((p) => (p && p.room.id === roomId ? { ...p, messages: [...p.messages.filter((m) => m.id !== tempId), optimistic] } : p));
         try {
+            if (active?.workflowRoom) {
+                // The reminder answers in the same conversation.
+                if (attachment) throw new Error('The reminder reads text only.');
+                await callBackend('/api/org/workflow/reminder/ask', { text: body }); refreshWaiting();
+                setThread((p) => (p ? { ...p, messages: p.messages.filter((m) => m.id !== tempId) } : p)); await refreshThread(roomId, true); void loadInbox().catch(() => undefined); return true;
+            }
             const response = await callBackend<{ message: ChatMessage }>('/api/org/quick/chat/send', { roomId, text: body, attachmentId: attachment?.id || '', replyTo: replyId, clientId });
             seenMessages.current.add(response.message.id);
             setThread((previous) => {
@@ -365,7 +375,7 @@ export default function QuickChat({ uid, roomId = '' }: Props) {
         .filter((r) => !term || (titleFor(r, people, uid) + ' ' + r.lastMessage).toLowerCase().includes(term))
         .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || (b.lastMessageAt || b.updatedAt).localeCompare(a.lastMessageAt || a.updatedAt));
     const unreadChats = rooms.filter((r) => r.unread).length;
-    const canSend = !active || active.kind !== 'group' || active.sendPolicy !== 'admins' || active.admins.includes(uid);
+    const canSend = !active || active.kind !== 'group' || active.workflowRoom || active.sendPolicy !== 'admins' || active.admins.includes(uid);
 
     // ---- Sub-pages ----------------------------------------------------------
     if (overlay === 'settings')

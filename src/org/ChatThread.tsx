@@ -1,3 +1,4 @@
+import { ActionStrip } from './workspace/waiting';
 import { Fragment, useEffect, useMemo, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 
 type PointerInfo = { pointerType: string; button: number; clientX: number; clientY: number };
@@ -587,6 +588,7 @@ export default function ChatThread(props: Props) {
                         <span className='absolute -bottom-[3px] right-0'>{meta(m)}</span>
                     </p>
                     {m.text.includes('[[') && <div className='min-w-[240px] max-w-[320px]'><RecordCards text={m.text} compact max={3} /></div>}
+                    {!mine && !!m.tasks?.length && <div className='mt-1 min-w-[230px] max-w-[320px]'><ActionStrip ids={m.tasks} snooze /></div>}
                     </>
                 ) : (
                     <div className='flex justify-end'>

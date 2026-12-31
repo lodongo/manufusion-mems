@@ -893,7 +893,7 @@ const prjWorkContracts: Adapter = {
     by: lastBy,
     async stage(env, _id, d) {
         const x = await laborProject(env, d); if (!x) return null; const c = o(d.change), used = Number(d.limit) > 0 ? Number(d.spent) / Number(d.limit) : 0, waiting = Number(d.waiting) || 0;
-        if (str(c.status) === 'review') { const { changeTurn, changeStep } = await import('./prjWork'), s = changeStep(d); return s ? stage(`change|${str(c.at)}|${str(s.level)}`, 'Approve the new labor terms or value', rule(env, async (p) => changeTurn(p.ctx, d, await env.at(p, 'PRJ.approve', x.node)).ok), x) : null; }
+        if (str(c.status) === 'review') { const { changeTurn, changeStep } = await import('./prjWork'), s = changeStep(d); return s ? stage(`change|${str(c.at)}|${str(s.level)}`, 'Approve the new labor terms or value', rule(env, async (p) => changeTurn(p.ctx, d, await env.at(p, 'PRJ.approve', x.node)).ok), { ...x, money: true, owner: str(c.by), details: [...x.details, { label: 'Value', value: `${str(d.currency)} ${(Number(c.limit) || 0).toLocaleString('en-US')}` }, { label: 'Before', value: `${str(d.currency)} ${(Number(d.limit) || 0).toLocaleString('en-US')}` }, { label: 'Reason', value: str(c.why).slice(0, 200) }] }) : null; }
         if (str(c.status) === 'returned') return stage(`returned|${short(str(c.returnReason))}`, 'Correct the returned labor terms', only(env, str(c.by)), x);
         if (used >= 0.8 && Number(d.seenAt80) !== Number(d.limit)) return stage(`limit|${Number(d.limit)}`, used >= 1 ? 'Labor value used up: ask for more or end the work' : 'Labor has used 80% of its approved value', only(env, x.manager), x);
         return waiting ? stage(`people|${waiting}`, `Decide who comes on site: ${waiting}`, labors(env, x.manager, x.node, 'PRJ.labor.confirm'), x) : null;
@@ -919,7 +919,7 @@ const prjWorkOvertime: Adapter = {
     routes: /^org\.prj\.work\.overtime/,
     ref: (_id, d) => str(d.date), title: (_id, d) => `Overtime of ${str(d.contractName)}, ${str(d.date)}, ${Number(d.hours) || 0} h`,
     by: (d) => str(o(d.asked).byName),
-    async stage(env, _id, d) { const x = await laborProject(env, d); return x ? stage(`asked|${str(o(d.asked).at)}`, 'Decide the overtime', labors(env, x.manager, x.node, 'PRJ.labor.confirm', [str(o(d.asked).by)]), x) : null; },
+    async stage(env, _id, d) { const x = await laborProject(env, d); return x ? stage(`asked|${str(o(d.asked).at)}`, 'Decide the overtime', labors(env, x.manager, x.node, 'PRJ.labor.confirm', [str(o(d.asked).by)]), { ...x, owner: str(o(d.asked).by), details: [...x.details, { label: 'Hours', value: `${Number(d.hours) || 0} h on ${str(d.date)}` }, { label: 'Reason', value: (str(d.reason) || str(d.why)).slice(0, 200) }] }) : null; },
 };
 /** Scopes: the project manager and the sponsor each confirm, and again when the price goes up. */
 const prjScopes: Adapter = {
@@ -930,10 +930,10 @@ const prjScopes: Adapter = {
     by: lastBy,
     async stage(env, _id, d) {
         const proj = await getDoc(`${root(env.orgId)}/prj_projects/${str(d.projectId)}`), s = str(d.status), at = onPlan(str(d.projectId)); if (!proj || str(proj.data.status) !== 'active') return null;
-        const manager = str(o(proj.data.manager).uid), sponsor = str(o(proj.data.sponsor).uid), w = s === 'waiting' ? o(d.pending) : {}, details = [{ label: 'Project', value: `${proj.id} ${str(proj.data.name)}` }, { label: 'Scope', value: str(d.code) }];
+        const manager = str(o(proj.data.manager).uid), sponsor = str(o(proj.data.sponsor).uid), w = s === 'waiting' ? o(d.pending) : {}, { scopeMoneyNow } = await import('./prjSteps'), cost = await scopeMoneyNow(env.orgId, proj, str(d.item)), args = { item: str(d.item), amount: String(cost ?? '') }, details = [{ label: 'Project', value: `${proj.id} ${str(proj.data.name)}` }, { label: 'Scope', value: str(d.code) }, ...(cost ? [{ label: 'Cost', value: `${str(proj.data.currency)} ${cost.toLocaleString('en-US')}` }] : []), ...(str(o(w).reason) ? [{ label: 'Reason', value: str(o(w).reason).slice(0, 200) }] : [])];
         if (s === 'returned') return at(`returned|${short(str(o(d.returned).reason))}`, 'Correct the rejected scope cost', only(env, manager), { details });
         const up = typeof d.amount === 'number', open = [...(str(o(w.manager).uid) ? [] : [manager]), ...(str(o(w.sponsor).uid) ? [] : [sponsor])].filter(Boolean);
-        return at(`${s}|${str(o(w).signature)}|${open.length}`, up ? 'Approve the higher price of a scope' : 'Confirm the scope', only(env, ...open), { details });
+        return at(`${s}|${str(o(w).signature)}|${open.length}`, up ? 'Approve the higher price of a scope' : 'Confirm the scope and its cost', only(env, ...open), { details, args, money: true });
     },
 };
 /** Milestones of scopes that were reported: the project manager accepts, or the sponsor when the manager reported it. */
@@ -943,9 +943,10 @@ const prjMilestones: Adapter = {
     routes: /^org\.prj\.plan/,
     ref: (id) => id, title: (id, d) => `Milestones of ${id} · ${str(d.name)}`,
     by: lastBy,
-    async stage(env, id, d) {
-        const { markTurn } = await import('./prjPlan'), { readPlan } = await import('../src/shared/projectPlan'), plan = readPlan(d.plan), l = plan.controls.filter((k) => k.scope && k.sent && !k.done); if (!l.length) return null;
-        return onPlan(id)(`accept|${l.map((k) => `${k.id}@${k.sent!.at}`).join(',')}`.slice(0, 900), `Accept or return: ${l.map((k) => `${k.name} of ${plan.items.find((i) => i.id === k.scope)?.name ?? ''}`).join('; ')}`.slice(0, 400), only(env, ...new Set(l.map((k) => markTurn(d, k).uid))), { details: [{ label: 'Project', value: `${id} ${str(d.name)}` }] });
+    async stage(env, id, d) { return (await this.stages!(env, id, d))[0] ?? null; },
+    async stages(env, id, d) {
+        const { markTurn } = await import('./prjPlan'), { readPlan } = await import('../src/shared/projectPlan'), plan = readPlan(d.plan);
+        return plan.controls.filter((k) => k.scope && k.sent && !k.done).slice(0, 40).map((k) => { const i = plan.items.find((y) => y.id === k.scope), worth = plan.costs.find((c) => c.mark === k.id)?.total ?? 0; return { ...onPlan(id)(`accept|${k.id}@${k.sent!.at}`, `Accept or return the milestone ${k.name}`, only(env, markTurn(d, k).uid), { details: [{ label: 'Project', value: `${id} ${str(d.name)}` }, { label: 'Scope', value: i?.name ?? '' }, { label: 'Reported by', value: k.sent!.byName }, { label: 'What was reached', value: k.sent!.note.slice(0, 200) }, ...(worth > 0 ? [{ label: 'Value', value: `${str(d.currency)} ${worth.toLocaleString('en-US')}` }] : [])] }), title: `${i ? `${i.name}, ` : ''}${str(d.name)}`, args: { phase: k.phase, item: k.id }, money: worth > 0, owner: k.sent!.by, project: id }; });
     },
 };
 /** A milestone that closed from the site log or a document: its money waits for one person. */
@@ -955,10 +956,27 @@ const prjMilestoneMoney: Adapter = {
     routes: /^org\.prj\.(plan|proof)/,
     ref: (id) => id, title: (id, d) => `Milestones of ${id} · ${str(d.name)}`,
     by: lastBy,
-    async stage(env, id, d) {
-        const { readPlan } = await import('../src/shared/projectPlan'), plan = readPlan(d.plan), l = plan.controls.filter((k) => k.done?.hold); if (!l.length) return null;
+    async stage(env, id, d) { return (await this.stages!(env, id, d))[0] ?? null; },
+    async stages(env, id, d) {
+        const { readPlan } = await import('../src/shared/projectPlan'), plan = readPlan(d.plan), l = plan.controls.filter((k) => k.done?.hold).slice(0, 40); if (!l.length) return [];
         const { payTurn } = await import('./prjPlan'), { logsOf } = await import('./prjProofs'), logs = await logsOf(env.orgId, id);
-        return onPlan(id)(`money|${l.map((k) => `${k.id}@${k.done!.at}`).join(',')}`.slice(0, 900), `Accept the work and release its money: ${l.map((k) => k.name).join('; ')}`.slice(0, 400), only(env, ...new Set(l.map((k) => payTurn(d, plan, k, logs).uid))), { details: [{ label: 'Project', value: `${id} ${str(d.name)}` }] });
+        return l.map((k) => { const i = plan.items.find((y) => y.id === k.scope), worth = plan.costs.find((c) => c.mark === k.id)?.total ?? 0; return { ...onPlan(id)(`money|${k.id}@${k.done!.at}`, `Accept the work and release its money: ${k.name}`, only(env, payTurn(d, plan, k, logs).uid), { details: [{ label: 'Project', value: `${id} ${str(d.name)}` }, { label: 'Scope', value: i?.name ?? '' }, { label: 'Value', value: `${str(d.currency)} ${worth.toLocaleString('en-US')}` }] }), title: `${i ? `${i.name}, ` : ''}${str(d.name)}`, args: { phase: k.phase, item: k.id }, money: true, project: id }; });
+    },
+};
+/**
+ * Steps of confirmed scopes that close with one approval, or that need a document: asked for when they are late or due
+ * within two weeks, never while they wait for a supplier. The earliest eight of a project at a time, so nobody is flooded.
+ */
+const prjSteps: Adapter = {
+    key: 'prj.step', module: 'Projects', label: 'Step of the plan', ...PRJ_LINK,
+    collection: (org) => `${root(org)}/prj_projects`, statuses: ['active'], live: (d) => str(d.status) === 'active' && isObj(d.plan),
+    routes: /^org\.prj\.(plan|proof)\./,
+    ref: (id) => id, title: (id, d) => `Plan of ${id} · ${str(d.name)}`,
+    by: lastBy,
+    async stage(env, id, d) { return (await this.stages!(env, id, d))[0] ?? null; },
+    async stages(env, id, d) {
+        const { stepsDue } = await import('./prjSteps');
+        return (await stepsDue(env.orgId, id, d)).map((x) => ({ ...onPlan(id)(`${x.kind}|${x.id}`, `${x.kind === 'doc' ? 'Approve' : 'Attach the document'}: ${x.name}`, only(env, ...x.uids), { details: [{ label: 'Project', value: `${id} ${str(d.name)}` }, { label: 'Scope', value: x.scope }, { label: 'Planned date', value: x.date }] }), title: `${x.scope}, ${str(d.name)}`, args: { item: x.id, phase: x.phase, way: x.kind }, owner: str(o(d.manager).uid), project: id }));
     },
 };
 /** The daily site log and the documents: a second person confirms, or the first one corrects. */
@@ -987,8 +1005,8 @@ const prjPhases: Adapter = {
         const at = onPlan(id);
         if (!isObj(d.plan)) return null;
         const { ownerTurn } = await import('./prjPlan'), { ideaRules } = await import('./prjIdeas'), { readPlan } = await import('../src/shared/projectPlan'), plan = readPlan(d.plan), days = (await ideaRules(env.orgId)).rules.team.answerDays, details = [{ label: 'Project', value: `${id} ${str(d.name)}` }];
-        const closing = plan.phases.find((f) => f.status === 'closing'); if (closing) return at(`close|${closing.id}|${closing.closing?.at}`, `Close ${closing.name}`, rule(env, (p) => p.uid === str(o(d.sponsor).uid) && p.uid !== closing.closing?.by), { details });
-        const asked = plan.phases.map((f) => ({ f, t: ownerTurn(f, days) })).filter((x) => x.t.who); if (asked.length) return at(`owner|${asked.map((x) => `${x.f.id}${x.t.who}`).join(',')}`, `Answer: ${asked.map((x) => `${x.t.title} is asked for ${x.f.name}`).join('; ')}`, only(env, ...new Set(asked.flatMap((x) => x.t.uids))), { details });
+        const closing = plan.phases.find((f) => f.status === 'closing'); if (closing) return at(`close|${closing.id}|${closing.closing?.at}`, `Close ${closing.name}`, rule(env, (p) => p.uid === str(o(d.sponsor).uid) && p.uid !== closing.closing?.by), { details: [...details, { label: 'Delivered', value: str(closing.closing?.note).slice(0, 300) }], args: { phase: closing.id } });
+        const asked = plan.phases.map((f) => ({ f, t: ownerTurn(f, days) })).filter((x) => x.t.who); if (asked.length) return at(`owner|${asked.map((x) => `${x.f.id}${x.t.who}`).join(',')}`, `Answer: ${asked.map((x) => `${x.t.title} is asked for ${x.f.name}`).join('; ')}`, only(env, ...new Set(asked.flatMap((x) => x.t.uids))), { details, args: asked.length === 1 ? { phase: asked[0].f.id } : {} });
         const no = plan.phases.filter((f) => f.status !== 'closed' && (f.owner?.status === 'declined' || f.owner?.manager.status === 'declined')); if (no.length) return at(`declined|${no.map((f) => f.id + f.owner?.uid).join(',')}`, `Name another person for ${no.map((f) => f.name).join(', ')}`, only(env, str(o(d.manager).uid)), { details });
         return null;
     },
@@ -1317,7 +1335,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, stockTransfers, productionOrders, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjWorkContracts, prjWorkDays, prjWorkOvertime, prjScopes, prjPhases, prjMilestones, prjMilestoneMoney, prjProofs, prjGroups, prjPackages, prjRfps, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjWorkContracts, prjWorkDays, prjWorkOvertime, prjScopes, prjPhases, prjMilestones, prjMilestoneMoney, prjSteps, prjProofs, prjGroups, prjPackages, prjRfps, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

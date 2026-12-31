@@ -1,3 +1,5 @@
+import { ActionStrip } from './workspace/waiting';
+import { useLook } from './workspace/look';
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { Archive, ArrowLeft, ArrowRight, AtSign, Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock3, Copy, Edit3, File, FileSearch, FileText, Filter, Flag, Folder, FolderClosed, FolderPlus, Forward, Inbox, Mail, MailOpen, Menu, MoreHorizontal, Paperclip, Plus, Printer, RefreshCw, Reply, ReplyAll, Save, Search, Send, Settings2, ShieldCheck, Star, Tag, Trash2, Undo2, Upload, UserRound, X } from 'lucide-react';
 import { callBackend } from '../lib/backend';
@@ -338,6 +340,7 @@ const SWIPE_STYLE:Record<Swipe,{label:string;color:string;Icon:typeof Mail}>={
 };
 
 export default function OrgMail({myEmail,initialId=''}:{myEmail:string;initialId?:string}){
+    useLook();
     const [items,setItems]=useState<MailItem[]>([]);
     const [folders,setFolders]=useState<FolderItem[]>([]);
     const [people,setPeople]=useState<Person[]>([]);
@@ -611,10 +614,10 @@ export default function OrgMail({myEmail,initialId=''}:{myEmail:string;initialId
                     </div>
                     <div className='min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6'>
                         <h1 className='break-words text-[20px] font-semibold leading-snug'>{detail.subject||'(No subject)'}</h1>
-                        {detail.workflow&&<div role='status' className='mt-3 rounded-md border p-3 text-[13px] ol-line' style={{background:detail.workflow.status==='open'?'rgba(202,80,16,0.08)':'rgba(16,124,16,0.08)'}}>
-                            <p className='font-semibold'>{detail.workflow.status==='open'?'Workflow action · open':'Workflow action · closed'}{detail.workflow.ref?' · '+detail.workflow.ref:''}</p>
-                            <p className='mt-1 ol-sub'>{detail.workflow.status==='open'?'Your step: '+detail.workflow.stage+'. This email stays unread and cannot be deleted until the step is completed in '+(detail.workflow.linkLabel||'MEMS')+'.':detail.workflow.outcome}</p>
-                            {detail.workflow.status==='open'&&<button type='button' onClick={()=>navigate('organization_home/'+(detail.workflow?.link||'my_workflow'))} className='mt-2 inline-flex min-h-11 items-center gap-1 rounded px-3 font-semibold text-white' style={{background:'#0f6cbd'}}>Open {detail.workflow.linkLabel||'the workflow'} <ArrowRight className='h-4 w-4'/></button>}
+                        {detail.workflow&&<div role='status' className='mt-3 rounded-2xl border p-4 text-[14px] ol-line ol-surface'>
+                            <p className='text-[12px] font-semibold uppercase tracking-wide ol-sub'>{detail.workflow.module}{detail.workflow.ref?' · '+detail.workflow.ref:''}</p>
+                            <p className='mt-0.5 text-[17px] font-semibold leading-snug'>{detail.workflow.stage}</p>
+                            {detail.workflow.status==='open'?<ActionStrip ids={[detail.workflow.taskId]}/>:<p className='mt-1.5 rounded-lg bg-emerald-500/15 px-3 py-2 text-[13px] font-semibold text-emerald-600'>✓ {detail.workflow.outcome.replace(/^Closed: /,'')}</p>}
                         </div>}
                         {(detail.category||detail.priority==='high')&&<div className='mt-2 flex flex-wrap gap-1.5'>{detail.priority==='high'&&<span className='rounded px-2 py-0.5 text-[12px] font-semibold ol-danger' style={{background:'rgba(197,15,31,0.1)'}}>High importance</span>}{detail.category&&<span className='rounded px-2 py-0.5 text-[12px] ol-chip'>{detail.category}</span>}</div>}
                         <div className='mt-4 rounded-md border p-3 ol-line'>

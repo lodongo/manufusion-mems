@@ -13,6 +13,7 @@ type Attachment={id:string;path:string;name:string;mime:string;size:number;url:s
 type Note={id:string;topic:string;body:string;format?:string;attachments?:Attachment[];archivedAt?:string;updatedAt:string};
 type Draft={id:string;topic:string;html:string;attachments:Attachment[];dirty:boolean};
 const empty:Draft={id:'',topic:'',html:'',attachments:[],dirty:false};
+const NOTE_TONES=['#f59e0b','#10b981','#3b82f6','#ec4899','#8b5cf6','#f97316'];
 const field='min-h-12 w-full rounded-xl border border-line bg-page px-3 text-sm text-ink';
 const errorText=(e:unknown)=>e instanceof Error?e.message:'Could not complete the operation.';
 const safeText=(value:string)=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -164,10 +165,6 @@ export function QuickNotepad({uid}:{uid:string}){
     const visible=items.filter(n=>Boolean(n.archivedAt)===(tab==='archive')
         &&(n.topic+' '+textOnly(n.body)).toLowerCase().includes(search.toLowerCase()));
     return <section className='space-y-4 pb-5' aria-label='Private Notepad'>
-        <div className='flex items-center justify-between gap-3'>
-            <div><h2 className='text-lg font-bold text-ink'>Notepad</h2><p className='text-xs text-muted'>Private, formatted notes and reference documents</p></div>
-            <button type='button' onClick={start} aria-label='Add new note' className='flex h-12 w-12 items-center justify-center rounded-xl bg-brand text-onbrand'><Plus className='h-6 w-6'/></button>
-        </div>
         <div className='grid grid-cols-2 gap-2 rounded-xl border border-line bg-panel p-1' role='tablist' aria-label='Notepad folders'>
             {(['active','archive'] as const).map(value=><button key={value} type='button' role='tab' aria-selected={tab===value} onClick={()=>setTab(value)}
                 className={'min-h-12 rounded-lg text-sm font-semibold '+(tab===value?'bg-brand text-onbrand':'text-muted')}>
@@ -181,26 +178,27 @@ export function QuickNotepad({uid}:{uid:string}){
         {error&&!editing&&<Alert tone='error'>{error}</Alert>}
         {info&&<Alert tone='success'>{info}</Alert>}
         {loading?<Spinner/>:!visible.length?<p className='rounded-xl border border-line bg-panel p-5 text-sm text-muted'>No {tab==='archive'?'archived':'active'} notes.</p>:
-            <div className='space-y-2'>{visible.map(n=><article key={n.id} className='flex items-center gap-2 rounded-xl border border-line bg-panel p-3'>
-                <button type='button' onClick={()=>edit(n)} className='min-w-0 flex-1 text-left'>
-                    <span className='block truncate text-sm font-semibold text-ink'>{n.topic}</span>
-                    <span className='mt-1 block truncate text-xs text-muted'>{textOnly(n.body)||'Blank note'}</span>
-                    <span className='mt-1 flex items-center gap-1 text-[11px] text-muted'>
+            <div className='grid grid-cols-2 gap-2.5 sm:grid-cols-3'>{visible.map(n=><article key={n.id} className='ws-card ws-note flex min-h-[168px] flex-col p-3.5' style={{['--t' as string]:NOTE_TONES[[...n.id].reduce((t,c)=>t+c.charCodeAt(0),0)%NOTE_TONES.length]}}>
+                <button type='button' onClick={()=>edit(n)} className='flex min-h-0 min-w-0 flex-1 flex-col items-start justify-start text-left'>
+                    <span className='line-clamp-2 text-[15px] font-bold leading-snug text-ink'>{n.topic}</span>
+                    <span className='mt-1 line-clamp-4 text-xs leading-relaxed text-soft'>{textOnly(n.body)||'Blank note'}</span>
+                    <span className='mt-1.5 flex flex-wrap items-center gap-1 text-[11px] text-muted'>
                         {inlineIds(n.body).size?<><ImagePlus className='h-3.5 w-3.5'/>{inlineIds(n.body).size} in text · </>:null}
                         {n.attachments?.length?<><FileText className='h-3.5 w-3.5'/>{n.attachments.length} files · </>:null}
                         {new Date(n.updatedAt).toLocaleDateString()}
                     </span>
                 </button>
-                <button type='button' aria-label={(n.archivedAt?'Restore':'Archive')+' '+n.topic}
+                <div className='-mb-1 -mr-1 flex justify-end'><button type='button' aria-label={(n.archivedAt?'Restore':'Archive')+' '+n.topic}
                     onClick={()=>{void archive(n,!n.archivedAt)}} disabled={busy}
-                    className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line text-brand'>
+                    className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-soft'>
                     {n.archivedAt?<ArchiveRestore className='h-4 w-4'/>:<Archive className='h-4 w-4'/>}
                 </button>
                 <button type='button' aria-label={'Delete '+n.topic} onClick={()=>{void remove(n)}} disabled={busy}
-                    className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line text-red-500'>
+                    className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-red-500'>
                     <Trash2 className='h-4 w-4'/>
-                </button>
+                </button></div>
             </article>)}</div>}
+        {!editing&&<button type='button' onClick={start} aria-label='New note' className='fixed bottom-[calc(84px+env(safe-area-inset-bottom))] right-5 z-20 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand text-onbrand shadow-lg'><Plus className='h-7 w-7'/></button>}
         {editing&&<div className='fixed inset-0 z-[94] flex h-[100dvh] w-full flex-col overflow-hidden bg-page text-ink' role='dialog' aria-modal='true' aria-label='Full-screen rich text note editor'>
             <header className='flex min-h-16 shrink-0 items-center gap-3 border-b border-line bg-panel px-4 pt-[env(safe-area-inset-top)]'>
                 <div className='min-w-0 flex-1'><h3 className='truncate text-base font-bold'>{draft.id?'Edit note':'New note'}</h3>

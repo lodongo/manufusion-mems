@@ -322,6 +322,24 @@ async function executeWorkflowSweep(mode: 'scheduled' | 'manual', deadline: numb
     }
 }
 
+// ===== Your personal reminder =====
+// Morning summary, before something is due, when it is late, and when a manager has to know. Resumable by organization.
+
+const RM_JOB_ID = 'wf.reminder';
+const RM_STATE = 'system/personal_reminder_state';
+async function executeReminders(mode: 'scheduled' | 'manual', deadline: number) {
+    const startedAt = nowIso(), prior = (await getDoc(RM_STATE))?.data ?? {}, { remind } = await import('./reminder'), orgs = (await listDocs('organizations')).filter((o) => !['suspended', 'pending_approval', 'rejected'].includes(str(o.data.status))).map((o) => o.id).sort(), cursor = str(prior.cursor);
+    const result = { organizations: 0, messages: 0, escalated: 0, failed: 0, resumeFrom: '' };
+    for (const org of orgs.filter((x) => !cursor || x >= cursor)) {
+        if (Date.now() > deadline - 8000) { result.resumeFrom = org; break; }
+        try { const r = await remind(org, deadline - 5000); result.organizations++; result.messages += r.messages; result.escalated += r.escalated; } catch (e) { result.failed++; console.error('Reminder failed', org, e instanceof Error ? e.message : 'unknown'); }
+    }
+    const completedAt = nowIso();
+    await writeDoc(RM_STATE, { ...prior, lastStartedAt: startedAt, cursor: result.resumeFrom, ...(result.resumeFrom ? {} : { lastCompletedAt: completedAt }), lastResult: result, lastError: result.failed ? 'Some organizations failed; retry on the next run.' : '' });
+    if (result.messages || result.failed) await writeDoc(`${RUNS_COL}/${startedAt.replace(/[^0-9]/g, '')}_${randomId(4)}`, { jobId: RM_JOB_ID, mode, status: result.failed ? 'failed' : 'success', startedAt, completedAt, ...result, summary: `${result.messages} reminder(s), ${result.escalated} told to a manager` }, { exists: false });
+    return result;
+}
+
 // ===== Weekly background forecasting =====
 // Re-forecasts every material of every organization whose category is activated for forecasting (and whose setup
 // keeps the weekly run on). Results are recommendations only, accepted or rejected by people. Resumable per material.
@@ -520,6 +538,11 @@ const JOBS: Job[] = [
             return workflowSweepDue(str(st.lastCompletedAt), str(st.cursor), at);
         },
         run: (mode, deadline) => executeWorkflowSweep(mode, deadline),
+    },
+    {
+        id: RM_JOB_ID,
+        due: async (at) => { const st = (await getDoc(RM_STATE))?.data ?? {}; return !!str(st.cursor) || at.getTime() - (Date.parse(str(st.lastCompletedAt)) || 0) >= 14 * 60_000; },
+        run: (mode, deadline) => executeReminders(mode, deadline),
     },
     {
         id: COVER_JOB_ID,

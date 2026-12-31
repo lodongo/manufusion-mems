@@ -22,7 +22,7 @@ const objs = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isObj) : []);
 const col = (orgId: string) => `organizations/${orgId}/approval_delegations`;
 const today = () => new Date().toISOString().slice(0, 10);
 const nameOf = (u: Doc | null | undefined) => (u ? [str(u.data.firstName), str(u.data.lastName)].filter(Boolean).join(' ') || str(u.data.email) : '');
-export const APPROVAL_RIGHTS = ['PRC.po.approve', 'PRC.quotes.waiver', 'PRC.agreements.approve', 'PRC.emergency.ratify', 'PRC.budget.approve', 'PRC.return.approve', 'PRC.petty.approve', 'FIN.advance.approve', 'FIN.ap.approve', 'FIN.ap.payapprove', 'FIN.receipt.approve'];
+export const APPROVAL_RIGHTS = ['PRC.po.approve', 'PRC.quotes.waiver', 'PRC.agreements.approve', 'PRC.emergency.ratify', 'PRC.budget.approve', 'PRC.return.approve', 'PRC.petty.approve', 'FIN.advance.approve', 'FIN.ap.approve', 'FIN.ap.payapprove', 'FIN.receipt.approve', 'PRJ.approve', 'PRJ.technical', 'PRJ.finance', 'PRJ.portfolio', 'PRJ.manage'];
 const MAX_DAYS = 60;
 
 const positionsOf = (u: Doc) => {

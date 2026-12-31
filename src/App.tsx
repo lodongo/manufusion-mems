@@ -1,3 +1,4 @@
+import { forgetPush } from './org/workspace/look';
 import { InterfaceDefaultsContext, normalizeInterfacePreferences } from './lib/interfacePreferences';
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
@@ -107,7 +108,7 @@ function App() {
             setNotice('');
             setSession(null);
             navigate('');
-            void revokeCleanupOnLogout().finally(()=>signOut(firebaseAuth));
+            void Promise.allSettled([revokeCleanupOnLogout(),forgetPush()]).finally(()=>signOut(firebaseAuth));
         };
         window.addEventListener('mems-health-lock', locked);
         return () => window.removeEventListener('mems-health-lock', locked);
@@ -230,7 +231,7 @@ function App() {
 
     const handleSignOut = useCallback(() => {
         track('auth', 'logout');
-        void Promise.allSettled([flush(),revokeCleanupOnLogout()]).finally(() => {
+        void Promise.allSettled([flush(),revokeCleanupOnLogout(),forgetPush()]).finally(() => {
             setNotice('');
             navigate('');
             void signOut(firebaseAuth);

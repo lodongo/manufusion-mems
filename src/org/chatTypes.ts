@@ -25,6 +25,8 @@ export interface ChatRoom {
     muted?: boolean;
     pinned?: boolean;
     workGroupId?: string;
+    /** The conversation with the personal reminder, which answers by itself. */
+    workflowRoom?: boolean;
     /** Group: who may send messages / edit the group name and description. */
     sendPolicy?: 'all' | 'admins';
     infoPolicy?: 'all' | 'admins';
@@ -52,6 +54,8 @@ export interface ChatMessage {
     attachment: ChatAttachment | null;
     replyTo: { id: string; senderUid: string; text: string; attachment: string; imageUrl?: string } | null;
     reactions: Record<string, string[]>;
+    /** Actions this message of the reminder is about. */
+    tasks?: string[];
     /** Browser only: optimistic message still being sent, or a send that failed. */
     pending?: boolean;
     failed?: boolean;

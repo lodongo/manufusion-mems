@@ -70,7 +70,7 @@ async function gather(ctx: OrgContext): Promise<Found[]> {
 const DONE_ORDER = ['open', 'sent', 'partial'];
 
 /** What this person can decide here. Steps that need more than a comment open their own page. */
-async function actionsFor(ctx: OrgContext, source: string, id: string): Promise<{ actions: Action[]; why: string; alone: boolean }> {
+export async function actionsFor(ctx: OrgContext, source: string, id: string): Promise<{ actions: Action[]; why: string; alone: boolean }> {
     const act = (key: string, label: string, tone: Action['tone'], route: string, body: Obj, comment: string, needed: boolean, confirm = ''): Action => ({ key, label, tone, route, body: { id, ...body }, comment, needed, confirm });
     if (source === 'idea') {
         const d = (await load(ctx, id)).data, here = await hereOf(ctx, d), t = ideaTurn(ctx, d, here), st = studyTurn(ctx, d, here('PRJ.approve')), R = 'prj/ideas/act';

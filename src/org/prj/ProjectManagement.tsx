@@ -11,6 +11,7 @@ import { PortfolioDashboard } from './ProjectDashboards';
 import Ideas from './Ideas';
 import PhasePlan from './PhasePlan';
 import SetupHub from './SetupHub';
+import Approvals from './Approvals';
 import Requests from './Requests';
 import Budget from './Budget';
 import PriceRequests from './PriceRequests';
@@ -29,6 +30,7 @@ export default function ProjectManagement({ submodule, selected }: { submodule: 
 function ProjectModule({ submodule, selected }: { submodule: string; selected?: string }) {
     // Every employee may raise an idea, so this page asks for no right to projects.
     if (submodule === 'prj_budget') return <Budget id={selected} />;
+    if (submodule === 'prj_approvals') return <Approvals />;
     if (submodule === 'prj_requests') return <Requests />;
     if (submodule === 'prj_setup') return <SetupHub part={selected} />;
     if (submodule === 'prj_prices') return <PriceRequests id={selected} />;

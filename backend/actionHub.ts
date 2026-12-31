@@ -98,12 +98,12 @@ export const actionHubRoutes={
             listDocs(ROOT(ctx.orgId)),
             listDocs('users/'+ctx.uid+'/quick_todos'),
         ]);
-        const markers:Array<{id:string;actionId:string;title:string;description:string;date:string;kind:string;status:string;source:string;roomId:string}>=[];
-        const mark=(a:{id:string;title:string;description:string;source:string;roomId:string;status:string;deadline:string;closedAt:string})=>{
+        const markers:Array<{id:string;actionId:string;title:string;description:string;date:string;kind:string;status:string;source:string;roomId:string;module:string;link:string}>=[];
+        const mark=(a:{id:string;title:string;description:string;source:string;roomId:string;status:string;deadline:string;closedAt:string;module?:string;link?:string})=>{
             const add=(date:string,kind:string)=>{
                 if(/^\d{4}-\d{2}-\d{2}$/.test(date))markers.push({
                     id:a.id+'_'+kind,actionId:a.id,title:a.title,description:a.description,
-                    date,kind,status:a.status,source:a.source,roomId:a.roomId,
+                    date,kind,status:a.status,source:a.source,roomId:a.roomId,module:a.module||'',link:a.link||'',
                 });
             };
             add(a.deadline,'due');
@@ -131,6 +131,7 @@ export const actionHubRoutes={
                 :str(relevant?.acknowledgedAt);
             mark({id:d.id,title:str(d.data.header)||str(d.data.title),description:str(d.data.body)||str(d.data.description),
                 source:str(d.data.source)||'chat',roomId,
+                module:str(d.data.workflowModule),link:str(d.data.workflowLink),
                 status:done?'closed':str(relevant?.status)==='closed'?'pending_acknowledgement':'open',
                 deadline:str(d.data.deadline),closedAt:closed});
         }

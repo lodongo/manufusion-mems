@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from 'react';
-import { Camera, FileImage, Plus, Save, Trash2, X, RefreshCw } from 'lucide-react';
+import { CalendarPlus, Camera, Check, FileImage, PartyPopper, Plus, Save, Trash2, Users, X, RefreshCw } from 'lucide-react';
+import { Segmented } from '../components/screen';
+import { WaitCard, useDecide, useWaiting } from './workspace/waiting';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
 import { RecordCards } from '../components/RecordRefs';
@@ -100,6 +102,35 @@ function Performance({rows,period,setPeriod}:{rows:ActionRow[];period:Period;set
         </div>
     </section>;
 }
+const GROUPS=[['late','Late','#dc2626'],['today','Today','#d97706'],['soon','Next 7 days','#2563eb'],['later','Later','#64748b']] as const;
+/** What to do, in the order it is due. Workflow steps show their decision, own tasks are closed with one tap. */
+function TodoList({rows,busy,onAdd,onForm,onDone,onOpen}:{rows:ActionRow[];busy:boolean;onAdd:(text:string)=>Promise<boolean>;onForm:()=>void;onDone:(a:ActionRow)=>Promise<void>;onOpen:(a:ActionRow)=>void}){
+    const [text,setText]=useState(''),[leaving,setLeaving]=useState(''),{data,reload}=useWaiting(),d=useDecide(()=>reload());
+    const today=new Date().toLocaleDateString('en-CA'),week=new Date(Date.now()+7*86_400_000).toLocaleDateString('en-CA'),group=(day:string,late=false)=>late||(day&&day<today)?'late':day===today?'today':day&&day<=week?'soon':'later';
+    const own=rows.filter(x=>!x.complete&&!x.canceled&&x.source!=='workflow'),flow=data?.rows??[];
+    const add=async()=>{const t=text.trim();if(t.length<3)return;if(await onAdd(t))setText('')};
+    return <div className='space-y-5'>
+        <form className='ws-card flex items-center gap-1 p-1.5 pl-4' onSubmit={e=>{e.preventDefault();void add()}}>
+            <input value={text} maxLength={240} onChange={e=>setText(e.target.value)} placeholder='Add a to-do' aria-label='Add a to-do' className='min-h-11 min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-muted'/>
+            <button type='button' aria-label='Add with date, photo and details' title='Add with date, photo and details' onClick={onForm} className='flex h-11 w-11 items-center justify-center rounded-full text-soft'><CalendarPlus className='h-5 w-5'/></button>
+            <button type='submit' aria-label='Add' disabled={busy||text.trim().length<3} className='flex h-11 w-11 items-center justify-center rounded-full bg-brand text-onbrand disabled:opacity-40'><Plus className='h-5 w-5'/></button>
+        </form>
+        {GROUPS.map(([key,label,tone])=>{
+            const a=flow.filter(x=>group(new Date(x.due).toLocaleDateString('en-CA'),x.late)===key),b=own.filter(x=>group(x.deadline)===key);
+            if(!a.length&&!b.length)return null;
+            return <section key={key} className='space-y-2.5'><h2 className='flex items-center gap-2 text-base font-bold text-ink'><span className='h-2.5 w-2.5 rounded-full' style={{background:tone}}/>{label}<span className='text-sm font-semibold text-muted'>{a.length+b.length}</span></h2>
+                {a.map(x=><WaitCard key={x.id} r={x} compact onDecide={d.decide} onOpen={d.open}/>)}
+                {b.length>0&&<div className='ws-card divide-y divide-line px-3'>{b.map(x=><div key={x.key} className={'flex items-center gap-2 transition-opacity '+(leaving===x.key?'opacity-30':'')}>
+                    {x.personal?<button type='button' aria-label={'Mark done: '+x.title} onClick={()=>{setLeaving(x.key);void onDone(x).finally(()=>setLeaving(''))}} className='flex h-12 w-10 shrink-0 items-center justify-center'><span className='flex h-6 w-6 items-center justify-center rounded-full border-2' style={{borderColor:tone}}>{leaving===x.key&&<Check className='h-4 w-4 text-brand'/>}</span></button>:<span className='flex h-12 w-10 shrink-0 items-center justify-center'><Users className='h-5 w-5 text-muted'/></span>}
+                    <button type='button' onClick={()=>onOpen(x)} className='min-h-14 min-w-0 flex-1 py-2 text-left'><span className='line-clamp-2 text-[15px] font-medium text-ink'>{x.title}</span><span className='block text-xs text-muted'>{[x.personal?'':x.responsibility,x.status==='Open'?'':x.status,x.deadline?new Date(x.deadline+'T00:00:00').toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'}):''].filter(Boolean).join(', ')}</span></button>
+                    {x.photoUrl&&<img src={x.photoUrl} alt='' className='h-10 w-10 rounded-lg object-cover'/>}
+                </div>)}</div>}
+            </section>;
+        })}
+        {!flow.length&&!own.length&&<div className='ws-card flex flex-col items-center gap-2 p-8 text-center'><PartyPopper className='h-9 w-9 text-brand'/><p className='font-semibold text-ink'>Everything is done</p></div>}
+        {d.sheets}
+    </div>;
+}
 export default function QuickActions({uid}:{uid:string}){
     const [personal,setPersonal]=useState<Personal[]>([]);
     const [mine,setMine]=useState<Monitored[]>([]);
@@ -112,7 +143,7 @@ export default function QuickActions({uid}:{uid:string}){
     const [showClosed,setShowClosed]=useState(false);
     const [showCanceled,setShowCanceled]=useState(false);
     const [period,setPeriod]=useState<Period>('all');
-    const [tab,setTab]=useState<'dashboard'|'table'>('dashboard');
+    const [tab,setTab]=useState<'list'|'dashboard'|'table'>('list');
     const [selected,setSelected]=useState('');
     const [editor,setEditor]=useState(false);
     const [draft,setDraft]=useState<Draft>(empty);
@@ -158,7 +189,7 @@ export default function QuickActions({uid}:{uid:string}){
             done(r);
         }catch(e){setError(problem(e))}finally{setUploading(false)}
     };
-    const newTask=()=>{setDraft({...empty});setSelected('');setEditor(true);setTab('table');setError('');setInfo('')};
+    const newTask=()=>{setDraft({...empty});setSelected('');setEditor(true);setError('');setInfo('')};
     const editTask=(a:Personal)=>{setDraft({
         id:a.id,action:a.action,description:a.description||'',deadline:a.deadline||'',
         status:a.status,progressNote:'',cancellationReason:a.cancellationReason||'',
@@ -200,20 +231,13 @@ export default function QuickActions({uid}:{uid:string}){
         {key:'created',label:'Created',type:'date',value:a=>a.createdAt,hidden:true},
     ];
     return <div className='space-y-4 pb-8'>
-        <header className='flex items-center justify-between gap-2'>
-            <span><h2 className='text-lg font-bold text-ink'>My To-do</h2><p className='text-xs text-muted'>My own, assigned and requested actions</p></span>
-        </header>
-        <nav aria-label='My To-do tabs' className='grid grid-cols-2 gap-2 rounded-xl border border-line bg-panel p-1'>
-            {(['dashboard','table'] as const).map(value=><button key={value} type='button' onClick={()=>setTab(value)} aria-current={tab===value?'page':undefined}
-                className={'min-h-12 rounded-lg text-sm font-semibold '+(tab===value?'bg-brand text-onbrand':'text-muted')}>{value==='dashboard'?'Dashboard':'Action table'}</button>)}
-        </nav>
+        <Segmented label='To-do views' value={tab} onChange={setTab} options={[{value:'list',label:'List'},{value:'dashboard',label:'Charts'},{value:'table',label:'Table'}]}/>
         {tab==='dashboard'&&<Performance rows={rows} period={period} setPeriod={setPeriod}/>}
-        {tab==='dashboard'&&<div className='flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-panel p-3'>
-            <p className='text-xs text-muted'>Performance includes active and completed work across every source, counting each action once.</p>
-            <button type='button' onClick={()=>setTab('table')} className='min-h-11 rounded-lg bg-brand px-4 text-xs font-semibold text-onbrand'>View action table →</button>
-        </div>}
         {error&&<Alert tone='error'>{error}</Alert>}
         {info&&<Alert tone='success'>{info}</Alert>}
+        {tab==='list'&&(loading?<Spinner/>:<TodoList rows={rows} busy={busy} onAdd={async text=>{setBusy(true);setError('');try{await callBackend('/api/org/quick/todo/save',{id:freshId(),action:text,description:text,deadline:'',status:'open'});await reload();return true;}catch(e){setError(problem(e));return false}finally{setBusy(false)}}}
+            onForm={newTask} onDone={async a=>{setError('');try{await callBackend('/api/org/quick/todo/save',{id:a.id,action:a.title,description:a.description||a.title,deadline:a.deadline,status:'closed',photoPath:a.personal?.photoPath||''});setInfo('Done.');await reload();}catch(e){setError(problem(e))}}}
+            onOpen={row=>{setSelected(row.key);setEditor(false);setNote('');setProgressPhoto(null);setState(row.monitored?.assignments.find(a=>a.uid===uid)?.status==='closed'?'closed':'open')}}/>)}
         {tab==='table'&&<div className='flex items-center justify-between gap-3'>
             <p className='min-w-0 text-xs text-muted'>Select an action row for status, photos and progress.</p>
             <button type='button' title='Add new action' aria-label='Add new action' onClick={newTask}

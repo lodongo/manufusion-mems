@@ -1,0 +1,5 @@
+// Shows the notifications of MEMS while the app is closed. It keeps nothing and never answers network requests.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('push', (e) => { let m = {}; try { m = e.data ? e.data.json() : {}; } catch { m = {}; } e.waitUntil(self.registration.showNotification(m.title || 'Your personal reminder', { body: m.body || 'Something waits for you in MEMS.', tag: m.tag || 'mems', renotify: true, data: { link: typeof m.link === 'string' && /^[\w/.-]{0,200}$/.test(m.link) ? m.link : '' } })); });
+self.addEventListener('notificationclick', (e) => { e.notification.close(); const url = '/#/' + (e.notification.data?.link || 'organization_home'); e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((l) => { const c = l[0]; return c ? c.focus().then(() => c.navigate(url)).catch(() => self.clients.openWindow(url)) : self.clients.openWindow(url); })); });

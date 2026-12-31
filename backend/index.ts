@@ -73,6 +73,9 @@ import { plnDemandRoutes } from './plnDemand';
 import { plnPlanningRoutes } from './plnPlanning';
 import { plnRequirementRoutes } from './plnRequirements';
 import { workflowActionRoutes } from './workflowActions';
+import { tatRoutes } from './tat';
+import { approvalRoutes } from './approvals';
+import { reminderRoutes } from './reminder';
 import { recordSearchRoutes } from './recordSearch';
 import { plnCostCenterCapacityRoutes } from './plnCostCenterCapacity';
 import { plnManufacturingResourceRoutes } from './plnManufacturingResources';
@@ -1719,6 +1722,9 @@ export const handler = router(recordWiredRoutes({
     ...plnPlanningRoutes,
     ...plnRequirementRoutes,
     ...workflowActionRoutes,
+    ...tatRoutes,
+    ...approvalRoutes,
+    ...reminderRoutes,
     ...recordSearchRoutes,
     ...plnCostCenterCapacityRoutes,
     ...plnManufacturingResourceRoutes,

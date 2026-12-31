@@ -90,6 +90,7 @@ async function messageOutput(ctx: OrgContext, roomId: string, msg: Doc) {
                     ? await chatFileUrl(ctx,roomId,str(parent.data.attachment.path)) : ''),
         } : null,
         reactions: deleted ? {} : isObj(d.reactions) ? d.reactions : {},
+        ...(str(d.workflowStatus) && str(d.workflowStatus) !== 'closed' ? { tasks: Array.isArray(d.workflowTasks) ? d.workflowTasks.map(str) : [str(d.workflowTaskId)].filter(Boolean) } : {}),
     };
 }
 async function roomHistory(ctx: OrgContext, roomId: string, before: string) {
@@ -125,7 +126,7 @@ export const chatMessageRoutes = {
         ]);
         return {
             room: { id: room.id, ...room.data, sendPolicy: str(room.data.sendPolicy) === 'admins' ? 'admins' : 'all', infoPolicy: str(room.data.infoPolicy) === 'all' ? 'all' : 'admins' },
-            people: room.data.workflowRoom === true ? [...profiles, { uid: 'mems_workflow', name: 'MEMS Workflow', photoUrl: '' }] : profiles, ...messages,
+            people: room.data.workflowRoom === true ? [...profiles, { uid: 'mems_workflow', name: 'Your personal reminder', photoUrl: '' }] : profiles, ...messages,
             ...live,
             serverTime: nowIso(),
         };
