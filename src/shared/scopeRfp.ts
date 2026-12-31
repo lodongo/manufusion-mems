@@ -8,7 +8,7 @@ export type Kind = 'number' | 'choice' | 'yesno';
 export type Rule = 'min' | 'max' | 'target';
 export interface Choice { id: string; label: string; points: number }
 export interface Question {
-    id: string; part: Part; group: string; text: string; /** The item it belongs to. */ line?: string; source: 'attribute' | 'standard' | 'extra';
+    id: string; /** For reference, given by the server (rfpCodes.ts). */ code?: string; part: Part; group: string; text: string; /** The item it belongs to. */ line?: string; source: 'attribute' | 'standard' | 'extra';
     kind: Kind; unit: string; rule: Rule; /** Full points here. */ target: number; /** No points from here. */ zero: number; choices: Choice[];
     /** Missing it puts the offer out. */ must: boolean; weight: number; /** A document must support the answer. */ proof: boolean;
 }
@@ -17,7 +17,7 @@ export interface Brief {
     weights: Weights; /** Lowest score of the technical and supplier part, before the price is opened. */ passMark: number; /** Days a supplier has to answer. */ days: number; minOffers: number;
     /** Largest down payment, percent of the order. */ advancePct: number;
     /** Engagement while it is open. */ intent: boolean; visit: boolean; visitPlace: string; briefing: boolean;
-    needBy: string; notes: string; questions: Question[];
+    needBy: string; notes: string; questions: Question[]; codes?: import('./rfpCodes').Codes;
 }
 export interface Answer { value: string; /** Why it differs from what was asked. */ why?: string }
 export type Answers = Record<string, Answer>;
@@ -36,6 +36,7 @@ export const zeroFor = (rule: Rule, target: number) => Math.round(target * (rule
 type Need = 'asset' | 'material' | 'service' | 'labor';
 interface Std { id: string; part: Part; group: string; text: string; for: Need[] | 'all'; unit?: string; num?: [Rule, number, number]; pick?: Array<[string, number]>; must?: true; w: number; proof?: true }
 const ALL = 'all' as const;
+// The place of a question in its group is its number in every request for proposal: add new ones at the end, and never remove one.
 const STANDARD: Std[] = [
     { id: 'T-SCOPE', part: 'technical', group: 'Scope', text: 'Does your offer cover the whole scope?', for: ALL, w: 5, pick: [['Everything, without exclusions', 100], ['Everything, with exclusions written on the items', 60], ['Only a part', 0]], must: true },
     { id: 'T-DELIVERED', part: 'technical', group: 'Scope', text: 'Freight, duty, taxes and installation are in your price or listed as charges', for: ALL, w: 3, must: true },
@@ -85,6 +86,8 @@ const STANDARD: Std[] = [
     { id: 'S-LAW', part: 'supplier', group: 'Quality, safety and environment', text: 'No open tax debt, court case or ban from tenders', for: ALL, w: 3, must: true },
     { id: PAST, part: 'supplier', group: 'Past results with us', text: 'Past results with us, filled in by MEMS', for: ALL, unit: '%', num: ['min', 90, 30], w: 4 },
 ];
+/** The fixed number of every standard question within its section. */
+export const standardNumbers = (): Map<string, number> => { const n = new Map<string, number>(); return new Map(STANDARD.map((s) => { const k = `${s.part}|${s.group}`, x = (n.get(k) ?? 0) + 1; n.set(k, x); return [s.id, x]; })); };
 const fromStd = (s: Std): Question => ({
     id: s.id, part: s.part, group: s.group, text: s.text, source: 'standard', kind: s.num ? 'number' : s.pick ? 'choice' : 'yesno', unit: s.unit ?? '', rule: s.num?.[0] ?? 'min', target: s.num?.[1] ?? 0, zero: s.num?.[2] ?? 0,
     choices: s.pick ? s.pick.map(([label, points], i) => ({ id: `c${i + 1}`, label, points })) : s.num ? [] : YESNO, must: !!s.must, weight: s.w, proof: !!s.proof,
@@ -109,7 +112,7 @@ export const startBrief = (lines: AskLine[], needBy: string): Brief => ({ weight
 /** After the scope changed: attributes follow it, and what the team set on a question that stays is kept. */
 export function followScope(b: Brief, lines: AskLine[]): Brief {
     const now = attributeQuestions(lines), old = b.questions.filter((q) => q.source === 'attribute'), key = (q: Question) => `${q.line}|${q.text.split(':')[0]}`, had = new Map(old.map((q) => [key(q), q]));
-    return { ...b, questions: [...now.map((q) => { const w = had.get(key(q)); return w ? { ...q, must: w.must, weight: w.weight, proof: w.proof, ...(w.kind === 'number' && q.kind === 'number' ? { rule: w.rule, ...(w.target === q.target ? { zero: w.zero } : { zero: zeroFor(w.rule, q.target) }) } : {}) } : q; }), ...b.questions.filter((q) => q.source !== 'attribute' && (!q.line || lines.some((l) => l.key === q.line)))] };
+    return { ...b, questions: [...now.map((q) => { const w = had.get(key(q)); return w ? { ...q, ...(w.code ? { code: w.code } : {}), must: w.must, weight: w.weight, proof: w.proof, ...(w.kind === 'number' && q.kind === 'number' ? { rule: w.rule, ...(w.target === q.target ? { zero: w.zero } : { zero: zeroFor(w.rule, q.target) }) } : {}) } : q; }), ...b.questions.filter((q) => q.source !== 'attribute' && (!q.line || lines.some((l) => l.key === q.line)))] };
 }
 
 // ----- Reading and checking -----
@@ -141,16 +144,19 @@ export function readBrief(raw: unknown, lines: string[]): Brief {
     return { weights, passMark: whole(x.passMark, 'Pass mark', 0, 100), days: whole(x.days, 'Days to answer', 1, 180), minOffers: whole(x.minOffers, 'Offers needed', 1, 10), advancePct: whole(x.advancePct, 'Largest down payment', 0, 50), intent: x.intent === true, visit: x.visit === true, visitPlace: text(x.visitPlace, 200), briefing: x.briefing === true, needBy: /^\d{4}-\d{2}-\d{2}$/.test(String(x.needBy ?? '')) ? String(x.needBy) : '', notes: String(x.notes ?? '').slice(0, 3000), questions };
 }
 /** The hard gate: nothing goes on while one of these is open. */
-export function briefGaps(b: Brief, lines: AskLine[], today: string): string[] {
-    const out: string[] = [], sum = b.weights.technical + b.weights.supplier + b.weights.price, of = (p: Part) => b.questions.filter((q) => q.part === p && q.id !== PAST).length;
-    if (sum !== 100) out.push(`Technical, supplier and price add up to ${sum}. They must add up to 100`);
-    if (b.weights.price < 10) out.push('The price counts for at least 10');
-    if (b.weights.technical + b.weights.supplier < 20) out.push('Technical and supplier together count for at least 20');
-    if (b.weights.technical > 0 && !of('technical')) out.push('Add a technical question'); if (b.weights.supplier > 0 && !of('supplier')) out.push('Add a question about the supplier');
-    if (b.passMark < 40) out.push('A pass mark of 40 or more');
-    if (!b.needBy) out.push('The day the scope is needed'); else if (b.needBy <= today) out.push('The day the scope is needed has passed');
-    if (b.visit && b.visitPlace.length < 5) out.push('Where the site visit starts');
-    for (const l of lines) if (!b.questions.some((q) => q.line === l.key) && !l.attributes.length && ['asset', 'material'].includes(l.type)) out.push(`${l.name}: its attributes in the scope, or a question of your own`);
+export const briefGaps = (b: Brief, lines: AskLine[], today: string): string[] => briefFixes(b, lines, today).map((x) => x.text);
+/** One open point and where it is put right. */
+export interface Fix { text: string; to: 'weights' | 'passMark' | 'needBy' | 'visitPlace' | 'technical' | 'supplier' | 'account' | 'unit' | 'line' | 'confirm' | 'costs' | 'team'; /** The account, unit or scope line. */ id?: string; tab?: 'basic' | 'costs' | 'attributes' }
+export function briefFixes(b: Brief, lines: AskLine[], today: string): Fix[] {
+    const out: Fix[] = [], add = (to: Fix['to'], text: string, more: Partial<Fix> = {}) => out.push({ to, text, ...more }), sum = b.weights.technical + b.weights.supplier + b.weights.price, of = (p: Part) => b.questions.filter((q) => q.part === p && q.id !== PAST).length;
+    if (sum !== 100) add('weights', `Technical, supplier and price add up to ${sum}. They must add up to 100`);
+    if (b.weights.price < 10) add('weights', 'The price counts for at least 10');
+    if (b.weights.technical + b.weights.supplier < 20) add('weights', 'Technical and supplier together count for at least 20');
+    if (b.weights.technical > 0 && !of('technical')) add('technical', 'Add a technical question'); if (b.weights.supplier > 0 && !of('supplier')) add('supplier', 'Add a question about the supplier');
+    if (b.passMark < 40) add('passMark', 'A pass mark of 40 or more');
+    if (!b.needBy) add('needBy', 'The day the scope is needed'); else if (b.needBy <= today) add('needBy', 'The day the scope is needed has passed');
+    if (b.visit && b.visitPlace.length < 5) add('visitPlace', 'Where the site visit starts');
+    for (const l of lines) if (!b.questions.some((q) => q.line === l.key) && !l.attributes.length && ['asset', 'material'].includes(l.type)) add('line', `${l.name}: its attributes in the scope, or a question of your own`, { id: l.key, tab: 'attributes' });
     return out;
 }
 
@@ -180,13 +186,13 @@ export function scoreAnswers(b: Pick<Brief, 'weights' | 'passMark' | 'questions'
 }
 /** What a supplier still has to answer. A value that differs from what was asked needs its reason. */
 export function readAnswers(b: Pick<Brief, 'questions'>, raw: unknown, hasFile: boolean): { answers: Answers; gaps: string[] } {
-    const x = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>, answers: Answers = {}, gaps: string[] = [];
+    const x = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>, answers: Answers = {}, gaps: string[] = [], name = (q: Question) => (q.code ? `${q.code} ${q.text}` : q.text);
     for (const q of b.questions) {
         if (q.id === PAST) continue;
         const a = (x[q.id] && typeof x[q.id] === 'object' ? x[q.id] : {}) as Record<string, unknown>, value = String(a.value ?? '').trim().slice(0, 40), why = text(a.why, 400);
-        if (value === '' || (q.kind === 'number' ? !Number.isFinite(Number(value)) || Math.abs(Number(value)) > 1e12 : !q.choices.some((c) => c.id === value))) { gaps.push(q.text); continue; }
-        const p = pointsOf(q, { value }); if (missed(q, p)) { gaps.push(`${q.text}: this is mandatory`); continue; }
-        if (q.source === 'attribute' && p < 100 && why.length < 5) { gaps.push(`${q.text}: say why it differs`); continue; }
+        if (value === '' || (q.kind === 'number' ? !Number.isFinite(Number(value)) || Math.abs(Number(value)) > 1e12 : !q.choices.some((c) => c.id === value))) { gaps.push(name(q)); continue; }
+        const p = pointsOf(q, { value }); if (missed(q, p)) { gaps.push(`${name(q)}: this is mandatory`); continue; }
+        if (q.source === 'attribute' && p < 100 && why.length < 5) { gaps.push(`${name(q)}: say why it differs`); continue; }
         answers[q.id] = { value, ...(why ? { why } : {}) };
     }
     if (!hasFile && b.questions.some((q) => q.proof)) gaps.push('A document that supports your answers');
