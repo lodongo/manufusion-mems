@@ -1343,7 +1343,7 @@ const maturityRuns: Adapter = {
     key: 'mat.assessment', ...MAT_LINK, label: 'Maturity assessment',
     collection: (org) => `${root(org)}/maturity_runs`, statuses: ['created', 'active', 'under_review'],
     // Saving one criterion is left to the sweep, so answering and scoring stay fast.
-    routes: /^org\.maturity\.(create|start|discard|assign|submit|review|section\.save|site\.save|coordinators\.save)$/,
+    routes: /^org\.maturity\.(create|start|discard|assign|submit|review|section\.save|section\.appoint|site\.save|coordinators\.save)$/,
     link: 'maturity/assessments', linkLabel: 'Organization Maturity › Assessments',
     ref: (id, d) => `${str(d.programName)} · ${str(d.sectionName)}`, title: (id, d) => `${str(d.programName)}: ${str(d.sectionName)}, ${str(d.siteName)}`,
     stage: async (env, id, d) => (await maturityRuns.stages!(env, id, d))[0] ?? null,
@@ -1365,12 +1365,14 @@ const maturityRuns: Adapter = {
 const maturityPlans: Adapter = {
     key: 'mat.plan', ...MAT_LINK, label: 'Planned maturity assessment',
     collection: (org) => `${root(org)}/maturity_sections`, live: (d) => d.included === true,
-    routes: /^org\.maturity\.(create|discard|review|section\.save|site\.save|adopt)$/,
-    link: 'maturity/setup', linkLabel: 'Organization Maturity › Sites and sections',
+    routes: /^org\.maturity\.(create|discard|review|section\.save|section\.appoint|site\.save|adopt)$/,
+    link: 'maturity/setup', linkLabel: 'Organization Maturity › Sections',
     ref: (id, d) => str(d.name) || id, title: (id, d) => `Maturity of ${str(d.name)}, ${str(d.siteName)}`,
     stage: async (env, id, d) => (await maturityPlans.stages!(env, id, d))[0] ?? null,
     async stages(env, id, d) {
         const limit = soon(await matToday(env)), out: Stage[] = [];
+        const taking = Object.values(o(d.programs)).map(o).filter((p) => p.included === true), lead = async () => env.uids(...ids((await matSite(env, str(d.siteId))).coordinators));
+        if (taking.length && (!ids(d.assessees).length || taking.some((p) => !str(p.champion)))) out.push(stage('people', 'Appoint the assessees and champions', lead, { link: `maturity/section_people/${id}`, linkLabel: 'Organization Maturity › People' }));
         for (const [code, v] of Object.entries(o(d.programs))) {
             const p = o(v); if (p.included !== true || str(p.openRunId) || str(p.createdRunId) || !str(p.nextDate) || str(p.nextDate) > limit) continue;
             if (o((await getDoc(`${root(env.orgId)}/maturity_programs/${code}`))?.data).enabled !== true) continue;

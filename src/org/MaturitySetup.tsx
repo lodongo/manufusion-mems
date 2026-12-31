@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ListPlus, Plus, Trash2, UserCog } from 'lucide-react';
+import { ListPlus, Plus, Trash2 } from 'lucide-react';
 import { Button, useLoad } from '../admin/kit';
 import MultiSelectField from '../components/MultiSelectField';
 import Sheet from '../components/Sheet';
@@ -9,7 +9,8 @@ import { Alert, Field, SelectField } from '../components/ui';
 import { SOURCES, TYPE_CODE, type SectionType, type Source } from '../shared/maturity';
 import { Badge, EmptyState, FREQUENCIES, Facts, OpenRow, ScorePill, Section as Panel, SwitchRow, day, frequencyName, go, leave, panel, people, post, typeName, type Dashboard, type Program, type Row, type Section, type Site } from './maturityUi';
 
-// Set-up: site, then its sections, then the programs that each section takes part in, with the people of each step.
+// Two separate processes. Sections: which sections of a site are assessed, on which programs and when.
+// People: who coordinates, answers, leads and sponsors. Neither one asks for the other's fields.
 
 type Props = { data: Dashboard; reload: () => void };
 const useDirty = (dirty: boolean) => useEffect(() => { if (!dirty) return; const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; }; window.addEventListener('beforeunload', warn); return () => window.removeEventListener('beforeunload', warn); }, [dirty]);
@@ -27,25 +28,18 @@ function AppointSheet({ title, note, label, value, required, onSave, onClose }: 
 }
 const Person = ({ label, value, onChange }: { label: string; value: string; onChange?: () => void }) => <div className='flex min-h-14 items-center gap-3 py-2'><div className='min-w-0 flex-1'><p className='text-xs text-muted'>{label}</p><p className='mt-0.5 break-words text-sm text-ink'>{value}</p></div>{onChange && <Button variant='secondary' onClick={onChange}>Change</Button>}</div>;
 
-// ----- Organization: coordinator, section types, sites -----
+// ----- Sections: what is assessed -----
 
 export function SetupHome({ data, reload }: Props) {
-    const [appoint, setAppoint] = useState(false), [purge, setPurge] = useState(false), sites = data.sites.filter((s) => s.canConfigure || s.whole || data.me.coordinator);
-    const old = data.legacy && Object.values(data.legacy).some((n) => n > 0) ? data.legacy : null;
+    const [purge, setPurge] = useState(false), old = data.legacy && Object.values(data.legacy).some((n) => n > 0) ? data.legacy : null;
     return <>
-        <Panel title='Organization'>
-            <div className='divide-y divide-line'><Person label='Organization coordinator' value={people(data.names, data.coordinators)} onChange={data.me.superAdmin ? () => setAppoint(true) : undefined} /></div>
-            {!data.coordinators.length && <Alert tone='info'>{data.me.superAdmin ? 'Appoint the organization coordinator first. That person manages the programs and appoints a coordinator for each site.' : 'The organization super admin appoints the organization coordinator first.'}</Alert>}
-            {data.me.coordinator && <Button variant='secondary' onClick={() => go('types')}><ListPlus aria-hidden className='h-4 w-4' />Section types ({data.sectionTypes.length})</Button>}
-        </Panel>
-        <Panel title='Sites' note='Open a site to configure its sections and choose which ones are assessed.'>
-            {sites.length ? <ul className='divide-y divide-line'>{sites.map((s) => { const on = s.sections.filter((x) => x.included).length; return <OpenRow key={s.id} title={s.name} detail={`Coordinator: ${people(data.names, s.coordinators)}`} right={<Badge tone={on ? 'brand' : 'muted'}>{`${on} of ${s.sections.length} sections assessed`}</Badge>} onClick={() => go('site', s.id)} />; })}</ul> : <EmptyState title='No site yet'>Sites are created under Organization design.</EmptyState>}
+        <Panel title='Sites' note='Open a site to choose which of its sections are assessed. Only sites with sections directly below them are listed.' right={data.me.coordinator ? <Button variant='secondary' onClick={() => go('types')}><ListPlus aria-hidden className='h-4 w-4' />Section types</Button> : undefined}>
+            {data.sites.length ? <ul className='divide-y divide-line'>{data.sites.map((s) => { const on = s.sections.filter((x) => x.included).length; return <OpenRow key={s.id} title={s.name} detail={s.path} right={<Badge tone={on ? 'brand' : 'muted'}>{`${on} of ${s.sections.length} assessed`}</Badge>} onClick={() => go('site', s.id)} />; })}</ul> : <EmptyState title='No site with sections'>Add departments below a site under Organization design. They then appear here.</EmptyState>}
         </Panel>
         {old && <Panel title='Earlier whole-site records' note='From before sections were introduced. They no longer count in any score.'>
             <Facts items={[['Assessments', old.assessments], ['Site set-ups', old.configurations], ['Improvement actions', old.actions], ['Files', old.files]]} />
             <Button variant='danger' onClick={() => setPurge(true)}><Trash2 aria-hidden className='h-4 w-4' />Delete these records</Button>
         </Panel>}
-        {appoint && <AppointSheet title='Organization coordinator' label='Coordinators' required note='Manages the programs for all sites, appoints the site coordinators, and assigns the assessor and the moderator of each assessment.' value={data.coordinators} onClose={() => setAppoint(false)} onSave={async (coordinators) => { await post('coordinators/save', { coordinators, revision: data.settingsRevision }); setAppoint(false); reload(); }} />}
         {purge && old && <PurgeSheet old={old} onClose={() => setPurge(false)} onDone={() => { setPurge(false); reload(); }} />}
     </>;
 }
@@ -76,69 +70,105 @@ export function TypesPage({ data, reload }: Props) {
     </Screen>;
 }
 
-// ----- One site -----
-
-export function SitePage({ data, reload, site }: Props & { site: Site }) {
-    const [appoint, setAppoint] = useState<'coordinators' | 'sponsors' | ''>(''), [picking, setPicking] = useState(false);
+export function SitePage({ data, site }: Props & { site: Site }) {
+    const row = (s: Section) => { const n = Object.values(s.programs).filter((p) => p.included).length; return <OpenRow key={s.id} title={s.name} detail={s.configured ? `${typeName(data.sectionTypes, s.type)} · ${n} ${n === 1 ? 'program' : 'programs'}` : 'Not configured'} right={s.configured ? <Badge tone={s.included ? 'brand' : 'muted'}>{s.included ? 'Assessed' : 'Not assessed'}</Badge> : undefined} onClick={() => go('section', s.id)} />; };
     const done = site.sections.filter((s) => s.configured), left = site.sections.filter((s) => !s.configured);
-    const row = (s: Section) => { const programs = Object.values(s.programs).filter((p) => p.included).length; return <OpenRow key={s.id} title={s.name} detail={s.configured ? `${typeName(data.sectionTypes, s.type)} · ${programs} ${programs === 1 ? 'program' : 'programs'} · Assessees: ${people(data.names, s.assessees)}` : 'Not configured'} right={s.configured ? <Badge tone={s.included ? 'brand' : 'muted'}>{s.included ? 'Assessed' : 'Not assessed'}</Badge> : undefined} onClick={() => go('section', s.id)} />; };
-    return <Screen title={site.name} subtitle={site.path} onBack={() => go('setup')} actions={site.canConfigure && left.length ? <Button onClick={() => setPicking(true)}><Plus aria-hidden className='h-4 w-4' />Section</Button> : undefined}>
-        <Panel title='People of this site'><div className='divide-y divide-line'>
-            <Person label='Site coordinators' value={people(data.names, site.coordinators)} onChange={data.me.coordinator ? () => setAppoint('coordinators') : undefined} />
-            <Person label='Program sponsors' value={people(data.names, site.sponsors)} onChange={site.canConfigure ? () => setAppoint('sponsors') : undefined} />
-        </div>{!site.coordinators.length && <Alert tone='info'>{data.me.coordinator ? 'Appoint a site coordinator, who then configures the sections.' : 'The organization coordinator appoints a site coordinator first.'}</Alert>}</Panel>
-        <Panel title={`Configured sections (${done.length} of ${site.sections.length})`} note='Each section marked as assessed gets its own assessments and score.'>
-            {done.length ? <ul className='divide-y divide-line'>{done.map(row)}</ul> : <EmptyState title='No section is configured yet' action={site.canConfigure && left.length ? <Button onClick={() => setPicking(true)}>Configure a section</Button> : undefined}>{site.sections.length ? 'Give each section its type, people and programs.' : 'This site has no departments yet. Add them under Organization design.'}</EmptyState>}
-        </Panel>
-        {picking && <Sheet title='Choose a section' onClose={() => setPicking(false)}><p className='text-sm text-muted'>The departments directly below {site.name} that are not configured yet.</p><ul className='divide-y divide-line'>{left.map(row)}</ul></Sheet>}
-        {appoint && <AppointSheet key={appoint} title={appoint === 'coordinators' ? 'Site coordinators' : 'Program sponsors'} label={appoint === 'coordinators' ? 'Coordinators' : 'Sponsors'} note={appoint === 'coordinators' ? 'Configure the sections, appoint champions, assessees and sponsors, and create the assessments of this site.' : 'See the results of this site and are told about overdue improvement actions. They decide nothing.'} value={site[appoint]} onClose={() => setAppoint('')} onSave={async (uids) => { await post('site/save', { siteId: site.id, revision: site.revision, [appoint]: uids }); setAppoint(''); reload(); }} />}
+    return <Screen title={site.name} subtitle='Sections' onBack={() => go('setup')}>
+        <Panel title={`Configured sections (${done.length} of ${site.sections.length})`} note='Each section marked as assessed gets its own assessments and score.'>{done.length ? <ul className='divide-y divide-line'>{done.map(row)}</ul> : <EmptyState title='None yet'>Open a section below and give it its type and programs.</EmptyState>}</Panel>
+        {left.length > 0 && <Panel title={`To configure (${left.length})`}><ul className='divide-y divide-line'>{left.map(row)}</ul></Panel>}
     </Screen>;
 }
 
-// ----- One section -----
-
-type Plan = { code: string; champion: string; frequency: string; firstDate: string; target: string };
-type Step = 'section' | 'people' | 'programs' | 'check';
+type Plan = { code: string; frequency: string; firstDate: string; target: string };
+type Step = 'section' | 'programs' | 'check';
 export function SectionPage({ data, reload, section, site }: Props & { section: Section; site: Site }) {
     const offered = data.programs.filter((p) => p.enabled || section.programs[p.code]?.included);
-    const [form, setForm] = useState(() => ({ type: section.type, included: section.configured ? section.included : true, assessees: section.assessees, programs: Object.entries(section.programs).filter(([, p]) => p.included).map(([code, p]): Plan => ({ code, champion: p.champion ?? '', frequency: p.frequency ?? 'quarterly', firstDate: p.firstDate ?? data.today, target: String(p.target ?? 3) })) }));
+    const [form, setForm] = useState(() => ({ type: section.type, included: section.configured ? section.included : true, programs: Object.entries(section.programs).filter(([, p]) => p.included).map(([code, p]): Plan => ({ code, frequency: p.frequency ?? 'quarterly', firstDate: p.firstDate ?? data.today, target: String(p.target ?? 3) })) }));
     const start = useRef(JSON.stringify(form)), dirty = JSON.stringify(form) !== start.current, [step, setStep] = useState<Step>('section'), [checked, setChecked] = useState(false), [busy, setBusy] = useState(false), [issue, setIssue] = useState('');
-    const staff = usePeople(), edit = site.canConfigure, set = (change: Partial<typeof form>) => setForm((f) => ({ ...f, ...change })), plan = (code: string, change: Partial<Plan>) => setForm((f) => ({ ...f, programs: f.programs.map((p) => (p.code === code ? { ...p, ...change } : p)) })); useDirty(dirty);
-    const wrong = (p: Plan) => { const target = Number(p.target); return { champion: p.champion ? undefined : 'Choose a champion.', firstDate: /^\d{4}-\d{2}-\d{2}$/.test(p.firstDate) ? undefined : 'Choose a date.', target: p.target.trim() && target >= 1 && target <= 5 ? undefined : 'From 1 to 5' }; };
-    const bad: Record<Step, boolean> = { section: !form.type, people: form.included && !form.assessees.length, programs: (form.included && !form.programs.length) || form.programs.some((p) => Object.values(wrong(p)).some(Boolean)), check: false };
-    const steps: Array<{ key: Step; label: string }> = [{ key: 'section', label: 'Section type' }, { key: 'people', label: 'Assessees' }, { key: 'programs', label: 'Programs and champions' }, { key: 'check', label: 'Check and save' }], at = steps.findIndex((s) => s.key === step);
+    const edit = site.canConfigure, set = (change: Partial<typeof form>) => setForm((f) => ({ ...f, ...change })), plan = (code: string, change: Partial<Plan>) => setForm((f) => ({ ...f, programs: f.programs.map((p) => (p.code === code ? { ...p, ...change } : p)) })); useDirty(dirty);
+    const wrong = (p: Plan) => { const target = Number(p.target); return { firstDate: /^\d{4}-\d{2}-\d{2}$/.test(p.firstDate) ? undefined : 'Choose a date.', target: p.target.trim() && target >= 1 && target <= 5 ? undefined : 'From 1 to 5' }; };
+    const bad: Record<Step, boolean> = { section: !form.type, programs: (form.included && !form.programs.length) || form.programs.some((p) => Object.values(wrong(p)).some(Boolean)), check: false };
+    const steps: Array<{ key: Step; label: string }> = [{ key: 'section', label: 'Section type' }, { key: 'programs', label: 'Programs and schedule' }, { key: 'check', label: 'Check and save' }], at = steps.findIndex((s) => s.key === step);
     const program = (code: string) => data.programs.find((p) => p.code === code), criteria = (p?: Program) => (p ? (form.type ? p.typeCounts?.[form.type] ?? 0 : p.sharedCount ?? 0) : 0);
     async function save() {
         setChecked(true); setIssue(''); const first = steps.find((s) => bad[s.key]); if (first) { setStep(first.key); setIssue('Correct the marked fields, then save.'); return; }
-        setBusy(true); try { await post('section/save', { sectionId: section.id, revision: section.revision, type: form.type, included: form.included, assessees: form.assessees, programs: form.programs.map((p) => ({ ...p, target: Number(p.target) })) }); reload(); go('site', site.id); } catch (e) { setIssue(messageOf(e)); setBusy(false); }
+        setBusy(true); try { await post('section/save', { sectionId: section.id, revision: section.revision, type: form.type, included: form.included, programs: form.programs.map((p) => ({ ...p, target: Number(p.target) })) }); reload(); go('site', site.id); } catch (e) { setIssue(messageOf(e)); setBusy(false); }
     }
-    const lead = form.programs.find((p) => p.champion)?.champion ?? '';
-    const staffFor = (uid: string) => <><option value=''>Choose a person</option>{uid && !staff.options.some((o) => o.value === uid) && <option value={uid}>{data.names[uid] ?? 'No longer active'}</option>}{staff.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</>;
-    return <Screen title={section.name} subtitle={site.name} onBack={() => void leave(dirty).then((ok) => { if (ok) go('site', site.id); })} actions={edit ? <Button busy={busy} disabled={section.configured && !dirty} onClick={() => void save()}>Save</Button> : undefined}>
-        {(issue || staff.error) && edit && <Alert tone='error'>{issue || staff.error}</Alert>}
+    return <Screen title={section.name} subtitle={`${site.name} · Section`} onBack={() => void leave(dirty).then((ok) => { if (ok) go('site', site.id); })} actions={edit ? <Button busy={busy} disabled={section.configured && !dirty} onClick={() => void save()}>Save</Button> : undefined}>
+        {issue && <Alert tone='error'>{issue}</Alert>}
         {!edit && <Alert tone='info'>Only the site coordinator can change this section.</Alert>}
         {edit && <StepNav label='Section steps' current={step} onChange={(k) => setStep(k as Step)} steps={steps.map((s, i) => ({ ...s, state: bad[s.key] ? (checked ? 'open' : undefined) : i < at || section.configured ? 'done' : undefined }))} />}
         {edit && step === 'section' && <Panel title='Section type'>
             <SelectField label='What this section does' required value={form.type} error={checked && !form.type ? 'Choose a section type.' : undefined} hint='It gets the shared criteria and those written for this type.' onChange={(e) => set({ type: e.target.value })}><option value=''>Choose a type</option>{data.sectionTypes.map((t) => <option key={t.code} value={t.code}>{t.name}</option>)}</SelectField>
             <SwitchRow label='Assess this section' hint='When off, the section stays configured but gets no assessments.' checked={form.included} onChange={(included) => set({ included })} />
         </Panel>}
-        {edit && step === 'people' && <Panel title='Assessees'><MultiSelectField label='People who answer' required={form.included} options={staff.options} value={form.assessees} disabled={!staff.ready} hint='They answer the criteria of every program here and add the evidence.' onChange={(assessees) => set({ assessees })} />{checked && bad.people && <Alert tone='error'>Choose at least one assessee.</Alert>}</Panel>}
-        {edit && step === 'programs' && <Panel title='Programs and champions' note='Choose the programs of this section. Each one needs a champion.'>
+        {edit && step === 'programs' && <Panel title='Programs and schedule' note='Choose the programs that this section is assessed on.'>
             {checked && form.included && !form.programs.length && <Alert tone='error'>Choose at least one program.</Alert>}
             {offered.length ? <ul className='space-y-3'>{offered.map((p) => { const x = form.programs.find((y) => y.code === p.code), e = x && checked ? wrong(x) : {} as ReturnType<typeof wrong>; return <li key={p.code} className={x ? 'space-y-3 rounded-xl border border-brand/40 p-2' : ''}>
-                <SwitchRow label={p.name} hint={`${criteria(p)} ${criteria(p) === 1 ? 'criterion' : 'criteria'} for this section`} checked={!!x} onChange={(on) => set({ programs: on ? [...form.programs, { code: p.code, champion: lead, frequency: form.programs[0]?.frequency ?? 'quarterly', firstDate: form.programs[0]?.firstDate ?? data.today, target: '3' }] : form.programs.filter((y) => y.code !== p.code) })} />
-                {x && <div className='grid gap-3 px-1 pb-1 sm:grid-cols-2'>
-                    <SelectField label='Champion' required value={x.champion} error={e.champion} disabled={!staff.ready} onChange={(v) => plan(p.code, { champion: v.target.value })}>{staffFor(x.champion)}</SelectField>
+                <SwitchRow label={p.name} hint={`${criteria(p)} ${criteria(p) === 1 ? 'criterion' : 'criteria'} for this section`} checked={!!x} onChange={(on) => set({ programs: on ? [...form.programs, { code: p.code, frequency: form.programs[0]?.frequency ?? 'quarterly', firstDate: form.programs[0]?.firstDate ?? data.today, target: '3' }] : form.programs.filter((y) => y.code !== p.code) })} />
+                {x && <div className='grid gap-3 px-1 pb-1 sm:grid-cols-3'>
                     <SelectField label='Assessed' required value={x.frequency} onChange={(v) => plan(p.code, { frequency: v.target.value })}>{FREQUENCIES.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</SelectField>
                     <Field label='First assessment due' type='date' required value={x.firstDate} error={e.firstDate} onChange={(v) => plan(p.code, { firstDate: v.target.value })} />
                     <Field label='Target level' type='number' inputMode='decimal' min={1} max={5} step={0.1} required value={x.target} error={e.target} hint={wrong(x).target ? 'From 1 to 5' : `${Number(x.target)}/5 · ${Math.round(Number(x.target) * 20)}%`} onChange={(v) => plan(p.code, { target: v.target.value })} />
                 </div>}
             </li>; })}</ul> : <EmptyState title='No program is enabled'>The organization coordinator enables programs first.</EmptyState>}
         </Panel>}
-        {(step === 'check' || !edit) && <><Panel title={edit ? 'Check before you save' : 'Section'}><Facts items={[['Type', form.type ? typeName(data.sectionTypes, form.type) : 'Not chosen'], ['Assessed', form.included ? 'Yes' : 'No'], ['Assessees', people(Object.fromEntries([...Object.entries(data.names), ...staff.options.map((o) => [o.value, o.label])]), form.assessees)], ['Programs', form.programs.length]]} /></Panel>
-            {form.programs.map((p) => <Panel key={p.code} title={program(p.code)?.name ?? p.code} right={<span className='text-sm'><ScorePill score={section.programs[p.code]?.latest?.score} /></span>}><Facts items={[['Champion', staff.options.find((o) => o.value === p.champion)?.label ?? data.names[p.champion] ?? 'Not chosen'], ['Assessed', frequencyName(p.frequency)], ['Next due', day(section.programs[p.code]?.nextDate ?? p.firstDate)], ['Target', `${p.target}/5`]]} /></Panel>)}</>}
+        {(step === 'check' || !edit) && <><Panel title={edit ? 'Check before you save' : 'Section'}><Facts items={[['Type', form.type ? typeName(data.sectionTypes, form.type) : 'Not chosen'], ['Assessed', form.included ? 'Yes' : 'No']]} /></Panel>
+            {form.programs.map((p) => <Panel key={p.code} title={program(p.code)?.name ?? p.code} right={<span className='text-sm'><ScorePill score={section.programs[p.code]?.latest?.score} /></span>}><Facts items={[['Assessed', frequencyName(p.frequency)], ['Next due', day(section.programs[p.code]?.nextDate ?? p.firstDate)], ['Target', `${p.target}/5`]]} /></Panel>)}</>}
         {edit && <div className='flex justify-between gap-2'><Button variant='secondary' disabled={at <= 0} onClick={() => setStep(steps[at - 1].key)}>Previous</Button>{at < steps.length - 1 ? <Button variant='secondary' onClick={() => setStep(steps[at + 1].key)}>Next</Button> : <Button busy={busy} disabled={section.configured && !dirty} onClick={() => void save()}>Save section</Button>}</div>}
-        {!edit && data.me.coordinator && <p className='flex items-center gap-2 text-xs text-muted'><UserCog aria-hidden className='h-4 w-4' />Appoint yourself as site coordinator if you need to change it.</p>}
+    </Screen>;
+}
+
+// ----- People: who does what. A process of its own, with its own pages and its own saving -----
+
+const assessed = (site: Site) => site.sections.filter((s) => s.included);
+const programsOf = (s: Section) => Object.entries(s.programs).filter(([, p]) => p.included);
+/** People still to be appointed in a section: the assessees count as one, and each program needs its champion. */
+export const peopleMissing = (s: Section) => (s.assessees.length ? 0 : 1) + programsOf(s).filter(([, p]) => !p.champion).length;
+const Filled = ({ missing }: { missing: number }) => <Badge tone={missing ? 'warn' : 'brand'}>{missing ? `${missing} to appoint` : 'Complete'}</Badge>;
+
+export function PeopleHome({ data, reload }: Props) {
+    const [appoint, setAppoint] = useState(false);
+    return <>
+        <Panel title='Organization'>
+            <Person label='Organization coordinator' value={people(data.names, data.coordinators)} onChange={data.me.superAdmin ? () => setAppoint(true) : undefined} />
+            {!data.coordinators.length && <Alert tone='info'>{data.me.superAdmin ? 'Appoint the organization coordinator first. That person manages the programs and appoints a coordinator for each site.' : 'The organization super admin appoints the organization coordinator first.'}</Alert>}
+        </Panel>
+        <Panel title='Sites' note='Open a site to appoint its coordinators and sponsors, and the people of each section.'>
+            {data.sites.length ? <ul className='divide-y divide-line'>{data.sites.map((s) => <OpenRow key={s.id} title={s.name} detail={`Coordinator: ${people(data.names, s.coordinators)}`} right={<Filled missing={(s.coordinators.length ? 0 : 1) + assessed(s).reduce((n, x) => n + peopleMissing(x), 0)} />} onClick={() => go('site_people', s.id)} />)}</ul> : <EmptyState title='No site with sections'>Add departments below a site under Organization design.</EmptyState>}
+        </Panel>
+        {appoint && <AppointSheet title='Organization coordinator' label='Coordinators' required note='Manages the programs for all sites, appoints the site coordinators, and assigns the assessor and the moderator of each assessment.' value={data.coordinators} onClose={() => setAppoint(false)} onSave={async (coordinators) => { await post('coordinators/save', { coordinators, revision: data.settingsRevision }); setAppoint(false); reload(); }} />}
+    </>;
+}
+
+export function SitePeoplePage({ data, reload, site }: Props & { site: Site }) {
+    const [appoint, setAppoint] = useState<'coordinators' | 'sponsors' | ''>(''), list = assessed(site);
+    return <Screen title={site.name} subtitle='People' onBack={() => go('people')}>
+        <Panel title='People of the site'><div className='divide-y divide-line'>
+            <Person label='Site coordinators' value={people(data.names, site.coordinators)} onChange={data.me.coordinator ? () => setAppoint('coordinators') : undefined} />
+            <Person label='Program sponsors' value={people(data.names, site.sponsors)} onChange={site.canConfigure ? () => setAppoint('sponsors') : undefined} />
+        </div>{!site.coordinators.length && <Alert tone='info'>{data.me.coordinator ? 'Appoint a site coordinator, who then appoints the people of each section.' : 'The organization coordinator appoints a site coordinator first.'}</Alert>}</Panel>
+        <Panel title='People of the sections' note='Assessees answer for the section. Each program there has its own champion.'>
+            {list.length ? <ul className='divide-y divide-line'>{list.map((s) => <OpenRow key={s.id} title={s.name} detail={`Assessees: ${people(data.names, s.assessees)}`} right={<Filled missing={peopleMissing(s)} />} onClick={() => go('section_people', s.id)} />)}</ul> : <EmptyState title='No section is assessed yet'>Sections appear here once they are configured under Sections.</EmptyState>}
+        </Panel>
+        {appoint && <AppointSheet key={appoint} title={appoint === 'coordinators' ? 'Site coordinators' : 'Program sponsors'} label={appoint === 'coordinators' ? 'Coordinators' : 'Sponsors'} note={appoint === 'coordinators' ? 'Configure the sections, appoint champions, assessees and sponsors, and create the assessments of this site.' : 'See the results of this site and are told about overdue improvement actions. They decide nothing.'} value={site[appoint]} onClose={() => setAppoint('')} onSave={async (uids) => { await post('site/save', { siteId: site.id, revision: site.revision, [appoint]: uids }); setAppoint(''); reload(); }} />}
+    </Screen>;
+}
+
+export function SectionPeoplePage({ data, reload, section, site }: Props & { section: Section; site: Site }) {
+    const programs = programsOf(section), staff = usePeople(), edit = site.canConfigure;
+    const [form, setForm] = useState(() => ({ assessees: section.assessees, champions: Object.fromEntries(programs.map(([code, p]) => [code, String(p.champion ?? '')])) as Record<string, string> }));
+    const start = useRef(JSON.stringify(form)), dirty = JSON.stringify(form) !== start.current, [busy, setBusy] = useState(false), [issue, setIssue] = useState(''); useDirty(dirty);
+    const choices = (uid: string) => <><option value=''>Nobody yet</option>{uid && !staff.options.some((o) => o.value === uid) && <option value={uid}>{data.names[uid] ?? 'No longer active'}</option>}{staff.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</>;
+    async function save() { setBusy(true); setIssue(''); try { await post('section/people', { sectionId: section.id, revision: section.revision, ...form }); reload(); go('site_people', site.id); } catch (e) { setIssue(messageOf(e)); setBusy(false); } }
+    return <Screen title={section.name} subtitle={`${site.name} · People`} onBack={() => void leave(dirty).then((ok) => { if (ok) go('site_people', site.id); })} actions={edit ? <Button busy={busy} disabled={!dirty} onClick={() => void save()}>Save</Button> : undefined}>
+        {(issue || (edit && staff.error)) && <Alert tone='error'>{issue || staff.error}</Alert>}
+        {!edit && <Alert tone='info'>Only the site coordinator can appoint these people.</Alert>}
+        <Panel title='Assessees' note='They answer the criteria of every program here and add the evidence.'>{edit ? <MultiSelectField label='People who answer' options={staff.options} value={form.assessees} disabled={!staff.ready} hint='At least one is needed before an assessment can start.' onChange={(assessees) => setForm((f) => ({ ...f, assessees }))} /> : <p className='text-sm'>{people(data.names, section.assessees)}</p>}</Panel>
+        <Panel title='Champions' note='One person leads each program in this section. The same person can lead several.'>
+            {edit && programs.length > 1 && <SelectField label='Same champion for all' value='' disabled={!staff.ready} hint='Fills in every program below. You can still change each one.' onChange={(e) => { const uid = e.target.value; if (uid) setForm((f) => ({ ...f, champions: Object.fromEntries(programs.map(([code]) => [code, uid])) })); }}><option value=''>Choose a person</option>{staff.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</SelectField>}
+            <div className='grid gap-3 sm:grid-cols-2'>{programs.map(([code]) => { const name = data.programs.find((p) => p.code === code)?.name ?? code; return edit ? <SelectField key={code} label={name} value={form.champions[code] ?? ''} disabled={!staff.ready} onChange={(e) => { const uid = e.target.value; setForm((f) => ({ ...f, champions: { ...f.champions, [code]: uid } })); }}>{choices(form.champions[code] ?? '')}</SelectField> : <Person key={code} label={name} value={people(data.names, form.champions[code] ? [form.champions[code]] : [])} />; })}</div>
+        </Panel>
     </Screen>;
 }
 
@@ -151,7 +181,7 @@ export function CreatePage({ data, reload, sectionId = '' }: Props & { sectionId
     const [section, setSection] = useState(() => (places.some((p) => p.id === sectionId) ? sectionId : places.length === 1 ? places[0].id : '')), place = places.find((p) => p.id === section);
     const [code, setCode] = useState(() => next(place)), setup = place?.programs[code], [due, setDue] = useState(''), [source, setSource] = useState<Source>('new'), [begin, setBegin] = useState(true), [checked, setChecked] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState('');
     const possible: Record<Source, string> = { new: '', last: setup?.latest ? '' : 'No archived assessment yet.', current: setup?.openRunId ? '' : 'No assessment is open now.', review: setup?.review ? '' : 'No reviewed assessment yet.' };
-    const dueDate = due || String(setup?.nextDate ?? '') || data.today, canBegin = !!setup && !setup.openRunId;
+    const dueDate = due || String(setup?.nextDate ?? '') || data.today, staffed = !!setup?.champion && !!place?.assessees.length, canBegin = !!setup && !setup.openRunId && staffed;
     useEffect(() => { if (possible[source]) setSource('new'); }, [section, code]);
     const errors = { section: section ? undefined : 'Choose a section.', code: code && setup ? undefined : 'Choose a program.' };
     async function save() {
@@ -167,7 +197,7 @@ export function CreatePage({ data, reload, sectionId = '' }: Props & { sectionId
                 <Field label='Due date' type='date' required value={dueDate} hint='The assessor is assigned on this date.' onChange={(e) => setDue(e.target.value)} />
             </div></Panel>
             <Panel title='Start from' note='Copied answers are only a proposal. The section or the assessor confirms each one.'><div role='radiogroup' aria-label='Start from' className='grid gap-2 sm:grid-cols-2'>{(Object.keys(SOURCES) as Source[]).map((k) => <button key={k} type='button' role='radio' aria-checked={source === k} disabled={!!possible[k]} onClick={() => setSource(k)} className={`min-h-16 rounded-xl border p-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50 ${source === k ? 'border-brand bg-brand/10' : 'border-line bg-panel'}`}><span className='block text-sm font-semibold text-ink'>{SOURCES[k][0]}</span><span className='mt-0.5 block text-xs text-muted'>{possible[k] || SOURCES[k][1]}</span></button>)}</div></Panel>
-            {setup && (canBegin ? <SwitchRow label='Start it now' hint='The section can answer straight away. When off, it stays Created.' checked={begin} onChange={setBegin} /> : <Alert tone='info'>An assessment of this program is still open, so this one stays Created until that one is archived.</Alert>)}
+            {setup && (canBegin ? <SwitchRow label='Start it now' hint='The section can answer straight away. When off, it stays Created.' checked={begin} onChange={setBegin} /> : <Alert tone='info'>{staffed ? 'An assessment of this program is still open, so this one stays Created until that one is archived.' : 'It stays Created until this section has an assessee and a champion for this program. Appoint them under People.'}</Alert>)}
         </>}
     </Screen>;
 }
