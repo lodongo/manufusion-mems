@@ -78,7 +78,7 @@ export function Toggle({ checked, onChange, disabled, label }: { checked: boolea
             onClick={() => onChange(!checked)}
             className={`relative h-6 w-11 shrink-0 rounded-full transition before:absolute before:-inset-2.5 before:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50 ${checked ? 'bg-emerald-500' : 'bg-slate-700'}`}
         >
-            <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-slate-200 shadow transition-all ${checked ? 'left-[22px]' : 'left-0.5'}`} />
+            <span className={`absolute top-0.5 h-5 w-5 rounded-full shadow transition-all ${checked ? 'left-[22px] bg-onbrand' : 'left-0.5 bg-muted'}`} />
         </button>
     );
 }

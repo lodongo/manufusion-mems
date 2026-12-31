@@ -55,7 +55,7 @@ try {
         await page.getByRole('button', { name: 'Save and next' }).click(); await page.getByText('Saved.').waitFor();
         const sent = requests.find((r) => r.name === 'result').body; assert.equal(sent.score, 4); assert.equal(sent.as, 'assessor');
         // The programs of a section, without any person in that flow.
-        await open('maturity/section/PROD'); await page.getByRole('button', { name: 'Next', exact: true }).click(); await page.getByText('First assessment due').first().waitFor(); assert.equal(await page.getByText(/champion|assessee/i).count(), 0); await shot('section_programs');
+        await open('maturity/section/PROD'); await page.getByRole('button', { name: 'Next', exact: true }).click(); await page.getByText('First assessment due').first().waitFor(); assert.equal(await page.getByText(/champion|assessee/i).count(), 0); await page.getByRole('checkbox', { name: 'Select all' }).click(); await page.getByRole('button', { name: 'Apply to all 3' }).click(); await page.getByText('Applied to 3 programs.').waitFor(); await shot('section_programs');
         await open('maturity/assessment/R1'); await page.getByRole('tab', { name: 'Review and history' }).click(); await page.getByText('Assessor and moderator').first().waitFor(); await shot('review');
         assert.deepEqual(errors, []); await page.close();
     }
@@ -63,6 +63,10 @@ try {
     const page = await browser.newPage({ viewport: { width: 390, height: 800 } }), requests = []; await mock(page, requests);
     await page.goto(`${BASE}#organization_home/maturity/section/HR`); await page.getByText('Filled in from your earlier set-up of Operations').waitFor();
     await page.getByRole('button', { name: 'Next', exact: true }).click(); await page.getByRole('switch', { name: '5S', exact: true }).click(); await page.getByRole('button', { name: 'Save', exact: true }).click(); await page.getByText('Choose at least one program.').waitFor(); assert.ok(!requests.some((r) => r.name === 'section/save'));
+    // Select all, then copy: every cost center is saved by itself, with a suggested type of work.
+    await page.goto(`${BASE}?p=3#organization_home/maturity/site/S1`); await page.getByRole('checkbox', { name: 'Select all' }).click(); await page.getByRole('button', { name: 'Copy to 3' }).click();
+    await (process.env.SHOTS ? page.waitForTimeout(400).then(() => page.screenshot({ path: process.env.SHOTS + '/copy.png' })) : null); await page.getByRole('button', { name: /^Save for/ }).click(); await page.getByText('are configured.').waitFor();
+    const copied = requests.filter((r) => r.name === 'section/save'); assert.deepEqual(copied.map((r) => r.body.sectionId).sort(), ['BUY', 'HR', 'PROD']); assert.equal(copied.find((r) => r.body.sectionId === 'HR').body.programs[0].frequency, 'monthly');
     // Creating starts the assessment too, unless one is open.
     await page.goto(`${BASE}?p=2#organization_home/maturity/create/BUY`); await page.getByRole('radio', { name: /From the last assessment/ }).click(); await page.getByRole('button', { name: 'Create', exact: true }).click();
     await page.getByText('Prepared.').waitFor(); assert.equal(requests.find((r) => r.name === 'create').body.source, 'last'); assert.ok(requests.some((r) => r.name === 'start'));

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { ChevronRight, FileText, Paperclip, X } from 'lucide-react';
+import { BookOpenCheck, Boxes, Building2, Check, ChevronRight, ClipboardCheck, Cpu, Crown, Droplets, Factory, FileText, FlaskConical, FolderKanban, GraduationCap, Handshake, HardHat, HeartHandshake, Landmark, Layers, Leaf, Minus, Paperclip, Recycle, ShieldAlert, ShoppingCart, Sparkles, Sprout, TrendingUp, Truck, Users, UsersRound, Warehouse, Wrench, X, type LucideIcon } from 'lucide-react';
 import { Toggle } from '../admin/kit';
 import { appConfirm } from '../components/dialogs';
 import { useWorkspaceHeight } from '../components/useWorkspaceLayout';
@@ -40,6 +40,40 @@ export const byDepartment = <T extends { department: string }>(list: T[]) => [..
 export const typeName = (types: SectionType[], code: string) => types.find((t) => t.code === code)?.name ?? code;
 export const kindName = (kind: string) => (kind === 'baseline' ? 'Baseline' : 'Assessment');
 
+// ----- Identity: every program and type of work has its own colour and icon, mixed with the theme. Status colours stay apart -----
+
+const PROGRAM_MARK: Record<string, [number, LucideIcon]> = { '5S': [190, Sparkles], AC: [225, Factory], AM: [28, Wrench], TEA: [290, Users], SUS: [150, Recycle], OHS: [45, HardHat], QMS: [262, ClipboardCheck], ENV: [120, Leaf], LDR: [330, Crown], SKL: [205, GraduationCap], CI: [170, TrendingUp], STW: [240, BookOpenCheck], DAT: [275, Cpu], RSK: [12, ShieldAlert], CUS: [310, HeartHandshake] };
+const TYPE_MARK: Record<string, [number, LucideIcon]> = { MFG: [225, Factory], MNT: [28, Wrench], QLT: [262, ClipboardCheck], PRC: [330, ShoppingCart], WHS: [45, Warehouse], LOG: [190, Truck], PLN: [240, FolderKanban], HSE: [150, HardHat], UTL: [205, Droplets], LAB: [290, FlaskConical], PRJ: [170, FolderKanban], SAL: [310, Handshake], HRM: [275, UsersRound], FIN: [120, Landmark], ICT: [250, Cpu], ADM: [212, Building2] };
+const hash = (s: string) => [...s].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 360, 7);
+export type Mark = [number, LucideIcon];
+export const programMark = (code: string): Mark => PROGRAM_MARK[code.replace('MAT-PRG-', '')] ?? [hash(code), Layers];
+export const typeMark = (code: string): Mark => TYPE_MARK[code] ?? [hash(code), Boxes];
+export const SITE_MARK: Mark = [205, Building2], SPROUT: Mark = [150, Sprout], PEOPLE_MARK: Mark = [290, UsersRound];
+export const tint = (hue: number, share = 14) => `color-mix(in oklab, hsl(${hue} 80% 50%) ${share}%, rgb(var(--c-panel)))`;
+export const tintInk = (hue: number) => `color-mix(in oklab, hsl(${hue} 80% 42%) 70%, rgb(var(--c-ink)))`;
+export function Tile({ mark: [hue, Icon], off, small }: { mark: Mark; off?: boolean; small?: boolean }) {
+    return <span aria-hidden className={`flex shrink-0 items-center justify-center rounded-xl ${small ? 'h-8 w-8' : 'h-10 w-10'} ${off ? 'border border-dashed border-line text-muted' : ''}`} style={off ? undefined : { background: tint(hue, 20), color: tintInk(hue) }}><Icon className={small ? 'h-4 w-4' : 'h-5 w-5'} /></span>;
+}
+/** The opening card of a page: what it is about and how far it is, with the share as a number and a bar. */
+export function Hero({ mark, title, part, whole, unit, children }: { mark: Mark; title: string; part: number; whole: number; unit: string; children?: ReactNode }) {
+    const share = percent(part, whole);
+    return <section className='space-y-3 rounded-2xl border p-4' style={{ background: `linear-gradient(120deg, ${tint(mark[0], 24)}, ${tint((mark[0] + 50) % 360, 9)})`, borderColor: tint(mark[0], 40) }}>
+        <div className='flex items-center gap-3'><Tile mark={mark} /><div className='min-w-0 flex-1'><h2 className='break-words text-base font-semibold text-ink'>{title}</h2><p className='text-sm text-soft'>{part} of {whole} {unit}</p></div><p className='text-2xl font-bold tabular-nums' style={{ color: whole ? scoreInk(share) : undefined }}>{share}%</p></div>
+        <div role='progressbar' aria-label={title} aria-valuenow={share} aria-valuemin={0} aria-valuemax={100} className='h-2 overflow-hidden rounded-full bg-panel'><div className='h-full rounded-full' style={{ width: share + '%', background: scoreFill(share) }} /></div>
+        {children}
+    </section>;
+}
+
+// ----- Choosing several -----
+
+export function Tick({ checked, label, onChange, disabled }: { checked: boolean | 'some'; label: string; onChange: (value: boolean) => void; disabled?: boolean }) {
+    return <button type='button' role='checkbox' aria-checked={checked === 'some' ? 'mixed' : checked} aria-label={label} disabled={disabled} onClick={() => onChange(checked !== true)} className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-40'><span className={`flex h-6 w-6 items-center justify-center rounded-md border-2 ${checked ? 'border-brand bg-brand text-onbrand' : 'border-muted'}`}>{checked === 'some' ? <Minus aria-hidden className='h-4 w-4' /> : checked ? <Check aria-hidden className='h-4 w-4' /> : null}</span></button>;
+}
+/** Select all, with how many are chosen as a number and a share. */
+export function SelectAll({ chosen, total, onChange, children }: { chosen: number; total: number; onChange: (all: boolean) => void; children?: ReactNode }) {
+    return <div className='flex flex-wrap items-center gap-x-1 gap-y-2 rounded-xl border border-line bg-page pr-2'><Tick label='Select all' checked={chosen === 0 ? false : chosen === total ? true : 'some'} disabled={!total} onChange={onChange} /><button type='button' disabled={!total} onClick={() => onChange(chosen !== total)} className='min-h-11 min-w-0 flex-1 text-left text-sm font-semibold text-ink'>{chosen === total && total ? 'Clear all' : 'Select all'}<span className='ml-2 whitespace-nowrap text-xs font-normal text-muted'>{chosen} of {total} · {percent(chosen, total)}%</span></button>{children}</div>;
+}
+
 // ----- Status -----
 
 type Tone = 'brand' | 'muted' | 'danger' | 'warn' | 'info';
@@ -68,9 +102,9 @@ export function ScorePill({ score }: { score: unknown }) {
     if (typeof score !== 'number') return <span className='text-muted'>Not assessed</span>;
     return <span className='inline-flex items-center gap-1.5 whitespace-nowrap font-semibold tabular-nums' style={{ color: scoreInk(position(score)) }}><span aria-hidden className='h-2.5 w-2.5 rounded-full' style={{ background: scoreFill(position(score)) }} />{scoreText(score)}</span>;
 }
-export function ScoreBar({ label, note, score, reference, referenceLabel = 'Target', onClick }: { label: string; note?: string; score: number | null; reference?: number | null; referenceLabel?: string; onClick?: () => void }) {
+export function ScoreBar({ label, note, score, reference, referenceLabel = 'Target', mark, onClick }: { label: string; mark?: Mark; note?: string; score: number | null; reference?: number | null; referenceLabel?: string; onClick?: () => void }) {
     const hasReference = typeof reference === 'number';
-    const body = <>
+    const bars = <>
         <span className='flex flex-wrap items-baseline justify-between gap-x-3'><span className='min-w-0 break-words text-sm font-medium text-ink'>{label}</span><span className='text-sm'><ScorePill score={score} /></span></span>
         <span aria-hidden className='relative mt-1.5 block h-2.5 rounded-full bg-line'>
             {score !== null && <span className='absolute inset-y-0 left-0 rounded-full' style={{ width: position(score) + '%', background: scoreFill(position(score)) }} />}
@@ -78,6 +112,7 @@ export function ScoreBar({ label, note, score, reference, referenceLabel = 'Targ
         </span>
         {(note || hasReference) && <span className='mt-1.5 flex flex-wrap justify-between gap-x-3 text-xs text-muted'><span>{note}</span>{hasReference && <span style={{ color: REF_INK }}>{referenceLabel} {Number(reference.toFixed(2))}/5 · {Math.round(reference * 20)}%</span>}</span>}
     </>;
+    const body = mark ? <span className='flex items-center gap-3'><Tile mark={mark} /><span className='min-w-0 flex-1'>{bars}</span></span> : bars;
     return onClick ? <button type='button' onClick={onClick} className='block min-h-11 w-full rounded-lg p-2 text-left hover:bg-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'>{body}</button> : <div className='p-2'>{body}</div>;
 }
 
@@ -91,8 +126,8 @@ export function Workspace({ header, children, flush }: { header: ReactNode; chil
         <div className={flush ? 'flex min-h-0 min-w-0 flex-1 flex-col gap-3' : 'min-h-0 min-w-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pb-3'}>{children}</div>
     </div>;
 }
-export function Section({ title, note, right, children }: { title: string; note?: string; right?: ReactNode; children: ReactNode }) {
-    return <section className={panel + ' space-y-3'}><div className='flex flex-wrap items-center justify-between gap-2'><h2 className='text-sm font-semibold'>{title}</h2>{right}</div>{note && <p className='text-sm text-muted'>{note}</p>}{children}</section>;
+export function Section({ title, note, right, mark, children }: { title: string; note?: string; right?: ReactNode; mark?: Mark; children: ReactNode }) {
+    return <section className={panel + ' space-y-3'}><div className='flex flex-wrap items-center justify-between gap-2'><div className='flex min-w-0 items-center gap-2.5'>{mark && <Tile mark={mark} small />}<h2 className='min-w-0 break-words text-sm font-semibold'>{title}</h2></div>{right}</div>{note && <p className='text-sm text-muted'>{note}</p>}{children}</section>;
 }
 export function EmptyState({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
     return <div className='space-y-2 rounded-xl border border-dashed border-line p-5 text-center'><p className='text-sm font-semibold text-ink'>{title}</p><p className='text-sm text-muted'>{children}</p>{action && <div className='flex justify-center pt-1'>{action}</div>}</div>;
@@ -101,15 +136,15 @@ export function Facts({ items }: { items: Array<[string, ReactNode]> }) {
     return <dl className='grid grid-cols-2 gap-x-4 gap-y-3'>{items.map(([label, value]) => <div key={label} className='min-w-0'><dt className='text-xs text-muted'>{label}</dt><dd className='mt-0.5 break-words text-sm text-ink'>{value}</dd></div>)}</dl>;
 }
 /** A list entry that opens on its own page. */
-export function OpenRow({ title, detail, right, onClick }: { title: string; detail: ReactNode; right?: ReactNode; onClick: () => void }) {
-    return <li><button type='button' onClick={onClick} className='flex min-h-14 w-full items-center gap-3 rounded-lg px-1 py-2.5 text-left hover:bg-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'><span className='min-w-0 flex-1'><span className='block break-words text-sm font-semibold text-ink'>{title}</span><span className='mt-0.5 block text-xs text-muted'>{detail}</span>{right && <span className='mt-1.5 block sm:hidden'>{right}</span>}</span>{right && <span className='hidden shrink-0 sm:block'>{right}</span>}<ChevronRight aria-hidden className='h-4 w-4 shrink-0 text-muted' /></button></li>;
+export function OpenRow({ title, detail, right, mark, off, tick, onClick }: { title: string; detail: ReactNode; right?: ReactNode; mark?: Mark; off?: boolean; tick?: ReactNode; onClick: () => void }) {
+    return <li className={tick ? 'flex items-center' : undefined}>{tick}<button type='button' onClick={onClick} className='flex min-h-14 w-full items-center gap-3 rounded-lg px-1 py-2.5 text-left hover:bg-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'>{mark && <Tile mark={mark} off={off} />}<span className='min-w-0 flex-1'><span className='block break-words text-sm font-semibold text-ink'>{title}</span><span className='mt-0.5 block text-xs text-muted'>{detail}</span>{right && <span className='mt-1.5 block sm:hidden'>{right}</span>}</span>{right && <span className='hidden shrink-0 sm:block'>{right}</span>}<ChevronRight aria-hidden className='h-4 w-4 shrink-0 text-muted' /></button></li>;
 }
 
 // ----- Controls -----
 
 /** A yes/no setting: its name, what it does, and the standard switch. */
-export function SwitchRow({ label, hint, checked, onChange, disabled }: { label: string; hint?: string; checked: boolean; onChange: (value: boolean) => void; disabled?: boolean }) {
-    return <div className='flex min-h-14 items-center gap-3 rounded-xl border border-line bg-panel px-3 py-2'><div className='min-w-0 flex-1'><p className='text-sm text-ink'>{label}</p>{hint && <p className='mt-0.5 text-xs text-muted'>{hint}</p>}</div><Toggle label={label} checked={checked} onChange={onChange} disabled={disabled} /></div>;
+export function SwitchRow({ label, hint, checked, onChange, disabled, mark }: { label: string; mark?: Mark; hint?: string; checked: boolean; onChange: (value: boolean) => void; disabled?: boolean }) {
+    return <div className='flex min-h-14 items-center gap-3 rounded-xl border border-line bg-panel px-3 py-2' style={mark && checked ? { background: tint(mark[0], 10), borderColor: tint(mark[0], 45) } : undefined}>{mark && <Tile mark={mark} off={!checked} />}<div className='min-w-0 flex-1'><p className={`text-sm text-ink ${mark ? 'font-semibold' : ''}`}>{label}</p>{hint && <p className='mt-0.5 text-xs text-muted'>{hint}</p>}</div><Toggle label={label} checked={checked} onChange={onChange} disabled={disabled} /></div>;
 }
 /** File choice that looks and behaves like the other buttons, with keyboard focus. */
 export function FileButton({ label, accept, onFile, disabled }: { label: string; accept: string; onFile: (file: File) => void; disabled?: boolean }) {

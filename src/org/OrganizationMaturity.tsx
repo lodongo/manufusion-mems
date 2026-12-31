@@ -10,7 +10,7 @@ import { ActionPage, ActionTable } from './MaturityActions';
 import MaturityAssessment from './MaturityAssessment';
 import { ProgramEditor, ProgramPage, Programs } from './MaturityPrograms';
 import { CreatePage, PeopleHome, SectionPage, SectionPeoplePage, SetupHome, SitePage, SitePeoplePage, TypesPage, peopleMissing } from './MaturitySetup';
-import { Badge, EmptyState, OpenRow, ScoreBar, ScorePill, Section, StatusBadge, Workspace, day, go, isLate, kindName, people, percent, post, runLate, runState, typeName, words, type Dashboard, type Row } from './maturityUi';
+import { Badge, EmptyState, PEOPLE_MARK, SPROUT, programMark, OpenRow, ScoreBar, ScorePill, Section, StatusBadge, Workspace, day, go, isLate, kindName, people, percent, post, runLate, runState, typeName, words, type Dashboard, type Row } from './maturityUi';
 
 // Organization Maturity: dashboard, programs, assessments, improvement actions, reports, and the set-up of sites and sections.
 // Every entry opens on its own page; lists of records use the standard rich table.
@@ -62,18 +62,18 @@ function Overview({ data, creates }: { data: Dashboard; creates: boolean }) {
             {share('Scored', scored.length, plans.length, 'programs in cost centers', 'reports', percent(scored.length, plans.length))}
             {share('Overdue assessments', late, open.length, 'open', 'assessments', badShare(late, open.length))}
             {share('Actions closed', closed, data.actions.length, `actions${overdue ? `, ${overdue} overdue` : ''}`, 'actions', percent(closed, data.actions.length))}
-            {share('Cost centers assessed', sections.length, all, 'sections', 'setup', null)}
+            {share('Cost centers assessed', sections.length, all, 'cost centers', 'setup', null)}
         </div>
-        {next && <Section title='Next step'><p className='text-sm text-muted'>{next[0]}, so that assessments can start.</p><Button onClick={() => go(next[1])}>Open</Button></Section>}
+        {next && <Section title='Next step' mark={SPROUT}><p className='text-sm text-muted'>{next[0]}, so that assessments can start.</p><Button onClick={() => go(next[1])}>Open</Button></Section>}
         <div className='grid items-start gap-3 lg:grid-cols-2'>
             <Section title='Open assessments' right={creates && sections.length ? <Button variant='secondary' onClick={() => go('create')}><Plus aria-hidden className='h-4 w-4' />New</Button> : undefined}>
-                {waiting.length ? <ul className='divide-y divide-line'>{waiting.slice(0, 6).map((a) => <OpenRow key={a.id} title={`${a.programName}, ${a.sectionName}`} detail={`${a.siteName} · due ${day(a.scheduledDate)}`} right={<StatusBadge state={runState(a)} late={runLate(a)} />} onClick={() => go('assessment', a.id)} />)}</ul> : <EmptyState title='Nothing is open'>The site coordinator creates assessments for each cost center.</EmptyState>}
+                {waiting.length ? <ul className='divide-y divide-line'>{waiting.slice(0, 6).map((a) => <OpenRow key={a.id} mark={programMark(a.programCode)} title={`${a.programName}, ${a.sectionName}`} detail={`${a.siteName} · due ${day(a.scheduledDate)}`} right={<StatusBadge state={runState(a)} late={runLate(a)} />} onClick={() => go('assessment', a.id)} />)}</ul> : <EmptyState title='Nothing is open'>The site coordinator creates assessments for each cost center.</EmptyState>}
                 {waiting.length > 6 && <Button variant='secondary' className='w-full' onClick={() => go('assessments')}>See all {waiting.length}</Button>}
             </Section>
             <Section title='Latest score by cost center' note='Lowest first. Blue marks the target.'>
-                {scored.length ? <div className='divide-y divide-line'>{[...scored].sort((a, b) => a.latest.score - b.latest.score).slice(0, 8).map((p) => <ScoreBar key={p.sectionId + p.code} label={p.label} score={p.latest.score} reference={Number(p.target) || null} onClick={() => go('assessment', p.latest.runId)} />)}</div> : <EmptyState title='No scores yet'>A cost center shows its score when its first assessment is archived.</EmptyState>}
+                {scored.length ? <div className='divide-y divide-line'>{[...scored].sort((a, b) => a.latest.score - b.latest.score).slice(0, 8).map((p) => <ScoreBar key={p.sectionId + p.code} mark={programMark(p.code)} label={p.label} score={p.latest.score} reference={Number(p.target) || null} onClick={() => go('assessment', p.latest.runId)} />)}</div> : <EmptyState title='No scores yet'>A cost center shows its score when its first assessment is archived.</EmptyState>}
             </Section>
-            {due.length > 0 && <Section title='Open improvement actions' right={due.length > 5 ? <Button variant='secondary' onClick={() => go('actions')}>See all {due.length}</Button> : undefined}><ul className='divide-y divide-line'>{due.slice(0, 5).map((a) => <OpenRow key={a.id} title={a.title} detail={`${people(data.names, [a.owner])} · ${a.sectionName} · due ${day(a.dueDate)}`} right={isLate(a.dueDate, true) ? <Badge tone='danger'>Overdue</Badge> : a.status === 'verification' ? <Badge tone='warn'>To verify</Badge> : undefined} onClick={() => go('actions', a.id)} />)}</ul></Section>}
+            {due.length > 0 && <Section title='Open improvement actions' right={due.length > 5 ? <Button variant='secondary' onClick={() => go('actions')}>See all {due.length}</Button> : undefined}><ul className='divide-y divide-line'>{due.slice(0, 5).map((a) => <OpenRow key={a.id} mark={a.programCode ? programMark(a.programCode) : PEOPLE_MARK} title={a.title} detail={`${people(data.names, [a.owner])} · ${a.sectionName} · due ${day(a.dueDate)}`} right={isLate(a.dueDate, true) ? <Badge tone='danger'>Overdue</Badge> : a.status === 'verification' ? <Badge tone='warn'>To verify</Badge> : undefined} onClick={() => go('actions', a.id)} />)}</ul></Section>}
         </div>
         {data.catalogStatus === 'starter' && <p className='text-xs text-muted'>The programs have starter criteria only. Scores cover those criteria, not the full programs.</p>}
     </>;
