@@ -56,7 +56,7 @@ async function installationToken(): Promise<string> {
     return data.token;
 }
 
-async function github<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+export async function github<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
     const token = await installationToken();
     const res = await fetch(`https://api.github.com/repos/${REPO}${path}`, {
         method,

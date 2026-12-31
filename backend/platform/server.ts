@@ -3,6 +3,7 @@ import {syncControlledSafetyMetadata} from '../moduleDefaults';
 import {ensureToolCatalogue} from '../maintenanceToolCatalogue';
 import {ensureSupplierRelationshipTemplate} from '../supplierRelationshipTemplate';
 import {ensureHaccpMaster} from '../haccpMaster';
+import {ensureMaturityMaster} from '../maturityMaster';
 import {ensureAssetFailureMaster,failureMasterHealth} from '../assetFailureMaster';
 import {ensureEngineeringLibrary,engineeringLibraryHealth} from '../assetEngineeringLibrary';
 import {ensureMaintenanceClassification,classificationHealth} from '../maintenanceClassificationMaster';
@@ -113,6 +114,7 @@ async function start(){
    void (async()=>{for(let i=0;i<5;i++){try{console.log('Asset failure metadata: '+JSON.stringify(await ensureAssetFailureMaster()));return;}catch(e){console.error('Asset failure metadata seed attempt '+(i+1),e);if(i<4)await new Promise(r=>setTimeout(r,5000*(i+1)));}}})();
    void (async()=>{for(let i=0;i<5;i++){try{console.log('Asset engineering library: '+JSON.stringify(await ensureEngineeringLibrary()));return;}catch(e){console.error('Asset engineering library publication attempt '+(i+1),e);if(i<4)await new Promise(r=>setTimeout(r,8000*(i+1)));}}})();
    void ensureHaccpMaster().then(s=>console.log('HACCP master database verified: '+s.loaded+', '+s.version)).catch(e=>console.error('HACCP master publication failed; retry from Quality metadata.',e));
+   void ensureMaturityMaster().catch(e=>console.error('Maturity master publication failed; retry from MEMS Admin.',e));
    void ensureSupplierRelationshipTemplate().then(s=>console.log('SRM template database verified: '+s.questionCount+' questions, '+s.version)).catch(e=>console.error('SRM template publication failed; retry from MEMS Admin.',e));
   }
  });

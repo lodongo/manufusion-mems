@@ -11,6 +11,7 @@ import {MntTaskCatalogueAdmin} from '../org/MntTaskCatalogue';
 import {MntToolCatalogueAdmin} from '../org/MntToolCatalogue';
 import SupplierRelationshipAdmin from './SupplierRelationshipAdmin';
 import HaccpMetadataBrowser from './HaccpMetadataBrowser';
+import MaturityCatalogAdmin from './MaturityCatalogAdmin';
 import ProjectListsAdmin from './ProjectListsAdmin';
 import RoleCatalogAdmin from './RoleCatalogAdmin';
 import AssetFailureMetadataBrowser from './AssetFailureMetadataBrowser';
@@ -330,6 +331,7 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
     if (!data.workspace && view==='metadata' && module.code==='PRJ') return <ProjectListsAdmin canWrite={canWrite}/>;
     if (!data.workspace && view==='metadata' && module.code==='HRM') return <RoleCatalogAdmin canWrite={canWrite}/>;
     if (!data.workspace && view==='metadata' && module.code==='QLT') return <HaccpMetadataBrowser canWrite={canWrite}/>;
+    if (!data.workspace && view==='metadata' && module.code==='MAT') return <MaturityCatalogAdmin canWrite={canWrite}/>;
     if (!data.workspace) return <Card tone='danger'><p className='text-sm text-slate-300'>Initialise this module first.</p></Card>;
 
     if (view === 'files') {
@@ -400,6 +402,7 @@ function Workspace({ module, view, canWrite, isSuper }: { module: Module; view: 
             {module.code==='PRJ' && <ProjectListsAdmin canWrite={canWrite}/>}
             {module.code==='HRM' && <RoleCatalogAdmin canWrite={canWrite}/>}
             {module.code==='QLT' && <HaccpMetadataBrowser canWrite={canWrite}/>}
+            {module.code==='MAT' && <MaturityCatalogAdmin canWrite={canWrite}/>}
             {module.code==='AST' && <AssetEngineeringLibraryBrowser canWrite={canWrite} isSuper={isSuper}/>}
             {module.code==='AST' && <AssetFailureMetadataBrowser/>}
             {['SAF','HRM'].includes(module.code)&&canWrite&&<GitHubSafetySync onDone={reload}/>}
