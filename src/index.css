@@ -444,3 +444,74 @@ td.mems-frozen-row-cell::after {
     background-color: inherit;
     background-image: inherit;
 }
+
+/* ---------------------------------------------------------------------------
+   Workspace (Today, to-do, chat, email, calendar, notes, times). Three looks, chosen by each person; all of them use
+   the colors of the tenant and follow the light or dark appearance.
+   --------------------------------------------------------------------------- */
+.ws { --ws-r: 20px; --ws-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.18); }
+.ws-page { background: rgb(var(--c-page)); }
+.ws-card { background: rgb(var(--c-panel)); border: 1px solid rgb(var(--c-line) / 0.7); border-radius: var(--ws-r); box-shadow: var(--ws-shadow); }
+.ws-tap { transition: transform 0.15s ease; }
+.ws-tap:active { transform: scale(0.97); }
+.ws-ic { --t: rgb(var(--c-brand)); display: inline-flex; height: 42px; width: 42px; align-items: center; justify-content: center; border-radius: 14px; color: #fff; background: linear-gradient(145deg, color-mix(in oklab, var(--t) 78%, white), var(--t)); box-shadow: 0 6px 14px -6px var(--t); flex-shrink: 0; }
+.ws-pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 5px 11px; background: rgba(255, 255, 255, 0.2); }
+.ws-hero { border-radius: calc(var(--ws-r) + 4px); color: #fff; background: radial-gradient(120% 140% at 100% 0, #f59e0b88, transparent 45%), radial-gradient(120% 160% at 0 100%, #7c3aed99, transparent 55%), color-mix(in oklab, rgb(var(--c-brand)) 82%, black); box-shadow: 0 18px 36px -20px rgb(var(--c-brand)); }
+.ws-head { background: rgb(var(--c-page)); color: rgb(var(--c-ink)); }
+.ws-title { font-size: 1.2rem; font-weight: 700; }
+.ws-bar { background: rgb(var(--c-panel)); border-top: 1px solid rgb(var(--c-line) / 0.7); }
+.ws-tab { --t: rgb(var(--c-brand)); display: flex; min-height: 52px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 600; color: rgb(var(--c-muted)); }
+.ws-tab.is-on { color: color-mix(in oklab, var(--t) 70%, rgb(var(--c-ink))); }
+.ws-tab.is-on > span:first-child { border-radius: 999px; padding: 3px 16px; background: color-mix(in oklab, var(--t) 16%, transparent); }
+@keyframes ws-grow { from { stroke-dasharray: 0 264; } }
+.ws-grow { animation: ws-grow 0.8s ease-out; }
+@media (prefers-reduced-motion: reduce) { .ws-grow, .ws-tap { animation: none; transition: none; } }
+.ws-swatch { display: grid; height: 52px; width: 44px; flex-shrink: 0; gap: 4px; border-radius: 12px; padding: 6px; border: 1px solid rgb(var(--c-line)); background: rgb(var(--c-page)); }
+.ws-swatch i { border-radius: 4px; background: rgb(var(--c-line)); }
+.ws-swatch[data-swatch='bright'] i:nth-child(1) { background: linear-gradient(90deg, #7c3aed, rgb(var(--c-brand)), #f59e0b); }
+.ws-swatch[data-swatch='bright'] i:nth-child(2) { background: #05966988; }
+.ws-swatch[data-swatch='bright'] i:nth-child(3) { background: #e11d4888; }
+.ws-swatch[data-swatch='calm'] { background: rgb(var(--c-panel)); }
+.ws-swatch[data-swatch='calm'] i { height: 2px; align-self: center; }
+.ws-swatch[data-swatch='calm'] i:nth-child(1) { background: rgb(var(--c-ink)); }
+.ws-swatch[data-swatch='phone'] i { border-radius: 7px; background: rgb(var(--c-panel)); border: 1px solid rgb(var(--c-line)); }
+.ws-swatch[data-swatch='phone'] i:nth-child(1) { width: 60%; background: rgb(var(--c-ink)); border: 0; border-radius: 3px; }
+/* Calm: paper, fine lines, one color. */
+html[data-mems-look='calm'] .ws { --ws-r: 10px; --ws-shadow: none; }
+html[data-mems-look='calm'] .ws-page, html[data-mems-look='calm'] .ws-head { background: rgb(var(--c-panel)); }
+html[data-mems-look='calm'] .ws-head { border-bottom: 1px solid rgb(var(--c-line)); }
+html[data-mems-look='calm'] .ws-title { font-weight: 500; letter-spacing: 0.01em; }
+html[data-mems-look='calm'] .ws-hero { color: rgb(var(--c-ink)); background: transparent; box-shadow: none; border-radius: 0; border-bottom: 1px solid rgb(var(--c-line)); padding: 8px 2px 20px; }
+html[data-mems-look='calm'] .ws-hero h1 { font-weight: 400; font-size: 1.8rem; letter-spacing: -0.02em; }
+html[data-mems-look='calm'] .ws-pill { background: transparent; border: 1px solid rgb(var(--c-line)); }
+html[data-mems-look='calm'] .ws-ic { color: rgb(var(--c-ink)); background: transparent; box-shadow: none; height: 30px; }
+html[data-mems-look='calm'] .ws-tab.is-on { color: rgb(var(--c-ink)); }
+html[data-mems-look='calm'] .ws-tab.is-on > span:first-child { background: transparent; box-shadow: 0 -5px 0 -3px rgb(var(--c-ink)); border-radius: 0; }
+html[data-mems-look='calm'] .wa { --wa-accent: rgb(var(--c-brand)); --wa-accent-ink: rgb(var(--c-onbrand)); --wa-badge: rgb(var(--c-brand)); --wa-pattern: transparent; }
+html[data-mems-look='calm'] .wa:not(.wa-dark) { --wa-chat-bg: #fafafa; --wa-out: #eef1f5; --wa-accent-text: #1f2937; }
+html[data-mems-look='calm'] .wa-bubble { border-radius: 12px; box-shadow: none; border: 1px solid var(--wa-line); }
+/* Phone: grouped gray, large titles, a bar like glass. */
+html[data-mems-look='phone'] .ws { --ws-r: 16px; --ws-shadow: none; }
+html[data-mems-look='phone'] .ws-card { border-color: transparent; }
+html[data-mems-look='phone'] .ws-page, html[data-mems-look='phone'] .ws-head { background: color-mix(in oklab, rgb(var(--c-page)) 88%, rgb(var(--c-line))); }
+html[data-mems-look='phone'] .ws-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+html[data-mems-look='phone'] .ws-hero { color: rgb(var(--c-ink)); background: rgb(var(--c-panel)); box-shadow: none; }
+html[data-mems-look='phone'] .ws-pill { background: rgb(var(--c-line) / 0.5); }
+html[data-mems-look='phone'] .ws-ic { border-radius: 11px; box-shadow: none; }
+html[data-mems-look='phone'] .ws-bar { background: rgb(var(--c-panel) / 0.8); backdrop-filter: blur(18px); }
+html[data-mems-look='phone'] .ws-tab.is-on > span:first-child { background: transparent; }
+html[data-mems-look='phone'] .wa { --wa-accent: #0a84ff; --wa-accent-ink: #fff; --wa-badge: #0a84ff; --wa-accent-text: #0a7aff; --wa-pattern: transparent; }
+html[data-mems-look='phone'] .wa:not(.wa-dark) { --wa-chat-bg: #fff; --wa-in: #e9e9eb; --wa-out: #d3e7ff; }
+html[data-mems-look='phone'] .wa-bubble { border-radius: 18px; box-shadow: none; }
+html[data-mems-look='phone'] .wa-tail-in::before, html[data-mems-look='phone'] .wa-tail-out::before { display: none; }
+/* Bright: chat and email with more color. */
+html[data-mems-look='bright'] .wa-bubble { border-radius: 16px; }
+html[data-mems-look='bright'] .wa-tail-in { border-top-left-radius: 4px; }
+html[data-mems-look='bright'] .wa-tail-out { border-top-right-radius: 4px; }
+html[data-mems-look='bright'] .wa-tail-in::before, html[data-mems-look='bright'] .wa-tail-out::before { display: none; }
+html[data-mems-look='bright'] .wa:not(.wa-dark) { --wa-chat-bg: #eef4f1; --wa-out: #c9f5dc; }
+html[data-mems-look='bright'] .ol .ol-appbar { background: linear-gradient(100deg, var(--ol-appbar), color-mix(in oklab, var(--ol-appbar) 60%, #7c3aed)); }
+html[data-mems-look='calm'] .ol:not(.ol-dark) { --ol-appbar: #ffffff; --ol-appbar-ink: #1f2937; --ol-bg: #ffffff; --ol-selected: #f3f4f6; --ol-brand: #1f2937; --ol-brand-hover: #111827; --ol-link: #1d4ed8; }
+html[data-mems-look='phone'] .ol:not(.ol-dark) { --ol-appbar: #f2f2f7; --ol-appbar-ink: #111827; --ol-bg: #f2f2f7; --ol-brand: #0a7aff; --ol-brand-hover: #0066dd; --ol-link: #0a7aff; }
+.ws-note { background: linear-gradient(160deg, color-mix(in oklab, var(--t) 16%, rgb(var(--c-panel))), rgb(var(--c-panel)) 70%); border-top: 3px solid var(--t); }
+html[data-mems-look='calm'] .ws-note { background: rgb(var(--c-panel)); border-top-width: 1px; border-top-color: rgb(var(--c-line)); }

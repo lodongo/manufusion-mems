@@ -262,7 +262,7 @@ function scopeRevisions(docs: Array<Doc | null>, current: Plan, written: boolean
 
 /** The scope as it is being written, or as it is in force. */
 const open = openPlan;
-function scopeNow(x: Pick<Loaded, 'plan' | 'written'>, docs: Array<Doc | null>, id: string): PlanItem | undefined {
+export function scopeNow(x: Pick<Loaded, 'plan' | 'written'>, docs: Array<Doc | null>, id: string): PlanItem | undefined {
     const live = x.plan.items.find((i) => i.id === id), mark = live ? scopeSignature(live) : '';
     for (const d of docs) { if (!d || ['applied', 'rejected', 'withdrawn'].includes(str(d.data.status)) || !isObj(d.data.plan)) continue; const i = readPlan(d.data.plan).items.find((y) => y.id === id); if (i && (!x.written || scopeSignature(i) !== mark)) return i; }
     return live;
@@ -274,7 +274,8 @@ const taxGapOf = (i: PlanItem) => (i.off || (i.scope?.estimate !== 'detailed' &&
 const noSigners = (p: Obj, alone: boolean): string => { const m = str(o(p.manager).uid), s = str(o(p.sponsor).uid); return alone ? '' : !m && !s ? 'Name a project manager and a sponsor first.' : !m ? 'Name a project manager first.' : !s ? 'Name a sponsor first.' : m === s ? `${str(o(p.manager).name)} is both project manager and sponsor. Two different people must confirm, so name another sponsor.` : ''; };
 /** Scopes that both persons must confirm before this plan goes for approval: all of a first plan, afterwards those whose cost changed. */
 const unconfirmed = (x: Loaded, next: Plan, scopes: ScopeDocs) => next.items.filter((i) => { const live = x.written ? x.plan.items.find((y) => y.id === i.id) : undefined; if (!(itemMoney(i) > 0) || statusOf(scopes, i, live, x.written ? x.plan.rev : undefined) === 'confirmed') return false; return !live || scopeSignature(live) !== scopeSignature(i); }).map((i) => `${scopeCode(x.doc.id, i.id)} ${i.name}: to be confirmed by the project manager and the sponsor`);
-export const draftDocs = (ctx: OrgContext, x: Loaded) => Promise.all([x.doc.id, ...x.plan.phases.map((f) => `${x.doc.id}__${f.id}`)].map((k) => getDoc(planPath(ctx.orgId, k))));
+export const draftsOf = (orgId: string, id: string, plan: Plan) => Promise.all([id, ...plan.phases.map((f) => `${id}__${f.id}`)].map((k) => getDoc(planPath(orgId, k))));
+export const draftDocs = (ctx: OrgContext, x: Loaded) => draftsOf(ctx.orgId, x.doc.id, x.plan);
 
 const LIST = ['costs', 'controls', 'activities'] as const;
 

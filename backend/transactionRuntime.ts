@@ -41,7 +41,11 @@ const AREA_ALIASES: Record<string,string> = {
   jobs:'JBR', tasks:'TSK', alerts:'ALT', notifications:'NTF', photos:'PHT',
   organization:'ORG', list:'LST', stocktake:'STK',
 };
+let wired: Record<string, unknown> = {};
+/** The handler of a route, for a decision that is taken by another route of the same server (approvals.ts). */
+export const wiredRoute = (route: string): unknown => wired[route];
 export function recordWiredRoutes<T extends Record<string, unknown>>(routes: T): T {
+  wired = routes;
   const found: WiredTransaction[] = [];
   const codes = new Map<string,string>();
   for (const [route, entries] of Object.entries(routes)) {

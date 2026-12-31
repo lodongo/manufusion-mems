@@ -290,6 +290,8 @@ export async function effectiveAccess(orgId: string, role: string, user: Doc, ad
         // Following a purchase (My purchases) is a baseline too: each person sees only purchases and documents they take
         // part in, must act on, or already may read (purchaseHub.ts, purchaseDocs.ts).
         ...(expired ? [] : ['PRC.case.view']),
+        // So are the own approvals, the personal reminder and the own turnaround times.
+        ...(expired ? [] : ['WF.mine']),
         // So is asking for a purchase: a person changes only their own requirements, and a manager approves each one.
         ...(expired ? [] : ['PRC.req.raise']),
         // And raising a project idea: the department head, the committee, finance and the chart of authority decide on it.

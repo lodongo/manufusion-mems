@@ -19,6 +19,7 @@ import { canAt, nodePath, type Scope } from './access';
 import { allowedNodeIds } from './positions';
 import { orgUsers } from './org';
 import { testModeActiveFor } from './testModeCore';
+import { CLOCK, dueAt, hoursFor, kindOf, localDay, readRules, type Kind, type TatRules } from '../src/shared/tat';
 import {
     SYSTEM_NAME, SYSTEM_UID, actionIdOf, chatClosedText, chatMessageIdOf, chatOpenText, chooseRecipients, mailHtml, mailIdOf, outcomeOf, planFor, roomIdOf, taskIdOf,
     type Candidate, type OpenTask, type TaskView,
@@ -138,6 +139,15 @@ export interface Stage {
     details?: Array<{ label: string; value: string }>;
     link?: string;
     linkLabel?: string;
+    title?: string;
+    /** What the module's own route needs to decide this step (an item, a phase, an amount). */
+    args?: Record<string, string>;
+    /** The step decides about money, also when no amount is shown. */
+    money?: boolean;
+    /** Whose work waits for this step. This person is told when it stays open too long. */
+    owner?: string;
+    /** The project it belongs to, where the record does not say it itself. */
+    project?: string;
 }
 export interface Adapter {
     key: string;
@@ -155,6 +165,8 @@ export interface Adapter {
     ref: (id: string, d: Obj) => string;
     title: (id: string, d: Obj) => string;
     stage: (env: Env, id: string, d: Obj) => Promise<Stage | null>;
+    /** Several steps of one record that wait at the same time, each with its own action and its own time. */
+    stages?: (env: Env, id: string, d: Obj) => Promise<Stage[]>;
     /** Who did it, for the closing note. */
     by?: (d: Obj) => string;
 }
@@ -187,41 +199,50 @@ async function auditTask(env: Env, action: string, taskId: string, label: string
     await audit([{ category: 'workflow', action: `workflow.action.${action}`, actor: env.base.actor?.uid ? env.base.actor : systemActor(env.orgId), meta: env.base.meta ?? null, orgId: env.orgId, target: { type: 'workflow_action', id: taskId, label: label.slice(0, 160) }, details: details.slice(0, 1500) }]).catch(() => undefined);
 }
 
-async function ensureRoom(env: Env, uid: string) {
+export async function ensureRoom(env: Env, uid: string) {
     const id = roomIdOf(uid);
     const path = `${ROOMS(env.orgId)}/${id}`;
     const room = await getDoc(path);
     if (room) {
         // The person left the room: put them back, it is how their workflow actions reach them in chat.
         if (!(Array.isArray(room.data.members) ? room.data.members.map(str) : []).includes(uid)) await updateFields(path, { members: [uid], updatedAt: nowIso() });
+        if (str(room.data.description).startsWith('Actions waiting for you in MEMS')) await updateFields(path, { title: SYSTEM_NAME, description: 'Your actions and approvals. Ask me what waits, what is late, or tell me to approve one. Each closes by itself when it is done.' });
         return room;
     }
     const now = nowIso();
-    await writeDoc(path, { kind: 'group', title: 'Workflow actions', description: 'Actions waiting for you in MEMS. Each closes automatically when its step is completed in its module.', members: [uid], admins: [], pendingInvites: [], createdBy: SYSTEM_UID, sendPolicy: 'admins', infoPolicy: 'admins', workflowRoom: true, ownerUid: uid, openActions: 0, createdAt: now, updatedAt: now, lastMessage: '', lastSenderUid: '', lastMessageId: '', lastMessageAt: '' }, { exists: false });
+    await writeDoc(path, { kind: 'group', title: SYSTEM_NAME, description: 'Your actions and approvals. Ask me what waits, what is late, or tell me to approve one. Each closes by itself when it is done.', members: [uid], admins: [], pendingInvites: [], createdBy: SYSTEM_UID, sendPolicy: 'admins', infoPolicy: 'admins', workflowRoom: true, ownerUid: uid, openActions: 0, createdAt: now, updatedAt: now, lastMessage: '', lastSenderUid: '', lastMessageId: '', lastMessageAt: '' }, { exists: false });
     return getDoc(path);
 }
-async function chatPost(env: Env, uid: string, messageId: string, text: string, taskId: string, status: 'open' | 'closed', delta: number) {
+export async function chatPost(env: Env, uid: string, messageId: string, text: string, taskId: string, status: 'open' | 'closed' | 'note', delta: number, tasks: string[] = taskId ? [taskId] : [], from = SYSTEM_UID) {
     try {
         const room = await ensureRoom(env, uid);
-        if (!room) return;
+        if (!room) return false;
         const now = nowIso();
-        const wrote = await writeDoc(`${ROOMS(env.orgId)}/${room.id}/messages/${messageId}`, { senderUid: SYSTEM_UID, text, systemUpdate: true, workflowTaskId: taskId, workflowStatus: status, replyTo: '', attachment: {}, reactions: {}, deletedForAll: false, createdAt: now, deletedAt: '' }, { exists: false });
-        if (!wrote) return;
+        const wrote = await writeDoc(`${ROOMS(env.orgId)}/${room.id}/messages/${messageId}`, { senderUid: from, text, systemUpdate: true, workflowTaskId: taskId, workflowTasks: tasks.slice(0, 20), workflowStatus: status, replyTo: '', attachment: {}, reactions: {}, deletedForAll: false, createdAt: now, deletedAt: '' }, { exists: false });
+        if (!wrote) return false;
         const open = Math.max(0, (Number(room.data.openActions) || 0) + delta);
-        await updateFields(`${ROOMS(env.orgId)}/${room.id}`, { lastMessage: text.slice(0, 100), lastSenderUid: SYSTEM_UID, lastMessageId: messageId, lastMessageAt: now, updatedAt: now, openActions: open, title: open ? `Workflow actions · ${open} open` : 'Workflow actions' });
+        await updateFields(`${ROOMS(env.orgId)}/${room.id}`, { lastMessage: text.slice(0, 100), lastSenderUid: from, lastMessageId: messageId, lastMessageAt: now, updatedAt: now, openActions: open, title: SYSTEM_NAME });
         const { notifyRoom } = await import('./chatCommon');
         await notifyRoom(env.base, room, { event: 'message' }).catch(() => undefined);
+        return true;
     } catch (e) {
         console.error('Workflow chat delivery failed', e instanceof Error ? e.message : 'unknown');
+        return false;
     }
 }
 
-interface TaskDoc extends Obj {
+export interface TaskDoc extends Obj {
     adapter: string; module: string; label: string; refId: string; ref: string; title: string; stageKey: string; stageLabel: string; link: string; linkLabel: string;
     status: 'open' | 'closed'; recipients: string[]; intended: string[]; testMode: boolean; details: Array<{ label: string; value: string }>; recordStatus: string;
     createdAt: string; updatedAt: string; closedAt: string; outcome: string; withdrawn: string[];
+    /** Turnaround: the kind of step, the working hours allowed, and when they are over. */
+    kind?: Kind; hours?: number; dueAt?: string; money?: boolean; amount?: number; project?: string; owner?: string; args?: Record<string, string>;
+    /** Who completed it, and for whom when a delegate did. */
+    closedBy?: string; closedFor?: string;
 }
-const view = (t: TaskDoc, env: Env): TaskView => ({ module: t.module, label: t.label, ref: t.ref, title: t.title, stageLabel: t.stageLabel, link: t.link, linkLabel: t.linkLabel, createdAt: t.createdAt, testMode: t.testMode, intendedNames: t.intended.map((u) => env.byUid.get(u)?.name ?? u).slice(0, 5), details: t.details });
+const view = (t: TaskDoc, env: Env): TaskView => ({ module: t.module, label: t.label, ref: t.ref, title: t.title, stageLabel: t.stageLabel, link: t.link, linkLabel: t.linkLabel, createdAt: t.createdAt, testMode: t.testMode, intendedNames: t.intended.map((u) => env.byUid.get(u)?.name ?? u).slice(0, 5), details: t.details, due: t.dueAt ? whenOf(t.dueAt, str((env.memo.get('tat') as { clock?: { zone?: string } } | undefined)?.clock?.zone)) : '' });
+/** A moment as people of the organization read it. */
+export function whenOf(at: string, zone = ''): string { try { return new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: zone || 'Etc/UTC' }).format(new Date(at)); } catch { return at.slice(0, 16).replace('T', ' '); } }
 
 /** Record type of each workflow adapter, for the live record reference (see recordSearch.ts). */
 const RECORD_TYPE: Record<string, string> = { 'prc.requirement': 'PR', 'prc.order': 'PO', 'prc.requisition': 'PRQ', 'prc.vendor': 'VEN', 'fin.ap_invoice': 'INV', 'mnt.wr': 'WR', 'mnt.wo': 'WO', 'inv.material_creation': 'MAT', 'inv.stock_take': 'PI', 'inv.stock_adjustment': 'ADJ', 'ast.asset': 'AST', 'pln.plan': 'SOP', 'pln.requirement': 'CMR' };
@@ -236,7 +257,7 @@ async function deliver(env: Env, id: string, t: TaskDoc, uids: string[]) {
     const token = recordTokenFor(t.adapter, t.refId);
     const description = `${t.module} · ${t.label}\nReference ${t.ref}${token ? ` ${token}` : ''}\nYour step: ${t.stageLabel}\nComplete it in ${t.linkLabel}; this closes automatically when the step is done.`;
     if (!action) {
-        await writeDoc(actionPath, { kind: 'monitored_action', source: 'workflow', sourceId: id, header: t.title, body: description, title: t.title, description, requesterUid: SYSTEM_UID, recipientUids: t.recipients, deadline: '', photoPath: '', mailThreadId: '', mailSubject: '', referenceId: t.ref, roomId: '', createdAt: now, updatedAt: now, canceled: false, workflowTaskId: id, workflowStatus: 'open', workflowLink: t.link, workflowLinkLabel: t.linkLabel, workflowModule: t.module, workflowStage: t.stageLabel, workflowOutcome: '' }, { exists: false });
+        await writeDoc(actionPath, { kind: 'monitored_action', source: 'workflow', sourceId: id, header: t.title, body: description, title: t.title, description, requesterUid: SYSTEM_UID, recipientUids: t.recipients, deadline: t.dueAt ? localDay({ ...CLOCK, zone: str((env.memo.get('tat') as { clock?: { zone?: string } } | undefined)?.clock?.zone) || CLOCK.zone }, Date.parse(t.dueAt)) : '', photoPath: '', mailThreadId: '', mailSubject: '', referenceId: t.ref, roomId: '', createdAt: now, updatedAt: now, canceled: false, workflowTaskId: id, workflowStatus: 'open', workflowLink: t.link, workflowLinkLabel: t.linkLabel, workflowModule: t.module, workflowStage: t.stageLabel, workflowOutcome: '' }, { exists: false });
     } else await updateFields(actionPath, { recipientUids: [...new Set([...(Array.isArray(action.data.recipientUids) ? action.data.recipientUids.map(str) : []), ...uids])], updatedAt: now });
     for (const uid of uids) {
         const p = env.byUid.get(uid);
@@ -251,6 +272,7 @@ async function deliver(env: Env, id: string, t: TaskDoc, uids: string[]) {
             workflowTaskId: id, workflowStatus: 'open', workflowLink: t.link, workflowLinkLabel: t.linkLabel, workflowModule: t.module, workflowRef: t.ref, workflowStage: t.stageLabel, workflowOutcome: '',
         }, { exists: false }).catch(() => undefined);
         await chatPost(env, uid, chatMessageIdOf(id, uid, 'open'), chatOpenText(v) + (token ? `\n${token}` : ''), id, 'open', +1);
+        await tell(uid, env.orgId, { title: t.stageLabel, body: `${t.title}${v.due ? `. Due ${v.due}` : ''}`, link: `organization_home/${t.link}`, tag: id });
     }
 }
 
@@ -265,13 +287,38 @@ async function withdrawFrom(env: Env, id: string, t: TaskDoc, uids: string[], ou
     }
 }
 
+/** A notification on the phone never holds up the work. */
+async function tell(uid: string, orgId: string, m: { title: string; body: string; link: string; tag: string }) { try { await (await import('./webPush')).pushTo(uid, orgId, m); } catch (e) { console.error('Phone notification not sent', e instanceof Error ? e.message : 'unknown'); } }
 async function closeTask(env: Env, doc: Doc, outcome: string) {
-    const t = doc.data as TaskDoc;
-    const now = nowIso();
-    if (!(await writeDoc(`${TASKS(env.orgId)}/${doc.id}`, { ...t, status: 'closed', closedAt: now, updatedAt: now, outcome }, { updateTime: doc.updateTime }))) return;
+    let t = doc.data as TaskDoc;
+    const now = nowIso(), actor = str(env.base.actor?.uid) === SYSTEM_UID ? '' : env.base.uid, behalf = str((env.base as unknown as Obj).actingFor), mine = (u: string) => t.recipients.includes(u) && !(t.withdrawn ?? []).includes(u), who = actor && mine(actor) ? { closedBy: actor } : actor && behalf && mine(behalf) ? { closedBy: actor, closedFor: behalf } : {};
+    const shut = (x: Doc) => writeDoc(`${TASKS(env.orgId)}/${x.id}`, { ...x.data, status: 'closed', closedAt: now, updatedAt: now, outcome, ...who }, { updateTime: x.updateTime });
+    if (!(await shut(doc))) {
+        // A reminder was noted on it at the same moment: read it again and close it.
+        const again = await getDoc(`${TASKS(env.orgId)}/${doc.id}`); if (!again || str(again.data.status) !== 'open' || !(await shut(again))) return; t = again.data as TaskDoc;
+    }
     await withdrawFrom(env, doc.id, t, t.recipients.filter((u) => !(t.withdrawn ?? []).includes(u)), outcome);
     await updateFields(`${ACTIONS(env.orgId)}/${actionIdOf(doc.id)}`, { workflowStatus: 'closed', workflowOutcome: outcome, updatedAt: now }).catch(() => undefined);
     await auditTask(env, 'closed', doc.id, `${t.module} ${t.ref}: ${t.stageLabel}`, outcome);
+}
+
+// ----- Time allowed -----
+
+const obj = (v: unknown): Obj => (isObj(v) ? v : {}), PROJECT = /\b(PRJ_\d{4}_\d{6}|IDEA_\d{4}_\d+)/;
+/** The project a record belongs to: its own, or the one its lines are bought for. */
+export function projectOf(id: string, d: Obj): string {
+    const invest = [obj(d.investment), ...(Array.isArray(d.lines) ? d.lines.map((l) => obj(obj(l).investment)) : [])].find((x) => ['project', 'study'].includes(str(x.kind)) && str(x.id));
+    return str(d.projectId) || str(invest?.id) || PROJECT.exec(id)?.[1] || PROJECT.exec(str(obj(d.data).id))?.[1] || '';
+}
+const ownerOf = (d: Obj) => str(d.submittedBy) || str(d.preparedBy) || str(d.createdBy) || str(d.requesterUid) || str(d.requestedBy) || str(obj(d.manager).uid);
+/** The amount a step decides about, read from the facts that are shown with it. */
+export function amountOf(details: Array<{ label: string; value: string }>): number | null {
+    const x = details.find((y) => /^(amount|cost|value|total|above the budget|budget|money)$/i.test(y.label)); if (!x) return null; const n = Number(x.value.replace(/[^\d.]/g, '')); return Number.isFinite(n) && /\d/.test(x.value) ? n : null;
+}
+export async function rulesIn(env: Env): Promise<TatRules> { if (!env.memo.has('tat')) env.memo.set('tat', readRules((await getDoc(`organizations/${env.orgId}/wf_settings/main`).catch(() => null))?.data, str(env.org.data.timezone))); return env.memo.get('tat') as TatRules; }
+export function timeFor(rules: TatRules, t: Pick<TaskDoc, 'adapter' | 'stageKey' | 'stageLabel' | 'details' | 'createdAt'>, sure = false) {
+    const amount = amountOf(t.details ?? []), money = sure || (amount ?? 0) > 0, kind = kindOf({ adapter: t.adapter, stageKey: t.stageKey, label: t.stageLabel, money }), hours = hoursFor(rules, t.adapter, kind);
+    return { kind, money, ...(amount !== null ? { amount } : {}), hours, dueAt: dueAt(t.createdAt, hours, rules.clock) };
 }
 
 // ----- Reconciliation -----
@@ -293,20 +340,24 @@ async function reconcileAdapter(env: Env, a: Adapter, recheck: boolean, deadline
         let doc = live.get(id) ?? null;
         const isLive = !!doc;
         if (!doc && tasks.length) doc = await getDoc(`${a.collection(env.orgId)}/${id}`);
-        let stage: Stage | null = null;
+        let steps: Stage[] = [];
         try {
-            stage = isLive && doc ? await a.stage(env, id, doc.data) : null;
+            if (isLive && doc) { if (a.stages) steps = await a.stages(env, id, doc.data); else { const one = await a.stage(env, id, doc.data); if (one) steps = [one]; } }
         } catch (e) {
             console.error(`Workflow adapter ${a.key} failed for ${id}`, e instanceof Error ? e.message : 'unknown');
             continue;
         }
-        const openTasks: OpenTask[] = tasks.map((t) => ({ id: t.id, stageKey: str(t.data.stageKey), recipients: Array.isArray(t.data.recipients) ? t.data.recipients.map(str) : [], testMode: t.data.testMode === true }));
+        const status = str(doc?.data ? fieldOf(doc.data, a.statusField ?? 'status') : ''), keys = new Set(steps.map((x) => x.key));
+        const lookAt = (l: Doc[]): OpenTask[] => l.map((t) => ({ id: t.id, stageKey: str(t.data.stageKey), recipients: Array.isArray(t.data.recipients) ? t.data.recipients.map(str) : [], testMode: t.data.testMode === true }));
+        // Steps the record has left close first, then each step that waits is handled by itself.
+        for (const stage of [null, ...steps]) {
+        const openTasks = lookAt(tasks.filter((t) => (stage ? str(t.data.stageKey) === stage.key : !keys.has(str(t.data.stageKey)))));
+        if (!stage && !openTasks.length) continue;
         const keep = stage ? openTasks.find((t) => t.stageKey === stage!.key) : undefined;
         // Eligibility is evaluated when the action is created, and on sweeps to follow role changes (outside test mode).
         const needPeople = !!stage && (!keep || (recheck && !keep.testMode));
         const chosen = needPeople ? chooseRecipients(await stage!.eligible(), testMode, env.superAdmins) : null;
         const plan = planFor(stage && chosen ? { key: stage.key, label: stage.label, recipients: chosen.recipients } : stage ? { key: stage.key, label: stage.label, recipients: keep?.recipients ?? [] } : null, openTasks, !!doc);
-        const status = str(doc?.data ? fieldOf(doc.data, a.statusField ?? 'status') : '');
         for (const c of plan.close) {
             const t = tasks.find((x) => x.id === c.id)!;
             const by = doc && a.by ? a.by(doc.data) : '';
@@ -317,10 +368,11 @@ async function reconcileAdapter(env: Env, a: Adapter, recheck: boolean, deadline
             const now = nowIso();
             const d = doc!.data;
             const task: TaskDoc = {
-                adapter: a.key, module: a.module, label: a.label, refId: id, ref: a.ref(id, d), title: a.title(id, d), stageKey: stage.key, stageLabel: stage.label,
+                adapter: a.key, module: a.module, label: a.label, refId: id, ref: a.ref(id, d), title: stage.title ?? a.title(id, d), stageKey: stage.key, stageLabel: stage.label,
                 link: stage.link ?? a.link, linkLabel: stage.linkLabel ?? a.linkLabel, status: 'open', recipients: chosen.recipients, intended: chosen.intended, testMode: chosen.testMode,
-                details: stage.details ?? [], recordStatus: status, createdAt: now, updatedAt: now, closedAt: '', outcome: '', withdrawn: [],
+                details: stage.details ?? [], recordStatus: status, createdAt: now, updatedAt: now, closedAt: '', outcome: '', withdrawn: [], args: stage.args ?? {}, owner: stage.owner ?? ownerOf(d), project: stage.project ?? projectOf(id, d),
             };
+            Object.assign(task, timeFor(await rulesIn(env), task, stage.money === true));
             let tid = taskIdOf(a.key, id, stage.key);
             let ok = await writeDoc(`${TASKS(env.orgId)}/${tid}`, task, { exists: false });
             if (!ok) {
@@ -348,13 +400,14 @@ async function reconcileAdapter(env: Env, a: Adapter, recheck: boolean, deadline
                 await auditTask(env, 'reassigned', t.id, `${td.module} ${td.ref}: ${td.stageLabel}`, `Added ${plan.add.join(', ') || '-'}; removed ${plan.remove.join(', ') || '-'}`);
             }
         }
+        }
     }
     return { created, closed };
 }
 
 const READ_ONLY = /\.(list|get|view|search|status|options|summary|context|references|preview|position|dashboard|describe|passed|inbox|my|mine|people|history|analytics|overview|report|lookup|calendar|subscribe|unsubscribe|read|trace|export|download|templates?)$/;
 /** Base context for runs without a signed-in person (the sweep): the first active organization super admin. */
-async function systemBase(orgId: string, org: Doc): Promise<OrgContext | null> {
+export async function systemBase(orgId: string, org: Doc): Promise<OrgContext | null> {
     const users = await orgUsers(orgId);
     const admin = users.find((u) => normalizeOrgRole(str(u.data.role)) === 'org_super_admin' && str(u.data.status) !== 'disabled');
     if (!admin) return null;
@@ -430,17 +483,18 @@ export async function sweepAll(deadline: number, cursor: string) {
 
 // ----- Routes -----
 
-const taskOut = (d: Doc, env?: { names: Map<string, string> }) => {
+export const taskOut = (d: Doc, env?: { names: Map<string, string> }) => {
     const t = d.data as TaskDoc;
     return {
         id: d.id, adapter: t.adapter, module: t.module, label: t.label, ref: t.ref, title: t.title, stage: t.stageLabel, link: t.link, linkLabel: t.linkLabel,
         status: t.status, createdAt: t.createdAt, closedAt: t.closedAt, outcome: t.outcome, testMode: t.testMode === true,
         recipients: (t.recipients ?? []).map((u) => ({ uid: u, name: env?.names.get(u) ?? '', withdrawn: (t.withdrawn ?? []).includes(u) })),
         intended: (t.intended ?? []).map((u) => ({ uid: u, name: env?.names.get(u) ?? '' })),
+        kind: t.kind ?? '', dueAt: t.dueAt ?? '', hours: t.hours ?? 0, project: t.project ?? '', money: t.money === true,
         ageHours: Math.round(((t.status === 'open' ? Date.now() : Date.parse(t.closedAt) || Date.now()) - (Date.parse(t.createdAt) || Date.now())) / 3_600_000),
     };
 };
-async function names(orgId: string) {
+export async function names(orgId: string) {
     return new Map((await orgUsers(orgId)).map((u) => [u.id, nameOf(u)]));
 }
 

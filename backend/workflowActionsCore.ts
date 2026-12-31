@@ -27,7 +27,8 @@ export const actionIdOf = (taskId: string) => `wfa_${taskId.slice(3)}`;
 export const roomIdOf = (uid: string) => `wfr_${hash(uid, 32)}`;
 export const chatMessageIdOf = (taskId: string, uid: string, kind: 'open' | 'closed') => `wfc_${kind}_${taskId.slice(3, 27)}_${hash(uid, 8)}`;
 export const SYSTEM_UID = 'mems_workflow';
-export const SYSTEM_NAME = 'MEMS Workflow';
+/** The chat bot that carries every action and approval to a person. */
+export const SYSTEM_NAME = 'Your personal reminder';
 
 /**
  * Who receives an action. People who can act and are not organization super admins; a super admin only when nobody else
@@ -84,19 +85,21 @@ export function outcomeOf(before: string, after: string, exists: boolean, by: st
 }
 
 const esc = (v: string) => v.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-export interface TaskView { module: string; label: string; ref: string; title: string; stageLabel: string; link: string; linkLabel: string; createdAt: string; testMode: boolean; intendedNames: string[]; details: Array<{ label: string; value: string }> }
+export interface TaskView { module: string; label: string; ref: string; title: string; stageLabel: string; link: string; linkLabel: string; createdAt: string; testMode: boolean; intendedNames: string[]; details: Array<{ label: string; value: string }>; due?: string }
 /** The internal email body of a new action. */
 export function mailHtml(t: TaskView) {
-    const rows = [['Module', t.module], ['Workflow', t.label], ['Reference', t.ref], ['Your step', t.stageLabel], ...t.details.map((d) => [d.label, d.value])]
+    const rows = [['Reference', t.ref], ['Module', `${t.module}, ${t.label}`], ...t.details.map((d) => [d.label, d.value])]
         .filter(([, v]) => v)
-        .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${esc(k)}</td><td style="padding:4px 0"><strong>${esc(v)}</strong></td></tr>`)
+        .map(([k, v]) => `<tr><td style="padding:7px 14px 7px 0;color:#667085;font-size:13px;vertical-align:top">${esc(k)}</td><td style="padding:7px 0;font-size:14px;color:#101828"><strong>${esc(v)}</strong></td></tr>`)
         .join('');
     const test = t.testMode ? `<p style="color:#b45309"><strong>Test mode:</strong> sent to you as organization super admin${t.intendedNames.length ? ` instead of ${esc(t.intendedNames.join(', '))}` : ''}.</p>` : '';
-    return `<p><strong>Action required: ${esc(t.title)}</strong></p><table>${rows}</table>${test}<p>Open <strong>${esc(t.linkLabel)}</strong> in MEMS to complete this step.</p><p style="color:#666">This message, its To-do and its chat stay open until the step is completed in MEMS. Reading them does not complete the action.</p>`;
+    const due = t.due ? `<p style="margin:12px 0 0"><strong style="background:#fff4e5;color:#8a4b00;padding:6px 12px;border-radius:999px;font-size:13px">Due ${esc(t.due)}</strong></p>` : '';
+    return `<div style="border:1px solid #e4e7ec;border-radius:16px;padding:18px;background:#ffffff;color:#101828"><p style="margin:0;color:#667085;font-size:13px">Action required</p><p style="margin:4px 0 0;font-size:19px;line-height:1.35"><strong>${esc(t.stageLabel)}</strong></p><p style="margin:4px 0 0;font-size:14px;color:#344054">${esc(t.title)}</p>${due}<table style="margin-top:12px;border-collapse:collapse">${rows}</table>${test}<p style="margin:12px 0 0;font-size:13px;color:#475467">Open <strong>${esc(t.linkLabel)}</strong> to do it. This message, its to-do and its chat close by themselves when it is done. Reading them does not complete the action.</p></div>`;
 }
 export function chatOpenText(t: TaskView) {
-    return `🔔 Action required · ${t.module}\n${t.title}\nReference ${t.ref} · your step: ${t.stageLabel}${t.testMode ? '\n(Test mode: sent to the organization super admin)' : ''}\nComplete it in ${t.linkLabel}. It closes automatically when the step is done.`;
+    const facts = t.details.filter((d) => d.value).slice(0, 4).map((d) => `${d.label}: ${d.value}`);
+    return [`🔔 ${t.stageLabel}`, t.title, ...facts, ...(t.due ? [`⏰ Due ${t.due}`] : []), ...(t.testMode ? ['Test mode: sent to the organization super admin'] : []), `It closes automatically when it is done in ${t.linkLabel}.`].join('\n');
 }
 export function chatClosedText(t: Pick<TaskView, 'module' | 'ref' | 'title' | 'stageLabel'>, outcome: string) {
-    return `✅ ${t.module} · ${t.ref}\n${t.title} · ${t.stageLabel}\n${outcome}`;
+    return `✅ Done: ${t.stageLabel}\n${t.title}\n${outcome.replace(/^Closed: /, '')}`;
 }

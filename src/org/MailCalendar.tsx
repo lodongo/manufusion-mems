@@ -24,7 +24,7 @@ function newForm(day=new Date()):Form{
 const field='mt-1 min-h-11 w-full rounded-xl border border-line bg-page px-3 text-sm text-ink outline-none';
 interface ActionMarker {
     id:string;actionId:string;title:string;description:string;date:string;
-    kind:'due'|'closed';status:string;source:string;roomId:string;
+    kind:'due'|'closed';status:string;source:string;roomId:string;module?:string;link?:string;
 }
 const actionsOnDate=(items:ActionMarker[],day:Date)=>items.filter(item=>item.date===dayKey(day));
 
@@ -45,8 +45,11 @@ function eventsOnDate(events:CalEvent[],day:Date):CalEvent[]{
 }
 export default function MailCalendar({uid,people,groups,onClose}:{uid:string;people:MailColleague[];groups:WorkGroup[];onClose:()=>void}){
     const [events,setEvents]=useState<CalEvent[]>([]);
-    const [tab,setTab]=useState<'dashboard'|'calendar'>('dashboard');
-    const [actionMarkers,setActionMarkers]=useState<ActionMarker[]>([]);
+    const [tab,setTab]=useState<'dashboard'|'calendar'>('calendar');
+    const [allMarkers,setActionMarkers]=useState<ActionMarker[]>([]);
+    const [area,setArea]=useState('');
+    const areas=[...new Set(allMarkers.map(a=>a.module||'').filter(Boolean))].sort();
+    const actionMarkers=useMemo(()=>area?allMarkers.filter(a=>a.module===area):allMarkers,[allMarkers,area]);
     const [month,setMonth]=useState(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1));
     const [chosenDay,setChosenDay]=useState(()=>new Date());
     const [view,setView]=useState<'month'|'agenda'>('month');
@@ -147,18 +150,17 @@ export default function MailCalendar({uid,people,groups,onClose}:{uid:string;peo
     const members=people.filter(p=>p.uid!==uid&&(p.name+' '+p.email).toLowerCase().includes(search.toLowerCase()));
     return <div className='flex min-h-0 flex-1 flex-col overflow-hidden bg-page text-ink'>
         <header className='flex shrink-0 flex-wrap items-center gap-2 border-b border-line bg-panel px-3 py-2'>
-            <CalendarDays className='h-5 w-5 text-brand'/><h2 className='min-w-0 flex-1 truncate text-base font-bold'>Calendar</h2>
+            <h2 className='min-w-0 flex-1 truncate text-lg font-bold'>{tab==='calendar'?month.toLocaleDateString(undefined,{month:'short',year:'numeric'}):'Overview'}</h2>
             {tab==='calendar'&&<><button type='button' onClick={()=>setMonth(new Date(new Date().getFullYear(),new Date().getMonth(),1))} className='min-h-11 rounded-lg border border-line px-3 text-xs'>Today</button>
             <button type='button' aria-label='Previous month' onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()-1,1))} className='min-h-11 px-2'><ChevronLeft className='h-5 w-5'/></button>
-            <span className='min-w-24 text-center text-xs font-semibold'>{monthLabel(month)}</span>
             <button type='button' aria-label='Next month' onClick={()=>setMonth(new Date(month.getFullYear(),month.getMonth()+1,1))} className='min-h-11 px-2'><ChevronRight className='h-5 w-5'/></button>
             </>}
-            <button type='button' title='Refresh' onClick={()=>{void reload()}} className='min-h-11 px-2'><RefreshCw className='h-4 w-4'/></button>
+            <button type='button' title='Refresh' aria-label='Refresh' onClick={()=>{void reload()}} className='hidden min-h-11 px-2 sm:block'><RefreshCw className='h-4 w-4'/></button>
             <button type='button' onClick={()=>openCreate()} aria-label='Add calendar event' className='flex min-h-11 items-center gap-1.5 rounded-xl bg-brand px-3 text-xs font-semibold text-onbrand'><Plus className='h-5 w-5'/><span className='hidden sm:inline'>New event</span></button>
         </header>
         <nav aria-label='Calendar tabs' className='grid shrink-0 grid-cols-2 gap-2 border-b border-line bg-panel p-2'>
-            {(['dashboard','calendar'] as const).map(value=><button key={value} type='button' onClick={()=>setTab(value)} aria-current={tab===value?'page':undefined}
-                className={'min-h-11 rounded-lg text-sm font-semibold '+(tab===value?'bg-brand text-onbrand':'text-muted')}>{value==='dashboard'?'Dashboard':'Calendar'}</button>)}
+            {(['calendar','dashboard'] as const).map(value=><button key={value} type='button' onClick={()=>setTab(value)} aria-current={tab===value?'page':undefined}
+                className={'min-h-11 rounded-lg text-sm font-semibold '+(tab===value?'bg-brand text-onbrand':'text-muted')}>{value==='dashboard'?'Overview':'Calendar'}</button>)}
         </nav>
         {error&&<p role='alert' className='m-3 rounded-lg bg-red-500/10 p-2 text-xs text-red-500'>{error}</p>}
         {info&&<p role='status' className='m-3 rounded-lg bg-brand/10 p-2 text-xs text-brand'>{info}</p>}
@@ -172,26 +174,25 @@ export default function MailCalendar({uid,people,groups,onClose}:{uid:string;peo
             <div className='mb-3 flex flex-wrap items-center justify-between gap-2'>
                 <div className='flex rounded-lg border border-line bg-panel p-1'>
                     {(['month','agenda'] as const).map(v=><button type='button' key={v} onClick={()=>setView(v)} className={'min-h-11 rounded-md px-4 text-xs font-semibold '+(view===v?'bg-brand/10 text-brand':'text-muted')}>{v==='month'?'Month':'Agenda'}</button>)}
-                </div><span className='text-xs text-muted'>Select any day to see meetings and actions.</span>
+                </div>{areas.length>1&&<select aria-label='Work of' value={area} onChange={e=>setArea(e.target.value)} className='min-h-11 max-w-[52%] rounded-xl border border-line bg-panel px-3 text-sm text-ink'><option value=''>All modules</option>{areas.map(a=><option key={a}>{a}</option>)}</select>}
             </div>
-            {view==='month'&&<div className='grid grid-cols-7 overflow-hidden rounded-xl border border-line bg-panel'>
-                {['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(day=><div key={day} className='border-b border-line bg-brand/5 p-2 text-center text-[11px] font-semibold text-muted'>{day}</div>)}
+            {view==='month'&&<div className='ws-card grid grid-cols-7 gap-0.5 overflow-hidden p-2'>
+                {['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(day=><div key={day} className='p-2 text-center text-[11px] font-semibold text-muted'>{day}</div>)}
                 {days.map((day,i)=>{
                     const dayEvents=eventsOnDate(events,day);
                     const dayActions=actionsOnDate(actionMarkers,day);
                     return <button type='button' key={i} onClick={()=>setChosenDay(day)}
-                        className={'min-h-[74px] min-w-0 border-b border-r border-line p-1 text-left sm:min-h-[100px] sm:p-2 '+(dayKey(day)===dayKey(chosenDay)?'bg-brand/10':'')+(day.getMonth()!==month.getMonth()?' opacity-45':'')}>
+                        className={'min-h-[52px] min-w-0 rounded-xl p-1 text-center sm:min-h-[100px] sm:p-2 '+(dayKey(day)===dayKey(chosenDay)?'bg-brand/10':'')+(day.getMonth()!==month.getMonth()?' opacity-45':'')}>
                         <span className={'inline-flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold '+(dayKey(day)===dayKey(new Date())?'bg-brand text-onbrand':'text-ink')}>{day.getDate()}</span>
-                        {dayEvents.slice(0,2).map(ev=><span key={ev.id} className='mt-1 block truncate rounded bg-brand/15 px-1 py-0.5 text-[11px] text-brand'>{ev.title}</span>)}
-                        {!!dayActions.length&&<span className={'mt-0.5 block truncate rounded px-1 py-0.5 text-[11px] '+(dayActions.some(a=>a.kind==='due'&&a.status!=='closed')?'bg-amber-500/15 text-amber-600':'bg-emerald-500/15 text-emerald-600')}>{dayActions.length} action{dayActions.length===1?'':'s'}</span>}
-                        {dayEvents.length>2&&<span className='block text-[11px] text-muted'>+{dayEvents.length-2}</span>}
+                        <span className='mt-1 hidden sm:block'>{dayEvents.slice(0,2).map(ev=><span key={ev.id} className='mt-0.5 block truncate rounded bg-brand/15 px-1 py-0.5 text-[11px] text-brand'>{ev.title}</span>)}</span>
+                        <span className='mt-1 flex flex-wrap justify-center gap-[3px]' aria-hidden='true'>{[...dayEvents.map(()=>'rgb(var(--c-brand))'),...dayActions.map(a=>a.kind==='closed'?'#16a34a':a.status!=='closed'&&dayKey(day)<dayKey(new Date())?'#dc2626':'#d97706')].slice(0,6).map((c,j)=><i key={j} className='h-1.5 w-1.5 rounded-full' style={{background:c}}/>)}</span>
                     </button>;
                 })}
             </div>}
             {view==='month'?<section className='mt-4 space-y-2'>
                 <h3 className='text-sm font-semibold'>{chosenDay.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h3>
-                {!mySelection.length&&!myActionSelection.length&&<p className='text-xs text-muted'>No events or action milestones. Tap New event to schedule one.</p>}
-                {myActionSelection.map(action=><button type='button' key={action.id} onClick={()=>navigate('organization_home/quick/todo')} className='flex min-h-14 w-full items-center gap-3 rounded-xl border border-amber-500/30 bg-panel px-3 text-left'><span className={'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm '+(action.kind==='closed'?'bg-emerald-500/10 text-emerald-600':'bg-amber-500/10 text-amber-600')}>{action.kind==='closed'?'✓':'!'}</span><span className='min-w-0 flex-1'><span className='block truncate text-sm font-semibold text-ink'>{action.title}</span><span className='block truncate text-xs text-muted'>{action.kind==='closed'?'Actual closure':'Closure due'} · {action.description||'Open in My To-do to update progress'}</span></span><ChevronRight className='h-4 w-4 text-brand'/></button>)}
+                {!mySelection.length&&!myActionSelection.length&&<p className='text-xs text-muted'>Nothing planned on this day.</p>}
+                {myActionSelection.map(action=><button type='button' key={action.id} onClick={()=>navigate('organization_home/'+(action.link||'quick/todo'))} className='flex min-h-14 w-full items-center gap-3 rounded-xl border border-amber-500/30 bg-panel px-3 text-left'><span className={'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm '+(action.kind==='closed'?'bg-emerald-500/10 text-emerald-600':'bg-amber-500/10 text-amber-600')}>{action.kind==='closed'?'✓':'!'}</span><span className='min-w-0 flex-1'><span className='block truncate text-sm font-semibold text-ink'>{action.title}</span><span className='block truncate text-xs text-muted'>{action.kind==='closed'?'Done':'Due'}{action.module?', '+action.module:''}</span></span><ChevronRight className='h-4 w-4 text-brand'/></button>)}
                 {mySelection.map(ev=><button type='button' key={ev.id} onClick={()=>setSelected(ev)} className='flex min-h-14 w-full items-center gap-3 rounded-xl border border-line bg-panel px-3 text-left'><Clock3 className='h-4 w-4 text-brand'/><span className='min-w-0 flex-1'><span className='block truncate text-sm font-semibold'>{ev.title}</span><span className='block truncate text-xs text-muted'>{new Date(ev.startsAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})} · {ev.location||'Calendar event'}</span></span><ChevronRight className='h-4 w-4 text-brand'/></button>)}
             </section>:<div className='space-y-2'>
                 {agendaEvents.map((row,i)=><button type='button' key={row.event.id+'-'+i} onClick={()=>setSelected(row.event)}
@@ -200,7 +201,7 @@ export default function MailCalendar({uid,people,groups,onClose}:{uid:string;peo
                     <span className='min-w-0 flex-1'><span className='block truncate text-sm font-semibold'>{row.event.title}</span><span className='block truncate text-xs text-muted'>{new Date(row.event.startsAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})} · {row.event.location||'—'}</span></span>
                     <ChevronRight className='h-4 w-4 text-brand'/>
                 </button>)}
-                {actionMarkers.filter(a=>a.date>=dayKey(chosenDay)&&a.date<=dayKey(new Date(chosenDay.getTime()+45*86400_000))).map(action=><button key={action.id} type='button' onClick={()=>navigate('organization_home/quick/todo')} className='flex min-h-14 w-full items-center gap-3 rounded-xl border border-line bg-panel px-3 text-left'><span className='w-14 shrink-0 text-center text-xs font-semibold text-brand'>{action.date.slice(5)}</span><span className='min-w-0 flex-1'><span className='block truncate text-sm font-semibold text-ink'>{action.title}</span><span className='block truncate text-xs text-muted'>{action.kind==='closed'?'Closed':'Action due'} · {action.description||'No description'}</span></span><ChevronRight className='h-4 w-4 text-brand'/></button>)}
+                {actionMarkers.filter(a=>a.date>=dayKey(chosenDay)&&a.date<=dayKey(new Date(chosenDay.getTime()+45*86400_000))).map(action=><button key={action.id} type='button' onClick={()=>navigate('organization_home/'+(action.link||'quick/todo'))} className='flex min-h-14 w-full items-center gap-3 rounded-xl border border-line bg-panel px-3 text-left'><span className='w-14 shrink-0 text-center text-xs font-semibold text-brand'>{action.date.slice(5)}</span><span className='min-w-0 flex-1'><span className='block truncate text-sm font-semibold text-ink'>{action.title}</span><span className='block truncate text-xs text-muted'>{action.kind==='closed'?'Done':'Due'}{action.module?', '+action.module:''}</span></span><ChevronRight className='h-4 w-4 text-brand'/></button>)}
                 {!agendaEvents.length&&!actionMarkers.some(a=>a.date>=dayKey(chosenDay)&&a.date<=dayKey(new Date(chosenDay.getTime()+45*86400_000)))&&<p className='p-6 text-center text-sm text-muted'>No upcoming events or action milestones in the next 45 days.</p>}
             </div>}
             </>:<section className='space-y-4' aria-label='Calendar dashboard'>
