@@ -8,7 +8,7 @@ const {publishMaturityCatalog} = await import('../../backend/maturityMaster.ts')
 const {maturityRoutes:core,sweepMaturity} = await import('../../backend/maturity.ts');
 const {maturityMoreRoutes} = await import('../../backend/maturityMore.ts');
 const {maturityLeverRoutes} = await import('../../backend/maturityLevers.ts');
-const maturityRoutes={...core,...maturityMoreRoutes,...maturityLeverRoutes,...(await import('../../backend/maturityTeam.ts')).maturityTeamRoutes};
+const maturityRoutes={...core,...maturityMoreRoutes,...maturityLeverRoutes,...(await import('../../backend/maturityTeam.ts')).maturityTeamRoutes,...(await import('../../backend/maturityLive.ts')).maturityLiveRoutes};
 const {effectiveAccess} = await import('../../backend/guards.ts?actual');
 const {DEFAULT_RULES} = await import('../../src/shared/maturityPeople.ts');
 
@@ -31,7 +31,7 @@ const program=catalog.programs.find(p=>p.code===code);
 program.criteria=program.criteria.filter(c=>Number(c.code.slice(-3))<=13);
 const STAFF=['admin','org','site','champ','assessee','assessor','moderator','manager','outsider','champ2','assessee2','spon'];
 // The permission that each route declares (the guard itself is replaced by the test loader).
-const GATES=Object.fromEntries(['maturity','maturityMore','maturityLevers','maturityTeam'].flatMap(file=>[...readFileSync(new URL(`../../backend/${file}.ts`,import.meta.url),'utf8').matchAll(/'POST \/api\/org\/maturity\/([^']+)': ?\[orgRoute\('[^']+', ?'([^']+)'/g)]).map(m=>[m[1],m[2]]));
+const GATES=Object.fromEntries(['maturity','maturityMore','maturityLevers','maturityTeam','maturityLive'].flatMap(file=>[...readFileSync(new URL(`../../backend/${file}.ts`,import.meta.url),'utf8').matchAll(/'POST \/api\/org\/maturity\/([^']+)': ?\[orgRoute\('[^']+', ?'([^']+)'/g)]).map(m=>[m[1],m[2]]));
 const node=(id,level,parentId,extra={})=>seed(`${root}/structure/${id}`,{level,name:id,parentId,status:'active',...extra});
 // Rights come from the real access rules, exactly as for a signed-in person.
 const ctx=async(uid,body,testMode=false)=>{const me=snapshot('users/'+uid),role=me.data.role,a=await effectiveAccess(orgId,role,me,{MAT:true});return {uid,orgId,role,permissions:a.permissions,directPermissions:a.directPermissions,grants:a.grants,testMode,bypassed:[],body,org:snapshot(root),me,actor:{uid,email:uid+'@example.org',orgId},meta:{}};};
@@ -266,7 +266,7 @@ test('stages open one after the other, visitors only look and suggest, and a clo
  const next=run((await store()).createdRunId);assert.equal(next.criterionCount,first.length+later.length);assert.ok(next.stages.every(s=>s.open));assert.equal((await store()).latest.levels,undefined,'levels are not sent with the dashboard');
  // The first closed work of an assessor is always drawn. The reviewer sees no level and no name.
  const review=snapshot(`${root}/maturity_assurance/${id}`).data;assert.equal(review.assessor,'assessor');assert.equal(review.criteria.length,first.length);const blind=await call('assurance/get','champ2',{id});assert.equal(JSON.stringify(blind).includes('"was"'),false);assert.equal(blind.review.assessor,undefined);await assert.rejects(()=>call('assurance/get','assessor',{id}),/assurance reviewer/);
- const all=Object.fromEntries(review.criteria.map(k=>[k,{level:5}]));await assert.rejects(()=>call('assurance/save','champ2',{id,answers:{}}),/every criterion/);const out=await call('assurance/save','champ2',{id,answers:all});assert.equal(out.total,first.length);assert.equal(out.same,first.length-1);assert.equal(out.bias,Math.round(100/first.length)/100);assert.equal((await call('assurance/get','assessor',{id})).criteria.length,first.length);
+ const all=Object.fromEntries(review.criteria.map(k=>[k,{level:5}]));await assert.rejects(()=>call('assurance/save','champ2',{id,answers:{}}),/at least one|still need/);const out=await call('assurance/save','champ2',{id,answers:all});assert.equal(out.total,first.length);assert.equal(out.same,first.length-1);assert.equal(out.bias,Math.round(100/first.length)/100);assert.equal((await call('assurance/get','assessor',{id})).criteria.length,first.length);
  // Readiness counts what was not assessed as not met, and says nothing about clauses.
  const {standards,disclaimer}=await call('standards','org',{sectionIds:['STORE'],codes:[code]}),iso=standards.find(s=>s.code==='ISO-9001');assert.ok(iso.ready!==null&&iso.ready<iso.met);assert.equal(iso.total,7);assert.equal('weak' in iso,false);assert.match(disclaimer,/not a certification/);
  // Activity: names only for those who lead. Management gives an action from it, for its own place.
@@ -335,4 +335,16 @@ test('unopened photos stay out of confirm all, the owner has one more day, and a
  seed('users/m1',{...snapshot('users/m1').data,assignments:[{nodeId:'LAB'}]});await sweepMaturity(Date.now()+20_000);assert.equal(member().data.status,'moved');const mine=await call('my','champ2');assert.equal(mine.left.length,1);assert.equal(mine.names.m1,'m1');await assert.rejects(()=>call('team/seen','m1',{memberId:member().id??`LAB2__${code}__m1`}),/program owner/);await call('team/seen','champ2',{memberId:`LAB2__${code}__m1`});assert.equal((await call('my','champ2')).left.length,0);
  // Codes for the wall are for those who lead the site.
  await assert.rejects(()=>call('codes','m2',{siteId:run().siteId}),/permission|coordinator/i);assert.ok((await call('codes','site',{siteId:run().siteId})).list.some(x=>x.id==='LAB2'));
+});
+test('submitting warns and goes on, a second tap clears everything, and the live board says who did what as a role',async()=>{
+ node('LAB3','cost_center','D2');await saveSection('site','LAB3');const setup=async()=>(await section('site','LAB3')).programs[code],id=(await setup()).openRunId||(await setup()).createdRunId;arrive(id);await sweepMaturity(Date.now()+20_000);await appoint('site','LAB3','champ2','champ');
+ const at=`${root}/maturity_runs/${id}`,run=()=>snapshot(at).data,row=k=>snapshot(`${at}/results/${k}`)?.data,list=program.criteria.filter(c=>c.stage==='ESTABLISH').map(c=>c.code),[one,two]=list,before=run().criterionCount;
+ await answer('champ2','assessee',id,one,{score:3});seed(`${at}/results/${one}`,{...row(one),plan:{level:4}});await answer('champ2','assessee',id,one,{status:'',score:null,clear:true});assert.equal(row(one).self,null);assert.equal(row(one).plan,null);await assert.rejects(()=>answer('champ2','assessee',id,one,{status:'na',score:null,naReason:'No'}),/level from 1 to 5/);
+ // The owner submits with one level, without proof. The next person sees what was missing.
+ await answer('champ2','assessee',id,one,{score:3});await assert.rejects(()=>call('lock','champ2',{id}),/still need a level or proof/);await call('lock','champ2',{id,anyway:true});assert.deepEqual([run().lacking.owner.level,run().lacking.owner.proof],[before-1,1]);
+ await call('assign','org',assign(id,'assessor','moderator'));await answer('assessor','assessor',id,one,{score:3});await assert.rejects(()=>call('submit','assessor',{id}),/still need a level/);await call('submit','assessor',{id,anyway:true});assert.equal(run().status,'under_review');assert.equal(row(two).score,1);assert.equal(row(two).ungiven,true);assert.equal(row(one).score,3);assert.equal(run().lacking.assessor.level,before-1);
+ await call('moderate-result','moderator',{id,criterionCode:two,score:2,reason:'Seen on the floor'});await call('review','moderator',{id,decision:'approve',note:''});assert.equal(run().status,'archived');
+ // Management reads names and sign-ins. Everyone else reads roles.
+ seed('users/champ2',{...snapshot('users/champ2').data,lastLoginAt:new Date().toISOString()});const board=await call('live','site',{first:true}),here=board.events.filter(e=>e.s==='LAB3');assert.equal(board.management,true);for(const k of ['level','submitted','reviewed','closed'])assert.ok(here.some(e=>e.k===k),k);const mark=here.find(e=>e.k==='level'&&e.c===one&&e.who==='owner');assert.ok(mark);assert.ok(here.some(e=>e.who==='assessor'));assert.equal(mark.stage,'Establish');assert.ok(mark.theme&&mark.title);assert.ok(board.events.some(e=>e.k==='signin'&&e.name==='champ2'&&e.at.some(a=>a.s==='LAB3')));
+ const plain=await call('live','champ');assert.equal(plain.events.some(e=>e.k==='signin'),false);assert.equal(plain.events.some(e=>e.name&&e.name!=='You'),false);assert.equal(plain.events.some(e=>'u' in e),false);
 });

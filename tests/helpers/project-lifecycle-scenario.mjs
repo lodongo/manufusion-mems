@@ -383,7 +383,7 @@ assert.deepEqual([qtn.rfp.criteria.length, qtn.documents.length], [2, 4], 'the p
 
 // ----- Received, registered as the planned asset, and the project costs shared -----
 seed(r + '/fin_entities/LE01', { status: 'active', functionalCurrency: 'KES' }); const fy = new Date().getUTCFullYear();
-seed(`${r}/fin_years/LE01_${fy}`, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: fy + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: fy + '-12-31', status: 'open' }] });
+seed(`${r}/fin_years/LE01_${fy}`, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'open' }] });
 seed(r + '/fin_mapping/LE01', { ...get('fin_mapping/LE01'), roles: { GRIR: '2150', INVENTORY: '1500', ASSET_CLEARING: '1590', FIXED_ASSET: '1500' } });
 const po = (n, reqId, total, more) => seed(`${r}/procurement_orders/PO0000000${n}-V1`, { number: 'PO0000000' + n, status: 'full', vendorId: 'V1', vendorName: 'Supplier', currency: 'KES', total, grandTotal: total, baseTotal: total, lines: [{ ...R(reqId).lines[n - 1], no: 10, requirementLineNo: n * 10, requirementId: reqId, quantity: more.qty, netUnitPrice: total / more.qty, total, receivedQty: more.qty, glCode: more.gl, costCenterId: 'CC01' }], ...more.rest });
 po(1, out.sent[0], 600_000, { qty: 2, gl: '', rest: { deliveries: [{ id: 'D1', recNo: 'REC1', status: 'posted', date: d(0), lines: [{ no: 10, qty: 2 }], posted: [{ no: 10, leId: 'LE01', qty: 2, value: 600_000 }], rates: { LE01: 1 } }] } });

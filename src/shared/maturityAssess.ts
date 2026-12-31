@@ -7,12 +7,8 @@ const obj = (v: unknown): Row => (v && typeof v === 'object' && !Array.isArray(v
 // ----- The tap -----
 
 export interface Choice { score: number | null; plan: number | null }
-/** A level goes from unchosen to chosen, to planned, and back to unchosen. Planning a level gives back what was chosen before it. */
-export function tap(now: Choice, level: number, before: number | null): Choice {
-    if (now.plan === level) return { score: now.score, plan: null };
-    if (now.score === level) return { score: before !== null && before < level ? before : null, plan: level };
-    return { score: level, plan: now.plan !== null && now.plan > level ? now.plan : null };
-}
+/** A tap chooses a level. A tap on the chosen one clears everything: the level and what was planned. */
+export const tap = (now: Choice, level: number): Choice => (now.score === level ? { score: null, plan: null } : { score: level, plan: now.plan !== null && now.plan > level ? now.plan : null });
 export type Mood = 'met' | 'planned' | 'none';
 export const moodOf = (c: Choice, level: number): Mood => (c.score !== null && level <= c.score ? 'met' : c.plan !== null && level <= c.plan ? 'planned' : 'none');
 
@@ -69,6 +65,12 @@ export function lacks(r: Row | undefined, own: boolean): Lack[] {
     if (a.status === 'assessed' && (a.score ?? 0) > 1 && !provenBy(r!, !own)) out.push('proof');
     if (!own && evidenceKeys(r!).some((k) => !obj(r!.marks)[k]?.comment)) out.push('marks');
     return out;
+}
+/** What is missing when someone submits anyway. The next person sees it. */
+export interface Lacking { level: number; proof: number; marks: number; waits: number; advice: number }
+export const lackingIn = (l: Partial<Lacking> | null | undefined): number => (l ? (l.level ?? 0) + (l.proof ?? 0) + (l.marks ?? 0) + (l.waits ?? 0) + (l.advice ?? 0) : 0);
+export function lackingText(l: Partial<Lacking> | null | undefined): string[] {
+    const n = (k: keyof Lacking, one: string, many: string) => (l?.[k] ? [`${l[k]} ${l[k] === 1 ? one : many}`] : []); return [...n('level', 'criterion without a level', 'criteria without a level'), ...n('proof', 'level without proof', 'levels without proof'), ...n('marks', 'proof not checked', 'proofs not checked'), ...n('waits', 'answer of the team not confirmed', 'answers of the team not confirmed'), ...n('advice', 'disapproval not decided', 'disapprovals not decided')];
 }
 export const MAX_SNAPSHOTS = 5, WEEK_OWNER_DAYS = 7, WEEK_OWNER_PAUSE = 14;
 

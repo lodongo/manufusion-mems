@@ -24,8 +24,8 @@ const ORG: Record<string, string> = { MAT: '/api/org/maturity/docs' };
 // ----- Live examples -----
 
 function LevelDemo() {
-    const [choice, setChoice] = useState<Choice>({ score: null, plan: null }), [before, setBefore] = useState<number | null>(2), text = ['Nothing is agreed yet.', 'Some people do it, now and then.', 'It is agreed, and everyone does it.', 'It is checked, and exceptions are followed up.', 'It gets better from what is learned.'];
-    return <div className='space-y-2'><p className='text-xs text-muted'>Try it. Nothing is saved.</p><Levels levels={text.map((description, i) => ({ level: i + 1, description }))} choice={choice} start={2} onTap={(n) => { const next = tap(choice, n, before); if (next.score === n) setBefore(choice.score ?? 2); setChoice(next); }} /></div>;
+    const [choice, setChoice] = useState<Choice>({ score: null, plan: null }), text = ['Nothing is agreed yet.', 'Some people do it, now and then.', 'It is agreed, and everyone does it.', 'It is checked, and exceptions are followed up.', 'It gets better from what is learned.'];
+    return <div className='space-y-2'><p className='text-xs text-muted'>Try it. Nothing is saved.</p><Levels levels={text.map((description, i) => ({ level: i + 1, description }))} choice={choice} start={2} onTap={(n) => { setChoice(tap(choice, n)); }} onPlan={(n) => setChoice((c) => ({ ...c, plan: c.plan === n ? null : n }))} /></div>;
 }
 function TrackDemo() {
     const [now, setNow] = useState(3), [plan, setPlan] = useState(4);

@@ -1,6 +1,8 @@
 // The team of a program owner, what the team proposes, and advice from others. Shared by the server and the screens.
 // A proposal never counts by itself: the owner confirms it, changes it or sends it back.
 
+import { LIVE, readLive, type LivePrefs } from './maturityLive';
+
 type Row = Record<string, any>;
 export const TEAM_MAX = 6;
 export type MemberStatus = 'asked' | 'accepted' | 'declined' | 'ended' | 'moved';
@@ -31,6 +33,6 @@ export const needsReason = (c: Pick<Consult, 'messages' | 'to'>) => verdictOf(c)
 
 // ----- How a person likes to work in an assessment -----
 
-export interface Prefs { view: 'standard' | 'single'; full: boolean; hand: 'left' | 'right'; big: boolean; auto: boolean; by: 'program' | 'center' }
-export const PREFS: Prefs = { view: 'standard', full: true, hand: 'right', big: false, auto: false, by: 'program' };
-export function readPrefs(v: unknown): Prefs { const x = (v && typeof v === 'object' ? v : {}) as Row; return { view: x.view === 'single' ? 'single' : 'standard', full: x.full !== false, hand: x.hand === 'left' ? 'left' : 'right', big: x.big === true, auto: x.auto === true, by: x.by === 'center' ? 'center' : 'program' }; }
+export interface Prefs { view: 'standard' | 'single'; full: boolean; hand: 'left' | 'right'; big: boolean; auto: boolean; by: 'program' | 'center'; live: LivePrefs }
+export const PREFS: Prefs = { view: 'standard', full: true, hand: 'right', big: false, auto: false, by: 'program', live: LIVE };
+export function readPrefs(v: unknown): Prefs { const x = (v && typeof v === 'object' ? v : {}) as Row; return { view: x.view === 'single' ? 'single' : 'standard', full: x.full !== false, hand: x.hand === 'left' ? 'left' : 'right', big: x.big === true, auto: x.auto === true, by: x.by === 'center' ? 'center' : 'program', live: readLive(x.live) }; }
