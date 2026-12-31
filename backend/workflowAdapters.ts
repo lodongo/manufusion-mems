@@ -1333,6 +1333,61 @@ const hrActions: Adapter = {
     stage: async (env, id, d) => stage(`${str(d.status)}|${str(d.status) === 'done' ? str(d.doneAt) : str(d.returned) ? str(d.stamp) : str(d.due)}`, str(d.status) === 'done' ? 'Check the result and close the action' : 'Do the action and report the result', only(env, str(d.status) === 'done' ? str(d.assessorUid) : str(d.uid)), { link: `hr/HR12/person/${str(d.uid)}`, details: [{ label: 'Due', value: str(d.due) }] }),
 };
 
+// ----- Organization maturity -----
+
+/** People named for a step in the site set-up, or everyone with the right there; the site right is needed either way. */
+const maturityPeople = (env: Env, site: string, perms: string[], participants: Obj, roles: string[], never: string[] = []) => rule(env, async (p) => {
+    const named = roles.flatMap((r) => ids(participants[r]));
+    if (never.includes(p.uid) || (named.length && !named.includes(p.uid))) return false;
+    for (const perm of perms) if (!(await env.at(p, perm, site))) return false;
+    return true;
+});
+const maturityConfig = async (env: Env, id: string): Promise<Obj> => o((await getDoc(`${root(env.orgId)}/maturity_configurations/${id}`))?.data);
+const maturityRuns: Adapter = {
+    key: 'mat.assessment', module: 'Organization Maturity', label: 'Maturity assessment',
+    collection: (org) => `${root(org)}/maturity_assessments`, statuses: ['draft', 'submitted', 'reviewed'],
+    // The next assessment is created early; it becomes work a week before its date.
+    live: (d) => str(d.status) !== 'draft' || str(d.kind) === 'baseline' || str(d.scheduledDate) <= new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10),
+    // Saving one criterion is left to the sweep, so scoring stays fast.
+    routes: /^org\.maturity\.(configure|configure_update|resume|baseline\.verify|submit|review|finalize)$/,
+    link: 'maturity/assessments', linkLabel: 'Organization Maturity › Assessments',
+    ref: (id, d) => `${str(d.programName)} · ${str(d.siteName)}`, title: (id, d) => `${str(d.kind) === 'baseline' ? 'Baseline' : 'Assessment'}: ${str(d.programName)} at ${str(d.siteName)}`,
+    async stage(env, id, d) {
+        const site = str(d.siteId), who = o((await maturityConfig(env, str(d.configurationId))).participants), wrote = [...ids(d.contributors), str(d.submittedBy)];
+        const extra: Partial<Stage> = { link: `maturity/assessment/${id}`, owner: str(d.submittedBy) || str(d.createdBy), details: [{ label: 'Site', value: str(d.siteName) }, { label: 'Planned for', value: str(d.scheduledDate) }] };
+        const s = str(d.status);
+        if (s === 'draft') {
+            if (str(d.kind) === 'baseline') {
+                const total = (() => { try { return objs(JSON.parse(str(d.programJson)).criteria).length; } catch { return 0; } })();
+                const done = ids(d.contributors).length ? (await listDocs(`${root(env.orgId)}/maturity_assessments/${id}/results`)).length : 0;
+                if (total && done >= total) return stage('verify', 'Verify the baseline', maturityPeople(env, site, ['MAT.verify'], who, ['verifiers'], wrote), extra);
+                return stage('baseline', 'Complete the baseline', maturityPeople(env, site, ['MAT.respond'], who, ['assessees', 'assessors']), extra);
+            }
+            const returned = str(d.reviewNote);
+            return stage(returned ? `returned|${str(d.reviewedAt)}` : 'complete', returned ? 'Correct the returned assessment and submit it again' : 'Complete and submit the assessment', maturityPeople(env, site, ['MAT.respond', 'MAT.assess'], who, ['assessors']), returned ? { ...extra, details: [...extra.details!, { label: 'Reason', value: returned }] } : extra);
+        }
+        if (s === 'submitted' && d.moderationRequired !== false) return stage(`review|${str(d.submittedAt)}`, 'Review the submitted scores', maturityPeople(env, site, ['MAT.moderate'], who, ['moderators'], wrote), extra);
+        if (d.approvalRequired !== false) return stage(`approve|${str(d.submittedAt)}`, 'Approve the final assessment', maturityPeople(env, site, ['MAT.approve'], who, ['approvers'], [...wrote, str(d.reviewedBy)]), extra);
+        return stage(`finish|${str(d.submittedAt)}`, 'Save the final assessment', maturityPeople(env, site, ['MAT.assess'], who, ['assessors', 'champion']), extra);
+    },
+};
+const maturityActions: Adapter = {
+    key: 'mat.action', module: 'Organization Maturity', label: 'Improvement action',
+    collection: (org) => `${root(org)}/maturity_actions`, statuses: ['open', 'verification'],
+    routes: /^org\.maturity\.action\./,
+    link: 'maturity/actions', linkLabel: 'Organization Maturity › Improvement actions',
+    ref: (id, d) => str(d.criterionCode) || id, title: (id, d) => str(d.title).slice(0, 160),
+    async stage(env, id, d) {
+        const extra: Partial<Stage> = { link: `maturity/actions/${id}`, details: [{ label: 'Due', value: str(d.dueDate) }], owner: str(d.owner) || str(d.createdBy) };
+        if (str(d.status) === 'open') {
+            const back = str(d.verificationNote);
+            return stage(back ? `returned|${str(d.verifiedAt)}` : 'do', back ? 'Correct the returned action and submit it again' : 'Do the action and submit the evidence', only(env, str(d.owner)), back ? { ...extra, details: [...extra.details!, { label: 'Reason', value: back }] } : extra);
+        }
+        const who = o((await maturityConfig(env, str(d.configurationId))).participants);
+        return stage(`verify|${str(d.submittedAt)}`, 'Verify the evidence and close the action', maturityPeople(env, str(d.siteId), ['MAT.verify'], who, ['verifiers'], [str(d.owner), str(d.submittedBy)]), extra);
+    },
+};
+
 export const ADAPTERS: Adapter[] = [
     requirements, requirementAccounts, requirementMaterials, orders, requisitions, vendors, screenings, supplierAccess, conduct, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, serviceTerms, serviceJobs, serviceHours, renewals, invited, supplierEvaluations,
     apDoc('fin.ap_invoice', 'ap_invoices', 'Supplier invoice', 'FIN.ap.approve'),
@@ -1354,7 +1409,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, stockTransfers, productionOrders, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjWorkContracts, prjWorkDays, prjWorkOvertime, prjScopes, prjPhases, prjMilestones, prjMilestoneMoney, prjOrderFunds, prjSteps, prjProofs, prjGroups, prjPackages, prjRfps, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjWorkContracts, prjWorkDays, prjWorkOvertime, prjScopes, prjPhases, prjMilestones, prjMilestoneMoney, prjOrderFunds, prjSteps, prjProofs, prjGroups, prjPackages, prjRfps, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions, maturityRuns, maturityActions,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

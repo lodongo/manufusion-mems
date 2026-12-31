@@ -31,6 +31,8 @@ export interface Column<T> {
     render?: (row: T) => ReactNode;
     /** Hidden until the user adds it from the column manager. */
     hidden?: boolean;
+    /** A number that means nothing when added up (a score, a level): left out of the totals chosen by default. */
+    noTotal?: boolean;
     className?: string;
 }
 
@@ -433,7 +435,7 @@ export default function RichTable<T>({
 
     // Value columns (summed and averaged) and groups.
     const getValue = (key: string, r: T) => byKey.get(key)?.value(r);
-    const detected = useMemo(() => detectValueColumns(allColumns, rows as unknown[], (k, r) => byKey.get(k)?.value(r as T)), [allColumns, rows, byKey]);
+    const detected = useMemo(() => detectValueColumns(allColumns.filter((c) => !('noTotal' in c && c.noTotal)), rows as unknown[], (k, r) => byKey.get(k)?.value(r as T)), [allColumns, rows, byKey]);
     const valueKeys = useMemo(() => (view.valueCols ?? detected).filter((k) => byKey.has(k)), [view.valueCols, detected, byKey]);
     const groupBy = useMemo(() => (view.groupBy ?? []).filter((k) => byKey.has(k)).slice(0, MAX_GROUP_LEVELS), [view.groupBy, byKey]);
     const groups = useMemo(() => (groupBy.length ? buildGroups(filtered, groupBy, valueKeys, getValue) : []), [filtered, groupBy, valueKeys, byKey]); // eslint-disable-line react-hooks/exhaustive-deps

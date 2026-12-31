@@ -4,7 +4,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 
 // Maintenance, Production Planning / MRP, Manufacturing and Procurement screens use the MEMS standard form templates.
 const read=(p)=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-const SCOPE=/^(Mnt|mnt|Pln|Mfg)\w*\.tsx$|^(ProductionFoundation|ManufacturingResources|WorkRequests|WorkOrders)\.tsx$/;
+const SCOPE=/^(Mnt|mnt|Pln|Mfg)\w*\.tsx$|^(ProductionFoundation|ManufacturingResources|WorkRequests|WorkOrders|OrganizationMaturity|Maturity(?:Assessment|Setup|Actions)|maturityUi)\.tsx$/;
 // Procurement and MRP screens (requisitions, quotations, purchase orders, vendors, replenishment, forecasting).
 const PROCUREMENT=/^(AccountsPayable|BuyerGroups|CriticalityAnalysis|Forecasting|InventoryPendingPos|InventoryRequirements|MaterialsMaster|PoBudgetPilotPage|PoConsolidation|PoDeliveries|PoExtras|ProcurementCatalog|ProcurementDashboard|ProcurementPlaceholder|ProcurementRules|ProcurementSetup|PurchaseAgreements|SupplierEvaluation|srmVisuals|PurchaseOrders|PurchaseRequirements|Quotations|ReplenishmentRequests|RequirementInsights|StoresIssueVouchers|Vendors|materialCreateUi)\.tsx$/;
 const screens=readdirSync(new URL('../../src/org/',import.meta.url)).filter(f=>SCOPE.test(f)||PROCUREMENT.test(f)).map(f=>['src/org/'+f,read('src/org/'+f)]);
@@ -65,7 +65,7 @@ test('standard templates: themed, labelled, with hint and error, and one TextAre
 test('multi-part forms use the standard step navigation on phones',()=>{
     const nav=read('src/components/StepNav.tsx');
     assert.match(nav,/sm:hidden/);assert.match(nav,/label='Go to section'/);assert.match(nav,/hidden gap-2 sm:grid/);
-    for(const f of ['src/org/mntSourcing.tsx','src/org/MntTaskAssessment.tsx','src/org/MntWorkOrder.tsx'])
+    for(const f of ['src/org/mntSourcing.tsx','src/org/MntTaskAssessment.tsx','src/org/MntWorkOrder.tsx','src/org/MaturitySetup.tsx'])
         assert.match(read(f),/<StepNav\b/,f);
 });
 

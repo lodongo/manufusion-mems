@@ -1,0 +1,155 @@
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { ChevronRight, FileText, Paperclip, X } from 'lucide-react';
+import { Toggle } from '../admin/kit';
+import { appConfirm } from '../components/dialogs';
+import { useWorkspaceHeight } from '../components/useWorkspaceLayout';
+import { callBackend } from '../lib/backend';
+import { isHit, resolveRecord, type RecordCard } from '../lib/recordRefs';
+import { navigate } from '../lib/route';
+import { REF_FILL, REF_INK, scoreFill, scoreInk } from '../shared/score';
+
+// Shared pieces of the Organization Maturity screens: types, wording, status, score colours and evidence.
+
+export type Row = Record<string, any>;
+export type Link = { type: string; id: string };
+export type Attachment = { id: string; name: string };
+export type Program = { code: string; name: string; contentStatus: string; enabled: boolean; own?: boolean; criterionCount: number; themes: Row[]; stages: Row[] };
+export type Dashboard = { programs: Program[]; sites: Row[]; configurations: Row[]; assessments: Row[]; actions: Row[]; reports: Row[]; catalogVersion: string; catalogStatus: string; canConfigure: boolean; canAdopt: boolean; testMode: boolean };
+
+export const API = '/api/org/maturity/';
+export const post = <T,>(action: string, body: Row = {}) => callBackend<T>(API + action, body);
+export const go = (tab: string, id = '') => navigate('organization_home/maturity/' + tab + (id ? '/' + encodeURIComponent(id) : ''));
+export const panel = 'min-w-0 rounded-2xl border border-line bg-panel p-3 text-ink sm:p-4';
+export const FREQUENCIES: Array<[string, string]> = [['weekly', 'Weekly'], ['monthly', 'Monthly'], ['quarterly', 'Quarterly'], ['half_yearly', 'Half-yearly'], ['yearly', 'Yearly']];
+export const frequencyName = (key: string) => FREQUENCIES.find(([k]) => k === key)?.[1] ?? key;
+export const words = (value: unknown) => { const s = String(value ?? '').replaceAll('_', ' '); return s.charAt(0).toUpperCase() + s.slice(1); };
+export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+export const day = (value: unknown) => {
+    const s = String(value ?? '').slice(0, 10), at = new Date(s + 'T00:00:00Z');
+    return s && Number.isFinite(at.getTime()) ? at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : 'Not set';
+};
+export const percent = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 100) : 0);
+export const kindName = (kind: string) => (kind === 'baseline' ? 'Baseline' : 'Assessment');
+
+// ----- Status -----
+
+type Tone = 'brand' | 'muted' | 'danger' | 'warn';
+export const isLate = (date: unknown, open: boolean) => open && !!date && String(date).slice(0, 10) < today();
+/** One wording and tone for each step of an assessment, used by lists, tables and the assessment itself. */
+export function runState(run: Row): { label: string; tone: Tone } {
+    if (run.status === 'closed') return { label: 'Closed', tone: 'brand' };
+    if (run.status === 'reviewed' || (run.status === 'submitted' && run.moderationRequired === false)) return { label: run.approvalRequired === false ? 'Ready to finish' : 'Waiting for approval', tone: 'warn' };
+    if (run.status === 'submitted') return { label: 'In review', tone: 'warn' };
+    if (run.reviewNote) return { label: 'Returned', tone: 'danger' };
+    if (run.kind !== 'baseline' && String(run.scheduledDate) > today() && !(run.contributors ?? []).length) return { label: 'Scheduled', tone: 'muted' };
+    return { label: 'In progress', tone: 'muted' };
+}
+export const runLate = (run: Row) => run.kind !== 'baseline' && isLate(run.scheduledDate, run.status !== 'closed');
+export const actionState = (a: Row): { label: string; tone: Tone } => (a.status === 'closed' ? { label: 'Closed', tone: 'brand' } : a.status === 'verification' ? { label: 'To verify', tone: 'warn' } : a.verificationNote ? { label: 'Returned', tone: 'danger' } : { label: 'Open', tone: 'muted' });
+const PILL: Record<Tone, number | null> = { brand: 100, warn: 50, danger: 0, muted: null };
+/** Status label in the colours of the scores, mixed with the ink of the theme so that yellow stays readable on a light page. */
+export function Badge({ tone = 'muted', children }: { tone?: Tone; children: ReactNode }) {
+    const n = PILL[tone];
+    return <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${n === null ? 'bg-line text-soft' : ''}`} style={n === null ? undefined : { color: scoreInk(n), background: `color-mix(in oklab, ${scoreFill(n)} 16%, transparent)` }}>{children}</span>;
+}
+export function StatusBadge({ state, late }: { state: { label: string; tone: Tone }; late?: boolean }) {
+    return <span className='inline-flex flex-wrap items-center gap-1'><Badge tone={state.tone}>{state.label}</Badge>{late && <Badge tone='danger'>Overdue</Badge>}</span>;
+}
+
+// ----- Scores: red through yellow to green; blue is always a reference (target or last result) -----
+
+export const scoreText = (score: unknown) => (typeof score === 'number' ? `${Number(score.toFixed(2))}/5 · ${Math.round(score * 20)}%` : 'Not assessed');
+const position = (score: number) => Math.min(100, Math.max(0, score * 20));
+export function ScorePill({ score }: { score: unknown }) {
+    if (typeof score !== 'number') return <span className='text-muted'>Not assessed</span>;
+    return <span className='inline-flex items-center gap-1.5 whitespace-nowrap font-semibold tabular-nums' style={{ color: scoreInk(position(score)) }}><span aria-hidden className='h-2.5 w-2.5 rounded-full' style={{ background: scoreFill(position(score)) }} />{scoreText(score)}</span>;
+}
+export function ScoreBar({ label, note, score, reference, referenceLabel = 'Target', onClick }: { label: string; note?: string; score: number | null; reference?: number | null; referenceLabel?: string; onClick?: () => void }) {
+    const hasReference = typeof reference === 'number';
+    const body = <>
+        <span className='flex flex-wrap items-baseline justify-between gap-x-3'><span className='min-w-0 break-words text-sm font-medium text-ink'>{label}</span><span className='text-sm'><ScorePill score={score} /></span></span>
+        <span aria-hidden className='relative mt-1.5 block h-2.5 rounded-full bg-line'>
+            {score !== null && <span className='absolute inset-y-0 left-0 rounded-full' style={{ width: position(score) + '%', background: scoreFill(position(score)) }} />}
+            {hasReference && <span className='absolute -inset-y-1 w-1 -translate-x-1/2 rounded-full' style={{ left: position(reference) + '%', background: REF_FILL }} />}
+        </span>
+        {(note || hasReference) && <span className='mt-1.5 flex flex-wrap justify-between gap-x-3 text-xs text-muted'><span>{note}</span>{hasReference && <span style={{ color: REF_INK }}>{referenceLabel} {Number(reference.toFixed(2))}/5 · {Math.round(reference * 20)}%</span>}</span>}
+    </>;
+    return onClick ? <button type='button' onClick={onClick} className='block min-h-11 w-full rounded-lg p-2 text-left hover:bg-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'>{body}</button> : <div className='p-2'>{body}</div>;
+}
+
+// ----- Layout -----
+
+/** Page with the submodule header fixed on top; only the content under it scrolls. */
+export function Workspace({ header, children, flush }: { header: ReactNode; children: ReactNode; flush?: boolean }) {
+    const frame = useRef<HTMLDivElement>(null), height = useWorkspaceHeight(frame);
+    return <div ref={frame} style={height ? { height } : undefined} className='flex h-[calc(100dvh-7rem)] min-w-0 max-w-full flex-col text-ink'>
+        <div className='shrink-0'>{header}</div>
+        <div className={flush ? 'flex min-h-0 min-w-0 flex-1 flex-col gap-3' : 'min-h-0 min-w-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pb-3'}>{children}</div>
+    </div>;
+}
+export function Section({ title, note, right, children }: { title: string; note?: string; right?: ReactNode; children: ReactNode }) {
+    return <section className={panel + ' space-y-3'}><div className='flex flex-wrap items-center justify-between gap-2'><h2 className='text-sm font-semibold'>{title}</h2>{right}</div>{note && <p className='text-sm text-muted'>{note}</p>}{children}</section>;
+}
+export function EmptyState({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
+    return <div className='space-y-2 rounded-xl border border-dashed border-line p-5 text-center'><p className='text-sm font-semibold text-ink'>{title}</p><p className='text-sm text-muted'>{children}</p>{action && <div className='flex justify-center pt-1'>{action}</div>}</div>;
+}
+export function Facts({ items }: { items: Array<[string, ReactNode]> }) {
+    return <dl className='grid grid-cols-2 gap-x-4 gap-y-3'>{items.map(([label, value]) => <div key={label} className='min-w-0'><dt className='text-xs text-muted'>{label}</dt><dd className='mt-0.5 break-words text-sm text-ink'>{value}</dd></div>)}</dl>;
+}
+/** A list entry that opens on its own page. */
+export function OpenRow({ title, detail, right, onClick }: { title: string; detail: ReactNode; right?: ReactNode; onClick: () => void }) {
+    return <li><button type='button' onClick={onClick} className='flex min-h-14 w-full items-center gap-3 rounded-lg px-1 py-2.5 text-left hover:bg-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'><span className='min-w-0 flex-1'><span className='block break-words text-sm font-semibold text-ink'>{title}</span><span className='mt-0.5 block text-xs text-muted'>{detail}</span>{right && <span className='mt-1.5 block sm:hidden'>{right}</span>}</span>{right && <span className='hidden shrink-0 sm:block'>{right}</span>}<ChevronRight aria-hidden className='h-4 w-4 shrink-0 text-muted' /></button></li>;
+}
+
+// ----- Controls -----
+
+/** A yes/no setting: its name, what it does, and the standard switch. */
+export function SwitchRow({ label, hint, checked, onChange, disabled }: { label: string; hint?: string; checked: boolean; onChange: (value: boolean) => void; disabled?: boolean }) {
+    return <div className='flex min-h-14 items-center gap-3 rounded-xl border border-line bg-panel px-3 py-2'><div className='min-w-0 flex-1'><p className='text-sm text-ink'>{label}</p>{hint && <p className='mt-0.5 text-xs text-muted'>{hint}</p>}</div><Toggle label={label} checked={checked} onChange={onChange} disabled={disabled} /></div>;
+}
+/** File choice that looks and behaves like the other buttons, with keyboard focus. */
+export function FileButton({ label, accept, onFile, disabled }: { label: string; accept: string; onFile: (file: File) => void; disabled?: boolean }) {
+    const id = useId();
+    return <span className='inline-flex'>
+        <input id={id} type='file' accept={accept} disabled={disabled} className='peer sr-only' onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ''; if (file) onFile(file); }} />
+        <label htmlFor={id} className='flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line px-4 text-sm font-semibold text-soft peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-brand peer-disabled:pointer-events-none peer-disabled:opacity-50'><Paperclip aria-hidden className='h-4 w-4' />{label}</label>
+    </span>;
+}
+
+// ----- Evidence -----
+
+const DIRECT = ['WR', 'WO', 'PR', 'PRQ', 'PO', 'MO'];
+export const leave = async (unsaved: boolean) => !unsaved || appConfirm('You have changes that are not saved. Leave without saving them?');
+function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
+    return <button type='button' aria-label={label} title={label} onClick={onClick} className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'><X aria-hidden className='h-4 w-4' /></button>;
+}
+function EvidenceRecord({ type, id, unsaved, onRemove }: Link & { unsaved: boolean; onRemove?: () => void }) {
+    const [card, setCard] = useState<RecordCard | null>(null);
+    useEffect(() => { let live = true; void resolveRecord(type, id).then((c) => { if (live) setCard(c); }); return () => { live = false; }; }, [type, id]);
+    const hit = card && isHit(card) ? card : null;
+    const open = async () => { if (hit && await leave(unsaved)) navigate('organization_home/' + hit.link + (DIRECT.includes(type) ? '/' + encodeURIComponent(hit.id) : '')); };
+    return <li className='flex items-center rounded-xl border border-line bg-page'>
+        {hit ? <button type='button' onClick={() => void open()} className='flex min-h-12 min-w-0 flex-1 items-center gap-3 px-3 py-2 text-left'><span className='flex h-8 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-xs font-bold text-brand'>{type}</span><span className='min-w-0 flex-1'><span className='block truncate text-sm font-semibold text-ink'>{hit.ref}</span><span className='block truncate text-xs text-muted'>{hit.title || hit.label}</span></span><ChevronRight aria-hidden className='h-4 w-4 shrink-0 text-muted' /></button>
+            : <p className='min-h-12 min-w-0 flex-1 px-3 py-3 text-sm text-muted'>{card ? `${type} ${id}: ${'hidden' in card && card.hidden ? 'not available to you' : 'not found'}` : 'Loading linked record…'}</p>}
+        {onRemove && <RemoveButton label={`Remove ${hit?.ref ?? id}`} onClick={onRemove} />}
+    </li>;
+}
+/** Linked records and attached files, the same everywhere evidence is shown. */
+export function EvidenceList({ links = [], attachments = [], unsaved = false, onError, onRemoveLink, onRemoveFile }: { links?: Link[]; attachments?: Attachment[]; unsaved?: boolean; onError: (message: string) => void; onRemoveLink?: (link: Link) => void; onRemoveFile?: (file: Attachment) => void }) {
+    if (!links.length && !attachments.length) return null;
+    const openFile = async (id: string) => { try { const r = await post<{ url: string }>('attachment/open', { id }); window.open(r.url, '_blank', 'noopener,noreferrer'); } catch (e) { onError(e instanceof Error ? e.message : String(e)); } };
+    return <ul className='space-y-2'>
+        {links.map((l) => <EvidenceRecord key={l.type + l.id} type={l.type} id={l.id} unsaved={unsaved} onRemove={onRemoveLink && (() => onRemoveLink(l))} />)}
+        {attachments.map((a) => <li key={a.id} className='flex items-center rounded-xl border border-line bg-page'><button type='button' onClick={() => void openFile(a.id)} className='flex min-h-12 min-w-0 flex-1 items-center gap-3 px-3 py-2 text-left text-sm text-ink'><FileText aria-hidden className='h-5 w-5 shrink-0 text-brand' /><span className='min-w-0 flex-1 break-words'>{a.name}</span></button>{onRemoveFile && <RemoveButton label={`Remove ${a.name}`} onClick={() => onRemoveFile(a)} />}</li>)}
+    </ul>;
+}
+export const hasEvidence = (r: Row) => !!(String(r.explanation ?? '').trim() || String(r.interview ?? '').trim() || (r.attachments ?? []).length || (r.links ?? []).length);
+/** A saved answer, read only: the level or the reason it does not apply, the notes and the evidence. */
+export function ResultView({ result, onError, unsaved }: { result: Row; onError: (message: string) => void; unsaved?: boolean }) {
+    const notes = ([['Reason it does not apply', result.naReason], ['Observation', result.explanation], ['Interview', result.interview], ['Finding', result.finding], ['Changed by the moderator', result.moderationReason]] as Array<[string, string]>).filter(([, v]) => v);
+    return <div className='space-y-3'>
+        <p className='text-sm font-semibold'>{result.status === 'na' ? 'Not applicable' : <>Level {result.score} of 5</>}</p>
+        {notes.map(([label, value]) => <div key={label}><p className='text-xs text-muted'>{label}</p><p className='mt-0.5 whitespace-pre-wrap break-words text-sm text-ink'>{value}</p></div>)}
+        <EvidenceList links={result.links} attachments={result.attachments} unsaved={unsaved} onError={onError} />
+    </div>;
+}

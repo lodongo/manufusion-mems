@@ -1,129 +1,184 @@
-import {useEffect,useMemo,useState} from 'react';
-import {Activity,BarChart3,ClipboardCheck,ClipboardList,Layers,Settings,Target} from 'lucide-react';
-import {callBackend} from '../lib/backend';
-import {navigate} from '../lib/route';
-import {downloadBlob} from '../lib/xlsx';
-import {Alert,Field,TextArea} from '../components/ui';
+import { useMemo, useState } from 'react';
+import { Activity, BarChart3, ClipboardList, Download, Layers, Play, Plus, Settings, Target } from 'lucide-react';
+import { Button, Spinner, useLoad } from '../admin/kit';
+import { DashboardMetric } from '../components/DashboardUI';
+import RichTable, { type Column } from '../components/RichTable';
+import Sheet from '../components/Sheet';
 import SubmoduleHeader from '../components/SubmoduleHeader';
-import {RecordPicker} from '../components/RecordRefs';
-import {isHit,resolveRecord,type RecordCard,type RecordHit} from '../lib/recordRefs';
-import {useLoad} from '../admin/kit';
+import { Screen, messageOf, useConfirm } from '../components/screen';
+import { Alert, SearchField } from '../components/ui';
+import { downloadBlob } from '../lib/xlsx';
+import { REF_FILL, badShare, scoreFill, scoreInk } from '../shared/score';
+import { ActionPage, ActionTable } from './MaturityActions';
+import MaturityAssessment from './MaturityAssessment';
+import MaturitySetup from './MaturitySetup';
+import { Badge, EmptyState, FileButton, Facts, OpenRow, ScoreBar, ScorePill, Section, StatusBadge, Workspace, day, frequencyName, go, isLate, kindName, percent, post, runLate, runState, words, type Dashboard, type Program, type Row } from './maturityUi';
 
-type Row=Record<string,any>;
-type Program={code:string;name:string;contentStatus:string;enabled:boolean;own?:boolean;criterionCount:number;themes:Row[];stages:Row[]};
-type Dashboard={programs:Program[];sites:Row[];configurations:Row[];assessments:Row[];actions:Row[];reports:Row[];catalogVersion:string;catalogStatus:string;canConfigure:boolean;canAdopt:boolean;testMode:boolean};
-type Assessment={run:Row;configuration:Row;program:Program&{criteria:Row[]};results:Row[];previous:Row[];snapshots:Row[];score:Row;permissions:Row;testMode:boolean};
-const api='/api/org/maturity/';
-const box='rounded-2xl border border-line bg-panel p-4 text-ink';
-const button='min-h-11 rounded-xl border border-line bg-panel px-3 py-2 text-sm font-semibold text-ink disabled:opacity-50';
-const primary='min-h-11 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-onbrand disabled:opacity-50';
-const select='min-h-11 w-full rounded-xl border border-line bg-panel px-3 py-2 text-sm text-ink';
-const errorText=(e:unknown)=>e instanceof Error?e.message:String(e);
-const title=(v:unknown)=>String(v||'').replaceAll('_',' ');
-const go=(tab:string,id='')=>navigate('organization_home/maturity/'+tab+(id?'/'+encodeURIComponent(id):''));
-const today=()=>{const d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`;};
-const nav=[{key:'dashboard',label:'Dashboard',Icon:Activity},{key:'programs',label:'Programs',Icon:Layers},{key:'assessments',label:'Assessments',Icon:ClipboardList},{key:'actions',label:'Improvement actions',Icon:Target},{key:'reports',label:'Reports',Icon:BarChart3},{key:'setup',label:'Setup',Icon:Settings}];
-const emptyDraft=()=>({status:'assessed',score:3,explanation:'',interview:'',finding:'',naReason:'',attachmentIds:[] as string[],attachments:[] as Row[],links:[] as Array<{type:string;id:string}>});
+// Organization Maturity: dashboard, programs, assessments, improvement actions, reports and site set-up.
+// Every entry opens on its own page; lists of records use the standard rich table.
 
-function EvidenceRecord({type,id}:{type:string;id:string}){
- const [card,setCard]=useState<RecordCard|null>(null);
- useEffect(()=>{let active=true;void resolveRecord(type,id).then(c=>{if(active)setCard(c)});return()=>{active=false}},[type,id]);
- if(!card)return <p className='text-xs text-muted'>Loading linked record…</p>;
- if(!isHit(card))return <p className='rounded-xl border border-line p-3 text-xs text-muted'>{type} {id} · {card.hidden?'not available to you':'not found'}</p>;
- const direct=['WR','WO','PR','PRQ','PO','MO'].includes(type);
- return <button type='button' className='min-h-11 w-full rounded-xl border border-line bg-page p-3 text-left text-sm' onClick={()=>navigate('organization_home/'+card.link+(direct?'/'+encodeURIComponent(card.id):''))}><strong>{card.ref}</strong><span className='block text-xs text-muted'>{card.label} · {card.title}{direct?'':' · Open workspace'}</span></button>;
+const NAV = [
+    { key: 'dashboard', label: 'Dashboard', Icon: Activity }, { key: 'programs', label: 'Programs', Icon: Layers }, { key: 'assessments', label: 'Assessments', Icon: ClipboardList },
+    { key: 'actions', label: 'Improvement actions', Icon: Target }, { key: 'reports', label: 'Reports', Icon: BarChart3 }, { key: 'setup', label: 'Site set-up', Icon: Settings },
+];
+const TABLE = 'min-h-0 flex-1';
+type Page = { data: Dashboard; reload: () => void };
+
+export default function OrganizationMaturity({ tab = 'dashboard', selected = '', uid }: { tab?: string; selected?: string; uid: string }) {
+    const { data, error, loading, reload } = useLoad(() => post<Dashboard>('dashboard'), []);
+    if (tab === 'assessment' && selected) return <MaturityAssessment key={selected} id={selected} uid={uid} onBack={() => { reload(); go('assessments'); }} />;
+    if (loading && !data) return <Spinner />;
+    if (error || !data) return <Alert tone='error'>{error || 'The maturity programs could not be loaded.'}</Alert>;
+    if (tab === 'configuration' && selected) {
+        const existing = data.configurations.find((c) => c.id === selected);
+        if (!data.canConfigure || (selected !== 'new' && !existing)) return <Alert tone='error'>This site set-up was not found or is outside your access.</Alert>;
+        return <MaturitySetup key={selected} data={data} existing={existing} onSaved={(runId) => { reload(); if (runId) go('assessment', runId); else go('setup'); }} />;
+    }
+    if (tab === 'programs' && selected) {
+        const program = data.programs.find((p) => p.code === selected);
+        return program ? <ProgramPage data={data} reload={reload} program={program} /> : <Alert tone='error'>Program not found.</Alert>;
+    }
+    if (tab === 'actions' && selected) {
+        const action = data.actions.find((a) => a.id === selected);
+        return action ? <ActionPage key={selected} data={data} action={action} uid={uid} reload={reload} /> : <Alert tone='error'>This improvement action was not found or is outside your access.</Alert>;
+    }
+    const items = NAV.filter((n) => n.key !== 'setup' || data.canConfigure), page = items.find((n) => n.key === tab) ?? items[0], table = ['assessments', 'actions', 'reports', 'setup'].includes(page.key);
+    return <Workspace flush={table} header={<SubmoduleHeader title={page.key === 'dashboard' ? 'Organization Maturity' : page.label} Icon={page.Icon} contextKey='MAT' current={page.key} items={items} onSelect={(key) => go(key)} />}>
+        {data.testMode && <p className='rounded-xl border-2 border-blue-500 bg-panel p-3 text-sm'>Test mode is on. Overrides of roles and independence are audited.</p>}
+        {page.key === 'dashboard' && <Overview data={data} />}
+        {page.key === 'programs' && <Programs data={data} reload={reload} />}
+        {page.key === 'assessments' && <RichTable id='mat.assessments' columns={ASSESSMENTS} rows={data.assessments} rowKey={(a) => a.id} mobileRecordFields={['program', 'site', 'status', 'date', 'score']} onRowClick={(a) => go('assessment', a.id)} fileName='maturity-assessments' height={TABLE} empty='No assessments yet. Set up a program at a site to create its baseline.' />}
+        {page.key === 'actions' && <ActionTable rows={data.actions} />}
+        {page.key === 'reports' && <Reports data={data} />}
+        {page.key === 'setup' && <Setups data={data} reload={reload} />}
+    </Workspace>;
 }
 
-export default function OrganizationMaturity({tab='dashboard',selected='',uid}:{tab?:string;selected?:string;uid:string}){
- const {data,error,loading,reload}=useLoad(()=>callBackend<Dashboard>(api+'dashboard'),[]),[problem,setProblem]=useState(''),[busy,setBusy]=useState('');
- async function call(action:string,body:Row,notice?:()=>void){setBusy(action);setProblem('');try{await callBackend(api+action,body);reload();notice?.();}catch(e){setProblem(errorText(e));}finally{setBusy('')}}
- const page=tab==='configuration'?'configuration':nav.some(n=>n.key===tab)?tab:'dashboard';
- if(tab==='assessment'&&selected)return <AssessmentWorkspace id={selected} uid={uid} onBack={()=>{reload();go('assessments')}}/>;
- if(loading&&!data)return <p className='text-sm text-muted'>Loading maturity programs…</p>;
- if(error||!data)return <Alert tone='error'>{error||'The maturity catalog is not available.'}</Alert>;
- const enabled=data.programs.filter(p=>p.enabled),active=data.assessments.filter(a=>a.status!=='closed'),open=data.actions.filter(a=>a.status!=='closed');
- return <div className='min-w-0 space-y-3'>
-  <SubmoduleHeader title='Organization Maturity' Icon={ClipboardCheck} contextKey='MAT' current={page==='configuration'?'setup':page} items={nav.filter(n=>n.key!=='setup'||data.canConfigure)} onSelect={key=>go(key)}/>
-  {problem&&<Alert tone='error'>{problem}</Alert>}
-  {data.testMode&&<p className='rounded-xl border-2 border-blue-500 bg-panel p-3 text-sm'>Test mode is active for the organization super admin. Role and independence overrides are audited.</p>}
-  {data.catalogStatus==='starter'&&<p className='rounded-xl border border-line bg-page p-3 text-sm text-soft'>The agreed programs and themes are installed with limited starter criteria. Scores cover those starter criteria only; the assessment library is not yet complete.</p>}
-  {page==='dashboard'&&<><div className='grid grid-cols-2 gap-2 lg:grid-cols-4'>{[[enabled.length,'Enabled programs'],[data.configurations.length,'Site configurations'],[active.length,'Open assessments'],[open.length,'Open actions']].map(([n,label])=><div key={String(label)} className={box}><p className='text-xs text-muted'>{label}</p><p className='text-2xl font-semibold'>{n}</p></div>)}</div><div className={box}><h2 className='font-semibold'>Continue your assessments</h2>{!active.length&&<p className='mt-2 text-sm text-muted'>Enable a program and configure a site to start its baseline.</p>}<ul className='divide-y divide-line'>{active.slice(0,8).map(a=><li key={a.id}><button className='min-h-14 w-full py-2 text-left' onClick={()=>go('assessment',a.id)}><strong>{a.programName}</strong><span className='block text-xs text-muted'>{a.siteName} · {a.kind==='baseline'?'Baseline':'Assessment'} · {title(a.status)}</span></button></li>)}</ul></div></>}
-  {page==='programs'&&<><ProgramLibrary canAdopt={data.canAdopt} reload={reload}/><div className='grid gap-2 md:grid-cols-2'>{data.programs.map(p=><section key={p.code} className={box}><div className='flex items-start justify-between gap-2'><div><h2 className='font-semibold'>{p.name}</h2><p className='text-xs text-muted'>{p.code} · {p.themes.length} themes · {p.criterionCount} criteria · {title(p.contentStatus)}</p></div><span className='text-xs font-semibold text-soft'>{p.enabled?'Enabled':'Disabled'}</span></div><details className='mt-2 text-sm'><summary className='min-h-11 cursor-pointer py-2'>Themes and stages</summary><p className='text-muted'>{p.stages.map(s=>s.name).join(' → ')}</p><ul className='mt-2 list-inside list-disc space-y-1'>{p.themes.map(t=><li key={t.code}>{t.name}</li>)}</ul></details><div className='mt-2 flex flex-wrap gap-2'><ProgramDownload program={p}/>{data.canAdopt&&<button type='button' className={button} disabled={!!busy} onClick={()=>void call('adopt',{programCode:p.code,enabled:!p.enabled})}>{p.enabled?'Disable program':'Enable program'}</button>}</div></section>)}</div></>}
-  {page==='assessments'&&<section className={box}><h2 className='font-semibold'>Assessments and baselines</h2><ul className='divide-y divide-line'>{data.assessments.map(a=><li key={a.id}><button className='min-h-14 w-full py-3 text-left' onClick={()=>go('assessment',a.id)}><strong>{a.programName}</strong><span className='block text-xs text-muted'>{a.siteName} · {a.kind==='baseline'?'Baseline':'Assessment'} · {a.scheduledDate} · {title(a.status)}{a.score?.score!=null?` · ${a.score.score}/5`:''}</span></button></li>)}</ul>{!data.assessments.length&&<p className='mt-2 text-sm text-muted'>No assessments yet.</p>}</section>}
-  {page==='setup'&&data.canConfigure&&<><Setup data={data} onCreated={id=>{reload();go('assessment',id)}}/><section className={box}><h2 className='font-semibold'>Site configurations</h2><ul className='divide-y divide-line'>{data.configurations.map(c=><li key={c.id} className='space-y-2 py-3'><p className='font-medium'>{c.programName} · {c.siteName}</p><p className='text-xs text-muted'>{title(c.frequency)} · target {c.target}/5 · {c.enabled?'Enabled':'Disabled'}</p><div className='flex flex-wrap gap-2'>{c.activeRunId&&<button className={button} onClick={()=>go('assessment',c.activeRunId)}>Open assessment</button>}{!c.activeRunId&&c.enabled&&<button className={button} disabled={!!busy} onClick={()=>void call('resume',{id:c.id},()=>go('assessments'))}>Resume assessments</button>}<button className={button} onClick={()=>go('configuration',c.id)}>Edit setup</button></div></li>)}</ul></section></>}
-  {tab==='configuration'&&selected&&(data.configurations.some(c=>c.id===selected)?<Setup data={data} existing={data.configurations.find(c=>c.id===selected)} onCreated={()=>{reload();go('setup')}}/>:<Alert tone='error'>Site configuration not found or outside your access.</Alert>)}
-  {page==='reports'&&<section className={box}><h2 className='font-semibold'>Maturity by organization level</h2><p className='text-xs text-muted'>Equal weight per eligible site. Coverage and overdue assessments are shown beside the score.</p><ul className='divide-y divide-line'>{data.reports.map(r=><li key={r.programCode+'|'+r.nodeId} className='py-3 text-sm'><strong>{data.programs.find(p=>p.code===r.programCode)?.name||r.programCode} · {r.name}</strong><span className='block text-muted'>{title(r.level)} · {r.notComparable?'Different program versions; scores cannot be combined':r.score==null?'Not assessed':`${r.score}/5 · ${r.index}%`} · {r.assessed}/{r.siteCount} sites assessed{r.stale?` · ${r.stale} overdue`:''}</span></li>)}</ul>{!data.reports.length&&<p className='mt-2 text-sm text-muted'>Enable and configure sites to see results.</p>}</section>}
-  {page==='actions'&&<ActionList data={data} uid={uid} reload={reload}/>}
- </div>;
+// ----- Dashboard -----
+
+function Overview({ data }: { data: Dashboard }) {
+    const enabled = data.programs.filter((p) => p.enabled).length, scored = data.configurations.filter((c) => typeof c.latestScore?.score === 'number');
+    const open = data.assessments.filter((a) => a.status !== 'closed'), late = open.filter(runLate).length;
+    const closed = data.actions.filter((a) => a.status === 'closed').length, overdue = data.actions.filter((a) => isLate(a.dueDate, a.status !== 'closed')).length;
+    const onTarget = scored.filter((c) => c.latestScore.score >= Number(c.target)).length;
+    const share = (label: string, part: number, whole: number, text: string, to: string, quality: number | null) => <DashboardMetric label={label} value={whole ? `${percent(part, whole)}%` : 'None yet'} description={`${part} of ${whole} ${text}`} accent={quality === null || !whole ? REF_FILL : scoreFill(quality)} valueColor={quality === null || !whole ? undefined : scoreInk(quality)} onClick={() => go(to)} />;
+    const waiting = [...open].sort((a, b) => Number(runLate(b)) - Number(runLate(a)) || String(a.scheduledDate).localeCompare(String(b.scheduledDate)));
+    const due = data.actions.filter((a) => a.status !== 'closed').sort((a, b) => String(a.dueDate).localeCompare(String(b.dueDate)));
+    return <>
+        <div className='grid grid-cols-2 gap-2 lg:grid-cols-5'>
+            {share('Sites on target', onTarget, scored.length, 'scored set-ups', 'reports', percent(onTarget, scored.length))}
+            {share('Set-ups with a score', scored.length, data.configurations.length, 'site set-ups', data.canConfigure ? 'setup' : 'reports', percent(scored.length, data.configurations.length))}
+            {share('Overdue assessments', late, open.length, 'open', 'assessments', badShare(late, open.length))}
+            {share('Actions closed', closed, data.actions.length, `actions${overdue ? `, ${overdue} overdue` : ''}`, 'actions', percent(closed, data.actions.length))}
+            {share('Programs enabled', enabled, data.programs.length, 'programs', 'programs', null)}
+        </div>
+        <div className='grid items-start gap-3 lg:grid-cols-2'>
+            <Section title='Open assessments' right={open.length > 6 ? <Button variant='secondary' onClick={() => go('assessments')}>See all {open.length}</Button> : undefined}>
+                {waiting.length ? <ul className='divide-y divide-line'>{waiting.slice(0, 6).map((a) => <OpenRow key={a.id} title={a.programName} detail={`${a.siteName} · ${kindName(a.kind)} · ${day(a.scheduledDate)}`} right={<StatusBadge state={runState(a)} late={runLate(a)} />} onClick={() => go('assessment', a.id)} />)}</ul>
+                    : <EmptyState title='Nothing is open' action={data.canConfigure ? <Button onClick={() => go(enabled ? 'configuration' : 'programs', enabled ? 'new' : '')}>{enabled ? 'Set up a site' : 'Enable a program'}</Button> : undefined}>Assessments start once a program is enabled and set up at a site.</EmptyState>}
+            </Section>
+            <Section title='Latest score by program and site' note='Blue marks the target of each site.'>
+                {scored.length ? <div className='divide-y divide-line'>{[...scored].sort((a, b) => a.latestScore.score - b.latestScore.score).slice(0, 8).map((c) => <ScoreBar key={c.id} label={`${c.programName}, ${c.siteName}`} score={c.latestScore.score} reference={Number(c.target) || null} onClick={c.latestRunId ? () => go('assessment', c.latestRunId) : undefined} />)}</div>
+                    : <EmptyState title='No scores yet'>A site shows its first score when its baseline is verified.</EmptyState>}
+            </Section>
+            {due.length > 0 && <Section title='Open improvement actions' right={due.length > 5 ? <Button variant='secondary' onClick={() => go('actions')}>See all {due.length}</Button> : undefined}><ul className='divide-y divide-line'>{due.slice(0, 5).map((a) => <OpenRow key={a.id} title={a.title} detail={`${a.ownerName || 'Owner'} · due ${day(a.dueDate)}`} right={isLate(a.dueDate, true) ? <Badge tone='danger'>Overdue</Badge> : a.status === 'verification' ? <Badge tone='warn'>To verify</Badge> : undefined} onClick={() => go('actions', a.id)} />)}</ul></Section>}
+        </div>
+        {data.catalogStatus === 'starter' && <p className='text-xs text-muted'>The programs have starter criteria only. Scores cover those criteria, not the full programs.</p>}
+    </>;
 }
 
-function ProgramDownload({program}:{program:Program}){
- const [error,setError]=useState('');
- async function download(){setError('');try{const r=await callBackend<{json:string}>(api+'program/export',{programCode:program.code});downloadBlob(new Blob([r.json],{type:'application/json'}),program.code+'.json')}catch(e){setError(errorText(e))}}
- return <div><button type='button' className={button} onClick={()=>void download()}>Download program</button>{error&&<p className='text-xs text-warn'>{error}</p>}</div>;
+// ----- Programs -----
+
+function Programs({ data, reload }: Page) {
+    const [query, setQuery] = useState(''), [adding, setAdding] = useState(false), q = query.trim().toLowerCase();
+    const shown = data.programs.filter((p) => !q || `${p.name} ${p.code} ${p.themes.map((t) => t.name).join(' ')}`.toLowerCase().includes(q)).sort((a, b) => Number(b.enabled) - Number(a.enabled));
+    return <>
+        <div className='sticky top-0 z-10 flex gap-2 bg-page pb-1'><SearchField label='Search programs and themes' className='flex-1' value={query} onChange={(e) => setQuery(e.target.value)} />{data.canAdopt && <Button className='h-12' onClick={() => setAdding(true)}><Plus aria-hidden className='h-4 w-4' />Add</Button>}</div>
+        {shown.length ? <ul className='grid gap-2 md:grid-cols-2 xl:grid-cols-3'>{shown.map((p) => <li key={p.code}><button type='button' onClick={() => go('programs', p.code)} className='flex h-full min-h-20 w-full flex-col gap-1.5 rounded-2xl border border-line bg-panel p-4 text-left hover:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'><span className='flex w-full items-start justify-between gap-2'><span className='min-w-0 break-words text-sm font-semibold text-ink'>{p.name}</span><Badge tone={p.enabled ? 'brand' : 'muted'}>{p.enabled ? 'Enabled' : 'Off'}</Badge></span><span className='text-xs text-muted'>{p.themes.length} themes · {p.criterionCount} {p.criterionCount === 1 ? 'criterion' : 'criteria'}{p.own ? ' · Own program' : ''}</span></button></li>)}</ul> : <EmptyState title='No program found'>Try another name or theme.</EmptyState>}
+        {adding && <AddProgram onClose={() => setAdding(false)} onSaved={() => { setAdding(false); reload(); }} />}
+    </>;
+}
+async function download(program: Program) { const r = await post<{ json: string }>('program/export', { programCode: program.code }); downloadBlob(new Blob([r.json], { type: 'application/json' }), program.code + '.json'); }
+function ProgramPage({ data, reload, program }: Page & { program: Program }) {
+    const [problem, setProblem] = useState(''), [busy, setBusy] = useState(false), confirm = useConfirm();
+    const sites = data.configurations.filter((c) => c.programCode === program.code);
+    const toggle = () => confirm.ask({ title: `${program.enabled ? 'Turn off' : 'Enable'} ${program.name}?`, message: program.enabled ? 'No further assessments are created for it at any site. Existing results stay.' : 'It can then be set up at each site.', confirmLabel: program.enabled ? 'Turn off' : 'Enable', tone: program.enabled ? 'danger' : 'primary' }, async () => { await post('adopt', { programCode: program.code, enabled: !program.enabled }); reload(); });
+    const save = async () => { setBusy(true); setProblem(''); try { await download(program); } catch (e) { setProblem(messageOf(e)); } finally { setBusy(false); } };
+    return <Screen title={program.name} subtitle={program.code} onBack={() => go('programs')} actions={data.canAdopt ? <Button variant={program.enabled ? 'danger' : 'primary'} onClick={toggle}>{program.enabled ? 'Turn off' : 'Enable'}</Button> : undefined}>
+        {problem && <Alert tone='error'>{problem}</Alert>}
+        <Section title='About' right={<Badge tone={program.enabled ? 'brand' : 'muted'}>{program.enabled ? 'Enabled' : 'Off'}</Badge>}><Facts items={[['Content', words(program.contentStatus)], ['Criteria', program.criterionCount], ['Stages', program.stages.map((s) => s.name).join(' › ')], ['Set up at', `${sites.length} of ${data.sites.length} sites · ${percent(sites.length, data.sites.length)}%`]]} /><Button variant='secondary' busy={busy} onClick={() => void save()}><Download aria-hidden className='h-4 w-4' />Download program</Button></Section>
+        {sites.length > 0 && <Section title='Sites' note='Blue marks the target.'><div className='divide-y divide-line'>{sites.map((c) => <ScoreBar key={c.id} label={c.siteName} score={typeof c.latestScore?.score === 'number' ? c.latestScore.score : null} reference={Number(c.target) || null} onClick={c.activeRunId || c.latestRunId ? () => go('assessment', c.activeRunId || c.latestRunId) : undefined} />)}</div></Section>}
+        <Section title={`Themes (${program.themes.length})`}><ol className='divide-y divide-line'>{program.themes.map((t, i) => <li key={t.code} className='flex gap-3 py-2.5 text-sm'><span className='w-6 shrink-0 text-right tabular-nums text-muted'>{i + 1}</span><span className='min-w-0 break-words'>{t.name}</span></li>)}</ol></Section>
+        {confirm.sheet}
+    </Screen>;
+}
+function AddProgram({ onClose, onSaved }: { onClose: () => void; onSaved: () => void }) {
+    const [json, setJson] = useState(''), [preview, setPreview] = useState<Row | null>(null), [error, setError] = useState(''), [busy, setBusy] = useState(false);
+    async function choose(file: File) {
+        setError(''); setJson(''); setPreview(null);
+        try {
+            if (file.size > 750_000) throw new Error('Choose a program file under 750 KB.');
+            const raw = await file.text(); let parsed: Row;
+            try { parsed = JSON.parse(raw); } catch { throw new Error('This file is not a MEMS program file.'); }
+            const program = parsed?.programs?.[0]; if (!program || parsed.programs.length !== 1) throw new Error('Choose a file with one program.');
+            if (!String(program.code).startsWith('MAT-OWN-')) throw new Error('Change the program code so that it starts with MAT-OWN-.');
+            setJson(raw); setPreview({ name: program.name, code: program.code, themes: program.themes?.length ?? 0, criteria: program.criteria?.length ?? 0 });
+        } catch (e) { setError(messageOf(e)); }
+    }
+    async function save() { setBusy(true); setError(''); try { await post('program/save', { json }); onSaved(); } catch (e) { setError(messageOf(e)); setBusy(false); } }
+    return <Sheet title='Add your own program' onClose={onClose} footer={<><Button variant='secondary' className='flex-1' disabled={busy} onClick={onClose}>Cancel</Button><Button className='flex-1' busy={busy} disabled={!preview} onClick={() => void save()}>Save program</Button></>}>
+        {error && <Alert tone='error'>{error}</Alert>}
+        <ol className='list-decimal space-y-2 pl-5 text-sm text-soft'><li>Open a program and download it.</li><li>Edit the file. For a new program, start its code with MAT-OWN-.</li><li>Choose the file here and save.</li></ol>
+        <p className='text-sm text-muted'>It is added for your organization only. The MEMS program stays as it is.</p>
+        <FileButton label='Choose a file' accept='.json,application/json' disabled={busy} onFile={(f) => void choose(f)} />
+        {preview && <Facts items={[['Program', preview.name], ['Code', preview.code], ['Themes', preview.themes], ['Criteria', preview.criteria]]} />}
+    </Sheet>;
 }
 
-function ProgramLibrary({canAdopt,reload}:{canAdopt:boolean;reload:()=>void}){
- const [json,setJson]=useState(''),[preview,setPreview]=useState<Row|null>(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
- async function choose(file:File|undefined){setError('');setNotice('');setJson('');setPreview(null);if(!file)return;try{if(file.size>750_000)throw new Error('Choose a program under 750 KB.');const raw=await file.text(),parsed=JSON.parse(raw),program=parsed?.programs?.[0];if(!program||parsed.programs.length!==1)throw new Error('Choose a file containing one program.');setJson(raw);setPreview({name:program.name,code:program.code,themes:program.themes?.length??0,criteria:program.criteria?.length??0});}catch(e){setError(errorText(e))}}
- async function save(){setBusy(true);setError('');setNotice('');try{await callBackend(api+'program/save',{json});setJson('');setPreview(null);setNotice('Organization program saved. Enable it when ready.');reload();}catch(e){setError(errorText(e))}finally{setBusy(false)}}
- if(!canAdopt)return null;
- return <details className={box}><summary className='min-h-11 cursor-pointer py-2 font-semibold'>Create or adapt an organization program</summary><p className='text-sm text-muted'>Download a program below, edit its JSON, and upload one program. For a new organization copy, change its program code to start with MAT-OWN-. This changes only your organization; the master stays unchanged. Download your latest copy before editing it again.</p><input type='file' accept='.json,application/json' className='my-2 block max-w-full text-sm' onChange={e=>void choose(e.target.files?.[0])}/>{error&&<Alert tone='error'>{error}</Alert>}{notice&&<p role='status' className='text-sm text-brand'>{notice}</p>}{preview&&<div className='space-y-2 rounded-xl bg-page p-3 text-sm'><p><strong>{preview.name}</strong> · {preview.code} · {preview.themes} themes · {preview.criteria} criteria</p><button type='button' className={primary} disabled={busy} onClick={()=>void save()}>{busy?'Saving…':'Save organization program'}</button></div>}</details>;
-}
+// ----- Lists -----
 
-const roles:[string,string][]=[['administrators','Maturity administrator'],['leadership','Leadership'],['champion','Program champion'],['assessees','Assessees'],['assessors','Assessors'],['moderators','Moderators'],['verifiers','Verifiers'],['approvers','Approvers']];
-function Setup({data,existing,onCreated}:{data:Dashboard;existing?:Row;onCreated:(id:string)=>void}){
- const [site,setSite]=useState(existing?.siteId??''),[program,setProgram]=useState(existing?.programCode??''),[frequency,setFrequency]=useState(existing?.pendingSchedule?.frequency??existing?.frequency??'monthly'),[anchor,setAnchor]=useState(existing?.pendingSchedule?.anchorDate??existing?.anchorDate??today()),[target,setTarget]=useState(String(existing?.target??3)),[areas,setAreas]=useState<string[]>(existing?.areaIds??[]),[participants,setParticipants]=useState<Row>(existing?.participants??{}),[moderation,setModeration]=useState(existing?.moderationRequired!==false),[approval,setApproval]=useState(existing?.approvalRequired!==false),[enabled,setEnabled]=useState(existing?.enabled!==false),[useLatest,setUseLatest]=useState(false),[options,setOptions]=useState<{users:Row[];areas:Row[]}>({users:[],areas:[]}),[issue,setIssue]=useState(''),[busy,setBusy]=useState(false);
- useEffect(()=>{let live=true;if(site)callBackend<{users:Row[];areas:Row[]}>(api+'options',{siteId:site}).then(x=>{if(live)setOptions(x)}).catch(e=>{if(live)setIssue(errorText(e))});return()=>{live=false}},[site]);
- async function save(e:React.FormEvent){e.preventDefault();setBusy(true);setIssue('');try{const body=existing?{id:existing.id,revision:existing.revision,participants,areaIds:areas,enabled,frequency,anchorDate:anchor,target:Number(target),useLatest,moderationRequired:moderation,approvalRequired:approval}:{siteId:site,programCode:program,frequency,anchorDate:anchor,target:Number(target),areaIds:areas,participants,moderationRequired:moderation,approvalRequired:approval};const r=await callBackend<{runId?:string}>(api+(existing?'configure-update':'configure'),body);onCreated(r.runId||'');}catch(e){setIssue(errorText(e))}finally{setBusy(false)}}
- return <form onSubmit={e=>void save(e)} className={box+' space-y-3'}><h2 className='font-semibold'>{existing?'Edit site setup':'Configure a site assessment'}</h2><p className='text-xs text-muted'>The baseline is created without evidence. Named participants also need the appropriate security permissions; leave a role unassigned to allow authorized people at the site.</p>{issue&&<Alert tone='error'>{issue}</Alert>}
-  <label className='block text-sm'>Program<select required className={select} value={program} disabled={!!existing} onChange={e=>setProgram(e.target.value)}><option value=''>Choose an enabled program</option>{data.programs.filter(p=>p.enabled).map(p=><option value={p.code} key={p.code}>{p.name}</option>)}</select></label>
-  <label className='block text-sm'>Site<select required className={select} value={site} disabled={!!existing} onChange={e=>{setSite(e.target.value);setAreas([])}}><option value=''>Choose a site</option>{data.sites.filter(s=>s.canConfigure).map(s=><option value={s.id} key={s.id}>{s.path}</option>)}</select></label>
-  {<div className='grid gap-2 sm:grid-cols-3'><label className='text-sm'>Frequency<select className={select} value={frequency} onChange={e=>setFrequency(e.target.value)}>{[['weekly','Weekly'],['monthly','Monthly'],['quarterly','Quarterly'],['half_yearly','Half-yearly'],['yearly','Yearly']].map(([k,v])=><option value={k} key={k}>{v}</option>)}</select></label><Field label={existing?'First date after schedule change':'First assessment date'} type='date' required value={anchor} onChange={e=>setAnchor(e.target.value)}/><Field label='Target out of 5' type='number' min='1' max='5' step='.1' required value={target} onChange={e=>setTarget(e.target.value)}/></div>}
-  {existing&&<p className='text-xs text-muted'>Changes to frequency or date apply to the next assessment. The current assessment keeps its existing schedule.</p>}
-  {existing&&<label className='flex min-h-11 items-center gap-2 text-sm'><input type='checkbox' checked={useLatest} onChange={e=>setUseLatest(e.target.checked)}/> Use the current program content for the next assessment</label>}
-  {!!options.areas.length&&<fieldset><legend className='text-sm font-semibold'>Applicable departments or areas</legend><div className='grid gap-1 sm:grid-cols-2'>{options.areas.map(a=><label key={a.id} className='flex min-h-11 items-center gap-2 text-sm'><input type='checkbox' checked={areas.includes(a.id)} onChange={e=>setAreas(old=>e.target.checked?[...old,a.id]:old.filter(x=>x!==a.id))}/>{a.name}</label>)}</div></fieldset>}
-  <details><summary className='min-h-11 cursor-pointer py-2 text-sm font-semibold'>Participants and review</summary><div className='grid gap-2 sm:grid-cols-2'>{roles.map(([key,label])=><div key={key} className='space-y-1 text-sm'><label className='block'>{label}<select className={select} value='' onChange={e=>{const id=e.target.value;if(id)setParticipants((p:Row)=>({...p,[key]:[...new Set([...(p[key]??[]),id])]}))}}><option value=''>Add a participant</option>{options.users.filter(u=>!(participants[key]??[]).includes(u.id)).map(u=><option key={u.id} value={u.id}>{u.name}</option>)}</select></label><div className='flex flex-wrap gap-1'>{(participants[key]??[]).map((id:string)=><button type='button' key={id} className='min-h-11 rounded-lg border border-line px-2 text-xs' onClick={()=>setParticipants((p:Row)=>({...p,[key]:(p[key]??[]).filter((x:string)=>x!==id)}))}>{options.users.find(u=>u.id===id)?.name??id} · Remove</button>)}</div>{!(participants[key]??[]).length&&<p className='text-xs text-muted'>Any authorized person</p>}</div>)}</div><label className='flex min-h-11 items-center gap-2 text-sm'><input type='checkbox' checked={moderation} onChange={e=>setModeration(e.target.checked)}/> Require moderation</label><label className='flex min-h-11 items-center gap-2 text-sm'><input type='checkbox' checked={approval} onChange={e=>setApproval(e.target.checked)}/> Require approval</label>{existing&&<label className='flex min-h-11 items-center gap-2 text-sm'><input type='checkbox' checked={enabled} onChange={e=>setEnabled(e.target.checked)}/> Enabled at this site</label>}</details>
-  <div className='flex gap-2'><button className={primary} disabled={busy||!site||!program}>{busy?'Saving…':existing?'Save setup':'Create baseline'}</button>{existing&&<button type='button' className={button} onClick={()=>go('setup')}>Cancel</button>}</div>
- </form>;
+const scoreOf = (s: unknown) => (typeof s === 'number' ? s : null);
+const ASSESSMENTS: Array<Column<Row>> = [
+    { key: 'program', label: 'Program', value: (a) => a.programName },
+    { key: 'site', label: 'Site', value: (a) => a.siteName },
+    { key: 'type', label: 'Type', value: (a) => kindName(a.kind) },
+    { key: 'status', label: 'Status', value: (a) => runState(a).label + (runLate(a) ? ', overdue' : ''), render: (a) => <StatusBadge state={runState(a)} late={runLate(a)} /> },
+    { key: 'date', label: 'Planned for', type: 'date', value: (a) => a.scheduledDate, render: (a) => day(a.scheduledDate) },
+    { key: 'score', label: 'Score (of 5)', type: 'number', noTotal: true, value: (a) => scoreOf(a.score?.score), render: (a) => <ScorePill score={a.score?.score} /> },
+    { key: 'index', label: 'Score %', type: 'number', noTotal: true, value: (a) => scoreOf(a.score?.index), hidden: true },
+    { key: 'target', label: 'Target (of 5)', type: 'number', noTotal: true, value: (a) => scoreOf(a.target) },
+    { key: 'closed', label: 'Closed', type: 'date', value: (a) => String(a.closedAt || a.verifiedAt || '').slice(0, 10), render: (a) => (a.closedAt || a.verifiedAt ? day(a.closedAt || a.verifiedAt) : ''), hidden: true },
+];
+function Reports({ data }: { data: Dashboard }) {
+    const columns = useMemo<Array<Column<Row>>>(() => [
+        { key: 'program', label: 'Program', value: (r) => data.programs.find((p) => p.code === r.programCode)?.name ?? r.programCode },
+        { key: 'unit', label: 'Organization unit', value: (r) => r.name },
+        { key: 'level', label: 'Level', value: (r) => words(r.level) },
+        { key: 'score', label: 'Score (of 5)', type: 'number', noTotal: true, value: (r) => scoreOf(r.score), render: (r) => (r.notComparable ? <span className='text-muted'>Versions differ</span> : <ScorePill score={r.score} />) },
+        { key: 'index', label: 'Score %', type: 'number', noTotal: true, value: (r) => scoreOf(r.index), hidden: true },
+        { key: 'coverage', label: 'Sites assessed %', type: 'number', noTotal: true, value: (r) => percent(r.assessed, r.siteCount), render: (r) => `${r.assessed} of ${r.siteCount} · ${percent(r.assessed, r.siteCount)}%` },
+        { key: 'overdue', label: 'Overdue sites', type: 'number', value: (r) => r.stale, render: (r) => (r.stale ? <Badge tone='danger'>{`${r.stale} · ${percent(r.stale, r.siteCount)}%`}</Badge> : '0') },
+    ], [data.programs]);
+    return <><p className='shrink-0 text-xs text-muted'>Each site counts equally in the score of the units above it. Scores from different program versions are not combined.</p><RichTable id='mat.reports' columns={columns} rows={data.reports} rowKey={(r) => r.programCode + '|' + r.nodeId} mobileRecordFields={['program', 'unit', 'score', 'coverage', 'overdue']} fileName='maturity-by-organization' height={TABLE} empty='No results yet. Enable a program and set it up at a site.' /></>;
 }
-
-function AssessmentWorkspace({id,uid,onBack}:{id:string;uid:string;onBack:()=>void}){
- const {data,error,loading,reload}=useLoad(()=>callBackend<Assessment>(api+'assessment',{id}),[id]);
- const [selected,setSelected]=useState(''),[theme,setTheme]=useState(''),[stage,setStage]=useState(''),[drafts,setDrafts]=useState<Record<string,ReturnType<typeof emptyDraft>>>({}),[issue,setIssue]=useState(''),[busy,setBusy]=useState(''),[picker,setPicker]=useState(false),[reviewNote,setReviewNote]=useState(''),[moderationReason,setModerationReason]=useState(''),[moderationScore,setModerationScore]=useState('3'),[snapshot,setSnapshot]=useState<Row|null>(null),[actionTitle,setActionTitle]=useState(''),[owner,setOwner]=useState(uid),[due,setDue]=useState(today()),[users,setUsers]=useState<Row[]>([]);
- useEffect(()=>{if(data?.permissions.actions)callBackend<{users:Row[]}>(api+'directory',{siteId:data.run.siteId}).then(x=>setUsers(x.users)).catch(()=>undefined)},[data?.run.siteId,data?.permissions.actions]);
- const criteria=useMemo(()=>data?.program.criteria.filter(c=>(!theme||c.themeCode===theme)&&(!stage||c.stage===stage))??[],[data,theme,stage]);
- useEffect(()=>{if(!selected||!criteria.some(c=>c.code===selected))setSelected(criteria[0]?.code??'')},[criteria,selected]);
- const unsaved=Object.keys(drafts).length>0;
- useEffect(()=>{if(!unsaved)return;const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue='';};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)},[unsaved]);
- if(loading&&!data)return <p className='text-sm text-muted'>Loading assessment…</p>;if(error||!data)return <Alert tone='error'>{error||'Assessment not found.'}</Alert>;
- const run=data.run,c=data.program.criteria.find(x=>x.code===selected),saved=data.results.find(x=>x.criterionCode===selected),previous=data.previous.find(x=>x.criterionCode===selected),editable=run.status==='draft'&&data.permissions.respond;
- const original=()=>saved?{...emptyDraft(),...saved,attachmentIds:(saved.attachments??[]).map((x:Row)=>x.id),attachments:saved.attachments??[],links:saved.links??[]}:emptyDraft();
- const draft=drafts[selected]??original();
- function edit(p:Partial<ReturnType<typeof emptyDraft>>){setDrafts(old=>({...old,[selected]:{...(old[selected]??original()),...p}}))}
- async function execute(action:string,body:Row,done?:()=>void){setBusy(action);setIssue('');try{await callBackend(api+action,body);reload();done?.();}catch(e){setIssue(errorText(e))}finally{setBusy('')}}
- async function save(){await execute('result',{id,criterionCode:selected,...draft},()=>setDrafts(old=>{const x={...old};delete x[selected];return x}))}
- async function upload(file:File|undefined){if(!file)return;if(file.size>8_000_000){setIssue('Choose a PDF, JPEG or PNG under 8 MB.');return;}setBusy('attachment');setIssue('');try{const content=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]||'');reader.onerror=()=>reject(new Error('Could not read file.'));reader.readAsDataURL(file)});const result=await callBackend<{id:string;name:string}>(api+'attachment/upload',{id,name:file.name,mime:file.type,content});edit({attachmentIds:[...draft.attachmentIds,result.id],attachments:[...draft.attachments,result]});}catch(e){setIssue(errorText(e))}finally{setBusy('')}}
- return <div className='min-w-0 space-y-3'><button className={button} onClick={()=>{if(!unsaved||window.confirm('Discard unsaved criterion changes?'))onBack()}}>Back to assessments</button><section className={box}><h1 className='text-lg font-semibold'>{run.programName} · {run.siteName}</h1><p className='text-sm text-muted'>{run.kind==='baseline'?'Baseline — evidence is not required':'Evidence-backed assessment'} · {title(run.status)} · {data.score.completed}/{data.score.total} criteria · {data.score.score==null?'No score':`${data.score.score}/5`}</p>{data.program.contentStatus==='starter'&&<p className='mt-2 text-xs text-muted'>Starter criteria only; this score does not cover the full program.</p>}{data.testMode&&<p className='mt-2 text-sm text-brand'>Test mode: authorized super-admin overrides are audited.</p>}{unsaved&&<p className='mt-2 text-sm text-warn'>Save your changed criteria before submitting or verifying.</p>}</section>{issue&&<Alert tone='error'>{issue}</Alert>}
- <div className='grid gap-2 sm:grid-cols-2'><label className='text-sm'>Theme<select className={select} value={theme} onChange={e=>{setTheme(e.target.value);setSelected('')}}><option value=''>All themes</option>{data.program.themes.map(t=><option value={t.code} key={t.code}>{t.name}</option>)}</select></label><label className='text-sm'>Stage<select className={select} value={stage} onChange={e=>{setStage(e.target.value);setSelected('')}}><option value=''>All stages</option>{data.program.stages.map(s=><option value={s.code} key={s.code}>{s.name}</option>)}</select></label></div>
- <div className='grid gap-3 lg:grid-cols-[minmax(14rem,20rem)_1fr]'><section className={box}><h2 className='font-semibold'>Criteria</h2><ul className='max-h-[28rem] divide-y divide-line overflow-y-auto'>{criteria.map(x=><li key={x.code}><button className={'min-h-11 w-full py-2 text-left text-sm '+(selected===x.code?'font-semibold text-brand':'text-ink')} onClick={()=>setSelected(x.code)}>{x.title}<span className='block text-xs font-normal text-muted'>{data.results.find(r=>r.criterionCode===x.code)?.status??'Not assessed'}{drafts[x.code]?' · unsaved':''}</span></button></li>)}</ul>{!criteria.length&&<p className='text-sm text-muted'>There are no starter criteria for this theme and stage yet.</p>}</section>
- {c&&<section className={box+' min-w-0 space-y-3'}><div><p className='text-xs text-muted'>{c.code} · {data.program.themes.find(t=>t.code===c.themeCode)?.name} · {title(c.stage)}</p><h2 className='font-semibold'>{c.title}</h2><p className='mt-1 text-sm'>{c.question}</p></div><details><summary className='min-h-11 cursor-pointer py-2 text-sm font-semibold'>Guidance and five levels</summary><p className='text-sm text-muted'>{c.guidance}</p><ol className='mt-2 space-y-2'>{c.levels.map((l:Row)=><li key={l.level} className='text-sm'><strong>{l.level}.</strong> {l.description}</li>)}</ol><p className='mt-2 text-xs text-muted'>Examples: {c.evidenceExamples}</p>{c.visualGuidance&&<p className='mt-2 text-xs text-muted'>Visual guidance: {c.visualGuidance}</p>}{!!c.references?.length&&<p className='mt-2 text-xs text-muted'>References: {c.references.map((r:unknown)=>typeof r==='string'?r:JSON.stringify(r)).join(' · ')}</p>}</details>
- {previous&&<div className='space-y-2 rounded-xl bg-page p-3 text-sm'><p>Previous result: {previous.status==='na'?'Not applicable':`Level ${previous.score}`}.</p><details><summary className='min-h-11 cursor-pointer py-2 font-semibold'>View previous evidence and findings</summary>{previous.naReason&&<p>Reason: {previous.naReason}</p>}{previous.explanation&&<p>Observation: {previous.explanation}</p>}{previous.interview&&<p>Interview: {previous.interview}</p>}{previous.finding&&<p>Finding: {previous.finding}</p>}{(previous.links??[]).map((l:Row)=><EvidenceRecord key={l.type+l.id} type={l.type} id={l.id}/>)}{(previous.attachments??[]).map((a:Row)=><button type='button' key={a.id} className='block min-h-11 text-brand' onClick={()=>void callBackend<{url:string}>(api+'attachment/open',{id:a.id}).then(x=>window.open(x.url,'_blank','noopener,noreferrer')).catch(e=>setIssue(errorText(e)))}>{a.name}</button>)}</details>{editable&&<><p className='text-xs text-muted'>Review and confirm that carried-forward information and evidence still apply to this period.</p><button type='button' className='min-h-11 font-semibold text-brand' onClick={()=>edit(previous.status==='na'?{status:'na',naReason:previous.naReason??''}:{status:'assessed',score:previous.score,explanation:previous.explanation??'',interview:previous.interview??'',finding:previous.finding??'',attachments:previous.attachments??[],attachmentIds:(previous.attachments??[]).map((a:Row)=>a.id),links:previous.links??[]})}>Use previous result and evidence</button></>}</div>}
- {run.status==='submitted'&&data.permissions.moderate?<div className='space-y-2'><p className='text-sm'>Current result: {saved?.status==='na'?'Not applicable':saved?.score??'Not assessed'}</p>{saved?.naReason&&<p className='text-sm'>Not applicable: {saved.naReason}</p>}{saved?.explanation&&<p className='text-sm'>Observation: {saved.explanation}</p>}{saved?.interview&&<p className='text-sm'>Interview: {saved.interview}</p>}{saved?.finding&&<p className='text-sm'>Finding: {saved.finding}</p>}{(saved?.links??[]).map((l:Row)=><EvidenceRecord key={l.type+l.id} type={l.type} id={l.id}/>)}{(saved?.attachments??[]).map((a:Row)=><button type='button' key={a.id} className='block min-h-11 text-sm text-brand' onClick={()=>void callBackend<{url:string}>(api+'attachment/open',{id:a.id}).then(x=>window.open(x.url,'_blank','noopener,noreferrer')).catch(e=>setIssue(errorText(e)))}>{a.name}</button>)}{saved?.status==='assessed'&&<><label className='block text-sm'>Moderated level<select className={select} value={moderationScore} onChange={e=>setModerationScore(e.target.value)}>{[1,2,3,4,5].map(n=><option key={n}>{n}</option>)}</select></label><TextArea label='Reason for moderation' value={moderationReason} onChange={e=>setModerationReason(e.target.value)}/><button type='button' className={button} disabled={!!busy||!moderationReason.trim()} onClick={()=>void execute('moderate-result',{id,criterionCode:c.code,score:Number(moderationScore),reason:moderationReason},()=>setModerationReason(''))}>Save moderated level</button></>}</div>:<>
- <div className='flex flex-wrap gap-2'>{[1,2,3,4,5].map(n=><button type='button' key={n} disabled={!editable} aria-pressed={draft.status==='assessed'&&draft.score===n} className={button+(draft.status==='assessed'&&draft.score===n?' border-brand bg-brand/10 text-brand':'')} onClick={()=>edit({status:'assessed',score:n})}>{n}</button>)}<button type='button' disabled={!editable} aria-pressed={draft.status==='na'} className={button+(draft.status==='na'?' border-brand text-brand':'')} onClick={()=>edit({status:'na'})}>N/A</button></div>
- {draft.status==='na'&&<TextArea label='Reason not applicable' disabled={!editable} value={draft.naReason} onChange={e=>edit({naReason:e.target.value})}/>}
- {run.kind!=='baseline'&&draft.status==='assessed'&&<><TextArea label='Explanation or observation' disabled={!editable} value={draft.explanation} onChange={e=>edit({explanation:e.target.value})}/><TextArea label='Interview evidence' hint='Who was interviewed and what did they explain?' disabled={!editable} value={draft.interview} onChange={e=>edit({interview:e.target.value})}/><TextArea label='Finding or improvement opportunity' disabled={!editable} value={draft.finding} onChange={e=>edit({finding:e.target.value})}/><div className='flex flex-wrap gap-2'><button type='button' className={button} disabled={!editable} onClick={()=>setPicker(true)}>Link a MEMS record</button><label className={button+' cursor-pointer'}>Attach PDF or photo<input type='file' accept='application/pdf,image/jpeg,image/png' className='sr-only' disabled={!editable||!!busy} onChange={e=>void upload(e.target.files?.[0])}/></label></div><div className='space-y-2'>{draft.links.map(l=><div key={l.type+l.id}><EvidenceRecord type={l.type} id={l.id}/>{editable&&<button type='button' className='min-h-11 text-xs text-brand' onClick={()=>edit({links:draft.links.filter(x=>x.type!==l.type||x.id!==l.id)})}>Remove link</button>}</div>)}</div><ul>{draft.attachments.map(a=><li key={a.id} className='flex flex-wrap items-center gap-2 text-sm'><button type='button' className='min-h-11 text-brand' onClick={()=>void callBackend<{url:string}>(api+'attachment/open',{id:a.id}).then(x=>window.open(x.url,'_blank','noopener,noreferrer')).catch(e=>setIssue(errorText(e)))}>{a.name}</button>{editable&&<button type='button' className='text-xs text-muted' onClick={()=>edit({attachmentIds:draft.attachmentIds.filter(x=>x!==a.id),attachments:draft.attachments.filter(x=>x.id!==a.id)})}>Remove</button>}</li>)}</ul></>}
- {editable&&<button type='button' className={primary} disabled={!!busy||!drafts[selected]} onClick={()=>void save()}>{busy==='result'?'Saving…':'Save result'}</button>}</>}
- {data.permissions.actions&&<details><summary className='min-h-11 cursor-pointer py-2 text-sm font-semibold'>Create improvement action</summary><div className='space-y-2'><Field label='Action' value={actionTitle} onChange={e=>setActionTitle(e.target.value)}/><label className='block text-sm'>Owner<select className={select} value={owner} onChange={e=>setOwner(e.target.value)}><option value={uid}>Me</option>{users.filter(u=>u.id!==uid).map(u=><option value={u.id} key={u.id}>{u.name}</option>)}</select></label><Field label='Due date' type='date' value={due} onChange={e=>setDue(e.target.value)}/><button type='button' className={button} disabled={!!busy||!actionTitle.trim()} onClick={()=>void execute('action/create',{id,criterionCode:c.code,title:actionTitle,owner,dueDate:due},()=>setActionTitle(''))}>Create action</button></div></details>}
- </section>}</div>
- <section className={box+' space-y-2'}><h2 className='font-semibold'>Assessment workflow</h2>{run.kind==='baseline'&&run.status==='draft'&&data.permissions.verify&&<button className={primary} disabled={!!busy||unsaved} onClick={()=>void execute('baseline/verify',{id},onBack)}>Verify baseline and create assessment</button>}{run.kind==='assessment'&&run.status==='draft'&&data.permissions.assess&&<button className={primary} disabled={!!busy||unsaved} onClick={()=>void execute('submit',{id})}>Snapshot and submit for review</button>}{run.status==='submitted'&&data.permissions.moderate&&<><TextArea label='Review note' value={reviewNote} onChange={e=>setReviewNote(e.target.value)}/><div className='flex flex-wrap gap-2'><button className={button} disabled={!!busy} onClick={()=>void execute('review',{id,decision:'approve',note:reviewNote})}>Complete review</button><button className={button} disabled={!!busy||!reviewNote.trim()} onClick={()=>void execute('review',{id,decision:'return',note:reviewNote})}>Return for changes</button></div></>}{(run.status==='reviewed'||(run.status==='submitted'&&!run.moderationRequired))&&(data.permissions.approve||(!run.approvalRequired&&data.permissions.assess))&&<button className={primary} disabled={!!busy} onClick={()=>void execute('finalize',{id},onBack)}>Save final assessment and create next</button>}
- {data.snapshots.length>0&&<details><summary className='min-h-11 cursor-pointer py-2 text-sm font-semibold'>Assessment snapshots</summary><div className='flex flex-wrap gap-2'>{data.snapshots.map(s=><button key={s.id} className={button} onClick={()=>void callBackend<Row>(api+'snapshot',{id,snapshotId:s.id}).then(setSnapshot).catch(e=>setIssue(errorText(e)))}>{title(s.kind)} · {String(s.at).slice(0,10)}</button>)}</div>{snapshot&&<div className='mt-2 space-y-2 text-sm'><p>Snapshot score: {snapshot.score.score??'—'}/5 · {snapshot.score.completed}/{snapshot.score.total} criteria.</p><ul className='divide-y divide-line'>{snapshot.results.map((r:Row)=><li key={r.criterionCode} className='space-y-1 py-2'><strong>{snapshot.program.criteria.find((c:Row)=>c.code===r.criterionCode)?.title??r.criterionCode}</strong><p>{r.status==='na'?'Not applicable: '+r.naReason:'Level '+r.score}</p>{r.explanation&&<p>{r.explanation}</p>}{r.interview&&<p>Interview: {r.interview}</p>}{r.finding&&<p>Finding: {r.finding}</p>}{(r.links??[]).map((l:Row)=><EvidenceRecord key={l.type+l.id} type={l.type} id={l.id}/>)}{(r.attachments??[]).map((a:Row)=><button type='button' key={a.id} className='block min-h-11 text-brand' onClick={()=>void callBackend<{url:string}>(api+'attachment/open',{id:a.id}).then(x=>window.open(x.url,'_blank','noopener,noreferrer')).catch(e=>setIssue(errorText(e)))}>{a.name}</button>)}</li>)}</ul></div>}</details>}</section>
- {picker&&<RecordPicker onClose={()=>setPicker(false)} onPick={(hit:RecordHit)=>{if(!draft.links.some(x=>x.type===hit.type&&x.id===hit.id))edit({links:[...draft.links,{type:hit.type,id:hit.id}]});setPicker(false)}}/>}
- </div>;
-}
-
-function ActionList({data,uid,reload}:{data:Dashboard;uid:string;reload:()=>void}){
- const [id,setId]=useState(''),[proof,setProof]=useState(''),[note,setNote]=useState(''),[problem,setProblem]=useState(''),[busy,setBusy]=useState(false),[picker,setPicker]=useState(false),[links,setLinks]=useState<Array<{type:string;id:string}>>([]);const current=data.actions.find(a=>a.id===id);
- async function act(action:string,body:Row){setBusy(true);setProblem('');try{await callBackend(api+action,body);setProof('');setNote('');setLinks([]);reload();}catch(e){setProblem(errorText(e))}finally{setBusy(false)}}
- return <section className={box+' space-y-3'}><h2 className='font-semibold'>Improvement actions</h2>{problem&&<Alert tone='error'>{problem}</Alert>}<ul className='divide-y divide-line'>{data.actions.map(a=><li key={a.id}><button className='min-h-14 w-full py-2 text-left' onClick={()=>{setId(a.id);setLinks([]);setProof('')}}><strong>{a.title}</strong><span className='block text-xs text-muted'>{title(a.status)} · due {a.dueDate} · {a.criterionCode}</span></button></li>)}</ul>{!data.actions.length&&<p className='text-sm text-muted'>No improvement actions yet.</p>}{current&&<div className='space-y-2 rounded-xl border border-line bg-page p-3'><strong>{current.title}</strong>{current.status==='open'&&(current.owner===uid||current.canManage)&&<><TextArea label='Completion evidence' value={proof} onChange={e=>setProof(e.target.value)}/><button type='button' className={button} onClick={()=>setPicker(true)}>Link a MEMS record</button>{links.map(l=><div key={l.type+l.id}><EvidenceRecord type={l.type} id={l.id}/><button type='button' className='min-h-11 text-xs text-brand' onClick={()=>setLinks(links.filter(x=>x.type!==l.type||x.id!==l.id))}>Remove link</button></div>)}<button className={button} disabled={busy||(!proof.trim()&&!links.length)} onClick={()=>void act('action/submit',{id:current.id,proof,links})}>Submit for verification</button></>}{current.status==='verification'&&current.canVerify&&<><p className='text-sm'>{current.proof}</p>{(current.links??[]).map((l:Row)=><EvidenceRecord key={l.type+l.id} type={l.type} id={l.id}/>)}<TextArea label='Verification note' value={note} onChange={e=>setNote(e.target.value)}/><div className='flex flex-wrap gap-2'><button className={button} disabled={busy} onClick={()=>void act('action/verify',{id:current.id,decision:'approve',note})}>Verify and close</button><button className={button} disabled={busy||!note.trim()} onClick={()=>void act('action/verify',{id:current.id,decision:'return',note})}>Return action</button></div></>}</div>}{picker&&<RecordPicker onClose={()=>setPicker(false)} onPick={(hit:RecordHit)=>{if(!links.some(x=>x.type===hit.type&&x.id===hit.id))setLinks([...links,{type:hit.type,id:hit.id}]);setPicker(false)}}/>}</section>;
+function Setups({ data, reload }: Page) {
+    const confirm = useConfirm();
+    const columns: Array<Column<Row>> = [
+        { key: 'program', label: 'Program', value: (c) => c.programName },
+        { key: 'site', label: 'Site', value: (c) => c.siteName },
+        { key: 'state', label: 'State', value: (c) => (!c.enabled ? 'Off' : c.activeRunId ? 'Assessment open' : 'Paused'), render: (c) => (!c.enabled ? <Badge>Off</Badge> : c.activeRunId ? <Badge tone='brand'>Assessment open</Badge> : <Badge tone='warn'>Paused</Badge>) },
+        { key: 'frequency', label: 'Frequency', value: (c) => frequencyName(c.frequency) },
+        { key: 'score', label: 'Latest score (of 5)', type: 'number', noTotal: true, value: (c) => scoreOf(c.latestScore?.score), render: (c) => <ScorePill score={c.latestScore?.score} /> },
+        { key: 'target', label: 'Target (of 5)', type: 'number', noTotal: true, value: (c) => scoreOf(c.target) },
+        { key: 'moderation', label: 'Moderation', value: (c) => (c.moderationRequired === false ? 'Not required' : 'Required'), hidden: true },
+        { key: 'approval', label: 'Approval', value: (c) => (c.approvalRequired === false ? 'Not required' : 'Required'), hidden: true },
+        { key: 'next', label: 'Next step', value: (c) => (c.activeRunId ? 'Open assessment' : c.enabled ? 'Resume' : ''), render: (c) => (c.activeRunId ? <Button variant='secondary' onClick={(e) => { e.stopPropagation(); go('assessment', c.activeRunId); }}>Open assessment</Button> : c.enabled ? <Button variant='secondary' onClick={(e) => { e.stopPropagation(); confirm.ask({ title: 'Resume assessments?', message: `${c.programName} at ${c.siteName}. The next assessment is created now.`, confirmLabel: 'Resume' }, async () => { const r = await post<{ id: string }>('resume', { id: c.id }); reload(); go('assessment', r.id); }); }}><Play aria-hidden className='h-4 w-4' />Resume</Button> : null) },
+    ];
+    const enabled = data.programs.some((p) => p.enabled);
+    return <>
+        {!enabled && <Alert tone='info'>Enable a program first. You can then set it up at a site.</Alert>}
+        <RichTable id='mat.setups' columns={columns} rows={data.configurations} rowKey={(c) => c.id} mobileRecordFields={['program', 'site', 'state', 'score', 'next']} onRowClick={(c) => go('configuration', c.id)} fileName='maturity-site-setups' height={TABLE} empty='No site is set up yet.'
+            actions={<Button onClick={() => go(enabled ? 'configuration' : 'programs', enabled ? 'new' : '')}><Plus aria-hidden className='h-4 w-4' />{enabled ? 'Set up a site' : 'Programs'}</Button>} />
+        {confirm.sheet}
+    </>;
 }
