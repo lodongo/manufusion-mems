@@ -131,6 +131,7 @@ interface DetailFull extends Omit<Row, 'attachments'> {
     history: Array<{ at: string; byName: string; action: string; note: string; from: string; to: string }>;
     approverTitle: string;
     returnReason: string;
+    fundsWarning?: string;
     maintenance?: { woCode: string; taskId: string; description: string; quantity: number; supplierCategory: string; preferredVendor: { id: string; name: string } | null; supplierOnboarding: boolean; executionDate: string; planningGroup: string; raisedBy: string; attachments: Array<{ kind: string; url: string }> } | null;
     currency: string;
     scope?: SavedScope | null;
@@ -1393,6 +1394,7 @@ function Detail({ id }: { id: string }) {
             {problem && <Alert tone='error'>{problem}</Alert>}
             {data.status !== 'draft' && <PurchaseStrip step={1} refId={data.id} />}
             {data.status === 'returned_user' && data.returnReason && <Alert tone='warn'>Returned: {data.returnReason}</Alert>}
+            {data.fundsWarning && <Alert tone='warn'>Money at the last check: {data.fundsWarning}</Alert>}
             {data.glResolutionRequired && <Alert tone='warn'>GL assignment deferred under development override. Return to the requester to choose an approved GL account before procurement acknowledgement. No financial posting is permitted without valid GL assignment.</Alert>}
             {['approved', 'acknowledged', 'converted'].includes(data.status) && <BudgetLine id={data.id} />}
             {data.storesGate ? <Alert tone='info'>{data.storesGate}</Alert> : data.storesRelease?.status === 'released' ? <Alert tone='success'>Released by the stores ({data.storesRelease.byName}, {data.storesRelease.at.slice(0, 10)}){data.storesRelease.note ? `: ${data.storesRelease.note}` : ''}</Alert> : null}

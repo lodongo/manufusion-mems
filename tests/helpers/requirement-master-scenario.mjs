@@ -180,7 +180,6 @@ await assert.rejects(() => req('draft', 'CLERK', { ...head, wbs: '' }), /cost mi
 const { id: pr } = await req('draft', 'CLERK', head);
 const pump = (more = {}) => req('item/save', 'CLERK', { ...item(), id: pr, type: 'asset', categoryCode: 'PLT', subcategoryCode: 'PUMP', source: 'description', itemCode: '', attributes: {}, requirement: 'Transfer pump', quantity: 1, costCenterId: 'CC01', budget: 950, ...more });
 await pump(); assert.deepEqual([R(pr).investment.id, R(pr).lines[0].investment.wbs, R(pr).scope.project.manager], ['PRJ_2026_000001', '1', 'CLERK']);
-await assert.rejects(() => submit(pr), /has 900 left/);
 await pump({ no: 10, budget: '' }); await assert.rejects(() => submit(pr), /Enter the budget of item 10/);
 await pump({ no: 10, budget: 800 }); await submit(pr);
 seed(r + '/prj_projects/PRJ_2026_000001', { ...prj, status: 'on_hold' }); await assert.rejects(() => req('approve', 'BOSS', { id: pr }), /not active/);

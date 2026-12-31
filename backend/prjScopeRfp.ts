@@ -115,14 +115,11 @@ async function toProcurement(ctx: OrgContext, id: string): Promise<{ ok: true; r
     await put(ctx, id, again, { ...again.data, status: made ? 'sent' : 'sending', requirementId: made, problem, ...(made ? { sentAt: nowIso() } : {}) }, made ? 'sent to procurement' : 'not sent to procurement', made || problem, p);
     return { ok: true, requirement: made, problem };
 }
-/** The money of the scope is still free in the plan and funded for the year. */
-async function needMoney(ctx: OrgContext, proj: Doc, items: Item[]): Promise<number> {
-    const sum = r2(items.reduce((s, i) => s + i.budget, 0)), m = await money(ctx, proj);
-    if (!m.hasBudget) throw new HttpError(409, (await import('./prjBudget')).NOT_FUNDED);
-    if (sum > m.funded + 0.005) throw new HttpError(409, `The scope needs ${fmt(sum)} and ${fmt(m.funded)} of the yearly budget is released now. Ask for an early release in Projects › Budget.`);
-    const over = r2(Math.max(0, sum - m.available)); if (over > m.contingencyLeft + 0.005) throw new HttpError(409, `The scope needs ${fmt(sum)} and the project has ${fmt(m.available)}, plus ${fmt(m.contingencyLeft)} of reserve. Raise a change request for the difference first.`);
-    await planCheck(ctx, proj, { lots: [{ name: items[0]?.scopeName ?? '', alloc: 'scope', shares: [], requirementId: '', lines: items.map((i) => ({ type: i.kind, categoryCode: i.category, subcategoryCode: i.subcategory, budget: i.budget, planItem: i.id, planLine: i.line, ...(i.planPhase ? { planPhase: i.planPhase } : {}) })) }] });
-    return over > 0.005 ? over : 0;
+/** The money of the scope: what is missing is told, and the part of the reserve that the sponsor may release. Only the order stops for money. */
+async function needMoney(ctx: OrgContext, proj: Doc, items: Item[]): Promise<{ reserve: number; told: string[] }> {
+    const sum = r2(items.reduce((s, i) => s + i.budget, 0)), m = await money(ctx, proj), over = r2(Math.max(0, sum - m.available)), short = await (await import('./prjFunds')).fundsWarning(ctx.orgId, str(ctx.org.data.currencyCode), proj, sum, items[0]?.id ?? '');
+    const plan = await planCheck(ctx, proj, { lots: [{ name: items[0]?.scopeName ?? '', alloc: 'scope', shares: [], requirementId: '', lines: items.map((i) => ({ type: i.kind, categoryCode: i.category, subcategoryCode: i.subcategory, budget: i.budget, planItem: i.id, planLine: i.line, ...(i.planPhase ? { planPhase: i.planPhase } : {}) })) }] });
+    return { reserve: over > 0.005 ? r2(Math.min(over, m.contingencyLeft)) : 0, told: [...(short ? [short] : []), ...plan] };
 }
 /** Lines of this scope that a requirement or an older package already buys. */
 async function bought(orgId: string, proj: Doc, scope: string, except: string): Promise<string> {
@@ -139,7 +136,7 @@ export const prjScopeRfpRoutes = {
                 id: k?.id ?? '', rev: k?.updateTime ?? '', status, scope, code: scopeCode(proj.id, scope), name: item.name, brief, asks, value: status === 'draft' ? value : Number(d.value) || value, currency: str(p.currency), nodeId: str(p.nodeId), today: day(), gl: o(d.gl), categories: [...new Map(items.map((i) => [`${i.kind}|${i.category}`, { key: `${i.kind}|${i.category}`, kind: i.kind, code: i.category, name: i.name }])).values()],
                 gaps: status === 'draft' ? await open(ctx, proj, item, brief, asks, items, o(d.gl), objs(d.files).length) : [], files: objs(d.files), returnReason: str(d.returnReason), problem: str(d.problem), requirementId: str(d.requirementId), elsewhere,
                 passed: objs(d.passed).map((x) => ({ step: str(x.step), byName: str(x.byName), at: str(x.at), note: str(x.note) })), steps: objs(d.steps).map((s) => ({ level: str(s.level), positionTitle: str(s.positionTitle), status: str(s.status), byName: str(s.byName) })), history: objs(d.history).slice(-60).reverse(), names: { manager: str(o(p.manager).name), sponsor: str(o(p.sponsor).name) },
-                contingency: Number(d.contingency) || 0, turn: turn.turn, why: turn.why, override: turn.override, edit: status === 'draft' && mine && str(p.status) === 'active' && !elsewhere, takeBack: ['technical', 'manager', 'sponsor', 'authority'].includes(status) && mine, test: isTest(p), sourcing: str(d.requirementId) ? await sourcingFor(ctx, str(d.requirementId), mine) : null,
+                contingency: Number(d.contingency) || 0, short: status === 'sent' || status === 'cancelled' || !items.length || str(p.status) !== 'active' ? { text: '', ask: '' } : await (await import('./prjFunds')).fundsShort(ctx.orgId, str(ctx.org.data.currencyCode), proj, value, scope), turn: turn.turn, why: turn.why, override: turn.override, edit: status === 'draft' && mine && str(p.status) === 'active' && !elsewhere, takeBack: ['technical', 'manager', 'sponsor', 'authority'].includes(status) && mine, test: isTest(p), sourcing: str(d.requirementId) ? await sourcingFor(ctx, str(d.requirementId), mine) : null,
             };
         }),
     ],
@@ -166,7 +163,7 @@ export const prjScopeRfpRoutes = {
                 if (s !== 'draft' || !mine) throw new HttpError(403, 'The project team sends the request.'); if (!item) throw new HttpError(409, 'This scope is no longer in the plan.'); if (b.confirm !== true) throw new HttpError(400, 'Confirm that the questions, targets and weights are complete.');
                 const asks = await askLines(item), brief = followScope(d.brief as unknown as Brief, asks), items = await itemsOf(ctx, proj, item.id), gaps = await open(ctx, proj, item, brief, asks, items, o(d.gl), objs(d.files).length); if (gaps.length) throw new HttpError(409, `Still needed. ${gaps.slice(0, 10).join('. ')}.`);
                 const need = await needMoney(ctx, proj, items); await linesFor(ctx, proj, items, o(d.gl), brief); const value = r2(items.reduce((x, i) => x + i.budget, 0)), byManager = str(o(p.manager).uid) === ctx.uid;
-                await save({ status: 'technical', brief: brief as unknown as Fields, asks: asks as unknown as Fields[], value, contingency: need, submittedAt: now, submittedBy: ctx.uid, steps: [], passed: byManager ? [{ step: 'manager', ...me, note: 'Confirmed by sending it' }] : [], authors: Array.from(new Set([...strs(d.authors), ctx.uid])) }, 'sent for technical review', `${fmt(value)} ${str(p.currency)}`);
+                await save({ status: 'technical', brief: brief as unknown as Fields, asks: asks as unknown as Fields[], value, contingency: need.reserve, warnings: need.told, submittedAt: now, submittedBy: ctx.uid, steps: [], passed: byManager ? [{ step: 'manager', ...me, note: 'Confirmed by sending it' }] : [], authors: Array.from(new Set([...strs(d.authors), ctx.uid])) }, 'sent for technical review', `${fmt(value)} ${str(p.currency)}`);
             } else if (act === 'take_back') { if (!['technical', 'manager', 'sponsor', 'authority'].includes(s) || !mine) throw new HttpError(403, 'The project team takes it back.'); await save({ status: 'draft', passed: [], steps: [] }, 'taken back'); }
             else if (act === 'cancel') { if (s !== 'draft' || !mine) throw new HttpError(403, 'The project team cancels a draft.'); const note = why(b, 'Give the reason'); await save({ status: 'cancelled', returnReason: note }, 'cancelled', note); }
             else if (act === 'return') { if (!t.turn || t.turn === 'send') throw new HttpError(403, t.why || 'This step is not yours.'); const note = why(b, 'Say what must change'); if (t.override) bypass(ctx, `prj.rfp.${t.turn}`); await save({ status: 'draft', returnReason: note, returnedByName: me.byName, passed: [], steps: [] }, 'returned', note); }
@@ -178,7 +175,8 @@ export const prjScopeRfpRoutes = {
                 if (t.turn === 'technical') { await save({ status: has('manager') ? 'sponsor' : 'manager', passed: done }, 'technical review passed', note); return { ok: true }; }
                 if (t.turn === 'manager') { await save({ status: 'sponsor', passed: done }, 'confirmed by the project manager', note); return { ok: true }; }
                 if (t.turn === 'sponsor') {
-                    if (Number(d.contingency) > 0 && b.contingency !== true) throw new HttpError(409, `The scope needs ${fmt(Number(d.contingency))} of the approved reserve. Confirm that you release it.`);
+                    // Without this confirmation the reserve stays, and the order waits for the money.
+                    if (Number(d.contingency) > 0 && b.contingency !== true) d.contingency = 0;
                     const { lensOf } = await import('./currencyView'), own = str(ctx.org.data.currencyCode), base = own === str(p.currency) ? Number(d.value) || 0 : r2((await lensOf(ctx, own)).to(Number(d.value) || 0, str(p.currency))), who = (await orgUsers(ctx.orgId)).find((u) => u.id === str(o(p.manager).uid)) ?? null, route = await approvalRoute(ctx.orgId, who, base, await getAuthority(ctx.orgId), ctx.testMode === true);
                     if (route.problems.length && !bypass(ctx, 'prj.rfp.authority_route')) throw new HttpError(409, route.problems.join(' '));
                     if (route.steps.some((x) => str((x as unknown as Obj).status) === 'pending')) { await save({ status: 'authority', passed: done, steps: route.steps as unknown as Fields[], valueBase: base }, 'approved by the sponsor', note); return { ok: true }; }
