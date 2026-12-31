@@ -1,10 +1,12 @@
 // ---------------------------------------------------------------------------
 // Organization Maturity: site > department > cost centers ("sections" in this code) > one assessment for each program.
-//   maturity_settings/main      organization coordinators and section types
-//   maturity_sites/{site}       site coordinators and program sponsors
-//   maturity_sections/{unit}    a cost center: type, assessees and, for each program, its champion, schedule, target and results
+//   maturity_settings/main      people rules and section types (the organization coordinator holds a security role)
+//   maturity_sites/{site}       teams of site coordinators and program sponsors
+//   maturity_sections/{unit}    a cost center: type and, for each program, its teams of champions and assessees, schedule, target and results
 //   maturity_runs/{id}          an assessment: created > active > under_review > archived, with /results and /snapshots
 //   maturity_actions, maturity_files
+// A team is the key people of a role, their backups and the handovers between them (src/shared/maturityPeople.ts). A backup
+// acts only during a handover, and then in place of the key person.
 // Who may do what is always read from the appointment in these records, and the right of the role must hold at the place
 // as well (maturityAccess.ts). Only the testing override of the organization super admin relaxes it, and that is audited.
 // ---------------------------------------------------------------------------
@@ -18,9 +20,10 @@ import {bypass} from './testModeCore';
 import {storage} from './platform/sdk';
 import {SOURCES as RECORD_SOURCES,helpersFor,visibleFor} from './recordSearch';
 import {publishedMaturityCatalog} from './maturityMaster';
-import type {MaturityRole} from './maturityAccess';
+import {holdsCoordination,maturityCoordinators,type MaturityRole} from './maturityAccess';
 import {MATURITY_FREQUENCIES,maturityScore,nextMaturityDate,parseMaturityCatalog,programForSection,scoredResults,validateMaturitySubmission,type MaturityProgram,type MaturityResult} from './maturityCore';
 import {SECTION_TYPES,SOURCES,TYPE_CODE,type SectionType,type Source} from '../src/shared/maturity';
+import {acting,everyone,isOpenHandover,issuesOf,newIssues,postsOf,readRules,roleInfo,teamOf,type Handover,type People,type PeopleRules,type Team,type TeamRole} from '../src/shared/maturityPeople';
 import {CLOCK,isZone,localDay} from '../src/shared/tat';
 
 type Row=Record<string,any>;
@@ -60,18 +63,24 @@ const SECTION_LEVEL='cost_center';
 const siteOf=(tree:Tree,id:string)=>tree.path(id).find(n=>tree.by.get(n)?.data.level==='site')??'';
 const isSection=(tree:Tree,id:string)=>tree.by.get(id)?.data.level===SECTION_LEVEL&&!!siteOf(tree,id);
 const isEarlier=(s:Doc)=>s.data.level!==SECTION_LEVEL;
-const isCoordinator=(settings:Doc|null,uid:string)=>strings(settings?.data.coordinators).includes(uid);
-const siteCoordinators=(site:Doc|null)=>strings(site?.data.coordinators);
-const programSetup=(section:Doc,code:string):Row=>obj(obj(section.data.programs)[code]);
-const championOf=(section:Doc,code:string)=>str(programSetup(section,code).champion);
-const assesseesOf=(section:Doc)=>strings(section.data.assessees);
+const isCoordinator=(c:OrgContext,settings:Doc|null)=>strings(settings?.data.coordinators).includes(c.uid)||(c.role!=='org_super_admin'&&holdsCoordination(c.directPermissions));
+const programSetup=(section:Pick<Doc,'data'>,code:string):Row=>obj(obj(section.data.programs)[code]);
+const siteTeam=(site:Doc|null,role:'site'|'sponsor')=>teamOf(site?.data,role);
+const programTeam=(section:Pick<Doc,'data'>,code:string,role:'champion'|'assessee')=>teamOf(programSetup(section,code),role,section.data);
+const runTeam=(run:Doc,role:'assessor'|'moderator')=>teamOf(run.data,role);
+const leads=(c:OrgContext,site:Doc|null)=>acting(siteTeam(site,'site'),todayOf(c)).includes(c.uid);
+const champions=(c:OrgContext,section:Doc,code:string)=>acting(programTeam(section,code,'champion'),todayOf(c)).includes(c.uid);
+const answers=(c:OrgContext,section:Doc,code:string)=>acting(programTeam(section,code,'assessee'),todayOf(c)).includes(c.uid);
+const holdsRun=(c:OrgContext,run:Doc,role:'assessor'|'moderator')=>acting(runTeam(run,role),todayOf(c)).includes(c.uid);
+/** Everyone named on a cost center, for the rights and the names. */
+const sectionPeople=(section:Pick<Doc,'data'>|null)=>section?[...strings(section.data.assessees),...Object.keys(obj(section.data.programs)).flatMap(code=>(['champion','assessee'] as const).flatMap(r=>everyone(programTeam(section,code,r))))]:[];
 /** The appointment counts; the testing override may stand in for it. */
 function must(c:OrgContext,ok:boolean,rule:string,message:string){if(!ok&&!bypass(c,'maturity.'+rule))throw new HttpError(403,message);}
 export function independent(c:OrgContext,never:unknown,rule:string){if(strings(never,500).includes(c.uid)&&!bypass(c,rule))throw new HttpError(403,'An independent person must complete this step.');}
 async function requireRight(c:OrgContext,perm:string,nodeId:string,tree?:Tree){const t=tree??await structure(c),path=t.path(nodeId);if(path.at(-1)!==nodeId||!canAt(c,perm,path,await scopeOf(c)))throw new HttpError(403,'You do not have this maturity right here.');}
-async function mustCoordinate(c:OrgContext,perm:'MAT.programs'|'MAT.appoint'){const settings=await getDoc(settingsPath(c));must(c,isCoordinator(settings,c.uid)&&hasPerm(c.permissions,perm),'organization_coordinator','Only the organization coordinator can do this.');return settings;}
-async function mustSite(c:OrgContext,siteId:string,tree?:Tree){const site=await getDoc(`${sites(c)}/${siteId}`),named=siteCoordinators(site).includes(c.uid);must(c,named,'site_coordinator','Only a coordinator of this site can do this.');await requireRight(c,'MAT.configure',siteId,tree);return site;}
-async function visible(c:OrgContext,nodeId:string){if(isCoordinator(await getDoc(settingsPath(c)),c.uid))return;await requireRight(c,'MAT.view',nodeId);}
+async function mustCoordinate(c:OrgContext,perm:'MAT.programs'|'MAT.appoint'){const settings=await getDoc(settingsPath(c));must(c,isCoordinator(c,settings)&&hasPerm(c.permissions,perm),'organization_coordinator','Only the organization coordinator can do this.');return settings;}
+async function mustSite(c:OrgContext,siteId:string,tree?:Tree){const site=await getDoc(`${sites(c)}/${siteId}`);must(c,leads(c,site),'site_coordinator','Only a coordinator of this site can do this.');await requireRight(c,'MAT.configure',siteId,tree);return site;}
+async function visible(c:OrgContext,nodeId:string){if(isCoordinator(c,await getDoc(settingsPath(c))))return;await requireRight(c,'MAT.view',nodeId);}
 async function runFor(c:OrgContext,id:unknown){const run=await getDoc(`${runs(c)}/${safeId(id)}`);if(!run)throw new HttpError(404,'Assessment not found.');const section=await getDoc(`${sections(c)}/${safeId(run.data.sectionId)}`);if(!section)throw new HttpError(409,'The cost center of this assessment is no longer set up.');await visible(c,section.id);return {run,section};}
 const activeUser=(u:Doc|null,orgId:string)=>!!u&&u.data.orgId===orgId&&u.data.status!=='disabled';
 async function employees(c:OrgContext,value:unknown,label:string,max=40){const uids=strings(value,max);for(const uid of uids)if(!activeUser(await getDoc(`users/${uid}`),c.orgId))throw new HttpError(400,`${label}: choose active people in your organization.`);return uids;}
@@ -81,18 +90,39 @@ async function namesOf(c:OrgContext,list:unknown[]){const uids=[...new Set(list.
 
 /** Rewrites the derived rights of these people from every appointment they hold now. */
 export async function refreshPeople(c:OrgContext,uids:unknown[]){
- const who=[...new Set(uids.flat(2).map(str).filter(Boolean))];if(!who.length)return;
+ const who=[...new Set(uids.flat(2).map(str).filter(Boolean))],today=todayOf(c);if(!who.length)return;
  const [settings,siteDocs,sectionDocs,runDocs,actionDocs]=await Promise.all([getDoc(settingsPath(c)),listDocs(sites(c)),listDocs(sections(c)),listDocs(runs(c)),listDocs(actions(c))]);
  for(const uid of who){
-  const grants=new Map<string,{nodeId:string;role:MaturityRole}>(),add=(nodeId:string,role:MaturityRole,ok:boolean)=>{if(ok&&nodeId)grants.set(role+'|'+nodeId,{nodeId,role});};
-  add('organization','coordinator',isCoordinator(settings,uid));
-  for(const s of siteDocs){add(s.id,'site',siteCoordinators(s).includes(uid));add(s.id,'sponsor',strings(s.data.sponsors).includes(uid));}
-  for(const s of sectionDocs){if(s.data.included!==true)continue;add(s.id,'assessee',assesseesOf(s).includes(uid));add(s.id,'champion',Object.values(obj(s.data.programs)).some(p=>obj(p).included===true&&obj(p).champion===uid));}
-  for(const r of runDocs){if(r.data.status==='archived')continue;add(str(r.data.sectionId),'assessor',r.data.assessor===uid);add(str(r.data.sectionId),'moderator',r.data.moderator===uid);}
+  const grants=new Map<string,Row>(),add=(nodeId:string,role:MaturityRole,ok:boolean,on?:Handover)=>{if(ok&&nodeId)grants.set(role+'|'+nodeId+'|'+(on?.id??''),{nodeId,role,...(on?{startsOn:on.startsOn,endsOn:on.endsOn}:{})});};
+  const team=(nodeId:string,role:TeamRole,t:Team)=>{add(nodeId,role,t.keys.includes(uid));for(const h of t.handovers)add(nodeId,role,h.to===uid&&t.backups.includes(uid)&&isOpenHandover(h,today),h);};
+  add('organization','coordinator',strings(settings?.data.coordinators).includes(uid));
+  for(const s of siteDocs){team(s.id,'site',siteTeam(s,'site'));team(s.id,'sponsor',siteTeam(s,'sponsor'));}
+  for(const s of sectionDocs){if(s.data.included!==true)continue;for(const [code,p] of Object.entries(obj(s.data.programs)))if(obj(p).included===true)for(const role of ['champion','assessee'] as const)team(s.id,role,programTeam(s,code,role));}
+  for(const r of runDocs){if(r.data.status==='archived')continue;for(const role of ['assessor','moderator'] as const)team(str(r.data.sectionId),role,runTeam(r,role));}
   for(const a of actionDocs)if(a.data.sectionId&&a.data.status!=='closed')add(str(a.data.sectionId),'owner',a.data.owner===uid);
   await writeDoc(`${people(c)}/${uid}`,{grants:[...grants.values()],updatedAt:nowIso()});
  }
 }
+
+// ----- People rules -----
+
+const rulesOf=(settings:Doc|null)=>readRules(settings?.data.peopleRules);
+async function needRules(c:OrgContext):Promise<PeopleRules>{const rules=rulesOf(await getDoc(settingsPath(c)));if(!rules)throw new HttpError(409,'The organization coordinator sets the people rules first, under People.');return rules;}
+async function everyPost(c:OrgContext):Promise<People>{const [who,s,x,r]=await Promise.all([maturityCoordinators(c.orgId),listDocs(sites(c)),listDocs(sections(c)),listDocs(runs(c))]);return {coordinators:who.all,sites:s,sections:x,runs:r};}
+/** Refuses a change that breaks a people rule. What was already over a limit stays, and is shown on the hierarchy page. */
+async function checkRules(c:OrgContext,rules:PeopleRules,kind:'sites'|'sections'|'runs',id:string,data:Row){
+ const all=await everyPost(c),next={...all,[kind]:[...all[kind].filter(d=>d.id!==id),{id,data}]},wrong=newIssues(issuesOf(postsOf(all),rules),issuesOf(postsOf(next),rules));
+ if(!wrong.length)return;const names=await namesOf(c,[wrong.map(i=>i.uid)]);must(c,false,'people_rules',wrong.slice(0,3).map(i=>`${names[i.uid]??'This person'} ${i.text}`).join(' '));
+}
+/** The key people and backups that were sent for one role. Handovers between people who stay are kept. */
+async function teamFrom(c:OrgContext,rules:PeopleRules,role:TeamRole,value:unknown,old:Team):Promise<Team>{
+ const v=obj(value),info=roleInfo(role),limit=rules.counts[role],keys=await employees(c,v.keys,info.many,20),backups=await employees(c,v.backups,`Backups, ${info.many.toLowerCase()}`,20);
+ if(keys.length>limit.key)throw new HttpError(400,`${info.many}: the people rules allow ${limit.key} for each ${info.per}.`);
+ if(backups.length>limit.backup)throw new HttpError(400,`${info.many}: the people rules allow ${limit.backup} ${limit.backup===1?'backup':'backups'} for each ${info.per}.`);
+ if(keys.some(u=>backups.includes(u)))throw new HttpError(400,`${info.many}: a person cannot be their own backup.`);
+ return {keys,backups,handovers:old.handovers.filter(h=>keys.includes(h.from)&&backups.includes(h.to))};
+}
+const teamLog=(role:TeamRole,t:Team)=>`${role} ${t.keys.join(', ')||'none'}, backup ${t.backups.join(', ')||'none'}`;
 
 // ----- Programs -----
 
@@ -134,22 +164,38 @@ async function legacy(c:OrgContext){
  return {assessments:[...assessments.map(path(`${root(c)}/maturity_assessments`)),...runDocs.filter(old).map(path(runs(c)))],configurations:[...configurations.map(path(`${root(c)}/maturity_configurations`)),...departments.map(path(sections(c)))],actions:actionDocs.filter(old),files:fileDocs.filter(old)};
 }
 
+const NOBODY:Team={keys:[],backups:[],handovers:[]};
 const setupWith=(section:Doc,code:string,change:Row)=>({...section.data,programs:{...obj(section.data.programs),[code]:{...programSetup(section,code),...change}},updatedAt:nowIso()});
 const targetOf=(v:unknown)=>{const n=Number(v);if(!Number.isFinite(n)||n<1||n>5)throw new HttpError(400,'Target must be from 1 to 5.');return n;};
 const dateOf=(v:unknown,label:string)=>{const d=text(v,10,label,true);nextMaturityDate(d,'yearly',0);return d;};
 /** The first planned date after the one that was just closed. */
 export function dateAfter(first:string,frequency:string,after:string){let d=nextMaturityDate(first,frequency,0);for(let i=1;d<=after&&i<3000;i++)d=nextMaturityDate(first,frequency,i);return d;}
 
+/** The record that holds the team of a handover, who may change it, and how it is saved. */
+async function handoverPlace(c:OrgContext){
+ const info=roleInfo(str(c.body.role));if(info.role!==str(c.body.role))throw new HttpError(400,'Choose a role.');const role=info.role,id=safeId(c.body.id),code=str(c.body.programCode)&&safeId(c.body.programCode);
+ const kind=role==='site'||role==='sponsor'?sites:role==='champion'||role==='assessee'?sections:runs,doc=await getDoc(`${kind(c)}/${id}`);if(!doc||(kind===sections&&programSetup(doc,code).included!==true)||(kind===runs&&doc.data.status==='archived'))throw new HttpError(404,'This appointment was not found.');
+ const place=kind===sites?id:kind===sections?id:str(doc.data.sectionId),siteId=kind===sites?id:str(doc.data.siteId);await visible(c,place);
+ const team=kind===sites?siteTeam(doc,role as 'site'|'sponsor'):kind===sections?programTeam(doc,code,role as 'champion'|'assessee'):runTeam(doc,role as 'assessor'|'moderator');
+ const may=async(from:string)=>{if(from===c.uid)return;if(info.by==='coordinator')await mustCoordinate(c,'MAT.appoint');else await mustSite(c,siteId);};
+ const save=(handovers:Handover[])=>{
+  const next={...team,handovers},stamp={updatedAt:nowIso(),updatedBy:c.uid};
+  const data=kind===sections?setupWith(doc,code,{teams:{champion:programTeam(doc,code,'champion'),assessee:programTeam(doc,code,'assessee'),[role]:next}}):{...doc.data,teams:{...(kind===sites?{site:siteTeam(doc,'site'),sponsor:siteTeam(doc,'sponsor')}:{assessor:runTeam(doc,'assessor'),moderator:runTeam(doc,'moderator')}),[role]:next},...stamp};
+  return writeDoc(`${kind(c)}/${id}`,data,{updateTime:doc.updateTime});
+ };
+ return {info,id,team,may,save};
+}
+
 export const maturityRoutes={
  'POST /api/org/maturity/dashboard':[orgRoute('org.maturity.dashboard','MAT.view',async c=>{
-  const [programs,settings,tree,adopted,siteDocs,sectionDocs,runDocs,actionDocs,scope]=await Promise.all([availablePrograms(c),getDoc(settingsPath(c)),structure(c),listDocs(adoptions(c)),listDocs(sites(c)),listDocs(sections(c)),listDocs(runs(c)),listDocs(actions(c)),scopeOf(c)]);
-  const coordinator=isCoordinator(settings,c.uid)||c.testMode===true,superAdmin=c.role==='org_super_admin',sees=(id:string)=>coordinator||canAt(c,'MAT.view',tree.path(id),scope as Scope);
+  const [programs,settings,tree,adopted,siteDocs,sectionDocs,runDocs,actionDocs,scope,who]=await Promise.all([availablePrograms(c),getDoc(settingsPath(c)),structure(c),listDocs(adoptions(c)),listDocs(sites(c)),listDocs(sections(c)),listDocs(runs(c)),listDocs(actions(c)),scopeOf(c),maturityCoordinators(c.orgId)]);
+  const coordinator=isCoordinator(c,settings)||c.testMode===true,superAdmin=c.role==='org_super_admin',sees=(id:string)=>coordinator||canAt(c,'MAT.view',tree.path(id),scope as Scope);
   const siteBy=new Map(siteDocs.map(d=>[d.id,d])),sectionBy=new Map(sectionDocs.map(d=>[d.id,d])),name=(id:string)=>str(tree.by.get(id)?.data.name)||id;
   const siteRows=tree.docs.filter(n=>n.data.level==='site'&&n.data.status!=='inactive').map(site=>{
-   const doc=siteBy.get(site.id)??null,whole=sees(site.id),canConfigure=siteCoordinators(doc).includes(c.uid)||c.testMode===true;
+   const doc=siteBy.get(site.id)??null,whole=sees(site.id),canConfigure=leads(c,doc)||c.testMode===true;
    // Cost centers under the names and codes that the organization gave them, with their department.
-   const list=tree.docs.filter(n=>isSection(tree,n.id)&&siteOf(tree,n.id)===site.id&&(n.data.status!=='inactive'||sectionBy.has(n.id))&&(whole||sees(n.id))).map(n=>{const s=sectionBy.get(n.id),parent=str(n.data.parentId),earlier=sectionBy.get(parent);return {id:n.id,name:name(n.id),code:str(n.data.code),department:parent===site.id?'':name(parent),takeOver:earlier&&isEarlier(earlier)?{name:name(parent),type:str(earlier.data.type),assessees:assesseesOf(earlier),programs:Object.fromEntries(Object.entries(obj(earlier.data.programs)).filter(([,p])=>obj(p).included===true).map(([k,p])=>{const x=obj(p);return [k,{champion:str(x.champion),frequency:str(x.frequency),firstDate:str(x.firstDate),target:x.target}];}))}:null,siteId:site.id,siteName:name(site.id),configured:!!s,included:s?.data.included===true,type:str(s?.data.type),assessees:s?assesseesOf(s):[],programs:s?obj(s.data.programs):{},revision:s?.updateTime??''};}).sort((a,b)=>a.department.localeCompare(b.department)||a.name.localeCompare(b.name));
-   return {id:site.id,name:name(site.id),path:tree.path(site.id).map(name).join(' / '),coordinators:siteCoordinators(doc),sponsors:strings(doc?.data.sponsors),revision:doc?.updateTime??'',canConfigure,whole,sections:list};
+   const list=tree.docs.filter(n=>isSection(tree,n.id)&&siteOf(tree,n.id)===site.id&&(n.data.status!=='inactive'||sectionBy.has(n.id))&&(whole||sees(n.id))).map(n=>{const s=sectionBy.get(n.id),parent=str(n.data.parentId),earlier=sectionBy.get(parent);return {id:n.id,name:name(n.id),code:str(n.data.code),department:parent===site.id?'':name(parent),takeOver:earlier&&isEarlier(earlier)?{name:name(parent),type:str(earlier.data.type),assessees:strings(earlier.data.assessees),programs:Object.fromEntries(Object.entries(obj(earlier.data.programs)).filter(([,p])=>obj(p).included===true).map(([k,p])=>{const x=obj(p);return [k,{champion:str(x.champion),frequency:str(x.frequency),firstDate:str(x.firstDate),target:x.target}];}))}:null,siteId:site.id,siteName:name(site.id),configured:!!s,included:s?.data.included===true,type:str(s?.data.type),programs:s?Object.fromEntries(Object.entries(obj(s.data.programs)).map(([k,p])=>[k,{...obj(p),teams:{champion:programTeam(s,k,'champion'),assessee:programTeam(s,k,'assessee')}}])):{},revision:s?.updateTime??''};}).sort((a,b)=>a.department.localeCompare(b.department)||a.name.localeCompare(b.name));
+   return {id:site.id,name:name(site.id),path:tree.path(site.id).map(name).join(' / '),teams:{site:siteTeam(doc,'site'),sponsor:siteTeam(doc,'sponsor')},revision:doc?.updateTime??'',canConfigure,whole,sections:list};
   // A site without a section below it has nothing to assess, so it is not offered anywhere.
   }).filter(s=>s.sections.length);
   const seen=new Set([...siteRows.flatMap(s=>s.sections.map(x=>x.id)),...sectionDocs.filter(s=>isEarlier(s)&&sees(s.id)).map(s=>s.id)]),enabled=new Set(adopted.filter(a=>a.data.enabled===true).map(a=>a.id)),today=todayOf(c);
@@ -163,30 +209,40 @@ export const maturityRoutes={
    for(const [site,rows] of bySite){const score=mean(rows);for(const node of tree.path(site))if(['site','legal_entity','country','group'].includes(str(tree.by.get(node)?.data.level)))upper.set(node,[...(upper.get(node)??[]),{score,rows}]);}
    for(const [node,parts] of upper){if(!sees(node))continue;const rows=parts.flatMap(p=>p.rows),rated=parts.filter(p=>p.score!==null),mixed=new Set(rows.filter(r=>r.score!==null).map(r=>r.revision)).size>1,score=rated.length&&!mixed?Math.round(rated.reduce((n,p)=>n+(p.score as number),0)/rated.length*100)/100:null;reports.push({programCode:program.code,nodeId:node,name:name(node),siteName:tree.by.get(node)?.data.level==='department'?name(siteOf(tree,node)):'',level:str(tree.by.get(node)?.data.level),sectionCount:rows.length,assessed:rows.filter(r=>r.score!==null).length,stale:rows.filter(r=>r.late).length,score,index:score===null?null:Math.round(score*2000)/100,notComparable:mixed});}
   }
-  const runRows=runDocs.filter(d=>seen.has(str(d.data.sectionId))).map(summary).sort((a,b)=>str(b.createdAt).localeCompare(str(a.createdAt)));
+  const runRows=runDocs.filter(d=>seen.has(str(d.data.sectionId))).map(d=>({...summary(d),teams:{assessor:runTeam(d,'assessor'),moderator:runTeam(d,'moderator')}}) as Row).sort((a,b)=>str(b.createdAt).localeCompare(str(a.createdAt)));
   // Each action carries the words a person reads.
   const actionList=actionDocs.filter(d=>d.data.sectionId&&seen.has(str(d.data.sectionId)));
-  const actionRows=actionList.map(d=>{const s=sectionBy.get(str(d.data.sectionId)),verifies=!!s&&(championOf(s,str(d.data.programCode))===c.uid||siteCoordinators(siteBy.get(str(d.data.siteId))??null).includes(c.uid)||c.testMode===true);return {...summary(d),siteName:name(str(d.data.siteId)),sectionName:name(str(d.data.sectionId)),canManage:verifies,canVerify:verifies};});
-  const names=await namesOf(c,[strings(settings?.data.coordinators),siteRows.flatMap(s=>[...s.coordinators,...s.sponsors]),siteRows.flatMap(s=>s.sections.flatMap(x=>[...x.assessees,...Object.values(x.programs).map(p=>str(obj(p).champion))])),runRows.flatMap(r=>[r.assessor,r.moderator]),actionRows.map(a=>(a as Row).owner)]);
+  const actionRows=actionList.map(d=>{const s=sectionBy.get(str(d.data.sectionId)),verifies=!!s&&(champions(c,s,str(d.data.programCode))||leads(c,siteBy.get(str(d.data.siteId))??null)||c.testMode===true);return {...summary(d),siteName:name(str(d.data.siteId)),sectionName:name(str(d.data.sectionId)),canManage:verifies,canVerify:verifies};});
+  // A broken rule is shown to those who may see every place it is about.
+  const rules=rulesOf(settings),whole=new Set([...seen,...siteRows.filter(s=>s.whole).map(s=>s.id)]),issues=rules?issuesOf(postsOf({coordinators:who.all,sites:siteDocs,sections:sectionDocs,runs:runDocs}),rules).filter(i=>coordinator||(i.places.length>0&&i.places.every(p=>whole.has(p)))):[];
+  const members=(t:Row)=>Object.values(t).flatMap(x=>everyone(x as Team));
+  const names=await namesOf(c,[who.all,siteRows.flatMap(s=>members(s.teams)),siteRows.flatMap(s=>s.sections.flatMap(x=>[...(x.takeOver?.assessees??[]),...Object.values(x.programs).flatMap(p=>members(obj(p).teams))])),runRows.flatMap(r=>members(r.teams)),issues.map(i=>i.uid),actionRows.map(a=>(a as Row).owner)]);
   const old=coordinator||superAdmin?await legacy(c):null;
-  return {today,testMode:c.testMode===true,me:{uid:c.uid,coordinator,superAdmin},names,coordinators:strings(settings?.data.coordinators),settingsRevision:settings?.updateTime??'',sectionTypes:typesOf(settings),
+  return {today,testMode:c.testMode===true,me:{uid:c.uid,coordinator,superAdmin},names,coordinators:who.all,earlierCoordinators:who.earlier,rules,issues,settingsRevision:settings?.updateTime??'',sectionTypes:typesOf(settings),
    programs:programs.list.map(({program:p,origin})=>({code:p.code,name:p.name,contentStatus:p.contentStatus,themes:p.themes,stages:p.stages,criterionCount:p.criteria.length,sharedCount:p.criteria.filter(x=>!x.sectionTypes?.length).length,typeCounts:Object.fromEntries(typesOf(settings).map(t=>[t.code,programForSection(p,t.code).criteria.length])),origin,enabled:enabled.has(p.code)})),
    catalogStatus:programs.catalog.status,sites:siteRows,runs:runRows,actions:actionRows,reports,legacy:old?{assessments:old.assessments.length,configurations:old.configurations.length,actions:old.actions.length,files:old.files.length}:null};
  })],
  'POST /api/org/maturity/people':[orgRoute('org.maturity.people.options','MAT.view',async c=>{
   // The staff list is only for those who appoint people or give them actions.
   const doc=await getDoc(`${people(c)}/${c.uid}`),roles=(Array.isArray(doc?.data.grants)?doc!.data.grants:[]).map(g=>str(obj(g).role));
-  if(c.role!=='org_super_admin'&&!roles.some((r:string)=>['coordinator','site','champion','assessor'].includes(r)))throw new HttpError(403,'You do not appoint people in Organization Maturity.');
+  if(c.role!=='org_super_admin'&&!holdsCoordination(c.directPermissions)&&!roles.some((r:string)=>['coordinator','site','champion','assessor'].includes(r)))throw new HttpError(403,'You do not appoint people in Organization Maturity.');
   return {users:(await listDocs('users')).filter(u=>activeUser(u,c.orgId)&&u.data.role!=='applicant').map(u=>({id:u.id,name:personName(u)||u.id})).sort((a,b)=>a.name.localeCompare(b.name))};
  })],
 
  // ----- Organization coordinator -----
+ // The role itself is given under Users and Security roles. Here the super admin only ends appointments from before that.
  'POST /api/org/maturity/coordinators/save':[orgRoute('org.maturity.coordinators.save','MAT.view',async c=>{
-  if(c.role!=='org_super_admin')throw new HttpError(403,'Only the organization super admin appoints the organization coordinator.');
-  const old=await getDoc(settingsPath(c));if(str(c.body.revision)!==str(old?.updateTime))throw changed();
-  const coordinators=await employees(c,c.body.coordinators,'Organization coordinators',5);if(!coordinators.length)throw new HttpError(400,'Choose at least one organization coordinator.');
-  if(!await writeDoc(settingsPath(c),{...old?.data,coordinators,updatedAt:nowIso(),updatedBy:c.uid},old?{updateTime:old.updateTime}:{exists:false}))throw changed();
-  await refreshPeople(c,[coordinators,strings(old?.data.coordinators)]);await log(c,'coordinators.save','main',coordinators.join(', '));return {ok:true};
+  if(c.role!=='org_super_admin')throw new HttpError(403,'Only the organization super admin can end this appointment.');
+  const old=await getDoc(settingsPath(c)),before=strings(old?.data.coordinators),kept=strings(c.body.coordinators);if(!old||str(c.body.revision)!==str(old.updateTime))throw changed();
+  if(kept.some(u=>!before.includes(u)))throw new HttpError(400,'Give the security role Maturity Organization Coordinator under Users instead.');
+  if(!await writeDoc(settingsPath(c),{...old.data,coordinators:kept,updatedAt:nowIso(),updatedBy:c.uid},{updateTime:old.updateTime}))throw changed();
+  await refreshPeople(c,[before]);await log(c,'coordinators.save','main',`Ended: ${before.filter(u=>!kept.includes(u)).join(', ')||'nobody'}`);return {ok:true};
+ })],
+ 'POST /api/org/maturity/rules/save':[orgRoute('org.maturity.rules.save','MAT.appoint',async c=>{
+  const old=await mustCoordinate(c,'MAT.appoint');if(str(c.body.revision)!==str(old?.updateTime))throw changed('The people rules');
+  const rules=readRules(c.body.rules);if(!rules)throw new HttpError(400,'Choose a number from 1 to 3 for each rule, and a period.');
+  if(!await writeDoc(settingsPath(c),{...old?.data,peopleRules:{...rules,setBy:c.uid,setAt:nowIso()},updatedAt:nowIso(),updatedBy:c.uid},old?{updateTime:old.updateTime}:{exists:false}))throw changed('The people rules');
+  await log(c,'rules.save','main',`Before: ${JSON.stringify(rulesOf(old))}. Now: ${JSON.stringify(rules)}`);return {ok:true};
  })],
  'POST /api/org/maturity/types/save':[orgRoute('org.maturity.types.save','MAT.programs',async c=>{
   const old=await mustCoordinate(c,'MAT.programs');if(str(c.body.revision)!==str(old?.updateTime))throw changed();
@@ -227,7 +283,7 @@ export const maturityRoutes={
   for(const run of old.assessments){if(Date.now()>=deadline)break;const base=run.path;let done=true;for(const part of ['results','snapshots']){const docs=await listDocs(`${base}/${part}`);await every(docs,d=>deleteDoc(`${base}/${part}/${d.id}`));if(Date.now()>=deadline)done=false;}if(done)await deleteDoc(base);}
   // The set-ups go last: they are what marks the rest as earlier records.
   if(!(await legacy(c)).assessments.length)await every(old.configurations,x=>deleteDoc(x.path));
-  await refreshPeople(c,[old.configurations.map(x=>[assesseesOf(x.doc),Object.values(obj(x.doc.data.programs)).map(p=>str(obj(p).champion))]).flat(2),old.assessments.flatMap(x=>[str(x.doc.data.assessor),str(x.doc.data.moderator)]),old.actions.map(a=>str(a.data.owner))]);
+  await refreshPeople(c,[old.configurations.map(x=>sectionPeople(x.doc)).flat(2),old.assessments.flatMap(x=>[...everyone(runTeam(x.doc,'assessor')),...everyone(runTeam(x.doc,'moderator'))]),old.actions.map(a=>str(a.data.owner))]);
   const left=await legacy(c),count=(x:Awaited<ReturnType<typeof legacy>>)=>x.assessments.length+x.configurations.length+x.actions.length+x.files.length;
   await log(c,'legacy.purge','earlier_records',`Deleted ${count(old)-count(left)} of ${count(old)}: ${old.assessments.length} assessments, ${old.configurations.length} set-ups, ${old.actions.length} actions, ${old.files.length} files`);return {left:count(left)};
  })],
@@ -235,12 +291,13 @@ export const maturityRoutes={
  // ----- Site and sections -----
  'POST /api/org/maturity/site/save':[orgRoute('org.maturity.site.save','MAT.view',async c=>{
   const siteId=safeId(c.body.siteId),tree=await structure(c),node=tree.by.get(siteId);if(!node||node.data.level!=='site'||node.data.status==='inactive')throw new HttpError(400,'Choose an active site.');
-  const old=await getDoc(`${sites(c)}/${siteId}`);if(str(c.body.revision)!==str(old?.updateTime))throw changed('The site');const data:Row={...old?.data,siteId,updatedAt:nowIso(),updatedBy:c.uid},notes:string[]=[];
-  if(c.body.coordinators!==undefined){await mustCoordinate(c,'MAT.appoint');data.coordinators=await employees(c,c.body.coordinators,'Site coordinators',10);notes.push('coordinators '+data.coordinators.join(', '));}
-  if(c.body.sponsors!==undefined){await mustSite(c,siteId,tree);data.sponsors=await employees(c,c.body.sponsors,'Program sponsors',10);notes.push('sponsors '+data.sponsors.join(', '));}
+  const old=await getDoc(`${sites(c)}/${siteId}`);if(str(c.body.revision)!==str(old?.updateTime))throw changed('The site');const data:Row={...old?.data,siteId,siteName:str(node.data.name)||siteId,updatedAt:nowIso(),updatedBy:c.uid},notes:string[]=[];
+  const sent=obj(c.body.teams),teams:Row={site:siteTeam(old,'site'),sponsor:siteTeam(old,'sponsor')},rules=await needRules(c);
+  for(const role of ['site','sponsor'] as const)if(sent[role]!==undefined){if(role==='site')await mustCoordinate(c,'MAT.appoint');else await mustSite(c,siteId,tree);teams[role]=await teamFrom(c,rules,role,sent[role],teams[role]);notes.push(teamLog(role,teams[role]));}
   if(!notes.length)throw new HttpError(400,'Nothing to save.');
+  delete data.coordinators;delete data.sponsors;data.teams=teams;await checkRules(c,rules,'sites',siteId,data);
   if(!await writeDoc(`${sites(c)}/${siteId}`,data,old?{updateTime:old.updateTime}:{exists:false}))throw changed('The site');
-  await refreshPeople(c,[siteCoordinators(old),strings(old?.data.sponsors),strings(data.coordinators),strings(data.sponsors)]);await log(c,'site.save',siteId,notes.join('; '));return {ok:true};
+  await refreshPeople(c,[(['site','sponsor'] as const).flatMap(r=>[...everyone(siteTeam(old,r)),...everyone(teams[r])])]);await log(c,'site.save',siteId,notes.join('; '));return {ok:true};
  })],
  'POST /api/org/maturity/section/save':[orgRoute('org.maturity.section.save','MAT.configure',async c=>{
   const id=safeId(c.body.sectionId),tree=await structure(c),node=tree.by.get(id),siteId=siteOf(tree,id),site=tree.by.get(siteId);
@@ -255,25 +312,48 @@ export const maturityRoutes={
    if(was.included!==true&&!await enabledFor(c,code))throw new HttpError(409,`${x.program.name} is not enabled for the organization.`);
    const frequency=text(p.frequency,30,'Frequency',true);if(!MATURITY_FREQUENCIES.includes(frequency as any))throw new HttpError(400,'Choose how often the program is assessed.');
    const firstDate=dateOf(p.firstDate,'First date'),same=was.frequency===frequency&&was.firstDate===firstDate,latest=str(obj(was.latest).scheduledDate);
-   next[code]={...was,included:true,frequency,firstDate,target:targetOf(p.target),nextDate:same&&was.nextDate?was.nextDate:dateAfter(firstDate,frequency,latest)};
+   next[code]={...was,...(was.included===true||was.teams?{}:{champion:'',teams:{champion:NOBODY,assessee:NOBODY}}),included:true,frequency,firstDate,target:targetOf(p.target),nextDate:same&&was.nextDate?was.nextDate:dateAfter(firstDate,frequency,latest)};
   }
   if(included&&!list.length)throw new HttpError(400,'Choose at least one program.');
   if((!included||type!==old?.data.type)&&Object.values(before).some(p=>obj(p).openRunId||obj(p).createdRunId))throw new HttpError(409,'Close or discard the open assessments of this cost center before you take it out or change its type.');
   for(const [code,p] of Object.entries(next))if(p.included===false&&(p.openRunId||p.createdRunId))throw new HttpError(409,`${known.find(code)?.program.name??code} has an open assessment. Close or discard it before you remove the program.`);
-  const data={level:SECTION_LEVEL,siteId,siteName:str(site.data.name)||siteId,name:str(node.data.name)||id,code:str(node.data.code),type,included,assessees:old?assesseesOf(old):[],programs:next,createdAt:old?.data.createdAt??nowIso(),updatedAt:nowIso(),updatedBy:c.uid};
+  const data={level:SECTION_LEVEL,siteId,siteName:str(site.data.name)||siteId,name:str(node.data.name)||id,code:str(node.data.code),type,included,assessees:strings(old?.data.assessees),programs:next,createdAt:old?.data.createdAt??nowIso(),updatedAt:nowIso(),updatedBy:c.uid};
   if(!await writeDoc(`${sections(c)}/${id}`,data,old?{updateTime:old.updateTime}:{exists:false}))throw changed('The cost center');
-  const champions=(x:Row)=>Object.values(x).map(p=>str(obj(p).champion));await refreshPeople(c,[data.assessees,champions(next)]);
+  await refreshPeople(c,[sectionPeople({data})]);
   await log(c,'section.save',id,`${data.name}: ${type}, ${included?'assessed':'not assessed'}, ${list.length} programs`);return {ok:true};
  })],
  // People are appointed apart from the configuration: this never touches the type, the programs or the schedule.
  'POST /api/org/maturity/section/people':[orgRoute('org.maturity.section.appoint','MAT.configure',async c=>{
   const id=safeId(c.body.sectionId),old=await getDoc(`${sections(c)}/${id}`);if(!old||isEarlier(old))throw new HttpError(409,'Configure this cost center first, then appoint its people.');await mustSite(c,str(old.data.siteId));if(str(c.body.revision)!==str(old.updateTime))throw changed('The cost center');
-  const assessees=await employees(c,c.body.assessees,'Assessees'),given=obj(c.body.champions),known=await availablePrograms(c),before=obj(old.data.programs),programs:Row={...before};
-  for(const [code,uid] of Object.entries(given)){if(obj(before[code]).included!==true)throw new HttpError(409,'This cost center does not take part in one of these programs. Reload and try again.');const [champion='']=await employees(c,[uid],`Champion of ${known.find(code)?.program.name??code}`,1);programs[code]={...obj(before[code]),champion};}
-  for(const [code,p] of Object.entries(programs)){const x=obj(p);if(x.openRunId&&(!assessees.length||!x.champion))throw new HttpError(409,`${known.find(code)?.program.name??code} is being assessed here, so it keeps a champion and at least one assessee.`);}
-  if(!await writeDoc(`${sections(c)}/${id}`,{...old.data,assessees,programs,updatedAt:nowIso(),updatedBy:c.uid},{updateTime:old.updateTime}))throw changed('The cost center');
-  const champions=(x:Row)=>Object.values(x).map(p=>str(obj(p).champion));await refreshPeople(c,[assessees,assesseesOf(old),champions(programs),champions(before)]);
-  await log(c,'section.people',id,`${str(old.data.name)}: assessees ${assessees.join(', ')||'none'}; champions ${Object.entries(programs).map(([k,p])=>`${k} ${str(obj(p).champion)||'none'}`).join(', ')}`);return {ok:true};
+  const rules=await needRules(c),given=obj(c.body.teams),known=await availablePrograms(c),before=obj(old.data.programs),programs:Row={},notes:string[]=[];
+  // From the first save, every program has its own people; what was appointed for the whole cost center becomes theirs.
+  for(const [code,p] of Object.entries(before)){const {champion:_earlier,...rest}=obj(p);programs[code]={...rest,teams:{champion:programTeam(old,code,'champion'),assessee:programTeam(old,code,'assessee')}};}
+  for(const [code,v] of Object.entries(given)){
+   const name=known.find(code)?.program.name??code;if(obj(before[code]).included!==true)throw new HttpError(409,'This cost center does not take part in one of these programs. Reload and try again.');
+   const teams:Row={};for(const role of ['champion','assessee'] as const){const was=programTeam(old,code,role);teams[role]=obj(v)[role]===undefined?was:await teamFrom(c,rules,role,obj(v)[role],was);}
+   if(obj(before[code]).openRunId&&(!teams.champion.keys.length||!teams.assessee.keys.length))throw new HttpError(409,`${name} is being assessed here, so it keeps a champion and at least one assessee.`);
+   programs[code]={...programs[code],teams};notes.push(`${code}: ${teamLog('champion',teams.champion)}; ${teamLog('assessee',teams.assessee)}`);
+  }
+  if(!notes.length)throw new HttpError(400,'Nothing to save.');
+  const data={...old.data,assessees:[],programs,updatedAt:nowIso(),updatedBy:c.uid};await checkRules(c,rules,'sections',id,data);
+  if(!await writeDoc(`${sections(c)}/${id}`,data,{updateTime:old.updateTime}))throw changed('The cost center');
+  await refreshPeople(c,[sectionPeople(old),sectionPeople({data})]);await log(c,'section.people',id,`${str(old.data.name)}: ${notes.join('. ')}`);return {ok:true};
+ })],
+ // A backup stands in for a key person on set days, named by that person or by the one who appoints the role.
+ 'POST /api/org/maturity/handover/save':[orgRoute('org.maturity.handover.save','MAT.view',async c=>{
+  const h=await handoverPlace(c),{team,info}=h,from=safeId(c.body.from),to=safeId(c.body.to),startsOn=dateOf(c.body.startsOn,'First day'),endsOn=dateOf(c.body.endsOn,'Last day'),reason=text(c.body.reason,500,'Reason',true),today=todayOf(c);
+  if(!team.keys.includes(from)||!team.backups.includes(to))throw new HttpError(400,`Choose a ${info.one.toLowerCase()} and one of the backups.`);await h.may(from);
+  if(startsOn<today)throw new HttpError(400,'The first day is today or later.');if(endsOn<startsOn)throw new HttpError(400,'The last day cannot be before the first day.');if(endsOn>nextMaturityDate(startsOn,'yearly',1))throw new HttpError(400,'A handover lasts a year at most. Appoint another key person instead.');
+  if(team.handovers.some(x=>isOpenHandover(x,today)&&(x.from===from||x.to===to)&&x.startsOn<=endsOn&&startsOn<=x.endsOn))throw new HttpError(409,'One of them already has a handover on these days. End that one first.');
+  if(!activeUser(await getDoc(`users/${to}`),c.orgId))throw new HttpError(400,'The backup is no longer active.');
+  const entry:Handover={id:randomId(),from,to,startsOn,endsOn,reason,by:c.uid,at:nowIso()};
+  if(!await h.save([...team.handovers.filter(x=>isOpenHandover(x,today)),...team.handovers.filter(x=>!isOpenHandover(x,today)).slice(-10),entry]))throw changed();
+  await refreshPeople(c,[from,to]);await log(c,'handover.save',h.id,`${info.role}: ${from} to ${to}, ${startsOn} to ${endsOn}. ${reason}`);return {id:entry.id};
+ })],
+ 'POST /api/org/maturity/handover/end':[orgRoute('org.maturity.handover.end','MAT.view',async c=>{
+  const h=await handoverPlace(c),{team}=h,entry=team.handovers.find(x=>x.id===str(c.body.handoverId));if(!entry||!isOpenHandover(entry,todayOf(c)))throw new HttpError(404,'This handover has already ended.');await h.may(entry.from);
+  if(!await h.save(team.handovers.map(x=>x===entry?{...x,endedAt:nowIso(),endedBy:c.uid}:x)))throw changed();
+  await refreshPeople(c,[entry.from,entry.to]);await log(c,'handover.end',h.id,`${h.info.role}: ${entry.from} is back, ${entry.to} no longer stands in`);return {ok:true};
  })],
 
  // ----- Assessments -----
@@ -286,14 +366,15 @@ export const maturityRoutes={
   const scheduledDate=dateOf(c.body.dueDate,'Due date'),runId=randomId(),now=nowIso();let source:Row|null=null;const extra:Writes=[];
   if(kind==='last'||kind==='review'){const from=obj(kind==='last'?setup.latest:setup.review);if(!from.runId)throw new HttpError(409,kind==='last'?'There is no archived assessment to copy yet.':'There is no reviewed assessment to copy yet.');source={kind,runId:from.runId,snapshotId:from.snapshotId};}
   if(kind==='current'){if(!setup.openRunId)throw new HttpError(409,'There is no current assessment to copy.');const {run}=await runFor(c,setup.openRunId),from=programFrom(run);source={kind,runId,snapshotId:'source',fromRunId:run.id};extra.push({path:`${runs(c)}/${runId}/snapshots/source`,data:archive(from,await resultsOf(c,run,from),'copied',c.uid,contextOf(run,section,{})),precondition:{exists:false}});}
-  const data={siteId:section.data.siteId,siteName:section.data.siteName,sectionId:id,sectionName:section.data.name,sectionType:section.data.type,programCode:code,programName:program.name,programJson:JSON.stringify(program),programRevision:programRevision(x.program),criterionCount:program.criteria.length,kind:setup.latest?'assessment':'baseline',status:'created',scheduledDate,target:setup.target,source,assessor:'',moderator:'',contributors:[],createdBy:c.uid,createdAt:now,updatedAt:now};
+  const data={siteId:section.data.siteId,siteName:section.data.siteName,sectionId:id,sectionName:section.data.name,sectionType:section.data.type,programCode:code,programName:program.name,programJson:JSON.stringify(program),programRevision:programRevision(x.program),criterionCount:program.criteria.length,kind:setup.latest?'assessment':'baseline',status:'created',scheduledDate,target:setup.target,source,contributors:[],createdBy:c.uid,createdAt:now,updatedAt:now};
   if(!await commitChecked([{path:`${runs(c)}/${runId}`,data,precondition:{exists:false}},...extra,{path:`${sections(c)}/${id}`,data:setupWith(section,code,{createdRunId:runId}),precondition:{updateTime:section.updateTime}}]))throw changed('The cost center');
   await log(c,'create',runId,`${program.name}, ${str(section.data.name)}, ${SOURCES[kind][0]}`);return {id:runId};
  })],
  'POST /api/org/maturity/start':[orgRoute('org.maturity.start','MAT.configure',async c=>{
   const {run,section}=await runFor(c,c.body.id);await mustSite(c,str(section.data.siteId));const code=str(run.data.programCode),setup=programSetup(section,code);
   if(run.data.status!=='created')throw new HttpError(409,'Only a created assessment can be started.');if(setup.openRunId)throw new HttpError(409,'Archive the current assessment of this program first.');
-  if(!setup.champion||!assesseesOf(section).length)throw new HttpError(409,'The cost center needs a champion for this program and an assessee first.');
+  // Key people come first. A backup may still follow: the site coordinator is asked for it.
+  const rules=rulesOf(await getDoc(settingsPath(c)));for(const role of ['champion','assessee'] as const){const need=rules?.counts[role].key??1,have=programTeam(section,code,role).keys.length;if(have<need)throw new HttpError(409,`This program needs ${need} ${(need===1?roleInfo(role).one:roleInfo(role).many).toLowerCase()} here first, and has ${have}.`);}
   if(!await commitChecked([{path:`${runs(c)}/${run.id}`,data:{...run.data,status:'active',startedAt:nowIso(),startedBy:c.uid,updatedAt:nowIso()},precondition:{updateTime:run.updateTime}},{path:`${sections(c)}/${section.id}`,data:setupWith(section,code,{createdRunId:'',openRunId:run.id}),precondition:{updateTime:section.updateTime}}]))throw changed('The assessment');
   await log(c,'start',run.id);return {ok:true};
  })],
@@ -305,32 +386,36 @@ export const maturityRoutes={
  'POST /api/org/maturity/assign':[orgRoute('org.maturity.assign','MAT.appoint',async c=>{
   await mustCoordinate(c,'MAT.appoint');const {run,section}=await runFor(c,c.body.id);if(!['active','under_review'].includes(str(run.data.status)))throw new HttpError(409,'Start the assessment first.');
   if(str(run.data.scheduledDate)>todayOf(c)&&!bypass(c,'maturity.assign_when_due'))throw new HttpError(409,'The assessor and the moderator are assigned when the assessment is due.');
-  const [assessor]=await employees(c,[c.body.assessor],'Assessor',1),[moderator]=await employees(c,[c.body.moderator],'Moderator',1);if(!assessor||!moderator)throw new HttpError(400,'Choose an assessor and a moderator.');
-  if(run.data.status==='under_review'&&assessor!==run.data.assessor)throw new HttpError(409,'The scores are already submitted. Only the moderator can be changed now.');
-  const inside=[...assesseesOf(section),...strings(run.data.contributors,500),championOf(section,str(run.data.programCode))];
-  must(c,assessor!==moderator,'assign.two_people','The assessor and the moderator must be two different people.');
-  must(c,!inside.includes(assessor)&&!inside.includes(moderator),'assign.independent','The assessor and the moderator cannot be an assessee or the champion of this cost center.');
-  must(c,moderator!==run.data.scoredBy,'assign.scorer','The person who scored cannot moderate.');
-  if(!await writeDoc(`${runs(c)}/${run.id}`,{...run.data,assessor,moderator,assignedBy:c.uid,assignedAt:nowIso(),updatedAt:nowIso()},{updateTime:run.updateTime}))throw changed('The assessment');
-  await refreshPeople(c,[assessor,moderator,str(run.data.assessor),str(run.data.moderator)]);await log(c,'assign',run.id,`assessor ${assessor}, moderator ${moderator}`);return {ok:true};
+  const rules=await needRules(c),sent=obj(c.body.teams),teams:Row={};for(const role of ['assessor','moderator'] as const){teams[role]=await teamFrom(c,rules,role,sent[role],runTeam(run,role));const need=rules.counts[role].key;if(teams[role].keys.length<need)throw new HttpError(400,`Choose ${need} ${(need===1?roleInfo(role).one:roleInfo(role).many).toLowerCase()}.`);}
+  const code=str(run.data.programCode),scorers=everyone(teams.assessor),reviewers=everyone(teams.moderator),inside=[...strings(run.data.contributors,500),...everyone(programTeam(section,code,'assessee')),...everyone(programTeam(section,code,'champion'))];
+  if(run.data.status==='under_review'&&JSON.stringify(teams.assessor.keys)!==JSON.stringify(runTeam(run,'assessor').keys))throw new HttpError(409,'The scores are already submitted. Only the moderator can be changed now.');
+  must(c,!scorers.some(u=>reviewers.includes(u)),'assign.two_people','The assessor and the moderator must be two different people, and so must their backups.');
+  must(c,![...scorers,...reviewers].some(u=>inside.includes(u)),'assign.independent','The assessor and the moderator cannot be an assessee or the champion of this program here.');
+  must(c,!reviewers.includes(str(run.data.scoredBy)),'assign.scorer','The person who scored cannot moderate.');
+  const {assessor:_assessor,moderator:_moderator,...rest}=run.data,data={...rest,teams,assignedBy:c.uid,assignedAt:nowIso(),updatedAt:nowIso()};await checkRules(c,rules,'runs',run.id,data);
+  if(!await writeDoc(`${runs(c)}/${run.id}`,data,{updateTime:run.updateTime}))throw changed('The assessment');
+  await refreshPeople(c,[scorers,reviewers,everyone(runTeam(run,'assessor')),everyone(runTeam(run,'moderator'))]);await log(c,'assign',run.id,`${teamLog('assessor',teams.assessor)}; ${teamLog('moderator',teams.moderator)}`);return {ok:true};
  })],
  'POST /api/org/maturity/assessment':[orgRoute('org.maturity.assessment','MAT.view',async c=>{
   const {run,section}=await runFor(c,c.body.id),program=programFrom(run),code=str(run.data.programCode),setup=programSetup(section,code),status=str(run.data.status);
-  const [current,latest,snaps,settings,site]=await Promise.all([resultsOf(c,run,program),snapshotOf(c,obj(setup.latest).runId===run.id?null:setup.latest),listDocs(`${runs(c)}/${run.id}/snapshots`),getDoc(settingsPath(c)),getDoc(`${sites(c)}/${str(run.data.siteId)}`)]);
-  const test=c.testMode===true,coordinator=isCoordinator(settings,c.uid)||test,siteLead=siteCoordinators(site).includes(c.uid)||test,champion=championOf(section,code),due=str(run.data.scheduledDate)<=todayOf(c);
+  const [current,latest,snaps,settings,site,who]=await Promise.all([resultsOf(c,run,program),snapshotOf(c,obj(setup.latest).runId===run.id?null:setup.latest),listDocs(`${runs(c)}/${run.id}/snapshots`),getDoc(settingsPath(c)),getDoc(`${sites(c)}/${str(run.data.siteId)}`),maturityCoordinators(c.orgId)]);
+  const test=c.testMode===true,coordinator=isCoordinator(c,settings)||test,siteLead=leads(c,site)||test,due=str(run.data.scheduledDate)<=todayOf(c);
+  const teams={site:siteTeam(site,'site'),champion:programTeam(section,code,'champion'),assessee:programTeam(section,code,'assessee'),assessor:runTeam(run,'assessor'),moderator:runTeam(run,'moderator')},members=Object.values(teams).flatMap(everyone);
   const scored=scoredResults(current),own=current.filter(r=>r.self&&!r.copied).map(r=>({...r,status:r.self!.status,score:r.self!.score}) as MaturityResult);
-  return {today:todayOf(c),run:summary(run),section:{id:section.id,name:section.data.name,assessees:assesseesOf(section),champion,openRunId:str(setup.openRunId),siteCoordinators:siteCoordinators(site)},program,results:current,previous:latest?.results??[],latestScore:latest?obj(setup.latest):null,
+  return {today:todayOf(c),run:summary(run),section:{id:section.id,name:section.data.name,openRunId:str(setup.openRunId)},teams,rules:rulesOf(settings),program,results:current,previous:latest?.results??[],latestScore:latest?obj(setup.latest):null,
    snapshots:snaps.filter(s=>s.id!=='source').map(s=>({id:s.id,kind:s.data.kind,at:s.data.at,by:s.data.by})).sort((a,b)=>str(b.at).localeCompare(str(a.at))),score:maturityScore(program,scored),selfScore:maturityScore(program,own),
-   names:await namesOf(c,[assesseesOf(section),champion,siteCoordinators(site),strings(settings?.data.coordinators),run.data.contributors,['assessor','moderator','createdBy','startedBy','submittedBy','reviewedBy','archivedBy'].map(k=>run.data[k])]),
-   permissions:{answer:status==='active'&&(assesseesOf(section).includes(c.uid)||test),score:status==='active'&&!!run.data.assessor&&(run.data.assessor===c.uid||test),moderate:status==='under_review'&&!!run.data.moderator&&(run.data.moderator===c.uid||test),start:status==='created'&&siteLead,discard:status==='created'&&siteLead,assign:['active','under_review'].includes(status)&&coordinator&&(due||test),actions:status!=='created'&&(siteLead||[champion,run.data.assessor].includes(c.uid))},testMode:test};
+   names:await namesOf(c,[members,who.all,run.data.contributors,['createdBy','startedBy','submittedBy','reviewedBy','archivedBy'].map(k=>run.data[k])]),
+   permissions:{answer:status==='active'&&(answers(c,section,code)||test),score:status==='active'&&!!teams.assessor.keys.length&&(holdsRun(c,run,'assessor')||test),moderate:status==='under_review'&&!!teams.moderator.keys.length&&(holdsRun(c,run,'moderator')||test),start:status==='created'&&siteLead,discard:status==='created'&&siteLead,assign:['active','under_review'].includes(status)&&coordinator&&(due||test),actions:status!=='created'&&(siteLead||champions(c,section,code)||holdsRun(c,run,'assessor')),
+    // Whose handover this person may arrange: their own, or that of the roles they appoint.
+    appoints:{coordinator,site:siteLead}},testMode:test};
  })],
  'POST /api/org/maturity/snapshot':[orgRoute('org.maturity.snapshot','MAT.view',async c=>{
   const {run}=await runFor(c,c.body.id),snapshot=unpack(await getDoc(`${runs(c)}/${run.id}/snapshots/${safeId(c.body.snapshotId)}`));if(!snapshot)throw new HttpError(404,'Saved copy not found.');return {...snapshot,score:maturityScore(snapshot.program,scoredResults(snapshot.results))};
  })],
  'POST /api/org/maturity/result':[orgRoute('org.maturity.result','MAT.view',async c=>{
   const {run,section}=await runFor(c,c.body.id),scoring=c.body.as==='assessor';if(run.data.status!=='active')throw new HttpError(409,'This assessment is not open for answers.');
-  if(scoring){if(!run.data.assessor)throw new HttpError(409,'No assessor is assigned yet.');must(c,run.data.assessor===c.uid,'assessor','Only the assigned assessor can score.');await requireRight(c,'MAT.assess',section.id);}
-  else{must(c,assesseesOf(section).includes(c.uid),'assessee','Only an assessee of this cost center can answer.');await requireRight(c,'MAT.respond',section.id);}
+  if(scoring){if(!runTeam(run,'assessor').keys.length)throw new HttpError(409,'No assessor is assigned yet.');must(c,holdsRun(c,run,'assessor'),'assessor','Only the assigned assessor can score.');await requireRight(c,'MAT.assess',section.id);}
+  else{must(c,answers(c,section,str(run.data.programCode)),'assessee','Only an assessee of this program in this cost center can answer.');await requireRight(c,'MAT.respond',section.id);}
   const program=programFrom(run),criterionCode=safeId(c.body.criterionCode);if(!program.criteria.some(x=>x.code===criterionCode))throw new HttpError(400,'Criterion is not in this assessment.');
   const status=str(c.body.status);if(!['assessed','na'].includes(status))throw new HttpError(400,'Choose a maturity level or not applicable.');
   const score=status==='assessed'?Number(c.body.score):null;if(score!==null&&(!Number.isInteger(score)||score<1||score>5))throw new HttpError(400,'Choose a maturity level from 1 to 5.');const naReason=status==='na'?text(c.body.naReason,1000,'Not applicable reason',true):'';
@@ -343,28 +428,28 @@ export const maturityRoutes={
   await log(c,scoring?'score':'answer',run.id,criterionCode);return {ok:true};
  })],
  'POST /api/org/maturity/submit':[orgRoute('org.maturity.submit','MAT.assess',async c=>{
-  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='active')throw new HttpError(409,'This assessment is not ready to submit.');must(c,!!run.data.assessor&&run.data.assessor===c.uid,'assessor','Only the assigned assessor can submit.');await requireRight(c,'MAT.assess',section.id);
+  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='active')throw new HttpError(409,'This assessment is not ready to submit.');must(c,holdsRun(c,run,'assessor'),'assessor','Only the assigned assessor can submit.');await requireRight(c,'MAT.assess',section.id);
   const program=programFrom(run),answers=await resultsOf(c,run,program),score=validateMaturitySubmission(program,scoredResults(answers),run.data.kind==='baseline'),snapshotId=randomId(),now=nowIso(),change={status:'under_review',score,submittedSnapshotId:snapshotId,submittedAt:now,submittedBy:c.uid,updatedAt:now};
   if(!await commitChecked([{path:`${runs(c)}/${run.id}`,data:{...run.data,...change},precondition:{updateTime:run.updateTime}},{path:`${runs(c)}/${run.id}/snapshots/${snapshotId}`,data:archive(program,scoredResults(answers),'submitted',c.uid,contextOf(run,section,change)),precondition:{exists:false}}]))throw changed('The assessment');
   await log(c,'submit',run.id);return {ok:true};
  })],
  'POST /api/org/maturity/moderate-result':[orgRoute('org.maturity.moderate_result','MAT.moderate',async c=>{
-  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='under_review')throw new HttpError(409,'Only an assessment under review can be moderated.');must(c,!!run.data.moderator&&run.data.moderator===c.uid,'moderator','Only the assigned moderator can do this.');await requireRight(c,'MAT.moderate',section.id);independent(c,[...strings(run.data.contributors,500),str(run.data.submittedBy)],'maturity.moderate.independent');
+  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='under_review')throw new HttpError(409,'Only an assessment under review can be moderated.');must(c,holdsRun(c,run,'moderator'),'moderator','Only the assigned moderator can do this.');await requireRight(c,'MAT.moderate',section.id);independent(c,[...strings(run.data.contributors,500),str(run.data.submittedBy)],'maturity.moderate.independent');
   const code=safeId(c.body.criterionCode),path=`${runs(c)}/${run.id}/results/${code}`,r=await getDoc(path),score=Number(c.body.score),reason=text(c.body.reason,2000,'Reason',true);if(!r||r.data.status!=='assessed'||!Number.isInteger(score)||score<1||score>5)throw new HttpError(400,'Choose a scored criterion and a level from 1 to 5.');
   if(!await commitChecked([{path,data:{...r.data,score,moderatedFrom:r.data.moderatedFrom??r.data.score,moderatedBy:c.uid,moderatedAt:nowIso(),moderationReason:reason},precondition:{updateTime:r.updateTime}},{path:`${runs(c)}/${run.id}`,data:{...run.data,updatedAt:nowIso()},precondition:{updateTime:run.updateTime}}]))throw changed('The assessment');await log(c,'moderate',run.id,code+' · '+reason);return {ok:true};
  })],
  'POST /api/org/maturity/review':[orgRoute('org.maturity.review','MAT.moderate',async c=>{
-  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='under_review')throw new HttpError(409,'Only an assessment under review can be decided.');must(c,!!run.data.moderator&&run.data.moderator===c.uid,'moderator','Only the assigned moderator can do this.');await requireRight(c,'MAT.moderate',section.id);independent(c,[...strings(run.data.contributors,500),str(run.data.submittedBy)],'maturity.review.independent');
+  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='under_review')throw new HttpError(409,'Only an assessment under review can be decided.');must(c,holdsRun(c,run,'moderator'),'moderator','Only the assigned moderator can do this.');await requireRight(c,'MAT.moderate',section.id);independent(c,[...strings(run.data.contributors,500),str(run.data.submittedBy)],'maturity.review.independent');
   const decision=str(c.body.decision),note=text(c.body.note,2000,'Review note',decision==='return');if(!['approve','return'].includes(decision))throw new HttpError(400,'Choose close or return.');
   const program=programFrom(run),answers=scoredResults(await resultsOf(c,run,program)),code=str(run.data.programCode),setup=programSetup(section,code),snapshotId=randomId(),now=nowIso(),closing=decision==='approve',score=closing?validateMaturitySubmission(program,answers,run.data.kind==='baseline'):maturityScore(program,answers);
   const change:Row={status:closing?'archived':'active',score,reviewedBy:c.uid,reviewedAt:now,reviewNote:note,updatedAt:now,...(closing?{finalSnapshotId:snapshotId,archivedBy:c.uid,archivedAt:now}:{returnedAt:now})},pointer={runId:run.id,snapshotId,at:now};
   // Closing plans the next date. The site coordinator creates the next assessment and chooses what it starts from.
   const plan=closing?{openRunId:'',review:pointer,latest:{...pointer,score:score.score,index:score.index,themes:score.themes.map(t=>({code:t.code,score:t.score})),revision:run.data.programRevision,scheduledDate:run.data.scheduledDate},nextDate:setup.firstDate&&setup.frequency?dateAfter(str(setup.firstDate),str(setup.frequency),[str(run.data.scheduledDate),todayOf(c)].sort()[1]):''}:{review:pointer};
   if(!await commitChecked([{path:`${runs(c)}/${run.id}`,data:{...run.data,...change},precondition:{updateTime:run.updateTime}},{path:`${runs(c)}/${run.id}/snapshots/${snapshotId}`,data:archive(program,answers,closing?'final':'returned',c.uid,contextOf(run,section,change)),precondition:{exists:false}},{path:`${sections(c)}/${section.id}`,data:setupWith(section,code,plan),precondition:{updateTime:section.updateTime}}]))throw changed('The assessment');
-  if(closing)await refreshPeople(c,[str(run.data.assessor),str(run.data.moderator)]);await log(c,'review',run.id,decision+' · '+note);return {ok:true};
+  if(closing)await refreshPeople(c,[everyone(runTeam(run,'assessor')),everyone(runTeam(run,'moderator'))]);await log(c,'review',run.id,decision+' · '+note);return {ok:true};
  })],
  'POST /api/org/maturity/attachment/upload':[orgRoute('org.maturity.attachment.upload','MAT.view',async c=>{
-  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='active')throw new HttpError(409,'Files can be added while the assessment is active.');must(c,assesseesOf(section).includes(c.uid)||(!!run.data.assessor&&run.data.assessor===c.uid),'evidence','Only an assessee or the assessor can add files.');
+  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='active')throw new HttpError(409,'Files can be added while the assessment is active.');must(c,answers(c,section,str(run.data.programCode))||holdsRun(c,run,'assessor'),'evidence','Only an assessee or the assessor can add files.');
   await rateLimit('maturity-attachment',c.uid,60,3600);const content=str(c.body.content),mime=str(c.body.mime),name=text(c.body.name,180,'File name',true);if(!content||content.length>11_000_000||!/^[A-Za-z0-9+/=]+$/.test(content))throw new HttpError(400,'Upload a PDF, JPEG or PNG under 8 MB.');const bytes=Buffer.from(content,'base64');if(bytes.length<5||bytes.length>8_000_000||!((mime==='application/pdf'&&bytes.subarray(0,4).toString('ascii')==='%PDF')||(mime==='image/jpeg'&&bytes[0]===255&&bytes[1]===216)||(mime==='image/png'&&bytes.subarray(0,4).equals(Buffer.from([137,80,78,71])))))throw new HttpError(400,'Upload a PDF, JPEG or PNG under 8 MB.');
   const id=randomId(),ext=mime==='application/pdf'?'pdf':mime==='image/png'?'png':'jpg',path=`${root(c)}/maturity_files/${run.id}/${id}.${ext}`;if(!(await storage.write([{path,content,contentType:mime}]))[0])throw new HttpError(503,'The file could not be stored.');
   await writeDoc(`${files(c)}/${id}`,{runId:run.id,siteId:run.data.siteId,sectionId:section.id,name,mime,path,uploadedBy:c.uid,uploadedAt:nowIso()},{exists:false});await log(c,'attachment.upload',run.id,name);return {id,name};
@@ -376,7 +461,7 @@ export const maturityRoutes={
  // ----- Improvement actions -----
  'POST /api/org/maturity/action/create':[orgRoute('org.maturity.action.create','MAT.actions',async c=>{
   const {run,section}=await runFor(c,c.body.id),code=str(run.data.programCode);if(run.data.status==='created')throw new HttpError(409,'Start the assessment first.');
-  must(c,[championOf(section,code),str(run.data.assessor)].includes(c.uid)||siteCoordinators(await getDoc(`${sites(c)}/${str(run.data.siteId)}`)).includes(c.uid),'action.create','Only the champion, the assessor or a site coordinator can create actions.');await requireRight(c,'MAT.actions',section.id);
+  must(c,champions(c,section,code)||holdsRun(c,run,'assessor')||leads(c,await getDoc(`${sites(c)}/${str(run.data.siteId)}`)),'action.create','Only the champion, the assessor or a site coordinator can create actions.');await requireRight(c,'MAT.actions',section.id);
   const criterion=programFrom(run).criteria.find(x=>x.code===safeId(c.body.criterionCode));if(!criterion)throw new HttpError(400,'Criterion not found.');const title=text(c.body.title,300,'Action',true),dueDate=dateOf(c.body.dueDate,'Due date'),[owner]=await employees(c,[c.body.owner],'Owner',1);if(!owner)throw new HttpError(400,'Choose an owner.');if(dueDate<todayOf(c))throw new HttpError(400,'Choose today or a later date.');
   const id=randomId();await writeDoc(`${actions(c)}/${id}`,{siteId:run.data.siteId,sectionId:section.id,programCode:code,programName:run.data.programName,runId:run.id,criterionCode:criterion.code,criterionTitle:criterion.title,title,owner,dueDate,status:'open',createdBy:c.uid,createdAt:nowIso()},{exists:false});await refreshPeople(c,[owner]);await log(c,'action.create',id,title);return {id};
  })],
@@ -386,7 +471,7 @@ export const maturityRoutes={
  })],
  'POST /api/org/maturity/action/verify':[orgRoute('org.maturity.action.verify','MAT.verify',async c=>{
   const action=await getDoc(`${actions(c)}/${safeId(c.body.id)}`),section=action?.data.sectionId?await getDoc(`${sections(c)}/${str(action.data.sectionId)}`):null;if(!action||!section)throw new HttpError(404,'Action not found.');
-  must(c,championOf(section,str(action.data.programCode))===c.uid||siteCoordinators(await getDoc(`${sites(c)}/${str(action.data.siteId)}`)).includes(c.uid),'action.verify','Only the champion or a site coordinator can verify this action.');await requireRight(c,'MAT.verify',section.id);
+  must(c,champions(c,section,str(action.data.programCode))||leads(c,await getDoc(`${sites(c)}/${str(action.data.siteId)}`)),'action.verify','Only the champion or a site coordinator can verify this action.');await requireRight(c,'MAT.verify',section.id);
   if(action.data.status!=='verification')throw new HttpError(409,'Action is not waiting for verification.');independent(c,[str(action.data.owner),str(action.data.submittedBy)],'maturity.action.independent_verifier');const decision=str(c.body.decision),note=text(c.body.note,2000,'Verification note',decision==='return');if(!['approve','return'].includes(decision))throw new HttpError(400,'Choose verify or return.');
   if(!await writeDoc(`${actions(c)}/${action.id}`,{...action.data,status:decision==='approve'?'closed':'open',verifiedBy:c.uid,verifiedAt:nowIso(),verificationNote:note},{updateTime:action.updateTime}))throw changed('The action');if(decision==='approve')await refreshPeople(c,[str(action.data.owner)]);await log(c,'action.verify',action.id,decision);return {ok:true};
  })],
