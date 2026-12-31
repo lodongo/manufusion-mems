@@ -124,7 +124,7 @@ const ROUTE = 'organization_home';
 const toHome = (path = '') => navigate(path ? `${ROUTE}/${path}` : ROUTE);
 
 const MODULE_LINKS: Record<string, LinkItem[]> = {
-    MAT: [{label:'Maturity programs',path:'maturity',permission:'MAT.view',Icon:ClipboardCheck,hint:'Assess site maturity and follow improvement actions'},{label:'Setup',path:'maturity/setup',permission:'MAT.configure',Icon:Settings}],
+    MAT: [{label:'Maturity programs',path:'maturity',permission:'MAT.view',Icon:ClipboardCheck,hint:'Assess site maturity and follow improvement actions'},{label:'Sites and sections',path:'maturity/setup',anyPermission:['MAT.configure','MAT.appoint'],Icon:Settings}],
     MFG: [{label:'Materials, BOMs & routings',path:'mfg_foundation',permission:'MFG.view'}],
     PLN: PLN_SUBMODULES.map((s) => ({ label: s.label, path: s.path, anyPermission: s.anyPermission, hint: s.hint })).concat({ label: 'Production orders', path: 'production_orders', anyPermission: ['PLN.orders.view'], hint: 'From the recipe to finished stock, with its cost' }),
     HRM: [

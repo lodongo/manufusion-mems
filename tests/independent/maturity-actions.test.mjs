@@ -3,49 +3,37 @@ import assert from 'node:assert/strict';
 import '../helpers/maintenance-register.mjs';
 const { seed } = await import('../helpers/maintenance-fixture.ts');
 const { ADAPTERS } = await import('../../backend/workflowAdapters.ts');
-const RUNS = ADAPTERS.find((a) => a.key === 'mat.assessment'), ACTS = ADAPTERS.find((a) => a.key === 'mat.action');
-const ALL = ['MAT.respond', 'MAT.assess', 'MAT.verify', 'MAT.moderate', 'MAT.approve'];
-const people = ['author', 'other', 'elsewhere'].map((uid) => ({ uid, superAdmin: false }));
-const env = {
-    orgId: 'mat_wf', people,
-    async who(rule) { const out = []; for (const p of people) if (await rule(p)) out.push(p); return out; },
-    at: async (p, perm, node) => ALL.includes(perm) && node === (p.uid === 'elsewhere' ? 'B' : 'A'),
-    uids: (...u) => u.map((uid) => ({ uid })),
-};
-const cfg = (participants = {}) => seed('organizations/mat_wf/maturity_configurations/C', { siteId: 'A', participants });
-const run = (x) => ({ configurationId: 'C', siteId: 'A', siteName: 'A', programName: '5S', kind: 'assessment', status: 'draft', scheduledDate: '2020-01-01', contributors: ['author'], programJson: '{"criteria":[{"code":"c1"}]}', ...x });
-const to = async (s) => (await s.eligible()).map((x) => x.uid);
+const { kindOf } = await import('../../src/shared/tat.ts');
+const by = (k) => ADAPTERS.find((a) => a.key === k), RUNS = by('mat.assessment'), PLANS = by('mat.plan'), ACTS = by('mat.action');
+const root = 'organizations/mat_wf', env = { orgId: 'mat_wf', org: { data: {} }, uids: (...u) => u.filter(Boolean).map((uid) => ({ uid })) };
+seed(root + '/maturity_settings/main', { coordinators: ['org'] }); seed(root + '/maturity_sites/A', { coordinators: ['site'], sponsors: ['sponsor'] });
+seed(root + '/maturity_sections/P', { siteId: 'A', assessees: ['a1', 'a2'], programs: { X: { champion: 'champ' } } }); seed(root + '/maturity_programs/X', { enabled: true });
+const run = (x) => ({ siteId: 'A', sectionId: 'P', sectionName: 'Packing', programName: '5S', status: 'active', scheduledDate: '2020-01-01', criterionCount: 1, contributors: [], ...x });
+const steps = async (a, d, id = 'R') => Object.fromEntries(await Promise.all((await a.stages(env, id, d)).map(async (s) => [s.key.split('|')[0], (await s.eligible()).map((p) => p.uid)])));
 
-test('maturity steps reach only people with the site right who are independent of the work', async () => {
-    cfg();
-    const review = await RUNS.stage(env, 'R', run({ status: 'submitted', submittedBy: 'author', submittedAt: 't1' }));
-    assert.match(review.key, /^review\|t1/); assert.deepEqual(await to(review), ['other']);
-    const approve = await RUNS.stage(env, 'R', run({ status: 'reviewed', submittedBy: 'author', reviewedBy: 'other', submittedAt: 't1' }));
-    assert.match(approve.key, /^approve/); assert.deepEqual(await to(approve), [], 'the reviewer cannot also approve');
-    const skip = await RUNS.stage(env, 'R', run({ status: 'submitted', moderationRequired: false, approvalRequired: false }));
-    assert.match(skip.key, /^finish/);
-    const back = await RUNS.stage(env, 'R', run({ reviewNote: 'Add photos', reviewedAt: 't2' }));
-    assert.match(back.key, /^returned\|t2/); assert.ok(back.details.some((x) => x.value === 'Add photos'));
+test('each step of an assessment reaches the person who was appointed for it', async () => {
+    assert.deepEqual(await steps(RUNS, run({ status: 'created' })), { start: ['site'] });
+    assert.deepEqual(await steps(RUNS, run({ status: 'created', scheduledDate: '2099-01-01' })), {});
+    assert.deepEqual(await steps(RUNS, run({})), { answer: ['a1', 'a2'], assign: ['org'] });
+    assert.deepEqual(await steps(RUNS, run({ scheduledDate: '2099-01-01' })), { answer: ['a1', 'a2'] }, 'the assessor is asked for only when it is due');
+    assert.deepEqual(await steps(RUNS, run({ assessor: 'as', moderator: 'mo' })), { answer: ['a1', 'a2'], score: ['as'] });
+    assert.deepEqual(await steps(RUNS, run({ status: 'under_review', assessor: 'as', moderator: 'mo' })), { review: ['mo'] });
+    const back = (await RUNS.stages(env, 'R', run({ assessor: 'as', moderator: 'mo', returnedAt: 't', reviewNote: 'Add photos' }))).find((s) => s.key === 'returned|t');
+    assert.ok(back.details.some((x) => x.value === 'Add photos'));
 });
-test('named participants receive the step instead of everyone', async () => {
-    cfg({ assessors: ['other', 'elsewhere'] });
-    assert.deepEqual(await to(await RUNS.stage(env, 'R', run({}))), ['other']);
+test('the site coordinator is asked to create the next assessment when it is planned', async () => {
+    const section = (p) => ({ siteId: 'A', name: 'Packing', included: true, programs: { X: { included: true, nextDate: '2020-01-01', ...p } } });
+    assert.deepEqual(await steps(PLANS, section({})), { create: ['site'] }); assert.deepEqual(await steps(PLANS, section({ openRunId: 'R' })), {}); assert.deepEqual(await steps(PLANS, section({ nextDate: '2099-01-01' })), {});
 });
-test('a baseline goes to its verifier only once every criterion is answered', async () => {
-    cfg();
-    assert.equal((await RUNS.stage(env, 'BL', run({ kind: 'baseline' }))).key, 'baseline');
-    seed('organizations/mat_wf/maturity_assessments/BL/results/c1', { criterionCode: 'c1' });
-    const verify = await RUNS.stage(env, 'BL', run({ kind: 'baseline' }));
-    assert.equal(verify.key, 'verify'); assert.deepEqual(await to(verify), ['other']);
+test('actions go to the owner, then to an independent verifier; sponsors hear only about late ones', async () => {
+    const act = { siteId: 'A', sectionId: 'P', programCode: 'X', owner: 'champ', dueDate: '2099-01-01' };
+    assert.deepEqual(await steps(ACTS, { ...act, status: 'open' }), { do: ['champ'] });
+    assert.deepEqual(await steps(ACTS, { ...act, status: 'verification', submittedBy: 'champ' }), { verify: ['site'] });
+    assert.deepEqual(await steps(ACTS, { ...act, status: 'open', dueDate: '2020-01-01' }), { do: ['champ'], late: ['sponsor'] });
 });
-test('future assessments wait, and scoring or reading never triggers delivery', () => {
-    assert.equal(RUNS.live(run({ scheduledDate: '2099-01-01' })), false); assert.equal(RUNS.live(run({})), true);
-    for (const r of ['result', 'assessment', 'dashboard', 'snapshot', 'attachment.upload']) assert.equal(RUNS.routes.test('org.maturity.' + r), false, r);
-    for (const r of ['submit', 'review', 'finalize', 'baseline.verify']) assert.ok(RUNS.routes.test('org.maturity.' + r), r);
-});
-test('improvement actions go to the owner, then to an independent verifier', async () => {
-    cfg();
-    const base = { configurationId: 'C', siteId: 'A', owner: 'author', title: 'Fix', dueDate: '2027-01-01' };
-    assert.deepEqual(await to(await ACTS.stage(env, 'X', { ...base, status: 'open' })), ['author']);
-    assert.deepEqual(await to(await ACTS.stage(env, 'X', { ...base, status: 'verification', submittedBy: 'author', submittedAt: 't' })), ['other']);
+test('answering and reading never wait for delivery, and only reviews count as decisions', () => {
+    for (const r of ['result', 'assessment', 'dashboard', 'attachment.upload']) assert.equal(RUNS.routes.test('org.maturity.' + r), false, r);
+    for (const r of ['create', 'start', 'assign', 'submit', 'review']) assert.ok(RUNS.routes.test('org.maturity.' + r), r);
+    assert.equal(kindOf({ adapter: 'mat.assessment', stageKey: 'start', label: 'Start the assessment', money: false }), 'work');
+    assert.equal(kindOf({ adapter: 'mat.assessment', stageKey: 'review|t', label: 'Review the scores', money: false }), 'review');
 });

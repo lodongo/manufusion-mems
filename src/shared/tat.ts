@@ -39,6 +39,7 @@ export const HOURS: Record<Kind, number> = { decision: 8, money: 16, review: 24,
 const DECIDE = /^(approve|confirm|accept|decide|certify|release|agree|sign|close|verify|answer|promote|issue|ratify|authori[sz]e)\b/i;
 export function kindOf(x: { adapter: string; stageKey: string; label: string; money: boolean }): Kind {
     if (/^(returned|back)\b/.test(x.stageKey) || /^(correct|revise|enter it again|rework)/i.test(x.label)) return 'fix';
+    if (/^mat\./.test(x.adapter) && !/^(review|verify)\b/.test(x.stageKey)) return 'work';
     if (/work_day|work_overtime/.test(x.adapter) || /^confirm the work done/i.test(x.label)) return 'site';
     if (/\b(review|score|evaluate|inspect|assess)/i.test(x.label)) return 'review';
     return DECIDE.test(x.label) ? (x.money ? 'money' : 'decision') : 'work';

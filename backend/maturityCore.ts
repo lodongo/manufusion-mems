@@ -1,9 +1,9 @@
 import { HttpError, isObj, str } from './core';
 
-export type MaturityCriterion = { code:string; themeCode:string; stage:string; title:string; question:string; guidance:string; evidenceExamples:string; visualGuidance:string; references:unknown[]; levels:Array<{level:number;description:string}> };
-export type MaturityProgram = { code:string; name:string; contentStatus:string; stages:Array<{code:string;name:string}>; themes:Array<{code:string;name:string}>; criteria:MaturityCriterion[] };
+export type MaturityCriterion = { code:string; themeCode:string; stage:string; title:string; question:string; guidance:string; evidenceExamples:string; visualGuidance:string; references:unknown[]; levels:Array<{level:number;description:string}>; /** Section types it is for; none means every section. */ sectionTypes?:string[] };
+export type MaturityProgram = { code:string; name:string; contentStatus:string; stages:Array<{code:string;name:string}>; themes:Array<{code:string;name:string;description?:string}>; criteria:MaturityCriterion[] };
 export type MaturityCatalog = { formatVersion:number; version:string; status:string; description:string; programs:MaturityProgram[] };
-export type MaturityResult = { criterionCode:string; status:'assessed'|'na'; score:number|null; explanation:string; interview:string; finding:string; naReason:string; attachments:Array<{id:string;name:string}>; links:Array<{type:string;id:string}>; assessedBy:string; assessedAt:string };
+export type MaturityResult = { criterionCode:string; status:'assessed'|'na'; score:number|null; explanation:string; interview:string; finding:string; naReason:string; attachments:Array<{id:string;name:string}>; links:Array<{type:string;id:string}>; assessedBy:string; assessedAt:string; /** The answer of the section itself, before the assessor scores. */ self?:{status:string;score:number|null;naReason:string;by?:string;at?:string}; /** Taken over from an earlier assessment and not confirmed yet. */ copied?:boolean };
 
 const field=(v:unknown,n:number,label:string,required=false)=>{const s=str(v).trim();if((required&&!s)||s.length>n)throw new HttpError(400,`${label} ${required?'is required and ':''}must be at most ${n} characters.`);return s;};
 const arr=(v:unknown)=>Array.isArray(v)?v:[];
@@ -17,7 +17,7 @@ export function parseMaturityCatalog(raw:unknown):MaturityCatalog {
   if(!isObj(item))throw new HttpError(400,'Invalid maturity program.');const programCode=code(item.code,'program code');if(seen.has(programCode))throw new HttpError(400,'Duplicate program '+programCode);seen.add(programCode);
   const name=field(item.name,180,'Program name',true),contentStatus=field(item.contentStatus,40,'Content status',true);
   const stages=arr(item.stages).map(x=>{if(!isObj(x))throw new HttpError(400,'Invalid program stage.');return {...x,code:code(x.code,'stage code'),name:field(x.name,160,'Stage name',true)};});
-  const themes=arr(item.themes).map(x=>{if(!isObj(x))throw new HttpError(400,'Invalid theme.');return {...x,code:code(x.code,'theme code'),name:field(x.name,180,'Theme name',true)};});
+  const themes=arr(item.themes).map(x=>{if(!isObj(x))throw new HttpError(400,'Invalid theme.');return {...x,code:code(x.code,'theme code'),name:field(x.name,180,'Theme name',true),...(x.description===undefined?{}:{description:field(x.description,400,'Theme description')})};});
   if(!stages.length||!themes.length||stages.length>30||themes.length>200||new Set(stages.map(x=>x.code)).size!==stages.length||new Set(themes.map(x=>x.code)).size!==themes.length)throw new HttpError(400,'Each program needs uniquely coded stages and themes.');
   const criteria=arr(item.criteria).map((x):MaturityCriterion=>{
    if(!isObj(x))throw new HttpError(400,'Invalid criterion.');const criterionCode=code(x.code,'criterion code');if(allCriteria.has(criterionCode))throw new HttpError(400,'Duplicate criterion '+criterionCode);allCriteria.add(criterionCode);
@@ -26,7 +26,8 @@ export function parseMaturityCatalog(raw:unknown):MaturityCatalog {
    const levels=arr(x.levels).map(l=>{if(!isObj(l)||!Number.isInteger(l.level))throw new HttpError(400,'Invalid maturity level.');return {...l,level:Number(l.level),description:field(l.description,3000,'Level description',true)};});
    if(levels.length!==5||levels.some((l,i)=>l.level!==i+1))throw new HttpError(400,'Criterion '+criterionCode+' needs levels 1 through 5 in order.');
    if(arr(x.references).length>40)throw new HttpError(400,'A criterion can have at most 40 references.');
-   return {...x,code:criterionCode,themeCode,stage,title:field(x.title,240,'Criterion title',true),question:field(x.question,2000,'Assessment question',true),guidance:field(x.guidance,4000,'Guidance',true),evidenceExamples:field(x.evidenceExamples,2000,'Evidence examples',true),visualGuidance:field(x.visualGuidance,1500,'Visual guidance'),references:arr(x.references),levels};
+   const types=arr(x.sectionTypes).map(t=>code(t,'section type'));if(types.length>40)throw new HttpError(400,'A criterion can have at most 40 section types.');
+   return {...x,...(x.sectionTypes===undefined?{}:{sectionTypes:[...new Set(types)]}),code:criterionCode,themeCode,stage,title:field(x.title,240,'Criterion title',true),question:field(x.question,2000,'Assessment question',true),guidance:field(x.guidance,4000,'Guidance',true),evidenceExamples:field(x.evidenceExamples,2000,'Evidence examples',true),visualGuidance:field(x.visualGuidance,1500,'Visual guidance'),references:arr(x.references),levels};
   });
   if(criteria.length>2000)throw new HttpError(400,'A program can have at most 2,000 criteria per release.');
   return {...item,code:programCode,name,contentStatus,stages,themes,criteria};
@@ -34,6 +35,10 @@ export function parseMaturityCatalog(raw:unknown):MaturityCatalog {
  return {...root,formatVersion:1,version,status,description,programs};
 }
 
+/** The program as a section of this type is assessed on it: the shared criteria and those for its type. */
+export function programForSection(program:MaturityProgram,type:string):MaturityProgram{return {...program,criteria:program.criteria.filter(c=>!c.sectionTypes?.length||c.sectionTypes.includes(type))};}
+/** Answers that the assessor has scored. */
+export const scoredResults=(results:MaturityResult[])=>results.filter(r=>(r.status==='assessed'||r.status==='na')&&!r.copied);
 export const MATURITY_FREQUENCIES=['weekly','monthly','quarterly','half_yearly','yearly'] as const;
 export function nextMaturityDate(anchor:string,frequency:string,index:number):string {
  if(!/^\d{4}-\d{2}-\d{2}$/.test(anchor)||!Number.isInteger(index)||index<0||!MATURITY_FREQUENCIES.includes(frequency as any))throw new HttpError(400,'Invalid assessment schedule.');

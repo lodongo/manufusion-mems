@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {maturityScore,nextMaturityDate,parseMaturityCatalog,validateMaturitySubmission,type MaturityResult} from './maturityCore';
+import {programForSection,scoredResults,maturityScore,nextMaturityDate,parseMaturityCatalog,validateMaturitySubmission,type MaturityResult} from './maturityCore';
 import {bypass,overrideActiveFor} from './testModeCore';
 import {canAt} from './access';
-import {archive,unpack,independent,nextSetup,maturityRoutes,previousCriterionAttachmentIds} from './maturity';
+import {archive,unpack,independent,maturityRoutes,previousCriterionAttachmentIds,mergeResults,dateAfter} from './maturity';
 import type {OrgContext} from './guards';
 import type {Doc} from './core';
 
@@ -69,13 +69,19 @@ test('site permissions and independent verification remain enforced outside test
  independent(testContext,['author'],'maturity.baseline.independent_verifier');
  assert.deepEqual(testContext.bypassed,['maturity.baseline.independent_verifier']);
 });
-test('a staged schedule and program take effect for the next cycle without changing the previous program',()=>{
- const revised={...program,name:'5S organization edition'};
- const result=nextSetup({frequency:'monthly',anchorDate:'2026-01-31',catalogRevision:'old',masterRevision:'old-master',pendingSchedule:{frequency:'quarterly',anchorDate:'2027-01-31'},pendingProgramJson:JSON.stringify(revised),pendingMasterRevision:'new-master'},program,5);
- assert.equal(result.data.frequency,'quarterly');assert.equal(result.data.cycleIndex,0);assert.equal(result.data.pendingSchedule,null);
- assert.equal(nextMaturityDate(result.data.anchorDate,result.data.frequency,result.data.cycleIndex),'2027-01-31');
- assert.equal(result.program.name,'5S organization edition');assert.notEqual(result.data.catalogRevision,'old');
- assert.notEqual(program.name,result.program.name);assert.equal(result.data.masterRevision,'new-master');
+test('a section gets the shared criteria and those of its type',()=>{
+ const own={...program,criteria:program.criteria.map((c,i)=>i===0?{...c,sectionTypes:['PRC']}:c)};
+ assert.equal(programForSection(own,'PRC').criteria.length,5);assert.equal(programForSection(own,'MFG').criteria.length,4);
+ const kept=parseMaturityCatalog({...catalog,programs:[own]}).programs[0];assert.deepEqual(kept.criteria[0].sectionTypes,['PRC']);assert.ok(kept.themes[0].description);
+ assert.ok(catalog.programs.every(p=>p.themes.every(t=>t.description)));
+});
+test('copied answers are proposals: they never score until they are confirmed',()=>{
+ const merged=mergeResults(program,[answer(program.criteria[0].code,4)],program.criteria.map(c=>answer(c.code,5)));
+ assert.equal(merged.length,5);assert.equal(scoredResults(merged).length,1);assert.equal(merged[1].self?.score,5);assert.equal(merged[1].copied,true);
+ assert.equal(maturityScore(program,scoredResults(merged)).score,4);
+});
+test('the next date is the first planned one after the closed assessment',()=>{
+ assert.equal(dateAfter('2026-01-31','monthly',''),'2026-01-31');assert.equal(dateAfter('2026-01-31','monthly','2026-01-31'),'2026-02-28');assert.equal(dateAfter('2026-01-31','quarterly','2026-12-30'),'2027-01-31');
 });
 test('maturity endpoints expose explicit authorization metadata',()=>{
  for(const [route,handlers] of Object.entries(maturityRoutes))for(const handler of handlers){

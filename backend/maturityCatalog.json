@@ -1,6 +1,9 @@
 {
   "formatVersion": 1,
-  "version": "0.1.0-starter",
+  "version": "0.2.0-starter",
+  "replaces": [
+    "0.1.0-starter"
+  ],
   "status": "starter",
   "description": "Agreed program and theme structure with limited example criteria. Further criteria and source review are required.",
   "programs": [
@@ -29,35 +32,43 @@
       "themes": [
         {
           "code": "MAT-THM-5S-01",
-          "name": "Sort"
+          "name": "Sort",
+          "description": "Only what the work needs is kept in the area; the rest is tagged, moved or disposed of."
         },
         {
           "code": "MAT-THM-5S-02",
-          "name": "Set in Order"
+          "name": "Set in Order",
+          "description": "Every needed item has a marked place that suits the work and is easy to find and return to."
         },
         {
           "code": "MAT-THM-5S-03",
-          "name": "Shine and Inspect"
+          "name": "Shine and Inspect",
+          "description": "Cleaning is planned, and is used to spot leaks, damage and other abnormalities."
         },
         {
           "code": "MAT-THM-5S-04",
-          "name": "Standardize"
+          "name": "Standardize",
+          "description": "The agreed condition of the area is written, visual and the same on every shift."
         },
         {
           "code": "MAT-THM-5S-05",
-          "name": "Sustain"
+          "name": "Sustain",
+          "description": "Good practice holds over time through habits, checks and follow-up."
         },
         {
           "code": "MAT-THM-5S-06",
-          "name": "Leadership and Ownership"
+          "name": "Leadership and Ownership",
+          "description": "Each area has an owner, and leaders visit, support and set the example."
         },
         {
           "code": "MAT-THM-5S-07",
-          "name": "People, Skills and Participation"
+          "name": "People, Skills and Participation",
+          "description": "Everyone in the area is trained in 5S and takes part in it."
         },
         {
           "code": "MAT-THM-5S-08",
-          "name": "Assessment and Improvement"
+          "name": "Assessment and Improvement",
+          "description": "5S is measured regularly, gaps are closed and good ideas are shared."
         }
       ],
       "criteria": [
@@ -253,51 +264,63 @@
       "themes": [
         {
           "code": "MAT-THM-AC-01",
-          "name": "Strategy and Governance"
+          "name": "Strategy and Governance",
+          "description": "An asset policy, objectives and clear decision rights support the business plan."
         },
         {
           "code": "MAT-THM-AC-02",
-          "name": "Asset Information and Hierarchy"
+          "name": "Asset Information and Hierarchy",
+          "description": "The asset register and hierarchy are complete, correct and used for decisions."
         },
         {
           "code": "MAT-THM-AC-03",
-          "name": "Asset Criticality and Risk"
+          "name": "Asset Criticality and Risk",
+          "description": "Assets are ranked by the consequence and likelihood of failure, and care follows the rank."
         },
         {
           "code": "MAT-THM-AC-04",
-          "name": "Reliability and Failure Management"
+          "name": "Reliability and Failure Management",
+          "description": "Failures are recorded, analyzed and prevented from coming back."
         },
         {
           "code": "MAT-THM-AC-05",
-          "name": "Preventive and Predictive Maintenance"
+          "name": "Preventive and Predictive Maintenance",
+          "description": "The right tasks are done at the right interval, using condition data where it pays."
         },
         {
           "code": "MAT-THM-AC-06",
-          "name": "Work Identification, Planning and Scheduling"
+          "name": "Work Identification, Planning and Scheduling",
+          "description": "Work is identified early, planned with its resources and scheduled with operations."
         },
         {
           "code": "MAT-THM-AC-07",
-          "name": "Execution and Handover"
+          "name": "Execution and Handover",
+          "description": "Work is done safely and to standard, tested, recorded and handed back."
         },
         {
           "code": "MAT-THM-AC-08",
-          "name": "Spares, Tools and External Services"
+          "name": "Spares, Tools and External Services",
+          "description": "Parts, tools and contractors are available, controlled and fit for the work."
         },
         {
           "code": "MAT-THM-AC-09",
-          "name": "Early Equipment Management"
+          "name": "Early Equipment Management",
+          "description": "Maintenance and operations shape new equipment, from specification to a stable start-up."
         },
         {
           "code": "MAT-THM-AC-10",
-          "name": "Asset Lifecycle, Renewal and Disposal"
+          "name": "Asset Lifecycle, Renewal and Disposal",
+          "description": "Renewal and disposal are planned on condition, risk and whole-life cost."
         },
         {
           "code": "MAT-THM-AC-11",
-          "name": "Performance and Cost"
+          "name": "Performance and Cost",
+          "description": "Availability, reliability and maintenance cost are measured, reviewed and improved."
         },
         {
           "code": "MAT-THM-AC-12",
-          "name": "Skills, Safety and Technical Standards"
+          "name": "Skills, Safety and Technical Standards",
+          "description": "People are competent, and technical and safety standards are followed."
         }
       ],
       "criteria": [
@@ -361,39 +384,48 @@
       "themes": [
         {
           "code": "MAT-THM-AM-01",
-          "name": "Ownership, Roles and Safety"
+          "name": "Ownership, Roles and Safety",
+          "description": "Operators own the basic care of their equipment, with clear limits and safe methods."
         },
         {
           "code": "MAT-THM-AM-02",
-          "name": "Initial Cleaning and Inspection"
+          "name": "Initial Cleaning and Inspection",
+          "description": "Equipment is brought back to its basic condition, and defects are found and tagged."
         },
         {
           "code": "MAT-THM-AM-03",
-          "name": "Contamination and Difficult-to-Access Areas"
+          "name": "Contamination and Hard-to-Reach Areas",
+          "description": "Sources of dirt are removed, and places that are hard to clean or inspect are made easy."
         },
         {
           "code": "MAT-THM-AM-04",
-          "name": "Basic Care Standards"
+          "name": "Basic Care Standards",
+          "description": "Cleaning, lubrication, inspection and tightening follow short, visual standards."
         },
         {
           "code": "MAT-THM-AM-05",
-          "name": "Abnormalities and Defect Handling"
+          "name": "Abnormalities and Defect Handling",
+          "description": "Operators spot abnormalities, act on them or report them, and see the result."
         },
         {
           "code": "MAT-THM-AM-06",
-          "name": "Operator Skills and Competence"
+          "name": "Operator Skills and Competence",
+          "description": "Operators understand their equipment, and their skills are confirmed."
         },
         {
           "code": "MAT-THM-AM-07",
-          "name": "Autonomous Routines and Visual Controls"
+          "name": "Autonomous Routines and Visual Controls",
+          "description": "Checks are part of the shift, and visual controls show normal and abnormal at a glance."
         },
         {
           "code": "MAT-THM-AM-08",
-          "name": "Operator–Maintainer Collaboration"
+          "name": "Operator and Maintainer Collaboration",
+          "description": "Both teams share information, plan together and transfer skills."
         },
         {
           "code": "MAT-THM-AM-09",
-          "name": "Performance and Improvement"
+          "name": "Performance and Improvement",
+          "description": "Stops, defects and losses are tracked and reduced by the operating team."
         }
       ],
       "criteria": [
@@ -457,35 +489,43 @@
       "themes": [
         {
           "code": "MAT-THM-TEA-01",
-          "name": "Shared Purpose and Objectives"
+          "name": "Shared Purpose and Objectives",
+          "description": "The team knows its goals and how they support the site."
         },
         {
           "code": "MAT-THM-TEA-02",
-          "name": "Roles and Responsibilities"
+          "name": "Roles and Responsibilities",
+          "description": "Everyone knows what they and others are responsible for."
         },
         {
           "code": "MAT-THM-TEA-03",
-          "name": "Communication and Handover"
+          "name": "Communication and Handover",
+          "description": "Information is shared on time, and shifts hand over open work, risks and changes."
         },
         {
           "code": "MAT-THM-TEA-04",
-          "name": "Cross-Functional Coordination"
+          "name": "Cross-Functional Coordination",
+          "description": "Teams plan and solve issues together across departments."
         },
         {
           "code": "MAT-THM-TEA-05",
-          "name": "Trust, Respect and Inclusion"
+          "name": "Trust, Respect and Inclusion",
+          "description": "People speak openly, are treated fairly and feel they belong."
         },
         {
           "code": "MAT-THM-TEA-06",
-          "name": "Participation and Decision-Making"
+          "name": "Participation and Decision-Making",
+          "description": "People take part in decisions that affect their work."
         },
         {
           "code": "MAT-THM-TEA-07",
-          "name": "Feedback and Conflict Resolution"
+          "name": "Feedback and Conflict Resolution",
+          "description": "Feedback is regular, and conflicts are settled early and fairly."
         },
         {
           "code": "MAT-THM-TEA-08",
-          "name": "Joint Problem-Solving, Recognition and Learning"
+          "name": "Joint Problem-Solving, Recognition and Learning",
+          "description": "Teams solve problems together, recognize good work and share lessons."
         }
       ],
       "criteria": [
@@ -549,39 +589,48 @@
       "themes": [
         {
           "code": "MAT-THM-SUS-01",
-          "name": "Strategy and Governance"
+          "name": "Strategy and Governance",
+          "description": "Sustainability goals have owners, resources and regular review."
         },
         {
           "code": "MAT-THM-SUS-02",
-          "name": "Energy and Resource Efficiency"
+          "name": "Energy and Resource Efficiency",
+          "description": "Energy and other resources are measured, and use for each unit of output goes down."
         },
         {
           "code": "MAT-THM-SUS-03",
-          "name": "Climate and Emissions"
+          "name": "Climate and Emissions",
+          "description": "Greenhouse gas emissions are known, targets are set and reductions are delivered."
         },
         {
           "code": "MAT-THM-SUS-04",
-          "name": "Water and Material Stewardship"
+          "name": "Water and Material Stewardship",
+          "description": "Water and materials are used with care, with local scarcity in mind."
         },
         {
           "code": "MAT-THM-SUS-05",
-          "name": "Circularity and Lifecycle Thinking"
+          "name": "Circularity and Lifecycle Thinking",
+          "description": "Products and materials are reduced, reused and recycled across their life."
         },
         {
           "code": "MAT-THM-SUS-06",
-          "name": "Responsible Supply Chain"
+          "name": "Responsible Supply Chain",
+          "description": "Suppliers are chosen and followed up on social and environmental conduct."
         },
         {
           "code": "MAT-THM-SUS-07",
-          "name": "People and Community"
+          "name": "People and Community",
+          "description": "The site cares for its people and has a fair, open relationship with its neighbors."
         },
         {
           "code": "MAT-THM-SUS-08",
-          "name": "Sustainable Investment and Resilience"
+          "name": "Sustainable Investment and Resilience",
+          "description": "Investments weigh long-term impact, and the site prepares for climate and resource risks."
         },
         {
           "code": "MAT-THM-SUS-09",
-          "name": "Measurement, Reporting and Improvement"
+          "name": "Measurement, Reporting and Improvement",
+          "description": "Results are reliable, reported openly and used to improve."
         }
       ],
       "criteria": [
@@ -645,43 +694,53 @@
       "themes": [
         {
           "code": "MAT-THM-OHS-01",
-          "name": "Leadership and Worker Participation"
+          "name": "Leadership and Worker Participation",
+          "description": "Leaders put safety first, and workers help to find risks and decide on controls."
         },
         {
           "code": "MAT-THM-OHS-02",
-          "name": "Safety Responsibilities and Obligations"
+          "name": "Responsibilities and Legal Duties",
+          "description": "Safety duties and legal requirements are known, assigned and met."
         },
         {
           "code": "MAT-THM-OHS-03",
-          "name": "Hazard Identification and Risk Assessment"
+          "name": "Hazard Identification and Risk Assessment",
+          "description": "Hazards are identified before work starts, and risks are assessed and kept up to date."
         },
         {
           "code": "MAT-THM-OHS-04",
-          "name": "Operational and Critical Controls"
+          "name": "Operational and Critical Controls",
+          "description": "Controls such as permits, isolation and guarding are in place and verified."
         },
         {
           "code": "MAT-THM-OHS-05",
-          "name": "Occupational Health and Ergonomics"
+          "name": "Occupational Health and Ergonomics",
+          "description": "Exposure, workload and posture are managed to protect long-term health."
         },
         {
           "code": "MAT-THM-OHS-06",
-          "name": "Contractor and Site Transport Safety"
+          "name": "Contractor and Site Transport Safety",
+          "description": "Contractors, visitors, vehicles and pedestrians are managed safely."
         },
         {
           "code": "MAT-THM-OHS-07",
-          "name": "Emergency Preparedness"
+          "name": "Emergency Preparedness",
+          "description": "People, equipment and plans are ready for emergencies and are tested in drills."
         },
         {
           "code": "MAT-THM-OHS-08",
-          "name": "Incident Reporting and Learning"
+          "name": "Incident Reporting and Learning",
+          "description": "Incidents and near misses are reported without fear, investigated and learned from."
         },
         {
           "code": "MAT-THM-OHS-09",
-          "name": "Safety Skills and Awareness"
+          "name": "Safety Skills and Awareness",
+          "description": "People are trained and confirmed competent for the risks of their work."
         },
         {
           "code": "MAT-THM-OHS-10",
-          "name": "Verification, Performance and Culture"
+          "name": "Verification, Performance and Culture",
+          "description": "Inspections and indicators show what works, and safe behavior is the norm."
         }
       ],
       "criteria": [
@@ -745,43 +804,53 @@
       "themes": [
         {
           "code": "MAT-THM-QMS-01",
-          "name": "Quality Leadership and Objectives"
+          "name": "Quality Leadership and Objectives",
+          "description": "Quality goals are clear, measured and supported by leaders."
         },
         {
           "code": "MAT-THM-QMS-02",
-          "name": "Requirements and Specifications"
+          "name": "Requirements and Specifications",
+          "description": "Customer, legal and product requirements are current and available where work is done."
         },
         {
           "code": "MAT-THM-QMS-03",
-          "name": "Supplier and Incoming Quality"
+          "name": "Supplier and Incoming Quality",
+          "description": "Suppliers are approved, and incoming goods are checked according to risk."
         },
         {
           "code": "MAT-THM-QMS-04",
-          "name": "Process Controls and Quality at Source"
+          "name": "Process Control and Quality at Source",
+          "description": "Processes run within limits, and people can stop and correct at the source."
         },
         {
           "code": "MAT-THM-QMS-05",
-          "name": "Inspection, Testing and Calibration"
+          "name": "Inspection, Testing and Calibration",
+          "description": "Checks are defined, instruments are calibrated and results can be trusted."
         },
         {
           "code": "MAT-THM-QMS-06",
-          "name": "Nonconforming Outputs and Traceability"
+          "name": "Nonconformity and Traceability",
+          "description": "Output that fails is contained and decided on, and products can be traced."
         },
         {
           "code": "MAT-THM-QMS-07",
-          "name": "Food Safety and HACCP, Where Applicable"
+          "name": "Food Safety and HACCP",
+          "description": "Food safety hazards are controlled wherever food or food contact material is handled."
         },
         {
           "code": "MAT-THM-QMS-08",
-          "name": "Corrective Action and Problem-Solving"
+          "name": "Corrective Action and Problem-Solving",
+          "description": "Root causes are found and removed, and the result is checked."
         },
         {
           "code": "MAT-THM-QMS-09",
-          "name": "Skills and Quality Culture"
+          "name": "Skills and Quality Culture",
+          "description": "People know how their work affects quality and speak up about problems."
         },
         {
           "code": "MAT-THM-QMS-10",
-          "name": "Measurement, Auditing and Improvement"
+          "name": "Measurement, Auditing and Improvement",
+          "description": "Audits, complaints and quality costs drive improvement."
         }
       ],
       "criteria": [
@@ -845,43 +914,53 @@
       "themes": [
         {
           "code": "MAT-THM-ENV-01",
-          "name": "Environmental Leadership and Obligations"
+          "name": "Environmental Leadership and Obligations",
+          "description": "Permits, legal duties and commitments are known, assigned and met."
         },
         {
           "code": "MAT-THM-ENV-02",
-          "name": "Environmental Aspects and Impacts"
+          "name": "Environmental Aspects and Impacts",
+          "description": "Activities that affect the environment are identified and ranked."
         },
         {
           "code": "MAT-THM-ENV-03",
-          "name": "Air Emissions"
+          "name": "Air Emissions",
+          "description": "Dust, fumes, gases and odor are controlled and measured."
         },
         {
           "code": "MAT-THM-ENV-04",
-          "name": "Water and Effluent"
+          "name": "Water and Effluent",
+          "description": "Water use and discharges are controlled, measured and within limits."
         },
         {
           "code": "MAT-THM-ENV-05",
-          "name": "Waste Management"
+          "name": "Waste Management",
+          "description": "Waste is reduced, separated, stored and disposed of legally."
         },
         {
           "code": "MAT-THM-ENV-06",
-          "name": "Materials and Pollution Prevention"
+          "name": "Materials and Pollution Prevention",
+          "description": "Chemicals and fuels are stored and handled so that nothing leaks or spills."
         },
         {
           "code": "MAT-THM-ENV-07",
-          "name": "Land and Biodiversity"
+          "name": "Land and Biodiversity",
+          "description": "Soil, land and nature around the site are protected and restored."
         },
         {
           "code": "MAT-THM-ENV-08",
-          "name": "Environmental Emergency Response"
+          "name": "Environmental Emergency Response",
+          "description": "Spills and releases are planned for, contained and reported."
         },
         {
           "code": "MAT-THM-ENV-09",
-          "name": "Monitoring and Reporting"
+          "name": "Monitoring and Reporting",
+          "description": "Environmental data is reliable, reviewed and reported on time."
         },
         {
           "code": "MAT-THM-ENV-10",
-          "name": "Awareness and Improvement"
+          "name": "Awareness and Improvement",
+          "description": "People know their impact and help to reduce it."
         }
       ],
       "criteria": [
@@ -945,39 +1024,48 @@
       "themes": [
         {
           "code": "MAT-THM-LDR-01",
-          "name": "Direction and Objectives"
+          "name": "Direction and Objectives",
+          "description": "Leaders set a clear direction and turn it into goals for each team."
         },
         {
           "code": "MAT-THM-LDR-02",
-          "name": "Roles and Accountability"
+          "name": "Roles and Accountability",
+          "description": "Decision rights and results have named owners."
         },
         {
           "code": "MAT-THM-LDR-03",
-          "name": "Leadership Behaviours"
+          "name": "Leadership Behaviors",
+          "description": "Leaders are present, listen, coach and do what they ask of others."
         },
         {
           "code": "MAT-THM-LDR-04",
-          "name": "Communication and Engagement"
+          "name": "Communication and Engagement",
+          "description": "People hear what matters and are heard in return."
         },
         {
           "code": "MAT-THM-LDR-05",
-          "name": "Resources and Decision-Making"
+          "name": "Resources and Decision-Making",
+          "description": "Decisions are timely, based on facts and backed with resources."
         },
         {
           "code": "MAT-THM-LDR-06",
-          "name": "Performance Review"
+          "name": "Performance Review",
+          "description": "Results are reviewed in a fixed rhythm, and agreed actions are closed."
         },
         {
           "code": "MAT-THM-LDR-07",
-          "name": "Ethics and Integrity"
+          "name": "Ethics and Integrity",
+          "description": "Rules of conduct are known, lived and enforced fairly."
         },
         {
           "code": "MAT-THM-LDR-08",
-          "name": "Cross-Functional Leadership"
+          "name": "Cross-Functional Leadership",
+          "description": "Leaders put the result of the site before that of their own department."
         },
         {
           "code": "MAT-THM-LDR-09",
-          "name": "Change and Improvement"
+          "name": "Change and Improvement",
+          "description": "Change is prepared, explained and followed through."
         }
       ],
       "criteria": [
@@ -1041,39 +1129,48 @@
       "themes": [
         {
           "code": "MAT-THM-SKL-01",
-          "name": "Role and Skill Requirements"
+          "name": "Role and Skill Requirements",
+          "description": "The skills that each role needs are defined and current."
         },
         {
           "code": "MAT-THM-SKL-02",
-          "name": "Skills Assessment"
+          "name": "Skills Assessment",
+          "description": "Skills are assessed fairly against the needs of the role."
         },
         {
           "code": "MAT-THM-SKL-03",
-          "name": "Development Planning"
+          "name": "Development Planning",
+          "description": "Gaps lead to agreed development plans with dates."
         },
         {
           "code": "MAT-THM-SKL-04",
-          "name": "Learning and Training"
+          "name": "Learning and Training",
+          "description": "Training is relevant, available and given by competent people."
         },
         {
           "code": "MAT-THM-SKL-05",
-          "name": "Coaching and On-the-Job Development"
+          "name": "Coaching and On-the-Job Development",
+          "description": "People learn at work, with coaching and practice."
         },
         {
           "code": "MAT-THM-SKL-06",
-          "name": "Competence Verification"
+          "name": "Competence Verification",
+          "description": "Competence is confirmed before a person works alone."
         },
         {
           "code": "MAT-THM-SKL-07",
-          "name": "Skills Coverage and Deployment"
+          "name": "Skills Coverage and Deployment",
+          "description": "Every shift has the skills it needs, with cover for absence."
         },
         {
           "code": "MAT-THM-SKL-08",
-          "name": "Knowledge Retention"
+          "name": "Knowledge Retention",
+          "description": "Key knowledge is recorded and passed on before people leave."
         },
         {
           "code": "MAT-THM-SKL-09",
-          "name": "Training Effectiveness and Improvement"
+          "name": "Training Effectiveness and Improvement",
+          "description": "The effect of training on performance is checked and improved."
         }
       ],
       "criteria": [
@@ -1137,39 +1234,48 @@
       "themes": [
         {
           "code": "MAT-THM-CI-01",
-          "name": "Improvement Leadership and Culture"
+          "name": "Improvement Leadership and Culture",
+          "description": "Leaders make time for improvement and welcome problems as chances to learn."
         },
         {
           "code": "MAT-THM-CI-02",
-          "name": "Opportunity and Loss Identification"
+          "name": "Opportunity and Loss Identification",
+          "description": "Losses and opportunities are made visible with data."
         },
         {
           "code": "MAT-THM-CI-03",
-          "name": "Employee Ideas and Participation"
+          "name": "Employee Ideas and Participation",
+          "description": "People give ideas, get an answer and help to carry them out."
         },
         {
           "code": "MAT-THM-CI-04",
-          "name": "Prioritization"
+          "name": "Prioritization",
+          "description": "Effort goes to the few topics with the most value."
         },
         {
           "code": "MAT-THM-CI-05",
-          "name": "Problem Analysis and Root Cause"
+          "name": "Problem Analysis and Root Cause",
+          "description": "Causes are proven with evidence before solutions are chosen."
         },
         {
           "code": "MAT-THM-CI-06",
-          "name": "Improvement Planning and Execution"
+          "name": "Improvement Planning and Execution",
+          "description": "Improvements have an owner, a plan and a finish date."
         },
         {
           "code": "MAT-THM-CI-07",
-          "name": "Effectiveness and Benefits"
+          "name": "Effectiveness and Benefits",
+          "description": "Results are measured against the starting point and confirmed."
         },
         {
           "code": "MAT-THM-CI-08",
-          "name": "Standardization and Knowledge Sharing"
+          "name": "Standardization and Knowledge Sharing",
+          "description": "Solutions become the new standard and are shared with other areas."
         },
         {
           "code": "MAT-THM-CI-09",
-          "name": "Sustainment"
+          "name": "Sustaining Results",
+          "description": "Gains are checked over time and do not slip back."
         }
       ],
       "criteria": [
@@ -1233,39 +1339,48 @@
       "themes": [
         {
           "code": "MAT-THM-STW-01",
-          "name": "Process Ownership and Mapping"
+          "name": "Process Ownership and Mapping",
+          "description": "Key processes are mapped and have an owner."
         },
         {
           "code": "MAT-THM-STW-02",
-          "name": "Standards and Work Instructions"
+          "name": "Standards and Work Instructions",
+          "description": "The best known way of working is written clearly by those who use it."
         },
         {
           "code": "MAT-THM-STW-03",
-          "name": "Controls Embedded in Work"
+          "name": "Controls Built into Work",
+          "description": "Checks and mistake-proofing are part of the work itself."
         },
         {
           "code": "MAT-THM-STW-04",
-          "name": "Document and Change Control"
+          "name": "Document and Change Control",
+          "description": "Only the current version is in use, and changes are approved."
         },
         {
           "code": "MAT-THM-STW-05",
-          "name": "Training and Access"
+          "name": "Training and Access",
+          "description": "People are trained on the standard and can find it where they work."
         },
         {
           "code": "MAT-THM-STW-06",
-          "name": "Deployment and Handover"
+          "name": "Deployment and Handover",
+          "description": "New standards are introduced and handed over in a planned way."
         },
         {
           "code": "MAT-THM-STW-07",
-          "name": "Adherence and Verification"
+          "name": "Adherence and Verification",
+          "description": "Work is observed against the standard, and gaps are understood."
         },
         {
           "code": "MAT-THM-STW-08",
-          "name": "Process Performance"
+          "name": "Process Performance",
+          "description": "Processes are measured for time, quality and cost."
         },
         {
           "code": "MAT-THM-STW-09",
-          "name": "Review and Improvement"
+          "name": "Review and Improvement",
+          "description": "Standards are reviewed and improved regularly."
         }
       ],
       "criteria": [
@@ -1329,43 +1444,53 @@
       "themes": [
         {
           "code": "MAT-THM-DAT-01",
-          "name": "Digital Direction and Governance"
+          "name": "Digital Direction and Governance",
+          "description": "Digital work follows business needs, with clear ownership and priorities."
         },
         {
           "code": "MAT-THM-DAT-02",
-          "name": "Data Ownership and Standards"
+          "name": "Data Ownership and Standards",
+          "description": "Important data has an owner, a definition and one source."
         },
         {
           "code": "MAT-THM-DAT-03",
-          "name": "Data Capture and Quality"
+          "name": "Data Capture and Quality",
+          "description": "Data is captured once, on time and checked for errors."
         },
         {
           "code": "MAT-THM-DAT-04",
-          "name": "Systems and Workflow Integration"
+          "name": "Systems and Workflow Integration",
+          "description": "Systems work together, without double entry or paper steps."
         },
         {
           "code": "MAT-THM-DAT-05",
-          "name": "Analytics and Decision-Making"
+          "name": "Analytics and Decision-Making",
+          "description": "People use reports and analysis to decide and act."
         },
         {
           "code": "MAT-THM-DAT-06",
-          "name": "Infrastructure and Connectivity"
+          "name": "Infrastructure and Connectivity",
+          "description": "Networks, devices and power are reliable where work is done."
         },
         {
           "code": "MAT-THM-DAT-07",
-          "name": "Information Security and Privacy"
+          "name": "Information Security and Privacy",
+          "description": "Access, backups and personal data are protected."
         },
         {
           "code": "MAT-THM-DAT-08",
-          "name": "Industrial Automation and Operational Technology"
+          "name": "Industrial Automation and Operational Technology",
+          "description": "Control systems are maintained, secured and used well."
         },
         {
           "code": "MAT-THM-DAT-09",
-          "name": "Digital Skills and Adoption"
+          "name": "Digital Skills and Adoption",
+          "description": "People can use the tools and do use them."
         },
         {
           "code": "MAT-THM-DAT-10",
-          "name": "Resilience, Innovation and Improvement"
+          "name": "Resilience, Innovation and Improvement",
+          "description": "Work can go on when systems fail, and new ideas are tested with care."
         }
       ],
       "criteria": [
@@ -1429,39 +1554,48 @@
       "themes": [
         {
           "code": "MAT-THM-RSK-01",
-          "name": "Risk Governance and Responsibilities"
+          "name": "Risk Governance and Responsibilities",
+          "description": "Risk appetite, roles and reporting are clear."
         },
         {
           "code": "MAT-THM-RSK-02",
-          "name": "Legal and Other Obligations"
+          "name": "Legal and Other Obligations",
+          "description": "Obligations are listed, assigned and checked."
         },
         {
           "code": "MAT-THM-RSK-03",
-          "name": "Risk Identification"
+          "name": "Risk Identification",
+          "description": "Risks are identified across the business and kept up to date."
         },
         {
           "code": "MAT-THM-RSK-04",
-          "name": "Evaluation and Prioritization"
+          "name": "Evaluation and Prioritization",
+          "description": "Risks are rated in one way, and the largest are treated first."
         },
         {
           "code": "MAT-THM-RSK-05",
-          "name": "Controls and Assurance"
+          "name": "Controls and Assurance",
+          "description": "Controls are defined, tested and corrected."
         },
         {
           "code": "MAT-THM-RSK-06",
-          "name": "Escalation and Response"
+          "name": "Escalation and Response",
+          "description": "Issues reach the right level fast, and the response is known."
         },
         {
           "code": "MAT-THM-RSK-07",
-          "name": "Business Continuity"
+          "name": "Business Continuity",
+          "description": "Critical activities can continue or recover, and plans are tested."
         },
         {
           "code": "MAT-THM-RSK-08",
-          "name": "Third-Party Risk"
+          "name": "Third-Party Risk",
+          "description": "Risks from suppliers, contractors and partners are managed."
         },
         {
           "code": "MAT-THM-RSK-09",
-          "name": "Monitoring, Audit and Improvement"
+          "name": "Monitoring, Audit and Improvement",
+          "description": "Audits and reviews lead to actions that are closed."
         }
       ],
       "criteria": [
@@ -1525,39 +1659,48 @@
       "themes": [
         {
           "code": "MAT-THM-CUS-01",
-          "name": "Customer and Service Requirements"
+          "name": "Customer and Service Requirements",
+          "description": "The needs of external and internal customers are known and agreed."
         },
         {
           "code": "MAT-THM-CUS-02",
-          "name": "Service Commitments"
+          "name": "Service Commitments",
+          "description": "Service levels are realistic, shared and measured."
         },
         {
           "code": "MAT-THM-CUS-03",
-          "name": "Communication and Handover"
+          "name": "Communication and Handover",
+          "description": "Customers are kept informed, and nothing is lost between teams."
         },
         {
           "code": "MAT-THM-CUS-04",
-          "name": "Delivery and Reliability"
+          "name": "Delivery and Reliability",
+          "description": "Orders and services are complete, correct and on time."
         },
         {
           "code": "MAT-THM-CUS-05",
-          "name": "Internal Customer Support"
+          "name": "Internal Customer Support",
+          "description": "Departments treat each other as customers and keep their promises."
         },
         {
           "code": "MAT-THM-CUS-06",
-          "name": "Complaints and Feedback"
+          "name": "Complaints and Feedback",
+          "description": "Complaints and feedback are easy to give, recorded and answered."
         },
         {
           "code": "MAT-THM-CUS-07",
-          "name": "Resolution and Learning"
+          "name": "Resolution and Learning",
+          "description": "Issues are resolved for the customer, and their causes are removed."
         },
         {
           "code": "MAT-THM-CUS-08",
-          "name": "Service Performance"
+          "name": "Service Performance",
+          "description": "Service results and satisfaction are measured and reviewed."
         },
         {
           "code": "MAT-THM-CUS-09",
-          "name": "Relationship and Service Improvement"
+          "name": "Relationship and Service Improvement",
+          "description": "Relationships are built, and services improve with the customer."
         }
       ],
       "criteria": [

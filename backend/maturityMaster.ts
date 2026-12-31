@@ -41,7 +41,8 @@ export async function publishMaturityCatalog(catalog:MaturityCatalog,source:stri
  if(!await commitChecked([{path:CURRENT,data:marker,precondition:old?{updateTime:old.updateTime}:{exists:false}}]))throw new HttpError(409,'Another catalog update was published. Reload.');
  return {revision,version:data.version,unchanged:false};
 }
-export async function ensureMaturityMaster(){if(await getDoc(CURRENT))return;await publishMaturityCatalog(shipped(),'bundled GitHub release','SYSTEM');}
+/** First start, and later when this release says that it replaces the version in the database. A newer upload is never undone. */
+export async function ensureMaturityMaster(){const now=await getDoc(CURRENT),next=shipped(),replaces=(next as unknown as {replaces?:unknown}).replaces;if(now&&!(Array.isArray(replaces)&&replaces.includes(now.data.version)))return;await publishMaturityCatalog(next,'bundled GitHub release','SYSTEM');}
 async function githubCatalog(){
  const response=await fetch('https://api.github.com/repos/lodongo/manufusion-mems/contents/'+PATH+'?ref=develop',{headers:{Accept:'application/vnd.github+json','User-Agent':'MEMS-Maturity'}});
  if(!response.ok)throw new HttpError(503,'GitHub catalog could not be read. The database catalog remains available.');
