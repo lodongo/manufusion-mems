@@ -1,5 +1,6 @@
 // ---------------------------------------------------------------------------
-// Documentation inside a module. The articles are part of the release; each reader gets only those for them.
+// Documentation inside a module. GitHub holds the articles, the database serves them (siteContent.ts); each reader gets
+// only those for them.
 //   module_doc_notes/{module}__{article}            the note that an organization adds to an article, with /versions/{n}
 // The kinds of reader: organization user, organization admin, module admin and the MEMS team. An organization super admin
 // sees everything, and so does test mode.
@@ -9,10 +10,10 @@ import { commitChecked, getDoc, HttpError, listDocs, nowIso, str } from './core'
 import { hasPerm, orgRoute, staff, type OrgContext } from './guards';
 import { orgUsers } from './org';
 import { nameIn } from './tat';
-import { MATURITY_GUIDE } from './documentation/maturityGuide';
+import { guideOf } from './siteContent';
 import type { Audience, ModuleGuide } from '../src/shared/moduleDocs';
 
-export const GUIDES: Record<string, ModuleGuide> = { MAT: MATURITY_GUIDE };
+const must = async (module: string) => { const g = await guideOf(module); if (!g) throw new HttpError(404, 'This module has no documentation yet.'); return g; };
 /** Who looks after a module, beside the organization admins. */
 const MODULE_ADMIN: Record<string, (c: OrgContext) => boolean> = { MAT: (c) => hasPerm(c.permissions, 'MAT.programs') || hasPerm(c.permissions, 'MAT.configure') };
 export function audiencesOf(c: OrgContext, module: string): Audience[] {
@@ -43,8 +44,8 @@ async function noteHistory(c: OrgContext, g: ModuleGuide) {
 // Each module declares its own three steps, with its own right, so that the server checks it before anything is read.
 export const moduleDocRoutes = {
     // For the MEMS team, in MEMS Admin.
-    'POST /api/admin/docs/module/get': [staff('admin.docs.module.get', 'read', async (c) => { const g = GUIDES[str(c.body.module)]; if (!g) throw new HttpError(404, 'This module has no documentation yet.'); return { ...seen(g, ['org_user', 'org_admin', 'module_admin', 'mems_user']), canWrite: false, notes: {} }; })],
-    'POST /api/org/maturity/docs/get': [orgRoute('org.maturity.docs.get', 'MAT.view', (c) => readGuide(c, MATURITY_GUIDE))],
-    'POST /api/org/maturity/docs/note-save': [orgRoute('org.maturity.docs.note_save', 'MAT.view', (c) => saveNote(c, MATURITY_GUIDE))],
-    'POST /api/org/maturity/docs/history': [orgRoute('org.maturity.docs.history', 'MAT.view', (c) => noteHistory(c, MATURITY_GUIDE))],
+    'POST /api/admin/docs/module/get': [staff('admin.docs.module.get', 'read', async (c) => { const g = await must(str(c.body.module)); return { ...seen(g, ['org_user', 'org_admin', 'module_admin', 'mems_user']), canWrite: false, notes: {} }; })],
+    'POST /api/org/maturity/docs/get': [orgRoute('org.maturity.docs.get', 'MAT.view', async (c) => readGuide(c, await must('MAT')))],
+    'POST /api/org/maturity/docs/note-save': [orgRoute('org.maturity.docs.note_save', 'MAT.view', async (c) => saveNote(c, await must('MAT')))],
+    'POST /api/org/maturity/docs/history': [orgRoute('org.maturity.docs.history', 'MAT.view', async (c) => noteHistory(c, await must('MAT')))],
 };

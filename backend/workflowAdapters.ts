@@ -1455,8 +1455,24 @@ const maturityAssurance: Adapter = {
     stage: async (env, id, d) => { const settings = o((await getDoc(`${root(env.orgId)}/maturity_settings/main`))?.data), never = Array.isArray(d.never) ? d.never.map(str) : [], list = (Array.isArray(settings.assurers) ? settings.assurers.map(str) : []).filter((u) => !never.includes(u)); return stage('review', 'Score the sample again, without seeing the levels', only(env, ...list), { link: `maturity/assurance/${id}`, details: [{ label: 'Due', value: str(d.dueDate) }] }); },
 };
 
+/** Personal maturity KPIs count in the performance review once the person confirmed them; the manager decides on an objection. */
+const maturityAgreements: Adapter = {
+    key: 'mat.kpi', ...MAT_LINK, label: 'Maturity KPIs',
+    collection: (org) => `${root(org)}/maturity_kpi_agreements`, statuses: ['open', 'objected'],
+    routes: /^org\.maturity\.(kpi\.|assign$|review$|section\.appoint$|site\.save$|setup\.save$|coordinators\.save$|handover\.)/,
+    link: 'maturity/my', linkLabel: 'Organization Maturity › My maturity',
+    ref: (id) => id, title: () => 'KPIs of a maturity role',
+    stage: async (env, id, d) => (await maturityAgreements.stages!(env, id, d))[0] ?? null,
+    async stages(env, id, d) {
+        const items = Object.entries(o(d.items)).map(([code, a]) => ({ code, ...o(a) })) as Obj[], open = items.filter((a) => a.state === 'open'), against = items.filter((a) => a.state === 'objected'), out: Stage[] = [];
+        if (open.length) out.push(stage(`answer|${str(d.askedAt)}`, 'Confirm your maturity KPIs, or object', only(env, id), { details: [{ label: 'KPIs', value: `${open.length}` }] }));
+        if (against.length) out.push(stage(`decide|${against.map((a) => str(a.at)).sort().at(-1)}`, 'Decide on the objection to a maturity KPI', async () => { const manager = await (await import('./hrCapability')).managerOfPerson(env.orgId, id); return env.uids(...(manager ? [manager] : (await (await import('./maturityAccess')).maturityCoordinators(env.orgId)).all.filter((u) => u !== id))); }, { owner: id, details: against.map((a) => ({ label: str(a.code), value: str(a.note) })) }));
+        return out;
+    },
+};
+
 export const ADAPTERS: Adapter[] = [
-    maturitySuggestions, maturityAssurance,
+    maturitySuggestions, maturityAssurance, maturityAgreements,
     requirements, requirementAccounts, requirementMaterials, orders, requisitions, vendors, screenings, supplierAccess, conduct, connections, assetReceipts, tenders, tenderInterests, complaints, agreements, serviceTerms, serviceJobs, serviceHours, renewals, invited, supplierEvaluations,
     apDoc('fin.ap_invoice', 'ap_invoices', 'Supplier invoice', 'FIN.ap.approve'),
     apDoc('fin.ap_payment', 'ap_payments', 'Supplier payment', 'FIN.ap.payapprove'),

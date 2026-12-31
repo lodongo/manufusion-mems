@@ -1,3 +1,5 @@
+import { waitingWork, wipe } from './lib/outbox';
+import { appConfirm } from './components/dialogs';
 import { forgetPush } from './org/workspace/look';
 import { InterfaceDefaultsContext, normalizeInterfacePreferences } from './lib/interfacePreferences';
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
@@ -108,7 +110,7 @@ function App() {
             setNotice('');
             setSession(null);
             navigate('');
-            void Promise.allSettled([revokeCleanupOnLogout(),forgetPush()]).finally(()=>signOut(firebaseAuth));
+            void Promise.allSettled([revokeCleanupOnLogout(),forgetPush(),wipe()]).finally(()=>signOut(firebaseAuth));
         };
         window.addEventListener('mems-health-lock', locked);
         return () => window.removeEventListener('mems-health-lock', locked);
@@ -189,7 +191,7 @@ function App() {
                 setSession(res);
                 setSessionState('ready');
                 const current = window.location.hash.replace(/^#\/?/, '');
-                if (current === 'site' || /^verify\/document\/[a-f0-9]{20}\/[a-f0-9]{64}$/.test(current)) return;
+                if (/^site(\/|$)/.test(current) || /^verify\/document\/[a-f0-9]{20}\/[a-f0-9]{64}$/.test(current)) return;
                 // Personal landing preference applies on login; intentional deep links win.
                 if (res.landing === 'organization_admin' || res.landing === 'organization_home') {
                     const last = res.lastRoute ?? '';
@@ -230,11 +232,15 @@ function App() {
     }, [setup, authUser, reloadKey]);
 
     const handleSignOut = useCallback(() => {
-        track('auth', 'logout');
-        void Promise.allSettled([flush(),revokeCleanupOnLogout(),forgetPush()]).finally(() => {
-            setNotice('');
-            navigate('');
-            void signOut(firebaseAuth);
+        // Answers and photos on this phone are erased with the sign-out, so the person decides about those not sent yet.
+        void waitingWork().catch(() => 0).then(async (n) => {
+            if (n && !(await appConfirm(`${n} ${n === 1 ? 'answer or photo is' : 'answers and photos are'} not sent yet. They are deleted if you sign out now.`))) return;
+            track('auth', 'logout');
+            void Promise.allSettled([flush(),revokeCleanupOnLogout(),forgetPush(),wipe()]).finally(() => {
+                setNotice('');
+                navigate('');
+                void signOut(firebaseAuth);
+            });
         });
     }, []);
 
@@ -253,7 +259,7 @@ function App() {
         if (/^tenders\/[a-z0-9]{20}(\/TND_\d{8})?$/.test(route)) return <TendersPage path={route.slice('tenders/'.length)} />;
         // The QR code of a signed copy; its access code decides what is shown.
         if (/^copy\/[A-Za-z0-9_-]{43}$/.test(route)) return <CopyCheckPage token={route.slice('copy/'.length)} />;
-        if (route === 'site') return <SitePage />;
+        if (/^site(\/|$)/.test(route)) return <SitePage />;
         if (!authUser && route === 'register') return <RegisterStart />;
         if (setup === 'checking') return <Loading />;
         if (setup === 'error') return <ErrorScreen message={setupError} onRetry={() => void checkSetup()} />;
@@ -321,7 +327,7 @@ function App() {
     const interfaceDefaults=useMemo(()=>normalizeInterfacePreferences(session?.organization?.interfaceDefaults,normalizeInterfacePreferences(site.config.interfaceDefaults)),[site.config.interfaceDefaults,session?.organization?.interfaceDefaults]);
     const organizationReady = !!session?.organization && session.user.uid === authUser?.uid
         && sessionState === 'ready' && !!authUser && !session.mustChangePassword && !session.photoRequired
-        && session.role !== 'applicant' && route !== 'site';
+        && session.role !== 'applicant' && !/^site(\/|$)/.test(route);
     const quickFullScreen = route === 'organization_home/quick' || route.startsWith('organization_home/quick/');
     return (
         <SiteContext.Provider value={siteState}>

@@ -1406,7 +1406,7 @@ fn|MAT
 tiers|CHF DIR REG MGR SEC SUP SPC EXE
 parent|MAT01
 how|Last closed score less the one before, averaged over the own programs
-about|Whether the areas a person owns or assesses keep getting better.
+about|Whether the areas a person leads or owns keep getting better. Assessors are not measured on it.
 v|Programs that improved|Programs with a higher score ÷ all with two results|100%
 =MAT06|Assigned assessments finished on time
 area|MAT

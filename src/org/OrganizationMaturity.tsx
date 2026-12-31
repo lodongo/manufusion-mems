@@ -15,6 +15,7 @@ import { AssurancePage, MyMaturity } from './MaturityMy';
 import { OrgSetup } from './MaturityOrgSetup';
 import { Hierarchy, PeopleHome, RulesPage, SectionPeoplePage, SitePeoplePage } from './MaturityPeople';
 import { CreatePage, SectionPage, SetupHome, SitePage, TypesPage } from './MaturitySetup';
+import { percentOf } from '../shared/maturity';
 import { livePulse } from './useMaturitySync';
 import { Badge, ScorePill, StatusBadge, Workspace, day, go, kindName, people, percent, post, runLate, runState, typeName, words, type Dashboard, type Row } from './maturityUi';
 
@@ -79,7 +80,7 @@ const ASSESSMENTS: Array<Column<Row>> = [
     { key: 'status', label: 'Status', value: (a) => runState(a).label + (runLate(a) ? ', overdue' : ''), render: (a) => <StatusBadge state={runState(a)} late={runLate(a)} /> },
     { key: 'date', label: 'Due', type: 'date', value: (a) => a.scheduledDate, render: (a) => day(a.scheduledDate) },
     { key: 'score', label: 'Score (of 5)', type: 'number', noTotal: true, value: (a) => scoreOf(a.score?.score), render: (a) => <ScorePill score={a.score?.score} /> },
-    { key: 'index', label: 'Score %', type: 'number', noTotal: true, value: (a) => scoreOf(a.score?.index), hidden: true },
+    { key: 'index', label: 'Score %', type: 'number', noTotal: true, value: (a) => (typeof a.score?.score === 'number' ? Math.round(percentOf(a.score.score)) : null), hidden: true },
     { key: 'target', label: 'Target (of 5)', type: 'number', noTotal: true, value: (a) => scoreOf(a.target) },
     { key: 'assessor', label: 'Assessor', value: (a) => a.assessorName },
     { key: 'moderator', label: 'Moderator', value: (a) => a.moderatorName, hidden: true },
@@ -92,7 +93,7 @@ function Reports({ data }: { data: Dashboard }) {
         { key: 'level', label: 'Level', value: (r) => words(r.level) },
         { key: 'site', label: 'Site', value: (r) => r.siteName, hidden: true },
         { key: 'score', label: 'Score (of 5)', type: 'number', noTotal: true, value: (r) => scoreOf(r.score), render: (r) => (r.notComparable ? <span className='text-muted'>Versions differ</span> : <ScorePill score={r.score} />) },
-        { key: 'index', label: 'Score %', type: 'number', noTotal: true, value: (r) => scoreOf(r.index), hidden: true },
+        { key: 'index', label: 'Score %', type: 'number', noTotal: true, value: (r) => (typeof r.score === 'number' ? Math.round(percentOf(r.score)) : null), hidden: true },
         { key: 'coverage', label: 'Cost centers scored %', type: 'number', noTotal: true, value: (r) => percent(r.assessed, r.sectionCount), render: (r) => `${r.assessed} of ${r.sectionCount} · ${percent(r.assessed, r.sectionCount)}%` },
         { key: 'overdue', label: 'Overdue cost centers', type: 'number', value: (r) => r.stale, render: (r) => (r.stale ? <Badge tone='danger'>{`${r.stale} · ${percent(r.stale, r.sectionCount)}%`}</Badge> : '0') },
     ], [data.programs]);

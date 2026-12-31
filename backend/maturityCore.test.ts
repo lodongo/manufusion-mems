@@ -34,7 +34,7 @@ test('baseline allows no evidence; later submission requires evidence for every 
 const five={...program,criteria:program.criteria.slice(0,5)};
 test('not applicable requires a reason and is excluded; equal theme weighting and missing coverage remain visible',()=>{
  const answers=five.criteria.map((c,i)=>i===0?{...answer(c.code),status:'na' as const,score:null,naReason:'Not applicable to this scope'}:answer(c.code,i===1?1:5));
- const scored=validateMaturitySubmission(five,answers,true);assert.equal(scored.score,4);assert.equal(scored.index,80);assert.equal(scored.completed,5);
+ const scored=validateMaturitySubmission(five,answers,true);assert.equal(scored.score,4);assert.equal(scored.index,75);assert.equal(scored.completed,5);
  assert.throws(()=>validateMaturitySubmission(five,[{...answers[0],naReason:''},...answers.slice(1)],true),/reason/i);
  assert.equal(maturityScore(five,answers.slice(0,4)).complete,false);
 });

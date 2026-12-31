@@ -6,7 +6,7 @@ import Sheet from '../components/Sheet';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
 import { Alert, Field, SearchField, SelectField, TextArea } from '../components/ui';
 import { downloadBlob } from '../lib/xlsx';
-import { Badge, EmptyState, Tile, programMark, tint, Facts, FileButton, OpenRow, ScoreBar, Section as Panel, go, leave, post, typeName, words, type Dashboard, type Program, type Row } from './maturityUi';
+import { SwitchRow, Badge, EmptyState, Tile, programMark, tint, Facts, FileButton, OpenRow, ScoreBar, Section as Panel, go, leave, post, typeName, words, type Dashboard, type Program, type Row } from './maturityUi';
 
 // Programs. Everyone reads them; only the organization coordinator adds, adapts, adopts and removes them, for all sites.
 
@@ -121,7 +121,7 @@ function ThemeSheet({ value, used, last, names, onSave, onRemove, onClose }: { v
     </Sheet>;
 }
 function CriterionSheet({ data, draft, value, theme, onSave, onRemove, onClose }: { data: Dashboard; draft: Draft; value?: Row; theme: string; onSave: (v: Row) => void; onRemove: () => void; onClose: () => void }) {
-    const [form, setForm] = useState<Row>(() => ({ themeCode: value?.themeCode ?? (theme || draft.themes[0]?.code), stage: value?.stage ?? draft.stages[0]?.code, title: value?.title ?? '', question: value?.question ?? '', guidance: value?.guidance ?? '', evidenceExamples: value?.evidenceExamples ?? '', visualGuidance: value?.visualGuidance ?? '', references: value?.references ?? [], objectiveCode: value?.objectiveCode ?? '', sectionTypes: value?.sectionTypes ?? [], levels: value?.levels ?? LEVEL_HINTS.map((_, i) => ({ level: i + 1, description: '' })) })), [checked, setChecked] = useState(false);
+    const [form, setForm] = useState<Row>(() => ({ themeCode: value?.themeCode ?? (theme || draft.themes[0]?.code), stage: value?.stage ?? draft.stages[0]?.code, title: value?.title ?? '', question: value?.question ?? '', guidance: value?.guidance ?? '', evidenceExamples: value?.evidenceExamples ?? '', visualGuidance: value?.visualGuidance ?? '', references: value?.references ?? [], objectiveCode: value?.objectiveCode ?? '', sectionTypes: value?.sectionTypes ?? [], critical: value?.critical === true, levels: value?.levels ?? LEVEL_HINTS.map((_, i) => ({ level: i + 1, description: '' })) })), [checked, setChecked] = useState(false);
     const set = (change: Row) => setForm((f) => ({ ...f, ...change })), need = (key: string, text: string) => (checked && !String(form[key]).trim() ? text : undefined);
     function done() { setChecked(true); if (['title', 'question', 'guidance', 'evidenceExamples'].some((k) => !String(form[k]).trim()) || form.levels.some((l: Row) => !l.description.trim())) return; onSave(form); }
     return <Sheet title={value ? 'Criterion' : 'New criterion'} onClose={onClose} footer={<>{value && <Button variant='danger' onClick={onRemove}>Remove</Button>}<Button className='flex-1' onClick={done}>Done</Button></>}>
@@ -129,6 +129,7 @@ function CriterionSheet({ data, draft, value, theme, onSave, onRemove, onClose }
         <TextArea label='Question' required maxLength={2000} value={form.question} error={need('question', 'Write the question.')} onChange={(e) => set({ question: e.target.value })} />
         <div className='grid gap-3 sm:grid-cols-2'><SelectField label='Theme' required value={form.themeCode} onChange={(e) => set({ themeCode: e.target.value, objectiveCode: '' })}>{draft.themes.map((t) => <option key={t.code} value={t.code}>{t.name}</option>)}</SelectField><SelectField label='Stage' required value={form.stage} onChange={(e) => set({ stage: e.target.value })}>{draft.stages.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}</SelectField></div>
         {(draft.objectives ?? []).some((o: Row) => o.themeCode === form.themeCode) && <SelectField label='Objective' value={form.objectiveCode} onChange={(e) => set({ objectiveCode: e.target.value })}><option value=''>None</option>{draft.objectives.filter((o: Row) => o.themeCode === form.themeCode).map((o: Row) => <option key={o.code} value={o.code}>{o.title}</option>)}</SelectField>}
+        <SwitchRow label='Critical' hint='Below level 3, the next stage stays closed. What MEMS marks as critical stays critical.' checked={form.critical} onChange={(critical: boolean) => set({ critical })} />
         <MultiSelectField label='For types of work' options={data.sectionTypes.map((t) => ({ value: t.code, label: t.name, disabled: false }))} value={form.sectionTypes} hint={form.sectionTypes.length ? 'Only these cost centers get it.' : 'Shared: every cost center gets it.'} onChange={(sectionTypes) => set({ sectionTypes })} />
         <TextArea label='How to assess it' required maxLength={4000} value={form.guidance} error={need('guidance', 'Say how to assess it.')} onChange={(e) => set({ guidance: e.target.value })} />
         <TextArea label='Examples of evidence' required maxLength={2000} value={form.evidenceExamples} error={need('evidenceExamples', 'Give an example.')} onChange={(e) => set({ evidenceExamples: e.target.value })} />

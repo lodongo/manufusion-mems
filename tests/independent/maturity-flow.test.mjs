@@ -7,7 +7,8 @@ const {seed,snapshot,listDocs} = await import('../helpers/maintenance-fixture.ts
 const {publishMaturityCatalog} = await import('../../backend/maturityMaster.ts');
 const {maturityRoutes:core,sweepMaturity} = await import('../../backend/maturity.ts');
 const {maturityMoreRoutes} = await import('../../backend/maturityMore.ts');
-const maturityRoutes={...core,...maturityMoreRoutes};
+const {maturityLeverRoutes} = await import('../../backend/maturityLevers.ts');
+const maturityRoutes={...core,...maturityMoreRoutes,...maturityLeverRoutes};
 const {effectiveAccess} = await import('../../backend/guards.ts?actual');
 const {DEFAULT_RULES} = await import('../../src/shared/maturityPeople.ts');
 
@@ -26,9 +27,11 @@ test('active members can search permitted records while expired roles lose the b
 const orgId='maturity_flow',root=`organizations/${orgId}`,code='MAT-PRG-5S';
 const catalog=JSON.parse(readFileSync(new URL('../../backend/maturityCatalog.json',import.meta.url),'utf8'));
 const program=catalog.programs.find(p=>p.code===code);
+// The first thirteen criteria, so that the numbers below stay easy to follow.
+program.criteria=program.criteria.filter(c=>Number(c.code.slice(-3))<=13);
 const STAFF=['admin','org','site','champ','assessee','assessor','moderator','manager','outsider','champ2','assessee2','spon'];
 // The permission that each route declares (the guard itself is replaced by the test loader).
-const GATES=Object.fromEntries(['maturity','maturityMore'].flatMap(file=>[...readFileSync(new URL(`../../backend/${file}.ts`,import.meta.url),'utf8').matchAll(/'POST \/api\/org\/maturity\/([^']+)': ?\[orgRoute\('[^']+', ?'([^']+)'/g)]).map(m=>[m[1],m[2]]));
+const GATES=Object.fromEntries(['maturity','maturityMore','maturityLevers'].flatMap(file=>[...readFileSync(new URL(`../../backend/${file}.ts`,import.meta.url),'utf8').matchAll(/'POST \/api\/org\/maturity\/([^']+)': ?\[orgRoute\('[^']+', ?'([^']+)'/g)]).map(m=>[m[1],m[2]]));
 const node=(id,level,parentId,extra={})=>seed(`${root}/structure/${id}`,{level,name:id,parentId,status:'active',...extra});
 // Rights come from the real access rules, exactly as for a signed-in person.
 const ctx=async(uid,body,testMode=false)=>{const me=snapshot('users/'+uid),role=me.data.role,a=await effectiveAccess(orgId,role,me,{MAT:true});return {uid,orgId,role,permissions:a.permissions,directPermissions:a.directPermissions,grants:a.grants,testMode,bypassed:[],body,org:snapshot(root),me,actor:{uid,email:uid+'@example.org',orgId},meta:{}};};
@@ -271,4 +274,24 @@ test('stages open one after the other, visitors only look and suggest, and a clo
  await assert.rejects(()=>call('action/direct','outsider',{sectionId:'STORE',programCode:code,title:'x',owner:'champ',dueDate:today}),/manager of this place/);await call('action/direct','manager',{sectionId:'STORE',programCode:code,title:'Visit the store',owner:'champ',dueDate:today});
  // Each person sees the KPIs of the own roles, with results from the records.
  const mine=await call('my','assessee2'),kpi=(p,k)=>p.kpis.find(x=>x.code===k);assert.deepEqual(mine.roles,['owner']);assert.equal(kpi(mine,'KPI-MAT-01').value,100);assert.equal(kpi(mine,'KPI-MAT-04').value,100);assert.equal(mine.areas[0].own,false);const scorer=await call('my','assessor');assert.equal(kpi(scorer,'KPI-MAT-08').value,Math.round((first.length-1)/first.length*1000)/10);assert.equal(kpi(scorer,'KPI-MAT-06').value,100);assert.deepEqual((await call('my','spon')).kpis.map(k=>k.code),['KPI-MAT-01','KPI-MAT-02']);
+});
+
+test('critical points keep a stage closed, visitors see roles, KPIs count after an agreement, and the page says what would help most',async()=>{
+ const {maturityFrameKpis}=await import('../../backend/maturityPersonal.ts'),key='MAT-CRI-5S-02-007',critical=program.criteria.find(c=>c.code===key);critical.critical=true;await publishMaturityCatalog({...catalog,version:'critical'},'test','admin');
+ // An adapted program cannot switch it off.
+ const own=(await call('program/get','org',{programCode:code})).program;await call('program/save','org',{json:JSON.stringify({formatVersion:1,version:'x',status:'organization',description:'',organizationRevision:'',programs:[{...own,criteria:own.criteria.map(c=>({...c,critical:false}))}]})});assert.equal((await call('program/get','org',{programCode:code})).program.criteria.find(c=>c.code===key).critical,true);await call('program/remove','org',{programCode:code});
+ node('YARD','cost_center','D2');await saveSection('site','YARD');const setup=async()=>(await section('site','YARD')).programs[code],id=(await setup()).openRunId||(await setup()).createdRunId,run=k=>snapshot(`${root}/maturity_runs/${k}`).data,list=program.criteria.filter(c=>c.stage==='ESTABLISH');arrive(id);await sweepMaturity(Date.now()+20_000);await appoint('site','YARD','champ2','champ');
+ // A visitor reads roles, asks for names, and both that and each opened photo is recorded.
+ await answer('champ2','assessee',id,key,{score:2,note:'x',attachmentIds:[]});const guest=await call('assessment','outsider',{id});assert.equal(guest.names.champ2,'Program owner');assert.equal((await call('assessment','outsider',{id,names:true})).names.champ2,'champ2');assert.equal((await call('assessment','site',{id})).names.champ2,'champ2');
+ // The same picture for two criteria is shown to the assessor, and nobody is stopped.
+ for(const [i,c] of list.entries()){seed(`${root}/maturity_files/Y_${c.code}`,{runId:id,sectionId:'YARD',name:'p.jpg',mime:'image/jpeg',hash:i<2?'same':c.code,origin:'',takenAt:i?'':'2020-01-01T00:00:00Z'});await answer('champ2','assessee',id,c.code,{score:c.code===key?2:5,reason:'x',attachmentIds:['Y_'+c.code]});}
+ const flags=(await call('assessment','site',{id})).proof;assert.deepEqual(flags['Y_'+list[0].code].also,[list[1].code]);assert.equal(flags['Y_'+list[0].code].old,true);assert.equal(flags['Y_'+list[1].code].date,'');
+ // What would help most: the critical point first, with its effect on the result.
+ const page=await call('levers','site',{sectionIds:['YARD'],codes:[code]});assert.equal(page.top[0].kind,'critical');assert.equal(page.top[0].to,3);assert.equal(page.top[0].gain,Math.round(2500/list.length)/100);assert.ok(page.links.some(l=>l.figure&&l.targets.length===4&&l.module));assert.equal(page.personal.find(k=>k.code==='KPI-MAT-05').roles.includes('Assessor'),false);assert.equal(JSON.stringify(await call('levers','outsider',{sectionIds:['YARD']})).includes('champ2'),false);
+ await call('lock','champ2',{id});await call('assign','org',assign(id,'assessor','moderator'));for(const c of list)await answer('assessor','assessor',id,c.code,{score:c.code===key?2:5,...keepProof(id,c.code),marks:{['f:Y_'+c.code]:{verdict:'valid',comment:'Recent'}}});await call('submit','assessor',{id});await call('review','moderator',{id,decision:'approve'});
+ const closed=await setup(),next=run(closed.createdRunId);assert.ok(closed.latest.score>4.4);assert.equal(next.stages[1].open,false,'the average is high enough, the critical point is not');assert.deepEqual(next.stages[0].gaps.map(g=>g.code),[key]);assert.deepEqual(closed.gaps.map(g=>g.code),[key]);
+ // Nothing counts in HR until the person agreed. An objection goes to the manager, or to the coordinator without one.
+ await sweepMaturity(Date.now()+20_000);const codes=(await call('my','champ2')).kpis.map(k=>k.code);assert.equal(snapshot(`${root}/maturity_kpi_agreements/champ2`).data.status,'open');assert.equal((await maturityFrameKpis(orgId,'champ2',today)).kpis.length,0);
+ await call('kpi/answer','champ2',{codes:codes.slice(1),answer:'confirm'});await assert.rejects(()=>call('kpi/answer','champ2',{codes:[codes[0]],answer:'object'}),/Reason/);await call('kpi/answer','champ2',{codes:[codes[0]],answer:'object',note:'I started last week'});assert.equal((await maturityFrameKpis(orgId,'champ2',today)).kpis.length,codes.length-1);
+ await assert.rejects(()=>call('kpi/decide','site',{uid:'champ2',code:codes[0],decision:'keep',reason:'x'}),/manager of this person/);assert.equal((await call('kpi/objections','org')).list.length,1);await call('kpi/decide','org',{uid:'champ2',code:codes[0],decision:'keep',reason:'It counts from the next period'});assert.equal((await maturityFrameKpis(orgId,'champ2',today)).kpis.length,codes.length);assert.equal(snapshot(`${root}/maturity_kpi_agreements/champ2`).data.status,'done');
 });

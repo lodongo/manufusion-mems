@@ -1,13 +1,14 @@
 import { HttpError, isObj, str } from './core';
 import { STANDARD_KINDS, type Reference, type Standard } from '../src/shared/maturityStandards';
+import { percentOf } from '../src/shared/maturity';
 import type { Point } from '../src/shared/maturityChecklist';
 
 export type MaturityObjective = { code:string; themeCode:string; title:string; description:string };
 /** What good looks like: notes, steps, photos from public/maturity, and MEMS screens. */
 export type MaturityGuide = { notes:string; steps:string[]; photos:Array<{file:string;caption:string}>; screens:Array<{path:string;caption:string}> };
 
-export type MaturityCriterion = { code:string; themeCode:string; stage:string; title:string; question:string; guidance:string; evidenceExamples:string; visualGuidance:string; references:Reference[]; objectiveCode?:string; /** Points that show what is done and what is left. */ checklist?:Point[]; guide?:MaturityGuide; /** Where MEMS holds the answer. */ links?:Array<{label:string;path:string}>; /** Industries it is for, as chosen at registration; none means every one. */ industries?:string[]; levels:Array<{level:number;description:string}>; /** Section types it is for; none means every section. */ sectionTypes?:string[] };
-export type MaturityProgram = { code:string; name:string; contentStatus:string; stages:Array<{code:string;name:string}>; themes:Array<{code:string;name:string;description?:string}>; objectives?:MaturityObjective[]; criteria:MaturityCriterion[] };
+export type MaturityCriterion = { code:string; themeCode:string; stage:string; title:string; question:string; guidance:string; evidenceExamples:string; visualGuidance:string; references:Reference[]; objectiveCode?:string; /** Points that show what is done and what is left. */ checklist?:Point[]; guide?:MaturityGuide; /** Where MEMS holds the answer. */ links?:Array<{label:string;path:string}>; /** Industries it is for, as chosen at registration; none means every one. */ industries?:string[]; levels:Array<{level:number;description:string}>; /** While it is below level 3, the next stage stays closed. */ critical?:boolean; /** Section types it is for; none means every section. */ sectionTypes?:string[] };
+export type MaturityProgram = { code:string; name:string; contentStatus:string; /** Stages whose content is complete, while others are not yet. */ readyStages?:string[]; stages:Array<{code:string;name:string}>; themes:Array<{code:string;name:string;description?:string}>; objectives?:MaturityObjective[]; criteria:MaturityCriterion[] };
 export type MaturityCatalog = { formatVersion:number; version:string; status:string; description:string; standards?:Standard[]; workTypes?:Array<{code:string;name:string;description?:string}>; programs:MaturityProgram[] };
 export type MaturityResult = { criterionCode:string; status:'assessed'|'na'; score:number|null; explanation:string; interview:string; finding:string; naReason:string; attachments:Array<{id:string;name:string}>; links:Array<{type:string;id:string}>; assessedBy:string; assessedAt:string; /** The answer of the section itself, before the assessor scores. */ self?:{status:string;score:number|null;naReason:string;by?:string;at?:string}; /** Taken over from an earlier assessment and not confirmed yet. */ copied?:boolean };
 
@@ -40,6 +41,7 @@ export function parseMaturityCatalog(raw:unknown):MaturityCatalog {
   const stages=arr(item.stages).map(x=>{if(!isObj(x))throw new HttpError(400,'Invalid program stage.');return {...x,code:code(x.code,'stage code'),name:field(x.name,160,'Stage name',true)};});
   const themes=arr(item.themes).map(x=>{if(!isObj(x))throw new HttpError(400,'Invalid theme.');return {...x,code:code(x.code,'theme code'),name:field(x.name,180,'Theme name',true),...(x.description===undefined?{}:{description:field(x.description,400,'Theme description')})};});
   if(!stages.length||!themes.length||stages.length>30||themes.length>200||new Set(stages.map(x=>x.code)).size!==stages.length||new Set(themes.map(x=>x.code)).size!==themes.length)throw new HttpError(400,'Each program needs uniquely coded stages and themes.');
+  const readyStages=[...new Set(arr(item.readyStages).map(str))];if(readyStages.some(s=>!stages.some(x=>x.code===s)))throw new HttpError(400,`${programCode}: a complete stage does not exist.`);
   const objectives=list(item.objectives,600,'Objectives',o=>({code:code(o.code,'objective code'),themeCode:code(o.themeCode,'objective theme'),title:field(o.title,240,'Objective title',true),description:field(o.description,600,'Objective description')}));
   if(new Set(objectives.map(o=>o.code)).size!==objectives.length||objectives.some(o=>!themes.some(t=>t.code===o.themeCode)))throw new HttpError(400,`Objectives of ${programCode} need their own codes and a known theme.`);
   const criteria=arr(item.criteria).map((x):MaturityCriterion=>{
@@ -49,11 +51,12 @@ export function parseMaturityCatalog(raw:unknown):MaturityCatalog {
    const objectiveCode=str(x.objectiveCode);if(objectiveCode&&!objectives.some(o=>o.code===objectiveCode&&o.themeCode===themeCode))throw new HttpError(400,'Criterion '+criterionCode+' has an objective of another theme, or an unknown one.');
    const levels=arr(x.levels).map(l=>{if(!isObj(l)||!Number.isInteger(l.level))throw new HttpError(400,'Invalid maturity level.');return {...l,level:Number(l.level),description:field(l.description,3000,'Level description',true)};});
    if(levels.length!==5||levels.some((l,i)=>l.level!==i+1))throw new HttpError(400,'Criterion '+criterionCode+' needs levels 1 through 5 in order.');
+   if(x.critical!==undefined&&typeof x.critical!=='boolean')throw new HttpError(400,'Criterion '+criterionCode+': critical is true or false.');
    const types=arr(x.sectionTypes).map(t=>code(t,'section type'));if(types.length>40)throw new HttpError(400,'A criterion can have at most 40 section types.');
    return {...x,...(x.sectionTypes===undefined?{}:{sectionTypes:[...new Set(types)]}),code:criterionCode,themeCode,stage,title:field(x.title,240,'Criterion title',true),question:field(x.question,2000,'Assessment question',true),guidance:field(x.guidance,4000,'Guidance',true),evidenceExamples:field(x.evidenceExamples,2000,'Evidence examples',true),visualGuidance:field(x.visualGuidance,1500,'Visual guidance'),references:referencesOf(x.references,criterionCode),...detailsOf(x,criterionCode),...(objectiveCode?{objectiveCode}:{}),levels};
   });
   if(criteria.length>2000)throw new HttpError(400,'A program can have at most 2,000 criteria per release.');
-  return {...item,code:programCode,name,contentStatus,stages,themes,...(objectives.length?{objectives}:{}),criteria};
+  return {...item,code:programCode,name,contentStatus,stages,themes,...(objectives.length?{objectives}:{}),...(item.readyStages===undefined?{}:{readyStages}),criteria};
  });
  return {...root,formatVersion:root.formatVersion,version,status,description,...(root.standards===undefined?{}:{standards:standardsOf(root.standards)}),...(root.workTypes===undefined?{}:{workTypes:workTypesOf(root.workTypes)}),programs};
 }
@@ -69,12 +72,12 @@ const plain=(s:string)=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 export function checkCatalog(catalog:MaturityCatalog,industries?:Set<string>):CatalogCheck{
  const errors:string[]=[],notes:string[]=[],standards=new Set((catalog.standards??[]).map(s=>s.code)),types=new Set((catalog.workTypes??[]).map(t=>t.code)),seen=new Map<string,string>(),texts=new Map<string,string>();
  const once=(map:Map<string,string>,value:string,at:string,what:string)=>{const k=plain(value),was=map.get(k);if(was)errors.push(`${at}: the same ${what} as ${was}.`);else map.set(k,at);};
- for(const p of catalog.programs){const done=p.contentStatus!=='starter';for(const s of p.stages)if(done&&!p.criteria.some(c=>c.stage===s.code))errors.push(`${p.code}: no criterion in stage ${s.name}.`);for(const t of p.themes)if(done&&!p.criteria.some(c=>c.themeCode===t.code))errors.push(`${p.code}: no criterion in theme ${t.name}.`);
+ for(const p of catalog.programs){const done=p.contentStatus!=='starter',ready=new Set(done?p.stages.map(s=>s.code):p.readyStages??[]);for(const s of p.stages)if(ready.has(s.code))for(const t of p.themes)if(!done&&p.criteria.filter(c=>c.stage===s.code&&c.themeCode===t.code).length<3)errors.push(`${p.code}: fewer than 3 criteria for ${t.name} in stage ${s.name}.`);for(const s of p.stages)if(done&&!p.criteria.some(c=>c.stage===s.code))errors.push(`${p.code}: no criterion in stage ${s.name}.`);for(const t of p.themes)if(done&&!p.criteria.some(c=>c.themeCode===t.code))errors.push(`${p.code}: no criterion in theme ${t.name}.`);
   for(const o of p.objectives??[])if(!p.criteria.some(c=>c.objectiveCode===o.code))errors.push(`${o.code}: no criterion for this objective.`);
   for(const c of p.criteria){once(seen,c.title,c.code,'title');once(texts,c.question,c.code,'question');if(new Set(c.levels.map(l=>plain(l.description))).size!==5)errors.push(`${c.code}: two levels say the same.`);
    for(const r of c.references)if(!standards.has(r.standard))errors.push(`${c.code}: standard ${r.standard} is not in the register.`);for(const t of c.sectionTypes??[])if(types.size&&!types.has(t))errors.push(`${c.code}: type of work ${t} does not exist.`);if(industries)for(const i of c.industries??[])if(!industries.has(i))errors.push(`${c.code}: industry ${i} does not exist.`);
    if((c.references.length&&/["“”]/.test(c.references.map(r=>r.note).join(''))))errors.push(`${c.code}: a reference note quotes. Say it in your own words.`);
-   if(!done)continue;if(!c.objectiveCode)errors.push(`${c.code}: no objective.`);if(!c.references.length)errors.push(`${c.code}: no reference.`);if((c.checklist?.length??0)<3)errors.push(`${c.code}: fewer than 3 checklist points.`);if(!c.guide?.notes)errors.push(`${c.code}: no guide.`);if(!c.guide?.photos.length)notes.push(`${c.code}: no photo in the guide.`);}}
+   if(!ready.has(c.stage))continue;if(!c.objectiveCode)errors.push(`${c.code}: no objective.`);if(!c.references.length)errors.push(`${c.code}: no reference.`);if((c.checklist?.length??0)<3)errors.push(`${c.code}: fewer than 3 checklist points.`);if(!c.guide?.notes)errors.push(`${c.code}: no guide.`);if(!c.guide?.photos.length)notes.push(`${c.code}: no photo in the guide.`);}}
  for(const s of catalog.standards??[])if(!s.checkedOn)notes.push(`${s.name}: the edition is not confirmed yet.`);return {errors,notes};
 }
 /** Answers that the assessor has scored. */
@@ -95,7 +98,7 @@ export function maturityScore(program:MaturityProgram,results:MaturityResult[]){
  });
  const included=themes.filter(t=>t.score!==null),score=included.length?included.reduce((n,t)=>n+(t.score||0),0)/included.length:null;
  const completed=themes.reduce((n,t)=>n+t.completed,0),assessed=themes.reduce((n,t)=>n+t.assessed,0);
- return {score:score===null?null:Math.round(score*100)/100,index:score===null?null:Math.round(score*20*100)/100,total:program.criteria.length,completed,complete:program.criteria.length>0&&completed===program.criteria.length&&assessed>0,themes};
+ return {score:score===null?null:Math.round(score*100)/100,index:score===null?null:Math.round(percentOf(score)*100)/100,total:program.criteria.length,completed,complete:program.criteria.length>0&&completed===program.criteria.length&&assessed>0,themes};
 }
 export function validateMaturitySubmission(program:MaturityProgram,results:MaturityResult[],baseline:boolean){
  const known=new Set(program.criteria.map(c=>c.code)),seen=new Set<string>();

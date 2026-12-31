@@ -1,13 +1,14 @@
 {
  "formatVersion": 2,
- "version": "0.4.0-starter",
+ "version": "0.5.0-starter",
  "replaces": [
   "0.1.0-starter",
   "0.2.0-starter",
-  "0.3.0-starter"
+  "0.3.0-starter",
+  "0.4.0-starter"
  ],
  "status": "starter",
- "description": "Program structure of themes, objectives and criteria. 5S shows a complete example; the other programs hold one starter criterion each.",
+ "description": "Program structure of themes, objectives and criteria. The first stage of 5S is complete for all eight themes; the other programs hold one starter criterion each.",
  "standards": [
   {
    "code": "ISO-9001",
@@ -1666,6 +1667,3389 @@
        "path": "maturity/actions"
       }
      ]
+    },
+    {
+     "code": "MAT-CRI-5S-01-014",
+     "themeCode": "MAT-THM-5S-01",
+     "objectiveCode": "MAT-OBJ-5S-01-01",
+     "stage": "ESTABLISH",
+     "title": "The whole area was cleared out once",
+     "question": "What came out of the first clear-out, and which corners were left for later?",
+     "guidance": "Open three drawers and look on top of two cupboards. The easy places are always clean first. Compare what you see with the list of the clear-out.",
+     "evidenceExamples": "Photos of each zone before and after; the list of items.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "No clear-out has taken place."
+      },
+      {
+       "level": 2,
+       "description": "The easy spots were cleared; cupboards, drawers and corners were left."
+      },
+      {
+       "level": 3,
+       "description": "Every zone of the area was cleared once, and a list shows what was kept, moved or sent away."
+      },
+      {
+       "level": 4,
+       "description": "Zones that filled up again were found at a check and cleared a second time."
+      },
+      {
+       "level": 5,
+       "description": "The list of the first clear-out was used to buy and store less."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "A date and a team were set for the clear-out.",
+       "action": "Set a date and a team for the first clear-out"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Cupboards, drawers and the tops of cabinets were included.",
+       "action": "Clear out cupboards, drawers and the tops of cabinets"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "A list shows what was kept, moved and sent away.",
+       "action": "Write the list of what was kept, moved and sent away"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "The zones were looked at again within three months.",
+       "action": "Check all zones again within three months"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "Buying or storage changed because of the list.",
+       "action": "Use the list to change one buying or storage habit"
+      }
+     ],
+     "guide": {
+      "notes": "Open three drawers and look on top of two cupboards. The easy places are always clean first. Compare what you see with the list of the clear-out.",
+      "steps": [
+       "Divide the area into zones and give each a small team.",
+       "Take everything out of one zone at a time.",
+       "Decide on each item with the sorting rule.",
+       "Write down what goes, and take a photo before and after."
+      ],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/actions",
+        "caption": "Improvement actions"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Improvement actions",
+       "path": "maturity/actions"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Work environment that suits the work"
+      },
+      {
+       "standard": "JIPM-TPM",
+       "clause": "",
+       "note": "First step of workplace organization"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-01-015",
+     "themeCode": "MAT-THM-5S-01",
+     "objectiveCode": "MAT-OBJ-5S-01-01",
+     "stage": "ESTABLISH",
+     "title": "Doubtful items get a tag that says who decides",
+     "question": "What happens to an item when nobody in the area is sure whether it is needed?",
+     "guidance": "Ask for a tag. When it takes more than a minute to find one, people do not use them. Read the oldest tag in the area and ask the person on it what will happen.",
+     "evidenceExamples": "A photo of a filled tag; the oldest open tag.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Doubtful items simply stay where they are."
+      },
+      {
+       "level": 2,
+       "description": "They are put aside, without a name or a date."
+      },
+      {
+       "level": 3,
+       "description": "Each gets a tag with the date, the reason and the person who decides."
+      },
+      {
+       "level": 4,
+       "description": "No tag is older than the agreed time; older ones are raised with the area owner."
+      },
+      {
+       "level": 5,
+       "description": "The tags show which kinds of items cause doubt, and the rule was made clearer for them."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "People put doubtful items aside.",
+       "action": "Choose one place for doubtful items"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Tags are at hand in the area.",
+       "action": "Put tags and a pen where the work is done"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "A tag shows date, reason and who decides.",
+       "action": "Print tags with date, reason and who decides"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "No open tag is past its date.",
+       "action": "Decide on all tags that are past their date"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The sorting rule was changed because of tags.",
+       "action": "Add the most common doubtful items to the rule"
+      }
+     ],
+     "guide": {
+      "notes": "Ask for a tag. When it takes more than a minute to find one, people do not use them. Read the oldest tag in the area and ask the person on it what will happen.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     },
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Control of items that do not belong to the work"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-01-016",
+     "themeCode": "MAT-THM-5S-01",
+     "objectiveCode": "MAT-OBJ-5S-01-02",
+     "stage": "ESTABLISH",
+     "critical": true,
+     "title": "Dangerous items were made safe before anything else",
+     "question": "Which dangerous items were found while sorting, and what was done with them on the same day?",
+     "guidance": "Think of chemicals without a label or past their date, gas bottles that stand loose, frayed cables, damaged lifting gear, open blades and old batteries. Never open or move an unknown substance to check it. Stop the round and call the person responsible for safety.",
+     "evidenceExamples": "The list of finds with the date they were made safe; a photo of the closed-off place.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Dangerous items lie in the area, and nobody has looked for them."
+      },
+      {
+       "level": 2,
+       "description": "Some are known, but they are still in reach."
+      },
+      {
+       "level": 3,
+       "description": "All were searched for, and each was made safe or taken away by a person who may do that."
+      },
+      {
+       "level": 4,
+       "description": "The search is repeated on fixed dates, and nothing open is left overnight."
+      },
+      {
+       "level": 5,
+       "description": "The way such items come in was closed, so searches find almost none."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "People know which items count as dangerous here.",
+       "action": "List the dangerous items that can occur here"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Old chemicals, gas bottles and damaged tools were searched for.",
+       "action": "Search for old chemicals, gas bottles and damaged tools"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Each find was made safe by a person who may do that.",
+       "action": "Name who may handle each kind of dangerous item"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "The search is repeated on fixed dates.",
+       "action": "Plan the next search for dangerous items"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The way they came in was closed.",
+       "action": "Find out how one of them came in and stop it"
+      }
+     ],
+     "guide": {
+      "notes": "Think of chemicals without a label or past their date, gas bottles that stand loose, frayed cables, damaged lifting gear, open blades and old batteries. Never open or move an unknown substance to check it. Stop the round and call the person responsible for safety.",
+      "steps": [
+       "Ask the safety person which items to expect in this kind of area.",
+       "Walk the area together, before the clear-out starts.",
+       "Close off what is not safe. Do not carry it yourself.",
+       "Record each find, and who made it safe."
+      ],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_sds",
+        "caption": "Safety data sheets"
+       },
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Safety data sheets",
+       "path": "doc_sds"
+      },
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Hazards removed first"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "6",
+       "note": "Hazards looked for"
+      },
+      {
+       "standard": "ISO-14001",
+       "clause": "8",
+       "note": "Safe handling of harmful substances"
+      },
+      {
+       "standard": "ILO-OSH",
+       "clause": "",
+       "note": "Hazard prevention"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-01-017",
+     "themeCode": "MAT-THM-5S-01",
+     "objectiveCode": "MAT-OBJ-5S-01-02",
+     "stage": "ESTABLISH",
+     "title": "The way out is known for every kind of item",
+     "question": "How does scrap, waste, surplus stock or an old machine leave the area, and who must agree?",
+     "guidance": "Pick one old machine or a pallet of surplus stock, and ask what must happen before it can go. Items with a book value need approval, or money disappears without a trace.",
+     "evidenceExamples": "The list of ways out; one approved record.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Nobody knows how things may leave, so they pile up."
+      },
+      {
+       "level": 2,
+       "description": "Scrap leaves, but equipment and stock wait because approval is unclear."
+      },
+      {
+       "level": 3,
+       "description": "For each kind there is one way out, with the person who approves it."
+      },
+      {
+       "level": 4,
+       "description": "What left is recorded, and values and approvals are compared on fixed dates."
+      },
+      {
+       "level": 5,
+       "description": "Items are offered to other areas first, and what was saved is known."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "There is a way out for normal waste and scrap.",
+       "action": "Agree how normal waste and scrap leave"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "It is written who approves equipment and stock.",
+       "action": "Write down who approves equipment and stock"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Return to supplier, sale, reuse and disposal are covered.",
+       "action": "Add return, sale, reuse and disposal to the list"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "What left is recorded with its approval.",
+       "action": "Record what leaves, with its approval"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "Other areas are asked before something is thrown away.",
+       "action": "Offer surplus to other areas first"
+      }
+     ],
+     "guide": {
+      "notes": "Pick one old machine or a pallet of surplus stock, and ask what must happen before it can go. Items with a book value need approval, or money disappears without a trace.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "replenishment",
+        "caption": "Stock"
+       },
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Stock",
+       "path": "replenishment"
+      },
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "End of life of assets"
+      },
+      {
+       "standard": "ISO-14001",
+       "clause": "8",
+       "note": "Disposal under control"
+      },
+      {
+       "standard": "ISO-37001",
+       "clause": "8",
+       "note": "Approval where value leaves"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-01-018",
+     "themeCode": "MAT-THM-5S-01",
+     "objectiveCode": "MAT-OBJ-5S-01-01",
+     "stage": "ESTABLISH",
+     "title": "Private things have their own place outside the work",
+     "question": "Where do people keep bags, clothes, food and phones while they work?",
+     "guidance": "Look at the busiest shift, when lockers are shared. Do not open private lockers. Ask the people whether they feel their things are safe, since that is why bags come to the workplace. In food and medicine areas, private things at the workplace are always a finding.",
+     "evidenceExamples": "A photo of the lockers or hooks, without private items.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Bags, food and clothes lie on machines, benches or materials."
+      },
+      {
+       "level": 2,
+       "description": "There are lockers or hooks, but too few, or far away."
+      },
+      {
+       "level": 3,
+       "description": "Everyone has a place for private things, and food stays out of the work area."
+      },
+      {
+       "level": 4,
+       "description": "Places are checked with the people who use them, and broken ones are repaired in time."
+      },
+      {
+       "level": 5,
+       "description": "People chose and improved the places themselves."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Some private places exist.",
+       "action": "Provide the first lockers or hooks"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Everyone has a place, on each shift.",
+       "action": "Give each person on each shift a place"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Food and drink have a place away from the work.",
+       "action": "Set up a place to eat and drink away from the work"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Broken lockers are repaired in time.",
+       "action": "Report broken lockers and plan the repair"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The people improved the place themselves.",
+       "action": "Ask the people what would make the place better"
+      }
+     ],
+     "guide": {
+      "notes": "Look at the busiest shift, when lockers are shared. Do not open private lockers. Ask the people whether they feel their things are safe, since that is why bags come to the workplace. In food and medicine areas, private things at the workplace are always a finding.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     },
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Work environment that suits the work"
+      },
+      {
+       "standard": "CODEX-GHP",
+       "clause": "",
+       "note": "Personal hygiene"
+      },
+      {
+       "standard": "ILO-OSH",
+       "clause": "",
+       "note": "Welfare facilities"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-02-019",
+     "themeCode": "MAT-THM-5S-02",
+     "objectiveCode": "MAT-OBJ-5S-02-02",
+     "stage": "ESTABLISH",
+     "critical": true,
+     "title": "Ways, exits and emergency equipment are free",
+     "question": "Could everyone leave this area in the dark, and reach an extinguisher at once?",
+     "guidance": "Walk the way out yourself, up to the outside door, and open it. Do this at the busiest time. A locked door or a pallet in front of an extinguisher is level 1, even when it is only for a moment. Have it solved before you go on.",
+     "evidenceExamples": "Photos of exits and equipment, taken on a busy shift; the daily check.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Exits, ways or emergency equipment are blocked."
+      },
+      {
+       "level": 2,
+       "description": "They are free most days, but goods are parked in front of them when it is busy."
+      },
+      {
+       "level": 3,
+       "description": "All ways, exits, switches, extinguishers and first aid are marked and free on every shift."
+      },
+      {
+       "level": 4,
+       "description": "They are checked every day, and each blockage is recorded and solved at once."
+      },
+      {
+       "level": 5,
+       "description": "Nothing was blocked for three months, because goods have another place at busy times."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "People know the exits and the extinguishers.",
+       "action": "Show everyone the exits and the extinguishers"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Exits and ways are marked and free now.",
+       "action": "Clear and mark all exits and ways"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Extinguishers, switches, showers and first aid are free now.",
+       "action": "Clear the space in front of emergency equipment"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "A daily check has a name and a record.",
+       "action": "Name a person for the daily check"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "There is another place for goods at busy times.",
+       "action": "Mark a place for goods at busy times"
+      }
+     ],
+     "guide": {
+      "notes": "Walk the way out yourself, up to the outside door, and open it. Do this at the busiest time. A locked door or a pallet in front of an extinguisher is level 1, even when it is only for a moment. Have it solved before you go on.",
+      "steps": [
+       "Start at the workplace farthest from an exit.",
+       "Walk to the outside and open each door on the way.",
+       "Stop at every extinguisher, switch, shower and first aid box.",
+       "Have each blockage removed at once, and record it."
+      ],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Emergency preparedness"
+      },
+      {
+       "standard": "ILO-OSH",
+       "clause": "",
+       "note": "Emergency preparedness"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Safe infrastructure"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-02-020",
+     "themeCode": "MAT-THM-5S-02",
+     "objectiveCode": "MAT-OBJ-5S-02-02",
+     "stage": "ESTABLISH",
+     "critical": true,
+     "title": "Every container says what is in it",
+     "question": "How do people know what is in a bottle, drum, bag or bin, and whether it can harm them?",
+     "guidance": "Pick up the spray bottles first: they are refilled most often. Drink bottles must never hold a chemical. Never smell or open a container to find out what it holds.",
+     "evidenceExamples": "Photos of labels on refilled containers.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "There are containers without a name."
+      },
+      {
+       "level": 2,
+       "description": "Original containers have labels, but refilled bottles do not."
+      },
+      {
+       "level": 3,
+       "description": "Every container shows its content, and its danger where there is one, also after refilling."
+      },
+      {
+       "level": 4,
+       "description": "Labels are checked on fixed dates, and unknown containers are closed off at once."
+      },
+      {
+       "level": 5,
+       "description": "Fewer substances are used, and the most harmful ones were replaced."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Original containers still have a readable label.",
+       "action": "Replace unreadable labels"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Refilled bottles and small containers have a label.",
+       "action": "Label all refilled bottles and small containers"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Labels show the danger with its symbol.",
+       "action": "Add the danger symbol to the labels"
+      },
+      {
+       "code": "P4",
+       "level": 3,
+       "text": "Safety data sheets can be opened in the area.",
+       "action": "Make the safety data sheets available in the area"
+      },
+      {
+       "code": "P5",
+       "level": 4,
+       "text": "Labels are checked on fixed dates.",
+       "action": "Plan the check of labels"
+      },
+      {
+       "code": "P6",
+       "level": 5,
+       "text": "A harmful substance was replaced.",
+       "action": "Look for a safer substance for the worst one"
+      }
+     ],
+     "guide": {
+      "notes": "Pick up the spray bottles first: they are refilled most often. Drink bottles must never hold a chemical. Never smell or open a container to find out what it holds.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_sds",
+        "caption": "Safety data sheets"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Safety data sheets",
+       "path": "doc_sds"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Control of harmful substances"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Identification"
+      },
+      {
+       "standard": "ISO-14001",
+       "clause": "8",
+       "note": "Control of harmful substances"
+      },
+      {
+       "standard": "WHO-GMP",
+       "clause": "",
+       "note": "Identification of materials"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-02-021",
+     "themeCode": "MAT-THM-5S-02",
+     "objectiveCode": "MAT-OBJ-5S-02-02",
+     "stage": "ESTABLISH",
+     "critical": true,
+     "title": "Loads and racks cannot fall or tip",
+     "question": "What keeps heavy, tall and round items from falling, tipping or rolling?",
+     "guidance": "Look at the feet and corners of racks where trucks pass, and at everything above shoulder height. A rack that is bent is unloaded first and discussed later.",
+     "evidenceExamples": "Photos of the limit on the racks; the last inspection.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Loads lean, are stacked too high, or racks are damaged."
+      },
+      {
+       "level": 2,
+       "description": "The worst places were made safe, but no limits are known."
+      },
+      {
+       "level": 3,
+       "description": "Heavy items are low, racks are fixed and show their limit, and bottles and round items are secured."
+      },
+      {
+       "level": 4,
+       "description": "Racks and stacks are inspected on fixed dates, and damaged ones are emptied."
+      },
+      {
+       "level": 5,
+       "description": "The layout was changed so that high or heavy storage is hardly needed."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Heavy items stand low.",
+       "action": "Move heavy items to the lowest level"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Racks are fixed and show how much they can carry.",
+       "action": "Fix the racks and show their limit"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Gas bottles, rolls and pipes are secured.",
+       "action": "Secure gas bottles, rolls and pipes"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Racks are inspected, with a record.",
+       "action": "Plan the inspection of the racks"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "High storage was reduced.",
+       "action": "Find a lower place for the items stored highest"
+      }
+     ],
+     "guide": {
+      "notes": "Look at the feet and corners of racks where trucks pass, and at everything above shoulder height. A rack that is bent is unloaded first and discussed later.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       },
+       {
+        "path": "saf_risk_assessments",
+        "caption": "Risk assessments"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      },
+      {
+       "label": "Risk assessments",
+       "path": "saf_risk_assessments"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Safe storage"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "6",
+       "note": "Risk from storage"
+      },
+      {
+       "standard": "ILO-OSH",
+       "clause": "",
+       "note": "Hazard prevention"
+      }
+     ],
+     "sectionTypes": [
+      "MFG",
+      "MNT",
+      "WHS",
+      "LOG",
+      "UTL",
+      "PRJ",
+      "PRC",
+      "LAB"
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-02-022",
+     "themeCode": "MAT-THM-5S-02",
+     "objectiveCode": "MAT-OBJ-5S-02-01",
+     "stage": "ESTABLISH",
+     "title": "What is used most is closest",
+     "question": "How far do people walk, bend or reach for the five things they use most?",
+     "guidance": "Watch one normal job from start to end without speaking, and count how often the person walks, bends or searches. Then ask what annoys them most. That answer is usually the best first change.",
+     "evidenceExamples": "A short sketch or photo of the workplace, with the count of steps.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Things are stored where there was space."
+      },
+      {
+       "level": 2,
+       "description": "Some often used items are close, others need a walk each time."
+      },
+      {
+       "level": 3,
+       "description": "The items used every hour are within reach, those used every day within a few steps."
+      },
+      {
+       "level": 4,
+       "description": "Walking and searching were measured, and the worst cases were changed."
+      },
+      {
+       "level": 5,
+       "description": "The people keep moving items closer as the work changes."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "The most used items are known.",
+       "action": "List the ten items used most"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Items used every hour are within reach.",
+       "action": "Move items used every hour within reach"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Nobody lifts often used heavy items from the floor or above the shoulder.",
+       "action": "Bring heavy items to hip height"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Walking or searching was measured once.",
+       "action": "Count steps for one normal job"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "A place changed because the work changed.",
+       "action": "Review the places after the next change of the work"
+      }
+     ],
+     "guide": {
+      "notes": "Watch one normal job from start to end without speaking, and count how often the person walks, bends or searches. Then ask what annoys them most. That answer is usually the best first change.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     },
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Suitable workplace"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Work adapted to people"
+      },
+      {
+       "standard": "JIPM-TPM",
+       "clause": "",
+       "note": "Less searching and walking"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-02-023",
+     "themeCode": "MAT-THM-5S-02",
+     "objectiveCode": "MAT-OBJ-5S-02-01",
+     "stage": "ESTABLISH",
+     "title": "Quantities have a visible limit",
+     "question": "How can anyone see that there is too much, or too little, of something?",
+     "guidance": "Point at a shelf and ask: is this too much, right, or too little? When only one person can answer, the limit is not visible.",
+     "evidenceExamples": "A photo of a place with its limits.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Materials grow until the space is full."
+      },
+      {
+       "level": 2,
+       "description": "People know by experience how much is enough."
+      },
+      {
+       "level": 3,
+       "description": "Often used items show a highest and a lowest quantity at their place."
+      },
+      {
+       "level": 4,
+       "description": "Going over or under is noticed on the same shift, and the reason is written down."
+      },
+      {
+       "level": 5,
+       "description": "Limits were lowered step by step without running out."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "People can say how much is enough.",
+       "action": "Agree how much is enough for the main items"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Lines or cards show the highest quantity.",
+       "action": "Mark the highest quantity at each place"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Lines or cards show when to order.",
+       "action": "Mark the point at which to order"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Shortages and surplus are written down.",
+       "action": "Write down each shortage and its reason"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "A limit was lowered in the last six months.",
+       "action": "Lower one limit and see what happens"
+      }
+     ],
+     "guide": {
+      "notes": "Point at a shelf and ask: is this too much, right, or too little? When only one person can answer, the limit is not visible.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "replenishment",
+        "caption": "Replenishment"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Replenishment",
+       "path": "replenishment"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Control of materials"
+      },
+      {
+       "standard": "JIPM-TPM",
+       "clause": "",
+       "note": "Visible control"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-02-024",
+     "themeCode": "MAT-THM-5S-02",
+     "objectiveCode": "MAT-OBJ-5S-02-01",
+     "stage": "ESTABLISH",
+     "title": "Waste goes into the right bin at the right place",
+     "question": "Where does each kind of waste go, and how far away is that?",
+     "guidance": "Look into the bins. Oily cloths with paper, or food with packaging, tell you more than the signs. Ask where the waste goes after it leaves the area.",
+     "evidenceExamples": "Photos of the signs and of the content of bins.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Waste lies on the floor or in any bin."
+      },
+      {
+       "level": 2,
+       "description": "There are bins, but kinds of waste are mixed or bins overflow."
+      },
+      {
+       "level": 3,
+       "description": "Bins stand where the waste is made, show what goes in, and are emptied in time."
+      },
+      {
+       "level": 4,
+       "description": "Wrong or full bins are counted, and the reasons are discussed."
+      },
+      {
+       "level": 5,
+       "description": "Less waste is made, and more of it is used again."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "There are enough bins.",
+       "action": "Put bins where waste is made"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Each bin shows with a picture what goes in.",
+       "action": "Add a picture to each bin"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Harmful waste has its own closed bin.",
+       "action": "Set up a closed bin for harmful waste"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Wrong and full bins are counted.",
+       "action": "Count wrong and full bins for two weeks"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The amount of waste went down.",
+       "action": "Reduce the largest kind of waste"
+      }
+     ],
+     "guide": {
+      "notes": "Look into the bins. Oily cloths with paper, or food with packaging, tell you more than the signs. Ask where the waste goes after it leaves the area.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     },
+     "references": [
+      {
+       "standard": "ISO-14001",
+       "clause": "8",
+       "note": "Separation of waste"
+      },
+      {
+       "standard": "ISO-14001",
+       "clause": "6",
+       "note": "Effects of waste"
+      },
+      {
+       "standard": "UN-SDG",
+       "clause": "",
+       "note": "Responsible use of materials"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-03-025",
+     "themeCode": "MAT-THM-5S-03",
+     "objectiveCode": "MAT-OBJ-5S-03-01",
+     "stage": "ESTABLISH",
+     "title": "The area had one deep clean, and its start is on photo",
+     "question": "What did the area look like before the first deep clean, and what was found under the dirt?",
+     "guidance": "Ask for the photo from before. Without it nobody can prove progress later. Then look at the list: a deep clean that found nothing was not deep.",
+     "evidenceExamples": "Photos before and after from the same spot; the list of finds.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The area was never cleaned as a whole."
+      },
+      {
+       "level": 2,
+       "description": "It was cleaned for a visit, without a record."
+      },
+      {
+       "level": 3,
+       "description": "The whole area was cleaned by its own people, with photos before and after and a list of what was found."
+      },
+      {
+       "level": 4,
+       "description": "Damage that came to light has a repair date, and the condition was checked again."
+      },
+      {
+       "level": 5,
+       "description": "The photos are used to train others and to compare each year."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "A day for the deep clean was set.",
+       "action": "Set a day for the deep clean"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "The people of the area cleaned it themselves.",
+       "action": "Clean the area together with its people"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Photos show the same places before and after.",
+       "action": "Take photos of the same places before and after"
+      },
+      {
+       "code": "P4",
+       "level": 3,
+       "text": "What was found under the dirt is listed.",
+       "action": "List damage and leaks that were found"
+      },
+      {
+       "code": "P5",
+       "level": 4,
+       "text": "Each damage has a repair date.",
+       "action": "Give each damage a repair date"
+      },
+      {
+       "code": "P6",
+       "level": 5,
+       "text": "The photos are used to train others.",
+       "action": "Show the photos to new people"
+      }
+     ],
+     "guide": {
+      "notes": "Ask for the photo from before. Without it nobody can prove progress later. Then look at the list: a deep clean that found nothing was not deep.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Upkeep of the workplace"
+      },
+      {
+       "standard": "JIPM-TPM",
+       "clause": "",
+       "note": "First cleaning"
+      },
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Condition of assets"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-03-026",
+     "themeCode": "MAT-THM-5S-03",
+     "objectiveCode": "MAT-OBJ-5S-03-02",
+     "stage": "ESTABLISH",
+     "critical": true,
+     "title": "Machines are switched off and secured before cleaning",
+     "question": "What must be done before a person puts a hand or a cloth into a machine?",
+     "guidance": "Ask a person to show, not to tell, how they start cleaning a machine. Moving parts, stored pressure, heat and electricity all count. When you see a hand in a running machine, stop the work at once.",
+     "evidenceExamples": "A photo of the instruction at the machine; the note of the last observation.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "People clean around moving parts."
+      },
+      {
+       "level": 2,
+       "description": "Machines are switched off, but anyone could start them again."
+      },
+      {
+       "level": 3,
+       "description": "For each machine it is written how to stop and secure it, and who may clean it."
+      },
+      {
+       "level": 4,
+       "description": "Watching the work shows that it is always done so, and each exception was stopped."
+      },
+      {
+       "level": 5,
+       "description": "Machines were changed so that they can be cleaned from the outside."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Everyone knows that running machines are never cleaned.",
+       "action": "Tell everyone that running machines are never cleaned"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "The way to stop and secure hangs at each machine.",
+       "action": "Show how to stop and secure at each machine"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Electric parts are never cleaned with water.",
+       "action": "Mark the parts that must stay dry"
+      },
+      {
+       "code": "P4",
+       "level": 3,
+       "text": "It is known who may clean which machine.",
+       "action": "List who may clean which machine"
+      },
+      {
+       "code": "P5",
+       "level": 4,
+       "text": "The work was watched in the last month.",
+       "action": "Watch one cleaning job each month"
+      },
+      {
+       "code": "P6",
+       "level": 5,
+       "text": "A guard or cover made cleaning safer.",
+       "action": "Find one place where a cover would help"
+      }
+     ],
+     "guide": {
+      "notes": "Ask a person to show, not to tell, how they start cleaning a machine. Moving parts, stored pressure, heat and electricity all count. When you see a hand in a running machine, stop the work at once.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "saf_loto",
+        "caption": "Locking out machines"
+       },
+       {
+        "path": "saf_permits",
+        "caption": "Work permits"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Locking out machines",
+       "path": "saf_loto"
+      },
+      {
+       "label": "Work permits",
+       "path": "saf_permits"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Machines made safe before cleaning"
+      },
+      {
+       "standard": "ILO-OSH",
+       "clause": "",
+       "note": "Hazard prevention"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "People know the risk"
+      }
+     ],
+     "sectionTypes": [
+      "MFG",
+      "MNT",
+      "WHS",
+      "UTL",
+      "LAB",
+      "PRJ",
+      "LOG"
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-03-027",
+     "themeCode": "MAT-THM-5S-03",
+     "objectiveCode": "MAT-OBJ-5S-03-02",
+     "stage": "ESTABLISH",
+     "title": "Cleaning tools fit the job and have a place",
+     "question": "What do people use to clean, and in what condition are the tools themselves?",
+     "guidance": "Look at the brushes and cloths first. A dirty cloth spreads dirt. In food, medicine and care areas, tools that touch products must never be used elsewhere.",
+     "evidenceExamples": "A photo of the place for cleaning tools.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "People look for a broom, or use what they find."
+      },
+      {
+       "level": 2,
+       "description": "There are tools, but they are worn, dirty or shared with other areas."
+      },
+      {
+       "level": 3,
+       "description": "The right tools hang clean, close to the work, and agents are the approved ones."
+      },
+      {
+       "level": 4,
+       "description": "Worn tools are replaced on fixed dates, and use of agents is recorded."
+      },
+      {
+       "level": 5,
+       "description": "Better tools were chosen by the people and made cleaning shorter."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "There are cleaning tools in the area.",
+       "action": "Provide cleaning tools for the area"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Tools hang off the floor at a marked place.",
+       "action": "Hang the tools at a marked place"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Only approved agents are used.",
+       "action": "List the approved cleaning agents"
+      },
+      {
+       "code": "P4",
+       "level": 3,
+       "text": "Tools for toilets, floors and products are kept apart by color.",
+       "action": "Give each use its own color"
+      },
+      {
+       "code": "P5",
+       "level": 4,
+       "text": "Worn tools are replaced on fixed dates.",
+       "action": "Plan the replacement of worn tools"
+      },
+      {
+       "code": "P6",
+       "level": 5,
+       "text": "A better tool made cleaning shorter.",
+       "action": "Ask what tool would make cleaning shorter"
+      }
+     ],
+     "guide": {
+      "notes": "Look at the brushes and cloths first. A dirty cloth spreads dirt. In food, medicine and care areas, tools that touch products must never be used elsewhere.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "purchases",
+        "caption": "Purchases"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Purchases",
+       "path": "purchases"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Means for the work"
+      },
+      {
+       "standard": "CODEX-GHP",
+       "clause": "",
+       "note": "Cleaning equipment"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Safe use of agents"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-03-028",
+     "themeCode": "MAT-THM-5S-03",
+     "objectiveCode": "MAT-OBJ-5S-03-01",
+     "stage": "ESTABLISH",
+     "title": "The places where dirt comes from are known",
+     "question": "Where does the dirt come from that people clean away every day?",
+     "guidance": "Clean one spot and come back an hour later. What is there again shows the source. Oil, water, dust, packaging and shoes are the usual ones.",
+     "evidenceExamples": "The map or list of sources; a photo one hour after cleaning.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Nobody asks where dirt comes from."
+      },
+      {
+       "level": 2,
+       "description": "People can point at the places, but nothing is written."
+      },
+      {
+       "level": 3,
+       "description": "The sources are on a map or list, with what comes out and how much."
+      },
+      {
+       "level": 4,
+       "description": "The worst source has an action with a person and a date."
+      },
+      {
+       "level": 5,
+       "description": "Two or more sources were closed, and cleaning time went down."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "People can point at the sources.",
+       "action": "Ask the people where dirt comes from"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "A map or list shows the sources.",
+       "action": "Mark the sources on a map of the area"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Leaks, dust, scrap and dirt from outside are covered.",
+       "action": "Add leaks, dust, scrap and dirt from outside"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "The worst source has a person and a date.",
+       "action": "Plan the first source to close"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "Cleaning time went down.",
+       "action": "Measure cleaning time again"
+      }
+     ],
+     "guide": {
+      "notes": "Clean one spot and come back an hour later. What is there again shows the source. Oil, water, dust, packaging and shoes are the usual ones.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       },
+       {
+        "path": "maturity/actions",
+        "caption": "Improvement actions"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      },
+      {
+       "label": "Improvement actions",
+       "path": "maturity/actions"
+      }
+     ],
+     "references": [
+      {
+       "standard": "JIPM-TPM",
+       "clause": "",
+       "note": "Sources of dirt"
+      },
+      {
+       "standard": "ISO-14001",
+       "clause": "8",
+       "note": "Losses to the environment"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "10",
+       "note": "Causes, not effects"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-04-029",
+     "themeCode": "MAT-THM-5S-04",
+     "objectiveCode": "MAT-OBJ-5S-04-02",
+     "stage": "ESTABLISH",
+     "title": "The area has a map with clear borders",
+     "question": "Where does this area begin and end, and who looks after the space between two areas?",
+     "guidance": "Stand in a corridor or a corner between two areas and ask both sides whose it is. Dirt collects where the answer differs.",
+     "evidenceExamples": "A photo of the map.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Nobody can say where the area ends."
+      },
+      {
+       "level": 2,
+       "description": "The borders are known by habit; corners and corridors belong to no one."
+      },
+      {
+       "level": 3,
+       "description": "A map shows the borders, the zones and who looks after each, shared spaces included."
+      },
+      {
+       "level": 4,
+       "description": "The map is compared with the floor on fixed dates and corrected."
+      },
+      {
+       "level": 5,
+       "description": "Neighboring areas agreed on the shared spaces and help each other there."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "The people agree where the area ends.",
+       "action": "Walk the borders together with the people"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "A map with zones hangs in the area.",
+       "action": "Draw a map with zones and hang it up"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Corridors, yards and shared rooms have a name on the map.",
+       "action": "Give each shared space a name on the map"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "The map is dated and was checked this year.",
+       "action": "Check the map and date it"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "Neighbors agreed on the shared spaces.",
+       "action": "Agree with the neighbors on the shared spaces"
+      }
+     ],
+     "guide": {
+      "notes": "Stand in a corridor or a corner between two areas and ask both sides whose it is. Dirt collects where the answer differs.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/setup",
+        "caption": "Cost centers"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Cost centers",
+       "path": "maturity/setup"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Clear responsibility"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Workplace"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-04-030",
+     "themeCode": "MAT-THM-5S-04",
+     "objectiveCode": "MAT-OBJ-5S-04-02",
+     "stage": "ESTABLISH",
+     "title": "Colors and signs have one key",
+     "question": "What does a yellow line, a red bin or a blue label mean here, and who can explain it?",
+     "guidance": "Ask somebody who started this month. People who cannot tell red from green need a shape, a word or a pattern as well, so look for more than color.",
+     "evidenceExamples": "A photo of the key next to a mark.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Colors were chosen by chance."
+      },
+      {
+       "level": 2,
+       "description": "Some colors have a meaning that only a few people know."
+      },
+      {
+       "level": 3,
+       "description": "One key explains every color and sign, and hangs where they are used."
+      },
+      {
+       "level": 4,
+       "description": "New marks are checked against the key before they are placed."
+      },
+      {
+       "level": 5,
+       "description": "All areas of the site use the same key."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Danger has its own color.",
+       "action": "Reserve one color for danger"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "A key explains each color and sign.",
+       "action": "Make a key for all colors and signs"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "The key hangs where the colors are used.",
+       "action": "Hang the key where the colors are used"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "New marks are checked against the key.",
+       "action": "Name who checks new marks"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "Other areas use the same key.",
+       "action": "Share the key with the other areas"
+      }
+     ],
+     "guide": {
+      "notes": "Ask somebody who started this month. People who cannot tell red from green need a shape, a word or a pattern as well, so look for more than color.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     },
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Clear communication"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "Signs that people understand"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-04-031",
+     "themeCode": "MAT-THM-5S-04",
+     "objectiveCode": "MAT-OBJ-5S-04-02",
+     "stage": "ESTABLISH",
+     "title": "The condition at the end of a shift is agreed",
+     "question": "In what condition does one shift leave the area for the next?",
+     "guidance": "Be there at the change of a shift, the evening one if you can. Where there is only one shift, look at the area at closing time and again in the morning.",
+     "evidenceExamples": "The list; a photo at the end of a shift.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The next shift takes the area as it finds it."
+      },
+      {
+       "level": 2,
+       "description": "People clean up when they have time left."
+      },
+      {
+       "level": 3,
+       "description": "It is agreed what must be clean, in place and refilled before a shift leaves."
+      },
+      {
+       "level": 4,
+       "description": "Both shifts look at the area together, and differences are written down."
+      },
+      {
+       "level": 5,
+       "description": "Shifts improved the agreement together, and differences are rare."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Both shifts talked about the condition.",
+       "action": "Bring both shifts together for ten minutes"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "A short list says how the area is left.",
+       "action": "Write down how the area is left"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "The list covers tools, waste, spills and open jobs.",
+       "action": "Add tools, waste, spills and open jobs"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Differences are written down at the change.",
+       "action": "Record differences at the change of shift"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The list was improved by both shifts.",
+       "action": "Improve the list with both shifts"
+      }
+     ],
+     "guide": {
+      "notes": "Be there at the change of a shift, the evening one if you can. Where there is only one shift, look at the area at closing time and again in the morning.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     },
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Agreed conditions of work"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Passing on what matters"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-04-032",
+     "themeCode": "MAT-THM-5S-04",
+     "objectiveCode": "MAT-OBJ-5S-04-01",
+     "stage": "ESTABLISH",
+     "title": "Everyone can read the standards",
+     "question": "Can each person here, whatever their language or schooling, explain what the standard shows?",
+     "guidance": "Point at a standard and ask what it tells the person to do. Do not ask whether they can read, since that embarrasses people. Letters must be readable from where the work is done.",
+     "evidenceExamples": "A photo of a standard with pictures.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Standards are long texts, or in a language that many do not read."
+      },
+      {
+       "level": 2,
+       "description": "The team leader explains them by word of mouth."
+      },
+      {
+       "level": 3,
+       "description": "Standards use pictures and few words, in the languages of the area."
+      },
+      {
+       "level": 4,
+       "description": "People were asked what they see, and unclear parts were changed."
+      },
+      {
+       "level": 5,
+       "description": "The people make the standards themselves, and others copy them."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Someone explains the standards to each person.",
+       "action": "Explain the standards to each person"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Pictures show right and wrong.",
+       "action": "Add pictures of right and wrong"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Words are in the languages that people read.",
+       "action": "Translate the words into the languages of the area"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Three people were asked what they see.",
+       "action": "Ask three people what they see"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The people made a standard themselves.",
+       "action": "Let the people make the next standard"
+      }
+     ],
+     "guide": {
+      "notes": "Point at a standard and ask what it tells the person to do. Do not ask whether they can read, since that embarrasses people. Letters must be readable from where the work is done.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     },
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Information that suits its users"
+      },
+      {
+       "standard": "ISO-10018",
+       "clause": "",
+       "note": "Including everyone"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "Information that people understand"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-05-033",
+     "themeCode": "MAT-THM-5S-05",
+     "objectiveCode": "MAT-OBJ-5S-05-02",
+     "stage": "ESTABLISH",
+     "title": "5S has its own minutes in the working day",
+     "question": "When during the day do people have time for 5S, and what happens to it when work is urgent?",
+     "guidance": "Ask what happened in the last busy week. Minutes that vanish when an order is late were never really agreed.",
+     "evidenceExamples": "The plan of a shift with its minutes for 5S.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "5S is expected on top of the work."
+      },
+      {
+       "level": 2,
+       "description": "Time is found when there is little to do."
+      },
+      {
+       "level": 3,
+       "description": "Fixed minutes are in the plan of each shift, and the work stops for them."
+      },
+      {
+       "level": 4,
+       "description": "It is recorded how often the minutes were used; when they were skipped, there is a reason."
+      },
+      {
+       "level": 5,
+       "description": "The minutes were cut back because less is needed."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Leaders agreed that 5S needs time.",
+       "action": "Agree with the leaders on time for 5S"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "The minutes are in the plan of the shift.",
+       "action": "Put the minutes into the plan of the shift"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Every shift has them, also night and weekend.",
+       "action": "Add the minutes to night and weekend shifts"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Skipped minutes have a reason.",
+       "action": "Record why the minutes were skipped"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "Less time is needed than at the start.",
+       "action": "Compare the time needed with the start"
+      }
+     ],
+     "guide": {
+      "notes": "Ask what happened in the last busy week. Minutes that vanish when an order is late were never really agreed.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/calendar",
+        "caption": "Calendar"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Calendar",
+       "path": "maturity/calendar"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Time as a resource"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Commitment that shows"
+      },
+      {
+       "standard": "JIPM-TPM",
+       "clause": "",
+       "note": "Time for care"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-05-034",
+     "themeCode": "MAT-THM-5S-05",
+     "objectiveCode": "MAT-OBJ-5S-05-01",
+     "stage": "ESTABLISH",
+     "title": "A short daily routine has started",
+     "question": "What does each person do for the area in the first and the last minutes of the day?",
+     "guidance": "Come unannounced in the middle of a shift. A routine that only shows at checks is not a habit yet. Count how many workplaces have the steps done.",
+     "evidenceExamples": "A photo in the middle of a shift.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "There is no daily routine."
+      },
+      {
+       "level": 2,
+       "description": "A few people tidy their place before they go home."
+      },
+      {
+       "level": 3,
+       "description": "Everyone knows three to five daily steps and does them."
+      },
+      {
+       "level": 4,
+       "description": "A look at any moment of the day shows the routine; gaps are talked about on the same day."
+      },
+      {
+       "level": 5,
+       "description": "The routine runs without a reminder, and new people take it over from others."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Daily steps were discussed.",
+       "action": "Agree on three daily steps"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "The steps are short and hang in the area.",
+       "action": "Hang the daily steps in the area"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Every shift does them.",
+       "action": "Start the routine on every shift"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Gaps are talked about on the same day.",
+       "action": "Talk about gaps on the same day"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "It runs without a reminder.",
+       "action": "Stop the reminders for a week and look"
+      }
+     ],
+     "guide": {
+      "notes": "Come unannounced in the middle of a shift. A routine that only shows at checks is not a habit yet. Count how many workplaces have the steps done.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     },
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work done as agreed"
+      },
+      {
+       "standard": "JIPM-TPM",
+       "clause": "",
+       "note": "Daily care"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-05-035",
+     "themeCode": "MAT-THM-5S-05",
+     "objectiveCode": "MAT-OBJ-5S-05-01",
+     "stage": "ESTABLISH",
+     "title": "Checks use one short list",
+     "question": "What exactly is looked at during a check, and would two people find the same?",
+     "guidance": "Take the list and do three points yourself. When you hesitate, the point is not clear. A list with forty points is filled in at the desk.",
+     "evidenceExamples": "The list and the last two results.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Each check looks at something else."
+      },
+      {
+       "level": 2,
+       "description": "There is a list, but it is long, copied or not about this area."
+      },
+      {
+       "level": 3,
+       "description": "A short list for this area says what is looked at and what is good."
+      },
+      {
+       "level": 4,
+       "description": "Two people checked together and agreed on nearly every point."
+      },
+      {
+       "level": 5,
+       "description": "Points that are always good were replaced by ones that matter more."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "There is a list for checks.",
+       "action": "Write a first list for checks"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "It fits this area and takes ten minutes or less.",
+       "action": "Shorten the list to ten minutes"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Each point says what good looks like.",
+       "action": "Add what good looks like to each point"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Two people compared their results.",
+       "action": "Do one check with two people and compare"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "Points that are always good were replaced.",
+       "action": "Replace two points that are always good"
+      }
+     ],
+     "guide": {
+      "notes": "Take the list and do three points yourself. When you hesitate, the point is not clear. A list with forty points is filled in at the desk.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     },
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "9",
+       "note": "Checks that can be compared"
+      },
+      {
+       "standard": "ISO-19011",
+       "clause": "",
+       "note": "Same view of the same thing"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-05-036",
+     "themeCode": "MAT-THM-5S-05",
+     "objectiveCode": "MAT-OBJ-5S-05-02",
+     "stage": "ESTABLISH",
+     "title": "It is agreed what happens when the condition slips",
+     "question": "What did people do the last time the area was not as agreed?",
+     "guidance": "Ask for the last example, not for the rule. Listen to how it is told. Where people are blamed, slips are hidden, and the level is 1.",
+     "evidenceExamples": "One example from the last month, in the words of the people.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "A bad condition is accepted or blamed on somebody."
+      },
+      {
+       "level": 2,
+       "description": "It is corrected when a leader notices it."
+      },
+      {
+       "level": 3,
+       "description": "Anyone can point it out, it is corrected on the same day, and nobody is blamed."
+      },
+      {
+       "level": 4,
+       "description": "When the same thing slips twice, the reason is looked for."
+      },
+      {
+       "level": 5,
+       "description": "Slips became rare, and the reasons found are used in other areas."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "People correct what a leader points out.",
+       "action": "Correct what was pointed out"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Anyone may point out a slip.",
+       "action": "Agree that anyone may point out a slip"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Corrections happen on the same day.",
+       "action": "Correct slips on the same day"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "The second slip leads to a look at the reason.",
+       "action": "Look for the reason of a repeated slip"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "A reason was shared with others.",
+       "action": "Share one reason with another area"
+      }
+     ],
+     "guide": {
+      "notes": "Ask for the last example, not for the rule. Listen to how it is told. Where people are blamed, slips are hidden, and the level is 1.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/actions",
+        "caption": "Improvement actions"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Improvement actions",
+       "path": "maturity/actions"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "10",
+       "note": "Reaction to what goes wrong"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "5",
+       "note": "No fear of speaking up"
+      },
+      {
+       "standard": "ISO-10018",
+       "clause": "",
+       "note": "Trust"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-06-037",
+     "themeCode": "MAT-THM-5S-06",
+     "objectiveCode": "MAT-OBJ-5S-06-01",
+     "stage": "ESTABLISH",
+     "title": "Each area has a named owner",
+     "question": "Whose name stands for the condition of this area, and what may that person decide?",
+     "guidance": "Ask a few people who the owner is, then ask the owner what they decided last week. An owner who may not decide anything is only a name on the wall.",
+     "evidenceExamples": "A photo of the name in the area.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "No one is named."
+      },
+      {
+       "level": 2,
+       "description": "A leader is meant to be responsible for everything."
+      },
+      {
+       "level": 3,
+       "description": "A name and a stand-in are shown in the area, and both know what they may decide."
+      },
+      {
+       "level": 4,
+       "description": "The owner and the leader talk about the condition on fixed dates."
+      },
+      {
+       "level": 5,
+       "description": "Owners learn from each other and change over time without a drop."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Someone feels responsible.",
+       "action": "Ask who wants to look after the area"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "The name and a stand-in are shown in the area.",
+       "action": "Show the owner and a stand-in in the area"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "The owner knows what they may decide.",
+       "action": "Write down what the owner may decide"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Owner and leader talk on fixed dates.",
+       "action": "Plan a regular talk between owner and leader"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "A change of owner caused no drop.",
+       "action": "Prepare the next owner"
+      }
+     ],
+     "guide": {
+      "notes": "Ask a few people who the owner is, then ask the owner what they decided last week. An owner who may not decide anything is only a name on the wall.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/people",
+        "caption": "People"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "People",
+       "path": "maturity/people"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Roles and authority"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "5",
+       "note": "Roles and authority"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-06-038",
+     "themeCode": "MAT-THM-5S-06",
+     "objectiveCode": "MAT-OBJ-5S-06-02",
+     "stage": "ESTABLISH",
+     "title": "People know why 5S is done and what comes first",
+     "question": "What does this area want to gain from 5S, in the words of the people?",
+     "guidance": "Ask two people on different shifts. Good answers are about their own day: less searching, fewer accidents, no argument at the change of shift.",
+     "evidenceExamples": "The goal as shown in the area.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "5S is seen as cleaning for visitors."
+      },
+      {
+       "level": 2,
+       "description": "Leaders know the reason, but the people were only told what to do."
+      },
+      {
+       "level": 3,
+       "description": "The reason and one first goal were explained, and people can say them."
+      },
+      {
+       "level": 4,
+       "description": "The goal is compared with the result every month."
+      },
+      {
+       "level": 5,
+       "description": "People set the next goal themselves and link it to safety, quality or time."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Leaders can say why 5S is done.",
+       "action": "Agree on the reason with the leaders"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "The reason was explained to all shifts.",
+       "action": "Explain the reason to all shifts"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "One first goal with a date is shown.",
+       "action": "Choose one first goal with a date"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "The goal is compared with the result monthly.",
+       "action": "Compare goal and result every month"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The people set the last goal.",
+       "action": "Let the people set the next goal"
+      }
+     ],
+     "guide": {
+      "notes": "Ask two people on different shifts. Good answers are about their own day: less searching, fewer accidents, no argument at the change of shift.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/dashboard",
+        "caption": "Dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Dashboard",
+       "path": "maturity/dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "6",
+       "note": "Goals that people know"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Direction"
+      },
+      {
+       "standard": "EFQM",
+       "clause": "",
+       "note": "Purpose"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-06-039",
+     "themeCode": "MAT-THM-5S-06",
+     "objectiveCode": "MAT-OBJ-5S-06-02",
+     "stage": "ESTABLISH",
+     "title": "Money and materials for 5S are there",
+     "question": "How does the area get paint, labels, racks or a repair, and how long does that take?",
+     "guidance": "Follow the last request from the day it was made until today. Homemade labels on cardboard show that the way to ask does not work.",
+     "evidenceExamples": "The last request, with its dates.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "People pay for it themselves or go without."
+      },
+      {
+       "level": 2,
+       "description": "Requests are possible, but often nobody answers."
+      },
+      {
+       "level": 3,
+       "description": "There is a budget or a fixed way to ask, and small needs are met within two weeks."
+      },
+      {
+       "level": 4,
+       "description": "Open requests are looked at on fixed dates, and late ones are explained."
+      },
+      {
+       "level": 5,
+       "description": "What was spent is compared with what it brought."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "People know whom to ask.",
+       "action": "Name the person to ask"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "A budget or a fixed way to ask exists.",
+       "action": "Agree on a small budget for 5S"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Small needs are met within two weeks.",
+       "action": "Settle all open small requests"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Open requests are reviewed on fixed dates.",
+       "action": "Review the open requests every month"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "Cost and gain were compared.",
+       "action": "Compare cost and gain of one improvement"
+      }
+     ],
+     "guide": {
+      "notes": "Follow the last request from the day it was made until today. Homemade labels on cardboard show that the way to ask does not work.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "purchases",
+        "caption": "Purchases"
+       },
+       {
+        "path": "fin_budget",
+        "caption": "Budget"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Purchases",
+       "path": "purchases"
+      },
+      {
+       "label": "Budget",
+       "path": "fin_budget"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Resources"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "Resources"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-06-040",
+     "themeCode": "MAT-THM-5S-06",
+     "objectiveCode": "MAT-OBJ-5S-06-02",
+     "stage": "ESTABLISH",
+     "title": "Leaders keep their own places in order",
+     "question": "What do the offices, meeting rooms and cars of the leaders look like?",
+     "guidance": "Visit an office before you walk the floor. Confidential papers are not looked at; an empty desk and a locked cabinet are good signs. People on the floor know the answer to this question very well.",
+     "evidenceExamples": "A photo of an office, without confidential papers.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "5S is only asked of others."
+      },
+      {
+       "level": 2,
+       "description": "Some leaders joined once."
+      },
+      {
+       "level": 3,
+       "description": "Leaders applied the same steps to their own places, and these are open for a look."
+      },
+      {
+       "level": 4,
+       "description": "Their places are checked by people from the floor, with the same list."
+      },
+      {
+       "level": 5,
+       "description": "Leaders ask others to point out gaps and act on them."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Leaders joined a clear-out.",
+       "action": "Invite the leaders to the next clear-out"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Their own places were sorted and set in order.",
+       "action": "Sort and set in order the offices of the leaders"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "The places are open for a look.",
+       "action": "Open the offices for a look"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "People from the floor check them.",
+       "action": "Let people from the floor check the offices"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "Leaders asked for feedback and acted.",
+       "action": "Ask for feedback on the own place"
+      }
+     ],
+     "guide": {
+      "notes": "Visit an office before you walk the floor. Confidential papers are not looked at; an empty desk and a locked cabinet are good signs. People on the floor know the answer to this question very well.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     },
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Leading by example"
+      },
+      {
+       "standard": "ISO-27001",
+       "clause": "7",
+       "note": "Papers not left open"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-07-041",
+     "themeCode": "MAT-THM-5S-07",
+     "objectiveCode": "MAT-OBJ-5S-07-01",
+     "stage": "ESTABLISH",
+     "title": "Every person has a part of the area",
+     "question": "Which place, machine or task is yours, and who does it when you are away?",
+     "guidance": "Read the list for who is missing. Unpleasant tasks that always go to women, to the youngest or to temporary staff are a finding, even when nobody complains.",
+     "evidenceExamples": "The list of parts.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Tasks fall to whoever is there, often the youngest."
+      },
+      {
+       "level": 2,
+       "description": "A few people do most of it."
+      },
+      {
+       "level": 3,
+       "description": "Every person, leaders included, has a fair part, with a stand-in."
+      },
+      {
+       "level": 4,
+       "description": "The parts are compared every few months, and changed when they are not fair."
+      },
+      {
+       "level": 5,
+       "description": "People swap parts by themselves to learn from each other."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Some tasks have a name.",
+       "action": "Give the main tasks a name"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Every person is on the list, on each shift.",
+       "action": "Add every person on each shift"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Each part has a stand-in.",
+       "action": "Name a stand-in for each part"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "The parts were reviewed for fairness.",
+       "action": "Review with the team whether the parts are fair"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "People swapped parts to learn.",
+       "action": "Offer to swap parts for a month"
+      }
+     ],
+     "guide": {
+      "notes": "Read the list for who is missing. Unpleasant tasks that always go to women, to the youngest or to temporary staff are a finding, even when nobody complains.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     },
+     "references": [
+      {
+       "standard": "ISO-10018",
+       "clause": "",
+       "note": "Everyone takes part"
+      },
+      {
+       "standard": "ILO-CORE",
+       "clause": "",
+       "note": "Fair treatment"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Clear roles"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-07-042",
+     "themeCode": "MAT-THM-5S-07",
+     "objectiveCode": "MAT-OBJ-5S-07-01",
+     "stage": "ESTABLISH",
+     "title": "People of the area decide on their own workplace",
+     "question": "What in this area was changed because somebody who works here proposed it?",
+     "guidance": "Ask who had the idea for the last change. When every idea is from a leader, people wait to be told. In MEMS, anyone signed in can add a suggestion to a criterion.",
+     "evidenceExamples": "One change with the name of the person who proposed it, if they agree.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Changes come from outside the area."
+      },
+      {
+       "level": 2,
+       "description": "People are told before something changes."
+      },
+      {
+       "level": 3,
+       "description": "People were asked first, and at least one change was their idea."
+      },
+      {
+       "level": 4,
+       "description": "Each proposal gets an answer within two weeks, also when it is no."
+      },
+      {
+       "level": 5,
+       "description": "People try changes themselves within agreed limits."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "People hear about changes before they happen.",
+       "action": "Tell the people before something changes"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "All shifts were asked what should change.",
+       "action": "Ask all shifts what should change"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "One proposal was carried out.",
+       "action": "Carry out one proposal of the people"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Every proposal got an answer in two weeks.",
+       "action": "Answer all open proposals"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "People may try changes within limits.",
+       "action": "Agree what people may change by themselves"
+      }
+     ],
+     "guide": {
+      "notes": "Ask who had the idea for the last change. When every idea is from a leader, people wait to be told. In MEMS, anyone signed in can add a suggestion to a criterion.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/assessments",
+        "caption": "Assessments"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Assessments",
+       "path": "maturity/assessments"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-10018",
+       "clause": "",
+       "note": "Involvement"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "5",
+       "note": "Taking part in decisions"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-07-043",
+     "themeCode": "MAT-THM-5S-07",
+     "objectiveCode": "MAT-OBJ-5S-07-02",
+     "stage": "ESTABLISH",
+     "title": "Contractors, cleaners and visitors know the rules",
+     "question": "How does somebody from outside learn what is expected in this area?",
+     "guidance": "Ask a cleaner or a contractor who is there today. Look at what the last repair left behind: cables, screws and packaging tell the story.",
+     "evidenceExamples": "A photo of the rules at the entrance.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Outsiders are not told anything."
+      },
+      {
+       "level": 2,
+       "description": "They are told when something goes wrong."
+      },
+      {
+       "level": 3,
+       "description": "Everyone from outside hears or sees the main rules before they start."
+      },
+      {
+       "level": 4,
+       "description": "A responsible person looks at their work place before they leave."
+      },
+      {
+       "level": 5,
+       "description": "Contractors bring their own good practice, and it was taken over."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Someone receives people from outside.",
+       "action": "Name who receives people from outside"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "The main rules are shown at the entrance.",
+       "action": "Show the main rules at the entrance"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Contractors know where to put tools and waste.",
+       "action": "Show contractors a place for tools and waste"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Their place is looked at before they leave.",
+       "action": "Check the place before a contractor leaves"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "A good practice of theirs was taken over.",
+       "action": "Ask a contractor for one good practice"
+      }
+     ],
+     "guide": {
+      "notes": "Ask a cleaner or a contractor who is there today. Look at what the last repair left behind: cables, screws and packaging tell the story.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "saf_permits",
+        "caption": "Work permits"
+       },
+       {
+        "path": "supplier_conduct",
+        "caption": "Supplier conduct"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work permits",
+       "path": "saf_permits"
+      },
+      {
+       "label": "Supplier conduct",
+       "path": "supplier_conduct"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Contractors"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work done by others"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-07-044",
+     "themeCode": "MAT-THM-5S-07",
+     "objectiveCode": "MAT-OBJ-5S-07-02",
+     "stage": "ESTABLISH",
+     "critical": true,
+     "title": "Protection for 5S work is there and is used",
+     "question": "What do people wear when they clean, sort or carry, and is it enough?",
+     "guidance": "Look at what people wear now, not at the poster. Think of gloves for sharp edges and agents, eye protection for dust and splashes, and a mask for fine dust. Protection comes last: ask first whether the danger can be taken away.",
+     "evidenceExamples": "A photo of the protection at its place.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "People clean and carry without protection."
+      },
+      {
+       "level": 2,
+       "description": "There is protection, but not for everyone, or it is in poor condition."
+      },
+      {
+       "level": 3,
+       "description": "For each task it is shown what to wear, it is there in the right sizes, and people use it."
+      },
+      {
+       "level": 4,
+       "description": "Its use and condition are checked, and missing items are replaced the same day."
+      },
+      {
+       "level": 5,
+       "description": "Tasks were changed so that less protection is needed."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Gloves and eye protection exist in the area.",
+       "action": "Provide gloves and eye protection"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "It is shown what to wear for each task.",
+       "action": "Show what to wear for each task"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Sizes fit women and men.",
+       "action": "Order the missing sizes"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Use and condition are checked.",
+       "action": "Plan the check of use and condition"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "A task was changed to need less protection.",
+       "action": "Change one task so that it is safer"
+      }
+     ],
+     "guide": {
+      "notes": "Look at what people wear now, not at the poster. Think of gloves for sharp edges and agents, eye protection for dust and splashes, and a mask for fine dust. Protection comes last: ask first whether the danger can be taken away.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "saf_risk_assessments",
+        "caption": "Risk assessments"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Risk assessments",
+       "path": "saf_risk_assessments"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Protection of people"
+      },
+      {
+       "standard": "ILO-OSH",
+       "clause": "",
+       "note": "Protection of people"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "Awareness"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-08-045",
+     "themeCode": "MAT-THM-5S-08",
+     "objectiveCode": "MAT-OBJ-5S-08-02",
+     "stage": "ESTABLISH",
+     "title": "The condition at the start was measured",
+     "question": "What was the first result of this area, and who can still see how it looked?",
+     "guidance": "A low first result is good news: it is honest and leaves room to grow. Be careful with a first result above level 3, and look at its proof again.",
+     "evidenceExamples": "The first closed assessment in MEMS.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Nobody recorded the condition at the start."
+      },
+      {
+       "level": 2,
+       "description": "There are a few photos or memories."
+      },
+      {
+       "level": 3,
+       "description": "A first assessment with photos exists, and its result is accepted by the area."
+      },
+      {
+       "level": 4,
+       "description": "Later results are compared with it on fixed dates."
+      },
+      {
+       "level": 5,
+       "description": "The way from the start until now is shown to others."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Some photos from the start exist.",
+       "action": "Collect the photos from the start"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "A first assessment was closed.",
+       "action": "Finish the first assessment"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "The area owner agrees with the result.",
+       "action": "Discuss the first result with the area owner"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Results are compared with the start.",
+       "action": "Compare the present result with the start"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "The way until now was shown to others.",
+       "action": "Show the way until now to another area"
+      }
+     ],
+     "guide": {
+      "notes": "A low first result is good news: it is honest and leaves room to grow. Be careful with a first result above level 3, and look at its proof again.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/dashboard",
+        "caption": "Dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Dashboard",
+       "path": "maturity/dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "9",
+       "note": "Measuring the condition"
+      },
+      {
+       "standard": "ISO-9004",
+       "clause": "",
+       "note": "Self-assessment"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-08-046",
+     "themeCode": "MAT-THM-5S-08",
+     "objectiveCode": "MAT-OBJ-5S-08-02",
+     "stage": "ESTABLISH",
+     "title": "Photos are taken from fixed points",
+     "question": "From which spot is each photo taken, so that two dates can be compared?",
+     "guidance": "Mark the point with a small sign on the floor. Take photos when no one is in the picture, or ask first. Never use a photo of a person for anything else.",
+     "evidenceExamples": "Two photos from the same point, on two dates.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "No photos are taken."
+      },
+      {
+       "level": 2,
+       "description": "Photos exist, but from other angles each time."
+      },
+      {
+       "level": 3,
+       "description": "Marked points give the same view each time, with the date."
+      },
+      {
+       "level": 4,
+       "description": "New photos are laid next to old ones at each assessment."
+      },
+      {
+       "level": 5,
+       "description": "The series of photos is used to teach others."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "Photos of the area exist.",
+       "action": "Take the first photos of the area"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "Three to five photo points are marked.",
+       "action": "Mark three to five photo points"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "People on photos agreed, or cannot be recognized.",
+       "action": "Take photos without faces"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Old and new photos are compared.",
+       "action": "Compare old and new photos"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "A series of photos is used to teach.",
+       "action": "Use one series of photos to teach"
+      }
+     ],
+     "guide": {
+      "notes": "Mark the point with a small sign on the floor. Take photos when no one is in the picture, or ask first. Never use a photo of a person for anything else.",
+      "steps": [],
+      "photos": [],
+      "screens": []
+     },
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "9",
+       "note": "Proof that can be compared"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Records"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-08-047",
+     "themeCode": "MAT-THM-5S-08",
+     "objectiveCode": "MAT-OBJ-5S-08-01",
+     "stage": "ESTABLISH",
+     "title": "A few next goals were chosen from the result",
+     "question": "Which three gaps come first, and why these?",
+     "guidance": "Ask the people for the three goals. When they name others than the owner, the choice was made without them. The Top 20 in MEMS shows what would change the result most.",
+     "evidenceExamples": "The chosen goals as shown in the area.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The result was filed, and nothing was chosen."
+      },
+      {
+       "level": 2,
+       "description": "Everything is meant to be improved at once."
+      },
+      {
+       "level": 3,
+       "description": "At most three gaps were chosen, danger first, and the people know them."
+      },
+      {
+       "level": 4,
+       "description": "Progress on them is looked at every month, and blocks are removed."
+      },
+      {
+       "level": 5,
+       "description": "Goals that were reached led to new ones without a reminder."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "The gaps were talked about.",
+       "action": "Talk about the gaps with the team"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "At most three gaps were chosen.",
+       "action": "Choose at most three gaps"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "Critical gaps come first.",
+       "action": "Put critical gaps first"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Progress is looked at every month.",
+       "action": "Look at the progress every month"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "New goals followed those that were reached.",
+       "action": "Choose the next goal once one is reached"
+      }
+     ],
+     "guide": {
+      "notes": "Ask the people for the three goals. When they name others than the owner, the choice was made without them. The Top 20 in MEMS shows what would change the result most.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/kpis",
+        "caption": "What makes the difference"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "What makes the difference",
+       "path": "maturity/kpis"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "6",
+       "note": "Priorities"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "10",
+       "note": "Improvement"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "10",
+       "note": "Improvement"
+      }
+     ]
+    },
+    {
+     "code": "MAT-CRI-5S-08-048",
+     "themeCode": "MAT-THM-5S-08",
+     "objectiveCode": "MAT-OBJ-5S-08-01",
+     "stage": "ESTABLISH",
+     "title": "The people hear the result of each assessment",
+     "question": "What did you hear about the last assessment, and from whom?",
+     "guidance": "Ask somebody on another shift than the one that was assessed. Those who only hear a number see the assessment as a judgment, not as help.",
+     "evidenceExamples": "A photo of the board or the note of the talk.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The people do not know that there was an assessment."
+      },
+      {
+       "level": 2,
+       "description": "They heard the number, but not what is behind it."
+      },
+      {
+       "level": 3,
+       "description": "Within a week, everyone heard what is good, what is not, and what comes next."
+      },
+      {
+       "level": 4,
+       "description": "They can ask questions and object, and get an answer."
+      },
+      {
+       "level": 5,
+       "description": "The people present the result themselves."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "level": 2,
+       "text": "The result was mentioned.",
+       "action": "Tell the people the result"
+      },
+      {
+       "code": "P2",
+       "level": 3,
+       "text": "It was explained within a week, on all shifts.",
+       "action": "Explain the result on all shifts within a week"
+      },
+      {
+       "code": "P3",
+       "level": 3,
+       "text": "What is good was said first.",
+       "action": "Start with what is good"
+      },
+      {
+       "code": "P4",
+       "level": 4,
+       "text": "Questions and objections got an answer.",
+       "action": "Answer the open questions"
+      },
+      {
+       "code": "P5",
+       "level": 5,
+       "text": "People of the area presented it.",
+       "action": "Let the people present the next result"
+      }
+     ],
+     "guide": {
+      "notes": "Ask somebody on another shift than the one that was assessed. Those who only hear a number see the assessment as a judgment, not as help.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/my",
+        "caption": "My maturity"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "My maturity",
+       "path": "maturity/my"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Communication"
+      },
+      {
+       "standard": "ISO-10018",
+       "clause": "",
+       "note": "Recognition"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "9",
+       "note": "Sharing results"
+      }
+     ]
     }
    ],
    "objectives": [
@@ -1676,10 +5060,22 @@
      "description": "Only what the work needs is kept in the area; the rest is tagged, moved or disposed of."
     },
     {
+     "code": "MAT-OBJ-5S-01-02",
+     "themeCode": "MAT-THM-5S-01",
+     "title": "What is not needed leaves safely and with approval",
+     "description": "Dangerous items come first, and value is not lost on the way out."
+    },
+    {
      "code": "MAT-OBJ-5S-02-01",
      "themeCode": "MAT-THM-5S-02",
      "title": "Everything has a place that anyone can find",
      "description": "Every needed item has a marked place that suits the work and is easy to find and return to."
+    },
+    {
+     "code": "MAT-OBJ-5S-02-02",
+     "themeCode": "MAT-THM-5S-02",
+     "title": "People can move, work and escape without a hazard",
+     "description": "Ways, exits and stored loads are safe before the area looks good."
     },
     {
      "code": "MAT-OBJ-5S-03-01",
@@ -1688,10 +5084,22 @@
      "description": "Cleaning is planned, and is used to spot leaks, damage and other abnormalities."
     },
     {
+     "code": "MAT-OBJ-5S-03-02",
+     "themeCode": "MAT-THM-5S-03",
+     "title": "Cleaning is safe and has what it needs",
+     "description": "People have the right materials, and machines cannot hurt them while they clean."
+    },
+    {
      "code": "MAT-OBJ-5S-04-01",
      "themeCode": "MAT-THM-5S-04",
      "title": "There is one known way to keep the area",
      "description": "The agreed condition of the area is written, visual and the same on every shift."
+    },
+    {
+     "code": "MAT-OBJ-5S-04-02",
+     "themeCode": "MAT-THM-5S-04",
+     "title": "Everyone reads the area in the same way",
+     "description": "Borders, colors and the condition at the end of a shift mean the same for all."
     },
     {
      "code": "MAT-OBJ-5S-05-01",
@@ -1700,10 +5108,22 @@
      "description": "Good practice holds over time through habits, checks and follow-up."
     },
     {
+     "code": "MAT-OBJ-5S-05-02",
+     "themeCode": "MAT-THM-5S-05",
+     "title": "Time and follow-up are part of the working day",
+     "description": "5S has its own minutes, and a slip has a known answer."
+    },
+    {
      "code": "MAT-OBJ-5S-06-01",
      "themeCode": "MAT-THM-5S-06",
      "title": "Leaders carry 5S",
      "description": "Each area has an owner, and leaders visit, support and set the example."
+    },
+    {
+     "code": "MAT-OBJ-5S-06-02",
+     "themeCode": "MAT-THM-5S-06",
+     "title": "Leaders make 5S possible",
+     "description": "The aim is clear, the means are there, and leaders do it themselves."
     },
     {
      "code": "MAT-OBJ-5S-07-01",
@@ -1712,11 +5132,26 @@
      "description": "Everyone in the area is trained in 5S and takes part in it."
     },
     {
+     "code": "MAT-OBJ-5S-07-02",
+     "themeCode": "MAT-THM-5S-07",
+     "title": "Everyone who enters the area takes part",
+     "description": "Contractors, cleaners and visitors belong to it as well."
+    },
+    {
      "code": "MAT-OBJ-5S-08-01",
      "themeCode": "MAT-THM-5S-08",
      "title": "What is found is solved",
      "description": "5S is measured regularly, gaps are closed and good ideas are shared."
+    },
+    {
+     "code": "MAT-OBJ-5S-08-02",
+     "themeCode": "MAT-THM-5S-08",
+     "title": "The start is known and the next goals are few",
+     "description": "Progress can be proven, because the first condition was recorded."
     }
+   ],
+   "readyStages": [
+    "ESTABLISH"
    ]
   },
   {

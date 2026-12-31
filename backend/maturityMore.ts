@@ -14,6 +14,8 @@ import { actions, advance, availablePrograms, changed, dateOf, duty, employees, 
 import { forgetMaturityAccess } from './maturityAccess';
 import { ASSURANCE_DAYS, assessorLevel, assurancePath, compare } from './maturityAssurance';
 import { activityPath, areaOf, noteActivity } from './maturityEvents';
+import { AGREEMENT, agreementPath, itemsFor, overall, type Agreement } from './maturityAgreement';
+import { managerOfPerson } from './hrCapability';
 import { personalMaturity } from './maturityPersonal';
 import { planFor } from '../src/shared/maturityPlan';
 import { readGate } from '../src/shared/maturityStages';
@@ -22,7 +24,7 @@ import { DISCLAIMER, readinessOf } from '../src/shared/maturityStandards';
 type Row = Record<string, any>;
 const suggestions = (c: { orgId: string }) => `${root(c)}/maturity_suggestions`;
 /** Which cost centers this person may see, asked once for many. */
-async function sight(c: OrgContext) { const [settings, tree, scope] = await Promise.all([getDoc(settingsPath(c)), structure(c), scopeOf(c)]), all = isCoordinator(c, settings) || c.testMode === true || strings(settings?.data.assurers).includes(c.uid); return { settings, tree, sees: (id: string) => all || canAt(c, 'MAT.view', tree.path(id), scope) }; }
+export async function sight(c: OrgContext) { const [settings, tree, scope] = await Promise.all([getDoc(settingsPath(c)), structure(c), scopeOf(c)]), all = isCoordinator(c, settings) || c.testMode === true || strings(settings?.data.assurers).includes(c.uid); return { settings, tree, sees: (id: string) => all || canAt(c, 'MAT.view', tree.path(id), scope) }; }
 const colleagues = async (c: OrgContext) => (await listDocs('users')).filter((u) => u.data.orgId === c.orgId && u.data.status !== 'disabled' && u.data.role !== 'applicant').map((u) => ({ uid: u.id, name: personName(u) || u.id })).sort((a, b) => a.name.localeCompare(b.name));
 /** An action that does not come from a plan. It ends before the next assessment. */
 async function newAction(c: OrgContext, run: Pick<Doc, 'id' | 'data'> | null, section: Doc, code: string, input: Row, more: Row = {}) {
@@ -31,6 +33,9 @@ async function newAction(c: OrgContext, run: Pick<Doc, 'id' | 'data'> | null, se
     return { id: randomId(), owner, data: { siteId: section.data.siteId, sectionId: section.id, programCode: code, programName: str(run?.data.programName) || str(more.programName) || code, runId: run?.id ?? 'none', criterionCode: '', criterionTitle: '', title, owner, dueDate, status: 'open', createdBy: c.uid, createdAt: nowIso(), ...more } };
 }
 const mustReview = (c: OrgContext, settings: Doc | null, d: Doc) => { must(c, strings(settings?.data.assurers).includes(c.uid), 'assurance.reviewer', 'Only an assurance reviewer can do this.'); if (strings(d.data.never, 500).includes(c.uid) && !bypass(c, 'maturity.assurance.independent')) throw new HttpError(403, 'You took part in this assessment, so another reviewer looks at it.'); };
+
+/** The manager in HR decides on an objection. Without one, the organization coordinator does. */
+const decidesFor = async (c: OrgContext, uid: string, manager: string) => (manager ? manager === c.uid : uid !== c.uid && isCoordinator(c, await getDoc(settingsPath(c))));
 
 export const maturityMoreRoutes = {
     // ----- Set-up by the organization coordinator -----
@@ -101,9 +106,26 @@ export const maturityMoreRoutes = {
         if (!await writeDoc(`${assurancePath(c.orgId)}/${d.id}`, { ...d.data, status: 'done', answers, ...result, doneBy: c.uid, doneAt: nowIso() }, { updateTime: d.updateTime })) throw changed('The review'); await log(c, 'assurance.save', d.id, `${result.same} of ${result.total} the same, average distance ${result.gap}, direction ${result.bias}`); return result;
     })],
 
+    // ----- KPIs count after the person confirmed them, or the manager decided -----
+    'POST /api/org/maturity/kpi/answer': [orgRoute('org.maturity.kpi.answer', 'MAT.view', async (c) => {
+        const codes = strings(c.body.codes, 20), object = c.body.answer === 'object', note = text(c.body.note, 1000, 'Reason', object); if (!codes.length || !['confirm', 'object'].includes(str(c.body.answer))) throw new HttpError(400, 'Confirm the KPIs, or object with a reason.');
+        const mine = await personalMaturity(c.orgId, c.uid, todayOf(c)), held = mine.kpis.map((k) => k.code), items = await itemsFor(c.orgId, c.uid, held), old = await getDoc(agreementPath(c.orgId, c.uid)); if (codes.some((k) => !items[k])) throw new HttpError(400, 'This KPI is not one of yours.');
+        for (const k of codes) { if (object && items[k].state === 'objected') throw new HttpError(409, 'Your objection already waits for a decision.'); items[k] = { state: object ? 'objected' : 'confirmed', terms: items[k].terms, note, at: nowIso(), by: c.uid }; }
+        if (!await commitChecked([{ path: agreementPath(c.orgId, c.uid), data: { ...old?.data, uid: c.uid, status: overall(items), items: items as unknown as Row, updatedAt: nowIso() } as never, precondition: old ? { updateTime: old.updateTime } : { exists: false } }])) throw changed('Your KPIs'); await log(c, 'kpi.answer', c.uid, `${codes.join(', ')}: ${object ? `objected. ${note}` : 'confirmed'}`); return { ok: true };
+    })],
+    'POST /api/org/maturity/kpi/objections': [orgRoute('org.maturity.kpi.objections', 'MAT.view', async (c) => {
+        const docs = (await listDocs(`${root(c)}/maturity_kpi_agreements`)).filter((d) => Object.values(obj(d.data.items)).some((a) => obj(a).state === 'objected')), list: Row[] = []; for (const d of docs) { const manager = await managerOfPerson(c.orgId, d.id), decides = await decidesFor(c, d.id, manager); if (!decides) continue; const kpis = (await personalMaturity(c.orgId, d.id, todayOf(c))).kpis; for (const [code, a] of Object.entries(obj(d.data.items))) if (obj(a).state === 'objected') { const k = kpis.find((x) => x.code === code); list.push({ uid: d.id, code, name: k?.name ?? code, target: k?.target ?? '', unit: k?.unit ?? '', how: k?.how ?? '', value: k?.value ?? null, note: str(obj(a).note), at: str(obj(a).at), revision: d.updateTime }); } }
+        return { list, names: await namesOf(c, [list.map((x) => x.uid)]), states: AGREEMENT };
+    })],
+    'POST /api/org/maturity/kpi/decide': [orgRoute('org.maturity.kpi.decide', 'MAT.view', async (c) => {
+        const uid = safeId(c.body.uid), code = safeId(c.body.code), d = await getDoc(agreementPath(c.orgId, uid)), items = { ...obj(d?.data.items) } as Record<string, Agreement>, keep = c.body.decision === 'keep', reason = text(c.body.reason, 1000, 'Reason', true); if (!d || items[code]?.state !== 'objected') throw new HttpError(409, 'There is no open objection for this KPI.'); if (!['keep', 'take_out'].includes(str(c.body.decision))) throw new HttpError(400, 'Decide whether the KPI counts.');
+        if (uid === c.uid && !bypass(c, 'maturity.kpi.independent')) throw new HttpError(403, 'Someone else decides on your own objection.'); must(c, await decidesFor(c, uid, await managerOfPerson(c.orgId, uid)), 'kpi.manager', 'The manager of this person decides on the objection.');
+        items[code] = { ...items[code], state: keep ? 'kept' : 'taken_out', decidedBy: c.uid, decidedAt: nowIso(), reason }; if (!await writeDoc(agreementPath(c.orgId, uid), { ...d.data, items: items as unknown as Row, status: overall(items), updatedAt: nowIso() }, { updateTime: d.updateTime })) throw changed('The KPIs'); await log(c, 'kpi.decide', uid, `${code}: ${keep ? 'counts' : 'does not count'}. ${reason}`); return { ok: true };
+    })],
+
     // ----- The page of each person -----
     'POST /api/org/maturity/my': [orgRoute('org.maturity.my', 'MAT.view', async (c) => {
-        const today = todayOf(c), [mine, settings, reviews, actionDocs, ideas] = await Promise.all([personalMaturity(c.orgId, c.uid, today), getDoc(settingsPath(c)), listDocs(assurancePath(c.orgId)), listDocs(actions(c)), listDocs(suggestions(c))]), reviewer = strings(settings?.data.assurers).includes(c.uid) || c.testMode === true, coordinator = isCoordinator(c, settings), line = (d: Doc) => ({ id: d.id, programName: d.data.programName, programCode: d.data.programCode, sectionName: d.data.sectionName, siteName: d.data.siteName, status: d.data.status, dueDate: d.data.dueDate, doneAt: d.data.doneAt ?? '', same: d.data.same ?? null, total: d.data.total ?? null, gap: d.data.gap ?? null, bias: d.data.bias ?? null });
+        const today = todayOf(c), codes = await personalMaturity(c.orgId, c.uid, today), agreed = await itemsFor(c.orgId, c.uid, codes.kpis.map((k) => k.code)), mine = { ...codes, kpis: codes.kpis.map((k) => ({ ...k, agreement: agreed[k.code] })) }, [settings, reviews, actionDocs, ideas] = await Promise.all([getDoc(settingsPath(c)), listDocs(assurancePath(c.orgId)), listDocs(actions(c)), listDocs(suggestions(c))]), reviewer = strings(settings?.data.assurers).includes(c.uid) || c.testMode === true, coordinator = isCoordinator(c, settings), line = (d: Doc) => ({ id: d.id, programName: d.data.programName, programCode: d.data.programCode, sectionName: d.data.sectionName, siteName: d.data.siteName, status: d.data.status, dueDate: d.data.dueDate, doneAt: d.data.doneAt ?? '', same: d.data.same ?? null, total: d.data.total ?? null, gap: d.data.gap ?? null, bias: d.data.bias ?? null });
         return { today, ...mine, reviews: reviews.filter((d) => (d.data.status === 'open' ? reviewer && !strings(d.data.never, 500).includes(c.uid) : reviewer || coordinator || d.data.assessor === c.uid)).map(line).sort((a, b) => str(a.status).localeCompare(str(b.status)) * -1 || str(b.dueDate).localeCompare(str(a.dueDate))).slice(0, 60), reviewDays: ASSURANCE_DAYS,
             actions: actionDocs.filter((a) => a.data.owner === c.uid && a.data.status !== 'closed').map((a) => ({ id: a.id, title: a.data.title, dueDate: a.data.dueDate, status: a.data.status, programName: a.data.programName, programCode: a.data.programCode })).sort((a, b) => str(a.dueDate).localeCompare(str(b.dueDate))),
             suggestions: ideas.filter((d) => d.data.by === c.uid).map((d) => ({ id: d.id, text: d.data.text, status: d.data.status, reason: d.data.reason ?? '', runId: d.data.runId, criterionTitle: d.data.criterionTitle, at: d.data.at })).sort((a, b) => str(b.at).localeCompare(str(a.at))).slice(0, 20) };

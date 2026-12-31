@@ -7,7 +7,7 @@ import { useWorkspaceHeight } from '../components/useWorkspaceLayout';
 import { callBackend } from '../lib/backend';
 import { isHit, resolveRecord, type RecordCard } from '../lib/recordRefs';
 import { navigate } from '../lib/route';
-import { RUN_STATUS, type RunStatus, type SectionType } from '../shared/maturity';
+import { percentOf, RUN_STATUS, type RunStatus, type SectionType } from '../shared/maturity';
 import type { Issue, PeopleRules, Team } from '../shared/maturityPeople';
 import type { Calendar, Kpi } from '../shared/maturityPlan';
 import type { Gate } from '../shared/maturityStages';
@@ -101,8 +101,8 @@ export function StatusBadge({ state, late }: { state: { label: string; tone: Ton
 
 // ----- Scores: red through yellow to green; blue is always a reference (target or last result) -----
 
-export const scoreText = (score: unknown) => (typeof score === 'number' ? `${Number(score.toFixed(2))}/5 · ${Math.round(score * 20)}%` : 'Not assessed');
-const position = (score: number) => Math.min(100, Math.max(0, score * 20));
+export const scoreText = (score: unknown) => (typeof score === 'number' ? `${Number(score.toFixed(2))}/5 · ${Math.round(percentOf(score))}%` : 'Not assessed');
+const position = (score: number) => Math.min(100, Math.max(0, percentOf(score)));
 export function ScorePill({ score }: { score: unknown }) {
     if (typeof score !== 'number') return <span className='text-muted'>Not assessed</span>;
     return <span className='inline-flex items-center gap-1.5 whitespace-nowrap font-semibold tabular-nums' style={{ color: scoreInk(position(score)) }}><span aria-hidden className='h-2.5 w-2.5 rounded-full' style={{ background: scoreFill(position(score)) }} />{scoreText(score)}</span>;
@@ -115,7 +115,7 @@ export function ScoreBar({ label, note, score, reference, referenceLabel = 'Targ
             {score !== null && <span className='absolute inset-y-0 left-0 rounded-full' style={{ width: position(score) + '%', background: scoreFill(position(score)) }} />}
             {hasReference && <span className='absolute -inset-y-1 w-1 -translate-x-1/2 rounded-full' style={{ left: position(reference) + '%', background: REF_FILL }} />}
         </span>
-        {(note || hasReference) && <span className='mt-1.5 flex flex-wrap justify-between gap-x-3 text-xs text-muted'><span>{note}</span>{hasReference && <span style={{ color: REF_INK }}>{referenceLabel} {Number(reference.toFixed(2))}/5 · {Math.round(reference * 20)}%</span>}</span>}
+        {(note || hasReference) && <span className='mt-1.5 flex flex-wrap justify-between gap-x-3 text-xs text-muted'><span>{note}</span>{hasReference && <span style={{ color: REF_INK }}>{referenceLabel} {Number(reference.toFixed(2))}/5 · {Math.round(percentOf(reference))}%</span>}</span>}
     </>;
     const body = mark ? <span className='flex items-center gap-3'><Tile mark={mark} /><span className='min-w-0 flex-1'>{bars}</span></span> : bars;
     return onClick ? <button type='button' onClick={onClick} className='block min-h-11 w-full rounded-lg p-2 text-left hover:bg-page focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'>{body}</button> : <div className='p-2'>{body}</div>;

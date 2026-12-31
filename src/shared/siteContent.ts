@@ -1,0 +1,24 @@
+// What the public website says about each module, in three steps: one line, the module, and one subject in depth.
+// GitHub holds the first text (backend/documentation/siteAdverts.ts). The website reads only what is in the database.
+
+export interface Picture { file: string; alt: string }
+export interface AdvertPoint { id: string; icon: string; title: string; text: string; /** The third step. */ lead: string; /** One day in the life of a reader, with an invented company. */ story: string; facts: Array<{ title: string; text: string }>; for: string; picture?: Picture }
+export interface Advert { code: string; name: string; icon: string; /** The first step. */ line: string; /** What a reader may feel before knowing the answer. */ problem: string; headline: string; intro: string; points: AdvertPoint[]; /** The usual way, and the way in MEMS. */ compare: Array<{ need: string; before: string; now: string }>; start: string[]; faqs: Array<{ q: string; a: string }>; picture?: Picture }
+export interface AdvertRow { code: string; name: string; icon: string; line: string; problem: string; full: boolean }
+export const ADVERT_ICONS = ['boxes', 'layers', 'clipboard', 'wallet', 'smartphone', 'globe', 'factory', 'truck', 'shield', 'chart', 'wrench', 'users', 'target', 'camera', 'calendar', 'gauge', 'lock', 'file', 'cart', 'flask', 'folder', 'trend', 'scale', 'list'] as const;
+
+type Row = Record<string, unknown>;
+const isRow = (v: unknown): v is Row => !!v && typeof v === 'object' && !Array.isArray(v);
+/** Checks a text before it is saved. It returns the clean text, or says what is wrong. Only plain words and own pictures pass. */
+export function readAdvert(value: unknown): { advert: Advert } | { problem: string } {
+    const wrong: string[] = [], v = isRow(value) ? value : {};
+    const words = (x: unknown, label: string, max: number, need = true) => { const s = typeof x === 'string' ? x.trim() : ''; if (need && !s) wrong.push(`${label} is missing.`); if (s.length > max) wrong.push(`${label} has ${s.length} characters. ${max} are possible.`); if (/[<>]|https?:|javascript:/i.test(s)) wrong.push(`${label} holds a link or a sign that is not allowed.`); return s; };
+    const list = (x: unknown, label: string, max: number) => { const l = Array.isArray(x) ? x.filter(isRow) : []; if (l.length > max) wrong.push(`${label}: at most ${max}.`); return l.slice(0, max); };
+    const icon = (x: unknown) => ((ADVERT_ICONS as readonly string[]).includes(String(x)) ? String(x) : 'layers'), picture = (x: unknown, label: string): { picture?: Picture } => { if (!isRow(x) || !x.file) return {}; const file = String(x.file); if (!/^[a-z0-9-]+(\/[a-z0-9-]+)*\.(webp|png|jpg)$/.test(file)) { wrong.push(`${label}: a picture is a file of the website, such as mat/dashboard.webp.`); return {}; } return { picture: { file, alt: words(x.alt, `${label}, description of the picture`, 200) } }; };
+    const code = String(v.code ?? ''); if (!/^[A-Z]{3}$/.test(code)) wrong.push('The module code has three letters.');
+    const points = list(v.points, 'Subjects', 24).map((p, i): AdvertPoint => { const n = `Subject ${i + 1}`, id = String(p.id ?? ''); if (!/^[a-z0-9-]{2,40}$/.test(id)) wrong.push(`${n}: the address uses small letters, digits and hyphens.`); return { id, icon: icon(p.icon), title: words(p.title, `${n}, title`, 80), text: words(p.text, `${n}, short text`, 200), lead: words(p.lead, `${n}, opening`, 600), story: words(p.story, `${n}, example`, 900, false), facts: list(p.facts, `${n}, facts`, 8).map((f) => ({ title: words(f.title, `${n}, fact`, 80), text: words(f.text, `${n}, text of a fact`, 300) })), for: words(p.for, `${n}, for whom`, 200, false), ...picture(p.picture, n) }; });
+    if (new Set(points.map((p) => p.id)).size !== points.length) wrong.push('Two subjects have the same address.');
+    const advert: Advert = { code, name: words(v.name, 'Name', 60), icon: icon(v.icon), line: words(v.line, 'The line', 140), problem: words(v.problem, 'The problem', 160, false), headline: words(v.headline, 'Headline', 120, points.length > 0), intro: words(v.intro, 'Introduction', 700, points.length > 0), points, compare: list(v.compare, 'Comparison', 14).map((c) => ({ need: words(c.need, 'Comparison, need', 80), before: words(c.before, 'Comparison, usual way', 160), now: words(c.now, 'Comparison, in MEMS', 160) })), start: (Array.isArray(v.start) ? v.start : []).slice(0, 8).map((s) => words(s, 'First steps', 200)), faqs: list(v.faqs, 'Questions', 16).map((f) => ({ q: words(f.q, 'Question', 160), a: words(f.a, 'Answer', 600) })), ...picture(v.picture, 'Module') };
+    return wrong.length ? { problem: wrong.slice(0, 5).join(' ') } : { advert };
+}
+export const rowOf = (a: Advert): AdvertRow => ({ code: a.code, name: a.name, icon: a.icon, line: a.line, problem: a.problem, full: a.points.length > 0 });

@@ -1,5 +1,10 @@
 // Organization Maturity rules shared by the server and the screens.
 
+/** Level 1 says that nothing is in place, so it is 0%. Level 5 is 100%. */
+export const percentOf = (score: number) => Math.min(100, Math.max(0, (score - 1) * 25));
+/** A critical criterion below this level keeps the next stage closed. */
+export const CRITICAL_LEVEL = 3;
+
 export type RunStatus = 'created' | 'active' | 'under_review' | 'archived';
 export const RUN_STATUS: Record<RunStatus, string> = { created: 'Created', active: 'Active', under_review: 'Under review', archived: 'Archived' };
 

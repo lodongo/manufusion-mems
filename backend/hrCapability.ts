@@ -50,6 +50,8 @@ async function assessorOf(ctx: OrgContext, uid: string, person: Obj, h: House, n
     const active = (id: string) => id && id !== uid && h.users.some((u) => u.id === id && str(u.data.status) !== 'disabled'); if (active(named)) return named;
     const r = resolveRoleReportingManager(uid, person, h.nodes, h.positions, h.users); if (active(r.uid)) return r.uid; const m = await managerFor(ctx, person, h.nodes, h.users); return active(m) ? m : '';
 }
+/** The manager of a person, for modules that ask for a decision about them. Empty when there is none. */
+export async function managerOfPerson(orgId: string, uid: string): Promise<string> { const person = await getDoc(`users/${uid}`); if (!person || str(person.data.orgId) !== orgId) return ''; return assessorOf({ orgId } as OrgContext, uid, person.data, await house(orgId), ''); }
 interface Access { uid: string; person: Doc; scope: HrScope; assessor: string; assessorName: string; self: boolean; rate: boolean; manage: boolean; house: House; main: Doc | null }
 async function access(ctx: OrgContext, tab: 'capability' | 'roles', target = str(ctx.body.uid) || ctx.uid): Promise<Access> {
     if (!/^[\w-]{1,128}$/.test(target)) throw new HttpError(400, 'Choose an employee.');
