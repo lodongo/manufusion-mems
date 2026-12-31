@@ -17,7 +17,7 @@ import { Badge, EmptyState, OpenRow, ScoreBar, ScorePill, Section, StatusBadge, 
 
 const NAV = [
     { key: 'dashboard', label: 'Dashboard', Icon: Activity }, { key: 'programs', label: 'Programs', Icon: Layers }, { key: 'assessments', label: 'Assessments', Icon: ClipboardList },
-    { key: 'actions', label: 'Improvement actions', Icon: Target }, { key: 'reports', label: 'Reports', Icon: BarChart3 }, { key: 'setup', label: 'Sections', Icon: Network }, { key: 'people', label: 'People', Icon: Users },
+    { key: 'actions', label: 'Improvement actions', Icon: Target }, { key: 'reports', label: 'Reports', Icon: BarChart3 }, { key: 'setup', label: 'Cost centers', Icon: Network }, { key: 'people', label: 'People', Icon: Users },
 ];
 const TABLE = 'min-h-0 flex-1';
 
@@ -30,7 +30,7 @@ export default function OrganizationMaturity({ tab = 'dashboard', selected = '',
     if (tab === 'create') return <CreatePage key={selected} {...props} sectionId={selected} />;
     if (tab === 'types') return data.me.coordinator ? <TypesPage key={data.settingsRevision} {...props} /> : missing('This page');
     if ((tab === 'site' || tab === 'site_people') && selected) { const site = data.sites.find((s) => s.id === selected), Page = tab === 'site' ? SitePage : SitePeoplePage; return site ? <Page key={tab + selected} {...props} site={site} /> : missing('This site'); }
-    if ((tab === 'section' || tab === 'section_people') && selected) { const Page = tab === 'section' ? SectionPage : SectionPeoplePage; const site = data.sites.find((s) => s.sections.some((x) => x.id === selected)), section = site?.sections.find((x) => x.id === selected); return site && section && (tab === 'section' || section.included) ? <Page key={tab + selected + section.revision} {...props} site={site} section={section} /> : missing('This section'); }
+    if ((tab === 'section' || tab === 'section_people') && selected) { const Page = tab === 'section' ? SectionPage : SectionPeoplePage; const site = data.sites.find((s) => s.sections.some((x) => x.id === selected)), section = site?.sections.find((x) => x.id === selected); return site && section && (tab === 'section' || section.included) ? <Page key={tab + selected + section.revision} {...props} site={site} section={section} /> : missing('This cost center'); }
     if (tab === 'program_edit' && selected) return data.me.coordinator ? <ProgramEditor key={selected} {...props} code={selected} /> : missing('This page');
     if (tab === 'programs' && selected) { const program = data.programs.find((p) => p.code === selected); return program ? <ProgramPage {...props} program={program} /> : <Spinner />; }
     if (tab === 'actions' && selected) { const action = data.actions.find((a) => a.id === selected); return action ? <ActionPage key={selected} data={data} action={{ ...action, ownerName: data.names[action.owner] }} uid={uid} reload={reload} /> : missing('This improvement action'); }
@@ -39,7 +39,7 @@ export default function OrganizationMaturity({ tab = 'dashboard', selected = '',
         {data.testMode && page.key === 'dashboard' && <p className='rounded-xl border-2 border-blue-500 bg-panel p-3 text-sm'>Test mode is on. You can take every role, and each override is audited.</p>}
         {page.key === 'dashboard' && <Overview data={data} creates={creates} />}
         {page.key === 'programs' && <Programs {...props} />}
-        {page.key === 'assessments' && <RichTable id='mat.runs' columns={ASSESSMENTS} rows={runs} rowKey={(a) => a.id} mobileRecordFields={['program', 'section', 'status', 'date', 'score']} onRowClick={(a) => go('assessment', a.id)} fileName='maturity-assessments' height={TABLE} actions={creates ? <Button onClick={() => go('create')}><Plus aria-hidden className='h-4 w-4' />New</Button> : undefined} empty='No assessments yet. The site coordinator creates them for each section.' />}
+        {page.key === 'assessments' && <RichTable id='mat.runs' columns={ASSESSMENTS} rows={runs} rowKey={(a) => a.id} mobileRecordFields={['program', 'section', 'status', 'date', 'score']} onRowClick={(a) => go('assessment', a.id)} fileName='maturity-assessments' height={TABLE} actions={creates ? <Button onClick={() => go('create')}><Plus aria-hidden className='h-4 w-4' />New</Button> : undefined} empty='No assessments yet. The site coordinator creates them for each cost center.' />}
         {page.key === 'actions' && <ActionTable rows={data.actions.map((a) => ({ ...a, ownerName: data.names[a.owner] ?? '' }))} />}
         {page.key === 'reports' && <Reports data={data} />}
         {page.key === 'setup' && <SetupHome {...props} />}
@@ -55,23 +55,23 @@ function Overview({ data, creates }: { data: Dashboard; creates: boolean }) {
     const closed = data.actions.filter((a) => a.status === 'closed').length, overdue = data.actions.filter((a) => isLate(a.dueDate, a.status !== 'closed')).length, onTarget = scored.filter((p) => p.latest.score >= Number(p.target)).length;
     const share = (label: string, part: number, whole: number, text: string, to: string, quality: number | null) => <DashboardMetric label={label} value={whole ? `${percent(part, whole)}%` : 'None yet'} description={`${part} of ${whole} ${text}`} accent={quality === null || !whole ? REF_FILL : scoreFill(quality)} valueColor={quality === null || !whole ? undefined : scoreInk(quality)} onClick={() => go(to)} />;
     const waiting = [...open].sort((a, b) => Number(runLate(b)) - Number(runLate(a)) || String(a.scheduledDate).localeCompare(String(b.scheduledDate))), due = data.actions.filter((a) => a.status !== 'closed').sort((a, b) => String(a.dueDate).localeCompare(String(b.dueDate)));
-    const next = !data.coordinators.length ? ['Appoint the organization coordinator', 'people'] : !data.programs.some((p) => p.enabled) ? ['Enable a program', 'programs'] : !sections.length ? ['Configure the sections of a site', 'setup'] : sections.some(peopleMissing) ? ['Appoint the assessees and champions of the sections', 'people'] : null;
+    const next = !data.coordinators.length ? ['Appoint the organization coordinator', 'people'] : !data.programs.some((p) => p.enabled) ? ['Enable a program', 'programs'] : !sections.length ? ['Configure the cost centers of a site', 'setup'] : sections.some(peopleMissing) ? ['Appoint the assessees and champions of the cost centers', 'people'] : null;
     return <>
         <div className='grid grid-cols-2 gap-2 lg:grid-cols-5'>
-            {share('On target', onTarget, scored.length, 'section scores', 'reports', percent(onTarget, scored.length))}
-            {share('Scored', scored.length, plans.length, 'programs in sections', 'reports', percent(scored.length, plans.length))}
+            {share('On target', onTarget, scored.length, 'cost center scores', 'reports', percent(onTarget, scored.length))}
+            {share('Scored', scored.length, plans.length, 'programs in cost centers', 'reports', percent(scored.length, plans.length))}
             {share('Overdue assessments', late, open.length, 'open', 'assessments', badShare(late, open.length))}
             {share('Actions closed', closed, data.actions.length, `actions${overdue ? `, ${overdue} overdue` : ''}`, 'actions', percent(closed, data.actions.length))}
-            {share('Sections assessed', sections.length, all, 'sections', 'setup', null)}
+            {share('Cost centers assessed', sections.length, all, 'sections', 'setup', null)}
         </div>
         {next && <Section title='Next step'><p className='text-sm text-muted'>{next[0]}, so that assessments can start.</p><Button onClick={() => go(next[1])}>Open</Button></Section>}
         <div className='grid items-start gap-3 lg:grid-cols-2'>
             <Section title='Open assessments' right={creates && sections.length ? <Button variant='secondary' onClick={() => go('create')}><Plus aria-hidden className='h-4 w-4' />New</Button> : undefined}>
-                {waiting.length ? <ul className='divide-y divide-line'>{waiting.slice(0, 6).map((a) => <OpenRow key={a.id} title={`${a.programName}, ${a.sectionName}`} detail={`${a.siteName} · due ${day(a.scheduledDate)}`} right={<StatusBadge state={runState(a)} late={runLate(a)} />} onClick={() => go('assessment', a.id)} />)}</ul> : <EmptyState title='Nothing is open'>The site coordinator creates assessments for each section.</EmptyState>}
+                {waiting.length ? <ul className='divide-y divide-line'>{waiting.slice(0, 6).map((a) => <OpenRow key={a.id} title={`${a.programName}, ${a.sectionName}`} detail={`${a.siteName} · due ${day(a.scheduledDate)}`} right={<StatusBadge state={runState(a)} late={runLate(a)} />} onClick={() => go('assessment', a.id)} />)}</ul> : <EmptyState title='Nothing is open'>The site coordinator creates assessments for each cost center.</EmptyState>}
                 {waiting.length > 6 && <Button variant='secondary' className='w-full' onClick={() => go('assessments')}>See all {waiting.length}</Button>}
             </Section>
-            <Section title='Latest score by section' note='Lowest first. Blue marks the target.'>
-                {scored.length ? <div className='divide-y divide-line'>{[...scored].sort((a, b) => a.latest.score - b.latest.score).slice(0, 8).map((p) => <ScoreBar key={p.sectionId + p.code} label={p.label} score={p.latest.score} reference={Number(p.target) || null} onClick={() => go('assessment', p.latest.runId)} />)}</div> : <EmptyState title='No scores yet'>A section shows its score when its first assessment is archived.</EmptyState>}
+            <Section title='Latest score by cost center' note='Lowest first. Blue marks the target.'>
+                {scored.length ? <div className='divide-y divide-line'>{[...scored].sort((a, b) => a.latest.score - b.latest.score).slice(0, 8).map((p) => <ScoreBar key={p.sectionId + p.code} label={p.label} score={p.latest.score} reference={Number(p.target) || null} onClick={() => go('assessment', p.latest.runId)} />)}</div> : <EmptyState title='No scores yet'>A cost center shows its score when its first assessment is archived.</EmptyState>}
             </Section>
             {due.length > 0 && <Section title='Open improvement actions' right={due.length > 5 ? <Button variant='secondary' onClick={() => go('actions')}>See all {due.length}</Button> : undefined}><ul className='divide-y divide-line'>{due.slice(0, 5).map((a) => <OpenRow key={a.id} title={a.title} detail={`${people(data.names, [a.owner])} · ${a.sectionName} · due ${day(a.dueDate)}`} right={isLate(a.dueDate, true) ? <Badge tone='danger'>Overdue</Badge> : a.status === 'verification' ? <Badge tone='warn'>To verify</Badge> : undefined} onClick={() => go('actions', a.id)} />)}</ul></Section>}
         </div>
@@ -84,9 +84,9 @@ function Overview({ data, creates }: { data: Dashboard; creates: boolean }) {
 const scoreOf = (s: unknown) => (typeof s === 'number' ? s : null);
 const ASSESSMENTS: Array<Column<Row>> = [
     { key: 'program', label: 'Program', value: (a) => a.programName },
-    { key: 'section', label: 'Section', value: (a) => a.sectionName },
+    { key: 'section', label: 'Cost center', value: (a) => a.sectionName },
     { key: 'site', label: 'Site', value: (a) => a.siteName },
-    { key: 'sectionType', label: 'Section type', value: (a) => a.typeText, hidden: true },
+    { key: 'sectionType', label: 'Type of work', value: (a) => a.typeText, hidden: true },
     { key: 'type', label: 'Type', value: (a) => kindName(a.kind), hidden: true },
     { key: 'status', label: 'Status', value: (a) => runState(a).label + (runLate(a) ? ', overdue' : ''), render: (a) => <StatusBadge state={runState(a)} late={runLate(a)} /> },
     { key: 'date', label: 'Due', type: 'date', value: (a) => a.scheduledDate, render: (a) => day(a.scheduledDate) },
@@ -105,8 +105,8 @@ function Reports({ data }: { data: Dashboard }) {
         { key: 'site', label: 'Site', value: (r) => r.siteName, hidden: true },
         { key: 'score', label: 'Score (of 5)', type: 'number', noTotal: true, value: (r) => scoreOf(r.score), render: (r) => (r.notComparable ? <span className='text-muted'>Versions differ</span> : <ScorePill score={r.score} />) },
         { key: 'index', label: 'Score %', type: 'number', noTotal: true, value: (r) => scoreOf(r.index), hidden: true },
-        { key: 'coverage', label: 'Sections scored %', type: 'number', noTotal: true, value: (r) => percent(r.assessed, r.sectionCount), render: (r) => `${r.assessed} of ${r.sectionCount} · ${percent(r.assessed, r.sectionCount)}%` },
-        { key: 'overdue', label: 'Overdue sections', type: 'number', value: (r) => r.stale, render: (r) => (r.stale ? <Badge tone='danger'>{`${r.stale} · ${percent(r.stale, r.sectionCount)}%`}</Badge> : '0') },
+        { key: 'coverage', label: 'Cost centers scored %', type: 'number', noTotal: true, value: (r) => percent(r.assessed, r.sectionCount), render: (r) => `${r.assessed} of ${r.sectionCount} · ${percent(r.assessed, r.sectionCount)}%` },
+        { key: 'overdue', label: 'Overdue cost centers', type: 'number', value: (r) => r.stale, render: (r) => (r.stale ? <Badge tone='danger'>{`${r.stale} · ${percent(r.stale, r.sectionCount)}%`}</Badge> : '0') },
     ], [data.programs]);
-    return <><p className='shrink-0 text-xs text-muted'>Each section counts equally in its site, and each site equally in the levels above. Scores from different program versions are not combined.</p><RichTable id='mat.section_reports' columns={columns} rows={data.reports} rowKey={(r) => r.programCode + '|' + r.nodeId} mobileRecordFields={['program', 'unit', 'score', 'coverage', 'overdue']} fileName='maturity-by-organization' height={TABLE} empty='No results yet. Configure the sections of a site first.' /></>;
+    return <><p className='shrink-0 text-xs text-muted'>Each cost center counts equally in its site, and each site equally in the levels above. Scores from different program versions are not combined.</p><RichTable id='mat.section_reports' columns={columns} rows={data.reports} rowKey={(r) => r.programCode + '|' + r.nodeId} mobileRecordFields={['program', 'unit', 'score', 'coverage', 'overdue']} fileName='maturity-by-organization' height={TABLE} empty='No results yet. Configure the cost centers of a site first.' /></>;
 }

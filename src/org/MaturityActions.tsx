@@ -13,7 +13,7 @@ const COLUMNS: Array<Column<Row>> = [
     { key: 'status', label: 'Status', value: (a) => actionState(a).label + (late(a) ? ', overdue' : ''), render: (a) => <StatusBadge state={actionState(a)} late={late(a)} /> },
     { key: 'dueDate', label: 'Due', type: 'date', value: (a) => a.dueDate, render: (a) => day(a.dueDate) },
     { key: 'owner', label: 'Owner', value: (a) => a.ownerName },
-    { key: 'section', label: 'Section', value: (a) => a.sectionName },
+    { key: 'section', label: 'Cost center', value: (a) => a.sectionName },
     { key: 'site', label: 'Site', value: (a) => a.siteName },
     { key: 'program', label: 'Program', value: (a) => a.programName },
     { key: 'criterion', label: 'Criterion', value: (a) => a.criterionTitle || a.criterionCode },
@@ -39,7 +39,7 @@ export function ActionPage({ data, action, uid, reload }: { data: Dashboard; act
         actions={canSubmit ? <Button busy={busy} disabled={!proof.trim() && !links.length} onClick={() => void submit()}>Submit</Button> : verifying && independent ? <Button onClick={() => confirm.ask({ title: 'Verify and close this action?', message: 'The evidence shows that the action is done.', confirmLabel: 'Verify and close' }, () => decide('approve', note))}>Verify</Button> : undefined}>
         {problem && <Alert tone='error'>{problem}</Alert>}
         <Section title={action.title} right={<StatusBadge state={actionState(action)} late={late(action)} />}>
-            <Facts items={[['Owner', action.ownerName || 'Not available'], ['Section', action.sectionName], ['Due', day(action.dueDate)], ['Program', action.programName || 'Not available'], ['Criterion', action.criterionTitle || action.criterionCode]]} />
+            <Facts items={[['Owner', action.ownerName || 'Not available'], ['Cost center', action.sectionName], ['Due', day(action.dueDate)], ['Program', action.programName || 'Not available'], ['Criterion', action.criterionTitle || action.criterionCode]]} />
             <Button variant='secondary' className='w-full sm:w-auto' onClick={() => void leave(dirty).then((ok) => { if (ok) go('assessment', action.runId); })}>Open the assessment</Button>
         </Section>
         {action.status === 'open' && action.verificationNote && <Alert tone='warn'>Returned: {action.verificationNote}</Alert>}

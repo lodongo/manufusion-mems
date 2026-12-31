@@ -15,7 +15,8 @@ export type Row = Record<string, any>;
 export type Link = { type: string; id: string };
 export type Attachment = { id: string; name: string };
 export type Program = { code: string; name: string; contentStatus: string; enabled: boolean; origin?: 'master' | 'adapted' | 'own'; criterionCount: number; sharedCount?: number; typeCounts?: Record<string, number>; themes: Row[]; stages: Row[] };
-export type Section = { id: string; name: string; siteId: string; siteName: string; configured: boolean; included: boolean; type: string; assessees: string[]; programs: Record<string, Row>; revision: string };
+/** A cost center of the site, under the name and code that the organization uses. */
+export type Section = { id: string; name: string; code: string; department: string; takeOver: { name: string; type: string; assessees: string[]; programs: Record<string, Row> } | null; siteId: string; siteName: string; configured: boolean; included: boolean; type: string; assessees: string[]; programs: Record<string, Row>; revision: string };
 export type Site = { id: string; name: string; path: string; coordinators: string[]; sponsors: string[]; revision: string; canConfigure: boolean; whole: boolean; sections: Section[] };
 export type Dashboard = { today: string; testMode: boolean; me: { uid: string; coordinator: boolean; superAdmin: boolean }; names: Record<string, string>; coordinators: string[]; settingsRevision: string; sectionTypes: SectionType[]; programs: Program[]; catalogStatus: string; sites: Site[]; runs: Row[]; actions: Row[]; reports: Row[]; legacy: Record<'assessments' | 'configurations' | 'actions' | 'files', number> | null };
 
@@ -33,6 +34,9 @@ export const day = (value: unknown) => {
 };
 export const percent = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 100) : 0);
 export const people = (names: Record<string, string>, uids: string[] | undefined, none = 'Nobody yet') => (uids?.length ? uids.map((u) => names[u] || 'Someone in your organization').join(', ') : none);
+export const placeName = (s: { name: string; code: string }) => (s.code ? `${s.name} (${s.code})` : s.name);
+/** Cost centers under their departments, in the order of the server. */
+export const byDepartment = <T extends { department: string }>(list: T[]) => [...new Set(list.map((s) => s.department))].map((name) => ({ name, list: list.filter((s) => s.department === name) }));
 export const typeName = (types: SectionType[], code: string) => types.find((t) => t.code === code)?.name ?? code;
 export const kindName = (kind: string) => (kind === 'baseline' ? 'Baseline' : 'Assessment');
 
