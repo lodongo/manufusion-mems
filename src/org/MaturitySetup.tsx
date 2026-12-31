@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Copy, CopyCheck, ListPlus, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Copy, CopyCheck, ListPlus, Plus, Trash2 } from 'lucide-react';
 import { Button, useLoad } from '../admin/kit';
 import MultiSelectField from '../components/MultiSelectField';
 import Sheet from '../components/Sheet';
@@ -7,8 +7,9 @@ import StepNav from '../components/StepNav';
 import { Screen, messageOf } from '../components/screen';
 import { Alert, Field, SelectField } from '../components/ui';
 import { missingKeys } from '../shared/maturityPeople';
+import { DEFAULT_KPI, FREQUENCY, frequencyIn, nextDue } from '../shared/maturityPlan';
 import { SOURCES, TYPE_CODE, type SectionType, type Source } from '../shared/maturity';
-import { Badge, EmptyState, Hero, SITE_MARK, SelectAll, Tick, Tile, programMark, tint, tintInk, typeMark, percent, byDepartment, placeName, FREQUENCIES, Facts, OpenRow, ScorePill, Section as Panel, SwitchRow, day, frequencyName, go, leave, panel, post, typeName, useBulk, useDirty, type Dashboard, type Program, type Row, type Section, type Site } from './maturityUi';
+import { Badge, EmptyState, Hero, SITE_MARK, SelectAll, Tick, Tile, programMark, tint, tintInk, typeMark, percent, byDepartment, placeName, Facts, OpenRow, ScorePill, Section as Panel, SwitchRow, day, go, leave, panel, post, typeName, useBulk, useDirty, type Dashboard, type Program, type Row, type Section, type Site } from './maturityUi';
 
 // Which cost centers of a site are assessed, on which programs and when. Appointing people is a process of its own
 // (MaturityPeople.tsx): neither one asks for the other's fields.
@@ -73,13 +74,13 @@ function CopySheet({ data, reload, site, chosen, from, onClose, onDone }: Props 
     const sources = setupSources(data, site), [key, setKey] = useState(from && sources.some((x) => x.key === from) ? from : sources[0]?.key ?? ''), source = sources.find((x) => x.key === key);
     const [picked, setPicked] = useState(chosen), [types, setTypes] = useState<Record<string, string>>({}), [checked, setChecked] = useState(false);
     const places = site.sections.filter((s) => s.id !== key), list = places.filter((s) => picked.includes(s.id)), typeOf = (s: Section) => types[s.id] ?? (s.configured && s.type ? s.type : guess(data.sectionTypes, s.name) || source?.type || '');
-    const bulk = useBulk((s) => post('section/save', { sectionId: s.id, revision: s.revision, type: typeOf(s), included: true, programs: (source?.plans ?? []).map(([code, p]) => ({ code, frequency: p.frequency, firstDate: p.firstDate, target: Number(p.target) })) }), reload);
+    const bulk = useBulk((s) => post('section/save', { sectionId: s.id, revision: s.revision, type: typeOf(s), included: true, programs: (source?.plans ?? []).map(([code]) => ({ code })) }), reload);
     async function save() { setChecked(true); if (!source || !list.length || list.some((s) => !typeOf(s))) return; const left = await bulk.start(list); if (left.length) setPicked(left); else onDone(list.length); }
     const replaced = list.filter((s) => s.configured).length;
     return <Sheet title='Copy a set-up' onClose={onClose} footer={<><Button variant='secondary' className='flex-1' disabled={bulk.busy} onClick={onClose}>Cancel</Button><Button className='flex-1' disabled={bulk.busy || !source || !list.length} onClick={() => void save()}>{bulk.busy ? `Saving ${bulk.at} of ${list.length}…` : `Save for ${list.length}`}</Button></>}>
         {Object.keys(bulk.failed).length > 0 && <Alert tone='error'>{Object.keys(bulk.failed).length} could not be saved. The reason is shown below. The others are done.</Alert>}
-        {sources.length ? <SelectField label='Copy from' required value={key} disabled={bulk.busy} hint={source ? `${source.plans.length} ${source.plans.length === 1 ? 'program' : 'programs'} with frequency, date and target. No people are copied.` : undefined} onChange={(e) => setKey(e.target.value)}>{sources.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}</SelectField> : <Alert tone='info'>Configure one cost center first. You can then copy it to the others.</Alert>}
-        {replaced > 0 && <Alert tone='warn'>{replaced} of these {replaced === 1 ? 'is' : 'are'} already configured. The programs and schedule there are replaced.</Alert>}
+        {sources.length ? <SelectField label='Copy from' required value={key} disabled={bulk.busy} hint={source ? `${source.plans.length} ${source.plans.length === 1 ? 'program' : 'programs'} are copied. Dates and targets come from the calendar and the KPIs.` : undefined} onChange={(e) => setKey(e.target.value)}>{sources.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}</SelectField> : <Alert tone='info'>Configure one cost center first. You can then copy it to the others.</Alert>}
+        {replaced > 0 && <Alert tone='warn'>{replaced} of these {replaced === 1 ? 'is' : 'are'} already configured. The programs there are replaced.</Alert>}
         <SelectAll chosen={list.length} total={places.length} onChange={(all) => setPicked(all ? places.map((s) => s.id) : [])} />
         <ul className='divide-y divide-line'>{places.map((s) => { const on = picked.includes(s.id); return <li key={s.id} className='py-1'><div className='flex items-center'><Tick label={placeName(s)} checked={on} disabled={bulk.busy} onChange={(v) => setPicked((l) => (v ? [...l, s.id] : l.filter((x) => x !== s.id)))} /><Tile mark={typeMark(typeOf(s))} off={!on} small /><div className='min-w-0 flex-1 pl-3'><p className='break-words text-sm font-semibold text-ink'>{placeName(s)}</p><p className='text-xs text-muted'>{[s.department, s.configured ? 'Configured' : 'Not configured'].filter(Boolean).join(' · ')}</p></div></div>
             {on && <div className='pb-2 pl-11'><SelectField label='Type of work' required value={typeOf(s)} disabled={bulk.busy} error={checked && !typeOf(s) ? 'Choose a type of work.' : undefined} onChange={(e) => { const v = e.target.value; setTypes((t) => ({ ...t, [s.id]: v })); }}><option value=''>Choose a type</option>{data.sectionTypes.map((t) => <option key={t.code} value={t.code}>{t.name}</option>)}</SelectField></div>}
@@ -105,35 +106,21 @@ export function SitePage({ data, reload, site }: Props & { site: Site }) {
     </Screen>;
 }
 
-type Plan = { code: string; frequency: string; firstDate: string; target: string };
 type Step = 'section' | 'programs' | 'check';
-/** Frequency, first date and target of one program. */
-function PlanSheet({ name, mark, value, onSave, onClose }: { name: string; mark: ReturnType<typeof programMark>; value: Plan; onSave: (v: Plan) => void; onClose: () => void }) {
-    const [v, setV] = useState(value), [checked, setChecked] = useState(false), e = planErrors(v);
-    return <Sheet title={name} onClose={onClose} footer={<Button className='flex-1' onClick={() => { setChecked(true); if (!e.firstDate && !e.target) onSave(v); }}>Done</Button>}><div className='flex items-center gap-3'><Tile mark={mark} /><p className='text-sm text-muted'>When it is assessed here, and the level to reach.</p></div><PlanFields value={v} errors={checked ? e : {}} onChange={(x) => setV((o) => ({ ...o, ...x }))} /></Sheet>;
-}
-const planErrors = (p: Pick<Plan, 'firstDate' | 'target'>) => { const target = Number(p.target); return { firstDate: /^\d{4}-\d{2}-\d{2}$/.test(p.firstDate) ? undefined : 'Choose a date.', target: p.target.trim() && target >= 1 && target <= 5 ? undefined : 'From 1 to 5' }; };
-function PlanFields({ value, errors, onChange }: { value: Omit<Plan, 'code'>; errors: { firstDate?: string; target?: string }; onChange: (v: Partial<Plan>) => void }) {
-    return <div className='grid gap-3 sm:grid-cols-3'>
-        <SelectField label='Assessed' required value={value.frequency} onChange={(e) => onChange({ frequency: e.target.value })}>{FREQUENCIES.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</SelectField>
-        <Field label='First assessment due' type='date' required value={value.firstDate} error={errors.firstDate} onChange={(e) => onChange({ firstDate: e.target.value })} />
-        <Field label='Target level' type='number' inputMode='decimal' min={1} max={5} step={0.1} required value={value.target} error={errors.target} hint={planErrors(value).target ? 'From 1 to 5' : `${Number(value.target)}/5 · ${Math.round(Number(value.target) * 20)}%`} onChange={(e) => onChange({ target: e.target.value })} />
-    </div>;
-}
 export function SectionPage({ data, reload, section, site }: Props & { section: Section; site: Site }) {
     const offered = data.programs.filter((p) => p.enabled || section.programs[p.code]?.included);
     const from = section.configured ? null : section.takeOver;
-    const [form, setForm] = useState(() => ({ type: from?.type ?? section.type, included: section.configured ? section.included : true, programs: Object.entries(from?.programs ?? section.programs).filter(([code, p]) => (from ? offered.some((x) => x.code === code) : p.included)).map(([code, p]): Plan => ({ code, frequency: p.frequency ?? 'quarterly', firstDate: p.firstDate ?? data.today, target: String(p.target ?? 3) })) }));
+    const [form, setForm] = useState(() => ({ type: from?.type ?? section.type, included: section.configured ? section.included : true, programs: Object.entries(from?.programs ?? section.programs).filter(([code, p]) => (from ? offered.some((x) => x.code === code) : p.included)).map(([code]) => ({ code })) }));
     const start = useRef(JSON.stringify(form)), dirty = JSON.stringify(form) !== start.current, [step, setStep] = useState<Step>('section'), [checked, setChecked] = useState(false), [busy, setBusy] = useState(false), [issue, setIssue] = useState('');
-    const edit = site.canConfigure, set = (change: Partial<typeof form>) => setForm((f) => ({ ...f, ...change })), plan = (code: string, change: Partial<Plan>) => setForm((f) => ({ ...f, programs: f.programs.map((p) => (p.code === code ? { ...p, ...change } : p)) })); useDirty(dirty);
-    const wrong = planErrors, [open, setOpen] = useState(''), [copy, setCopy] = useState(false), [same, setSame] = useState<Omit<Plan, 'code'>>(() => ({ frequency: form.programs[0]?.frequency ?? 'quarterly', firstDate: form.programs[0]?.firstDate ?? data.today, target: form.programs[0]?.target ?? '3' })), [applied, setApplied] = useState('');
-    const choose = (codes: string[]) => { setApplied(''); setForm((f) => ({ ...f, programs: codes.map((code) => f.programs.find((p) => p.code === code) ?? { code, ...same }) })); };
-    const bad: Record<Step, boolean> = { section: !form.type, programs: (form.included && !form.programs.length) || form.programs.some((p) => Object.values(wrong(p)).some(Boolean)), check: false };
-    const steps: Array<{ key: Step; label: string }> = [{ key: 'section', label: 'Type of work' }, { key: 'programs', label: 'Programs and schedule' }, { key: 'check', label: 'Check and save' }], at = steps.findIndex((s) => s.key === step);
+    const edit = site.canConfigure, set = (change: Partial<typeof form>) => setForm((f) => ({ ...f, ...change })); useDirty(dirty);
+    const [copy, setCopy] = useState(false);
+    const choose = (codes: string[]) => setForm((f) => ({ ...f, programs: codes.map((code) => ({ code })) }));
+    const bad: Record<Step, boolean> = { section: !form.type, programs: form.included && !form.programs.length, check: false };
+    const steps: Array<{ key: Step; label: string }> = [{ key: 'section', label: 'Type of work' }, { key: 'programs', label: 'Programs' }, { key: 'check', label: 'Check and save' }], at = steps.findIndex((s) => s.key === step);
     const program = (code: string) => data.programs.find((p) => p.code === code), criteria = (p?: Program) => (p ? (form.type ? p.typeCounts?.[form.type] ?? 0 : p.sharedCount ?? 0) : 0);
     async function save() {
         setChecked(true); setIssue(''); const first = steps.find((s) => bad[s.key]); if (first) { setStep(first.key); setIssue('Correct the marked fields, then save.'); return; }
-        setBusy(true); try { await post('section/save', { sectionId: section.id, revision: section.revision, type: form.type, included: form.included, programs: form.programs.map((p) => ({ ...p, target: Number(p.target) })) }); reload(); go('site', site.id); } catch (e) { setIssue(messageOf(e)); setBusy(false); }
+        setBusy(true); try { await post('section/save', { sectionId: section.id, revision: section.revision, type: form.type, included: form.included, programs: form.programs }); reload(); go('site', site.id); } catch (e) { setIssue(messageOf(e)); setBusy(false); }
     }
     return <Screen title={placeName(section)} subtitle={[section.department, site.name].filter(Boolean).join(', ')} onBack={() => void leave(dirty).then((ok) => { if (ok) go('site', site.id); })} actions={edit ? <Button busy={busy} disabled={section.configured && !dirty} onClick={() => void save()}>Save</Button> : undefined}>
         {issue && <Alert tone='error'>{issue}</Alert>}
@@ -145,23 +132,17 @@ export function SectionPage({ data, reload, section, site }: Props & { section: 
             <SwitchRow label='Assess this cost center' hint='When off, the cost center stays configured but gets no assessments.' checked={form.included} onChange={(included) => set({ included })} />
         </Panel>}
         {edit && step === 'programs' && (offered.length ? <>
-            <Panel title='Same schedule for all' mark={SITE_MARK} note='Set it once for every selected program. You can still change each one.'>
-                <PlanFields value={same} errors={wrong(same)} onChange={(v) => { setApplied(''); setSame((o) => ({ ...o, ...v })); }} />
-                <Button variant='secondary' className='w-full sm:w-auto' disabled={!form.programs.length || !!wrong(same).firstDate || !!wrong(same).target} onClick={() => { set({ programs: form.programs.map((p) => ({ code: p.code, ...same })) }); setApplied(`Applied to ${form.programs.length} ${form.programs.length === 1 ? 'program' : 'programs'}.`); }}><CopyCheck aria-hidden className='h-4 w-4' />Apply to all {form.programs.length}</Button>
-                {applied && <p role='status' className='text-sm text-soft'>{applied}</p>}
-            </Panel>
-            <Panel title='Programs'>
+            <Panel title='Programs' note='Due dates come from the assessment calendar, and targets from the KPIs.'>
                 <SelectAll chosen={form.programs.length} total={offered.length} onChange={(all) => choose(all ? offered.map((p) => p.code) : [])} />
                 {checked && form.included && !form.programs.length && <Alert tone='error'>Choose at least one program.</Alert>}
-                <ul className='space-y-2'>{offered.map((p) => { const x = form.programs.find((y) => y.code === p.code), off = x && Object.values(wrong(x)).some(Boolean); return <li key={p.code}>
+                <ul className='space-y-2'>{offered.map((p) => { const x = form.programs.find((y) => y.code === p.code), plan = section.programs[p.code], due = plan?.nextDate || (site.calendar ? nextDue(site.calendar, p.code, { since: data.today }) : ''); return <li key={p.code}>
                     <SwitchRow mark={programMark(p.code)} label={p.name} hint={`${criteria(p)} ${criteria(p) === 1 ? 'criterion' : 'criteria'} for this cost center`} checked={!!x} onChange={(on) => choose(on ? [...form.programs.map((y) => y.code), p.code] : form.programs.map((y) => y.code).filter((y) => y !== p.code))} />
-                    {x && <button type='button' aria-label={`Change the schedule of ${p.name}`} onClick={() => setOpen(p.code)} className='flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-left text-xs text-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'><span className='min-w-0 flex-1'>{frequencyName(x.frequency)} · from {day(x.firstDate)} · target {x.target}/5</span>{checked && off && <Badge tone='danger'>Check</Badge>}<Pencil aria-hidden className='h-4 w-4 shrink-0' style={{ color: tintInk(programMark(p.code)[0]) }} /></button>}
+                    {x && <p className='px-3 pb-1 pt-1.5 text-xs text-soft'>{site.calendar ? `${FREQUENCY[frequencyIn(site.calendar, p.code)]} · next ${day(due)}` : 'No date until the calendar is created'}{plan?.target ? ` · target ${plan.target}/5` : ''}</p>}
                 </li>; })}</ul>
             </Panel>
-            {open && form.programs.some((p) => p.code === open) && <PlanSheet name={program(open)?.name ?? open} mark={programMark(open)} value={form.programs.find((p) => p.code === open)!} onClose={() => setOpen('')} onSave={(v) => { plan(open, v); setApplied(''); setOpen(''); }} />}
         </> : <Panel title='Programs'><EmptyState title='No program is enabled'>The organization coordinator enables programs first.</EmptyState></Panel>)}
         {(step === 'check' || !edit) && <><Panel title={edit ? 'Check before you save' : 'Cost center'} mark={form.type ? typeMark(form.type) : undefined}><Facts items={[['Type', form.type ? typeName(data.sectionTypes, form.type) : 'Not chosen'], ['Assessed', form.included ? 'Yes' : 'No']]} />{edit && section.configured && !dirty && site.sections.length > 1 && <Button variant='secondary' onClick={() => setCopy(true)}><Copy aria-hidden className='h-4 w-4' />Copy to other cost centers</Button>}</Panel>
-            {form.programs.map((p) => <Panel key={p.code} mark={programMark(p.code)} title={program(p.code)?.name ?? p.code} right={<span className='text-sm'><ScorePill score={section.programs[p.code]?.latest?.score} /></span>}><Facts items={[['Assessed', frequencyName(p.frequency)], ['Next due', day(section.programs[p.code]?.nextDate ?? p.firstDate)], ['Target', `${p.target}/5`]]} /></Panel>)}</>}
+            {form.programs.map((p) => <Panel key={p.code} mark={programMark(p.code)} title={program(p.code)?.name ?? p.code} right={<span className='text-sm'><ScorePill score={section.programs[p.code]?.latest?.score} /></span>}><Facts items={[['Assessed', site.calendar ? FREQUENCY[frequencyIn(site.calendar, p.code)] : 'No calendar yet'], ['Next due', day(section.programs[p.code]?.nextDate || (site.calendar ? nextDue(site.calendar, p.code, { since: data.today }) : ''))], ['Next target', `${section.programs[p.code]?.target ?? data.kpis[p.code]?.first ?? DEFAULT_KPI.first}/5`]]} /></Panel>)}</>}
         {edit && <div className='flex justify-between gap-2'><Button variant='secondary' disabled={at <= 0} onClick={() => setStep(steps[at - 1].key)}>Previous</Button>{at < steps.length - 1 ? <Button variant='secondary' onClick={() => setStep(steps[at + 1].key)}>Next</Button> : <Button busy={busy} disabled={section.configured && !dirty} onClick={() => void save()}>Save cost center</Button>}</div>}
         {copy && <CopySheet data={data} reload={reload} site={site} from={section.id} chosen={site.sections.filter((x) => !x.configured).map((x) => x.id)} onClose={() => setCopy(false)} onDone={() => { setCopy(false); go('site', site.id); }} />}
     </Screen>;
@@ -174,25 +155,25 @@ export function CreatePage({ data, reload, sectionId = '' }: Props & { sectionId
     const free = (s?: Section) => Object.entries(s?.programs ?? {}).filter(([code, p]) => p.included && !p.createdRunId && data.programs.find((x) => x.code === code)?.enabled);
     const next = (s?: Section) => free(s).filter(([, p]) => !p.openRunId).sort((a, b) => String(a[1].nextDate).localeCompare(String(b[1].nextDate)))[0]?.[0] ?? '';
     const [section, setSection] = useState(() => (places.some((p) => p.id === sectionId) ? sectionId : places.length === 1 ? places[0].id : '')), place = places.find((p) => p.id === section);
-    const [code, setCode] = useState(() => next(place)), setup = place?.programs[code], [due, setDue] = useState(''), [source, setSource] = useState<Source>('new'), [begin, setBegin] = useState(true), [checked, setChecked] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState('');
+    const [code, setCode] = useState(() => next(place)), setup = place?.programs[code], [source, setSource] = useState<Source>('new'), [begin, setBegin] = useState(true), [checked, setChecked] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState('');
     const possible: Record<Source, string> = { new: '', last: setup?.latest ? '' : 'No archived assessment yet.', current: setup?.openRunId ? '' : 'No assessment is open now.', review: setup?.review ? '' : 'No reviewed assessment yet.' };
-    const dueDate = due || String(setup?.nextDate ?? '') || data.today, staffed = !!setup && (['champion', 'assessee'] as const).every((r) => !missingKeys(setup.teams[r], r, data.rules)), canBegin = !!setup && !setup.openRunId && staffed;
+    const opens = String(setup?.opensOn ?? ''), early = opens > data.today && !data.testMode, staffed = !!setup && (['champion', 'assessee'] as const).every((r) => !missingKeys(setup.teams[r], r, data.rules)), canBegin = !!setup && !setup.openRunId && staffed && !early;
     useEffect(() => { if (possible[source]) setSource('new'); }, [section, code]);
     const errors = { section: section ? undefined : 'Choose a cost center.', code: code && setup ? undefined : 'Choose a program.' };
     async function save() {
         setChecked(true); if (errors.section || errors.code) return; setBusy(true); setProblem('');
-        try { const r = await post<{ id: string }>('create', { sectionId: section, programCode: code, dueDate, source }); if (begin && canBegin) await post('start', { id: r.id }); reload(); go('assessment', r.id); } catch (e) { setProblem(messageOf(e)); setBusy(false); reload(); }
+        try { const r = await post<{ id: string }>('create', { sectionId: section, programCode: code, source }); if (begin && canBegin) await post('start', { id: r.id }); reload(); go('assessment', r.id); } catch (e) { setProblem(messageOf(e)); setBusy(false); reload(); }
     }
-    return <Screen title='New assessment' onBack={() => go('assessments')} actions={<Button busy={busy} disabled={!places.length} onClick={() => void save()}>Create</Button>}>
+    return <Screen title='New assessment' onBack={() => go('assessments')} actions={<Button busy={busy} disabled={!places.length || !data.calendar} onClick={() => void save()}>Create</Button>}>
         {problem && <Alert tone='error'>{problem}</Alert>}
-        {!places.length ? <EmptyState title='No cost center to assess'>Configure a cost center of your site first, and mark it as assessed.</EmptyState> : <>
+        {!data.calendar ? <EmptyState title='No calendar yet'>The organization coordinator creates the assessment calendar first. It gives each assessment its due date.</EmptyState> : !places.length ? <EmptyState title='No cost center to assess'>Configure a cost center of your site first, and mark it as assessed.</EmptyState> : <>
             <Panel title='What is assessed'><div className='grid gap-3 sm:grid-cols-3'>
-                <SelectField label='Cost center' required value={section} error={checked ? errors.section : undefined} onChange={(e) => { const id = e.target.value; setSection(id); setCode(next(places.find((p) => p.id === id))); setDue(''); }}><option value=''>Choose a cost center</option>{places.map((p) => <option key={p.id} value={p.id}>{[placeName(p), p.department, p.siteName].filter(Boolean).join(', ')}</option>)}</SelectField>
-                <SelectField label='Program' required value={code} disabled={!place} error={checked ? errors.code : undefined} hint={place && !free(place).length ? 'Every program here already has a prepared assessment.' : undefined} onChange={(e) => { setCode(e.target.value); setDue(''); }}><option value=''>Choose a program</option>{free(place).map(([k]) => <option key={k} value={k}>{data.programs.find((p) => p.code === k)?.name ?? k}</option>)}</SelectField>
-                <Field label='Due date' type='date' required value={dueDate} hint='The assessor is assigned on this date.' onChange={(e) => setDue(e.target.value)} />
+                <SelectField label='Cost center' required value={section} error={checked ? errors.section : undefined} onChange={(e) => { const id = e.target.value; setSection(id); setCode(next(places.find((p) => p.id === id))); }}><option value=''>Choose a cost center</option>{places.map((p) => <option key={p.id} value={p.id}>{[placeName(p), p.department, p.siteName].filter(Boolean).join(', ')}</option>)}</SelectField>
+                <SelectField label='Program' required value={code} disabled={!place} error={checked ? errors.code : undefined} hint={place && !free(place).length ? 'Every program here already has a prepared assessment.' : undefined} onChange={(e) => { setCode(e.target.value); }}><option value=''>Choose a program</option>{free(place).map(([k]) => <option key={k} value={k}>{data.programs.find((p) => p.code === k)?.name ?? k}</option>)}</SelectField>
+                {setup && <div className='rounded-xl border border-line bg-page p-3'><p className='text-xs text-muted'>From the calendar and the KPI</p><p className='mt-0.5 text-sm font-semibold text-ink'>Due {day(setup.nextDate)}</p><p className='text-xs text-soft'>Opens {day(opens)} · target {setup.target}/5 · {Math.round(setup.target * 20)}%</p></div>}
             </div></Panel>
             <Panel title='Start from' note='Copied answers are only a proposal. The cost center or the assessor confirms each one.'><div role='radiogroup' aria-label='Start from' className='grid gap-2 sm:grid-cols-2'>{(Object.keys(SOURCES) as Source[]).map((k) => <button key={k} type='button' role='radio' aria-checked={source === k} disabled={!!possible[k]} onClick={() => setSource(k)} className={`min-h-16 rounded-xl border p-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50 ${source === k ? 'border-brand bg-brand/10' : 'border-line bg-panel'}`}><span className='block text-sm font-semibold text-ink'>{SOURCES[k][0]}</span><span className='mt-0.5 block text-xs text-muted'>{possible[k] || SOURCES[k][1]}</span></button>)}</div></Panel>
-            {setup && (canBegin ? <SwitchRow label='Start it now' hint='The cost center can answer straight away. When off, it stays Created.' checked={begin} onChange={setBegin} /> : <Alert tone='info'>{staffed ? 'An assessment of this program is still open, so this one stays Created until that one is archived.' : 'It stays Created until this program has its champion and assessee here. Appoint them under People.'}</Alert>)}
+            {setup && (canBegin ? <SwitchRow label='Start it now' hint='The cost center can answer straight away. When off, it stays Created.' checked={begin} onChange={setBegin} /> : <Alert tone='info'>{early && staffed && !setup.openRunId ? `It stays Created and can start from ${day(opens)}.` : staffed ? 'An assessment of this program is still open, so this one stays Created until that one is archived.' : 'It stays Created until this program has its champion and program owner here. Appoint them under People.'}</Alert>)}
         </>}
     </Screen>;
 }

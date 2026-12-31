@@ -10,7 +10,7 @@ import {
     Activity, ArrowLeft, BookOpen, Boxes, Calculator, ChevronDown, ChevronRight,
     CircleUser, ClipboardCheck, ClipboardList, Home, Layers, LogOut, Menu,
     Package, Search, Settings, ShieldCheck, Wrench, X, Star, Clock3, HeartPulse, Table2, Mail, Landmark,
-    UsersRound, Network,
+    UsersRound, Network, CalendarDays, Target,
 } from 'lucide-react';
 import { callBackend } from '../lib/backend';
 import { navigate } from '../lib/route';
@@ -125,7 +125,7 @@ const ROUTE = 'organization_home';
 const toHome = (path = '') => navigate(path ? `${ROUTE}/${path}` : ROUTE);
 
 const MODULE_LINKS: Record<string, LinkItem[]> = {
-    MAT: [{label:'Maturity programs',path:'maturity',permission:'MAT.view',Icon:ClipboardCheck,hint:'Assess site maturity and follow improvement actions'},{label:'Cost centers',path:'maturity/setup',anyPermission:['MAT.configure','MAT.appoint'],Icon:Settings},{label:'People',path:'maturity/people',anyPermission:['MAT.configure','MAT.appoint'],Icon:UsersRound},{label:'Hierarchy',path:'maturity/hierarchy',permission:'MAT.view',Icon:Network}],
+    MAT: [{label:'Maturity programs',path:'maturity',permission:'MAT.view',Icon:ClipboardCheck,hint:'Assess site maturity and follow improvement actions'},{label:'Assessment calendar',path:'maturity/calendar',permission:'MAT.view',Icon:CalendarDays},{label:'Maturity KPIs',path:'maturity/kpis',permission:'MAT.view',Icon:Target},{label:'Cost centers',path:'maturity/setup',anyPermission:['MAT.configure','MAT.appoint'],Icon:Settings},{label:'People',path:'maturity/people',anyPermission:['MAT.configure','MAT.appoint'],Icon:UsersRound},{label:'Hierarchy',path:'maturity/hierarchy',permission:'MAT.view',Icon:Network}],
     MFG: [{label:'Materials, BOMs & routings',path:'mfg_foundation',permission:'MFG.view'}],
     PLN: PLN_SUBMODULES.map((s) => ({ label: s.label, path: s.path, anyPermission: s.anyPermission, hint: s.hint })).concat({ label: 'Production orders', path: 'production_orders', anyPermission: ['PLN.orders.view'], hint: 'From the recipe to finished stock, with its cost' }),
     HRM: [

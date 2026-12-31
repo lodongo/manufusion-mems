@@ -67,7 +67,7 @@ function AssignSheet({ data, onClose, onDone }: { data: Assessment; onClose: () 
     async function save() { setChecked(true); if (roles.some(wrong)) return; setBusy(true); setProblem(''); try { await post('assign', { id: run.id, teams: form }); onDone(); } catch (e) { setProblem(messageOf(e)); setBusy(false); } }
     return <Sheet title='Assessor and moderator' onClose={onClose} footer={<><Button variant='secondary' className='flex-1' disabled={busy} onClick={onClose}>Cancel</Button><Button className='flex-1' busy={busy} disabled={!rules || !staff.ready} onClick={() => void save()}>Assign</Button></>}>
         {(problem || staff.error) && <Alert tone='error'>{problem || staff.error}</Alert>}
-        <p className='text-sm text-muted'>For this assessment only. Their rights end when it is archived. The assessees and champions of this program here are not listed.</p>
+        <p className='text-sm text-muted'>For this assessment only. Their rights end when it is archived. The program owners and champions of this program here are not listed.</p>
         {locked && <p className='text-sm'>Scores submitted by {people(names, [run.submittedBy])}. Only the moderator can still change.</p>}
         {rules ? roles.map((r) => <TeamPick key={r} role={r} rules={rules} value={form[r]} staff={staff} names={names} taken={[...inside, ...other(r)]} error={checked ? wrong(r) : undefined} onChange={(v) => setForm((f) => ({ ...f, [r]: v }))} />) : <Alert tone='info'>Set the people rules first, under People.</Alert>}
     </Sheet>;
@@ -158,7 +158,7 @@ export default function MaturityAssessment({ id, uid, onBack }: { id: string; ui
     const summary = <div className='space-y-2'>
         <div className='flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-muted'><StatusBadge state={runState(run)} late={runLate(run)} /><span className='text-sm'>{own && <span className='mr-1.5 text-xs text-muted'>Own answer</span>}<ScorePill score={counted.score} /></span></div>
         <div className='flex items-center gap-3'><div role='progressbar' aria-label='Criteria completed' aria-valuenow={share} aria-valuemin={0} aria-valuemax={100} className='h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-line'><div className='h-full rounded-full' style={{ width: share + '%', background: scoreFill(share) }} /></div><span className='shrink-0 text-xs text-muted'>{counted.completed} of {data.score.total} criteria · {share}%</span></div>
-        {data.testMode && can.answer && can.score && <SelectField label='Test mode: work as' value={mode} onChange={(e) => { if (unsaved) setIssue('Save your changes first.'); else setAsked(e.target.value as As); }}><option value='assessee'>Assessee</option><option value='assessor'>Assessor</option></SelectField>}
+        {data.testMode && can.answer && can.score && <SelectField label='Test mode: work as' value={mode} onChange={(e) => { if (unsaved) setIssue('Save your changes first.'); else setAsked(e.target.value as As); }}><option value='assessee'>Program owner</option><option value='assessor'>Assessor</option></SelectField>}
         <Segmented label='Assessment views' value={view} onChange={setView} options={[{ value: 'criteria', label: 'Criteria' }, { value: 'themes', label: 'Themes' }, { value: 'review', label: 'Review and history' }]} />
     </div>;
 
@@ -221,7 +221,7 @@ export default function MaturityAssessment({ id, uid, onBack }: { id: string; ui
     const mayHand = (who: string) => run.status !== 'archived' && (who === uid || can.appoints.coordinator), status = String(run.status), from = (...l: string[]) => l.includes(status), when = (person: unknown, at: unknown) => `${nameOf(person)}, ${day(at)}`;
     const steps: Array<{ label: string; done: boolean; by: string }> = [
         { label: 'Create and start', done: status !== 'created', by: status === 'created' ? people(data.names, onDuty(data.teams.site, data.today), 'No site coordinator yet') : when(run.startedBy, run.startedAt) },
-        { label: 'Answer the criteria', done: from('under_review', 'archived') || (status === 'active' && data.selfScore.completed >= data.score.total), by: people(data.names, onDuty(data.teams.assessee, data.today), 'No assessee yet') },
+        { label: 'Answer the criteria', done: from('under_review', 'archived') || (status === 'active' && data.selfScore.completed >= data.score.total), by: people(data.names, onDuty(data.teams.assessee, data.today), 'No program owner yet') },
         { label: 'Score and submit', done: from('under_review', 'archived'), by: from('under_review', 'archived') ? when(run.submittedBy, run.submittedAt) : data.teams.assessor.keys.length ? people(data.names, onDuty(data.teams.assessor, data.today)) : due ? 'Due now: the organization coordinator assigns the assessor' : `The assessor is assigned when it is due, on ${day(run.scheduledDate)}` },
         { label: 'Review and close', done: status === 'archived', by: status === 'archived' ? when(run.archivedBy, run.archivedAt) : data.teams.moderator.keys.length ? people(data.names, onDuty(data.teams.moderator, data.today)) : 'The moderator is assigned together with the assessor' },
     ];
@@ -240,7 +240,7 @@ export default function MaturityAssessment({ id, uid, onBack }: { id: string; ui
         {data.testMode && !inside && <p className='rounded-xl border-2 border-blue-500 bg-panel p-3 text-sm'>Test mode: your overrides are audited.</p>}
         {issue && <Alert tone='error'>{issue}</Alert>}{notice && <Alert tone='success'>{notice}</Alert>}
         {run.status === 'active' && run.returnedAt && !inside && <Alert tone='warn'>Returned by {nameOf(run.reviewedBy)}: {run.reviewNote}</Alert>}
-        {run.status === 'created' && !inside && <Alert tone='info'>{data.section.openRunId ? 'It can start once the current assessment of this program is archived.' : 'Prepared. The site coordinator starts it, and then the cost center can answer.'}</Alert>}
+        {run.status === 'created' && !inside && <Alert tone='info'>{data.section.openRunId ? 'It can start once the current assessment of this program is archived.' : String(run.opensOn ?? '') > data.today ? `Prepared. It can start from ${day(run.opensOn)}.` : 'Prepared. The site coordinator starts it, and then the cost center can answer.'}</Alert>}
         {view === 'criteria' ? (wide ? <div className='grid grid-cols-[minmax(18rem,24rem)_1fr] items-start gap-4'><div className='sticky top-0 max-h-[calc(100dvh-17rem)] overflow-y-auto overscroll-contain pr-1'>{criteriaList}</div><div className='min-w-0 space-y-3'>{stepper}{detail}</div></div> : detail || criteriaList) : view === 'themes' ? themes : review}
         {program.contentStatus === 'starter' && !inside && <p className='text-xs text-muted'>This program has starter criteria only, so the score does not cover the full program.</p>}
         {picker && <RecordPicker onClose={() => setPicker(false)} onPick={(hit) => { edit(code, (d) => (d.links.some((x) => x.type === hit.type && x.id === hit.id) ? {} : { links: [...d.links, { type: hit.type, id: hit.id }] })); setPicker(false); }} />}
