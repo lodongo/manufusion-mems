@@ -35,16 +35,25 @@ async function results(c:OrgContext,runId:string):Promise<MaturityResult[]>{retu
 export function archive(program:MaturityProgram,answers:MaturityResult[],kind:string,actor:string,context:Row){const data=JSON.stringify({program,results:answers,kind,at:nowIso(),by:actor,...context});const compressed=gzipSync(data).toString('base64');if(Buffer.byteLength(compressed)>700_000)throw new HttpError(413,'Assessment snapshot is too large. Reduce notes and retry.');return {encoding:'gzip-base64',content:compressed,kind,at:nowIso(),by:actor};}
 function snapshotContext(run:Doc,config:Doc,updates:Row){const {programJson:_program,...assessment}=run.data,{pendingProgramJson:_pending,...settings}=config.data;return {assessment:{...assessment,...updates},configuration:{...settings,id:config.id}};}
 export function unpack(doc:Doc|null):{program:MaturityProgram;results:MaturityResult[]}|null{if(!doc||doc.data.encoding!=='gzip-base64')return null;try{return JSON.parse(gunzipSync(Buffer.from(str(doc.data.content),'base64')).toString('utf8'));}catch{throw new HttpError(503,'Assessment snapshot could not be read.');}}
-async function evidence(c:OrgContext,runId:string,input:Row){
+export function previousCriterionAttachmentIds(prior:{results:MaturityResult[]},criterionCode:string){return new Set((prior.results.find(r=>r.criterionCode===criterionCode)?.attachments??[]).map(a=>safeId(a.id)));}
+async function evidence(c:OrgContext,runId:string,input:Row,previousAttachmentIds:Set<string>=new Set()){
  const explanation=text(input.explanation,3000,'Explanation'),interview=text(input.interview,3000,'Interview');
  const attachmentIds=strings(input.attachmentIds,12),attachments=[] as Array<{id:string;name:string}>;
- for(const id of attachmentIds){const d=await getDoc(`${files(c)}/${id}`);if(!d||d.data.runId!==runId)throw new HttpError(403,'Choose an attachment from this assessment.');attachments.push({id,name:str(d.data.name)});}
+ for(const id of attachmentIds){const d=await getDoc(`${files(c)}/${id}`);if(!d||(d.data.runId!==runId&&!previousAttachmentIds.has(id)))throw new HttpError(403,'Choose an attachment from this assessment or the previous result for this criterion.');attachments.push({id,name:str(d.data.name)});}
  const links=[] as Array<{type:string;id:string}>;const inputs=Array.isArray(input.links)?input.links:[];if(inputs.length>20)throw new HttpError(400,'Use at most 20 linked records per criterion.');
  if(inputs.length){const h=await helpersFor(c);for(const r of inputs){if(!isObj(r))throw new HttpError(400,'Invalid linked record.');const type=text(r.type,8,'Record type',true),id=safeId(r.id),s=SOURCES.find(x=>x.type===type);if(!s)throw new HttpError(400,'Unknown MEMS record type.');const d=await getDoc(`${root(c)}/${s.coll}/${id}`);if(!d||!await visibleFor(h,s,id,d.data))throw new HttpError(403,'A linked MEMS record is not available to you.');if(!links.some(x=>x.type===type&&x.id===id))links.push({type,id});}}
  return {explanation,interview,attachments,links};
 }
 async function participantInput(c:OrgContext,value:unknown){const raw=isObj(value)?value:{},out:Record<string,string[]>={};for(const role of roleNames){out[role]=strings(raw[role]);for(const uid of out[role]){const u=await getDoc(`users/${uid}`);if(!u||u.data.orgId!==c.orgId||u.data.status==='disabled')throw new HttpError(400,'Choose active participants in your organization.');}}return out;}
-const mayManagePrograms=(c:OrgContext)=>c.role==='org_super_admin'||hasPerm(c.directPermissions,'ADM.modules')||(hasPerm(c.directPermissions,'MAT.programs')&&hasPerm(c.directPermissions,'ADM.scope.business'));
+async function mayManagePrograms(c:OrgContext){
+ if(c.role==='org_super_admin'||hasPerm(c.directPermissions,'ADM.modules'))return true;
+ if(!hasPerm(c.permissions,'MAT.programs'))return false;
+ const sites=(await listDocs(`${root(c)}/structure`)).filter(d=>d.data.level==='site'&&d.data.status!=='inactive');
+ if(!sites.length)return false;
+ const scope=await scopeOf(c);
+ for(const site of sites)if(!canAt(c,'MAT.programs',await nodePath(c.orgId,site.id),scope))return false;
+ return true;
+}
 async function availablePrograms(c:OrgContext){const master=await publishedMaturityCatalog(),own=await listDocs(`${root(c)}/maturity_own_programs`);const custom=own.map(d=>{try{return parseMaturityCatalog({formatVersion:1,version:'organization',status:'organization',description:'',programs:[JSON.parse(str(d.data.programJson))]}).programs[0];}catch{throw new HttpError(409,'An organization maturity program is invalid. Contact its administrator.');}});return {...master,programs:[...master.catalog.programs,...custom]};}
 const programRevision=(p:MaturityProgram)=>createHash('sha256').update(JSON.stringify(p)).digest('hex');
 export function nextSetup(config:Row,program:MaturityProgram,index:number){
@@ -67,7 +76,7 @@ export const maturityRoutes={
   const report=new Map<string,{programCode:string;nodeId:string;name:string;level:string;siteCount:number;assessed:number;total:number;stale:number;revisions:Set<string>}>();
   for(const d of visible){if(d.data.enabled===false||adopted.find(a=>a.id===d.data.programCode)?.data.enabled!==true)continue;for(const nodeId of path(str(d.data.siteId))){const n=by.get(nodeId);if(!n||!['site','legal_entity','country','group'].includes(str(n.data.level)))continue;const key=str(d.data.programCode)+'|'+nodeId,row=report.get(key)??{programCode:str(d.data.programCode),nodeId,name:str(n.data.name)||nodeId,level:str(n.data.level),siteCount:0,assessed:0,total:0,stale:0,revisions:new Set<string>()};row.siteCount++;const s=isObj(d.data.latestScore)?d.data.latestScore:{};if(typeof s.score==='number'){row.assessed++;row.total+=s.score;row.revisions.add(str(d.data.latestCatalogRevision||d.data.catalogRevision));const active=assessments.find(a=>a.id===d.data.activeRunId);if(active&&str(active.data.scheduledDate)<nowIso().slice(0,10))row.stale++;}report.set(key,row);}}
   const assessmentRows=assessments.filter(d=>ids.has(str(d.data.configurationId))).map(d=>{const {programJson:_programJson,...data}=d.data;return {id:d.id,...data,revision:d.updateTime};}).sort((a:Row,b:Row)=>str(b.createdAt).localeCompare(str(a.createdAt)));
-  const canAdopt=mayManagePrograms(c);
+  const canAdopt=await mayManagePrograms(c);
   return {programs:master.programs.map(p=>({code:p.code,name:p.name,contentStatus:p.contentStatus,themes:p.themes,stages:p.stages,criterionCount:p.criteria.length,own:p.code.startsWith('MAT-OWN-'),enabled:adopted.find(d=>d.id===p.code)?.data.enabled===true})),catalogVersion:master.catalog.version,catalogStatus:master.catalog.status,revision:master.revision,sites:siteRows,nodes:nodes.filter(n=>permitted(n.id)).map(n=>({id:n.id,name:n.data.name,level:n.data.level,parentId:n.data.parentId})),configurations:visible.map(summary),assessments:assessmentRows,actions:openActions.filter(d=>ids.has(str(d.data.configurationId))).map(d=>({...summary(d),canManage:permitted(str(d.data.siteId),'MAT.actions'),canVerify:permitted(str(d.data.siteId),'MAT.verify')})),reports:[...report.values()].map(({revisions,...r})=>({...r,notComparable:revisions.size>1,score:r.assessed&&revisions.size<=1?Math.round(r.total/r.assessed*100)/100:null,index:r.assessed&&revisions.size<=1?Math.round(r.total/r.assessed*2000)/100:null})),canConfigure:siteRows.some(s=>s.canConfigure),canAdopt,testMode:c.testMode===true};
  })],
  'POST /api/org/maturity/options':[orgRoute('org.maturity.options','MAT.configure',async c=>{
@@ -80,13 +89,13 @@ export const maturityRoutes={
   const siteId=safeId(c.body.siteId);await requireAt(c,'MAT.actions',siteId);const users=await listDocs('users');return {users:users.filter(u=>u.data.orgId===c.orgId&&u.data.status!=='disabled').map(u=>({id:u.id,name:str(u.data.displayName)||str(u.data.name)||str(u.data.email)||u.id}))};
  })],
  'POST /api/org/maturity/adopt':[orgRoute('org.maturity.adopt','MAT.configure',async c=>{
-  if(!mayManagePrograms(c))throw new HttpError(403,'Organization-wide maturity administration permission is required.');
+  if(!await mayManagePrograms(c))throw new HttpError(403,'Maturity program permission at every active site is required.');
   const code=safeId(c.body.programCode),catalog=await availablePrograms(c);if(!catalog.programs.some(p=>p.code===code))throw new HttpError(404,'Program not found.');
   const path=`${adoptions(c)}/${code}`,old=await getDoc(path),data={enabled:c.body.enabled===true,updatedAt:nowIso(),updatedBy:c.uid};if(!await writeDoc(path,data,old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Program changed. Reload.');await log(c,'adopt',code,data.enabled?'enabled':'disabled');return {ok:true};
  })],
  'POST /api/org/maturity/program/export':[orgRoute('org.maturity.program.export','MAT.view',async c=>{const code=safeId(c.body.programCode),all=await availablePrograms(c),p=all.programs.find(x=>x.code===code);if(!p)throw new HttpError(404,'Program not found.');const local=code.startsWith('MAT-OWN-')?await getDoc(root(c)+'/maturity_own_programs/'+code):null;return {json:JSON.stringify({formatVersion:1,version:'organization-draft',status:'organization',description:'Organization maturity program',organizationRevision:local?.updateTime||'',programs:[p]},null,2)};})],
  'POST /api/org/maturity/program/save':[orgRoute('org.maturity.program.save','MAT.configure',async c=>{
-  if(!mayManagePrograms(c))throw new HttpError(403,'Organization-wide maturity administration permission is required.');const json=text(c.body.json,750000,'Program JSON',true);let catalog;try{catalog=parseMaturityCatalog(json);}catch(e){if(e instanceof HttpError)throw e;throw new HttpError(400,'Use the maturity catalog JSON format.');}if(catalog.programs.length!==1)throw new HttpError(400,'Upload one organization program at a time.');const program=catalog.programs[0];if(!/^MAT-OWN-[A-Za-z0-9_-]+$/.test(program.code))throw new HttpError(400,'Organization program codes must start with MAT-OWN-.');const path=`${root(c)}/maturity_own_programs/${program.code}`,old=await getDoc(path);if(old&&str((JSON.parse(json) as Row).organizationRevision)!==old.updateTime)throw new HttpError(409,'Organization program changed. Download it again.');if(!await writeDoc(path,{programJson:JSON.stringify(program),updatedBy:c.uid,updatedAt:nowIso()},old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Organization program changed. Reload.');await log(c,'program.save',program.code,program.name);return {ok:true};
+  if(!await mayManagePrograms(c))throw new HttpError(403,'Maturity program permission at every active site is required.');const json=text(c.body.json,750000,'Program JSON',true);let catalog;try{catalog=parseMaturityCatalog(json);}catch(e){if(e instanceof HttpError)throw e;throw new HttpError(400,'Use the maturity catalog JSON format.');}if(catalog.programs.length!==1)throw new HttpError(400,'Upload one organization program at a time.');const program=catalog.programs[0];if(!/^MAT-OWN-[A-Za-z0-9_-]+$/.test(program.code))throw new HttpError(400,'Organization program codes must start with MAT-OWN-.');const path=`${root(c)}/maturity_own_programs/${program.code}`,old=await getDoc(path);if(old&&str((JSON.parse(json) as Row).organizationRevision)!==old.updateTime)throw new HttpError(409,'Organization program changed. Download it again.');if(!await writeDoc(path,{programJson:JSON.stringify(program),updatedBy:c.uid,updatedAt:nowIso()},old?{updateTime:old.updateTime}:{exists:false}))throw new HttpError(409,'Organization program changed. Reload.');await log(c,'program.save',program.code,program.name);return {ok:true};
  })],
  'POST /api/org/maturity/configure':[orgRoute('org.maturity.configure','MAT.configure',async c=>{
   const siteId=safeId(c.body.siteId),programCode=safeId(c.body.programCode);await requireAt(c,'MAT.configure',siteId);
@@ -133,7 +142,13 @@ export const maturityRoutes={
   const status=str(c.body.status);if(!['assessed','na'].includes(status))throw new HttpError(400,'Select a maturity level or not applicable.');
   const score=status==='assessed'?Number(c.body.score):null;if(score!==null&&(!Number.isInteger(score)||score<1||score>5))throw new HttpError(400,'Select a maturity level from 1 to 5.');
   const naReason=status==='na'?text(c.body.naReason,1000,'Not applicable reason',true):'';
-  const proof=run.data.kind==='baseline'?{explanation:'',interview:'',attachments:[],links:[]}:await evidence(c,run.id,c.body);
+  let previousAttachments=new Set<string>();
+  if(run.data.kind!=='baseline'&&run.data.priorRunId&&run.data.priorSnapshotId&&strings(c.body.attachmentIds,12).length){
+   const prior=unpack(await getDoc(`${runs(c)}/${safeId(run.data.priorRunId)}/snapshots/${safeId(run.data.priorSnapshotId)}`));
+   if(!prior)throw new HttpError(409,'The previous assessment snapshot is unavailable.');
+   previousAttachments=previousCriterionAttachmentIds(prior,criterionCode);
+  }
+  const proof=run.data.kind==='baseline'?{explanation:'',interview:'',attachments:[],links:[]}:await evidence(c,run.id,c.body,previousAttachments);
   const result={criterionCode,status,score,...proof,naReason,finding:text(c.body.finding,3000,'Finding'),assessedBy:c.uid,assessedAt:nowIso()},path=`${runs(c)}/${run.id}/results/${criterionCode}`,old=await getDoc(path);
   const next={...run.data,contributors:[...new Set([...strings(run.data.contributors,500),c.uid])],updatedAt:nowIso()};
   if(!await commitChecked([{path,data:result,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:`${runs(c)}/${run.id}`,data:next,precondition:{updateTime:run.updateTime}}]))throw new HttpError(409,'Another participant changed this assessment. Reload and retry.');

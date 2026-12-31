@@ -274,7 +274,10 @@ export async function effectiveAccess(orgId: string, role: string, user: Doc, ad
     // A person may hold several security roles directly (e.g. Asset Clerk and Document Author): their rights add up.
     const extraIds = additionalRoleIds(user);
     const extras = await Promise.all(extraIds.map((id) => loadRole(orgId, id)));
-    const directPermissions = expired ? [] : Array.from(new Set([...loaded.permissions, ...extras.flatMap((x) => x.permissions)])).filter((p) => p !== '*');
+    // This non-administrative search entitlement is an explicit baseline for active
+    // members. It must also be present in directPermissions because ADM.* routes
+    // deliberately ignore job-role grants; each result remains filtered at source.
+    const directPermissions = expired ? [] : Array.from(new Set([...loaded.permissions, ...extras.flatMap((x) => x.permissions), 'ADM.records.search'])).filter((p) => p !== '*');
     const grants = await jobGrants(orgId, user);
     // HR workspace access is a baseline employee self-service entitlement when HRM is adopted.
     // It grants no site-wide directory, HR administration, or payroll permissions.
@@ -284,9 +287,6 @@ export async function effectiveAccess(orgId: string, role: string, user: Doc, ad
     const permissions = Array.from(new Set([
         ...directPermissions, ...grants.flatMap((g) => g.permissions), ...workGroupMenuPermissions(workGroupPolicy),
         ...(hrSelfService ? ['HRM.shell.view'] : []),
-        // Linking records in email, chat and actions is a baseline for active members; every result is still filtered by
-        // the person's own access in each module (recordSearch.ts).
-        ...(expired ? [] : ['ADM.records.search']),
         // Following a purchase (My purchases) is a baseline too: each person sees only purchases and documents they take
         // part in, must act on, or already may read (purchaseHub.ts, purchaseDocs.ts).
         ...(expired ? [] : ['PRC.case.view']),

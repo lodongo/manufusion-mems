@@ -123,6 +123,8 @@ jobs:
             backend/auditAppendOnly.test.ts \
             backend/transactionAccessBoundary.test.ts \
             backend/transactionModuleGate.test.ts \
+            backend/maturityCore.test.ts \
+            tests/independent/maturity-flow.test.mjs \
             backend/transactionRuntime.test.ts \
             backend/unifiedApprovalProof.test.ts \
             backend/maintenanceApprovalFlow.test.ts \
