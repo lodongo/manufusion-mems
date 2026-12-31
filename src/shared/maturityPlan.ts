@@ -48,7 +48,7 @@ export function datesBetween(c: Calendar, code: string, from: string, to: string
 }
 /** The next due date of a program in a cost center: after its last result, and never before it was added there. `after` is the date of an open one. */
 export function nextDue(c: Calendar, code: string, program: unknown, after = ''): string {
-    const p = obj(program), latest = obj(p.latest), last = [after, String(latest.scheduledDate ?? ''), String(latest.at ?? '').slice(0, 10)].sort().at(-1)!, since = isDay(p.since) ? addDays(p.since, -1) : '';
+    const p = obj(program), latest = obj(p.latest), last = [after, String(latest.scheduledDate ?? ''), String(latest.at ?? '').slice(0, 10), String(p.skipped ?? '')].sort().at(-1)!, since = isDay(p.since) ? addDays(p.since, -1) : '';
     return dateAfter(c.startDate, frequencyIn(c, code), last || since || addDays(c.startDate, -1));
 }
 

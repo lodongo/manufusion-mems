@@ -4,6 +4,7 @@
 //   maturity_sites/{site}       teams of site coordinators and program sponsors
 //   maturity_sections/{unit}    a cost center: type and, for each program, its teams of champions and assessees, schedule, target and results
 //   maturity_runs/{id}          an assessment: created > active > under_review > archived, with /results and /snapshots
+//   maturity_runs/{id}/changes  every change of an answer; maturity_pulse/{id} tells open screens that something changed
 //   maturity_actions, maturity_files
 //   maturity_requests/{id}      a timing or KPI that a site asks for: pending > approved, returned or withdrawn
 // The calendar and the KPIs are on the settings, an approved exception on the site or on the program of a cost center. Due
@@ -23,11 +24,13 @@ import {bypass} from './testModeCore';
 import {storage} from './platform/sdk';
 import {SOURCES as RECORD_SOURCES,helpersFor,visibleFor} from './recordSearch';
 import {publishedMaturityCatalog} from './maturityMaster';
+import {measuresFor} from './maturityMetrics';
 import {holdsCoordination,maturityCoordinators,type MaturityRole} from './maturityAccess';
 import {maturityScore,nextMaturityDate,parseMaturityCatalog,programForSection,scoredResults,validateMaturitySubmission,type MaturityProgram,type MaturityResult} from './maturityCore';
 import {SECTION_TYPES,SOURCES,TYPE_CODE,type SectionType,type Source} from '../src/shared/maturity';
-import {acting,everyone,isOpenHandover,issuesOf,newIssues,postsOf,readRules,roleInfo,teamOf,type Handover,type People,type PeopleRules,type Team,type TeamRole} from '../src/shared/maturityPeople';
-import {addDays,calendarFor,planFor,readCalendar,readKpi,type RequestKind} from '../src/shared/maturityPlan';
+import {bindingFor,evidenceKeys,lacks,measuredLevel,metricOf,readBinding,MAX_SNAPSHOTS,WEEK_OWNER_DAYS,WEEK_OWNER_PAUSE,type Binding} from '../src/shared/maturityAssess';
+import {ABOVE,acting,actingIn,weekOwners,everyone,isOpenHandover,issuesOf,newIssues,postsOf,readRules,roleInfo,teamOf,type Handover,type People,type PeopleRules,type Team,type TeamRole} from '../src/shared/maturityPeople';
+import {addDays,calendarFor,momentOf,planFor,readCalendar,readKpi,type RequestKind} from '../src/shared/maturityPlan';
 import {CLOCK,isZone,localDay} from '../src/shared/tat';
 
 type Row=Record<string,any>;
@@ -35,7 +38,7 @@ type Writes=Parameters<typeof commitChecked>[0];
 const root=(c:{orgId:string})=>`organizations/${c.orgId}`;
 const at=(name:string)=>(c:{orgId:string})=>`${root(c)}/${name}`;
 const settingsPath=(c:{orgId:string})=>`${root(c)}/maturity_settings/main`;
-const sites=at('maturity_sites'),sections=at('maturity_sections'),runs=at('maturity_runs'),adoptions=at('maturity_programs'),ownPrograms=at('maturity_own_programs'),actions=at('maturity_actions'),files=at('maturity_files'),people=at('maturity_people'),requests=at('maturity_requests');
+const sites=at('maturity_sites'),sections=at('maturity_sections'),runs=at('maturity_runs'),adoptions=at('maturity_programs'),ownPrograms=at('maturity_own_programs'),actions=at('maturity_actions'),files=at('maturity_files'),people=at('maturity_people'),requests=at('maturity_requests'),pulses=at('maturity_pulse');
 const safeId=(v:unknown)=>{const s=str(v);if(!/^[A-Za-z0-9_.-]{1,160}$/.test(s))throw new HttpError(400,'Invalid maturity record identifier.');return s;};
 const text=(v:unknown,max:number,label:string,required=false)=>{const s=str(v).trim();if((required&&!s)||s.length>max)throw new HttpError(400,`${label} ${required?'is required and ':''}must be at most ${max} characters.`);return s;};
 const strings=(v:unknown,max=40)=>Array.isArray(v)?[...new Set(v.filter(x=>typeof x==='string'&&x.length>0).map(safeId))].slice(0,max):[];
@@ -44,7 +47,10 @@ const changed=(what='This record')=>new HttpError(409,`${what} changed. Reload a
 const summary=(d:Doc)=>{const {programJson:_program,...data}=d.data;return {id:d.id,...data,revision:d.updateTime} as Row;};
 export function zoneOf(c:{org?:Doc|null}){const zone=str(c.org?.data.timezone);return zone&&isZone(zone)?zone:CLOCK.zone;}
 export function todayOf(c:{org?:Doc|null}){return localDay({...CLOCK,zone:zoneOf(c)},Date.now());}
-async function log(c:OrgContext,action:string,id:string,details=''){await audit([{category:'maturity',action:'maturity.'+action,actor:c.actor,orgId:c.orgId,meta:c.meta,target:{type:'maturity',id},details:details.slice(0,1000)}]);}
+async function log(c:OrgContext,action:string,id:string,details=''){await Promise.all([audit([{category:'maturity',action:'maturity.'+action,actor:c.actor,orgId:c.orgId,meta:c.meta,target:{type:'maturity',id},details:details.slice(0,1000)}]),touch(c,'main')]);}
+/** Tells every open screen that something changed. Screens of this server are woken at once, the others within a second. */
+const waiting=new Map<string,Set<()=>void>>();
+async function touch(c:{orgId:string},id:string,extra:Row={}){const path=`${pulses(c)}/${id}`,rev=`${Date.now()}-${randomId(4)}`,progress=extra.progress??(id==='main'?undefined:(await getDoc(path))?.data.progress);await writeDoc(path,{rev,...(progress?{progress}:{})} as Row).catch(()=>null);for(const wake of waiting.get(path)??[])wake();return rev;}
 
 // ----- Snapshots -----
 
@@ -54,7 +60,7 @@ const snapshotOf=async(c:OrgContext,pointer:unknown)=>{const p=obj(pointer);if(!
 const contextOf=(run:Doc,section:Doc,updates:Row)=>{const {programJson:_program,...assessment}=run.data;return {assessment:{...assessment,...updates},section:{id:section.id,name:section.data.name,type:section.data.type,siteId:section.data.siteId,siteName:section.data.siteName}};};
 function programFrom(run:Doc):MaturityProgram{try{return parseMaturityCatalog({formatVersion:1,version:'snapshot',status:'snapshot',description:'',programs:[JSON.parse(str(run.data.programJson))]}).programs[0];}catch{throw new HttpError(409,'Assessment program snapshot is unavailable.');}}
 /** Answers copied into a new assessment: a proposal from the section, never a score. */
-export function asCopied(r:MaturityResult):MaturityResult{const final=r.status==='assessed'||r.status==='na';return {...r,status:'' as MaturityResult['status'],score:null,naReason:'',self:final?{status:r.status,score:r.score,naReason:r.naReason}:r.self?{status:r.self.status,score:r.self.score,naReason:r.self.naReason}:undefined,copied:true,assessedBy:'',assessedAt:''};}
+export function asCopied(r:MaturityResult):MaturityResult{const final=r.status==='assessed'||r.status==='na',x=r as MaturityResult&Row,gone=(k:string)=>obj(obj(x.marks)[k]).verdict==='remove',{plan:_plan,marks:_marks,reason:_reason,notes:_notes,metric:_metric,v:_v,key:_key,moderatedFrom:_from,moderatedBy:_mby,moderatedAt:_mat,moderationReason:_why,...rest}=x;return {...rest,attachments:(r.attachments??[]).filter(a=>!gone('f:'+a.id)),links:(r.links??[]).filter(l=>!gone(`l:${l.type}:${l.id}`)),status:'' as MaturityResult['status'],score:null,naReason:'',self:final?{status:r.status,score:r.score,naReason:r.naReason}:r.self?{status:r.self.status,score:r.self.score,naReason:r.self.naReason}:undefined,copied:true,assessedBy:'',assessedAt:''} as MaturityResult;}
 export function mergeResults(program:MaturityProgram,saved:MaturityResult[],source:MaturityResult[]):MaturityResult[]{const have=new Set(saved.map(r=>r.criterionCode)),known=new Set(program.criteria.map(x=>x.code));return [...saved,...source.filter(r=>known.has(r.criterionCode)&&!have.has(r.criterionCode)).map(asCopied)];}
 async function resultsOf(c:OrgContext,run:Doc,program:MaturityProgram){const [saved,source]=await Promise.all([listDocs(`${runs(c)}/${run.id}/results`),snapshotOf(c,run.data.source)]);return mergeResults(program,saved.map(d=>d.data as MaturityResult),source?.results??[]);}
 
@@ -75,10 +81,23 @@ const programTeam=(section:Pick<Doc,'data'>,code:string,role:'champion'|'assesse
 const runTeam=(run:Doc,role:'assessor'|'moderator')=>teamOf(run.data,role);
 const leads=(c:OrgContext,site:Doc|null)=>acting(siteTeam(site,'site'),todayOf(c)).includes(c.uid);
 const champions=(c:OrgContext,section:Doc,code:string)=>acting(programTeam(section,code,'champion'),todayOf(c)).includes(c.uid);
-const answers=(c:OrgContext,section:Doc,code:string)=>acting(programTeam(section,code,'assessee'),todayOf(c)).includes(c.uid);
 const holdsRun=(c:OrgContext,run:Doc,role:'assessor'|'moderator')=>acting(runTeam(run,role),todayOf(c)).includes(c.uid);
+const answersFor=(c:OrgContext,section:Doc,code:string)=>actingIn(programSetup(section,code),'assessee',section.data,todayOf(c));
 /** Everyone named on a cost center, for the rights and the names. */
 const sectionPeople=(section:Pick<Doc,'data'>|null)=>section?[...strings(section.data.assessees),...Object.keys(obj(section.data.programs)).flatMap(code=>(['champion','assessee'] as const).flatMap(r=>everyone(programTeam(section,code,r))))]:[];
+type Duty='assessee'|'champion'|'assessor'|'moderator';
+/** Whether this person does the work of a role here: by appointment, or as the next one above while nobody is appointed. */
+async function duty(c:OrgContext,role:Duty,section:Doc,code:string,run?:Doc|null):Promise<''|'own'|'stand_in'>{
+ const today=todayOf(c),own=role==='assessee'?answersFor(c,section,code):role==='champion'?acting(programTeam(section,code,'champion'),today):run?acting(runTeam(run,role),today):[];
+ if(own.length)return own.includes(c.uid)?'own':'';
+ for(const above of ABOVE[role]){
+  if(above==='coordinator'){if(isCoordinator(c,await getDoc(settingsPath(c))))return 'stand_in';return c.role==='org_super_admin'&&!(await maturityCoordinators(c.orgId)).all.length?'stand_in':'';}
+  const list=above==='champion'?acting(programTeam(section,code,'champion'),today):acting(siteTeam(await getDoc(`${sites(c)}/${str(section.data.siteId)}`),'site'),today);if(list.length)return list.includes(c.uid)?'stand_in':'';
+ }
+ return '';
+}
+/** Refuses anyone who does not do this work. A stand-in needs no right of the role; that they stood in is audited. */
+async function mustDo(c:OrgContext,role:Duty,perm:string,rule:string,message:string,section:Doc,run?:Doc|null,code=str(run?.data.programCode)){const as=await duty(c,role,section,code,run);must(c,!!as,rule,message);if(as==='stand_in'){if(run&&!strings(run.data.standIns,50).includes(`${role}.${c.uid}`)){await log(c,'stand_in',run.id,`${c.uid} stands in as ${role}`);await writeDoc(`${runs(c)}/${run.id}`,{...run.data,standIns:[...strings(run.data.standIns,50),`${role}.${c.uid}`]},{updateTime:run.updateTime});const fresh=await getDoc(`${runs(c)}/${run.id}`);if(fresh)Object.assign(run,fresh);}return as;}await requireRight(c,perm,section.id);return as;}
 /** The appointment counts; the testing override may stand in for it. */
 function must(c:OrgContext,ok:boolean,rule:string,message:string){if(!ok&&!bypass(c,'maturity.'+rule))throw new HttpError(403,message);}
 export function independent(c:OrgContext,never:unknown,rule:string){if(strings(never,500).includes(c.uid)&&!bypass(c,rule))throw new HttpError(403,'An independent person must complete this step.');}
@@ -102,7 +121,7 @@ export async function refreshPeople(c:OrgContext,uids:unknown[]){
   const team=(nodeId:string,role:TeamRole,t:Team)=>{add(nodeId,role,t.keys.includes(uid));for(const h of t.handovers)add(nodeId,role,h.to===uid&&t.backups.includes(uid)&&isOpenHandover(h,today),h);};
   add('organization','coordinator',strings(settings?.data.coordinators).includes(uid));
   for(const s of siteDocs){team(s.id,'site',siteTeam(s,'site'));team(s.id,'sponsor',siteTeam(s,'sponsor'));}
-  for(const s of sectionDocs){if(s.data.included!==true)continue;for(const [code,p] of Object.entries(obj(s.data.programs)))if(obj(p).included===true)for(const role of ['champion','assessee'] as const)team(s.id,role,programTeam(s,code,role));}
+  for(const s of sectionDocs){if(s.data.included!==true)continue;for(const [code,p] of Object.entries(obj(s.data.programs)))if(obj(p).included===true){for(const role of ['champion','assessee'] as const)team(s.id,role,programTeam(s,code,role));for(const w of weekOwners(p))if(w.uid===uid&&w.endsOn>=today)add(s.id,'assessee',true,{id:'week',startsOn:w.startsOn,endsOn:w.endsOn} as Handover);}}
   for(const r of runDocs){if(r.data.status==='archived')continue;for(const role of ['assessor','moderator'] as const)team(str(r.data.sectionId),role,runTeam(r,role));}
   for(const a of actionDocs)if(a.data.sectionId&&a.data.status!=='closed')add(str(a.data.sectionId),'owner',a.data.owner===uid);
   await writeDoc(`${people(c)}/${uid}`,{grants:[...grants.values()],updatedAt:nowIso()});
@@ -173,6 +192,62 @@ const NOBODY:Team={keys:[],backups:[],handovers:[]};
 const setupWith=(section:Doc,code:string,change:Row)=>({...section.data,programs:{...obj(section.data.programs),[code]:{...programSetup(section,code),...change}},updatedAt:nowIso()});
 const dateOf=(v:unknown,label:string)=>{const d=text(v,10,label,true);nextMaturityDate(d,'yearly',0);return d;};
 
+// ----- Rounds: assessments create, start and lock themselves -----
+
+type Pack=Awaited<ReturnType<typeof availablePrograms>>;
+/** The next assessment of a program here, from the calendar and the KPI. It starts from the last result, without its plans. */
+function nextRun(c:OrgContext,x:{program:MaturityProgram},section:Doc,code:string,settings:Doc|null,site:Doc|null,last:MaturityResult[],after='',kind:Source='last'):{id:string;data:Row}|null{
+ const {calendar}=calendarFor(settings?.data,site?.data),setup=programSetup(section,code);if(!calendar)return null;const program=programForSection(x.program,str(section.data.type));if(!program.criteria.length)return null;
+ const plan=planFor(settings?.data,site?.data,setup,code,after),latest=obj(setup.latest),from=kind==='last'?latest:kind==='review'?obj(setup.review):{},now=nowIso(),known=new Set(program.criteria.map(y=>y.code));
+ return {id:randomId(),data:{siteId:section.data.siteId,siteName:section.data.siteName,sectionId:section.id,sectionName:section.data.name,sectionType:section.data.type,programCode:code,programName:program.name,programJson:JSON.stringify(program),programRevision:programRevision(x.program),criterionCount:program.criteria.length,kind:latest.runId?'assessment':'baseline',status:'created',scheduledDate:plan.nextDate,opensOn:plan.opensOn,closesOn:addDays(plan.nextDate,calendar.closes),dueAt:new Date(momentOf(plan.nextDate,calendar.time,zoneOf(c))).toISOString(),target:plan.target,kpi:{first:plan.kpi.first,step:plan.kpi.step,goal:plan.kpi.goal},source:from.runId?{kind,runId:from.runId,snapshotId:from.snapshotId}:null,starts:Object.fromEntries(last.filter(r=>known.has(r.criterionCode)&&r.status==='assessed'&&typeof r.score==='number').map(r=>[r.criterionCode,r.score])),startScore:typeof latest.score==='number'?latest.score:null,contributors:[],createdBy:c.uid,createdAt:now,updatedAt:now}};
+}
+const vacancies=(c:OrgContext,section:Doc,site:Doc|null,code:string)=>{const today=todayOf(c);return [...(['site','sponsor'] as const).filter(r=>!acting(siteTeam(site,r),today).length),...(['champion','assessee'] as const).filter(r=>!actingIn(programSetup(section,code),r,section.data,today).length)];};
+const lastResults=async(c:OrgContext,setup:Row)=>(await snapshotOf(c,setup.latest).catch(()=>null))?.results??[];
+/** Brings one cost center up to date: missing assessments are created, those that did not start follow the calendar, open days start them, and the due time locks the answers. */
+async function advanceSection(c:OrgContext,id:string,x:{settings:Doc|null;site:Doc|null;programs:Pack;enabled:Set<string>}){
+ const section=await getDoc(`${sections(c)}/${id}`);if(!section||section.data.included!==true||isEarlier(section))return 0;const today=todayOf(c),now=nowIso(),programs:Row={...obj(section.data.programs)},writes:Writes=[],notes:Array<[string,string,string]>=[];
+ for(const [code,v] of Object.entries(programs)){
+  const setup=obj(v),known=x.programs.find(code);if(setup.included!==true||!known||!x.enabled.has(code)||!calendarFor(x.settings?.data,x.site?.data).calendar)continue;
+  const [open,made]=await Promise.all([setup.openRunId?getDoc(`${runs(c)}/${str(setup.openRunId)}`):null,setup.createdRunId?getDoc(`${runs(c)}/${str(setup.createdRunId)}`):null]);
+  if(open&&open.data.status==='active'&&!open.data.lockedAt&&str(open.data.dueAt)&&str(open.data.dueAt)<=now){writes.push({path:`${runs(c)}/${open.id}`,data:{...open.data,lockedAt:now,lockedBy:'',lockedLate:true,updatedAt:now},precondition:{updateTime:open.updateTime}});notes.push(['lock',open.id,'Locked by itself at the due time']);}
+  let run=made?{id:made.id,data:{...made.data} as Row,updateTime:made.updateTime as string|undefined}:null;
+  if(!run&&!open){const next=nextRun(c,known,section,code,x.settings,x.site,await lastResults(c,setup));if(next){run={...next,updateTime:undefined};programs[code]={...setup,createdRunId:next.id};notes.push(['create',next.id,`${known.program.name}, ${str(section.data.name)}, by itself`]);}}
+  if(!run)continue;
+  // Not started yet, so a new calendar or KPI still counts for it.
+  if(made&&!open){const fresh=nextRun(c,known,section,code,x.settings,x.site,[]);if(fresh)for(const k of ['scheduledDate','opensOn','closesOn','dueAt','target'])run.data[k]=fresh.data[k];}
+  if(!open&&str(run.data.opensOn)<=today){run.data={...run.data,status:'active',startedAt:now,startedBy:'',gaps:vacancies(c,section,x.site,code)};programs[code]={...obj(programs[code]),createdRunId:'',openRunId:run.id};notes.push(['start',run.id,'Started by itself']);}
+  if(!run.updateTime)writes.push({path:`${runs(c)}/${run.id}`,data:{...run.data,updatedAt:now},precondition:{exists:false}});else if(made&&JSON.stringify(made.data)!==JSON.stringify(run.data))writes.push({path:`${runs(c)}/${run.id}`,data:{...run.data,updatedAt:now},precondition:{updateTime:run.updateTime}});
+ }
+ if(!writes.length)return 0;if(JSON.stringify(programs)!==JSON.stringify(section.data.programs))writes.push({path:`${sections(c)}/${id}`,data:{...section.data,programs,updatedAt:now},precondition:{updateTime:section.updateTime}});
+ if(!await commitChecked(writes))return 0;for(const [action,run,text] of notes)await log(c,action,run,text);return writes.length;
+}
+export async function advance(c:OrgContext,deadline:number,only=''){
+ const [settings,siteDocs,sectionDocs,adopted]=await Promise.all([getDoc(settingsPath(c)),listDocs(sites(c)),listDocs(sections(c)),listDocs(adoptions(c))]);if(!readCalendar(settings?.data.calendar))return 0;
+ const programs=await availablePrograms(c),enabled=new Set(adopted.filter(d=>d.data.enabled===true).map(d=>d.id)),siteBy=new Map(siteDocs.map(d=>[d.id,d]));let changed=0;
+ for(const s of sectionDocs){if((only&&s.id!==only)||Date.now()>deadline)continue;changed+=await advanceSection(c,s.id,{settings,site:siteBy.get(str(s.data.siteId))??null,programs,enabled});}
+ return changed;
+}
+/** Every few minutes, for all organizations that use the module. */
+export async function sweepMaturity(deadline:number){
+ let changed=0,failed=0;for(const org of await listDocs('organizations')){const m=obj(org.data.modules).MAT;if(org.data.status!=='active'||!(m===true||m==='enabled')||Date.now()>deadline)continue;
+  const c={orgId:org.id,org,uid:'mems',role:'',permissions:[],directPermissions:[],grants:[],testMode:false,bypassed:[],body:{},me:null,actor:{uid:'mems',email:'',orgId:org.id},meta:{}} as unknown as OrgContext;try{changed+=await advance(c,deadline);}catch(e){failed++;console.warn('Maturity rounds failed',org.id,e);}}
+ return {changed,failed};
+}
+
+// ----- Live answers -----
+
+const levelIn=(r:Row|undefined)=>['assessed','na'].includes(str(r?.status))?r!:obj(r?.self);
+/** How far an open assessment is, kept beside it so that dashboards can show it without opening the answers. */
+function progressOf(program:MaturityProgram,rows:Row[]){const own=rows.filter(r=>r.self&&!r.copied).map(r=>({...r,status:r.self.status,score:r.self.score}) as MaturityResult),scored=scoredResults(rows as MaturityResult[]),now=rows.filter(r=>!r.copied&&levelIn(r).status).map(r=>({...r,status:levelIn(r).status,score:levelIn(r).score}) as MaturityResult);return {total:program.criteria.length,answered:own.length,scored:scored.length,planned:rows.filter(r=>obj(r.plan).level).length,score:maturityScore(program,now).score,at:nowIso()};}
+/** The figure behind a criterion now, with its targets. */
+async function figureFor(c:OrgContext,run:Doc,section:Doc,site:Doc|null,criterion:string,chosen=''){
+ const auto=bindingFor(site?.data,section.data,criterion),key=auto?.metric??metricOf(chosen)?.key;if(!key)return null;const m=(await measuresFor(c.orgId,str(run.data.siteId),section.id,todayOf(c)))[key];
+ return {key,auto:!!auto,value:m.value,count:m.count,at:m.at,level:auto?measuredLevel(auto,m.value):null};
+}
+/** Nothing new against the last result: the same level, and no note, plan, proof or change of the assessor. */
+const sameAsLast=(r:Row,starts:Row)=>!r.status&&!obj(r.plan).level&&!(r.notes??[]).length&&!r.added&&(!r.self||(r.self.status==='assessed'&&r.self.score===starts[str(r.criterionCode)]));
+const criterionOf=(run:Doc,code:unknown)=>{const c=programFrom(run).criteria.find(x=>x.code===safeId(code));if(!c)throw new HttpError(400,'Criterion is not in this assessment.');return c;};
+
 /** The record that holds the team of a handover, who may change it, and how it is saved. */
 async function handoverPlace(c:OrgContext){
  const info=roleInfo(str(c.body.role));if(info.role!==str(c.body.role))throw new HttpError(400,'Choose a role.');const role=info.role,id=safeId(c.body.id),code=str(c.body.programCode)&&safeId(c.body.programCode);
@@ -190,15 +265,15 @@ async function handoverPlace(c:OrgContext){
 
 export const maturityRoutes={
  'POST /api/org/maturity/dashboard':[orgRoute('org.maturity.dashboard','MAT.view',async c=>{
-  const [programs,settings,tree,adopted,siteDocs,sectionDocs,runDocs,actionDocs,scope,who,requestDocs]=await Promise.all([availablePrograms(c),getDoc(settingsPath(c)),structure(c),listDocs(adoptions(c)),listDocs(sites(c)),listDocs(sections(c)),listDocs(runs(c)),listDocs(actions(c)),scopeOf(c),maturityCoordinators(c.orgId),listDocs(requests(c))]);
+  const [programs,settings,tree,adopted,siteDocs,sectionDocs,runDocs,actionDocs,scope,who,requestDocs,pulseDocs]=await Promise.all([availablePrograms(c),getDoc(settingsPath(c)),structure(c),listDocs(adoptions(c)),listDocs(sites(c)),listDocs(sections(c)),listDocs(runs(c)),listDocs(actions(c)),scopeOf(c),maturityCoordinators(c.orgId),listDocs(requests(c)),listDocs(pulses(c))]);const liveBy=new Map(pulseDocs.map(d=>[d.id,obj(d.data.progress)]));
   const openDate=new Map(runDocs.filter(r=>r.data.status!=='archived').map(r=>[r.id,str(r.data.scheduledDate)]));
   const coordinator=isCoordinator(c,settings)||c.testMode===true,superAdmin=c.role==='org_super_admin',sees=(id:string)=>coordinator||canAt(c,'MAT.view',tree.path(id),scope as Scope);
   const siteBy=new Map(siteDocs.map(d=>[d.id,d])),sectionBy=new Map(sectionDocs.map(d=>[d.id,d])),name=(id:string)=>str(tree.by.get(id)?.data.name)||id;
   const siteRows=tree.docs.filter(n=>n.data.level==='site'&&n.data.status!=='inactive').map(site=>{
    const doc=siteBy.get(site.id)??null,whole=sees(site.id),canConfigure=leads(c,doc)||c.testMode===true;
    // Cost centers under the names and codes that the organization gave them, with their department.
-   const list=tree.docs.filter(n=>isSection(tree,n.id)&&siteOf(tree,n.id)===site.id&&(n.data.status!=='inactive'||sectionBy.has(n.id))&&(whole||sees(n.id))).map(n=>{const s=sectionBy.get(n.id),parent=str(n.data.parentId),earlier=sectionBy.get(parent);return {id:n.id,name:name(n.id),code:str(n.data.code),department:parent===site.id?'':name(parent),takeOver:earlier&&isEarlier(earlier)?{name:name(parent),type:str(earlier.data.type),assessees:strings(earlier.data.assessees),programs:Object.fromEntries(Object.entries(obj(earlier.data.programs)).filter(([,p])=>obj(p).included===true).map(([k,p])=>{const x=obj(p);return [k,{champion:str(x.champion)}];}))}:null,siteId:site.id,siteName:name(site.id),configured:!!s,included:s?.data.included===true,type:str(s?.data.type),programs:s?Object.fromEntries(Object.entries(obj(s.data.programs)).map(([k,p])=>[k,{...obj(p),...planFor(settings?.data,siteBy.get(site.id)?.data,p,k,openDate.get(str(obj(p).openRunId)||str(obj(p).createdRunId))??''),teams:{champion:programTeam(s,k,'champion'),assessee:programTeam(s,k,'assessee')}}])):{},revision:s?.updateTime??''};}).sort((a,b)=>a.department.localeCompare(b.department)||a.name.localeCompare(b.name));
-   return {id:site.id,name:name(site.id),path:tree.path(site.id).map(name).join(' / '),teams:{site:siteTeam(doc,'site'),sponsor:siteTeam(doc,'sponsor')},revision:doc?.updateTime??'',canConfigure,whole,kpis:obj(doc?.data.kpis),...calendarFor(settings?.data,doc?.data),upper:tree.path(site.id).slice(0,-1).filter(n=>['group','country','legal_entity'].includes(str(tree.by.get(n)?.data.level))).map(n=>({id:n,name:name(n),level:str(tree.by.get(n)?.data.level)})),sections:list};
+   const list=tree.docs.filter(n=>isSection(tree,n.id)&&siteOf(tree,n.id)===site.id&&(n.data.status!=='inactive'||sectionBy.has(n.id))&&(whole||sees(n.id))).map(n=>{const s=sectionBy.get(n.id),parent=str(n.data.parentId),earlier=sectionBy.get(parent);return {id:n.id,name:name(n.id),code:str(n.data.code),department:parent===site.id?'':name(parent),takeOver:earlier&&isEarlier(earlier)?{name:name(parent),type:str(earlier.data.type),assessees:strings(earlier.data.assessees),programs:Object.fromEntries(Object.entries(obj(earlier.data.programs)).filter(([,p])=>obj(p).included===true).map(([k,p])=>{const x=obj(p);return [k,{champion:str(x.champion)}];}))}:null,siteId:site.id,siteName:name(site.id),configured:!!s,included:s?.data.included===true,type:str(s?.data.type),metrics:obj(s?.data.metrics),programs:s?Object.fromEntries(Object.entries(obj(s.data.programs)).map(([k,p])=>[k,{...obj(p),...planFor(settings?.data,siteBy.get(site.id)?.data,p,k,openDate.get(str(obj(p).openRunId)||str(obj(p).createdRunId))??''),teams:{champion:programTeam(s,k,'champion'),assessee:programTeam(s,k,'assessee')}}])):{},revision:s?.updateTime??''};}).sort((a,b)=>a.department.localeCompare(b.department)||a.name.localeCompare(b.name));
+   return {id:site.id,name:name(site.id),path:tree.path(site.id).map(name).join(' / '),teams:{site:siteTeam(doc,'site'),sponsor:siteTeam(doc,'sponsor')},revision:doc?.updateTime??'',canConfigure,whole,kpis:obj(doc?.data.kpis),metrics:obj(doc?.data.metrics),sponsor:acting(siteTeam(doc,'sponsor'),todayOf(c)).includes(c.uid)||c.testMode===true,...calendarFor(settings?.data,doc?.data),upper:tree.path(site.id).slice(0,-1).filter(n=>['group','country','legal_entity'].includes(str(tree.by.get(n)?.data.level))).map(n=>({id:n,name:name(n),level:str(tree.by.get(n)?.data.level)})),sections:list};
   // A site without a section below it has nothing to assess, so it is not offered anywhere.
   }).filter(s=>s.sections.length);
   const seen=new Set([...siteRows.flatMap(s=>s.sections.map(x=>x.id)),...sectionDocs.filter(s=>isEarlier(s)&&sees(s.id)).map(s=>s.id)]),enabled=new Set(adopted.filter(a=>a.data.enabled===true).map(a=>a.id)),today=todayOf(c);
@@ -212,14 +287,14 @@ export const maturityRoutes={
    for(const [site,rows] of bySite){const score=mean(rows);for(const node of tree.path(site))if(['site','legal_entity','country','group'].includes(str(tree.by.get(node)?.data.level)))upper.set(node,[...(upper.get(node)??[]),{score,rows}]);}
    for(const [node,parts] of upper){if(!sees(node))continue;const rows=parts.flatMap(p=>p.rows),rated=parts.filter(p=>p.score!==null),mixed=new Set(rows.filter(r=>r.score!==null).map(r=>r.revision)).size>1,score=rated.length&&!mixed?Math.round(rated.reduce((n,p)=>n+(p.score as number),0)/rated.length*100)/100:null;reports.push({programCode:program.code,nodeId:node,name:name(node),siteName:tree.by.get(node)?.data.level==='department'?name(siteOf(tree,node)):'',level:str(tree.by.get(node)?.data.level),sectionCount:rows.length,assessed:rows.filter(r=>r.score!==null).length,stale:rows.filter(r=>r.late).length,score,index:score===null?null:Math.round(score*2000)/100,notComparable:mixed});}
   }
-  const runRows=runDocs.filter(d=>seen.has(str(d.data.sectionId))).map(d=>({...summary(d),teams:{assessor:runTeam(d,'assessor'),moderator:runTeam(d,'moderator')}}) as Row).sort((a,b)=>str(b.createdAt).localeCompare(str(a.createdAt)));
+  const runRows=runDocs.filter(d=>seen.has(str(d.data.sectionId))).map(d=>({...summary(d),progress:d.data.status==='archived'?null:liveBy.get(d.id)??null,teams:{assessor:runTeam(d,'assessor'),moderator:runTeam(d,'moderator')}}) as Row).sort((a,b)=>str(b.createdAt).localeCompare(str(a.createdAt)));
   // Each action carries the words a person reads.
   const actionList=actionDocs.filter(d=>d.data.sectionId&&seen.has(str(d.data.sectionId)));
   const actionRows=actionList.map(d=>{const s=sectionBy.get(str(d.data.sectionId)),verifies=!!s&&(champions(c,s,str(d.data.programCode))||leads(c,siteBy.get(str(d.data.siteId))??null)||c.testMode===true);return {...summary(d),siteName:name(str(d.data.siteId)),sectionName:name(str(d.data.sectionId)),canManage:verifies,canVerify:verifies};});
   // A broken rule is shown to those who may see every place it is about.
   const rules=rulesOf(settings),whole=new Set([...seen,...siteRows.filter(s=>s.whole).map(s=>s.id)]),issues=rules?issuesOf(postsOf({coordinators:who.all,sites:siteDocs,sections:sectionDocs,runs:runDocs}),rules).filter(i=>coordinator||(i.places.length>0&&i.places.every(p=>whole.has(p)))):[];
   const members=(t:Row)=>Object.values(t).flatMap(x=>everyone(x as Team));
-  const names=await namesOf(c,[who.all,siteRows.flatMap(s=>members(s.teams)),siteRows.flatMap(s=>s.sections.flatMap(x=>[...(x.takeOver?.assessees??[]),...Object.values(x.programs).flatMap(p=>members(obj(p).teams))])),runRows.flatMap(r=>members(r.teams)),issues.map(i=>i.uid),actionRows.map(a=>(a as Row).owner)]);
+  const names=await namesOf(c,[who.all,siteRows.flatMap(s=>members(s.teams)),siteRows.flatMap(s=>s.sections.flatMap(x=>[...(x.takeOver?.assessees??[]),...Object.values(x.programs).flatMap(p=>members(obj(p).teams))])),runRows.flatMap(r=>members(r.teams)),sectionDocs.flatMap(s=>Object.values(obj(s.data.programs)).flatMap(p=>weekOwners(p).map(w=>w.uid))),issues.map(i=>i.uid),actionRows.map(a=>(a as Row).owner)]);
   const asked=requestDocs.filter(d=>coordinator||whole.has(str(d.data.siteId))).map(d=>({id:d.id,...d.data,revision:d.updateTime}) as Row).sort((a,b)=>str(b.at).localeCompare(str(a.at))).slice(0,200);Object.assign(names,await namesOf(c,[asked.flatMap(r=>[r.by,r.decidedBy])]));
   const old=coordinator||superAdmin?await legacy(c):null;
   return {today,zone:zoneOf(c),now:nowIso(),calendar:readCalendar(settings?.data.calendar),siteCalendars:settings?.data.siteCalendars===true,kpis:Object.fromEntries(Object.entries(obj(settings?.data.kpis)).map(([k,v])=>[k,readKpi(v)]).filter(([,v])=>v)),requests:asked,testMode:c.testMode===true,me:{uid:c.uid,coordinator,superAdmin},names,coordinators:who.all,earlierCoordinators:who.earlier,rules,issues,settingsRevision:settings?.updateTime??'',sectionTypes:typesOf(settings),
@@ -229,7 +304,7 @@ export const maturityRoutes={
  'POST /api/org/maturity/people':[orgRoute('org.maturity.people.options','MAT.view',async c=>{
   // The staff list is only for those who appoint people or give them actions.
   const doc=await getDoc(`${people(c)}/${c.uid}`),roles=(Array.isArray(doc?.data.grants)?doc!.data.grants:[]).map(g=>str(obj(g).role));
-  if(c.role!=='org_super_admin'&&!holdsCoordination(c.directPermissions)&&!roles.some((r:string)=>['coordinator','site','champion','assessor'].includes(r)))throw new HttpError(403,'You do not appoint people in Organization Maturity.');
+  if(c.role!=='org_super_admin'&&!holdsCoordination(c.directPermissions)&&!roles.some((r:string)=>['coordinator','site','champion','assessor','sponsor'].includes(r)))throw new HttpError(403,'You do not appoint people in Organization Maturity.');
   return {users:(await listDocs('users')).filter(u=>activeUser(u,c.orgId)&&u.data.role!=='applicant').map(u=>({id:u.id,name:personName(u)||u.id})).sort((a,b)=>a.name.localeCompare(b.name))};
  })],
 
@@ -292,13 +367,33 @@ export const maturityRoutes={
   await log(c,'legacy.purge','earlier_records',`Deleted ${count(old)-count(left)} of ${count(old)}: ${old.assessments.length} assessments, ${old.configurations.length} set-ups, ${old.actions.length} actions, ${old.files.length} files`);return {left:count(left)};
  })],
 
+ // ----- Targets of measured figures, and the owner of the week -----
+ 'POST /api/org/maturity/criteria':[orgRoute('org.maturity.criteria','MAT.view',async c=>{const x=(await availablePrograms(c)).find(safeId(c.body.programCode));if(!x)throw new HttpError(404,'Program not found.');return {criteria:x.program.criteria.map(y=>({code:y.code,title:y.title,theme:x.program.themes.find(t=>t.code===y.themeCode)?.name??''}))};})],
+ // The site coordinator sets them for the site, or for one cost center. They count at once; every change is audited.
+ 'POST /api/org/maturity/metric/save':[orgRoute('org.maturity.metric.save','MAT.configure',async c=>{
+  const siteId=safeId(c.body.siteId),site=await mustSite(c,siteId),criterion=safeId(c.body.criterionCode),sectionId=str(c.body.sectionId)?safeId(c.body.sectionId):'';if(!(await availablePrograms(c)).list.some(x=>x.program.criteria.some(y=>y.code===criterion)))throw new HttpError(404,'Criterion not found.');
+  const how=str(c.body.how),value=how==='follow'?null:how==='off'?{off:true}:readBinding(c.body.binding);if(how!=='follow'&&!value)throw new HttpError(400,'Give a target for levels 2 to 5. Each level is at least as strict as the one before.');
+  const path=sectionId?`${sections(c)}/${sectionId}`:`${sites(c)}/${siteId}`,doc=sectionId?await getDoc(path):site;if(!doc||(sectionId&&str(doc.data.siteId)!==siteId))throw new HttpError(404,'This cost center was not found.');const {[criterion]:before,...others}=obj(doc.data.metrics);
+  if(!await writeDoc(path,{...doc.data,metrics:value?{...others,[criterion]:value}:others,updatedAt:nowIso(),updatedBy:c.uid},{updateTime:doc.updateTime}))throw changed('The targets');await log(c,'metric.save',sectionId||siteId,`${criterion}: ${JSON.stringify(before??null)} to ${JSON.stringify(value)}`);return {ok:true};
+ })],
+ // Nobody appointed: the sponsor names a program owner for a week. The same person can follow only after a pause.
+ 'POST /api/org/maturity/owner/week':[orgRoute('org.maturity.owner.week','MAT.view',async c=>{
+  const section=await getDoc(`${sections(c)}/${safeId(c.body.sectionId)}`),code=safeId(c.body.programCode);if(!section||isEarlier(section)||section.data.included!==true||programSetup(section,code).included!==true)throw new HttpError(404,'This cost center does not take part in this program.');
+  const site=await getDoc(`${sites(c)}/${str(section.data.siteId)}`),today=todayOf(c),setup=programSetup(section,code),past=weekOwners(setup);must(c,acting(siteTeam(site,'sponsor'),today).includes(c.uid),'sponsor','Only the program sponsor of this site can name an owner for a week.');
+  if(answersFor(c,section,code).length)throw new HttpError(409,'This program already has an owner here.');const [uid]=await employees(c,[c.body.uid],'Program owner',1);if(!uid)throw new HttpError(400,'Choose a person.');
+  const last=past.filter(w=>w.uid===uid).map(w=>w.endsOn).sort().at(-1);if(last&&today<=addDays(last,WEEK_OWNER_PAUSE))throw new HttpError(409,`This person had a week until ${last}, and can be named again after ${addDays(last,WEEK_OWNER_PAUSE)}.`);
+  const rules=rulesOf(await getDoc(settingsPath(c)));if(rules)await checkRules(c,rules,'sections',section.id,setupWith(section,code,{teams:{champion:programTeam(section,code,'champion'),assessee:{keys:[uid],backups:[],handovers:[]}}}));
+  const entry={uid,startsOn:today,endsOn:addDays(today,WEEK_OWNER_DAYS-1),by:c.uid,at:nowIso()};if(!await writeDoc(`${sections(c)}/${section.id}`,setupWith(section,code,{weekOwners:[...past.slice(-20),entry]}),{updateTime:section.updateTime}))throw changed('The cost center');
+  await refreshPeople(c,[uid]);await log(c,'owner.week',section.id,`${code}: ${uid} until ${entry.endsOn}`);return {endsOn:entry.endsOn};
+ })],
+
  // ----- Calendar and KPIs -----
  'POST /api/org/maturity/calendar/save':[orgRoute('org.maturity.calendar.save','MAT.programs',async c=>{
   const old=await mustCoordinate(c,'MAT.programs');if(str(c.body.revision)!==str(old?.updateTime))throw changed('The calendar');
   const calendar=readCalendar(c.body.calendar);if(!calendar)throw new HttpError(400,'Check the start date, the time and the days of the calendar.');
   const siteCalendars=c.body.siteCalendars===true,known=await availablePrograms(c);for(const code of Object.keys(calendar.programs))if(!known.find(code))throw new HttpError(404,'Program not found.');
   if(!await writeDoc(settingsPath(c),{...old?.data,calendar,siteCalendars,calendarBy:c.uid,calendarAt:nowIso(),updatedAt:nowIso(),updatedBy:c.uid},old?{updateTime:old.updateTime}:{exists:false}))throw changed('The calendar');
-  await log(c,'calendar.save','main',`Before: ${JSON.stringify(readCalendar(old?.data.calendar))}. Now: ${JSON.stringify(calendar)}. Sites may differ: ${siteCalendars?'yes':'no'}`);return {ok:true};
+  await log(c,'calendar.save','main',`Before: ${JSON.stringify(readCalendar(old?.data.calendar))}. Now: ${JSON.stringify(calendar)}. Sites may differ: ${siteCalendars?'yes':'no'}`);await advance(c,Date.now()+15_000).catch(e=>console.warn('Maturity rounds wait for the next run',e));return {ok:true};
  })],
  'POST /api/org/maturity/kpi/save':[orgRoute('org.maturity.kpi.save','MAT.programs',async c=>{
   const old=await mustCoordinate(c,'MAT.programs');if(str(c.body.revision)!==str(old?.updateTime))throw changed('The KPIs');
@@ -333,7 +428,7 @@ export const maturityRoutes={
    if(str(d.data.sectionId)){const section=await getDoc(`${sections(c)}/${safeId(d.data.sectionId)}`);if(!section||programSetup(section,code).included!==true)throw new HttpError(409,'This cost center no longer takes part in the program. Return the request.');writes.push({path:`${sections(c)}/${section.id}`,data:setupWith(section,code,{kpi:value}),precondition:{updateTime:section.updateTime}});}
    else{const site=await getDoc(`${sites(c)}/${siteId}`);if(!site)throw new HttpError(409,'This site has no coordinator yet.');writes.push({path:`${sites(c)}/${siteId}`,data:{...site.data,...(d.data.kind==='calendar'?{calendar:value}:{kpis:{...obj(site.data.kpis),[code]:value}}),updatedAt:nowIso(),updatedBy:c.uid},precondition:{updateTime:site.updateTime}});}
   }
-  if(!await commitChecked(writes))throw changed('The request');await log(c,'request.decide',d.id,`${decision}. ${note}`);return {ok:true};
+  if(!await commitChecked(writes))throw changed('The request');await log(c,'request.decide',d.id,`${decision}. ${note}`);if(decision==='approve')await advance(c,Date.now()+15_000).catch(()=>null);return {ok:true};
  })],
 
  // ----- Site and sections -----
@@ -368,7 +463,7 @@ export const maturityRoutes={
   const data={level:SECTION_LEVEL,siteId,siteName:str(site.data.name)||siteId,name:str(node.data.name)||id,code:str(node.data.code),type,included,assessees:strings(old?.data.assessees),programs:next,createdAt:old?.data.createdAt??nowIso(),updatedAt:nowIso(),updatedBy:c.uid};
   if(!await writeDoc(`${sections(c)}/${id}`,data,old?{updateTime:old.updateTime}:{exists:false}))throw changed('The cost center');
   await refreshPeople(c,[sectionPeople({data})]);
-  await log(c,'section.save',id,`${data.name}: ${type}, ${included?'assessed':'not assessed'}, ${list.length} programs`);return {ok:true};
+  await log(c,'section.save',id,`${data.name}: ${type}, ${included?'assessed':'not assessed'}, ${list.length} programs`);await advance(c,Date.now()+15_000,id).catch(e=>console.warn('Maturity rounds wait for the next run',e));return {ok:true};
  })],
  // People are appointed apart from the configuration: this never touches the type, the programs or the schedule.
  'POST /api/org/maturity/section/people':[orgRoute('org.maturity.section.appoint','MAT.configure',async c=>{
@@ -410,13 +505,11 @@ export const maturityRoutes={
   const section=await getDoc(`${sections(c)}/${id}`);if(!section||isEarlier(section))throw new HttpError(404,'Configure this cost center first.');await mustSite(c,str(section.data.siteId));
   const setup=programSetup(section,code);if(section.data.included!==true||setup.included!==true)throw new HttpError(409,'This cost center does not take part in this program.');if(!await enabledFor(c,code))throw new HttpError(409,'This program is turned off for the organization.');
   if(setup.createdRunId)throw new HttpError(409,'An assessment of this program is already prepared for this cost center.');
-  const x=(await availablePrograms(c)).find(code);if(!x)throw new HttpError(404,'Program not found.');const program=programForSection(x.program,str(section.data.type));if(!program.criteria.length)throw new HttpError(409,'This program has no criteria for this type of cost center yet.');
-  const [settings,site,openRun]=await Promise.all([getDoc(settingsPath(c)),getDoc(`${sites(c)}/${str(section.data.siteId)}`),setup.openRunId?getDoc(`${runs(c)}/${str(setup.openRunId)}`):null]),{calendar}=calendarFor(settings?.data,site?.data);
-  if(!calendar)throw new HttpError(409,'The organization coordinator creates the assessment calendar first.');
-  const plan=planFor(settings?.data,site?.data,setup,code,str(openRun?.data.scheduledDate)),scheduledDate=plan.nextDate,runId=randomId(),now=nowIso();let source:Row|null=null;const extra:Writes=[];
-  if(kind==='last'||kind==='review'){const from=obj(kind==='last'?setup.latest:setup.review);if(!from.runId)throw new HttpError(409,kind==='last'?'There is no archived assessment to copy yet.':'There is no reviewed assessment to copy yet.');source={kind,runId:from.runId,snapshotId:from.snapshotId};}
-  if(kind==='current'){if(!setup.openRunId)throw new HttpError(409,'There is no current assessment to copy.');const {run}=await runFor(c,setup.openRunId),from=programFrom(run);source={kind,runId,snapshotId:'source',fromRunId:run.id};extra.push({path:`${runs(c)}/${runId}/snapshots/source`,data:archive(from,await resultsOf(c,run,from),'copied',c.uid,contextOf(run,section,{})),precondition:{exists:false}});}
-  const data={siteId:section.data.siteId,siteName:section.data.siteName,sectionId:id,sectionName:section.data.name,sectionType:section.data.type,programCode:code,programName:program.name,programJson:JSON.stringify(program),programRevision:programRevision(x.program),criterionCount:program.criteria.length,kind:setup.latest?'assessment':'baseline',status:'created',scheduledDate,opensOn:plan.opensOn,closesOn:addDays(scheduledDate,calendar.closes),target:plan.target,kpi:{first:plan.kpi.first,step:plan.kpi.step,goal:plan.kpi.goal},source,contributors:[],createdBy:c.uid,createdAt:now,updatedAt:now};
+  const x=(await availablePrograms(c)).find(code);if(!x)throw new HttpError(404,'Program not found.');if(!programForSection(x.program,str(section.data.type)).criteria.length)throw new HttpError(409,'This program has no criteria for this type of cost center yet.');
+  const [settings,site,openRun]=await Promise.all([getDoc(settingsPath(c)),getDoc(`${sites(c)}/${str(section.data.siteId)}`),setup.openRunId?getDoc(`${runs(c)}/${str(setup.openRunId)}`):null]);
+  if(!calendarFor(settings?.data,site?.data).calendar)throw new HttpError(409,'The organization coordinator creates the assessment calendar first.');if(kind==='last'&&!obj(setup.latest).runId)throw new HttpError(409,'There is no archived assessment to copy yet.');if(kind==='review'&&!obj(setup.review).runId)throw new HttpError(409,'There is no reviewed assessment to copy yet.');
+  const made=nextRun(c,x,section,code,settings,site,await lastResults(c,setup),str(openRun?.data.scheduledDate),kind)!,runId=made.id,data=made.data,program=x.program,extra:Writes=[];
+  if(kind==='current'){if(!openRun)throw new HttpError(409,'There is no current assessment to copy.');const from=programFrom(openRun);data.source={kind,runId,snapshotId:'source',fromRunId:openRun.id};extra.push({path:`${runs(c)}/${runId}/snapshots/source`,data:archive(from,await resultsOf(c,openRun,from),'copied',c.uid,contextOf(openRun,section,{})),precondition:{exists:false}});}
   if(!await commitChecked([{path:`${runs(c)}/${runId}`,data,precondition:{exists:false}},...extra,{path:`${sections(c)}/${id}`,data:setupWith(section,code,{createdRunId:runId}),precondition:{updateTime:section.updateTime}}]))throw changed('The cost center');
   await log(c,'create',runId,`${program.name}, ${str(section.data.name)}, ${SOURCES[kind][0]}`);return {id:runId};
  })],
@@ -424,19 +517,23 @@ export const maturityRoutes={
   const {run,section}=await runFor(c,c.body.id);await mustSite(c,str(section.data.siteId));const code=str(run.data.programCode),setup=programSetup(section,code);
   if(run.data.status!=='created')throw new HttpError(409,'Only a created assessment can be started.');if(setup.openRunId)throw new HttpError(409,'Archive the current assessment of this program first.');
   if(str(run.data.opensOn)>todayOf(c)&&!bypass(c,'maturity.start_when_open'))throw new HttpError(409,`This assessment opens on ${str(run.data.opensOn)}.`);
-  // Key people come first. A backup may still follow: the site coordinator is asked for it.
-  const rules=rulesOf(await getDoc(settingsPath(c)));for(const role of ['champion','assessee'] as const){const need=rules?.counts[role].key??1,have=programTeam(section,code,role).keys.length;if(have<need)throw new HttpError(409,`This program needs ${need} ${(need===1?roleInfo(role).one:roleInfo(role).many).toLowerCase()} here first, and has ${have}.`);}
-  if(!await commitChecked([{path:`${runs(c)}/${run.id}`,data:{...run.data,status:'active',startedAt:nowIso(),startedBy:c.uid,updatedAt:nowIso()},precondition:{updateTime:run.updateTime}},{path:`${sections(c)}/${section.id}`,data:setupWith(section,code,{createdRunId:'',openRunId:run.id}),precondition:{updateTime:section.updateTime}}]))throw changed('The assessment');
+  // Nobody has to be appointed: the next one above stands in, and the assessment shows what is missing.
+  const gaps=vacancies(c,section,await getDoc(`${sites(c)}/${str(section.data.siteId)}`),code);
+  if(!await commitChecked([{path:`${runs(c)}/${run.id}`,data:{...run.data,status:'active',gaps,startedAt:nowIso(),startedBy:c.uid,updatedAt:nowIso()},precondition:{updateTime:run.updateTime}},{path:`${sections(c)}/${section.id}`,data:setupWith(section,code,{createdRunId:'',openRunId:run.id}),precondition:{updateTime:section.updateTime}}]))throw changed('The assessment');
   await log(c,'start',run.id);return {ok:true};
  })],
- 'POST /api/org/maturity/discard':[orgRoute('org.maturity.discard','MAT.configure',async c=>{
-  const {run,section}=await runFor(c,c.body.id);await mustSite(c,str(section.data.siteId));if(run.data.status!=='created')throw new HttpError(409,'Only an assessment that has not started can be discarded.');
-  if(!await commitChecked([{path:`${runs(c)}/${run.id}`,data:{...run.data,status:'discarded',updatedAt:nowIso()},precondition:{updateTime:run.updateTime}},{path:`${sections(c)}/${section.id}`,data:setupWith(section,str(run.data.programCode),{createdRunId:''}),precondition:{updateTime:section.updateTime}}]))throw changed('The assessment');
-  await deleteDoc(`${runs(c)}/${run.id}/snapshots/source`);await deleteDoc(`${runs(c)}/${run.id}`);await log(c,'discard',run.id,`${str(run.data.programName)}, ${str(run.data.sectionName)}`);return {ok:true};
+ // Only an assessment that says nothing new can go: an empty one, or one that is the same as the last. A closed one never.
+ 'POST /api/org/maturity/delete':[orgRoute('org.maturity.delete','MAT.configure',async c=>{
+  const {run,section}=await runFor(c,c.body.id);await mustSite(c,str(section.data.siteId));if(!['created','active'].includes(str(run.data.status)))throw new HttpError(409,'A closed assessment, or one under review, is never deleted.');
+  const rows=await listDocs(`${runs(c)}/${run.id}/results`),starts=obj(run.data.starts);if(!rows.every(d=>sameAsLast(d.data,starts)))throw new HttpError(409,'This assessment holds new answers, so it cannot be deleted.');
+  const code=str(run.data.programCode),field=run.data.status==='created'?'createdRunId':'openRunId';
+  if(!await commitChecked([{path:`${runs(c)}/${run.id}`,data:{...run.data,status:'discarded',updatedAt:nowIso()},precondition:{updateTime:run.updateTime}},{path:`${sections(c)}/${section.id}`,data:setupWith(section,code,{[field]:'',skipped:str(run.data.scheduledDate)}),precondition:{updateTime:section.updateTime}}]))throw changed('The assessment');
+  for(const d of rows)await deleteDoc(`${runs(c)}/${run.id}/results/${d.id}`);for(const kind of ['changes','snapshots'])for(const d of await listDocs(`${runs(c)}/${run.id}/${kind}`))await deleteDoc(`${runs(c)}/${run.id}/${kind}/${d.id}`);await deleteDoc(`${runs(c)}/${run.id}`);await deleteDoc(`${pulses(c)}/${run.id}`);
+  await log(c,'delete',run.id,`${str(run.data.programName)}, ${str(run.data.sectionName)}, due ${str(run.data.scheduledDate)}: ${rows.length?'the same as the last one':'empty'}`);return {ok:true};
  })],
  'POST /api/org/maturity/assign':[orgRoute('org.maturity.assign','MAT.appoint',async c=>{
   await mustCoordinate(c,'MAT.appoint');const {run,section}=await runFor(c,c.body.id);if(!['active','under_review'].includes(str(run.data.status)))throw new HttpError(409,'Start the assessment first.');
-  if(str(run.data.scheduledDate)>todayOf(c)&&!bypass(c,'maturity.assign_when_due'))throw new HttpError(409,'The assessor and the moderator are assigned when the assessment is due.');
+  if(str(run.data.scheduledDate)>todayOf(c)&&!run.data.lockedAt&&!bypass(c,'maturity.assign_when_due'))throw new HttpError(409,'The assessor and the moderator are assigned when the assessment is due, or once the program owner has submitted it.');
   const rules=await needRules(c),sent=obj(c.body.teams),teams:Row={};for(const role of ['assessor','moderator'] as const){teams[role]=await teamFrom(c,rules,role,sent[role],runTeam(run,role));const need=rules.counts[role].key;if(teams[role].keys.length<need)throw new HttpError(400,`Choose ${need} ${(need===1?roleInfo(role).one:roleInfo(role).many).toLowerCase()}.`);}
   const code=str(run.data.programCode),scorers=everyone(teams.assessor),reviewers=everyone(teams.moderator),inside=[...strings(run.data.contributors,500),...everyone(programTeam(section,code,'assessee')),...everyone(programTeam(section,code,'champion'))];
   if(run.data.status==='under_review'&&JSON.stringify(teams.assessor.keys)!==JSON.stringify(runTeam(run,'assessor').keys))throw new HttpError(409,'The scores are already submitted. Only the moderator can be changed now.');
@@ -449,70 +546,146 @@ export const maturityRoutes={
  })],
  'POST /api/org/maturity/assessment':[orgRoute('org.maturity.assessment','MAT.view',async c=>{
   const {run,section}=await runFor(c,c.body.id),program=programFrom(run),code=str(run.data.programCode),setup=programSetup(section,code),status=str(run.data.status);
-  const [current,latest,snaps,settings,site,who]=await Promise.all([resultsOf(c,run,program),snapshotOf(c,obj(setup.latest).runId===run.id?null:setup.latest),listDocs(`${runs(c)}/${run.id}/snapshots`),getDoc(settingsPath(c)),getDoc(`${sites(c)}/${str(run.data.siteId)}`),maturityCoordinators(c.orgId)]);
-  const test=c.testMode===true,coordinator=isCoordinator(c,settings)||test,siteLead=leads(c,site)||test,due=str(run.data.scheduledDate)<=todayOf(c);
+  const [current,latest,snaps,settings,site,who,measures,changes,duties]=await Promise.all([resultsOf(c,run,program),snapshotOf(c,obj(setup.latest).runId===run.id?null:setup.latest),listDocs(`${runs(c)}/${run.id}/snapshots`),getDoc(settingsPath(c)),getDoc(`${sites(c)}/${str(run.data.siteId)}`),maturityCoordinators(c.orgId),measuresFor(c.orgId,str(run.data.siteId),section.id,todayOf(c)).catch(()=>null),listDocs(`${runs(c)}/${run.id}/changes`),Promise.all((['assessee','champion','assessor','moderator'] as const).map(role=>duty(c,role,section,code,run)))]);
+  const [answering,champion,scoringAs,moderatingAs]=duties,locked=!!run.data.lockedAt,test=c.testMode===true,coordinator=isCoordinator(c,settings)||test,siteLead=leads(c,site)||test,due=str(run.data.scheduledDate)<=todayOf(c);
   const teams={site:siteTeam(site,'site'),champion:programTeam(section,code,'champion'),assessee:programTeam(section,code,'assessee'),assessor:runTeam(run,'assessor'),moderator:runTeam(run,'moderator')},members=Object.values(teams).flatMap(everyone);
   const scored=scoredResults(current),own=current.filter(r=>r.self&&!r.copied).map(r=>({...r,status:r.self!.status,score:r.self!.score}) as MaturityResult);
   return {today:todayOf(c),run:summary(run),section:{id:section.id,name:section.data.name,openRunId:str(setup.openRunId)},teams,rules:rulesOf(settings),program,results:current,previous:latest?.results??[],latestScore:latest?obj(setup.latest):null,
-   snapshots:snaps.filter(s=>s.id!=='source').map(s=>({id:s.id,kind:s.data.kind,at:s.data.at,by:s.data.by})).sort((a,b)=>str(b.at).localeCompare(str(a.at))),score:maturityScore(program,scored),selfScore:maturityScore(program,own),
-   names:await namesOf(c,[members,who.all,run.data.contributors,['createdBy','startedBy','submittedBy','reviewedBy','archivedBy'].map(k=>run.data[k])]),
-   permissions:{answer:status==='active'&&(answers(c,section,code)||test),score:status==='active'&&!!teams.assessor.keys.length&&(holdsRun(c,run,'assessor')||test),moderate:status==='under_review'&&!!teams.moderator.keys.length&&(holdsRun(c,run,'moderator')||test),start:status==='created'&&siteLead&&(str(run.data.opensOn)<=todayOf(c)||test),discard:status==='created'&&siteLead,assign:['active','under_review'].includes(status)&&coordinator&&(due||test),actions:status!=='created'&&(siteLead||champions(c,section,code)||holdsRun(c,run,'assessor')),
+   snapshots:snaps.filter(s=>s.id!=='source').map(s=>({id:s.id,kind:s.data.kind,name:str(s.data.name),score:s.data.score??null,answered:s.data.answered??null,at:s.data.at,by:s.data.by})).sort((a,b)=>str(b.at).localeCompare(str(a.at))),score:maturityScore(program,scored),selfScore:maturityScore(program,own),
+   figures:Object.fromEntries(program.criteria.flatMap(x=>{const b=bindingFor(site?.data,section.data,x.code);return b?[[x.code,{...b,...(measures?.[b.metric]??{value:null,count:0}),level:measuredLevel(b,measures?.[b.metric]?.value??null)}]]:[];})),measures,
+   changes:changes.map(d=>({id:d.id,...d.data}) as Row).sort((a,b)=>str(b.at).localeCompare(str(a.at))).slice(0,150),nextDate:planFor(settings?.data,site?.data,setup,code,str(run.data.scheduledDate)).nextDate,weekOwner:weekOwners(setup).find(w=>w.startsOn<=todayOf(c)&&todayOf(c)<=w.endsOn)??null,
+   names:await namesOf(c,[members,who.all,run.data.contributors,changes.map(d=>d.data.by),weekOwners(setup).map(w=>w.uid),actingIn(setup,'assessee',section.data,todayOf(c)),['lockedBy','createdBy','startedBy','submittedBy','reviewedBy','archivedBy'].map(k=>run.data[k])]),
+   standIn:duties.includes('stand_in'),
+   permissions:{answer:status==='active'&&!locked&&(!!answering||test),score:status==='active'&&(locked||test)&&(!!scoringAs||test),moderate:status==='under_review'&&(!!moderatingAs||test),start:status==='created'&&siteLead&&(str(run.data.opensOn)<=todayOf(c)||test),delete:['created','active'].includes(status)&&siteLead,assign:['active','under_review'].includes(status)&&coordinator&&(due||locked||test),actions:status!=='created'&&(siteLead||!!champion||!!scoringAs||!!answering),snapshot:status==='active'&&(!!answering||!!scoringAs||siteLead),
     // Whose handover this person may arrange: their own, or that of the roles they appoint.
     appoints:{coordinator,site:siteLead}},testMode:test};
  })],
  'POST /api/org/maturity/snapshot':[orgRoute('org.maturity.snapshot','MAT.view',async c=>{
   const {run}=await runFor(c,c.body.id),snapshot=unpack(await getDoc(`${runs(c)}/${run.id}/snapshots/${safeId(c.body.snapshotId)}`));if(!snapshot)throw new HttpError(404,'Saved copy not found.');return {...snapshot,score:maturityScore(snapshot.program,scoredResults(snapshot.results))};
  })],
+ // One criterion at a time, as fast as a tap: only the answer itself is written, with a line in the list of changes.
  'POST /api/org/maturity/result':[orgRoute('org.maturity.result','MAT.view',async c=>{
-  const {run,section}=await runFor(c,c.body.id),scoring=c.body.as==='assessor';if(run.data.status!=='active')throw new HttpError(409,'This assessment is not open for answers.');
-  if(scoring){if(!runTeam(run,'assessor').keys.length)throw new HttpError(409,'No assessor is assigned yet.');must(c,holdsRun(c,run,'assessor'),'assessor','Only the assigned assessor can score.');await requireRight(c,'MAT.assess',section.id);}
-  else{must(c,answers(c,section,str(run.data.programCode)),'assessee','Only a program owner of this program in this cost center can answer.');await requireRight(c,'MAT.respond',section.id);}
-  const program=programFrom(run),criterionCode=safeId(c.body.criterionCode);if(!program.criteria.some(x=>x.code===criterionCode))throw new HttpError(400,'Criterion is not in this assessment.');
-  const status=str(c.body.status);if(!['assessed','na'].includes(status))throw new HttpError(400,'Choose a maturity level or not applicable.');
-  const score=status==='assessed'?Number(c.body.score):null;if(score!==null&&(!Number.isInteger(score)||score<1||score>5))throw new HttpError(400,'Choose a maturity level from 1 to 5.');const naReason=status==='na'?text(c.body.naReason,1000,'Not applicable reason',true):'';
-  const path=`${runs(c)}/${run.id}/results/${criterionCode}`,old=await getDoc(path),setup=programSetup(section,str(run.data.programCode)),[source,latest]=await Promise.all([snapshotOf(c,run.data.source),snapshotOf(c,setup.latest)]),find=(s:{results:MaturityResult[]}|null)=>s?.results.find(r=>r.criterionCode===criterionCode),copied=find(source);
-  const was=(old?.data??(copied?asCopied(copied):{})) as Partial<MaturityResult>;if(!scoring&&['assessed','na'].includes(str(old?.data.status)))throw new HttpError(409,'The assessor has already scored this criterion.');
-  const proof=await evidence(c,run.id,c.body,[old?.data as MaturityResult|undefined,copied,find(latest)]),now=nowIso();
-  const result:Row={criterionCode,...proof,finding:text(c.body.finding,3000,'Finding'),...(scoring?{status,score,naReason,...(was.self?{self:was.self}:{}),assessedBy:c.uid,assessedAt:now}:{status:'',score:null,naReason:'',self:{status,score,naReason,by:c.uid,at:now},assessedBy:'',assessedAt:''})};
-  const next={...run.data,...(scoring?{scoredBy:c.uid}:{contributors:[...new Set([...strings(run.data.contributors,500),c.uid])]}),updatedAt:now};
-  if(!await commitChecked([{path,data:result,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:`${runs(c)}/${run.id}`,data:next,precondition:{updateTime:run.updateTime}}]))throw new HttpError(409,'Someone else changed this assessment. Reload and try again.');
-  await log(c,scoring?'score':'answer',run.id,criterionCode);return {ok:true};
+  const {run,section}=await runFor(c,c.body.id),scoring=c.body.as==='assessor',code=str(run.data.programCode);if(run.data.status!=='active')throw new HttpError(409,'This assessment is not open for answers.');
+  if(scoring){must(c,!!run.data.lockedAt,'before_lock','The program owner submits first. After that you can score.');await mustDo(c,'assessor','MAT.assess','assessor','Only the assigned assessor can score.',section,run);independent(c,strings(run.data.contributors,500),'maturity.score.independent');}
+  else{if(run.data.lockedAt)throw new HttpError(409,'The answers are locked. The assessor works on them now.');await mustDo(c,'assessee','MAT.respond','assessee','Only a program owner of this program in this cost center can answer.',section,run);}
+  const criterion=criterionOf(run,c.body.criterionCode),criterionCode=criterion.code,path=`${runs(c)}/${run.id}/results/${criterionCode}`,[old,rows,site]=await Promise.all([getDoc(path),listDocs(`${runs(c)}/${run.id}/results`),getDoc(`${sites(c)}/${str(run.data.siteId)}`)]),key=text(c.body.key,60,'Key');
+  // A phone that was offline may send the same answer twice.
+  if(old&&key&&old.data.key===key)return {ok:true,v:Number(old.data.v)||0,result:old.data,progress:progressOf(programFrom(run),rows.map(d=>d.data as Row))};
+  if((Number(old?.data.v)||0)!==(Number(c.body.v)||0))throw new HttpError(409,'Someone else changed this criterion in the meantime.');
+  const program=programFrom(run),prior=async()=>{const [source,latest]=await Promise.all([snapshotOf(c,run.data.source),snapshotOf(c,programSetup(section,code).latest)]);return [source,latest].map(s=>s?.results.find(r=>r.criterionCode===criterionCode));};
+  let known:Array<MaturityResult|undefined>=[old?.data as MaturityResult|undefined],copied:MaturityResult|undefined;if(!old||strings(c.body.attachmentIds,12).some(id=>!(known[0]?.attachments??[]).some(a=>a.id===id))||(Array.isArray(c.body.links)&&c.body.links.length)){const p=await prior();copied=p[0];known=[...known,...p];}
+  const was=(old?.data??(copied?asCopied(copied):{})) as Row,now=nowIso(),status=str(c.body.status),starts=obj(run.data.starts),before=typeof starts[criterionCode]==='number'?starts[criterionCode] as number:null;if(status&&!['assessed','na'].includes(status))throw new HttpError(400,'Choose a maturity level or not applicable.');
+  const score=status==='assessed'?Number(c.body.score):null;if(score!==null&&(!Number.isInteger(score)||score<1||score>5))throw new HttpError(400,'Choose a maturity level from 1 to 5.');const naReason=status==='na'?text(c.body.naReason,1000,'Not applicable reason',true):'',reason=text(c.body.reason,1000,'Reason'),own=obj(was.self);
+  if(!scoring&&score!==null&&before!==null&&score<before&&!reason)throw new HttpError(400,`This is lower than level ${before} of the last assessment. Give the reason.`);
+  if(scoring&&status&&own.status&&(status!==own.status||score!==(own.score??null))&&!reason)throw new HttpError(400,'Give the reason why you change the level of the program owner.');
+  const figure=await figureFor(c,run,section,site,criterionCode,str(c.body.metric));
+  if(!scoring&&score!==null&&figure?.level&&score>figure.level)must(c,false,'above_measured',`MEMS measured level ${figure.level} here. Only the assessor can go above it.`);
+  const proof=await evidence(c,run.id,{...c.body,explanation:c.body.explanation??was.explanation,interview:c.body.interview??was.interview},known),had=new Set(evidenceKeys(was)),keys=evidenceKeys(proof),note=text(c.body.note,2000,'Note'),notes=[...(Array.isArray(was.notes)?was.notes as Row[]:[]),...(note?[{id:randomId(6),text:note,by:c.uid,at:now}]:[])].slice(-40);
+  // The program owner cannot take away what the assessor looks at; the assessor marks it, and it goes with the next assessment.
+  if(scoring&&[...had].some(k=>!keys.includes(k)))throw new HttpError(400,'Mark proof for removal instead of deleting it.');const marks:Row={};if(scoring)for(const [k,v] of Object.entries(obj(c.body.marks))){if(!keys.includes(k))continue;const m=obj(v);if(!['valid','remove'].includes(str(m.verdict)))throw new HttpError(400,'Mark each proof as valid or for removal.');const past=obj(obj(was.marks)[k]);marks[k]=past.verdict===m.verdict&&past.comment===m.comment?past:{verdict:m.verdict,comment:text(m.comment,500,'Comment',true),by:c.uid,at:now};}
+  const plan=obj(was.plan),keep=plan.level&&!(score!==null&&score>=Number(plan.level))?plan:null,finding=text(c.body.finding??was.finding,3000,'Finding');
+  const result:Row={criterionCode,...proof,finding,notes,plan:scoring?was.plan??null:keep,marks:scoring?marks:{},v:(Number(old?.data.v)||0)+1,key,added:was.added===true||keys.some(k=>!had.has(k)),metric:figure?{...figure,confirmed:!!status&&figure.value!==null}:null,copied:!scoring&&!status&&was.copied===true,
+   ...(scoring?{status,score,naReason,reason,self:was.self??null,assessedBy:status?c.uid:'',assessedAt:status?now:''}:{status:'',score:null,naReason:'',reason:'',self:status?{status,score,naReason,reason,by:c.uid,at:now}:was.copied===true?was.self??null:null,assessedBy:'',assessedAt:''})};
+  const from=scoring?was:own,said=(a:Row)=>a.status==='na'?'N/A':typeof a.score==='number'?a.score:null,change={criterionCode,as:scoring?'assessor':'owner',by:c.uid,at:now,from:said(was.copied===true&&!scoring?{}:from),to:said({status,score}),start:before,what:[said(from)!==said({status,score})||was.copied===true?'level':'',note?'note':'',keys.some(k=>!had.has(k))?'proof':'',[...had].some(k=>!keys.includes(k))?'proof removed':'',JSON.stringify(marks)!==JSON.stringify(obj(was.marks))&&scoring?'marks':''].filter(Boolean),reason};
+  if(!await commitChecked([{path,data:result,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:`${runs(c)}/${run.id}/changes/${randomId()}`,data:change,precondition:{exists:false}}]))throw new HttpError(409,'Someone else changed this criterion in the meantime.');
+  if(scoring?run.data.scoredBy!==c.uid:!strings(run.data.contributors,500).includes(c.uid)){const fresh=await getDoc(`${runs(c)}/${run.id}`);if(fresh)await writeDoc(`${runs(c)}/${run.id}`,{...fresh.data,...(scoring?{scoredBy:c.uid}:{contributors:[...new Set([...strings(fresh.data.contributors,500),c.uid])]}),updatedAt:now},{updateTime:fresh.updateTime});}
+  const progress=progressOf(program,[...rows.filter(d=>d.id!==criterionCode).map(d=>d.data as Row),result]);const [rev]=await Promise.all([touch(c,run.id,{progress}),log(c,scoring?'score':'answer',run.id,`${criterionCode}: ${change.from??'none'} to ${change.to??'none'}${reason?`. ${reason}`:''}${change.what.length?` (${change.what.join(', ')})`:''}`)]);return {ok:true,v:result.v,result,progress,rev};
  })],
- 'POST /api/org/maturity/submit':[orgRoute('org.maturity.submit','MAT.assess',async c=>{
-  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='active')throw new HttpError(409,'This assessment is not ready to submit.');must(c,holdsRun(c,run,'assessor'),'assessor','Only the assigned assessor can submit.');await requireRight(c,'MAT.assess',section.id);
-  const program=programFrom(run),answers=await resultsOf(c,run,program),score=validateMaturitySubmission(program,scoredResults(answers),run.data.kind==='baseline'),snapshotId=randomId(),now=nowIso(),change={status:'under_review',score,submittedSnapshotId:snapshotId,submittedAt:now,submittedBy:c.uid,updatedAt:now};
+ // Planning a level always comes with an action, and its person gets it in To-do, email, chat and calendar.
+ 'POST /api/org/maturity/plan':[orgRoute('org.maturity.plan','MAT.view',async c=>{
+  const {run,section}=await runFor(c,c.body.id),code=str(run.data.programCode);if(run.data.status!=='active')throw new HttpError(409,'This assessment is not open for answers.');if(run.data.lockedAt)throw new HttpError(409,'The answers are locked. Plans are made before that.');await mustDo(c,'assessee','MAT.respond','assessee','Only a program owner of this program in this cost center can plan.',section,run);
+  const criterion=criterionOf(run,c.body.criterionCode),path=`${runs(c)}/${run.id}/results/${criterion.code}`,[old,rows,settings,site]=await Promise.all([getDoc(path),listDocs(`${runs(c)}/${run.id}/results`),getDoc(settingsPath(c)),getDoc(`${sites(c)}/${str(run.data.siteId)}`)]);
+  let was=old?.data as Row|undefined;if(!was){const copied=(await snapshotOf(c,run.data.source))?.results.find(r=>r.criterionCode===criterion.code);was=copied?asCopied(copied):{};}
+  const level=Number(c.body.level),clear=level===0,now=nowIso(),writes:Writes=[];let action='';
+  if(!clear){
+   if(!Number.isInteger(level)||level<2||level>5||(!was.copied&&typeof obj(was.self).score==='number'&&level<=Number(obj(was.self).score)))throw new HttpError(400,'Plan a level above the one that is reached.');
+   const title=text(c.body.title,300,'Action',true),[owner]=await employees(c,[c.body.owner],'Person',1),startDate=dateOf(c.body.startDate,'Start'),dueDate=dateOf(c.body.dueDate,'Due date'),today=todayOf(c),next=planFor(settings?.data,site?.data,programSetup(section,code),code,str(run.data.scheduledDate)).nextDate;if(!owner)throw new HttpError(400,'Choose a person.');
+   if(dueDate<today||startDate>dueDate)throw new HttpError(400,'The action ends today or later, and not before it starts.');if(next&&dueDate>next)throw new HttpError(400,`Finish it before the next assessment on ${next}.`);
+   action=randomId();writes.push({path:`${actions(c)}/${action}`,data:{siteId:run.data.siteId,sectionId:section.id,programCode:code,programName:run.data.programName,runId:run.id,criterionCode:criterion.code,criterionTitle:criterion.title,title,owner,startDate,dueDate,planLevel:level,status:'open',createdBy:c.uid,createdAt:now},precondition:{exists:false}});
+  }
+  const self=!clear&&!was.copied&&Number(obj(was.self).score)===level?null:was.self??null,result:Row={explanation:'',interview:'',finding:'',attachments:[],links:[],naReason:'',status:'',score:null,...was,criterionCode:criterion.code,self,plan:clear?null:{level,actionId:action,by:c.uid,at:now},v:(Number(was.v)||0)+1};
+  writes.push({path,data:result,precondition:old?{updateTime:old.updateTime}:{exists:false}},{path:`${runs(c)}/${run.id}/changes/${randomId()}`,data:{criterionCode:criterion.code,as:'owner',by:c.uid,at:now,from:Number(obj(was.plan).level)||null,to:clear?null:level,start:obj(run.data.starts)[criterion.code]??null,what:[clear?'plan removed':'plan'],reason:''},precondition:{exists:false}});
+  if(!await commitChecked(writes))throw new HttpError(409,'Someone else changed this criterion in the meantime.');if(action)await refreshPeople(c,[str(c.body.owner)]);
+  const progress=progressOf(programFrom(run),[...rows.filter(d=>d.id!==criterion.code).map(d=>d.data as Row),result]);const [rev]=await Promise.all([touch(c,run.id,{progress}),log(c,clear?'plan.clear':'plan',run.id,`${criterion.code}: ${clear?'plan removed, its action stays':`level ${level}, action ${action}`}`)]);return {ok:true,v:result.v,result,progress,actionId:action,rev};
+ })],
+ // Who could do a planned action, and by when: people who closed similar ones and have little open, before the next assessment.
+ 'POST /api/org/maturity/suggest':[orgRoute('org.maturity.suggest','MAT.view',async c=>{
+  const {run,section}=await runFor(c,c.body.id),code=str(run.data.programCode),criterion=criterionOf(run,c.body.criterionCode);must(c,!!(await duty(c,'assessee',section,code,run))||!!(await duty(c,'champion',section,code,run))||holdsRun(c,run,'assessor')||leads(c,await getDoc(`${sites(c)}/${str(run.data.siteId)}`)),'suggest','Only those who plan actions here can ask for this.');
+  const [all,users,settings,site,tree]=await Promise.all([listDocs(actions(c)),listDocs('users'),getDoc(settingsPath(c)),getDoc(`${sites(c)}/${str(run.data.siteId)}`),structure(c)]),next=planFor(settings?.data,site?.data,programSetup(section,code),code,str(run.data.scheduledDate)).nextDate,today=todayOf(c);
+  const list=users.filter(u=>activeUser(u,c.orgId)&&u.data.role!=='applicant').map(u=>{const mine=all.filter(a=>a.data.owner===u.id),done=mine.filter(a=>a.data.status==='closed'),same=done.filter(a=>a.data.criterionCode===criterion.code||a.data.programCode===code).length,open=mine.filter(a=>a.data.status!=='closed').length,late=mine.filter(a=>a.data.status!=='closed'&&str(a.data.dueDate)<today).length,here=(Array.isArray(u.data.assignments)?u.data.assignments:[]).some(a=>tree.path(str(obj(a).nodeId)).includes(section.id));
+   return {uid:u.id,name:personName(u)||u.id,open,late,same,here,rank:same*3+(here?4:0)-open-late*2};}).sort((a,b)=>b.rank-a.rank||a.name.localeCompare(b.name));
+  const last=next?addDays(next,-1):'';return {people:list.map(({uid,name,open,late})=>({uid,name,open,late})),best:list.filter(x=>x.rank>0).slice(0,3).map(x=>({uid:x.uid,name:x.name,why:[x.here&&'works here',x.same&&`closed ${x.same} similar`,`${x.open} open`].filter(Boolean).join(', ')})),startDate:today,dueDate:last&&last>=today?last:today,nextDate:next};
+ })],
+ // The program owner submits: the answers are locked and the assessor takes over.
+ 'POST /api/org/maturity/lock':[orgRoute('org.maturity.lock','MAT.view',async c=>{
+  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='active'||run.data.lockedAt)throw new HttpError(409,'These answers are already submitted.');await mustDo(c,'assessee','MAT.respond','assessee','Only a program owner of this program in this cost center can submit the answers.',section,run);
+  const program=programFrom(run),rows=await resultsOf(c,run,program),by=new Map(rows.map(r=>[r.criterionCode,r])),open=program.criteria.filter(x=>lacks(by.get(x.code),true).length);if(open.length)throw new HttpError(400,`${open.length} of ${program.criteria.length} criteria still need a level or proof: ${open.slice(0,3).map(x=>x.title).join('; ')}.`);
+  if(!await writeDoc(`${runs(c)}/${run.id}`,{...run.data,lockedAt:nowIso(),lockedBy:c.uid,lockedLate:false,updatedAt:nowIso()},{updateTime:run.updateTime}))throw changed('The assessment');await Promise.all([touch(c,run.id,{progress:progressOf(program,rows)}),log(c,'lock',run.id,`${rows.length} answers`)]);return {ok:true};
+ })],
+ 'POST /api/org/maturity/snapshot/take':[orgRoute('org.maturity.snapshot.take','MAT.view',async c=>{
+  const {run,section}=await runFor(c,c.body.id),code=str(run.data.programCode);if(run.data.status!=='active')throw new HttpError(409,'Snapshots are taken while the assessment is active.');must(c,!!(await duty(c,'assessee',section,code,run))||!!(await duty(c,'assessor',section,code,run))||leads(c,await getDoc(`${sites(c)}/${str(run.data.siteId)}`)),'snapshot','Only the program owner, the assessor or a site coordinator can take a snapshot.');
+  const taken=(await listDocs(`${runs(c)}/${run.id}/snapshots`)).filter(d=>d.data.kind==='manual');if(taken.length>=MAX_SNAPSHOTS)throw new HttpError(409,`${MAX_SNAPSHOTS} snapshots are the most for one assessment.`);
+  const program=programFrom(run),rows=await resultsOf(c,run,program),p=progressOf(program,rows as Row[]),name=text(c.body.name,60,'Name')||`Snapshot ${taken.length+1}`,id=randomId();await writeDoc(`${runs(c)}/${run.id}/snapshots/${id}`,{...archive(program,rows,'manual',c.uid,contextOf(run,section,{})),name,score:p.score,answered:p.answered+p.scored?Math.max(p.answered,p.scored):0},{exists:false});await Promise.all([touch(c,run.id,{progress:p}),log(c,'snapshot.take',run.id,name)]);return {id};
+ })],
+ // Waits until something changes, for at most a quarter of a minute, and says who else is at work here.
+ 'POST /api/org/maturity/pulse':[orgRoute('org.maturity.pulse','MAT.view',async c=>{
+  const id=str(c.body.id)?safeId(c.body.id):'main',path=`${pulses(c)}/${id}`;if(id!=='main')await visible(c,safeId((await getDoc(`${runs(c)}/${id}`))?.data.sectionId??id));const seen=str(c.body.rev),stop=Date.now()+(c.body.wait===false?0:15_000),here=`${path}/people/${c.uid}`;
+  if(id!=='main'&&c.body.at!==undefined)await writeDoc(here,{at:nowIso(),criterion:text(c.body.at,120,'Criterion')}).catch(()=>null);
+  for(;;){const rev=str((await getDoc(path))?.data.rev);if(rev!==seen||Date.now()>=stop){const others=id==='main'?[]:(await listDocs(`${path}/people`)).filter(d=>d.id!==c.uid&&Date.now()-Date.parse(str(d.data.at))<45_000),names=await namesOf(c,[others.map(d=>d.id)]);return {rev,people:others.map(d=>({uid:d.id,name:names[d.id]??'Someone',criterion:str(d.data.criterion)}))};}
+   await new Promise<void>(done=>{const set=waiting.get(path)??new Set();waiting.set(path,set);const wake=()=>{clearTimeout(t);set.delete(wake);done();},t=setTimeout(wake,1000);set.add(wake);});}
+ })],
+ 'POST /api/org/maturity/submit':[orgRoute('org.maturity.submit','MAT.view',async c=>{
+  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='active')throw new HttpError(409,'This assessment is not ready to submit.');must(c,!!run.data.lockedAt,'before_lock','The program owner submits first.');await mustDo(c,'assessor','MAT.assess','assessor','Only the assigned assessor can submit.',section,run);
+  const program=programFrom(run),answers=await resultsOf(c,run,program),score=validateMaturitySubmission(program,scoredResults(answers),true),by=new Map(answers.map(r=>[r.criterionCode,r])),open=program.criteria.map(x=>({x,l:lacks(by.get(x.code),false)})).filter(o=>o.l.length);if(open.length)throw new HttpError(400,`${open.length} criteria still need valid proof, or a comment on their proof: ${open.slice(0,3).map(o=>o.x.title).join('; ')}.`);
+  const snapshotId=randomId(),now=nowIso(),change={status:'under_review',score,submittedSnapshotId:snapshotId,submittedAt:now,submittedBy:c.uid,updatedAt:now};
   if(!await commitChecked([{path:`${runs(c)}/${run.id}`,data:{...run.data,...change},precondition:{updateTime:run.updateTime}},{path:`${runs(c)}/${run.id}/snapshots/${snapshotId}`,data:archive(program,scoredResults(answers),'submitted',c.uid,contextOf(run,section,change)),precondition:{exists:false}}]))throw changed('The assessment');
   await log(c,'submit',run.id);return {ok:true};
  })],
- 'POST /api/org/maturity/moderate-result':[orgRoute('org.maturity.moderate_result','MAT.moderate',async c=>{
-  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='under_review')throw new HttpError(409,'Only an assessment under review can be moderated.');must(c,holdsRun(c,run,'moderator'),'moderator','Only the assigned moderator can do this.');await requireRight(c,'MAT.moderate',section.id);independent(c,[...strings(run.data.contributors,500),str(run.data.submittedBy)],'maturity.moderate.independent');
+ 'POST /api/org/maturity/moderate-result':[orgRoute('org.maturity.moderate_result','MAT.view',async c=>{
+  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='under_review')throw new HttpError(409,'Only an assessment under review can be moderated.');await mustDo(c,'moderator','MAT.moderate','moderator','Only the assigned moderator can do this.',section,run);independent(c,[...strings(run.data.contributors,500),str(run.data.submittedBy)],'maturity.moderate.independent');
   const code=safeId(c.body.criterionCode),path=`${runs(c)}/${run.id}/results/${code}`,r=await getDoc(path),score=Number(c.body.score),reason=text(c.body.reason,2000,'Reason',true);if(!r||r.data.status!=='assessed'||!Number.isInteger(score)||score<1||score>5)throw new HttpError(400,'Choose a scored criterion and a level from 1 to 5.');
-  if(!await commitChecked([{path,data:{...r.data,score,moderatedFrom:r.data.moderatedFrom??r.data.score,moderatedBy:c.uid,moderatedAt:nowIso(),moderationReason:reason},precondition:{updateTime:r.updateTime}},{path:`${runs(c)}/${run.id}`,data:{...run.data,updatedAt:nowIso()},precondition:{updateTime:run.updateTime}}]))throw changed('The assessment');await log(c,'moderate',run.id,code+' · '+reason);return {ok:true};
+  if(!await commitChecked([{path,data:{...r.data,v:(Number(r.data.v)||0)+1,score,moderatedFrom:r.data.moderatedFrom??r.data.score,moderatedBy:c.uid,moderatedAt:nowIso(),moderationReason:reason},precondition:{updateTime:r.updateTime}},{path:`${runs(c)}/${run.id}/changes/${randomId()}`,data:{criterionCode:code,as:'moderator',by:c.uid,at:nowIso(),from:r.data.score,to:score,start:obj(run.data.starts)[code]??null,what:['level'],reason},precondition:{exists:false}}]))throw changed('The assessment');await touch(c,run.id);await log(c,'moderate',run.id,code+' · '+reason);return {ok:true};
  })],
- 'POST /api/org/maturity/review':[orgRoute('org.maturity.review','MAT.moderate',async c=>{
-  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='under_review')throw new HttpError(409,'Only an assessment under review can be decided.');must(c,holdsRun(c,run,'moderator'),'moderator','Only the assigned moderator can do this.');await requireRight(c,'MAT.moderate',section.id);independent(c,[...strings(run.data.contributors,500),str(run.data.submittedBy)],'maturity.review.independent');
+ 'POST /api/org/maturity/review':[orgRoute('org.maturity.review','MAT.view',async c=>{
+  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='under_review')throw new HttpError(409,'Only an assessment under review can be decided.');await mustDo(c,'moderator','MAT.moderate','moderator','Only the assigned moderator can do this.',section,run);independent(c,[...strings(run.data.contributors,500),str(run.data.submittedBy)],'maturity.review.independent');
   const decision=str(c.body.decision),note=text(c.body.note,2000,'Review note',decision==='return');if(!['approve','return'].includes(decision))throw new HttpError(400,'Choose close or return.');
-  const program=programFrom(run),answers=scoredResults(await resultsOf(c,run,program)),code=str(run.data.programCode),setup=programSetup(section,code),snapshotId=randomId(),now=nowIso(),closing=decision==='approve',score=closing?validateMaturitySubmission(program,answers,run.data.kind==='baseline'):maturityScore(program,answers);
+  const program=programFrom(run),answers=scoredResults(await resultsOf(c,run,program)),code=str(run.data.programCode),setup=programSetup(section,code),snapshotId=randomId(),now=nowIso(),closing=decision==='approve',score=closing?validateMaturitySubmission(program,answers,true):maturityScore(program,answers);
   const change:Row={status:closing?'archived':'active',score,reviewedBy:c.uid,reviewedAt:now,reviewNote:note,updatedAt:now,...(closing?{finalSnapshotId:snapshotId,archivedBy:c.uid,archivedAt:now}:{returnedAt:now})},pointer={runId:run.id,snapshotId,at:now};
-  // The calendar gives the next date, and the KPI the next target. The site coordinator creates the next assessment and chooses what it starts from.
+  // The calendar gives the next date, and the KPI the next target. The next assessment is then created by itself, from this result.
   const plan=closing?{openRunId:'',review:pointer,latest:{...pointer,at:todayOf(c),score:score.score,index:score.index,themes:score.themes.map(t=>({code:t.code,score:t.score})),revision:run.data.programRevision,scheduledDate:run.data.scheduledDate}}:{review:pointer};
   if(!await commitChecked([{path:`${runs(c)}/${run.id}`,data:{...run.data,...change},precondition:{updateTime:run.updateTime}},{path:`${runs(c)}/${run.id}/snapshots/${snapshotId}`,data:archive(program,answers,closing?'final':'returned',c.uid,contextOf(run,section,change)),precondition:{exists:false}},{path:`${sections(c)}/${section.id}`,data:setupWith(section,code,plan),precondition:{updateTime:section.updateTime}}]))throw changed('The assessment');
-  if(closing)await refreshPeople(c,[everyone(runTeam(run,'assessor')),everyone(runTeam(run,'moderator'))]);await log(c,'review',run.id,decision+' · '+note);return {ok:true};
+  if(closing){await refreshPeople(c,[everyone(runTeam(run,'assessor')),everyone(runTeam(run,'moderator'))]);
+   // The reset: the snapshots taken on the way go, and the plans stay behind with this assessment. Its actions continue.
+   for(const d of await listDocs(`${runs(c)}/${run.id}/snapshots`))if(d.data.kind==='manual')await deleteDoc(`${runs(c)}/${run.id}/snapshots/${d.id}`);await advance(c,Date.now()+15_000,section.id).catch(e=>console.warn('The next assessment waits for the next run',e));}
+  await touch(c,run.id);await log(c,'review',run.id,decision+' · '+note);return {ok:true};
  })],
  'POST /api/org/maturity/attachment/upload':[orgRoute('org.maturity.attachment.upload','MAT.view',async c=>{
-  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='active')throw new HttpError(409,'Files can be added while the assessment is active.');must(c,answers(c,section,str(run.data.programCode))||holdsRun(c,run,'assessor'),'evidence','Only a program owner or the assessor can add files.');
-  await rateLimit('maturity-attachment',c.uid,60,3600);const content=str(c.body.content),mime=str(c.body.mime),name=text(c.body.name,180,'File name',true);if(!content||content.length>11_000_000||!/^[A-Za-z0-9+/=]+$/.test(content))throw new HttpError(400,'Upload a PDF, JPEG or PNG under 8 MB.');const bytes=Buffer.from(content,'base64');if(bytes.length<5||bytes.length>8_000_000||!((mime==='application/pdf'&&bytes.subarray(0,4).toString('ascii')==='%PDF')||(mime==='image/jpeg'&&bytes[0]===255&&bytes[1]===216)||(mime==='image/png'&&bytes.subarray(0,4).equals(Buffer.from([137,80,78,71])))))throw new HttpError(400,'Upload a PDF, JPEG or PNG under 8 MB.');
-  const id=randomId(),ext=mime==='application/pdf'?'pdf':mime==='image/png'?'png':'jpg',path=`${root(c)}/maturity_files/${run.id}/${id}.${ext}`;if(!(await storage.write([{path,content,contentType:mime}]))[0])throw new HttpError(503,'The file could not be stored.');
+  const {run,section}=await runFor(c,c.body.id);if(run.data.status!=='active')throw new HttpError(409,'Files can be added while the assessment is active.');must(c,(!run.data.lockedAt&&!!(await duty(c,'assessee',section,str(run.data.programCode),run)))||!!(await duty(c,'assessor',section,str(run.data.programCode),run)),'evidence','Only a program owner or the assessor can add files.');
+  await rateLimit('maturity-attachment',c.uid,200,3600);const content=str(c.body.content),mime=str(c.body.mime),name=text(c.body.name,180,'File name',true);if(!content||content.length>11_000_000||!/^[A-Za-z0-9+/=]+$/.test(content))throw new HttpError(400,'Upload a PDF, JPEG or PNG under 8 MB.');const bytes=Buffer.from(content,'base64');if(bytes.length<5||bytes.length>8_000_000||!((mime==='application/pdf'&&bytes.subarray(0,4).toString('ascii')==='%PDF')||(mime==='image/jpeg'&&bytes[0]===255&&bytes[1]===216)||(mime==='image/png'&&bytes.subarray(0,4).equals(Buffer.from([137,80,78,71])))))throw new HttpError(400,'Upload a PDF, JPEG or PNG under 8 MB.');
+  if(bytes.length>500_000)throw new HttpError(400,'A photo or file is at most 450 KB. The app makes photos smaller by itself.');const id=randomId(),ext=mime==='application/pdf'?'pdf':mime==='image/png'?'png':'jpg',path=`${root(c)}/maturity_files/${run.id}/${id}.${ext}`;if(!(await storage.write([{path,content,contentType:mime}]))[0])throw new HttpError(503,'The file could not be stored.');
   await writeDoc(`${files(c)}/${id}`,{runId:run.id,siteId:run.data.siteId,sectionId:section.id,name,mime,path,uploadedBy:c.uid,uploadedAt:nowIso()},{exists:false});await log(c,'attachment.upload',run.id,name);return {id,name};
  })],
  'POST /api/org/maturity/attachment/open':[orgRoute('org.maturity.attachment.open','MAT.view',async c=>{
   const d=await getDoc(`${files(c)}/${safeId(c.body.id)}`);if(!d||!d.data.sectionId)throw new HttpError(404,'File not found.');await visible(c,safeId(d.data.sectionId));const path=str(d.data.path),prefix=`${root(c)}/maturity_files/${safeId(d.data.runId)}/`;if(!path.startsWith(prefix))throw new HttpError(403,'File is unavailable.');const [link]=await storage.url([path]);if(!link?.url)throw new HttpError(503,'The file could not be opened.');return {url:link.url};
  })],
 
+ // The criteria behind closed or running assessments, for reports and downloads. Each one is checked against the reader's places.
+ 'POST /api/org/maturity/rows':[orgRoute('org.maturity.rows','MAT.view',async c=>{
+  await rateLimit('maturity-rows',c.uid,60,3600);const ids=strings(c.body.ids,60),out:Row[]=[];if(!ids.length)throw new HttpError(400,'Choose at least one assessment.');
+  for(const id of ids){const {run}=await runFor(c,id),program=programFrom(run),kept=run.data.finalSnapshotId?unpack(await getDoc(`${runs(c)}/${run.id}/snapshots/${str(run.data.finalSnapshotId)}`)):null,rows=(kept?.results??await resultsOf(c,run,program)) as Row[];
+   for(const x of program.criteria){const a=rows.find(y=>y.criterionCode===x.code),l=levelIn(a);out.push({runId:id,criterionCode:x.code,title:x.title,theme:program.themes.find(t=>t.code===x.themeCode)?.name??'',stage:program.stages.find(t=>t.code===x.stage)?.name??'',status:a?.copied?'':str(l.status),score:a?.copied?null:l.score??null,own:obj(a?.self).score??null,start:obj(run.data.starts)[x.code]??null,planned:Number(obj(a?.plan).level)||null,reason:str(a?.reason)||str(obj(a?.self).reason),proof:a?evidenceKeys(a).length:0,figure:a?.metric??null,notes:(a?.notes??[]).map((n:Row)=>str(n.text)).join(' | '),finding:str(a?.finding),attachments:a?.attachments??[]});}}
+  await log(c,'rows.read','report',`${ids.length} assessments, ${out.length} criteria`);return {rows:out};
+ })],
+ // Photos inside a report, as files of this module only.
+ 'POST /api/org/maturity/photos':[orgRoute('org.maturity.photos','MAT.view',async c=>{
+  await rateLimit('maturity-photos',c.uid,60,3600);const out:Row[]=[];for(const id of strings(c.body.ids,40)){const d=await getDoc(`${files(c)}/${id}`);if(!d||!String(d.data.mime).startsWith('image/')||!d.data.sectionId)continue;await visible(c,safeId(d.data.sectionId));const path=str(d.data.path);if(!path.startsWith(`${root(c)}/maturity_files/`))continue;const [link]=await storage.url([path]);if(!link?.url)continue;const got=await fetch(link.url);if(!got.ok)continue;out.push({id,mime:d.data.mime,name:d.data.name,content:Buffer.from(await got.arrayBuffer()).toString('base64')});}
+  return {photos:out};
+ })],
+
  // ----- Improvement actions -----
  'POST /api/org/maturity/action/create':[orgRoute('org.maturity.action.create','MAT.actions',async c=>{
   const {run,section}=await runFor(c,c.body.id),code=str(run.data.programCode);if(run.data.status==='created')throw new HttpError(409,'Start the assessment first.');
-  must(c,champions(c,section,code)||holdsRun(c,run,'assessor')||leads(c,await getDoc(`${sites(c)}/${str(run.data.siteId)}`)),'action.create','Only the champion, the assessor or a site coordinator can create actions.');await requireRight(c,'MAT.actions',section.id);
+  must(c,!!(await duty(c,'champion',section,code,run))||holdsRun(c,run,'assessor')||leads(c,await getDoc(`${sites(c)}/${str(run.data.siteId)}`)),'action.create','Only the champion, the assessor or a site coordinator can create actions.');await requireRight(c,'MAT.actions',section.id);
   const criterion=programFrom(run).criteria.find(x=>x.code===safeId(c.body.criterionCode));if(!criterion)throw new HttpError(400,'Criterion not found.');const title=text(c.body.title,300,'Action',true),dueDate=dateOf(c.body.dueDate,'Due date'),[owner]=await employees(c,[c.body.owner],'Owner',1);if(!owner)throw new HttpError(400,'Choose an owner.');if(dueDate<todayOf(c))throw new HttpError(400,'Choose today or a later date.');
   const id=randomId();await writeDoc(`${actions(c)}/${id}`,{siteId:run.data.siteId,sectionId:section.id,programCode:code,programName:run.data.programName,runId:run.id,criterionCode:criterion.code,criterionTitle:criterion.title,title,owner,dueDate,status:'open',createdBy:c.uid,createdAt:nowIso()},{exists:false});await refreshPeople(c,[owner]);await log(c,'action.create',id,title);return {id};
  })],

@@ -59,6 +59,15 @@ export const isOpenHandover = (h: Handover, today: string) => !h.endedAt && toda
 export function acting(t: Team, today: string): string[] {
     return [...new Set(t.keys.map((k) => t.handovers.find((h) => h.from === k && t.backups.includes(h.to) && isCurrent(h, today))?.to ?? k))];
 }
+/** A program owner whom the sponsor named for a week, while nobody is appointed. */
+export interface WeekOwner { uid: string; startsOn: string; endsOn: string; by: string; at: string }
+export const weekOwners = (program: unknown): WeekOwner[] => (Array.isArray(obj(program).weekOwners) ? obj(program).weekOwners : []);
+/** Who does the work of a role in a program today, with the owner of the week where nobody is appointed. */
+export function actingIn(program: unknown, role: 'champion' | 'assessee', section: unknown, today: string): string[] {
+    const own = acting(teamOf(program, role, section), today); if (own.length || role !== 'assessee') return own; const w = weekOwners(program).find((x) => x.startsOn <= today && today <= x.endsOn); return w ? [w.uid] : [];
+}
+/** Who stands in when a role is vacant: always the next one above. The sponsor never does, and never gets a stand-in. */
+export const ABOVE: Record<TeamRole, Array<'champion' | 'site' | 'coordinator'>> = { assessee: ['champion', 'site', 'coordinator'], champion: ['site', 'coordinator'], site: ['coordinator'], assessor: ['coordinator'], moderator: ['coordinator'], sponsor: [] };
 /** People still to be appointed. Without rules one key person is enough. */
 export const missingKeys = (t: Team, role: TeamRole, rules: PeopleRules | null) => Math.max(0, (rules?.counts[role].key ?? 1) - t.keys.length);
 export const missingBackups = (t: Team, role: TeamRole, rules: PeopleRules | null) => Math.max(0, (rules?.counts[role].backup ?? 0) - t.backups.length);

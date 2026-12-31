@@ -1,8 +1,9 @@
 {
   "formatVersion": 1,
-  "version": "0.2.0-starter",
+  "version": "0.3.0-starter",
   "replaces": [
-    "0.1.0-starter"
+    "0.1.0-starter",
+    "0.2.0-starter"
   ],
   "status": "starter",
   "description": "Agreed program and theme structure with limited example criteria. Further criteria and source review are required.",
@@ -234,6 +235,270 @@
             {
               "level": 5,
               "description": "The practice for workplace standards are sustained is sustained and improved using evidence of its effectiveness."
+            }
+          ]
+        },
+        {
+          "code": "MAT-CRI-5S-01-006",
+          "themeCode": "MAT-THM-5S-01",
+          "stage": "ESTABLISH",
+          "title": "A sorting rule is agreed",
+          "question": "Has the team agreed what stays in the area, what goes, and who decides?",
+          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+          "evidenceExamples": "A photo of the rule or of the review area.",
+          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+          "references": [],
+          "levels": [
+            {
+              "level": 1,
+              "description": "No defined or repeatable practice is established for: a sorting rule is agreed."
+            },
+            {
+              "level": 2,
+              "description": "Some people address a sorting rule is agreed, but practices and records are inconsistent."
+            },
+            {
+              "level": 3,
+              "description": "The requirements and responsibilities for a sorting rule is agreed are defined and applied in the assessed scope."
+            },
+            {
+              "level": 4,
+              "description": "Application of a sorting rule is agreed is checked, exceptions are tracked and results are reviewed."
+            },
+            {
+              "level": 5,
+              "description": "The practice for a sorting rule is agreed is sustained and improved using evidence of its effectiveness."
+            }
+          ]
+        },
+        {
+          "code": "MAT-CRI-5S-02-007",
+          "themeCode": "MAT-THM-5S-02",
+          "stage": "ESTABLISH",
+          "title": "Places are marked",
+          "question": "Are the places for tools and materials marked, so that a missing item is seen?",
+          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+          "evidenceExamples": "Photos of marked places.",
+          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+          "references": [],
+          "levels": [
+            {
+              "level": 1,
+              "description": "No defined or repeatable practice is established for: places are marked."
+            },
+            {
+              "level": 2,
+              "description": "Some people address places are marked, but practices and records are inconsistent."
+            },
+            {
+              "level": 3,
+              "description": "The requirements and responsibilities for places are marked are defined and applied in the assessed scope."
+            },
+            {
+              "level": 4,
+              "description": "Application of places are marked is checked, exceptions are tracked and results are reviewed."
+            },
+            {
+              "level": 5,
+              "description": "The practice for places are marked is sustained and improved using evidence of its effectiveness."
+            }
+          ]
+        },
+        {
+          "code": "MAT-CRI-5S-03-008",
+          "themeCode": "MAT-THM-5S-03",
+          "stage": "ESTABLISH",
+          "title": "A cleaning plan exists",
+          "question": "Is it written down what is cleaned, how often and by whom?",
+          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+          "evidenceExamples": "The plan, with a photo of the area.",
+          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+          "references": [],
+          "levels": [
+            {
+              "level": 1,
+              "description": "No defined or repeatable practice is established for: a cleaning plan exists."
+            },
+            {
+              "level": 2,
+              "description": "Some people address a cleaning plan exists, but practices and records are inconsistent."
+            },
+            {
+              "level": 3,
+              "description": "The requirements and responsibilities for a cleaning plan exists are defined and applied in the assessed scope."
+            },
+            {
+              "level": 4,
+              "description": "Application of a cleaning plan exists is checked, exceptions are tracked and results are reviewed."
+            },
+            {
+              "level": 5,
+              "description": "The practice for a cleaning plan exists is sustained and improved using evidence of its effectiveness."
+            }
+          ]
+        },
+        {
+          "code": "MAT-CRI-5S-06-009",
+          "themeCode": "MAT-THM-5S-06",
+          "stage": "ESTABLISH",
+          "title": "Leaders look at the area",
+          "question": "Do leaders visit the area and talk about its condition?",
+          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+          "evidenceExamples": "A photo or record of a recent visit.",
+          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+          "references": [],
+          "levels": [
+            {
+              "level": 1,
+              "description": "No defined or repeatable practice is established for: leaders look at the area."
+            },
+            {
+              "level": 2,
+              "description": "Some people address leaders look at the area, but practices and records are inconsistent."
+            },
+            {
+              "level": 3,
+              "description": "The requirements and responsibilities for leaders look at the area are defined and applied in the assessed scope."
+            },
+            {
+              "level": 4,
+              "description": "Application of leaders look at the area is checked, exceptions are tracked and results are reviewed."
+            },
+            {
+              "level": 5,
+              "description": "The practice for leaders look at the area is sustained and improved using evidence of its effectiveness."
+            }
+          ]
+        },
+        {
+          "code": "MAT-CRI-5S-07-010",
+          "themeCode": "MAT-THM-5S-07",
+          "stage": "ESTABLISH",
+          "title": "People know the basics",
+          "question": "Were the people of the area shown what 5S asks of them?",
+          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+          "evidenceExamples": "An attendance record or a photo of the briefing.",
+          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+          "references": [],
+          "levels": [
+            {
+              "level": 1,
+              "description": "No defined or repeatable practice is established for: people know the basics."
+            },
+            {
+              "level": 2,
+              "description": "Some people address people know the basics, but practices and records are inconsistent."
+            },
+            {
+              "level": 3,
+              "description": "The requirements and responsibilities for people know the basics are defined and applied in the assessed scope."
+            },
+            {
+              "level": 4,
+              "description": "Application of people know the basics is checked, exceptions are tracked and results are reviewed."
+            },
+            {
+              "level": 5,
+              "description": "The practice for people know the basics is sustained and improved using evidence of its effectiveness."
+            }
+          ]
+        },
+        {
+          "code": "MAT-CRI-5S-04-011",
+          "themeCode": "MAT-THM-5S-04",
+          "stage": "ESTABLISH",
+          "title": "One standard is on display",
+          "question": "Is a picture of the good condition shown where the work is done?",
+          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+          "evidenceExamples": "A photo of the standard in place.",
+          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+          "references": [],
+          "levels": [
+            {
+              "level": 1,
+              "description": "No defined or repeatable practice is established for: one standard is on display."
+            },
+            {
+              "level": 2,
+              "description": "Some people address one standard is on display, but practices and records are inconsistent."
+            },
+            {
+              "level": 3,
+              "description": "The requirements and responsibilities for one standard is on display are defined and applied in the assessed scope."
+            },
+            {
+              "level": 4,
+              "description": "Application of one standard is on display is checked, exceptions are tracked and results are reviewed."
+            },
+            {
+              "level": 5,
+              "description": "The practice for one standard is on display is sustained and improved using evidence of its effectiveness."
+            }
+          ]
+        },
+        {
+          "code": "MAT-CRI-5S-05-012",
+          "themeCode": "MAT-THM-5S-05",
+          "stage": "ESTABLISH",
+          "title": "Checks are planned",
+          "question": "Is it agreed when the area is checked and by whom?",
+          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+          "evidenceExamples": "The check plan.",
+          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+          "references": [],
+          "levels": [
+            {
+              "level": 1,
+              "description": "No defined or repeatable practice is established for: checks are planned."
+            },
+            {
+              "level": 2,
+              "description": "Some people address checks are planned, but practices and records are inconsistent."
+            },
+            {
+              "level": 3,
+              "description": "The requirements and responsibilities for checks are planned are defined and applied in the assessed scope."
+            },
+            {
+              "level": 4,
+              "description": "Application of checks are planned is checked, exceptions are tracked and results are reviewed."
+            },
+            {
+              "level": 5,
+              "description": "The practice for checks are planned is sustained and improved using evidence of its effectiveness."
+            }
+          ]
+        },
+        {
+          "code": "MAT-CRI-5S-08-013",
+          "themeCode": "MAT-THM-5S-08",
+          "stage": "ESTABLISH",
+          "title": "Findings are followed up",
+          "question": "Do findings of the last assessment have a person and a date?",
+          "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
+          "evidenceExamples": "Improvement actions in MEMS.",
+          "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
+          "references": [],
+          "levels": [
+            {
+              "level": 1,
+              "description": "No defined or repeatable practice is established for: findings are followed up."
+            },
+            {
+              "level": 2,
+              "description": "Some people address findings are followed up, but practices and records are inconsistent."
+            },
+            {
+              "level": 3,
+              "description": "The requirements and responsibilities for findings are followed up are defined and applied in the assessed scope."
+            },
+            {
+              "level": 4,
+              "description": "Application of findings are followed up is checked, exceptions are tracked and results are reviewed."
+            },
+            {
+              "level": 5,
+              "description": "The practice for findings are followed up is sustained and improved using evidence of its effectiveness."
             }
           ]
         }

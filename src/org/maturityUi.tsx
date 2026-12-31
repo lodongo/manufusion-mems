@@ -19,12 +19,12 @@ export type Link = { type: string; id: string };
 export type Attachment = { id: string; name: string };
 export type Program = { code: string; name: string; contentStatus: string; enabled: boolean; origin?: 'master' | 'adapted' | 'own'; criterionCount: number; sharedCount?: number; typeCounts?: Record<string, number>; themes: Row[]; stages: Row[] };
 /** A cost center of the site, under the name and code that the organization uses. */
-export type Section = { id: string; name: string; code: string; department: string; takeOver: { name: string; type: string; assessees: string[]; programs: Record<string, Row> } | null; siteId: string; siteName: string; configured: boolean; included: boolean; type: string; programs: Record<string, Row>; revision: string };
-export type Site = { id: string; name: string; path: string; teams: { site: Team; sponsor: Team }; revision: string; canConfigure: boolean; whole: boolean; calendar: Calendar | null; own: boolean; kpis: Record<string, Kpi>; upper: Row[]; sections: Section[] };
+export type Section = { id: string; name: string; code: string; department: string; takeOver: { name: string; type: string; assessees: string[]; programs: Record<string, Row> } | null; siteId: string; siteName: string; configured: boolean; included: boolean; type: string; metrics?: Row; programs: Record<string, Row>; revision: string };
+export type Site = { id: string; name: string; path: string; teams: { site: Team; sponsor: Team }; revision: string; canConfigure: boolean; sponsor?: boolean; metrics?: Row; whole: boolean; calendar: Calendar | null; own: boolean; kpis: Record<string, Kpi>; upper: Row[]; sections: Section[] };
 export type Dashboard = { today: string; now: string; zone: string; calendar: Calendar | null; siteCalendars: boolean; kpis: Record<string, Kpi>; requests: Row[]; testMode: boolean; me: { uid: string; coordinator: boolean; superAdmin: boolean }; names: Record<string, string>; coordinators: string[]; earlierCoordinators: string[]; rules: PeopleRules | null; issues: Issue[]; settingsRevision: string; sectionTypes: SectionType[]; programs: Program[]; catalogStatus: string; sites: Site[]; runs: Row[]; actions: Row[]; reports: Row[]; legacy: Record<'assessments' | 'configurations' | 'actions' | 'files', number> | null };
 
 export const API = '/api/org/maturity/';
-export const post = <T,>(action: string, body: Row = {}) => callBackend<T>(API + action, body);
+export const post = <T,>(action: string, body: Row = {}, signal?: AbortSignal) => callBackend<T>(API + action, body, signal);
 export const go = (tab: string, id = '') => navigate('organization_home/maturity/' + tab + (id ? '/' + encodeURIComponent(id) : ''));
 export const panel = 'min-w-0 rounded-2xl border border-line bg-panel p-3 text-ink sm:p-4';
 export const FREQUENCIES: Array<[string, string]> = [['weekly', 'Weekly'], ['monthly', 'Monthly'], ['quarterly', 'Quarterly'], ['half_yearly', 'Half-yearly'], ['yearly', 'Yearly']];
@@ -166,7 +166,7 @@ export const leave = async (unsaved: boolean) => !unsaved || appConfirm('You hav
 function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
     return <button type='button' aria-label={label} title={label} onClick={onClick} className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand'><X aria-hidden className='h-4 w-4' /></button>;
 }
-function EvidenceRecord({ type, id, unsaved, onRemove }: Link & { unsaved: boolean; onRemove?: () => void }) {
+export function EvidenceRecord({ type, id, unsaved, onRemove }: Link & { unsaved: boolean; onRemove?: () => void }) {
     const [card, setCard] = useState<RecordCard | null>(null);
     useEffect(() => { let live = true; void resolveRecord(type, id).then((c) => { if (live) setCard(c); }); return () => { live = false; }; }, [type, id]);
     const hit = card && isHit(card) ? card : null;

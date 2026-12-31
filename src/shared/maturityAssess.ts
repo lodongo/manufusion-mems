@@ -1,0 +1,88 @@
+// How a criterion is answered in Organization Maturity: the tap that chooses or plans a level, the proof it needs, and the
+// figures that MEMS measures by itself with a target for each level. Shared by the server and the screens.
+
+type Row = Record<string, any>;
+const obj = (v: unknown): Row => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Row) : {});
+
+// ----- The tap -----
+
+export interface Choice { score: number | null; plan: number | null }
+/** A level goes from unchosen to chosen, to planned, and back to unchosen. Planning a level gives back what was chosen before it. */
+export function tap(now: Choice, level: number, before: number | null): Choice {
+    if (now.plan === level) return { score: now.score, plan: null };
+    if (now.score === level) return { score: before !== null && before < level ? before : null, plan: level };
+    return { score: level, plan: now.plan !== null && now.plan > level ? now.plan : null };
+}
+export type Mood = 'met' | 'planned' | 'none';
+export const moodOf = (c: Choice, level: number): Mood => (c.score !== null && level <= c.score ? 'met' : c.plan !== null && level <= c.plan ? 'planned' : 'none');
+
+// ----- Figures measured by MEMS -----
+
+export type MetricKey = 'action_on_time' | 'action_overdue' | 'task_on_time' | 'task_hours' | 'order_on_time' | 'order_overdue' | 'request_hours' | 'incident_open';
+export interface Metric { key: MetricKey; name: string; what: string; unit: '%' | 'hours' | ''; better: 'above' | 'below'; levels: [number, number, number, number]; module: string; link: string }
+/** Each one is read from the records of the last 90 days. The levels are the usual targets for levels 2 to 5. */
+export const METRICS: Metric[] = [
+    { key: 'action_on_time', name: 'Improvement actions closed on time', what: 'Verified by their due date, out of all that were due.', unit: '%', better: 'above', levels: [60, 75, 85, 95], module: 'Organization Maturity', link: 'maturity/actions' },
+    { key: 'action_overdue', name: 'Overdue improvement actions', what: 'Open and past their due date now.', unit: '', better: 'below', levels: [6, 3, 1, 0], module: 'Organization Maturity', link: 'maturity/actions' },
+    { key: 'task_on_time', name: 'Tasks and approvals done in time', what: 'Done within the time allowed, by the people of the place.', unit: '%', better: 'above', levels: [60, 75, 85, 95], module: 'Workflow', link: 'quick/todo' },
+    { key: 'task_hours', name: 'Average turnaround of tasks', what: 'Hours from request to done, by the people of the place.', unit: 'hours', better: 'below', levels: [72, 48, 24, 12], module: 'Workflow', link: 'quick/todo' },
+    { key: 'order_on_time', name: 'Work orders closed on time', what: 'Closed by the planned end, out of all closed with a planned end.', unit: '%', better: 'above', levels: [50, 70, 85, 95], module: 'Maintenance', link: 'work_requests' },
+    { key: 'order_overdue', name: 'Overdue work orders', what: 'Share of the open orders that are past the planned end.', unit: '%', better: 'below', levels: [40, 25, 10, 5], module: 'Maintenance', link: 'work_requests' },
+    { key: 'request_hours', name: 'Response to work requests', what: 'Hours from a work request to its confirmation.', unit: 'hours', better: 'below', levels: [72, 48, 24, 8], module: 'Maintenance', link: 'work_requests' },
+    { key: 'incident_open', name: 'Safety incidents not cleared', what: 'Recorded on work orders and still open.', unit: '', better: 'below', levels: [5, 3, 1, 0], module: 'Safety', link: 'work_requests' },
+];
+export const metricOf = (key: unknown): Metric | undefined => METRICS.find((m) => m.key === key);
+export const metricText = (m: Metric, value: number | null) => (value === null ? 'No records yet' : `${Math.round(value * 10) / 10}${m.unit === '%' ? '%' : m.unit === 'hours' ? ' h' : ''}`);
+/** Criteria that MEMS links by itself. A site coordinator can change the targets, choose another figure, or switch it off. */
+export const AUTOMATIC: Record<string, MetricKey> = {
+    'MAT-CRI-5S-05-005': 'action_on_time', 'MAT-CRI-5S-08-013': 'action_overdue', 'MAT-CRI-AM-05-001': 'request_hours', 'MAT-CRI-AC-09-001': 'order_on_time',
+    'MAT-CRI-LDR-06-001': 'task_on_time', 'MAT-CRI-CI-05-001': 'action_on_time', 'MAT-CRI-OHS-04-001': 'incident_open', 'MAT-CRI-STW-07-001': 'order_overdue', 'MAT-CRI-TEA-03-001': 'task_hours',
+};
+export interface Binding { metric: MetricKey; better: 'above' | 'below'; levels: number[] }
+export type BindingSource = 'section' | 'site' | 'standard';
+export function readBinding(value: unknown): Binding | null {
+    const v = obj(value), m = metricOf(v.metric), l = Array.isArray(v.levels) ? v.levels : []; if (!m || !['above', 'below'].includes(v.better) || l.length !== 4 || !l.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100_000)) return null;
+    return l.every((n, i) => i === 0 || (v.better === 'above' ? n >= l[i - 1] : n <= l[i - 1])) ? { metric: m.key, better: v.better, levels: l.map(Number) } : null;
+}
+/** The figure and targets of a criterion: those of the cost center, else of the site, else the automatic link. `off` ends a link. */
+export function bindingFor(site: unknown, section: unknown, criterion: string): (Binding & { source: BindingSource }) | null {
+    for (const [holder, source] of [[section, 'section'], [site, 'site']] as const) { const own = obj(obj(holder).metrics)[criterion]; if (own === undefined || own === null) continue; if (obj(own).off === true) return null; const b = readBinding(own); if (b) return { ...b, source }; }
+    const m = metricOf(AUTOMATIC[criterion]); return m ? { metric: m.key, better: m.better, levels: [...m.levels], source: 'standard' } : null;
+}
+/** The highest level whose target, and every target below it, is reached. */
+export function measuredLevel(b: Binding, value: number | null): number | null {
+    if (value === null) return null; let level = 1; for (const [i, t] of b.levels.entries()) { if (b.better === 'above' ? value >= t : value <= t) level = i + 2; else break; } return level;
+}
+
+// ----- Proof -----
+
+export const fileKey = (id: string) => `f:${id}`, linkKeyOf = (l: { type: string; id: string }) => `l:${l.type}:${l.id}`;
+export interface Mark { verdict: 'valid' | 'remove'; comment: string; by?: string; at?: string }
+export const evidenceKeys = (r: Row): string[] => [...(r.attachments ?? []).map((a: Row) => fileKey(a.id)), ...(r.links ?? []).map(linkKeyOf)];
+/** A photo, a file, a MEMS record or a figure measured by MEMS. A comment alone is no proof, and neither is what the assessor marked for removal. */
+export const provenBy = (r: Row, accepted = false) => evidenceKeys(r).some((k) => !accepted || obj(r.marks)[k]?.verdict !== 'remove') || !!r.metric?.confirmed;
+const levelOf = (r: Row | undefined, own: boolean): { status: string; score: number | null } => { const a = own ? obj(r?.self) : obj(r); return { status: String(a.status ?? ''), score: typeof a.score === 'number' ? a.score : null }; };
+export type Lack = 'level' | 'proof' | 'marks';
+/** What a criterion still needs before the program owner (`own`) or the assessor can submit. Level 1 says that nothing is in place, so it needs no proof. */
+export function lacks(r: Row | undefined, own: boolean): Lack[] {
+    const a = levelOf(r, own), out: Lack[] = []; if (!['assessed', 'na'].includes(a.status) || (own && r?.copied)) return ['level'];
+    if (a.status === 'assessed' && (a.score ?? 0) > 1 && !provenBy(r!, !own)) out.push('proof');
+    if (!own && evidenceKeys(r!).some((k) => !obj(r!.marks)[k]?.comment)) out.push('marks');
+    return out;
+}
+export const MAX_SNAPSHOTS = 5, WEEK_OWNER_DAYS = 7, WEEK_OWNER_PAUSE = 14;
+
+// ----- Performance colours: below target red, at target green, at target but lower than before yellow -----
+
+export type Performance = 'below' | 'reached' | 'slipped' | 'none';
+export function performanceOf(score: number | null, target: number | null, before: number | null): Performance {
+    if (score === null) return 'none'; if (target !== null && score < target - 0.005) return 'below'; return before !== null && score < before - 0.005 ? 'slipped' : 'reached';
+}
+
+// ----- The running score, worked out on the phone so that it moves with every tap -----
+
+/** Each theme counts equally, and each criterion equally in its theme: the same rule as on the server. */
+export function runningScore(criteria: Array<{ code: string; themeCode: string }>, level: (code: string) => number | null): number | null {
+    const themes = new Map<string, number[]>(); for (const c of criteria) { const v = level(c.code); if (v !== null) themes.set(c.themeCode, [...(themes.get(c.themeCode) ?? []), v]); }
+    const means = [...themes.values()].map((l) => l.reduce((a, b) => a + b, 0) / l.length); return means.length ? Math.round((means.reduce((a, b) => a + b, 0) / means.length) * 100) / 100 : null;
+}
