@@ -39,7 +39,7 @@ export function askOf(id: string, r: Obj, orders: Doc[], currency: string, bough
     return { kind: 'purchase_requirement', key: id, lines: lines.filter((x) => x.cc && x.amount > 0) };
 }
 
-export interface Reserved { writes: Write[]; note: Record<string, { reserved: number; currency: string; missing: string[]; at: string }> }
+export interface Reserved { writes: Write[]; note: Record<string, { reserved: number; currency: string; missing: string[]; at: string; short?: string }> }
 /** Works out every budget change together, so several requirements of one order share one consistent write. */
 export async function reserve(orgId: string, asks: Ask[], at = nowIso()): Promise<Reserved> {
     const out: Reserved = { writes: [], note: {} };
@@ -88,10 +88,14 @@ export async function reserve(orgId: string, asks: Ask[], at = nowIso()): Promis
     return out;
 }
 
+/** For a project, missing money of a cost center is kept as a note until the order. Its approval still needs the budget. */
+async function told(r: Obj, id: string, run: () => Promise<Reserved>): Promise<Reserved> {
+    try { return await run(); } catch (e) { if (str(o(r.investment).kind) !== 'project' || !(e instanceof HttpError) || e.status !== 409) throw e; return { writes: [], note: { [id]: { reserved: 0, currency: '', missing: [], at: nowIso(), short: e.message } } }; }
+}
 /** The change that belongs to the next state of a requirement. */
 export async function requirementReserve(orgId: string, id: string, next: Obj, currency: string): Promise<Reserved> {
     const orders = HELD.includes(str(next.status)) ? await placedOrders(orgId) : [];
-    return reserve(orgId, [askOf(id, next, orders, currency)]);
+    return told(next, id, () => reserve(orgId, [askOf(id, next, orders, currency)]));
 }
 async function placedOrders(orgId: string, without = ''): Promise<Doc[]> {
     return (await listDocs(`organizations/${orgId}/procurement_orders`)).filter((p) => PLACED.includes(str(p.data.status)) && !isTest(p.data) && baseOf(p.id) !== without);
@@ -108,7 +112,7 @@ export async function orderReserve(orgId: string, poId: string, po: Obj, currenc
 export async function rebook(orgId: string, id: string, currency: string): Promise<void> {
     const r = await getDoc(`organizations/${orgId}/procurement_requirements/${id}`);
     if (!r) return;
-    const x = await reserve(orgId, [askOf(id, r.data, await placedOrders(orgId), currency)]);
+    const placed = await placedOrders(orgId), x = await told(r.data, id, () => reserve(orgId, [askOf(id, r.data, placed, currency)]));
     if (x.writes.length) await commit(x.writes);
 }
 /** Brings reservations back in line after a cancellation. It only follows what already happened, so it never blocks it. */

@@ -124,7 +124,6 @@ export async function fundingOf(orgId: string, p: Doc): Promise<Funding> {
     return { funded: mine.length > 0, allocated: allocatedTo(list, p.id), released: releasedTo(list, p.id, t), laterThisYear: now ? sum(now.quarters.slice(quarter)) : 0, nextYear: next ? Math.max(0, netOf(next)) : 0, fy, quarter, phaseNames,
         years: mine.map((b) => { const a = b.allocs[p.id], phases = a.phases; return { fy: b.fy, label: yearLabel(b.fy, b.startMonth), quarters: a.quarters, net: netOf(a), ahead: a.ahead, carriedIn: a.carriedIn, phases, phaseMoved: !!phases && (a.ahead < 0 || a.carriedOut > 0 || a.returned > 0 || r2(sum(Object.values(phases)) - netOf(a)) > 0) }; }), plan: (objs(o(p.data.funding).plan) as unknown as Funding['plan']).filter((x) => !mine.some((b) => b.fy === n(x.fy))) };
 }
-export const NOT_FUNDED = 'This project has no budget allocated yet, so nothing new can be bought. Ask for it in Projects › Budget.';
 
 /** Money kept for an idea that will not go on returns to its level. What early work already used stays. */
 export async function releaseHolds(ctx: OrgContext, ideaId: string, test: boolean): Promise<void> {
@@ -534,7 +533,7 @@ export const prjBudgetRoutes = {
                 budget: b && seen.size ? { currency: b.currency, rates: b.rates, closed: b.closed, nodes: Object.fromEntries(open.map((l) => [l.id, b.nodes[l.id] ?? { amount: 0, reserve: 0 }])) } : b ? { currency: b.currency, rates: b.rates, closed: b.closed, nodes: {} } : null,
                 levels: open, level, view, projects: rows, requests: reqRows.sort((x, y) => y.createdAt.localeCompare(x.createdAt)), toFund, finance, rates,
                 can: { manage: test || can(ctx, 'PRJ.budget.manage'), divide: test || can(ctx, 'PRJ.budget.manage') || lead, allocate: test || can(ctx, 'PRJ.budget.manage') || lead, review: test || can(ctx, 'PRJ.budget.manage') || can(ctx, 'PRJ.budget.approve'), portfolio: test || lead || ctx.role === 'org_super_admin', see: seen.size > 0, setup: can(ctx, 'PRJ.setup'), assets: o(ctx.org.data.modules).AST === true && can(ctx, 'AST.view') },
-                open: live.filter((p) => ['active', 'on_hold'].includes(str(p.data.status)) && (inside.has(homeOf(units, str(p.data.nodeId))) || onProject(ctx.uid, p.data))).map((p) => ({ id: p.id, name: str(p.data.name), currency: str(p.data.currency), funded: books.list.some((x) => x.allocs[p.id]), later: b?.allocs[p.id] && fy === thisYear ? sum(b.allocs[p.id].quarters.slice(quarterOf(t, rules.startMonth))) : 0, next: (() => { const x = books.list.find((y) => y.fy === thisYear + 1)?.allocs[p.id]; return x ? Math.max(0, netOf(x)) : 0; })() })),
+                open: live.filter((p) => ['active', 'on_hold'].includes(str(p.data.status)) && (inside.has(homeOf(units, str(p.data.nodeId))) || onProject(ctx.uid, p.data))).map((p) => ({ id: p.id, name: str(p.data.name), currency: str(p.data.currency), funded: books.list.some((x) => x.allocs[p.id]) })),
                 cases: ideas.filter((i) => isTest(i.data) === test && ['case', 'case_technical', 'case_finance', 'approval', 'funding'].includes(str(i.data.status)) && mayFund(i.data)).map((i) => ({ id: i.id, name: str(i.data.title), currency: str(i.data.currency), nodeId: str(i.data.nodeId), early: str(i.data.status) === 'case' && !str(o(i.data.early).ref) })),
             };
         }),

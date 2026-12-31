@@ -110,6 +110,34 @@ seed(r + '/procurement_orders/' + next.id, { ...revised, status: 'pending_approv
 await assert.rejects(() => call('procurement/orders/approve', 'MGR', { id: next.id, acknowledge: true, responsibilityAcknowledged: true, responsibilityVersion: RESPONSIBILITY_VERSION, interest: 'none', approvalOrderId: next.id, approvalLevel: 'L1', approvalRev: 1, approvalStartedAt: get('procurement_orders/' + next.id).approval.startedAt }), /declared an interest/);
 await deleteDoc(r + '/procurement_orders/' + next.id);
 
+// ----- Money of a project: only this approval stops for it, at every level, and test mode does not skip it -----
+{
+    const fy = new Date().getUTCFullYear(), qn = Math.floor(new Date().getUTCMonth() / 3), PRJ = `PRJ_${fy}_000009`, other = 'PO00000009-V1';
+    const money = (released, ahead = 0) => seed(`${r}/prj_budgets/FY${fy}`, { fy, currency: 'KES', startMonth: 1, rates: {}, nodes: { org: { amount: 90000, reserve: 0 } }, allocs: { [PRJ]: { nodeId: 'org', ideaId: '', projectId: PRJ, name: 'P', currency: 'KES', quarters: [0, 1, 2, 3].map((k) => (k === qn ? released : 0)), ahead, carriedIn: 0, carriedOut: 0, returned: 0, refs: [] } }, holds: {} });
+    seed(`${r}/prj_projects/${PRJ}`, { name: 'New hall', status: 'active', phase: 'execution', nodeId: 'CC01', currency: 'KES', manager: { uid: 'ASKER', name: 'ASKER' }, sponsor: { uid: 'MGR', name: 'MGR' }, team: [], wbs: [{ code: '1', name: 'Pumps', budget: 20000 }], budget: { base: 20000, contingency: 0 }, source: { kind: 'ast', id: '' }, version: 1 });
+    const mine = { ...poLine, investment: { kind: 'project', id: PRJ, wbs: '1' } }, two = { amount: 9000, startedAt: ago(1), steps: [step, { ...step, level: 'L2' }] };
+    const { fundsOf, orderMoney } = await import('../../backend/prjFunds.ts'), proj = () => snapshot(`${r}/prj_projects/${PRJ}`);
+    money(8000); order({ lines: [mine], approval: two });
+    await assert.rejects(() => approve('MGR2'), /needs KES 9,000 and 8,000 is usable now\. KES 1,000 is missing/);
+    await assert.rejects(() => routes['POST /api/org/procurement/orders/approve'][0]({ ...ctx('MGR2', { id: PO, acknowledge: true, responsibilityAcknowledged: true, responsibilityVersion: RESPONSIBILITY_VERSION, interest: 'none', ...approvalContext() }), testMode: true, role: 'org_super_admin' }), /is missing/);
+    assert.equal(get('procurement_orders/' + PO).approval.steps[0].status, 'pending');
+    // The money arrives: the same approval goes through, and keeps the figures it was given on.
+    money(9000); await approve('MGR2'); const kept = get('procurement_orders/' + PO).approval.steps[0].funds[0];
+    assert.deepEqual([kept.usable, kept.order, kept.balance, kept.rest, kept.short], [9000, 9000, 0, 11000, 11000]);
+    assert.match(JSON.stringify(get('procurement_orders/' + PO).history), /is short of KES 11,000/);
+    // Another order takes the money between the two levels: the next level stops.
+    seed(r + '/procurement_orders/' + other, { ...get('procurement_orders/' + PO), number: other, status: 'sent', baseTotal: 500, total: 500, lines: [{ ...mine, total: 500 }] });
+    assert.equal((await fundsOf(org, 'KES', proj(), PO)).free, 8500); await assert.rejects(() => approve('BANKER'), /KES 500 is missing/);
+    // A new version of an order replaces the old one, and is not counted twice.
+    seed(r + '/procurement_orders/PO00000009-V2', { ...get('procurement_orders/' + other), status: 'draft' }); assert.equal((await fundsOf(org, 'KES', proj(), PO)).free, 8500);
+    // The story starts at the first amount and says how far the order is above it.
+    seed(r + '/procurement_requirements/' + rq(A), { ...get('procurement_requirements/' + rq(A)), lines: [{ ...line(), budget: 6000 }] });
+    const [x] = await orderMoney(org, 'KES', PO, get('procurement_orders/' + PO)); assert.deepEqual([x.ok, x.missing, x.above, x.scopes[0].requested, x.scopes[0].change.diff, x.scopes[0].change.pct], [false, 500, 1, 6000, 3000, 50]);
+    // An order that is not for a project never asks.
+    order(); assert.deepEqual(await orderMoney(org, 'KES', PO, get('procurement_orders/' + PO)), []);
+    await deleteDoc(r + '/procurement_orders/' + other); await deleteDoc(r + '/procurement_orders/PO00000009-V2'); await deleteDoc(`${r}/prj_projects/${PRJ}`); await deleteDoc(`${r}/prj_budgets/FY${fy}`);
+}
+
 // ----- Receipt -----
 order({ status: 'sent', sentAt: ago(2), approvedAt: ago(2), approval: { amount: 9000, steps: [{ ...step, status: 'approved', by: 'MGR' }] } });
 for (const who of ['BUYER', 'MGR']) await assert.rejects(() => recordDelivery(ctx(who, {}), snapshot(r + '/procurement_orders/' + PO), {}, 'procurement'), /someone else must receive/);

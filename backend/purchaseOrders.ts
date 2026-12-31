@@ -795,7 +795,10 @@ async function runChecks(ctx: OrgContext, po: Obj, id: string) {
     const extra = o(po.budgetApproval);
     const covered = Number(extra.amount) > 0 && baseTotal <= Number(extra.amount) + 0.005;
     const budgetGap = over.length > 0 || unbudgeted.length > 0;
-    if (budgetGap && covered) add('Cost', 'cost.budget', 'Within budget', 'pass', `Budget of ${orgCurrency} ${fmt(Number(extra.amount))} approved for this order (${str(extra.id)}).`);
+    // Missing money of a project is a warning until the approval of the order, which checks the funds of the project itself.
+    const byProject = (l: Obj) => str(o(l.investment).kind) === 'project', gapped = [...over, ...unbudgeted], soft = gapped.length > 0 && gapped.every(byProject);
+    if (soft && !covered) add('Cost', 'cost.budget', 'Within budget', 'warn', `Above the budget of the request, or without one: line ${gapped.map((l) => l.no).join(', ')}. The approver sees what changed, and the order is approved only when the project has the money.`);
+    else if (budgetGap && covered) add('Cost', 'cost.budget', 'Within budget', 'pass', `Budget of ${orgCurrency} ${fmt(Number(extra.amount))} approved for this order (${str(extra.id)}).`);
     else if (unbudgeted.length) add('Cost', 'cost.budget', 'Within budget', 'fail', `Line ${unbudgeted.map((l) => l.no).join(', ')} has no budget. Request budget for this order; it stays blocked until the budget is approved.`);
     else add('Cost', 'cost.budget', 'Within budget', over.length ? 'fail' : 'pass', over.length ? 'Request more budget for this order; it stays blocked until the budget is approved. ' + (over.length ? `Above the item budget (tolerance ${c.matchTolerancePct}%): line ${over.map((l) => l.no).join(', ')}.` : '') : 'Every line is within its budget.');
     const sourcing = resolveAuthority(authority, baseTotal);
@@ -1810,7 +1813,9 @@ export const purchaseOrderRoutes = {
             const mgr = can(ctx, 'PRC.po.manage') && acc.owner;
             const ack = o(d.ack);
             const myOwn = ownedCostCenters(await unitsOf(ctx.orgId), ctx.me);
+            const { orderMoney, projectsIn } = await import('./prjFunds');
             return {
+                projectMoney: priceOk && projectsIn(d).length ? await orderMoney(ctx.orgId, orgCurrency, doc.id, d).catch((e) => { console.error('Project money of the order not read', doc.id, e); return []; }) : [],
                 ...poRow((await withKinds(ctx.orgId, [doc]))[0].data, doc.id, ctx, acc, priceOk),
                 vendorId: str(d.vendorId),
                 vendorEmail: str(d.vendorEmail),
@@ -2344,8 +2349,8 @@ export const purchaseOrderRoutes = {
                 if (str(d.status) !== 'validated' || Number(val.rev) !== (Number(d.rev) || 0)) throw new HttpError(409, 'Validate the order again first. It has changed since it was validated.');
                 if (Number(val.fails) > 0) throw new HttpError(409, 'The order has failed checks.');
                 if (isExpired(d)) throw new HttpError(409, 'A quote behind this order has expired. It cannot be submitted.');
-                // A price above the money of its project milestone waits until money is moved.
-                if (objs(d.lines).some((l) => str(o(l.investment).kind) === 'project')) await (await import('./prjPlan')).needPlanPrice(ctx.orgId, str(ctx.org.data.currencyCode), { ...doc, data: d as Doc['data'] });
+                // Money of a project that is missing is told here. The approval of the order stops for it.
+                const told = objs(d.lines).some((l) => str(o(l.investment).kind) === 'project') ? await (await import('./prjPlan')).needPlanPrice(ctx.orgId, str(ctx.org.data.currencyCode), { ...doc, data: d as Doc['data'] }) : [];
                 // Checked again now: a supplier suspended, a document expired or a quote withdrawn since validation blocks it.
                 const again = await runChecks(ctx, d, doc.id);
                 const recheck = again.checks.filter((c) => c.result === 'fail');
@@ -2377,7 +2382,7 @@ export const purchaseOrderRoutes = {
                         approval: { amount: base, steps: route.steps, authorityVersion: route.authorityVersion, startedAt: at },
                     },
                     event: 'submitted for approval',
-                    note: `${route.steps.map((s) => `${s.level} ${s.positionTitle}`).join(' then ')} to approve ${str(ctx.org.data.currencyCode)} ${fmt(base)}${reason ? `. ${reason}` : ''}`.slice(0, 380),
+                    note: `${route.steps.map((s) => `${s.level} ${s.positionTitle}`).join(' then ')} to approve ${str(ctx.org.data.currencyCode)} ${fmt(base)}${reason ? `. ${reason}` : ''}${told.length ? `. ${told.join('. ')}` : ''}`.slice(0, 380),
                     label: 'Submitted for approval',
                 };
             });
@@ -2423,9 +2428,11 @@ export const purchaseOrderRoutes = {
                 if (chk.testMode) bypass(ctx, 'prc.po.approver_authority');
                 const cur = currentStep(d)!;
                 needCurrentApproval(ctx, d, doc.id, cur);
+                // The one gate for the money of a project: nobody approves an order that its project cannot pay today. Test mode does not skip it.
+                const { needOrderFunds, fundsNote } = await import('./prjFunds'), funds = await needOrderFunds(ctx, doc.id, d);
                 const at = nowIso();
                 const interestDeclaration = { value: 'none' as const, uid: ctx.uid, name: nameOfUser(ctx.me), at, rev: Number(d.rev) || 0 };
-                const list = steps(d).map((s) => (s.level === cur.level ? { ...s, status: 'approved' as const, by: ctx.uid, byName: nameOfUser(ctx.me), at, note, interestDeclaration, responsibility: { version: RESPONSIBILITY_VERSION, acceptedAt: at } } : s));
+                const list = steps(d).map((s) => (s.level === cur.level ? { ...s, status: 'approved' as const, by: ctx.uid, byName: nameOfUser(ctx.me), at, note, interestDeclaration, responsibility: { version: RESPONSIBILITY_VERSION, acceptedAt: at }, ...(funds.length ? { funds } : {}) } : s));
                 const done = list.every((s) => s.status === 'approved');
                 const patch: Obj = { approval: { ...o(d.approval), steps: list } };
                 if (done) {
@@ -2453,7 +2460,7 @@ export const purchaseOrderRoutes = {
                 const budget=done?await preparePoApprovalBudget(ctx,doc.id,d,at):null;
                 if(budget)Object.assign(patch,budget.summary);
                 const reserved = done && !budget && !isTest(d) ? await orderReserve(ctx.orgId, doc.id, { ...d, ...patch }, str(ctx.org.data.currencyCode)) : null;
-                return { patch,atomicWrites:budget?.writes ?? (reserved?.writes.length ? reserved.writes : undefined),event: `approved ${cur.level} (${cur.positionTitle})`, note: `${note ? note + ' · ' : ''}No interest declared · Responsibility notice v${RESPONSIBILITY_VERSION} accepted`.slice(0, 300), label: done ? 'Fully approved' : `Approved level ${cur.level}`, result: { done } };
+                return { patch,atomicWrites:budget?.writes ?? (reserved?.writes.length ? reserved.writes : undefined),event: `approved ${cur.level} (${cur.positionTitle})`, note: `${note ? note + ' · ' : ''}No interest declared · Responsibility notice v${RESPONSIBILITY_VERSION} accepted${fundsNote(funds) ? `. ${fundsNote(funds)}` : ''}`.slice(0, 380), label: done ? 'Fully approved' : `Approved level ${cur.level}`, result: { done } };
             });
             if (result.done === true) {
                 // The commitment and the contract of a managed project follow the approved order by themselves.

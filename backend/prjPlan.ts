@@ -131,17 +131,17 @@ export interface Room { milestone: string; phase: string; money: number; used: n
 export const roomsOf = (plan: Plan, used: Record<string, number>): Room[] => plan.costs.flatMap((c) => c.parts.map((q) => { const u = used[`${c.id}|${q.phase}`] ?? 0; return { milestone: c.id, phase: q.phase, money: q.amount, used: u, left: r2(q.amount - u) }; }));
 export interface Ask { wbs: string; phase: string; amount: number; lines: Obj[]; name: string }
 /** Refuses a purchase that the plan does not carry: not approved, no person responsible, no purchase line, no money in the milestone or the year. */
-export async function needPlan(orgId: string, currency: string, proj: Doc, asks: Ask[], except: { requirement?: string; order?: string } = {}, priceOnly = false): Promise<void> {
-    const p = proj.data; if (isTest(p)) return;
-    if (!isObj(p.plan)) { if (p.planNeeded === true && !priceOnly) throw new HttpError(409, 'The phases, scopes and money of this project are not approved yet. Complete them in Phase plan first.'); return; }
-    const plan = readPlan(p.plan), used = usedMoney(await purchases(orgId, currency, (id) => id === proj.id), homeOf(plan), except), { rules } = await budgetRules(orgId), money = await fundingOf(orgId, proj), scopes = priceOnly ? null : await scopeDocs(orgId, proj.id), out: string[] = [], sums = new Map<string, number>(), phases = new Map<string, number>();
+export async function needPlan(orgId: string, currency: string, proj: Doc, asks: Ask[], except: { requirement?: string; order?: string } = {}, priceOnly = false): Promise<string[]> {
+    const p = proj.data; if (isTest(p)) return [];
+    if (!isObj(p.plan)) { if (p.planNeeded === true && !priceOnly) throw new HttpError(409, 'The phases, scopes and money of this project are not approved yet. Complete them in Phase plan first.'); return []; }
+    const plan = readPlan(p.plan), used = usedMoney(await purchases(orgId, currency, (id) => id === proj.id), homeOf(plan), except), { rules } = await budgetRules(orgId), money = await fundingOf(orgId, proj), scopes = priceOnly ? null : await scopeDocs(orgId, proj.id), out: string[] = [], told: string[] = [], sums = new Map<string, number>(), phases = new Map<string, number>();
     for (const a of asks) {
         const c = costBy(plan, a.wbs), f = plan.phases.find((x) => x.id === a.phase) ?? plan.phases.find((x) => x.id === c?.parts[0]?.phase), q = c && f ? partOf(c, f.id) : undefined;
         if (!c || !f || !q) { if (!priceOnly) out.push(`${a.name}: choose a phase and one of its scope milestones`); continue; }
         const k = `${c.id}|${f.id}`, before = sums.get(k) ?? 0; sums.set(k, r2(before + a.amount)); phases.set(f.id, r2((phases.get(f.id) ?? 0) + a.amount));
         const left = r2(q.amount - (used[k] ?? 0) - before);
         // A percentage of a line can differ by a cent from the plan.
-        if (a.amount > left + 0.05) out.push(`${a.name} needs ${fmt(a.amount)} and ${c.name} has ${fmt(Math.max(0, left))} left in ${f.name}. Move money in Phase plan first`);
+        if (a.amount > left + 0.05) told.push(`${a.name} needs ${fmt(a.amount)} and ${c.name} has ${fmt(Math.max(0, left))} left in ${f.name}. Move money in Phase plan`);
         if (priceOnly) continue;
         if (f.status === 'closed') out.push(`${f.name} is closed`);
         if (!accepted(f)) out.push(`${f.owner?.name || 'The person responsible'} has not accepted ${f.name} yet`);
@@ -150,16 +150,19 @@ export async function needPlan(orgId: string, currency: string, proj: Doc, asks:
     // Money of a later year is spent now only when it is there and no other phase of this year needs it.
     if (!priceOnly) {
         const now = yearOf(day(), rules.startMonth), usedIn = (id: string) => r2(plan.costs.reduce((s, c) => s + (used[`${c.id}|${id}`] ?? 0), 0)), thisYear = (f: Phase) => r2(Object.entries(yearsOf(plan, f, rules.startMonth)).reduce((s, [y, v]) => s + (Number(y) <= now ? v : 0), 0));
-        for (const [id, ask] of phases) { const f = plan.phases.find((x) => x.id === id)!, want = r2(usedIn(id) + ask); if (want <= thisYear(f) + 0.005) continue; const others = r2(plan.phases.filter((x) => x.id !== id).reduce((s, x) => s + Math.max(usedIn(x.id), x.status === 'closed' ? 0 : thisYear(x)), 0)), open = r2(Math.max(0, money.released - others)); if (want > open + 0.005) out.push(`${f.name} needs ${fmt(want)} and ${fmt(open)} is open for it now. The rest belongs to ${Object.keys(yearsOf(plan, f, rules.startMonth)).filter((y) => Number(y) > now).map((y) => yearLabel(Number(y), rules.startMonth)).join(', ') || 'a later year'}. Ask for the budget of that year or an early release in Projects › Budget`); }
+        for (const [id, ask] of phases) { const f = plan.phases.find((x) => x.id === id)!, want = r2(usedIn(id) + ask); if (want <= thisYear(f) + 0.005) continue; const others = r2(plan.phases.filter((x) => x.id !== id).reduce((s, x) => s + Math.max(usedIn(x.id), x.status === 'closed' ? 0 : thisYear(x)), 0)), open = r2(Math.max(0, money.released - others)); if (want > open + 0.005) told.push(`${f.name} needs ${fmt(want)} and ${fmt(open)} is open for it now. The rest belongs to ${Object.keys(yearsOf(plan, f, rules.startMonth)).filter((y) => Number(y) > now).map((y) => yearLabel(Number(y), rules.startMonth)).join(', ') || 'a later year'}. Ask for the budget of that year or an early release in Projects › Budget`); }
     }
     if (out.length) throw new HttpError(409, `${Array.from(new Set(out)).join('. ')}.`);
+    return Array.from(new Set(told));
 }
-/** The same money check for the price of an order, before it goes for approval. */
-export async function needPlanPrice(orgId: string, currency: string, order: Doc): Promise<void> {
+/** The same money check for the price of an order. It tells; the approval of the order decides on the money (prjFunds.ts). */
+export async function needPlanPrice(orgId: string, currency: string, order: Doc): Promise<string[]> {
+    const told: string[] = [];
     const all = objs(order.data.lines), goods = all.reduce((s, l) => s + (Number(l.total) || 0), 0) || 1, rate = (Number(order.data.baseTotal) || 0) / goods, by = new Map<string, Map<string, Ask>>();
-    if (isTest(order.data)) return;
+    if (isTest(order.data)) return told;
     for (const l of all) { const inv = o(l.investment); if (str(inv.kind) !== 'project') continue; const m = by.get(str(inv.id)) ?? new Map<string, Ask>(); for (const q of byPhase([inv], () => (Number(l.total) || 0) * rate)) { const k = `${q.wbs}|${q.phase}`, a = m.get(k) ?? { wbs: q.wbs, phase: q.phase, amount: 0, lines: [], name: 'This order' }; a.amount = r2(a.amount + q.amount); m.set(k, a); } by.set(str(inv.id), m); }
-    for (const [id, m] of by) { const proj = await getDoc(`${root(orgId)}/prj_projects/${id}`); if (proj) await needPlan(orgId, currency, proj, [...m.values()], { order: order.id }, true); }
+    for (const [id, m] of by) { const proj = await getDoc(`${root(orgId)}/prj_projects/${id}`); if (proj) told.push(...(await needPlan(orgId, currency, proj, [...m.values()], { order: order.id }, true))); }
+    return told;
 }
 
 // ----- Payment by milestone -----

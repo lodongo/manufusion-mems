@@ -22,6 +22,7 @@ import type { Charge } from '../shared/procurementCharges';
 import RichTable, { type Column } from '../components/RichTable';
 import { ConsolidationView, SpecOrderForm, TraceBreakdown, WindowSetting } from './PoConsolidation';
 import { restoredTableTab } from '../lib/tableTabs';
+import OrderMoney, { type OrderMoneyView } from './prj/OrderMoney';
 import { Badge, Button, Spinner, Toggle, useLoad } from '../admin/kit';
 import { fmtDate } from '../admin/format';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
@@ -220,6 +221,7 @@ interface Step {
     interestDeclaration?: { value: 'none'; uid: string; name: string; at: string; rev: number };
 }
 interface PoFull extends Omit<PoRow, never> {
+    projectMoney: OrderMoneyView[];
     vendorId: string;
     vendorEmail: string;
     paymentTermsLabel: string;
@@ -1247,6 +1249,7 @@ function OrderDetail({ id }: { id: string }) {
                 message: (
                     <div className='space-y-2'>
                         <p>{`${money(po.total, po.currency)} (${money(po.baseTotal, po.orgCurrency)}) from ${po.vendorName}, at level ${po.waitingFor}.`}</p>
+                        {heavy.length > 0 && <div role='alert' className='rounded-xl border-2 border-danger bg-danger/10 p-3 text-sm font-semibold text-ink'>{heavy.map((t) => <p key={t}>{t}</p>)}</div>}
                         <PostingCheck lines={po.lines} keyOf={poKey} />
                         <div role='note' className='rounded-xl border-2 border-amber-500 bg-amber-500/10 p-3 text-sm'>
                             <p className='font-semibold'>Notice of responsibility</p>
@@ -1255,7 +1258,7 @@ function OrderDetail({ id }: { id: string }) {
                     </div>
                 ),
                 confirmLabel: 'Approve',
-                acknowledge: `I have reviewed the lines, the validation results and the amount. ${RESPONSIBILITY_ACKNOWLEDGEMENT}`,
+                acknowledge: `I have reviewed the lines, the validation results and the amount.${heavy.length ? ' I saw the money warnings.' : ''} ${RESPONSIBILITY_ACKNOWLEDGEMENT}`,
             },
             async () => call('approve', { acknowledge: true, responsibilityAcknowledged: true, responsibilityVersion: RESPONSIBILITY_VERSION, interest: 'none', ...approvalContext }, 'Your approval and declaration are recorded.')
         );
@@ -1282,6 +1285,7 @@ function OrderDetail({ id }: { id: string }) {
             setNotes(null);
         });
 
+    const noFunds = po.projectMoney.some((x) => !x.ok), heavy = po.projectMoney.flatMap((x) => [...(x.short > 0.005 ? [`The rest of ${x.funds.name} is short of ${money(x.short, x.funds.currency)}.`] : []), ...x.scopes.filter((s) => s.change.diff > 0.005 && s.first > 0).map((s) => `${s.name} is ${money(s.change.diff, x.funds.currency)}${s.change.pct !== null ? ` (${s.change.pct}%)` : ''} above its first ask.`)]);
     const primary = c.validate ? (
         <Button busy={busy} onClick={() => void validate()}>
             {busy ? 'Checking…' : 'Check and submit'}
@@ -1289,7 +1293,7 @@ function OrderDetail({ id }: { id: string }) {
     ) : c.confirm ? (
         <Button onClick={confirmOrder}>Confirm</Button>
     ) : c.approve ? (
-        <Button onClick={() => setInterestOpen(true)}>Approve</Button>
+        <Button disabled={noFunds} onClick={() => setInterestOpen(true)}>Approve</Button>
     ) : undefined;
     const secondaryConfirm = c.validate && c.confirm ? (
         <Button disabled={busy} onClick={confirmOrder}>Confirm</Button>
@@ -1388,6 +1392,7 @@ function OrderDetail({ id }: { id: string }) {
             {!c.approve && po.approveWhy && <p className='text-xs text-muted'>{po.approveWhy}</p>}
 
             {buyType && <ChangeBuyType orderId={po.id} current={po.buy.typeCode} onClose={() => setBuyType(false)} onDone={(m) => { setBuyType(false); done(m); }} />}
+            {(tab === 'overview' || tab === 'approval') && po.projectMoney.length > 0 && <OrderMoney list={po.projectMoney} waits={['draft', 'validated', 'pending_approval'].includes(po.status)} />}
             {tab === 'overview' && (
                 <>
                     {po.pricesEnd && <PriceValidity key={po.updatedAt} orderId={po.id} onDone={done} />}

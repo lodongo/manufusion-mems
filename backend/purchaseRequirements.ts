@@ -162,22 +162,17 @@ async function startHere(ctx: OrgContext, d: Obj, lines: Obj[]): Promise<void> {
     const starts = await startsOf(ctx.orgId);
     for (const l of lines) await needDirect(ctx.orgId, ctx.org.data.modules, str(l.type), { code: str(l.categoryCode), name: str(l.categoryName) || str(l.categoryCode) }, [{ code: str(l.subcategoryCode), name: str(l.subcategoryName) }], starts);
 }
-/** Purchases for a project stay within its approved budget, checked when they are submitted and again when they are approved. */
-async function needProjectRoom(ctx: OrgContext, id: string, d: Obj, lines: Obj[]): Promise<void> {
+/** What a purchase of a project needs of its money. The rules of the plan are checked; missing money is told, and only the order stops for it. */
+async function needProjectRoom(ctx: OrgContext, id: string, d: Obj, lines: Obj[]): Promise<string> {
     const inv = object(d.investment);
-    if (str(inv.kind) !== 'project' || str(d.approvalMode) === 'investment' || isTest(d)) return;
+    if (str(inv.kind) !== 'project' || str(d.approvalMode) === 'investment' || isTest(d)) return '';
     const none = lines.filter((l) => !((numOf(l.budget) ?? 0) > 0));
     if (none.length) throw new HttpError(400, `Enter the budget of item ${none.map((l) => Number(l.no)).join(', ')}. It counts against project ${str(inv.id)}.`);
-    const { projectRooms } = await import('./prj'), rooms = await projectRooms(ctx.orgId, str(inv.id), id), room = rooms ? rooms.working : null, ask = lines.reduce((s, l) => s + (numOf(l.budget) ?? 0), 0);
-    if (room === null) throw new HttpError(409, `Project ${str(inv.id)} is not active, so nothing can be bought for it now.`);
-    if (ask > room + 0.005) throw new HttpError(409, `This asks for ${ask.toLocaleString('en-US')} and project ${str(inv.id)} has ${room.toLocaleString('en-US')} left. Raise a change request on the project first.`);
-    if (!rooms!.hasBudget) throw new HttpError(409, (await import('./prjBudget')).NOT_FUNDED);
-    const proj = await getDoc(`organizations/${ctx.orgId}/prj_projects/${str(inv.id)}`);
-    if (proj) {
-        const { byPhase } = await import('../src/shared/projectIdeas'), asks = byPhase(lines.map((l) => ({ ...l, ...object(l.investment) })), (l) => numOf((l as Obj).budget) ?? 0, { wbs: str(inv.wbs), phase: str(inv.phase) });
-        await (await import('./prjPlan')).needPlan(ctx.orgId, str(proj.data.currency), proj, asks.map((q) => ({ ...q, name: str(d.title) || 'This requirement' })), { requirement: id });
-    }
-    if (ask > rooms!.funded + 0.005) throw new HttpError(409, `This asks for ${ask.toLocaleString('en-US')} and ${rooms!.funded.toLocaleString('en-US')} of the yearly budget is released to project ${str(inv.id)} now. Ask for an early release in Projects › Budget.`);
+    const proj = await getDoc(`organizations/${ctx.orgId}/prj_projects/${str(inv.id)}`), ask = lines.reduce((s, l) => s + (numOf(l.budget) ?? 0), 0);
+    if (!proj || str(proj.data.status) !== 'active') throw new HttpError(409, `Project ${str(inv.id)} is not active, so nothing can be bought for it now.`);
+    const { byPhase } = await import('../src/shared/projectIdeas'), asks = byPhase(lines.map((l) => ({ ...l, ...object(l.investment) })), (l) => numOf((l as Obj).budget) ?? 0, { wbs: str(inv.wbs), phase: str(inv.phase) });
+    const plan = await (await import('./prjPlan')).needPlan(ctx.orgId, str(proj.data.currency), proj, asks.map((q) => ({ ...q, name: str(d.title) || 'This requirement' })), { requirement: id }), short = await (await import('./prjFunds')).fundsWarning(ctx.orgId, str(ctx.org.data.currencyCode), proj, ask);
+    return [short, ...plan].filter(Boolean).join(' ').slice(0, 900);
 }
 
 // ----- Access -----
@@ -1437,9 +1432,9 @@ export const purchaseRequirementRoutes = {
                 if (ctx.body.postingVerified !== true) throw new HttpError(400, 'Verify the cost center and GL account of every item before submitting.');
                 const verify = verificationProblems(lines.map((l) => ({ key: String(Number(l.no)), costCenterId: str(l.costCenterId), glCode: str(l.glCode) })), ctx.body.posting);
                 if (verify.length) throw new HttpError(409, verify.join(' '));
-                await needProjectRoom(ctx, id, d, lines);
+                const fundsWarning = await needProjectRoom(ctx, id, d, lines);
                 const at = nowIso();
-                const routing = { lines, requesterPosition: approver.position, approverPosition: approver.managerPosition, approverTitle: approver.managerTitle, submittedAt: at, policyVersion: policy.version,
+                const routing = { lines, fundsWarning, requesterPosition: approver.position, approverPosition: approver.managerPosition, approverTitle: approver.managerTitle, submittedAt: at, policyVersion: policy.version,
                     postingVerification: { at, by: ctx.uid, lines: lines.map((l) => ({ no: Number(l.no), costCenterId: str(l.costCenterId), costCenterCode: str(l.costCenterCode), glCode: str(l.glCode) })) } };
                 const event = str(d.status) === 'draft' ? 'submitted' : 'resubmitted';
                 if (!requirementNeedsApproval(policy.requirementApproval, lines.map((l) => numOf(l.budget)))) {
@@ -1511,6 +1506,7 @@ export const purchaseRequirementRoutes = {
                 attachments: objs(d.attachments).map((a) => ({ id: str(a.id), name: str(a.name), type: str(a.type), lineNo: a.lineNo ?? null, size: Number(a.size) || 0, uploadedAt: str(a.uploadedAt), uploadedBy: str(a.uploadedBy) })),
                 history: [...history(d).map((h) => ({ at: str(h.at), byName: str(h.byName), action: str(h.action), note: str(h.note), from: str(h.from), to: str(h.to) })), ...now.orders.map((p) => ({ at: p.at, byName: p.byName || 'MEMS', action: `converted to order ${p.id}`, note: '', from: 'acknowledged', to: 'converted' }))].sort((a, b) => a.at.localeCompare(b.at)),
                 approverTitle: str(d.approverTitle),
+                fundsWarning: ['pending_approval', 'approved', 'acknowledged'].includes(str(d.status)) ? str(d.fundsWarning) : '',
                 returnReason: str(d.status) === 'returned_user' ? str(d.returnReason) : '',
                 maintenance: await maintenanceSourceOut(ctx.orgId, d),
                 trail: trailOf(all, id),
@@ -1546,8 +1542,8 @@ export const purchaseRequirementRoutes = {
             transition(ctx, ctx.body, 'approved', async (d, id) => {
                 if (str(d.status) !== 'pending_approval') throw new HttpError(409, 'This requirement is not waiting for approval.');
                 if (!isManagerStrict(ctx, d) && !bypass(ctx, 'prc.requirement.manager_approval')) throw new HttpError(403, 'Only the immediate manager of the requester can approve this requirement.');
-                await needProjectRoom(ctx, id, d, objs(d.lines));
-                return { patch: { status: 'approved', approvalMode: 'approve', approvedBy: ctx.uid, approvedAt: nowIso() }, note: '', label: 'Approved by the immediate manager' };
+                const fundsWarning = await needProjectRoom(ctx, id, d, objs(d.lines));
+                return { patch: { status: 'approved', approvalMode: 'approve', approvedBy: ctx.uid, approvedAt: nowIso(), fundsWarning }, note: fundsWarning.slice(0, 380), label: 'Approved by the immediate manager' };
             })
         ),
     ],

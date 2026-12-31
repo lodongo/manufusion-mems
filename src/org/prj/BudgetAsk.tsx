@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronRight, Plus, X } from 'lucide-react';
 import { callBackend } from '../../lib/backend';
 import { navigate } from '../../lib/route';
@@ -13,6 +13,7 @@ import { roughOf, type NeedRow, type ProposalRow } from '../../shared/projectIte
 import { CurrencySelect, Needs, Proposals, useLists } from './Items';
 import { NewFiles, RequestFiles, type Kept } from './Files';
 import { EARLY, KINDS, REF, ROOT, STEP_LABEL, YEAR_END, under, yearLabel, type CloseRow, type Kind } from '../../shared/projectBudget';
+import { SOURCES, type Funds, type SourceKey } from '../../shared/projectFunds';
 import type { Ref } from './Ideas';
 import { BUDGET, KIND_ICON, budgetCall, type Home } from './Budget';
 import BudgetAllocation from './BudgetAllocation';
@@ -46,7 +47,7 @@ function Form({ h, kind, about, again, onYear }: { onYear: (fy: number) => void;
     const send = async () => { setTried(true); if (gaps.length) return; setBusy(true); setProblem(''); try { const x = await budgetCall<{ id: string }>('request', { id: again?.id ?? '', kind, fy: again?.fy ?? h.fy, data: made.data, why, files: files.map((f) => f.id), confirm: true, test: h.test }); navigate(`${BUDGET}/${x.id}`); } catch (e) { setProblem(messageOf(e)); setBusy(false); } };
     const Body = { total: Total, division: Division, allocation: BudgetAllocation, review: BudgetAllocation, shift: Shift, early: Early, unbudgeted: Unbudgeted, acquisition: Acquisition, disposal: Disposal, close: Close }[kind];
     return (
-        <Screen title={KINDS[kind].label} eyebrow={again?.id} subtitle={h.label} onBack={() => navigate(`${BUDGET}/${again?.id ?? 'ask'}`)} actions={<Button busy={busy} onClick={() => void send()}>Send</Button>}>
+        <Screen title={KINDS[kind].label} eyebrow={again?.id} subtitle={kind === 'early' ? h.years.find((y) => y.fy === h.thisYear)?.label ?? h.label : h.label} onBack={() => navigate(`${BUDGET}/${again?.id ?? 'ask'}`)} actions={<Button busy={busy} onClick={() => void send()}>Send</Button>}>
             {h.testMode && <Alert tone='info'>{(again?.test ?? h.test) ? 'Test budget: you can complete the approval steps yourself.' : 'Real budget: the usual approval rules apply.'}</Alert>}
             {problem && <Alert tone='error'>{problem}</Alert>}
             {tried && gaps.length > 0 && <Alert tone='warn'><ul className='list-disc pl-4'>{gaps.map((g) => <li key={g}>{g}</li>)}</ul></Alert>}
@@ -122,15 +123,38 @@ function Shift({ h, data, onChange }: Part) {
     return <>{pick('From', f.from, (from) => put({ from }))}{pick('To', f.to, (to) => put({ to }))}<Section title='Amount'><Field label={`Amount (${cur}) *`} inputMode='decimal' value={f.amount} onChange={(e) => put({ amount: digits(e.target.value) })} hint={can !== undefined ? `Free to give: ${money(r2(can), cur)}` : undefined} /></Section></>;
 }
 
+interface Live extends Funds { now: number; all: number; sources: Array<{ key: SourceKey; amount: number; room: number }>; asked: Array<{ id: string; kind: string; title: string; amount: number }> }
+/** Early money of a project, always from its records of this moment: what is usable, what waits for money, and where the rest can come from. */
 function Early({ h, about, data, onChange }: Part) {
-    const mode0 = (String(data.mode ?? '') || (about.startsWith('IDEA') ? 'work' : 'quarter')) as keyof typeof EARLY;
-    const [f, put] = useForm({ mode: mode0, id: String(data.id ?? about), amount: data.amount ? String(data.amount) : '', lines: [blankLine('asset')] as PlanLine[] }, onChange, (x) => ({ data: x.mode === 'work' ? { mode: x.mode, id: x.id, lines: linesOut(x.lines) } : { mode: x.mode, id: x.id, amount: num(x.amount) }, gaps: [x.id ? '' : 'Choose the project.', x.mode === 'work' ? (x.lines.length && !x.lines.some((l) => lineGaps(l).length) ? '' : 'Complete what is bought early.') : num(x.amount) > 0 ? '' : 'Enter the amount.'].filter(Boolean) }));
-    const work = f.mode === 'work', p = h.open.find((x) => x.id === f.id), c = h.cases.find((x) => x.id === f.id), room = p ? (f.mode === 'year' ? p.next : p.later) : undefined, cases = h.cases.filter((x) => x.early);
+    const mode0 = (String(data.mode ?? '') || (about.startsWith('IDEA') ? 'work' : 'quarter')) as keyof typeof EARLY, [live, setLive] = useState<Live | null>(null), [error, setError] = useState(''), touched = useRef(!!data.amount || !!data.mode);
+    const room = (m: keyof typeof EARLY) => (live ? (m === 'year' ? live.nextYear : live.later) : 0);
+    const out = (x: { mode: keyof typeof EARLY; id: string; amount: string; lines: PlanLine[] }): Made => ({ data: x.mode === 'work' ? { mode: x.mode, id: x.id, lines: linesOut(x.lines) } : { mode: x.mode, id: x.id, amount: num(x.amount) }, gaps: [x.id ? '' : 'Choose the project.', x.mode === 'work' ? (x.lines.length && !x.lines.some((l) => lineGaps(l).length) ? '' : 'Complete what is bought early.') : num(x.amount) > 0 ? '' : 'Enter the amount.', x.mode !== 'work' && live && live.project === x.id && num(x.amount) > room(x.mode) + 0.005 ? `${EARLY[x.mode]} holds ${money(room(x.mode), live.currency)}.` : ''].filter(Boolean) });
+    const [f, put] = useForm({ mode: mode0, id: String(data.id ?? about), amount: data.amount ? String(data.amount) : '', lines: [blankLine('asset')] as PlanLine[] }, onChange, out);
+    const work = f.mode === 'work', p = h.open.find((x) => x.id === f.id), c = h.cases.find((x) => x.id === f.id), cases = h.cases.filter((x) => x.early), id = work ? '' : f.id;
+    useEffect(() => {
+        if (!id) { setLive(null); return; } let on = true;
+        const read = () => budgetCall<Live>('funds', { id }).then((x) => { if (on) { setLive(x); setError(''); } }).catch((e) => on && setError(messageOf(e))); void read();
+        const again = () => document.visibilityState === 'visible' && void read(), t = setInterval(again, 20_000); document.addEventListener('visibilitychange', again);
+        return () => { on = false; clearInterval(t); document.removeEventListener('visibilitychange', again); };
+    }, [id]);
+    // The suggestion follows the records until the person types an own amount.
+    useEffect(() => { if (!live || live.project !== f.id || work) return; const s = live.sources.find((x) => x.key === 'quarter' || x.key === 'year'); if (touched.current) put({}); else if (s) put({ mode: s.key as 'quarter' | 'year', amount: String(s.amount) }); else put({ amount: '' }); }, [live]);
+    const early = !!live && live.later + live.nextYear > 0.005, want = live ? live.now || live.all : 0, others = live?.sources.filter((s) => SOURCES[s.key].ask !== 'early') ?? [], set = (amount: number) => { touched.current = true; put({ amount: String(amount) }); };
     return <>
-        <Section title='Which money is needed early?'><div role='radiogroup' aria-label='Which money' className='space-y-2'>{(Object.keys(EARLY) as Array<keyof typeof EARLY>).map((k) => <button key={k} type='button' role='radio' aria-checked={f.mode === k} onClick={() => put({ mode: k, id: (k === 'work') === work ? f.id : '' })} className={`flex min-h-12 w-full items-center rounded-xl border px-3 text-left text-sm ${f.mode === k ? 'border-brand bg-brand/10 font-semibold text-ink' : 'border-line text-soft'}`}>{EARLY[k]}</button>)}</div>
-            <SelectField label={work ? 'Which idea? *' : 'Which project? *'} value={f.id} onChange={(e) => put({ id: e.target.value })}><option value=''>Choose</option>{(work ? cases : h.open.filter((x) => x.funded)).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</SelectField>
+        <Section title='Which money is needed early?'>
+            <SelectField label={work ? 'Which idea? *' : 'Which project? *'} value={f.id} onChange={(e) => { touched.current = false; put({ id: e.target.value, amount: '' }); }}><option value=''>Choose</option>{(work ? cases : h.open.filter((x) => x.funded)).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</SelectField>
+            <div role='radiogroup' aria-label='Which money' className='space-y-2'>{(Object.keys(EARLY) as Array<keyof typeof EARLY>).map((k) => { const none = k !== 'work' && !!live && room(k) <= 0.005; return <button key={k} type='button' role='radio' aria-checked={f.mode === k} disabled={none} onClick={() => { const s = live?.sources.find((x) => x.key === k); touched.current = !!live; put({ mode: k, id: (k === 'work') === work ? f.id : '', amount: s ? String(s.amount) : live && k !== 'work' ? String(Math.min(want, room(k)) || '') : '' }); }} className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border px-3 text-left text-sm disabled:opacity-60 ${f.mode === k && !none ? 'border-brand bg-brand/10 font-semibold text-ink' : 'border-line text-soft'}`}><span>{EARLY[k]}</span>{k !== 'work' && live && <span className='shrink-0 tabular-nums'>{none ? 'Nothing' : money(room(k), live.currency)}</span>}</button>; })}</div>
             {work && !cases.length && <p className='text-sm text-soft'>Early work is asked for while the business case is written.</p>}
-            {!work && <Field label={`Amount${p ? ` (${p.currency})` : ''} *`} inputMode='decimal' value={f.amount} hint={room !== undefined ? `Up to ${money(room, p!.currency)}` : undefined} onChange={(e) => put({ amount: digits(e.target.value) })} />}</Section>
+            {!work && early && <><Field label={`Amount${p ? ` (${p.currency})` : ''} *`} inputMode='decimal' value={f.amount} hint={live ? `Up to ${money(room(f.mode), live.currency)}` : undefined} onChange={(e) => { touched.current = true; put({ amount: digits(e.target.value) }); }} />
+                {live && <div className='flex flex-wrap gap-2'>{([['Missing now', live.now], ['For the whole project', live.all]] as Array<[string, number]>).filter(([, v], i, l) => v > 0 && !(i > 0 && l[0][1] >= room(f.mode))).map(([l, v]) => { const x = Math.min(v, room(f.mode)); return <button key={l} type='button' onClick={() => set(x)} className='min-h-11 rounded-full border border-line px-3 text-sm text-ink'>{x < v ? 'All of it' : l}: <b className='tabular-nums'>{money(x, live.currency)}</b></button>; })}</div>}</>}</Section>
+        {error && <Alert tone='error'>{error}</Alert>}{id && !live && !error && <Spinner />}
+        {live && !work && <Section title='The money now'>
+            {live.asked.map((a) => <Alert key={a.id} tone='info'>{a.id} waits already{a.amount ? `, ${money(a.amount, live.currency)}` : ''}. <button type='button' className='min-h-11 font-semibold text-brand' onClick={() => navigate(`${BUDGET}/${a.id}`)}>Open it</button></Alert>)}
+            <Facts rows={[['Released', money(live.released, live.currency)], ['On orders and contracts', money(live.committed, live.currency)], ['Usable now', money(live.free, live.currency)], [`Purchases on the way (${live.waiting.length})`, money(live.coming, live.currency)], ['Missing for them', money(live.now, live.currency)], ['Still to buy in the whole project', money(live.rest, live.currency)]]} />
+            {live.waiting.length > 0 && <details><summary className='min-h-11 cursor-pointer py-2 text-sm font-semibold text-brand'>What waits for money</summary><ul className='max-h-60 divide-y divide-line overflow-y-auto'>{live.waiting.map((w) => <li key={w.ref + w.title} className='flex justify-between gap-3 py-2 text-sm'><span className='min-w-0 text-ink'>{w.title}<span className='block text-xs text-muted'>{w.ref}</span></span><span className='shrink-0 tabular-nums'>{money(w.amount, live.currency)}</span></li>)}</ul></details>}
+            {want <= 0.005 && <Alert tone='success'>The usable money covers everything that is still to buy.</Alert>}
+            {want > 0.005 && others.length > 0 && <div className='space-y-2 rounded-xl border border-amber-500 bg-amber-500/10 p-3'><p className='text-sm font-semibold text-ink'>{early ? 'Early release does not cover all of it. Ask for the rest here:' : 'There is no later money of this project to release. Ask for it here:'}</p>{others.map((s) => <div key={s.key} className='flex items-center justify-between gap-2 text-sm text-ink'><span>{SOURCES[s.key].label}<b className='block tabular-nums'>{money(s.amount, live.currency)}</b></span><Button variant='secondary' onClick={() => navigate(`${BUDGET}/ask-${SOURCES[s.key].ask}-${live.project}`)}>Ask</Button></div>)}</div>}
+        </Section>}
         {work && c && <ItemsPlanner nodeId={c.nodeId} lines={f.lines} onChange={(lines) => put({ lines })} kinds={['asset', 'material', 'service']} />}
     </>;
 }

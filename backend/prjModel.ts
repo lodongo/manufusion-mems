@@ -365,7 +365,8 @@ export function gateChecks(p: Obj, all: Entry[], lists: PrjLists, today: string)
     const q = qualityStats(all);
     const c: GateCheck[] = [];
     const method = asMethod(p.method), size = s(p.size) || 'large', buys = p.assets === true || p.released === true || p.buys === true || method === 'phases';
-    const add = (code: string, label: string, ok: boolean) => c.push({ code, label, ok, required: needed(code, phase, size, method, buys) });
+    const add = (code: string, label: string, ok: boolean) => c.push({ code, label, ok, // Money is told here. Only the approval of a purchase order stops for it.
+        required: code !== 'funded' && needed(code, phase, size, method, buys) });
     if (phase === 'initiation') {
         if (p.funded !== undefined) add('funded', 'Budget allocated in the yearly project budget', p.funded === true);
         add('charter', 'Charter complete: objectives, scope, success criteria', s(ch.objectives).length >= 20 && s(ch.scope).length >= 20 && s(ch.successCriteria).length >= 10);

@@ -963,6 +963,25 @@ const prjMilestoneMoney: Adapter = {
         return l.map((k) => { const i = plan.items.find((y) => y.id === k.scope), worth = plan.costs.find((c) => c.mark === k.id)?.total ?? 0; return { ...onPlan(id)(`money|${k.id}@${k.done!.at}`, `Accept the work and release its money: ${k.name}`, only(env, payTurn(d, plan, k, logs).uid), { details: [{ label: 'Project', value: `${id} ${str(d.name)}` }, { label: 'Scope', value: i?.name ?? '' }, { label: 'Value', value: `${str(d.currency)} ${worth.toLocaleString('en-US')}` }] }), title: `${i ? `${i.name}, ` : ''}${str(d.name)}`, args: { phase: k.phase, item: k.id }, money: true, project: id }; });
     },
 };
+/** An order that waits because its project has no money for it: the project manager asks for the money. Closes by itself when the money is there. */
+const prjOrderFunds: Adapter = {
+    key: 'prj.order_funds', module: 'Projects', label: 'Money for an order', link: 'prj_budget', linkLabel: 'Projects › Budget',
+    collection: (org) => `${root(org)}/procurement_orders`, statuses: ['pending_approval'],
+    live: (d) => str(d.status) === 'pending_approval' && Array.isArray(d.lines) && d.lines.some((l) => isObj(l) && isObj(l.investment) && str(l.investment.kind) === 'project'),
+    routes: /^org\.(procurement\.orders|prj\.(budget|plan|rfp|action))/,
+    ref: (id, d) => str(d.number) || id, title: (id, d) => `Money for order ${str(d.number) || id}`,
+    by: lastBy,
+    async stage(env, id, d) { return (await this.stages!(env, id, d))[0] ?? null; },
+    async stages(env, id, d) {
+        const { orderMoney } = await import('./prjFunds'), { SOURCES } = await import('../src/shared/projectFunds'), out: Stage[] = [], f = (x: number) => x.toLocaleString('en-US', { maximumFractionDigits: 2 });
+        for (const x of await orderMoney(env.orgId, str(env.org.data.currencyCode), id, d, false)) {
+            if (x.ok) continue;
+            const p = await getDoc(`${root(env.orgId)}/prj_projects/${x.funds.project}`), manager = isObj(p?.data.manager) ? str(p.data.manager.uid) : '', cur = x.funds.currency;
+            out.push({ ...stage(`funds|${x.funds.project}`, `Ask for the missing ${cur} ${f(x.missing)}, order ${str(d.number) || id} waits for it`, only(env, manager), { details: [{ label: 'Project', value: `${x.funds.project} ${x.funds.name}` }, { label: 'This order', value: `${cur} ${f(x.amount)}` }, { label: 'Usable now', value: `${cur} ${f(Math.max(0, x.funds.free))}` }, { label: 'Missing', value: `${cur} ${f(x.missing)}` }] }), link: `prj_budget/ask-${SOURCES[x.sources[0].key].ask}-${x.funds.project}`, linkLabel: 'Projects › Budget' });
+        }
+        return out;
+    },
+};
 /**
  * Steps of confirmed scopes that close with one approval, or that need a document: asked for when they are late or due
  * within two weeks, never while they wait for a supplier. The earliest eight of a project at a time, so nobody is flooded.
@@ -1335,7 +1354,7 @@ export const ADAPTERS: Adapter[] = [
     stockAdjustments, stockTransfers, productionOrders, genericRequests, stockTake, forecastProposals, criticality,
     plnDemand, mfgMaster('boms'), mfgMaster('routings'), plnPlans, plnRequirements,
     maintenance('wr'), maintenance('wo'),
-    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjWorkContracts, prjWorkDays, prjWorkOvertime, prjScopes, prjPhases, prjMilestones, prjMilestoneMoney, prjSteps, prjProofs, prjGroups, prjPackages, prjRfps, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
+    assets, astNeeds, astCriticality, astPlans, astStrategy, astCases, prjIdeas, prjPrices, prjBudgets, prjHandover, prjPlans, prjWorkContracts, prjWorkDays, prjWorkOvertime, prjScopes, prjPhases, prjMilestones, prjMilestoneMoney, prjOrderFunds, prjSteps, prjProofs, prjGroups, prjPackages, prjRfps, prjAssetRequests, prjCosts, prjProjects, prjEntries, astRecords, astVerifications, astVerifyDocs, astValidation, astTransfers, documents, governance, hrRules, hrSetups, hrReviews, hrActions,
 ];
 /** Organization-level lookups used by adapters, exposed for tests. */
 export const _internals = { pendingStep, approvedBy, countersOf, getDoc };

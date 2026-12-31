@@ -278,7 +278,6 @@ export const prjPackageRoutes = {
             if (act === 'submit') {
                 if (s !== 'draft' || !(await writes(ctx, p))) throw new HttpError(403, 'The project team sends the package.');
                 await complete(ctx, proj, k, doc.id);
-                if (!(await money(ctx, proj)).hasBudget) throw new HttpError(409, (await import('./prjBudget')).NOT_FUNDED);
                 await planCheck(ctx, proj, k);
                 if (!str(o(p.sponsor).uid)) throw new HttpError(409, 'Appoint the sponsor of the project first.');
                 sure(b, 'the scope, the specifications and the budgets are complete');
@@ -301,15 +300,13 @@ export const prjPackageRoutes = {
                 if (s === 'sponsor_review') {
                     sure(b, 'the scope is complete and Procurement may start');
                     await complete(ctx, proj, k, doc.id); await planCheck(ctx, proj, k);
-                    const sum = total(k), m = await money(ctx, proj), over = r2(sum - m.available), use = over > 0.005 ? over : 0;
-                    if (!m.hasBudget) throw new HttpError(409, (await import('./prjBudget')).NOT_FUNDED);
-                    if (sum > m.funded + 0.005) throw new HttpError(409, `The items need ${fmt(sum)} and ${fmt(m.funded)} of the yearly budget is released now. Ask for an early release in Projects › Budget.`);
-                    if (use > m.contingencyLeft + 0.005) throw new HttpError(409, `The items need ${fmt(sum)} and the project has ${fmt(m.available)}, plus ${fmt(m.contingencyLeft)} of contingency. Raise a change request for the difference first.`);
+                    const sum = total(k), m = await money(ctx, proj), over = r2(sum - m.available), use = over > 0.005 && b.contingency === true ? r2(Math.min(over, m.contingencyLeft)) : 0;
+                    // Missing money is told here. Only the approval of the purchase order stops for it.
+                    const short = await (await import('./prjFunds')).fundsWarning(ctx.orgId, str(ctx.org.data.currencyCode), proj, sum);
                     if (use > 0) {
-                        if (b.contingency !== true) throw new HttpError(409, `The lots need ${fmt(use)} of the approved contingency. Confirm that you release it.`);
                         await (await import('./prj')).drawContingency(ctx, proj, use, `Released by the sponsor for ${doc.id}`);
                     }
-                    await save({ status: 'releasing', released: { ...me, total: sum, contingency: use } }, 'package released by the sponsor', use ? `${fmt(use)} of contingency` : '');
+                    await save({ status: 'releasing', released: { ...me, total: sum, contingency: use } }, 'package released by the sponsor', [use ? `${fmt(use)} of contingency` : '', short].filter(Boolean).join('. '));
                 }
                 return sendLots(ctx, doc.id);
             } else throw new HttpError(400, 'Unknown action.');
@@ -475,7 +472,7 @@ const sharesFor = (plan: Plan, line: Obj): Share[] => { const i = plan.items.fin
 /** How a planned line is offered now: whole, or phase by phase. */
 const partsOf = (plan: Plan | null, line: Obj) => { const i = plan?.items.find((x) => x.id === str(line.planItem)), l = i && scopePurchases(i).find((x) => x.line === str(line.planLine)); return plan && i && l ? purchaseParts(plan, i, l) : []; };
 /** Every item is bought from the money and the purchase lines of the milestones and phases that pay for it. */
-export async function planCheck(ctx: OrgContext, proj: Doc, k: Obj): Promise<void> { await (await import('./prjPlan')).needPlan(ctx.orgId, str(proj.data.currency), proj, lotsOf(k).filter((l) => !l.requirementId).flatMap((l) => byPhase(l.lines.map((x) => paid(l, x, isObj(proj.data.plan) ? readPlan(proj.data.plan) : null)), (x) => Number(x.budget) || 0).map((q) => ({ ...q, name: l.name })))); }
+export async function planCheck(ctx: OrgContext, proj: Doc, k: Obj): Promise<string[]> { return (await import('./prjPlan')).needPlan(ctx.orgId, str(proj.data.currency), proj, lotsOf(k).filter((l) => !l.requirementId).flatMap((l) => byPhase(l.lines.map((x) => paid(l, x, isObj(proj.data.plan) ? readPlan(proj.data.plan) : null)), (x) => Number(x.budget) || 0).map((q) => ({ ...q, name: l.name })))); }
 async function activeCategories(): Promise<Array<{ code: string; name: string }>> {
     try { const d = await (await import('./assets')).activeDictionary(); return d.categories.map((c) => ({ code: str(c.code), name: str(c.name) })).filter((c) => c.code).sort((a, b) => a.name.localeCompare(b.name)); } catch { return []; }
 }
