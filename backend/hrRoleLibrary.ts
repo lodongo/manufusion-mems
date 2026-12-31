@@ -44,3 +44,5 @@ export async function libraryOf(version: number): Promise<Library> {
     if (kept?.version === version) return kept.lib;
     const lib = Object.fromEntries(Object.entries(await storedLibrary()).map(([k, s]) => [k, s.items as Record<string, Entry>])); kept = { version, lib }; return lib;
 }
+/** Only the KPIs: those in use, with the ones of this release that did not reach the database yet. */
+export async function kpiLibrary(): Promise<Library> { const items = unpack(await getDoc(libraryPath('kpis'))); return { kpis: { ...parseLibrary(libraryText('kpis')), ...items } } as unknown as Library; }

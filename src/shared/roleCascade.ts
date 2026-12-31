@@ -40,7 +40,7 @@ export const tierText = (e: Entry | undefined, tier: string): { title: string; d
 
 // ----- Measures -----
 
-export const AREAS_KPI: Record<string, string> = { SAF: 'Safety', QUA: 'Quality', DEL: 'Delivery', EFF: 'Efficiency and assets', COS: 'Cost', SUS: 'Sustainability', MOR: 'People and morale', CUS: 'Customers and users', GRO: 'Growth and finance', GOV: 'Compliance and control', SLF: 'Own performance' };
+export const AREAS_KPI: Record<string, string> = { SAF: 'Safety', QUA: 'Quality', DEL: 'Delivery', EFF: 'Efficiency and assets', COS: 'Cost', SUS: 'Sustainability', MOR: 'People and morale', CUS: 'Customers and users', GRO: 'Growth and finance', GOV: 'Compliance and control', MAT: 'Organization maturity', SLF: 'Own performance' };
 export const FREQUENCY: Record<string, string> = { day: 'Every day', week: 'Every week', month: 'Every month', quarter: 'Every quarter', year: 'Every year' };
 export const DIRECTION: Record<string, string> = { hi: 'Higher is better', lo: 'Lower is better', in: 'Inside the range' };
 export interface KpiVariant { code: string; name: string; how: string; target: string }
