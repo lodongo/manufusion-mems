@@ -26,12 +26,22 @@ export function measure(x: { actions: Doc[]; tasks: Doc[]; orders: Doc[]; reques
         request_hours: n(mean(answered.map((d) => (ms(d.data.analyticsConvertedAt || d.data.convertedAt) - ms(d.data.createdAt)) / 3_600_000).filter((h) => h >= 0)), answered.length), incident_open: n(x.orders.length ? waiting.length : null, waiting.length),
     };
 }
-export async function measuresFor(orgId: string, siteId: string, sectionId: string, today: string): Promise<Measures> {
-    const root = `organizations/${orgId}`, path = `${root}/maturity_metric_values/${siteId}__${sectionId || 'site'}`, kept = await getDoc(path), at = nowIso(), values = kept && isObj(kept.data.values) ? kept.data.values : null;
-    if (values && Date.now() - ms(kept!.data.at) < KEEP && METRICS.every((m) => isObj(values[m.key]))) return values as unknown as Measures;
-    const none = () => [] as Doc[], [structure, actions, tasks, orders, requests, incidents, users] = await Promise.all([listDocs(`${root}/structure`), listDocs(`${root}/maturity_actions`), listDocs(`${root}/workflow_tasks`).catch(none), listDocs(`${root}/work_orders`).catch(none), listDocs(`${root}/work_requests`).catch(none), listDocs(`${root}/safety_incidents`).catch(none), listDocs('users')]);
-    const parent = new Map(structure.map((d) => [d.id, str(d.data.parentId)])), place = sectionId || siteId, inside = (id: string) => { for (let n = id, i = 0; n && i < 20; n = parent.get(n) ?? '', i++) if (n === place) return true; return false; };
-    const here = (d: Doc) => str(d.data.costCenterId) === place || str(d.data.siteId) === place || texts(d.data.path).includes(place), staff = new Set(users.filter((u) => u.data.orgId === orgId && Array.isArray(u.data.assignments) && u.data.assignments.some((a) => isObj(a) && inside(str(a.nodeId)))).map((u) => u.id)), mine = orders.filter(here), codes = new Set(mine.map((d) => d.id));
-    const values2 = measure({ actions: actions.filter((d) => str(d.data.sectionId) && (sectionId ? d.data.sectionId === sectionId : d.data.siteId === siteId)), tasks: tasks.filter((d) => staff.has(str(d.data.closedBy))), orders: mine, requests: requests.filter(here), incidents: incidents.filter((d) => codes.has(str(d.data.woCode))) }, today);
-    const out = Object.fromEntries(Object.entries(values2).map(([k, v]) => [k, { ...v, at }])) as Measures; await writeDoc(path, { values: out as unknown as Record<string, never>, at }).catch(() => null); return out;
+type Records = { structure: Doc[]; actions: Doc[]; tasks: Doc[]; orders: Doc[]; requests: Doc[]; incidents: Doc[]; users: Doc[] };
+async function recordsOf(orgId: string): Promise<Records> {
+    const root = `organizations/${orgId}`, none = () => [] as Doc[], [structure, actions, tasks, orders, requests, incidents, users] = await Promise.all([listDocs(`${root}/structure`), listDocs(`${root}/maturity_actions`), listDocs(`${root}/workflow_tasks`).catch(none), listDocs(`${root}/work_orders`).catch(none), listDocs(`${root}/work_requests`).catch(none), listDocs(`${root}/safety_incidents`).catch(none), listDocs('users')]);
+    return { structure, actions, tasks, orders, requests, incidents, users: users.filter((u) => u.data.orgId === orgId) };
+}
+function measuresAt(x: Records, siteId: string, sectionId: string, today: string, at: string): Measures {
+    const parent = new Map(x.structure.map((d) => [d.id, str(d.data.parentId)])), place = sectionId || siteId, inside = (id: string) => { for (let n = id, i = 0; n && i < 20; n = parent.get(n) ?? '', i++) if (n === place) return true; return false; };
+    const here = (d: Doc) => str(d.data.costCenterId) === place || str(d.data.siteId) === place || texts(d.data.path).includes(place), staff = new Set(x.users.filter((u) => Array.isArray(u.data.assignments) && u.data.assignments.some((a) => isObj(a) && inside(str(a.nodeId)))).map((u) => u.id)), mine = x.orders.filter(here), codes = new Set(mine.map((d) => d.id));
+    const values = measure({ actions: x.actions.filter((d) => str(d.data.sectionId) && (sectionId ? d.data.sectionId === sectionId : d.data.siteId === siteId)), tasks: x.tasks.filter((d) => staff.has(str(d.data.closedBy))), orders: mine, requests: x.requests.filter(here), incidents: x.incidents.filter((d) => codes.has(str(d.data.woCode))) }, today);
+    return Object.fromEntries(Object.entries(values).map(([k, v]) => [k, { ...v, at }])) as Measures;
+}
+export async function measuresFor(orgId: string, siteId: string, sectionId: string, today: string): Promise<Measures> { return (await measuresForMany(orgId, [{ siteId, sectionId }], today)).get(sectionId || siteId)!; }
+/** Several places at once. The records are read one time only, and only when a value is older than five minutes. */
+export async function measuresForMany(orgId: string, places: Array<{ siteId: string; sectionId: string }>, today: string): Promise<Map<string, Measures>> {
+    const out = new Map<string, Measures>(), at = nowIso(), path = (p: { siteId: string; sectionId: string }) => `organizations/${orgId}/maturity_metric_values/${p.siteId}__${p.sectionId || 'site'}`, stale: typeof places = [];
+    await Promise.all(places.map(async (p) => { const kept = await getDoc(path(p)), values = kept && isObj(kept.data.values) ? kept.data.values : null; if (values && Date.now() - ms(kept!.data.at) < KEEP && METRICS.every((m) => isObj(values[m.key]))) out.set(p.sectionId || p.siteId, values as unknown as Measures); else stale.push(p); }));
+    if (!stale.length) return out; const records = await recordsOf(orgId);
+    await Promise.all(stale.map(async (p) => { const m = measuresAt(records, p.siteId, p.sectionId, today, at); out.set(p.sectionId || p.siteId, m); await writeDoc(path(p), { values: m as unknown as Record<string, never>, at }).catch(() => null); })); return out;
 }

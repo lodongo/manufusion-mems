@@ -4,6 +4,7 @@ import { getDoc, isObj, listDocs, str, type Doc } from './core';
 import { activityPath, areaOf } from './maturityEvents';
 import { assurancePath } from './maturityAssurance';
 import { maturityCoordinators } from './maturityAccess';
+import { counts, itemsFor } from './maturityAgreement';
 import { kpiLibrary } from './hrRoleLibrary';
 import { effectOf, startOf } from '../src/shared/maturityActivity';
 import { acting, actingIn, teamOf } from '../src/shared/maturityPeople';
@@ -15,8 +16,8 @@ type Row = Record<string, any>;
 const obj = (v: unknown): Row => (isObj(v) ? (v as Row) : {});
 export const ROLE_NAMES = { coordinator: 'Organization coordinator', site: 'Site coordinator', sponsor: 'Program sponsor', champion: 'Champion', owner: 'Program owner', assessor: 'Assessor', moderator: 'Moderator', assurer: 'Assurance reviewer' } as const;
 export type PersonalRole = keyof typeof ROLE_NAMES;
-/** What each role can influence. */
-export const KPIS_OF: Record<PersonalRole, string[]> = { coordinator: ['MAT01', 'MAT02', 'MAT03', 'MAT05'], site: ['MAT01', 'MAT02', 'MAT03', 'MAT05'], sponsor: ['MAT01', 'MAT02'], champion: ['MAT01', 'MAT02', 'MAT03', 'MAT05'], owner: ['MAT01', 'MAT02', 'MAT03', 'MAT04', 'MAT05'], assessor: ['MAT06', 'MAT05', 'MAT08'], moderator: ['MAT07'], assurer: ['MAT09'] };
+/** What each role can influence. An assessor is never measured on the scores of the areas that he or she assesses. */
+export const KPIS_OF: Record<PersonalRole, string[]> = { coordinator: ['MAT01', 'MAT02', 'MAT03', 'MAT05'], site: ['MAT01', 'MAT02', 'MAT03', 'MAT05'], sponsor: ['MAT01', 'MAT02'], champion: ['MAT01', 'MAT02', 'MAT03', 'MAT05'], owner: ['MAT01', 'MAT02', 'MAT03', 'MAT04', 'MAT05'], assessor: ['MAT06', 'MAT08'], moderator: ['MAT07'], assurer: ['MAT09'] };
 export interface PersonalKpi { code: string; name: string; unit: string; dir: string; target: string; amber: string; how: string; about: string; value: number | null; light: Light; /** How many records it rests on. */ of: number; note: string; roles: PersonalRole[] }
 export interface PersonalArea { sectionId: string; name: string; siteName: string; programCode: string; programName: string; role: PersonalRole; score: number | null; /** The own answers count, because nothing is closed yet. */ own: boolean; target: number | null; before: number | null; runId: string; due: string; status: string; trend: number[] }
 export interface Personal { roles: PersonalRole[]; kpis: PersonalKpi[]; areas: PersonalArea[] }
@@ -40,7 +41,7 @@ export async function personalMaturity(orgId: string, uid: string, today: string
         MAT02: () => { const mine = new Set(area('MAT02').map((c) => key(c.section.id, c.code))), l = actions.filter((a) => (a.data.owner === uid || mine.has(key(str(a.data.sectionId), str(a.data.programCode)))) && str(a.data.dueDate) >= addDays(today, -90) && (str(a.data.dueDate) < today || a.data.status === 'closed')); return { value: round(rate(l.map((a) => a.data.status === 'closed' && (str(a.data.submittedAt) || str(a.data.verifiedAt)).slice(0, 10) <= str(a.data.dueDate)))), of: l.length }; },
         MAT03: () => { const l = area('MAT03'), by = new Map(activity.map((d) => { const a = areaOf(d); return [key(a.sectionId, a.programCode), a] as const; })); return { value: round(mean(l.map((c) => { const a = by.get(key(c.section.id, c.code)); return a ? effectOf(a, startOf('month', now, str(c.closed.at(-1)?.data.archivedAt))).count : 0; }))), of: l.length }; },
         MAT04: () => { const mine = new Set(cells.filter((c) => c.roles.has('owner')).map((c) => key(c.section.id, c.code))), l = runs.filter((r) => mine.has(key(str(r.data.sectionId), str(r.data.programCode))) && str(r.data.scheduledDate) >= year && r.data.lockedAt); return { value: round(rate(l.map((r) => r.data.lockedLate !== true))), of: l.length }; },
-        MAT05: () => { const scored = new Set(scoring.filter((r) => r.data.status === 'archived').map((r) => key(str(r.data.sectionId), str(r.data.programCode)))), l = cells.filter((c) => [...c.roles].some((r) => KPIS_OF[r].includes('MAT05')) || scored.has(key(c.section.id, c.code))).filter((c) => c.closed.length > 1); return { value: round(mean(l.map((c) => (obj(c.closed.at(-1)!.data.score).score as number) - (obj(c.closed.at(-2)!.data.score).score as number))), 2), of: l.length }; },
+        MAT05: () => { const l = area('MAT05').filter((c) => c.closed.length > 1); return { value: round(mean(l.map((c) => (obj(c.closed.at(-1)!.data.score).score as number) - (obj(c.closed.at(-2)!.data.score).score as number))), 2), of: l.length }; },
         MAT06: () => { const l = scoring.filter((r) => r.data.submittedAt || str(r.data.closesOn) < today); return { value: round(rate(l.map((r) => !!r.data.submittedAt && str(r.data.submittedAt).slice(0, 10) <= (str(r.data.closesOn) || '9')))), of: l.length }; },
         MAT07: () => { const l = closing.filter((r) => r.data.archivedAt || (r.data.status === 'under_review' && str(r.data.closesOn) < today)); return { value: round(rate(l.map((r) => !!r.data.archivedAt && str(r.data.archivedAt).slice(0, 10) <= (str(r.data.closesOn) || '9')))), of: l.length }; },
         MAT08: () => { const l = assurance.filter((d) => d.data.status === 'done' && d.data.assessor === uid && str(d.data.doneAt) >= year), total = l.reduce((n, d) => n + (Number(d.data.total) || 0), 0); return { value: total ? round((l.reduce((n, d) => n + (Number(d.data.same) || 0), 0) / total) * 100) : null, of: l.length }; },
@@ -52,8 +53,8 @@ export async function personalMaturity(orgId: string, uid: string, today: string
     return { roles: [...roles], kpis, areas };
 }
 
-/** The same KPIs in the performance review of HR, from the day a person holds a maturity role. MEMS fills in the result. */
+/** The same KPIs in the performance review of HR, from the day the person confirmed them, or the manager decided on an objection. MEMS fills in the result. */
 export async function maturityFrameKpis(orgId: string, uid: string, today: string): Promise<{ kpis: FrameKpi[]; results: Record<string, KpiResult> }> {
-    const p = await personalMaturity(orgId, uid, today), lib = await kpiLibrary();
+    const all = await personalMaturity(orgId, uid, today), agreed = await itemsFor(orgId, uid, all.kpis.map((k) => k.code)), p = { ...all, kpis: all.kpis.filter((k) => agreed[k.code] && counts(agreed[k.code])) }, lib = await kpiLibrary();
     return { kpis: p.kpis.map((k) => { const v = kpiView(lib, k.code)!; return { code: k.code, variant: '', name: k.name, area: 'MAT', unit: k.unit, dir: k.dir, target: k.target, amber: k.amber, freq: v.freq, how: k.how, weight: 1, scope: k.roles.map((r) => ROLE_NAMES[r]).join(', '), parent: v.parent, parentName: v.parentName }; }), results: Object.fromEntries(p.kpis.map((k) => [k.code, { self: k.value, actual: k.value, note: k.value === null ? 'No maturity records yet.' : `From the maturity records, ${today}.` }])) };
 }

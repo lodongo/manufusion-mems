@@ -86,3 +86,13 @@ export function runningScore(criteria: Array<{ code: string; themeCode: string }
     const themes = new Map<string, number[]>(); for (const c of criteria) { const v = level(c.code); if (v !== null) themes.set(c.themeCode, [...(themes.get(c.themeCode) ?? []), v]); }
     const means = [...themes.values()].map((l) => l.reduce((a, b) => a + b, 0) / l.length); return means.length ? Math.round((means.reduce((a, b) => a + b, 0) / means.length) * 100) / 100 : null;
 }
+
+// ----- Where a photo or file comes from: hints for the assessor, never a refusal -----
+
+export interface ProofFlag { /** Other criteria that use the same picture. */ also: string[]; /** Taken before the last assessment, or more than 90 days ago. */ old: boolean; /** Already there at the last assessment. */ before: boolean; /** The day it was taken, when the phone says so. */ date: string }
+/** Files from before this check carry no mark and get no hint. */
+export function proofFlags(results: Row[], previous: Row[], lastClosed: string, today: string): Record<string, ProofFlag> {
+    const out: Record<string, ProofFlag> = {}, all = results.flatMap((r) => (r.attachments ?? []).map((a: Row) => ({ code: String(r.criterionCode), a }))), was = new Set(previous.flatMap((r) => (r.attachments ?? []).map((a: Row) => String(a.id)))), limit = new Date(Date.parse(`${today}T00:00:00Z`) - 90 * 86_400_000).toISOString().slice(0, 10), from = lastClosed > limit ? lastClosed : limit;
+    for (const { code, a } of all) { if (!a.hash) continue; const date = String(a.takenAt ?? '').slice(0, 10); out[a.id] = { also: [...new Set(all.filter((o) => o.code !== code && (o.a.id === a.id || o.a.hash === a.hash || (a.origin && o.a.origin === a.origin))).map((o) => o.code))], old: !!date && date < from, before: was.has(String(a.id)), date }; }
+    return out;
+}

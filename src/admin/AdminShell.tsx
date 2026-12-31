@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Activity, Ban, ShieldCheck, Boxes, Building2, Calculator, CircleUser, ClipboardCheck, Coins, CreditCard, FolderTree, Globe, Hash, Landmark, LayoutDashboard, ListChecks, LogOut, Menu, Package, Palette, Puzzle, ScrollText, Users, Wrench, X } from 'lucide-react';
+import { Activity, Ban, ShieldCheck, Boxes, Building2, Calculator, CircleUser, ClipboardCheck, Coins, CreditCard, FolderTree, Globe, Hash, Landmark, LayoutDashboard, ListChecks, LogOut, Megaphone, Menu, Package, Palette, Puzzle, ScrollText, Users, Wrench, X } from 'lucide-react';
 import ProcurementCatalogAdmin from './ProcurementCatalogAdmin';
 import { callBackend } from '../lib/backend';
 import BillingPage from './BillingPage';
@@ -16,6 +16,7 @@ import TenantsPage from './TenantsPage';
 import ApplicationsPage from './ApplicationsPage';
 import ModulesPage from './ModulesPage';
 import SiteSetupPage from './SiteSetupPage';
+import PublicContentPage from './PublicContentPage';
 import ProfilePage from './ProfilePage';
 import HealthPage from './HealthPage';
 import LogsPage from './LogsPage';
@@ -89,6 +90,7 @@ export default function AdminShell({
                 { key: 'transactions', label: 'Transactions Manager', Icon: ListChecks },
                 { key: 'security_docs', label: 'Security documentation', Icon: ScrollText },
                 { key: 'site', label: 'Site setup', Icon: Palette },
+                { key: 'web_content', label: 'Public web content', Icon: Megaphone },
                 { key: 'billing', label: 'Billing and payments', Icon: CreditCard },
                 ...(isSuper ? [
                     { key: 'operations', label: 'GitHub & Cloud Run', Icon: Activity },
@@ -205,6 +207,9 @@ export default function AdminShell({
             break;
         case 'gl_accounts':
             content = <ProcurementCatalogAdmin key='gl_accounts' kind='gl_accounts' canWrite={canWrite} />;
+            break;
+        case 'web_content':
+            content = <PublicContentPage canWrite={canWrite} />;
             break;
         case 'site':
             content = <SiteSetupPage canWrite={canWrite} />;

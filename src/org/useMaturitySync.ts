@@ -31,7 +31,7 @@ export function useMaturitySync<T extends { results: Row[] }>(id: string, uid: s
                 const op = l.ops[0], rest = () => l.ops.filter((o) => o.key !== op.key);
                 try {
                     if (op.photo) {
-                        const file = await post<{ id: string; name: string }>('attachment/upload', { id, name: op.photo.name, mime: op.photo.type, content: op.photo.data.slice(op.photo.data.indexOf(',') + 1) });
+                        const file = await post<{ id: string; name: string }>('attachment/upload', { id, name: op.photo.name, mime: op.photo.type, origin: op.photo.origin ?? '', takenAt: op.photo.takenAt ?? '', content: op.photo.data.slice(op.photo.data.indexOf(',') + 1) });
                         const now = viewOf(l.data?.results.find((r) => r.criterionCode === op.code), l.ops, op.code, op.as);
                         // The photo is stored; now it becomes proof of the criterion.
                         queue([...rest(), { key: newKey(), code: op.code, as: op.as, set: { ...now, attachments: [...now.attachments, file] } }]); continue;

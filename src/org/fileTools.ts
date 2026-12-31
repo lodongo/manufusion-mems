@@ -13,6 +13,9 @@ export interface Upload {
     name: string;
     type: string;
     data: string;
+    /** Fingerprint of the original file, and when the camera took it. They help to recognize a picture that was used before. */
+    origin?: string;
+    takenAt?: string;
 }
 
 function dataUrl(blob: Blob, fileName: string): Promise<string> {
@@ -64,6 +67,16 @@ export async function readUpload(file: File): Promise<Upload> {
     }
     if (type === 'application/pdf') throw new Error(`${file.name}: this PDF is ${Math.round(file.size / 1024)} KB and the limit is 450 KB. Compress it, or take a photo of the document instead.`);
     return { name: `${file.name.replace(/\.[^.]+$/, '')}.jpg`, type: 'image/jpeg', data: await shrinkImage(file) };
+}
+
+/** The date in a JPEG that the camera wrote, as local time of the phone. */
+function cameraDate(bytes: Uint8Array): string {
+    if (bytes[0] !== 255 || bytes[1] !== 216) return ''; const text = new TextDecoder('latin1').decode(bytes.subarray(0, 65_536)), at = text.indexOf('Exif'); if (at < 0) return '';
+    const all = [...text.slice(at).matchAll(/(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})/g)].map((m) => new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}`)).filter((d) => !Number.isNaN(d.getTime())); return all.length ? new Date(Math.min(...all.map((d) => d.getTime()))).toISOString() : '';
+}
+/** A file as proof: with its fingerprint and the day it was taken. Without a camera date, the date of the file counts. */
+export async function readProof(file: File): Promise<Upload> {
+    const up = await readUpload(file); try { const buffer = await file.arrayBuffer(), hash = await crypto.subtle.digest('SHA-256', buffer); return { ...up, origin: [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join(''), takenAt: cameraDate(new Uint8Array(buffer)) || (file.lastModified ? new Date(file.lastModified).toISOString() : '') }; } catch { return up; }
 }
 
 /** Fetch a stored document from the server (the access is checked and audited there) and save it. */

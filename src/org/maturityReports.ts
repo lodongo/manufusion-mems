@@ -1,3 +1,4 @@
+import { percentOf } from '../shared/maturity';
 import { downloadBlob } from '../lib/xlsx';
 import { metricOf, metricText } from '../shared/maturityAssess';
 import { summaryOn, trendOf, type Cell } from '../shared/maturityInsight';
@@ -6,7 +7,7 @@ import { day, post, type Dashboard, type Row } from './maturityUi';
 // Reports of Organization Maturity as PDF. Built on the phone from what this person may see; photos come from the server.
 
 const safe = (v: unknown) => String(v ?? '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/≥/g, '>=').replace(/≤/g, '<=').replace(/→/g, 'to').replace(/[^\u0009\u000A -ÿ]/g, '?');
-const five = (n: unknown) => (typeof n === 'number' ? `${n.toFixed(2)} (${Math.round(n * 20)}%)` : 'None');
+const five = (n: unknown) => (typeof n === 'number' ? `${n.toFixed(2)} (${Math.round(percentOf(n))}%)` : 'None');
 type RGB = [number, number, number];
 const GREEN: RGB = [34, 139, 74], RED: RGB = [200, 52, 44], AMBER: RGB = [196, 128, 10], BLUE: RGB = [32, 104, 208], INK: RGB = [24, 34, 48], SOFT: RGB = [96, 108, 124];
 const colorOf = (score: number | null, target: number | null, before: number | null): RGB => (score === null ? SOFT : target !== null && score < target - 0.005 ? RED : before !== null && score < before - 0.005 ? AMBER : GREEN);

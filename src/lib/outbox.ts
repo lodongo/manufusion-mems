@@ -14,3 +14,7 @@ export async function keep(store: Store, key: string, value: unknown) { memory[s
 export async function kept<T>(store: Store, key: string): Promise<T | undefined> { return (memory[store].get(key) ?? (await run(store, 'readonly', (s) => s.get(key)))) as T | undefined; }
 export async function forget(store: Store, key: string) { memory[store].delete(key); await run(store, 'readwrite', (s) => s.delete(key)); }
 export const noSignal = (e: unknown) => !navigator.onLine || /^Network connection failed|^Something went wrong|timed out/i.test(e instanceof Error ? e.message : String(e));
+/** How many answers and photos still wait on this phone. */
+export async function waitingWork(): Promise<number> { const l = (await run<unknown[]>('work', 'readonly', (s) => s.getAll())) ?? [...memory.work.values()]; return l.reduce<number>((n, x) => n + (Array.isArray(x) ? x.length : 0), 0); }
+/** Nothing of the signed-in person stays on the phone after signing out. */
+export async function wipe() { for (const s of STORES) { memory[s].clear(); await run(s, 'readwrite', (x) => x.clear()); } }
