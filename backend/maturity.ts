@@ -144,7 +144,8 @@ export const maturityRoutes={
    // Only the units directly below the site are sections; cost centers and work centers are not listed.
    const list=tree.docs.filter(n=>str(n.data.parentId)===site.id&&(n.data.status!=='inactive'||sectionBy.has(n.id))&&(whole||sees(n.id))).map(n=>{const s=sectionBy.get(n.id);return {id:n.id,name:name(n.id),siteId:site.id,siteName:name(site.id),configured:!!s,included:s?.data.included===true,type:str(s?.data.type),assessees:s?assesseesOf(s):[],programs:s?obj(s.data.programs):{},revision:s?.updateTime??''};}).sort((a,b)=>a.name.localeCompare(b.name));
    return {id:site.id,name:name(site.id),path:tree.path(site.id).map(name).join(' / '),coordinators:siteCoordinators(doc),sponsors:strings(doc?.data.sponsors),revision:doc?.updateTime??'',canConfigure,whole,sections:list};
-  }).filter(s=>s.whole||s.sections.length);
+  // A site without a section below it has nothing to assess, so it is not offered anywhere.
+  }).filter(s=>s.sections.length);
   const seen=new Set(siteRows.flatMap(s=>s.sections.map(x=>x.id))),enabled=new Set(adopted.filter(a=>a.data.enabled===true).map(a=>a.id)),today=todayOf(c);
   // Every section counts equally in its site, and every site equally in the levels above.
   const reports:Row[]=[];
@@ -237,24 +238,33 @@ export const maturityRoutes={
   if(!node||node.data.status==='inactive'||site?.data.level!=='site')throw new HttpError(400,'Choose an active section directly below a site.');await mustSite(c,siteId,tree);
   const old=await getDoc(`${sections(c)}/${id}`);if(str(c.body.revision)!==str(old?.updateTime))throw changed('The section');
   const type=text(c.body.type,20,'Section type',true);if(!typesOf(await getDoc(settingsPath(c))).some(t=>t.code===type))throw new HttpError(400,'Choose a section type.');
-  const included=c.body.included===true,assessees=await employees(c,c.body.assessees,'Assessees'),known=await availablePrograms(c),before=obj(old?.data.programs),next:Row={};
+  const included=c.body.included===true,known=await availablePrograms(c),before=obj(old?.data.programs),next:Row={};
   for(const [code,v] of Object.entries(before))next[code]={...obj(v),included:false};
   const list=Array.isArray(c.body.programs)?c.body.programs.filter(isObj) as Row[]:[];if(list.length>100||new Set(list.map(p=>str(p.code))).size!==list.length)throw new HttpError(400,'List each program once.');
   for(const p of list){
    const code=safeId(p.code),x=known.find(code);if(!x)throw new HttpError(404,'Program not found.');const was=obj(before[code]);
    if(was.included!==true&&!await enabledFor(c,code))throw new HttpError(409,`${x.program.name} is not enabled for the organization.`);
-   const [champion]=await employees(c,[p.champion],`Champion of ${x.program.name}`,1);if(!champion)throw new HttpError(400,`Choose a champion for ${x.program.name}.`);
    const frequency=text(p.frequency,30,'Frequency',true);if(!MATURITY_FREQUENCIES.includes(frequency as any))throw new HttpError(400,'Choose how often the program is assessed.');
    const firstDate=dateOf(p.firstDate,'First date'),same=was.frequency===frequency&&was.firstDate===firstDate,latest=str(obj(was.latest).scheduledDate);
-   next[code]={...was,included:true,champion,frequency,firstDate,target:targetOf(p.target),nextDate:same&&was.nextDate?was.nextDate:dateAfter(firstDate,frequency,latest)};
+   next[code]={...was,included:true,frequency,firstDate,target:targetOf(p.target),nextDate:same&&was.nextDate?was.nextDate:dateAfter(firstDate,frequency,latest)};
   }
-  if(included&&!assessees.length)throw new HttpError(400,'Choose at least one assessee.');if(included&&!list.length)throw new HttpError(400,'Choose at least one program.');
+  if(included&&!list.length)throw new HttpError(400,'Choose at least one program.');
   if((!included||type!==old?.data.type)&&Object.values(before).some(p=>obj(p).openRunId||obj(p).createdRunId))throw new HttpError(409,'Close or discard the open assessments of this section before you take it out or change its type.');
   for(const [code,p] of Object.entries(next))if(p.included===false&&(p.openRunId||p.createdRunId))throw new HttpError(409,`${known.find(code)?.program.name??code} has an open assessment. Close or discard it before you remove the program.`);
-  const data={siteId,siteName:str(site.data.name)||siteId,name:str(node.data.name)||id,type,included,assessees,programs:next,createdAt:old?.data.createdAt??nowIso(),updatedAt:nowIso(),updatedBy:c.uid};
+  const data={siteId,siteName:str(site.data.name)||siteId,name:str(node.data.name)||id,type,included,assessees:old?assesseesOf(old):[],programs:next,createdAt:old?.data.createdAt??nowIso(),updatedAt:nowIso(),updatedBy:c.uid};
   if(!await writeDoc(`${sections(c)}/${id}`,data,old?{updateTime:old.updateTime}:{exists:false}))throw changed('The section');
-  const champions=(x:Row)=>Object.values(x).map(p=>str(obj(p).champion));await refreshPeople(c,[assessees,old?assesseesOf(old):[],champions(next),champions(before)]);
-  await log(c,'section.save',id,`${data.name}: ${type}, ${included?'assessed':'not assessed'}, ${assessees.length} assessees, ${list.length} programs`);return {ok:true};
+  const champions=(x:Row)=>Object.values(x).map(p=>str(obj(p).champion));await refreshPeople(c,[data.assessees,champions(next)]);
+  await log(c,'section.save',id,`${data.name}: ${type}, ${included?'assessed':'not assessed'}, ${list.length} programs`);return {ok:true};
+ })],
+ // People are appointed apart from the configuration: this never touches the type, the programs or the schedule.
+ 'POST /api/org/maturity/section/people':[orgRoute('org.maturity.section.appoint','MAT.configure',async c=>{
+  const id=safeId(c.body.sectionId),old=await getDoc(`${sections(c)}/${id}`);if(!old)throw new HttpError(409,'Configure this section first, then appoint its people.');await mustSite(c,str(old.data.siteId));if(str(c.body.revision)!==str(old.updateTime))throw changed('The section');
+  const assessees=await employees(c,c.body.assessees,'Assessees'),given=obj(c.body.champions),known=await availablePrograms(c),before=obj(old.data.programs),programs:Row={...before};
+  for(const [code,uid] of Object.entries(given)){if(obj(before[code]).included!==true)throw new HttpError(409,'This section does not take part in one of these programs. Reload and try again.');const [champion='']=await employees(c,[uid],`Champion of ${known.find(code)?.program.name??code}`,1);programs[code]={...obj(before[code]),champion};}
+  for(const [code,p] of Object.entries(programs)){const x=obj(p);if(x.openRunId&&(!assessees.length||!x.champion))throw new HttpError(409,`${known.find(code)?.program.name??code} is being assessed here, so it keeps a champion and at least one assessee.`);}
+  if(!await writeDoc(`${sections(c)}/${id}`,{...old.data,assessees,programs,updatedAt:nowIso(),updatedBy:c.uid},{updateTime:old.updateTime}))throw changed('The section');
+  const champions=(x:Row)=>Object.values(x).map(p=>str(obj(p).champion));await refreshPeople(c,[assessees,assesseesOf(old),champions(programs),champions(before)]);
+  await log(c,'section.people',id,`${str(old.data.name)}: assessees ${assessees.join(', ')||'none'}; champions ${Object.entries(programs).map(([k,p])=>`${k} ${str(obj(p).champion)||'none'}`).join(', ')}`);return {ok:true};
  })],
 
  // ----- Assessments -----

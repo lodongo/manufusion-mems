@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Activity, BarChart3, ClipboardList, Layers, Plus, Settings, Target } from 'lucide-react';
+import { Activity, BarChart3, ClipboardList, Layers, Network, Plus, Target, Users } from 'lucide-react';
 import { Button, Spinner, useLoad } from '../admin/kit';
 import { DashboardMetric } from '../components/DashboardUI';
 import RichTable, { type Column } from '../components/RichTable';
@@ -9,7 +9,7 @@ import { REF_FILL, badShare, scoreFill, scoreInk } from '../shared/score';
 import { ActionPage, ActionTable } from './MaturityActions';
 import MaturityAssessment from './MaturityAssessment';
 import { ProgramEditor, ProgramPage, Programs } from './MaturityPrograms';
-import { CreatePage, SectionPage, SetupHome, SitePage, TypesPage } from './MaturitySetup';
+import { CreatePage, PeopleHome, SectionPage, SectionPeoplePage, SetupHome, SitePage, SitePeoplePage, TypesPage, peopleMissing } from './MaturitySetup';
 import { Badge, EmptyState, OpenRow, ScoreBar, ScorePill, Section, StatusBadge, Workspace, day, go, isLate, kindName, people, percent, post, runLate, runState, typeName, words, type Dashboard, type Row } from './maturityUi';
 
 // Organization Maturity: dashboard, programs, assessments, improvement actions, reports, and the set-up of sites and sections.
@@ -17,7 +17,7 @@ import { Badge, EmptyState, OpenRow, ScoreBar, ScorePill, Section, StatusBadge, 
 
 const NAV = [
     { key: 'dashboard', label: 'Dashboard', Icon: Activity }, { key: 'programs', label: 'Programs', Icon: Layers }, { key: 'assessments', label: 'Assessments', Icon: ClipboardList },
-    { key: 'actions', label: 'Improvement actions', Icon: Target }, { key: 'reports', label: 'Reports', Icon: BarChart3 }, { key: 'setup', label: 'Sites and sections', Icon: Settings },
+    { key: 'actions', label: 'Improvement actions', Icon: Target }, { key: 'reports', label: 'Reports', Icon: BarChart3 }, { key: 'setup', label: 'Sections', Icon: Network }, { key: 'people', label: 'People', Icon: Users },
 ];
 const TABLE = 'min-h-0 flex-1';
 
@@ -29,8 +29,8 @@ export default function OrganizationMaturity({ tab = 'dashboard', selected = '',
     const missing = (what: string) => <Alert tone='error'>{what} was not found or is outside your access.</Alert>, props = { data, reload };
     if (tab === 'create') return <CreatePage key={selected} {...props} sectionId={selected} />;
     if (tab === 'types') return data.me.coordinator ? <TypesPage key={data.settingsRevision} {...props} /> : missing('This page');
-    if (tab === 'site' && selected) { const site = data.sites.find((s) => s.id === selected); return site ? <SitePage key={selected} {...props} site={site} /> : missing('This site'); }
-    if (tab === 'section' && selected) { const site = data.sites.find((s) => s.sections.some((x) => x.id === selected)), section = site?.sections.find((x) => x.id === selected); return site && section ? <SectionPage key={selected + section.revision} {...props} site={site} section={section} /> : missing('This section'); }
+    if ((tab === 'site' || tab === 'site_people') && selected) { const site = data.sites.find((s) => s.id === selected), Page = tab === 'site' ? SitePage : SitePeoplePage; return site ? <Page key={tab + selected} {...props} site={site} /> : missing('This site'); }
+    if ((tab === 'section' || tab === 'section_people') && selected) { const Page = tab === 'section' ? SectionPage : SectionPeoplePage; const site = data.sites.find((s) => s.sections.some((x) => x.id === selected)), section = site?.sections.find((x) => x.id === selected); return site && section && (tab === 'section' || section.included) ? <Page key={tab + selected + section.revision} {...props} site={site} section={section} /> : missing('This section'); }
     if (tab === 'program_edit' && selected) return data.me.coordinator ? <ProgramEditor key={selected} {...props} code={selected} /> : missing('This page');
     if (tab === 'programs' && selected) { const program = data.programs.find((p) => p.code === selected); return program ? <ProgramPage {...props} program={program} /> : <Spinner />; }
     if (tab === 'actions' && selected) { const action = data.actions.find((a) => a.id === selected); return action ? <ActionPage key={selected} data={data} action={{ ...action, ownerName: data.names[action.owner] }} uid={uid} reload={reload} /> : missing('This improvement action'); }
@@ -43,6 +43,7 @@ export default function OrganizationMaturity({ tab = 'dashboard', selected = '',
         {page.key === 'actions' && <ActionTable rows={data.actions.map((a) => ({ ...a, ownerName: data.names[a.owner] ?? '' }))} />}
         {page.key === 'reports' && <Reports data={data} />}
         {page.key === 'setup' && <SetupHome {...props} />}
+        {page.key === 'people' && <PeopleHome {...props} />}
     </Workspace>;
 }
 
@@ -54,7 +55,7 @@ function Overview({ data, creates }: { data: Dashboard; creates: boolean }) {
     const closed = data.actions.filter((a) => a.status === 'closed').length, overdue = data.actions.filter((a) => isLate(a.dueDate, a.status !== 'closed')).length, onTarget = scored.filter((p) => p.latest.score >= Number(p.target)).length;
     const share = (label: string, part: number, whole: number, text: string, to: string, quality: number | null) => <DashboardMetric label={label} value={whole ? `${percent(part, whole)}%` : 'None yet'} description={`${part} of ${whole} ${text}`} accent={quality === null || !whole ? REF_FILL : scoreFill(quality)} valueColor={quality === null || !whole ? undefined : scoreInk(quality)} onClick={() => go(to)} />;
     const waiting = [...open].sort((a, b) => Number(runLate(b)) - Number(runLate(a)) || String(a.scheduledDate).localeCompare(String(b.scheduledDate))), due = data.actions.filter((a) => a.status !== 'closed').sort((a, b) => String(a.dueDate).localeCompare(String(b.dueDate)));
-    const next = !data.coordinators.length ? ['Appoint the organization coordinator', 'setup'] : !data.programs.some((p) => p.enabled) ? ['Enable a program', 'programs'] : !sections.length ? ['Configure the sections of a site', 'setup'] : null;
+    const next = !data.coordinators.length ? ['Appoint the organization coordinator', 'people'] : !data.programs.some((p) => p.enabled) ? ['Enable a program', 'programs'] : !sections.length ? ['Configure the sections of a site', 'setup'] : sections.some(peopleMissing) ? ['Appoint the assessees and champions of the sections', 'people'] : null;
     return <>
         <div className='grid grid-cols-2 gap-2 lg:grid-cols-5'>
             {share('On target', onTarget, scored.length, 'section scores', 'reports', percent(onTarget, scored.length))}

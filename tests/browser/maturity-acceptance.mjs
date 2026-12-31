@@ -36,7 +36,7 @@ async function mock(page, requests) {
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data) });
     });
 }
-const pages = [['dashboard', 'Open assessments'], ['programs', 'Safety and Health'], ['programs/' + program.code, 'Themes (8)'], ['program_edit/' + program.code, 'Changes apply to all sites'], ['assessments', 'Logistics'], ['actions', 'Mark the tool board'], ['actions/X1', 'Evidence that it is done'], ['reports', 'Production'], ['setup', 'Earlier whole-site records'], ['types', 'Add a type'], ['site/S1', 'People of this site'], ['section/PROD', 'What this section does'], ['section/HR', 'What this section does'], ['create/BUY', 'Start from'], ['assessment/R1', 'To confirm'], ['assessment/R2', 'Prepared.']];
+const pages = [['dashboard', 'Open assessments'], ['programs', 'Safety and Health'], ['programs/' + program.code, 'Themes (8)'], ['program_edit/' + program.code, 'Changes apply to all sites'], ['assessments', 'Logistics'], ['actions', 'Mark the tool board'], ['actions/X1', 'Evidence that it is done'], ['reports', 'Production'], ['setup', 'Earlier whole-site records'], ['types', 'Add a type'], ['site/S1', 'To configure (1)'], ['people', 'Organization coordinator'], ['site_people/S1', 'People of the sections'], ['section_people/PROD', 'People who answer'], ['section/PROD', 'What this section does'], ['section/HR', 'What this section does'], ['create/BUY', 'Start from'], ['assessment/R1', 'To confirm'], ['assessment/R2', 'Prepared.']];
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
 try {
     for (const [theme, width] of [['daylight', 360], ['daylight', 390], ['emerald', 390], ['emerald', 768], ['daylight', 1280]]) {
@@ -54,8 +54,8 @@ try {
         await page.getByText('Copied from an earlier assessment').waitFor(); await page.getByRole('group', { name: 'Maturity level' }).getByRole('button').nth(3).click(); await shot('criterion');
         await page.getByRole('button', { name: 'Save and next' }).click(); await page.getByText('Saved.').waitFor();
         const sent = requests.find((r) => r.name === 'result').body; assert.equal(sent.score, 4); assert.equal(sent.as, 'assessor');
-        // The programs of a section, each with its champion.
-        await open('maturity/section/PROD'); await page.getByRole('button', { name: 'Next', exact: true }).click(); await page.getByRole('button', { name: 'Next', exact: true }).click(); await page.getByText('First assessment due').first().waitFor(); await shot('section_programs');
+        // The programs of a section, without any person in that flow.
+        await open('maturity/section/PROD'); await page.getByRole('button', { name: 'Next', exact: true }).click(); await page.getByText('First assessment due').first().waitFor(); assert.equal(await page.getByText(/champion|assessee/i).count(), 0); await shot('section_programs');
         await open('maturity/assessment/R1'); await page.getByRole('tab', { name: 'Review and history' }).click(); await page.getByText('Assessor and moderator').first().waitFor(); await shot('review');
         assert.deepEqual(errors, []); await page.close();
     }

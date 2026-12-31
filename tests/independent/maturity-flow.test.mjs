@@ -32,7 +32,8 @@ const ctx=async(uid,body,testMode=false)=>{const me=snapshot('users/'+uid),role=
 const call=async(name,uid,body={},testMode=false)=>{const route=maturityRoutes['POST /api/org/maturity/'+name][0],c=await ctx(uid,body,testMode),need=GATES[name];if(!need)throw new Error('No gate for '+name);if(c.role!=='org_super_admin'&&!c.permissions.includes(need))throw new Error('No permission '+need);return route(c);};
 const today=new Date(Date.now()+0).toISOString().slice(0,10);
 const section=async(uid,id)=>(await call('dashboard',uid)).sites.flatMap(s=>s.sections).find(x=>x.id===id);
-const saveSection=async(uid,id,extra={})=>call('section/save',uid,{sectionId:id,revision:(await section(uid,id))?.revision??'',type:'MFG',included:true,assessees:['assessee'],programs:[{code,champion:'champ',frequency:'monthly',firstDate:today,target:3}],...extra});
+const saveSection=async(uid,id,extra={})=>call('section/save',uid,{sectionId:id,revision:(await section(uid,id))?.revision??'',type:'MFG',included:true,programs:[{code,frequency:'monthly',firstDate:today,target:3}],...extra});
+const appoint=async(uid,id,assessees=['assessee'],champion='champ')=>call('section/people',uid,{sectionId:id,revision:(await section(uid,id))?.revision??'',assessees,champions:{[code]:champion}});
 
 test('site, sections, appointments and one complete assessment',async()=>{
  seed(root,{status:'active',modules:{MAT:true}});
@@ -51,10 +52,10 @@ test('site, sections, appointments and one complete assessment',async()=>{
  // Only the units directly below the site are sections.
  assert.deepEqual((await call('dashboard','site')).sites.find(s=>s.id==='SITEA').sections.map(x=>x.id),['BUY','PROD']);
  assert.equal((await call('dashboard','site')).sites.some(s=>s.id==='SITEB'),false);
+ node('EMPTY','site','ENTITY');assert.equal((await call('dashboard','org')).sites.some(s=>s.id==='EMPTY'),false,'a site without sections is not offered');
  await assert.rejects(()=>call('adopt','site',{programCode:code,enabled:false}),/No permission/);
  await assert.rejects(()=>saveSection('site','OTHER'),/coordinator of this site/i);
- await assert.rejects(()=>saveSection('site','PROD',{assessees:[]}),/assessee/i);
- await assert.rejects(()=>saveSection('site','PROD',{programs:[{code,champion:'',frequency:'monthly',firstDate:today,target:3}]}),/champion/i);
+ await assert.rejects(()=>saveSection('site','PROD',{programs:[]}),/program/i);await assert.rejects(()=>appoint('site','PROD'),/Configure this section first/i);
  await assert.rejects(()=>saveSection('site','CC1'),/directly below a site/i);
  await saveSection('site','PROD');
  // Managers see their site and can change nothing.
@@ -65,9 +66,15 @@ test('site, sections, appointments and one complete assessment',async()=>{
  assert.equal(snapshot(`${root}/maturity_runs/${id}`).data.status,'created');
  await assert.rejects(()=>call('create','site',{sectionId:'PROD',programCode:code,source:'new',dueDate:today}),/already prepared/i);
  const answer=(uid,as,runId,criterionCode,extra={})=>call('result',uid,{id:runId,as,criterionCode,status:'assessed',score:2,...extra});
+ // Configuring and appointing are separate: neither one changes what the other saved.
+ await assert.rejects(()=>call('start','site',{id}),/champion/i);await assert.rejects(()=>appoint('manager','PROD'),/No permission/);
+ await appoint('site','PROD');assert.equal((await section('site','PROD')).type,'MFG');
+ await saveSection('site','PROD',{programs:[{code,frequency:'monthly',firstDate:today,target:4}]});
+ const kept=await section('site','PROD');assert.deepEqual(kept.assessees,['assessee']);assert.equal(kept.programs[code].champion,'champ');assert.equal(kept.programs[code].target,4);
  await assert.rejects(()=>answer('assessee','assessee',id,program.criteria[0].code),/not open/i);
  // It becomes active with a champion and an assessee; no assessor is needed yet.
  await call('start','site',{id});
+ await assert.rejects(()=>appoint('site','PROD',[]),/keeps a champion/i);
  for(const c of program.criteria)await answer('assessee','assessee',id,c.code);
  assert.equal((await call('assessment','assessee',{id})).score.completed,0,'an answer of the section is not a score');
  await assert.rejects(()=>answer('champ','assessee',id,program.criteria[0].code),/assessee/i);

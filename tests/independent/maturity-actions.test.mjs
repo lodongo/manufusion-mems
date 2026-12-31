@@ -22,8 +22,9 @@ test('each step of an assessment reaches the person who was appointed for it', a
     assert.ok(back.details.some((x) => x.value === 'Add photos'));
 });
 test('the site coordinator is asked to create the next assessment when it is planned', async () => {
-    const section = (p) => ({ siteId: 'A', name: 'Packing', included: true, programs: { X: { included: true, nextDate: '2020-01-01', ...p } } });
+    const section = (p) => ({ siteId: 'A', name: 'Packing', included: true, assessees: ['a1'], programs: { X: { included: true, champion: 'champ', nextDate: '2020-01-01', ...p } } });
     assert.deepEqual(await steps(PLANS, section({})), { create: ['site'] }); assert.deepEqual(await steps(PLANS, section({ openRunId: 'R' })), {}); assert.deepEqual(await steps(PLANS, section({ nextDate: '2099-01-01' })), {});
+    assert.deepEqual(await steps(PLANS, section({ nextDate: '2099-01-01', champion: '' })), { people: ['site'] });
 });
 test('actions go to the owner, then to an independent verifier; sponsors hear only about late ones', async () => {
     const act = { siteId: 'A', sectionId: 'P', programCode: 'X', owner: 'champ', dueDate: '2099-01-01' };
