@@ -16,8 +16,9 @@ import { Badge, EmptyState, OpenRow, Section as Panel, day } from './maturityUi'
 
 type Note = { text: string; version: number; at: string; by: string };
 type Guide = { module: string; name: string; audiences: Audience[]; articles: Article[]; releases: Release[]; canWrite: boolean; notes: Record<string, Note> };
-const useGuide = (module: string, api: string) => useLoad(() => callBackend<Guide>(`${api}/docs/module/get`, { module }), [module]);
-const ORG = '/api/org';
+const useGuide = (module: string, api: string) => useLoad(() => callBackend<Guide>(`${api || ORG[module]}/get`, { module }), [module]);
+/** Where a module serves its documentation. */
+const ORG: Record<string, string> = { MAT: '/api/org/maturity/docs' };
 
 // ----- Live examples -----
 
@@ -46,7 +47,7 @@ function BlockView({ block: b }: { block: Block }) {
 
 // ----- Pages -----
 
-export function ModuleDocs({ module, base, api = ORG, onOpen }: { module: string; base: string; api?: string; onOpen?: (id: string) => void }) {
+export function ModuleDocs({ module, base, api = '', onOpen }: { module: string; base: string; api?: string; onOpen?: (id: string) => void }) {
     const { data, error, loading } = useGuide(module, api), [query, setQuery] = useState(''), [view, setView] = useState<'articles' | 'changes'>('articles'), [who, setWho] = useState<Audience | 'all'>('all'), q = query.trim().toLowerCase(), open = onOpen ?? ((id: string) => navigate(`${base}/${id}`));
     const shown = useMemo(() => (data?.articles ?? []).filter((a) => (who === 'all' || a.for.includes(who)) && (!q || q.split(/\s+/).every((w) => (plain(a) + ' ' + (data?.notes[a.id]?.text ?? '')).toLowerCase().includes(w)))), [data, q, who]);
     if (loading && !data) return <Spinner />; if (!data) return <Alert tone='error'>{error || 'The documentation could not be loaded.'}</Alert>;
@@ -57,7 +58,7 @@ export function ModuleDocs({ module, base, api = ORG, onOpen }: { module: string
             : shown.length ? (Object.keys(GROUPS) as Group[]).map((g) => { const list = shown.filter((a) => a.group === g); return list.length ? <Panel key={g} title={`${GROUPS[g]} (${list.length})`}><ul className='divide-y divide-line'>{list.map((a) => <OpenRow key={a.id} mark={[214, BookOpenText]} title={a.title} detail={a.summary} right={data.notes[a.id]?.text ? <Badge tone='info'>Own note</Badge> : undefined} onClick={() => open(a.id)} />)}</ul></Panel> : null; }) : <EmptyState title='Nothing found'>Try another word.</EmptyState>}
     </>;
 }
-export function ModuleArticle({ module, id, base, api = ORG, onBack, onOpen }: { module: string; id: string; base: string; api?: string; onBack?: () => void; onOpen?: (id: string) => void }) {
+export function ModuleArticle({ module, id, base, api = '', onBack, onOpen }: { module: string; id: string; base: string; api?: string; onBack?: () => void; onOpen?: (id: string) => void }) {
     const { data, error, loading, reload } = useGuide(module, api), [editing, setEditing] = useState(false), [past, setPast] = useState(false), back = onBack ?? (() => navigate(base)), a = data?.articles.find((x) => x.id === id), note = data?.notes[id];
     if (loading && !data) return <Spinner />;
     if (!data || !a) return <Screen title='Documentation' onBack={back}><Alert tone='error'>{error || 'This article was not found, or it is not for you.'}</Alert></Screen>;
@@ -74,10 +75,10 @@ export function ModuleArticle({ module, id, base, api = ORG, onBack, onOpen }: {
 }
 function NoteSheet({ module, article, note, onClose, onDone }: { module: string; article: Article; note?: Note; onClose: () => void; onDone: () => void }) {
     const [text, setText] = useState(note?.text ?? ''), [reason, setReason] = useState(''), [checked, setChecked] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState('');
-    async function save() { setChecked(true); if (!reason.trim() || (!note && !text.trim())) return; setBusy(true); setProblem(''); try { await callBackend(`${ORG}/docs/module/note-save`, { module, article: article.id, text, reason: reason.trim(), version: note?.version ?? 0 }); onDone(); } catch (e) { setProblem(messageOf(e)); setBusy(false); } }
+    async function save() { setChecked(true); if (!reason.trim() || (!note && !text.trim())) return; setBusy(true); setProblem(''); try { await callBackend(`${ORG[module]}/note-save`, { article: article.id, text, reason: reason.trim(), version: note?.version ?? 0 }); onDone(); } catch (e) { setProblem(messageOf(e)); setBusy(false); } }
     return <Sheet title={article.title} onClose={onClose} footer={<><Button variant='secondary' className='flex-1' disabled={busy} onClick={onClose}>Cancel</Button><Button className='flex-1' busy={busy} onClick={() => void save()}>Save</Button></>}>{problem && <Alert tone='error'>{problem}</Alert>}<TextArea label='Note' required={!note} rows={8} maxLength={4000} value={text} error={checked && !note && !text.trim() ? 'Write the note.' : undefined} onChange={(e) => setText(e.target.value)} /><Field label='What did you change' required maxLength={300} value={reason} error={checked && !reason.trim() ? 'Say what you changed.' : undefined} onChange={(e) => setReason(e.target.value)} /></Sheet>;
 }
 function PastSheet({ module, id, onClose }: { module: string; id: string; onClose: () => void }) {
-    const { data, error } = useLoad(() => callBackend<{ versions: Array<Note & { reason: string }> }>(`${ORG}/docs/module/history`, { module, article: id }), [id]);
+    const { data, error } = useLoad(() => callBackend<{ versions: Array<Note & { reason: string }> }>(`${ORG[module]}/history`, { article: id }), [id]);
     return <Sheet title='Earlier versions' onClose={onClose}>{error && <Alert tone='error'>{error}</Alert>}{!data ? <Spinner /> : <ul className='divide-y divide-line'>{data.versions.map((v) => <li key={v.version} className='space-y-1 py-3 text-sm'><p className='font-semibold text-ink'>Version {v.version}, {v.by}, {day(v.at)}</p><p className='text-xs text-muted'>{v.reason}</p><p className='whitespace-pre-wrap break-words text-soft'>{v.text}</p></li>)}</ul>}</Sheet>;
 }

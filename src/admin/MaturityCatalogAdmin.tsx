@@ -39,6 +39,6 @@ export default function MaturityCatalogAdmin({canWrite}:{canWrite:boolean}){
     {replace&&<Field label='Type REPLACE MASTER to confirm' required value={confirm} onChange={e=>setConfirm(e.target.value)}/>}
     <Button variant={replace?'danger':'primary'} busy={busy==='upload'} disabled={!!busy||(replace&&confirm!=='REPLACE MASTER')} onClick={()=>void upload()}>Publish and synchronize</Button></div>}
   </div>}
-  {reading&&<Sheet title='Documentation' onClose={()=>{setReading(false);setArticle('');}}><div className='space-y-4'>{article?<ModuleArticle key={article} module='MAT' id={article} base='' api='/api/admin' onBack={()=>setArticle('')} onOpen={setArticle}/>:<ModuleDocs module='MAT' base='' api='/api/admin' onOpen={setArticle}/>}</div></Sheet>}
+  {reading&&<Sheet title='Documentation' onClose={()=>{setReading(false);setArticle('');}}><div className='space-y-4'>{article?<ModuleArticle key={article} module='MAT' id={article} base='' api='/api/admin/docs/module' onBack={()=>setArticle('')} onOpen={setArticle}/>:<ModuleDocs module='MAT' base='' api='/api/admin/docs/module' onOpen={setArticle}/>}</div></Sheet>}
  </section>;
 }
