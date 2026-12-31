@@ -45,8 +45,8 @@ export default function MultiSelectField({label,options,value,onChange,disabled,
     const [open,setOpen]=useState(false);
     const labels=value.map(v=>options.find(o=>o.value===v)?.label||v);
     return <div className='min-w-0 space-y-1'>
-        <label htmlFor={id} className='block text-sm font-medium text-ink'>{label}{required?' *':''}</label>
-        <button id={id} type='button' aria-haspopup='dialog' aria-expanded={open&&!disabled} aria-describedby={hint?id+'-hint':undefined} disabled={disabled} onClick={()=>setOpen(true)} className='flex min-h-12 w-full items-center gap-2 rounded-xl border border-line bg-panel px-3 text-left text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50'><span className='min-w-0 flex-1 break-words'>{labels.length?labels.length+' selected · '+labels.slice(0,2).join(', ')+(labels.length>2?' +'+(labels.length-2):''):'Choose options…'}</span><ChevronDown className='h-5 w-5 shrink-0 text-muted'/></button>
+        <label htmlFor={id} className='block text-sm text-soft'>{label}{required?' *':''}</label>
+        <button id={id} type='button' aria-haspopup='dialog' aria-expanded={open&&!disabled} aria-describedby={hint?id+'-hint':undefined} disabled={disabled} onClick={()=>setOpen(true)} className='flex min-h-12 w-full items-center gap-2 rounded-xl border border-line bg-panel px-3 text-left text-base text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-50'><span className={'min-w-0 flex-1 break-words '+(labels.length?'':'text-muted')}>{labels.length?labels.length+' selected · '+labels.slice(0,2).join(', ')+(labels.length>2?' +'+(labels.length-2):''):'Choose options…'}</span><ChevronDown className='h-5 w-5 shrink-0 text-muted'/></button>
         {hint&&<p id={id+'-hint'} className='text-xs text-muted'>{hint}</p>}
         {open&&!disabled&&<MultiSelectionSheet key={JSON.stringify(value)} title={label} options={options} selected={value} onCancel={()=>setOpen(false)} onConfirm={values=>{onChange(validateMultiSelection(values,value,options));setOpen(false);}}/>}
     </div>;
