@@ -14,15 +14,15 @@ import { confirmedIds, scopeDocs } from './prjScopes';
 import { followProject, knownOf } from './prjFollow';
 import { membersOf, openPlan } from './prjPlan';
 import { isTest } from './testRecords';
-import { standings, type Fact, type ProofKey } from '../src/shared/planTrack';
+import { standings, WAITS, type Fact, type ProofKey } from '../src/shared/planTrack';
 import { scopeShort } from '../src/shared/scopeControl';
 import type { Plan } from '../src/shared/projectPlan';
 
 // ---------------------------------------------------------------------------
-// What people prove once: the daily site log (quantity done, with a photo) and the approvals of milestones and activities.
+// What people prove once: the daily site log (quantity done, with a photo) and the documents and approvals of milestones and activities.
 //   organizations/{org}/prj_proofs/{PRJ}__E{…}    waiting → confirmed or returned; confirmed ones can be opened again
 //
-// A second person confirms every site entry. An approval is one step by a person with that right, and money that hangs on it
+// A second person confirms every site entry and every document. Papers of a supplier are asked for only once that supplier is there. An approval is one step by a person with that right, and money that hangs on it
 // is released by somebody else. From there MEMS works out the percentages and closes activities and milestones.
 // ---------------------------------------------------------------------------
 
@@ -35,10 +35,10 @@ export const LOG_ID = LOG;
 export const proofPath = (orgId: string, id: string) => `organizations/${orgId}/prj_proofs/${id}`;
 export interface LogRow { id: string; name: string; /** Done with this entry. */ qty: number; /** The whole work. */ total: number; unit: string; /** Percent that was recorded before the first entry. */ had: number; phase: string; /** The activity of the lists, and the days it was planned to take. */ code?: string; plan?: number }
 export interface Paper { way: 'document' | 'acceptance' | 'approval'; no: string; date: string; issuer: string; amount: number; currency: string; expiry: string }
-export interface Log { id: string; kind: ProofKey; status: 'waiting' | 'confirmed' | 'returned' | 'withdrawn' | 'reopened'; date: string; note: string; rows: LogRow[]; files: Array<{ id: string; name: string }>; /** Particulars of documents filed before approval alone was enough. */ paper?: Paper; by: string; byName: string; at: string; decidedByName: string; decidedAt: string; why: string }
+export interface Log { id: string; kind: ProofKey; status: 'waiting' | 'confirmed' | 'returned' | 'withdrawn' | 'reopened'; date: string; note: string; rows: LogRow[]; files: Array<{ id: string; name: string }>; /** Core particulars of a document. */ paper?: Paper; by: string; byName: string; at: string; decidedByName: string; decidedAt: string; why: string }
 export function readLog(d: Doc): Log {
     const x = d.data, w = o(x.decided);
-    return { id: d.id, kind: str(x.kind) === 'doc' ? 'doc' : 'site', status: str(x.status) as Log['status'], date: str(x.date), note: str(x.note), rows: objs(x.rows).map((r) => ({ id: str(r.id), name: str(r.name), qty: Number(r.qty) || 0, total: Number(r.total) || 0, unit: str(r.unit), had: Number(r.had) || 0, phase: str(r.phase), ...(str(r.code) ? { code: str(r.code), plan: Number(r.plan) || 0 } : {}) })), files: objs(x.files).map((f) => ({ id: str(f.id), name: str(f.name) })), ...(isObj(x.paper) ? { paper: x.paper as unknown as Paper } : {}), by: str(x.by), byName: str(x.byName), at: str(x.at), decidedByName: str(w.byName), decidedAt: str(w.at), why: str(w.note) };
+    return { id: d.id, kind: str(x.kind) === 'doc' ? 'doc' : str(x.kind) === 'paper' ? 'paper' : 'site', status: str(x.status) as Log['status'], date: str(x.date), note: str(x.note), rows: objs(x.rows).map((r) => ({ id: str(r.id), name: str(r.name), qty: Number(r.qty) || 0, total: Number(r.total) || 0, unit: str(r.unit), had: Number(r.had) || 0, phase: str(r.phase), ...(str(r.code) ? { code: str(r.code), plan: Number(r.plan) || 0 } : {}) })), files: objs(x.files).map((f) => ({ id: str(f.id), name: str(f.name) })), ...(isObj(x.paper) ? { paper: x.paper as unknown as Paper } : {}), by: str(x.by), byName: str(x.byName), at: str(x.at), decidedByName: str(w.byName), decidedAt: str(w.at), why: str(w.note) };
 }
 export const logsOf = async (orgId: string, project: string): Promise<Log[]> => (await of(orgId, 'prj_proofs', 'projectId', project)).map(readLog).sort((a, b) => b.at.localeCompare(a.at));
 
@@ -66,7 +66,7 @@ export function sumsOf(logs: Log[]): Record<string, Sum> {
 export function proofFacts(logs: Log[]): Record<string, Fact> {
     const sums = sumsOf(logs), last = new Map<string, string>(); for (const l of logs) if (l.status === 'confirmed') for (const r of l.rows) { const at = l.kind === 'site' ? l.date : l.decidedAt; if (at > (last.get(r.id) ?? '')) last.set(r.id, at); }
     return Object.fromEntries(Object.entries(sums).map(([id, s]) => {
-        const pct = s.kind === 'doc' ? (s.done > 0 ? 100 : s.waiting > 0 ? Math.max(50, s.had) : s.had) : s.total > 0 ? s.had + ((100 - s.had) * s.done) / s.total : s.had;
+        const pct = s.kind !== 'site' ? (s.done > 0 ? 100 : s.waiting > 0 ? Math.max(50, s.had) : s.had) : s.total > 0 ? s.had + ((100 - s.had) * s.done) / s.total : s.had;
         return [id, pct >= 99.999 ? { pct: 100, at: last.get(id) ?? '' } : { pct: Math.max(0, Math.min(99, Math.floor(pct * 10) / 10)), at: '' }];
     }));
 }
@@ -85,8 +85,16 @@ async function put(ctx: OrgContext, x: Open, id: string, prior: Doc | null, patc
     await record(ctx, `org.prj.proof.${action.replace(/[^a-z]+/gi, '_')}`, `${x.doc.id} ${str(x.p.name)}`, `${id}. ${note}`.slice(0, 600));
 }
 const planLive = (x: Open) => { if (!x.written) throw new HttpError(409, 'Approve the plan of phases first.'); if (str(x.p.status) !== 'active') throw new HttpError(409, 'The project is not active.'); };
-const say = (l: { rows: LogRow[]; kind: string }) => l.rows.map((r) => (l.kind === 'doc' ? r.name : `${r.name}: ${r.qty} of ${r.total} ${r.unit}`)).join('; ').slice(0, 500);
+const say = (l: { rows: LogRow[]; kind: string }) => l.rows.map((r) => (l.kind !== 'site' ? r.name : `${r.name}: ${r.qty} of ${r.total} ${r.unit}`)).join('; ').slice(0, 500);
 
+/** A document is filed once with its core particulars. */
+function readPaper(raw: unknown, files: number, need: string[], today: string): Fields {
+    const p = isObj(raw) ? raw : {}, DATE = /^\d{4}-\d{2}-\d{2}$/, t = (v: unknown, n: number) => str(v).replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, n), no = t(p.no, 60), date = str(p.date), issuer = t(p.issuer, 120), expiry = str(p.expiry), amount = str(p.amount) === '' ? 0 : Number(p.amount);
+    if (!files) throw new HttpError(400, 'Attach the document.'); if (no.length < 2) throw new HttpError(400, 'Enter the number of the document.'); if (!DATE.test(date) || date > new Date(Date.parse(today) + 86_400_000).toISOString().slice(0, 10)) throw new HttpError(400, 'Enter the date of the document. It cannot be in the future.'); if (issuer.length < 2) throw new HttpError(400, 'Enter who issued the document.');
+    if (!Number.isFinite(amount) || amount < 0 || amount > 1e13) throw new HttpError(400, 'Enter an amount, or leave it empty.'); if (need.includes('amount') && !(amount > 0)) throw new HttpError(400, 'Enter the amount.');
+    if (need.includes('expiry') && !expiry) throw new HttpError(400, 'Enter until when it is valid.'); if (expiry && (!DATE.test(expiry) || expiry < date)) throw new HttpError(400, 'The document expires after its date.'); if (need.includes('expiry') && expiry < today) throw new HttpError(400, 'This document is not valid any more.');
+    return { way: 'document', no, date, issuer, amount, currency: /^[A-Z]{3}$/.test(str(p.currency)) ? str(p.currency) : '', expiry };
+}
 /** How long finished work of this organization really took. */
 export const pastOf = async (orgId: string, test: boolean) => learned((await of(orgId, 'prj_proofs', 'status', 'confirmed')).filter((d) => isTest(d.data) === test).map((d) => ({ ...readLog(d), project: str(d.data.projectId) })));
 export const prjProofRoutes = {
@@ -105,9 +113,9 @@ export const prjProofRoutes = {
     'POST /api/org/prj/proof/send': [
         orgRoute('org.prj.proof.send', 'PRJ.idea', async (ctx) => {
             await rateLimit('prj-proof', ctx.uid, 200, 3600);
-            const x = await openPlan(ctx, ctx.body.id), b = ctx.body, kind = str(b.kind) as ProofKey, asked = objs(b.rows), files = (Array.isArray(b.files) ? b.files.map(str) : []).slice(0, 10), today = nowIso().slice(0, 10), date = str(b.date), note = str(b.note).trim().slice(0, 1000); planLive(x);
+            const x = await openPlan(ctx, ctx.body.id), b = ctx.body, kind = str(b.kind) as ProofKey, asked = objs(b.rows), files = (Array.isArray(b.files) ? b.files.map(str) : []).slice(0, 10), today = nowIso().slice(0, 10), date = kind === 'paper' ? today : str(b.date), note = str(b.note).trim().slice(0, 1000); planLive(x);
             if (!(await rolesOf(ctx, x)).log) throw new HttpError(403, 'The project team enters the work done.');
-            if (kind !== 'site') throw new HttpError(400, 'This closes with an approval. Reload the page.'); if (b.confirm !== true) throw new HttpError(400, 'Confirm that the entry is right.');
+            if (kind !== 'site' && kind !== 'paper') throw new HttpError(400, 'This closes with an approval. Reload the page.'); if (b.confirm !== true) throw new HttpError(400, 'Confirm that the entry is right.');
             if (!asked.length || asked.length > 40) throw new HttpError(400, 'Choose 1 to 40 activities.'); if (new Set(asked.map((r) => str(r.id))).size !== asked.length) throw new HttpError(400, 'Each activity once.');
             // The phone of the site can be a day ahead of the server.
             const far = (n: number) => new Date(Date.parse(today) + n * 86_400_000).toISOString().slice(0, 10); if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)) || date > far(1) || date < far(-31)) throw new HttpError(400, 'Choose a day of the last month.');
@@ -117,6 +125,7 @@ export const prjProofRoutes = {
                 if (s?.key !== kind) throw new HttpError(409, `${name} is not proven this way.`); if (i.off) throw new HttpError(409, `${name}: its scope is disabled.`); if (!sure.has(i.id)) throw new HttpError(409, `${name}: the project manager and the sponsor confirm ${scopeShort(i.id)} ${i.name} first.`);
                 const f = x.plan.phases.find((y) => y.id === m.phase); if (!f || f.status === 'closed') throw new HttpError(409, `${name}: its phase is closed.`);
                 const had = sums[id], before = had?.had ?? Math.min(99, Math.max(0, s.pct >= 100 ? 0 : s.pct)); if (s.pct >= 100) throw new HttpError(409, `${name} is done already.`);
+                if (s.wait) throw new HttpError(409, `${name}: ${WAITS[s.wait].toLowerCase()}.`); if (kind === 'paper') { if (had?.waiting) throw new HttpError(409, `${name}: a document waits for its approval already.`); return { id, name, qty: 1, total: 1, unit: '', had: before, phase: m.phase }; }
                 const qty = r3(Number(r.qty)), total = r3(Number(r.total)), unit = str(r.unit).trim().slice(0, 20), taken = r3((had?.done ?? 0) + (had?.waiting ?? 0));
                 if (!(qty > 0) || !(total > 0) || total > 1e9 || !unit) throw new HttpError(400, `${name}: enter the quantity done, the whole quantity and the unit.`);
                 if (had?.total && (Math.abs(had.total - total) > 0.0005 || had.unit !== unit) && note.length < 10) throw new HttpError(400, `${name}: the whole quantity was ${had.total} ${had.unit}. Say in the note why it changed.`);
@@ -124,10 +133,10 @@ export const prjProofRoutes = {
                 if (taken + qty > total + 0.0005) throw new HttpError(409, `${name}: ${r3(Math.max(0, total - taken))} ${unit} are left.`);
                 return { id, name, qty, total, unit, had: before, phase: m.phase, ...(a?.code ? { code: a.code, plan: a.days ?? 0 } : {}) };
             });
-            if (!files.length) throw new HttpError(400, 'Add at least one photo.');
+            const paper = kind === 'paper' ? readPaper(b.paper, files.length, [...new Set(rows.flatMap((r) => at[r.id]?.need ?? []))], today) : null; if (!files.length) throw new HttpError(400, 'Add at least one photo.');
             const id = `${x.doc.id}__E${Date.now().toString(36)}${randomId(5)}`, named: Array<{ id: string; name: string }> = []; for (const f of files) named.push({ id: f, name: await fileFor(ctx, f, [id, ...logs.map((l) => l.id)]) });
-            if (!(await Promise.all(files.map((f) => getDoc(`organizations/${ctx.orgId}/prj_files/${f}`)))).some((f) => str(f?.data.mime).startsWith('image/'))) throw new HttpError(400, 'Add at least one photo.');
-            await put(ctx, x, id, null, { projectId: x.doc.id, projectName: str(x.p.name), nodeId: str(x.p.nodeId), kind, date, note, rows, files: named, status: 'waiting', decided: null, by: ctx.uid, byName: nameOfUser(ctx.me), at: nowIso(), ...testMark(ctx, false, x.p) }, 'site log sent', say({ rows, kind }));
+            if (kind === 'site' && !(await Promise.all(files.map((f) => getDoc(`organizations/${ctx.orgId}/prj_files/${f}`)))).some((f) => str(f?.data.mime).startsWith('image/'))) throw new HttpError(400, 'Add at least one photo.');
+            await put(ctx, x, id, null, { projectId: x.doc.id, projectName: str(x.p.name), nodeId: str(x.p.nodeId), kind, date, note, rows, files: named, ...(paper ? { paper } : {}), status: 'waiting', decided: null, by: ctx.uid, byName: nameOfUser(ctx.me), at: nowIso(), ...testMark(ctx, false, x.p) }, kind === 'site' ? 'site log sent' : 'document sent', say({ rows, kind }));
             // The corrected entry takes the place of the one that came back.
             const old = str(b.from), was = LOG.test(old) && old.startsWith(`${x.doc.id}__`) ? await getDoc(proofPath(ctx.orgId, old)) : null; if (was && str(was.data.status) === 'returned' && str(was.data.by) === ctx.uid) await put(ctx, x, old, was, { status: 'withdrawn' }, 'entered again', id);
             await followProject(ctx.orgId, x.doc); return { ok: true, id };
@@ -142,7 +151,7 @@ export const prjProofRoutes = {
             const mine = new Set(await approvePhases(ctx, x)), lists = await listsFor(ctx.orgId), [buys, logs, scopes] = await Promise.all([purchases(ctx.orgId, str(x.p.currency), (id) => id === x.doc.id, isTest(x.p)), logsOf(ctx.orgId, x.doc.id), scopeDocs(ctx.orgId, x.doc.id)]), at = standings(x.plan, lists.lists, buys, await knownOf(ctx.orgId, x.doc, x.plan, true)), sums = sumsOf(logs), sure = new Set(confirmedIds(scopes, x.plan));
             const rows = ids.map((id): LogRow => {
                 const m = markOfItem(x.plan, id), i = x.plan.items.find((y) => y.id === m?.scope), name = (x.plan.activities.find((y) => y.id === id) ?? x.plan.controls.find((y) => y.id === id))?.name ?? '', f = x.plan.phases.find((y) => y.id === m?.phase), s = at[id]; if (!name || !m || !i || !f) throw new HttpError(404, 'It is no longer in the plan. Open the plan again.');
-                if (s?.key !== 'doc') throw new HttpError(409, `${name} closes from its records, not with an approval.`); if (s.pct >= 100) throw new HttpError(409, `${name} is done already.`); if (f.status === 'closed') throw new HttpError(409, `${name}: its phase is closed.`); if (i.off) throw new HttpError(409, `${name}: its scope is disabled.`); if (!sure.has(i.id)) throw new HttpError(409, `${name}: the project manager and the sponsor confirm ${scopeShort(i.id)} ${i.name} first.`);
+                if (s?.key !== 'doc') throw new HttpError(409, `${name} ${s?.key === 'paper' ? 'needs its document first' : 'closes from its records, not with an approval'}.`); if (s.wait) throw new HttpError(409, `${name}: ${WAITS[s.wait].toLowerCase()}.`); if (s.pct >= 100) throw new HttpError(409, `${name} is done already.`); if (f.status === 'closed') throw new HttpError(409, `${name}: its phase is closed.`); if (i.off) throw new HttpError(409, `${name}: its scope is disabled.`); if (!sure.has(i.id)) throw new HttpError(409, `${name}: the project manager and the sponsor confirm ${scopeShort(i.id)} ${i.name} first.`);
                 if (!mine.has(f.id)) throw new HttpError(403, `${name}: the project manager, the sponsor, the phase lead or a work checker approves it.`);
                 return { id, name, qty: 1, total: 1, unit: '', had: sums[id]?.had ?? Math.min(99, Math.max(0, s.pct)), phase: f.id };
             });

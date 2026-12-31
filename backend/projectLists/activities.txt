@@ -83,20 +83,20 @@ A04-23 | Build layers and kerbs | For roads and yard complete | mark=K16-08 seq=
 A04-24 | Lay asphalt, concrete or blocks | For roads and yard complete | mark=K16-08 seq=2 days=5 track=site
 A04-25 | Mark lanes and put up signs | For roads and yard complete | mark=K16-08 seq=3 days=2 track=site
 A04-26 | Set out axes and levels | For setting out checked | mark=K16-09 seq=1 days=1 track=site
-A04-27 | Check by a second surveyor | For setting out checked | mark=K16-09 seq=2 days=1 track=doc
+A04-27 | Check by a second surveyor | For setting out checked | mark=K16-09 seq=2 days=1 track=paper wait=onboard
 A04-28 | Excavate to level | For excavation ready | mark=K16-10 seq=1 days=3 track=site
 A04-29 | Support or slope the sides | For excavation ready | mark=K16-10 seq=2 days=2 level=2 track=site
 A04-30 | Remove soft spots and compact | For excavation ready | mark=K16-10 seq=3 days=1 track=site
-A04-31 | Test the bearing of the ground | For excavation ready | mark=K16-10 seq=4 days=1 track=doc
+A04-31 | Test the bearing of the ground | For excavation ready | mark=K16-10 seq=4 days=1 track=paper wait=onboard
 A04-32 | Cut, bend and fix the steel | For steel fixed and forms closed | mark=K16-11 seq=1 days=3 track=site
 A04-33 | Close forms and set inserts and bolts | For steel fixed and forms closed | mark=K16-11 seq=2 days=2 track=site
 A04-34 | Inspect steel, cover and openings | For steel fixed and forms closed | mark=K16-11 seq=3 days=1 track=site
 A04-35 | Take cubes and measure slump | For concrete strength proven | mark=K16-12 seq=1 days=1 track=site
 A04-36 | Cure and protect | For concrete strength proven | mark=K16-12 seq=2 days=7 every=1 fixed=1 track=site
-A04-37 | Laboratory tests the cubes | For concrete strength proven | mark=K16-12 seq=3 days=28 every=1 fixed=1 track=doc level=2
+A04-37 | Laboratory tests the cubes | For concrete strength proven | mark=K16-12 seq=3 days=28 every=1 fixed=1 track=paper wait=onboard level=2
 A04-38 | Strip forms and repair the surface | For concrete strength proven | mark=K16-12 seq=4 days=2 track=site
 A04-39 | Fill and compact in layers | For backfill and compaction complete | mark=K16-13 seq=1 days=3 track=site
-A04-40 | Test density | For backfill and compaction complete | mark=K16-13 seq=2 days=1 track=doc
+A04-40 | Test density | For backfill and compaction complete | mark=K16-13 seq=2 days=1 track=paper wait=onboard
 # A05 | Structures and buildings | Build and repair
 A05-01 | Set out foundations | Lines, levels and bolts | mark=K07-02 seq=1 days=2 track=site
 A05-02 | Place reinforcement and formwork | Before pouring | mark=K07-02 seq=2 days=4 track=site
@@ -178,7 +178,7 @@ A08-21 | Measure earth resistance | For earthing and lightning protection proven
 A08-22 | Test emergency lights for their full time | For lighting and emergency lighting working | mark=K19-08 seq=2 days=1 track=site
 A08-23 | Measure insulation of each cable | For main cables tested | mark=K19-09 seq=1 days=1 track=site
 A08-24 | Check ends, glands and labels | For main cables tested | mark=K19-09 seq=2 days=1 track=site
-A08-25 | Test high voltage cables | For main cables tested | mark=K19-09 seq=3 days=1 track=doc level=3
+A08-25 | Test high voltage cables | For main cables tested | mark=K19-09 seq=3 days=1 track=paper wait=onboard level=3
 A08-26 | Install small power and sockets | For sockets, small power and controls connected | mark=K19-10 seq=1 days=3 track=site
 A08-27 | Connect local controls and isolators | For sockets, small power and controls connected | mark=K19-10 seq=2 days=2 track=site
 A08-28 | Test each circuit | For sockets, small power and controls connected | mark=K19-10 seq=3 days=1 track=site
@@ -266,7 +266,7 @@ A10-28 | Cut the main supply on purpose | For backup changeover proven | mark=K2
 A10-29 | Measure changeover and backup time | For backup changeover proven | mark=K24-07 seq=2 days=1 side=1 track=site
 A10-30 | Log yield for one month | For first month of yield confirmed | mark=K24-08 seq=1 days=30 every=1 fixed=1
 A10-31 | Correct faults and set alarms | For first month of yield confirmed | mark=K24-08 seq=2 days=2
-A10-32 | Pull test the anchors | For structure and anchors tested | mark=K24-09 seq=1 days=1 track=doc
+A10-32 | Pull test the anchors | For structure and anchors tested | mark=K24-09 seq=1 days=1 track=paper wait=onboard
 A10-33 | Install rails and check slope | For structure and anchors tested | mark=K24-09 seq=2 days=2 track=site
 A10-34 | Seal and check for leaks | For structure and anchors tested | mark=K24-09 seq=3 days=1 track=site
 A10-35 | Lay string cables and connect plugs | For direct current cabling complete | mark=K24-10 seq=1 days=3 track=site
@@ -380,7 +380,7 @@ A14-27 | Let the grout harden | For anchored and grouted | mark=K43-01 seq=4 day
 A14-28 | Tighten anchors to their torque | For anchored and grouted | mark=K43-01 seq=5 days=1 track=site
 A14-29 | Level with a precision level or laser | For leveled and aligned | mark=K43-02 seq=1 days=1 track=site
 A14-30 | Align shafts, chains and conveyors | For leveled and aligned | mark=K43-02 seq=2 days=2 track=site
-A14-31 | Record the final values | For leveled and aligned | mark=K43-02 seq=3 days=1 track=doc
+A14-31 | Record the final values | For leveled and aligned | mark=K43-02 seq=3 days=1 track=paper wait=onboard
 A14-32 | Assemble frames and supports | For frames, guards and platforms fitted | mark=K43-03 seq=1 days=2 track=site
 A14-33 | Fit guards, doors and covers | For frames, guards and platforms fitted | mark=K43-03 seq=2 days=2 track=site
 A14-34 | Fit platforms, ladders and handrails | For frames, guards and platforms fitted | mark=K43-03 seq=3 days=2 level=2 track=site
@@ -451,7 +451,7 @@ A17-17 | Agree and record the start date | For warranty started | mark=K10-07 se
 A17-18 | Give users the way to claim | For warranty started | mark=K10-07 seq=2 days=1
 A17-19 | Collect faults before the end | For warranty ended | mark=K10-08 seq=1 days=3
 A17-20 | Final warranty inspection | For warranty ended | mark=K10-08 seq=2 days=2
-A17-21 | Write start, stop, cleaning and changeover steps | For operating instructions at the machine | mark=K10-09 seq=1 days=2 track=doc
+A17-21 | Write start, stop, cleaning and changeover steps | For operating instructions at the machine | mark=K10-09 seq=1 days=2 track=paper wait=onboard
 A17-22 | Put them up at the machine | For operating instructions at the machine | mark=K10-09 seq=2 days=1 track=site
 # A18 | Spare parts and support | Keep it running
 A18-01 | Choose spare parts | By risk and delivery time | mark=K10-03 seq=1 days=2
@@ -731,8 +731,8 @@ A35-21 | Hand out badges and safety wear | For people cleared to enter | mark=K4
 A35-22 | First sign-in at the gate | For people cleared to enter | mark=K41-05 seq=4 days=1 track=onsite
 A35-23 | List tools and equipment that come in | For tools and vehicles checked in | mark=K41-06 seq=1 days=1 track=site
 A35-24 | Inspect electrical tools and cables | For tools and vehicles checked in | mark=K41-06 seq=2 days=1 track=site
-A35-25 | Check lifting gear and its certificates | For tools and vehicles checked in | mark=K41-06 seq=3 days=1 track=doc
-A35-26 | Check vehicles, drivers and insurance | For tools and vehicles checked in | mark=K41-06 seq=4 days=1 track=doc
+A35-25 | Check lifting gear and its certificates | For tools and vehicles checked in | mark=K41-06 seq=3 days=1 track=paper need=expiry wait=onboard
+A35-26 | Check vehicles, drivers and insurance | For tools and vehicles checked in | mark=K41-06 seq=4 days=1 track=paper need=expiry wait=onboard
 A35-27 | Tag what is allowed and send back the rest | For tools and vehicles checked in | mark=K41-06 seq=5 days=1 track=site
 A35-28 | Fence and mark the work area | For work areas set up | mark=K41-07 seq=1 days=1 track=site
 A35-29 | Mark buried and live services | For work areas set up | mark=K41-07 seq=2 days=1 track=site
@@ -742,13 +742,13 @@ A35-32 | Take photos of the area before the start | For work areas set up | mark
 A35-33 | Place extinguishers and first aid kits | For emergency readiness proven | mark=K41-08 seq=1 days=1 track=site
 A35-34 | Mark escape routes and the meeting point | For emergency readiness proven | mark=K41-08 seq=2 days=1 track=site
 A35-35 | Test alarm and emergency calls | For emergency readiness proven | mark=K41-08 seq=3 days=1 track=site
-A35-36 | Name first aiders and fire wardens | For emergency readiness proven | mark=K41-08 seq=4 days=1 track=doc
+A35-36 | Name first aiders and fire wardens | For emergency readiness proven | mark=K41-08 seq=4 days=1 track=doc wait=onboard
 A35-37 | List deliveries by week | For delivery plan of the site agreed | mark=K41-09 seq=1 days=1
 A35-38 | Book gate times, cranes and unloading crews | For delivery plan of the site agreed | mark=K41-09 seq=2 days=1
 A35-39 | Plan lay-down areas and storage | For delivery plan of the site agreed | mark=K41-09 seq=3 days=1
 # A36 | Unloading and rigging | Machines from the truck to the base
 A36-01 | Measure the largest pieces and the whole route | For route into the building ready | mark=K42-01 seq=1 days=1 track=site
-A36-02 | Check floor and bridge loads on the route | For route into the building ready | mark=K42-01 seq=2 days=1 track=doc
+A36-02 | Check floor and bridge loads on the route | For route into the building ready | mark=K42-01 seq=2 days=1 track=paper wait=onboard
 A36-03 | Remove doors, walls or fences on the route | For route into the building ready | mark=K42-01 seq=3 days=2 level=2 track=site
 A36-04 | Protect floors, walls and running equipment | For route into the building ready | mark=K42-01 seq=4 days=1 track=site
 A36-05 | Clear the route and close it for others | For route into the building ready | mark=K42-01 seq=5 days=1 track=site
@@ -789,7 +789,7 @@ A37-12 | Check alarms and messages | For signals and loops checked | mark=K44-03
 A37-13 | Test each emergency stop | For safety functions proven | mark=K44-04 seq=1 days=1 track=site
 A37-14 | Test door switches and light curtains | For safety functions proven | mark=K44-04 seq=2 days=1 track=site
 A37-15 | Test safety valves and pressure switches | For safety functions proven | mark=K44-04 seq=3 days=1 level=2 track=site
-A37-16 | Sign the safety test record | For safety functions proven | mark=K44-04 seq=4 days=1 track=doc
+A37-16 | Sign the safety test record | For safety functions proven | mark=K44-04 seq=4 days=1 track=paper wait=onboard
 A37-17 | Walk down with operation, maintenance and safety | For release to start signed | mark=K44-05 seq=1 days=1
 A37-18 | Close the points that stop a start | For release to start signed | mark=K44-05 seq=2 days=1
 A37-19 | Sign the release | For release to start signed | mark=K44-05 seq=3 days=1
@@ -808,4 +808,4 @@ A38-11 | Clean the area at the end of each shift | For site clean and safe every
 A38-12 | Check scaffolds, cables and openings | For site clean and safe every day | mark=K45-04 seq=2 days=10 side=1 track=along
 A38-13 | Remove waste and sort it | For site clean and safe every day | mark=K45-04 seq=3 days=10 side=1 track=along
 A38-14 | Mark changes on the drawings each week | For changes recorded on the drawings | mark=K45-05 seq=1 days=10 side=1 track=along
-A38-15 | Agree changes with the designer | For changes recorded on the drawings | mark=K45-05 seq=2 days=3 track=doc
+A38-15 | Agree changes with the designer | For changes recorded on the drawings | mark=K45-05 seq=2 days=3 track=doc wait=onboard

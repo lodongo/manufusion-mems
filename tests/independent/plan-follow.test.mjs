@@ -51,6 +51,11 @@ test('site work closes from confirmed quantities, and its money waits for one pe
     assert.equal(proofFacts([log(1, 'confirmed', 20, { rows: [{ id: site, qty: 20, total: 40, had: 60 }] })])[site].pct, 80);
     const doc = (status) => proofFacts([{ id: 1, kind: 'doc', status, date: '2027-03-01', at: '1', decidedAt: '2027-03-05', rows: [{ id: 'K9', qty: 1, total: 1, had: 0 }] }]).K9; assert.deepEqual([doc('waiting').pct, doc('confirmed'), doc('returned').pct], [50, { pct: 100, at: '2027-03-05' }, 0]);
 });
+test('papers and approvals of a supplier open once that supplier is there', () => {
+    const p = base(), a = p.controls.find((k) => k.id === 'K3'), with_ = (code) => ({ ...p, controls: p.controls.map((k) => (k === a ? { ...k, code } : k)) }), see = (code, buys) => standings(with_(code), lists, buys, known).K3, early = [buy('A', 'L1', 'asset', all('po_ok'))], there = [buy('A', 'L1', 'asset', all('onboard'))], older = [buy('A', 'L1', 'asset', { ...all('accepted'), onboard: undefined })];
+    assert.deepEqual([see('K10-04', []).key, see('K10-04', []).wait, see('K10-04', early).wait, see('K10-04', there).wait, see('K10-04', older).wait], ['paper', 'onboard', 'onboard', undefined, undefined]); assert.deepEqual([see('K04-05', early).wait, see('K04-05', older).wait, see('K04-05', older).need], ['accepted', undefined, ['amount', 'expiry']]);
+    assert.deepEqual([see('K09-04', []).key, see('K09-04', []).wait], ['paper', undefined], 'an authority is asked at any time'); assert.deepEqual([see('K02-04', []).key, see('K02-04', []).wait], ['doc', undefined]);
+});
 test('the registers of the project answer for risks, inductions, drills, reports and open points', () => {
     const e = (type, data, status = 'x') => ({ type, status, data }), f = registerFacts([e('raid', {}), e('training', { kind: 'induction', attendees: 6, date: '2027-01-05' }), e('punch', {}, 'open'), e('punch', {}, 'closed'), e('lesson', {}, 'recorded')], 12);
     assert.deepEqual([f.risk.pct, f.induction.pct, f.punch.pct, f.lessons.pct, f.drill.pct, f.report.pct], [100, 50, 50, 0, 0, 0]); assert.equal(registerFacts([], 0).punch, undefined);
