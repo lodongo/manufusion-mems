@@ -10,6 +10,7 @@ import { navigate } from '../lib/route';
 import { percentOf, RUN_STATUS, type RunStatus, type SectionType } from '../shared/maturity';
 import type { Issue, PeopleRules, Team } from '../shared/maturityPeople';
 import type { Calendar, Kpi } from '../shared/maturityPlan';
+import type { Prefs } from '../shared/maturityTeam';
 import type { Gate } from '../shared/maturityStages';
 import { REF_FILL, REF_INK, scoreFill, scoreInk } from '../shared/score';
 
@@ -22,7 +23,7 @@ export type Program = { code: string; name: string; contentStatus: string; enabl
 /** A cost center of the site, under the name and code that the organization uses. */
 export type Section = { id: string; name: string; code: string; department: string; takeOver: { name: string; type: string; assessees: string[]; programs: Record<string, Row> } | null; siteId: string; siteName: string; configured: boolean; included: boolean; type: string; metrics?: Row; programs: Record<string, Row>; revision: string };
 export type Site = { id: string; name: string; path: string; teams: { site: Team; sponsor: Team }; revision: string; canConfigure: boolean; sponsor?: boolean; metrics?: Row; whole: boolean; calendar: Calendar | null; own: boolean; kpis: Record<string, Kpi>; upper: Row[]; sections: Section[] };
-export type Dashboard = { today: string; now: string; zone: string; calendar: Calendar | null; siteCalendars: boolean; kpis: Record<string, Kpi>; requests: Row[]; testMode: boolean; me: { uid: string; coordinator: boolean; superAdmin: boolean }; names: Record<string, string>; coordinators: string[]; earlierCoordinators: string[]; rules: PeopleRules | null; issues: Issue[]; settingsRevision: string; sectionTypes: SectionType[]; gate: Gate; visitors: boolean; assurance: { reviewers: string[]; share: number }; management: boolean; industry: string; programs: Program[]; catalogStatus: string; sites: Site[]; runs: Row[]; actions: Row[]; reports: Row[]; legacy: Record<'assessments' | 'configurations' | 'actions' | 'files', number> | null };
+export type Dashboard = { today: string; now: string; zone: string; calendar: Calendar | null; siteCalendars: boolean; kpis: Record<string, Kpi>; requests: Row[]; testMode: boolean; me: { uid: string; coordinator: boolean; superAdmin: boolean }; memberships?: Row[]; prefs?: Prefs | null; names: Record<string, string>; coordinators: string[]; earlierCoordinators: string[]; rules: PeopleRules | null; issues: Issue[]; settingsRevision: string; sectionTypes: SectionType[]; gate: Gate; visitors: boolean; assurance: { reviewers: string[]; share: number }; management: boolean; industry: string; programs: Program[]; catalogStatus: string; sites: Site[]; runs: Row[]; actions: Row[]; reports: Row[]; legacy: Record<'assessments' | 'configurations' | 'actions' | 'files', number> | null };
 
 export const API = '/api/org/maturity/';
 export const post = <T,>(action: string, body: Row = {}, signal?: AbortSignal) => callBackend<T>(API + action, body, signal);

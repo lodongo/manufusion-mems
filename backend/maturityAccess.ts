@@ -14,7 +14,7 @@ import { ROLE_TEMPLATES } from './permissionPolicy';
 
 export const MATURITY_ROLES = {
     coordinator: 'mat_org_coordinator', site: 'mat_site_coordinator', champion: 'mat_program_champion', assessee: 'mat_section_assessee',
-    assessor: 'mat_period_assessor', moderator: 'mat_period_moderator', sponsor: 'mat_program_sponsor', assurer: 'mat_assurance_reviewer', owner: '',
+    assessor: 'mat_period_assessor', moderator: 'mat_period_moderator', sponsor: 'mat_program_sponsor', assurer: 'mat_assurance_reviewer', team: 'mat_owner_team_member', owner: '', adviser: '',
 } as const;
 export type MaturityRole = keyof typeof MATURITY_ROLES;
 
@@ -53,6 +53,7 @@ export async function maturityGrants(orgId: string, user: Doc, roles: Map<string
         const role = MATURITY_ROLES[str(g.role) as MaturityRole]; if (role === undefined) continue;
         // A backup has the rights only on the days of a handover.
         if (str(g.startsOn)) { const today = localDay(CLOCK, Date.now()); if (today < str(g.startsOn) || today > str(g.endsOn)) continue; }
+        if (g.role === 'adviser') { add(str(g.nodeId), 'mat_adviser', 'Asked for advice', ['MAT.view']); continue; }
         if (!role) { add(str(g.nodeId), 'mat_action_owner', 'Improvement action owner', ['MAT.view']); continue; }
         const template = ROLE_TEMPLATES.find((t) => t.id === role), live = roles.get(`std_${role}`);
         add(str(g.nodeId), `std_${role}`, live?.name ?? template?.name ?? role, live?.permissions ?? template?.permissions ?? []);

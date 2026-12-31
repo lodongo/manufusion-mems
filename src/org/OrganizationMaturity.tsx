@@ -6,6 +6,8 @@ import SubmoduleHeader from '../components/SubmoduleHeader';
 import { Alert } from '../components/ui';
 import { ActionPage, ActionTable } from './MaturityActions';
 import MaturityAssessment from './MaturityAssessment';
+import MaturityAssessments from './MaturityAssessments';
+import { ConsultPage } from './MaturityTeam';
 import { ProgramEditor, ProgramPage, Programs } from './MaturityPrograms';
 import { ModuleArticle, ModuleDocs } from './ModuleDocs';
 import { CalendarPage, CalendarSetup, KpiPage, RequestPage, RequestsPage } from './MaturityCalendar';
@@ -33,6 +35,7 @@ export default function OrganizationMaturity({ tab = 'dashboard', selected = '',
     // Every change of a colleague shows by itself, at most every three seconds.
     const heard = useRef({ rev: '', timer: 0 }); useEffect(() => { if (tab === 'assessment') return; const h = heard.current, stop = livePulse(() => ({ id: 'main', rev: h.rev }), (r) => { if (r.rev === h.rev) return; const first = !h.rev; h.rev = r.rev; if (!first && !h.timer) h.timer = window.setTimeout(() => { h.timer = 0; reload(); }, 3000); }); return () => { stop(); window.clearTimeout(h.timer); h.timer = 0; }; }, [tab === 'assessment']);
     if (tab === 'assessment' && selected) return <MaturityAssessment key={selected} id={selected} uid={uid} onBack={() => { reload(); go('assessments'); }} />;
+    if (tab === 'consult' && selected) return <ConsultPage key={selected} id={selected} />;
     if (tab === 'assurance' && selected) return <AssurancePage key={selected} id={selected} />;
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'The maturity programs could not be loaded.'}</Alert>;
@@ -50,7 +53,7 @@ export default function OrganizationMaturity({ tab = 'dashboard', selected = '',
     if (tab === 'programs' && selected) { const program = data.programs.find((p) => p.code === selected); return program ? <ProgramPage {...props} program={program} /> : <Spinner />; }
     if (tab === 'actions' && selected) { const action = data.actions.find((a) => a.id === selected); return action ? <ActionPage key={selected} data={data} action={{ ...action, ownerName: data.names[action.owner] }} uid={uid} reload={reload} /> : missing('This improvement action'); }
     const page = NAV.find((n) => n.key === tab) ?? NAV[0], creates = data.sites.some((s) => s.canConfigure), runs: Row[] = data.runs.map((r) => ({ ...r, assessorName: people(data.names, r.teams.assessor.keys, ''), moderatorName: people(data.names, r.teams.moderator.keys, ''), typeText: typeName(data.sectionTypes, r.sectionType) }));
-    return <Workspace flush={['assessments', 'actions', 'reports', 'hierarchy'].includes(page.key)} header={<SubmoduleHeader title={page.key === 'dashboard' ? 'Organization Maturity' : page.label} Icon={page.Icon} contextKey='MAT' current={page.key} items={NAV} onSelect={(key) => go(key)} />}>
+    return <Workspace flush={['actions', 'reports', 'hierarchy'].includes(page.key)} header={<SubmoduleHeader title={page.key === 'dashboard' ? 'Organization Maturity' : page.label} Icon={page.Icon} contextKey='MAT' current={page.key} items={NAV} onSelect={(key) => go(key)} />}>
         {data.testMode && page.key === 'dashboard' && <p className='rounded-xl border-2 border-blue-500 bg-panel p-3 text-sm'>Test mode is on. You can take every role, and each override is audited.</p>}
         {page.key === 'dashboard' && <MaturityDashboard data={data} selected={tab === 'dashboard' ? selected : ''} creates={creates} />}
         {page.key === 'my' && <MyMaturity />}
@@ -58,7 +61,7 @@ export default function OrganizationMaturity({ tab = 'dashboard', selected = '',
         {page.key === 'calendar' && <CalendarPage data={data} />}
         {page.key === 'kpis' && <KpiPage {...props} />}
         {page.key === 'programs' && <Programs {...props} />}
-        {page.key === 'assessments' && <RichTable id='mat.runs' columns={ASSESSMENTS} rows={runs} rowKey={(a) => a.id} mobileRecordFields={['program', 'section', 'status', 'date', 'score']} onRowClick={(a) => go('assessment', a.id)} fileName='maturity-assessments' height={TABLE} actions={creates ? <Button onClick={() => go('create')}><Plus aria-hidden className='h-4 w-4' />New</Button> : undefined} empty='No assessments yet. The site coordinator creates them for each cost center.' />}
+        {page.key === 'assessments' && <MaturityAssessments data={data} selected={tab === 'assessments' ? selected : ''} creates={creates} />}
         {page.key === 'actions' && <ActionTable rows={data.actions.map((a) => ({ ...a, ownerName: data.names[a.owner] ?? '' }))} />}
         {page.key === 'reports' && <Reports data={data} />}
         {page.key === 'setup' && <SetupHome {...props} />}
@@ -71,21 +74,6 @@ export default function OrganizationMaturity({ tab = 'dashboard', selected = '',
 // ----- Lists -----
 
 const scoreOf = (s: unknown) => (typeof s === 'number' ? s : null);
-const ASSESSMENTS: Array<Column<Row>> = [
-    { key: 'program', label: 'Program', value: (a) => a.programName },
-    { key: 'section', label: 'Cost center', value: (a) => a.sectionName },
-    { key: 'site', label: 'Site', value: (a) => a.siteName },
-    { key: 'sectionType', label: 'Type of work', value: (a) => a.typeText, hidden: true },
-    { key: 'type', label: 'Type', value: (a) => kindName(a.kind), hidden: true },
-    { key: 'status', label: 'Status', value: (a) => runState(a).label + (runLate(a) ? ', overdue' : ''), render: (a) => <StatusBadge state={runState(a)} late={runLate(a)} /> },
-    { key: 'date', label: 'Due', type: 'date', value: (a) => a.scheduledDate, render: (a) => day(a.scheduledDate) },
-    { key: 'score', label: 'Score (of 5)', type: 'number', noTotal: true, value: (a) => scoreOf(a.score?.score), render: (a) => <ScorePill score={a.score?.score} /> },
-    { key: 'index', label: 'Score %', type: 'number', noTotal: true, value: (a) => (typeof a.score?.score === 'number' ? Math.round(percentOf(a.score.score)) : null), hidden: true },
-    { key: 'target', label: 'Target (of 5)', type: 'number', noTotal: true, value: (a) => scoreOf(a.target) },
-    { key: 'assessor', label: 'Assessor', value: (a) => a.assessorName },
-    { key: 'moderator', label: 'Moderator', value: (a) => a.moderatorName, hidden: true },
-    { key: 'archived', label: 'Archived', type: 'date', value: (a) => String(a.archivedAt || '').slice(0, 10), render: (a) => (a.archivedAt ? day(a.archivedAt) : ''), hidden: true },
-];
 function Reports({ data }: { data: Dashboard }) {
     const columns = useMemo<Array<Column<Row>>>(() => [
         { key: 'program', label: 'Program', value: (r) => data.programs.find((p) => p.code === r.programCode)?.name ?? r.programCode },

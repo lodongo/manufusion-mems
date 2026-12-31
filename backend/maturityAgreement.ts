@@ -19,7 +19,7 @@ export const counts = (a: Agreement) => a.state === 'confirmed' || a.state === '
 export const overall = (items: Record<string, Agreement>) => { const l = Object.values(items); return l.some((a) => a.state === 'open') ? 'open' : l.some((a) => a.state === 'objected') ? 'objected' : 'done'; };
 export async function itemsFor(org: string, uid: string, codes: string[]): Promise<Record<string, Agreement>> { const [lib, d] = await Promise.all([kpiLibrary(), getDoc(agreementPath(org, uid))]); return Object.fromEntries(codes.flatMap((code) => { const k = kpiView(lib, code); return k ? [[k.code, agreementOf(d?.data.items, k)]] : []; })); }
 
-const ROLE: Record<string, string> = { coordinator: 'coordinator', site: 'site', sponsor: 'sponsor', champion: 'champion', assessee: 'owner', assessor: 'assessor', moderator: 'moderator', assurer: 'assurer' };
+const ROLE: Record<string, string> = { coordinator: 'coordinator', site: 'site', sponsor: 'sponsor', champion: 'champion', assessee: 'owner', team: 'team', assessor: 'assessor', moderator: 'moderator', assurer: 'assurer' };
 /** Asks each person who holds a maturity role for the KPIs of that role. Nothing is written when nothing changed. */
 export async function askForAgreement(org: string, only?: string[]): Promise<number> {
     const { KPIS_OF } = await import('./maturityPersonal'), [people, who, docs, lib] = await Promise.all([listDocs(`organizations/${org}/maturity_people`), maturityCoordinators(org), listDocs(`organizations/${org}/maturity_kpi_agreements`), kpiLibrary()]), by = new Map(docs.map((d) => [d.id, d])), roles = new Map<string, Set<string>>(); let written = 0;

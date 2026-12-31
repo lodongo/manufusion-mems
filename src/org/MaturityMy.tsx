@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { ClipboardCheck, Gauge, Lightbulb, ShieldCheck, Target } from 'lucide-react';
+import { ClipboardCheck, Gauge, Lightbulb, MessageCircleQuestion, ShieldCheck, Target } from 'lucide-react';
 import { Button, Spinner, useLoad } from '../admin/kit';
 import { Screen, messageOf, useConfirm } from '../components/screen';
 import Sheet from '../components/Sheet';
 import MultiSelectField from '../components/MultiSelectField';
 import { Alert, TextArea } from '../components/ui';
 import { REF_FILL, REF_INK, scoreFill, scoreInk } from '../shared/score';
+import type { Consult, Member } from '../shared/maturityTeam';
+import { MyTeams } from './MaturityTeam';
 import { Levels } from './MaturityAssessment';
 import { Badge, EmptyState, EvidenceRecord, Facts, OpenRow, Section as Panel, ScorePill, day, go, isLate, percent, post, programMark, words, type Row } from './maturityUi';
 
@@ -13,8 +15,8 @@ import { Badge, EmptyState, EvidenceRecord, Facts, OpenRow, Section as Panel, Sc
 
 type Kpi = { code: string; name: string; unit: string; dir: string; target: string; amber: string; how: string; about: string; value: number | null; light: 'green' | 'amber' | 'red' | ''; of: number; note: string; roles: string[]; agreement?: { state: string; note?: string; reason?: string } };
 type AreaRow = { sectionId: string; name: string; siteName: string; programCode: string; programName: string; role: string; score: number | null; own: boolean; target: number | null; before: number | null; runId: string; due: string; status: string; trend: number[] };
-type Mine = { today: string; roles: string[]; kpis: Kpi[]; areas: AreaRow[]; reviews: Row[]; actions: Row[]; suggestions: Row[] };
-const ROLE: Record<string, string> = { coordinator: 'Organization coordinator', site: 'Site coordinator', sponsor: 'Program sponsor', champion: 'Champion', owner: 'Program owner', assessor: 'Assessor', moderator: 'Moderator', assurer: 'Assurance reviewer' };
+type Mine = { today: string; roles: string[]; kpis: Kpi[]; areas: AreaRow[]; reviews: Row[]; actions: Row[]; suggestions: Row[]; teams: Member[]; advice: Consult[]; names: Record<string, string> };
+const ROLE: Record<string, string> = { coordinator: 'Organization coordinator', site: 'Site coordinator', sponsor: 'Program sponsor', champion: 'Champion', owner: 'Program owner', team: 'Team of the program owner', assessor: 'Assessor', moderator: 'Moderator', assurer: 'Assurance reviewer' };
 const LIGHT = { green: 100, amber: 50, red: 0, '': null } as const;
 
 const AGREED: Record<string, [string, 'info' | 'brand' | 'warn' | 'muted']> = { open: ['Waits for you', 'warn'], confirmed: ['Counts in your review', 'brand'], objected: ['Your objection waits', 'info'], kept: ['Counts, your manager decided', 'brand'], taken_out: ['Does not count', 'muted'] };
@@ -44,8 +46,10 @@ function Objections() {
 export function MyMaturity() {
     const { data, error, reload } = useLoad(() => post<Mine>('my'), []); if (error) return <Alert tone='error'>{error}</Alert>; if (!data) return <Spinner />;
     const open = data.reviews.filter((r) => r.status === 'open'), done = data.reviews.filter((r) => r.status === 'done'), green = data.kpis.filter((k) => k.light === 'green').length, rated = data.kpis.filter((k) => k.light).length;
-    if (!data.roles.length && !data.actions.length && !data.suggestions.length && !data.reviews.length) return <><Objections /><EmptyState title='No maturity role yet'>You can open every assessment and leave suggestions. Your own KPIs appear here once you are appointed.</EmptyState></>;
+    if (!data.roles.length && !data.actions.length && !data.suggestions.length && !data.reviews.length && !data.teams.length && !data.advice.length) return <><Objections /><EmptyState title='No maturity role yet'>You can open every assessment and leave suggestions. Your own KPIs appear here once you are appointed.</EmptyState></>;
     return <>
+        <MyTeams teams={data.teams} names={data.names} reload={reload} />
+        {data.advice.length > 0 && <Panel title={`Advice (${data.advice.length})`} mark={[200, MessageCircleQuestion]}><ul className='divide-y divide-line'>{data.advice.map((c) => <OpenRow key={c.id} mark={programMark(c.programCode)} title={c.criterionTitle} detail={`${data.names[c.by] ?? 'The program owner'} · ${c.sectionName} · by ${day(c.dueDate)}`} right={<Badge tone={c.status !== 'open' ? 'info' : isLate(c.dueDate, true) ? 'danger' : 'warn'}>{c.status !== 'open' ? 'Answered' : isLate(c.dueDate, true) ? 'Overdue' : 'Your view'}</Badge>} onClick={() => go('consult', c.id)} />)}</ul></Panel>}
         {data.kpis.length > 0 && <AgreementCard kpis={data.kpis} reload={reload} />}
         <Objections />
         {data.roles.length > 0 && <Panel title='My KPIs' mark={[214, Gauge]} note={`${data.roles.map((r) => ROLE[r]).join(', ')}. They count in your performance review once you confirmed them.`} right={rated ? <Badge tone='info'>{`${green} of ${rated} on target · ${percent(green, rated)}%`}</Badge> : undefined}><div className='grid items-start gap-2 sm:grid-cols-2 xl:grid-cols-3'>{data.kpis.map((k) => <KpiCard key={k.code} k={k} />)}</div></Panel>}

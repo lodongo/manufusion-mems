@@ -211,9 +211,9 @@ export function ConfirmSheet({
                                 onChange={(e) => setReason(e.target.value)}
                                 className='w-full rounded-xl border border-line bg-page p-3 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-none'
                             />
-                            <span className={`mt-1 block text-xs ${reasonOk ? 'text-muted' : 'text-amber-300'}`}>
+                            {options.reason.minLength > 0 && <span className={`mt-1 block text-xs ${reasonOk ? 'text-muted' : 'text-amber-300'}`}>
                                 {reason.trim().length}/{options.reason.minLength} characters minimum
-                            </span>
+                            </span>}
                         </label>
                     )}
                     {options.phrase && (
