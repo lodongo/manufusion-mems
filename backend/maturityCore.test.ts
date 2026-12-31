@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {maturityScore,nextMaturityDate,parseMaturityCatalog,validateMaturitySubmission,type MaturityResult} from './maturityCore';
 import {bypass,overrideActiveFor} from './testModeCore';
 import {canAt} from './access';
-import {archive,unpack,independent,nextSetup,maturityRoutes} from './maturity';
+import {archive,unpack,independent,nextSetup,maturityRoutes,previousCriterionAttachmentIds} from './maturity';
 import type {OrgContext} from './guards';
 import type {Doc} from './core';
 
@@ -89,4 +89,10 @@ test('a stored snapshot retains the program, original responses, evidence and as
  const restored=unpack({data} as unknown as Doc) as any;
  assert.equal(restored.configuration.target,4);assert.equal(restored.assessment.status,'submitted');
  assert.equal(restored.results[0].links[0].id,'work-1');assert.equal(restored.program.code,program.code);
+});
+test('carried-forward attachments are limited to the same criterion in the previous snapshot',()=>{
+ const previous={results:[{...answer('criterion-a'),attachments:[{id:'file-a',name:'A'}]},{...answer('criterion-b'),attachments:[{id:'file-b',name:'B'}]}]};
+ assert.deepEqual([...previousCriterionAttachmentIds(previous,'criterion-a')],['file-a']);
+ assert.equal(previousCriterionAttachmentIds(previous,'criterion-a').has('file-b'),false);
+ assert.equal(previousCriterionAttachmentIds(previous,'criterion-c').size,0);
 });

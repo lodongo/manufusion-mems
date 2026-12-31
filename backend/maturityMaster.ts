@@ -23,6 +23,7 @@ export async function publishedMaturityCatalog():Promise<{catalog:MaturityCatalo
 }
 export async function publishMaturityCatalog(catalog:MaturityCatalog,source:string,actor:string){
  const data=parse(catalog),encoded=JSON.stringify(data),revision=digest(encoded),release=`${ROOT}/${revision}`;
+ if(data.programs.some(p=>p.code.startsWith('MAT-OWN-')))throw new HttpError(400,'MAT-OWN- codes are reserved for organization programs.');
  for(let i=0;i<data.programs.length;i+=40){
   const batch=data.programs.slice(i,i+40);const writes=[];
   for(let j=0;j<batch.length;j++){
