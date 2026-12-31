@@ -38,7 +38,8 @@ const appoint=async(uid,id,assessees=['assessee'],champion='champ')=>call('secti
 test('site, sections, appointments and one complete assessment',async()=>{
  seed(root,{status:'active',modules:{MAT:true}});
  node('GROUP','group','root');node('ENTITY','legal_entity','GROUP');node('SITEA','site','ENTITY',{managerRoleCode:'ROL_001'});node('SITEB','site','ENTITY');
- node('PROD','department','SITEA');node('BUY','department','SITEA');node('CC1','cost_center','PROD');node('OTHER','department','SITEB');
+ node('D1','department','SITEA');node('D2','department','SITEA');node('D3','department','SITEB');
+ node('PROD','cost_center','D1',{code:'CC-01'});node('BUY','cost_center','D2');node('OTHER','cost_center','D3');
  for(const uid of STAFF)seed('users/'+uid,{orgId,status:'active',displayName:uid,role:uid==='admin'?'org_super_admin':'org_user',assignments:uid==='manager'?[{positionCode:'ROL_001',nodeId:'SITEA',type:'primary'}]:[{positionCode:'ROL_009',nodeId:'SITEB',type:'primary'}]});
  seed(root+'/roles/org_user',{name:'Member',permissions:[]});
  await publishMaturityCatalog(catalog,'test','admin');
@@ -49,14 +50,14 @@ test('site, sections, appointments and one complete assessment',async()=>{
  await call('adopt','org',{programCode:code,enabled:true});
  await assert.rejects(()=>saveSection('org','PROD'),/No permission|coordinator of this site/i);
  await call('site/save','org',{siteId:'SITEA',revision:'',coordinators:['site']});
- // Only the units directly below the site are sections.
- assert.deepEqual((await call('dashboard','site')).sites.find(s=>s.id==='SITEA').sections.map(x=>x.id),['BUY','PROD']);
+ // The cost centers of the site are assessed, under their own names and codes.
+ assert.deepEqual((await call('dashboard','site')).sites.find(s=>s.id==='SITEA').sections.map(x=>[x.id,x.code,x.department]),[['PROD','CC-01','D1'],['BUY','','D2']]);
  assert.equal((await call('dashboard','site')).sites.some(s=>s.id==='SITEB'),false);
- node('EMPTY','site','ENTITY');assert.equal((await call('dashboard','org')).sites.some(s=>s.id==='EMPTY'),false,'a site without sections is not offered');
+ node('EMPTY','site','ENTITY');assert.equal((await call('dashboard','org')).sites.some(s=>s.id==='EMPTY'),false,'a site without cost centers is not offered');
  await assert.rejects(()=>call('adopt','site',{programCode:code,enabled:false}),/No permission/);
  await assert.rejects(()=>saveSection('site','OTHER'),/coordinator of this site/i);
- await assert.rejects(()=>saveSection('site','PROD',{programs:[]}),/program/i);await assert.rejects(()=>appoint('site','PROD'),/Configure this section first/i);
- await assert.rejects(()=>saveSection('site','CC1'),/directly below a site/i);
+ await assert.rejects(()=>saveSection('site','PROD',{programs:[]}),/program/i);await assert.rejects(()=>appoint('site','PROD'),/Configure this cost center first/i);
+ await assert.rejects(()=>saveSection('site','D1'),/active cost center/i);
  await saveSection('site','PROD');
  // Managers see their site and can change nothing.
  assert.equal((await call('dashboard','manager')).sites[0].id,'SITEA');await assert.rejects(()=>saveSection('manager','PROD'),/No permission/);
@@ -98,6 +99,7 @@ test('site, sections, appointments and one complete assessment',async()=>{
  // The second section is not scored, so the site shows the first with its coverage.
  await saveSection('site','BUY',{type:'PRC'});
  const site=(await call('dashboard','org')).reports.find(r=>r.nodeId==='SITEA'&&r.programCode===code);assert.equal(site.score,3.2);assert.equal(site.assessed,1);assert.equal(site.sectionCount,2);
+ const department=(await call('dashboard','org')).reports.find(r=>r.nodeId==='D1'&&r.programCode===code);assert.equal(department.score,3.2);assert.equal(department.sectionCount,1);
 
  // From the last assessment: copied answers must be confirmed, and evidence is now needed.
  const next=await call('create','site',{sectionId:'PROD',programCode:code,source:'last',dueDate:today});await call('start','site',{id:next.id});
@@ -135,6 +137,18 @@ test('whole-site records are deleted only on a typed confirmation with the right
  const runs=(await listDocs(root+'/maturity_runs')).length,actions=(await listDocs(root+'/maturity_actions')).length;
  assert.equal((await call('legacy/purge','admin',{confirm:'DELETE',assessments:1,configurations:1})).left,0);
  assert.equal(snapshot(root+'/maturity_assessments/OLD/results/a'),null);assert.equal((await listDocs(root+'/maturity_runs')).length,runs);assert.equal((await listDocs(root+'/maturity_actions')).length,actions-1);
+});
+
+test('a set-up made for a department is taken over by its cost centers and counts nowhere',async()=>{
+ node('CC9','cost_center','D2');
+ seed(root+'/maturity_sections/D2',{siteId:'SITEA',siteName:'SITEA',name:'D2',type:'MNT',included:true,assessees:['assessee'],programs:{[code]:{included:true,champion:'champ',frequency:'monthly',firstDate:today,target:3,latest:{score:1,runId:'x'}}}});
+ seed(root+'/maturity_runs/DEP',{sectionId:'D2',siteId:'SITEA',status:'created',programCode:code});
+ const fresh=await section('site','CC9');assert.equal(fresh.configured,false);assert.equal(fresh.takeOver.type,'MNT');assert.equal(fresh.takeOver.programs[code].champion,'champ');
+ const seen=await call('dashboard','org');assert.equal(seen.reports.find(r=>r.nodeId==='SITEA'&&r.programCode===code).score,3.2);assert.equal(seen.sites[0].sections.some(x=>x.id==='D2'),false);
+ assert.equal(seen.legacy.configurations,1);assert.equal(seen.legacy.assessments,1);
+ const kept=(await listDocs(root+'/maturity_sections')).length;
+ assert.equal((await call('legacy/purge','admin',{confirm:'DELETE',assessments:1,configurations:1})).left,0);
+ assert.equal(snapshot(root+'/maturity_sections/D2'),null);assert.equal(snapshot(root+'/maturity_runs/DEP'),null);assert.equal((await listDocs(root+'/maturity_sections')).length,kept-1);
 });
 
 test('test mode lets the super admin take every role, and records it',async()=>{

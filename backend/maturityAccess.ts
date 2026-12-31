@@ -23,7 +23,7 @@ async function managedNodes(orgId: string) {
     const hit = managers.get(orgId); if (hit && Date.now() - hit.at < TTL) return hit.nodes;
     const docs = await listDocs(`organizations/${orgId}/structure`), by = new Map(docs.map((d) => [d.id, d]));
     const path = (id: string) => { const out: string[] = []; for (let n = by.get(id), i = 0; n && i < 15; n = by.get(str(n.data.parentId)), i++) out.unshift(n.id); return out; };
-    const nodes = docs.filter((d) => ['group', 'country', 'legal_entity', 'site', 'department'].includes(str(d.data.level)) && str(d.data.status) !== 'inactive' && (str(d.data.managerRoleCode) || str(d.data.managerUid)))
+    const nodes = docs.filter((d) => ['group', 'country', 'legal_entity', 'site', 'department', 'cost_center'].includes(str(d.data.level)) && str(d.data.status) !== 'inactive' && (str(d.data.managerRoleCode) || str(d.data.managerUid)))
         .map((d) => ({ id: d.id, path: path(d.id), role: str(d.data.managerRoleCode), uid: str(d.data.managerUid) }));
     managers.set(orgId, { at: Date.now(), nodes });
     return nodes;

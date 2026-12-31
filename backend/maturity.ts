@@ -1,8 +1,8 @@
 // ---------------------------------------------------------------------------
-// Organization Maturity: site > sections directly below it > one assessment for each program that a section takes part in.
+// Organization Maturity: site > department > cost centers ("sections" in this code) > one assessment for each program.
 //   maturity_settings/main      organization coordinators and section types
 //   maturity_sites/{site}       site coordinators and program sponsors
-//   maturity_sections/{unit}    type, assessees and, for each program, its champion, schedule, target and results
+//   maturity_sections/{unit}    a cost center: type, assessees and, for each program, its champion, schedule, target and results
 //   maturity_runs/{id}          an assessment: created > active > under_review > archived, with /results and /snapshots
 //   maturity_actions, maturity_files
 // Who may do what is always read from the appointment in these records, and the right of the role must hold at the place
@@ -55,6 +55,11 @@ async function resultsOf(c:OrgContext,run:Doc,program:MaturityProgram){const [sa
 interface Place {path:string[];siteId:string}
 async function structure(c:OrgContext){const docs=await listDocs(`${root(c)}/structure`),by=new Map(docs.map(d=>[d.id,d]));const path=(id:string)=>{const a:string[]=[];let n=by.get(id);for(let i=0;n&&i<15;i++){a.unshift(n.id);n=by.get(str(n.data.parentId));}return a;};return {docs,by,path};}
 type Tree=Awaited<ReturnType<typeof structure>>;
+/** What is assessed: the cost centers of a site. A set-up made for a whole department is from before and only waits to be taken over or deleted. */
+const SECTION_LEVEL='cost_center';
+const siteOf=(tree:Tree,id:string)=>tree.path(id).find(n=>tree.by.get(n)?.data.level==='site')??'';
+const isSection=(tree:Tree,id:string)=>tree.by.get(id)?.data.level===SECTION_LEVEL&&!!siteOf(tree,id);
+const isEarlier=(s:Doc)=>s.data.level!==SECTION_LEVEL;
 const isCoordinator=(settings:Doc|null,uid:string)=>strings(settings?.data.coordinators).includes(uid);
 const siteCoordinators=(site:Doc|null)=>strings(site?.data.coordinators);
 const programSetup=(section:Doc,code:string):Row=>obj(obj(section.data.programs)[code]);
@@ -67,7 +72,7 @@ async function requireRight(c:OrgContext,perm:string,nodeId:string,tree?:Tree){c
 async function mustCoordinate(c:OrgContext,perm:'MAT.programs'|'MAT.appoint'){const settings=await getDoc(settingsPath(c));must(c,isCoordinator(settings,c.uid)&&hasPerm(c.permissions,perm),'organization_coordinator','Only the organization coordinator can do this.');return settings;}
 async function mustSite(c:OrgContext,siteId:string,tree?:Tree){const site=await getDoc(`${sites(c)}/${siteId}`),named=siteCoordinators(site).includes(c.uid);must(c,named,'site_coordinator','Only a coordinator of this site can do this.');await requireRight(c,'MAT.configure',siteId,tree);return site;}
 async function visible(c:OrgContext,nodeId:string){if(isCoordinator(await getDoc(settingsPath(c)),c.uid))return;await requireRight(c,'MAT.view',nodeId);}
-async function runFor(c:OrgContext,id:unknown){const run=await getDoc(`${runs(c)}/${safeId(id)}`);if(!run)throw new HttpError(404,'Assessment not found.');const section=await getDoc(`${sections(c)}/${safeId(run.data.sectionId)}`);if(!section)throw new HttpError(409,'The section of this assessment is no longer set up.');await visible(c,section.id);return {run,section};}
+async function runFor(c:OrgContext,id:unknown){const run=await getDoc(`${runs(c)}/${safeId(id)}`);if(!run)throw new HttpError(404,'Assessment not found.');const section=await getDoc(`${sections(c)}/${safeId(run.data.sectionId)}`);if(!section)throw new HttpError(409,'The cost center of this assessment is no longer set up.');await visible(c,section.id);return {run,section};}
 const activeUser=(u:Doc|null,orgId:string)=>!!u&&u.data.orgId===orgId&&u.data.status!=='disabled';
 async function employees(c:OrgContext,value:unknown,label:string,max=40){const uids=strings(value,max);for(const uid of uids)if(!activeUser(await getDoc(`users/${uid}`),c.orgId))throw new HttpError(400,`${label}: choose active people in your organization.`);return uids;}
 const personName=(d:Doc|null)=>d?[str(d.data.firstName),str(d.data.lastName)].filter(Boolean).join(' ')||str(d.data.displayName)||str(d.data.name)||str(d.data.email):'';
@@ -124,8 +129,9 @@ export function previousCriterionAttachmentIds(prior:{results:MaturityResult[]},
 // ----- Records from before sections (whole-site set-ups) -----
 
 async function legacy(c:OrgContext){
- const [assessments,configurations,actionDocs,fileDocs]=await Promise.all([listDocs(`${root(c)}/maturity_assessments`),listDocs(`${root(c)}/maturity_configurations`),listDocs(actions(c)),listDocs(files(c))]);
- return {assessments,configurations,actions:actionDocs.filter(d=>!d.data.sectionId),files:fileDocs.filter(d=>!d.data.sectionId)};
+ const [assessments,configurations,actionDocs,fileDocs,sectionDocs,runDocs]=await Promise.all([listDocs(`${root(c)}/maturity_assessments`),listDocs(`${root(c)}/maturity_configurations`),listDocs(actions(c)),listDocs(files(c)),listDocs(sections(c)),listDocs(runs(c))]);
+ const departments=sectionDocs.filter(isEarlier),ids=new Set(departments.map(d=>d.id)),old=(d:Doc)=>!d.data.sectionId||ids.has(str(d.data.sectionId)),path=(base:string)=>(d:Doc)=>({path:`${base}/${d.id}`,doc:d});
+ return {assessments:[...assessments.map(path(`${root(c)}/maturity_assessments`)),...runDocs.filter(old).map(path(runs(c)))],configurations:[...configurations.map(path(`${root(c)}/maturity_configurations`)),...departments.map(path(sections(c)))],actions:actionDocs.filter(old),files:fileDocs.filter(old)};
 }
 
 const setupWith=(section:Doc,code:string,change:Row)=>({...section.data,programs:{...obj(section.data.programs),[code]:{...programSetup(section,code),...change}},updatedAt:nowIso()});
@@ -141,20 +147,21 @@ export const maturityRoutes={
   const siteBy=new Map(siteDocs.map(d=>[d.id,d])),sectionBy=new Map(sectionDocs.map(d=>[d.id,d])),name=(id:string)=>str(tree.by.get(id)?.data.name)||id;
   const siteRows=tree.docs.filter(n=>n.data.level==='site'&&n.data.status!=='inactive').map(site=>{
    const doc=siteBy.get(site.id)??null,whole=sees(site.id),canConfigure=siteCoordinators(doc).includes(c.uid)||c.testMode===true;
-   // Only the units directly below the site are sections; cost centers and work centers are not listed.
-   const list=tree.docs.filter(n=>str(n.data.parentId)===site.id&&(n.data.status!=='inactive'||sectionBy.has(n.id))&&(whole||sees(n.id))).map(n=>{const s=sectionBy.get(n.id);return {id:n.id,name:name(n.id),siteId:site.id,siteName:name(site.id),configured:!!s,included:s?.data.included===true,type:str(s?.data.type),assessees:s?assesseesOf(s):[],programs:s?obj(s.data.programs):{},revision:s?.updateTime??''};}).sort((a,b)=>a.name.localeCompare(b.name));
+   // Cost centers under the names and codes that the organization gave them, with their department.
+   const list=tree.docs.filter(n=>isSection(tree,n.id)&&siteOf(tree,n.id)===site.id&&(n.data.status!=='inactive'||sectionBy.has(n.id))&&(whole||sees(n.id))).map(n=>{const s=sectionBy.get(n.id),parent=str(n.data.parentId),earlier=sectionBy.get(parent);return {id:n.id,name:name(n.id),code:str(n.data.code),department:parent===site.id?'':name(parent),takeOver:earlier&&isEarlier(earlier)?{name:name(parent),type:str(earlier.data.type),assessees:assesseesOf(earlier),programs:Object.fromEntries(Object.entries(obj(earlier.data.programs)).filter(([,p])=>obj(p).included===true).map(([k,p])=>{const x=obj(p);return [k,{champion:str(x.champion),frequency:str(x.frequency),firstDate:str(x.firstDate),target:x.target}];}))}:null,siteId:site.id,siteName:name(site.id),configured:!!s,included:s?.data.included===true,type:str(s?.data.type),assessees:s?assesseesOf(s):[],programs:s?obj(s.data.programs):{},revision:s?.updateTime??''};}).sort((a,b)=>a.department.localeCompare(b.department)||a.name.localeCompare(b.name));
    return {id:site.id,name:name(site.id),path:tree.path(site.id).map(name).join(' / '),coordinators:siteCoordinators(doc),sponsors:strings(doc?.data.sponsors),revision:doc?.updateTime??'',canConfigure,whole,sections:list};
   // A site without a section below it has nothing to assess, so it is not offered anywhere.
   }).filter(s=>s.sections.length);
-  const seen=new Set(siteRows.flatMap(s=>s.sections.map(x=>x.id))),enabled=new Set(adopted.filter(a=>a.data.enabled===true).map(a=>a.id)),today=todayOf(c);
+  const seen=new Set([...siteRows.flatMap(s=>s.sections.map(x=>x.id)),...sectionDocs.filter(s=>isEarlier(s)&&sees(s.id)).map(s=>s.id)]),enabled=new Set(adopted.filter(a=>a.data.enabled===true).map(a=>a.id)),today=todayOf(c);
   // Every section counts equally in its site, and every site equally in the levels above.
   const reports:Row[]=[];
   for(const {program} of programs.list){
-   const bySite=new Map<string,Row[]>();
-   for(const s of sectionDocs){const p=programSetup(s,program.code);if(s.data.included!==true||p.included!==true)continue;const latest=obj(p.latest),row={sectionId:s.id,score:typeof latest.score==='number'?latest.score:null,revision:str(latest.revision),late:!!p.nextDate&&p.nextDate<today};const site=str(s.data.siteId);bySite.set(site,[...(bySite.get(site)??[]),row]);if(seen.has(s.id))reports.push({programCode:program.code,nodeId:s.id,name:name(s.id),siteName:name(site),level:'section',sectionCount:1,assessed:row.score===null?0:1,stale:row.late?1:0,score:row.score,index:row.score===null?null:Math.round(row.score*2000)/100,notComparable:false});}
-   const upper=new Map<string,Array<{score:number|null;rows:Row[]}>>();
-   for(const [site,rows] of bySite){const rated=rows.filter(r=>r.score!==null),score=rated.length?rated.reduce((n,r)=>n+r.score,0)/rated.length:null;for(const node of tree.path(site))if(['site','legal_entity','country','group'].includes(str(tree.by.get(node)?.data.level)))upper.set(node,[...(upper.get(node)??[]),{score,rows}]);}
-   for(const [node,parts] of upper){if(!sees(node))continue;const rows=parts.flatMap(p=>p.rows),rated=parts.filter(p=>p.score!==null),mixed=new Set(rows.filter(r=>r.score!==null).map(r=>r.revision)).size>1,score=rated.length&&!mixed?Math.round(rated.reduce((n,p)=>n+(p.score as number),0)/rated.length*100)/100:null;reports.push({programCode:program.code,nodeId:node,name:name(node),siteName:'',level:str(tree.by.get(node)?.data.level),sectionCount:rows.length,assessed:rows.filter(r=>r.score!==null).length,stale:rows.filter(r=>r.late).length,score,index:score===null?null:Math.round(score*2000)/100,notComparable:mixed});}
+   const bySite=new Map<string,Row[]>(),byDepartment=new Map<string,Row[]>();
+   for(const s of sectionDocs){if(isEarlier(s)||!isSection(tree,s.id))continue;const p=programSetup(s,program.code);if(s.data.included!==true||p.included!==true)continue;const latest=obj(p.latest),row={sectionId:s.id,score:typeof latest.score==='number'?latest.score:null,revision:str(latest.revision),late:!!p.nextDate&&p.nextDate<today};const site=str(s.data.siteId);bySite.set(site,[...(bySite.get(site)??[]),row]);const parent=str(tree.by.get(s.id)?.data.parentId);if(tree.by.get(parent)?.data.level==='department')byDepartment.set(parent,[...(byDepartment.get(parent)??[]),row]);if(seen.has(s.id))reports.push({programCode:program.code,nodeId:s.id,name:name(s.id),siteName:name(site),level:SECTION_LEVEL,sectionCount:1,assessed:row.score===null?0:1,stale:row.late?1:0,score:row.score,index:row.score===null?null:Math.round(row.score*2000)/100,notComparable:false});}
+   const upper=new Map<string,Array<{score:number|null;rows:Row[]}>>(),mean=(rows:Row[])=>{const rated=rows.filter(r=>r.score!==null);return rated.length?rated.reduce((n,r)=>n+r.score,0)/rated.length:null;};
+   for(const [department,rows] of byDepartment)upper.set(department,[{score:mean(rows),rows}]);
+   for(const [site,rows] of bySite){const score=mean(rows);for(const node of tree.path(site))if(['site','legal_entity','country','group'].includes(str(tree.by.get(node)?.data.level)))upper.set(node,[...(upper.get(node)??[]),{score,rows}]);}
+   for(const [node,parts] of upper){if(!sees(node))continue;const rows=parts.flatMap(p=>p.rows),rated=parts.filter(p=>p.score!==null),mixed=new Set(rows.filter(r=>r.score!==null).map(r=>r.revision)).size>1,score=rated.length&&!mixed?Math.round(rated.reduce((n,p)=>n+(p.score as number),0)/rated.length*100)/100:null;reports.push({programCode:program.code,nodeId:node,name:name(node),siteName:tree.by.get(node)?.data.level==='department'?name(siteOf(tree,node)):'',level:str(tree.by.get(node)?.data.level),sectionCount:rows.length,assessed:rows.filter(r=>r.score!==null).length,stale:rows.filter(r=>r.late).length,score,index:score===null?null:Math.round(score*2000)/100,notComparable:mixed});}
   }
   const runRows=runDocs.filter(d=>seen.has(str(d.data.sectionId))).map(summary).sort((a,b)=>str(b.createdAt).localeCompare(str(a.createdAt)));
   // Each action carries the words a person reads.
@@ -183,9 +190,9 @@ export const maturityRoutes={
  })],
  'POST /api/org/maturity/types/save':[orgRoute('org.maturity.types.save','MAT.programs',async c=>{
   const old=await mustCoordinate(c,'MAT.programs');if(str(c.body.revision)!==str(old?.updateTime))throw changed();
-  const list=(Array.isArray(c.body.types)?c.body.types.filter(isObj):[]).map((t:Row)=>({code:str(t.code).trim().toUpperCase(),name:text(t.name,60,'Section type',true)}));
-  if(!list.length||list.length>40||list.some(t=>!TYPE_CODE.test(t.code))||new Set(list.map(t=>t.code)).size!==list.length||new Set(list.map(t=>t.name.toLowerCase())).size!==list.length)throw new HttpError(400,'Give 1 to 40 section types, each with its own code and name.');
-  const gone=(await listDocs(sections(c))).find(s=>s.data.type&&!list.some(t=>t.code===s.data.type));if(gone)throw new HttpError(409,`${str(gone.data.name)} still uses a type that you removed. Change that section first.`);
+  const list=(Array.isArray(c.body.types)?c.body.types.filter(isObj):[]).map((t:Row)=>({code:str(t.code).trim().toUpperCase(),name:text(t.name,60,'Type of work',true)}));
+  if(!list.length||list.length>40||list.some(t=>!TYPE_CODE.test(t.code))||new Set(list.map(t=>t.code)).size!==list.length||new Set(list.map(t=>t.name.toLowerCase())).size!==list.length)throw new HttpError(400,'Give 1 to 40 types of work, each with its own code and name.');
+  const gone=(await listDocs(sections(c))).find(s=>s.data.type&&!list.some(t=>t.code===s.data.type));if(gone)throw new HttpError(409,`${str(gone.data.name)} still uses a type that you removed. Change that cost center first.`);
   if(!await writeDoc(settingsPath(c),{...old?.data,sectionTypes:list,updatedAt:nowIso(),updatedBy:c.uid},old?{updateTime:old.updateTime}:{exists:false}))throw changed();
   await log(c,'types.save','main',list.map(t=>t.code).join(', '));return {ok:true};
  })],
@@ -201,13 +208,13 @@ export const maturityRoutes={
   if(!ownCode(program.code)&&!known.masterCodes.has(program.code))throw new HttpError(400,'The code of a new program must start with MAT-OWN-.');
   if(c.body.create===true&&known.find(program.code))throw new HttpError(409,'A program with this code already exists.');
   if(known.list.some(x=>x.program.code!==program.code&&x.program.name.toLowerCase()===program.name.toLowerCase()))throw new HttpError(409,'Another program already has this name.');
-  const types=new Set(typesOf(settings).map(t=>t.code)),odd=program.criteria.find(x=>x.sectionTypes?.some(t=>!types.has(t)));if(odd)throw new HttpError(400,`"${odd.title}" is meant for a section type that does not exist.`);
+  const types=new Set(typesOf(settings).map(t=>t.code)),odd=program.criteria.find(x=>x.sectionTypes?.some(t=>!types.has(t)));if(odd)throw new HttpError(400,`"${odd.title}" is meant for a type of work that does not exist.`);
   const path=`${ownPrograms(c)}/${program.code}`,old=await getDoc(path);if(revision!==str(old?.updateTime))throw new HttpError(409,'The program changed. Open it again before you save.');
   if(!await writeDoc(path,{programJson:JSON.stringify(program),updatedBy:c.uid,updatedAt:nowIso()},old?{updateTime:old.updateTime}:{exists:false}))throw changed('The program');await log(c,'program.save',program.code,`${program.name}: ${program.themes.length} themes, ${program.criteria.length} criteria`);return {ok:true,code:program.code};
  })],
  'POST /api/org/maturity/program/remove':[orgRoute('org.maturity.program.remove','MAT.programs',async c=>{
   await mustCoordinate(c,'MAT.programs');const code=safeId(c.body.programCode),known=await availablePrograms(c),x=known.find(code);if(!x)throw new HttpError(404,'Program not found.');if(x.origin==='master')throw new HttpError(409,'A MEMS program cannot be deleted. Turn it off instead.');
-  if(x.origin==='own'){const used=(await listDocs(sections(c))).find(s=>programSetup(s,code).included===true);if(used)throw new HttpError(409,`${str(used.data.name)} still takes part in this program. Remove it from the section first.`);await deleteDoc(`${adoptions(c)}/${code}`);}
+  if(x.origin==='own'){const used=(await listDocs(sections(c))).find(s=>programSetup(s,code).included===true);if(used)throw new HttpError(409,`${str(used.data.name)} still takes part in this program. Remove it from the cost center first.`);await deleteDoc(`${adoptions(c)}/${code}`);}
   // Every assessment holds its own copy of the program, so past results stay complete.
   await deleteDoc(`${ownPrograms(c)}/${code}`);await log(c,x.origin==='own'?'program.remove':'program.restore',code,x.program.name);return {ok:true};
  })],
@@ -217,10 +224,12 @@ export const maturityRoutes={
   if(old.assessments.length!==Number(c.body.assessments)||old.configurations.length!==Number(c.body.configurations))throw new HttpError(409,'The old records changed. Reload and check the numbers again.');
   await every(old.files,async f=>{const path=str(f.data.path);if(path.startsWith(`${root(c)}/maturity_files/`)&&!(await storage.delete([path]))[0])return;await deleteDoc(`${files(c)}/${f.id}`);});
   await every(old.actions,a=>deleteDoc(`${actions(c)}/${a.id}`));
-  for(const run of old.assessments){if(Date.now()>=deadline)break;const base=`${root(c)}/maturity_assessments/${run.id}`;let done=true;for(const part of ['results','snapshots']){const docs=await listDocs(`${base}/${part}`);await every(docs,d=>deleteDoc(`${base}/${part}/${d.id}`));if(Date.now()>=deadline)done=false;}if(done)await deleteDoc(base);}
-  await every(old.configurations,x=>deleteDoc(`${root(c)}/maturity_configurations/${x.id}`));
+  for(const run of old.assessments){if(Date.now()>=deadline)break;const base=run.path;let done=true;for(const part of ['results','snapshots']){const docs=await listDocs(`${base}/${part}`);await every(docs,d=>deleteDoc(`${base}/${part}/${d.id}`));if(Date.now()>=deadline)done=false;}if(done)await deleteDoc(base);}
+  // The set-ups go last: they are what marks the rest as earlier records.
+  if(!(await legacy(c)).assessments.length)await every(old.configurations,x=>deleteDoc(x.path));
+  await refreshPeople(c,[old.configurations.map(x=>[assesseesOf(x.doc),Object.values(obj(x.doc.data.programs)).map(p=>str(obj(p).champion))]).flat(2),old.assessments.flatMap(x=>[str(x.doc.data.assessor),str(x.doc.data.moderator)]),old.actions.map(a=>str(a.data.owner))]);
   const left=await legacy(c),count=(x:Awaited<ReturnType<typeof legacy>>)=>x.assessments.length+x.configurations.length+x.actions.length+x.files.length;
-  await log(c,'legacy.purge','whole_site_records',`Deleted ${count(old)-count(left)} of ${count(old)}: ${old.assessments.length} assessments, ${old.configurations.length} set-ups, ${old.actions.length} actions, ${old.files.length} files`);return {left:count(left)};
+  await log(c,'legacy.purge','earlier_records',`Deleted ${count(old)-count(left)} of ${count(old)}: ${old.assessments.length} assessments, ${old.configurations.length} set-ups, ${old.actions.length} actions, ${old.files.length} files`);return {left:count(left)};
  })],
 
  // ----- Site and sections -----
@@ -234,10 +243,10 @@ export const maturityRoutes={
   await refreshPeople(c,[siteCoordinators(old),strings(old?.data.sponsors),strings(data.coordinators),strings(data.sponsors)]);await log(c,'site.save',siteId,notes.join('; '));return {ok:true};
  })],
  'POST /api/org/maturity/section/save':[orgRoute('org.maturity.section.save','MAT.configure',async c=>{
-  const id=safeId(c.body.sectionId),tree=await structure(c),node=tree.by.get(id),siteId=str(node?.data.parentId),site=tree.by.get(siteId);
-  if(!node||node.data.status==='inactive'||site?.data.level!=='site')throw new HttpError(400,'Choose an active section directly below a site.');await mustSite(c,siteId,tree);
-  const old=await getDoc(`${sections(c)}/${id}`);if(str(c.body.revision)!==str(old?.updateTime))throw changed('The section');
-  const type=text(c.body.type,20,'Section type',true);if(!typesOf(await getDoc(settingsPath(c))).some(t=>t.code===type))throw new HttpError(400,'Choose a section type.');
+  const id=safeId(c.body.sectionId),tree=await structure(c),node=tree.by.get(id),siteId=siteOf(tree,id),site=tree.by.get(siteId);
+  if(!node||!site||!isSection(tree,id)||node.data.status==='inactive')throw new HttpError(400,'Choose an active cost center of a site.');await mustSite(c,siteId,tree);
+  const old=await getDoc(`${sections(c)}/${id}`);if(str(c.body.revision)!==str(old?.updateTime))throw changed('The cost center');
+  const type=text(c.body.type,20,'Type of work',true);if(!typesOf(await getDoc(settingsPath(c))).some(t=>t.code===type))throw new HttpError(400,'Choose a type of work.');
   const included=c.body.included===true,known=await availablePrograms(c),before=obj(old?.data.programs),next:Row={};
   for(const [code,v] of Object.entries(before))next[code]={...obj(v),included:false};
   const list=Array.isArray(c.body.programs)?c.body.programs.filter(isObj) as Row[]:[];if(list.length>100||new Set(list.map(p=>str(p.code))).size!==list.length)throw new HttpError(400,'List each program once.');
@@ -249,20 +258,20 @@ export const maturityRoutes={
    next[code]={...was,included:true,frequency,firstDate,target:targetOf(p.target),nextDate:same&&was.nextDate?was.nextDate:dateAfter(firstDate,frequency,latest)};
   }
   if(included&&!list.length)throw new HttpError(400,'Choose at least one program.');
-  if((!included||type!==old?.data.type)&&Object.values(before).some(p=>obj(p).openRunId||obj(p).createdRunId))throw new HttpError(409,'Close or discard the open assessments of this section before you take it out or change its type.');
+  if((!included||type!==old?.data.type)&&Object.values(before).some(p=>obj(p).openRunId||obj(p).createdRunId))throw new HttpError(409,'Close or discard the open assessments of this cost center before you take it out or change its type.');
   for(const [code,p] of Object.entries(next))if(p.included===false&&(p.openRunId||p.createdRunId))throw new HttpError(409,`${known.find(code)?.program.name??code} has an open assessment. Close or discard it before you remove the program.`);
-  const data={siteId,siteName:str(site.data.name)||siteId,name:str(node.data.name)||id,type,included,assessees:old?assesseesOf(old):[],programs:next,createdAt:old?.data.createdAt??nowIso(),updatedAt:nowIso(),updatedBy:c.uid};
-  if(!await writeDoc(`${sections(c)}/${id}`,data,old?{updateTime:old.updateTime}:{exists:false}))throw changed('The section');
+  const data={level:SECTION_LEVEL,siteId,siteName:str(site.data.name)||siteId,name:str(node.data.name)||id,code:str(node.data.code),type,included,assessees:old?assesseesOf(old):[],programs:next,createdAt:old?.data.createdAt??nowIso(),updatedAt:nowIso(),updatedBy:c.uid};
+  if(!await writeDoc(`${sections(c)}/${id}`,data,old?{updateTime:old.updateTime}:{exists:false}))throw changed('The cost center');
   const champions=(x:Row)=>Object.values(x).map(p=>str(obj(p).champion));await refreshPeople(c,[data.assessees,champions(next)]);
   await log(c,'section.save',id,`${data.name}: ${type}, ${included?'assessed':'not assessed'}, ${list.length} programs`);return {ok:true};
  })],
  // People are appointed apart from the configuration: this never touches the type, the programs or the schedule.
  'POST /api/org/maturity/section/people':[orgRoute('org.maturity.section.appoint','MAT.configure',async c=>{
-  const id=safeId(c.body.sectionId),old=await getDoc(`${sections(c)}/${id}`);if(!old)throw new HttpError(409,'Configure this section first, then appoint its people.');await mustSite(c,str(old.data.siteId));if(str(c.body.revision)!==str(old.updateTime))throw changed('The section');
+  const id=safeId(c.body.sectionId),old=await getDoc(`${sections(c)}/${id}`);if(!old||isEarlier(old))throw new HttpError(409,'Configure this cost center first, then appoint its people.');await mustSite(c,str(old.data.siteId));if(str(c.body.revision)!==str(old.updateTime))throw changed('The cost center');
   const assessees=await employees(c,c.body.assessees,'Assessees'),given=obj(c.body.champions),known=await availablePrograms(c),before=obj(old.data.programs),programs:Row={...before};
-  for(const [code,uid] of Object.entries(given)){if(obj(before[code]).included!==true)throw new HttpError(409,'This section does not take part in one of these programs. Reload and try again.');const [champion='']=await employees(c,[uid],`Champion of ${known.find(code)?.program.name??code}`,1);programs[code]={...obj(before[code]),champion};}
+  for(const [code,uid] of Object.entries(given)){if(obj(before[code]).included!==true)throw new HttpError(409,'This cost center does not take part in one of these programs. Reload and try again.');const [champion='']=await employees(c,[uid],`Champion of ${known.find(code)?.program.name??code}`,1);programs[code]={...obj(before[code]),champion};}
   for(const [code,p] of Object.entries(programs)){const x=obj(p);if(x.openRunId&&(!assessees.length||!x.champion))throw new HttpError(409,`${known.find(code)?.program.name??code} is being assessed here, so it keeps a champion and at least one assessee.`);}
-  if(!await writeDoc(`${sections(c)}/${id}`,{...old.data,assessees,programs,updatedAt:nowIso(),updatedBy:c.uid},{updateTime:old.updateTime}))throw changed('The section');
+  if(!await writeDoc(`${sections(c)}/${id}`,{...old.data,assessees,programs,updatedAt:nowIso(),updatedBy:c.uid},{updateTime:old.updateTime}))throw changed('The cost center');
   const champions=(x:Row)=>Object.values(x).map(p=>str(obj(p).champion));await refreshPeople(c,[assessees,assesseesOf(old),champions(programs),champions(before)]);
   await log(c,'section.people',id,`${str(old.data.name)}: assessees ${assessees.join(', ')||'none'}; champions ${Object.entries(programs).map(([k,p])=>`${k} ${str(obj(p).champion)||'none'}`).join(', ')}`);return {ok:true};
  })],
@@ -270,21 +279,21 @@ export const maturityRoutes={
  // ----- Assessments -----
  'POST /api/org/maturity/create':[orgRoute('org.maturity.create','MAT.configure',async c=>{
   const id=safeId(c.body.sectionId),code=safeId(c.body.programCode),kind=str(c.body.source) as Source;if(!Object.prototype.hasOwnProperty.call(SOURCES,kind))throw new HttpError(400,'Choose how to start the assessment.');
-  const section=await getDoc(`${sections(c)}/${id}`);if(!section)throw new HttpError(404,'Configure this section first.');await mustSite(c,str(section.data.siteId));
-  const setup=programSetup(section,code);if(section.data.included!==true||setup.included!==true)throw new HttpError(409,'This section does not take part in this program.');if(!await enabledFor(c,code))throw new HttpError(409,'This program is turned off for the organization.');
-  if(setup.createdRunId)throw new HttpError(409,'An assessment of this program is already prepared for this section.');
-  const x=(await availablePrograms(c)).find(code);if(!x)throw new HttpError(404,'Program not found.');const program=programForSection(x.program,str(section.data.type));if(!program.criteria.length)throw new HttpError(409,'This program has no criteria for this type of section yet.');
+  const section=await getDoc(`${sections(c)}/${id}`);if(!section||isEarlier(section))throw new HttpError(404,'Configure this cost center first.');await mustSite(c,str(section.data.siteId));
+  const setup=programSetup(section,code);if(section.data.included!==true||setup.included!==true)throw new HttpError(409,'This cost center does not take part in this program.');if(!await enabledFor(c,code))throw new HttpError(409,'This program is turned off for the organization.');
+  if(setup.createdRunId)throw new HttpError(409,'An assessment of this program is already prepared for this cost center.');
+  const x=(await availablePrograms(c)).find(code);if(!x)throw new HttpError(404,'Program not found.');const program=programForSection(x.program,str(section.data.type));if(!program.criteria.length)throw new HttpError(409,'This program has no criteria for this type of cost center yet.');
   const scheduledDate=dateOf(c.body.dueDate,'Due date'),runId=randomId(),now=nowIso();let source:Row|null=null;const extra:Writes=[];
   if(kind==='last'||kind==='review'){const from=obj(kind==='last'?setup.latest:setup.review);if(!from.runId)throw new HttpError(409,kind==='last'?'There is no archived assessment to copy yet.':'There is no reviewed assessment to copy yet.');source={kind,runId:from.runId,snapshotId:from.snapshotId};}
   if(kind==='current'){if(!setup.openRunId)throw new HttpError(409,'There is no current assessment to copy.');const {run}=await runFor(c,setup.openRunId),from=programFrom(run);source={kind,runId,snapshotId:'source',fromRunId:run.id};extra.push({path:`${runs(c)}/${runId}/snapshots/source`,data:archive(from,await resultsOf(c,run,from),'copied',c.uid,contextOf(run,section,{})),precondition:{exists:false}});}
   const data={siteId:section.data.siteId,siteName:section.data.siteName,sectionId:id,sectionName:section.data.name,sectionType:section.data.type,programCode:code,programName:program.name,programJson:JSON.stringify(program),programRevision:programRevision(x.program),criterionCount:program.criteria.length,kind:setup.latest?'assessment':'baseline',status:'created',scheduledDate,target:setup.target,source,assessor:'',moderator:'',contributors:[],createdBy:c.uid,createdAt:now,updatedAt:now};
-  if(!await commitChecked([{path:`${runs(c)}/${runId}`,data,precondition:{exists:false}},...extra,{path:`${sections(c)}/${id}`,data:setupWith(section,code,{createdRunId:runId}),precondition:{updateTime:section.updateTime}}]))throw changed('The section');
+  if(!await commitChecked([{path:`${runs(c)}/${runId}`,data,precondition:{exists:false}},...extra,{path:`${sections(c)}/${id}`,data:setupWith(section,code,{createdRunId:runId}),precondition:{updateTime:section.updateTime}}]))throw changed('The cost center');
   await log(c,'create',runId,`${program.name}, ${str(section.data.name)}, ${SOURCES[kind][0]}`);return {id:runId};
  })],
  'POST /api/org/maturity/start':[orgRoute('org.maturity.start','MAT.configure',async c=>{
   const {run,section}=await runFor(c,c.body.id);await mustSite(c,str(section.data.siteId));const code=str(run.data.programCode),setup=programSetup(section,code);
   if(run.data.status!=='created')throw new HttpError(409,'Only a created assessment can be started.');if(setup.openRunId)throw new HttpError(409,'Archive the current assessment of this program first.');
-  if(!setup.champion||!assesseesOf(section).length)throw new HttpError(409,'The section needs a champion for this program and an assessee first.');
+  if(!setup.champion||!assesseesOf(section).length)throw new HttpError(409,'The cost center needs a champion for this program and an assessee first.');
   if(!await commitChecked([{path:`${runs(c)}/${run.id}`,data:{...run.data,status:'active',startedAt:nowIso(),startedBy:c.uid,updatedAt:nowIso()},precondition:{updateTime:run.updateTime}},{path:`${sections(c)}/${section.id}`,data:setupWith(section,code,{createdRunId:'',openRunId:run.id}),precondition:{updateTime:section.updateTime}}]))throw changed('The assessment');
   await log(c,'start',run.id);return {ok:true};
  })],
@@ -300,7 +309,7 @@ export const maturityRoutes={
   if(run.data.status==='under_review'&&assessor!==run.data.assessor)throw new HttpError(409,'The scores are already submitted. Only the moderator can be changed now.');
   const inside=[...assesseesOf(section),...strings(run.data.contributors,500),championOf(section,str(run.data.programCode))];
   must(c,assessor!==moderator,'assign.two_people','The assessor and the moderator must be two different people.');
-  must(c,!inside.includes(assessor)&&!inside.includes(moderator),'assign.independent','The assessor and the moderator cannot be an assessee or the champion of this section.');
+  must(c,!inside.includes(assessor)&&!inside.includes(moderator),'assign.independent','The assessor and the moderator cannot be an assessee or the champion of this cost center.');
   must(c,moderator!==run.data.scoredBy,'assign.scorer','The person who scored cannot moderate.');
   if(!await writeDoc(`${runs(c)}/${run.id}`,{...run.data,assessor,moderator,assignedBy:c.uid,assignedAt:nowIso(),updatedAt:nowIso()},{updateTime:run.updateTime}))throw changed('The assessment');
   await refreshPeople(c,[assessor,moderator,str(run.data.assessor),str(run.data.moderator)]);await log(c,'assign',run.id,`assessor ${assessor}, moderator ${moderator}`);return {ok:true};
@@ -321,7 +330,7 @@ export const maturityRoutes={
  'POST /api/org/maturity/result':[orgRoute('org.maturity.result','MAT.view',async c=>{
   const {run,section}=await runFor(c,c.body.id),scoring=c.body.as==='assessor';if(run.data.status!=='active')throw new HttpError(409,'This assessment is not open for answers.');
   if(scoring){if(!run.data.assessor)throw new HttpError(409,'No assessor is assigned yet.');must(c,run.data.assessor===c.uid,'assessor','Only the assigned assessor can score.');await requireRight(c,'MAT.assess',section.id);}
-  else{must(c,assesseesOf(section).includes(c.uid),'assessee','Only an assessee of this section can answer.');await requireRight(c,'MAT.respond',section.id);}
+  else{must(c,assesseesOf(section).includes(c.uid),'assessee','Only an assessee of this cost center can answer.');await requireRight(c,'MAT.respond',section.id);}
   const program=programFrom(run),criterionCode=safeId(c.body.criterionCode);if(!program.criteria.some(x=>x.code===criterionCode))throw new HttpError(400,'Criterion is not in this assessment.');
   const status=str(c.body.status);if(!['assessed','na'].includes(status))throw new HttpError(400,'Choose a maturity level or not applicable.');
   const score=status==='assessed'?Number(c.body.score):null;if(score!==null&&(!Number.isInteger(score)||score<1||score>5))throw new HttpError(400,'Choose a maturity level from 1 to 5.');const naReason=status==='na'?text(c.body.naReason,1000,'Not applicable reason',true):'';

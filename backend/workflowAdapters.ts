@@ -1349,7 +1349,7 @@ const maturityRuns: Adapter = {
     stage: async (env, id, d) => (await maturityRuns.stages!(env, id, d))[0] ?? null,
     async stages(env, id, d) {
         const today = await matToday(env), due = str(d.scheduledDate) <= today, s = str(d.status), returned = str(d.returnedAt), out: Stage[] = [];
-        const extra: Partial<Stage> = { link: `maturity/assessment/${id}`, owner: str(d.createdBy), details: [{ label: 'Section', value: str(d.sectionName) }, { label: 'Due', value: str(d.scheduledDate) }] };
+        const extra: Partial<Stage> = { link: `maturity/assessment/${id}`, owner: str(d.createdBy), details: [{ label: 'Cost center', value: str(d.sectionName) }, { label: 'Due', value: str(d.scheduledDate) }] };
         if (s === 'created') return str(d.scheduledDate) <= soon(today) ? [stage('start', 'Start the assessment', only(env, ...ids((await matSite(env, str(d.siteId))).coordinators)), extra)] : [];
         const assign = () => stage(`assign|${str(d.scheduledDate)}`, 'Name the assessor and the moderator', async () => env.uids(...ids(o((await getDoc(`${root(env.orgId)}/maturity_settings/main`))?.data).coordinators)), extra);
         if (s === 'under_review') return [str(d.moderator) ? stage(`review|${str(d.submittedAt)}`, 'Review the scores, then close or return the assessment', only(env, str(d.moderator)), extra) : assign()];
@@ -1364,9 +1364,9 @@ const maturityRuns: Adapter = {
 /** The next assessment of a program is planned when the last one closes; the site coordinator chooses what it starts from. */
 const maturityPlans: Adapter = {
     key: 'mat.plan', ...MAT_LINK, label: 'Planned maturity assessment',
-    collection: (org) => `${root(org)}/maturity_sections`, live: (d) => d.included === true,
+    collection: (org) => `${root(org)}/maturity_sections`, live: (d) => d.included === true && str(d.level) === 'cost_center',
     routes: /^org\.maturity\.(create|discard|review|section\.save|section\.appoint|site\.save|adopt)$/,
-    link: 'maturity/setup', linkLabel: 'Organization Maturity › Sections',
+    link: 'maturity/setup', linkLabel: 'Organization Maturity › Cost centers',
     ref: (id, d) => str(d.name) || id, title: (id, d) => `Maturity of ${str(d.name)}, ${str(d.siteName)}`,
     stage: async (env, id, d) => (await maturityPlans.stages!(env, id, d))[0] ?? null,
     async stages(env, id, d) {
