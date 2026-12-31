@@ -18,7 +18,7 @@ seed(r + '/vendors/V1', { name: 'Krones', status: 'approved', bank, bankVerifica
 seed(r + '/procurement_requirements/REQ1', { status: 'approved' });
 seed(r + '/procurement_requisitions/PRQ000000001', { status: 'converted' });
 seed(r + '/fin_entities/LE01', { status: 'active', functionalCurrency: 'KES' });
-seed(r + '/fin_years/LE01_' + fy, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: fy + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: fy + '-12-31', status: 'open' }] });
+seed(r + '/fin_years/LE01_' + fy, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'open' }] });
 const acct = (code, name, statement) => seed(r + '/fin_accounts/LE01__' + code, { leId: 'LE01', code, name, statement, status: 'active', postable: true });
 acct('1100', 'Inventory', 'BS'); acct('2150', 'GR/IR', 'BS'); acct('1410', 'Input VAT', 'BS'); acct('2100', 'Trade payables', 'BS'); acct('5190', 'Purchase variance', 'PL'); acct('1010', 'Bank', 'BS'); acct('2210', 'WHT payable', 'BS'); acct('6100', 'Maintenance spares', 'PL');
 seed('module_workspaces/FIN/catalogs/gl_accounts',{status:'active',version:'fixture-v1',loadedAt:'fixture',sections:{items:1}});

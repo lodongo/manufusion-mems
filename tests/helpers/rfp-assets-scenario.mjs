@@ -120,7 +120,7 @@ seed('module_workspaces/FIN/catalogs/gl_accounts', { status: 'active', version: 
 seed('module_workspaces/FIN/catalogs/gl_accounts/parts/items_0', { json: JSON.stringify(['1500', '1590', '2150'].map((code) => ({ code, name: code, postingMode: 'posting', normalBalance: 'debit' }))) });
 seed(r + '/fin_cc/CC01', { leId: 'LE01', status: 'open', glConfigured: true, allowedGl: ['1500', '1590', '2150'], budgetGl: [], version: 1 });
 seed(r + '/fin_entities/LE01', { status: 'active', functionalCurrency: 'KES' });
-seed(`${r}/fin_years/LE01_${fy}`, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: fy + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: fy + '-12-31', status: 'open' }] });
+seed(`${r}/fin_years/LE01_${fy}`, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'open' }] });
 seed(r + '/fin_mapping/LE01', { roles: { ASSET_CLEARING: '1590', GRIR: '2150', FIXED_ASSET: '1500' }, version: 1 });
 const order = (n, more = {}) => ({ number: n, status: 'partial', vendorId: 'V1', vendorName: 'Bidder 1', currency: 'KES', total: 1000, grandTotal: 1000, baseTotal: 1000, poType: 'asset', lines: [{ ...line, quantity: 2, netUnitPrice: 500, total: 1000, receivedQty: 2, requirementId: rid }], deliveries: [{ id: n + '_D1', recNo: 'REC1', status: 'posted', date: today, lines: [{ no: 10, qty: 2 }], posted: [{ no: 10, leId: 'LE01', qty: 2, value: 1050 }], rates: { LE01: 1 } }], ...more });
 seed(r + '/procurement_orders/PO00000001-V1', order('PO00000001-V1'));

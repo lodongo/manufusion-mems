@@ -16,14 +16,14 @@ import type { Row } from './maturityUi';
 export type Pane = { key: string; label: string; count?: string; node?: ReactNode; open?: () => void };
 export interface FocusProps {
     prefs: Prefs; wide: boolean; name: string; at: number; total: number; done: number; state: ReactNode; levels: Row[]; choice: Choice; start: number | null; proposed: number | null; measured: number | null; cap: number | null;
-    /** May this person set a level here? */ edits: boolean; complete: boolean; hint: string; code: string; panes: Pane[]; alerts: ReactNode; head: ReactNode;
+    /** May this person set a level here? */ edits: boolean; complete: boolean; hint: string; code: string; panes: Pane[]; alerts: ReactNode; /** Stage, theme and criterion, always in view. */ where: ReactNode; head: ReactNode;
     onTap: (level: number) => void; onStep: (n: number) => void; onNext: () => void; /** Set when nothing is left to do. */ finish: { label: string; run: () => void } | null;
     onPhoto?: (f: File) => void; onNote?: () => void; onList: () => void; onView: () => void; onClose: () => void;
 }
 const CORNER = 40, REACH = 160, INNER = 90, ANGLES = [3, 24, 45, 66, 87], buzz = (n: number | number[]) => { try { navigator.vibrate?.(n); } catch { /* not on this phone */ } };
 const place = (radius: number, angle: number, size: number, left: boolean) => { const a = (angle * Math.PI) / 180, x = CORNER + radius * Math.cos(a) - size / 2, y = CORNER + radius * Math.sin(a) - size / 2; return { [left ? 'left' : 'right']: x, bottom: y, width: size, height: size } as React.CSSProperties; };
 
-function useAwake(on: boolean) {
+export function useAwake(on: boolean) {
     useEffect(() => {
         if (!on) return; let lock: { release: () => Promise<void> } | null = null, off = false; const ask = async () => { if (off || document.visibilityState !== 'visible') return; try { lock = await (navigator as Navigator & { wakeLock?: { request: (k: 'screen') => Promise<{ release: () => Promise<void> }> } }).wakeLock?.request('screen') ?? null; } catch { lock = null; } };
         void ask(); document.addEventListener('visibilitychange', ask); return () => { off = true; document.removeEventListener('visibilitychange', ask); void lock?.release().catch(() => undefined); };
@@ -69,7 +69,7 @@ export default function MaturityFocus(p: FocusProps) {
         </div>{arc}
     </div>;
     const content = <>
-        {p.alerts}{p.head}
+        {p.alerts}{!full && p.where}{p.head}
         {p.wide ? <div className='grid grid-cols-2 items-start gap-4'><div className='space-y-3'>{p.panes[0].node}</div><div className='space-y-3'>{p.panes.slice(1).map((x) => (x.node ? <div key={x.key} className='space-y-3'>{x.node}</div> : <Button key={x.key} variant='secondary' onClick={x.open}>{x.label}</Button>))}</div></div>
             : <><div role='tablist' aria-label='Parts of this criterion' className='-mx-3 flex gap-1.5 overflow-x-auto px-3 pb-1'>{p.panes.map((x) => <button key={x.key} type='button' role='tab' aria-selected={shown.key === x.key} onClick={() => (x.open ? x.open() : setPane(x.key))} className={`min-h-11 shrink-0 whitespace-nowrap rounded-full border px-3.5 text-sm font-medium ${shown.key === x.key ? 'border-brand bg-brand/10 text-ink' : 'border-line bg-panel text-soft'}`}>{x.label}{x.count && <span className='ml-1.5 text-xs tabular-nums text-muted'>{x.count}</span>}</button>)}</div><div className='space-y-3'>{shown.node}</div></>}
     </>;
@@ -84,6 +84,7 @@ export default function MaturityFocus(p: FocusProps) {
             <button type='button' aria-label='View options' onClick={p.onView} className='flex h-12 w-11 shrink-0 items-center justify-center text-soft'><SlidersHorizontal aria-hidden className='h-5 w-5' /></button>
             <span aria-hidden className='absolute inset-x-0 -bottom-px h-0.5 bg-line'><span className='block h-full transition-all duration-300' style={{ width: `${percent}%`, background: scoreFill(percent) }} /></span>
         </header>
+        <div className='shrink-0 border-b border-line bg-page px-2 py-1.5'><div className='mx-auto max-w-6xl'>{p.where}</div></div>
         <div className='relative min-h-0 flex-1'>
             <div ref={body} key={code} {...swipe} className='h-full overflow-y-auto overscroll-contain px-3 py-3'><div className='mx-auto max-w-6xl space-y-3' style={{ ...big, paddingBottom: (thumb ? size + 12 : 96) / (prefs.big ? 1.18 : 1) }}>{content}</div></div>
             {dock}{bubble}

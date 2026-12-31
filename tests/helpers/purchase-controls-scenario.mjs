@@ -23,7 +23,7 @@ seed(r + '/vendors/V1', vendor({ riskCode: 'HIGH', riskLabel: 'High risk' }));
 seed(r + '/vendors/V2', vendor({ legalName: 'Supplier Two', currencyCode: 'KES' }));
 seed('reference/currencies', { items: [{ code: 'USD', name: 'US dollar', unitsPerUsd: 1 }, { code: 'KES', name: 'Shilling', unitsPerUsd: 100 }] });
 seed(r + '/fin_entities/LE01', { status: 'active', functionalCurrency: 'KES' });
-seed(r + '/fin_years/LE01_' + fy, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: fy + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: fy + '-12-31', status: 'open' }] });
+seed(r + '/fin_years/LE01_' + fy, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'open' }] });
 const chart = { 1100: ['Inventory', 'BS'], 2150: ['GR/IR', 'BS'], 1410: ['Input VAT', 'BS'], 2100: ['Trade payables', 'BS'], 5190: ['Purchase variance', 'PL'], 1010: ['Bank', 'BS'], 2210: ['WHT payable', 'BS'], 6100: ['Repairs', 'PL'], 1450: ['Supplier advances', 'BS'], 7100: ['Exchange difference', 'PL'], 1020: ['Petty cash', 'BS'] };
 for (const [code, [name, statement]] of Object.entries(chart)) seed(r + '/fin_accounts/LE01__' + code, { leId: 'LE01', code, name, statement, status: 'active', postable: true });
 seed('module_workspaces/FIN/catalogs/gl_accounts', { status: 'active', version: 'f1', loadedAt: 'f', sections: { items: 1 } });

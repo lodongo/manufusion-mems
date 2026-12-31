@@ -123,7 +123,7 @@ assert.ok(!JSON.stringify((await pub('tenders/get', { portal, id: notice })).dec
 
 // ----- Budget -----
 seed(r + '/fin_entities/LE01', { status: 'active', functionalCurrency: 'KES' });
-seed(r + '/fin_years/LE01_' + fy, { leId: 'LE01', fy, label: 'FY', start: fy + '-01-01', end: fy + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: fy + '-12-31', status: 'open' }] });
+seed(r + '/fin_years/LE01_' + fy, { leId: 'LE01', fy, label: 'FY', start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'open' }] });
 const REQ = 'REQ000000001', plan = 'corp_budgets/LE01_' + fy, committed = () => get(plan).lines[0].committedMinor / 100, held = () => snapshot(commitmentRecordPath(org, 'purchase_requirement', REQ))?.data;
 seed(r + '/' + plan, { legalEntityId: 'LE01', fy, currency: 'KES', status: 'approved', version: 1, lines: [{ costCenterId: 'CC01', category: 'OPEX', approvedMinor: 30000, adjustmentsMinor: 0, committedMinor: 0, actualMinor: 0 }] });
 const req = { status: 'pending_approval', title: 'Pumps', requesterUid: 'ASK', approverPosition: 'ROL_MGR', approverTitle: 'Manager', lines: [line], history: [], version: 1 };

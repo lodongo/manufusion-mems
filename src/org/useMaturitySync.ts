@@ -9,7 +9,7 @@ import { post, type Row } from './maturityUi';
 // waits there. Changes of others arrive within a second, and it shows who else is at work.
 
 /** What a person sets on one criterion. */
-export type Answer = { status: string; score: number | null; naReason: string; reason: string; attachments: Array<{ id: string; name: string }>; links: Array<{ type: string; id: string }>; marks: Record<string, { verdict: string; comment: string }>; metric: string; checks: string[] };
+export type Answer = { status: string; score: number | null; naReason: string; reason: string; attachments: Array<{ id: string; name: string }>; links: Array<{ type: string; id: string }>; marks: Record<string, { verdict: string; comment: string }>; metric: string; checks: string[]; /** Takes the plan away as well. */ clear?: boolean };
 type Op = { key: string; code: string; as: 'assessee' | 'team' | 'assessor'; set?: Answer; note?: string; photo?: Upload; v?: number };
 export type Waiting = { code: string; photo?: Upload; note?: string; key: string };
 export type Conflict = { code: string; op: Op };
