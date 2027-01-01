@@ -229,7 +229,9 @@ type Pack=Awaited<ReturnType<typeof availablePrograms>>;
 export function openProgram(c:{org?:Doc|null},program:MaturityProgram,section:Pick<Doc,'data'>,setup:Row,settings:Doc|null,last:MaturityResult[]):{program:MaturityProgram;stages:StageView[]}{
  const whole=withoutReferences(programForSection(program,str(section.data.type),industryOf(c))),by=new Map(last.map(r=>[r.criterionCode,r])),level=(code:string)=>{const r=by.get(code);return r?.status==='assessed'&&typeof r.score==='number'?r.score:null;};
  // A stage that was already assessed here stays open, also when the gate came later.
- const opened=[...strings(setup.stages,30),...whole.stages.filter(s=>whole.criteria.some(x=>x.stage===s.code&&level(x.code)!==null)).map(s=>s.code)],stages=stagesOf(whole,gateOf(settings?.data),opened,level),open=new Set(stages.filter(s=>s.open).map(s=>s.code));
+ const scoredStages=whole.stages.filter(s=>whole.criteria.some(x=>x.stage===s.code&&level(x.code)!==null)).map(s=>s.code);
+ // The former Asset Care starter had a single Embed criterion; that old stage flag is not proof that the new earlier stages were passed.
+ const opened=program.code==='MAT-PRG-AC'?scoredStages:[...strings(setup.stages,30),...scoredStages],stages=stagesOf(whole,gateOf(settings?.data),opened,level),open=new Set(stages.filter(s=>s.open).map(s=>s.code));
  return {program:{...whole,criteria:whole.criteria.filter(x=>open.has(x.stage))},stages};
 }
 /** Refresh only program content before an assessment starts; leave its chosen dates, source and target alone. */

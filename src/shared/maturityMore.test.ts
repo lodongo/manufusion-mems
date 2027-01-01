@@ -5,6 +5,7 @@ import { addEvent, effectOf, podium, startOf, NO_EFFECT, type Event } from './ma
 import { suggestedLevel } from './maturityChecklist.ts';
 import { metBy, readinessOf } from './maturityStandards.ts';
 import { DEFAULT_GATE, readGate, stagesOf } from './maturityStages.ts';
+import { bindingFor, measuredLevel } from './maturityAssess.ts';
 import { checkCatalog, mergeCatalog, parseMaturityCatalog } from '../../backend/maturityCore.ts';
 
 test('a stage opens only when the program and every theme are good enough, and stays open', () => {
@@ -23,6 +24,16 @@ test('unfinished stages and unanswered themes cannot pass the stage gate', () =>
     assert.equal(stagesOf({ ...p, readyStages: ['A'] }, DEFAULT_GATE, [], (c) => levels[c] ?? null)[1].open, false, 'the next stage has not been finished');
     assert.equal(stagesOf({ ...p, readyStages: ['A'] }, { ...DEFAULT_GATE, on: false }, [], (c) => levels[c] ?? null)[1].open, false, 'unfinished content stays closed even without score gating');
 });
+test('Asset Care keeps its 85 percent and 65 percent minimum even when the general gate is relaxed', () => {
+    const p = { code: 'MAT-PRG-AC', contentStatus: 'review', stages: [{ code: 'A', name: 'A' }, { code: 'B', name: 'B' }], themes: [{ code: 't1', name: 'One' }, { code: 't2', name: 'Two' }], criteria: [['a1', 't1', 'A'], ['a2', 't2', 'A'], ['b1', 't1', 'B']].map(([code, themeCode, stage]) => ({ code, themeCode, stage })) };
+    const relaxed = { on: false, program: 20, theme: 20 };
+    assert.equal(stagesOf(p, relaxed, [], (c) => c === 'b1' ? null : 4)[1].open, false, '75 percent is below the required program threshold');
+    assert.equal(stagesOf(p, relaxed, [], (c) => c === 'b1' ? null : 5)[1].open, true);
+    const four = { ...p, themes: [1, 2, 3, 4].map((n) => ({ code: `t${n}`, name: `Theme ${n}` })), criteria: [...[1, 2, 3, 4].map((n) => ({ code: `a${n}`, themeCode: `t${n}`, stage: 'A' })), { code: 'b1', themeCode: 't1', stage: 'B' }] };
+    const result = stagesOf(four, relaxed, [], (c) => c === 'b1' ? null : c === 'a4' ? 3 : 5);
+    assert.equal(result[0].share, 88); assert.equal(result[0].low, 50);
+    assert.equal(result[1].open, false, 'a theme below 65 percent blocks progression even above 85 percent overall');
+});
 test('activity counts what changed in the end, and the month stops at the last closed assessment', () => {
     const at = (m: number) => new Date(Date.UTC(2026, 11, 31, 10, m)).toISOString(), e = (m: number, f: number | null, o: number, u = 'a'): Event => ({ t: at(m), u, c: 'c1', k: 'level', f, o });
     let l = addEvent([], e(0, 2, 3)); l = addEvent(l, e(1, 3, 4)); assert.equal(l.length, 1); assert.equal(l[0].f, 2); l = addEvent(l, e(2, 4, 2, 'b')); const area = { sectionId: 's', programCode: 'p', total: 10, events: l };
@@ -34,6 +45,14 @@ test('the checklist suggests a level, and readiness never counts what was not as
     const points = [2, 3, 3, 5].map((level, i) => ({ code: `P${i}`, text: '', action: '', level })); assert.deepEqual([[], ['P0'], ['P0', 'P1'], ['P0', 'P1', 'P2'], ['P0', 'P1', 'P2', 'P3'], ['P3']].map((d) => suggestedLevel(points, d)), [1, 2, 2, 3, 5, 1]); assert.equal(suggestedLevel([], []), null);
     assert.deepEqual([1, 2, 3, 4, 5].map(metBy), [0, 33, 67, 100, 100]);
     const [s] = readinessOf([{ code: 'S', name: 'S', publisher: 'P', kind: 'management_system', topic: 'T', url: '', clauses: ['4', '5'], checkedOn: '' }], [{ code: 'c', references: [{ standard: 'S', clause: '4.2', note: '' }] }], () => 5); assert.equal(s.ready, 50); assert.equal(s.met, 100); assert.deepEqual(s.weak, ['5']);
+});
+test('asset-care automatic figures use the same targets as the authored levels', () => {
+    const sudden = bindingFor(null, null, 'MAT-CRI-AC-05-172')!, care = bindingFor(null, null, 'MAT-CRI-AC-05-173')!;
+    assert.equal(sudden.metric, 'breakdown_share'); assert.deepEqual(sudden.levels, [40, 25, 15, 5]);
+    assert.equal(care.metric, 'pm_on_time'); assert.deepEqual(care.levels, [60, 75, 90, 97]);
+    assert.deepEqual(sudden.levels.map((n) => measuredLevel(sudden, n)), [2, 3, 4, 5]);
+    assert.deepEqual(care.levels.map((n) => measuredLevel(care, n)), [2, 3, 4, 5]);
+    assert.equal(measuredLevel(sudden, null), null); assert.equal(measuredLevel(care, null), null);
 });
 test('the catalog in GitHub is sound, and a file with new content goes in only when it fits', () => {
     const now = parseMaturityCatalog(readFileSync(new URL('../../backend/maturityCatalog.json', import.meta.url), 'utf8')); assert.deepEqual(checkCatalog(now).errors, []); assert.ok(now.programs[0].criteria.every((c) => c.checklist!.length >= 3 && c.references.length && c.guide!.notes));

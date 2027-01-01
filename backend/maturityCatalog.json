@@ -1,6 +1,6 @@
 {
  "formatVersion": 2,
- "version": "0.10.0-starter",
+ "version": "0.11.0-starter",
  "replaces": [
   "0.1.0-starter",
   "0.2.0-starter",
@@ -10,7 +10,8 @@
   "0.6.0-starter",
   "0.7.0-starter",
   "0.8.0-starter",
-  "0.9.0-starter"
+  "0.9.0-starter",
+  "0.10.0-starter"
  ],
  "status": "starter",
  "description": "Program structure of themes, objectives and criteria. The first stage of 5S is complete for all eight themes; the other programs hold one starter criterion each.",
@@ -28310,7 +28311,7 @@
   {
    "code": "MAT-PRG-AC",
    "name": "Asset Care and Management",
-   "contentStatus": "starter",
+   "contentStatus": "review",
    "stages": [
     {
      "code": "ESTABLISH",
@@ -42088,6 +42089,4719 @@
       "MOR05",
       "SAF08"
      ]
+    },
+    {
+     "code": "MAT-CRI-AC-01-133",
+     "themeCode": "MAT-THM-AC-01",
+     "objectiveCode": "MAT-OBJ-AC-01-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Leaders change asset priorities using results",
+     "question": "How have leaders changed an asset-care priority after seeing its results?",
+     "guidance": "Compare the previous priority with the decision and what happened afterwards. Ask a worker affected by the change whether the decision reached the area.",
+     "evidenceExamples": "The old and new priority; the result checked after the decision.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Priorities remain unchanged regardless of results."
+      },
+      {
+       "level": 2,
+       "description": "A poor result is discussed but the priority decision is not revisited."
+      },
+      {
+       "level": 3,
+       "description": "Leaders use results to change a priority and explain the reason to affected people."
+      },
+      {
+       "level": 4,
+       "description": "The owner checks the effect every three months and follows gaps."
+      },
+      {
+       "level": 5,
+       "description": "The changed priority produced a result that held for two reviews."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A result has been compared with an asset priority.",
+       "level": 2,
+       "action": "Compare one asset result with its priority"
+      },
+      {
+       "code": "P2",
+       "text": "A priority change and its reason are recorded.",
+       "level": 3,
+       "action": "Record a priority change and its reason"
+      },
+      {
+       "code": "P3",
+       "text": "Affected people know the decision.",
+       "level": 3,
+       "action": "Explain the changed priority to affected people"
+      },
+      {
+       "code": "P4",
+       "text": "The effect is checked every three months.",
+       "level": 4,
+       "action": "Review the effect of the priority change quarterly"
+      },
+      {
+       "code": "P5",
+       "text": "The result held for two reviews.",
+       "level": 5,
+       "action": "Compare the result over two reviews"
+      }
+     ],
+     "guide": {
+      "notes": "Compare the previous priority with the decision and what happened afterwards. Ask a worker affected by the change whether the decision reached the area.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_dashboard",
+        "caption": "Maintenance dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance dashboard",
+       "path": "mnt_dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "5",
+       "note": "Direction and decision rights for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Shared direction for the work"
+      }
+     ],
+     "test": "Trace one changed priority to its result and ask two affected people about the reason. Both must know the decision and the result must be reviewable.",
+     "kpis": [
+      "EFF07",
+      "GOV08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-01-134",
+     "themeCode": "MAT-THM-AC-01",
+     "objectiveCode": "MAT-OBJ-AC-01-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Resource choices are checked against their effect",
+     "question": "How does the area know whether the time or money given to asset care made a difference?",
+     "guidance": "Choose a resource decision made at least six months ago. Compare the expected benefit with the actual effect on service, risk or workload; include a decision that did not work.",
+     "evidenceExamples": "The original resource decision and expected benefit; the later comparison.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Resources are assigned without a later look at their effect."
+      },
+      {
+       "level": 2,
+       "description": "Spending is counted, but its effect on asset care is unknown."
+      },
+      {
+       "level": 3,
+       "description": "A resource decision is compared with its expected service, risk or workload effect."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews the comparison every six months and follows missed benefits."
+      },
+      {
+       "level": 5,
+       "description": "A later resource choice improved because of that comparison."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One past resource decision can be found.",
+       "level": 2,
+       "action": "Select one past asset-care resource decision"
+      },
+      {
+       "code": "P2",
+       "text": "The expected and actual effects are compared.",
+       "level": 3,
+       "action": "Compare the expected and actual effects"
+      },
+      {
+       "code": "P3",
+       "text": "The cost or time used is included.",
+       "level": 3,
+       "action": "Record the cost or time used"
+      },
+      {
+       "code": "P4",
+       "text": "Missed benefits are reviewed every six months.",
+       "level": 4,
+       "action": "Review missed benefits every six months"
+      },
+      {
+       "code": "P5",
+       "text": "A later resource choice improved from the comparison.",
+       "level": 5,
+       "action": "Record the later choice changed by the comparison"
+      }
+     ],
+     "guide": {
+      "notes": "Choose a resource decision made at least six months ago. Compare the expected benefit with the actual effect on service, risk or workload; include a decision that did not work.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "fin_budget",
+        "caption": "Budget"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Budget",
+       "path": "fin_budget"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "5",
+       "note": "Direction and decision rights for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Shared direction for the work"
+      }
+     ],
+     "test": "Review two resource decisions or one if only one exists. Each must compare time or money used with an expected and actual effect.",
+     "kpis": [
+      "COS01",
+      "EFF07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-01-135",
+     "themeCode": "MAT-THM-AC-01",
+     "objectiveCode": "MAT-OBJ-AC-01-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Useful asset decisions are shared with others",
+     "question": "How does an area help another team or peer use a successful asset-care decision?",
+     "guidance": "Follow one decision from the originating team to another team or peer. The receiving team or peer should decide whether and how it fits; copying a document without trying it is not shared learning.",
+     "evidenceExamples": "The original decision and result; the receiving team or peer’s trial and outcome.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Useful asset decisions stay with the person who made them."
+      },
+      {
+       "level": 2,
+       "description": "A decision is mentioned elsewhere but no one follows up."
+      },
+      {
+       "level": 3,
+       "description": "Another team or peer receives the decision, its conditions and evidence of its result."
+      },
+      {
+       "level": 4,
+       "description": "The two teams or peers review the trial after an agreed period and correct gaps."
+      },
+      {
+       "level": 5,
+       "description": "The receiving team or peer adapted the decision and demonstrated a useful result."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A useful asset decision and its result are identified.",
+       "level": 2,
+       "action": "Choose a useful asset decision to share"
+      },
+      {
+       "code": "P2",
+       "text": "Another team or peer receives the decision and its conditions.",
+       "level": 3,
+       "action": "Share the decision and when it works with another team or peer"
+      },
+      {
+       "code": "P3",
+       "text": "The receiving team or peer records its trial or decision.",
+       "level": 3,
+       "action": "Record the receiving team or peer’s trial decision"
+      },
+      {
+       "code": "P4",
+       "text": "The trial is reviewed after the agreed period.",
+       "level": 4,
+       "action": "Review the trial with the receiving team or peer"
+      },
+      {
+       "code": "P5",
+       "text": "The receiving team or peer demonstrated a useful result.",
+       "level": 5,
+       "action": "Record the receiving team or peer’s result"
+      }
+     ],
+     "guide": {
+      "notes": "Follow one decision from the originating team to another team or peer. The receiving team or peer should decide whether and how it fits; copying a document without trying it is not shared learning.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_knowledge",
+        "caption": "Knowledge"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Knowledge",
+       "path": "doc_knowledge"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "5",
+       "note": "Direction and decision rights for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Shared direction for the work"
+      }
+     ],
+     "test": "Trace one shared decision to another team or peer. The receiving team or peer must explain the conditions, what it tried and the result or agreed review date.",
+     "kpis": [
+      "EFF17",
+      "MOR01"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-01-169",
+     "themeCode": "MAT-THM-AC-01",
+     "objectiveCode": "MAT-OBJ-AC-01-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Essential care is funded across budget cycles",
+     "question": "How does the area protect essential asset care when one budget period ends and the next begins?",
+     "guidance": "Compare the essential care commitment across two budget periods. Ask what happened to work that crossed the boundary and how the remaining risk was managed.",
+     "evidenceExamples": "Two periods of essential care funding; one cross-period work decision.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Essential care is left without a funding route at each budget change."
+      },
+      {
+       "level": 2,
+       "description": "A new budget is discussed after care has already been delayed."
+      },
+      {
+       "level": 3,
+       "description": "The owner plans essential care and its funding across the next budget boundary."
+      },
+      {
+       "level": 4,
+       "description": "The commitment is reviewed before each budget period and gaps are assigned."
+      },
+      {
+       "level": 5,
+       "description": "Two periods show the transition did not leave essential care unfunded."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Essential care crossing a budget boundary is identified.",
+       "level": 2,
+       "action": "List care that crosses the next budget boundary"
+      },
+      {
+       "code": "P2",
+       "text": "The next period has a funding route for essential care.",
+       "level": 3,
+       "action": "Agree the funding route for next period’s essential care"
+      },
+      {
+       "code": "P3",
+       "text": "Unfunded work has an owner and risk decision.",
+       "level": 3,
+       "action": "Assign unfunded care and record its risk decision"
+      },
+      {
+       "code": "P4",
+       "text": "The commitment is reviewed before each period.",
+       "level": 4,
+       "action": "Review essential care before the next budget period"
+      },
+      {
+       "code": "P5",
+       "text": "Two periods show essential care stayed funded.",
+       "level": 5,
+       "action": "Compare care funding across two budget periods"
+      }
+     ],
+     "guide": {
+      "notes": "Compare the essential care commitment across two budget periods. Ask what happened to work that crossed the boundary and how the remaining risk was managed.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "fin_budget",
+        "caption": "Budget"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Budget",
+       "path": "fin_budget"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "5",
+       "note": "Direction and decision rights for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Shared direction for the work"
+      }
+     ],
+     "test": "Compare two budget periods or one transition plan. Essential care crossing the boundary must have a funding route or risk decision.",
+     "kpis": [
+      "COS01",
+      "EFF10"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-02-136",
+     "themeCode": "MAT-THM-AC-02",
+     "objectiveCode": "MAT-OBJ-AC-02-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Asset-data errors are prevented where they begin",
+     "question": "How did the area prevent a repeated error in asset information from entering the records again?",
+     "guidance": "Follow one recurring error back to the point where information is created or handed over. Check a later sample rather than counting only the records that were corrected.",
+     "evidenceExamples": "The repeated data error and source; a later sample after the change.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The same asset-data error is corrected again and again."
+      },
+      {
+       "level": 2,
+       "description": "The source is suspected but the entry method remains unchanged."
+      },
+      {
+       "level": 3,
+       "description": "The team changes the entry or handover that caused the repeated error."
+      },
+      {
+       "level": 4,
+       "description": "The record owner checks a sample every three months and follows new errors."
+      },
+      {
+       "level": 5,
+       "description": "Later samples show the repeated error has stopped."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A repeated asset-data error is known.",
+       "level": 2,
+       "action": "Identify a repeated asset-data error"
+      },
+      {
+       "code": "P2",
+       "text": "The source of the error has been found.",
+       "level": 3,
+       "action": "Trace the error to its source"
+      },
+      {
+       "code": "P3",
+       "text": "The entry or handover at the source was changed.",
+       "level": 3,
+       "action": "Change the entry or handover causing the error"
+      },
+      {
+       "code": "P4",
+       "text": "Later records are sampled every three months.",
+       "level": 4,
+       "action": "Sample later asset records every three months"
+      },
+      {
+       "code": "P5",
+       "text": "The repeated error stopped in later samples.",
+       "level": 5,
+       "action": "Compare later samples for the previous error"
+      }
+     ],
+     "guide": {
+      "notes": "Follow one recurring error back to the point where information is created or handed over. Check a later sample rather than counting only the records that were corrected.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_register",
+        "caption": "Document register"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Document register",
+       "path": "doc_register"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "Information needed to care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Information available for the work"
+      }
+     ],
+     "test": "Compare five records created after the change, or all if fewer exist. Each must be free of the old error or have a documented exception.",
+     "kpis": [
+      "GOV06",
+      "EFF17"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-02-137",
+     "themeCode": "MAT-THM-AC-02",
+     "objectiveCode": "MAT-OBJ-AC-02-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Asset history supports decisions throughout its life",
+     "question": "How has an asset’s history improved a repair, renewal or replacement decision?",
+     "guidance": "Follow one decision from the asset’s failure, maintenance and cost history to the choice made. A long record is useful only when people can find and use the information.",
+     "evidenceExamples": "The asset history used for a decision; the decision and later outcome.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Asset history is stored but not used for decisions."
+      },
+      {
+       "level": 2,
+       "description": "A decision refers to history without showing what it changed."
+      },
+      {
+       "level": 3,
+       "description": "A repair or renewal decision uses the asset’s relevant history and records the reason."
+      },
+      {
+       "level": 4,
+       "description": "The owner compares the decision with its outcome at the next scheduled review."
+      },
+      {
+       "level": 5,
+       "description": "A later decision improved after learning from that outcome."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "An asset history is available to the decision maker.",
+       "level": 2,
+       "action": "Collect the history needed for one asset decision"
+      },
+      {
+       "code": "P2",
+       "text": "The decision uses relevant failure, care or cost history.",
+       "level": 3,
+       "action": "Link the relevant history to the asset decision"
+      },
+      {
+       "code": "P3",
+       "text": "The reason for the decision is recorded.",
+       "level": 3,
+       "action": "Record how the history affected the decision"
+      },
+      {
+       "code": "P4",
+       "text": "The outcome is compared with the decision.",
+       "level": 4,
+       "action": "Review the outcome of the decision"
+      },
+      {
+       "code": "P5",
+       "text": "A later decision improved from the outcome.",
+       "level": 5,
+       "action": "Record a later decision changed by the outcome"
+      }
+     ],
+     "guide": {
+      "notes": "Follow one decision from the asset’s failure, maintenance and cost history to the choice made. A long record is useful only when people can find and use the information.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       },
+       {
+        "path": "mnt_dashboard",
+        "caption": "Maintenance dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      },
+      {
+       "label": "Maintenance dashboard",
+       "path": "mnt_dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "Information needed to care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Information available for the work"
+      }
+     ],
+     "test": "Trace one repair or renewal decision to its relevant history and outcome. The decision maker must explain which facts affected the choice.",
+     "kpis": [
+      "GOV06",
+      "COS06"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-02-138",
+     "themeCode": "MAT-THM-AC-02",
+     "objectiveCode": "MAT-OBJ-AC-02-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Asset-record accuracy improves over time",
+     "question": "How does the area show that its asset list has become more accurate?",
+     "guidance": "Compare at least two samples taken by the same method. Check the physical condition from a safe route and include records added or moved since the first sample.",
+     "evidenceExamples": "Two dated sample results; the corrections and a trend.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "No comparable record-accuracy samples are kept."
+      },
+      {
+       "level": 2,
+       "description": "One sample exists but no later result can be compared."
+      },
+      {
+       "level": 3,
+       "description": "The area measures asset-record accuracy using a repeatable sample and corrects errors."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews results every three months and follows open corrections."
+      },
+      {
+       "level": 5,
+       "description": "Two later samples show fewer mismatches than the starting sample."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One record-accuracy sample exists.",
+       "level": 2,
+       "action": "Take the first asset-record accuracy sample"
+      },
+      {
+       "code": "P2",
+       "text": "The same sample method is recorded for later use.",
+       "level": 3,
+       "action": "Write the asset-record sampling method"
+      },
+      {
+       "code": "P3",
+       "text": "Errors have owners and corrections.",
+       "level": 3,
+       "action": "Assign corrections for each sampled error"
+      },
+      {
+       "code": "P4",
+       "text": "Samples and open corrections are reviewed quarterly.",
+       "level": 4,
+       "action": "Review asset-record samples every three months"
+      },
+      {
+       "code": "P5",
+       "text": "Two later samples show fewer mismatches.",
+       "level": 5,
+       "action": "Compare two later samples with the starting sample"
+      }
+     ],
+     "guide": {
+      "notes": "Compare at least two samples taken by the same method. Check the physical condition from a safe route and include records added or moved since the first sample.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/kpis",
+        "caption": "Maturity measures"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maturity measures",
+       "path": "maturity/kpis"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "Information needed to care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Information available for the work"
+      }
+     ],
+     "test": "Compare three dated samples using the same method. The two later samples must show fewer mismatches than the starting sample.",
+     "kpis": [
+      "GOV06",
+      "EFF17"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-02-170",
+     "themeCode": "MAT-THM-AC-02",
+     "objectiveCode": "MAT-OBJ-AC-02-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Retired asset records remain retrievable",
+     "question": "How can the team find the history of an asset that is no longer active without confusing it with active work?",
+     "guidance": "Follow a retired or replaced asset in the records, or use a practice example. Its history should remain available to authorized people while its inactive status is clear.",
+     "evidenceExamples": "The inactive asset entry; a retrievable repair or disposal record linked to it.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Retired asset history is lost or appears as active equipment."
+      },
+      {
+       "level": 2,
+       "description": "The asset is inactive, but earlier work cannot be found."
+      },
+      {
+       "level": 3,
+       "description": "Authorized people can find the inactive asset’s history and see its final status."
+      },
+      {
+       "level": 4,
+       "description": "The owner checks inactive records every six months and corrects access or status gaps."
+      },
+      {
+       "level": 5,
+       "description": "A recovered history improved a later asset decision without being mistaken for active work."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One inactive asset can be identified.",
+       "level": 2,
+       "action": "Identify one inactive asset"
+      },
+      {
+       "code": "P2",
+       "text": "Its inactive status is visible.",
+       "level": 3,
+       "action": "Mark the asset’s final status clearly"
+      },
+      {
+       "code": "P3",
+       "text": "Authorized people can retrieve its earlier history.",
+       "level": 3,
+       "action": "Link the inactive asset to its earlier history"
+      },
+      {
+       "code": "P4",
+       "text": "Inactive status and access are checked every six months.",
+       "level": 4,
+       "action": "Check inactive records every six months"
+      },
+      {
+       "code": "P5",
+       "text": "Recovered history improved a later decision.",
+       "level": 5,
+       "action": "Record a later decision informed by recovered history"
+      }
+     ],
+     "guide": {
+      "notes": "Follow a retired or replaced asset in the records, or use a practice example. Its history should remain available to authorized people while its inactive status is clear.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_register",
+        "caption": "Document register"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Document register",
+       "path": "doc_register"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "Information needed to care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Information available for the work"
+      }
+     ],
+     "test": "Ask two authorized people to find the history and status of two inactive assets, or one practice case. Each must be clearly inactive and retrievable.",
+     "kpis": [
+      "GOV06",
+      "GOV05"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-03-139",
+     "themeCode": "MAT-THM-AC-03",
+     "objectiveCode": "MAT-OBJ-AC-03-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Asset rankings are tested against actual failures",
+     "question": "How does the area use actual failures to check whether its asset priorities were right?",
+     "guidance": "Compare failure consequences and frequency with the earlier ranking. A high-consequence event that did not occur can still justify a high priority; do not rank only by the number of past failures.",
+     "evidenceExamples": "The prior ranking and failure review; a changed or confirmed priority with its reason.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Rankings are never compared with what actually happens."
+      },
+      {
+       "level": 2,
+       "description": "Failures are counted but their consequences are not compared with the ranking."
+      },
+      {
+       "level": 3,
+       "description": "The team compares actual failure history and consequences with asset priorities."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews mismatches every six months and records decisions."
+      },
+      {
+       "level": 5,
+       "description": "A revised priority led to care that reduced a documented risk or loss."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "The prior asset ranking and failure history are available.",
+       "level": 2,
+       "action": "Collect the prior ranking and failure history"
+      },
+      {
+       "code": "P2",
+       "text": "Actual failures and consequences are compared with the ranking.",
+       "level": 3,
+       "action": "Compare failures and consequences with asset priorities"
+      },
+      {
+       "code": "P3",
+       "text": "Each mismatch has a decision or assigned review.",
+       "level": 3,
+       "action": "Assign a decision for each ranking mismatch"
+      },
+      {
+       "code": "P4",
+       "text": "Mismatches are reviewed every six months.",
+       "level": 4,
+       "action": "Review ranking mismatches every six months"
+      },
+      {
+       "code": "P5",
+       "text": "A revised priority reduced a documented risk or loss.",
+       "level": 5,
+       "action": "Check the result of care from a revised priority"
+      }
+     ],
+     "guide": {
+      "notes": "Compare failure consequences and frequency with the earlier ranking. A high-consequence event that did not occur can still justify a high priority; do not rank only by the number of past failures.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_breakdown",
+        "caption": "Breakdown maintenance"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Breakdown maintenance",
+       "path": "mnt_breakdown"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "6",
+       "note": "Asset risks guide care"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "6",
+       "note": "Recognizing danger to people"
+      }
+     ],
+     "test": "Compare three important assets with their failure history and consequences. Every mismatch must have a recorded decision or dated review.",
+     "kpis": [
+      "GOV08",
+      "EFF11"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-03-140",
+     "themeCode": "MAT-THM-AC-03",
+     "objectiveCode": "MAT-OBJ-AC-03-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Permanent changes reduce important asset risks",
+     "question": "How does the area show that a permanent change reduced an important asset risk?",
+     "guidance": "Choose a risk that had a temporary safeguard and a later permanent action. Check the physical outcome only from a safe place, and ask whether people on different shifts recognize the change.",
+     "evidenceExamples": "The earlier risk and permanent action; the later authorized check or result.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Important asset risks remain controlled only by temporary workarounds."
+      },
+      {
+       "level": 2,
+       "description": "A permanent action is completed but its effect is not checked."
+      },
+      {
+       "level": 3,
+       "description": "The team compares the risk before and after a permanent change."
+      },
+      {
+       "level": 4,
+       "description": "The owner checks the new control at agreed dates and follows failures."
+      },
+      {
+       "level": 5,
+       "description": "The reduced risk held across two later checks without the temporary workaround."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A permanent asset-risk action has been identified.",
+       "level": 2,
+       "action": "Select one permanent asset-risk action"
+      },
+      {
+       "code": "P2",
+       "text": "The risk is compared before and after the action.",
+       "level": 3,
+       "action": "Compare the risk before and after the action"
+      },
+      {
+       "code": "P3",
+       "text": "The old temporary safeguard is removed only when authorized.",
+       "level": 3,
+       "action": "Confirm authorization before ending a temporary safeguard"
+      },
+      {
+       "code": "P4",
+       "text": "The new control is checked at agreed dates.",
+       "level": 4,
+       "action": "Schedule checks of the new control"
+      },
+      {
+       "code": "P5",
+       "text": "Two later checks confirm that reduced risk held.",
+       "level": 5,
+       "action": "Review two later control checks"
+      }
+     ],
+     "guide": {
+      "notes": "Choose a risk that had a temporary safeguard and a later permanent action. Check the physical outcome only from a safe place, and ask whether people on different shifts recognize the change.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "saf_risk_assessments",
+        "caption": "Risk assessments"
+       },
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Risk assessments",
+       "path": "saf_risk_assessments"
+      },
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "6",
+       "note": "Asset risks guide care"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "6",
+       "note": "Recognizing danger to people"
+      }
+     ],
+     "test": "Review one completed permanent risk action and two later checks. Both checks must confirm the new control works without the old workaround.",
+     "kpis": [
+      "GOV08",
+      "SAF08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-03-141",
+     "themeCode": "MAT-THM-AC-03",
+     "objectiveCode": "MAT-OBJ-AC-03-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Asset-risk lessons reach other teams or peers",
+     "question": "How does the area help another team or peer avoid an asset risk it has reduced?",
+     "guidance": "Share the conditions and evidence behind one change, not only its name. Ask the receiving team or peer whether its assets and operating conditions make the lesson suitable.",
+     "evidenceExamples": "The risk lesson and supporting result; the receiving team or peer’s decision or trial.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The risk lesson remains with the original team."
+      },
+      {
+       "level": 2,
+       "description": "A solution is circulated without its conditions or result."
+      },
+      {
+       "level": 3,
+       "description": "Another team or peer receives the risk, control, conditions and evidence of the result."
+      },
+      {
+       "level": 4,
+       "description": "The teams or peers review the receiving team’s decision or trial after an agreed period."
+      },
+      {
+       "level": 5,
+       "description": "The receiving team or peer adapted the lesson and reduced its own risk."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One useful asset-risk lesson is identified.",
+       "level": 2,
+       "action": "Select a useful asset-risk lesson"
+      },
+      {
+       "code": "P2",
+       "text": "The lesson includes the risk, control and conditions.",
+       "level": 3,
+       "action": "Share the risk, control and conditions"
+      },
+      {
+       "code": "P3",
+       "text": "The receiving team or peer records its decision or trial.",
+       "level": 3,
+       "action": "Record the receiving team or peer’s decision on the lesson"
+      },
+      {
+       "code": "P4",
+       "text": "The trial or decision is reviewed at an agreed date.",
+       "level": 4,
+       "action": "Review the receiving team or peer’s response"
+      },
+      {
+       "code": "P5",
+       "text": "The receiving team or peer reduced its own risk.",
+       "level": 5,
+       "action": "Record the receiving team or peer’s risk reduction"
+      }
+     ],
+     "guide": {
+      "notes": "Share the conditions and evidence behind one change, not only its name. Ask the receiving team or peer whether its assets and operating conditions make the lesson suitable.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_knowledge",
+        "caption": "Knowledge"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Knowledge",
+       "path": "doc_knowledge"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "6",
+       "note": "Asset risks guide care"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "6",
+       "note": "Recognizing danger to people"
+      }
+     ],
+     "test": "Trace one lesson to another team or peer. The receiving team or peer must know the control and conditions and have a decision or trial with a review date.",
+     "kpis": [
+      "GOV08",
+      "EFF17"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-03-171",
+     "themeCode": "MAT-THM-AC-03",
+     "objectiveCode": "MAT-OBJ-AC-03-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Emerging asset risks lead to early action",
+     "question": "How does the area use a newly recognized threat to change asset care before a failure?",
+     "guidance": "Consider a change in demand, flooding, power quality, supplier support or another locally relevant threat. Follow one new risk to a care or contingency decision and check whether the decision worked.",
+     "evidenceExamples": "The new threat and asset-risk decision; a later check of the response.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "New threats are considered only after an asset fails."
+      },
+      {
+       "level": 2,
+       "description": "A threat is mentioned but its effect on assets is not decided."
+      },
+      {
+       "level": 3,
+       "description": "The team links a new threat to affected assets and a dated response."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews the response every six months and follows gaps."
+      },
+      {
+       "level": 5,
+       "description": "A later check shows the early action reduced exposure to the threat."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A new threat to an asset is identified.",
+       "level": 2,
+       "action": "Record one emerging threat to an asset"
+      },
+      {
+       "code": "P2",
+       "text": "Affected assets and their exposure are identified.",
+       "level": 3,
+       "action": "Link the threat to affected assets"
+      },
+      {
+       "code": "P3",
+       "text": "The response has an owner and date.",
+       "level": 3,
+       "action": "Assign an owner and date to the threat response"
+      },
+      {
+       "code": "P4",
+       "text": "The response is reviewed every six months.",
+       "level": 4,
+       "action": "Review the response to the new threat"
+      },
+      {
+       "code": "P5",
+       "text": "A later check shows reduced exposure.",
+       "level": 5,
+       "action": "Check the effect of the early risk response"
+      }
+     ],
+     "guide": {
+      "notes": "Consider a change in demand, flooding, power quality, supplier support or another locally relevant threat. Follow one new risk to a care or contingency decision and check whether the decision worked.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "saf_risk_assessments",
+        "caption": "Risk assessments"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Risk assessments",
+       "path": "saf_risk_assessments"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "6",
+       "note": "Asset risks guide care"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "6",
+       "note": "Recognizing danger to people"
+      }
+     ],
+     "test": "Trace one emerging threat to affected assets and a dated response. The owner must show a later check or an agreed review date.",
+     "kpis": [
+      "GOV08",
+      "EFF07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-04-142",
+     "themeCode": "MAT-THM-AC-04",
+     "objectiveCode": "MAT-OBJ-AC-04-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Reliability changes show a lasting result",
+     "question": "How does the team prove that a reliability change continued to work after the first repair?",
+     "guidance": "Choose one important failure and compare a period before the change with two later periods of similar use. Explain changes in production or service hours that could distort the comparison.",
+     "evidenceExamples": "The before-and-after failure history; the later checks and operating context.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "A reliability change is declared successful as soon as the asset runs."
+      },
+      {
+       "level": 2,
+       "description": "One later result is available but it cannot be compared with the start."
+      },
+      {
+       "level": 3,
+       "description": "The team compares a meaningful before period with a later period of similar use."
+      },
+      {
+       "level": 4,
+       "description": "The result is reviewed at agreed dates and any repeat is investigated."
+      },
+      {
+       "level": 5,
+       "description": "Two later periods show the failure stayed reduced under comparable use."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One reliability change and its original failure are known.",
+       "level": 2,
+       "action": "Select one reliability change and its original failure"
+      },
+      {
+       "code": "P2",
+       "text": "A before period and a comparable later period are recorded.",
+       "level": 3,
+       "action": "Compare failure history before and after the change"
+      },
+      {
+       "code": "P3",
+       "text": "Differences in use are recorded.",
+       "level": 3,
+       "action": "Record differences in asset use during the comparison"
+      },
+      {
+       "code": "P4",
+       "text": "Any repeat is reviewed at agreed dates.",
+       "level": 4,
+       "action": "Review repeats of the failure at agreed dates"
+      },
+      {
+       "code": "P5",
+       "text": "Two later periods show a lasting reduction.",
+       "level": 5,
+       "action": "Compare two later periods with the starting period"
+      }
+     ],
+     "guide": {
+      "notes": "Choose one important failure and compare a period before the change with two later periods of similar use. Explain changes in production or service hours that could distort the comparison.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_breakdown",
+        "caption": "Breakdown maintenance"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Breakdown maintenance",
+       "path": "mnt_breakdown"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "10",
+       "note": "Learning from failures"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "10",
+       "note": "Actions following a problem"
+      }
+     ],
+     "test": "Compare one before period with two later periods of similar use. Both later periods must show the stated failure reduction.",
+     "kpis": [
+      "EFF11",
+      "EFF08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-04-143",
+     "themeCode": "MAT-THM-AC-04",
+     "objectiveCode": "MAT-OBJ-AC-04-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Failure learning changes similar assets",
+     "question": "How has a failure lesson changed the care or design of another similar asset?",
+     "guidance": "Follow one verified failure cause to another asset. Check that its condition and use are comparable before applying the change; an identical part name does not guarantee the same risk.",
+     "evidenceExamples": "The original failure lesson; the decision and result for another asset.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Failure lessons remain on the asset that failed."
+      },
+      {
+       "level": 2,
+       "description": "A lesson is shared but its fit to other assets is not checked."
+      },
+      {
+       "level": 3,
+       "description": "The team checks similar assets and decides whether the proven lesson applies."
+      },
+      {
+       "level": 4,
+       "description": "Open decisions for similar assets are reviewed every six months."
+      },
+      {
+       "level": 5,
+       "description": "A second asset was improved and a later check confirmed the change."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A verified failure lesson is available.",
+       "level": 2,
+       "action": "Select a verified failure lesson"
+      },
+      {
+       "code": "P2",
+       "text": "Similar assets are checked for relevant differences.",
+       "level": 3,
+       "action": "Compare similar assets with the failure conditions"
+      },
+      {
+       "code": "P3",
+       "text": "Each selected asset has a decision on the lesson.",
+       "level": 3,
+       "action": "Record the lesson decision for each selected asset"
+      },
+      {
+       "code": "P4",
+       "text": "Open decisions are reviewed every six months.",
+       "level": 4,
+       "action": "Review open similar-asset decisions every six months"
+      },
+      {
+       "code": "P5",
+       "text": "A second asset improved and was checked later.",
+       "level": 5,
+       "action": "Verify a change made to another similar asset"
+      }
+     ],
+     "guide": {
+      "notes": "Follow one verified failure cause to another asset. Check that its condition and use are comparable before applying the change; an identical part name does not guarantee the same risk.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_knowledge",
+        "caption": "Knowledge"
+       },
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Knowledge",
+       "path": "doc_knowledge"
+      },
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "10",
+       "note": "Learning from failures"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "10",
+       "note": "Actions following a problem"
+      }
+     ],
+     "test": "Trace one verified lesson to two similar assets, or all if only one exists. Each must have a fit decision and a later check if changed.",
+     "kpis": [
+      "EFF11",
+      "QUA09"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-04-144",
+     "themeCode": "MAT-THM-AC-04",
+     "objectiveCode": "MAT-OBJ-AC-04-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "The cost of repeated failures is reduced",
+     "question": "How does the team show that repeated asset failures now cost less?",
+     "guidance": "Compare the same failure before and after action, including lost service and repair cost where available. Mark estimates and adjust for major changes in asset use.",
+     "evidenceExamples": "The earlier and later failure cost; the action and comparison basis.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The cost of repeated failures is not known."
+      },
+      {
+       "level": 2,
+       "description": "Repair spending is counted but lost service or asset use is ignored."
+      },
+      {
+       "level": 3,
+       "description": "The team compares repeat-failure cost before and after an action on a consistent basis."
+      },
+      {
+       "level": 4,
+       "description": "The owner checks the comparison every six months and explains differences."
+      },
+      {
+       "level": 5,
+       "description": "Two later reviews show lower repeat-failure cost without shifting the loss elsewhere."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "The cost of one repeated failure has been estimated.",
+       "level": 2,
+       "action": "Estimate the cost of one repeated failure"
+      },
+      {
+       "code": "P2",
+       "text": "Before and after costs use a comparable basis.",
+       "level": 3,
+       "action": "Compare repeat-failure cost before and after action"
+      },
+      {
+       "code": "P3",
+       "text": "Lost service and estimates are visible.",
+       "level": 3,
+       "action": "Include lost service and mark estimates"
+      },
+      {
+       "code": "P4",
+       "text": "The comparison is reviewed every six months.",
+       "level": 4,
+       "action": "Review repeat-failure cost every six months"
+      },
+      {
+       "code": "P5",
+       "text": "Two later reviews show lower cost without shifted loss.",
+       "level": 5,
+       "action": "Check two later reviews for cost and shifted loss"
+      }
+     ],
+     "guide": {
+      "notes": "Compare the same failure before and after action, including lost service and repair cost where available. Mark estimates and adjust for major changes in asset use.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_dashboard",
+        "caption": "Maintenance dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance dashboard",
+       "path": "mnt_dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "10",
+       "note": "Learning from failures"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "10",
+       "note": "Actions following a problem"
+      }
+     ],
+     "test": "Compare the same repeat failure over a before period and two later reviews. The cost basis must be clear and the later cost lower without shifted loss.",
+     "kpis": [
+      "COS06",
+      "EFF11"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-05-145",
+     "themeCode": "MAT-THM-AC-05",
+     "objectiveCode": "MAT-OBJ-AC-05-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Care changes prevent failure with less disruption",
+     "question": "How does the team show that a changed care task prevents failure with less interruption?",
+     "guidance": "Choose one approved task change and compare its effect on care time and failures over a similar amount of asset use. Check that the safety protection required by the task remains effective.",
+     "evidenceExamples": "The task change and risk decision; the before-and-after disruption and failure records.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Care changes are judged only by the hours removed from the plan."
+      },
+      {
+       "level": 2,
+       "description": "Care takes less time, but the effect on failure or safety is unknown."
+      },
+      {
+       "level": 3,
+       "description": "The team compares care disruption, failures and required protection before and after."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews the result every six months and follows any deterioration."
+      },
+      {
+       "level": 5,
+       "description": "Two later reviews show less disruption without more failures or lost protection."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A changed care task and its old duration are known.",
+       "level": 2,
+       "action": "Select one changed care task and its old duration"
+      },
+      {
+       "code": "P2",
+       "text": "Care disruption and failure history are compared.",
+       "level": 3,
+       "action": "Compare care disruption and failure history"
+      },
+      {
+       "code": "P3",
+       "text": "Required protection remains in place.",
+       "level": 3,
+       "action": "Confirm the required protection after the task change"
+      },
+      {
+       "code": "P4",
+       "text": "The outcome is reviewed every six months.",
+       "level": 4,
+       "action": "Review the task-change outcome every six months"
+      },
+      {
+       "code": "P5",
+       "text": "Two later reviews show less disruption without added failure.",
+       "level": 5,
+       "action": "Compare two later reviews for disruption and failure"
+      }
+     ],
+     "guide": {
+      "notes": "Choose one approved task change and compare its effect on care time and failures over a similar amount of asset use. Check that the safety protection required by the task remains effective.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_preventive_maintenance",
+        "caption": "Preventive maintenance"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Preventive maintenance",
+       "path": "mnt_preventive_maintenance"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Planned care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Equipment kept ready for work"
+      }
+     ],
+     "test": "Compare one task before and after change over two later reviews. Disruption must fall without increased failure or loss of required protection.",
+     "kpis": [
+      "EFF10",
+      "EFF11"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-05-146",
+     "themeCode": "MAT-THM-AC-05",
+     "objectiveCode": "MAT-OBJ-AC-05-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "The benefit of condition checks is demonstrated",
+     "question": "How does the area know whether a condition check has prevented a loss?",
+     "guidance": "Follow one finding from observation through action to the outcome. Avoid claiming a failure was prevented without evidence; a timely repair and avoided interruption can be recorded with its basis.",
+     "evidenceExamples": "The condition finding and action; the measured or explained outcome.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Condition checks continue without anyone reviewing their value."
+      },
+      {
+       "level": 2,
+       "description": "Findings are counted but their outcomes are unknown."
+      },
+      {
+       "level": 3,
+       "description": "The team traces a finding to action and a supported service or cost outcome."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews outcomes every six months and follows checks with no useful result."
+      },
+      {
+       "level": 5,
+       "description": "Two reviewed cases show an observable benefit or a check was safely improved."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One condition finding and follow-up are available.",
+       "level": 2,
+       "action": "Select one condition finding and its follow-up"
+      },
+      {
+       "code": "P2",
+       "text": "The action and its supported outcome are linked.",
+       "level": 3,
+       "action": "Record the action and supported outcome of the finding"
+      },
+      {
+       "code": "P3",
+       "text": "The basis of any estimated benefit is shown.",
+       "level": 3,
+       "action": "Record the basis of the estimated benefit"
+      },
+      {
+       "code": "P4",
+       "text": "Condition-check outcomes are reviewed every six months.",
+       "level": 4,
+       "action": "Review condition-check outcomes every six months"
+      },
+      {
+       "code": "P5",
+       "text": "Two cases show benefit or a check was safely improved.",
+       "level": 5,
+       "action": "Compare two reviewed condition-check outcomes"
+      }
+     ],
+     "guide": {
+      "notes": "Follow one finding from observation through action to the outcome. Avoid claiming a failure was prevented without evidence; a timely repair and avoided interruption can be recorded with its basis.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       },
+       {
+        "path": "mnt_dashboard",
+        "caption": "Maintenance dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      },
+      {
+       "label": "Maintenance dashboard",
+       "path": "mnt_dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Planned care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Equipment kept ready for work"
+      }
+     ],
+     "test": "Trace two condition findings, or all if fewer exist, to their actions and outcomes. Each claimed benefit must have a visible basis.",
+     "kpis": [
+      "EFF03",
+      "COS06"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-05-147",
+     "themeCode": "MAT-THM-AC-05",
+     "objectiveCode": "MAT-OBJ-AC-05-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Proven care improvements are shared",
+     "question": "How has another team or peer used an asset-care improvement that worked here?",
+     "guidance": "Share the task, the asset conditions and the measured result. The receiving team must assess whether the same task is safe and useful for its own asset.",
+     "evidenceExamples": "The proven care improvement; the receiving team or peer’s decision, trial and result.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Care improvements are kept within the original team."
+      },
+      {
+       "level": 2,
+       "description": "A task is copied without checking whether it fits another asset."
+      },
+      {
+       "level": 3,
+       "description": "Another team or peer checks the conditions and decides how to try the improvement."
+      },
+      {
+       "level": 4,
+       "description": "The two teams review the trial at an agreed date and follow gaps."
+      },
+      {
+       "level": 5,
+       "description": "The receiving team or peer demonstrated a safe benefit from its adapted task."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A proven care improvement is identified.",
+       "level": 2,
+       "action": "Select one proven care improvement"
+      },
+      {
+       "code": "P2",
+       "text": "The receiving team or peer checks its asset and task conditions.",
+       "level": 3,
+       "action": "Compare the receiving asset with the original conditions"
+      },
+      {
+       "code": "P3",
+       "text": "The receiving team or peer records its trial decision.",
+       "level": 3,
+       "action": "Record the receiving team or peer’s trial decision"
+      },
+      {
+       "code": "P4",
+       "text": "The trial is reviewed at an agreed date.",
+       "level": 4,
+       "action": "Review the trial with the receiving team or peer"
+      },
+      {
+       "code": "P5",
+       "text": "The receiving team or peer demonstrated a safe benefit.",
+       "level": 5,
+       "action": "Record the receiving team or peer’s safe benefit"
+      }
+     ],
+     "guide": {
+      "notes": "Share the task, the asset conditions and the measured result. The receiving team must assess whether the same task is safe and useful for its own asset.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_knowledge",
+        "caption": "Knowledge"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Knowledge",
+       "path": "doc_knowledge"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Planned care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Equipment kept ready for work"
+      }
+     ],
+     "test": "Trace one care improvement to another team or peer. The receiving team or peer must check the fit, record a decision and show a result or dated review.",
+     "kpis": [
+      "EFF10",
+      "EFF17"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-05-172",
+     "themeCode": "MAT-THM-AC-05",
+     "objectiveCode": "MAT-OBJ-AC-05-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Sudden work is a smaller share of asset work",
+     "question": "What share of recent work orders was created for a breakdown or emergency?",
+     "guidance": "Use non-cancelled work orders created in the last 90 days, and compare breakdown and emergency orders with all those orders. Check coding against the records; when there are no qualifying orders, investigate the missing figure before scoring.",
+     "evidenceExamples": "The 90-day work-order figure and counts; five source orders with their type.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "More than 40% of qualifying work orders were breakdown or emergency work."
+      },
+      {
+       "level": 2,
+       "description": "At most 40% were breakdown or emergency work in the last 90 days."
+      },
+      {
+       "level": 3,
+       "description": "At most 25% were breakdown or emergency work in the last 90 days."
+      },
+      {
+       "level": 4,
+       "description": "At most 15% were sudden work, and the trend and exceptions are reviewed monthly."
+      },
+      {
+       "level": 5,
+       "description": "At most 5% were sudden work, and a lasting cause of sudden work was removed."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "At most 40% of recent qualifying orders were sudden work.",
+       "level": 2,
+       "action": "Compare sudden and total orders for the last 90 days"
+      },
+      {
+       "code": "P2",
+       "text": "At most 25% of recent qualifying orders were sudden work.",
+       "level": 3,
+       "action": "Check the 90-day share of sudden orders"
+      },
+      {
+       "code": "P3",
+       "text": "Order types are checked against their source records.",
+       "level": 3,
+       "action": "Correct incorrectly classified work orders"
+      },
+      {
+       "code": "P4",
+       "text": "At most 15% were sudden work and the trend is reviewed monthly.",
+       "level": 4,
+       "action": "Review the sudden-work share each month"
+      },
+      {
+       "code": "P5",
+       "text": "At most 5% were sudden work after a lasting cause was removed.",
+       "level": 5,
+       "action": "Verify the action that reduced sudden work"
+      }
+     ],
+     "guide": {
+      "notes": "Use non-cancelled work orders created in the last 90 days, and compare breakdown and emergency orders with all those orders. Check coding against the records; when there are no qualifying orders, investigate the missing figure before scoring.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_breakdown",
+        "caption": "Breakdown maintenance"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Breakdown maintenance",
+       "path": "mnt_breakdown"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Planned care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Equipment kept ready for work"
+      }
+     ],
+     "test": "Use the 90-day figure and check five work orders against their source records. All five must have the correct type and be included in the right count.",
+     "kpis": [
+      "EFF03",
+      "EFF10"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-05-173",
+     "themeCode": "MAT-THM-AC-05",
+     "objectiveCode": "MAT-OBJ-AC-05-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Planned care orders are closed by their planned end",
+     "question": "What share of recent planned-care orders was closed by its planned end?",
+     "guidance": "Use planned-care work orders closed in the last 90 days with a valid planned end. Compare the close date with that planned end; missing or changed dates need an explanation, and no qualifying records means no automatic figure.",
+     "evidenceExamples": "The 90-day planned-care figure and counts; five qualifying orders with their dates.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Less than 60% of qualifying planned-care orders met their planned end."
+      },
+      {
+       "level": 2,
+       "description": "At least 60% met the planned end in the last 90 days."
+      },
+      {
+       "level": 3,
+       "description": "At least 75% met the planned end in the last 90 days."
+      },
+      {
+       "level": 4,
+       "description": "At least 90% met the planned end, and late care is reviewed monthly."
+      },
+      {
+       "level": 5,
+       "description": "At least 97% met the planned end, and a repeated cause of late care was removed."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "At least 60% of qualifying planned care met the planned end.",
+       "level": 2,
+       "action": "Compare planned end and close dates for recent care orders"
+      },
+      {
+       "code": "P2",
+       "text": "At least 75% of qualifying planned care met the planned end.",
+       "level": 3,
+       "action": "Check the 90-day planned-care timeliness share"
+      },
+      {
+       "code": "P3",
+       "text": "Care order dates and types match the source records.",
+       "level": 3,
+       "action": "Correct care order dates and types that do not match"
+      },
+      {
+       "code": "P4",
+       "text": "At least 90% met the planned end and late care is reviewed monthly.",
+       "level": 4,
+       "action": "Review late planned care each month"
+      },
+      {
+       "code": "P5",
+       "text": "At least 97% met the planned end after a late-care cause was removed.",
+       "level": 5,
+       "action": "Verify the action that reduced late planned care"
+      }
+     ],
+     "guide": {
+      "notes": "Use planned-care work orders closed in the last 90 days with a valid planned end. Compare the close date with that planned end; missing or changed dates need an explanation, and no qualifying records means no automatic figure.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_preventive_maintenance",
+        "caption": "Preventive maintenance"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Preventive maintenance",
+       "path": "mnt_preventive_maintenance"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Planned care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Equipment kept ready for work"
+      }
+     ],
+     "test": "Use the 90-day figure and check five qualifying care orders. Every planned end, close date and care type must match its source.",
+     "kpis": [
+      "EFF10",
+      "DEL04"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-06-148",
+     "themeCode": "MAT-THM-AC-06",
+     "objectiveCode": "MAT-OBJ-AC-06-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "The causes of schedule disruption are reduced",
+     "question": "How does the team reduce the reasons planned asset jobs are repeatedly moved?",
+     "guidance": "Compare several weeks of schedule changes and follow one common cause to an action. Include late parts, changing priorities and unavailable people where they occur.",
+     "evidenceExamples": "The schedule-change trend; a cause action and later comparison.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Schedule changes are accepted without looking for patterns."
+      },
+      {
+       "level": 2,
+       "description": "Reasons are counted but no repeated cause is addressed."
+      },
+      {
+       "level": 3,
+       "description": "The team identifies a repeated disruption cause and assigns an action."
+      },
+      {
+       "level": 4,
+       "description": "The owner compares the cause and completion trend monthly."
+      },
+      {
+       "level": 5,
+       "description": "Two later reviews show fewer disruptions from that cause."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Reasons for schedule changes are collected.",
+       "level": 2,
+       "action": "Collect reasons for schedule changes"
+      },
+      {
+       "code": "P2",
+       "text": "A repeated disruption cause and action are recorded.",
+       "level": 3,
+       "action": "Assign an action for a repeated disruption cause"
+      },
+      {
+       "code": "P3",
+       "text": "The action has an owner and date.",
+       "level": 3,
+       "action": "Assign an owner and date to the disruption action"
+      },
+      {
+       "code": "P4",
+       "text": "The cause and completion trend are reviewed monthly.",
+       "level": 4,
+       "action": "Review schedule disruption and completion each month"
+      },
+      {
+       "code": "P5",
+       "text": "Two later reviews show fewer disruptions from the cause.",
+       "level": 5,
+       "action": "Compare two later disruption reviews"
+      }
+     ],
+     "guide": {
+      "notes": "Compare several weeks of schedule changes and follow one common cause to an action. Include late parts, changing priorities and unavailable people where they occur.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work prepared and coordinated"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work preparation and follow-up"
+      }
+     ],
+     "test": "Follow one frequent disruption cause to its action and two later reviews. Both later reviews must show fewer disruptions from that cause.",
+     "kpis": [
+      "EFF10",
+      "DEL04"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-06-149",
+     "themeCode": "MAT-THM-AC-06",
+     "objectiveCode": "MAT-OBJ-AC-06-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Planning estimates improve from completed jobs",
+     "question": "How does the planner use completed jobs to improve future estimates of time and resources?",
+     "guidance": "Compare the planned and actual time or resources for similar jobs. Ask the workers why they differed; an unusually slow job may reflect missing access rather than a poor worker.",
+     "evidenceExamples": "Two planned-versus-actual job records; a revised estimate with its reason.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Future jobs repeat estimates without checking what happened."
+      },
+      {
+       "level": 2,
+       "description": "Actual time is recorded but differences are not explained."
+      },
+      {
+       "level": 3,
+       "description": "The planner and workers compare planned and actual resources and update useful estimates."
+      },
+      {
+       "level": 4,
+       "description": "Large differences are reviewed monthly and unresolved causes assigned."
+      },
+      {
+       "level": 5,
+       "description": "A revised estimate improved two later comparable jobs."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A completed job has planned and actual time.",
+       "level": 2,
+       "action": "Record planned and actual time for one job"
+      },
+      {
+       "code": "P2",
+       "text": "Workers explain important differences.",
+       "level": 3,
+       "action": "Discuss time and resource differences with workers"
+      },
+      {
+       "code": "P3",
+       "text": "A useful estimate is updated with its reason.",
+       "level": 3,
+       "action": "Update an estimate using the job result"
+      },
+      {
+       "code": "P4",
+       "text": "Large planning differences are reviewed monthly.",
+       "level": 4,
+       "action": "Review large planning differences each month"
+      },
+      {
+       "code": "P5",
+       "text": "A revised estimate improved two later jobs.",
+       "level": 5,
+       "action": "Compare two later jobs with the revised estimate"
+      }
+     ],
+     "guide": {
+      "notes": "Compare the planned and actual time or resources for similar jobs. Ask the workers why they differed; an unusually slow job may reflect missing access rather than a poor worker.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work prepared and coordinated"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work preparation and follow-up"
+      }
+     ],
+     "test": "Compare two similar completed jobs with their plans. Each material difference must have a reason and a decision on the future estimate.",
+     "kpis": [
+      "DEL04",
+      "EFF09"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-06-150",
+     "themeCode": "MAT-THM-AC-06",
+     "objectiveCode": "MAT-OBJ-AC-06-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Proven scheduling improvements are used elsewhere",
+     "question": "How has another team or peer used a scheduling improvement that reduced disruption here?",
+     "guidance": "Share the problem, the scheduling change and the operating conditions that made it work. The other team or peer should test the fit with its people and service needs.",
+     "evidenceExamples": "The original scheduling result; the receiving team or peer’s trial and review.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Scheduling improvements are not shared."
+      },
+      {
+       "level": 2,
+       "description": "A schedule is copied without explaining its conditions."
+      },
+      {
+       "level": 3,
+       "description": "Another team or peer checks the conditions and agrees a trial or reason not to use it."
+      },
+      {
+       "level": 4,
+       "description": "The teams or peers review the trial at an agreed date."
+      },
+      {
+       "level": 5,
+       "description": "The receiving team or peer reduced its own disruption after adapting the improvement."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A scheduling improvement with a result is identified.",
+       "level": 2,
+       "action": "Select a proven scheduling improvement"
+      },
+      {
+       "code": "P2",
+       "text": "The receiving team or peer checks the conditions and fit.",
+       "level": 3,
+       "action": "Discuss the scheduling conditions with another team or peer"
+      },
+      {
+       "code": "P3",
+       "text": "The receiving team or peer records a trial or decision.",
+       "level": 3,
+       "action": "Record the receiving team or peer’s scheduling decision"
+      },
+      {
+       "code": "P4",
+       "text": "The trial is reviewed at an agreed date.",
+       "level": 4,
+       "action": "Review the scheduling trial with the receiving team or peer"
+      },
+      {
+       "code": "P5",
+       "text": "The receiving team or peer reduced its own disruption.",
+       "level": 5,
+       "action": "Record the receiving team or peer’s scheduling result"
+      }
+     ],
+     "guide": {
+      "notes": "Share the problem, the scheduling change and the operating conditions that made it work. The other team or peer should test the fit with its people and service needs.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_knowledge",
+        "caption": "Knowledge"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Knowledge",
+       "path": "doc_knowledge"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work prepared and coordinated"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work preparation and follow-up"
+      }
+     ],
+     "test": "Trace one scheduling lesson to another team or peer. The receiving team or peer must explain the fit decision and show a result or dated review.",
+     "kpis": [
+      "DEL04",
+      "EFF17"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-06-174",
+     "themeCode": "MAT-THM-AC-06",
+     "objectiveCode": "MAT-OBJ-AC-06-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Capacity planning anticipates recurring busy periods",
+     "question": "How does the team prepare asset-care capacity for a predictable busy season or shutdown?",
+     "guidance": "Compare the earlier busy period with the next one. Include people, provider availability and access windows; a small operation can use a short calendar rather than specialist software.",
+     "evidenceExamples": "The earlier capacity gap; the next busy-period plan and later outcome.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The same busy-period shortages return without preparation."
+      },
+      {
+       "level": 2,
+       "description": "A busy period is anticipated but resource gaps are not assigned."
+      },
+      {
+       "level": 3,
+       "description": "The next busy-period plan uses the previous gap to arrange people and access."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews open gaps monthly until the period begins."
+      },
+      {
+       "level": 5,
+       "description": "A later comparable period shows the repeated gap was reduced."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A recurring busy-period capacity gap is known.",
+       "level": 2,
+       "action": "Record a recurring busy-period capacity gap"
+      },
+      {
+       "code": "P2",
+       "text": "The next plan addresses people and access.",
+       "level": 3,
+       "action": "Plan people and access for the next busy period"
+      },
+      {
+       "code": "P3",
+       "text": "Open capacity gaps have owners and dates.",
+       "level": 3,
+       "action": "Assign the open capacity gaps"
+      },
+      {
+       "code": "P4",
+       "text": "Open gaps are reviewed monthly before the period.",
+       "level": 4,
+       "action": "Review capacity gaps each month"
+      },
+      {
+       "code": "P5",
+       "text": "A later comparable period shows less of the gap.",
+       "level": 5,
+       "action": "Compare the next busy period with the earlier gap"
+      }
+     ],
+     "guide": {
+      "notes": "Compare the earlier busy period with the next one. Include people, provider availability and access windows; a small operation can use a short calendar rather than specialist software.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_workforce",
+        "caption": "Maintenance workforce"
+       },
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance workforce",
+       "path": "mnt_workforce"
+      },
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work prepared and coordinated"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work preparation and follow-up"
+      }
+     ],
+     "test": "Compare one earlier capacity gap with the next busy-period plan. The plan must name people, access, an owner and a review date.",
+     "kpis": [
+      "DEL04",
+      "MOR05"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-07-151",
+     "themeCode": "MAT-THM-AC-07",
+     "objectiveCode": "MAT-OBJ-AC-07-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Completed work is checked for lasting effectiveness",
+     "question": "How does the area check that completed asset work still works after the handover?",
+     "guidance": "Follow a completed job to a later check with the user. The check should fit the job; the assessor observes from a safe place and does not operate safety devices.",
+     "evidenceExamples": "The completed job and planned follow-up; the user’s later result.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "A job is forgotten as soon as it is closed."
+      },
+      {
+       "level": 2,
+       "description": "A later check happens only if the asset fails again."
+      },
+      {
+       "level": 3,
+       "description": "Important jobs have an agreed later effectiveness check with the user."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews due follow-ups monthly and acts on failed checks."
+      },
+      {
+       "level": 5,
+       "description": "Two later checks confirm that an important repair continued to work."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One completed job has been selected for follow-up.",
+       "level": 2,
+       "action": "Choose a completed job for a later check"
+      },
+      {
+       "code": "P2",
+       "text": "The check and user are agreed before the job is closed.",
+       "level": 3,
+       "action": "Agree the later check with the asset user"
+      },
+      {
+       "code": "P3",
+       "text": "A date and owner are assigned for the follow-up.",
+       "level": 3,
+       "action": "Assign the follow-up date and owner"
+      },
+      {
+       "code": "P4",
+       "text": "Due and failed follow-ups are reviewed monthly.",
+       "level": 4,
+       "action": "Review due follow-up checks each month"
+      },
+      {
+       "code": "P5",
+       "text": "Two later checks confirm the repair continued to work.",
+       "level": 5,
+       "action": "Record two later checks of the repair"
+      }
+     ],
+     "guide": {
+      "notes": "Follow a completed job to a later check with the user. The check should fit the job; the assessor observes from a safe place and does not operate safety devices.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work and return to use"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Controls during work"
+      }
+     ],
+     "test": "Trace two important completed jobs or one if fewer exist. Each must have a user, later check, owner and date.",
+     "kpis": [
+      "QUA09",
+      "EFF11"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-07-152",
+     "themeCode": "MAT-THM-AC-07",
+     "objectiveCode": "MAT-OBJ-AC-07-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Execution delays are removed at their source",
+     "question": "How does the team remove a recurring delay that happens while asset work is being done?",
+     "guidance": "Ask workers from different shifts to trace a delay from the job record to its cause. Consider access, approvals, missing parts and unclear instructions without blaming the person doing the work.",
+     "evidenceExamples": "The recurring delay and cause; the action and later job times.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The same job delay is accepted every time."
+      },
+      {
+       "level": 2,
+       "description": "A delay is recorded, but its cause is not changed."
+      },
+      {
+       "level": 3,
+       "description": "Workers and the planner address a repeated execution-delay cause."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews job delays monthly and follows the action."
+      },
+      {
+       "level": 5,
+       "description": "Two later comparable jobs show less delay from the same cause."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A repeated execution delay is visible.",
+       "level": 2,
+       "action": "Record a repeated execution delay"
+      },
+      {
+       "code": "P2",
+       "text": "Workers and the planner identify the cause.",
+       "level": 3,
+       "action": "Discuss the repeated delay with workers and the planner"
+      },
+      {
+       "code": "P3",
+       "text": "An action has an owner and date.",
+       "level": 3,
+       "action": "Assign an action for the execution delay"
+      },
+      {
+       "code": "P4",
+       "text": "Job delays and open actions are reviewed monthly.",
+       "level": 4,
+       "action": "Review execution delays every month"
+      },
+      {
+       "code": "P5",
+       "text": "Two later jobs show less delay from the cause.",
+       "level": 5,
+       "action": "Compare two later jobs for the same delay"
+      }
+     ],
+     "guide": {
+      "notes": "Ask workers from different shifts to trace a delay from the job record to its cause. Consider access, approvals, missing parts and unclear instructions without blaming the person doing the work.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work and return to use"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Controls during work"
+      }
+     ],
+     "test": "Follow one repeated execution delay to its action and two later comparable jobs. Both later jobs must show less delay from that cause.",
+     "kpis": [
+      "EFF09",
+      "DEL04"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-07-153",
+     "themeCode": "MAT-THM-AC-07",
+     "objectiveCode": "MAT-OBJ-AC-07-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Handover lessons improve future jobs",
+     "question": "How has a handover problem changed the way later asset work is returned to users?",
+     "guidance": "Choose one handover problem and follow it to a change in the job or handover method. Ask the receiving shift whether the later handover made the remaining status clear.",
+     "evidenceExamples": "The original handover problem; the changed method and a later receiver’s confirmation.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The same handover problems return after every job."
+      },
+      {
+       "level": 2,
+       "description": "A problem is discussed but the next handover is unchanged."
+      },
+      {
+       "level": 3,
+       "description": "Users and maintainers change the handover method after a documented problem."
+      },
+      {
+       "level": 4,
+       "description": "The owner samples later handovers monthly and follows gaps."
+      },
+      {
+       "level": 5,
+       "description": "Two later receiving shifts confirm the previous gap did not recur."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A handover problem has been recorded.",
+       "level": 2,
+       "action": "Record one asset-work handover problem"
+      },
+      {
+       "code": "P2",
+       "text": "Users and maintainers agree a handover change.",
+       "level": 3,
+       "action": "Agree a handover change with users and maintainers"
+      },
+      {
+       "code": "P3",
+       "text": "The changed method is shown to affected shifts.",
+       "level": 3,
+       "action": "Explain the handover change to affected shifts"
+      },
+      {
+       "code": "P4",
+       "text": "Later handovers are sampled monthly.",
+       "level": 4,
+       "action": "Sample later handovers each month"
+      },
+      {
+       "code": "P5",
+       "text": "Two later receiving shifts confirm the gap is gone.",
+       "level": 5,
+       "action": "Ask two later receiving shifts about the former gap"
+      }
+     ],
+     "guide": {
+      "notes": "Choose one handover problem and follow it to a change in the job or handover method. Ask the receiving shift whether the later handover made the remaining status clear.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work and return to use"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Controls during work"
+      }
+     ],
+     "test": "Ask two receiving shifts about a changed handover. Both must understand the asset status and confirm whether the previous gap returned.",
+     "kpis": [
+      "DEL07",
+      "EFF17"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-07-175",
+     "themeCode": "MAT-THM-AC-07",
+     "objectiveCode": "MAT-OBJ-AC-07-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Temporary repairs are reduced over time",
+     "question": "How does the area show that temporary repairs are not becoming the normal way to operate?",
+     "guidance": "Compare the number and age of open temporary repairs over several reviews. Follow one long-running item to its permanent work; do not treat closing the record as proof of a repair.",
+     "evidenceExamples": "Three dated temporary-repair reviews; the permanent work and verification for one item.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Temporary repairs accumulate without a trend."
+      },
+      {
+       "level": 2,
+       "description": "Open temporary repairs are counted once but their age is unknown."
+      },
+      {
+       "level": 3,
+       "description": "The team tracks the number, age and permanent action of temporary repairs."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews the trend monthly and follows overdue permanent work."
+      },
+      {
+       "level": 5,
+       "description": "Two later reviews show fewer old temporary repairs with verified permanent fixes."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Open temporary repairs can be counted.",
+       "level": 2,
+       "action": "List the open temporary repairs"
+      },
+      {
+       "code": "P2",
+       "text": "Their age and permanent actions are visible.",
+       "level": 3,
+       "action": "Add age and permanent action to each temporary repair"
+      },
+      {
+       "code": "P3",
+       "text": "Each overdue permanent action has an owner.",
+       "level": 3,
+       "action": "Assign the overdue permanent actions"
+      },
+      {
+       "code": "P4",
+       "text": "The trend is reviewed monthly.",
+       "level": 4,
+       "action": "Review temporary-repair age each month"
+      },
+      {
+       "code": "P5",
+       "text": "Two later reviews show fewer old repairs with verified fixes.",
+       "level": 5,
+       "action": "Compare two later reviews and verify the fixes"
+      }
+     ],
+     "guide": {
+      "notes": "Compare the number and age of open temporary repairs over several reviews. Follow one long-running item to its permanent work; do not treat closing the record as proof of a repair.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_corrective",
+        "caption": "Corrective maintenance"
+       },
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Corrective maintenance",
+       "path": "mnt_corrective"
+      },
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work and return to use"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Controls during work"
+      }
+     ],
+     "test": "Compare three monthly reviews and trace two closed temporary repairs to their permanent fixes. The later reviews must show fewer old items.",
+     "kpis": [
+      "EFF11",
+      "GOV08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-08-154",
+     "themeCode": "MAT-THM-AC-08",
+     "objectiveCode": "MAT-OBJ-AC-08-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Spare choices reflect risk and actual use",
+     "question": "How does the team decide whether an important spare should be stocked or sourced when needed?",
+     "guidance": "Compare failure consequence, actual use, supply delay and carrying cost. A small organization may keep a supplier agreement instead of stock if the risk and response time are understood.",
+     "evidenceExamples": "The decision for two important parts or service items; use and supply history.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Spare decisions are based only on habit."
+      },
+      {
+       "level": 2,
+       "description": "Usage is counted but risk or supply delay is ignored."
+      },
+      {
+       "level": 3,
+       "description": "Important spare choices use failure risk, actual use, supply delay and cost."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews choices every six months and follows changed risks."
+      },
+      {
+       "level": 5,
+       "description": "A revised choice reduced shortage or excess without increasing service risk."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Actual use is known for one important part.",
+       "level": 2,
+       "action": "Collect the use of one important spare"
+      },
+      {
+       "code": "P2",
+       "text": "The choice considers failure risk and supply delay.",
+       "level": 3,
+       "action": "Compare spare risk and supply delay"
+      },
+      {
+       "code": "P3",
+       "text": "Actual use and carrying or supply cost are considered.",
+       "level": 3,
+       "action": "Add actual use and cost to the spare decision"
+      },
+      {
+       "code": "P4",
+       "text": "Spare choices are reviewed every six months.",
+       "level": 4,
+       "action": "Review important spare choices every six months"
+      },
+      {
+       "code": "P5",
+       "text": "A revised choice reduced shortage or excess safely.",
+       "level": 5,
+       "action": "Check the result of one revised spare choice"
+      }
+     ],
+     "guide": {
+      "notes": "Compare failure consequence, actual use, supply delay and carrying cost. A small organization may keep a supplier agreement instead of stock if the risk and response time are understood.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "warehouse_overview",
+        "caption": "Stores"
+       },
+       {
+        "path": "replenishment",
+        "caption": "Replenishment"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Stores",
+       "path": "warehouse_overview"
+      },
+      {
+       "label": "Replenishment",
+       "path": "replenishment"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Resources and services for asset work"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work obtained from others"
+      }
+     ],
+     "test": "Review three important part or service choices, or all if fewer exist. Each must consider risk, use, supply delay and cost.",
+     "kpis": [
+      "EFF13",
+      "GOV08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-08-155",
+     "themeCode": "MAT-THM-AC-08",
+     "objectiveCode": "MAT-OBJ-AC-08-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Service and tool improvements reduce delays",
+     "question": "How has an improvement in tools or outside service reduced time lost on asset work?",
+     "guidance": "Choose a recurring tool or provider delay and compare jobs before and after the change. Include the workers’ experience and do not count a delay as removed merely because it moved to another team.",
+     "evidenceExamples": "The original delay and improvement; comparable later job or service times.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Tool and service delays are accepted as unavoidable."
+      },
+      {
+       "level": 2,
+       "description": "An improvement is made but its effect is not measured."
+      },
+      {
+       "level": 3,
+       "description": "The team compares a repeated tool or service delay before and after a change."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews later jobs every six months and follows returning delays."
+      },
+      {
+       "level": 5,
+       "description": "Two later comparisons show less delay without moving the wait elsewhere."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A repeated tool or service delay is identified.",
+       "level": 2,
+       "action": "Select a repeated tool or service delay"
+      },
+      {
+       "code": "P2",
+       "text": "The improvement and before-and-after delay are recorded.",
+       "level": 3,
+       "action": "Compare the delay before and after improvement"
+      },
+      {
+       "code": "P3",
+       "text": "Workers confirm where any remaining wait occurs.",
+       "level": 3,
+       "action": "Ask workers where the remaining wait occurs"
+      },
+      {
+       "code": "P4",
+       "text": "Later delays are reviewed every six months.",
+       "level": 4,
+       "action": "Review tool and service delays every six months"
+      },
+      {
+       "code": "P5",
+       "text": "Two later comparisons show less delay without shifted wait.",
+       "level": 5,
+       "action": "Compare two later periods for the same delay"
+      }
+     ],
+     "guide": {
+      "notes": "Choose a recurring tool or provider delay and compare jobs before and after the change. Include the workers’ experience and do not count a delay as removed merely because it moved to another team.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "supplier_performance",
+        "caption": "Supplier performance"
+       },
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Supplier performance",
+       "path": "supplier_performance"
+      },
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Resources and services for asset work"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work obtained from others"
+      }
+     ],
+     "test": "Follow one delay to a change and two later comparisons. Both must show less delay without simply moving it to another team.",
+     "kpis": [
+      "EFF09",
+      "DEL08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-08-156",
+     "themeCode": "MAT-THM-AC-08",
+     "objectiveCode": "MAT-OBJ-AC-08-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Vulnerable support routes have tested alternatives",
+     "question": "How does the area know that an alternative source will work when the usual asset support is unavailable?",
+     "guidance": "Choose an important part or service with a long or uncertain response time. A phone call, a current quote or a small trial can test an alternative without making an unnecessary purchase.",
+     "evidenceExamples": "The vulnerable support route and alternative; a dated contact test or trial result.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The area has no alternative when a key support route fails."
+      },
+      {
+       "level": 2,
+       "description": "An alternative is listed but has not been contacted."
+      },
+      {
+       "level": 3,
+       "description": "A practical alternative is checked for availability, suitability and expected delay."
+      },
+      {
+       "level": 4,
+       "description": "The owner retests important alternatives every six months and follows failures."
+      },
+      {
+       "level": 5,
+       "description": "An alternative was used or retested successfully after a change in the usual route."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A vulnerable asset-support route is identified.",
+       "level": 2,
+       "action": "Identify a vulnerable support route"
+      },
+      {
+       "code": "P2",
+       "text": "An alternative is checked for suitability and availability.",
+       "level": 3,
+       "action": "Check an alternative source for suitability and availability"
+      },
+      {
+       "code": "P3",
+       "text": "The expected response or supply delay is known.",
+       "level": 3,
+       "action": "Record the expected delay of the alternative"
+      },
+      {
+       "code": "P4",
+       "text": "Alternatives are retested every six months.",
+       "level": 4,
+       "action": "Retest the alternative support route every six months"
+      },
+      {
+       "code": "P5",
+       "text": "The alternative worked after the usual route changed.",
+       "level": 5,
+       "action": "Record the result of using or retesting the alternative"
+      }
+     ],
+     "guide": {
+      "notes": "Choose an important part or service with a long or uncertain response time. A phone call, a current quote or a small trial can test an alternative without making an unnecessary purchase.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "procurement_vendors",
+        "caption": "Suppliers"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Suppliers",
+       "path": "procurement_vendors"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Resources and services for asset work"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work obtained from others"
+      }
+     ],
+     "test": "Check two vulnerable support routes or one if only one exists. Each must have a suitable alternative with a recent contact or trial result.",
+     "kpis": [
+      "DEL08",
+      "GOV08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-08-176",
+     "themeCode": "MAT-THM-AC-08",
+     "objectiveCode": "MAT-OBJ-AC-08-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Obsolete support is replaced before it is lost",
+     "question": "How does the area prepare for a part or service that will no longer be supported?",
+     "guidance": "Follow one notice of ending support or a practice case. An authorized technical person must check any alternative before it is used; the cheapest similar part is not automatically suitable.",
+     "evidenceExamples": "The support-end notice or practice case; the checked alternative and decision date.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Support ends before the area considers an alternative."
+      },
+      {
+       "level": 2,
+       "description": "An obsolete item is known, but no technical decision is assigned."
+      },
+      {
+       "level": 3,
+       "description": "The owner records the end date, risk and an authorized alternative decision."
+      },
+      {
+       "level": 4,
+       "description": "Open support-end decisions are reviewed every six months."
+      },
+      {
+       "level": 5,
+       "description": "A verified alternative was ready before the old route ended."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A support-end risk has been identified.",
+       "level": 2,
+       "action": "Record one part or service at risk of losing support"
+      },
+      {
+       "code": "P2",
+       "text": "Its end date and effect on assets are known.",
+       "level": 3,
+       "action": "Record the support end date and affected assets"
+      },
+      {
+       "code": "P3",
+       "text": "An authorized person decides the alternative.",
+       "level": 3,
+       "action": "Assign the technical alternative decision"
+      },
+      {
+       "code": "P4",
+       "text": "Open decisions are reviewed every six months.",
+       "level": 4,
+       "action": "Review support-end decisions every six months"
+      },
+      {
+       "code": "P5",
+       "text": "A verified alternative was ready before support ended.",
+       "level": 5,
+       "action": "Record the verified alternative and readiness date"
+      }
+     ],
+     "guide": {
+      "notes": "Follow one notice of ending support or a practice case. An authorized technical person must check any alternative before it is used; the cheapest similar part is not automatically suitable.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "procurement_vendors",
+        "caption": "Suppliers"
+       },
+       {
+        "path": "warehouse_overview",
+        "caption": "Stores"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Suppliers",
+       "path": "procurement_vendors"
+      },
+      {
+       "label": "Stores",
+       "path": "warehouse_overview"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Resources and services for asset work"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work obtained from others"
+      }
+     ],
+     "test": "Trace two support-end risks or one practice case. Each must have affected assets, a technical decision owner and a review date.",
+     "kpis": [
+      "GOV08",
+      "DEL08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-09-157",
+     "themeCode": "MAT-THM-AC-09",
+     "objectiveCode": "MAT-OBJ-AC-09-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Start-up stability improves from experience",
+     "question": "How does the team use start-up experience to reach stable service sooner?",
+     "guidance": "Agree what stable service means for a new or significantly changed asset. Use an actual start or a practice case if no recent start exists; compare a later similar start when one occurs.",
+     "evidenceExamples": "The stable-service rule and one start or practice case; a later comparison or planned review.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Start-up is treated as complete as soon as an asset first runs."
+      },
+      {
+       "level": 2,
+       "description": "A start date is known but stable service is not defined."
+      },
+      {
+       "level": 3,
+       "description": "The team defines stable service and records the time to reach it in a start or practice case."
+      },
+      {
+       "level": 4,
+       "description": "Each relevant start is reviewed and open problems are followed up."
+      },
+      {
+       "level": 5,
+       "description": "A later comparable start reached stable service sooner and held it for the agreed period."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A start or practice case has a recorded handover date.",
+       "level": 2,
+       "action": "Record the handover date for one start or practice case"
+      },
+      {
+       "code": "P2",
+       "text": "Stable service and the period needed are agreed.",
+       "level": 3,
+       "action": "Define stable service and its required period"
+      },
+      {
+       "code": "P3",
+       "text": "Time from handover to stable service is recorded.",
+       "level": 3,
+       "action": "Record the time to stable service for the case"
+      },
+      {
+       "code": "P4",
+       "text": "Each relevant start and its open problems are reviewed.",
+       "level": 4,
+       "action": "Review each relevant start and its open problems"
+      },
+      {
+       "code": "P5",
+       "text": "A later comparable start reached stability sooner.",
+       "level": 5,
+       "action": "Compare a later start with the earlier case"
+      }
+     ],
+     "guide": {
+      "notes": "Agree what stable service means for a new or significantly changed asset. Use an actual start or a practice case if no recent start exists; compare a later similar start when one occurs.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Asset needs before and after acquisition"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Purchase needs and acceptance"
+      }
+     ],
+     "test": "Trace one new or significantly changed asset start, or a practice case. Its stable-service rule, handover date and time to stability must be recorded.",
+     "kpis": [
+      "DEL05",
+      "EFF07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-09-158",
+     "themeCode": "MAT-THM-AC-09",
+     "objectiveCode": "MAT-OBJ-AC-09-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Installation lessons change later purchases",
+     "question": "How has a lesson from installing an asset changed the next purchase?",
+     "guidance": "Follow one start-up or maintenance problem to a later asset need or specification. The later team must know why the requirement was added or changed.",
+     "evidenceExamples": "The installation lesson; the later purchase requirement and decision.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Installation problems are forgotten after handover."
+      },
+      {
+       "level": 2,
+       "description": "Lessons are listed but do not reach the next buyer."
+      },
+      {
+       "level": 3,
+       "description": "A later purchase includes a justified requirement from a previous installation."
+      },
+      {
+       "level": 4,
+       "description": "Open lessons are reviewed before each relevant purchase."
+      },
+      {
+       "level": 5,
+       "description": "The changed requirement prevented the earlier problem in a later start-up."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One installation lesson is available.",
+       "level": 2,
+       "action": "Record one installation lesson"
+      },
+      {
+       "code": "P2",
+       "text": "A later purchase requirement uses the lesson.",
+       "level": 3,
+       "action": "Add the applicable lesson to the next requirement"
+      },
+      {
+       "code": "P3",
+       "text": "The reason for the requirement is recorded.",
+       "level": 3,
+       "action": "Record why the later requirement changed"
+      },
+      {
+       "code": "P4",
+       "text": "Open lessons are checked before each relevant purchase.",
+       "level": 4,
+       "action": "Review open installation lessons before the next purchase"
+      },
+      {
+       "code": "P5",
+       "text": "The earlier problem was prevented in a later start-up.",
+       "level": 5,
+       "action": "Check the next start-up for the previous problem"
+      }
+     ],
+     "guide": {
+      "notes": "Follow one start-up or maintenance problem to a later asset need or specification. The later team must know why the requirement was added or changed.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "purchases",
+        "caption": "Purchases"
+       },
+       {
+        "path": "doc_knowledge",
+        "caption": "Knowledge"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Purchases",
+       "path": "purchases"
+      },
+      {
+       "label": "Knowledge",
+       "path": "doc_knowledge"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Asset needs before and after acquisition"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Purchase needs and acceptance"
+      }
+     ],
+     "test": "Trace one installation lesson into a later purchase or practice specification. The decision and reason must be visible to the buying team.",
+     "kpis": [
+      "DEL05",
+      "EFF17"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-09-159",
+     "themeCode": "MAT-THM-AC-09",
+     "objectiveCode": "MAT-OBJ-AC-09-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "New asset performance is compared with its promise",
+     "question": "How does the area compare a new asset’s actual service and care needs with what was expected?",
+     "guidance": "Compare agreed service, support and care assumptions with actual use, or use a practice case if there is no recent acquisition. Include the supplier response for a material difference.",
+     "evidenceExamples": "The expected asset performance and care; a dated actual comparison and supplier response.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The asset’s promised service and care are never compared with use."
+      },
+      {
+       "level": 2,
+       "description": "An operating figure is checked but maintenance or support assumptions are ignored."
+      },
+      {
+       "level": 3,
+       "description": "The team compares service and care needs with the agreed expectations."
+      },
+      {
+       "level": 4,
+       "description": "Material differences are reviewed with the responsible party after an agreed period."
+      },
+      {
+       "level": 5,
+       "description": "A difference changed a later specification or service agreement."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Expected service for one asset is recorded.",
+       "level": 2,
+       "action": "Record the expected service for one new asset"
+      },
+      {
+       "code": "P2",
+       "text": "Actual service and care needs are compared with expectations.",
+       "level": 3,
+       "action": "Compare actual service and care with expectations"
+      },
+      {
+       "code": "P3",
+       "text": "Operating conditions that affect the comparison are recorded.",
+       "level": 3,
+       "action": "Record relevant operating conditions"
+      },
+      {
+       "code": "P4",
+       "text": "Material differences are reviewed after an agreed period.",
+       "level": 4,
+       "action": "Review material performance differences"
+      },
+      {
+       "code": "P5",
+       "text": "A difference changed a later specification or agreement.",
+       "level": 5,
+       "action": "Record the later change made from the comparison"
+      }
+     ],
+     "guide": {
+      "notes": "Compare agreed service, support and care assumptions with actual use, or use a practice case if there is no recent acquisition. Include the supplier response for a material difference.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "supplier_performance",
+        "caption": "Supplier performance"
+       },
+       {
+        "path": "mnt_dashboard",
+        "caption": "Maintenance dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Supplier performance",
+       "path": "supplier_performance"
+      },
+      {
+       "label": "Maintenance dashboard",
+       "path": "mnt_dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Asset needs before and after acquisition"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Purchase needs and acceptance"
+      }
+     ],
+     "test": "Review one new asset after an agreed period, or a practice case. Cover service, care needs, operating conditions and any material difference.",
+     "kpis": [
+      "EFF07",
+      "COS06"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-09-177",
+     "themeCode": "MAT-THM-AC-09",
+     "objectiveCode": "MAT-OBJ-AC-09-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Acceptance issues reduce in later asset starts",
+     "question": "How does the team show that an acceptance problem is less common in later asset starts?",
+     "guidance": "Choose a repeated acceptance issue and compare a later similar start with the earlier one. Explain differences in asset design or service conditions before claiming the problem was eliminated.",
+     "evidenceExamples": "The earlier acceptance issue; the later comparable acceptance and result.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The same acceptance issue returns without comparison."
+      },
+      {
+       "level": 2,
+       "description": "A lesson is noted but the next start is not checked for it."
+      },
+      {
+       "level": 3,
+       "description": "The team compares a later relevant acceptance with the earlier issue."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews recurrence after each relevant start and follows gaps."
+      },
+      {
+       "level": 5,
+       "description": "A later comparable start shows the repeated issue did not return."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A repeated acceptance issue has been identified.",
+       "level": 2,
+       "action": "Select a repeated acceptance issue"
+      },
+      {
+       "code": "P2",
+       "text": "The earlier issue and later check use comparable conditions.",
+       "level": 3,
+       "action": "Compare the issue on a later similar asset"
+      },
+      {
+       "code": "P3",
+       "text": "Differences in design or use are recorded.",
+       "level": 3,
+       "action": "Record differences that affect the comparison"
+      },
+      {
+       "code": "P4",
+       "text": "Recurrence is reviewed after each relevant start.",
+       "level": 4,
+       "action": "Review the issue after the next relevant start"
+      },
+      {
+       "code": "P5",
+       "text": "A later comparable start did not repeat the issue.",
+       "level": 5,
+       "action": "Record the later acceptance result"
+      }
+     ],
+     "guide": {
+      "notes": "Choose a repeated acceptance issue and compare a later similar start with the earlier one. Explain differences in asset design or service conditions before claiming the problem was eliminated.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_assessments",
+        "caption": "Work assessments"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work assessments",
+       "path": "work_assessments"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Asset needs before and after acquisition"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Purchase needs and acceptance"
+      }
+     ],
+     "test": "Compare one repeated acceptance issue with a later similar start or a planned practice check. The conditions and result or review date must be clear.",
+     "kpis": [
+      "DEL05",
+      "QUA09"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-10-160",
+     "themeCode": "MAT-THM-AC-10",
+     "objectiveCode": "MAT-OBJ-AC-10-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Renewal choices are checked against actual outcomes",
+     "question": "How does the area learn whether a renewal or replacement decision worked as expected?",
+     "guidance": "Compare the decision’s expected cost, service and risk with the result after use. If the outcome differs, record what the next decision maker should do differently.",
+     "evidenceExamples": "The original renewal decision; the later comparison and lesson.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "A renewal is judged complete as soon as the asset is purchased."
+      },
+      {
+       "level": 2,
+       "description": "The purchase cost is known but service and risk outcomes are not checked."
+      },
+      {
+       "level": 3,
+       "description": "The team compares actual cost, service and risk with the renewal decision."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews the outcome after an agreed period and follows material gaps."
+      },
+      {
+       "level": 5,
+       "description": "A later renewal decision improved because of the recorded outcome."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One completed renewal decision is available.",
+       "level": 2,
+       "action": "Select a completed renewal decision"
+      },
+      {
+       "code": "P2",
+       "text": "Actual cost, service and risk are compared with expectations.",
+       "level": 3,
+       "action": "Compare actual renewal cost, service and risk"
+      },
+      {
+       "code": "P3",
+       "text": "The comparison records material differences.",
+       "level": 3,
+       "action": "Record material differences from the decision"
+      },
+      {
+       "code": "P4",
+       "text": "The outcome is reviewed after an agreed period.",
+       "level": 4,
+       "action": "Set and hold the renewal outcome review"
+      },
+      {
+       "code": "P5",
+       "text": "A later decision improved from the outcome.",
+       "level": 5,
+       "action": "Record the later decision changed by the outcome"
+      }
+     ],
+     "guide": {
+      "notes": "Compare the decision’s expected cost, service and risk with the result after use. If the outcome differs, record what the next decision maker should do differently.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "fin_budget",
+        "caption": "Budget"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Budget",
+       "path": "fin_budget"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Decisions through the life of an asset"
+      },
+      {
+       "standard": "ISO-14001",
+       "clause": "8",
+       "note": "Care when an asset leaves use"
+      }
+     ],
+     "test": "Review one completed renewal after an agreed period. Its expected and actual cost, service and risk must be compared and differences assigned.",
+     "kpis": [
+      "COS06",
+      "GOV08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-10-161",
+     "themeCode": "MAT-THM-AC-10",
+     "objectiveCode": "MAT-OBJ-AC-10-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Assets and parts are reused when they remain suitable",
+     "question": "How does the area decide whether an asset or part can be reused safely?",
+     "guidance": "Follow a reuse decision or a practice case using an existing item. Only an authorized person may decide fitness and handling; assessors must not open, lift or test an item.",
+     "evidenceExamples": "The authorized reuse or practice decision; the proposed receiver and condition record.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Assets or parts are discarded or reused without a suitability decision."
+      },
+      {
+       "level": 2,
+       "description": "People consider reuse, but condition or ownership is unclear."
+      },
+      {
+       "level": 3,
+       "description": "An authorized person checks condition, ownership and safe handling before reuse, or demonstrates the process."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews reuse decisions or a practice case every six months and follows gaps."
+      },
+      {
+       "level": 5,
+       "description": "A suitable reuse avoided a purchase or disposal and the outcome was checked."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "An item has been considered for reuse or a practice case.",
+       "level": 2,
+       "action": "Select an item for a reuse decision or practice case"
+      },
+      {
+       "code": "P2",
+       "text": "An authorized person checks condition or demonstrates the check.",
+       "level": 3,
+       "action": "Arrange an authorized condition check or safe practice"
+      },
+      {
+       "code": "P3",
+       "text": "Ownership and safe handling are confirmed or demonstrated.",
+       "level": 3,
+       "action": "Confirm or practice ownership and safe handling for reuse"
+      },
+      {
+       "code": "P4",
+       "text": "Reuse decisions or a practice case are reviewed every six months.",
+       "level": 4,
+       "action": "Review reuse decisions or a practice case every six months"
+      },
+      {
+       "code": "P5",
+       "text": "A suitable reuse avoided a purchase or disposal.",
+       "level": 5,
+       "action": "Record the checked result of one reuse"
+      }
+     ],
+     "guide": {
+      "notes": "Follow a reuse decision or a practice case using an existing item. Only an authorized person may decide fitness and handling; assessors must not open, lift or test an item.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "warehouse_overview",
+        "caption": "Stores"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Stores",
+       "path": "warehouse_overview"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Decisions through the life of an asset"
+      },
+      {
+       "standard": "ISO-14001",
+       "clause": "8",
+       "note": "Care when an asset leaves use"
+      }
+     ],
+     "test": "Trace two reuse decisions or one practice case. Each must have authorized condition, ownership and safe-handling decisions before transfer.",
+     "kpis": [
+      "SUS04",
+      "COS07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-10-162",
+     "themeCode": "MAT-THM-AC-10",
+     "objectiveCode": "MAT-OBJ-AC-10-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Lifecycle lessons influence later investment",
+     "question": "How has an asset’s operating life changed the way the next investment is chosen?",
+     "guidance": "Follow one lesson about care, support, energy, safety or end of life into a later investment decision. Use the relevant costs and operating conditions rather than relying only on the purchase price.",
+     "evidenceExamples": "The lifecycle lesson and source; the later investment choice and reason.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Investment choices ignore what earlier assets cost or required to operate."
+      },
+      {
+       "level": 2,
+       "description": "Lifecycle lessons are discussed but do not reach investment decisions."
+      },
+      {
+       "level": 3,
+       "description": "A later investment decision considers a documented lesson from an asset’s life."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews relevant open lessons before each investment decision."
+      },
+      {
+       "level": 5,
+       "description": "A later asset showed a benefit from the changed choice."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A lesson from an asset’s life is recorded.",
+       "level": 2,
+       "action": "Record one lesson from an asset’s operating life"
+      },
+      {
+       "code": "P2",
+       "text": "A later investment decision considers the lesson.",
+       "level": 3,
+       "action": "Add the lesson to the next investment comparison"
+      },
+      {
+       "code": "P3",
+       "text": "The reason for the choice is visible.",
+       "level": 3,
+       "action": "Record the investment choice and its reason"
+      },
+      {
+       "code": "P4",
+       "text": "Relevant lessons are reviewed before each decision.",
+       "level": 4,
+       "action": "Review lifecycle lessons before the next investment"
+      },
+      {
+       "code": "P5",
+       "text": "A later asset showed a benefit from the changed choice.",
+       "level": 5,
+       "action": "Check the result of the later investment choice"
+      }
+     ],
+     "guide": {
+      "notes": "Follow one lesson about care, support, energy, safety or end of life into a later investment decision. Use the relevant costs and operating conditions rather than relying only on the purchase price.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "fin_budget",
+        "caption": "Budget"
+       },
+       {
+        "path": "doc_knowledge",
+        "caption": "Knowledge"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Budget",
+       "path": "fin_budget"
+      },
+      {
+       "label": "Knowledge",
+       "path": "doc_knowledge"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Decisions through the life of an asset"
+      },
+      {
+       "standard": "ISO-14001",
+       "clause": "8",
+       "note": "Care when an asset leaves use"
+      }
+     ],
+     "test": "Trace one lifecycle lesson into a later investment or practice decision. The lesson, relevant cost or risk and decision must be visible.",
+     "kpis": [
+      "COS06",
+      "GRO13"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-11-163",
+     "themeCode": "MAT-THM-AC-11",
+     "objectiveCode": "MAT-OBJ-AC-11-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Asset-care benefits are checked after the change",
+     "question": "How does the area check whether an asset-care improvement delivered its expected benefit?",
+     "guidance": "Compare the expected and actual effect after a suitable period. Include unwanted effects, such as more work on another shift, and label estimates clearly.",
+     "evidenceExamples": "The expected benefit and measurement plan; the actual result and any unwanted effect.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Benefits are claimed when an action is closed."
+      },
+      {
+       "level": 2,
+       "description": "A result is recorded once but is not compared with the expected benefit."
+      },
+      {
+       "level": 3,
+       "description": "The team compares expected and actual benefit and checks for unwanted effects."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews the benefit at agreed dates and follows gaps."
+      },
+      {
+       "level": 5,
+       "description": "Two later reviews show the benefit held without a hidden loss elsewhere."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One expected improvement benefit is recorded.",
+       "level": 2,
+       "action": "Record the expected benefit of one improvement"
+      },
+      {
+       "code": "P2",
+       "text": "Actual and expected results are compared.",
+       "level": 3,
+       "action": "Compare the actual result with the expected benefit"
+      },
+      {
+       "code": "P3",
+       "text": "Unwanted effects on other work or shifts are checked.",
+       "level": 3,
+       "action": "Ask affected shifts about unwanted effects"
+      },
+      {
+       "code": "P4",
+       "text": "The benefit is reviewed at agreed dates.",
+       "level": 4,
+       "action": "Schedule the benefit review"
+      },
+      {
+       "code": "P5",
+       "text": "Two later reviews show the benefit held without hidden loss.",
+       "level": 5,
+       "action": "Compare two later benefit reviews"
+      }
+     ],
+     "guide": {
+      "notes": "Compare the expected and actual effect after a suitable period. Include unwanted effects, such as more work on another shift, and label estimates clearly.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/actions",
+        "caption": "Improvement actions"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Improvement actions",
+       "path": "maturity/actions"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "9",
+       "note": "Learning from asset results"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "9",
+       "note": "Reviewing useful results"
+      }
+     ],
+     "test": "Trace one improvement to its expected and actual benefit and two later checks. Unwanted effects on other work must be considered.",
+     "kpis": [
+      "QUA09",
+      "COS05"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-11-164",
+     "themeCode": "MAT-THM-AC-11",
+     "objectiveCode": "MAT-OBJ-AC-11-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Asset-care value is shown over time",
+     "question": "How does the area show the value of its asset care over more than one review period?",
+     "guidance": "Choose a few measures that reflect service, failures and spending, and compare them consistently. Explain changes in operating hours or workload before claiming an improvement.",
+     "evidenceExamples": "The trend over at least three review periods; a note of changes in workload or use.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Asset-care value is described without comparable results."
+      },
+      {
+       "level": 2,
+       "description": "One good result is shown without a trend or operating context."
+      },
+      {
+       "level": 3,
+       "description": "The area compares service, failure and spending measures over three periods."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews the trend quarterly and follows unusual movements."
+      },
+      {
+       "level": 5,
+       "description": "The trend shows a sustained benefit and informed a later care decision."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One period of asset-care results is available.",
+       "level": 2,
+       "action": "Collect one period of asset-care results"
+      },
+      {
+       "code": "P2",
+       "text": "Service, failure and spending measures use a consistent basis.",
+       "level": 3,
+       "action": "Agree a consistent basis for service, failure and cost"
+      },
+      {
+       "code": "P3",
+       "text": "Three periods and changes in asset use are visible.",
+       "level": 3,
+       "action": "Compare three periods and note changes in use"
+      },
+      {
+       "code": "P4",
+       "text": "The trend and unusual movements are reviewed quarterly.",
+       "level": 4,
+       "action": "Review the asset-care trend every three months"
+      },
+      {
+       "code": "P5",
+       "text": "A sustained benefit informed a later decision.",
+       "level": 5,
+       "action": "Record a later decision informed by the trend"
+      }
+     ],
+     "guide": {
+      "notes": "Choose a few measures that reflect service, failures and spending, and compare them consistently. Explain changes in operating hours or workload before claiming an improvement.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_dashboard",
+        "caption": "Maintenance dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance dashboard",
+       "path": "mnt_dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "9",
+       "note": "Learning from asset results"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "9",
+       "note": "Reviewing useful results"
+      }
+     ],
+     "test": "Compare three review periods on the same basis. Service, failures, spending and changes in use must all be visible.",
+     "kpis": [
+      "EFF07",
+      "EFF11",
+      "COS06"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-11-165",
+     "themeCode": "MAT-THM-AC-11",
+     "objectiveCode": "MAT-OBJ-AC-11-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Comparable asset-care lessons are shared",
+     "question": "How do two teams or peers use comparable asset results to learn from each other?",
+     "guidance": "Choose a measure both teams or peers define in the same way. Compare differences in work, asset use and context before deciding which practice may transfer.",
+     "evidenceExamples": "The common measure and comparison; the receiving team or peer’s trial or decision.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Teams or peers compare scores without checking what they count."
+      },
+      {
+       "level": 2,
+       "description": "A result is shared but differences in asset use are ignored."
+      },
+      {
+       "level": 3,
+       "description": "Two teams or peers compare a common measure and explain relevant differences."
+      },
+      {
+       "level": 4,
+       "description": "The teams review agreed actions at a set date."
+      },
+      {
+       "level": 5,
+       "description": "One team or peer adapted a practice and demonstrated a useful result."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A measure used by two teams or peers is identified.",
+       "level": 2,
+       "action": "Choose one measure used by two teams or peers"
+      },
+      {
+       "code": "P2",
+       "text": "Both teams or peers use the same definition and period.",
+       "level": 3,
+       "action": "Agree the definition and period for comparison"
+      },
+      {
+       "code": "P3",
+       "text": "Relevant differences in assets or use are recorded.",
+       "level": 3,
+       "action": "Record differences that affect the comparison"
+      },
+      {
+       "code": "P4",
+       "text": "Agreed actions are reviewed at a set date.",
+       "level": 4,
+       "action": "Set a date to review comparison actions"
+      },
+      {
+       "code": "P5",
+       "text": "An adapted practice produced a useful result.",
+       "level": 5,
+       "action": "Record the result of an adapted practice"
+      }
+     ],
+     "guide": {
+      "notes": "Choose a measure both teams or peers define in the same way. Compare differences in work, asset use and context before deciding which practice may transfer.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/dashboard",
+        "caption": "Maturity dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maturity dashboard",
+       "path": "maturity/dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "9",
+       "note": "Learning from asset results"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "9",
+       "note": "Reviewing useful results"
+      }
+     ],
+     "test": "Compare one measure from two teams or peers. Definitions, period and relevant differences must match or be explained.",
+     "kpis": [
+      "EFF17",
+      "EFF07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-12-166",
+     "themeCode": "MAT-THM-AC-12",
+     "objectiveCode": "MAT-OBJ-AC-12-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Essential skills are not held by one person alone",
+     "question": "How does the area reduce dependence on one person for essential asset work?",
+     "guidance": "Compare the required skills with verified cover across working shifts and outside providers. Do not assume people can take over hazardous work until they are authorized and practically verified.",
+     "evidenceExamples": "The essential skill and cover plan; two verified cover arrangements or a provider agreement.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "One absent person leaves essential asset work without support."
+      },
+      {
+       "level": 2,
+       "description": "A backup is named but is not verified or reachable."
+      },
+      {
+       "level": 3,
+       "description": "Each essential skill has verified cover or an agreed provider with a response route."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews single-person dependencies every six months and follows gaps."
+      },
+      {
+       "level": 5,
+       "description": "A former single-person gap was closed and cover worked during a later absence."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A single-person skill dependency is identified.",
+       "level": 2,
+       "action": "List one essential skill held by one person"
+      },
+      {
+       "code": "P2",
+       "text": "Verified cover or an agreed provider is available.",
+       "level": 3,
+       "action": "Arrange verified cover for the essential skill"
+      },
+      {
+       "code": "P3",
+       "text": "The cover can be reached when needed.",
+       "level": 3,
+       "action": "Share the cover contact and response route"
+      },
+      {
+       "code": "P4",
+       "text": "Single-person dependencies are reviewed every six months.",
+       "level": 4,
+       "action": "Review essential skill dependencies every six months"
+      },
+      {
+       "code": "P5",
+       "text": "Cover worked during a later absence.",
+       "level": 5,
+       "action": "Record the result when the cover was needed"
+      }
+     ],
+     "guide": {
+      "notes": "Compare the required skills with verified cover across working shifts and outside providers. Do not assume people can take over hazardous work until they are authorized and practically verified.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_workforce",
+        "caption": "Maintenance workforce"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance workforce",
+       "path": "mnt_workforce"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "People and instructions for asset work"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "People prepared for safe work"
+      }
+     ],
+     "test": "Review three essential skills or all if fewer exist. Each must have verified cover or an agreed provider and a working contact.",
+     "kpis": [
+      "MOR05",
+      "MOR07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-12-167",
+     "themeCode": "MAT-THM-AC-12",
+     "objectiveCode": "MAT-OBJ-AC-12-02",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Lessons improve technical instructions",
+     "question": "How has experience from asset work changed a technical instruction used by the team?",
+     "guidance": "Choose a job finding, incident-free stop or worker suggestion and trace it to an instruction change. Ask another worker to explain the revised instruction at a safe place.",
+     "evidenceExamples": "The original lesson and changed instruction; a later safe observation or worker confirmation.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Technical instructions stay unchanged despite repeated problems."
+      },
+      {
+       "level": 2,
+       "description": "A lesson is recorded but the task instruction is not updated."
+      },
+      {
+       "level": 3,
+       "description": "A relevant lesson changes the current instruction and reaches affected workers."
+      },
+      {
+       "level": 4,
+       "description": "The owner samples the revised instruction in use at an agreed date."
+      },
+      {
+       "level": 5,
+       "description": "A later check shows the change removed the earlier confusion or delay."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A lesson from asset work has been recorded.",
+       "level": 2,
+       "action": "Record one lesson from asset work"
+      },
+      {
+       "code": "P2",
+       "text": "The current instruction is changed using the lesson.",
+       "level": 3,
+       "action": "Update the relevant instruction from the lesson"
+      },
+      {
+       "code": "P3",
+       "text": "Affected workers are told about the change.",
+       "level": 3,
+       "action": "Explain the instruction change to affected workers"
+      },
+      {
+       "code": "P4",
+       "text": "Use of the revision is sampled at an agreed date.",
+       "level": 4,
+       "action": "Schedule a check of the revised instruction"
+      },
+      {
+       "code": "P5",
+       "text": "A later check shows the earlier problem was removed.",
+       "level": 5,
+       "action": "Check whether the earlier problem returned"
+      }
+     ],
+     "guide": {
+      "notes": "Choose a job finding, incident-free stop or worker suggestion and trace it to an instruction change. Ask another worker to explain the revised instruction at a safe place.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_register",
+        "caption": "Document register"
+       },
+       {
+        "path": "doc_knowledge",
+        "caption": "Knowledge"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Document register",
+       "path": "doc_register"
+      },
+      {
+       "label": "Knowledge",
+       "path": "doc_knowledge"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "People and instructions for asset work"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "People prepared for safe work"
+      }
+     ],
+     "test": "Trace one work lesson to the revised instruction. Two affected workers must identify the change and a later check must be planned or recorded.",
+     "kpis": [
+      "GOV06",
+      "EFF17"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-12-168",
+     "themeCode": "MAT-THM-AC-12",
+     "objectiveCode": "MAT-OBJ-AC-12-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Practical asset knowledge is passed to new people",
+     "question": "How does the area pass essential asset knowledge to someone who did not learn it from the original specialist?",
+     "guidance": "Follow one essential task from a knowledgeable person to a learner. Use safe demonstration and supervised practice, and check the learner’s ability without exposing anyone to hazardous work.",
+     "evidenceExamples": "The learning plan and safe demonstration record; a later verification by a suitable observer.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Essential knowledge leaves when one specialist is absent."
+      },
+      {
+       "level": 2,
+       "description": "A document exists but no one has practiced the task."
+      },
+      {
+       "level": 3,
+       "description": "A learner receives safe coaching and supervised practice on an essential task."
+      },
+      {
+       "level": 4,
+       "description": "A suitable observer reviews progress at agreed dates and follows gaps."
+      },
+      {
+       "level": 5,
+       "description": "The learner later demonstrates the task safely and supports another person."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One essential task and a learner are identified.",
+       "level": 2,
+       "action": "Choose an essential task and a learner"
+      },
+      {
+       "code": "P2",
+       "text": "A knowledgeable person provides safe coaching.",
+       "level": 3,
+       "action": "Arrange safe coaching for the essential task"
+      },
+      {
+       "code": "P3",
+       "text": "The learner practices under suitable supervision.",
+       "level": 3,
+       "action": "Arrange supervised practice for the learner"
+      },
+      {
+       "code": "P4",
+       "text": "Progress is reviewed at agreed dates.",
+       "level": 4,
+       "action": "Set a date to review learning progress"
+      },
+      {
+       "code": "P5",
+       "text": "The learner demonstrates the task and supports another person.",
+       "level": 5,
+       "action": "Verify the learner’s safe demonstration"
+      }
+     ],
+     "guide": {
+      "notes": "Follow one essential task from a knowledgeable person to a learner. Use safe demonstration and supervised practice, and check the learner’s ability without exposing anyone to hazardous work.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_workforce",
+        "caption": "Maintenance workforce"
+       },
+       {
+        "path": "doc_knowledge",
+        "caption": "Knowledge"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance workforce",
+       "path": "mnt_workforce"
+      },
+      {
+       "label": "Knowledge",
+       "path": "doc_knowledge"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "People and instructions for asset work"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "People prepared for safe work"
+      }
+     ],
+     "test": "Trace one essential task from coaching through supervised practice to a later verification. The learner must be able to explain the safe limits.",
+     "kpis": [
+      "MOR05",
+      "MOR07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-12-178",
+     "themeCode": "MAT-THM-AC-12",
+     "objectiveCode": "MAT-OBJ-AC-12-01",
+     "stage": "SUSTAIN",
+     "critical": false,
+     "title": "Learning improves safe task performance",
+     "question": "How does the area know that skill development improved the way an asset task is performed?",
+     "guidance": "Compare a safely observed task before and after coaching with the learner and a suitable observer. Include quality and safety, not speed alone; never ask someone to perform hazardous work solely for the assessment.",
+     "evidenceExamples": "The before-and-after safe observation; the learner’s feedback and result.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Training is counted without checking the task outcome."
+      },
+      {
+       "level": 2,
+       "description": "A person attends training but the job is not observed later."
+      },
+      {
+       "level": 3,
+       "description": "The learner and observer compare safe task performance before and after coaching."
+      },
+      {
+       "level": 4,
+       "description": "The supervisor reviews later task performance at agreed dates and follows gaps."
+      },
+      {
+       "level": 5,
+       "description": "Two later observations show the task is performed safely and more consistently."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One task and learning need have been identified.",
+       "level": 2,
+       "action": "Select one task and learning need"
+      },
+      {
+       "code": "P2",
+       "text": "Safe performance is compared before and after coaching.",
+       "level": 3,
+       "action": "Compare safe task performance before and after coaching"
+      },
+      {
+       "code": "P3",
+       "text": "The learner’s feedback is included.",
+       "level": 3,
+       "action": "Ask the learner what helped or remained unclear"
+      },
+      {
+       "code": "P4",
+       "text": "Later performance is reviewed at agreed dates.",
+       "level": 4,
+       "action": "Schedule a later safe task observation"
+      },
+      {
+       "code": "P5",
+       "text": "Two later observations show safer, consistent performance.",
+       "level": 5,
+       "action": "Review two later safe task observations"
+      }
+     ],
+     "guide": {
+      "notes": "Compare a safely observed task before and after coaching with the learner and a suitable observer. Include quality and safety, not speed alone; never ask someone to perform hazardous work solely for the assessment.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_workforce",
+        "caption": "Maintenance workforce"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance workforce",
+       "path": "mnt_workforce"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "People and instructions for asset work"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "People prepared for safe work"
+      }
+     ],
+     "test": "Review one coaching case and two later safe observations. Both observations must meet the agreed safety and task-quality checks.",
+     "kpis": [
+      "MOR05",
+      "SAF07"
+     ]
     }
    ],
    "objectives": [
@@ -42239,7 +46953,8 @@
    "readyStages": [
     "ESTABLISH",
     "DEVELOP",
-    "EMBED"
+    "EMBED",
+    "SUSTAIN"
    ]
   },
   {

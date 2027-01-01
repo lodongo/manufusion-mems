@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {programForSection,scoredResults,maturityScore,nextMaturityDate,parseMaturityCatalog,validateMaturitySubmission,type MaturityResult} from './maturityCore';
 import {bypass,overrideActiveFor} from './testModeCore';
 import {canAt} from './access';
-import {archive,unpack,independent,maturityRoutes,previousCriterionAttachmentIds,previousResultsFor,mergeResults,nextRun,programFrom,freshProgramContent} from './maturity';
+import {archive,unpack,independent,maturityRoutes,previousCriterionAttachmentIds,previousResultsFor,mergeResults,nextRun,programFrom,freshProgramContent,openProgram} from './maturity';
 import {dateAfter} from '../src/shared/maturityPlan';
 import type {OrgContext} from './guards';
 import type {Doc} from './core';
@@ -103,6 +103,14 @@ test('refreshing an unstarted assessment uses current content without changing a
  assert.ok(programFrom({data:refreshed.data} as unknown as Doc).criteria.length>1);
  assert.equal(refreshed.data.scheduledDate,saved.data.scheduledDate);assert.equal(refreshed.data.target,saved.data.target);
  assert.equal(programFrom({data:saved.data} as unknown as Doc).criteria.length,1,'the original packed content remains unchanged');
+});
+test('an old Asset Care starter stage flag cannot unlock the rewritten program',()=>{
+ const current=catalog.programs.find(p=>p.code==='MAT-PRG-AC')!;
+ const section={data:{type:'MFG'}} as unknown as Doc,context={org:{data:{industry:'IND-C'}}} as unknown as OrgContext;
+ const view=openProgram(context,current,section,{stages:['EMBED']},null,[]);
+ assert.equal(view.stages.find(s=>s.code==='ESTABLISH')?.open,true);
+ assert.equal(view.stages.find(s=>s.code==='DEVELOP')?.open,false);
+ assert.equal(view.stages.find(s=>s.code==='EMBED')?.open,false);
 });
 test('the next date is the first planned one after the closed assessment',()=>{
  assert.equal(dateAfter('2026-01-31','monthly',''),'2026-01-31');assert.equal(dateAfter('2026-01-31','monthly','2026-01-31'),'2026-02-28');assert.equal(dateAfter('2026-01-31','quarterly','2026-12-30'),'2027-01-31');

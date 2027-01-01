@@ -45,6 +45,7 @@ export const metricText = (m: Metric, value: number | null) => (value === null ?
 /** Criteria that MEMS links by itself. A site coordinator can change the targets, choose another figure, or switch it off. */
 export const AUTOMATIC: Record<string, MetricKey> = {
     'MAT-CRI-5S-05-005': 'action_on_time', 'MAT-CRI-5S-08-013': 'action_overdue', 'MAT-CRI-AM-05-001': 'request_hours', 'MAT-CRI-AC-09-001': 'order_on_time',
+    'MAT-CRI-AC-05-172': 'breakdown_share', 'MAT-CRI-AC-05-173': 'pm_on_time',
     'MAT-CRI-5S-02-172': 'stock_accuracy', 'MAT-CRI-5S-02-177': 'production_on_time', 'MAT-CRI-5S-03-061': 'request_open', 'MAT-CRI-5S-03-184': 'pm_on_time', 'MAT-CRI-5S-03-185': 'breakdown_share', 'MAT-CRI-5S-03-187': 'fault_repeat',
     'MAT-CRI-5S-05-140': 'score_fall', 'MAT-CRI-5S-05-206': 'assessment_on_time', 'MAT-CRI-5S-05-208': 'action_days', 'MAT-CRI-5S-05-211': 'score_low', 'MAT-CRI-5S-07-115': 'people_active', 'MAT-CRI-5S-07-232': 'idea_answered', 'MAT-CRI-5S-07-235': 'people_active', 'MAT-CRI-5S-07-236': 'idea_used',
     'MAT-CRI-LDR-06-001': 'task_on_time', 'MAT-CRI-CI-05-001': 'action_on_time', 'MAT-CRI-OHS-04-001': 'incident_open', 'MAT-CRI-STW-07-001': 'order_overdue', 'MAT-CRI-TEA-03-001': 'task_hours',
