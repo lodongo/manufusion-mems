@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { addEvent, effectOf, podium, startOf, NO_EFFECT, type Event } from './maturityActivity.ts';
 import { suggestedLevel } from './maturityChecklist.ts';
 import { metBy, readinessOf } from './maturityStandards.ts';
 import { DEFAULT_GATE, readGate, stagesOf } from './maturityStages.ts';
 import { bindingFor, measuredLevel } from './maturityAssess.ts';
+import { sheetsFor } from './maturityExamples.ts';
 import { checkCatalog, mergeCatalog, parseMaturityCatalog } from '../../backend/maturityCore.ts';
 
 test('a stage opens only when the program and every theme are good enough, and stays open', () => {
@@ -23,6 +24,16 @@ test('unfinished stages and unanswered themes cannot pass the stage gate', () =>
     assert.equal(stagesOf(p, DEFAULT_GATE, [], (c) => levels[c] ?? null)[1].open, true);
     assert.equal(stagesOf({ ...p, readyStages: ['A'] }, DEFAULT_GATE, [], (c) => levels[c] ?? null)[1].open, false, 'the next stage has not been finished');
     assert.equal(stagesOf({ ...p, readyStages: ['A'] }, { ...DEFAULT_GATE, on: false }, [], (c) => levels[c] ?? null)[1].open, false, 'unfinished content stays closed even without score gating');
+});
+test('Sustainability fits every department and industry, and its pictures name their source', () => {
+    const now = parseMaturityCatalog(readFileSync(new URL('../../backend/maturityCatalog.json', import.meta.url), 'utf8')), p = now.programs.find((x) => x.code === 'MAT-PRG-SUS')!, sections = 'ABCDEFGHIJKLMNOPQRSTUV'.split('');
+    assert.equal(p.themes.length, 16); assert.ok(p.criteria.length > 250);
+    for (const t of now.workTypes!) for (const s of p.stages) assert.ok(p.criteria.filter((c) => c.stage === s.code && !c.industries && (!c.sectionTypes || c.sectionTypes.includes(t.code))).length >= 2, `${t.code} has too few criteria in ${s.code}`);
+    for (const s of sections) assert.ok(p.criteria.some((c) => c.industries?.some((i) => i.startsWith('IND-' + s))), 'nothing for industry ' + s);
+    for (const c of p.criteria) { assert.ok(c.guide!.sources!.length, c.code); for (const x of c.guide!.photos) { assert.ok(x.credit && x.license && x.source); assert.ok(existsSync(new URL('../../public/maturity/' + x.file, import.meta.url)), x.file); } }
+    const one = p.criteria.find((c) => c.guide!.photos.length)!, load = (photo: object) => () => parseMaturityCatalog({ ...now, programs: [{ ...p, criteria: [{ ...one, guide: { ...one.guide, photos: [{ file: 'sus/x.webp', caption: 'x', ...photo }] } }] }] });
+    assert.throws(load({ credit: 'Somebody' }), /together/); assert.throws(load({ credit: 'S', license: 'CC0', source: 'http://x.example' }), /https/);
+    const laws = sheetsFor('MAT-CRI-SUS-02-012').find((x) => x.id === 'laws')!; assert.match(laws.facts!, /must confirm/); assert.equal(new Set(laws.rows.map((r) => r[0])).size, 9);
 });
 test('Asset Care keeps its 85 percent and 65 percent minimum even when the general gate is relaxed', () => {
     const p = { code: 'MAT-PRG-AC', contentStatus: 'review', stages: [{ code: 'A', name: 'A' }, { code: 'B', name: 'B' }], themes: [{ code: 't1', name: 'One' }, { code: 't2', name: 'Two' }], criteria: [['a1', 't1', 'A'], ['a2', 't2', 'A'], ['b1', 't1', 'B']].map(([code, themeCode, stage]) => ({ code, themeCode, stage })) };

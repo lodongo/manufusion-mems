@@ -16,6 +16,8 @@ export interface StageView { code: string; name: string; open: boolean; total: n
 type Content = { code?: string; contentStatus?: string; readyStages?: string[]; stages: Array<{ code: string; name: string }>; themes: Array<{ code: string; name: string }>; criteria: Array<{ code: string; themeCode: string; stage: string; title?: string; critical?: boolean }> };
 /** Critical criteria with a level that is too low. One without a level is not a gap yet, because it may not apply. */
 export const gapsOf = (criteria: Array<{ code: string; title?: string; critical?: boolean }>, level: (code: string) => number | null) => criteria.filter((c) => c.critical && (level(c.code) ?? CRITICAL_LEVEL) < CRITICAL_LEVEL).map((c) => ({ code: c.code, title: c.title ?? c.code }));
+/** Programs that keep at least 85 percent overall and 65 in each theme, and where an earlier opened stage does not count. */
+export const STRICT: ReadonlySet<string> = new Set(['MAT-PRG-AC', 'MAT-PRG-SUS']);
 /** Every stage that has criteria here, with how far it is. `level` gives the level of a criterion, null when it has none or does not apply. */
 export function stagesOf(p: Content, gate: Gate, opened: string[], level: (code: string) => number | null): StageView[] {
     let before = true;
@@ -29,8 +31,8 @@ export function stagesOf(p: Content, gate: Gate, opened: string[], level: (code:
         // Existing starter programs without a ready-stage list retain their existing behavior.
         const ready = p.contentStatus !== 'starter' || p.readyStages === undefined || p.readyStages.includes(s.code);
         // Asset Care has a mandatory minimum gate, even if a site relaxes or disables its general gate.
-        const assetCare = p.code === 'MAT-PRG-AC', programTarget = assetCare ? Math.max(85, gate.program) : gate.program, themeTarget = assetCare ? Math.max(65, gate.theme) : gate.theme;
-        const open = ready && ((!assetCare && !gate.on) || before || opened.includes(s.code));
+        const strict = STRICT.has(p.code ?? ''), programTarget = strict ? Math.max(85, gate.program) : gate.program, themeTarget = strict ? Math.max(65, gate.theme) : gate.theme;
+        const open = ready && ((!strict && !gate.on) || before || opened.includes(s.code));
         // A stage in which nothing applies or nothing was scored opens nothing.
         before = open && all !== null && low !== undefined && all >= programTarget - 0.001 && low.share >= themeTarget - 0.001 && !gaps.length;
         return [{ code: s.code, name: s.name, open, total: mine.length, share: all === null ? null : Math.round(all), low: low ? Math.round(low.share) : null, lowTheme: low?.name ?? '', gaps }];

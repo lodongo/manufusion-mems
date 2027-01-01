@@ -23,7 +23,7 @@ You write the assessment content for Organization Maturity in MEMS, an app for f
 | 2 | Asset Care and Management | `MAT-PRG-AC` | 24 | Finished, 405 criteria. It covers the 40 subjects of the GFMAM landscape |
 | 3 | Autonomous Maintenance | `MAT-PRG-AM` | 23 | Finished. Its stages are the eight steps of the method, `STEP-0` to `STEP-7` |
 | 4 | Teamwork | `MAT-PRG-TEA` | 8 | Shared Purpose and Objectives, Roles and Responsibilities, Communication and Handover, Cross-Functional Coordination, Trust, Respect and Inclusion, Participation and Decision-Making, Feedback and Conflict Resolution, Joint Problem-Solving, Recognition and Learning |
-| 5 | Sustainability | `MAT-PRG-SUS` | 9 | Strategy and Governance, Energy and Resource Efficiency, Climate and Emissions, Water and Material Stewardship, Circularity and Lifecycle Thinking, Responsible Supply Chain, People and Community, Sustainable Investment and Resilience, Measurement, Reporting and Improvement |
+| 5 | Sustainability | `MAT-PRG-SUS` | 16 | Finished, 261 criteria over 16 themes, for all departments and industries |
 | 6 | Safety and Health | `MAT-PRG-OHS` | 10 | Leadership and Worker Participation, Responsibilities and Legal Duties, Hazard Identification and Risk Assessment, Operational and Critical Controls, Occupational Health and Ergonomics, Contractor and Site Transport Safety, Emergency Preparedness, Incident Reporting and Learning, Safety Skills and Awareness, Verification, Performance and Culture |
 | 7 | Quality | `MAT-PRG-QMS` | 10 | Quality Leadership and Objectives, Requirements and Specifications, Supplier and Incoming Quality, Process Control and Quality at Source, Inspection, Testing and Calibration, Nonconformity and Traceability, Food Safety and HACCP, Corrective Action and Problem-Solving, Skills and Quality Culture, Measurement, Auditing and Improvement |
 | 8 | Environment | `MAT-PRG-ENV` | 10 | Environmental Leadership and Obligations, Environmental Aspects and Impacts, Air Emissions, Water and Effluent, Waste Management, Materials and Pollution Prevention, Land and Biodiversity, Environmental Emergency Response, Monitoring and Reporting, Awareness and Improvement |
@@ -288,3 +288,8 @@ Never write to the database directly.
 7. End with a short list: objectives and criteria for each theme and stage, the critical ones, starter criteria that you left out, standards whose edition is not confirmed, clauses you were not sure of, the ten photos that would help most, and the examples to add.
 
 Assessments that are open keep their own copy. New content counts from the next assessment that has not started.
+
+
+### Pictures and sources
+
+A photo from outside needs `credit`, `license` and `source` together. Use public domain, CC0, CC BY or CC BY-SA only, and never a picture that says used with permission. `guide.sources` holds up to six free public pages with `title`, `publisher` and `url`, and everybody sees them. References to standards stay visible for MEMS only.
