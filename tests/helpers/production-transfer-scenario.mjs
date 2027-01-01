@@ -21,7 +21,7 @@ for (const [c, [name, statement]] of Object.entries(accounts)) seed(`${r}/fin_ac
 seed('module_workspaces/FIN/catalogs/gl_accounts', { status: 'active', version: 'f', loadedAt: 'f', sections: { items: 1 } });
 seed('module_workspaces/FIN/catalogs/gl_accounts/parts/items_0', { json: JSON.stringify(Object.keys(accounts).map((code) => ({ code, name: code, postingMode: 'posting', normalBalance: 'debit' }))) });
 seed(`${r}/fin_entities/LE01`, { status: 'active', functionalCurrency: 'KES' });
-seed(`${r}/fin_years/LE01_${fy}`, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'open' }] });
+seed(`${r}/fin_years/LE01_${fy}`, { leId: 'LE01', fy, label: 'FY' + fy, start: (Number(fy) - 1) + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: (Number(fy) - 1) + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'open' }] });
 const roles = { INVENTORY: '1100', IN_TRANSIT: '1150', WIP: '1200', STOCK_DIFF: '5200', PRODUCTION_VARIANCE: '5300' };
 seed(`${r}/fin_mapping/LE01`, { roles: { INVENTORY: '1100', STOCK_DIFF: '5200' }, version: 1 });
 const stock = (m, w, qty, value) => { seed(`${r}/material_journal/OPEN_${m}_${w}`, { materialId: m, warehouseId: w, materialNumber: m, type: 'OPENING', status: 'posted', reconciled: true, balancesDelta: { physicalStock: qty } }); seed(`${r}/fin_stock/${w}__${m}`, { leId: 'LE01', warehouseId: w, materialId: m, qtyM: qty * 10000, valueC: value * 100, glCode: '1100' }); };

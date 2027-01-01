@@ -23,7 +23,7 @@ seed(r + '/vendors/V1', vendor({ riskCode: 'HIGH', riskLabel: 'High risk' }));
 seed(r + '/vendors/V2', vendor({ legalName: 'Supplier Two', currencyCode: 'KES' }));
 seed('reference/currencies', { items: [{ code: 'USD', name: 'US dollar', unitsPerUsd: 1 }, { code: 'KES', name: 'Shilling', unitsPerUsd: 100 }] });
 seed(r + '/fin_entities/LE01', { status: 'active', functionalCurrency: 'KES' });
-seed(r + '/fin_years/LE01_' + fy, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'open' }] });
+seed(r + '/fin_years/LE01_' + fy, { leId: 'LE01', fy, label: 'FY' + fy, start: (Number(fy) - 1) + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: (Number(fy) - 1) + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'open' }] });
 const chart = { 1100: ['Inventory', 'BS'], 2150: ['GR/IR', 'BS'], 1410: ['Input VAT', 'BS'], 2100: ['Trade payables', 'BS'], 5190: ['Purchase variance', 'PL'], 1010: ['Bank', 'BS'], 2210: ['WHT payable', 'BS'], 6100: ['Repairs', 'PL'], 1450: ['Supplier advances', 'BS'], 7100: ['Exchange difference', 'PL'], 1020: ['Petty cash', 'BS'] };
 for (const [code, [name, statement]] of Object.entries(chart)) seed(r + '/fin_accounts/LE01__' + code, { leId: 'LE01', code, name, statement, status: 'active', postable: true });
 seed('module_workspaces/FIN/catalogs/gl_accounts', { status: 'active', version: 'f1', loadedAt: 'f', sections: { items: 1 } });
@@ -59,7 +59,7 @@ const verified = (a) => ({ postingVerified: true, posting: a.map((x) => ({ key: 
 seed(r + '/procurement_requirements/REQ1', { status: 'converted', title: 'Bearings', requesterUid: 'ASKER', requesterName: 'ASKER', lines: [{ no: 1, itemName: 'Bearing', quantity: 10, unit: 'EA' }], history: [{ at: fy + '-01-01T00:00:00Z', byName: 'ASKER', action: 'created' }] });
 seed(r + '/procurement_requisitions/PRQ1', { status: 'converted', requirementId: 'REQ1' });
 seed(r + '/procurement_orders/PO00000001-V1', {
-    number: 'PO00000001-V1', baseNumber: 'PO00000001', status: 'sent', sentAt: fy + '-01-02T00:00:00Z', approvedAt: fy + '-01-02T00:00:00Z', vendorId: 'V1', vendorName: 'Supplier One', currency: 'USD', total: 1000, grandTotal: 1310, poType: 'material', ownerUid: 'BUYER', createdBy: 'BUYER',
+    number: 'PO00000001-V1', baseNumber: 'PO00000001', status: 'sent', sentAt: (Number(fy) - 1) + '-12-01T00:00:00Z', approvedAt: (Number(fy) - 1) + '-12-01T00:00:00Z', vendorId: 'V1', vendorName: 'Supplier One', currency: 'USD', total: 1000, grandTotal: 1310, poType: 'material', ownerUid: 'BUYER', createdBy: 'BUYER',
     lines: [{ no: 10, type: 'material', costCenterId: 'WH01', itemCode: 'MAT1', itemName: 'Bearing', quantity: 10, netUnitPrice: 100, total: 1000, unit: 'EA', categoryCode: 'MEC', requisitionId: 'PRQ1', requirementId: 'REQ1' }],
     charges: [{ code: 'FREIGHT', amount: 100, requisitionId: 'PRQ1' }, { code: 'IMPORT_DUTY', amount: 50, requisitionId: 'PRQ1' }, { code: 'VAT', amount: 160, requisitionId: 'PRQ1' }], deliveries: [], history: [],
 });

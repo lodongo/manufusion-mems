@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, Camera, Check, CheckCheck, Flag, ListChecks, Lock, MessageSquarePlus, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Camera, Check, CheckCheck, Columns3, Flag, ListChecks, Lock, MessageSquarePlus, SlidersHorizontal, X } from 'lucide-react';
 import { Button } from '../admin/kit';
 import Sheet from '../components/Sheet';
 import { Segmented } from '../components/screen';
@@ -18,7 +18,7 @@ export interface FocusProps {
     prefs: Prefs; wide: boolean; name: string; at: number; total: number; done: number; state: ReactNode; levels: Row[]; choice: Choice; start: number | null; proposed: number | null; measured: number | null; cap: number | null;
     /** May this person set a level here? */ edits: boolean; complete: boolean; hint: string; code: string; panes: Pane[]; alerts: ReactNode; /** Stage, theme and criterion, always in view. */ where: ReactNode; head: ReactNode;
     onTap: (level: number) => void; onStep: (n: number) => void; onNext: () => void; /** Set when nothing is left to do. */ finish: { label: string; run: () => void } | null;
-    onPhoto?: (f: File) => void; onNote?: () => void; onList: () => void; onView: () => void; onClose: () => void;
+    onPhoto?: (f: File) => void; onNote?: () => void; onList: () => void; onView: () => void; /** Back to the board of stages. */ onBoard: () => void; onClose: () => void;
 }
 const CORNER = 40, REACH = 160, INNER = 90, ANGLES = [3, 24, 45, 66, 87], buzz = (n: number | number[]) => { try { navigator.vibrate?.(n); } catch { /* not on this phone */ } };
 const place = (radius: number, angle: number, size: number, left: boolean) => { const a = (angle * Math.PI) / 180, x = CORNER + radius * Math.cos(a) - size / 2, y = CORNER + radius * Math.sin(a) - size / 2; return { [left ? 'left' : 'right']: x, bottom: y, width: size, height: size } as React.CSSProperties; };
@@ -81,6 +81,7 @@ export default function MaturityFocus(p: FocusProps) {
             <button type='button' aria-label='Leave full screen' onClick={p.onClose} className='flex h-12 w-11 shrink-0 items-center justify-center text-soft'><X aria-hidden className='h-5 w-5' /></button>
             <button type='button' onClick={p.onList} className='min-h-12 min-w-0 flex-1 text-left leading-tight'><span className='block truncate text-sm font-semibold text-ink'>{p.name}</span><span className='flex items-center gap-1 text-xs text-muted'><ListChecks aria-hidden className='h-3.5 w-3.5 shrink-0' /><span className='truncate tabular-nums'>{p.at + 1} of {p.total} · {p.done} done · {percent}%</span></span></button>
             <span className='shrink-0 text-xs text-muted'>{p.state}</span>
+            <button type='button' aria-label='Board of stages' onClick={p.onBoard} className='flex h-12 w-11 shrink-0 items-center justify-center text-soft'><Columns3 aria-hidden className='h-5 w-5' /></button>
             <button type='button' aria-label='View options' onClick={p.onView} className='flex h-12 w-11 shrink-0 items-center justify-center text-soft'><SlidersHorizontal aria-hidden className='h-5 w-5' /></button>
             <span aria-hidden className='absolute inset-x-0 -bottom-px h-0.5 bg-line'><span className='block h-full transition-all duration-300' style={{ width: `${percent}%`, background: scoreFill(percent) }} /></span>
         </header>

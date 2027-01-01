@@ -151,12 +151,13 @@ export function SectionPage({ data, reload, section, site }: Props & { section: 
 
 // ----- A new assessment -----
 
-export function CreatePage({ data, reload, sectionId = '' }: Props & { sectionId?: string }) {
+export function CreatePage({ data, reload, place: wanted = '' }: Props & { /** A cost center, or a cost center and a program. */ place?: string }) {
+    const [sectionId = '', asked = ''] = wanted.split('~');
     const places = data.sites.filter((s) => s.canConfigure).flatMap((s) => s.sections.filter((x) => x.included));
     const free = (s?: Section) => Object.entries(s?.programs ?? {}).filter(([code, p]) => p.included && !p.createdRunId && data.programs.find((x) => x.code === code)?.enabled);
     const next = (s?: Section) => free(s).filter(([, p]) => !p.openRunId).sort((a, b) => String(a[1].nextDate).localeCompare(String(b[1].nextDate)))[0]?.[0] ?? '';
     const [section, setSection] = useState(() => (places.some((p) => p.id === sectionId) ? sectionId : places.length === 1 ? places[0].id : '')), place = places.find((p) => p.id === section);
-    const [code, setCode] = useState(() => next(place)), setup = place?.programs[code], [source, setSource] = useState<Source>('new'), [begin, setBegin] = useState(true), [checked, setChecked] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState('');
+    const [code, setCode] = useState(() => (free(place).some(([c]) => c === asked) ? asked : next(place))), setup = place?.programs[code], [source, setSource] = useState<Source>('new'), [begin, setBegin] = useState(true), [checked, setChecked] = useState(false), [busy, setBusy] = useState(false), [problem, setProblem] = useState('');
     const possible: Record<Source, string> = { new: '', last: setup?.latest ? '' : 'No archived assessment yet.', current: setup?.openRunId ? '' : 'No assessment is open now.', review: setup?.review ? '' : 'No reviewed assessment yet.' };
     const opens = String(setup?.opensOn ?? ''), early = opens > data.today && !data.testMode, canBegin = !!setup && !setup.openRunId && !early;
     useEffect(() => { if (possible[source]) setSource('new'); }, [section, code]);

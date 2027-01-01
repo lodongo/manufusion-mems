@@ -34,13 +34,13 @@ export default function OrganizationMaturity({ tab = 'dashboard', selected = '',
     const { data, error, loading, reload } = useLoad(() => post<Dashboard>('dashboard'), []);
     // Every change of a colleague shows by itself, at most every three seconds.
     const heard = useRef({ rev: '', timer: 0 }); useEffect(() => { if (tab === 'assessment') return; const h = heard.current, stop = livePulse(() => ({ id: 'main', rev: h.rev }), (r) => { if (r.rev === h.rev) return; const first = !h.rev; h.rev = r.rev; if (!first && !h.timer) h.timer = window.setTimeout(() => { h.timer = 0; reload(); }, 3000); }); return () => { stop(); window.clearTimeout(h.timer); h.timer = 0; }; }, [tab === 'assessment']);
-    if (tab === 'assessment' && selected) return <MaturityAssessment key={selected} id={selected} uid={uid} onBack={() => { reload(); go('assessments'); }} />;
+    if (tab === 'assessment' && selected) { const [runId, part = ''] = selected.split('~'); return <MaturityAssessment key={runId} id={runId} part={part} uid={uid} onBack={(place) => { reload(); go('assessments', place); }} />; }
     if (tab === 'consult' && selected) return <ConsultPage key={selected} id={selected} />;
     if (tab === 'assurance' && selected) return <AssurancePage key={selected} id={selected} />;
     if (loading && !data) return <Spinner />;
     if (error || !data) return <Alert tone='error'>{error || 'The maturity programs could not be loaded.'}</Alert>;
     const missing = (what: string) => <Alert tone='error'>{what} was not found or is outside your access.</Alert>, props = { data, reload };
-    if (tab === 'create') return <CreatePage key={selected} {...props} sectionId={selected} />;
+    if (tab === 'create') return <CreatePage key={selected} {...props} place={selected} />;
     if (tab === 'types') return data.me.coordinator ? <TypesPage key={data.settingsRevision} {...props} /> : missing('This page');
     if (tab === 'calendar_setup') { const site = data.sites.find((s) => s.id === selected); return selected && !site ? missing('This site') : <CalendarSetup key={selected + data.settingsRevision} {...props} site={site} />; }
     if (tab === 'documentation' && selected) return <ModuleArticle module='MAT' id={selected} base='organization_home/maturity/documentation' />;
