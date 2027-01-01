@@ -9,9 +9,9 @@ const { readAdvert, ADVERT_ICONS } = await import('../../src/shared/siteContent.
 const root = new URL('../../', import.meta.url), admin = (name, body, uid = 'm1') => siteContentSteps[name]({ uid, body, actor: { uid, email: uid + '@manufusion.com' }, meta: {} });
 
 test('the website texts are sound, name what the catalog holds, and point to pictures that exist', () => {
-    const catalog = JSON.parse(readFileSync(new URL('backend/maturityCatalog.json', root), 'utf8')), first = catalog.programs[0].criteria.filter((c) => c.stage === 'ESTABLISH'), text = JSON.stringify(SITE_ADVERTS);
+    const catalog = JSON.parse(readFileSync(new URL('backend/maturityCatalog.json', root), 'utf8')), first = catalog.programs[0].criteria, text = JSON.stringify(SITE_ADVERTS);
     for (const a of SITE_ADVERTS) { const r = readAdvert(a); assert.ok('advert' in r, `${a.code}: ${r.problem}`); assert.ok(ADVERT_ICONS.includes(a.icon)); for (const p of [a, ...a.points]) if (p.picture) assert.ok(existsSync(new URL('public/site/' + p.picture.file, root)), p.picture.file); }
-    assert.equal(new Set(SITE_ADVERTS.map((a) => a.code)).size, SITE_ADVERTS.length); assert.match(text, new RegExp(`holds ${first.length} criteria over eight themes`)); assert.doesNotMatch(text, /certified by|approved by ISO|guarantee|#1|world.?s best/i);
+    assert.equal(new Set(SITE_ADVERTS.map((a) => a.code)).size, SITE_ADVERTS.length); assert.match(text, new RegExp(`hold ${first.length} criteria over eight themes.*asks for ${first.filter((c) => c.stage === 'ESTABLISH').length},`)); assert.doesNotMatch(text, /certified by|approved by ISO|guarantee|#1|world.?s best/i);
     for (const bad of [{ line: '<b>x</b>' }, { line: 'https://x.y' }, { code: 'x' }, { picture: { file: '../secret.png', alt: 'x' } }]) assert.ok('problem' in readAdvert({ ...SITE_ADVERTS[0], ...bad }), JSON.stringify(bad));
 });
 test('GitHub fills the database once, an own text stays, and two people publish', async () => {
