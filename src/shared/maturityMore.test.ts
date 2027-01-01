@@ -5,7 +5,8 @@ import { addEvent, effectOf, podium, startOf, NO_EFFECT, type Event } from './ma
 import { suggestedLevel } from './maturityChecklist.ts';
 import { metBy, readinessOf } from './maturityStandards.ts';
 import { DEFAULT_GATE, readGate, stagesOf } from './maturityStages.ts';
-import { bindingFor, measuredLevel } from './maturityAssess.ts';
+import { AUTOMATIC, METRICS, bindingFor, measuredLevel } from './maturityAssess.ts';
+import { KPI_LINKS } from './kpiLinks.ts';
 import { sheetsFor } from './maturityExamples.ts';
 import { dangersOf, dangerTitle } from '../../backend/maturityDanger.ts';
 import { checkCatalog, mergeCatalog, parseMaturityCatalog, programForSection } from '../../backend/maturityCore.ts';
@@ -94,4 +95,11 @@ test('the catalog in GitHub is sound, and a file with new content goes in only w
     const five = now.programs[0], next = mergeCatalog(now, { ...now, standards: [], programs: [{ ...five, contentStatus: 'review', criteria: five.criteria.filter((c) => c.stage !== 'DEVELOP') }] }); assert.equal(next.programs.length, now.programs.length); assert.equal(next.standards!.length, now.standards!.length); assert.notEqual(next.version, now.version); assert.match(checkCatalog(next).errors.join(), /no criterion in stage Develop/);
     const twin = { ...five.criteria[0], code: 'NEW-1' }; assert.match(checkCatalog({ ...now, programs: [{ ...five, criteria: [...five.criteria, twin] }] }).errors.join(), /same title/);
     const bad = (change: object) => () => parseMaturityCatalog({ ...now, programs: [{ ...five, criteria: [{ ...five.criteria[0], ...change }] }] }); assert.throws(bad({ links: [{ label: 'x', path: 'https://evil.example' }] }), /MEMS page/); assert.throws(bad({ industries: ['X'] }), /MEMS codes/); assert.throws(bad({ guide: { photos: [{ file: '../x.png', caption: 'x' }] } }), /public\/maturity/);
+});
+
+test('every KPI of the library has one state, and every automatic link points to a criterion that exists', () => {
+    const library = [...readFileSync(new URL('../../backend/roleCatalog/library/kpis.txt', import.meta.url), 'utf8').matchAll(/^=([A-Z]{3}\d{2})\|/gm)].map((m) => m[1]), catalog = parseMaturityCatalog(readFileSync(new URL('../../backend/maturityCatalog.json', import.meta.url), 'utf8')), codes = new Set(catalog.programs.flatMap((p) => p.criteria.map((c) => c.code)));
+    assert.deepEqual(KPI_LINKS.map((l) => l.kpi).sort(), [...library].sort());
+    for (const l of KPI_LINKS) { assert.equal(l.state === 'linked', l.wave === 0, l.kpi); assert.equal(l.state === 'linked', !l.todo, l.kpi); if (l.metric) assert.ok(METRICS.some((m) => m.key === l.metric), l.kpi); }
+    assert.deepEqual(Object.keys(AUTOMATIC).filter((k) => !codes.has(k)), []);
 });

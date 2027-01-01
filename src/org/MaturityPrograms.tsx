@@ -1,3 +1,7 @@
+import { PREFS, type Prefs } from '../shared/maturityTeam';
+import Pillars, { type Pillar, type Stats } from './MaturityPillars';
+import ReadStage from './MaturityPreview';
+import { useWide } from './MaturityAssessment';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Download, MoreVertical, Pencil, Plus, Trash2, Upload } from 'lucide-react';
 import { Button, Spinner, useLoad } from '../admin/kit';
@@ -6,10 +10,11 @@ import Sheet from '../components/Sheet';
 import { Screen, Segmented, messageOf, useConfirm } from '../components/screen';
 import { Alert, Field, SearchField, SelectField, TextArea } from '../components/ui';
 import { downloadBlob } from '../lib/xlsx';
-import { SwitchRow, Badge, EmptyState, Tile, programMark, tint, Facts, FileButton, OpenRow, ScoreBar, Section as Panel, go, leave, post, typeName, words, type Dashboard, type Program, type Row } from './maturityUi';
+import { contentText, SwitchRow, Badge, EmptyState, Tile, programMark, tint, Facts, FileButton, OpenRow, ScoreBar, Section as Panel, go, leave, post, typeName, words, type Dashboard, type Program, type Row } from './maturityUi';
 
 // Programs. Everyone reads them; only the organization coordinator adds, adapts, adopts and removes them, for all sites.
 
+const READ: Prefs = { ...PREFS, view: 'single' };
 type Props = { data: Dashboard; reload: () => void };
 const ORIGIN = { master: '', adapted: 'Adapted', own: 'Own program' };
 
@@ -18,7 +23,7 @@ export function Programs({ data, reload }: Props) {
     const shown = data.programs.filter((p) => !q || `${p.name} ${p.code} ${p.themes.map((t) => t.name).join(' ')}`.toLowerCase().includes(q)).sort((a, b) => Number(b.enabled) - Number(a.enabled));
     return <>
         <div className='sticky top-0 z-10 flex gap-2 bg-page pb-1'><SearchField label='Search programs and themes' className='flex-1' value={query} onChange={(e) => setQuery(e.target.value)} />{data.me.coordinator && <Button className='h-12' onClick={() => setAdding(true)}><Plus aria-hidden className='h-4 w-4' />Add</Button>}</div>
-        {shown.length ? <ul className='grid gap-2 md:grid-cols-2 xl:grid-cols-3'>{shown.map((p) => <li key={p.code}><button type='button' onClick={() => go('programs', p.code)} className='flex h-full min-h-20 w-full flex-col gap-1.5 rounded-2xl border border-line bg-panel p-4 text-left hover:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand' style={p.enabled ? { background: `linear-gradient(120deg, ${tint(programMark(p.code)[0], 16)}, rgb(var(--c-panel)))`, borderColor: tint(programMark(p.code)[0], 40) } : undefined}><span className='flex w-full items-center gap-3'><Tile mark={programMark(p.code)} /><span className='min-w-0 flex-1 break-words text-sm font-semibold text-ink'>{p.name}</span><Badge tone={p.enabled ? 'brand' : 'muted'}>{p.enabled ? 'Enabled' : 'Off'}</Badge></span><span className='text-xs text-muted'>{[`${p.themes.length} themes`, `${p.criterionCount} ${p.criterionCount === 1 ? 'criterion' : 'criteria'}`, ORIGIN[p.origin ?? 'master']].filter(Boolean).join(' · ')}</span></button></li>)}</ul> : <EmptyState title='No program found'>Try another name or theme.</EmptyState>}
+        {shown.length ? <ul className='grid gap-2 md:grid-cols-2 xl:grid-cols-3'>{shown.map((p) => <li key={p.code}><button type='button' onClick={() => go('programs', p.code)} className='flex h-full min-h-20 w-full flex-col gap-1.5 rounded-2xl border border-line bg-panel p-4 text-left hover:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand' style={p.enabled ? { background: `linear-gradient(120deg, ${tint(programMark(p.code)[0], 16)}, rgb(var(--c-panel)))`, borderColor: tint(programMark(p.code)[0], 40) } : undefined}><span className='flex w-full items-center gap-3'><Tile mark={programMark(p.code)} /><span className='min-w-0 flex-1 break-words text-sm font-semibold text-ink'>{p.name}</span><Badge tone={p.enabled ? 'brand' : 'muted'}>{p.enabled ? 'Enabled' : 'Off'}</Badge></span><span className='text-xs text-muted'>{[contentText({ stages: p.stages.length, themes: p.themes.length, criteria: p.criterionCount, critical: 0 }), p.criticalCount ? `${p.criticalCount} critical` : '', ORIGIN[p.origin ?? 'master']].filter(Boolean).join(' · ')}</span></button></li>)}</ul> : <EmptyState title='No program found'>Try another name or theme.</EmptyState>}
         {adding && <AddSheet onClose={() => setAdding(false)} onSaved={(code) => { setAdding(false); reload(); go('programs', code); }} />}
     </>;
 }
@@ -51,21 +56,27 @@ function AddSheet({ onClose, onSaved }: { onClose: () => void; onSaved: (code: s
     </Sheet>;
 }
 
-export function ProgramPage({ data, reload, program }: Props & { program: Program }) {
-    const [problem, setProblem] = useState(''), [menu, setMenu] = useState(false), confirm = useConfirm(), lead = data.me.coordinator;
+const EMPTY = (total: number, critical: number): Stats => ({ total, done: 0, score: null, start: null, levels: [total, 0, 0, 0, 0, 0], proof: 0, critical, gaps: 0, raised: 0, lowered: 0, planned: 0, hoped: 0, waits: 0, ideas: 0, advice: 0, changes: 0, actions: 0, pending: 0, late: 0 });
+/** A program in the form of an assessment: the board of stages, then one criterion after the other, to scroll and read. */
+export function ProgramPage({ data, reload, program, stage, theme }: Props & { program: Program; /** What is open now, from the address. */ stage: string; theme: string }) {
+    const [problem, setProblem] = useState(''), [menu, setMenu] = useState(false), [at, setAt] = useState(stage), confirm = useConfirm(), lead = data.me.coordinator, wide = useWide(), [stepped] = useState({ on: false });
+    const { data: read, error, loading } = useLoad(() => post<{ list: Row[] }>('program/read', { programCode: program.code }), [program.code]), list = read?.list ?? [];
     const places = data.sites.flatMap((s) => s.sections.filter((x) => x.included && x.programs[program.code]?.included));
     const toggle = () => confirm.ask({ title: `${program.enabled ? 'Turn off' : 'Enable'} ${program.name}?`, message: program.enabled ? 'No new assessment can be created for it at any site. Open assessments and results stay.' : 'Every site of your organization can then use it.', confirmLabel: program.enabled ? 'Turn off' : 'Enable', tone: program.enabled ? 'danger' : 'primary' }, async () => { await post('adopt', { programCode: program.code, enabled: !program.enabled }); reload(); });
     const remove = () => confirm.ask(program.origin === 'own' ? { title: `Delete ${program.name}?`, message: 'It is removed for all sites. Past assessments keep their own copy.', confirmLabel: 'Delete', tone: 'danger', phrase: 'DELETE' } : { title: 'Go back to the MEMS version?', message: 'Your changes to this program are deleted. Past assessments keep their own copy.', confirmLabel: 'Restore', tone: 'danger' }, async () => { const own = program.origin === 'own'; await post('program/remove', { programCode: program.code }); if (own) go('programs'); reload(); });
     const save = async () => { setProblem(''); try { const r = await post<{ json: string }>('program/export', { programCode: program.code }); downloadBlob(new Blob([r.json], { type: 'application/json' }), program.code + '.json'); } catch (e) { setProblem(messageOf(e)); } };
     const item = (label: string, Icon: typeof Pencil, run: () => void) => <button type='button' className='flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-sm text-ink hover:bg-page' onClick={() => { setMenu(false); run(); }}><Icon aria-hidden className='h-4 w-4 text-brand' />{label}</button>;
-    return <Screen title={program.name} subtitle={program.code} onBack={() => go('programs')} actions={lead ? <><Button onClick={() => go('program_edit', program.code)}><Pencil aria-hidden className='h-4 w-4' />Edit</Button><Button variant='secondary' className='!px-3' aria-label='More' title='More' onClick={() => setMenu(true)}><MoreVertical aria-hidden className='h-5 w-5' /></Button></> : undefined}>
-        {problem && <Alert tone='error'>{problem}</Alert>}
-        <Panel title='About' mark={programMark(program.code)} right={<Badge tone={program.enabled ? 'brand' : 'muted'}>{program.enabled ? 'Enabled' : 'Off'}</Badge>}><Facts items={[['Content', [words(program.contentStatus), ORIGIN[program.origin ?? 'master']].filter(Boolean).join(', ')], ['Criteria', `${program.criterionCount}, ${program.sharedCount ?? program.criterionCount} shared`], ['Stages', program.stages.map((s) => s.name).join(' › ')], ['Cost centers', places.length]]} />{lead && !program.enabled && <Button onClick={toggle}>Enable for the organization</Button>}</Panel>
-        {places.length > 0 && <Panel title='Cost centers' note='Blue marks the target.'><div className='divide-y divide-line'>{places.map((s) => { const p = s.programs[program.code], id = p.openRunId || p.latest?.runId; return <ScoreBar key={s.id} label={`${s.name}, ${s.siteName}`} score={typeof p.latest?.score === 'number' ? p.latest.score : null} reference={Number(p.target) || null} onClick={id ? () => go('assessment', id) : undefined} />; })}</div></Panel>}
-        <Panel title={`Themes (${program.themes.length})`}><ol className='divide-y divide-line'>{program.themes.map((t, i) => <li key={t.code} className='flex gap-3 py-2.5 text-sm'><span className='w-6 shrink-0 text-right tabular-nums text-muted'>{i + 1}</span><span className='min-w-0 break-words'><span className='block font-medium text-ink'>{t.name}</span>{t.description && <span className='mt-0.5 block text-muted'>{t.description}</span>}</span></li>)}</ol></Panel>
-        {menu && <Sheet title={program.name} onClose={() => setMenu(false)}>{item(program.enabled ? 'Turn off' : 'Enable', Upload, toggle)}{item('Download', Download, () => void save())}{program.origin === 'adapted' && item('Go back to the MEMS version', Trash2, remove)}{program.origin === 'own' && item('Delete', Trash2, remove)}</Sheet>}
+    if (error || (loading && !read)) return <Screen title={program.name} onBack={() => go('programs')}>{error ? <Alert tone='error'>{error}</Alert> : <Spinner />}</Screen>;
+    const of = (g: string, t = '') => { const l = list.filter((x) => x.stage === g && (!t || x.themeCode === t)); return EMPTY(l.length, l.filter((x) => x.critical).length); };
+    const pillars: Pillar[] = program.stages.map((g) => ({ code: g.code, name: g.name, open: true, gate: null, s: of(g.code), themes: program.themes.flatMap((t) => { const s = of(g.code, t.code); return s.total ? [{ code: t.code, name: t.name, mine: false, s }] : []; }) }));
+    const open = (g: string, t: string) => { const to = `${program.code}~${g}~${t}`; if (stage) { window.location.replace(window.location.href.replace(/[^/]*$/, encodeURIComponent(to))); return; } stepped.on = true; go('programs', to); }, back = () => { if (stepped.on) { stepped.on = false; window.history.back(); } else go('programs', program.code); }, here = program.stages.findIndex((g) => g.code === stage);
+    if (here >= 0) return <ReadStage plain test={data.testMode && data.me.superAdmin} program={program.code} name={program.name} stage={{ code: stage, name: program.stages[here].name, at: here }} stages={pillars.map((p) => ({ code: p.code, name: p.name, done: 0, total: p.s.total, score: null, open: true }))} why='' themes={program.themes} objectives={[]} theme={theme} prefs={READ} wide={wide} onStage={(s) => { setAt(s.code); open(s.code, ''); }} onView={() => undefined} onBack={back} />;
+    const all = EMPTY(list.length, list.filter((x) => x.critical).length), used = new Set(list.map((x) => x.themeCode)).size, stages = pillars.filter((p) => p.s.total).length;
+    return <>
+        <Pillars plain={`${contentText({ stages, themes: used, criteria: all.total, critical: 0 })} · ${all.critical} critical`} title={program.name} sub='To read. Nothing here is assessed' pillars={pillars} at={at || program.stages[0]?.code || ''} onAt={setAt} all={all} target={null} status={<Badge tone={program.enabled ? 'brand' : 'muted'}>{program.enabled ? 'Enabled' : 'Off'}</Badge>} notes={problem ? <Alert tone='error'>{problem}</Alert> : null} word='' edits={false} closed={false} waits={false} action={lead && !program.enabled ? { label: 'Enable', run: toggle, busy: false, off: false } : null} onBack={() => go('programs')} onDetails={() => setMenu(true)} onTheme={open} />
+        {menu && <Sheet title={program.name} onClose={() => setMenu(false)}><Facts items={[['Content', [words(program.contentStatus), ORIGIN[program.origin ?? 'master']].filter(Boolean).join(', ')], ['Code', program.code], ['Criteria for every department', program.sharedCount ?? program.criterionCount], ['Cost centers that use it', places.length]]} /><p className='text-xs text-muted'>A cost center is only asked what fits its department, industry and equipment.</p>{lead && <div>{item('Edit', Pencil, () => go('program_edit', program.code))}{item(program.enabled ? 'Turn off' : 'Enable', Upload, toggle)}{item('Download', Download, () => void save())}{program.origin === 'adapted' && item('Go back to the MEMS version', Trash2, remove)}{program.origin === 'own' && item('Delete', Trash2, remove)}</div>}</Sheet>}
         {confirm.sheet}
-    </Screen>;
+    </>;
 }
 
 // ----- Editor -----

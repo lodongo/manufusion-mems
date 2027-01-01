@@ -9,6 +9,7 @@ import { Alert, Field, SelectField, TextArea } from '../components/ui';
 import { cellsOf, readInsight, roundOn, type Cell } from '../shared/maturityInsight';
 import { DEFAULT_KPI, FREQUENCY, MAX_CLOSES, MAX_OPENS, REQUEST_STATUS, addDays, dateAfter, datesBetween, frequencyIn, newCalendar, readCalendar, readKpi, targetAfter, type Calendar, type Frequency, type Kpi, type KpiSource } from '../shared/maturityPlan';
 import { REF_INK, scoreFill, scoreInk } from '../shared/score';
+import { Linkages } from './MaturityLinks';
 import { NOWHERE, TopLevers, WhatIsLinked } from './MaturityLevers';
 import { KpiTrack } from './MaturityDashboard';
 import { summaryOn } from '../shared/maturityInsight';
@@ -129,8 +130,8 @@ function FigureSheet({ row, site, sectionId, place, onClose, onDone }: { row: Ro
     </Sheet>;
 }
 export function KpiPage(props: Props) {
-    const [view, setViewNow] = useState<'top' | 'links' | 'kpi' | 'figures'>(() => { try { const v = sessionStorage.getItem('mat.kpis'); return v === 'links' || v === 'kpi' || v === 'figures' ? v : 'top'; } catch { return 'top'; } }), [where, setWhere] = useState(NOWHERE), setView = (v: typeof view) => { try { sessionStorage.setItem('mat.kpis', v); } catch { /* not kept */ } setViewNow(v); };
-    return <><Segmented label='KPIs' value={view} onChange={setView} options={[{ value: 'top', label: 'Top 20' }, { value: 'links', label: 'What is linked' }, { value: 'kpi', label: 'Targets' }, { value: 'figures', label: 'Measured figures' }]} />{view === 'top' ? <TopLevers data={props.data} where={where} onWhere={setWhere} /> : view === 'links' ? <WhatIsLinked data={props.data} where={where} onWhere={setWhere} /> : view === 'kpi' ? <Kpis {...props} /> : <FigureTargets {...props} />}</>;
+    const [view, setViewNow] = useState<'top' | 'modules' | 'links' | 'kpi' | 'figures'>(() => { try { const v = sessionStorage.getItem('mat.kpis'); return v === 'modules' || v === 'links' || v === 'kpi' || v === 'figures' ? v : 'top'; } catch { return 'top'; } }), [where, setWhere] = useState(NOWHERE), setView = (v: typeof view) => { try { sessionStorage.setItem('mat.kpis', v); } catch { /* not kept */ } setViewNow(v); };
+    return <><Segmented label='KPIs' value={view} onChange={setView} options={[{ value: 'top', label: 'Top 20' }, { value: 'modules', label: 'Links by module' }, { value: 'links', label: 'Criteria and figures' }, { value: 'kpi', label: 'Targets' }, { value: 'figures', label: 'Measured figures' }]} />{view === 'top' ? <TopLevers data={props.data} where={where} onWhere={setWhere} /> : view === 'modules' ? <Linkages /> : view === 'links' ? <WhatIsLinked data={props.data} where={where} onWhere={setWhere} /> : view === 'kpi' ? <Kpis {...props} /> : <FigureTargets {...props} />}</>;
 }
 function Kpis({ data, reload }: Props) {
     const [siteId, setSite] = useState(''), [sectionId, setSection] = useState(''), [open, setOpen] = useState(''), [notice, setNotice] = useState(''), site = data.sites.find((s) => s.id === siteId), section = site?.sections.find((s) => s.id === sectionId), x = useMemo(() => readInsight(data), [data]);
