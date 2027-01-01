@@ -7,6 +7,7 @@ import { metBy, readinessOf } from './maturityStandards.ts';
 import { DEFAULT_GATE, readGate, stagesOf } from './maturityStages.ts';
 import { bindingFor, measuredLevel } from './maturityAssess.ts';
 import { sheetsFor } from './maturityExamples.ts';
+import { dangersOf, dangerTitle } from '../../backend/maturityDanger.ts';
 import { checkCatalog, mergeCatalog, parseMaturityCatalog, programForSection } from '../../backend/maturityCore.ts';
 
 test('a stage opens only when the program and every theme are good enough, and stays open', () => {
@@ -43,6 +44,20 @@ test('Quality shows food safety only where there is food, and the brand owner te
     for (const t of now.workTypes!) for (const s of p.stages) assert.ok(p.criteria.some((c) => c.stage === s.code && !c.industries && (!c.sectionTypes || c.sectionTypes.includes(t.code))), `${t.code} has nothing in ${s.code}`);
     for (const c of p.criteria) for (const x of c.guide!.photos) assert.ok(x.source && existsSync(new URL('../../public/maturity/' + x.file, import.meta.url)), x.file);
     assert.match(now.standards!.find((x) => x.code === 'KORE')!.topic, /Not public/); assert.ok(sheetsFor('MAT-CRI-QMS-02-012').find((x) => x.id === 'foodlaw')!.facts);
+});
+test('Safety has something for each department and trade, and its pictures name their source', () => {
+    const now = parseMaturityCatalog(readFileSync(new URL('../../backend/maturityCatalog.json', import.meta.url), 'utf8')), p = now.programs.find((x) => x.code === 'MAT-PRG-OHS')!;
+    assert.equal(p.themes.length, 27); assert.ok(p.criteria.length > 500);
+    for (const t of now.workTypes!) for (const s of p.stages) assert.ok(p.criteria.filter((c) => c.stage === s.code && !c.industries && (!c.sectionTypes || c.sectionTypes.includes(t.code))).length >= 3, `${t.code} has too few criteria in ${s.code}`);
+    for (const s of 'ABCDEFGHIJKLMNOPQRSTUV') assert.ok(p.criteria.some((c) => c.industries?.some((i) => i.startsWith('IND-' + s))), 'nothing for industry ' + s);
+    for (const c of p.criteria) { assert.ok(c.guide!.sources!.length, c.code); for (const x of c.guide!.photos) assert.ok(x.license && x.source && existsSync(new URL('../../public/maturity/' + x.file, import.meta.url)), x.file); }
+    const office = programForSection(p, 'FIN', 'IND-L-001').criteria, site = programForSection(p, 'PRJ', 'IND-F-001', ['CON']).criteria; assert.ok(office.length < 100); assert.ok(site.length > 200); assert.ok(!site.some((c) => c.systems?.includes('CON')));
+    const laws = sheetsFor(p.criteria.find((c) => /^The safety laws/.test(c.title))!.code).find((x) => x.id === 'safelaw')!; assert.match(laws.facts!, /must confirm/); assert.ok(new Set(laws.rows.map((r) => r[0])).size >= 15);
+});
+test('only a vital point that somebody saw below level 3 is a danger to life', () => {
+    const criteria = [['a', true], ['b', true], ['c', true], ['d', false], ['e', true], ['f', true]].map(([code, critical]) => ({ code, critical, themeCode: 't', title: 'Point ' + code })), themes = [{ code: 't', name: 'Lockout' }], a = (criterionCode: string, score: number, more = {}) => ({ criterionCode, status: 'assessed', score, ...more });
+    const given = [a('a', 2), a('b', 1), a('c', 3), a('d', 1), a('e', 1, { ungiven: true }), a('f', 1, { ungiven: true, projection: 2 })], l = dangersOf({ code: 'MAT-PRG-OHS', themes, criteria } as never, given);
+    assert.deepEqual(l[0].points.map((x) => x.code), ['b', 'a', 'f']); assert.match(dangerTitle(l[0]), /^Danger to life: Lockout, 3 points/); assert.deepEqual(dangersOf({ code: 'MAT-PRG-QMS', themes, criteria } as never, given), []);
 });
 test('Asset Care keeps its 85 percent and 65 percent minimum even when the general gate is relaxed', () => {
     const p = { code: 'MAT-PRG-AC', contentStatus: 'review', stages: [{ code: 'A', name: 'A' }, { code: 'B', name: 'B' }], themes: [{ code: 't1', name: 'One' }, { code: 't2', name: 'Two' }], criteria: [['a1', 't1', 'A'], ['a2', 't2', 'A'], ['b1', 't1', 'B']].map(([code, themeCode, stage]) => ({ code, themeCode, stage })) };
