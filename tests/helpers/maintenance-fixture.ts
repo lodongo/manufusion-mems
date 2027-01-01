@@ -47,7 +47,9 @@ export async function deleteDoc(path: string) {
     documents.delete(path);
 }
 /** All-or-nothing batch with per-document preconditions (like the Firestore commit). */
-export async function commitChecked(writes: Array<{ path: string; data: Record<string, unknown>; precondition: { exists?: boolean; updateTime?: string } }>) {
+export async function commitChecked(writes: Array<{ path: string; data: Record<string, unknown>; precondition: { exists?: boolean; updateTime?: string } }>, most = 50) {
+    // The same limit as in core.ts, so that a large save fails here as well.
+    if (!writes.length || writes.length > Math.min(500, most)) throw new HttpError(400, 'Invalid atomic write batch.');
     for (const w of writes) {
         const d = documents.get(w.path);
         if ((w.precondition.exists !== undefined && w.precondition.exists !== !!d) || (w.precondition.updateTime && w.precondition.updateTime !== d?.updateTime)) return false;

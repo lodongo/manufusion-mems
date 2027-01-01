@@ -93,7 +93,8 @@ async function change(index: Doc | null, docs: Record<string, Doc | null>, next:
         ...touched.map((c) => ({ path: at(c), data: { roles: JSON.stringify(next[c]), levels: JSON.stringify(levels[c] ?? {}), count: next[c].length, updatedAt: now }, precondition: docs[c] ? { updateTime: docs[c]!.updateTime } : { exists: false } })),
         { path: INDEX, data: { version, release, updatedAt: now, updatedBy: who.uid, updatedByName: who.name }, precondition: index ? { updateTime: index.updateTime } : { exists: false } },
         { path: `${INDEX}/changes/${String(version).padStart(6, '0')}`, data: { ...what, code: what.code ?? '', before: (what.before ?? null) as Fields[string], after: (what.after ?? null) as Fields[string], version, at: now, by: who.uid, byName: who.name }, precondition: { exists: false } }, ...more,
-    ]);
+    // All categories belong together, and there are more than 50 of them.
+    ], 500);
     kept = null;
     if (!ok) throw new HttpError(409, 'Someone else changed the roles. Open them again.');
 }

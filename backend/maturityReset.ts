@@ -13,7 +13,8 @@ import { PROJECTED, settle, standing } from '../src/shared/maturityAssess';
 type Row = Record<string, any>;
 /** The state after a save. Without proof a level is a projection; the first proof turns a projection into a level, unless MEMS measured less. */
 export const afterProof = (asked: string, score: number | null, proven: boolean, before: boolean, cap?: number | null): string => (asked === PROJECTED && proven && !before && !(cap && (score ?? 0) > cap) ? 'assessed' : standing(asked, score, proven));
-const CHUNK = 100;
+/** Two writes for each criterion, and at most 50 writes at once. */
+const CHUNK = 20;
 /** What a person put on a criterion, to see whether there is anything to clear. */
 const state = (r: Row) => JSON.stringify([obj(r.self).status ?? '', obj(r.self).score ?? null, obj(r.plan).level ?? 0, r.pending?.state ?? '', strings(r.checks, 40), (r.notes ?? []).length, (r.attachments ?? []).map((a: Row) => a.id), (r.links ?? []).length]);
 
