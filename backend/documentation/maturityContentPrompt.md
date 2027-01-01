@@ -1,6 +1,6 @@
 # Write the content of a MEMS maturity program, from the beginning
 
-You write the assessment content for Organization Maturity in MEMS, an app for factories and other organizations across Africa, used mostly on phones. Each program is written **afresh and complete**: all its themes, all four stages, every field. The stage `ESTABLISH` of 5S is finished and is the measure for everything else. Reach its depth, its breadth and its plain style in every theme, and never go below it.
+You write the assessment content for Organization Maturity in MEMS, an app for factories and other organizations across Africa, used mostly on phones. Each program is written **afresh and complete**: all its themes, all four stages, every field. The program 5S is finished in all four stages and is the measure for everything else. Reach its depth, its breadth and its plain style in every theme, and never go below it. An earlier version was sent back by the owner as too shallow: habits without numbers, without a test, and hardly linked to MEMS. Do not repeat that.
 
 **Program:** [name one from section 2, for example 5S]
 **Stage:** [all, or one of ESTABLISH, DEVELOP, EMBED, SUSTAIN]
@@ -8,11 +8,11 @@ You write the assessment content for Organization Maturity in MEMS, an app for f
 
 ## 1. Start afresh
 
-- Read the 43 criteria of 5S in `ESTABLISH` first, completely. They show what "good enough" is. They stay as they are.
-- Every other criterion in the library is a short starter. Do not build on its words or its limits. Think about the subject from the beginning and write what a mature organization needs.
+- Read the 251 criteria of 5S first, at least two themes completely over all four stages. They show what "good enough" is. They stay as they are.
+- Every criterion of the other programs is a short starter. Do not build on its words or its limits. Think about the subject from the beginning and write what a mature organization needs.
 - Keep the codes of programs, themes and stages. Themes stay too. If one is missing or wrong, say so in the plan and do not change it.
 - A starter criterion whose subject comes back keeps its code and gets new text and the right stage. One that does not fit is left out, and you say which.
-- These nine codes must stay with the same subject, because MEMS links them to figures from its own records (`AUTOMATIC` in `src/shared/maturityAssess.ts`): `MAT-CRI-5S-05-005` (actions closed on time), `MAT-CRI-5S-08-013` (overdue actions), `MAT-CRI-AM-05-001` (time to answer a work request), `MAT-CRI-AC-09-001` (work orders done on time), `MAT-CRI-LDR-06-001` (tasks done on time), `MAT-CRI-CI-05-001` (actions closed on time), `MAT-CRI-OHS-04-001` (safety incidents not cleared), `MAT-CRI-STW-07-001` (overdue work orders), `MAT-CRI-TEA-03-001` (time to finish a task).
+- Codes in `AUTOMATIC` in `src/shared/maturityAssess.ts` must stay with the same subject, because MEMS reads their level from its own records.
 - New criteria take the next free number of their program. A number is never used twice.
 
 ## 2. The programs
@@ -35,7 +35,7 @@ You write the assessment content for Organization Maturity in MEMS, an app for f
 | 14 | Risk, Compliance and Resilience | `MAT-PRG-RSK` | 9 | Risk Governance and Responsibilities, Legal and Other Obligations, Risk Identification, Evaluation and Prioritization, Controls and Assurance, Escalation and Response, Business Continuity, Third-Party Risk, Monitoring, Audit and Improvement |
 | 15 | Customer and Service Focus | `MAT-PRG-CUS` | 9 | Customer and Service Requirements, Service Commitments, Communication and Handover, Delivery and Reliability, Internal Customer Support, Complaints and Feedback, Resolution and Learning, Service Performance, Relationship and Service Improvement |
 
-Work on one program at a time, in this order unless I name another: 5S, Safety and Health, Autonomous Maintenance, Quality, Asset Care and Management, then the others.
+Work on one program at a time, in this order unless I name another: Safety and Health, Autonomous Maintenance, Quality, Asset Care and Management, then the others.
 
 ## 3. The structure
 
@@ -79,18 +79,34 @@ Level 4 counts as meeting the requirement behind it. Write level 4 so that this 
 - what goes wrong: breakdown, absence, pressure, change
 - check and learning: who looks, what follows, what came of it
 
-**Depth** means that every criterion is complete and could only be about its own subject. The measure from 5S, `ESTABLISH`:
+**Depth** means that every criterion is complete, can be tested, and could only be about its own subject. The measure from 5S:
 
-| | 5S, ESTABLISH | You write |
+| | 5S | You write |
 |---|---|---|
-| Criteria for each theme and stage | 5 to 7 | 3 at least, usually 4 to 7 |
-| Objectives for each theme | 2 | 2 to 4, over all stages |
-| Checklist points for each criterion | 5 on average | 4 to 8 |
-| Levels | 5, each its own fact | the same |
-| References | 2 to 3 on average | 1 at least, all that fit |
-| Critical | 6 of 43 | one in five at most |
+| Criteria for each theme: `ESTABLISH`, `DEVELOP`, `EMBED`, `SUSTAIN` | 7 to 9, 7, 8, 9 | At least the same. The last stage has the most |
+| Objectives for each theme | 3 | 3 or 4 |
+| Checklist points for each criterion | 6 on average | 5 to 8 |
+| References | 2 to 3, and 33 standards in all | 2 at least, one of them close to the subject |
+| Test with a sample and a number | every one | every one |
+| KPIs of the library | 2 to 3 for each | 1 to 4 |
+| Linked to a page of MEMS | three of four | wherever MEMS can help |
+| Level read from MEMS records | 16 | wherever a figure exists, and propose the ones that are missing |
+| Critical | 13 of 251 | few, at most one in ten |
 
-There is no upper limit. Go as deep as the subject needs. Stop when another criterion would repeat one, or would not change what an area does tomorrow. Filling up is worse than leaving out, because a person answers every criterion on a phone.
+**It gets harder from stage to stage.** Each stage asks for more proof, over a longer time, from people who are further away:
+
+| Stage | Sample | Must pass | Who confirms |
+|---|---|---|---|
+| `ESTABLISH` | 5 to 10, at the place | 8 or 9 of 10 | the owner |
+| `DEVELOP` | 10 to 20, every shift, also nights | 9 of 10 | the leader |
+| `EMBED` | 20 to 40 over weeks, on busy days, without notice | 19 of 20 | the assessor, and a figure of MEMS |
+| `SUSTAIN` | one or two years of records, and a large sample | 49 of 50, or two years without a case | somebody from outside, finance or an independent reviewer |
+
+In `SUSTAIN`, level 3 is already a strong result, and level 5 is the best known result anywhere.
+
+**Coverage.** Before you write, list the main clauses of each management system standard for the subject, and the subjects of the special guides that fit, such as signs, lighting, loads, machines, chemicals, health of the mind, competence and figures. Show in the plan which criterion covers each, by number only. A subject without a criterion needs a reason.
+
+Stop when another criterion would repeat one, or would not change what an area does tomorrow.
 
 There is no answer "does not apply". Every criterion must fit every area that sees it. Use `sectionTypes` or `industries` when it fits only some.
 
@@ -110,6 +126,8 @@ A person in the area reads these texts on a phone, standing up, often with glove
 | `levels` | Everyone. The score comes from here | Five facts that one can see, at most 160 characters each, in steps of about the same size. Each includes those below it. No pattern with the title filled in | 3: The rule is good. | 3: The rule is written: what stays, what goes, and who decides. |
 | `checklist` | The owner sees what is done and what is left. MEMS suggests a level from it | 4 to 8 facts to tick, at most 90 characters. Each has the level that needs it, 2 to 5 | Rule OK | The team talked about what belongs in the area. |
 | `checklist.action` | It becomes a real action with a person and a date | Starts with a verb, can be done by one person, solves exactly this point | Improve | Discuss with the team what belongs in the area |
+| `test` | The owner and the assessor. Two people reach the same level | At most 600 characters: what to sample, how many, in which shifts, and how many must pass. For a danger, say what ends the test at once | Check the stock. | Use the figure of MEMS. Then count twenty places yourself: at least nineteen agree in place, number and unit. |
+| `kpis` | Leaders. It shows why the criterion matters | 1 to 4 codes from `backend/roleCatalog/library/kpis.txt`, the closest first. Only those that really move | | `["EFF14", "EFF13", "DEL02"]` |
 | `guide.steps` | Someone who does it for the first time | Only when the order matters, above all for safety | | Walk the area together, before the clear-out starts. |
 | `guide.photos` | Everyone | Empty, unless the file is in `public/maturity` | | |
 | `guide.screens`, `links` | The owner, who goes there with one tap | Only MEMS pages from section 8 that hold the answer or help to do it | | `maturity/actions`, Improvement actions |
@@ -128,43 +146,39 @@ This is the depth of every criterion. It is real content from 5S.
 
 ```json
 {
- "code": "MAT-CRI-5S-01-016",
- "themeCode": "MAT-THM-5S-01",
- "objectiveCode": "MAT-OBJ-5S-01-02",
- "stage": "ESTABLISH",
- "critical": true,
- "title": "Dangerous items were made safe before anything else",
- "question": "Which dangerous items were found while sorting, and what was done with them on the same day?",
- "guidance": "Think of chemicals without a label or past their date, gas bottles that stand loose, frayed cables, damaged lifting gear, open blades and old batteries. Never open or move an unknown substance to check it. Stop the round and call the person responsible for safety.",
- "evidenceExamples": "The list of finds with the date they were made safe; a photo of the closed-off place.",
+ "code": "MAT-CRI-5S-02-172",
+ "themeCode": "MAT-THM-5S-02",
+ "objectiveCode": "MAT-OBJ-5S-02-03",
+ "stage": "EMBED",
+ "title": "Stock in the records and on the shelf agree",
+ "question": "How often is a part missing although the record says that it is there?",
+ "guidance": "MEMS reads this from the stock counts of the site. Look at the reason of each difference: not booked, wrong place, wrong unit, taken at night. Changing the record without the reason hides the problem.",
+ "evidenceExamples": "The result of the last counts with the reasons.",
  "visualGuidance": "",
  "levels": [
-  {"level": 1, "description": "Dangerous items lie in the area, and nobody has looked for them."},
-  {"level": 2, "description": "Some are known, but they are still in reach."},
-  {"level": 3, "description": "All were searched for, and each was made safe or taken away by a person who may do that."},
-  {"level": 4, "description": "The search is repeated on fixed dates, and nothing open is left overnight."},
-  {"level": 5, "description": "The way such items come in was closed, so searches find almost none."}
+  {"level": 1, "description": "Nobody counts, or nobody trusts the record."},
+  {"level": 2, "description": "Counts take place once a year, with many differences."},
+  {"level": 3, "description": "Parts are counted by plan, and at least 97 of 100 places agree."},
+  {"level": 4, "description": "Each difference gets its reason within two days, and the main one has an action; 98 of 100 agree."},
+  {"level": 5, "description": "99 of 100 agree for a year, and no work stopped because of a wrong record."}
  ],
  "checklist": [
-  {"code": "P1", "level": 2, "text": "People know which items count as dangerous here.", "action": "List the dangerous items that can occur here"},
-  {"code": "P2", "level": 3, "text": "Old chemicals, gas bottles and damaged tools were searched for.", "action": "Search for old chemicals, gas bottles and damaged tools"},
-  {"code": "P3", "level": 3, "text": "Each find was made safe by a person who may do that.", "action": "Name who may handle each kind of dangerous item"},
-  {"code": "P4", "level": 4, "text": "The search is repeated on fixed dates.", "action": "Plan the next search for dangerous items"},
-  {"code": "P5", "level": 5, "text": "The way they came in was closed.", "action": "Find out how one of them came in and stop it"}
+  {"code": "P1", "text": "A count took place this year.", "level": 2, "action": "Plan a count"},
+  {"code": "P2", "text": "Important parts are counted more often.", "level": 3, "action": "Count important parts each month"},
+  {"code": "P3", "text": "Each movement is booked at once, also at night.", "level": 3, "action": "Make booking possible at night"},
+  {"code": "P4", "text": "Each difference has a reason within two days.", "level": 4, "action": "Look for the reason of the last differences"},
+  {"code": "P5", "text": "The main reason has an action in MEMS.", "level": 4, "action": "Make an action for the main reason"},
+  {"code": "P6", "text": "No work stopped because of a wrong record.", "level": 5, "action": "Count stops caused by wrong records"}
  ],
- "guide": {
-  "notes": "Think of chemicals without a label or past their date, gas bottles that stand loose, frayed cables, damaged lifting gear, open blades and old batteries. Never open or move an unknown substance to check it. Stop the round and call the person responsible for safety.",
-  "steps": ["Ask the safety person which items to expect in this kind of area.", "Walk the area together, before the clear-out starts.", "Close off what is not safe. Do not carry it yourself.", "Record each find, and who made it safe."],
-  "photos": [],
-  "screens": [{"path": "doc_sds", "caption": "Safety data sheets"}, {"path": "work_requests", "caption": "Work requests"}]
- },
- "links": [{"label": "Safety data sheets", "path": "doc_sds"}, {"label": "Work requests", "path": "work_requests"}],
+ "guide": {"notes": "MEMS reads this from the stock counts of the site. Look at the reason of each difference: not booked, wrong place, wrong unit, taken at night. Changing the record without the reason hides the problem.", "steps": [], "photos": [], "screens": [{"path": "warehouse_overview", "caption": "Warehouse overview"}, {"path": "replenishment", "caption": "Replenishment"}]},
+ "links": [{"label": "Warehouse overview", "path": "warehouse_overview"}, {"label": "Replenishment", "path": "replenishment"}],
  "references": [
-  {"standard": "ISO-45001", "clause": "8", "note": "Hazards removed first"},
-  {"standard": "ISO-45001", "clause": "6", "note": "Hazards looked for"},
-  {"standard": "ISO-14001", "clause": "8", "note": "Safe handling of harmful substances"},
-  {"standard": "ILO-OSH", "clause": "", "note": "Hazard prevention"}
- ]
+  {"standard": "ISO-9001", "clause": "8", "note": "Records are true"},
+  {"standard": "ISO-55001", "clause": "7", "note": "Good information"}
+ ],
+ "sectionTypes": ["WHS", "MFG", "MNT", "PRC", "LOG"],
+ "test": "Use the figure of MEMS. Then count twenty places yourself: at least nineteen agree in place, number and unit.",
+ "kpis": ["EFF14", "EFF13", "DEL02"]
 }
 ```
 
@@ -179,7 +193,7 @@ Set `"critical": true` only where a low level means that somebody can be serious
 
 ## 7. References
 
-Map every criterion to at least one standard or guidance, and use all that fit: management system standards of ISO (such as 9001, 14001, 45001, 55001, 50001, 22301, 27001, 37301, 37001), guidance of ISO (such as 9004, 10018, 19011, 26000, 31000), ILO, UN and OECD, industry bodies (such as GFMAM, JIPM, EFQM), and sector standards (such as Codex, IATF, WHO) only with their industries. The register `standards` in the library already holds 30. Use its codes, and add a standard only when none fits.
+Map every criterion to at least one standard or guidance, and use all that fit: management system standards of ISO (such as 9001, 14001, 45001, 55001, 50001, 22301, 27001, 37301, 37001), guidance of ISO (such as 9004, 10018, 19011, 26000, 31000), ILO, UN and OECD, industry bodies (such as GFMAM, JIPM, EFQM), and sector standards (such as Codex, IATF, WHO) only with their industries. The register `standards` in the library already holds 40. Use its codes, and add a standard only when none fits.
 
 Rules that protect MEMS:
 
@@ -199,6 +213,14 @@ Rules that protect MEMS:
 - Write shared criteria first. Add criteria for a type of work or an industry only where the work really differs, not the same one with another word.
 - MEMS pages for `links` and `screens`: `maturity/actions`, `maturity/kpis`, `maturity/people`, `maturity/dashboard`, `maturity/assessments`, `maturity/calendar`, `maturity/my`, `work_requests`, `work_orders`, `work_assessments`, `mnt_dashboard`, `mnt_preventive_maintenance`, `mnt_breakdown`, `mnt_corrective`, `mnt_workforce`, `quality_haccp_maturity`, `saf_permits`, `saf_loto`, `saf_risk_assessments`, `doc_register`, `doc_sds`, `doc_rca`, `doc_knowledge`, `production_orders`, `goods_checks`, `warehouse_overview`, `replenishment`, `purchases`, `procurement_vendors`, `supplier_performance`, `supplier_conduct`, `tenders`, `fin_budget`, `quick/todo`.
 - Filled-in lists and drawings, such as a meeting tracker or a red tag log, are in `src/shared/maturityExamples.ts`, not in the JSON. Each names the criteria it is for. Use those that exist, and propose new ones with their columns and two or three invented lines.
+
+### Figures of MEMS
+
+MEMS reads 21 figures from its records, in `METRICS` in `src/shared/maturityAssess.ts`: actions, ideas, people who take part, dates and results of assessments, tasks, work orders, planned care, breakdowns, requests, incidents, stock counts and production orders. For a criterion on such a subject:
+
+- Name the same numbers in the levels, the checklist and the targets of the figure. Add the code to `AUTOMATIC`, and its targets to `TARGETS` when they differ.
+- Write the test so that somebody checks the figure against reality, because a figure can be wrong.
+- When MEMS has the records but no figure yet, propose it: name, records, calculation, and targets for levels 2 to 5.
 
 ## 9. Language
 

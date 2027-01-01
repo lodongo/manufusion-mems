@@ -57,6 +57,9 @@ async function githubCatalog(){
 }
 const asJson=(c:MaturityCatalog)=>JSON.stringify(c,null,1)+'\n';
 export const industryCodes=()=>new Set([...INDUSTRY_CATEGORIES,...INDUSTRY_SUBCATEGORIES].map(i=>i.code));
+/** Names of the KPIs in the library, by code. */
+export const KPI_NAMES:ReadonlyMap<string,string>=new Map([...readFileSync(new URL('./roleCatalog/library/kpis.txt',import.meta.url),'utf8').matchAll(/^=([A-Z]{3}\d{2})\|(.+)$/gm)].map(m=>[m[1],m[2].trim()]));
+export const kpiNames=(criteria:Array<{kpis?:string[]}>)=>Object.fromEntries([...new Set(criteria.flatMap(x=>x.kpis??[]))].map(k=>[k,KPI_NAMES.get(k)??k]));
 const promptText=()=>readFileSync(new URL('./documentation/maturityContentPrompt.md',import.meta.url),'utf8');
 export const maturityMasterRoutes={
  'POST /api/admin/maturity/status':[staff('admin.maturity.status','read',async()=>{const d=await getDoc(CURRENT);return {loaded:!!d,...(d?.data??{})};})],
@@ -64,11 +67,11 @@ export const maturityMasterRoutes={
  'POST /api/admin/maturity/export':[staff('admin.maturity.export','read',async()=>{const x=await publishedMaturityCatalog();return {json:asJson(x.catalog),revision:x.revision};})],
  // What MEMS sees and organizations do not: every criterion with its references, the standards, and what is still missing.
  'POST /api/admin/maturity/content':[staff('admin.maturity.content','read',async c=>{
-  const {catalog,revision}=await publishedMaturityCatalog(),check=checkCatalog(catalog,industryCodes()),names=new Map((catalog.standards??[]).map(s=>[s.code,s.name]));
+  const {catalog,revision}=await publishedMaturityCatalog(),check=checkCatalog(catalog,industryCodes(),KPI_NAMES),names=new Map((catalog.standards??[]).map(s=>[s.code,s.name]));
   await audit([{category:'admin',action:'maturity.content.read',actor:c.actor,meta:c.meta,details:catalog.version}]);
   return {revision,version:catalog.version,standards:(catalog.standards??[]).map(s=>({...s,criteria:catalog.programs.reduce((n,p)=>n+p.criteria.filter(x=>x.references.some(r=>r.standard===s.code)).length,0)})),workTypes:catalog.workTypes??[],check:{errors:check.errors.slice(0,300),notes:check.notes.slice(0,300),errorCount:check.errors.length,noteCount:check.notes.length},
    programs:catalog.programs.map(p=>({code:p.code,name:p.name,contentStatus:p.contentStatus,themes:p.themes.length,objectives:p.objectives?.length??0,criteria:p.criteria.length})),
-   criteria:catalog.programs.flatMap(p=>p.criteria.map(x=>({code:x.code,program:p.name,theme:p.themes.find(t=>t.code===x.themeCode)?.name??'',objective:p.objectives?.find(o=>o.code===x.objectiveCode)?.title??'',stage:p.stages.find(s=>s.code===x.stage)?.name??'',title:x.title,question:x.question,levels:x.levels,checklist:x.checklist??[],guide:x.guide??null,links:x.links??[],workTypes:x.sectionTypes??[],industries:x.industries??[],references:x.references.map(r=>({...r,name:names.get(r.standard)??r.standard}))})))};
+   criteria:catalog.programs.flatMap(p=>p.criteria.map(x=>({code:x.code,program:p.name,theme:p.themes.find(t=>t.code===x.themeCode)?.name??'',objective:p.objectives?.find(o=>o.code===x.objectiveCode)?.title??'',stage:p.stages.find(s=>s.code===x.stage)?.name??'',title:x.title,question:x.question,levels:x.levels,checklist:x.checklist??[],test:x.test??'',kpis:(x.kpis??[]).map(k=>`${k} ${KPI_NAMES.get(k)??''}`.trim()),guide:x.guide??null,links:x.links??[],workTypes:x.sectionTypes??[],industries:x.industries??[],references:x.references.map(r=>({...r,name:names.get(r.standard)??r.standard}))})))};
  })],
  'POST /api/admin/maturity/prompt':[staff('admin.maturity.prompt','read',async()=>({text:promptText()}))],
  'POST /api/admin/maturity/sync':[staff('admin.maturity.sync','write',async c=>{const src=await githubCatalog(),result=await publishMaturityCatalog(src.catalog,'GitHub develop · '+src.sha,c.uid);await audit([{category:'admin',action:'maturity.catalog.sync',actor:c.actor,meta:c.meta,details:result.version+' · '+src.sha}]);return result;})],
@@ -79,7 +82,7 @@ export const maturityMasterRoutes={
   if(str(c.body.revision)!==current.revision)throw new HttpError(409,'The catalog changed. Download the current master and try again.');
   // Standards and types of work in the file are added to the master, or replace those with the same code.
   const next=replace?incoming:mergeCatalog(current.catalog,incoming);
-  const {errors}=checkCatalog(next,industryCodes());if(errors.length)throw new HttpError(400,`${errors.length} points to correct first. ${errors.slice(0,8).join(' ')}`);
+  const {errors}=checkCatalog(next,industryCodes(),KPI_NAMES);if(errors.length)throw new HttpError(400,`${errors.length} points to correct first. ${errors.slice(0,8).join(' ')}`);
   const old=await githubCatalog();if(digest(JSON.stringify(old.catalog))!==current.revision)throw new HttpError(409,'GitHub and the database differ. Sync from GitHub before uploading.');
   const written=await github<{content?:{sha?:string}}>(`/contents/${PATH}`,'PUT',{message:'Update organization maturity master catalog',branch:'develop',sha:old.sha,content:Buffer.from(asJson(next)).toString('base64')});
   try{const result=await publishMaturityCatalog(next,'GitHub develop · '+str(written.content?.sha),c.uid);await audit([{category:'admin',action:'maturity.catalog.upload',actor:c.actor,meta:c.meta,details:next.version}]);return result;}

@@ -14,9 +14,9 @@ export const moodOf = (c: Choice, level: number): Mood => (c.score !== null && l
 
 // ----- Figures measured by MEMS -----
 
-export type MetricKey = 'action_on_time' | 'action_overdue' | 'task_on_time' | 'task_hours' | 'order_on_time' | 'order_overdue' | 'request_hours' | 'incident_open';
-export interface Metric { key: MetricKey; name: string; what: string; unit: '%' | 'hours' | ''; better: 'above' | 'below'; levels: [number, number, number, number]; module: string; link: string }
-/** Each one is read from the records of the last 90 days. The levels are the usual targets for levels 2 to 5. */
+export type MetricKey = 'action_on_time' | 'action_overdue' | 'task_on_time' | 'task_hours' | 'order_on_time' | 'order_overdue' | 'request_hours' | 'incident_open' | 'pm_on_time' | 'breakdown_share' | 'fault_repeat' | 'request_open' | 'action_days' | 'idea_answered' | 'idea_used' | 'people_active' | 'assessment_on_time' | 'score_low' | 'score_fall' | 'stock_accuracy' | 'production_on_time';
+export interface Metric { key: MetricKey; name: string; what: string; unit: '%' | 'hours' | 'days' | ''; better: 'above' | 'below'; levels: [number, number, number, number]; module: string; link: string }
+/** Each one is read from the records of the last 90 days, results and dates of assessments from the last 12 months. The levels are the usual targets for levels 2 to 5. */
 export const METRICS: Metric[] = [
     { key: 'action_on_time', name: 'Improvement actions closed on time', what: 'Verified by their due date, out of all that were due.', unit: '%', better: 'above', levels: [60, 75, 85, 95], module: 'Organization Maturity', link: 'maturity/actions' },
     { key: 'action_overdue', name: 'Overdue improvement actions', what: 'Open and past their due date now.', unit: '', better: 'below', levels: [6, 3, 1, 0], module: 'Organization Maturity', link: 'maturity/actions' },
@@ -26,13 +26,33 @@ export const METRICS: Metric[] = [
     { key: 'order_overdue', name: 'Overdue work orders', what: 'Share of the open orders that are past the planned end.', unit: '%', better: 'below', levels: [40, 25, 10, 5], module: 'Maintenance', link: 'work_requests' },
     { key: 'request_hours', name: 'Response to work requests', what: 'Hours from a work request to its confirmation.', unit: 'hours', better: 'below', levels: [72, 48, 24, 8], module: 'Maintenance', link: 'work_requests' },
     { key: 'incident_open', name: 'Safety incidents not cleared', what: 'Recorded on work orders and still open.', unit: '', better: 'below', levels: [5, 3, 1, 0], module: 'Safety', link: 'work_requests' },
+    { key: 'pm_on_time', name: 'Planned care done on time', what: 'Preventive, predictive, routine and statutory work orders closed by the planned end, out of all that were closed.', unit: '%', better: 'above', levels: [60, 75, 90, 97], module: 'Maintenance', link: 'mnt_preventive_maintenance' },
+    { key: 'breakdown_share', name: 'Share of sudden work', what: 'Breakdown and emergency orders, out of all work orders made.', unit: '%', better: 'below', levels: [40, 25, 15, 5], module: 'Maintenance', link: 'mnt_breakdown' },
+    { key: 'fault_repeat', name: 'Machines that broke down again', what: 'Machines with two or more breakdowns.', unit: '', better: 'below', levels: [5, 3, 1, 0], module: 'Maintenance', link: 'mnt_breakdown' },
+    { key: 'request_open', name: 'Work requests without an answer', what: 'Older than seven days and not confirmed yet.', unit: '', better: 'below', levels: [8, 4, 1, 0], module: 'Maintenance', link: 'work_requests' },
+    { key: 'action_days', name: 'Time to close an improvement action', what: 'Average days from the finding to the verified solution.', unit: 'days', better: 'below', levels: [60, 30, 21, 14], module: 'Organization Maturity', link: 'maturity/actions' },
+    { key: 'idea_answered', name: 'Ideas answered within two weeks', what: 'Suggestions on criteria that got a yes or a no in time, out of all that should have one.', unit: '%', better: 'above', levels: [50, 75, 90, 100], module: 'Organization Maturity', link: 'maturity/my' },
+    { key: 'idea_used', name: 'Ideas that became an action', what: 'Suggestions made an action, out of all that were decided.', unit: '%', better: 'above', levels: [10, 25, 40, 60], module: 'Organization Maturity', link: 'maturity/my' },
+    { key: 'people_active', name: 'People who take part', what: 'People of the place with an answer, proof, idea or action in the last five weeks, out of all people there.', unit: '%', better: 'above', levels: [10, 30, 60, 80], module: 'Organization Maturity', link: 'maturity/people' },
+    { key: 'assessment_on_time', name: 'Assessments handed in on time', what: 'Submitted by the program owner by the due date, out of all that were due in 12 months.', unit: '%', better: 'above', levels: [60, 75, 90, 100], module: 'Organization Maturity', link: 'maturity/calendar' },
+    { key: 'score_low', name: 'Lowest result in 12 months', what: 'The lowest closed result of any program here.', unit: '%', better: 'above', levels: [40, 60, 75, 85], module: 'Organization Maturity', link: 'maturity/dashboard' },
+    { key: 'score_fall', name: 'Largest fall between two results', what: 'Points of 100, between two closed assessments of the same program in 12 months.', unit: '', better: 'below', levels: [15, 8, 5, 2], module: 'Organization Maturity', link: 'maturity/dashboard' },
+    { key: 'stock_accuracy', name: 'Stock counts without a difference', what: 'Counted places that matched the records, in the stores of the site.', unit: '%', better: 'above', levels: [85, 92, 97, 99], module: 'Inventory', link: 'warehouse_overview' },
+    { key: 'production_on_time', name: 'Production orders finished on time', what: 'Closed by their planned end, out of all closed.', unit: '%', better: 'above', levels: [60, 75, 90, 97], module: 'Production', link: 'production_orders' },
 ];
 export const metricOf = (key: unknown): Metric | undefined => METRICS.find((m) => m.key === key);
-export const metricText = (m: Metric, value: number | null) => (value === null ? 'No records yet' : `${Math.round(value * 10) / 10}${m.unit === '%' ? '%' : m.unit === 'hours' ? ' h' : ''}`);
+export const metricText = (m: Metric, value: number | null) => (value === null ? 'No records yet' : `${Math.round(value * 10) / 10}${m.unit === '%' ? '%' : m.unit === 'hours' ? ' h' : m.unit === 'days' ? ' days' : ''}`);
 /** Criteria that MEMS links by itself. A site coordinator can change the targets, choose another figure, or switch it off. */
 export const AUTOMATIC: Record<string, MetricKey> = {
     'MAT-CRI-5S-05-005': 'action_on_time', 'MAT-CRI-5S-08-013': 'action_overdue', 'MAT-CRI-AM-05-001': 'request_hours', 'MAT-CRI-AC-09-001': 'order_on_time',
+    'MAT-CRI-5S-02-172': 'stock_accuracy', 'MAT-CRI-5S-02-177': 'production_on_time', 'MAT-CRI-5S-03-061': 'request_open', 'MAT-CRI-5S-03-184': 'pm_on_time', 'MAT-CRI-5S-03-185': 'breakdown_share', 'MAT-CRI-5S-03-187': 'fault_repeat',
+    'MAT-CRI-5S-05-140': 'score_fall', 'MAT-CRI-5S-05-206': 'assessment_on_time', 'MAT-CRI-5S-05-208': 'action_days', 'MAT-CRI-5S-05-211': 'score_low', 'MAT-CRI-5S-07-115': 'people_active', 'MAT-CRI-5S-07-232': 'idea_answered', 'MAT-CRI-5S-07-235': 'people_active', 'MAT-CRI-5S-07-236': 'idea_used',
     'MAT-CRI-LDR-06-001': 'task_on_time', 'MAT-CRI-CI-05-001': 'action_on_time', 'MAT-CRI-OHS-04-001': 'incident_open', 'MAT-CRI-STW-07-001': 'order_overdue', 'MAT-CRI-TEA-03-001': 'task_hours',
+};
+/** Targets that differ from the usual ones, because the text of the criterion names its own numbers for levels 2 to 5. */
+const TARGETS: Record<string, [number, number, number, number]> = {
+    'MAT-CRI-5S-02-172': [85, 97, 98, 99], 'MAT-CRI-5S-02-177': [75, 90, 95, 97], 'MAT-CRI-5S-03-184': [60, 90, 95, 97], 'MAT-CRI-5S-03-185': [30, 15, 10, 5], 'MAT-CRI-5S-05-140': [15, 5, 3, 2], 'MAT-CRI-5S-05-206': [60, 90, 95, 100], 'MAT-CRI-5S-05-208': [60, 21, 14, 10],
+    'MAT-CRI-5S-05-211': [50, 75, 85, 90], 'MAT-CRI-5S-07-115': [25, 50, 70, 85], 'MAT-CRI-5S-07-232': [50, 90, 97, 100], 'MAT-CRI-5S-07-235': [30, 60, 80, 90], 'MAT-CRI-5S-07-236': [10, 40, 60, 75],
 };
 export interface Binding { metric: MetricKey; better: 'above' | 'below'; levels: number[] }
 export type BindingSource = 'section' | 'site' | 'standard';
@@ -43,7 +63,7 @@ export function readBinding(value: unknown): Binding | null {
 /** The figure and targets of a criterion: those of the cost center, else of the site, else the automatic link. `off` ends a link. */
 export function bindingFor(site: unknown, section: unknown, criterion: string): (Binding & { source: BindingSource }) | null {
     for (const [holder, source] of [[section, 'section'], [site, 'site']] as const) { const own = obj(obj(holder).metrics)[criterion]; if (own === undefined || own === null) continue; if (obj(own).off === true) return null; const b = readBinding(own); if (b) return { ...b, source }; }
-    const m = metricOf(AUTOMATIC[criterion]); return m ? { metric: m.key, better: m.better, levels: [...m.levels], source: 'standard' } : null;
+    const m = metricOf(AUTOMATIC[criterion]); return m ? { metric: m.key, better: m.better, levels: [...(TARGETS[criterion] ?? m.levels)], source: 'standard' } : null;
 }
 /** The highest level whose target, and every target below it, is reached. */
 export function measuredLevel(b: Binding, value: number | null): number | null {
