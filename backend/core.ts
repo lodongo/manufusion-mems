@@ -450,8 +450,8 @@ export async function deleteDoc(path: string): Promise<void> {
 export async function commitChecked(writes: Array<{
     path: string; data: Record<string,unknown>;
     precondition: { exists?: boolean; updateTime?: string };
-}>): Promise<boolean> {
-    if(!writes.length||writes.length>50)throw new HttpError(400,'Invalid atomic write batch.');
+}>, /** More than 50 only on purpose, and never more than the 500 that Firestore takes at once. */ most = 50): Promise<boolean> {
+    if(!writes.length||writes.length>Math.min(500,most))throw new HttpError(400,'Invalid atomic write batch.');
     const seen=new Set<string>();
     const operations=writes.map(w=>{
         assertDocPath(w.path,'Firestore atomic commit');
