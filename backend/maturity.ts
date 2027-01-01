@@ -36,7 +36,7 @@ import {ABOVE,acting,actingIn,weekOwners,everyone,isOpenHandover,issuesOf,newIss
 import {addDays,calendarFor,momentOf,planFor,readCalendar,readKpi,type RequestKind} from '../src/shared/maturityPlan';
 import {CLOCK,isZone,localDay} from '../src/shared/tat';
 import {askForAgreement} from './maturityAgreement';
-import {gapsOf,gateOf,stagesOf,type StageView} from '../src/shared/maturityStages';
+import {gapsOf,gateOf,STRICT,stagesOf,type StageView} from '../src/shared/maturityStages';
 import {afterProof} from './maturityReset';
 import {areaOf,noteActivity} from './maturityEvents';
 import {sampleForAssurance} from './maturityAssurance';
@@ -238,7 +238,7 @@ export function openProgram(c:{org?:Doc|null},program:MaturityProgram,section:Pi
  // A stage that was already assessed here stays open, also when the gate came later.
  const scoredStages=whole.stages.filter(s=>whole.criteria.some(x=>x.stage===s.code&&level(x.code)!==null)).map(s=>s.code);
  // The former Asset Care starter had a single Embed criterion; that old stage flag is not proof that the new earlier stages were passed.
- const opened=program.code==='MAT-PRG-AC'?scoredStages:[...strings(setup.stages,30),...scoredStages],stages=stagesOf(whole,gateOf(settings?.data),opened,level),open=new Set(stages.filter(s=>s.open).map(s=>s.code));
+ const opened=STRICT.has(program.code)?scoredStages:[...strings(setup.stages,30),...scoredStages],stages=stagesOf(whole,gateOf(settings?.data),opened,level),open=new Set(stages.filter(s=>s.open).map(s=>s.code));
  return {program:{...whole,criteria:whole.criteria.filter(x=>open.has(x.stage))},stages};
 }
 /** Refresh only program content before an assessment starts; leave its chosen dates, source and target alone. */
