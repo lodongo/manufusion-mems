@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {programForSection,scoredResults,maturityScore,nextMaturityDate,parseMaturityCatalog,validateMaturitySubmission,type MaturityResult} from './maturityCore';
 import {bypass,overrideActiveFor} from './testModeCore';
 import {canAt} from './access';
-import {archive,unpack,independent,maturityRoutes,previousCriterionAttachmentIds,previousResultsFor,mergeResults,nextRun,programFrom,freshProgramContent} from './maturity';
+import {archive,unpack,independent,maturityRoutes,previousCriterionAttachmentIds,previousResultsFor,mergeResults,nextRun,programFrom,freshProgramContent,openProgram} from './maturity';
 import {dateAfter} from '../src/shared/maturityPlan';
 import type {OrgContext} from './guards';
 import type {Doc} from './core';
@@ -78,6 +78,19 @@ test('a section gets the shared criteria and those of its type',()=>{
  const kept=parseMaturityCatalog({...catalog,programs:[own]}).programs[0];assert.deepEqual(kept.criteria[0].sectionTypes,['PRC']);assert.ok(kept.themes[0].description);
  assert.ok(catalog.programs.every(p=>p.themes.every(t=>t.description)));
 });
+test('Asset Care work-order figures apply to equipment work and every section retains theme coverage',()=>{
+ const asset=catalog.programs.find(p=>p.code==='MAT-PRG-AC')!;
+ const codes=['MAT-CRI-AC-09-001','MAT-CRI-AC-05-172','MAT-CRI-AC-05-173'];
+ for(const type of ['MFG','MNT','WHS','LOG','UTL','LAB','PRJ']){
+  const selected=programForSection(asset,type);for(const code of codes)assert.ok(selected.criteria.some(c=>c.code===code),`${type}: ${code}`);
+ }
+ for(const type of ['QLT','PRC','PLN','HSE','SAL','HRM','FIN','ICT','ADM','SEC']){
+  const selected=programForSection(asset,type);for(const code of codes)assert.ok(!selected.criteria.some(c=>c.code===code),`${type}: ${code}`);
+ }
+ // Those who hold assets get every shared theme in every stage. Others see only their own part.
+ for(const type of ['MFG','MNT','WHS','LOG','UTL','LAB','PRJ','FLT','RES','FAC','INF'])for(const stage of asset.stages)assert.ok(new Set(programForSection(asset,type).criteria.filter(c=>c.stage===stage.code).map(c=>c.themeCode)).size>=18,`${type}: ${stage.code}`);
+ assert.equal(programForSection(asset,'SAL').criteria.filter(c=>!c.sectionTypes?.includes('SAL')).length,0);assert.ok(programForSection(asset,'FLT').criteria.some(c=>c.systems?.includes('CAR')));assert.ok(!programForSection(asset,'FLT','',['CAR']).criteria.some(c=>c.systems?.includes('CAR')));
+});
 test('copied answers are proposals: they never score until they are confirmed',()=>{
  const merged=mergeResults(five,[answer(program.criteria[0].code,4)],five.criteria.map(c=>answer(c.code,5)));
  assert.equal(merged.length,5);assert.equal(scoredResults(merged).length,1);assert.equal(merged[1].self?.score,5);assert.equal(merged[1].copied,true);
@@ -103,6 +116,14 @@ test('refreshing an unstarted assessment uses current content without changing a
  assert.ok(programFrom({data:refreshed.data} as unknown as Doc).criteria.length>1);
  assert.equal(refreshed.data.scheduledDate,saved.data.scheduledDate);assert.equal(refreshed.data.target,saved.data.target);
  assert.equal(programFrom({data:saved.data} as unknown as Doc).criteria.length,1,'the original packed content remains unchanged');
+});
+test('an old Asset Care starter stage flag cannot unlock the rewritten program',()=>{
+ const current=catalog.programs.find(p=>p.code==='MAT-PRG-AC')!;
+ const section={data:{type:'MFG'}} as unknown as Doc,context={org:{data:{industry:'IND-C'}}} as unknown as OrgContext;
+ const view=openProgram(context,current,section,{stages:['EMBED']},null,[]);
+ assert.equal(view.stages.find(s=>s.code==='ESTABLISH')?.open,true);
+ assert.equal(view.stages.find(s=>s.code==='DEVELOP')?.open,false);
+ assert.equal(view.stages.find(s=>s.code==='EMBED')?.open,false);
 });
 test('the next date is the first planned one after the closed assessment',()=>{
  assert.equal(dateAfter('2026-01-31','monthly',''),'2026-01-31');assert.equal(dateAfter('2026-01-31','monthly','2026-01-31'),'2026-02-28');assert.equal(dateAfter('2026-01-31','quarterly','2026-12-30'),'2027-01-31');
