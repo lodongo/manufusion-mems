@@ -1,6 +1,6 @@
 {
  "formatVersion": 2,
- "version": "0.12.0-starter",
+ "version": "0.13.0-starter",
  "replaces": [
   "0.1.0-starter",
   "0.2.0-starter",
@@ -12,7 +12,8 @@
   "0.8.0-starter",
   "0.9.0-starter",
   "0.10.0-starter",
-  "0.11.0-starter"
+  "0.11.0-starter",
+  "0.12.0-starter"
  ],
  "status": "starter",
  "description": "Program structure of themes, objectives and criteria. The first stage of 5S is complete for all eight themes; the other programs hold one starter criterion each.",
@@ -42816,8 +42817,8 @@
      "critical": false,
      "title": "Retired asset records remain retrievable",
      "question": "How can the team find the history of an asset that is no longer active without confusing it with active work?",
-     "guidance": "Follow a retired or replaced asset in the records, or use a practice example. Its history should remain available to authorized people while its inactive status is clear.",
-     "evidenceExamples": "The inactive asset entry; a retrievable repair or disposal record linked to it.",
+     "guidance": "Follow a retired or replaced asset in the records, or use a clearly marked practice case if none exists. Do not change live asset records for the exercise. The history should be retrievable by authorized people without appearing as active work.",
+     "evidenceExamples": "An inactive asset or marked practice case; the history and a later record or decision.",
      "visualGuidance": "",
      "levels": [
       {
@@ -42826,55 +42827,55 @@
       },
       {
        "level": 2,
-       "description": "The asset is inactive, but earlier work cannot be found."
+       "description": "An inactive asset or practice case is known, but its history cannot be found."
       },
       {
        "level": 3,
-       "description": "Authorized people can find the inactive asset’s history and see its final status."
+       "description": "Authorized people can find the history and see that the asset or case is inactive."
       },
       {
        "level": 4,
-       "description": "The owner checks inactive records every six months and corrects access or status gaps."
+       "description": "The owner checks inactive records or a practice case every six months and follows gaps."
       },
       {
        "level": 5,
-       "description": "A recovered history improved a later asset decision without being mistaken for active work."
+       "description": "A history or practice search improved a later record or decision and stayed clearly inactive."
       }
      ],
      "checklist": [
       {
        "code": "P1",
-       "text": "One inactive asset can be identified.",
+       "text": "An inactive asset or marked practice case can be identified.",
        "level": 2,
-       "action": "Identify one inactive asset"
+       "action": "Select an inactive asset or a marked practice case"
       },
       {
        "code": "P2",
-       "text": "Its inactive status is visible.",
+       "text": "The inactive status or practice label is visible.",
        "level": 3,
-       "action": "Mark the asset’s final status clearly"
+       "action": "Show the inactive status or practice label"
       },
       {
        "code": "P3",
-       "text": "Authorized people can retrieve its earlier history.",
+       "text": "Authorized people can retrieve its history or complete a practice search.",
        "level": 3,
-       "action": "Link the inactive asset to its earlier history"
+       "action": "Arrange an authorized search for the asset history"
       },
       {
        "code": "P4",
-       "text": "Inactive status and access are checked every six months.",
+       "text": "Inactive records or a practice case are checked every six months.",
        "level": 4,
-       "action": "Check inactive records every six months"
+       "action": "Review inactive records or a practice case every six months"
       },
       {
        "code": "P5",
-       "text": "Recovered history improved a later decision.",
+       "text": "A history or practice search improved a later record or decision.",
        "level": 5,
-       "action": "Record a later decision informed by recovered history"
+       "action": "Record how the search improved a later record or decision"
       }
      ],
      "guide": {
-      "notes": "Follow a retired or replaced asset in the records, or use a practice example. Its history should remain available to authorized people while its inactive status is clear.",
+      "notes": "Follow a retired or replaced asset in the records, or use a clearly marked practice case if none exists. Do not change live asset records for the exercise. The history should be retrievable by authorized people without appearing as active work.",
       "steps": [],
       "photos": [],
       "screens": [
@@ -43324,8 +43325,8 @@
      "critical": false,
      "title": "Reliability changes show a lasting result",
      "question": "How does the team prove that a reliability change continued to work after the first repair?",
-     "guidance": "Choose one important failure and compare a period before the change with two later periods of similar use. Explain changes in production or service hours that could distort the comparison.",
-     "evidenceExamples": "The before-and-after failure history; the later checks and operating context.",
+     "guidance": "Choose an important failure or a credible failure risk and compare similar periods of use. If it has not occurred, record that fact and use a realistic prevention case; do not invent a failure. Explain changes in service hours that could distort the comparison.",
+     "evidenceExamples": "The failure or prevention case and its starting position; two later comparisons of similar use.",
      "visualGuidance": "",
      "levels": [
       {
@@ -43334,11 +43335,11 @@
       },
       {
        "level": 2,
-       "description": "One later result is available but it cannot be compared with the start."
+       "description": "One later result is available but it cannot be compared with the starting position."
       },
       {
        "level": 3,
-       "description": "The team compares a meaningful before period with a later period of similar use."
+       "description": "The team compares a meaningful starting period with a later period of similar use."
       },
       {
        "level": 4,
@@ -43346,21 +43347,21 @@
       },
       {
        "level": 5,
-       "description": "Two later periods show the failure stayed reduced under comparable use."
+       "description": "Two later periods show the failure stayed reduced or absent under comparable use."
       }
      ],
      "checklist": [
       {
        "code": "P1",
-       "text": "One reliability change and its original failure are known.",
+       "text": "One failure or credible failure risk and its starting position are known.",
        "level": 2,
-       "action": "Select one reliability change and its original failure"
+       "action": "Select one failure or credible failure risk"
       },
       {
        "code": "P2",
-       "text": "A before period and a comparable later period are recorded.",
+       "text": "A starting period and a comparable later period are recorded.",
        "level": 3,
-       "action": "Compare failure history before and after the change"
+       "action": "Compare the starting and a later period"
       },
       {
        "code": "P3",
@@ -43376,13 +43377,13 @@
       },
       {
        "code": "P5",
-       "text": "Two later periods show a lasting reduction.",
+       "text": "Two later periods show a lasting reduction or continued absence.",
        "level": 5,
-       "action": "Compare two later periods with the starting period"
+       "action": "Compare two later periods for the selected failure"
       }
      ],
      "guide": {
-      "notes": "Choose one important failure and compare a period before the change with two later periods of similar use. Explain changes in production or service hours that could distort the comparison.",
+      "notes": "Choose an important failure or a credible failure risk and compare similar periods of use. If it has not occurred, record that fact and use a realistic prevention case; do not invent a failure. Explain changes in service hours that could distort the comparison.",
       "steps": [],
       "photos": [],
       "screens": [
@@ -43410,7 +43411,7 @@
        "note": "Actions following a problem"
       }
      ],
-     "test": "Compare one before period with two later periods of similar use. Both later periods must show the stated failure reduction.",
+     "test": "Compare one starting period with two later periods of similar use. Both later periods must show the stated reduction or continued absence.",
      "kpis": [
       "EFF11",
       "EFF08"
@@ -43423,9 +43424,9 @@
      "stage": "SUSTAIN",
      "critical": false,
      "title": "Failure learning changes similar assets",
-     "question": "How has a failure lesson changed the care or design of another similar asset?",
-     "guidance": "Follow one verified failure cause to another asset. Check that its condition and use are comparable before applying the change; an identical part name does not guarantee the same risk.",
-     "evidenceExamples": "The original failure lesson; the decision and result for another asset.",
+     "question": "How is a failure lesson checked against a similar asset or a practice case?",
+     "guidance": "Follow one verified failure lesson to a similar asset or a realistic practice case when there is no second asset. Compare its condition and use before applying a change. Do not alter equipment without an authorized decision.",
+     "evidenceExamples": "The original failure lesson; the fit decision and later check for an asset or practice case.",
      "visualGuidance": "",
      "levels": [
       {
@@ -43438,15 +43439,15 @@
       },
       {
        "level": 3,
-       "description": "The team checks similar assets and decides whether the proven lesson applies."
+       "description": "The team checks the lesson against a similar asset or a realistic practice case."
       },
       {
        "level": 4,
-       "description": "Open decisions for similar assets are reviewed every six months."
+       "description": "Open lesson decisions are reviewed every six months and followed up."
       },
       {
        "level": 5,
-       "description": "A second asset was improved and a later check confirmed the change."
+       "description": "A later check shows a similar asset or practice case used the lesson correctly."
       }
      ],
      "checklist": [
@@ -43458,31 +43459,31 @@
       },
       {
        "code": "P2",
-       "text": "Similar assets are checked for relevant differences.",
+       "text": "A similar asset or practice case is checked for relevant differences.",
        "level": 3,
-       "action": "Compare similar assets with the failure conditions"
+       "action": "Compare a similar asset or practice case with the failure conditions"
       },
       {
        "code": "P3",
-       "text": "Each selected asset has a decision on the lesson.",
+       "text": "The asset or practice case has a decision on the lesson.",
        "level": 3,
-       "action": "Record the lesson decision for each selected asset"
+       "action": "Record the lesson decision for the asset or practice case"
       },
       {
        "code": "P4",
-       "text": "Open decisions are reviewed every six months.",
+       "text": "Open lesson decisions are reviewed every six months.",
        "level": 4,
-       "action": "Review open similar-asset decisions every six months"
+       "action": "Review open lesson decisions every six months"
       },
       {
        "code": "P5",
-       "text": "A second asset improved and was checked later.",
+       "text": "A later check confirms the lesson was used correctly.",
        "level": 5,
-       "action": "Verify a change made to another similar asset"
+       "action": "Check how the lesson was used in the asset or practice case"
       }
      ],
      "guide": {
-      "notes": "Follow one verified failure cause to another asset. Check that its condition and use are comparable before applying the change; an identical part name does not guarantee the same risk.",
+      "notes": "Follow one verified failure lesson to a similar asset or a realistic practice case when there is no second asset. Compare its condition and use before applying a change. Do not alter equipment without an authorized decision.",
       "steps": [],
       "photos": [],
       "screens": [
@@ -43518,7 +43519,7 @@
        "note": "Actions following a problem"
       }
      ],
-     "test": "Trace one verified lesson to two similar assets, or all if only one exists. Each must have a fit decision and a later check if changed.",
+     "test": "Trace one verified lesson to a similar asset or practice case. Its fit decision and later check must be recorded.",
      "kpis": [
       "EFF11",
       "QUA09"
@@ -43530,23 +43531,23 @@
      "objectiveCode": "MAT-OBJ-AC-04-01",
      "stage": "SUSTAIN",
      "critical": false,
-     "title": "The cost of repeated failures is reduced",
-     "question": "How does the team show that repeated asset failures now cost less?",
-     "guidance": "Compare the same failure before and after action, including lost service and repair cost where available. Mark estimates and adjust for major changes in asset use.",
-     "evidenceExamples": "The earlier and later failure cost; the action and comparison basis.",
+     "title": "Repeat-failure costs are understood and controlled",
+     "question": "How does the team check repeat-failure costs and whether prevention works?",
+     "guidance": "Compare the same failure before and after action, including lost service and repair cost where available. If no repeat has occurred, use a credible prevention case and estimate its possible cost without recording a fictitious failure. Mark estimates and changes in asset use.",
+     "evidenceExamples": "The failure or prevention case and cost basis; two later reviews and any estimates.",
      "visualGuidance": "",
      "levels": [
       {
        "level": 1,
-       "description": "The cost of repeated failures is not known."
+       "description": "Repeat-failure costs and the effect of prevention are unknown."
       },
       {
        "level": 2,
-       "description": "Repair spending is counted but lost service or asset use is ignored."
+       "description": "Repair spending or a possible cost is noted, but lost service or use is ignored."
       },
       {
        "level": 3,
-       "description": "The team compares repeat-failure cost before and after an action on a consistent basis."
+       "description": "The team compares failure costs or a prevention case on a consistent basis."
       },
       {
        "level": 4,
@@ -43554,43 +43555,43 @@
       },
       {
        "level": 5,
-       "description": "Two later reviews show lower repeat-failure cost without shifting the loss elsewhere."
+       "description": "Two later reviews show lower costs or no repeats after a prevention change."
       }
      ],
      "checklist": [
       {
        "code": "P1",
-       "text": "The cost of one repeated failure has been estimated.",
+       "text": "A repeat failure or credible prevention case has an estimated cost.",
        "level": 2,
-       "action": "Estimate the cost of one repeated failure"
+       "action": "Estimate the cost of a repeat failure or prevention case"
       },
       {
        "code": "P2",
-       "text": "Before and after costs use a comparable basis.",
+       "text": "The comparisons use a consistent cost basis.",
        "level": 3,
-       "action": "Compare repeat-failure cost before and after action"
+       "action": "Compare costs using the same basis"
       },
       {
        "code": "P3",
        "text": "Lost service and estimates are visible.",
        "level": 3,
-       "action": "Include lost service and mark estimates"
+       "action": "Record lost service and identify estimates"
       },
       {
        "code": "P4",
        "text": "The comparison is reviewed every six months.",
        "level": 4,
-       "action": "Review repeat-failure cost every six months"
+       "action": "Review the failure-cost comparison every six months"
       },
       {
        "code": "P5",
-       "text": "Two later reviews show lower cost without shifted loss.",
+       "text": "Two later reviews show lower costs or no repeats after prevention.",
        "level": 5,
-       "action": "Check two later reviews for cost and shifted loss"
+       "action": "Check two later reviews for the effect of prevention"
       }
      ],
      "guide": {
-      "notes": "Compare the same failure before and after action, including lost service and repair cost where available. Mark estimates and adjust for major changes in asset use.",
+      "notes": "Compare the same failure before and after action, including lost service and repair cost where available. If no repeat has occurred, use a credible prevention case and estimate its possible cost without recording a fictitious failure. Mark estimates and changes in asset use.",
       "steps": [],
       "photos": [],
       "screens": [
@@ -43618,7 +43619,7 @@
        "note": "Actions following a problem"
       }
      ],
-     "test": "Compare the same repeat failure over a before period and two later reviews. The cost basis must be clear and the later cost lower without shifted loss.",
+     "test": "Compare one repeat failure or realistic prevention case with two later reviews. The cost basis must be clear and later records show lower cost or no repeats.",
      "kpis": [
       "COS06",
       "EFF11"
@@ -44866,8 +44867,8 @@
      "critical": false,
      "title": "Temporary repairs are reduced over time",
      "question": "How does the area show that temporary repairs are not becoming the normal way to operate?",
-     "guidance": "Compare the number and age of open temporary repairs over several reviews. Follow one long-running item to its permanent work; do not treat closing the record as proof of a repair.",
-     "evidenceExamples": "Three dated temporary-repair reviews; the permanent work and verification for one item.",
+     "guidance": "Compare the number and age of open temporary repairs over several reviews. Follow a long-running item to its permanent work; do not treat closing the record as proof of a repair. If none is open, use a marked practice case to check that the process would catch one.",
+     "evidenceExamples": "Three reviews of temporary repairs; a permanent fix or a marked practice case.",
      "visualGuidance": "",
      "levels": [
       {
@@ -44876,11 +44877,11 @@
       },
       {
        "level": 2,
-       "description": "Open temporary repairs are counted once but their age is unknown."
+       "description": "Open temporary repairs are counted once or a practice case is identified."
       },
       {
        "level": 3,
-       "description": "The team tracks the number, age and permanent action of temporary repairs."
+       "description": "The team tracks the age and permanent action of each temporary repair, or checks a practice case."
       },
       {
        "level": 4,
@@ -44888,43 +44889,43 @@
       },
       {
        "level": 5,
-       "description": "Two later reviews show fewer old temporary repairs with verified permanent fixes."
+       "description": "Two later reviews show no overdue repairs after the tracking process was improved."
       }
      ],
      "checklist": [
       {
        "code": "P1",
-       "text": "Open temporary repairs can be counted.",
+       "text": "Open temporary repairs or a marked practice case can be counted.",
        "level": 2,
-       "action": "List the open temporary repairs"
+       "action": "Count open temporary repairs or record a practice case"
       },
       {
        "code": "P2",
-       "text": "Their age and permanent actions are visible.",
+       "text": "Their age and permanent actions are visible or demonstrated.",
        "level": 3,
-       "action": "Add age and permanent action to each temporary repair"
+       "action": "Record or practice the age and permanent action"
       },
       {
        "code": "P3",
-       "text": "Each overdue permanent action has an owner.",
+       "text": "Each overdue permanent action has an owner, if any exist.",
        "level": 3,
-       "action": "Assign the overdue permanent actions"
+       "action": "Assign an owner to each overdue permanent action"
       },
       {
        "code": "P4",
        "text": "The trend is reviewed monthly.",
        "level": 4,
-       "action": "Review temporary-repair age each month"
+       "action": "Review the temporary-repair trend each month"
       },
       {
        "code": "P5",
-       "text": "Two later reviews show fewer old repairs with verified fixes.",
+       "text": "Two later reviews show no overdue repairs after an improvement.",
        "level": 5,
-       "action": "Compare two later reviews and verify the fixes"
+       "action": "Check two later reviews after improving the tracking process"
       }
      ],
      "guide": {
-      "notes": "Compare the number and age of open temporary repairs over several reviews. Follow one long-running item to its permanent work; do not treat closing the record as proof of a repair.",
+      "notes": "Compare the number and age of open temporary repairs over several reviews. Follow a long-running item to its permanent work; do not treat closing the record as proof of a repair. If none is open, use a marked practice case to check that the process would catch one.",
       "steps": [],
       "photos": [],
       "screens": [
@@ -44960,7 +44961,7 @@
        "note": "Controls during work"
       }
      ],
-     "test": "Compare three monthly reviews and trace two closed temporary repairs to their permanent fixes. The later reviews must show fewer old items.",
+     "test": "Review three monthly records and trace two permanent fixes, or all if fewer exist. If there are none, check one marked practice case.",
      "kpis": [
       "EFF11",
       "GOV08"
@@ -45398,7 +45399,7 @@
      "critical": false,
      "title": "Start-up stability improves from experience",
      "question": "How does the team use start-up experience to reach stable service sooner?",
-     "guidance": "Agree what stable service means for a new or significantly changed asset. Use an actual start or a practice case if no recent start exists; compare a later similar start when one occurs.",
+     "guidance": "Agree what stable service means for a new or significantly changed asset. Use an actual start or a timed practice case if no recent start exists. Do not start or stop equipment solely for practice.",
      "evidenceExamples": "The stable-service rule and one start or practice case; a later comparison or planned review.",
      "visualGuidance": "",
      "levels": [
@@ -45416,11 +45417,11 @@
       },
       {
        "level": 4,
-       "description": "Each relevant start is reviewed and open problems are followed up."
+       "description": "Each relevant start or a practice case is reviewed on fixed dates and problems are followed up."
       },
       {
        "level": 5,
-       "description": "A later comparable start reached stable service sooner and held it for the agreed period."
+       "description": "A later comparable start or practice reached stability sooner for the agreed period."
       }
      ],
      "checklist": [
@@ -45444,19 +45445,19 @@
       },
       {
        "code": "P4",
-       "text": "Each relevant start and its open problems are reviewed.",
+       "text": "Relevant starts or a practice case are reviewed on fixed dates.",
        "level": 4,
-       "action": "Review each relevant start and its open problems"
+       "action": "Review starts or a practice case and follow open problems"
       },
       {
        "code": "P5",
-       "text": "A later comparable start reached stability sooner.",
+       "text": "A later comparable start or practice reached stability sooner.",
        "level": 5,
-       "action": "Compare a later start with the earlier case"
+       "action": "Compare a later start or practice with the earlier case"
       }
      ],
      "guide": {
-      "notes": "Agree what stable service means for a new or significantly changed asset. Use an actual start or a practice case if no recent start exists; compare a later similar start when one occurs.",
+      "notes": "Agree what stable service means for a new or significantly changed asset. Use an actual start or a timed practice case if no recent start exists. Do not start or stop equipment solely for practice.",
       "steps": [],
       "photos": [],
       "screens": [
@@ -45496,10 +45497,10 @@
      "objectiveCode": "MAT-OBJ-AC-09-01",
      "stage": "SUSTAIN",
      "critical": false,
-     "title": "Installation lessons change later purchases",
-     "question": "How has a lesson from installing an asset changed the next purchase?",
-     "guidance": "Follow one start-up or maintenance problem to a later asset need or specification. The later team must know why the requirement was added or changed.",
-     "evidenceExamples": "The installation lesson; the later purchase requirement and decision.",
+     "title": "Installation lessons shape later purchase needs",
+     "question": "How does an installation lesson change a later purchase need or practice specification?",
+     "guidance": "Follow one start-up or maintenance problem to a later asset need or specification. If there was no recent purchase, use a marked practice specification. The team must record why the requirement was added or changed.",
+     "evidenceExamples": "The installation lesson; a later purchase or marked practice specification and decision.",
      "visualGuidance": "",
      "levels": [
       {
@@ -45512,15 +45513,15 @@
       },
       {
        "level": 3,
-       "description": "A later purchase includes a justified requirement from a previous installation."
+       "description": "A purchase or practice specification includes a justified lesson from an installation."
       },
       {
        "level": 4,
-       "description": "Open lessons are reviewed before each relevant purchase."
+       "description": "Lessons are checked before a purchase or at a six-month practice review."
       },
       {
        "level": 5,
-       "description": "The changed requirement prevented the earlier problem in a later start-up."
+       "description": "A later start or practice check confirms the change addresses the earlier problem."
       }
      ],
      "checklist": [
@@ -45532,9 +45533,9 @@
       },
       {
        "code": "P2",
-       "text": "A later purchase requirement uses the lesson.",
+       "text": "A purchase or practice requirement uses the lesson.",
        "level": 3,
-       "action": "Add the applicable lesson to the next requirement"
+       "action": "Add the lesson to a purchase or practice requirement"
       },
       {
        "code": "P3",
@@ -45544,19 +45545,19 @@
       },
       {
        "code": "P4",
-       "text": "Open lessons are checked before each relevant purchase.",
+       "text": "Lessons are checked before a purchase or at a six-month practice review.",
        "level": 4,
-       "action": "Review open installation lessons before the next purchase"
+       "action": "Review installation lessons before purchase or in a practice case"
       },
       {
        "code": "P5",
-       "text": "The earlier problem was prevented in a later start-up.",
+       "text": "A later start or practice check confirms the change addresses the problem.",
        "level": 5,
-       "action": "Check the next start-up for the previous problem"
+       "action": "Check the change against the earlier problem"
       }
      ],
      "guide": {
-      "notes": "Follow one start-up or maintenance problem to a later asset need or specification. The later team must know why the requirement was added or changed.",
+      "notes": "Follow one start-up or maintenance problem to a later asset need or specification. If there was no recent purchase, use a marked practice specification. The team must record why the requirement was added or changed.",
       "steps": [],
       "photos": [],
       "screens": [
@@ -45605,9 +45606,9 @@
      "stage": "SUSTAIN",
      "critical": false,
      "title": "New asset performance is compared with its promise",
-     "question": "How does the area compare a new asset’s actual service and care needs with what was expected?",
-     "guidance": "Compare agreed service, support and care assumptions with actual use, or use a practice case if there is no recent acquisition. Include the supplier response for a material difference.",
-     "evidenceExamples": "The expected asset performance and care; a dated actual comparison and supplier response.",
+     "question": "How does the area compare an asset’s service and care needs with what was expected?",
+     "guidance": "Compare agreed service, support and care assumptions with actual use, or use a marked practice case if there is no recent acquisition. Ask the supplier or responsible person about material differences. Keep practice records clearly marked.",
+     "evidenceExamples": "Expected performance and care; an actual comparison or marked practice case and response.",
      "visualGuidance": "",
      "levels": [
       {
@@ -45628,15 +45629,15 @@
       },
       {
        "level": 5,
-       "description": "A difference changed a later specification or service agreement."
+       "description": "A difference changed a later specification, service agreement or practice case."
       }
      ],
      "checklist": [
       {
        "code": "P1",
-       "text": "Expected service for one asset is recorded.",
+       "text": "Expected service for one asset or practice case is recorded.",
        "level": 2,
-       "action": "Record the expected service for one new asset"
+       "action": "Record expected service for an asset or practice case"
       },
       {
        "code": "P2",
@@ -45658,13 +45659,13 @@
       },
       {
        "code": "P5",
-       "text": "A difference changed a later specification or agreement.",
+       "text": "A difference changed a later specification, agreement or practice case.",
        "level": 5,
        "action": "Record the later change made from the comparison"
       }
      ],
      "guide": {
-      "notes": "Compare agreed service, support and care assumptions with actual use, or use a practice case if there is no recent acquisition. Include the supplier response for a material difference.",
+      "notes": "Compare agreed service, support and care assumptions with actual use, or use a marked practice case if there is no recent acquisition. Ask the supplier or responsible person about material differences. Keep practice records clearly marked.",
       "steps": [],
       "photos": [],
       "screens": [
@@ -45712,10 +45713,10 @@
      "objectiveCode": "MAT-OBJ-AC-09-02",
      "stage": "SUSTAIN",
      "critical": false,
-     "title": "Acceptance issues reduce in later asset starts",
-     "question": "How does the team show that an acceptance problem is less common in later asset starts?",
-     "guidance": "Choose a repeated acceptance issue and compare a later similar start with the earlier one. Explain differences in asset design or service conditions before claiming the problem was eliminated.",
-     "evidenceExamples": "The earlier acceptance issue; the later comparable acceptance and result.",
+     "title": "Acceptance controls improve from past issues",
+     "question": "How does the team use an acceptance issue to improve a later start or practice case?",
+     "guidance": "Choose an acceptance issue and compare a later similar start or a marked practice case. Explain differences in asset design or service conditions. A practice case must not be presented as an actual start.",
+     "evidenceExamples": "The earlier acceptance issue; a later start or marked practice check and result.",
      "visualGuidance": "",
      "levels": [
       {
@@ -45724,33 +45725,33 @@
       },
       {
        "level": 2,
-       "description": "A lesson is noted but the next start is not checked for it."
+       "description": "A lesson is noted but the next start or practice is not checked for it."
       },
       {
        "level": 3,
-       "description": "The team compares a later relevant acceptance with the earlier issue."
+       "description": "The team compares a later relevant acceptance or practice case with the earlier issue."
       },
       {
        "level": 4,
-       "description": "The owner reviews recurrence after each relevant start and follows gaps."
+       "description": "The owner reviews relevant starts or a practice case every six months and follows gaps."
       },
       {
        "level": 5,
-       "description": "A later comparable start shows the repeated issue did not return."
+       "description": "A later comparable start or practice check confirms the earlier issue is controlled."
       }
      ],
      "checklist": [
       {
        "code": "P1",
-       "text": "A repeated acceptance issue has been identified.",
+       "text": "An acceptance issue has been identified.",
        "level": 2,
-       "action": "Select a repeated acceptance issue"
+       "action": "Select an acceptance issue"
       },
       {
        "code": "P2",
        "text": "The earlier issue and later check use comparable conditions.",
        "level": 3,
-       "action": "Compare the issue on a later similar asset"
+       "action": "Compare the issue with a later start or practice case"
       },
       {
        "code": "P3",
@@ -45760,19 +45761,19 @@
       },
       {
        "code": "P4",
-       "text": "Recurrence is reviewed after each relevant start.",
+       "text": "Relevant starts or a practice case are reviewed every six months.",
        "level": 4,
-       "action": "Review the issue after the next relevant start"
+       "action": "Review acceptance issues and follow gaps every six months"
       },
       {
        "code": "P5",
-       "text": "A later comparable start did not repeat the issue.",
+       "text": "A later start or practice check confirms the issue is controlled.",
        "level": 5,
-       "action": "Record the later acceptance result"
+       "action": "Record the later acceptance or practice result"
       }
      ],
      "guide": {
-      "notes": "Choose a repeated acceptance issue and compare a later similar start with the earlier one. Explain differences in asset design or service conditions before claiming the problem was eliminated.",
+      "notes": "Choose an acceptance issue and compare a later similar start or a marked practice case. Explain differences in asset design or service conditions. A practice case must not be presented as an actual start.",
       "steps": [],
       "photos": [],
       "screens": [
@@ -45914,7 +45915,7 @@
      "critical": false,
      "title": "Assets and parts are reused when they remain suitable",
      "question": "How does the area decide whether an asset or part can be reused safely?",
-     "guidance": "Follow a reuse decision or a practice case using an existing item. Only an authorized person may decide fitness and handling; assessors must not open, lift or test an item.",
+     "guidance": "Follow a reuse decision or a clearly marked practice case using an existing item. Only an authorized person may decide fitness and handling; assessors must not open, lift or test an item. Use the review to improve the safe reuse rule.",
      "evidenceExamples": "The authorized reuse or practice decision; the proposed receiver and condition record.",
      "visualGuidance": "",
      "levels": [
@@ -45936,7 +45937,7 @@
       },
       {
        "level": 5,
-       "description": "A suitable reuse avoided a purchase or disposal and the outcome was checked."
+       "description": "A later reuse or practice review improved the safe reuse rule."
       }
      ],
      "checklist": [
@@ -45966,13 +45967,13 @@
       },
       {
        "code": "P5",
-       "text": "A suitable reuse avoided a purchase or disposal.",
+       "text": "A reuse or practice review improved the safe reuse rule.",
        "level": 5,
-       "action": "Record the checked result of one reuse"
+       "action": "Update the safe reuse rule from a reviewed case"
       }
      ],
      "guide": {
-      "notes": "Follow a reuse decision or a practice case using an existing item. Only an authorized person may decide fitness and handling; assessors must not open, lift or test an item.",
+      "notes": "Follow a reuse decision or a clearly marked practice case using an existing item. Only an authorized person may decide fitness and handling; assessors must not open, lift or test an item. Use the review to improve the safe reuse rule.",
       "steps": [],
       "photos": [],
       "screens": [
@@ -46423,7 +46424,7 @@
      "critical": false,
      "title": "Essential skills are not held by one person alone",
      "question": "How does the area reduce dependence on one person for essential asset work?",
-     "guidance": "Compare the required skills with verified cover across working shifts and outside providers. Do not assume people can take over hazardous work until they are authorized and practically verified.",
+     "guidance": "Compare the required skills with verified cover across working shifts and outside providers. Do not assume people can take over hazardous work until they are authorized and practically verified. A safe practice call or exercise can check the cover route.",
      "evidenceExamples": "The essential skill and cover plan; two verified cover arrangements or a provider agreement.",
      "visualGuidance": "",
      "levels": [
@@ -46433,7 +46434,7 @@
       },
       {
        "level": 2,
-       "description": "A backup is named but is not verified or reachable."
+       "description": "Some essential skills have named cover, but reachability is not checked."
       },
       {
        "level": 3,
@@ -46445,15 +46446,15 @@
       },
       {
        "level": 5,
-       "description": "A former single-person gap was closed and cover worked during a later absence."
+       "description": "Cover improved after a gap or test and worked in a later absence or safe exercise."
       }
      ],
      "checklist": [
       {
        "code": "P1",
-       "text": "A single-person skill dependency is identified.",
+       "text": "Essential skills and their current cover are listed.",
        "level": 2,
-       "action": "List one essential skill held by one person"
+       "action": "List essential skills and their current cover"
       },
       {
        "code": "P2",
@@ -46475,13 +46476,13 @@
       },
       {
        "code": "P5",
-       "text": "Cover worked during a later absence.",
+       "text": "Improved cover worked during a later absence or safe exercise.",
        "level": 5,
-       "action": "Record the result when the cover was needed"
+       "action": "Test the improved cover route and record the result"
       }
      ],
      "guide": {
-      "notes": "Compare the required skills with verified cover across working shifts and outside providers. Do not assume people can take over hazardous work until they are authorized and practically verified.",
+      "notes": "Compare the required skills with verified cover across working shifts and outside providers. Do not assume people can take over hazardous work until they are authorized and practically verified. A safe practice call or exercise can check the cover route.",
       "steps": [],
       "photos": [],
       "screens": [
