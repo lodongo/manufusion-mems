@@ -1,6 +1,6 @@
 {
  "formatVersion": 2,
- "version": "0.11.0-starter",
+ "version": "0.12.0-starter",
  "replaces": [
   "0.1.0-starter",
   "0.2.0-starter",
@@ -11,7 +11,8 @@
   "0.7.0-starter",
   "0.8.0-starter",
   "0.9.0-starter",
-  "0.10.0-starter"
+  "0.10.0-starter",
+  "0.11.0-starter"
  ],
  "status": "starter",
  "description": "Program structure of themes, objectives and criteria. The first stage of 5S is complete for all eight themes; the other programs hold one starter criterion each.",
@@ -35343,6 +35344,15 @@
      "kpis": [
       "DEL04",
       "EFF10"
+     ],
+     "sectionTypes": [
+      "MFG",
+      "MNT",
+      "WHS",
+      "LOG",
+      "UTL",
+      "LAB",
+      "PRJ"
      ]
     },
     {
@@ -44020,6 +44030,15 @@
      "kpis": [
       "EFF03",
       "EFF10"
+     ],
+     "sectionTypes": [
+      "MFG",
+      "MNT",
+      "WHS",
+      "LOG",
+      "UTL",
+      "LAB",
+      "PRJ"
      ]
     },
     {
@@ -44120,6 +44139,15 @@
      "kpis": [
       "EFF10",
       "DEL04"
+     ],
+     "sectionTypes": [
+      "MFG",
+      "MNT",
+      "WHS",
+      "LOG",
+      "UTL",
+      "LAB",
+      "PRJ"
      ]
     },
     {

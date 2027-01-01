@@ -78,6 +78,20 @@ test('a section gets the shared criteria and those of its type',()=>{
  const kept=parseMaturityCatalog({...catalog,programs:[own]}).programs[0];assert.deepEqual(kept.criteria[0].sectionTypes,['PRC']);assert.ok(kept.themes[0].description);
  assert.ok(catalog.programs.every(p=>p.themes.every(t=>t.description)));
 });
+test('Asset Care work-order figures apply to equipment work and every section retains theme coverage',()=>{
+ const asset=catalog.programs.find(p=>p.code==='MAT-PRG-AC')!;
+ const codes=['MAT-CRI-AC-09-001','MAT-CRI-AC-05-172','MAT-CRI-AC-05-173'];
+ for(const type of ['MFG','MNT','WHS','LOG','UTL','LAB','PRJ']){
+  const selected=programForSection(asset,type);for(const code of codes)assert.ok(selected.criteria.some(c=>c.code===code),`${type}: ${code}`);
+ }
+ for(const type of ['QLT','PRC','PLN','HSE','SAL','HRM','FIN','ICT','ADM']){
+  const selected=programForSection(asset,type);for(const code of codes)assert.ok(!selected.criteria.some(c=>c.code===code),`${type}: ${code}`);
+ }
+ for(const type of ['MFG','MNT','QLT','PRC','WHS','LOG','PLN','HSE','UTL','LAB','PRJ','SAL','HRM','FIN','ICT','ADM']){
+  const selected=programForSection(asset,type);
+  for(const theme of selected.themes)for(const stage of selected.stages)assert.ok(selected.criteria.filter(c=>c.themeCode===theme.code&&c.stage===stage.code).length>=3,`${type}: ${theme.name}, ${stage.code}`);
+ }
+});
 test('copied answers are proposals: they never score until they are confirmed',()=>{
  const merged=mergeResults(five,[answer(program.criteria[0].code,4)],five.criteria.map(c=>answer(c.code,5)));
  assert.equal(merged.length,5);assert.equal(scoredResults(merged).length,1);assert.equal(merged[1].self?.score,5);assert.equal(merged[1].copied,true);
