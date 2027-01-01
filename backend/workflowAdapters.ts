@@ -1417,7 +1417,7 @@ const maturitySites: Adapter = {
 const maturityActions: Adapter = {
     key: 'mat.action', ...MAT_LINK, label: 'Improvement action',
     collection: (org) => `${root(org)}/maturity_actions`, statuses: ['open', 'verification'], live: (d) => !!str(d.sectionId),
-    routes: /^org\.maturity\.(plan$|suggestion\.decide$|action\.|handover\.|section\.appoint$|site\.save$)/,
+    routes: /^org\.maturity\.(plan$|submit$|review$|suggestion\.decide$|action\.|handover\.|section\.appoint$|site\.save$)/,
     link: 'maturity/actions', linkLabel: 'Organization Maturity › Improvement actions',
     ref: (id, d) => str(d.criterionCode) || id, title: (id, d) => str(d.title).slice(0, 160),
     stage: async (env, id, d) => (await maturityActions.stages!(env, id, d))[0] ?? null,
@@ -1431,8 +1431,9 @@ const maturityActions: Adapter = {
             const section = o((await getDoc(`${root(env.orgId)}/maturity_sections/${str(d.sectionId)}`))?.data), never = [str(d.owner), str(d.submittedBy)];
             out.push(stage(`verify|${str(d.submittedAt)}`, 'Verify the evidence and close the action', only(env, ...new Set([...await matActing(env, o(o(section.programs)[str(d.programCode)]), 'champion'), ...await matActing(env, site, 'site')].filter((u) => !never.includes(u)))), extra));
         }
-        // The sponsors decide nothing; they are told that an action is late, until it closes.
+        // The sponsors decide nothing; they are told at once of a danger to life, and when an action is late, until it closes.
         const sponsors = await matActing(env, site, 'sponsor');
+        if (d.danger === true && sponsors.length) out.push(stage(`danger|${str(d.createdAt)}`, 'Danger to life: see that it is solved by the next day, and give what is needed', only(env, ...sponsors), extra));
         if (str(d.dueDate) < await matToday(env) && sponsors.length) out.push(stage(`late|${str(d.dueDate)}`, 'Overdue: follow it up with the owner', only(env, ...sponsors), extra));
         return out;
     },
