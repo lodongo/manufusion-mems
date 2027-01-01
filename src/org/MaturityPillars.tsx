@@ -1,0 +1,90 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Eye, Flag, Info, Lock, Pencil, TriangleAlert } from 'lucide-react';
+import { Button } from '../admin/kit';
+import { percentOf } from '../shared/maturity';
+import { REF_FILL, REF_INK, scoreFill, scoreInk } from '../shared/score';
+import { TEAM_HUE } from './MaturityTeam';
+import { percent } from './maturityUi';
+
+// An opened assessment, one stage at a time: a pillar that fills the screen. Its head with the figures stays in place, and
+// its themes scroll below. Swipe, or use the arrows, for the stage before or after. A locked pillar can be read, not assessed.
+
+/** Everything that is known about a group of criteria. */
+export interface Stats { total: number; done: number; score: number | null; start: number | null; /** How many criteria have no level, and levels 1 to 5. */ levels: number[]; proof: number; critical: number; gaps: number; raised: number; lowered: number; planned: number; waits: number; ideas: number; advice: number; changes: number; actions: number; pending: number; late: number }
+export interface ThemePillar { code: string; name: string; mine: boolean; s: Stats }
+export interface Pillar { code: string; name: string; open: boolean; themes: ThemePillar[]; s: Stats; /** The stage before, and what it must reach. */ gate: { name: string; share: number | null; need: number; low: number | null; lowTheme: string; lowNeed: number; gaps: number } | null }
+const pct = (n: number | null) => (n === null ? '–' : `${Math.round(percentOf(n))}%`), ink = (n: number | null) => (n === null ? undefined : scoreInk(percentOf(n)));
+const LEVEL = (n: number) => scoreFill((n - 1) * 25);
+
+/** How many criteria stand on each level, as one bar with its numbers. */
+function Spread({ s, thin }: { s: Stats; thin?: boolean }) {
+    if (!s.total) return null; const order = [1, 2, 3, 4, 5, 0], name = (i: number) => (i ? `level ${i}` : 'no level');
+    return <div><div role='img' aria-label={order.filter((i) => s.levels[i]).map((i) => `${s.levels[i]} on ${name(i)}`).join(', ')} className={`flex gap-px overflow-hidden rounded-md ${thin ? 'h-2.5' : 'h-5'}`}>{order.map((i) => s.levels[i] > 0 && <span key={i} className='flex items-center justify-center overflow-hidden text-xs font-bold' style={{ flexGrow: s.levels[i], flexBasis: 0, background: i ? LEVEL(i) : 'rgb(var(--c-line))', color: i ? '#111827' : 'rgb(var(--c-muted))' }}>{!thin && s.levels[i]}</span>)}</div>
+        <p className='mt-1 flex flex-wrap gap-x-2.5 text-xs leading-tight text-muted'>{order.filter((i) => s.levels[i]).map((i) => <span key={i} className='inline-flex items-center gap-1 whitespace-nowrap'><span aria-hidden className='h-2 w-2 rounded-sm' style={{ background: i ? LEVEL(i) : 'rgb(var(--c-line))' }} />{i ? `L${i}` : 'None'} <strong className='tabular-nums text-ink'>{s.levels[i]}</strong> {percent(s.levels[i], s.total)}%</span>)}</p></div>;
+}
+function Tiles({ s, word, small }: { s: Stats; word: string; small?: boolean }) {
+    const share = percent(s.done, s.total), closed = s.actions - s.pending;
+    // value, what it is, color by meaning
+    const list: Array<[string, string, string | undefined, string?]> = [
+        [`${s.done}/${s.total}`, word, scoreInk(share), `${share}%`], [`${s.proof}/${s.total}`, 'Proof', scoreInk(percent(s.proof, s.total)), `${percent(s.proof, s.total)}%`],
+        [String(s.gaps), 'Critical', s.gaps ? scoreInk(0) : s.critical ? scoreInk(100) : undefined, `low of ${s.critical}`], [`${closed}/${s.actions}`, 'Actions', s.actions ? scoreInk(percent(closed, s.actions)) : undefined, s.actions ? `${percent(closed, s.actions)}% done` : 'none'],
+        [String(s.pending), 'Pending', s.pending ? scoreInk(50) : undefined, s.late ? `${s.late} late` : 'none late'], [s.raised ? `+${s.raised}` : '0', 'Raised', s.raised ? scoreInk(100) : undefined, `${s.lowered} lowered`],
+        [String(s.planned), 'Planned', s.planned ? scoreInk(50) : undefined, 'levels'], [String(s.changes), 'Changes', s.changes ? REF_INK : undefined, '24 h'],
+    ];
+    return <dl className='grid grid-cols-4 gap-1 sm:grid-cols-8'>{list.map(([v, k, c, sub]) => <div key={k} className={`min-w-0 rounded-lg px-1 text-center ${small ? 'bg-page py-1' : 'bg-page py-1.5'}`}><dd className={`truncate font-bold leading-tight tabular-nums ${small ? 'text-sm' : 'text-base'}`} style={{ color: c }}>{v}</dd><dt className='truncate text-xs leading-tight text-soft'>{k}</dt><dd className='truncate text-xs leading-tight tabular-nums text-muted' style={{ color: k === 'Pending' && s.late ? scoreInk(0) : undefined }}>{sub}</dd></div>)}</dl>;
+}
+/** From the start to now, with the target in blue. */
+function Way({ s, target }: { s: Stats; target: number | null }) {
+    const to = s.score, from = s.start, d = to !== null && from !== null ? Math.round(percentOf(to)) - Math.round(percentOf(from)) : 0;
+    return <div><span aria-hidden className='relative block h-2 rounded-full bg-line'>{to !== null && <span className='absolute inset-y-0 left-0 rounded-full transition-all duration-500' style={{ width: `${percentOf(to)}%`, background: scoreFill(percentOf(to)) }} />}{from !== null && <span className='absolute -inset-y-0.5 w-0.5 bg-ink' style={{ left: `${percentOf(from)}%` }} />}{target !== null && <span className='absolute -inset-y-1 w-1 -translate-x-1/2 rounded-full' style={{ left: `${percentOf(target)}%`, background: REF_FILL }} />}</span>
+        <p className='mt-1 flex justify-between gap-2 text-xs leading-tight text-muted'><span>Start <strong className='tabular-nums text-ink'>{pct(from)}</strong></span>{d !== 0 && <strong className='tabular-nums' style={{ color: scoreInk(d > 0 ? 100 : 0) }}>{d > 0 ? '+' : ''}{d}%</strong>}<span>Target <strong className='tabular-nums' style={{ color: REF_INK }}>{pct(target)}</strong></span></p></div>;
+}
+const Gate = ({ g }: { g: NonNullable<Pillar['gate']> }) => { const line = (label: string, n: number | null, need: number) => <div><p className='flex justify-between gap-2 text-xs'><span className='min-w-0 truncate text-soft'>{label}</span><span className='shrink-0 font-semibold tabular-nums' style={{ color: n === null ? undefined : scoreInk(n >= need ? 100 : (n / need) * 60) }}>{n === null ? '–' : `${n}%`} <span style={{ color: REF_INK }}>of {need}%</span></span></p><span aria-hidden className='relative mt-0.5 block h-1.5 rounded-full bg-line'>{n !== null && <span className='absolute inset-y-0 left-0 rounded-full' style={{ width: `${Math.min(100, n)}%`, background: scoreFill(n >= need ? 100 : (n / need) * 60) }} />}<span className='absolute -inset-y-0.5 w-0.5' style={{ left: `${need}%`, background: REF_FILL }} /></span></div>;
+    return <div className='space-y-1.5 rounded-xl bg-page p-2.5'><p className='text-xs font-semibold text-ink'>It can be assessed once {g.name} reaches</p>{line('All themes together', g.share, g.need)}{line(`Weakest theme${g.lowTheme ? `: ${g.lowTheme}` : ''}`, g.low, g.lowNeed)}{g.gaps > 0 && <p className='flex items-center gap-1.5 text-xs font-semibold' style={{ color: scoreInk(0) }}><TriangleAlert aria-hidden className='h-3.5 w-3.5' />{g.gaps} critical {g.gaps === 1 ? 'point' : 'points'} to solve</p>}</div>; };
+
+export interface PillarProps {
+    title: string; sub: string; pillars: Pillar[]; at: string; onAt: (code: string) => void; all: Stats; target: number | null; status: ReactNode; notes: ReactNode; word: string; edits: boolean; closed: boolean; waits: boolean;
+    action: { label: string; run: () => void; busy: boolean; off: boolean } | null; onBack: () => void; onDetails: () => void; onTheme: (stage: string, theme: string) => void;
+}
+export default function Pillars(p: PillarProps) {
+    const { pillars } = p, row = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null), first = Math.max(0, pillars.findIndex((x) => x.code === p.at)), [i, setI] = useState(first), timer = useRef(0), /** Where an arrow leads, until the page is there. A finger takes over. */ goal = useRef<number | null>(null), free = () => { goal.current = null; };
+    const show = (n: number, smooth = true) => { const r = row.current; if (!r || n < 0 || n >= pillars.length) return; goal.current = n; r.scrollTo({ left: n * r.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); setI(n); p.onAt(pillars[n].code); };
+    useEffect(() => { show(first, false); box.current?.focus(); const r = row.current; if (!r) return; const o = new ResizeObserver(() => { r.scrollTo({ left: now.current * r.clientWidth }); }); o.observe(r); return () => { o.disconnect(); window.clearTimeout(timer.current); }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    const now = useRef(i); now.current = i;
+    const keys = useRef<(e: KeyboardEvent) => void>(() => undefined); keys.current = (e) => { if ([...document.querySelectorAll('[role=dialog]')].some((d) => d !== box.current)) return; if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); else if (e.key === 'Escape') p.onBack(); };
+    useEffect(() => { const on = (e: KeyboardEvent) => keys.current(e); window.addEventListener('keydown', on); return () => window.removeEventListener('keydown', on); }, []);
+    const s = p.all, share = percent(s.done, s.total);
+    return <div ref={box} role='dialog' aria-modal='true' aria-label={`${p.title}, stages`} tabIndex={-1} className='fixed inset-0 z-[80] flex flex-col bg-page outline-none'>
+        <header className='shrink-0 border-b border-line bg-panel px-1.5 pb-1.5 pt-[max(.25rem,env(safe-area-inset-top))]'><div className='mx-auto max-w-6xl'>
+            <div className='flex items-center gap-1'><button type='button' aria-label='Back' onClick={p.onBack} className='flex h-11 w-10 shrink-0 items-center justify-center text-soft'><ArrowLeft aria-hidden className='h-5 w-5' /></button><div className='min-w-0 flex-1 leading-tight'><h1 className='truncate text-sm font-bold text-ink'>{p.title}</h1><p className='truncate text-xs text-muted'>{p.sub}</p></div><button type='button' aria-label='Details' title='Result, changes, people and report' onClick={p.onDetails} className='flex h-11 w-10 shrink-0 items-center justify-center text-soft'><Info aria-hidden className='h-5 w-5' /></button>{p.action && <Button busy={p.action.busy} disabled={p.action.off} onClick={p.action.run}>{p.action.label}</Button>}</div>
+            <section aria-label='Overall result' className='relative mt-1 flex items-center gap-x-1.5 overflow-x-auto whitespace-nowrap px-1.5 pb-1.5 text-xs text-muted sm:gap-x-4'><strong className='text-base leading-none tabular-nums' style={{ color: ink(s.score) }}>{pct(s.score)}</strong>{p.status}<span>{p.word} <strong className='tabular-nums text-ink'>{s.done}/{s.total}<span className='hidden sm:inline'> · {share}%</span></strong></span><span>Target <strong className='tabular-nums' style={{ color: REF_INK }}>{pct(p.target)}</strong></span><span>Pending <strong className='tabular-nums text-ink'>{s.pending}/{s.actions}</strong></span><span aria-hidden className='absolute inset-x-2 bottom-0 h-0.5 bg-line'><span className='block h-full' style={{ width: `${share}%`, background: scoreFill(share) }} /></span></section>
+        </div></header>
+        {p.notes}
+        <div ref={row} onTouchStart={free} onWheel={free} onScroll={(e) => { const r = e.currentTarget; window.clearTimeout(timer.current); timer.current = window.setTimeout(() => { if (!r.isConnected || !r.clientWidth) return; const n = Math.round(r.scrollLeft / Math.max(1, r.clientWidth)), to = goal.current; free(); if (to !== null) { if (to !== n) r.scrollTo({ left: to * r.clientWidth }); return; } if (n !== now.current && pillars[n]) { setI(n); p.onAt(pillars[n].code); } }, 120); }} className='flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none]'>
+            {pillars.map((x, n) => <div key={x.code} className='flex h-full w-full shrink-0 snap-center justify-center px-2 pb-[max(.5rem,env(safe-area-inset-bottom))] pt-2 sm:px-4'><PillarView x={x} n={n} p={p} on={n === i} onPrev={n > 0 ? () => show(n - 1) : undefined} onNext={n < pillars.length - 1 ? () => show(n + 1) : undefined} /></div>)}
+        </div>
+    </div>;
+}
+function PillarView({ x, n, p, on, onPrev, onNext }: { x: Pillar; n: number; p: PillarProps; on: boolean; onPrev?: () => void; onNext?: () => void }) {
+    const { s } = x, locked = !x.open, hue = locked ? 'rgb(var(--c-muted))' : s.score === null ? REF_FILL : scoreFill(percentOf(s.score)), mix = (k: number) => `color-mix(in oklab, ${hue} ${k}%, rgb(var(--c-panel)))`, edge = `color-mix(in oklab, ${hue} 45%, rgb(var(--c-line)))`, arrow = 'flex h-12 w-11 shrink-0 items-center justify-center rounded-xl text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-20';
+    const state = locked ? 'Locked, read only' : p.closed ? 'Closed, read only' : p.waits ? 'Not started' : p.edits ? 'Open to you' : 'Open, read only', Icon = locked ? Lock : p.edits && !p.closed && !p.waits ? Pencil : Eye;
+    return <section aria-label={`Stage ${n + 1}: ${x.name}`} aria-hidden={!on || undefined} {...(!on ? { inert: '' as unknown as boolean } : {})} className='flex h-full w-full max-w-6xl flex-col'>
+        {/* The capital of the pillar */}
+        <div className='shrink-0 rounded-t-2xl border-2 px-1 py-1' style={{ borderColor: edge, background: mix(locked ? 14 : 20) }}><div className='flex items-center'><button type='button' aria-label='Stage before' disabled={!onPrev} onClick={onPrev} className={arrow}><ChevronLeft aria-hidden className='h-6 w-6' /></button>
+            <div className='min-w-0 flex-1 text-center leading-tight'><p className='text-xs text-soft'>Stage {n + 1} of {p.pillars.length}</p><h2 className='break-words text-lg font-bold text-ink'>{x.name}</h2><p className='flex items-center justify-center gap-1 text-xs text-soft'><Icon aria-hidden className='h-3 w-3' />{state}</p></div>
+            <button type='button' aria-label='Next stage' disabled={!onNext} onClick={onNext} className={arrow}><ChevronRight aria-hidden className='h-6 w-6' /></button></div></div>
+        {/* The shaft */}
+        <div className='mx-1.5 flex min-h-0 flex-1 flex-col border-x-2 sm:mx-3' style={{ borderColor: edge, background: `linear-gradient(90deg, ${mix(10)}, rgb(var(--c-panel)) 18%, rgb(var(--c-panel)) 82%, ${mix(10)})` }}>
+            {s.total > 0 && <div className='shrink-0 space-y-2 border-b border-line p-2.5'>{locked ? <><div className='flex flex-wrap justify-center gap-x-4 gap-y-0.5 text-xs text-soft'><span><strong className='tabular-nums text-ink'>{s.total}</strong> criteria</span><span><strong className='tabular-nums text-ink'>{x.themes.length}</strong> themes</span><span><strong className='tabular-nums' style={{ color: s.critical ? scoreInk(0) : undefined }}>{s.critical}</strong> critical</span></div>{x.gate && <Gate g={x.gate} />}</>
+                : <><div className='flex items-center gap-3'><p className='shrink-0 text-center leading-none'><span className='text-4xl font-bold tabular-nums' style={{ color: ink(s.score) }}>{pct(s.score)}</span><span className='mt-1 block text-xs text-muted'>{s.score === null ? 'No level yet' : `${s.score.toFixed(1)} of 5`}</span></p><div className='min-w-0 flex-1'><Way s={s} target={p.target} /></div></div><Spread s={s} /><Tiles s={s} word={p.word} /></>}</div>}
+            <ul className='min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-y-contain p-2 lg:grid lg:grid-cols-2 lg:content-start lg:gap-2 lg:space-y-0'>
+                {!x.themes.length && <li className='px-4 py-10 text-center text-sm text-muted'>MEMS has no criteria for this stage yet.</li>}
+                {x.themes.map((t) => <li key={t.code}><button type='button' onClick={() => p.onTheme(x.code, t.code)} className={`w-full space-y-2 rounded-xl border border-l-[6px] border-line p-2.5 text-left active:scale-[.995] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand ${locked ? 'bg-line/25' : 'bg-panel'}`} style={{ borderLeftColor: locked || t.s.score === null ? 'rgb(var(--c-muted))' : scoreFill(percentOf(t.s.score)) }}>
+                    <span className='flex items-center gap-2'><span className={`min-w-0 flex-1 break-words text-sm font-bold leading-tight ${locked ? 'text-soft' : 'text-ink'}`}>{t.name}</span>{locked ? <span className='flex items-center gap-2 text-xs tabular-nums text-muted'>{t.s.total} {t.s.total === 1 ? 'criterion' : 'criteria'}{t.s.critical > 0 && <span className='inline-flex items-center gap-0.5' style={{ color: scoreInk(0) }}><TriangleAlert aria-hidden className='h-3 w-3' />{t.s.critical}</span>}<Lock aria-hidden className='h-3.5 w-3.5' /></span> : <><span className='text-xs tabular-nums text-muted'>{t.s.score === null ? '' : `${t.s.score.toFixed(1)}/5`}</span><span className='text-base font-bold tabular-nums' style={{ color: ink(t.s.score) }}>{pct(t.s.score)}</span>{t.s.done === t.s.total && <Check aria-label='Done' className='h-4 w-4 shrink-0' style={{ color: scoreInk(100) }} />}</>}<ChevronRight aria-hidden className='h-4 w-4 shrink-0 text-muted' /></span>
+                    {!locked && <><Spread s={t.s} thin /><Tiles s={t.s} word={p.word} small />{(t.s.waits > 0 || t.s.ideas > 0 || t.s.advice > 0 || t.mine) && <span className='flex flex-wrap gap-x-3 gap-y-0.5 text-xs font-semibold'>{t.s.waits > 0 && <span style={{ color: `color-mix(in oklab, hsl(${TEAM_HUE} 75% 42%) 72%, rgb(var(--c-ink)))` }}>{t.s.waits} to confirm</span>}{t.s.ideas > 0 && <span className='text-soft'>{t.s.ideas} {t.s.ideas === 1 ? 'idea' : 'ideas'}</span>}{t.s.advice > 0 && <span className='text-soft'>{t.s.advice} advice</span>}{t.mine && <span className='inline-flex items-center gap-1 text-brand'><Flag aria-hidden className='h-3 w-3' />Yours</span>}</span>}</>}
+                </button></li>)}</ul>
+        </div>
+        {/* The base */}
+        <div aria-hidden className='h-3 shrink-0 rounded-b-xl border-2' style={{ borderColor: edge, background: mix(locked ? 14 : 20) }} />
+    </section>;
+}
