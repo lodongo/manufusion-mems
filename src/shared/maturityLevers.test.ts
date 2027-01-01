@@ -19,7 +19,7 @@ test('the top list is mixed, and work without a direct effect is marked as at st
 });
 test('a critical criterion below level 3 keeps the next stage closed', () => {
     const p = { stages: [{ code: 'A', name: 'A' }, { code: 'B', name: 'B' }], themes: [{ code: 't', name: 'T' }], criteria: [...Array.from({ length: 30 }, (_, i) => ({ code: `x${i}`, themeCode: 't', stage: 'A' })), { code: 'k', themeCode: 't', stage: 'A', title: 'Exit free', critical: true }, { code: 'b', themeCode: 't', stage: 'B' }] };
-    const at = (k: number | null) => stagesOf(p, DEFAULT_GATE, [], (code) => (code === 'k' ? k : code === 'b' ? null : 5)); assert.equal(at(3)[1].open, true); assert.equal(at(2)[1].open, false); assert.deepEqual(at(2)[0].gaps, [{ code: 'k', title: 'Exit free' }]); assert.equal(at(null)[1].open, true, 'not applicable is no gap');
+    const at = (k: number | null) => stagesOf(p, DEFAULT_GATE, [], (code) => (code === 'k' ? k : code === 'b' ? null : 5)); assert.equal(at(3)[1].open, true); assert.equal(at(2)[1].open, false); assert.deepEqual(at(2)[0].gaps, [{ code: 'k', title: 'Exit free' }]); assert.equal(at(null)[1].open, false, 'an unanswered critical point blocks the next stage');
 });
 test('proof that was used twice, is old or came along is shown', () => {
     const file = (id: string, more = {}) => ({ id, name: id, hash: id, ...more }), r = (criterionCode: string, ...attachments: object[]) => ({ criterionCode, attachments });
