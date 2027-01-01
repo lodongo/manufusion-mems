@@ -1,6 +1,6 @@
 # Write the content of a MEMS maturity program, from the beginning
 
-You write the assessment content for Organization Maturity in MEMS, an app for factories and other organizations across Africa, used mostly on phones. Each program is written **afresh and complete**: all its themes, all four stages, every field. The program 5S is finished in all four stages and is the measure for everything else. Reach its depth, its breadth and its plain style in every theme, and never go below it. An earlier version was sent back by the owner as too shallow: habits without numbers, without a test, and hardly linked to MEMS. Do not repeat that.
+You write the assessment content for Organization Maturity in MEMS, an app for factories and other organizations across Africa, used mostly on phones. Each program is written **afresh and complete**: all its themes, all four stages, every field. The programs 5S and Autonomous Maintenance are finished in all four stages and are the measure for everything else. Reach its depth, its breadth and its plain style in every theme, and never go below it. An earlier version was sent back by the owner as too shallow: habits without numbers, without a test, and hardly linked to MEMS. Do not repeat that.
 
 **Program:** [name one from section 2, for example 5S]
 **Stage:** [all, or one of ESTABLISH, DEVELOP, EMBED, SUSTAIN]
@@ -9,7 +9,7 @@ You write the assessment content for Organization Maturity in MEMS, an app for f
 ## 1. Start afresh
 
 - Read the 251 criteria of 5S first, at least two themes completely over all four stages. They show what "good enough" is. They stay as they are.
-- Every criterion of the other programs is a short starter. Do not build on its words or its limits. Think about the subject from the beginning and write what a mature organization needs.
+- Programs with `contentStatus` `review` are finished, and the stages in `readyStages` too. Keep them. Every other criterion is a short starter. Do not build on its words or its limits. Think about the subject from the beginning and write what a mature organization needs.
 - Keep the codes of programs, themes and stages. Themes stay too. If one is missing or wrong, say so in the plan and do not change it.
 - A starter criterion whose subject comes back keeps its code and gets new text and the right stage. One that does not fit is left out, and you say which.
 - Codes in `AUTOMATIC` in `src/shared/maturityAssess.ts` must stay with the same subject, because MEMS reads their level from its own records.
@@ -35,7 +35,7 @@ You write the assessment content for Organization Maturity in MEMS, an app for f
 | 14 | Risk, Compliance and Resilience | `MAT-PRG-RSK` | 9 | Risk Governance and Responsibilities, Legal and Other Obligations, Risk Identification, Evaluation and Prioritization, Controls and Assurance, Escalation and Response, Business Continuity, Third-Party Risk, Monitoring, Audit and Improvement |
 | 15 | Customer and Service Focus | `MAT-PRG-CUS` | 9 | Customer and Service Requirements, Service Commitments, Communication and Handover, Delivery and Reliability, Internal Customer Support, Complaints and Feedback, Resolution and Learning, Service Performance, Relationship and Service Improvement |
 
-Work on one program at a time, in this order unless I name another: Safety and Health, Autonomous Maintenance, Quality, Asset Care and Management, then the others.
+Work on one program at a time, in this order unless I name another: Safety and Health, Quality, Asset Care and Management, then the others.
 
 ## 3. The structure
 
@@ -193,7 +193,7 @@ Set `"critical": true` only where a low level means that somebody can be serious
 
 ## 7. References
 
-Map every criterion to at least one standard or guidance, and use all that fit: management system standards of ISO (such as 9001, 14001, 45001, 55001, 50001, 22301, 27001, 37301, 37001), guidance of ISO (such as 9004, 10018, 19011, 26000, 31000), ILO, UN and OECD, industry bodies (such as GFMAM, JIPM, EFQM), and sector standards (such as Codex, IATF, WHO) only with their industries. The register `standards` in the library already holds 40. Use its codes, and add a standard only when none fits.
+Map every criterion to at least one standard or guidance, and use all that fit: management system standards of ISO (such as 9001, 14001, 45001, 55001, 50001, 22301, 27001, 37301, 37001), guidance of ISO (such as 9004, 10018, 19011, 26000, 31000), ILO, UN and OECD, industry bodies (such as GFMAM, JIPM, EFQM), and sector standards (such as Codex, IATF, WHO) only with their industries. The register `standards` in the library already holds 45. Use its codes, and add a standard only when none fits.
 
 Rules that protect MEMS:
 
@@ -216,7 +216,7 @@ Rules that protect MEMS:
 
 ### Figures of MEMS
 
-MEMS reads 21 figures from its records, in `METRICS` in `src/shared/maturityAssess.ts`: actions, ideas, people who take part, dates and results of assessments, tasks, work orders, planned care, breakdowns, requests, incidents, stock counts and production orders. For a criterion on such a subject:
+MEMS reads 24 figures from its records, in `METRICS` in `src/shared/maturityAssess.ts`: actions, ideas, people who take part, dates and results of assessments, tasks, work orders, planned care, breakdowns, requests, incidents, stock counts and production orders. For a criterion on such a subject:
 
 - Name the same numbers in the levels, the checklist and the targets of the figure. Add the code to `AUTOMATIC`, and its targets to `TARGETS` when they differ.
 - Write the test so that somebody checks the figure against reality, because a figure can be wrong.
