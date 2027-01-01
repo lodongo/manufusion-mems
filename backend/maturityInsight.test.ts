@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {childrenOf,cellsOf,nextOf,readInsight,statesOf,summaryOn,trendOf,wayTo} from '../src/shared/maturityInsight';
+import {statusLevels,statusOf,statusRows} from '../src/shared/maturityStatus';
 import {datesBetween,momentOf,newCalendar,nextDue,targetAfter} from '../src/shared/maturityPlan';
 
 const kpi={first:2,step:.3,goal:4},run=(id:string,sectionId:string,day:string,score:number,target:number,extra={})=>({id,sectionId,programCode:'X',status:'archived',archivedAt:day,scheduledDate:day,score:{score,themes:[]},target,...extra});
@@ -23,4 +24,17 @@ test('the calendar counts from its start date, and a target stops at the goal',(
  assert.equal(nextDue({...c,programs:{X:'weekly'}},'X',{latest:{scheduledDate:'2030-01-01'}}),'2030-01-05');
  assert.equal(targetAfter(kpi,null),2);assert.equal(targetAfter(kpi,2.45),2.75);assert.equal(targetAfter(kpi,3.9),4);assert.equal(targetAfter(kpi,4.6),4);
  assert.equal(new Date(momentOf('2027-01-01','17:00','Africa/Nairobi')).toISOString(),'2027-01-01T14:00:00.000Z');
+});
+
+test('the status table counts the latest assessment of each area, its points and its actions',()=>{
+ const live={id:'9',sectionId:'A',programCode:'X',status:'active',scheduledDate:'2026-10-01',progress:{score:3.5,answered:2},criterionCount:4},x=readInsight({...data,runs:[...data.runs,live]}),act=(runId:string,status:string,dueDate:string)=>({runId,status,dueDate});
+ const all=statusOf(x.cells,[act('2','closed','2026-06-01'),act('9','open','2026-08-01'),act('3','open','2026-09-01'),act('1','open','2026-03-01')],data.today);
+ // A is open again, B and C are closed, and Y in C has nothing yet.
+ assert.deepEqual([all.areas,all.started,all.finished,all.open],[4,3,2,1]);assert.equal(all.live,3.5);
+ // Levels 3, 1 and 4 are 50, 0 and 75 points of 100; the area without a result gives none.
+ assert.deepEqual([all.points,all.possible],[125,400]);
+ // The action of an assessment before the last one does not count.
+ assert.deepEqual([all.actions,all.closed,all.late],[3,1,1]);
+ assert.deepEqual(statusLevels(x,x.cells),['upper','site','department','cost_center']);
+ const sites=statusRows(x,x.cells,'site',[],data.today);assert.deepEqual(sites.map(r=>[r.id,r.areas]),[['S1',2],['S2',2]]);assert.deepEqual(statusRows(x,x.cells,'programs',[],data.today).map(r=>[r.id,r.finished]),[['X',2],['Y',0]]);
 });

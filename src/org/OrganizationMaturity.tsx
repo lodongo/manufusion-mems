@@ -12,11 +12,13 @@ import { ProgramEditor, ProgramPage, Programs } from './MaturityPrograms';
 import { ModuleArticle, ModuleDocs } from './ModuleDocs';
 import { CalendarPage, CalendarSetup, KpiPage, RequestPage, RequestsPage } from './MaturityCalendar';
 import MaturityDashboard from './MaturityDashboard';
+import { LinkModulePage } from './MaturityLinks';
 import { ManagementPage } from './MaturityActivity';
 import { AssurancePage, MyMaturity } from './MaturityMy';
 import { OrgSetup } from './MaturityOrgSetup';
 import { Hierarchy, PeopleHome, RulesPage, SectionPeoplePage, SitePeoplePage } from './MaturityPeople';
 import { CreatePage, SectionPage, SetupHome, SitePage, TypesPage } from './MaturitySetup';
+import { LINK_MODULES, type LinkModule } from '../shared/kpiLinks';
 import { percentOf } from '../shared/maturity';
 import { livePulse } from './useMaturitySync';
 import { Badge, ScorePill, StatusBadge, Workspace, day, go, kindName, people, percent, post, runLate, runState, typeName, words, type Dashboard, type Row } from './maturityUi';
@@ -50,7 +52,8 @@ export default function OrganizationMaturity({ tab = 'dashboard', selected = '',
     if ((tab === 'site' || tab === 'site_people') && selected) { const site = data.sites.find((s) => s.id === selected), Page = tab === 'site' ? SitePage : SitePeoplePage; return site ? <Page key={tab + selected} {...props} site={site} /> : missing('This site'); }
     if ((tab === 'section' || tab === 'section_people') && selected) { const Page = tab === 'section' ? SectionPage : SectionPeoplePage; const site = data.sites.find((s) => s.sections.some((x) => x.id === selected)), section = site?.sections.find((x) => x.id === selected); return site && section && (tab === 'section' || section.included) ? <Page key={tab + selected + section.revision} {...props} site={site} section={section} /> : missing('This cost center'); }
     if (tab === 'program_edit' && selected) return data.me.coordinator ? <ProgramEditor key={selected} {...props} code={selected} /> : missing('This page');
-    if (tab === 'programs' && selected) { const program = data.programs.find((p) => p.code === selected); return program ? <ProgramPage {...props} program={program} /> : <Spinner />; }
+    if (tab === 'kpis' && Object.keys(LINK_MODULES).includes(selected)) return <LinkModulePage key={selected} module={selected as LinkModule} />;
+    if (tab === 'programs' && selected) { const [code, stage = '', theme = ''] = selected.split('~'), program = data.programs.find((p) => p.code === code); return program ? <ProgramPage key={code} {...props} program={program} stage={stage} theme={theme} /> : <Spinner />; }
     if (tab === 'actions' && selected) { const action = data.actions.find((a) => a.id === selected); return action ? <ActionPage key={selected} data={data} action={{ ...action, ownerName: data.names[action.owner] }} uid={uid} reload={reload} /> : missing('This improvement action'); }
     const page = NAV.find((n) => n.key === tab) ?? NAV[0], creates = data.sites.some((s) => s.canConfigure), runs: Row[] = data.runs.map((r) => ({ ...r, assessorName: people(data.names, r.teams.assessor.keys, ''), moderatorName: people(data.names, r.teams.moderator.keys, ''), typeText: typeName(data.sectionTypes, r.sectionType) }));
     return <Workspace flush={['actions', 'reports', 'hierarchy'].includes(page.key)} header={<SubmoduleHeader title={page.key === 'dashboard' ? 'Organization Maturity' : page.label} Icon={page.Icon} contextKey='MAT' current={page.key} items={NAV} onSelect={(key) => go(key)} />}>

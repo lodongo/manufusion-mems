@@ -67,6 +67,9 @@ export function parseMaturityCatalog(raw:unknown):MaturityCatalog {
 /** The criteria that count here: the shared ones, those for this type of work, and of these the ones for the industry of the organization. */
 /** What counts in one cost center: for its department, its industry and the equipment that it has. */
 export function programForSection(program:MaturityProgram,type:string,industry='',without:readonly string[]=[]):MaturityProgram{return {...program,criteria:program.criteria.filter(c=>(!c.systems?.length||c.systems.some(s=>!without.includes(s)))&&(!c.sectionTypes?.length||c.sectionTypes.includes(type))&&(!c.industries?.length||c.industries.some(i=>industry===i||industry.startsWith(i+'-'))))};}
+/** What a program holds, in numbers. */
+export interface ContentCount { stages:number; themes:number; criteria:number; critical:number }
+export const countContent=(p:MaturityProgram):ContentCount=>({stages:new Set(p.criteria.map(c=>c.stage)).size,themes:new Set(p.criteria.map(c=>c.themeCode)).size,criteria:p.criteria.length,critical:p.criteria.filter(c=>c.critical).length});
 /** The program without its references, which only MEMS sees. */
 export const withoutReferences=(program:MaturityProgram):MaturityProgram=>({...program,criteria:program.criteria.map(c=>({...c,references:[]}))});
 

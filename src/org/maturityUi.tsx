@@ -19,7 +19,10 @@ import { REF_FILL, REF_INK, scoreFill, scoreInk } from '../shared/score';
 export type Row = Record<string, any>;
 export type Link = { type: string; id: string };
 export type Attachment = { id: string; name: string };
-export type Program = { code: string; name: string; contentStatus: string; enabled: boolean; origin?: 'master' | 'adapted' | 'own'; criterionCount: number; sharedCount?: number; typeCounts?: Record<string, number>; /** For each department, how many criteria ask about one kind of equipment. */ equipmentCounts?: Record<string, Record<string, number>>; themes: Row[]; stages: Row[] };
+/** What a program holds for one cost center. */
+export type Content = { stages: number; themes: number; criteria: number; critical: number };
+export const contentText = (x: Content) => [`${x.stages} ${x.stages === 1 ? 'stage' : 'stages'}`, `${x.themes} ${x.themes === 1 ? 'theme' : 'themes'}`, `${x.criteria} ${x.criteria === 1 ? 'criterion' : 'criteria'}`].join(' · ');
+export type Program = { code: string; name: string; contentStatus: string; enabled: boolean; criticalCount?: number; origin?: 'master' | 'adapted' | 'own'; criterionCount: number; sharedCount?: number; typeCounts?: Record<string, number>; /** For each department, how many criteria ask about one kind of equipment. */ equipmentCounts?: Record<string, Record<string, number>>; themes: Row[]; stages: Row[] };
 /** A cost center of the site, under the name and code that the organization uses. */
 export type Section = { id: string; name: string; code: string; department: string; takeOver: { name: string; type: string; assessees: string[]; programs: Record<string, Row> } | null; siteId: string; siteName: string; configured: boolean; included: boolean; type: string; without?: string[]; equipmentKnown?: boolean; metrics?: Row; programs: Record<string, Row>; revision: string };
 export type Site = { id: string; name: string; path: string; teams: { site: Team; sponsor: Team }; revision: string; canConfigure: boolean; sponsor?: boolean; metrics?: Row; whole: boolean; calendar: Calendar | null; own: boolean; kpis: Record<string, Kpi>; upper: Row[]; sections: Section[] };
