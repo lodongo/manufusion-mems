@@ -18,7 +18,7 @@ seed(r + '/vendors/V1', { name: 'Krones', status: 'approved', bank, bankVerifica
 seed(r + '/procurement_requirements/REQ1', { status: 'approved' });
 seed(r + '/procurement_requisitions/PRQ000000001', { status: 'converted' });
 seed(r + '/fin_entities/LE01', { status: 'active', functionalCurrency: 'KES' });
-seed(r + '/fin_years/LE01_' + fy, { leId: 'LE01', fy, label: 'FY' + fy, start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: fy + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'open' }] });
+seed(r + '/fin_years/LE01_' + fy, { leId: 'LE01', fy, label: 'FY' + fy, start: (Number(fy) - 1) + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'active', periods: [{ no: 1, name: 'Year', start: (Number(fy) - 1) + '-01-01', end: (Number(fy) + 1) + '-12-31', status: 'open' }] });
 const acct = (code, name, statement) => seed(r + '/fin_accounts/LE01__' + code, { leId: 'LE01', code, name, statement, status: 'active', postable: true });
 acct('1100', 'Inventory', 'BS'); acct('2150', 'GR/IR', 'BS'); acct('1410', 'Input VAT', 'BS'); acct('2100', 'Trade payables', 'BS'); acct('5190', 'Purchase variance', 'PL'); acct('1010', 'Bank', 'BS'); acct('2210', 'WHT payable', 'BS'); acct('6100', 'Maintenance spares', 'PL');
 seed('module_workspaces/FIN/catalogs/gl_accounts',{status:'active',version:'fixture-v1',loadedAt:'fixture',sections:{items:1}});
@@ -26,12 +26,12 @@ seed('module_workspaces/FIN/catalogs/gl_accounts/parts/items_0',{json:JSON.strin
 seed(r+'/fin_cc/WH01',{leId:'LE01',status:'open',glConfigured:true,allowedGl:['1100','2150','1410','2100','5190','1010','2210'],budgetGl:[],version:1});
 seed(r + '/fin_mapping/LE01', { roles: { INVENTORY: '1100', GRIR: '2150', VAT_INPUT: '1410', SUPPLIER_PAYABLE: '2100', PRICE_VARIANCE: '5190', BANK: '1010', WHT_PAYABLE: '2210' }, version: 1 });
 seed(r + '/procurement_orders/PO00000001', {
-    number: 'PO00000001', status: 'sent', sentAt: '2026-01-02T00:00:00Z', approvedAt: fy + '-01-02T00:00:00Z', vendorId: 'V1', vendorName: 'Krones', currency: 'KES', total: 1000, poType: 'material', createdBy: 'BUYER', paymentTermsLabel: 'Net 30 days',
+    number: 'PO00000001', status: 'sent', sentAt: '2026-01-02T00:00:00Z', approvedAt: (Number(fy) - 1) + '-12-01T00:00:00Z', vendorId: 'V1', vendorName: 'Krones', currency: 'KES', total: 1000, poType: 'material', createdBy: 'BUYER', paymentTermsLabel: 'Net 30 days',
     lines: [{ no: 10, type: 'material', costCenterId: 'WH01', itemCode: 'MAT1', itemName: 'Bearing', quantity: 10, netUnitPrice: 100, total: 1000, unit: 'EA', categoryCode: 'MEC', requisitionId: 'PRQ000000001', requirementId: 'REQ1' }],
     charges: [{ code: 'VAT', label: 'VAT', kind: 'tax', basis: 'percent', value: 16, amount: 160, requisitionId: 'PRQ000000001' }], deliveries: [], history: [],
 });
 // An active purchase agreement for the bearing: agreed 100 against a standard price of 120.
-seed(r + '/purchase_agreements/PA00000001', { number: 'PA00000001', status: 'active', vendorId: 'V1', vendorName: 'Krones', currency: 'KES', startDate: fy + '-01-01', endDate: fy + '-12-31',
+seed(r + '/purchase_agreements/PA00000001', { number: 'PA00000001', status: 'active', vendorId: 'V1', vendorName: 'Krones', currency: 'KES', startDate: (Number(fy) - 1) + '-01-01', endDate: fy + '-12-31',
     items: [{ no: 10, materialId: 'MAT1', warehouseId: 'WH01', materialNumber: 'M0001', name: 'Bearing', expectedQty: 50, applied: true, quote: { unitPrice: 100, currency: 'KES' }, standard: { unitPrice: 120, currency: 'KES' } }] });
 const pdf = { name: 'x.pdf', type: 'application/pdf', data: 'data:application/pdf;base64,JVBERi0xLjQK' };
 // Real purchases are approved by the people the chart of authority names; test mode cannot stand in for them.
@@ -112,7 +112,7 @@ seed(r + '/work_orders/WO00000001', { assessmentTasks: [{ id: 'T1' }], postingPl
 seed(r + '/procurement_requirements/REQ2', { status: 'approved', lines: [{ no: 1, maintenanceSource: { woCode: 'WO00000001', taskId: 'T1', resourceKind: 'spare' } }] });
 seed(r + '/procurement_requisitions/PRQ000000002', { status: 'converted' });
 seed(r + '/procurement_orders/PO00000002', {
-    number: 'PO00000002', status: 'sent', sentAt: '2026-01-02T00:00:00Z', approvedAt: fy + '-01-02T00:00:00Z', vendorId: 'V1', vendorName: 'Krones', currency: 'KES', total: 99.99, poType: 'material', createdBy: 'BUYER', paymentTermsLabel: 'Net 30 days',
+    number: 'PO00000002', status: 'sent', sentAt: '2026-01-02T00:00:00Z', approvedAt: (Number(fy) - 1) + '-12-01T00:00:00Z', vendorId: 'V1', vendorName: 'Krones', currency: 'KES', total: 99.99, poType: 'material', createdBy: 'BUYER', paymentTermsLabel: 'Net 30 days',
     lines: [{ no: 1, type: 'material', costCenterId: 'CCA', itemName: 'Special seal kit', quantity: 3, netUnitPrice: 33.33, total: 99.99, unit: 'EA', categoryCode: 'MEC', glCode: '6100', glName: 'Maintenance spares', requisitionId: 'PRQ000000002', requirementId: 'REQ2', requirementLineNo: 1 }],
     charges: [], deliveries: [], history: [],
 });
