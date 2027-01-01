@@ -6,11 +6,12 @@ const obj = (v: unknown): Row => (v && typeof v === 'object' && !Array.isArray(v
 
 // ----- The tap -----
 
-export interface Choice { score: number | null; plan: number | null }
-/** A tap chooses a level. A tap on the chosen one clears everything: the level and what was planned. */
-export const tap = (now: Choice, level: number): Choice => (now.score === level ? { score: null, plan: null } : { score: level, plan: now.plan !== null && now.plan > level ? now.plan : null });
-export type Mood = 'met' | 'planned' | 'none';
-export const moodOf = (c: Choice, level: number): Mood => (c.score !== null && level <= c.score ? 'met' : c.plan !== null && level <= c.plan ? 'planned' : 'none');
+/** `score` is green and counts. `hope` is yellow: a level that is projected, without proof or on purpose, and counts nowhere. `plan` is a level with an action. */
+export interface Choice { score: number | null; plan: number | null; hope?: number | null }
+/** Taps on the same level go round: green, then yellow, then nothing. Level 1 claims nothing, so it has no yellow. Clearing takes the plan away as well. */
+export const tap = (now: Choice, level: number): Choice => (now.hope === level || (now.score === level && level === 1) ? { score: null, hope: null, plan: null } : now.score === level ? { score: null, hope: level, plan: now.plan } : { score: level, hope: null, plan: now.plan !== null && now.plan > level ? now.plan : null });
+export type Mood = 'met' | 'hoped' | 'planned' | 'none';
+export const moodOf = (c: Choice, level: number): Mood => (c.score !== null && level <= c.score ? 'met' : c.hope && level <= c.hope ? 'hoped' : c.plan !== null && level <= c.plan ? 'planned' : 'none');
 
 // ----- Figures measured by MEMS -----
 
@@ -91,11 +92,21 @@ export interface Mark { verdict: 'valid' | 'remove'; comment: string; by?: strin
 export const evidenceKeys = (r: Row): string[] => [...(r.attachments ?? []).map((a: Row) => fileKey(a.id)), ...(r.links ?? []).map(linkKeyOf)];
 /** A photo, a file, a MEMS record or a figure measured by MEMS. A comment alone is no proof, and neither is what the assessor marked for removal. */
 export const provenBy = (r: Row, accepted = false) => evidenceKeys(r).some((k) => !accepted || obj(r.marks)[k]?.verdict !== 'remove') || !!r.metric?.confirmed;
+/** A level above 1 without proof is only a projection. It is shown in yellow, counts in no score, and is not carried into the next assessment. */
+export const PROJECTED = 'projected';
+export const standing = (status: string, score: number | null | undefined, proven: boolean): string => (status === 'assessed' && (score ?? 0) > 1 && !proven ? PROJECTED : status);
+/** An answer of an open assessment as it counts now: what has no proof, or lost it, becomes a projection. A level that the moderator set stays. */
+export function settle<T extends Row>(r: T): T {
+    if (r.copied) return r; const self = obj(r.self), own = standing(String(self.status ?? ''), self.score, provenBy(r)), mine = r.moderatedBy ? r.status : standing(String(r.status ?? ''), r.score, provenBy(r, true));
+    return (r.self && own !== self.status) || (r.status && mine !== r.status) ? { ...r, ...(r.self ? { self: { ...self, status: own } } : {}), ...(r.status ? { status: mine } : {}) } : r;
+}
+/** Whether the level of a closed assessment may go into the next one. */
+export const stands = (r: Row): boolean => r.status === 'na' || (r.status === 'assessed' && ((r.score ?? 0) <= 1 || !!r.moderatedBy || provenBy(r, true)));
 const levelOf = (r: Row | undefined, own: boolean): { status: string; score: number | null } => { const a = own ? obj(r?.self) : obj(r); return { status: String(a.status ?? ''), score: typeof a.score === 'number' ? a.score : null }; };
 export type Lack = 'level' | 'proof' | 'marks';
 /** What a criterion still needs before the program owner (`own`) or the assessor can submit. Level 1 says that nothing is in place, so it needs no proof. */
 export function lacks(r: Row | undefined, own: boolean): Lack[] {
-    const a = levelOf(r, own), out: Lack[] = []; if (!['assessed', 'na'].includes(a.status) || (own && r?.copied)) return ['level'];
+    const a = levelOf(r, own), out: Lack[] = a.status === PROJECTED ? ['proof'] : []; if (!['assessed', 'na', PROJECTED].includes(a.status) || (own && r?.copied)) return ['level'];
     if (a.status === 'assessed' && (a.score ?? 0) > 1 && !provenBy(r!, !own)) out.push('proof');
     if (!own && evidenceKeys(r!).some((k) => !obj(r!.marks)[k]?.comment)) out.push('marks');
     return out;
@@ -104,7 +115,7 @@ export function lacks(r: Row | undefined, own: boolean): Lack[] {
 export interface Lacking { level: number; proof: number; marks: number; waits: number; advice: number }
 export const lackingIn = (l: Partial<Lacking> | null | undefined): number => (l ? (l.level ?? 0) + (l.proof ?? 0) + (l.marks ?? 0) + (l.waits ?? 0) + (l.advice ?? 0) : 0);
 export function lackingText(l: Partial<Lacking> | null | undefined): string[] {
-    const n = (k: keyof Lacking, one: string, many: string) => (l?.[k] ? [`${l[k]} ${l[k] === 1 ? one : many}`] : []); return [...n('level', 'criterion without a level', 'criteria without a level'), ...n('proof', 'level without proof', 'levels without proof'), ...n('marks', 'proof not checked', 'proofs not checked'), ...n('waits', 'answer of the team not confirmed', 'answers of the team not confirmed'), ...n('advice', 'disapproval not decided', 'disapprovals not decided')];
+    const n = (k: keyof Lacking, one: string, many: string) => (l?.[k] ? [`${l[k]} ${l[k] === 1 ? one : many}`] : []); return [...n('level', 'criterion without a level', 'criteria without a level'), ...n('proof', 'projection without valid proof', 'projections without valid proof'), ...n('marks', 'proof not checked', 'proofs not checked'), ...n('waits', 'answer of the team not confirmed', 'answers of the team not confirmed'), ...n('advice', 'disapproval not decided', 'disapprovals not decided')];
 }
 export const MAX_SNAPSHOTS = 5, WEEK_OWNER_DAYS = 7, WEEK_OWNER_PAUSE = 14;
 

@@ -198,7 +198,7 @@ export const hasEvidence = (r: Row) => !!(String(r.explanation ?? '').trim() || 
 export function ResultView({ result, onError, unsaved }: { result: Row; onError: (message: string) => void; unsaved?: boolean }) {
     const notes = ([['Reason it does not apply', result.naReason], ['Observation', result.explanation], ['Interview', result.interview], ['Finding', result.finding], ['Changed by the moderator', result.moderationReason]] as Array<[string, string]>).filter(([, v]) => v);
     return <div className='space-y-3'>
-        <p className='text-sm font-semibold'>{result.status === 'na' ? 'Not applicable' : <>Level {result.score} of 5</>}</p>
+        <p className='text-sm font-semibold'>{result.status === 'na' ? 'Not applicable' : <>Level {result.score} of 5{result.status === 'projected' && ', a projection without valid proof'}</>}</p>
         {notes.map(([label, value]) => <div key={label}><p className='text-xs text-muted'>{label}</p><p className='mt-0.5 whitespace-pre-wrap break-words text-sm text-ink'>{value}</p></div>)}
         <EvidenceList links={result.links} attachments={result.attachments} unsaved={unsaved} onError={onError} />
     </div>;
