@@ -18,7 +18,7 @@ test('the fifteen independent pillars, distinct 5S themes, and truthful starter 
  assert.deepEqual(program.themes.slice(0,5).map(x=>x.name),['Sort','Set in Order','Shine and Inspect','Standardize','Sustain']);
  assert.equal(new Set(catalog.programs.map(x=>x.code)).size,15);
  assert.equal(catalog.programs.find(p=>p.code==='MAT-PRG-AC')?.themes[8].name,'Early Equipment Management');
- assert.ok(catalog.programs.every(p=>p.stages.length===4&&p.criteria.every(c=>c.levels.length===5)));
+ assert.ok(catalog.programs.every(p=>p.stages.length===(p.code==='MAT-PRG-AM'?8:4)&&p.criteria.every(c=>c.levels.length===5)));
 });
 test('baseline allows no evidence; later submission requires evidence for every assessed criterion',()=>{
  const answers=program.criteria.map(c=>answer(c.code));
