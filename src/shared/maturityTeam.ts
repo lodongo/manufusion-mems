@@ -20,7 +20,7 @@ export const memberId = (sectionId: string, code: string, uid: string) => `${sec
 export interface Proposal { state: 'waiting' | 'returned'; status: string; score: number | null; naReason: string; reason: string; attachments: Array<{ id: string; name: string }>; links: Array<{ type: string; id: string }>; checks: string[]; notes: Array<{ id: string; text: string; by: string; at: string }>; what: string[]; by: string[]; at: string; answer?: string }
 export const waitingOf = (r: Row | undefined): Proposal | null => (r?.pending?.state === 'waiting' ? (r.pending as Proposal) : null);
 /** The level that a criterion would have with the proposal. Undefined when the proposal says nothing about the level. */
-export const projected = (r: Row | undefined): number | null | undefined => { const p = waitingOf(r); return p && p.what.includes('level') ? (p.status === 'na' ? null : p.score) : undefined; };
+export const projected = (r: Row | undefined): number | null | undefined => { const p = waitingOf(r); return p && p.what.includes('level') && p.status !== 'projected' ? (p.status === 'na' ? null : p.score) : undefined; };
 
 export type Verdict = 'approve' | 'disapprove' | 'comment';
 export const VERDICTS: Record<Verdict, string> = { approve: 'Approves', disapprove: 'Disapproves', comment: 'Comments' };

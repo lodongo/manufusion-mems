@@ -92,8 +92,8 @@ test('Asset Care work-order figures apply to equipment work and every section re
  assert.equal(programForSection(asset,'SAL').criteria.filter(c=>!c.sectionTypes?.includes('SAL')).length,0);assert.ok(programForSection(asset,'FLT').criteria.some(c=>c.systems?.includes('CAR')));assert.ok(!programForSection(asset,'FLT','',['CAR']).criteria.some(c=>c.systems?.includes('CAR')));
 });
 test('copied answers are proposals: they never score until they are confirmed',()=>{
- const merged=mergeResults(five,[answer(program.criteria[0].code,4)],five.criteria.map(c=>answer(c.code,5)));
- assert.equal(merged.length,5);assert.equal(scoredResults(merged).length,1);assert.equal(merged[1].self?.score,5);assert.equal(merged[1].copied,true);
+ const merged=mergeResults(five,[answer(program.criteria[0].code,4)],five.criteria.map((c,i)=>i===4?answer(c.code,5):{...answer(c.code,5),attachments:[{id:'p',name:'p.jpg'}]}));
+ assert.equal(merged[4].self,undefined,'a level without proof was a projection and is not carried over');assert.equal(merged.length,5);assert.equal(scoredResults(merged).length,1);assert.equal(merged[1].self?.score,5);assert.equal(merged[1].copied,true);
  assert.equal(maturityScore(five,scoredResults(merged)).score,4);
 });
 test('the former equipment-specification answer is not carried into work-order timeliness',()=>{
