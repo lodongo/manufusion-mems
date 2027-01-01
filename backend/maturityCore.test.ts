@@ -98,7 +98,7 @@ test('refreshing an unstarted assessment uses current content without changing a
  const settings={data:{calendar:{startDate:'2027-01-01',programs:{},time:'17:00',opens:14,closes:7}}} as unknown as Doc;
  const context={uid:'u',org:{data:{industry:'IND-C'}}} as unknown as OrgContext;
  const saved=nextRun(context,{program:earlier},section,code,settings,null,[])!;
- const content=freshProgramContent(context,current,section,{},settings,[]),refreshed={...saved,data:{...saved.data,...content}};
+ const content=freshProgramContent(context,current,section,{},settings,[]),refreshed:{data:Record<string,unknown>}={data:{...saved.data,...content}};
  assert.equal(programFrom({data:saved.data} as unknown as Doc).criteria.length,1);
  assert.ok(programFrom({data:refreshed.data} as unknown as Doc).criteria.length>1);
  assert.equal(refreshed.data.scheduledDate,saved.data.scheduledDate);assert.equal(refreshed.data.target,saved.data.target);
