@@ -1,13 +1,14 @@
 {
  "formatVersion": 2,
- "version": "0.7.0-starter",
+ "version": "0.8.0-starter",
  "replaces": [
   "0.1.0-starter",
   "0.2.0-starter",
   "0.3.0-starter",
   "0.4.0-starter",
   "0.5.0-starter",
-  "0.6.0-starter"
+  "0.6.0-starter",
+  "0.7.0-starter"
  ],
  "status": "starter",
  "description": "Program structure of themes, objectives and criteria. The first stage of 5S is complete for all eight themes; the other programs hold one starter criterion each.",
@@ -18,7 +19,7 @@
    "publisher": "International Organization for Standardization",
    "kind": "management_system",
    "topic": "Quality management",
-   "url": "https://www.iso.org/standards.html",
+   "url": "https://www.iso.org/standard/9001",
    "clauses": [
     "4",
     "5",
@@ -28,7 +29,7 @@
     "9",
     "10"
    ],
-   "checkedOn": "2026-12-31"
+   "checkedOn": "2027-01-01"
   },
   {
    "code": "ISO-14001",
@@ -36,7 +37,7 @@
    "publisher": "International Organization for Standardization",
    "kind": "management_system",
    "topic": "Environmental management",
-   "url": "https://www.iso.org/standards.html",
+   "url": "https://www.iso.org/standard/14001",
    "clauses": [
     "4",
     "5",
@@ -46,7 +47,7 @@
     "9",
     "10"
    ],
-   "checkedOn": "2026-12-31"
+   "checkedOn": "2027-01-01"
   },
   {
    "code": "ISO-45001",
@@ -54,7 +55,7 @@
    "publisher": "International Organization for Standardization",
    "kind": "management_system",
    "topic": "Health and safety at work",
-   "url": "https://www.iso.org/standards.html",
+   "url": "https://www.iso.org/standard/45001",
    "clauses": [
     "4",
     "5",
@@ -64,7 +65,7 @@
     "9",
     "10"
    ],
-   "checkedOn": "2026-12-31"
+   "checkedOn": "2027-01-01"
   },
   {
    "code": "ISO-55001",
@@ -72,7 +73,7 @@
    "publisher": "International Organization for Standardization",
    "kind": "management_system",
    "topic": "Asset management",
-   "url": "https://www.iso.org/standards.html",
+   "url": "https://www.iso.org/standard/55001",
    "clauses": [
     "4",
     "5",
@@ -82,7 +83,7 @@
     "9",
     "10"
    ],
-   "checkedOn": "2026-12-31"
+   "checkedOn": "2027-01-01"
   },
   {
    "code": "ISO-50001",
@@ -28390,47 +28391,4882 @@
    ],
    "criteria": [
     {
-     "code": "MAT-CRI-AC-09-001",
-     "themeCode": "MAT-THM-AC-09",
-     "stage": "EMBED",
-     "title": "Maintainability is considered in equipment specifications",
-     "question": "How are maintenance and operations involved before applicable equipment specifications are finalized?",
-     "guidance": "Consider all applicable areas and shifts. Record a reason for exclusions. Use the highest level supported by the reviewed evidence.",
-     "evidenceExamples": "Approved specifications, review records, acceptance actions and lessons learned.",
-     "visualGuidance": "Use a relevant approved photograph, diagram or document example where it helps the assessor.",
-     "references": [],
+     "code": "MAT-CRI-AC-01-002",
+     "themeCode": "MAT-THM-AC-01",
+     "objectiveCode": "MAT-OBJ-AC-01-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Asset care has a clear purpose",
+     "question": "What does this area need its assets to do, and why does that matter?",
+     "guidance": "Ask the area owner and a person who uses an asset each day. A goal can be as simple as keeping safe lighting and a working delivery vehicle; a broad slogan is not enough.",
+     "evidenceExamples": "The area goal with a date; a note from a team discussion.",
+     "visualGuidance": "",
      "levels": [
       {
        "level": 1,
-       "description": "Not in place: maintainability is considered in equipment specifications."
+       "description": "Nobody has agreed what the assets must provide."
       },
       {
        "level": 2,
-       "description": "Done by some people or now and then, without an agreed way."
+       "description": "A leader can name a need, but it has not been shared."
       },
       {
        "level": 3,
-       "description": "Agreed, known and done by everyone it concerns."
+       "description": "The area has one clear asset-care goal, and users know why it matters."
       },
       {
        "level": 4,
-       "description": "Checked on fixed dates. Exceptions are followed up and results reviewed."
+       "description": "The owner checks the goal every three months and assigns its blockers."
       },
       {
        "level": 5,
-       "description": "Improved from what is learned, with results that last."
+       "description": "The goal was changed after a review and the result is visible."
       }
      ],
-     "objectiveCode": "MAT-OBJ-AC-09-01"
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A leader has named the service the assets must provide.",
+       "level": 2,
+       "action": "Name the service the assets must provide"
+      },
+      {
+       "code": "P2",
+       "text": "The area has a dated asset-care goal.",
+       "level": 3,
+       "action": "Write one dated asset-care goal"
+      },
+      {
+       "code": "P3",
+       "text": "Users know why that goal matters.",
+       "level": 3,
+       "action": "Discuss the goal with asset users"
+      },
+      {
+       "code": "P4",
+       "text": "The owner reviews the goal quarterly and assigns its blockers.",
+       "level": 4,
+       "action": "Schedule a three-month review of the goal"
+      },
+      {
+       "code": "P5",
+       "text": "A review led to a change with a visible result.",
+       "level": 5,
+       "action": "Record the result of one change to the goal"
+      }
+     ],
+     "guide": {
+      "notes": "Ask the area owner and a person who uses an asset each day. A goal can be as simple as keeping safe lighting and a working delivery vehicle; a broad slogan is not enough.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/dashboard",
+        "caption": "Maturity dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maturity dashboard",
+       "path": "maturity/dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "5",
+       "note": "Direction and decision rights for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Shared direction for the work"
+      }
+     ],
+     "test": "Ask two users on different shifts to explain the goal and why it matters. Both answers must match the dated goal.",
+     "kpis": [
+      "DEL10",
+      "MOR01"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-01-003",
+     "themeCode": "MAT-THM-AC-01",
+     "objectiveCode": "MAT-OBJ-AC-01-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Asset decisions have an owner",
+     "question": "Who decides when an asset may be used, repaired or taken out of service?",
+     "guidance": "Ask two people where a difficult decision goes, including when the usual person is away. Ownership includes shared or rented assets; it does not make one person do every repair.",
+     "evidenceExamples": "The responsibility list with a stand-in; a decision record for one asset.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "People cannot say who decides about an asset."
+      },
+      {
+       "level": 2,
+       "description": "A few decisions have an owner, but absence leaves a gap."
+      },
+      {
+       "level": 3,
+       "description": "Each asset group has a decision owner, a stand-in and agreed limits."
+      },
+      {
+       "level": 4,
+       "description": "The list is checked every three months and unresolved decisions are followed up."
+      },
+      {
+       "level": 5,
+       "description": "A past delay led to clearer limits and a quicker decision."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "An owner is known for some asset decisions.",
+       "level": 2,
+       "action": "Name an owner for the first asset group"
+      },
+      {
+       "code": "P2",
+       "text": "Each asset group has an owner and a stand-in.",
+       "level": 3,
+       "action": "List the owner and stand-in for each asset group"
+      },
+      {
+       "code": "P3",
+       "text": "The limits of each owner’s decisions are agreed.",
+       "level": 3,
+       "action": "Agree the decision limits for each owner"
+      },
+      {
+       "code": "P4",
+       "text": "Unresolved decisions and the owner list are reviewed quarterly.",
+       "level": 4,
+       "action": "Review the owner list and unresolved decisions each quarter"
+      },
+      {
+       "code": "P5",
+       "text": "A delay led to clearer limits and a faster decision.",
+       "level": 5,
+       "action": "Improve one decision limit and record the effect"
+      }
+     ],
+     "guide": {
+      "notes": "Ask two people where a difficult decision goes, including when the usual person is away. Ownership includes shared or rented assets; it does not make one person do every repair.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/people",
+        "caption": "People"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "People",
+       "path": "maturity/people"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "5",
+       "note": "Direction and decision rights for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Shared direction for the work"
+      }
+     ],
+     "test": "Choose three asset groups. Ask two people who decides and who stands in; both must agree with the listed owner and limits for all three.",
+     "kpis": [
+      "GOV03",
+      "DEL04"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-01-004",
+     "themeCode": "MAT-THM-AC-01",
+     "objectiveCode": "MAT-OBJ-AC-01-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Time and money for essential care are identified",
+     "question": "How does the area secure the time and funds needed for essential asset care?",
+     "guidance": "Follow one recent need for repair or inspection from request to decision. Include rented assets and services, and ask what happens when a job cannot be funded in time.",
+     "evidenceExamples": "A planned maintenance window; a budget or a dated funding decision.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Essential care has no identified time or funding route."
+      },
+      {
+       "level": 2,
+       "description": "Some time or funds are found only after a failure."
+      },
+      {
+       "level": 3,
+       "description": "Essential care has planned time and a named route for funding."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews shortages monthly and gives each an action and date."
+      },
+      {
+       "level": 5,
+       "description": "A change in resource planning reduced a recurring delay."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One source of time or funds has been identified.",
+       "level": 2,
+       "action": "Identify one source of time or funds"
+      },
+      {
+       "code": "P2",
+       "text": "Time for essential care is shown in a work plan.",
+       "level": 3,
+       "action": "Add time for essential care to the work plan"
+      },
+      {
+       "code": "P3",
+       "text": "A named person can decide how essential care is funded.",
+       "level": 3,
+       "action": "Name who decides funding for essential care"
+      },
+      {
+       "code": "P4",
+       "text": "Funding and time shortages have a monthly review and action.",
+       "level": 4,
+       "action": "Review care shortages each month"
+      },
+      {
+       "code": "P5",
+       "text": "A planning change reduced a recurring care delay.",
+       "level": 5,
+       "action": "Record the effect of one resource-planning change"
+      }
+     ],
+     "guide": {
+      "notes": "Follow one recent need for repair or inspection from request to decision. Include rented assets and services, and ask what happens when a job cannot be funded in time.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "fin_budget",
+        "caption": "Budget"
+       },
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Budget",
+       "path": "fin_budget"
+      },
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "5",
+       "note": "Direction and decision rights for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Shared direction for the work"
+      }
+     ],
+     "test": "Trace three essential care needs to a planned time and a funding decision. All three must have both; include one delayed need if there is one.",
+     "kpis": [
+      "EFF10",
+      "COS01"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-01-005",
+     "themeCode": "MAT-THM-AC-01",
+     "objectiveCode": "MAT-OBJ-AC-01-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Shared asset care has an agreed handoff",
+     "question": "How do the teams sharing an asset decide who asks, pays and follows up its care?",
+     "guidance": "Choose a shared pump, vehicle, room or service and trace the last repair. A verbal assumption that the other team will act can leave the asset without care.",
+     "evidenceExamples": "The agreement for one shared asset; the last shared repair and its owner.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Shared assets fall between teams."
+      },
+      {
+       "level": 2,
+       "description": "Teams know the problem but disagree about who acts."
+      },
+      {
+       "level": 3,
+       "description": "Each shared asset group has an agreed requesting team, funding route and care owner."
+      },
+      {
+       "level": 4,
+       "description": "The teams review unresolved handoffs every three months and assign action."
+      },
+      {
+       "level": 5,
+       "description": "A repeated handoff delay was removed and the change has held."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A shared asset and its users have been named.",
+       "level": 2,
+       "action": "List one shared asset and its users"
+      },
+      {
+       "code": "P2",
+       "text": "The requesting team and care owner are agreed.",
+       "level": 3,
+       "action": "Agree who requests and who follows up care"
+      },
+      {
+       "code": "P3",
+       "text": "The funding route for shared work is agreed.",
+       "level": 3,
+       "action": "Agree how shared asset work is funded"
+      },
+      {
+       "code": "P4",
+       "text": "Teams review and assign unresolved handoffs every three months.",
+       "level": 4,
+       "action": "Schedule the shared-asset handoff review"
+      },
+      {
+       "code": "P5",
+       "text": "A handoff change removed a repeated delay.",
+       "level": 5,
+       "action": "Record the result of one improved handoff"
+      }
+     ],
+     "guide": {
+      "notes": "Choose a shared pump, vehicle, room or service and trace the last repair. A verbal assumption that the other team will act can leave the asset without care.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "5",
+       "note": "Direction and decision rights for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "5",
+       "note": "Shared direction for the work"
+      }
+     ],
+     "test": "Choose two shared assets and ask both teams who requests and follows up care. Their answers and the funding route must agree for both.",
+     "kpis": [
+      "DEL07",
+      "GOV03"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-02-006",
+     "themeCode": "MAT-THM-AC-02",
+     "objectiveCode": "MAT-OBJ-AC-02-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Assets have a unique identity and location",
+     "question": "How can someone identify the right asset and find where it belongs?",
+     "guidance": "Choose three different assets and compare their labels or descriptions with the register. Small organizations may use a paper list; do not require a barcode or a specific software package.",
+     "evidenceExamples": "A photo of an asset label without people; the matching register entry.",
+     "visualGuidance": "A readable asset label beside the matching row of an asset list, with no people or private data.",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Assets cannot be distinguished reliably."
+      },
+      {
+       "level": 2,
+       "description": "Some assets have names, but several names or locations are ambiguous."
+      },
+      {
+       "level": 3,
+       "description": "Each asset in the area has one unique code or name and its location."
+      },
+      {
+       "level": 4,
+       "description": "A sample is compared with the area every three months and errors are corrected."
+      },
+      {
+       "level": 5,
+       "description": "A naming or location change prevented repeat identification errors."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Some assets have distinct names.",
+       "level": 2,
+       "action": "Give distinct names to the first assets"
+      },
+      {
+       "code": "P2",
+       "text": "Each area asset has one unique code or name.",
+       "level": 3,
+       "action": "Give each area asset a unique code or name"
+      },
+      {
+       "code": "P3",
+       "text": "Each entry shows the asset location.",
+       "level": 3,
+       "action": "Add the location to each asset entry"
+      },
+      {
+       "code": "P4",
+       "text": "A sample is compared with the area every three months.",
+       "level": 4,
+       "action": "Schedule the asset identity and location sample"
+      },
+      {
+       "code": "P5",
+       "text": "A naming change prevented repeat errors.",
+       "level": 5,
+       "action": "Record one naming change and its effect"
+      }
+     ],
+     "guide": {
+      "notes": "Choose three different assets and compare their labels or descriptions with the register. Small organizations may use a paper list; do not require a barcode or a specific software package.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "Information needed to care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Information available for the work"
+      }
+     ],
+     "test": "Compare five assets with the list, including one shared asset. Every name or code and location must match; use all when fewer than five exist.",
+     "kpis": [
+      "GOV06",
+      "DEL07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-02-007",
+     "themeCode": "MAT-THM-AC-02",
+     "objectiveCode": "MAT-OBJ-AC-02-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Shared systems have a named owner",
+     "question": "Which equipment belongs to a shared service, and who looks after the whole service?",
+     "guidance": "Follow a service such as water, electricity, network access or vehicle use to the point where another team takes over. A group of components needs one accountable owner even when work is shared.",
+     "evidenceExamples": "A simple asset-to-service map; the named owner and contact for a shared service.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Shared services and their owners are unknown."
+      },
+      {
+       "level": 2,
+       "description": "Parts are listed, but the service boundary is unclear."
+      },
+      {
+       "level": 3,
+       "description": "The register links each shared service to its main parts and a responsible owner."
+      },
+      {
+       "level": 4,
+       "description": "Users check service boundaries and owners every six months, and gaps are fixed."
+      },
+      {
+       "level": 5,
+       "description": "A boundary gap was corrected and repeat delays stopped."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A shared service and its users are identified.",
+       "level": 2,
+       "action": "Name one shared service and its users"
+      },
+      {
+       "code": "P2",
+       "text": "Main parts are linked to the service they support.",
+       "level": 3,
+       "action": "Link main parts to their shared service"
+      },
+      {
+       "code": "P3",
+       "text": "Each shared service has a responsible owner.",
+       "level": 3,
+       "action": "Name the owner of each shared service"
+      },
+      {
+       "code": "P4",
+       "text": "Owners and users review boundaries every six months and fix gaps.",
+       "level": 4,
+       "action": "Schedule the service boundary review"
+      },
+      {
+       "code": "P5",
+       "text": "A boundary gap was corrected and repeat delays stopped.",
+       "level": 5,
+       "action": "Record one corrected boundary gap and its effect"
+      }
+     ],
+     "guide": {
+      "notes": "Follow a service such as water, electricity, network access or vehicle use to the point where another team takes over. A group of components needs one accountable owner even when work is shared.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/people",
+        "caption": "People"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "People",
+       "path": "maturity/people"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "Information needed to care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Information available for the work"
+      }
+     ],
+     "test": "Follow two shared services to their main parts. Each service must have one owner and a clear boundary agreed by its users.",
+     "kpis": [
+      "GOV06",
+      "DEL07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-02-008",
+     "themeCode": "MAT-THM-AC-02",
+     "objectiveCode": "MAT-OBJ-AC-02-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Essential asset information can be found",
+     "question": "How do people caring for an asset find its essential information?",
+     "guidance": "Ask a user and a maintainer to find the same item without using a supervisor’s personal phone. For a simple asset a supplier contact and safe-use instruction may be enough.",
+     "evidenceExamples": "A register entry with its information location; a photo of one current instruction.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Important asset information cannot be found."
+      },
+      {
+       "level": 2,
+       "description": "Some manuals or contacts exist but only one person knows where."
+      },
+      {
+       "level": 3,
+       "description": "Each asset group has an accessible location for its instructions and service contact."
+      },
+      {
+       "level": 4,
+       "description": "The owner checks access and corrects missing information every six months."
+      },
+      {
+       "level": 5,
+       "description": "A missing-information problem led to a simpler, reliable way to find it."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Some instructions or service contacts are collected.",
+       "level": 2,
+       "action": "Collect the first instructions and service contacts"
+      },
+      {
+       "code": "P2",
+       "text": "Each asset group shows where its instructions are kept.",
+       "level": 3,
+       "action": "Add the instruction location for each asset group"
+      },
+      {
+       "code": "P3",
+       "text": "Users can find the service contact when needed.",
+       "level": 3,
+       "action": "Add the current service contact to each asset group"
+      },
+      {
+       "code": "P4",
+       "text": "Access and missing information are checked every six months.",
+       "level": 4,
+       "action": "Schedule a six-month information check"
+      },
+      {
+       "code": "P5",
+       "text": "A change made important information easier to find.",
+       "level": 5,
+       "action": "Record one improvement to finding asset information"
+      }
+     ],
+     "guide": {
+      "notes": "Ask a user and a maintainer to find the same item without using a supervisor’s personal phone. For a simple asset a supplier contact and safe-use instruction may be enough.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_register",
+        "caption": "Document register"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Document register",
+       "path": "doc_register"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "Information needed to care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Information available for the work"
+      }
+     ],
+     "test": "Ask two people on different shifts to find instructions and a service contact for three asset groups. Both must find each without a private phone.",
+     "kpis": [
+      "GOV06",
+      "EFF09"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-02-009",
+     "themeCode": "MAT-THM-AC-02",
+     "objectiveCode": "MAT-OBJ-AC-02-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "A safe copy of essential asset records exists",
+     "question": "How can the area recover its asset list and essential care information if a phone, book or system is lost?",
+     "guidance": "Ask the person responsible to show where the copy is kept and when it was last checked. Do not open confidential files or display passwords during the assessment.",
+     "evidenceExamples": "The date and location of the last protected copy; a record of a recovery check.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The only copy of asset information could be lost with one device or book."
+      },
+      {
+       "level": 2,
+       "description": "A copy exists, but its date or location is uncertain."
+      },
+      {
+       "level": 3,
+       "description": "The asset list and essential care information have a protected, accessible copy."
+      },
+      {
+       "level": 4,
+       "description": "The owner checks the copy every six months, tries recovery and fixes failures."
+      },
+      {
+       "level": 5,
+       "description": "A recovery problem was corrected and the next recovery worked."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A copy of some asset information exists.",
+       "level": 2,
+       "action": "Make a copy of the first essential asset records"
+      },
+      {
+       "code": "P2",
+       "text": "The asset list and essential care information are copied.",
+       "level": 3,
+       "action": "Copy the asset list and essential care information"
+      },
+      {
+       "code": "P3",
+       "text": "The copy is protected and its location is known.",
+       "level": 3,
+       "action": "Record the protected location of the copy"
+      },
+      {
+       "code": "P4",
+       "text": "The owner tests recovery every six months and fixes failures.",
+       "level": 4,
+       "action": "Plan a six-month recovery check"
+      },
+      {
+       "code": "P5",
+       "text": "A recovery problem was fixed and recovery worked later.",
+       "level": 5,
+       "action": "Correct one recovery problem and try again"
+      }
+     ],
+     "guide": {
+      "notes": "Ask the person responsible to show where the copy is kept and when it was last checked. Do not open confidential files or display passwords during the assessment.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_register",
+        "caption": "Document register"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Document register",
+       "path": "doc_register"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "Information needed to care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Information available for the work"
+      }
+     ],
+     "test": "Ask the owner to show the last copy date and one recovery result, without opening private data. The asset list and care information must both be recoverable.",
+     "kpis": [
+      "GOV05",
+      "GOV06"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-03-010",
+     "themeCode": "MAT-THM-AC-03",
+     "objectiveCode": "MAT-OBJ-AC-03-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Asset failure consequences are identified",
+     "question": "What would happen if an important asset stopped or became unsafe?",
+     "guidance": "Ask users and the person who arranges repairs to describe realistic consequences. Include injury, product or service harm, environmental release, lost service and cost where relevant.",
+     "evidenceExamples": "The consequence list for three assets; a note showing who discussed it.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "No one has considered the consequences of asset failures."
+      },
+      {
+       "level": 2,
+       "description": "People know some effects but they are not collected."
+      },
+      {
+       "level": 3,
+       "description": "The main failure consequences of each asset group are recorded with users."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews and corrects the list yearly and after a significant change."
+      },
+      {
+       "level": 5,
+       "description": "A missed consequence was added and changed a care decision."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "People have named consequences for some assets.",
+       "level": 2,
+       "action": "Ask users about consequences of one asset failure"
+      },
+      {
+       "code": "P2",
+       "text": "Each asset group has its main failure consequences recorded.",
+       "level": 3,
+       "action": "Record consequences for each asset group"
+      },
+      {
+       "code": "P3",
+       "text": "Users and people arranging repairs contributed.",
+       "level": 3,
+       "action": "Discuss consequences with users and repair coordinators"
+      },
+      {
+       "code": "P4",
+       "text": "The list is corrected yearly and after significant change.",
+       "level": 4,
+       "action": "Schedule the annual consequence review"
+      },
+      {
+       "code": "P5",
+       "text": "A newly identified consequence changed a care decision.",
+       "level": 5,
+       "action": "Record a care decision changed by a missed consequence"
+      }
+     ],
+     "guide": {
+      "notes": "Ask users and the person who arranges repairs to describe realistic consequences. Include injury, product or service harm, environmental release, lost service and cost where relevant.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "saf_risk_assessments",
+        "caption": "Risk assessments"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Risk assessments",
+       "path": "saf_risk_assessments"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "6",
+       "note": "Asset risks guide care"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "6",
+       "note": "Recognizing danger to people"
+      }
+     ],
+     "test": "Choose three asset groups and ask a user and a maintainer about the effects of failure. All three records must include the main effects they identify.",
+     "kpis": [
+      "GOV08",
+      "SAF04"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-03-011",
+     "themeCode": "MAT-THM-AC-03",
+     "objectiveCode": "MAT-OBJ-AC-03-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "The most important assets are agreed",
+     "question": "How does the area decide which assets need attention first when time or money is short?",
+     "guidance": "Use the consequence of failure and how likely it is, not only the purchase price. Test the decision with the person who uses the asset and the person who maintains it.",
+     "evidenceExamples": "The ranked asset list with reasons; one recent priority decision.",
+     "visualGuidance": "A simple list of three assets showing consequence, likelihood and the agreed order of attention.",
+     "levels": [
+      {
+       "level": 1,
+       "description": "All assets are treated alike or choices are made by the loudest request."
+      },
+      {
+       "level": 2,
+       "description": "Some important assets are known, but the order is not agreed."
+      },
+      {
+       "level": 3,
+       "description": "Assets are ranked by agreed consequences and likelihood, with reasons."
+      },
+      {
+       "level": 4,
+       "description": "The ranking is checked yearly and after major changes, and errors are fixed."
+      },
+      {
+       "level": 5,
+       "description": "A mismatch between ranking and experience led to a better priority."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "The team has named some important assets.",
+       "level": 2,
+       "action": "List the assets the team considers important"
+      },
+      {
+       "code": "P2",
+       "text": "A ranking considers consequences and likelihood of failure.",
+       "level": 3,
+       "action": "Rank the assets by consequence and likelihood"
+      },
+      {
+       "code": "P3",
+       "text": "Reasons for the ranking are recorded.",
+       "level": 3,
+       "action": "Record why each important asset was ranked there"
+      },
+      {
+       "code": "P4",
+       "text": "The ranking is corrected yearly and after major changes.",
+       "level": 4,
+       "action": "Plan the annual asset-ranking review"
+      },
+      {
+       "code": "P5",
+       "text": "Experience changed an incorrect priority.",
+       "level": 5,
+       "action": "Record the change made after a priority proved wrong"
+      }
+     ],
+     "guide": {
+      "notes": "Use the consequence of failure and how likely it is, not only the purchase price. Test the decision with the person who uses the asset and the person who maintains it.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_dashboard",
+        "caption": "Maintenance dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance dashboard",
+       "path": "mnt_dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "6",
+       "note": "Asset risks guide care"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "6",
+       "note": "Recognizing danger to people"
+      }
+     ],
+     "test": "Take three assets with different consequences. Two people must apply the agreed ranking consistently and explain the result for all three.",
+     "kpis": [
+      "GOV08",
+      "EFF07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-03-012",
+     "themeCode": "MAT-THM-AC-03",
+     "objectiveCode": "MAT-OBJ-AC-03-02",
+     "stage": "ESTABLISH",
+     "critical": true,
+     "title": "Dangerous asset conditions are controlled",
+     "question": "What happens when an asset is found in a condition that could seriously hurt someone?",
+     "guidance": "Look at a recent danger report from a safe place and ask what prevented use. If an asset presents immediate danger, stop its use, keep people away and call the responsible person; never touch or test the hazard yourself.",
+     "evidenceExamples": "A closed-off asset or warning photographed from a safe place; the record of the control and owner.",
+     "visualGuidance": "A dangerous asset closed off with a warning, photographed from outside the restricted area.",
+     "levels": [
+      {
+       "level": 1,
+       "description": "An obviously dangerous asset can still be used."
+      },
+      {
+       "level": 2,
+       "description": "The danger was reported, but people can still reach or use the asset."
+      },
+      {
+       "level": 3,
+       "description": "Every serious danger found is controlled immediately, with an owner and safe-use decision."
+      },
+      {
+       "level": 4,
+       "description": "The owner checks controls daily until the danger is removed."
+      },
+      {
+       "level": 5,
+       "description": "The cause of a recurring danger was removed and later checks confirm it."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A way to report serious asset danger is known.",
+       "level": 2,
+       "action": "Show people how to report serious asset danger"
+      },
+      {
+       "code": "P2",
+       "text": "Dangerous assets are stopped or made safe by authorized people.",
+       "level": 3,
+       "action": "Arrange safe control of each dangerous asset"
+      },
+      {
+       "code": "P3",
+       "text": "Each serious danger has an owner and safe-use decision.",
+       "level": 3,
+       "action": "Name an owner for each serious asset danger"
+      },
+      {
+       "code": "P4",
+       "text": "Open controls are checked daily until danger is removed.",
+       "level": 4,
+       "action": "Schedule a daily check of each open control"
+      },
+      {
+       "code": "P5",
+       "text": "A recurring danger was removed and checked later.",
+       "level": 5,
+       "action": "Verify the lasting removal of one recurring danger"
+      }
+     ],
+     "guide": {
+      "notes": "Look at a recent danger report from a safe place and ask what prevented use. If an asset presents immediate danger, stop its use, keep people away and call the responsible person; never touch or test the hazard yourself.",
+      "steps": [
+       "Keep away from the unsafe asset and warn others.",
+       "Stop its use if this can be done safely.",
+       "Call the person authorized to make it safe.",
+       "Record the control, owner and follow-up."
+      ],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       },
+       {
+        "path": "saf_risk_assessments",
+        "caption": "Risk assessments"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      },
+      {
+       "label": "Risk assessments",
+       "path": "saf_risk_assessments"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "6",
+       "note": "Asset risks guide care"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "6",
+       "note": "Recognizing danger to people"
+      }
+     ],
+     "test": "From a safe place, follow up to three recent serious danger reports. All controls must still prevent exposure; stop use and call the responsible person if one does not.",
+     "kpis": [
+      "SAF04",
+      "SAF08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-03-013",
+     "themeCode": "MAT-THM-AC-03",
+     "objectiveCode": "MAT-OBJ-AC-03-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "High-risk asset decisions have a clear escalation route",
+     "question": "Who is told when an asset risk cannot be controlled by the area?",
+     "guidance": "Ask for the most recent blocked repair or a realistic example if none has occurred. A name alone is not enough: there must be a way to contact the person during absence and outside normal hours.",
+     "evidenceExamples": "The escalation contact and stand-in; a dated escalation or a practice record.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "An unresolved asset danger has nowhere to go."
+      },
+      {
+       "level": 2,
+       "description": "A manager is sometimes told, but timing and cover are unclear."
+      },
+      {
+       "level": 3,
+       "description": "The area knows who to contact immediately for serious risk, including a stand-in."
+      },
+      {
+       "level": 4,
+       "description": "Contacts and open escalations are checked quarterly and gaps are followed up."
+      },
+      {
+       "level": 5,
+       "description": "A failed contact or delay led to a tested improvement."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A first contact for asset risks has been named.",
+       "level": 2,
+       "action": "Name the first contact for asset risk"
+      },
+      {
+       "code": "P2",
+       "text": "The urgent contact and stand-in are available to all shifts.",
+       "level": 3,
+       "action": "Share urgent contacts and stand-ins with all shifts"
+      },
+      {
+       "code": "P3",
+       "text": "People know which serious risks must be raised immediately.",
+       "level": 3,
+       "action": "Agree which asset risks require immediate escalation"
+      },
+      {
+       "code": "P4",
+       "text": "Contacts and open escalations are checked quarterly and gaps followed up.",
+       "level": 4,
+       "action": "Review contacts and open escalations each quarter"
+      },
+      {
+       "code": "P5",
+       "text": "An escalation delay led to a tested improvement.",
+       "level": 5,
+       "action": "Test the improvement made after an escalation delay"
+      }
+     ],
+     "guide": {
+      "notes": "Ask for the most recent blocked repair or a realistic example if none has occurred. A name alone is not enough: there must be a way to contact the person during absence and outside normal hours.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/people",
+        "caption": "People"
+       },
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "People",
+       "path": "maturity/people"
+      },
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "6",
+       "note": "Asset risks guide care"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "6",
+       "note": "Recognizing danger to people"
+      }
+     ],
+     "test": "Ask two people on different shifts to explain escalation of a serious asset risk. Both must name the contact and stand-in; check one open case or practice one.",
+     "kpis": [
+      "GOV08",
+      "SAF04"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-04-014",
+     "themeCode": "MAT-THM-AC-04",
+     "objectiveCode": "MAT-OBJ-AC-04-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Failures are recorded against the affected asset",
+     "question": "How does the area record which asset failed and what stopped working?",
+     "guidance": "Follow a recent interruption from the user to the repair record. A paper log is enough if it identifies the asset, date, symptoms and effect on service.",
+     "evidenceExamples": "A recent failure record; the corresponding asset identification.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Asset failures leave no usable record."
+      },
+      {
+       "level": 2,
+       "description": "Some stoppages are noted without a clear asset or symptom."
+      },
+      {
+       "level": 3,
+       "description": "Each reported failure has an asset, date, symptom and effect on service."
+      },
+      {
+       "level": 4,
+       "description": "A weekly check catches missing details and has them corrected."
+      },
+      {
+       "level": 5,
+       "description": "Better recording exposed a failure pattern that was acted on."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Some failures are recorded.",
+       "level": 2,
+       "action": "Record the next asset failure"
+      },
+      {
+       "code": "P2",
+       "text": "Each failure record identifies the asset and date.",
+       "level": 3,
+       "action": "Add the asset and date to each failure record"
+      },
+      {
+       "code": "P3",
+       "text": "The symptom and effect on service are recorded.",
+       "level": 3,
+       "action": "Record the symptom and effect on service"
+      },
+      {
+       "code": "P4",
+       "text": "Missing details are checked and corrected weekly.",
+       "level": 4,
+       "action": "Review failure records for missing details each week"
+      },
+      {
+       "code": "P5",
+       "text": "A pattern in the records led to action.",
+       "level": 5,
+       "action": "Record one action prompted by a failure pattern"
+      }
+     ],
+     "guide": {
+      "notes": "Follow a recent interruption from the user to the repair record. A paper log is enough if it identifies the asset, date, symptoms and effect on service.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_corrective",
+        "caption": "Corrective maintenance"
+       },
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Corrective maintenance",
+       "path": "mnt_corrective"
+      },
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "10",
+       "note": "Learning from failures"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "10",
+       "note": "Actions following a problem"
+      }
+     ],
+     "test": "Trace three interruptions to their asset, date, symptom and service effect. All three records must contain the four details; use all if fewer exist.",
+     "kpis": [
+      "GOV06",
+      "EFF03"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-04-015",
+     "themeCode": "MAT-THM-AC-04",
+     "objectiveCode": "MAT-OBJ-AC-04-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Repeated stoppages can be recognized",
+     "question": "How can the team see that the same asset problem has happened again?",
+     "guidance": "Choose an asset with two recent interruptions and ask the team to show the connection. Look for the same symptom in written or electronic records, not just the memory of one technician.",
+     "evidenceExamples": "Two linked failure records; a short list of repeated stoppages.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The team cannot find earlier failures of an asset."
+      },
+      {
+       "level": 2,
+       "description": "A few people remember repeats, but records cannot be compared."
+      },
+      {
+       "level": 3,
+       "description": "The last failures can be grouped by asset and symptom."
+      },
+      {
+       "level": 4,
+       "description": "Repeats are reviewed monthly and the important ones are assigned."
+      },
+      {
+       "level": 5,
+       "description": "A recording change revealed a repeat that was then addressed."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Earlier failure notes can be found for some assets.",
+       "level": 2,
+       "action": "Collect earlier failure notes for one asset"
+      },
+      {
+       "code": "P2",
+       "text": "Failure records can be grouped by asset.",
+       "level": 3,
+       "action": "Group the failure records by asset"
+      },
+      {
+       "code": "P3",
+       "text": "The same symptom can be recognized in those records.",
+       "level": 3,
+       "action": "Use consistent symptom descriptions for repeated failures"
+      },
+      {
+       "code": "P4",
+       "text": "Repeats are reviewed monthly and assigned.",
+       "level": 4,
+       "action": "Review repeated stoppages each month"
+      },
+      {
+       "code": "P5",
+       "text": "A better record exposed a repeat and prompted action.",
+       "level": 5,
+       "action": "Record the action prompted by a newly visible repeat"
+      }
+     ],
+     "guide": {
+      "notes": "Choose an asset with two recent interruptions and ask the team to show the connection. Look for the same symptom in written or electronic records, not just the memory of one technician.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_dashboard",
+        "caption": "Maintenance dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance dashboard",
+       "path": "mnt_dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "10",
+       "note": "Learning from failures"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "10",
+       "note": "Actions following a problem"
+      }
+     ],
+     "test": "Choose two assets with interruption history and group their records by asset and symptom. The team must identify each repeated symptom in the sample.",
+     "kpis": [
+      "EFF11",
+      "EFF03"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-04-016",
+     "themeCode": "MAT-THM-AC-04",
+     "objectiveCode": "MAT-OBJ-AC-04-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "A serious or repeated failure gets an investigation",
+     "question": "Who decides when a failure needs a closer look, and how is the cause followed through?",
+     "guidance": "Ask for the last serious or repeated failure, or use a simple example if there has not been one. A repair that merely makes the asset run again is not proof that the reason was found.",
+     "evidenceExamples": "The rule for choosing failures to investigate; one investigation or practice example.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Failures are repaired without deciding whether to investigate."
+      },
+      {
+       "level": 2,
+       "description": "Some failures are discussed, without a person to follow the reason."
+      },
+      {
+       "level": 3,
+       "description": "The team has a trigger for investigation, a lead and a way to record the cause."
+      },
+      {
+       "level": 4,
+       "description": "Open investigations and actions are reviewed monthly to completion."
+      },
+      {
+       "level": 5,
+       "description": "A cause was removed and a later check found that the failure stayed away."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "The team has discussed at least one failure.",
+       "level": 2,
+       "action": "Discuss the next significant failure with the team"
+      },
+      {
+       "code": "P2",
+       "text": "Triggers for an investigation are agreed.",
+       "level": 3,
+       "action": "Agree which failures need an investigation"
+      },
+      {
+       "code": "P3",
+       "text": "Each investigation has a lead and a record of the cause.",
+       "level": 3,
+       "action": "Name a lead and record the cause for each investigation"
+      },
+      {
+       "code": "P4",
+       "text": "Open investigations and actions are reviewed monthly.",
+       "level": 4,
+       "action": "Review open failure investigations each month"
+      },
+      {
+       "code": "P5",
+       "text": "A later check confirmed that a failure stayed away.",
+       "level": 5,
+       "action": "Check the result of one completed failure action"
+      }
+     ],
+     "guide": {
+      "notes": "Ask for the last serious or repeated failure, or use a simple example if there has not been one. A repair that merely makes the asset run again is not proof that the reason was found.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_rca",
+        "caption": "Failure analysis"
+       },
+       {
+        "path": "maturity/actions",
+        "caption": "Improvement actions"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Failure analysis",
+       "path": "doc_rca"
+      },
+      {
+       "label": "Improvement actions",
+       "path": "maturity/actions"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "10",
+       "note": "Learning from failures"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "10",
+       "note": "Actions following a problem"
+      }
+     ],
+     "test": "Follow two serious or repeated failures, or practice one if none occurred. Each must meet the trigger rule and have a lead, cause record and follow-up.",
+     "kpis": [
+      "EFF11",
+      "QUA09"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-05-017",
+     "themeCode": "MAT-THM-AC-05",
+     "objectiveCode": "MAT-OBJ-AC-05-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Essential preventive tasks are listed",
+     "question": "Which planned care tasks keep the area’s assets safe and available?",
+     "guidance": "Look at the asset list with the people who use and maintain it. Include inspections and servicing done by a supplier, but do not assume every asset needs the same task.",
+     "evidenceExamples": "The list of planned tasks linked to assets; one current supplier service plan.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Care takes place only after something fails."
+      },
+      {
+       "level": 2,
+       "description": "A few familiar tasks are known but not linked to all asset groups."
+      },
+      {
+       "level": 3,
+       "description": "Essential care tasks are listed against the assets they protect."
+      },
+      {
+       "level": 4,
+       "description": "The owner checks the task list every six months and follows missing entries."
+      },
+      {
+       "level": 5,
+       "description": "A failure led to a useful new task and the result was checked."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Some planned care tasks are known.",
+       "level": 2,
+       "action": "List the planned care tasks already done"
+      },
+      {
+       "code": "P2",
+       "text": "Each asset group has its essential care tasks identified.",
+       "level": 3,
+       "action": "Link essential care tasks to each asset group"
+      },
+      {
+       "code": "P3",
+       "text": "Supplier tasks are included where the supplier does the care.",
+       "level": 3,
+       "action": "Add the supplier’s care tasks to the list"
+      },
+      {
+       "code": "P4",
+       "text": "The task list is checked every six months.",
+       "level": 4,
+       "action": "Schedule a six-month check of the care tasks"
+      },
+      {
+       "code": "P5",
+       "text": "A failure led to a useful task and a later check.",
+       "level": 5,
+       "action": "Review the result of a task added after a failure"
+      }
+     ],
+     "guide": {
+      "notes": "Look at the asset list with the people who use and maintain it. Include inspections and servicing done by a supplier, but do not assume every asset needs the same task.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_preventive_maintenance",
+        "caption": "Preventive maintenance"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Preventive maintenance",
+       "path": "mnt_preventive_maintenance"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Planned care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Equipment kept ready for work"
+      }
+     ],
+     "test": "Choose five asset groups and locate their essential care tasks, including one supplier task if used. Each must have the relevant tasks listed.",
+     "kpis": [
+      "EFF10",
+      "EFF07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-05-018",
+     "themeCode": "MAT-THM-AC-05",
+     "objectiveCode": "MAT-OBJ-AC-05-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Each task has an interval and a responsible person",
+     "question": "How are the interval and responsible person chosen for each planned care task?",
+     "guidance": "Look at the task list and ask why two different intervals were chosen. A supplier’s advice, the work environment and the amount of use are useful starting points; the person named must have time to arrange the work.",
+     "evidenceExamples": "Two planned tasks showing intervals and owners; a note of the basis for one interval.",
+     "visualGuidance": "One care task card showing its asset, interval, reason and responsible role.",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Planned care has no agreed timing or owner."
+      },
+      {
+       "level": 2,
+       "description": "Some tasks have dates, but the interval or owner is unclear."
+      },
+      {
+       "level": 3,
+       "description": "Each essential task has an interval, a reason and an owner who arranges it."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews due tasks every month and corrects missing timing or cover."
+      },
+      {
+       "level": 5,
+       "description": "Evidence from use improved an interval without losing protection."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A date or owner is known for some tasks.",
+       "level": 2,
+       "action": "Set the first date for an essential task"
+      },
+      {
+       "code": "P2",
+       "text": "Each essential task has an interval and a named owner.",
+       "level": 3,
+       "action": "Add an interval and owner to each essential task"
+      },
+      {
+       "code": "P3",
+       "text": "The reason for each interval is recorded.",
+       "level": 3,
+       "action": "Record the basis for each essential interval"
+      },
+      {
+       "code": "P4",
+       "text": "Due tasks and missing cover are reviewed monthly.",
+       "level": 4,
+       "action": "Review due tasks and missing cover every month"
+      },
+      {
+       "code": "P5",
+       "text": "Evidence improved an interval without losing protection.",
+       "level": 5,
+       "action": "Check the result of one interval change"
+      }
+     ],
+     "guide": {
+      "notes": "Look at the task list and ask why two different intervals were chosen. A supplier’s advice, the work environment and the amount of use are useful starting points; the person named must have time to arrange the work.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_preventive_maintenance",
+        "caption": "Preventive maintenance"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Preventive maintenance",
+       "path": "mnt_preventive_maintenance"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Planned care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Equipment kept ready for work"
+      }
+     ],
+     "test": "Sample five essential care tasks. Every task must have an interval, reason and owner; use all tasks when fewer than five exist.",
+     "kpis": [
+      "EFF10",
+      "GOV06"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-05-019",
+     "themeCode": "MAT-THM-AC-05",
+     "objectiveCode": "MAT-OBJ-AC-05-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Missed essential care is identified and controlled",
+     "question": "What happens when an essential care task cannot be done when it is due?",
+     "guidance": "Follow the oldest missed task and ask what happens while it waits. A new date alone is not a safe decision when the asset could cause serious harm; the appropriate authority must decide whether it can be used.",
+     "evidenceExamples": "The list of missed tasks with decisions; the follow-up date for one delayed task.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Missed care is not visible and assets continue without a decision."
+      },
+      {
+       "level": 2,
+       "description": "Missed tasks are known only when someone asks."
+      },
+      {
+       "level": 3,
+       "description": "Each missed essential task has a reason, an owner, a new date and a safe-use decision."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews the missed list weekly and follows up overdue decisions."
+      },
+      {
+       "level": 5,
+       "description": "A recurring reason for missed care was removed and fewer tasks were missed."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Some missed tasks are visible.",
+       "level": 2,
+       "action": "List the essential tasks that were missed"
+      },
+      {
+       "code": "P2",
+       "text": "Each missed task has an owner, reason and new date.",
+       "level": 3,
+       "action": "Give each missed task an owner and new date"
+      },
+      {
+       "code": "P3",
+       "text": "A responsible person decides whether the asset may still be used.",
+       "level": 3,
+       "action": "Record the safe-use decision for each missed essential task"
+      },
+      {
+       "code": "P4",
+       "text": "Missed essential care is reviewed every week.",
+       "level": 4,
+       "action": "Review the missed essential tasks each week"
+      },
+      {
+       "code": "P5",
+       "text": "A recurring reason was removed and misses reduced.",
+       "level": 5,
+       "action": "Record the result of removing one recurring cause"
+      }
+     ],
+     "guide": {
+      "notes": "Follow the oldest missed task and ask what happens while it waits. A new date alone is not a safe decision when the asset could cause serious harm; the appropriate authority must decide whether it can be used.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_preventive_maintenance",
+        "caption": "Preventive maintenance"
+       },
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Preventive maintenance",
+       "path": "mnt_preventive_maintenance"
+      },
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Planned care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Equipment kept ready for work"
+      }
+     ],
+     "test": "Trace three missed essential tasks, including the oldest. Each must have a reason, owner, new date and safe-use decision; practice one when none were missed.",
+     "kpis": [
+      "EFF10",
+      "SAF08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-05-020",
+     "themeCode": "MAT-THM-AC-05",
+     "objectiveCode": "MAT-OBJ-AC-05-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Conditions that call for early care are known",
+     "question": "Which changes in an asset’s condition tell people that it needs attention sooner?",
+     "guidance": "Ask a user what change they would report, then compare that answer with one care instruction. Changes can be visible wear, poor service or an unusual reading; never ask an assessor to touch or approach a hazardous asset.",
+     "evidenceExamples": "An instruction showing a condition that needs attention; a recent condition report or practice example.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "People have no agreed sign that care may be needed early."
+      },
+      {
+       "level": 2,
+       "description": "A few experienced people recognize changes but others do not."
+      },
+      {
+       "level": 3,
+       "description": "Each important asset has practical signs to report and a named contact."
+      },
+      {
+       "level": 4,
+       "description": "Users check signs and contacts every six months, and unclear ones are corrected."
+      },
+      {
+       "level": 5,
+       "description": "A reported sign prevented a disruption and the lesson was added to the instruction."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "People can name a sign of deterioration on one asset.",
+       "level": 2,
+       "action": "Ask users for a sign of deterioration on one asset"
+      },
+      {
+       "code": "P2",
+       "text": "Important assets have practical signs that users can report.",
+       "level": 3,
+       "action": "List practical warning signs for important assets"
+      },
+      {
+       "code": "P3",
+       "text": "Users know whom to tell when they see a sign.",
+       "level": 3,
+       "action": "Show users whom to tell about a warning sign"
+      },
+      {
+       "code": "P4",
+       "text": "Signs and contacts are checked with users every six months and gaps corrected.",
+       "level": 4,
+       "action": "Review warning signs and contacts with users"
+      },
+      {
+       "code": "P5",
+       "text": "A reported sign prevented disruption and improved an instruction.",
+       "level": 5,
+       "action": "Record how one early warning changed an instruction"
+      }
+     ],
+     "guide": {
+      "notes": "Ask a user what change they would report, then compare that answer with one care instruction. Changes can be visible wear, poor service or an unusual reading; never ask an assessor to touch or approach a hazardous asset.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       },
+       {
+        "path": "mnt_preventive_maintenance",
+        "caption": "Preventive maintenance"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      },
+      {
+       "label": "Preventive maintenance",
+       "path": "mnt_preventive_maintenance"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Planned care for assets"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "7",
+       "note": "Equipment kept ready for work"
+      }
+     ],
+     "test": "Ask two users on different shifts for a warning sign and contact for two important assets. Both users must identify a valid sign and route for each.",
+     "kpis": [
+      "SAF04",
+      "EFF03"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-06-021",
+     "themeCode": "MAT-THM-AC-06",
+     "objectiveCode": "MAT-OBJ-AC-06-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Anyone can report an asset problem",
+     "question": "How does a person report an asset problem and find out that it was received?",
+     "guidance": "Ask a user, a cleaner and a person from another shift to describe the route. A supervisor may enter a report on someone’s behalf, but the person reporting must not be blamed for raising a concern.",
+     "evidenceExamples": "A recent request with its asset and receipt date; a photo of the reporting contact.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "People have no known way to report an asset problem."
+      },
+      {
+       "level": 2,
+       "description": "Some people tell a supervisor, but reports can be lost."
+      },
+      {
+       "level": 3,
+       "description": "Everyone has an accessible reporting route and reports identify the asset and problem."
+      },
+      {
+       "level": 4,
+       "description": "A weekly check finds unacknowledged reports and follows them up."
+      },
+      {
+       "level": 5,
+       "description": "A reporting barrier was removed and people can show the result."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A person can report a problem to someone.",
+       "level": 2,
+       "action": "Name a contact for reporting asset problems"
+      },
+      {
+       "code": "P2",
+       "text": "The reporting route is known on all shifts and to contractors.",
+       "level": 3,
+       "action": "Explain the reporting route to every shift and contractor"
+      },
+      {
+       "code": "P3",
+       "text": "Reports identify the asset and the problem.",
+       "level": 3,
+       "action": "Add asset identity and problem to the report"
+      },
+      {
+       "code": "P4",
+       "text": "Unacknowledged reports are checked weekly.",
+       "level": 4,
+       "action": "Review unacknowledged reports each week"
+      },
+      {
+       "code": "P5",
+       "text": "A reporting barrier was removed and its effect recorded.",
+       "level": 5,
+       "action": "Record the result of removing one reporting barrier"
+      }
+     ],
+     "guide": {
+      "notes": "Ask a user, a cleaner and a person from another shift to describe the route. A supervisor may enter a report on someone’s behalf, but the person reporting must not be blamed for raising a concern.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work prepared and coordinated"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work preparation and follow-up"
+      }
+     ],
+     "test": "Ask three people, including a different shift or contractor when present, how they report a fault. All must know a route; trace two reports to receipt.",
+     "kpis": [
+      "DEL07",
+      "SAF04"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-06-022",
+     "themeCode": "MAT-THM-AC-06",
+     "objectiveCode": "MAT-OBJ-AC-06-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Work has a priority and a responsible person",
+     "question": "How does the area decide which reported asset work comes first?",
+     "guidance": "Compare two requests of different urgency. A priority should reflect harm and loss of service, and it should say who may change the priority when new facts arrive.",
+     "evidenceExamples": "Two requests showing different priorities and owners; the priority rules.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Requests compete without an agreed priority or owner."
+      },
+      {
+       "level": 2,
+       "description": "Urgent requests get attention, but other work has no clear owner."
+      },
+      {
+       "level": 3,
+       "description": "Each request has a priority based on consequences and a responsible person."
+      },
+      {
+       "level": 4,
+       "description": "Priorities and unassigned work are reviewed weekly and corrected."
+      },
+      {
+       "level": 5,
+       "description": "A priority mistake led to a clearer rule and a better decision."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Some requests have an owner.",
+       "level": 2,
+       "action": "Name a responsible person for the open requests"
+      },
+      {
+       "code": "P2",
+       "text": "The priority rule considers the consequences of delay.",
+       "level": 3,
+       "action": "Agree a priority rule based on consequences"
+      },
+      {
+       "code": "P3",
+       "text": "Each request has a priority and a responsible person.",
+       "level": 3,
+       "action": "Assign a priority and owner to each request"
+      },
+      {
+       "code": "P4",
+       "text": "Priorities and unassigned work are reviewed weekly.",
+       "level": 4,
+       "action": "Review priorities and unassigned work every week"
+      },
+      {
+       "code": "P5",
+       "text": "A priority mistake led to a clearer rule.",
+       "level": 5,
+       "action": "Improve the priority rule after a wrong decision"
+      }
+     ],
+     "guide": {
+      "notes": "Compare two requests of different urgency. A priority should reflect harm and loss of service, and it should say who may change the priority when new facts arrive.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work prepared and coordinated"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work preparation and follow-up"
+      }
+     ],
+     "test": "Compare three requests with different consequences. Each must have a priority and owner, and two people must explain the order in the same way.",
+     "kpis": [
+      "DEL07",
+      "GOV08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-06-023",
+     "themeCode": "MAT-THM-AC-06",
+     "objectiveCode": "MAT-OBJ-AC-06-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Planned jobs show the people, parts and time needed",
+     "question": "What must be ready before a planned asset job is given a date?",
+     "guidance": "Open a recent planned job and check it with the person expected to do it. Include safety preparation and service access; a date with no people or parts is only an intention.",
+     "evidenceExamples": "One prepared work order; a list of its people, materials and estimated duration.",
+     "visualGuidance": "A prepared job card showing scope, people, parts, time and safety preparation.",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Jobs are assigned without knowing what they need."
+      },
+      {
+       "level": 2,
+       "description": "People or parts are considered, but the whole job is not prepared."
+      },
+      {
+       "level": 3,
+       "description": "Each planned job shows its scope, people, parts, time and safety preparation."
+      },
+      {
+       "level": 4,
+       "description": "The planner checks readiness before the weekly schedule and follows missing items."
+      },
+      {
+       "level": 5,
+       "description": "A past preparation gap was removed and the next job started with what it needed."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A planned job has a basic scope.",
+       "level": 2,
+       "action": "Write the scope of the next planned job"
+      },
+      {
+       "code": "P2",
+       "text": "The job shows the required people, parts and time.",
+       "level": 3,
+       "action": "Add people, parts and time to each planned job"
+      },
+      {
+       "code": "P3",
+       "text": "The job shows the safety preparation needed.",
+       "level": 3,
+       "action": "Add the safety preparation to each planned job"
+      },
+      {
+       "code": "P4",
+       "text": "Job readiness is checked before the weekly schedule.",
+       "level": 4,
+       "action": "Check job readiness before the weekly schedule"
+      },
+      {
+       "code": "P5",
+       "text": "A preparation gap was removed for a later job.",
+       "level": 5,
+       "action": "Record the result of fixing one preparation gap"
+      }
+     ],
+     "guide": {
+      "notes": "Open a recent planned job and check it with the person expected to do it. Include safety preparation and service access; a date with no people or parts is only an intention.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       },
+       {
+        "path": "work_assessments",
+        "caption": "Work assessments"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      },
+      {
+       "label": "Work assessments",
+       "path": "work_assessments"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work prepared and coordinated"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work preparation and follow-up"
+      }
+     ],
+     "test": "Sample three jobs in the next plan. Each must show scope, people, parts, time and safety preparation, or a recorded decision that an item is not needed.",
+     "kpis": [
+      "DEL04",
+      "SAF08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-06-024",
+     "themeCode": "MAT-THM-AC-06",
+     "objectiveCode": "MAT-OBJ-AC-06-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Open asset work can be seen in one place",
+     "question": "How can the team see open asset work and decide what cannot wait?",
+     "guidance": "Follow one request that became a job and one that is still waiting. The list can be a notebook, board or screen, but it must include work done by an outside service.",
+     "evidenceExamples": "The open-work list with dates and owners; one action for the oldest high-priority job.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Open work is scattered or forgotten."
+      },
+      {
+       "level": 2,
+       "description": "A partial list exists, with no way to see which work is late."
+      },
+      {
+       "level": 3,
+       "description": "Open work has one visible list with priority, owner and next date."
+      },
+      {
+       "level": 4,
+       "description": "The team reviews the list weekly and agrees action on overdue high-priority work."
+      },
+      {
+       "level": 5,
+       "description": "A repeated backlog cause was removed and the old work reduced."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Some open work appears on a list.",
+       "level": 2,
+       "action": "Collect open asset work onto one list"
+      },
+      {
+       "code": "P2",
+       "text": "The list includes priority, owner and next date.",
+       "level": 3,
+       "action": "Add priority, owner and next date to open work"
+      },
+      {
+       "code": "P3",
+       "text": "Work waiting for an outside provider is included.",
+       "level": 3,
+       "action": "Add open external-service work to the list"
+      },
+      {
+       "code": "P4",
+       "text": "Overdue high-priority work is reviewed weekly.",
+       "level": 4,
+       "action": "Review overdue high-priority work each week"
+      },
+      {
+       "code": "P5",
+       "text": "A backlog cause was removed and old work reduced.",
+       "level": 5,
+       "action": "Record the result of removing one backlog cause"
+      }
+     ],
+     "guide": {
+      "notes": "Follow one request that became a job and one that is still waiting. The list can be a notebook, board or screen, but it must include work done by an outside service.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       },
+       {
+        "path": "mnt_dashboard",
+        "caption": "Maintenance dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      },
+      {
+       "label": "Maintenance dashboard",
+       "path": "mnt_dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work prepared and coordinated"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work preparation and follow-up"
+      }
+     ],
+     "test": "Trace three open jobs, including one awaiting a provider if present, to the common list. Each needs a priority, owner and next date.",
+     "kpis": [
+      "DEL04",
+      "DEL07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-07-025",
+     "themeCode": "MAT-THM-AC-07",
+     "objectiveCode": "MAT-OBJ-AC-07-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Workers know the job and its limits",
+     "question": "How does the person doing asset work know what to do and when to stop?",
+     "guidance": "Ask a person to explain a recent job at a safe distance from the work. Include the scope, tools, unexpected conditions and the contact who can change the plan.",
+     "evidenceExamples": "The job instruction or work order; a note of a stop and escalation decision.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Work begins without an agreed scope or stop point."
+      },
+      {
+       "level": 2,
+       "description": "A verbal instruction is given, but the limits are unclear."
+      },
+      {
+       "level": 3,
+       "description": "The worker knows the scope, safe method, stop conditions and contact for changes."
+      },
+      {
+       "level": 4,
+       "description": "A supervisor checks this before jobs and follows up gaps each week."
+      },
+      {
+       "level": 5,
+       "description": "A stop or change improved a job instruction and prevented a repeat."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "The worker receives a basic job description.",
+       "level": 2,
+       "action": "Describe the next job to the person doing it"
+      },
+      {
+       "code": "P2",
+       "text": "The scope and safe method are available to the worker.",
+       "level": 3,
+       "action": "Provide the scope and safe method for the job"
+      },
+      {
+       "code": "P3",
+       "text": "The worker knows when to stop and whom to contact.",
+       "level": 3,
+       "action": "Explain stop conditions and the change contact"
+      },
+      {
+       "code": "P4",
+       "text": "Job brief gaps are reviewed and followed up weekly.",
+       "level": 4,
+       "action": "Review job brief gaps each week"
+      },
+      {
+       "code": "P5",
+       "text": "A stop or change improved the job instruction.",
+       "level": 5,
+       "action": "Update one instruction after a stop or change"
+      }
+     ],
+     "guide": {
+      "notes": "Ask a person to explain a recent job at a safe distance from the work. Include the scope, tools, unexpected conditions and the contact who can change the plan.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       },
+       {
+        "path": "work_assessments",
+        "caption": "Work assessments"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      },
+      {
+       "label": "Work assessments",
+       "path": "work_assessments"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work and return to use"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Controls during work"
+      }
+     ],
+     "test": "Ask two workers on different shifts to explain their job scope, stop conditions and change contact. Both must describe the safe method without attempting the job.",
+     "kpis": [
+      "SAF07",
+      "DEL04"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-07-026",
+     "themeCode": "MAT-THM-AC-07",
+     "objectiveCode": "MAT-OBJ-AC-07-01",
+     "stage": "ESTABLISH",
+     "critical": true,
+     "title": "Hazardous energy is controlled before work",
+     "question": "How is hazardous energy made safe before a person begins work on an asset?",
+     "guidance": "Ask an authorized person to explain the control from a safe position; never operate a switch or test for energy yourself. If work is underway without the required isolation or verification, stop the work, keep people away and call the responsible person.",
+     "evidenceExamples": "The approved isolation or permit record; a photo of a locked isolation point taken from a safe place.",
+     "visualGuidance": "An isolation point secured by an authorized person, seen from a safe position without faces.",
+     "levels": [
+      {
+       "level": 1,
+       "description": "People work while hazardous energy can reach them."
+      },
+      {
+       "level": 2,
+       "description": "The asset is stopped, but energy sources are not all secured and verified."
+      },
+      {
+       "level": 3,
+       "description": "Authorized people isolate every relevant source, control stored energy and verify safety before work."
+      },
+      {
+       "level": 4,
+       "description": "The responsible person checks each job and corrects any missing control before it starts."
+      },
+      {
+       "level": 5,
+       "description": "A recurring isolation weakness was removed and later jobs passed the check."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "The work identifies energy sources that can cause harm.",
+       "level": 2,
+       "action": "Identify the hazardous energy sources for the job"
+      },
+      {
+       "code": "P2",
+       "text": "Authorized people secure every relevant energy source.",
+       "level": 3,
+       "action": "Arrange authorized isolation of each relevant energy source"
+      },
+      {
+       "code": "P3",
+       "text": "Stored energy is controlled and a safe state is verified.",
+       "level": 3,
+       "action": "Arrange verification that stored and supplied energy are safe"
+      },
+      {
+       "code": "P4",
+       "text": "A responsible person checks the controls before each job.",
+       "level": 4,
+       "action": "Check the isolation record before each job starts"
+      },
+      {
+       "code": "P5",
+       "text": "A recurring isolation weakness was removed and rechecked.",
+       "level": 5,
+       "action": "Verify that a recurring isolation weakness is removed"
+      }
+     ],
+     "guide": {
+      "notes": "Ask an authorized person to explain the control from a safe position; never operate a switch or test for energy yourself. If work is underway without the required isolation or verification, stop the work, keep people away and call the responsible person.",
+      "steps": [
+       "Keep clear and ask an authorized person to identify the energy sources.",
+       "Have that person isolate and secure the sources and control stored energy.",
+       "Have the authorized person verify the safe state before work.",
+       "Stop work and call the responsible person if any control is missing."
+      ],
+      "photos": [],
+      "screens": [
+       {
+        "path": "saf_loto",
+        "caption": "Energy isolation"
+       },
+       {
+        "path": "saf_permits",
+        "caption": "Work permits"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Energy isolation",
+       "path": "saf_loto"
+      },
+      {
+       "label": "Work permits",
+       "path": "saf_permits"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work and return to use"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Controls during work"
+      }
+     ],
+     "sectionTypes": [
+      "MFG",
+      "MNT",
+      "WHS",
+      "LOG",
+      "UTL",
+      "LAB",
+      "PRJ"
+     ],
+     "test": "From a safe place check two recent isolation records with an authorized person. Every relevant source, stored energy and safe-state verification must be covered; stop any unsafe work.",
+     "kpis": [
+      "SAF08",
+      "SAF07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-07-027",
+     "themeCode": "MAT-THM-AC-07",
+     "objectiveCode": "MAT-OBJ-AC-07-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Return to service has an agreed handover",
+     "question": "How is an asset handed back to its user after work is finished?",
+     "guidance": "Follow a recent handover with the person who did the work and the person who received the asset. Check that remaining restrictions are clear; the assessor must not operate or remove any safety device.",
+     "evidenceExamples": "A completed handover showing the receiver and restrictions; a record of the agreed return-to-use check.",
+     "visualGuidance": "A completed handover card showing status, receiver and an outstanding restriction.",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The user finds the asset and assumes it is ready."
+      },
+      {
+       "level": 2,
+       "description": "The worker says the job is done, but restrictions are not passed on."
+      },
+      {
+       "level": 3,
+       "description": "The worker and receiver agree the asset status, checks and any remaining restrictions."
+      },
+      {
+       "level": 4,
+       "description": "Handover records are sampled every month and missing information is followed up."
+      },
+      {
+       "level": 5,
+       "description": "A handover problem led to a clearer process and later handovers were complete."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "The worker tells someone when the job is finished.",
+       "level": 2,
+       "action": "Name the person who receives the asset"
+      },
+      {
+       "code": "P2",
+       "text": "The receiver is told the asset status and any restrictions.",
+       "level": 3,
+       "action": "Record the asset status and remaining restrictions"
+      },
+      {
+       "code": "P3",
+       "text": "The agreed return-to-use checks and receiver are recorded.",
+       "level": 3,
+       "action": "Record the return-to-use checks and receiver"
+      },
+      {
+       "code": "P4",
+       "text": "Handover records are sampled monthly and gaps followed up.",
+       "level": 4,
+       "action": "Sample handover records every month"
+      },
+      {
+       "code": "P5",
+       "text": "A handover problem led to a checked improvement.",
+       "level": 5,
+       "action": "Check later handovers after one improvement"
+      }
+     ],
+     "guide": {
+      "notes": "Follow a recent handover with the person who did the work and the person who received the asset. Check that remaining restrictions are clear; the assessor must not operate or remove any safety device.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work and return to use"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Controls during work"
+      }
+     ],
+     "test": "Trace three completed jobs to the receiver and return checks. Each handover must state the asset condition and any remaining restriction.",
+     "kpis": [
+      "DEL04",
+      "SAF08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-07-028",
+     "themeCode": "MAT-THM-AC-07",
+     "objectiveCode": "MAT-OBJ-AC-07-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Work can be stopped when conditions change",
+     "question": "What does a worker do when the actual job differs from the prepared work?",
+     "guidance": "Ask about an unexpected leak, damaged guard or missing part from a safe distance. A new decision must come before the job continues; nobody should be blamed for stopping.",
+     "evidenceExamples": "A job record showing a change and decision; a note of a stop-work briefing.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Unexpected conditions are worked through without a new decision."
+      },
+      {
+       "level": 2,
+       "description": "Some people stop, but they do not know whom to tell."
+      },
+      {
+       "level": 3,
+       "description": "Workers may stop and know who reviews changes before work resumes."
+      },
+      {
+       "level": 4,
+       "description": "A supervisor checks stopped jobs weekly and follows up pending decisions."
+      },
+      {
+       "level": 5,
+       "description": "A repeated surprise led to better preparation for the next job."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Some workers know they can stop a job.",
+       "level": 2,
+       "action": "Explain the right to stop an unsafe job"
+      },
+      {
+       "code": "P2",
+       "text": "Workers know whom to tell when conditions change.",
+       "level": 3,
+       "action": "Name the contact for changed job conditions"
+      },
+      {
+       "code": "P3",
+       "text": "Changed conditions are reviewed before work resumes.",
+       "level": 3,
+       "action": "Arrange a review before a changed job resumes"
+      },
+      {
+       "code": "P4",
+       "text": "Stopped jobs and pending decisions are reviewed weekly.",
+       "level": 4,
+       "action": "Review stopped jobs and pending decisions weekly"
+      },
+      {
+       "code": "P5",
+       "text": "A repeated surprise improved preparation of the next job.",
+       "level": 5,
+       "action": "Update job preparation after a repeated surprise"
+      }
+     ],
+     "guide": {
+      "notes": "Ask about an unexpected leak, damaged guard or missing part from a safe distance. A new decision must come before the job continues; nobody should be blamed for stopping.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_assessments",
+        "caption": "Work assessments"
+       },
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work assessments",
+       "path": "work_assessments"
+      },
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Work and return to use"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "8",
+       "note": "Controls during work"
+      }
+     ],
+     "test": "Ask two workers on different shifts what they do when job conditions change. Both must stop and name the reviewer before resuming; use one recent case if available.",
+     "kpis": [
+      "SAF07",
+      "SAF04"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-08-029",
+     "themeCode": "MAT-THM-AC-08",
+     "objectiveCode": "MAT-OBJ-AC-08-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Essential parts and service routes are known",
+     "question": "How does the area obtain the parts or service needed when an important asset fails?",
+     "guidance": "Choose two important assets and trace the route to the part or provider. A small organization may use an agreed local supplier rather than keeping stock, but the expected delay must be known.",
+     "evidenceExamples": "A list of essential parts or service contacts; one recent quote or delivery time.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "People do not know where essential help or parts come from."
+      },
+      {
+       "level": 2,
+       "description": "A supplier is known for some assets, without a delivery expectation."
+      },
+      {
+       "level": 3,
+       "description": "Each important asset has a route to essential parts or service and an expected delay."
+      },
+      {
+       "level": 4,
+       "description": "Contacts and delays are checked every six months and gaps are assigned."
+      },
+      {
+       "level": 5,
+       "description": "A supply delay led to an alternative that was later tested."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A source is known for one important asset.",
+       "level": 2,
+       "action": "Identify a service or parts source for one important asset"
+      },
+      {
+       "code": "P2",
+       "text": "Each important asset has an essential parts or service route.",
+       "level": 3,
+       "action": "Record the parts or service route for important assets"
+      },
+      {
+       "code": "P3",
+       "text": "The expected supply or response delay is recorded.",
+       "level": 3,
+       "action": "Record the expected supply or response delay"
+      },
+      {
+       "code": "P4",
+       "text": "Contacts and delays are checked every six months.",
+       "level": 4,
+       "action": "Check essential supply contacts and delays"
+      },
+      {
+       "code": "P5",
+       "text": "A supply delay led to a tested alternative.",
+       "level": 5,
+       "action": "Test an alternative after a supply delay"
+      }
+     ],
+     "guide": {
+      "notes": "Choose two important assets and trace the route to the part or provider. A small organization may use an agreed local supplier rather than keeping stock, but the expected delay must be known.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "warehouse_overview",
+        "caption": "Stores"
+       },
+       {
+        "path": "procurement_vendors",
+        "caption": "Suppliers"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Stores",
+       "path": "warehouse_overview"
+      },
+      {
+       "label": "Suppliers",
+       "path": "procurement_vendors"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Resources and services for asset work"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work obtained from others"
+      }
+     ],
+     "test": "Choose three important assets. For each, find the essential parts or service route, contact and expected delay; verify one contact.",
+     "kpis": [
+      "DEL08",
+      "EFF09"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-08-030",
+     "themeCode": "MAT-THM-AC-08",
+     "objectiveCode": "MAT-OBJ-AC-08-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Tools needed for safe work are fit for use",
+     "question": "How do workers know whether a tool needed for asset care is safe to use?",
+     "guidance": "Ask the person doing the job to explain their check without using a damaged tool. Look for a way to separate defective tools and arrange a replacement; specialist lifting or electrical equipment needs an authorized check.",
+     "evidenceExamples": "A photo of a clearly separated defective tool; a current check record for a selected tool.",
+     "visualGuidance": "A damaged tool separated from usable tools and marked as unavailable.",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Damaged tools are available for use without a check."
+      },
+      {
+       "level": 2,
+       "description": "Some tools are checked but defective ones can return to use."
+      },
+      {
+       "level": 3,
+       "description": "Required tools are checked, and damaged ones are removed from use by authorized people."
+      },
+      {
+       "level": 4,
+       "description": "The tool owner checks status monthly and arranges replacements for unsafe tools."
+      },
+      {
+       "level": 5,
+       "description": "A repeated tool defect led to a better tool or storage arrangement."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Workers know how to report a damaged tool.",
+       "level": 2,
+       "action": "Explain how to report a damaged tool"
+      },
+      {
+       "code": "P2",
+       "text": "Required tools are checked before use by the user.",
+       "level": 3,
+       "action": "Arrange a before-use check of required tools"
+      },
+      {
+       "code": "P3",
+       "text": "Defective tools are separated and controlled by an authorized person.",
+       "level": 3,
+       "action": "Separate and report each defective tool"
+      },
+      {
+       "code": "P4",
+       "text": "Tool status and replacement needs are reviewed monthly and followed up.",
+       "level": 4,
+       "action": "Review tool status and replacement needs each month"
+      },
+      {
+       "code": "P5",
+       "text": "A recurring defect led to a better tool or storage.",
+       "level": 5,
+       "action": "Record the result of one tool or storage improvement"
+      }
+     ],
+     "guide": {
+      "notes": "Ask the person doing the job to explain their check without using a damaged tool. Look for a way to separate defective tools and arrange a replacement; specialist lifting or electrical equipment needs an authorized check.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       },
+       {
+        "path": "purchases",
+        "caption": "Purchases"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      },
+      {
+       "label": "Purchases",
+       "path": "purchases"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Resources and services for asset work"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work obtained from others"
+      }
+     ],
+     "test": "Ask an authorized worker to show the status of five tools without using damaged items. Each must be fit for use or removed and clearly controlled.",
+     "kpis": [
+      "SAF07",
+      "EFF09"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-08-031",
+     "themeCode": "MAT-THM-AC-08",
+     "objectiveCode": "MAT-OBJ-AC-08-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "External maintenance has a clear scope and contact",
+     "question": "What does an external maintainer need to know before starting work for the area?",
+     "guidance": "Follow the most recent outside job, or a prepared example if there has not been one. The agreement should say what work is needed, who receives the person and how the result is reported.",
+     "evidenceExamples": "The scope for an outside job; the named site contact and expected report.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Outside work is arranged without a clear scope or site contact."
+      },
+      {
+       "level": 2,
+       "description": "A supplier is contacted, but the job or result is unclear."
+      },
+      {
+       "level": 3,
+       "description": "External work has a scope, site contact, safety expectations and a reporting route."
+      },
+      {
+       "level": 4,
+       "description": "The contact reviews each job and follows up missing reports monthly."
+      },
+      {
+       "level": 5,
+       "description": "A supplier handoff problem led to a clearer scope for the next job."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A site contact is known for an outside job.",
+       "level": 2,
+       "action": "Name a site contact for external maintenance"
+      },
+      {
+       "code": "P2",
+       "text": "The agreed work scope and expected report are recorded.",
+       "level": 3,
+       "action": "Write the scope and expected report for the supplier"
+      },
+      {
+       "code": "P3",
+       "text": "The provider is told the relevant site safety expectations.",
+       "level": 3,
+       "action": "Share the relevant safety expectations with the provider"
+      },
+      {
+       "code": "P4",
+       "text": "Missing provider reports are followed up monthly.",
+       "level": 4,
+       "action": "Review missing external-service reports each month"
+      },
+      {
+       "code": "P5",
+       "text": "A handoff problem improved the next work scope.",
+       "level": 5,
+       "action": "Update the next supplier scope after a handoff problem"
+      }
+     ],
+     "guide": {
+      "notes": "Follow the most recent outside job, or a prepared example if there has not been one. The agreement should say what work is needed, who receives the person and how the result is reported.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "procurement_vendors",
+        "caption": "Suppliers"
+       },
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Suppliers",
+       "path": "procurement_vendors"
+      },
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Resources and services for asset work"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Work obtained from others"
+      }
+     ],
+     "test": "Review two outside jobs, or a practice scope if none occurred. Each must identify the work, site contact, safety expectations and report.",
+     "kpis": [
+      "GOV03",
+      "DEL07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-09-032",
+     "themeCode": "MAT-THM-AC-09",
+     "objectiveCode": "MAT-OBJ-AC-09-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "People who use and maintain an asset are identified",
+     "question": "Who must be involved when the area plans to obtain or change an asset?",
+     "guidance": "Ask who would use, clean, service and pay for a new or changed asset. If no purchase is underway, use the last change or a simple example; a process can be checked without creating a project.",
+     "evidenceExamples": "The list of roles for an asset change; a note from a past or practice discussion.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Only the person buying an asset is involved."
+      },
+      {
+       "level": 2,
+       "description": "Some users are asked after a decision has already been made."
+      },
+      {
+       "level": 3,
+       "description": "The area has named the user, maintenance, safety and purchasing roles to involve."
+      },
+      {
+       "level": 4,
+       "description": "The owner checks the roles before each change and follows missing involvement."
+      },
+      {
+       "level": 5,
+       "description": "A missed role led to an improved list and was included in the next change."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A user or maintainer has been named.",
+       "level": 2,
+       "action": "Name a user and a maintainer for the next asset change"
+      },
+      {
+       "code": "P2",
+       "text": "User, maintenance, safety and purchasing roles are identified.",
+       "level": 3,
+       "action": "List the roles to involve before an asset change"
+      },
+      {
+       "code": "P3",
+       "text": "A contact is available for each role.",
+       "level": 3,
+       "action": "Name a contact for each asset-change role"
+      },
+      {
+       "code": "P4",
+       "text": "The roles are checked before each change.",
+       "level": 4,
+       "action": "Check the role list before the next asset change"
+      },
+      {
+       "code": "P5",
+       "text": "A missed role improved the list for a later change.",
+       "level": 5,
+       "action": "Update the role list after a missed involvement"
+      }
+     ],
+     "guide": {
+      "notes": "Ask who would use, clean, service and pay for a new or changed asset. If no purchase is underway, use the last change or a simple example; a process can be checked without creating a project.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "maturity/people",
+        "caption": "People"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "People",
+       "path": "maturity/people"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Asset needs before and after acquisition"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Purchase needs and acceptance"
+      }
+     ],
+     "test": "Use one recent or practice asset change. Two participants must identify the user, maintenance, safety and purchasing contacts before selection.",
+     "kpis": [
+      "GOV03",
+      "DEL05"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-09-033",
+     "themeCode": "MAT-THM-AC-09",
+     "objectiveCode": "MAT-OBJ-AC-09-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "New equipment needs are written before purchase",
+     "question": "What must a new or changed asset do, and what care will it need?",
+     "guidance": "Ask for the last purchase or use a modest example, such as a pump or office printer. Check that users and maintainers can state service, access, parts and safety needs before a choice is made.",
+     "evidenceExamples": "An asset needs list from a purchase or practice example; a note of user and maintainer input.",
+     "visualGuidance": "A simple asset needs list with safe access, service needs and essential parts marked.",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Assets are selected without recording the need."
+      },
+      {
+       "level": 2,
+       "description": "Price or capacity is written, but care needs are not considered."
+      },
+      {
+       "level": 3,
+       "description": "Service, safe access, parts and maintenance needs are recorded before selection."
+      },
+      {
+       "level": 4,
+       "description": "Users and maintainers check each needs list before purchase and correct gaps."
+      },
+      {
+       "level": 5,
+       "description": "A problem from a past purchase changed the next needs list."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "The purpose of a proposed asset is recorded.",
+       "level": 2,
+       "action": "Write the service the asset must provide"
+      },
+      {
+       "code": "P2",
+       "text": "The list covers safe access, parts and maintenance needs.",
+       "level": 3,
+       "action": "Add safe access, parts and care needs to the list"
+      },
+      {
+       "code": "P3",
+       "text": "Users and maintainers contributed before the choice.",
+       "level": 3,
+       "action": "Ask users and maintainers to add their needs"
+      },
+      {
+       "code": "P4",
+       "text": "The needs list is checked and corrected before each purchase.",
+       "level": 4,
+       "action": "Check the needs list before the next purchase"
+      },
+      {
+       "code": "P5",
+       "text": "A past purchase problem changed a later needs list.",
+       "level": 5,
+       "action": "Record the lesson added to a later needs list"
+      }
+     ],
+     "guide": {
+      "notes": "Ask for the last purchase or use a modest example, such as a pump or office printer. Check that users and maintainers can state service, access, parts and safety needs before a choice is made.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "purchases",
+        "caption": "Purchases"
+       },
+       {
+        "path": "doc_register",
+        "caption": "Document register"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Purchases",
+       "path": "purchases"
+      },
+      {
+       "label": "Document register",
+       "path": "doc_register"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Asset needs before and after acquisition"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Purchase needs and acceptance"
+      }
+     ],
+     "test": "Review two purchase or change needs lists, or practice one if needed. Each must include service, safe access, parts and care needs before the decision.",
+     "kpis": [
+      "DEL05",
+      "SAF07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-09-034",
+     "themeCode": "MAT-THM-AC-09",
+     "objectiveCode": "MAT-OBJ-AC-09-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Acceptance responsibilities and checks are agreed",
+     "question": "How does the area decide whether a new or changed asset is ready to take over?",
+     "guidance": "Look at the agreed checks for a past change or work through a simple example. A supplier’s signature alone is not the area’s acceptance; unresolved unsafe conditions must prevent use.",
+     "evidenceExamples": "An acceptance checklist with responsible roles; a record or practice example of a handover decision.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "No one is responsible for deciding whether an asset is ready."
+      },
+      {
+       "level": 2,
+       "description": "A supplier declares completion without an agreed area check."
+      },
+      {
+       "level": 3,
+       "description": "The area has agreed acceptance checks, responsible people and a route for open issues."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews each acceptance and follows unresolved issues to a decision."
+      },
+      {
+       "level": 5,
+       "description": "An acceptance problem improved the checks for a later asset."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Someone has been named to receive an asset.",
+       "level": 2,
+       "action": "Name the person who receives a changed asset"
+      },
+      {
+       "code": "P2",
+       "text": "Acceptance checks and responsible people are agreed.",
+       "level": 3,
+       "action": "Write the acceptance checks and responsible people"
+      },
+      {
+       "code": "P3",
+       "text": "Open issues have a decision route before use.",
+       "level": 3,
+       "action": "Agree how open acceptance issues are decided"
+      },
+      {
+       "code": "P4",
+       "text": "Each acceptance and its open issues are reviewed.",
+       "level": 4,
+       "action": "Review the open issues from the next acceptance"
+      },
+      {
+       "code": "P5",
+       "text": "An earlier problem improved a later acceptance check.",
+       "level": 5,
+       "action": "Add a past acceptance lesson to the next checklist"
+      }
+     ],
+     "guide": {
+      "notes": "Look at the agreed checks for a past change or work through a simple example. A supplier’s signature alone is not the area’s acceptance; unresolved unsafe conditions must prevent use.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_assessments",
+        "caption": "Work assessments"
+       },
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work assessments",
+       "path": "work_assessments"
+      },
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Asset needs before and after acquisition"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "8",
+       "note": "Purchase needs and acceptance"
+      }
+     ],
+     "test": "Follow one acceptance or a practice example. The people, checks, open issues and decision route must all be identifiable before use.",
+     "kpis": [
+      "GOV03",
+      "SAF07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-10-035",
+     "themeCode": "MAT-THM-AC-10",
+     "objectiveCode": "MAT-OBJ-AC-10-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Assets needing renewal can be identified",
+     "question": "How does the area recognize an asset that may need replacement or major renewal?",
+     "guidance": "Consider condition, repeated interruptions, safety, availability of support and the effect on service. A simple list is enough; an asset does not need to be old to need attention.",
+     "evidenceExamples": "A list of assets with renewal concerns; the reason and date for one entry.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Renewal is considered only after an asset becomes unusable."
+      },
+      {
+       "level": 2,
+       "description": "People can name a worn asset, but no concerns are collected."
+      },
+      {
+       "level": 3,
+       "description": "The area records assets with renewal concerns and the reasons."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews the list every six months and assigns next steps."
+      },
+      {
+       "level": 5,
+       "description": "An early warning led to a timely decision before a disruption."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "People can name an asset with a renewal concern.",
+       "level": 2,
+       "action": "Ask users which asset may need renewal"
+      },
+      {
+       "code": "P2",
+       "text": "Assets with renewal concerns are listed with reasons.",
+       "level": 3,
+       "action": "Record each asset with a renewal concern and reason"
+      },
+      {
+       "code": "P3",
+       "text": "Safety, service and support are considered.",
+       "level": 3,
+       "action": "Add safety, service and support concerns to the list"
+      },
+      {
+       "code": "P4",
+       "text": "The list and next steps are reviewed every six months.",
+       "level": 4,
+       "action": "Review renewal concerns every six months"
+      },
+      {
+       "code": "P5",
+       "text": "An early warning led to a timely renewal decision.",
+       "level": 5,
+       "action": "Record the result of one early renewal decision"
+      }
+     ],
+     "guide": {
+      "notes": "Consider condition, repeated interruptions, safety, availability of support and the effect on service. A simple list is enough; an asset does not need to be old to need attention.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_dashboard",
+        "caption": "Maintenance dashboard"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance dashboard",
+       "path": "mnt_dashboard"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Decisions through the life of an asset"
+      },
+      {
+       "standard": "ISO-14001",
+       "clause": "8",
+       "note": "Care when an asset leaves use"
+      }
+     ],
+     "test": "Ask two users about renewal concerns and compare their answers with the list. Each identified concern must have an asset and reason.",
+     "kpis": [
+      "EFF07",
+      "GOV08"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-10-036",
+     "themeCode": "MAT-THM-AC-10",
+     "objectiveCode": "MAT-OBJ-AC-10-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Renewal decisions have an owner",
+     "question": "Who can decide whether an asset is repaired, renewed or replaced?",
+     "guidance": "Follow one recent repair decision or use a practice example. Ask how the decision maker obtains the user’s view and how a choice that exceeds their authority is raised.",
+     "evidenceExamples": "The decision owner and approval limits; a dated renewal decision or practice example.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Nobody knows who can decide on renewal or replacement."
+      },
+      {
+       "level": 2,
+       "description": "A manager decides case by case without clear limits."
+      },
+      {
+       "level": 3,
+       "description": "The owner, approval limits and escalation contact for renewal are known."
+      },
+      {
+       "level": 4,
+       "description": "Open renewal decisions are reviewed every three months and followed up."
+      },
+      {
+       "level": 5,
+       "description": "A delayed decision led to clearer authority and faster follow-up."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A first decision maker for renewal is identified.",
+       "level": 2,
+       "action": "Name the first renewal decision maker"
+      },
+      {
+       "code": "P2",
+       "text": "Approval limits for renewal are known.",
+       "level": 3,
+       "action": "Record the renewal approval limits"
+      },
+      {
+       "code": "P3",
+       "text": "People know where to escalate a decision above those limits.",
+       "level": 3,
+       "action": "Name the escalation contact for renewal decisions"
+      },
+      {
+       "code": "P4",
+       "text": "Open renewal decisions are reviewed quarterly.",
+       "level": 4,
+       "action": "Review open renewal decisions each quarter"
+      },
+      {
+       "code": "P5",
+       "text": "A delay led to clearer authority and faster follow-up.",
+       "level": 5,
+       "action": "Record one improved renewal decision route"
+      }
+     ],
+     "guide": {
+      "notes": "Follow one recent repair decision or use a practice example. Ask how the decision maker obtains the user’s view and how a choice that exceeds their authority is raised.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "fin_budget",
+        "caption": "Budget"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Budget",
+       "path": "fin_budget"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Decisions through the life of an asset"
+      },
+      {
+       "standard": "ISO-14001",
+       "clause": "8",
+       "note": "Care when an asset leaves use"
+      }
+     ],
+     "test": "Give two people a repair-or-replace example. Both must identify the decision owner, approval limit and escalation contact.",
+     "kpis": [
+      "GOV03",
+      "COS01"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-10-037",
+     "themeCode": "MAT-THM-AC-10",
+     "objectiveCode": "MAT-OBJ-AC-10-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Removal and disposal have a safe, approved route",
+     "question": "How is an asset removed from use and sent for reuse or disposal?",
+     "guidance": "Use the last removal or a practice example. Hazardous residues, stored energy and sensitive information need specialist handling; assessors must not open, disconnect or move the asset themselves.",
+     "evidenceExamples": "An approved removal or practice record; the asset status and receiving destination.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Assets leave use without a known safe or approved route."
+      },
+      {
+       "level": 2,
+       "description": "Someone arranges removal, but hazards or approvals can be missed."
+      },
+      {
+       "level": 3,
+       "description": "The route names authorized handling, approval, destination and record update."
+      },
+      {
+       "level": 4,
+       "description": "The owner checks each removal and completes missing steps before closing it."
+      },
+      {
+       "level": 5,
+       "description": "A past removal problem improved the next removal plan."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A person responsible for removal is named.",
+       "level": 2,
+       "action": "Name the person responsible for asset removal"
+      },
+      {
+       "code": "P2",
+       "text": "The route covers authorized handling of hazards and approval.",
+       "level": 3,
+       "action": "Agree authorized handling and approval for removal"
+      },
+      {
+       "code": "P3",
+       "text": "Destination and record updates are included.",
+       "level": 3,
+       "action": "Record the destination and update the asset record"
+      },
+      {
+       "code": "P4",
+       "text": "Each removal is checked and missing steps completed before closure.",
+       "level": 4,
+       "action": "Check the next removal before closing it"
+      },
+      {
+       "code": "P5",
+       "text": "A past removal problem improved a later plan.",
+       "level": 5,
+       "action": "Add one removal lesson to the next plan"
+      }
+     ],
+     "guide": {
+      "notes": "Use the last removal or a practice example. Hazardous residues, stored energy and sensitive information need specialist handling; assessors must not open, disconnect or move the asset themselves.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       },
+       {
+        "path": "doc_register",
+        "caption": "Document register"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      },
+      {
+       "label": "Document register",
+       "path": "doc_register"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "8",
+       "note": "Decisions through the life of an asset"
+      },
+      {
+       "standard": "ISO-14001",
+       "clause": "8",
+       "note": "Care when an asset leaves use"
+      }
+     ],
+     "test": "Follow one removal or a practice example without touching the asset. Check authorized hazard handling, approval, destination and record update; all four must be clear.",
+     "kpis": [
+      "GOV03",
+      "SUS05"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-11-038",
+     "themeCode": "MAT-THM-AC-11",
+     "objectiveCode": "MAT-OBJ-AC-11-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Asset-care measures have clear definitions",
+     "question": "Which few measures show whether the area’s assets provide the service needed?",
+     "guidance": "Ask the people using the figures how each is counted. A small area can start with unplanned interruptions and completed care; choose measures it can actually collect.",
+     "evidenceExamples": "The list of measures with definitions; a recent example showing the calculation.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "The area has no agreed way to see asset-care performance."
+      },
+      {
+       "level": 2,
+       "description": "Figures are mentioned, but people count them differently."
+      },
+      {
+       "level": 3,
+       "description": "A few useful measures have definitions, an owner and a source."
+      },
+      {
+       "level": 4,
+       "description": "The owner checks figures monthly and corrects errors before discussion."
+      },
+      {
+       "level": 5,
+       "description": "A misleading measure was corrected and decisions improved."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "One useful asset-care measure is named.",
+       "level": 2,
+       "action": "Choose one useful asset-care measure"
+      },
+      {
+       "code": "P2",
+       "text": "Each measure has a definition and source.",
+       "level": 3,
+       "action": "Write the definition and source of each measure"
+      },
+      {
+       "code": "P3",
+       "text": "Each measure has an owner.",
+       "level": 3,
+       "action": "Name the owner of each asset-care measure"
+      },
+      {
+       "code": "P4",
+       "text": "Figures are checked and errors corrected every month.",
+       "level": 4,
+       "action": "Plan a monthly discussion of asset-care figures"
+      },
+      {
+       "code": "P5",
+       "text": "A misleading measure was corrected and used better.",
+       "level": 5,
+       "action": "Record the result of correcting one misleading measure"
+      }
+     ],
+     "guide": {
+      "notes": "Ask the people using the figures how each is counted. A small area can start with unplanned interruptions and completed care; choose measures it can actually collect.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_dashboard",
+        "caption": "Maintenance dashboard"
+       },
+       {
+        "path": "maturity/kpis",
+        "caption": "Maturity measures"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance dashboard",
+       "path": "mnt_dashboard"
+      },
+      {
+       "label": "Maturity measures",
+       "path": "maturity/kpis"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "9",
+       "note": "Learning from asset results"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "9",
+       "note": "Reviewing useful results"
+      }
+     ],
+     "test": "Ask two people to calculate two asset-care measures from the same records. Both calculations must agree with each definition and source.",
+     "kpis": [
+      "GOV06",
+      "EFF07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-11-039",
+     "themeCode": "MAT-THM-AC-11",
+     "objectiveCode": "MAT-OBJ-AC-11-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Downtime and repair costs are recorded",
+     "question": "How does the area record time lost and money spent when an asset fails?",
+     "guidance": "Follow a recent failure from its start to service recovery, then find its parts, service and labor costs where available. Use a simple estimate when exact values are not yet recorded, and mark it as an estimate.",
+     "evidenceExamples": "A failure record with start and recovery times; its recorded or clearly estimated cost.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Neither interruption time nor repair spending can be found."
+      },
+      {
+       "level": 2,
+       "description": "Some hours or supplier costs are known, but the record is incomplete."
+      },
+      {
+       "level": 3,
+       "description": "Each important failure has a duration and recorded or marked estimated cost."
+      },
+      {
+       "level": 4,
+       "description": "The owner checks recent failure time and costs monthly and corrects gaps."
+      },
+      {
+       "level": 5,
+       "description": "A loss or cost pattern led to an action whose effect was checked."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Some interruption times or costs are recorded.",
+       "level": 2,
+       "action": "Record the time and cost of the next failure"
+      },
+      {
+       "code": "P2",
+       "text": "Important failures have a start and service recovery time.",
+       "level": 3,
+       "action": "Record start and recovery times for important failures"
+      },
+      {
+       "code": "P3",
+       "text": "Their repair costs are recorded or marked as estimates.",
+       "level": 3,
+       "action": "Record or estimate the cost of important repairs"
+      },
+      {
+       "code": "P4",
+       "text": "Recent failure time and costs are checked monthly.",
+       "level": 4,
+       "action": "Review failure time and costs each month"
+      },
+      {
+       "code": "P5",
+       "text": "A loss pattern led to an action and a later check.",
+       "level": 5,
+       "action": "Check the result of an action taken on a loss pattern"
+      }
+     ],
+     "guide": {
+      "notes": "Follow a recent failure from its start to service recovery, then find its parts, service and labor costs where available. Use a simple estimate when exact values are not yet recorded, and mark it as an estimate.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_dashboard",
+        "caption": "Maintenance dashboard"
+       },
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance dashboard",
+       "path": "mnt_dashboard"
+      },
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "9",
+       "note": "Learning from asset results"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "9",
+       "note": "Reviewing useful results"
+      }
+     ],
+     "test": "Trace three important failures to their start, recovery and recorded or marked estimated cost. All three must have usable times and costs.",
+     "kpis": [
+      "EFF03",
+      "COS06"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-11-040",
+     "themeCode": "MAT-THM-AC-11",
+     "objectiveCode": "MAT-OBJ-AC-11-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Results have an owner and a review date",
+     "question": "Who looks at asset-care results and decides what to do about a poor result?",
+     "guidance": "Ask for a recent discussion, not only a dashboard. The person responsible must be able to raise a blocked decision and tell the people affected what happens next.",
+     "evidenceExamples": "The review date and named owner; a decision and follow-up from a recent review.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Results are collected without a named reviewer."
+      },
+      {
+       "level": 2,
+       "description": "A leader sees some figures but no follow-up is recorded."
+      },
+      {
+       "level": 3,
+       "description": "An owner and regular review date are assigned, with a route for decisions."
+      },
+      {
+       "level": 4,
+       "description": "The review occurs monthly and each poor result has an owner and next step."
+      },
+      {
+       "level": 5,
+       "description": "A review decision led to a measurable improvement that lasted."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A person has seen an asset-care result.",
+       "level": 2,
+       "action": "Show one asset-care result to its owner"
+      },
+      {
+       "code": "P2",
+       "text": "A reviewer and regular date are agreed.",
+       "level": 3,
+       "action": "Name the reviewer and set a regular review date"
+      },
+      {
+       "code": "P3",
+       "text": "The route for decisions beyond the area is known.",
+       "level": 3,
+       "action": "Name the contact for decisions beyond the area"
+      },
+      {
+       "code": "P4",
+       "text": "Poor results get an owner and next step at a monthly review.",
+       "level": 4,
+       "action": "Assign a next step to each poor result at the review"
+      },
+      {
+       "code": "P5",
+       "text": "A review decision produced a lasting measured improvement.",
+       "level": 5,
+       "action": "Record the lasting result of one review decision"
+      }
+     ],
+     "guide": {
+      "notes": "Ask for a recent discussion, not only a dashboard. The person responsible must be able to raise a blocked decision and tell the people affected what happens next.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_dashboard",
+        "caption": "Maintenance dashboard"
+       },
+       {
+        "path": "maturity/actions",
+        "caption": "Improvement actions"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance dashboard",
+       "path": "mnt_dashboard"
+      },
+      {
+       "label": "Improvement actions",
+       "path": "maturity/actions"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "9",
+       "note": "Learning from asset results"
+      },
+      {
+       "standard": "ISO-9001",
+       "clause": "9",
+       "note": "Reviewing useful results"
+      }
+     ],
+     "test": "Review the last two meetings or decisions. Each poor result sampled must have a reviewer, next step and decision route.",
+     "kpis": [
+      "GOV08",
+      "DEL04"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-12-041",
+     "themeCode": "MAT-THM-AC-12",
+     "objectiveCode": "MAT-OBJ-AC-12-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Technical tasks have the required skills identified",
+     "question": "How does the area decide what a person must be able to do before an asset task?",
+     "guidance": "Choose two different tasks and ask the person assigning work what skills each needs. A supplier or contractor can provide the skill, but the area must know how to obtain it.",
+     "evidenceExamples": "Two tasks with their required skills; a list showing where those skills are obtained.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Tasks are assigned without considering the skills needed."
+      },
+      {
+       "level": 2,
+       "description": "Skills are discussed for a few jobs but not recorded."
+      },
+      {
+       "level": 3,
+       "description": "The skills required for each essential technical task and their source are known."
+      },
+      {
+       "level": 4,
+       "description": "The owner reviews requirements every six months and assigns missing cover."
+      },
+      {
+       "level": 5,
+       "description": "A skill gap changed a task requirement or training plan and was checked later."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "The skill needed for one task is known.",
+       "level": 2,
+       "action": "Name the skill needed for one essential task"
+      },
+      {
+       "code": "P2",
+       "text": "Essential technical tasks list their required skills.",
+       "level": 3,
+       "action": "Add required skills to the essential technical tasks"
+      },
+      {
+       "code": "P3",
+       "text": "The area knows where to obtain each required skill.",
+       "level": 3,
+       "action": "Record where each required skill can be obtained"
+      },
+      {
+       "code": "P4",
+       "text": "Requirements are reviewed and missing cover assigned every six months.",
+       "level": 4,
+       "action": "Review task skills and missing cover every six months"
+      },
+      {
+       "code": "P5",
+       "text": "A skill gap led to a checked improvement.",
+       "level": 5,
+       "action": "Check the result of one response to a skill gap"
+      }
+     ],
+     "guide": {
+      "notes": "Choose two different tasks and ask the person assigning work what skills each needs. A supplier or contractor can provide the skill, but the area must know how to obtain it.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_workforce",
+        "caption": "Maintenance workforce"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance workforce",
+       "path": "mnt_workforce"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "People and instructions for asset work"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "People prepared for safe work"
+      }
+     ],
+     "test": "Choose three essential technical tasks. Each must name required skills and where to obtain them; ask the person who assigns the work.",
+     "kpis": [
+      "MOR05",
+      "EFF10"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-12-042",
+     "themeCode": "MAT-THM-AC-12",
+     "objectiveCode": "MAT-OBJ-AC-12-01",
+     "stage": "ESTABLISH",
+     "critical": true,
+     "title": "People doing hazardous work are authorized",
+     "question": "Who checks that a person is allowed and able to do hazardous asset work?",
+     "guidance": "Ask the person assigning a job how authorization and practical ability are checked, including contractors and stand-ins. If unauthorized hazardous work is underway, stop it, keep clear and call the responsible person.",
+     "evidenceExamples": "The authorization check for a recent job; a record of practical verification without personal private details.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Hazardous asset work is assigned without checking who may do it."
+      },
+      {
+       "level": 2,
+       "description": "Some authorizations are known, but practical ability or contractors are not checked."
+      },
+      {
+       "level": 3,
+       "description": "Every hazardous job is assigned only to people authorized and verified for that task."
+      },
+      {
+       "level": 4,
+       "description": "The supervisor checks authorizations before each job and follows expired ones."
+      },
+      {
+       "level": 5,
+       "description": "A recurring authorization gap was removed and later jobs passed the check."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Hazardous tasks needing authorization have been identified.",
+       "level": 2,
+       "action": "List tasks that need specific authorization"
+      },
+      {
+       "code": "P2",
+       "text": "Each hazardous job is assigned to authorized people.",
+       "level": 3,
+       "action": "Check authorization before assigning hazardous work"
+      },
+      {
+       "code": "P3",
+       "text": "Practical ability and contractor authorization are verified.",
+       "level": 3,
+       "action": "Verify practical ability and contractor authorization"
+      },
+      {
+       "code": "P4",
+       "text": "Authorization is checked before each hazardous job.",
+       "level": 4,
+       "action": "Check authorization for the next hazardous job"
+      },
+      {
+       "code": "P5",
+       "text": "A recurring authorization gap was removed and checked.",
+       "level": 5,
+       "action": "Verify the fix for a recurring authorization gap"
+      }
+     ],
+     "guide": {
+      "notes": "Ask the person assigning a job how authorization and practical ability are checked, including contractors and stand-ins. If unauthorized hazardous work is underway, stop it, keep clear and call the responsible person.",
+      "steps": [
+       "Keep clear and ask who is responsible for the job.",
+       "Confirm that the assigned people are authorized and practically capable.",
+       "Stop the job and call the responsible person if authorization is missing."
+      ],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_workforce",
+        "caption": "Maintenance workforce"
+       },
+       {
+        "path": "saf_permits",
+        "caption": "Work permits"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance workforce",
+       "path": "mnt_workforce"
+      },
+      {
+       "label": "Work permits",
+       "path": "saf_permits"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "People and instructions for asset work"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "People prepared for safe work"
+      }
+     ],
+     "sectionTypes": [
+      "MFG",
+      "MNT",
+      "WHS",
+      "LOG",
+      "UTL",
+      "LAB",
+      "PRJ"
+     ],
+     "test": "Check authorization and practical verification for two hazardous jobs, including a contractor when present. Both must be valid; stop unauthorized work.",
+     "kpis": [
+      "SAF08",
+      "MOR05"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-12-043",
+     "themeCode": "MAT-THM-AC-12",
+     "objectiveCode": "MAT-OBJ-AC-12-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Current technical instructions are accessible",
+     "question": "How does a person find the current instruction for an asset task?",
+     "guidance": "Ask the worker to find one instruction at the place of work. It may be a simple picture or a short supplier guide; check that an obsolete copy cannot be mistaken for the current one.",
+     "evidenceExamples": "A current task instruction with its date; a note showing where workers find it.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "People depend entirely on memory for technical work."
+      },
+      {
+       "level": 2,
+       "description": "Some instructions exist, but workers cannot tell which is current."
+      },
+      {
+       "level": 3,
+       "description": "Essential tasks have a current, understandable instruction accessible to workers."
+      },
+      {
+       "level": 4,
+       "description": "The owner checks instructions and removes obsolete copies every six months."
+      },
+      {
+       "level": 5,
+       "description": "A difficult instruction was improved with workers and later used correctly."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "An instruction exists for one essential task.",
+       "level": 2,
+       "action": "Collect an instruction for one essential task"
+      },
+      {
+       "code": "P2",
+       "text": "Essential tasks have current instructions.",
+       "level": 3,
+       "action": "Identify the current instruction for each essential task"
+      },
+      {
+       "code": "P3",
+       "text": "Workers can find and understand the instructions.",
+       "level": 3,
+       "action": "Show workers where to find the current instructions"
+      },
+      {
+       "code": "P4",
+       "text": "Instructions and obsolete copies are checked every six months.",
+       "level": 4,
+       "action": "Review instructions and remove obsolete copies"
+      },
+      {
+       "code": "P5",
+       "text": "Workers improved an instruction and later used it correctly.",
+       "level": 5,
+       "action": "Check the use of one instruction improved by workers"
+      }
+     ],
+     "guide": {
+      "notes": "Ask the worker to find one instruction at the place of work. It may be a simple picture or a short supplier guide; check that an obsolete copy cannot be mistaken for the current one.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "doc_register",
+        "caption": "Document register"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Document register",
+       "path": "doc_register"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "People and instructions for asset work"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "People prepared for safe work"
+      }
+     ],
+     "test": "Ask two workers to find current instructions for three essential tasks. Both must find the right version without relying on a supervisor’s private copy.",
+     "kpis": [
+      "GOV06",
+      "SAF07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-12-044",
+     "themeCode": "MAT-THM-AC-12",
+     "objectiveCode": "MAT-OBJ-AC-12-02",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Protection for asset work fits the task and the person",
+     "question": "How is suitable protection provided when an asset task still has a hazard?",
+     "guidance": "First ask how the hazard is removed or controlled; protection worn by the worker is an additional safeguard. Ask workers on different shifts whether the equipment fits, including women, men and contractors, without photographing faces.",
+     "evidenceExamples": "The task protection requirement; a photo of clean, available protection without people.",
+     "visualGuidance": "Different sizes of clean protective equipment beside the task requirement, with no people.",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Required protection is missing or the hazard has not been assessed."
+      },
+      {
+       "level": 2,
+       "description": "Some protection is available, but the task or sizes do not match."
+      },
+      {
+       "level": 3,
+       "description": "The task has assessed controls and suitable protection fits everyone who needs it."
+      },
+      {
+       "level": 4,
+       "description": "Protection and fit are checked monthly and missing items are replaced before work."
+      },
+      {
+       "level": 5,
+       "description": "A safer method reduced exposure and the result was checked."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "Some task protection is available.",
+       "level": 2,
+       "action": "Provide the first protection needed for the task"
+      },
+      {
+       "code": "P2",
+       "text": "Task hazards and controls are identified.",
+       "level": 3,
+       "action": "Identify the task hazards and their controls"
+      },
+      {
+       "code": "P3",
+       "text": "Suitable protection fits all people who need it.",
+       "level": 3,
+       "action": "Provide protection in sizes that fit the workers"
+      },
+      {
+       "code": "P4",
+       "text": "Protection and fit are checked monthly before work.",
+       "level": 4,
+       "action": "Review protection and fit with workers each month"
+      },
+      {
+       "code": "P5",
+       "text": "A safer method reduced exposure and was checked.",
+       "level": 5,
+       "action": "Check the result of one safer method"
+      }
+     ],
+     "guide": {
+      "notes": "First ask how the hazard is removed or controlled; protection worn by the worker is an additional safeguard. Ask workers on different shifts whether the equipment fits, including women, men and contractors, without photographing faces.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "saf_risk_assessments",
+        "caption": "Risk assessments"
+       },
+       {
+        "path": "work_assessments",
+        "caption": "Work assessments"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Risk assessments",
+       "path": "saf_risk_assessments"
+      },
+      {
+       "label": "Work assessments",
+       "path": "work_assessments"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "People and instructions for asset work"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "People prepared for safe work"
+      }
+     ],
+     "sectionTypes": [
+      "MFG",
+      "MNT",
+      "WHS",
+      "LOG",
+      "UTL",
+      "LAB",
+      "PRJ"
+     ],
+     "test": "Ask two workers on different shifts, including different sizes where possible, about task controls and fit. All required protection must be available and suitable before work.",
+     "kpis": [
+      "SAF07",
+      "SAF01"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-12-045",
+     "themeCode": "MAT-THM-AC-12",
+     "objectiveCode": "MAT-OBJ-AC-12-01",
+     "stage": "ESTABLISH",
+     "critical": false,
+     "title": "Technical help is available when a task exceeds local skills",
+     "question": "Who helps when a task needs a skill the area does not have?",
+     "guidance": "Ask for the route to help during normal hours and outside them. When nobody has the necessary skill, work waits until an appropriate person is available; the assessor does not ask anyone to attempt the job.",
+     "evidenceExamples": "The contact and cover for technical help; a request for help or a practice example.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "People are expected to attempt work beyond their skills."
+      },
+      {
+       "level": 2,
+       "description": "A helpful person is known, but there is no cover when they are away."
+      },
+      {
+       "level": 3,
+       "description": "Workers know when to stop and how to contact suitable help, including a stand-in."
+      },
+      {
+       "level": 4,
+       "description": "Help contacts and open requests are checked every six months and gaps followed up."
+      },
+      {
+       "level": 5,
+       "description": "A delayed request led to a better route and a later request was answered."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "A first contact for technical help is known.",
+       "level": 2,
+       "action": "Name a first contact for technical help"
+      },
+      {
+       "code": "P2",
+       "text": "Workers know to stop when a task exceeds their skills.",
+       "level": 3,
+       "action": "Explain when work must wait for suitable help"
+      },
+      {
+       "code": "P3",
+       "text": "A technical contact and stand-in can be reached.",
+       "level": 3,
+       "action": "Provide the technical contact and stand-in"
+      },
+      {
+       "code": "P4",
+       "text": "Contacts and open help requests are checked every six months and gaps followed up.",
+       "level": 4,
+       "action": "Review technical help contacts and open requests"
+      },
+      {
+       "code": "P5",
+       "text": "A delay improved the route for a later request.",
+       "level": 5,
+       "action": "Check a later request after improving the help route"
+      }
+     ],
+     "guide": {
+      "notes": "Ask for the route to help during normal hours and outside them. When nobody has the necessary skill, work waits until an appropriate person is available; the assessor does not ask anyone to attempt the job.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "mnt_workforce",
+        "caption": "Maintenance workforce"
+       },
+       {
+        "path": "work_requests",
+        "caption": "Work requests"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Maintenance workforce",
+       "path": "mnt_workforce"
+      },
+      {
+       "label": "Work requests",
+       "path": "work_requests"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "7",
+       "note": "People and instructions for asset work"
+      },
+      {
+       "standard": "ISO-45001",
+       "clause": "7",
+       "note": "People prepared for safe work"
+      }
+     ],
+     "test": "Ask two workers how to obtain help beyond their skill and when to stop. Both must name the contact and stand-in; try one contact.",
+     "kpis": [
+      "MOR05",
+      "SAF07"
+     ]
+    },
+    {
+     "code": "MAT-CRI-AC-09-001",
+     "themeCode": "MAT-THM-AC-06",
+     "objectiveCode": "MAT-OBJ-AC-06-02",
+     "stage": "DEVELOP",
+     "critical": false,
+     "title": "Work orders are closed on time",
+     "question": "What share of closed work orders met their planned end date in the last 90 days?",
+     "guidance": "Use the last 90 days of work orders closed with a planned end date. Compare the share closed by that date with the records, and look at late jobs rather than moving dates to improve the figure. If there are no qualifying records, investigate the missing data before choosing a level.",
+     "evidenceExamples": "The 90-day work-order result with its count; two late work orders and their follow-up.",
+     "visualGuidance": "",
+     "levels": [
+      {
+       "level": 1,
+       "description": "Less than 50% of qualifying closed orders met their planned end."
+      },
+      {
+       "level": 2,
+       "description": "At least 50% met the planned end in the last 90 days."
+      },
+      {
+       "level": 3,
+       "description": "At least 70% met the planned end in the last 90 days."
+      },
+      {
+       "level": 4,
+       "description": "At least 85% met the planned end; late orders are reviewed monthly and followed up."
+      },
+      {
+       "level": 5,
+       "description": "At least 95% met the planned end; a cause of lateness was removed and results held."
+      }
+     ],
+     "checklist": [
+      {
+       "code": "P1",
+       "text": "At least half of qualifying closed orders met the planned end.",
+       "level": 2,
+       "action": "Compare the last 90 days of closed orders with their planned end"
+      },
+      {
+       "code": "P2",
+       "text": "At least 70% met the planned end.",
+       "level": 3,
+       "action": "Find the share of orders closed by the planned end"
+      },
+      {
+       "code": "P3",
+       "text": "Qualifying orders have a planned end and a close date.",
+       "level": 3,
+       "action": "Correct missing planned ends and close dates"
+      },
+      {
+       "code": "P4",
+       "text": "At least 85% met the planned end and late orders are reviewed monthly.",
+       "level": 4,
+       "action": "Review late orders and their reasons each month"
+      },
+      {
+       "code": "P5",
+       "text": "At least 95% met the planned end after a cause of lateness was removed.",
+       "level": 5,
+       "action": "Remove one cause of late orders and check the result"
+      }
+     ],
+     "guide": {
+      "notes": "Use the last 90 days of work orders closed with a planned end date. Compare the share closed by that date with the records, and look at late jobs rather than moving dates to improve the figure. If there are no qualifying records, investigate the missing data before choosing a level.",
+      "steps": [],
+      "photos": [],
+      "screens": [
+       {
+        "path": "work_orders",
+        "caption": "Work orders"
+       }
+      ]
+     },
+     "links": [
+      {
+       "label": "Work orders",
+       "path": "work_orders"
+      }
+     ],
+     "references": [
+      {
+       "standard": "ISO-55001",
+       "clause": "9",
+       "note": "Timeliness of work and its review"
+      }
+     ],
+     "test": "Compare the last 90 days of qualifying closed orders with the MEMS figure. Check five planned end and close dates; all five must agree with the source.",
+     "kpis": [
+      "DEL04",
+      "EFF10"
+     ]
     }
    ],
    "objectives": [
     {
+     "code": "MAT-OBJ-AC-01-01",
+     "themeCode": "MAT-THM-AC-01",
+     "title": "Asset care has direction and ownership",
+     "description": "The area knows what its assets must provide and who decides."
+    },
+    {
+     "code": "MAT-OBJ-AC-01-02",
+     "themeCode": "MAT-THM-AC-01",
+     "title": "Essential care has support",
+     "description": "Time, money and shared responsibilities make care possible."
+    },
+    {
+     "code": "MAT-OBJ-AC-02-01",
+     "themeCode": "MAT-THM-AC-02",
+     "title": "Assets and shared services can be identified",
+     "description": "Each asset and the service it supports can be found."
+    },
+    {
+     "code": "MAT-OBJ-AC-02-02",
+     "themeCode": "MAT-THM-AC-02",
+     "title": "Essential information stays usable",
+     "description": "People can find and recover information needed for care."
+    },
+    {
+     "code": "MAT-OBJ-AC-03-01",
+     "themeCode": "MAT-THM-AC-03",
+     "title": "The consequences of asset failure are understood",
+     "description": "Users and maintainers agree the assets that matter most."
+    },
+    {
+     "code": "MAT-OBJ-AC-03-02",
+     "themeCode": "MAT-THM-AC-03",
+     "title": "Serious asset risks are controlled",
+     "description": "Dangerous conditions and unresolved risk receive prompt action."
+    },
+    {
+     "code": "MAT-OBJ-AC-04-01",
+     "themeCode": "MAT-THM-AC-04",
+     "title": "Failures can be seen and compared",
+     "description": "People record what failed and identify repeated interruptions."
+    },
+    {
+     "code": "MAT-OBJ-AC-04-02",
+     "themeCode": "MAT-THM-AC-04",
+     "title": "Important failures are investigated",
+     "description": "A responsible person follows causes and actions through."
+    },
+    {
+     "code": "MAT-OBJ-AC-05-01",
+     "themeCode": "MAT-THM-AC-05",
+     "title": "Essential care is planned",
+     "description": "Tasks, timing and responsibility are known for the assets."
+    },
+    {
+     "code": "MAT-OBJ-AC-05-02",
+     "themeCode": "MAT-THM-AC-05",
+     "title": "The need for care is acted on",
+     "description": "Misses and signs of deterioration lead to a decision."
+    },
+    {
+     "code": "MAT-OBJ-AC-06-01",
+     "themeCode": "MAT-THM-AC-06",
+     "title": "Asset work is identified and prioritized",
+     "description": "Anyone can report a problem and work is assigned."
+    },
+    {
+     "code": "MAT-OBJ-AC-06-02",
+     "themeCode": "MAT-THM-AC-06",
+     "title": "Work is prepared and visible",
+     "description": "People, materials, time and open work can be seen."
+    },
+    {
+     "code": "MAT-OBJ-AC-07-01",
+     "themeCode": "MAT-THM-AC-07",
+     "title": "Work starts with safe boundaries",
+     "description": "The job, its limits and energy controls are understood."
+    },
+    {
+     "code": "MAT-OBJ-AC-07-02",
+     "themeCode": "MAT-THM-AC-07",
+     "title": "Assets return to use with their status known",
+     "description": "Changes and handovers are agreed before work continues."
+    },
+    {
+     "code": "MAT-OBJ-AC-08-01",
+     "themeCode": "MAT-THM-AC-08",
+     "title": "Suitable parts and tools can be obtained",
+     "description": "The area knows how to obtain fit resources for asset work."
+    },
+    {
+     "code": "MAT-OBJ-AC-08-02",
+     "themeCode": "MAT-THM-AC-08",
+     "title": "External work has clear responsibilities",
+     "description": "Providers know the work, contact and expected report."
+    },
+    {
      "code": "MAT-OBJ-AC-09-01",
      "themeCode": "MAT-THM-AC-09",
      "title": "Maintainability is considered in equipment specifications",
-     "description": ""
+     "description": "Users and maintainers contribute before an asset is selected."
+    },
+    {
+     "code": "MAT-OBJ-AC-09-02",
+     "themeCode": "MAT-THM-AC-09",
+     "title": "Acceptance is prepared",
+     "description": "People agree how an asset will be received and checked."
+    },
+    {
+     "code": "MAT-OBJ-AC-10-01",
+     "themeCode": "MAT-THM-AC-10",
+     "title": "Renewal needs have an owner",
+     "description": "Concerns and decisions are visible before an asset fails."
+    },
+    {
+     "code": "MAT-OBJ-AC-10-02",
+     "themeCode": "MAT-THM-AC-10",
+     "title": "Assets leave service responsibly",
+     "description": "Removal, reuse and disposal follow an approved safe route."
+    },
+    {
+     "code": "MAT-OBJ-AC-11-01",
+     "themeCode": "MAT-THM-AC-11",
+     "title": "Asset results can be understood",
+     "description": "The area knows what it measures and what failure costs."
+    },
+    {
+     "code": "MAT-OBJ-AC-11-02",
+     "themeCode": "MAT-THM-AC-11",
+     "title": "Results lead to decisions",
+     "description": "An owner reviews results and follows up poor performance."
+    },
+    {
+     "code": "MAT-OBJ-AC-12-01",
+     "themeCode": "MAT-THM-AC-12",
+     "title": "People have the skills and authority for the work",
+     "description": "Task requirements and hazardous-work authorization are known."
+    },
+    {
+     "code": "MAT-OBJ-AC-12-02",
+     "themeCode": "MAT-THM-AC-12",
+     "title": "Instructions and protection support safe work",
+     "description": "Workers can find instructions and suitable protection."
     }
+   ],
+   "readyStages": [
+    "ESTABLISH"
    ]
   },
   {

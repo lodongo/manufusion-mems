@@ -8,7 +8,7 @@
 // ---------------------------------------------------------------------------
 import { commitChecked, getDoc, HttpError, listDocs, nowIso, randomId, rateLimit, str, writeDoc, type Doc } from './core';
 import { orgRoute, type OrgContext } from './guards';
-import { actions, answersFor, asCopied, availablePrograms, changed, criterionOf, dateOf, duty, employees, evidence, figureFor, isEarlier, leads, log, must, mustDo, mustNotBeLate, placesOf, namesOf, obj, programFrom, programSetup, progressOf, refreshPeople, root, runFor, runs, runTeam, safeId, sections, sites, siteTeam, snapshotOf, strings, teamDocs, teamIn, text, todayOf, touch, visits, type Writes } from './maturity';
+import { actions, answersFor, asCopied, availablePrograms, changed, criterionOf, dateOf, duty, employees, evidence, figureFor, isEarlier, leads, log, must, mustDo, mustNotBeLate, placesOf, namesOf, obj, previousResultsFor, programFrom, programSetup, progressOf, refreshPeople, root, runFor, runs, runTeam, safeId, sections, sites, siteTeam, snapshotOf, strings, teamDocs, teamIn, text, todayOf, touch, visits, type Writes } from './maturity';
 import { colleagues, newAction } from './maturityMore';
 import { maturityCoordinators } from './maturityAccess';
 import { noteActivity } from './maturityEvents';
@@ -32,7 +32,7 @@ async function count(c: OrgContext, runId: string, rows: Row[]) { const n = rows
 /** One criterion of an open assessment with everything that is needed to change it. */
 async function openCriterion(c: OrgContext, code = c.body.criterionCode) {
     const { run, section } = await runFor(c, c.body.id); if (run.data.status !== 'active') throw new HttpError(409, 'This assessment is not open for answers.'); if (run.data.lockedAt) throw new HttpError(409, 'The answers are locked. The assessor works on them now.');
-    const criterion = criterionOf(run, code), program = str(run.data.programCode), path = `${runs(c)}/${run.id}/results/${criterion.code}`, [old, rows, site, source, last] = await Promise.all([getDoc(path), listDocs(`${runs(c)}/${run.id}/results`), getDoc(`${sites(c)}/${str(run.data.siteId)}`), snapshotOf(c, run.data.source), snapshotOf(c, programSetup(section, program).latest)]), before = [source, last].map((s) => s?.results.find((r) => r.criterionCode === criterion.code));
+    const criterion = criterionOf(run, code), program = str(run.data.programCode), path = `${runs(c)}/${run.id}/results/${criterion.code}`, [old, rows, site, source, last] = await Promise.all([getDoc(path), listDocs(`${runs(c)}/${run.id}/results`), getDoc(`${sites(c)}/${str(run.data.siteId)}`), snapshotOf(c, run.data.source), snapshotOf(c, programSetup(section, program).latest)]), before = [source, last].map((s) => previousResultsFor(programFrom(run), s).find((r) => r.criterionCode === criterion.code));
     const was = (old?.data ?? (before[0] ? asCopied(before[0]) : { explanation: '', interview: '', finding: '', attachments: [], links: [], naReason: '', status: '', score: null })) as Row, start = obj(run.data.starts)[criterion.code]; return { run, section, criterion, program, path, old, rows: rows.map((d) => d.data as Row), site, before, was, start: typeof start === 'number' ? (start as number) : null };
 }
 async function saved(c: OrgContext, x: Awaited<ReturnType<typeof openCriterion>>, result: Row, lines: Row[]) {

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {programForSection,scoredResults,maturityScore,nextMaturityDate,parseMaturityCatalog,validateMaturitySubmission,type MaturityResult} from './maturityCore';
 import {bypass,overrideActiveFor} from './testModeCore';
 import {canAt} from './access';
-import {archive,unpack,independent,maturityRoutes,previousCriterionAttachmentIds,mergeResults} from './maturity';
+import {archive,unpack,independent,maturityRoutes,previousCriterionAttachmentIds,previousResultsFor,mergeResults,nextRun,programFrom,freshProgramContent} from './maturity';
 import {dateAfter} from '../src/shared/maturityPlan';
 import type {OrgContext} from './guards';
 import type {Doc} from './core';
@@ -82,6 +82,27 @@ test('copied answers are proposals: they never score until they are confirmed',(
  const merged=mergeResults(five,[answer(program.criteria[0].code,4)],five.criteria.map(c=>answer(c.code,5)));
  assert.equal(merged.length,5);assert.equal(scoredResults(merged).length,1);assert.equal(merged[1].self?.score,5);assert.equal(merged[1].copied,true);
  assert.equal(maturityScore(five,scoredResults(merged)).score,4);
+});
+test('the former equipment-specification answer is not carried into work-order timeliness',()=>{
+ const current=catalog.programs.find(p=>p.code==='MAT-PRG-AC')!,code='MAT-CRI-AC-09-001';
+ const old={...current,criteria:current.criteria.map(c=>c.code===code?{...c,themeCode:'MAT-THM-AC-09',title:'Maintainability is considered in equipment specifications'}:c)};
+ const previous={program:old,results:[answer(code,5),answer('other',3)]};
+ assert.deepEqual(previousResultsFor(current,previous).map(r=>r.criterionCode),['other']);
+ assert.deepEqual(previousResultsFor(old,previous).map(r=>r.criterionCode),[code,'other'],'open assessments retain their original meaning');
+ assert.deepEqual(previousResultsFor(current,{...previous,program:current}).map(r=>r.criterionCode),[code,'other'],'future results of the corrected metric can be reused');
+});
+test('refreshing an unstarted assessment uses current content without changing a saved copy',()=>{
+ const current=catalog.programs.find(p=>p.code==='MAT-PRG-AC')!,code=current.code;
+ const earlier={...current,criteria:current.criteria.filter(c=>c.code==='MAT-CRI-AC-01-002')};
+ const section={data:{id:'section',name:'Section',type:'MFG',siteId:'site',programs:{[code]:{}}}} as unknown as Doc;
+ const settings={data:{calendar:{startDate:'2027-01-01',programs:{},time:'17:00',opens:14,closes:7}}} as unknown as Doc;
+ const context={uid:'u',org:{data:{industry:'IND-C'}}} as unknown as OrgContext;
+ const saved=nextRun(context,{program:earlier},section,code,settings,null,[])!;
+ const content=freshProgramContent(context,current,section,{},settings,[]),refreshed:{data:Record<string,unknown>}={data:{...saved.data,...content}};
+ assert.equal(programFrom({data:saved.data} as unknown as Doc).criteria.length,1);
+ assert.ok(programFrom({data:refreshed.data} as unknown as Doc).criteria.length>1);
+ assert.equal(refreshed.data.scheduledDate,saved.data.scheduledDate);assert.equal(refreshed.data.target,saved.data.target);
+ assert.equal(programFrom({data:saved.data} as unknown as Doc).criteria.length,1,'the original packed content remains unchanged');
 });
 test('the next date is the first planned one after the closed assessment',()=>{
  assert.equal(dateAfter('2026-01-31','monthly',''),'2026-01-31');assert.equal(dateAfter('2026-01-31','monthly','2026-01-31'),'2026-02-28');assert.equal(dateAfter('2026-01-31','quarterly','2026-12-30'),'2027-01-31');

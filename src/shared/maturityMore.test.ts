@@ -14,6 +14,15 @@ test('a stage opens only when the program and every theme are good enough, and s
     assert.deepEqual(open({ a1: 5, a2: 3 }, [], { on: true, program: 80, theme: 65 }), [true, false], 'one theme is too low'); assert.deepEqual(open({ a1: 1, a2: 1 }, ['B']), [true, true]); assert.deepEqual(open({}, [], { ...DEFAULT_GATE, on: false }), [true, true]);
     assert.equal(readGate({ program: 60, theme: 70 }), null); assert.deepEqual(readGate({ program: 85, theme: 65 }), DEFAULT_GATE);
 });
+test('unfinished stages and unanswered themes cannot pass the stage gate', () => {
+    const p = { contentStatus: 'starter', readyStages: ['A', 'B'], stages: [{ code: 'A', name: 'A' }, { code: 'B', name: 'B' }], themes: [{ code: 't1', name: 'One' }, { code: 't2', name: 'Two' }], criteria: [['a1', 't1', 'A'], ['a2', 't2', 'A'], ['b1', 't1', 'B']].map(([code, themeCode, stage]) => ({ code, themeCode, stage })) };
+    const levels: Record<string, number> = { a1: 5 };
+    assert.equal(stagesOf(p, DEFAULT_GATE, [], (c) => levels[c] ?? null)[1].open, false, 'an unanswered theme counts as zero');
+    levels.a2 = 5;
+    assert.equal(stagesOf(p, DEFAULT_GATE, [], (c) => levels[c] ?? null)[1].open, true);
+    assert.equal(stagesOf({ ...p, readyStages: ['A'] }, DEFAULT_GATE, [], (c) => levels[c] ?? null)[1].open, false, 'the next stage has not been finished');
+    assert.equal(stagesOf({ ...p, readyStages: ['A'] }, { ...DEFAULT_GATE, on: false }, [], (c) => levels[c] ?? null)[1].open, false, 'unfinished content stays closed even without score gating');
+});
 test('activity counts what changed in the end, and the month stops at the last closed assessment', () => {
     const at = (m: number) => new Date(Date.UTC(2026, 11, 31, 10, m)).toISOString(), e = (m: number, f: number | null, o: number, u = 'a'): Event => ({ t: at(m), u, c: 'c1', k: 'level', f, o });
     let l = addEvent([], e(0, 2, 3)); l = addEvent(l, e(1, 3, 4)); assert.equal(l.length, 1); assert.equal(l[0].f, 2); l = addEvent(l, e(2, 4, 2, 'b')); const area = { sectionId: 's', programCode: 'p', total: 10, events: l };

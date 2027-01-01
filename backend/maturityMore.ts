@@ -85,7 +85,16 @@ export const maturityMoreRoutes = {
     // Percentages only. Which clauses and criteria are behind them stays with MEMS.
     'POST /api/org/maturity/standards': [orgRoute('org.maturity.standards', 'MAT.view', async (c) => {
         await rateLimit('maturity-standards', c.uid, 240, 3600); const ids = new Set(strings(c.body.sectionIds, 2000)), codes = strings(c.body.codes, 100), [{ sees }, programs, sectionDocs] = await Promise.all([sight(c), availablePrograms(c), listDocs(sections(c))]), levels = new Map<string, number[]>(), used = new Set<string>();
-        for (const s of sectionDocs) { if (!ids.has(s.id) || s.data.included !== true || isEarlier(s) || !sees(s.id)) continue; for (const [code, v] of Object.entries(obj(s.data.programs))) { const setup = obj(v), latest = obj(setup.latest); if (setup.included !== true || (codes.length && !codes.includes(code))) continue; used.add(code); if (!latest.runId) continue; const own = latest.levels ? obj(latest.levels) : Object.fromEntries((await lastResults(c, setup)).filter((r) => r.status === 'assessed').map((r) => [r.criterionCode, r.score])); for (const [k, n] of Object.entries(own)) if (typeof n === 'number') levels.set(k, [...(levels.get(k) ?? []), n]); } }
+        for (const s of sectionDocs) { if (!ids.has(s.id) || s.data.included !== true || isEarlier(s) || !sees(s.id)) continue; for (const [code, v] of Object.entries(obj(s.data.programs))) { const setup = obj(v), latest = obj(setup.latest); if (setup.included !== true || (codes.length && !codes.includes(code))) continue; used.add(code); if (!latest.runId) continue;
+            let own: Row;
+            const current = programs.find(code)?.program;
+            if (code === 'MAT-PRG-AC' && current?.criteria.some((c) => c.code === 'MAT-CRI-AC-09-001' && c.themeCode === 'MAT-THM-AC-06' && c.title === 'Work orders are closed on time')) {
+                const prior = await lastResults(c, setup, current);
+                // If the snapshot cannot be read, retain cached scores but do not attach the old ambiguous code to the new subject.
+                own = prior.length ? Object.fromEntries(prior.filter((r) => r.status === 'assessed').map((r) => [r.criterionCode, r.score])) : { ...obj(latest.levels), 'MAT-CRI-AC-09-001': undefined };
+            } else own = latest.levels ? obj(latest.levels) : Object.fromEntries((await lastResults(c, setup)).filter((r) => r.status === 'assessed').map((r) => [r.criterionCode, r.score]));
+            for (const [k, n] of Object.entries(own)) if (typeof n === 'number') levels.set(k, [...(levels.get(k) ?? []), n]);
+        } }
         const criteria = programs.list.filter((p) => used.has(p.program.code)).flatMap((p) => p.program.criteria.map((x) => ({ code: x.code, references: programs.references.get(x.code) ?? x.references }))), industry = str(c.org.data.industry), fits = (programs.catalog.standards ?? []).filter((s) => !s.industries?.length || s.industries.some((i) => industry === i || industry.startsWith(i + '-')));
         const rows = readinessOf(fits, criteria, (k) => { const l = levels.get(k); return l ? l.reduce((a, b) => a + b, 0) / l.length : null; }); return { standards: rows.map(({ weak: _weak, ...r }) => r), disclaimer: DISCLAIMER, starter: programs.catalog.status === 'starter' };
     })],
