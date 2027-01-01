@@ -161,10 +161,12 @@ test('answers lock by themselves at the due time, and a change is heard at once'
 test('only the organization coordinator adapts, adds and removes programs, and for this organization only',async()=>{
  for(const uid of ['site','champ','admin'])await assert.rejects(()=>call('program/get',uid,{programCode:code}),/No permission|organization coordinator/i);
  const open=await call('program/get','org',{programCode:code}),pack=(p,revision='')=>({json:JSON.stringify({formatVersion:1,version:'x',status:'organization',description:'',organizationRevision:revision,programs:[p]})});
- const edited={...open.program,name:'5S for us',criteria:open.program.criteria.map((c,i)=>i?c:{...c,sectionTypes:['PRC']})};
- await assert.rejects(()=>call('program/save','org',pack({...edited,criteria:[{...edited.criteria[0],sectionTypes:['NOPE']}]})),/does not exist/i);
- await call('program/save','org',pack(edited));await assert.rejects(()=>call('program/save','org',pack(edited)),/changed/i);
- const seen=(await call('dashboard','org')).programs.find(p=>p.code===code);assert.equal(seen.origin,'adapted');assert.equal(seen.typeCounts.MFG,program.criteria.length-1);assert.equal(seen.typeCounts.PRC,program.criteria.length);
+ const extra={...open.program.criteria[0],code:`${code}-C01`,title:'Only for buyers',question:'Which buyer question is this?',critical:false,sectionTypes:['PRC'],systems:[]},edited={...open.program,name:'5S for us',criteria:[...open.program.criteria,extra]};
+ await assert.rejects(()=>call('program/save','org',pack({...edited,criteria:[...open.program.criteria,{...extra,sectionTypes:['NOPE']}]})),/does not exist/i);
+ // For which departments a MEMS criterion is, only MEMS decides.
+ const first=open.program.criteria.find(c=>!c.sectionTypes?.length);assert.ok(open.fixed.includes(first.code));await assert.rejects(()=>call('program/save','org',pack({...edited,criteria:edited.criteria.map(c=>c.code===first.code?{...c,sectionTypes:['PRC']}:c)})),/Only MEMS decides/i);
+ const was=(await call('dashboard','org')).programs.find(p=>p.code===code).typeCounts;await call('program/save','org',pack(edited));await assert.rejects(()=>call('program/save','org',pack(edited)),/changed/i);
+ const seen=(await call('dashboard','org')).programs.find(p=>p.code===code);assert.equal(seen.origin,'adapted');assert.equal(seen.typeCounts.MFG,was.MFG);assert.equal(seen.typeCounts.PRC,was.PRC+1);
  await call('program/remove','org',{programCode:code});assert.equal((await call('dashboard','org')).programs.find(p=>p.code===code).name,'5S');
  await assert.rejects(()=>call('program/save','org',pack({...edited,code:'MAT-PRG-ZZ'})),/MAT-OWN-/);
 });
