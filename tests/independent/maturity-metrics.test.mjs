@@ -8,6 +8,15 @@ test('maintenance: planned care, sudden work and machines that failed twice',()=
  assert.equal(m.pm_on_time.value,66.7);assert.equal(m.pm_on_time.count,3);assert.equal(m.breakdown_share.count,7);assert.equal(m.breakdown_share.value,42.9);assert.equal(m.fault_repeat.value,1,'corrective, cancelled and old orders do not count');
  const r=of({requests:[doc('a',{createdAt:ago(9),status:'open'}),doc('b',{createdAt:ago(2),status:'open'}),doc('c',{createdAt:ago(9),status:'rejected'}),doc('d',{createdAt:ago(9),convertedAt:ago(8)})]});assert.equal(r.request_open.value,1);
 });
+test('care by operators, faults found early and machines that are ready',()=>{
+ const o=(id,t,late,status='closed')=>doc(id,{maintenanceTypeCode:t,assetTag:'A'+id,status,createdAt:ago(30),closedAt:ago(late?5:12),scheduledEnd:day(10)}),run=(id,plan,ran,status='approved',n=20)=>doc(id,{plannedHours:plan,operatingHours:ran,status,through:day(n)});
+ const m=of({orders:[o('1','MAI-005',false),o('2','MAI-005',true),o('3','MAI-001',true),o('4','MAI-002',false),o('5','MAI-002',false),o('6','MAI-002',false),o('7','MAI-006',false),o('8','MAI-002',false,'cancelled')],running:[run('1',100,90),run('2',100,70),run('3',100,0,'pending'),run('4',100,0,'approved',200)]});
+ assert.deepEqual([m.am_on_time.value,m.am_on_time.count,m.found_early.value,m.found_early.count,m.machine_ready.value,m.machine_ready.count],[50,2,75,4,80,2]);
+});
+test('an earlier answer is carried over only when the criterion still asks the same',async()=>{
+ const {previousResultsFor}=await import('../../backend/maturity.ts'),c=(code,title,question)=>({code,title,question}),r=code=>({criterionCode:code,score:4}),now={criteria:[c('a','A','A?'),c('b','B2','B?'),c('c','C2','C2?'),c('e','E','E?')]},was={program:{criteria:[c('a','A','A?'),c('b','B','B?'),c('c','C','C?')]},results:[r('a'),r('b'),r('c'),r('d')]};
+ assert.deepEqual(previousResultsFor(now,was).map(x=>x.criterionCode),['a','b','d']);assert.deepEqual(previousResultsFor(now,null),[]);
+});
 test('ideas, actions, people, results, stock and production',()=>{
  const m=of({people:10,active:4,actions:[doc('1',{status:'closed',createdAt:ago(30),verifiedAt:ago(20),dueDate:day(20)}),doc('2',{status:'closed',createdAt:ago(30),verifiedAt:ago(10),dueDate:day(20)})],
   ideas:[doc('1',{at:ago(40),decidedAt:ago(35),status:'promoted'}),doc('2',{at:ago(40),decidedAt:ago(10),status:'declined'}),doc('3',{at:ago(30),status:'new'}),doc('4',{at:ago(3),status:'new'})],
