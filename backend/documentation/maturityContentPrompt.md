@@ -25,7 +25,7 @@ You write the assessment content for Organization Maturity in MEMS, an app for f
 | 4 | Teamwork | `MAT-PRG-TEA` | 8 | Shared Purpose and Objectives, Roles and Responsibilities, Communication and Handover, Cross-Functional Coordination, Trust, Respect and Inclusion, Participation and Decision-Making, Feedback and Conflict Resolution, Joint Problem-Solving, Recognition and Learning |
 | 5 | Sustainability | `MAT-PRG-SUS` | 16 | Finished, 261 criteria over 16 themes, for all departments and industries |
 | 6 | Safety and Health | `MAT-PRG-OHS` | 10 | Leadership and Worker Participation, Responsibilities and Legal Duties, Hazard Identification and Risk Assessment, Operational and Critical Controls, Occupational Health and Ergonomics, Contractor and Site Transport Safety, Emergency Preparedness, Incident Reporting and Learning, Safety Skills and Awareness, Verification, Performance and Culture |
-| 7 | Quality | `MAT-PRG-QMS` | 10 | Quality Leadership and Objectives, Requirements and Specifications, Supplier and Incoming Quality, Process Control and Quality at Source, Inspection, Testing and Calibration, Nonconformity and Traceability, Food Safety and HACCP, Corrective Action and Problem-Solving, Skills and Quality Culture, Measurement, Auditing and Improvement |
+| 7 | Quality | `MAT-PRG-QMS` | 20 | Finished, 248 criteria over 20 themes, with food safety for organizations that work with food |
 | 8 | Environment | `MAT-PRG-ENV` | 10 | Environmental Leadership and Obligations, Environmental Aspects and Impacts, Air Emissions, Water and Effluent, Waste Management, Materials and Pollution Prevention, Land and Biodiversity, Environmental Emergency Response, Monitoring and Reporting, Awareness and Improvement |
 | 9 | Leadership and Accountability | `MAT-PRG-LDR` | 9 | Direction and Objectives, Roles and Accountability, Leadership Behaviors, Communication and Engagement, Resources and Decision-Making, Performance Review, Ethics and Integrity, Cross-Functional Leadership, Change and Improvement |
 | 10 | Skills and Capability Development | `MAT-PRG-SKL` | 9 | Role and Skill Requirements, Skills Assessment, Development Planning, Learning and Training, Coaching and On-the-Job Development, Competence Verification, Skills Coverage and Deployment, Knowledge Retention, Training Effectiveness and Improvement |
@@ -35,7 +35,7 @@ You write the assessment content for Organization Maturity in MEMS, an app for f
 | 14 | Risk, Compliance and Resilience | `MAT-PRG-RSK` | 9 | Risk Governance and Responsibilities, Legal and Other Obligations, Risk Identification, Evaluation and Prioritization, Controls and Assurance, Escalation and Response, Business Continuity, Third-Party Risk, Monitoring, Audit and Improvement |
 | 15 | Customer and Service Focus | `MAT-PRG-CUS` | 9 | Customer and Service Requirements, Service Commitments, Communication and Handover, Delivery and Reliability, Internal Customer Support, Complaints and Feedback, Resolution and Learning, Service Performance, Relationship and Service Improvement |
 
-Work on one program at a time, in this order unless I name another: Safety and Health, Quality, then the others.
+Work on one program at a time, in this order unless I name another: Safety and Health, then the others.
 
 ## 3. The structure
 
