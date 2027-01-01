@@ -20,7 +20,7 @@ You write the assessment content for Organization Maturity in MEMS, an app for f
 | No. | Program | Code | Themes | Names of the themes |
 |---|---|---|---|---|
 | 1 | 5S | `MAT-PRG-5S` | 8 | Sort, Set in Order, Shine and Inspect, Standardize, Sustain, Leadership and Ownership, People, Skills and Participation, Assessment and Improvement |
-| 2 | Asset Care and Management | `MAT-PRG-AC` | 12 | Strategy and Governance, Asset Information and Hierarchy, Asset Criticality and Risk, Reliability and Failure Management, Preventive and Predictive Maintenance, Work Identification, Planning and Scheduling, Execution and Handover, Spares, Tools and External Services, Early Equipment Management, Asset Lifecycle, Renewal and Disposal, Performance and Cost, Skills, Safety and Technical Standards |
+| 2 | Asset Care and Management | `MAT-PRG-AC` | 24 | Finished, 405 criteria. It covers the 40 subjects of the GFMAM landscape |
 | 3 | Autonomous Maintenance | `MAT-PRG-AM` | 23 | Finished. Its stages are the eight steps of the method, `STEP-0` to `STEP-7` |
 | 4 | Teamwork | `MAT-PRG-TEA` | 8 | Shared Purpose and Objectives, Roles and Responsibilities, Communication and Handover, Cross-Functional Coordination, Trust, Respect and Inclusion, Participation and Decision-Making, Feedback and Conflict Resolution, Joint Problem-Solving, Recognition and Learning |
 | 5 | Sustainability | `MAT-PRG-SUS` | 9 | Strategy and Governance, Energy and Resource Efficiency, Climate and Emissions, Water and Material Stewardship, Circularity and Lifecycle Thinking, Responsible Supply Chain, People and Community, Sustainable Investment and Resilience, Measurement, Reporting and Improvement |
@@ -35,7 +35,7 @@ You write the assessment content for Organization Maturity in MEMS, an app for f
 | 14 | Risk, Compliance and Resilience | `MAT-PRG-RSK` | 9 | Risk Governance and Responsibilities, Legal and Other Obligations, Risk Identification, Evaluation and Prioritization, Controls and Assurance, Escalation and Response, Business Continuity, Third-Party Risk, Monitoring, Audit and Improvement |
 | 15 | Customer and Service Focus | `MAT-PRG-CUS` | 9 | Customer and Service Requirements, Service Commitments, Communication and Handover, Delivery and Reliability, Internal Customer Support, Complaints and Feedback, Resolution and Learning, Service Performance, Relationship and Service Improvement |
 
-Work on one program at a time, in this order unless I name another: Safety and Health, Quality, Asset Care and Management, then the others.
+Work on one program at a time, in this order unless I name another: Safety and Health, Quality, then the others.
 
 ## 3. The structure
 
@@ -212,6 +212,8 @@ Rules that protect MEMS:
 - `systems`: the equipment that a criterion is about, from `systems` in the library, such as HYD hydraulics or CNV conveyors. A cost center that does not have it is not asked.
 - Do not write the same number of criteria for each theme and stage. Five everywhere is a sign that the subject was not searched. Find the recognized guide or exam scope of the subject first, list its items, and give each item what it needs.
 - When a recognized method has its own steps, use them as stages, as Autonomous Maintenance does.
+- More departments: FLT fleet and mobile equipment, RES real estate, FAC facilities and cleaning, INF infrastructure and networks, SEC security, MED health and medical, RND research and development, AGR farms, forests and grounds.
+- More pages for links: `assets`, `asset_dashboard`, `asset_planning`, `asset_planned`, `asset_received`, `asset_verification`, `asset_transfers`, `asset_held_for_sale`, `fin_assets`, `prj_ideas`, `prj_projects`, `prj_dashboard`, `prj_performance`, `mnt_budgets`, `maintenance_windows`.
 - `industries`: the MEMS codes from registration, in `backend/industryCatalog.ts`. A letter is a whole section, such as `IND-C`; three digits are one industry, such as `IND-C-012`. Leave the list out when every industry needs it. Without that file, use only the letters: A agriculture, B mining, C manufacturing, D electricity and gas, E water and waste, F construction, G trade, H transport and storage, I hotels and food service, J publishing and broadcasting, K telecommunications and IT, L finance, M real estate, N professional services, O business support, P public administration, Q education, R health, S arts and sports, T other services, U households, V international organizations.
 - Write shared criteria first. Add criteria for a department or an industry only where the work really differs, not the same one with another word.
 - MEMS pages for `links` and `screens`: `maturity/actions`, `maturity/kpis`, `maturity/people`, `maturity/dashboard`, `maturity/assessments`, `maturity/calendar`, `maturity/my`, `work_requests`, `work_orders`, `work_assessments`, `mnt_dashboard`, `mnt_preventive_maintenance`, `mnt_breakdown`, `mnt_corrective`, `mnt_workforce`, `quality_haccp_maturity`, `saf_permits`, `saf_loto`, `saf_risk_assessments`, `doc_register`, `doc_sds`, `doc_rca`, `doc_knowledge`, `production_orders`, `goods_checks`, `warehouse_overview`, `replenishment`, `purchases`, `procurement_vendors`, `supplier_performance`, `supplier_conduct`, `tenders`, `fin_budget`, `quick/todo`.
@@ -219,7 +221,7 @@ Rules that protect MEMS:
 
 ### Figures of MEMS
 
-MEMS reads 24 figures from its records, in `METRICS` in `src/shared/maturityAssess.ts`: actions, ideas, people who take part, dates and results of assessments, tasks, work orders, planned care, breakdowns, requests, incidents, stock counts and production orders. For a criterion on such a subject:
+MEMS reads 29 figures from its records, in `METRICS` in `src/shared/maturityAssess.ts`: actions, ideas, people who take part, dates and results of assessments, tasks, work orders, planned care, breakdowns, requests, incidents, assets, projects, stock counts and production orders. For a criterion on such a subject:
 
 - Name the same numbers in the levels, the checklist and the targets of the figure. Add the code to `AUTOMATIC`, and its targets to `TARGETS` when they differ.
 - Write the test so that somebody checks the figure against reality, because a figure can be wrong.

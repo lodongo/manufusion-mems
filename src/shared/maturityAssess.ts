@@ -14,7 +14,7 @@ export const moodOf = (c: Choice, level: number): Mood => (c.score !== null && l
 
 // ----- Figures measured by MEMS -----
 
-export type MetricKey = 'action_on_time' | 'action_overdue' | 'task_on_time' | 'task_hours' | 'order_on_time' | 'order_overdue' | 'request_hours' | 'incident_open' | 'pm_on_time' | 'breakdown_share' | 'fault_repeat' | 'request_open' | 'action_days' | 'idea_answered' | 'idea_used' | 'people_active' | 'assessment_on_time' | 'score_low' | 'score_fall' | 'stock_accuracy' | 'production_on_time' | 'am_on_time' | 'found_early' | 'machine_ready';
+export type MetricKey = 'action_on_time' | 'action_overdue' | 'task_on_time' | 'task_hours' | 'order_on_time' | 'order_overdue' | 'request_hours' | 'incident_open' | 'pm_on_time' | 'breakdown_share' | 'fault_repeat' | 'request_open' | 'action_days' | 'idea_answered' | 'idea_used' | 'people_active' | 'assessment_on_time' | 'score_low' | 'score_fall' | 'stock_accuracy' | 'production_on_time' | 'am_on_time' | 'found_early' | 'machine_ready' | 'asset_ranked' | 'asset_state' | 'asset_seen' | 'asset_plan' | 'project_on_time';
 export interface Metric { key: MetricKey; name: string; what: string; unit: '%' | 'hours' | 'days' | ''; better: 'above' | 'below'; levels: [number, number, number, number]; module: string; link: string }
 /** Each one is read from the records of the last 90 days, results and dates of assessments from the last 12 months. The levels are the usual targets for levels 2 to 5. */
 export const METRICS: Metric[] = [
@@ -42,12 +42,19 @@ export const METRICS: Metric[] = [
     { key: 'am_on_time', name: 'Care by operators done on time', what: 'Autonomous work orders closed by the planned end, out of all that were closed.', unit: '%', better: 'above', levels: [65, 90, 95, 98], module: 'Maintenance', link: 'mnt_preventive_maintenance' },
     { key: 'found_early', name: 'Faults found before a stop', what: 'Corrective orders, out of all corrective, breakdown and emergency orders.', unit: '%', better: 'above', levels: [45, 60, 75, 90], module: 'Maintenance', link: 'mnt_dashboard' },
     { key: 'machine_ready', name: 'Machines ready in planned hours', what: 'Hours of running, out of the planned hours, in the approved reliability records.', unit: '%', better: 'above', levels: [75, 85, 92, 96], module: 'Maintenance', link: 'mnt_dashboard' },
+    { key: 'asset_ranked', name: 'Assets with a valid class', what: 'Assets in service with an approved criticality class that is not past its review, out of all in service.', unit: '%', better: 'above', levels: [50, 80, 95, 100], module: 'Asset Management', link: 'asset_planning' },
+    { key: 'asset_state', name: 'Assets with a graded condition', what: 'Assets in service with an approved condition assessment from the last 12 months, out of all in service.', unit: '%', better: 'above', levels: [30, 60, 80, 95], module: 'Asset Management', link: 'assets' },
+    { key: 'asset_seen', name: 'Assets seen in a count', what: 'Assets in service whose label was scanned in a verification in the last 12 months, out of all in service.', unit: '%', better: 'above', levels: [50, 80, 95, 99], module: 'Asset Management', link: 'asset_verification' },
+    { key: 'asset_plan', name: 'Class A assets with a life cycle plan', what: 'Assets of class A in service whose asset class has an approved life cycle plan, out of all of class A.', unit: '%', better: 'above', levels: [20, 50, 80, 100], module: 'Asset Management', link: 'asset_planning' },
+    { key: 'project_on_time', name: 'Project steps done when due', what: 'Steps of projects that were due in the last 90 days and are complete now, out of all that were due.', unit: '%', better: 'above', levels: [50, 70, 85, 95], module: 'Projects', link: 'prj_projects' },
 ];
 export const metricOf = (key: unknown): Metric | undefined => METRICS.find((m) => m.key === key);
 export const metricText = (m: Metric, value: number | null) => (value === null ? 'No records yet' : `${Math.round(value * 10) / 10}${m.unit === '%' ? '%' : m.unit === 'hours' ? ' h' : m.unit === 'days' ? ' days' : ''}`);
 /** Criteria that MEMS links by itself. A site coordinator can change the targets, choose another figure, or switch it off. */
 export const AUTOMATIC: Record<string, MetricKey> = {
     'MAT-CRI-5S-05-005': 'action_on_time', 'MAT-CRI-5S-08-013': 'action_overdue', 'MAT-CRI-AM-05-001': 'request_hours', 'MAT-CRI-AC-09-001': 'order_on_time',
+    'MAT-CRI-AC-14-203': 'fault_repeat', 'MAT-CRI-AC-16-222': 'found_early', 'MAT-CRI-AC-18-242': 'project_on_time', 'MAT-CRI-AC-19-251': 'request_hours', 'MAT-CRI-AC-24-292': 'am_on_time', 'MAT-CRI-AC-24-295': 'machine_ready', 'MAT-CRI-AC-02-301': 'asset_seen', 'MAT-CRI-AC-03-302': 'asset_ranked', 'MAT-CRI-AC-06-308': 'order_overdue', 'MAT-CRI-AC-08-310': 'stock_accuracy', 'MAT-CRI-AC-10-319': 'asset_state', 'MAT-CRI-AC-10-320': 'asset_plan',
+    'MAT-CRI-AC-05-172': 'breakdown_share', 'MAT-CRI-AC-05-173': 'pm_on_time',
     'MAT-CRI-5S-02-172': 'stock_accuracy', 'MAT-CRI-5S-02-177': 'production_on_time', 'MAT-CRI-5S-03-061': 'request_open', 'MAT-CRI-5S-03-184': 'pm_on_time', 'MAT-CRI-5S-03-185': 'breakdown_share', 'MAT-CRI-5S-03-187': 'fault_repeat',
     'MAT-CRI-5S-05-140': 'score_fall', 'MAT-CRI-5S-05-206': 'assessment_on_time', 'MAT-CRI-5S-05-208': 'action_days', 'MAT-CRI-5S-05-211': 'score_low', 'MAT-CRI-5S-07-115': 'people_active', 'MAT-CRI-5S-07-232': 'idea_answered', 'MAT-CRI-5S-07-235': 'people_active', 'MAT-CRI-5S-07-236': 'idea_used',
     'MAT-CRI-AM-01-013': 'people_active', 'MAT-CRI-AM-05-103': 'found_early', 'MAT-CRI-AM-05-104': 'request_open', 'MAT-CRI-AM-05-109': 'fault_repeat', 'MAT-CRI-AM-07-148': 'am_on_time', 'MAT-CRI-AM-08-170': 'pm_on_time',
@@ -58,6 +65,7 @@ export const AUTOMATIC: Record<string, MetricKey> = {
 const TARGETS: Record<string, [number, number, number, number]> = {
     'MAT-CRI-5S-02-172': [85, 97, 98, 99], 'MAT-CRI-5S-02-177': [75, 90, 95, 97], 'MAT-CRI-5S-03-184': [60, 90, 95, 97], 'MAT-CRI-5S-03-185': [30, 15, 10, 5], 'MAT-CRI-5S-05-140': [15, 5, 3, 2], 'MAT-CRI-5S-05-206': [60, 90, 95, 100], 'MAT-CRI-5S-05-208': [60, 21, 14, 10],
     'MAT-CRI-5S-05-211': [50, 75, 85, 90], 'MAT-CRI-5S-07-115': [25, 50, 70, 85], 'MAT-CRI-5S-07-232': [50, 90, 97, 100], 'MAT-CRI-5S-07-235': [30, 60, 80, 90], 'MAT-CRI-5S-07-236': [10, 40, 60, 75],
+    'MAT-CRI-AC-24-292': [40, 65, 90, 95],
     'MAT-CRI-AM-01-013': [30, 60, 80, 90], 'MAT-CRI-AM-05-109': [4, 2, 1, 0], 'MAT-CRI-AM-08-170': [65, 90, 95, 98], 'MAT-CRI-AM-08-173': [90, 97, 98, 99], 'MAT-CRI-AM-09-193': [33, 15, 10, 5], 'MAT-CRI-AM-09-201': [10, 40, 60, 75],
 };
 export interface Binding { metric: MetricKey; better: 'above' | 'below'; levels: number[] }
