@@ -4,7 +4,7 @@ import {ensureToolCatalogue} from '../maintenanceToolCatalogue';
 import {ensureSupplierRelationshipTemplate} from '../supplierRelationshipTemplate';
 import {ensureHaccpMaster} from '../haccpMaster';
 import {syncSiteContent} from '../siteContent';
-import {ensureMaturityMaster} from '../maturityMaster';
+import {ensureMaturityMaster,maturityMasterHealth} from '../maturityMaster';
 import {ensureGithubKpis} from '../hrKpiMaster';
 import {ensureAssetFailureMaster,failureMasterHealth} from '../assetFailureMaster';
 import {ensureEngineeringLibrary,engineeringLibraryHealth} from '../assetEngineeringLibrary';
@@ -40,7 +40,8 @@ const server = createServer(async (req, res) => {
         if (path === '/health' || path === '/healthz') {
             const draft=url.searchParams.get('maintenanceDraft')==='1'&&process.env.MEMS_ENVIRONMENT==='development'?await classificationHealth():undefined;
             const masterSync=url.searchParams.get('masterSync')==='1'&&process.env.MEMS_ENVIRONMENT==='development'&&process.env.MEMS_FIREBASE_PROJECT_ID&&process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026'?{failureDiagnostics:await failureMasterHealth().catch(e=>({verified:false,error:e instanceof Error?e.message:String(e)})),engineeringLibrary:await engineeringLibraryHealth().catch(e=>({verified:false,error:e instanceof Error?e.message:String(e)})),safety:await syncControlledSafetyMetadata(false).then(s=>({verified:s.changed===0&&s.changes.some(x=>x.module==='HRM'&&x.key==='skillsMaster'&&x.unchanged),lists:s.changes.length,changed:s.changed,hrSkills:s.changes.find(x=>x.module==='HRM'&&x.key==='skillsMaster')?.sourceCount||0}))}:undefined;
-            return sendJson(res, 200, { service: 'mems-independent', ok: true, revision: process.env.MEMS_DEPLOY_SHA || 'local', ...(draft?{maintenanceDraft:draft}:{}),...(masterSync?{masterSync}:{}) });
+            const maturitySync=url.searchParams.get('maturitySync')==='1'&&process.env.MEMS_ENVIRONMENT==='development'&&process.env.MEMS_FIREBASE_PROJECT_ID&&process.env.MEMS_FIREBASE_PROJECT_ID!=='mems2026'?await maturityMasterHealth().catch(()=>({verified:false})):undefined;
+            return sendJson(res, 200, { service: 'mems-independent', ok: true, revision: process.env.MEMS_DEPLOY_SHA || 'local', ...(draft?{maintenanceDraft:draft}:{}),...(masterSync?{masterSync}:{}),...(maturitySync?{maturitySync}:{}) });
         }
         if (path.startsWith('/api/')) {
             if (!process.env.MEMS_FIREBASE_PROJECT_ID || !process.env.MEMS_STORAGE_BUCKET) {
