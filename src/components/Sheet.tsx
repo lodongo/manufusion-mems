@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 
 // Bottom sheet on phones, centred dialog on larger screens. The body scrolls; the header and footer stay in place.
-export default function Sheet({ title, onClose, children, footer }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode }) {
+export default function Sheet({ title, onClose, children, toolbar, footer }: { title: string; onClose: () => void; children: ReactNode; toolbar?: ReactNode; footer?: ReactNode }) {
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
         window.addEventListener('keydown', onKey);
@@ -23,6 +23,7 @@ export default function Sheet({ title, onClose, children, footer }: { title: str
                         <X className='h-5 w-5' />
                     </button>
                 </div>
+                {toolbar && <div className='shrink-0 border-b border-line p-3'>{toolbar}</div>}
                 <div className='min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4'>{children}</div>
                 {footer && <div className='flex gap-2 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]'>{footer}</div>}
             </div>
