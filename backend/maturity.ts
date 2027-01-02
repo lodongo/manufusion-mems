@@ -236,30 +236,42 @@ export const dateOf=(v:unknown,label:string)=>{const d=text(v,10,label,true);nex
 
 type Pack=Awaited<ReturnType<typeof availablePrograms>>;
 /** The criteria that count here now: for this type of work and industry, and only in stages that are open. */
-export function openProgram(c:{org?:Doc|null},program:MaturityProgram,section:Pick<Doc,'data'>,setup:Row,settings:Doc|null,last:MaturityResult[]):{program:MaturityProgram;stages:StageView[]}{
+export function openProgram(c:{org?:Doc|null},program:MaturityProgram,section:Pick<Doc,'data'>,setup:Row,settings:Doc|null,last:MaturityResult[],unresolvedCritical:ReadonlySet<string>=new Set()):{program:MaturityProgram;stages:StageView[]}{
  const whole=withoutReferences(programForSection(program,str(section.data.type),industryOf(c),strings(section.data.without,60))),by=new Map(last.map(r=>[r.criterionCode,r])),level=(code:string)=>{const r=by.get(code);return r?.status==='assessed'&&typeof r.score==='number'?r.score:null;};
  // A stage that was already assessed here stays open, also when the gate came later.
  const scoredStages=whole.stages.filter(s=>whole.criteria.some(x=>x.stage===s.code&&level(x.code)!==null)).map(s=>s.code);
  // The former Asset Care starter had a single Embed criterion; that old stage flag is not proof that the new earlier stages were passed.
- const opened=STRICT.has(program.code)?scoredStages:[...strings(setup.stages,30),...scoredStages],stages=stagesOf(whole,gateOf(settings?.data),opened,level),open=new Set(stages.filter(s=>s.open).map(s=>s.code));
+ // The former Teamwork starter contained only one Embed handover criterion.
+ // Its historical score is retained, but does not open the new Embed stage.
+ const teamStarter=program.code==='MAT-PRG-TEA'&&last.some(r=>r.criterionCode==='MAT-CRI-TEA-03-001')&&last.every(r=>r.criterionCode==='MAT-CRI-TEA-03-001');
+ const opened=STRICT.has(program.code)?(teamStarter?[]:scoredStages):[...strings(setup.stages,30),...scoredStages],stages=stagesOf(whole,gateOf(settings?.data),opened,level,unresolvedCritical),open=new Set(stages.filter(s=>s.open).map(s=>s.code));
  return {program:{...whole,criteria:whole.criteria.filter(x=>open.has(x.stage))},stages};
 }
 /** Refresh only program content before an assessment starts; leave its chosen dates, source and target alone. */
-export function freshProgramContent(c:OrgContext,program:MaturityProgram,section:Doc,setup:Row,settings:Doc|null,last:MaturityResult[]){
- const {program:open,stages}=openProgram(c,program,section,setup,settings,last),known=new Set(open.criteria.map(c=>c.code));
+export function freshProgramContent(c:OrgContext,program:MaturityProgram,section:Doc,setup:Row,settings:Doc|null,last:MaturityResult[],unresolvedCritical:ReadonlySet<string>=new Set()){
+ const {program:open,stages}=openProgram(c,program,section,setup,settings,last,unresolvedCritical),known=new Set(open.criteria.map(c=>c.code));
  return {sectionType:str(section.data.type),without:strings(section.data.without,60),programRevision:programRevision(program),programPack:packed(open),criterionCount:open.criteria.length,stages:stages as unknown as Row[],starts:Object.fromEntries(last.filter(r=>known.has(r.criterionCode)&&r.status==='assessed'&&typeof r.score==='number'&&stands(r as Row)).map(r=>[r.criterionCode,r.score]))};
 }
 export const EMPTY_RESULT:Row={explanation:'',interview:'',finding:'',attachments:[],links:[]};
 /** After the due time only the proposals of the team can still be decided. */
 export function mustNotBeLate(run:Doc){if(graceOf(run.data as Row))throw new HttpError(409,'The due time has passed. Only what your team proposed can still be confirmed.');}
 /** The next assessment of a program here, from the calendar and the KPI. It starts from the last result, without its plans. */
-export function nextRun(c:OrgContext,x:{program:MaturityProgram},section:Doc,code:string,settings:Doc|null,site:Doc|null,last:MaturityResult[],after='',kind:Source='last'):{id:string;data:Row}|null{
- const {calendar}=calendarFor(settings?.data,site?.data),setup=programSetup(section,code);if(!calendar)return null;const content=freshProgramContent(c,x.program,section,setup,settings,last);if(!content.criterionCount)return null;
+export function nextRun(c:OrgContext,x:{program:MaturityProgram},section:Doc,code:string,settings:Doc|null,site:Doc|null,last:MaturityResult[],after='',kind:Source='last',unresolvedCritical:ReadonlySet<string>=new Set()):{id:string;data:Row}|null{
+ const {calendar}=calendarFor(settings?.data,site?.data),setup=programSetup(section,code);if(!calendar)return null;const content=freshProgramContent(c,x.program,section,setup,settings,last,unresolvedCritical);if(!content.criterionCount)return null;
  const plan=planFor(settings?.data,site?.data,setup,code,after),latest=obj(setup.latest),from=kind==='last'?latest:kind==='review'?obj(setup.review):{},now=nowIso();
  return {id:randomId(),data:{siteId:section.data.siteId,siteName:section.data.siteName,sectionId:section.id,sectionName:section.data.name,programCode:code,programName:x.program.name,...content,kind:latest.runId?'assessment':'baseline',status:'created',scheduledDate:plan.nextDate,opensOn:plan.opensOn,closesOn:addDays(plan.nextDate,calendar.closes),dueAt:new Date(momentOf(plan.nextDate,calendar.time,zoneOf(c))).toISOString(),target:plan.target,kpi:{first:plan.kpi.first,step:plan.kpi.step,goal:plan.kpi.goal},source:from.runId?{kind,runId:from.runId,snapshotId:from.snapshotId}:null,startScore:typeof latest.score==='number'?latest.score:null,contributors:[],createdBy:c.uid,createdAt:now,updatedAt:now}};
 }
 const vacancies=(c:OrgContext,section:Doc,site:Doc|null,code:string)=>{const today=todayOf(c);return [...(['site','sponsor'] as const).filter(r=>!acting(siteTeam(site,r),today).length),...(['champion','assessee'] as const).filter(r=>!actingIn(programSetup(section,code),r,section.data,today).length)];};
 export const lastResults=async(c:OrgContext,setup:Row,program?:MaturityProgram)=>{const source=await snapshotOf(c,setup.latest).catch(()=>null);return program?previousResultsFor(program,source):source?.results??[];};
+/** A Teamwork critical action stays open until an independent verifier closes it. */
+export function unresolvedTeamworkActions(rows:Pick<Doc,'data'>[],sectionId:string,code:string):ReadonlySet<string>{
+ if(code!=='MAT-PRG-TEA')return new Set();
+ return new Set(rows.filter(d=>d.data.sectionId===sectionId&&d.data.programCode===code&&d.data.status!=='closed').map(d=>str(d.data.criterionCode)).filter(Boolean));
+}
+async function openTeamworkActions(c:OrgContext,sectionId:string,code:string):Promise<ReadonlySet<string>>{
+ if(code!=='MAT-PRG-TEA')return new Set();
+ return unresolvedTeamworkActions(await listDocs(actions(c)),sectionId,code);
+}
 /** Brings one cost center up to date: missing assessments are created, those that did not start follow the calendar, open days start them, and the due time locks the answers. */
 async function advanceSection(c:OrgContext,id:string,x:{settings:Doc|null;site:Doc|null;programs:Pack;enabled:Set<string>}){
  const section=await getDoc(`${sections(c)}/${id}`);if(!section||section.data.included!==true||isEarlier(section))return 0;const today=todayOf(c),now=nowIso(),programs:Row={...obj(section.data.programs)},writes:Writes=[],notes:Array<[string,string,string]>=[];
@@ -271,11 +283,11 @@ async function advanceSection(c:OrgContext,id:string,x:{settings:Doc|null;site:D
    if(Number(open.data.teamWaits)>0&&!str(open.data.graceUntil)){writes.push({path:`${runs(c)}/${open.id}`,data:{...open.data,graceUntil:new Date(Date.parse(now)+GRACE_HOURS*3_600_000).toISOString(),updatedAt:now},precondition:{updateTime:open.updateTime}});notes.push(['grace',open.id,`${Number(open.data.teamWaits)} answers of the team wait. The owner has ${GRACE_HOURS} hours more to confirm them`]);}
    else writes.push({path:`${runs(c)}/${open.id}`,data:{...open.data,lockedAt:now,lockedBy:'',lockedLate:true,updatedAt:now},precondition:{updateTime:open.updateTime}});if(!notes.some(n=>n[0]==='grace'&&n[1]===open.id))notes.push(['lock',open.id,'Locked by itself at the due time']);}
   let run=made?{id:made.id,data:{...made.data} as Row,updateTime:made.updateTime as string|undefined}:null;
-  if(!run&&!open){const next=nextRun(c,known,section,code,x.settings,x.site,await lastResults(c,setup,known.program));if(next){run={...next,updateTime:undefined};programs[code]={...setup,createdRunId:next.id};notes.push(['create',next.id,`${known.program.name}, ${str(section.data.name)}, by itself`]);}}
+  if(!run&&!open){const next=nextRun(c,known,section,code,x.settings,x.site,await lastResults(c,setup,known.program),'','last',await openTeamworkActions(c,section.id,code));if(next){run={...next,updateTime:undefined};programs[code]={...setup,createdRunId:next.id};notes.push(['create',next.id,`${known.program.name}, ${str(section.data.name)}, by itself`]);}}
   if(!run)continue;
   // Not started yet, so a new calendar or KPI still counts for it.
   // New criteria, another type of work or another gate count as well, because nothing is answered yet.
-  if(made&&!open){const fresh=nextRun(c,known,section,code,x.settings,x.site,await lastResults(c,setup,known.program));if(fresh)for(const k of ['scheduledDate','opensOn','closesOn','dueAt','target','programRevision','programPack','criterionCount','stages','starts'])run.data[k]=fresh.data[k];}
+  if(made&&!open){const fresh=nextRun(c,known,section,code,x.settings,x.site,await lastResults(c,setup,known.program),'','last',await openTeamworkActions(c,section.id,code));if(fresh)for(const k of ['scheduledDate','opensOn','closesOn','dueAt','target','programRevision','programPack','criterionCount','stages','starts'])run.data[k]=fresh.data[k];}
   if(!open&&str(run.data.opensOn)<=today){run.data={...run.data,status:'active',startedAt:now,startedBy:'',gaps:vacancies(c,section,x.site,code)};programs[code]={...obj(programs[code]),createdRunId:'',openRunId:run.id};notes.push(['start',run.id,'Started by itself']);}
   if(!run.updateTime)writes.push({path:`${runs(c)}/${run.id}`,data:{...run.data,updatedAt:now},precondition:{exists:false}});else if(made&&JSON.stringify(made.data)!==JSON.stringify(run.data))writes.push({path:`${runs(c)}/${run.id}`,data:{...run.data,updatedAt:now},precondition:{updateTime:run.updateTime}});
  }
@@ -608,7 +620,7 @@ export const maturityRoutes={
   const x=(await availablePrograms(c)).find(code);if(!x)throw new HttpError(404,'Program not found.');if(!programForSection(x.program,str(section.data.type),industryOf(c),strings(section.data.without,60)).criteria.length)throw new HttpError(409,'This program has no criteria for this kind of cost center yet.');
   const [settings,site,openRun]=await Promise.all([getDoc(settingsPath(c)),getDoc(`${sites(c)}/${str(section.data.siteId)}`),setup.openRunId?getDoc(`${runs(c)}/${str(setup.openRunId)}`):null]);
   if(!calendarFor(settings?.data,site?.data).calendar)throw new HttpError(409,'The organization coordinator creates the assessment calendar first.');if(kind==='last'&&!obj(setup.latest).runId)throw new HttpError(409,'There is no archived assessment to copy yet.');if(kind==='review'&&!obj(setup.review).runId)throw new HttpError(409,'There is no reviewed assessment to copy yet.');
-  const made=nextRun(c,x,section,code,settings,site,await lastResults(c,setup,x.program),str(openRun?.data.scheduledDate),kind)!,runId=made.id,data=made.data,program=x.program,extra:Writes=[];
+  const made=nextRun(c,x,section,code,settings,site,await lastResults(c,setup,x.program),str(openRun?.data.scheduledDate),kind,await openTeamworkActions(c,section.id,code))!,runId=made.id,data=made.data,program=x.program,extra:Writes=[];
   if(kind==='current'){if(!openRun)throw new HttpError(409,'There is no current assessment to copy.');const from=programFrom(openRun);data.source={kind,runId,snapshotId:'source',fromRunId:openRun.id};extra.push({path:`${runs(c)}/${runId}/snapshots/source`,data:archive(from,await resultsOf(c,openRun,from),'copied',c.uid,contextOf(openRun,section,{})),precondition:{exists:false}});}
   if(!await commitChecked([{path:`${runs(c)}/${runId}`,data,precondition:{exists:false}},...extra,{path:`${sections(c)}/${id}`,data:setupWith(section,code,{createdRunId:runId}),precondition:{updateTime:section.updateTime}}]))throw changed('The cost center');
   await log(c,'create',runId,`${program.name}, ${str(section.data.name)}, ${SOURCES[kind][0]}`);return {id:runId};
@@ -619,7 +631,7 @@ export const maturityRoutes={
   if(str(run.data.opensOn)>todayOf(c)&&!bypass(c,'maturity.start_when_open'))throw new HttpError(409,`This assessment opens on ${str(run.data.opensOn)}.`);
   // Nobody has to be appointed: the next one above stands in, and the assessment shows what is missing.
   const [site,settings,programs]=await Promise.all([getDoc(`${sites(c)}/${str(section.data.siteId)}`),getDoc(settingsPath(c)),availablePrograms(c)]),current=programs.find(code);if(!current)throw new HttpError(404,'Program not found.');
-  const last=await lastResults(c,setup,current.program),content=freshProgramContent(c,current.program,section,setup,settings,last);if(!content.criterionCount)throw new HttpError(409,'The program has no available criteria for this area.');
+  const last=await lastResults(c,setup,current.program),content=freshProgramContent(c,current.program,section,setup,settings,last,await openTeamworkActions(c,section.id,code));if(!content.criterionCount)throw new HttpError(409,'The program has no available criteria for this area.');
   const gaps=vacancies(c,section,site,code);
   if(!await commitChecked([{path:`${runs(c)}/${run.id}`,data:{...run.data,...content,status:'active',gaps,startedAt:nowIso(),startedBy:c.uid,updatedAt:nowIso()},precondition:{updateTime:run.updateTime}},{path:`${sections(c)}/${section.id}`,data:setupWith(section,code,{createdRunId:'',openRunId:run.id}),precondition:{updateTime:section.updateTime}}]))throw changed('The assessment');
   await log(c,'start',run.id);return {ok:true};

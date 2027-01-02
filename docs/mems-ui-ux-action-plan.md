@@ -620,3 +620,8 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - Maturity metadata and the universal-role library open the same searchable KPI master. The shared sheet keeps its download and synchronization toolbar and save action visible while its content scrolls. KPI area, direction and frequency use standard selectable fields.
 - Editing, JSON update and replacement write the GitHub master first, then synchronize the database. Earlier Admin edits are retained when they conflict, and removal checks linked maturity programs and module mappings. Access remains restricted to MEMS staff under the existing read and write guards.
 - Focused checks cover catalog round trips, import validation, parent links and reconciliation. Live synchronization and deployment are verified separately through the existing release workflow.
+
+### Teamwork maturity · 2 January 2027
+
+- Teamwork uses the existing mobile assessment and guidance components. The critical-point count includes an open linked action, and the stage gate displays the mandatory minimums. Existing roles, assessment snapshots and audit paths are retained.
+- Seven original AI illustrations are labelled as fictional examples. Public sources are linked; sensitive HR cases are not required as general assessment evidence. Live release and synchronization are verified separately.

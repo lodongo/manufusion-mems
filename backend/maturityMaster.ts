@@ -2,12 +2,12 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {audit} from './audit';
 import {github} from './adminOperations';
-import {commitChecked,getDoc,HttpError,listDocs,nowIso,str} from './core';
+import {commitChecked,getDoc,HttpError,isObj,listDocs,nowIso,str} from './core';
 import {staff} from './guards';
 import {gunzipSync,gzipSync} from 'node:zlib';
 import {INDUSTRY_CATEGORIES,INDUSTRY_SUBCATEGORIES} from './industryCatalog';
 import {checkCatalog,mergeCatalog,parseMaturityCatalog,type MaturityCatalog} from './maturityCore';
-import {kpiLibrary} from './hrRoleLibrary';
+import {entryStamp,kpiLibrary,type StoredEntry} from './hrRoleLibrary';
 
 const CURRENT='maturity_catalogs/current';
 const ROOT='maturity_catalog_releases';
@@ -23,6 +23,15 @@ export async function publishedMaturityCatalog():Promise<{catalog:MaturityCatalo
  const programs=rows.sort((a,b)=>Number(a.data.ordinal)-Number(b.data.ordinal)).map(d=>{const json=d.data.zip?gunzipSync(Buffer.from(str(d.data.zip),'base64')).toString('utf8'):str(d.data.json);if(digest(json)!==d.data.hash)throw new HttpError(503,'Maturity catalog integrity check failed.');return JSON.parse(json);});
  let metadata:Record<string,unknown>={};try{metadata=JSON.parse(str(marker.data.metadataJson)||'{}');}catch{throw new HttpError(503,'Maturity catalog metadata is invalid.');}
  return {catalog:parse({formatVersion:1,...metadata,version:marker.data.version,status:marker.data.status,description:marker.data.description,programs}),revision,updatedAt:str(marker.data.updatedAt)};
+}
+/** Public development health reports only master metadata, never organization data. */
+export async function maturityMasterHealth(){
+ const [current,mirror,source]=await Promise.all([publishedMaturityCatalog(),getDoc('hr_role_library/kpis'),import('./hrKpiMaster').then(x=>x.githubKpis())]);
+ const actual=current.catalog.programs.find(p=>p.code==='MAT-PRG-TEA'),expected=shipped().programs.find(p=>p.code==='MAT-PRG-TEA');
+ let entries:Record<string,unknown>={};try{const raw=JSON.parse(str(mirror?.data.entries)||'{}');if(isObj(raw))entries=raw;}catch{return {verified:false};}
+ const codes=['MOR11','MOR12','MOR13','MOR14','MOR15'],present=codes.filter(k=>{const item=entries[k];if(!isObj(item)||!source.entries[k])return false;try{return entryStamp(item as unknown as StoredEntry)===entryStamp(source.entries[k]);}catch{return false;}}).length;
+ const kpiMasterMatch=mirror?.data.githubMaster===true&&mirror.data.githubSha===source.sha;
+ return {verified:!!actual&&!!expected&&digest(JSON.stringify(actual))===digest(JSON.stringify(expected))&&kpiMasterMatch&&present===codes.length,version:current.catalog.version,teamwork:{themes:actual?.themes.length??0,criteria:actual?.criteria.length??0},kpis:{present,expected:codes.length,githubMatch:kpiMasterMatch}};
 }
 export async function publishMaturityCatalog(catalog:MaturityCatalog,source:string,actor:string){
  const data=parse(catalog),encoded=JSON.stringify(data),revision=digest(encoded),release=`${ROOT}/${revision}`;
@@ -94,7 +103,7 @@ export const maturityMasterRoutes={
  'POST /api/admin/maturity/prompt':[staff('admin.maturity.prompt','read',async()=>({text:promptText()}))],
  'POST /api/admin/maturity/sync':[staff('admin.maturity.sync','write',async c=>{const src=await githubCatalog(),result=await publishMaturityCatalog(src.catalog,'GitHub develop · '+src.sha,c.uid);await audit([{category:'admin',action:'maturity.catalog.sync',actor:c.actor,meta:c.meta,details:result.version+' · '+src.sha}]);return result;})],
  'POST /api/admin/maturity/upload':[staff('admin.maturity.upload','write',async c=>{
-  const json=str(c.body.json);if(!json||Buffer.byteLength(json)>8_000_000)throw new HttpError(400,'Choose a maturity catalog JSON under 8 MB.');
+  const json=str(c.body.json);if(!json||Buffer.byteLength(json)>20_000_000)throw new HttpError(400,'Choose a maturity catalog JSON under 20 MB.');
   const incoming=parse(json),replace=c.body.replace===true;if(replace&&c.body.confirm!=='REPLACE MASTER')throw new HttpError(400,'Type REPLACE MASTER to confirm replacing the catalog.');
   const current=await publishedMaturityCatalog();
   if(str(c.body.revision)!==current.revision)throw new HttpError(409,'The catalog changed. Download the current master and try again.');

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {programForSection,scoredResults,maturityScore,nextMaturityDate,parseMaturityCatalog,validateMaturitySubmission,type MaturityResult} from './maturityCore';
 import {bypass,overrideActiveFor} from './testModeCore';
 import {canAt} from './access';
-import {archive,unpack,independent,maturityRoutes,previousCriterionAttachmentIds,previousResultsFor,mergeResults,nextRun,programFrom,freshProgramContent,openProgram} from './maturity';
+import {archive,unpack,independent,maturityRoutes,previousCriterionAttachmentIds,previousResultsFor,mergeResults,nextRun,programFrom,freshProgramContent,openProgram,unresolvedTeamworkActions} from './maturity';
 import {dateAfter} from '../src/shared/maturityPlan';
 import type {OrgContext} from './guards';
 import type {Doc} from './core';
@@ -124,6 +124,25 @@ test('an old Asset Care starter stage flag cannot unlock the rewritten program',
  assert.equal(view.stages.find(s=>s.code==='ESTABLISH')?.open,true);
  assert.equal(view.stages.find(s=>s.code==='DEVELOP')?.open,false);
  assert.equal(view.stages.find(s=>s.code==='EMBED')?.open,false);
+});
+test('the former single Teamwork starter answer cannot unlock Embed in the expanded program',()=>{
+ const current=catalog.programs.find(p=>p.code==='MAT-PRG-TEA')!;
+ const section={data:{type:'MFG'}} as unknown as Doc,context={org:{data:{industry:'IND-C'}}} as unknown as OrgContext;
+ const view=openProgram(context,current,section,{stages:['EMBED']},null,[answer('MAT-CRI-TEA-03-001',5)]);
+ assert.equal(view.stages.find(s=>s.code==='ESTABLISH')?.open,true);
+ assert.equal(view.stages.find(s=>s.code==='DEVELOP')?.open,false);
+ assert.equal(view.stages.find(s=>s.code==='EMBED')?.open,false);
+});
+test('open Teamwork action blockers are scoped to the same section and program',()=>{
+ const rows=[
+  {data:{sectionId:'a',programCode:'MAT-PRG-TEA',criterionCode:'open',status:'open'}},
+  {data:{sectionId:'a',programCode:'MAT-PRG-TEA',criterionCode:'verify',status:'verification'}},
+  {data:{sectionId:'a',programCode:'MAT-PRG-TEA',criterionCode:'closed',status:'closed'}},
+  {data:{sectionId:'b',programCode:'MAT-PRG-TEA',criterionCode:'elsewhere',status:'open'}},
+  {data:{sectionId:'a',programCode:'MAT-PRG-OHS',criterionCode:'other',status:'open'}}
+ ] as Array<Pick<Doc,'data'>>;
+ assert.deepEqual([...unresolvedTeamworkActions(rows,'a','MAT-PRG-TEA')].sort(),['open','verify']);
+ assert.equal(unresolvedTeamworkActions(rows,'a','MAT-PRG-OHS').size,0);
 });
 test('the next date is the first planned one after the closed assessment',()=>{
  assert.equal(dateAfter('2026-01-31','monthly',''),'2026-01-31');assert.equal(dateAfter('2026-01-31','monthly','2026-01-31'),'2026-02-28');assert.equal(dateAfter('2026-01-31','quarterly','2026-12-30'),'2027-01-31');

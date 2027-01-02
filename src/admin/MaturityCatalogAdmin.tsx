@@ -21,7 +21,7 @@ export default function MaturityCatalogAdmin({canWrite}:{canWrite:boolean}){
   }catch(e){setProblem(e instanceof Error?e.message:String(e));}finally{setBusy('')}
  }
  async function prepare(f:File|undefined){setCandidate(null);if(!f||!data?.revision)return;setBusy('preview');setProblem('');setNotice('');try{
-  if(f.size>8_000_000)throw new Error('Choose a catalog under 8 MB.');const json=await f.text(),incoming=JSON.parse(json);if(!Array.isArray(incoming.programs)||!incoming.programs.length)throw new Error('The file must contain maturity programs.');
+  if(f.size>20_000_000)throw new Error('Choose a catalog under 20 MB.');const json=await f.text(),incoming=JSON.parse(json);if(!Array.isArray(incoming.programs)||!incoming.programs.length)throw new Error('The file must contain maturity programs.');
   const current=await callBackend<{json:string;revision:string}>(api+'export'),old=JSON.parse(current.json),oldCodes=new Set<string>(old.programs.map((p:{code:string})=>p.code)),newCodes=new Set<string>(incoming.programs.map((p:{code:string})=>p.code));
   setCandidate({json,revision:current.revision,added:[...newCodes].filter(c=>!oldCodes.has(c)),updated:[...newCodes].filter(c=>oldCodes.has(c)),removed:replace?[...oldCodes].filter(c=>!newCodes.has(c)):[]});
  }catch(e){setProblem(e instanceof Error?e.message:String(e));}finally{setBusy('');}}

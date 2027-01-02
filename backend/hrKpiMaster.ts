@@ -1,7 +1,8 @@
 import { github } from './adminOperations';
-import { HttpError } from './core';
+import { audit } from './audit';
+import { commitChecked, getDoc, HttpError, isObj, str } from './core';
 import { cleanEntry, parseLibrary, SHAPE, type Entry } from '../src/shared/roleGuide';
-import { entryStamp, plainEntry, type StoredEntry } from './hrRoleLibrary';
+import { entryStamp, libraryPath, packLibrary, plainEntry, type StoredEntry } from './hrRoleLibrary';
 
 const PATH = 'backend/roleCatalog/library/kpis.txt';
 const CODE = /^[A-Z]{3}\d{2}$/;
@@ -102,6 +103,24 @@ export function storedKpis(entries: KpiEntries, prior: Record<string, StoredEntr
         out[key] = held.has(key) && old ? { ...old, base: stamp, offer: plainEntry(entry) } : { ...plainEntry(entry), base: stamp, edited: false, offer: null };
     }
     return out;
+}
+
+/** Read the live GitHub master first, then safely refresh its database mirror. */
+export async function ensureGithubKpis(): Promise<{ sha:string; changed:boolean; pending:number }> {
+    const source = await githubKpis(), path = libraryPath('kpis');
+    for (let attempt=0;attempt<3;attempt++) {
+        const doc = await getDoc(path); let value:unknown;
+        try { value=JSON.parse(str(doc?.data.entries)||'{}'); } catch { throw new HttpError(500,'The KPI database mirror could not be read.'); }
+        if(!isObj(value))throw new HttpError(500,'The KPI database mirror is invalid.');
+        const prior=value as unknown as Record<string,StoredEntry>, pending=Object.entries(prior).filter(([code,item])=>!source.entries[code]||(item.edited&&entryStamp(item)!==entryStamp(source.entries[code]))).map(([code])=>code);
+        const items=storedKpis(source.entries,prior,pending,true);
+        if(doc?.data.githubMaster===true&&doc.data.githubSha===source.sha&&JSON.stringify(items)===JSON.stringify(prior))return {sha:source.sha,changed:false,pending:pending.length};
+        if(await commitChecked([{path,data:{...packLibrary(items),githubMaster:true,githubSha:source.sha,updatedBy:'SYSTEM'},precondition:doc?{updateTime:doc.updateTime!}:{exists:false}}])){
+            await audit([{category:'system',action:'kpi.github.sync',actor:{uid:'SYSTEM',email:'system'},target:{type:'kpi_master',id:source.sha},details:`GitHub master synchronized; ${pending.length} earlier edits await a decision.`}]);
+            return {sha:source.sha,changed:true,pending:pending.length};
+        }
+    }
+    throw new HttpError(409,'The KPI database mirror changed during synchronization. Retry from MEMS Admin.');
 }
 
 export async function publishGithubKpis(source: KpiSource, entries: KpiEntries): Promise<{ sha: string; changed: boolean }> {

@@ -946,6 +946,72 @@ parent|MOR01
 how|Payments correct and on time ÷ payments
 about|A basic condition of trust.
 v|Corrections|Corrections ÷ payslips|0.5%
+=MOR11|Onboarding completed on time
+area|MOR
+unit|%
+dir|hi
+target|100
+amber|85
+freq|month
+fn|*
+tiers|DIR REG MGR SEC SUP
+parent|MOR04
+how|Starters completing required onboarding by its due date ÷ starters whose onboarding was due in the period × 100
+about|Timely preparation and support for new or transferred team members. An empty denominator is no data, not zero percent.
+v|By shift|Starters completing required onboarding by the due date ÷ starters whose onboarding was due, for the shift|100%
+v|Required learning|Required onboarding learning completed by the due date ÷ required onboarding learning due|100%
+=MOR12|Confidence to speak up
+area|MOR
+unit|%
+dir|hi
+target|80
+amber|65
+freq|year
+fn|*
+tiers|CHF DIR REG MGR SEC
+parent|MOR01
+how|Favourable valid answers to the voluntary speak-up question ÷ all valid answers to that question × 100
+about|A confidential aggregate of whether people feel able to raise a concern without retaliation. Suppress results where privacy cannot be protected.
+v|Confidence in response|Favourable valid answers about response to concerns ÷ valid answers|80%
+=MOR13|Career opportunities understood
+area|MOR
+unit|%
+dir|hi
+target|80
+amber|65
+freq|year
+fn|*
+tiers|CHF DIR REG MGR SEC
+parent|MOR05
+how|Favourable valid answers about understanding promotion opportunities ÷ all valid answers to that question × 100
+about|A confidential measure of whether people understand development and promotion opportunities, not proof that every decision was fair.
+v|Development access|Favourable valid answers about access to development ÷ valid answers|80%
+=MOR14|HR requests resolved on time
+area|MOR
+unit|%
+dir|hi
+target|95
+amber|80
+freq|month
+fn|HRM,GEN
+tiers|DIR REG MGR SEC
+parent|MOR01
+how|Eligible HR service requests resolved by their agreed due date ÷ eligible requests due in the period × 100
+about|Timeliness of HR support, including requests still open after their due date. Check quality separately and never expose confidential case details.
+v|First response|Eligible requests first answered by the agreed due date ÷ eligible requests due|95%
+=MOR15|Shift handovers accepted on time
+area|MOR
+unit|%
+dir|hi
+target|95
+amber|80
+freq|month
+fn|*
+tiers|DIR REG MGR SEC SUP
+parent|DEL04
+how|Required shift handovers accepted by the agreed time ÷ required shift handovers due in the period × 100
+about|Whether incoming shifts accepted the handovers they were due. Missing records are not a zero or proof of a handover.
+v|Handover quality|Sampled handovers with open work risks and an owner ÷ applicable sampled handovers|95%
 =CUS01|Customer satisfaction
 area|CUS
 unit|%
