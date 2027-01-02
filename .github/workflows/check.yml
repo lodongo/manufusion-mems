@@ -124,6 +124,7 @@ jobs:
             backend/transactionAccessBoundary.test.ts \
             backend/transactionModuleGate.test.ts \
             backend/maturityCore.test.ts \
+            backend/hrKpiMaster.test.ts \
             tests/independent/maturity-flow.test.mjs \
             backend/transactionRuntime.test.ts \
             backend/unifiedApprovalProof.test.ts \

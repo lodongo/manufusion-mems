@@ -25,7 +25,7 @@ import {hasPerm,orgRoute,type OrgContext} from './guards';
 import {bypass} from './testModeCore';
 import {storage} from './platform/sdk';
 import {SOURCES as RECORD_SOURCES,helpersFor,visibleFor} from './recordSearch';
-import {publishedMaturityCatalog,kpiNames,KPI_NAMES} from './maturityMaster';
+import {publishedMaturityCatalog,kpiNames} from './maturityMaster';
 import {measuresFor} from './maturityMetrics';
 import {holdsCoordination,maturityCoordinators,type MaturityRole} from './maturityAccess';
 import {countContent,type ContentCount,maturityScore,nextMaturityDate,parseMaturityCatalog,programForSection,scoredResults,validateMaturitySubmission,withoutReferences,type MaturityProgram,type MaturityResult} from './maturityCore';
@@ -42,6 +42,7 @@ import {areaOf,noteActivity} from './maturityEvents';
 import {sampleForAssurance} from './maturityAssurance';
 import { dangerWrites } from './maturityDanger';
 import { kpiLibrary } from './hrRoleLibrary';
+import { kpiView } from '../src/shared/roleCascade';
 
 type Row=Record<string,any>;
 export type Writes=Parameters<typeof commitChecked>[0];
@@ -413,7 +414,7 @@ export const maturityRoutes={
  'POST /api/org/maturity/program/read':[orgRoute('org.maturity.program.read','MAT.view',async c=>{
   const x=(await availablePrograms(c)).find(safeId(c.body.programCode));if(!x)throw new HttpError(404,'Program not found.');const stage=str(c.body.stage),program=withoutReferences(x.program);
   if(!stage)return {list:program.criteria.map(y=>({code:y.code,stage:y.stage,themeCode:y.themeCode,title:y.title,critical:!!y.critical}))};
-  if(!program.stages.some(s=>s.code===stage))throw new HttpError(404,'Stage not found.');const list=program.criteria.filter(y=>y.stage===stage);return {criteria:list,kpis:kpiNames(list)};
+  if(!program.stages.some(s=>s.code===stage))throw new HttpError(404,'Stage not found.');const list=program.criteria.filter(y=>y.stage===stage);return {criteria:list,kpis:await kpiNames(list)};
  })],
  // The standards behind the criteria are for MEMS. A super admin sees them in test mode only, and each look is recorded.
  'POST /api/org/maturity/references':[orgRoute('org.maturity.references','MAT.view',async c=>{
@@ -426,7 +427,7 @@ export const maturityRoutes={
  'POST /api/org/maturity/kpi/links':[orgRoute('org.maturity.kpi.links','MAT.view',async c=>{
   const [programs,adopted,library]=await Promise.all([availablePrograms(c),listDocs(adoptions(c)),kpiLibrary()]),on=new Set(adopted.filter(a=>a.data.enabled===true).map(a=>a.id)),all=new Map<string,number>(),here=new Map<string,number>();
   for(const {program} of programs.list)for(const x of program.criteria)for(const k of new Set(x.kpis??[])){all.set(k,(all.get(k)??0)+1);if(on.has(program.code))here.set(k,(here.get(k)??0)+1);}
-  return {kpis:[...KPI_NAMES].map(([code,name])=>{const k=obj((library.kpis as Row)[code]);return {code,name,unit:str(k.unit),how:str(k.how),criteria:all.get(code)??0,here:here.get(code)??0};})};
+  return {kpis:Object.entries(library.kpis??{}).map(([code,entry])=>{const k=kpiView(library,code);return {code,name:entry.title,unit:k?.unit??'',how:k?.how??'',criteria:all.get(code)??0,here:here.get(code)??0};})};
  })],
  'POST /api/org/maturity/program/get':[orgRoute('org.maturity.program.get','MAT.programs',async c=>{await mustCoordinate(c,'MAT.programs');const x=(await availablePrograms(c)).find(safeId(c.body.programCode));if(!x)throw new HttpError(404,'Program not found.');const {fixed}=await availablePrograms(c);return {...x,program:withoutReferences(x.program),fixed:x.program.criteria.filter(y=>fixed.has(y.code)).map(y=>y.code)};})],
  'POST /api/org/maturity/program/export':[orgRoute('org.maturity.program.export','MAT.programs',async c=>{await mustCoordinate(c,'MAT.programs');const x=(await availablePrograms(c)).find(safeId(c.body.programCode));if(!x)throw new HttpError(404,'Program not found.');return {json:JSON.stringify({formatVersion:1,version:'organization-draft',status:'organization',description:'Organization maturity program',organizationRevision:x.revision,programs:[withoutReferences(x.program)]},null,2)};})],
@@ -648,7 +649,7 @@ export const maturityRoutes={
  'POST /api/org/maturity/assessment':[orgRoute('org.maturity.assessment','MAT.view',async c=>{
   const {run,section}=await runFor(c,c.body.id),program=programFrom(run),code=str(run.data.programCode),setup=programSetup(section,code),status=str(run.data.status),visitor=await visits(c,run,section);
   // The full text of one locked stage, only when somebody opens it, because it is long.
-  const read=str(c.body.read);if(read){const whole=lockedStages(program).includes(read)?(await availablePrograms(c)).find(code)?.program:null;const list=whole?withoutReferences(programForSection(whole,str(run.data.sectionType),industryOf(c),strings(run.data.without,60))).criteria.filter(x=>x.stage===read):[];return {criteria:list,kpis:kpiNames(list)};}
+  const read=str(c.body.read);if(read){const whole=lockedStages(program).includes(read)?(await availablePrograms(c)).find(code)?.program:null;const list=whole?withoutReferences(programForSection(whole,str(run.data.sectionType),industryOf(c),strings(run.data.without,60))).criteria.filter(x=>x.stage===read):[];return {criteria:list,kpis:await kpiNames(list)};}
   const [current,latest,snaps,settings,site,who,measures,changes,duties]=await Promise.all([resultsOf(c,run,program),snapshotOf(c,obj(setup.latest).runId===run.id?null:setup.latest),listDocs(`${runs(c)}/${run.id}/snapshots`),getDoc(settingsPath(c)),getDoc(`${sites(c)}/${str(run.data.siteId)}`),maturityCoordinators(c.orgId),measuresFor(c.orgId,str(run.data.siteId),section.id,todayOf(c)).catch(()=>null),listDocs(`${runs(c)}/${run.id}/changes`),Promise.all((['assessee','champion','assessor','moderator'] as const).map(role=>duty(c,role,section,code,run)))]);
   const [answering,champion,scoringAs,moderatingAs]=duties,locked=!!run.data.lockedAt,test=c.testMode===true,coordinator=isCoordinator(c,settings)||test,siteLead=leads(c,site)||test,due=str(run.data.scheduledDate)<=todayOf(c);
   const teams={site:siteTeam(site,'site'),champion:programTeam(section,code,'champion'),assessee:programTeam(section,code,'assessee'),assessor:runTeam(run,'assessor'),moderator:runTeam(run,'moderator')},members=Object.values(teams).flatMap(everyone);
@@ -658,7 +659,7 @@ export const maturityRoutes={
   // What a locked stage holds, in short; its full text comes with `read`. And the actions of this program here, for the board of stages.
   const shut=lockedStages(program),whole=shut.length?(await availablePrograms(c)).find(code)?.program:null,all=whole?withoutReferences(programForSection(whole,str(run.data.sectionType),industryOf(c),strings(run.data.without,60))):null,later=all?all.criteria.filter(x=>shut.includes(x.stage)).map(x=>({code:x.code,stage:x.stage,themeCode:x.themeCode,title:x.title,critical:!!x.critical})):[],gate=gateOf(settings?.data);
   const work=(await listDocs(actions(c))).filter(d=>d.data.sectionId===section.id&&d.data.programCode===code&&(d.data.runId===run.id||(status!=='archived'&&d.data.status!=='closed'))).map(d=>({criterionCode:str(d.data.criterionCode),status:str(d.data.status),dueDate:str(d.data.dueDate)}));
-  return {later,work,gate,kpis:kpiNames(program.criteria),visitor,members:visitor?[]:members0,member:!!mine||test,consults,prefs:liked?readPrefs(liked.data):null,suggestions:ideas,area:area?areaOf(area).events.map(e=>({...e,u:e.u===c.uid?'me':'other'})):[],lastClosed,proof:proofFlags(current as unknown as Row[],(latest?.results??[]) as unknown as Row[],lastClosed,todayOf(c)),decides:!!answering||!!scoringAs||test,today:todayOf(c),run:summary(run),section:{id:section.id,name:section.data.name,openRunId:str(setup.openRunId)},teams,rules:rulesOf(settings),program,results:current,previous:latest?.results??[],latestScore:latest?obj(setup.latest):null,
+  return {later,work,gate,kpis:await kpiNames(program.criteria),visitor,members:visitor?[]:members0,member:!!mine||test,consults,prefs:liked?readPrefs(liked.data):null,suggestions:ideas,area:area?areaOf(area).events.map(e=>({...e,u:e.u===c.uid?'me':'other'})):[],lastClosed,proof:proofFlags(current as unknown as Row[],(latest?.results??[]) as unknown as Row[],lastClosed,todayOf(c)),decides:!!answering||!!scoringAs||test,today:todayOf(c),run:summary(run),section:{id:section.id,name:section.data.name,openRunId:str(setup.openRunId)},teams,rules:rulesOf(settings),program,results:current,previous:latest?.results??[],latestScore:latest?obj(setup.latest):null,
    snapshots:snaps.filter(s=>s.id!=='source').map(s=>({id:s.id,kind:s.data.kind,name:str(s.data.name),score:s.data.score??null,answered:s.data.answered??null,at:s.data.at,by:s.data.by})).sort((a,b)=>str(b.at).localeCompare(str(a.at))),score:maturityScore(program,scored),selfScore:maturityScore(program,own),
    figures:Object.fromEntries(program.criteria.flatMap(x=>{const b=bindingFor(site?.data,section.data,x.code);return b?[[x.code,{...b,...(measures?.[b.metric]??{value:null,count:0}),level:measuredLevel(b,measures?.[b.metric]?.value??null)}]]:[];})),measures,
    changes:changes.map(d=>({id:d.id,...d.data}) as Row).sort((a,b)=>str(b.at).localeCompare(str(a.at))).slice(0,150),nextDate:planFor(settings?.data,site?.data,setup,code,str(run.data.scheduledDate)).nextDate,weekOwner:weekOwners(setup).find(w=>w.startsOn<=todayOf(c)&&todayOf(c)<=w.endsOn)??null,

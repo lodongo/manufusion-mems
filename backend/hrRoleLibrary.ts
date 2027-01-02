@@ -35,7 +35,22 @@ export async function storedLibrary(): Promise<StoredLibrary> {
 /** What a release changes in the stored library, as writes for the same commit as its index. */
 export async function libraryRelease(): Promise<{ changed: number; offered: number; writes: Array<{ path: string; data: Record<string, unknown>; precondition: { updateTime: string } | { exists: boolean } }> }> {
     const now = await storedLibrary(), writes = []; let changed = 0, offered = 0;
-    for (const [k, s] of Object.entries(now)) { const m = mergeLibrary(s.items, parseLibrary(libraryText(k))); changed += m.changed; offered += m.offered; if (m.changed + m.offered) writes.push({ path: libraryPath(k), data: packLibrary(m.items), precondition: s.doc ? { updateTime: s.doc.updateTime! } : { exists: false } }); }
+    for (const [k, s] of Object.entries(now)) {
+        if (k === 'kpis' && s.doc?.data.githubMaster === true) {
+            // An older server must never restore its bundled copy over a newer GitHub master.
+            // A release reads the live master; a temporary GitHub failure leaves the database intact.
+            const remote = await import('./hrKpiMaster').then((x) => x.githubKpis()).catch(() => null);
+            if (!remote) continue;
+            const pending = Object.entries(s.items).filter(([code, item]) => !remote.entries[code] || (item.edited && entryStamp(item) !== entryStamp(remote.entries[code]))).map(([code]) => code);
+            const { storedKpis } = await import('./hrKpiMaster'), items = storedKpis(remote.entries, s.items, pending, true);
+            if (JSON.stringify(items) !== JSON.stringify(s.items) || s.doc.data.githubSha !== remote.sha) {
+                changed++; offered += pending.length;
+                writes.push({ path: libraryPath(k), data: { ...packLibrary(items), githubMaster: true, githubSha: remote.sha }, precondition: { updateTime: s.doc.updateTime! } });
+            }
+            continue;
+        }
+        const m = mergeLibrary(s.items, parseLibrary(libraryText(k))); changed += m.changed; offered += m.offered; if (m.changed + m.offered) writes.push({ path: libraryPath(k), data: packLibrary(m.items), precondition: s.doc ? { updateTime: s.doc.updateTime! } : { exists: false } });
+    }
     return { changed, offered, writes };
 }
 let kept: { version: number; lib: Library } | null = null;
@@ -45,4 +60,4 @@ export async function libraryOf(version: number): Promise<Library> {
     const lib = Object.fromEntries(Object.entries(await storedLibrary()).map(([k, s]) => [k, s.items as Record<string, Entry>])); kept = { version, lib }; return lib;
 }
 /** Only the KPIs: those in use, with the ones of this release that did not reach the database yet. */
-export async function kpiLibrary(): Promise<Library> { const items = unpack(await getDoc(libraryPath('kpis'))); return { kpis: { ...parseLibrary(libraryText('kpis')), ...items } } as unknown as Library; }
+export async function kpiLibrary(): Promise<Library> { const doc = await getDoc(libraryPath('kpis')), items = unpack(doc); return { kpis: doc?.data.githubMaster === true ? items : { ...parseLibrary(libraryText('kpis')), ...items } } as unknown as Library; }

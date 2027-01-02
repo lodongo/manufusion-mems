@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
 import { HttpError, commitChecked, getDoc, isObj, listDocs, nowIso, rateLimit, str, type Doc, type Fields } from './core';
 import { hasPerm, orgRoute, staff, type OrgContext, type StaffContext } from './guards';
 import { audit } from './audit';
@@ -9,9 +10,11 @@ import { chainOf, unitsOf, type Unit } from './finCore';
 import { bypass } from './testModeCore';
 import { AREAS, MAX_PLACES, NO_LIST, ROLE_CODE, catOf, cleanRole, findRoles, fitsCompany, generalOf, isAdopted, loses, parseGroups, parseRoles, placesOf, plain, subOf, suggest, type Group, type OrgRoleList, type Placed, type StdRole } from '../src/shared/roleCatalog';
 import { LEVELS, CLASSES, GUIDE, SECTIONS, cleanProfile, dutiesOf, dutyCode, sectionsOf, two, viewProfile, type ProfileView, type RoleProfile } from '../src/shared/roleProfile';
-import { KINDS, SHAPE, cleanEntry, dutyText, guideLines, guideOf, type Entry, type Library } from '../src/shared/roleGuide';
+import { KINDS, SHAPE, cleanEntry, dutyText, guideLines, guideOf, parseLibrary, type Entry, type Library } from '../src/shared/roleGuide';
 import { entryStamp, libraryOf, libraryPath, libraryRelease, libraryText, packLibrary, plainEntry, storedLibrary } from './hrRoleLibrary';
+import { checkKpiParents, githubKpis, kpiPackage, publishGithubKpis, readKpiPackage, reconcileKpis, storedKpis, type KpiEntries, type KpiSource } from './hrKpiMaster';
 import { FUNCTIONS, TIERS, TIER_KEYS, allKpis, functionOf, kpisOf, laddersOf, threadOf, tierOf, tierText } from '../src/shared/roleCascade';
+import { KPI_LINKS } from '../src/shared/kpiLinks';
 import { VERSION, baseOf, fitsIndustry, industryOf, splitSearch, versionCode, versionOf } from '../src/shared/roleIndustry';
 import { MAX_SKILLS, packSkills, skillGroups, unpackSkills } from '../src/shared/roleSkills';
 import { RoleMap, markVersions, ownIndustry, skillBook, versionRole, type SkillBook } from './hrRoleVersions';
@@ -453,6 +456,8 @@ export const roleCatalogRoutes = {
     'POST /api/admin/hr/roles/skills': [staff('admin.hr.roles.skills', 'read', async () => roleAdmin.skills())],
     'POST /api/admin/hr/roles/library': [staff('admin.hr.roles.library', 'read', async (ctx) => roleAdmin.library(ctx))],
     'POST /api/admin/hr/roles/library-save': [staff('admin.hr.roles.library_save', 'write', async (ctx) => roleAdmin.saveLibrary(ctx))],
+    'POST /api/admin/hr/roles/kpi-master': [staff('admin.hr.roles.kpi_master', 'read', async (ctx) => roleAdmin.kpiMaster(ctx))],
+    'POST /api/admin/hr/roles/kpi-master-save': [staff('admin.hr.roles.kpi_master_save', 'write', async (ctx) => roleAdmin.saveKpiMaster(ctx))],
     'POST /api/admin/hr/roles/save': [staff('admin.hr.roles.save', 'write', async (ctx) => roleAdmin.save(ctx))],
 };
 /** Which parts of a profile a change touched, in words for the history. */
@@ -468,6 +473,58 @@ async function needFree(ctx: OrgContext, units: Map<string, Unit>, u: Unit, off:
 }
 
 type Staff = Pick<StaffContext, 'uid' | 'body' | 'actor' | 'meta'>;
+
+/** Reject deletion of KPIs that the maturity master, personal duties or other KPI parents use. */
+async function protectKpiRemovals(before: KpiEntries, after: KpiEntries): Promise<void> {
+    const removed = Object.keys(before).filter((key) => !after[key]); if (!removed.length) return;
+    const { publishedMaturityCatalog } = await import('./maturityMaster');
+    const { KPIS_OF } = await import('./maturityPersonal');
+    const catalog = (await publishedMaturityCatalog()).catalog;
+    const used = new Set([...catalog.programs.flatMap((p) => p.criteria.flatMap((c) => c.kpis ?? [])), ...Object.values(KPIS_OF).flat(), ...KPI_LINKS.filter((x) => x.state === 'linked').map((x) => x.kpi), ...Object.values(after).map((e) => e.f.parent?.[0] ?? '')]);
+    const orgs = await listDocs('organizations');
+    for (let i = 0; i < orgs.length; i += 20) {
+        const programs = (await Promise.all(orgs.slice(i, i + 20).map((org) => listDocs(`organizations/${org.id}/maturity_own_programs`)))).flat();
+        for (const doc of programs) {
+            try {
+                const raw = doc.data.programPack ? gunzipSync(Buffer.from(str(doc.data.programPack), 'base64')).toString('utf8') : str(doc.data.programJson);
+                const program = JSON.parse(raw) as { criteria?: Array<{ kpis?: string[] }> };
+                for (const criterion of program.criteria ?? []) for (const key of criterion.kpis ?? []) used.add(key);
+            } catch { throw new HttpError(409, 'An organization program could not be checked. No KPIs were removed.'); }
+        }
+    }
+    const blocked = removed.filter((key) => used.has(key));
+    if (blocked.length) throw new HttpError(409, `These KPIs are still linked to maturity, a module or another KPI: ${blocked.slice(0, 20).join(', ')}. Remove the links first.`);
+}
+
+async function saveKpiCatalog(ctx: Staff, m: Master, s: Awaited<ReturnType<typeof storedLibrary>>[string], source: KpiSource, chosen: KpiEntries, mode: 'update' | 'replace' | 'clear' | 'sync', note: string) {
+    const plan = reconcileKpis(source.entries, s.items, chosen);
+    const entries = mode === 'replace' || mode === 'clear' ? chosen : plan.entries;
+    if (mode === 'replace' || mode === 'clear') {
+        const missingEdits = Object.entries(s.items).filter(([key, value]) => value.edited && !entries[key]).map(([key]) => key);
+        if (missingEdits.length) throw new HttpError(409, `Resolve existing Admin edits first: ${missingEdits.slice(0, 20).join(', ')}.`);
+        await protectKpiRemovals(source.entries, entries);
+    }
+    checkKpiParents(entries);
+    const pending = mode === 'replace' || mode === 'clear' ? [] : plan.pending;
+    const saved = await publishGithubKpis(source, entries);
+    const items = storedKpis(entries, s.items, pending, true);
+    const changedKeys = [...new Set([...Object.keys(source.entries), ...Object.keys(entries)])].filter((key) => !source.entries[key] || !entries[key] || entryStamp(source.entries[key]) !== entryStamp(entries[key]));
+    const recorded = changedKeys.slice(0, 20);
+    try {
+        await change(m.index, m.docs, m.stored, m.levels, [], { uid: ctx.uid, name: str(ctx.actor.email) || 'MEMS Admin' },
+            { action: `kpi_master_${mode}`, note: `${Object.keys(entries).length} KPIs; ${changedKeys.length} changed; ${pending.length} older edits need a decision. ${note}`.trim(), before: { sha: source.sha, entries: recorded.map((key) => source.entries[key] ?? null) }, after: { sha: saved.sha, entries: recorded.map((key) => entries[key] ?? null) } },
+            str(m.index?.data.release), [{ path: libraryPath('kpis'), data: { ...packLibrary(items), githubMaster: true, githubSha: saved.sha }, precondition: s.doc ? { updateTime: s.doc.updateTime! } : { exists: false } }]);
+    } catch (e) {
+        if (saved.changed) {
+            await audit([{ category: 'hr', action: 'kpi_master.sync_failed', actor: ctx.actor, meta: ctx.meta, details: `GitHub revision ${saved.sha} was saved; database synchronization failed.` }]).catch(() => undefined);
+            throw new HttpError(409, 'The KPI master was saved to GitHub, but the database changed before synchronization. Use Sync from GitHub.');
+        }
+        throw e;
+    }
+    await audit([{ category: 'hr', action: `kpi_master.${mode}`, actor: ctx.actor, meta: ctx.meta, target: { type: 'role_library', id: 'kpis', label: 'KPI master' }, details: `${Object.keys(entries).length} KPIs; ${pending.length} pending; GitHub ${saved.sha}. ${note}`.slice(0, 1000) }]);
+    return { ok: true, count: Object.keys(entries).length, pending, sha: saved.sha };
+}
+
 export const roleAdmin = {
     async get(ctx: Staff) {
         const m = await masterRoles(ctx.body.fresh === true), group = str(ctx.body.group), q = str(ctx.body.q).slice(0, 80), stored = Object.values(m.stored).flat(), waiting = stored.filter((x) => x.offer), pool = ctx.body.waiting === true ? waiting : group ? stored.filter((x) => x.code.startsWith(group)) : stored;
@@ -509,7 +566,33 @@ export const roleAdmin = {
     /** The library behind the guides: the kinds, and the entries of one kind. */
     async library(ctx: Staff) {
         const m = await masterRoles(true), all = await storedLibrary(), kind = str(ctx.body.kind), s = has(all, kind) ? all[kind] : undefined;
+        if (kind === 'kpis') await audit([{ category: 'hr', action: 'kpi_master.read', actor: ctx.actor, meta: ctx.meta, details: 'Opened the KPI library.' }]);
         return { version: m.version, kinds: Object.entries(KINDS).map(([key, name]) => ({ key, name, total: Object.keys(all[key].items).length, waiting: Object.values(all[key].items).filter((x) => x.offer).length })), rows: s ? Object.values(s.items).map((x) => ({ ...plainEntry(x), edited: x.edited, offer: x.offer })) : [] };
+    },
+    async kpiMaster(ctx: Staff) {
+        const [m, source] = await Promise.all([masterRoles(true), githubKpis()]), all = await storedLibrary();
+        const plan = reconcileKpis(source.entries, all.kpis.items), pending = plan.pending;
+        const carried = Object.keys(plan.entries).filter((key) => source.entries[key] && entryStamp(plan.entries[key]) !== entryStamp(source.entries[key]));
+        const first = Object.values(source.entries)[0] ?? Object.values(parseLibrary(libraryText('kpis')))[0];
+        const purpose = ['view', 'export', 'sample'].includes(str(ctx.body.purpose)) ? str(ctx.body.purpose) : 'view';
+        await audit([{ category: 'hr', action: `kpi_master.${purpose}`, actor: ctx.actor, meta: ctx.meta, details: `Read GitHub KPI master ${source.sha}.` }]);
+        return { version: m.version, sha: source.sha, json: kpiPackage(source.entries), sample: kpiPackage(first ? { [first.key]: first } : {}), pending, carried };
+    },
+    async saveKpiMaster(ctx: Staff) {
+        await rateLimit('role-catalog', ctx.uid, 300, 3600);
+        const b = ctx.body, mode = str(b.mode), note = str(b.note).trim().slice(0, 300), m = await masterRoles(true), s = (await storedLibrary()).kpis;
+        if (!['update', 'replace', 'clear', 'sync'].includes(mode)) throw new HttpError(400, 'Choose how to update the KPI master.');
+        if (Number(b.version) !== m.version) throw new HttpError(409, 'The KPI library changed. Open it again.');
+        const source = await githubKpis();
+        if (str(b.sha) !== source.sha) throw new HttpError(409, 'The KPI master changed in GitHub. Download it again.');
+        if (mode === 'replace' && b.confirm !== 'REPLACE KPIS') throw new HttpError(400, 'Type REPLACE KPIS to confirm.');
+        if (mode === 'clear' && b.confirm !== 'CLEAR KPIS') throw new HttpError(400, 'Type CLEAR KPIS to confirm.');
+        let entries: KpiEntries = {};
+        if (mode === 'update' || mode === 'replace') {
+            const json = str(b.json); if (!json || Buffer.byteLength(json) > 1_000_000) throw new HttpError(400, 'Choose a KPI JSON file under 1 MB.');
+            entries = readKpiPackage(json); if (!Object.keys(entries).length) throw new HttpError(400, 'The file must contain at least one KPI.');
+        }
+        return saveKpiCatalog(ctx, m, s, source, entries, mode as 'update' | 'replace' | 'clear' | 'sync', note);
     },
     async saveLibrary(ctx: Staff) {
         await rateLimit('role-catalog', ctx.uid, 300, 3600);
@@ -519,9 +602,15 @@ export const roleAdmin = {
         if (act === 'accept' || act === 'keep') { if (!had.offer) throw new HttpError(409, 'No GitHub version waits here.'); next = act === 'accept' ? { ...had.offer, base: had.base, edited: false, offer: null } : { ...had, offer: null }; } else if (act === 'save') {
             try { next = { ...plainEntry(cleanEntry(kind, had, b.entry)), base: had.base, edited: true, offer: had.offer }; } catch (e) { throw new HttpError(400, (e as Error).message); }
             if (kind === 'industries') { const book = await skillBook(), was = unpackSkills(had.f.sk?.[0]); if (unpackSkills(next.f.sk[0]).some((c) => !book.open.has(c) && !was.includes(c))) throw new HttpError(400, 'Choose core skills from the HR skills catalog.'); }
-            if (entryStamp(next) === entryStamp(had)) throw new HttpError(400, 'Nothing has changed.');
+            if (entryStamp(next) === entryStamp(had) && !(kind === 'kpis' && had.edited)) throw new HttpError(400, 'Nothing has changed.');
         } else throw new HttpError(400, 'Unknown action.');
         const said = `${KINDS[kind]}, ${had.title}`;
+        if (kind === 'kpis') {
+            if (next.f.area?.[0] !== key.slice(0, 3)) throw new HttpError(400, `${key}: the area must agree with its code.`);
+            const source = await githubKpis(), remote = source.entries[key];
+            if ((!remote && !(had.edited && act === 'save')) || (remote && (had.offer ? entryStamp(had.offer) !== entryStamp(remote) : had.base !== entryStamp(remote)))) throw new HttpError(409, 'The KPI in GitHub changed. Sync from GitHub and review it first.');
+            return saveKpiCatalog(ctx, m, s, source, { [key]: plainEntry(next) }, 'update', [said, note].filter(Boolean).join('. '));
+        }
         await change(m.index, m.docs, m.stored, m.levels, [], { uid: ctx.uid, name: str(ctx.actor.email) || 'MEMS Admin' }, { action: `library_${act}`, note: [said, note].filter(Boolean).join('. '), code: key, before: plainEntry(had), after: plainEntry(next) }, str(m.index?.data.release), [{ path: libraryPath(kind), data: packLibrary({ ...s.items, [key]: next }), precondition: { updateTime: s.doc!.updateTime! } }]);
         await audit([{ category: 'hr', action: `role_library.${act}`, actor: ctx.actor, meta: ctx.meta, target: { type: 'role_library', id: `${kind}/${key}`, label: next.title }, details: `${said}${note ? `. ${note}` : ''}`.slice(0, 1000) }]);
         return { ok: true };

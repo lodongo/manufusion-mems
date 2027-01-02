@@ -614,3 +614,9 @@ Scope: the New work request wizard (`NewRequest` in `src/org/WorkRequests.tsx`) 
 - Project managers and sponsors can record a quotation and a reported submitted PO amount with a reason and reference. These records are evidence and do not create an order or change an approved estimate. Line and scope amounts show their share of the scope estimate.
 - Scope statistics show the proposed estimate, approved PO commitments and delivered quantities valued at PO prices, with order charges shared proportionally. Amended orders are counted once; returned quantities follow the purchasing record. Price access and missing currency rates are respected.
 - Focused approval and cost calculations are covered by financial checks. Full release, responsive and live-site verification are pending the project workflow.
+
+### Shared KPI master · 2 January 2027
+
+- Maturity metadata and the universal-role library open the same searchable KPI master. The shared sheet keeps its download and synchronization toolbar and save action visible while its content scrolls. KPI area, direction and frequency use standard selectable fields.
+- Editing, JSON update and replacement write the GitHub master first, then synchronize the database. Earlier Admin edits are retained when they conflict, and removal checks linked maturity programs and module mappings. Access remains restricted to MEMS staff under the existing read and write guards.
+- Focused checks cover catalog round trips, import validation, parent links and reconciliation. Live synchronization and deployment are verified separately through the existing release workflow.
