@@ -26,16 +26,16 @@ You write the assessment content for Organization Maturity in MEMS, an app for f
 | 5 | Sustainability | `MAT-PRG-SUS` | 16 | Finished, 261 criteria over 16 themes, for all departments and industries |
 | 6 | Safety and Health | `MAT-PRG-OHS` | 27 | Finished, 513 criteria over 27 themes, with projects, 68 trades and a rule for danger to life |
 | 7 | Quality | `MAT-PRG-QMS` | 20 | Finished, 248 criteria over 20 themes, with food safety for organizations that work with food |
-| 8 | Environment | `MAT-PRG-ENV` | 10 | Environmental Leadership and Obligations, Environmental Aspects and Impacts, Air Emissions, Water and Effluent, Waste Management, Materials and Pollution Prevention, Land and Biodiversity, Environmental Emergency Response, Monitoring and Reporting, Awareness and Improvement |
+| 8 | Environment | `MAT-PRG-ENV` | 21 | Finished, 301 criteria over 21 themes, with laws by country, 45 trades and a rule for serious pollution |
 | 9 | Leadership and Accountability | `MAT-PRG-LDR` | 9 | Direction and Objectives, Roles and Accountability, Leadership Behaviors, Communication and Engagement, Resources and Decision-Making, Performance Review, Ethics and Integrity, Cross-Functional Leadership, Change and Improvement |
 | 10 | Skills and Capability Development | `MAT-PRG-SKL` | 9 | Role and Skill Requirements, Skills Assessment, Development Planning, Learning and Training, Coaching and On-the-Job Development, Competence Verification, Skills Coverage and Deployment, Knowledge Retention, Training Effectiveness and Improvement |
 | 11 | Continuous Improvement and Problem-Solving | `MAT-PRG-CI` | 9 | Improvement Leadership and Culture, Opportunity and Loss Identification, Employee Ideas and Participation, Prioritization, Problem Analysis and Root Cause, Improvement Planning and Execution, Effectiveness and Benefits, Standardization and Knowledge Sharing, Sustaining Results |
 | 12 | Standard Work and Process Management | `MAT-PRG-STW` | 9 | Process Ownership and Mapping, Standards and Work Instructions, Controls Built into Work, Document and Change Control, Training and Access, Deployment and Handover, Adherence and Verification, Process Performance, Review and Improvement |
 | 13 | Digital and Data Capability | `MAT-PRG-DAT` | 10 | Digital Direction and Governance, Data Ownership and Standards, Data Capture and Quality, Systems and Workflow Integration, Analytics and Decision-Making, Infrastructure and Connectivity, Information Security and Privacy, Industrial Automation and Operational Technology, Digital Skills and Adoption, Resilience, Innovation and Improvement |
-| 14 | Risk, Compliance and Resilience | `MAT-PRG-RSK` | 9 | Risk Governance and Responsibilities, Legal and Other Obligations, Risk Identification, Evaluation and Prioritization, Controls and Assurance, Escalation and Response, Business Continuity, Third-Party Risk, Monitoring, Audit and Improvement |
+| 14 | Risk, Compliance and Resilience | `MAT-PRG-RSK` | 27 | Finished, 335 criteria over 27 themes, with 36 sources, 22 groups of trades and 24 departments |
 | 15 | Customer and Service Focus | `MAT-PRG-CUS` | 9 | Customer and Service Requirements, Service Commitments, Communication and Handover, Delivery and Reliability, Internal Customer Support, Complaints and Feedback, Resolution and Learning, Service Performance, Relationship and Service Improvement |
 
-Work on one program at a time, in this order unless I name another: Environment, then the others.
+Work on one program at a time, in this order unless I name another: Teamwork, then the others.
 
 ## 3. The structure
 

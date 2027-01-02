@@ -17,9 +17,11 @@ type Content = { code?: string; contentStatus?: string; readyStages?: string[]; 
 /** Critical criteria with a level that is too low. One without a level is not a gap yet, because it may not apply. */
 export const gapsOf = (criteria: Array<{ code: string; title?: string; critical?: boolean }>, level: (code: string) => number | null) => criteria.filter((c) => c.critical && (level(c.code) ?? CRITICAL_LEVEL) < CRITICAL_LEVEL).map((c) => ({ code: c.code, title: c.title ?? c.code }));
 /** Programs that keep at least 85 percent overall and 65 in each theme, and where an earlier opened stage does not count. */
-export const STRICT: ReadonlySet<string> = new Set(['MAT-PRG-AC', 'MAT-PRG-SUS', 'MAT-PRG-QMS', 'MAT-PRG-OHS']);
-/** Where a critical criterion below level 3 is a danger to life: it becomes an urgent action, and the sponsor is told. */
-export const DANGER_PROGRAMS: ReadonlySet<string> = new Set(['MAT-PRG-OHS']);
+export const STRICT: ReadonlySet<string> = new Set(['MAT-PRG-AC', 'MAT-PRG-SUS', 'MAT-PRG-QMS', 'MAT-PRG-OHS', 'MAT-PRG-ENV', 'MAT-PRG-RSK']);
+/** Where a critical criterion below level 3 is a danger to life or serious pollution: it becomes an urgent action, and the sponsor is told. */
+export const DANGER_PROGRAMS: ReadonlySet<string> = new Set(['MAT-PRG-OHS', 'MAT-PRG-ENV']);
+/** What such a point is called: a danger to life in Safety, serious pollution in Environment. */
+export const dangerName = (program: string): string => program === 'MAT-PRG-ENV' ? 'Serious pollution' : 'Danger to life';
 /** Every stage that has criteria here, with how far it is. `level` gives the level of a criterion, null when it has none or does not apply. */
 export function stagesOf(p: Content, gate: Gate, opened: string[], level: (code: string) => number | null): StageView[] {
     let before = true;

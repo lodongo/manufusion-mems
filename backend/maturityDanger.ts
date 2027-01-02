@@ -1,8 +1,8 @@
-// A vital point of safety that an assessor puts below level 3 is a danger to life. It becomes an urgent action, due the next
+// A vital point of safety that an assessor puts below level 3 is a danger to life, and one of Environment is serious pollution. It becomes an urgent action, due the next
 // day, one for each theme, in the same step as the submission. The program owner gets it, and the sponsor is told at once.
 import { getDoc, isObj, listDocs, nowIso, randomId, str, type Doc } from './core';
 import { CRITICAL_LEVEL } from '../src/shared/maturity';
-import { DANGER_PROGRAMS } from '../src/shared/maturityStages';
+import { DANGER_PROGRAMS, dangerName } from '../src/shared/maturityStages';
 import { addDays } from '../src/shared/maturityPlan';
 import type { MaturityProgram } from './maturityCore';
 
@@ -17,7 +17,7 @@ export function dangersOf(program: Pick<MaturityProgram, 'code' | 'themes' | 'cr
         return points.length ? [{ themeCode: t.code, theme: t.name, points }] : [];
     });
 }
-export const dangerTitle = (d: Danger) => `Danger to life: ${d.theme}, ${d.points.length} ${d.points.length === 1 ? 'point' : 'points'} below level ${CRITICAL_LEVEL}. First: ${d.points[0].title}`.slice(0, 240);
+export const dangerTitle = (d: Danger, program = 'MAT-PRG-OHS') => `${dangerName(program)}: ${d.theme}, ${d.points.length} ${d.points.length === 1 ? 'point' : 'points'} below level ${CRITICAL_LEVEL}. First: ${d.points[0].title}`.slice(0, 240);
 
 /** The writes that go into the same commit as the submission or the review. An open urgent action of the same theme is brought up to date instead of doubled. */
 export async function dangerWrites(o: { orgId: string; run: Doc; program: MaturityProgram; answers: readonly unknown[]; owner: string; by: string; today: string }): Promise<{ writes: Array<{ path: string; data: Row; precondition: Row }>; count: number }> {
@@ -26,7 +26,7 @@ export async function dangerWrites(o: { orgId: string; run: Doc; program: Maturi
     return {
         count: list.length,
         writes: await Promise.all(list.map(async (d) => {
-            const old = open.find((x) => x.data.themeCode === d.themeCode), same = { title: dangerTitle(d), criteria: d.points.map((p) => p.code), criterionCode: d.points[0].code, criterionTitle: d.points[0].title, runId: o.run.id };
+            const old = open.find((x) => x.data.themeCode === d.themeCode), same = { title: dangerTitle(d, o.program.code), criteria: d.points.map((p) => p.code), criterionCode: d.points[0].code, criterionTitle: d.points[0].title, runId: o.run.id };
             if (old) { const fresh = (await getDoc(`${at}/${old.id}`)) ?? old; return { path: `${at}/${old.id}`, data: { ...fresh.data, ...same }, precondition: { updateTime: fresh.updateTime } }; }
             return { path: `${at}/${randomId()}`, data: { siteId: run.siteId, sectionId: run.sectionId, programCode: run.programCode, programName: run.programName, ...same, themeCode: d.themeCode, danger: true, owner: o.owner, startDate: o.today, dueDate: addDays(o.today, 1), status: 'open', createdBy: o.by, createdAt: now }, precondition: { exists: false } };
         })),
