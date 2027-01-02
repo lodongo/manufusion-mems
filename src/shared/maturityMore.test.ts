@@ -55,10 +55,21 @@ test('Safety has something for each department and trade, and its pictures name 
     const office = programForSection(p, 'FIN', 'IND-L-001').criteria, site = programForSection(p, 'PRJ', 'IND-F-001', ['CON']).criteria; assert.ok(office.length < 100); assert.ok(site.length > 200); assert.ok(!site.some((c) => c.systems?.includes('CON')));
     const laws = sheetsFor(p.criteria.find((c) => /^The safety laws/.test(c.title))!.code).find((x) => x.id === 'safelaw')!; assert.match(laws.facts!, /must confirm/); assert.ok(new Set(laws.rows.map((r) => r[0])).size >= 15);
 });
+test('Environment and Risk have something for each department and trade, and the lists of laws ask for an expert', () => {
+    const now = parseMaturityCatalog(readFileSync(new URL('../../backend/maturityCatalog.json', import.meta.url), 'utf8'));
+    for (const [code, themes, least] of [['MAT-PRG-ENV', 21, 300], ['MAT-PRG-RSK', 27, 330]] as const) {
+        const p = now.programs.find((x) => x.code === code)!; assert.equal(p.themes.length, themes); assert.ok(p.criteria.length >= least);
+        for (const t of now.workTypes!) for (const s of p.stages) assert.ok(p.criteria.filter((c) => c.stage === s.code && !c.industries && (!c.sectionTypes || c.sectionTypes.includes(t.code))).length >= 3, `${code}: ${t.code} has too few criteria in ${s.code}`);
+        for (const s of 'ABCDEFGHIJKLMNOPQRSTV') assert.ok(p.criteria.some((c) => c.industries?.some((i) => i.startsWith('IND-' + s))), code + ': nothing for industry ' + s);
+        for (const c of p.criteria) { assert.ok(c.guide!.sources!.length && c.references.length > 1, c.code); for (const x of c.guide!.photos) assert.ok(x.license && x.source && existsSync(new URL('../../public/maturity/' + x.file, import.meta.url)), x.file); }
+    }
+    const find = (code: string, title: RegExp) => now.programs.find((x) => x.code === code)!.criteria.find((c) => title.test(c.title))!.code;
+    for (const [code, id, least] of [[find('MAT-PRG-ENV', /^All environmental laws/), 'envlaw', 14], [find('MAT-PRG-RSK', /^An attack is seen/), 'breach', 11]] as const) { const l = sheetsFor(code).find((x) => x.id === id)!; assert.match(l.facts!, /must confirm/); assert.ok(new Set(l.rows.map((r) => r[0])).size >= least, id); }
+});
 test('only a vital point that somebody saw below level 3 is a danger to life', () => {
     const criteria = [['a', true], ['b', true], ['c', true], ['d', false], ['e', true], ['f', true]].map(([code, critical]) => ({ code, critical, themeCode: 't', title: 'Point ' + code })), themes = [{ code: 't', name: 'Lockout' }], a = (criterionCode: string, score: number, more = {}) => ({ criterionCode, status: 'assessed', score, ...more });
     const given = [a('a', 2), a('b', 1), a('c', 3), a('d', 1), a('e', 1, { ungiven: true }), a('f', 1, { ungiven: true, projection: 2 })], l = dangersOf({ code: 'MAT-PRG-OHS', themes, criteria } as never, given);
-    assert.deepEqual(l[0].points.map((x) => x.code), ['b', 'a', 'f']); assert.match(dangerTitle(l[0]), /^Danger to life: Lockout, 3 points/); assert.deepEqual(dangersOf({ code: 'MAT-PRG-QMS', themes, criteria } as never, given), []);
+    assert.deepEqual(l[0].points.map((x) => x.code), ['b', 'a', 'f']); assert.match(dangerTitle(l[0]), /^Danger to life: Lockout, 3 points/); assert.match(dangerTitle(dangersOf({ code: 'MAT-PRG-ENV', themes, criteria } as never, given)[0], 'MAT-PRG-ENV'), /^Serious pollution: Lockout, 3 points/); assert.deepEqual(dangersOf({ code: 'MAT-PRG-QMS', themes, criteria } as never, given), []);
 });
 test('Asset Care keeps its 85 percent and 65 percent minimum even when the general gate is relaxed', () => {
     const p = { code: 'MAT-PRG-AC', contentStatus: 'review', stages: [{ code: 'A', name: 'A' }, { code: 'B', name: 'B' }], themes: [{ code: 't1', name: 'One' }, { code: 't2', name: 'Two' }], criteria: [['a1', 't1', 'A'], ['a2', 't2', 'A'], ['b1', 't1', 'B']].map(([code, themeCode, stage]) => ({ code, themeCode, stage })) };

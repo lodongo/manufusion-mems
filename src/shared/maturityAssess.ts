@@ -60,10 +60,11 @@ export const AUTOMATIC: Record<string, MetricKey> = {
     'MAT-CRI-5S-05-140': 'score_fall', 'MAT-CRI-5S-05-206': 'assessment_on_time', 'MAT-CRI-5S-05-208': 'action_days', 'MAT-CRI-5S-05-211': 'score_low', 'MAT-CRI-5S-07-115': 'people_active', 'MAT-CRI-5S-07-232': 'idea_answered', 'MAT-CRI-5S-07-235': 'people_active', 'MAT-CRI-5S-07-236': 'idea_used',
     'MAT-CRI-AM-01-013': 'people_active', 'MAT-CRI-AM-05-103': 'found_early', 'MAT-CRI-AM-05-104': 'request_open', 'MAT-CRI-AM-05-109': 'fault_repeat', 'MAT-CRI-AM-07-148': 'am_on_time', 'MAT-CRI-AM-08-170': 'pm_on_time',
     'MAT-CRI-AM-08-173': 'stock_accuracy', 'MAT-CRI-AM-09-193': 'breakdown_share', 'MAT-CRI-AM-09-194': 'machine_ready', 'MAT-CRI-AM-09-201': 'idea_used',
-    'MAT-CRI-LDR-06-001': 'task_on_time', 'MAT-CRI-CI-05-001': 'action_on_time', 'MAT-CRI-OHS-25-228': 'incident_open', 'MAT-CRI-STW-07-001': 'order_overdue', 'MAT-CRI-TEA-03-001': 'task_hours',
+    'MAT-CRI-LDR-06-001': 'task_on_time', 'MAT-CRI-CI-05-001': 'action_on_time', 'MAT-CRI-OHS-25-228': 'incident_open', 'MAT-CRI-STW-07-001': 'order_overdue', 'MAT-CRI-TEA-03-001': 'task_hours', 'MAT-CRI-RSK-04-021': 'action_on_time', 'MAT-CRI-RSK-24-144': 'action_on_time',
 };
 /** Targets that differ from the usual ones, because the text of the criterion names its own numbers for levels 2 to 5. */
 const TARGETS: Record<string, [number, number, number, number]> = {
+    'MAT-CRI-RSK-04-021': [60, 75, 85, 95], 'MAT-CRI-RSK-24-144': [60, 80, 90, 97],
     'MAT-CRI-5S-02-172': [85, 97, 98, 99], 'MAT-CRI-5S-02-177': [75, 90, 95, 97], 'MAT-CRI-5S-03-184': [60, 90, 95, 97], 'MAT-CRI-5S-03-185': [30, 15, 10, 5], 'MAT-CRI-5S-05-140': [15, 5, 3, 2], 'MAT-CRI-5S-05-206': [60, 90, 95, 100], 'MAT-CRI-5S-05-208': [60, 21, 14, 10],
     'MAT-CRI-5S-05-211': [50, 75, 85, 90], 'MAT-CRI-5S-07-115': [25, 50, 70, 85], 'MAT-CRI-5S-07-232': [50, 90, 97, 100], 'MAT-CRI-5S-07-235': [30, 60, 80, 90], 'MAT-CRI-5S-07-236': [10, 40, 60, 75],
     'MAT-CRI-AC-24-292': [40, 65, 90, 95],
