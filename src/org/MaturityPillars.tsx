@@ -28,7 +28,7 @@ function Tiles({ s, word, small }: { s: Stats; word: string; small?: boolean }) 
     // value, what it is, color by meaning
     const list: Array<[string, string, string | undefined, string?]> = [
         [`${s.done}/${s.total}`, word, scoreInk(share), `${share}%`], [`${s.proof}/${s.total}`, 'Proof', scoreInk(percent(s.proof, s.total)), `${percent(s.proof, s.total)}%`],
-        [String(s.gaps), 'Critical', s.gaps ? scoreInk(0) : s.critical ? scoreInk(100) : undefined, `low of ${s.critical}`], [`${closed}/${s.actions}`, 'Actions', s.actions ? scoreInk(percent(closed, s.actions)) : undefined, s.actions ? `${percent(closed, s.actions)}% done` : 'none'],
+        [String(s.gaps), 'Critical', s.gaps ? scoreInk(0) : s.critical ? scoreInk(100) : undefined, `of ${s.critical}`], [`${closed}/${s.actions}`, 'Actions', s.actions ? scoreInk(percent(closed, s.actions)) : undefined, s.actions ? `${percent(closed, s.actions)}% done` : 'none'],
         [String(s.pending), 'Pending', s.pending ? scoreInk(50) : undefined, s.late ? `${s.late} late` : 'none late'], [s.raised ? `+${s.raised}` : '0', 'Raised', s.raised ? scoreInk(100) : undefined, `${s.lowered} lowered`],
         [String(s.hoped), 'Projected', s.hoped ? scoreInk(50) : undefined, `${s.planned} planned`], [String(s.changes), 'Changes', s.changes ? REF_INK : undefined, '24 h'],
     ];

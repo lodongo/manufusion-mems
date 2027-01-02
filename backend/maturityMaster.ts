@@ -94,7 +94,7 @@ export const maturityMasterRoutes={
  'POST /api/admin/maturity/prompt':[staff('admin.maturity.prompt','read',async()=>({text:promptText()}))],
  'POST /api/admin/maturity/sync':[staff('admin.maturity.sync','write',async c=>{const src=await githubCatalog(),result=await publishMaturityCatalog(src.catalog,'GitHub develop · '+src.sha,c.uid);await audit([{category:'admin',action:'maturity.catalog.sync',actor:c.actor,meta:c.meta,details:result.version+' · '+src.sha}]);return result;})],
  'POST /api/admin/maturity/upload':[staff('admin.maturity.upload','write',async c=>{
-  const json=str(c.body.json);if(!json||Buffer.byteLength(json)>8_000_000)throw new HttpError(400,'Choose a maturity catalog JSON under 8 MB.');
+  const json=str(c.body.json);if(!json||Buffer.byteLength(json)>20_000_000)throw new HttpError(400,'Choose a maturity catalog JSON under 20 MB.');
   const incoming=parse(json),replace=c.body.replace===true;if(replace&&c.body.confirm!=='REPLACE MASTER')throw new HttpError(400,'Type REPLACE MASTER to confirm replacing the catalog.');
   const current=await publishedMaturityCatalog();
   if(str(c.body.revision)!==current.revision)throw new HttpError(409,'The catalog changed. Download the current master and try again.');

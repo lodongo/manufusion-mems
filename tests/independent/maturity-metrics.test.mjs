@@ -1,6 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 const {measure}=await import('../../backend/maturityMetrics.ts'),{METRICS,AUTOMATIC,bindingFor,measuredLevel}=await import('../../src/shared/maturityAssess.ts');
 const now=Date.parse('2027-01-01T12:00:00Z'),ago=n=>new Date(now-n*864e5).toISOString(),day=n=>ago(n).slice(0,10),doc=(id,data)=>({id,data}),base={actions:[],tasks:[],orders:[],requests:[],incidents:[]},of=x=>measure({...base,...x},'2027-01-01',now);
+
+test('an action submitted before its due date but verified after it is late',()=>{
+ const m=of({actions:[doc('late-verification',{status:'closed',dueDate:day(20),submittedAt:ago(21),verifiedAt:ago(19)})]});
+ assert.equal(m.action_on_time.count,1); assert.equal(m.action_on_time.value,0);
+});
 test('without records no figure is invented',()=>{const m=of({});assert.deepEqual(Object.keys(m).sort(),METRICS.map(x=>x.key).sort());assert.ok(METRICS.every(x=>m[x.key].value===null),JSON.stringify(m));});
 test('maintenance: planned care, sudden work and machines that failed twice',()=>{
  const o=(id,t,tag,late,extra={})=>doc(id,{maintenanceTypeCode:t,assetTag:tag,status:'closed',createdAt:ago(30),closedAt:ago(late?5:12),scheduledEnd:day(10),...extra});

@@ -17,13 +17,13 @@ type Content = { code?: string; contentStatus?: string; readyStages?: string[]; 
 /** Critical criteria with a level that is too low. One without a level is not a gap yet, because it may not apply. */
 export const gapsOf = (criteria: Array<{ code: string; title?: string; critical?: boolean }>, level: (code: string) => number | null) => criteria.filter((c) => c.critical && (level(c.code) ?? CRITICAL_LEVEL) < CRITICAL_LEVEL).map((c) => ({ code: c.code, title: c.title ?? c.code }));
 /** Programs that keep at least 85 percent overall and 65 in each theme, and where an earlier opened stage does not count. */
-export const STRICT: ReadonlySet<string> = new Set(['MAT-PRG-AC', 'MAT-PRG-SUS', 'MAT-PRG-QMS', 'MAT-PRG-OHS', 'MAT-PRG-ENV', 'MAT-PRG-RSK']);
+export const STRICT: ReadonlySet<string> = new Set(['MAT-PRG-AC', 'MAT-PRG-SUS', 'MAT-PRG-QMS', 'MAT-PRG-OHS', 'MAT-PRG-ENV', 'MAT-PRG-RSK', 'MAT-PRG-TEA']);
 /** Where a critical criterion below level 3 is a danger to life or serious pollution: it becomes an urgent action, and the sponsor is told. */
 export const DANGER_PROGRAMS: ReadonlySet<string> = new Set(['MAT-PRG-OHS', 'MAT-PRG-ENV']);
 /** What such a point is called: a danger to life in Safety, serious pollution in Environment. */
 export const dangerName = (program: string): string => program === 'MAT-PRG-ENV' ? 'Serious pollution' : 'Danger to life';
 /** Every stage that has criteria here, with how far it is. `level` gives the level of a criterion, null when it has none or does not apply. */
-export function stagesOf(p: Content, gate: Gate, opened: string[], level: (code: string) => number | null): StageView[] {
+export function stagesOf(p: Content, gate: Gate, opened: string[], level: (code: string) => number | null, unresolvedCritical: ReadonlySet<string> = new Set()): StageView[] {
     let before = true;
     return p.stages.flatMap((s): StageView[] => {
         const mine = p.criteria.filter((c) => c.stage === s.code); if (!mine.length) return [];
@@ -31,7 +31,7 @@ export function stagesOf(p: Content, gate: Gate, opened: string[], level: (code:
         const hasAnswer = mine.some((c) => level(c.code) !== null);
         const themes = p.themes.flatMap((t) => { const l = mine.filter((c) => c.themeCode === t.code).map((c) => level(c.code) ?? 1); return l.length ? [{ name: t.name, share: percentOf(l.reduce((a, b) => a + b, 0) / l.length) }] : []; });
         const all = hasAnswer && themes.length ? themes.reduce((a, t) => a + t.share, 0) / themes.length : null, low = hasAnswer ? [...themes].sort((a, b) => a.share - b.share)[0] : undefined;
-        const gaps = mine.filter((c) => c.critical && (level(c.code) ?? 1) < CRITICAL_LEVEL).map((c) => ({ code: c.code, title: c.title ?? c.code }));
+        const gaps = mine.filter((c) => c.critical && ((level(c.code) ?? 1) < CRITICAL_LEVEL || unresolvedCritical.has(c.code))).map((c) => ({ code: c.code, title: `${c.title ?? c.code}${unresolvedCritical.has(c.code) ? ' · action still open' : ''}` }));
         // Existing starter programs without a ready-stage list retain their existing behavior.
         const ready = p.contentStatus !== 'starter' || p.readyStages === undefined || p.readyStages.includes(s.code);
         // These programs have a mandatory minimum gate, even if a site relaxes or disables its general gate.
